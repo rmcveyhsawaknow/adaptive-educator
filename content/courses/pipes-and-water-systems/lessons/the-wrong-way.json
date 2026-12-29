@@ -1,0 +1,272 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-wrong-way",
+  "title": "The wrong way",
+  "summary": "Find the places where dirty water can get into drinking water, and what pulls or pushes it.",
+  "skills": ["practical.pipe-systems.backflow"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A hose in a bucket",
+      "body": "August 1978, in South Carolina. A man mixes poison against insects in buckets. Garden hoses fill them, with their ends under the surface. Close by, a crew shuts off the water. Later, children at a church drink something sweet, and get dizzy and sick. How did the poison get into the glass?"
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Two words",
+      "body": "A **cross-connection** is any place where drinking water can touch something else: a hose in a bucket, a boiler, a pool, a car wash.\n\n**Backflow** is water that runs the wrong way. A cross-connection waits, often for years. It does harm on the day the pressure changes.",
+      "sources": ["epa", "austin"]
+    },
+    {
+      "id": "pulled",
+      "type": "text",
+      "title": "Pulled back",
+      "body": "**Back-siphonage: the water is pulled.** The pressure in the street falls, because a pipe breaks, or a fire truck takes a lot of water. Then the pipes in the building pull, like a straw.\n\nSo it was at the church. It stands on a steep hill, so it lost its pressure first. The poison went through the hoses into the pipes. About a dozen children and three adults got ill. All got well without a hospital.",
+      "sources": ["epa", "austin"]
+    },
+    {
+      "id": "pushed",
+      "type": "text",
+      "title": "Pushed back",
+      "body": "**Back-pressure: the water is pushed.** Something in the building presses harder than the street: a pump, a boiler, or a tank high up. Then dirty water can get into the street, although the street has its normal pressure.",
+      "sources": ["epa", "austin"]
+    },
+    {
+      "id": "air-gap",
+      "type": "image",
+      "title": "Nothing but air",
+      "image": {
+        "src": "media/gap.svg",
+        "alt": "A pipe ends above a sink. The gap is measured from the end of the pipe down to the rim of the sink, not to the water, which stands lower."
+      },
+      "body": "The oldest guard is plain air. An **air gap** is free space between the end of a pipe and the rim below it. Water cannot jump up.\n\nIt has to be at least *twice as high as the pipe is wide*, and never less than 1 inch. Measure down to the rim, because a blocked sink fills up to there.",
+      "sources": ["epa", "usc"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A pipe that is 3/4 inch wide fills a tank. Its end is 1 1/4 inches above the rim. Is the air gap large enough?",
+      "work": [
+        "Twice the width: 2 × 3/4 = 1 1/2 inches.",
+        "This is more than 1 inch, so 1 1/2 counts.",
+        "1 1/4 is less than 1 1/2."
+      ],
+      "answer": "No. The pipe has to end at least 1/4 inch higher.",
+      "sources": ["epa", "usc"]
+    },
+    {
+      "id": "try-kind",
+      "type": "check",
+      "title": "Pulled or pushed?",
+      "item": {
+        "id": "fire-truck",
+        "type": "choice",
+        "skills": ["practical.pipe-systems.backflow"],
+        "prompt": "Firefighters take water from the street. Upstairs, somebody has left a hose in a full mop bucket. What can happen?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The bucket overflows.",
+            "feedback": "For this, the pressure would have to rise."
+          },
+          {
+            "id": "b",
+            "text": "The pipe pulls the dirty water in."
+          },
+          {
+            "id": "c",
+            "text": "Nothing, because the faucet has a handle.",
+            "feedback": "The handle is open, or the bucket would not fill."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happens to the pressure in the street?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The pressure in the street falls. This is back-siphonage, and the hose is the cross-connection.",
+        "difficulty": 3.2,
+        "sources": ["epa", "austin"]
+      },
+      "others": [
+        {
+          "id": "boiler-kind",
+          "type": "choice",
+          "skills": ["practical.pipe-systems.backflow"],
+          "prompt": "A boiler has 90 psi, and the street has 60. Its valve to the drinking water leaks. What is this called?",
+          "options": [
+            {
+              "id": "a",
+              "text": "back-pressure"
+            },
+            {
+              "id": "b",
+              "text": "back-siphonage",
+              "feedback": "Nobody pulls here."
+            },
+            {
+              "id": "c",
+              "text": "an air gap",
+              "feedback": "There is no air between them."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is the water pulled or pushed?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The boiler presses harder than the street, so its water is pushed back.",
+          "difficulty": 2.7,
+          "sources": ["epa", "austin"]
+        },
+        {
+          "id": "hill-first",
+          "type": "choice",
+          "skills": ["practical.pipe-systems.backflow"],
+          "prompt": "The street loses pressure. A school is at the foot of a hill, and a house at the top. Who pulls bucket water into the pipes first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the school, because it is larger",
+              "feedback": "Size does not decide this."
+            },
+            {
+              "id": "b",
+              "text": "both, at the very same moment",
+              "feedback": "Think of 0.433 psi on each foot."
+            },
+            {
+              "id": "c",
+              "text": "the house, because it is higher"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who has less pressure from the start?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Higher up, there is less pressure from the start. So it gets down to nothing there first, as at the church.",
+          "difficulty": 3.7,
+          "sources": ["epa"]
+        }
+      ]
+    },
+    {
+      "id": "try-gap",
+      "type": "check",
+      "title": "High enough?",
+      "item": {
+        "id": "gap-two",
+        "type": "numeric",
+        "skills": ["practical.pipe-systems.backflow"],
+        "prompt": "A pipe that is 1 1/4 inches wide fills a tank. How high does its end have to be above the rim at least, in inches? You may write a decimal.",
+        "answer": 2.5,
+        "unit": "in",
+        "hints": [
+          {
+            "text": "Twice the width.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 × 1 1/4 = 2 1/2 inches.",
+        "difficulty": 3.2,
+        "sources": ["epa", "usc"],
+        "mistakes": [
+          {
+            "answer": 1.25,
+            "feedback": "Take twice the width."
+          },
+          {
+            "answer": 1,
+            "feedback": "1 inch is only enough for narrow pipes."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "gap-small",
+          "type": "choice",
+          "skills": ["practical.pipe-systems.backflow"],
+          "prompt": "A pipe is only 3/8 inch wide. How high is its air gap at least?",
+          "options": [
+            {
+              "id": "a",
+              "text": "3/4 inch",
+              "feedback": "There is a second rule for narrow pipes."
+            },
+            {
+              "id": "b",
+              "text": "1 inch"
+            },
+            {
+              "id": "c",
+              "text": "3/8 inch",
+              "feedback": "Take twice the width, and look at the smallest gap."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is the smallest gap allowed?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Twice 3/8 is 3/4. But the gap is never less than 1 inch.",
+          "difficulty": 2.7,
+          "sources": ["epa", "usc"]
+        },
+        {
+          "id": "gap-where",
+          "type": "choice",
+          "skills": ["practical.pipe-systems.backflow"],
+          "prompt": "A 1-inch pipe ends 3 inches above the water of a tank, and 1 inch above its rim. Is the gap large enough?",
+          "image": {
+            "src": "media/gap.svg",
+            "alt": "A pipe ends above a sink. The gap is measured from the end of the pipe down to the rim of the sink, not to the water, which stands lower."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes. 3 inches are more than 2.",
+              "feedback": "The water can rise."
+            },
+            {
+              "id": "b",
+              "text": "Yes, if somebody watches the tank.",
+              "feedback": "A gap has to work without anybody."
+            },
+            {
+              "id": "c",
+              "text": "No. Only the 1 inch above the rim counts."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where does the water stand when the outlet is blocked?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If the outlet is blocked, the water rises to the rim. The pipe needs 2 inches from there.",
+          "difficulty": 3.7,
+          "sources": ["epa", "usc"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Air is a good guard, but behind it all pressure is gone. Next, in “Choose the guard”, you find others."
+    }
+  ]
+}

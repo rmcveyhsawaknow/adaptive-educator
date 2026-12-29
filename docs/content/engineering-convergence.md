@@ -101,7 +101,7 @@ At night the station pumps water up to a small reservoir. In the evening the wat
 
 This is where all five disciplines pull on one number.
 
-- **Fluids** wants slow gates. Moving water that stops pushes on the pipe. Sudden closing would add 450 m of head. In 10 s it adds 69 m.
+- **Fluids** wants slow gates. Moving water that stops pushes on the pipe. Sudden closing would add 450 m of head. In 10 s it adds 69 m. This uses the simple rule 2Lv / (gT) for a gate that slows the water evenly. Tests on real valves gave higher pressures ([Kodura 2016](https://doi.org/10.1515/heem-2016-0003)), so it is a first estimate only.
 - **Mechanical** wants the pipe wall to hold that pressure: 139 MPa in steel that yields at 350 MPa.
 - **Electrical** wants fast gates. When the grid is lost, nothing holds the rotor back, and it speeds up until the gates are shut.
 - **Civil** has to hold the pipe bend still at the highest pressure.

@@ -1,5 +1,6 @@
 import type { StudyModel } from '../../schema/content'
 import { STUDY_STAND } from '../equipment/order'
+import { isOrAre, isPlural } from '../interaction/words'
 import type { World } from '../interaction/world'
 import { hiddenIn, said, STUDY_MODEL, things } from './model'
 
@@ -55,10 +56,11 @@ export function standIn(world: World, { id, name, model }: StudyRequest, first: 
   world.addGuard(({ action, target }) => {
     const part = partOf.get(target)
     if (action !== 'inspect' || !part) return null
+    const { name } = world.thing(target)
     if (hiddenIn(model, view()).includes(part.id))
-      return `The ${world.thing(target).name} is taken off in this view. Choose another view to see it.`
+      return `The ${name} ${isOrAre(name)} taken off in this view. Choose another view to see ${isPlural(name) ? 'them' : 'it'}.`
     return part.layer === 'inside' && view() === 'complete'
-      ? `The ${world.thing(target).name} is inside. Make the ${thing.name} transparent or cut it open first.`
+      ? `The ${name} ${isOrAre(name)} inside. Make the ${thing.name} transparent or cut it open first.`
       : null
   })
   let last = world.focus

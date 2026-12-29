@@ -13,6 +13,8 @@ const COURSES = [
   'weld-a-square-frame',
   'look-after-a-car',
   'pipes-that-hold',
+  'pipes-and-water-systems',
+  'run-a-job',
   'heat-and-cool-a-room',
   'heating-and-cooling-systems',
   'electrical-work-after-the-first-circuit',

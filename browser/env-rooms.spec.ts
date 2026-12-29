@@ -28,6 +28,14 @@ const ROOMS = {
   ],
   'research-lab': ['entrance', 'chemistry', 'light', 'photons', 'motion', 'fields', 'dna', 'microbes'],
   cleanroom: ['gowning-room', 'production-room', 'quality-bench'],
+  'hydro-station': [
+    'design-office',
+    'dam-crest',
+    'pipe-tunnel',
+    'turbine-floor',
+    'generator-hall',
+    'control-room',
+  ],
   'grid-control': ['planning-desk', 'control-room', 'relay-room', 'yard-door', 'substation-yard'],
 }
 
@@ -708,7 +716,7 @@ test('a science lab has a table for cards, which stays within the scene budget',
   await page.waitForFunction(() => window.room)
   const table = page.getByRole('button', { name: /work table/ }).first()
   await table.click()
-  await page.getByRole('button', { name: 'Pick up the makes food' }).first().click()
+  await page.getByRole('button', { name: 'Pick up the card “Makes food”' }).first().click()
   const calls = await page.evaluate(() => {
     const { stage, world } = window.room
     world.perform('receive:jobs')

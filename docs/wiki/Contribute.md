@@ -7,8 +7,6 @@ You do not have to write code. Teachers, tradespeople, parents, learners, scient
 | Talk first, ask something or reach the developer, Ryan McVey | [Discussions](https://github.com/rmcveyhsawaknow/adaptive-educator/discussions) |
 | Offer something specific | [The contributor form](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/new?template=contribute.yml) |
 
-**The form opens with the first public release.** Until then its link shows an empty issue, which you can use too.
-
 Both need a free GitHub account and are public, so leave out personal and confidential details. If you are under 13, ask an adult to write for you.
 
 ## What helps

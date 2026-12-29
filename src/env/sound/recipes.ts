@@ -230,6 +230,12 @@ export const AMBIENCE: Record<EnvironmentId, Ambience> = {
       { type: 'hum', hz: 150, gain: 0.005 },
     ],
   },
+  'hydro-station': {
+    layers: [
+      { type: 'noise', hz: 320, gain: 0.14 },
+      { type: 'hum', hz: 120, gain: 0.012 },
+    ],
+  },
   cleanroom: {
     layers: [
       { type: 'noise', hz: 420, gain: 0.1 },

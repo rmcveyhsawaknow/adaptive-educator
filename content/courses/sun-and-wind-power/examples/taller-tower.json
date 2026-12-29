@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "taller-tower",
+  "title": "Is a taller tower worth it?",
+  "industry": "energy-utilities",
+  "skills": ["science.energy-systems.wind-power"],
+  "scenario": "A company plans turbines on a plain. On a tower of 80 meters, the wind there has an average of 7 meters a second. Higher up, it is often stronger. The company wants to know how much more power is in the wind on a taller tower.",
+  "input": {
+    "ask": "How fast is the wind at the top of the taller tower?",
+    "options": [
+      {
+        "label": "7 m/s",
+        "result": 100,
+        "familiar": 100,
+        "says": "No more wind, so there is no more power. Both ways agree."
+      },
+      {
+        "label": "7.5 m/s",
+        "result": 123,
+        "familiar": 107,
+        "says": "A small gain in speed is already almost a quarter more power."
+      },
+      {
+        "label": "8 m/s",
+        "result": 149,
+        "familiar": 114,
+        "says": "About half more power. The simple guess sees only a small part of it."
+      },
+      {
+        "label": "9 m/s",
+        "result": 213,
+        "familiar": 129,
+        "says": "More than twice the power. The simple guess misses most of it."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Power in the wind, compared with the 80-meter tower",
+    "unit": "%"
+  },
+  "method": {
+    "name": "Use the third power",
+    "about": "(new speed ÷ old speed)³."
+  },
+  "familiar": {
+    "name": "Speed and power grow alike",
+    "about": "new speed ÷ old speed."
+  },
+  "leavesOut": [
+    "A taller tower costs more and needs a larger crane.",
+    "Above full power, more wind brings nothing.",
+    "There may be limits because of aircraft."
+  ],
+  "numbers": "made-up"
+}

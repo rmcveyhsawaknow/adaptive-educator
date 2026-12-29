@@ -13,7 +13,7 @@
       "id": "a-week-rain",
       "type": "choice",
       "skills": ["science.earth.weather-patterns"],
-      "prompt": "Look at the week. What was the weather on Thursday?",
+      "prompt": "The week starts on Sunday, on the left. Point to each day and say its name. What was the weather on Thursday?",
       "image": {
         "src": "media/a-week.svg",
         "alt": "Sunday rain, Monday rain, Tuesday sun, Wednesday rain, Thursday clouds, Friday rain, Saturday sun."
@@ -22,7 +22,7 @@
         {
           "id": "a",
           "text": "sun",
-          "feedback": "Find the letters T, h, u. Look under them."
+          "feedback": "Start on the left, and say the days: Sunday, Monday, Tuesday, Wednesday, Thursday."
         },
         {
           "id": "b",
@@ -108,18 +108,21 @@
               "action": "set",
               "target": "test-therm",
               "check": {
-                "type": "equals",
+                "type": "range",
                 "property": "step",
-                "value": 2
+                "min": 2,
+                "max": 3
               },
-              "feedback": "Look at the red line. Is it on the way up?"
+              "feedback": "Look at the red line. Is it longer than in the morning?"
             },
             {
               "id": "t-line",
               "instruction": "Look closely at the red line.",
               "action": "inspect",
               "target": "test-therm-thread",
-              "check": { "type": "done" },
+              "check": {
+                "type": "done"
+              },
               "feedback": "That is another part. Look for the thin red line.",
               "find": true
             },
