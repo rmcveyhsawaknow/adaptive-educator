@@ -1,0 +1,322 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "signs-before-the-storm",
+  "title": "Signs before the storm",
+  "summary": "Compare hazards by their warning signs, and tell how warnings save lives.",
+  "skills": ["science.earth.hazard-forecasts"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-forecast",
+        "type": "choice",
+        "skills": ["science.earth.hazard-forecasts"],
+        "prompt": "What does a forecast tell you about a hazard?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the exact day and minute when it will start",
+            "feedback": "Nobody can know this for a quake."
+          },
+          {
+            "id": "b",
+            "text": "how likely it is in a certain place and time"
+          },
+          {
+            "id": "c",
+            "text": "how to stop it for good",
+            "feedback": "You can’t stop an earthquake."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of the 72 percent.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is about chance, place and time.",
+        "difficulty": 0.45,
+        "sources": ["usgs-chance"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A cough after 500 years",
+      "body": "In April 1991, small bursts of steam came out of Mount Pinatubo in the Philippines. The volcano had been quiet for 500 years. Hundreds of thousands of people lived near it. Was it only a cough, or something much worse?",
+      "sources": ["usgs-pinatubo"]
+    },
+    {
+      "id": "pinatubo",
+      "type": "text",
+      "title": "The signs were right",
+      "body": "Scientists set up instruments. They counted small quakes and measured gas. The signs got stronger and stronger. So they told people to leave. On June 15, the volcano blew up. It was one of the largest eruptions of the century. The warning saved at least 5,000 lives.",
+      "sources": ["usgs-pinatubo"]
+    },
+    {
+      "id": "signs",
+      "type": "text",
+      "title": "Days, minutes or nothing",
+      "body": "Such signs before a hazard are called **precursors**. A volcano often has them for days or weeks. A hurricane can be seen from space days before it lands. A tornado gives only minutes. An earthquake has no signs that we can trust.",
+      "sources": ["usgs-predict", "usgs-pinatubo"]
+    },
+    {
+      "id": "cone",
+      "type": "image",
+      "title": "A cone that gets wider",
+      "image": {
+        "src": "media/cone.svg",
+        "alt": "Drawing. A storm at sea, and a white cone that gets wider toward the coast. A dashed line runs through its middle."
+      },
+      "body": "For a hurricane, forecasters draw a cone. It shows where the *middle* of the storm will probably go. Why does it get wider? The farther ahead we look, the less sure we are. In about one of three cases, the middle of the storm leaves the cone. And wind and rain reach far beyond the middle.",
+      "sources": ["nhc-cone"]
+    },
+    {
+      "id": "amphan",
+      "type": "text",
+      "title": "Heard in time",
+      "body": "A forecast helps only if people hear it and can act. In 1970, a cyclone killed at least 300,000 people in what is now Bangladesh. In 2020, a very strong one came, Amphan. This time, more than 2 million people had moved to safe places before it. First reports counted 25 deaths there.",
+      "sources": ["wmo-amphan"]
+    },
+    {
+      "id": "tools",
+      "type": "text",
+      "title": "The right tool",
+      "body": "What made the difference? Satellites and good forecasts, clear warnings, and more than 12,000 shelters. For a quake, the tools are different: strong houses, and lessons on what to do. Each hazard needs its own plan.",
+      "sources": ["wmo-amphan"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Sirens or walls?",
+      "problem": "A town has money for one plan: sirens or stronger houses. It lies in a place with strong earthquakes, but no tornadoes. (The town is made up.) What should it choose?",
+      "work": [
+        "Which hazard is it? Quakes.",
+        "Are there signs days before? No.",
+        "So what helps without a warning?"
+      ],
+      "answer": "Stronger houses. A quake comes without signs that we can trust, so a siren would often be too late. In a place with tornadoes, the town could choose the sirens."
+    },
+    {
+      "id": "try-signs",
+      "type": "check",
+      "title": "Read the signs",
+      "item": {
+        "id": "volcano-signs",
+        "type": "choice",
+        "skills": ["science.earth.hazard-forecasts"],
+        "prompt": "Near a volcano, small quakes get more frequent, the ground swells, and more gas comes out. What is the best thing to do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Wait until lava comes out, because only this is sure.",
+            "feedback": "Then it may be too late to leave."
+          },
+          {
+            "id": "b",
+            "text": "Measure more, and get people ready to leave."
+          },
+          {
+            "id": "c",
+            "text": "Nothing, because small quakes are harmless everywhere.",
+            "feedback": "Near a volcano, they can be a sign."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did the scientists do at Pinatubo?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The signs show that an eruption is getting more likely. They do not tell the hour.",
+        "difficulty": 0.95,
+        "sources": ["usgs-pinatubo"]
+      },
+      "others": [
+        {
+          "id": "most-time",
+          "type": "choice",
+          "skills": ["science.earth.hazard-forecasts"],
+          "prompt": "For which hazard do people usually get the *most* time to leave?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a hurricane"
+            },
+            {
+              "id": "b",
+              "text": "an earthquake",
+              "feedback": "There are no signs that we can trust."
+            },
+            {
+              "id": "c",
+              "text": "a tornado",
+              "feedback": "People get only minutes."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one can you see from space for days?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Satellites see it days before it reaches land.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "outside-cone",
+          "type": "choice",
+          "skills": ["science.earth.hazard-forecasts"],
+          "prompt": "Your town lies just *outside* the cone of a hurricane. A neighbor says: “So we are safe.” What is wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The cone shows where the storm was yesterday, so it is of no use for today.",
+              "feedback": "It shows where it may go."
+            },
+            {
+              "id": "b",
+              "text": "Nothing is wrong, because nothing can happen outside the cone.",
+              "feedback": "The middle leaves the cone in about one of three cases."
+            },
+            {
+              "id": "c",
+              "text": "The middle can still leave the cone, and wind and rain reach far beyond it."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the cone show, and what not?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The cone is only about the middle of the storm. It does not show how large the storm is.",
+          "difficulty": 1.45,
+          "sources": ["nhc-cone"]
+        }
+      ]
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Plan for it",
+      "item": {
+        "id": "hazard-tool",
+        "type": "match",
+        "skills": ["science.earth.hazard-forecasts"],
+        "prompt": "Match each hazard with the tool that helps the most.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "an earthquake with no signs before it",
+            "right": "houses that can sway without falling"
+          },
+          {
+            "id": "p2",
+            "left": "a hurricane that is three days away",
+            "right": "a plan to leave the coast in time"
+          },
+          {
+            "id": "p3",
+            "left": "a tornado that is ten minutes away",
+            "right": "a siren and a safe room in the cellar"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How much time is there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without signs, only the building helps. With days, people can leave. With minutes, they need a safe place close by.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "hear-it",
+          "type": "choice",
+          "skills": ["science.earth.hazard-forecasts"],
+          "prompt": "A perfect storm warning is on TV. But in the village, the power is out. What is missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a better satellite that can take sharper pictures of the storm",
+              "feedback": "The warning is already perfect."
+            },
+            {
+              "id": "b",
+              "text": "a way to reach the people, such as a radio with a battery"
+            },
+            {
+              "id": "c",
+              "text": "a stronger storm, so that people take it seriously",
+              "feedback": "This would not help anyone."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who has not heard the warning?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A warning only helps if people hear it.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "false-alarm",
+          "type": "choice",
+          "skills": ["science.earth.hazard-forecasts"],
+          "prompt": "People left the coast, but the storm turned away. Now some say: “Next time we stay.” What is the best answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They are right. One wrong warning shows that forecasts never work, so it is better to stay at home.",
+              "feedback": "One case does not show this."
+            },
+            {
+              "id": "b",
+              "text": "Forecasters should warn only when they are 100 percent sure.",
+              "feedback": "They are almost never that sure. Then no warning would come in time."
+            },
+            {
+              "id": "c",
+              "text": "A forecast gives chances. To leave once for nothing costs less than to stay once too often."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What can you lose if you leave, and what if you stay?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If the chance was high, it was right to leave, even though the storm turned.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Two hazards, two plans",
+      "problem": "Compare an earthquake and a hurricane. What can people know before each one? What should a town do for each?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Are there signs? How long before?", "What helps when there is no time?"],
+      "answer": "One answer: “A hurricane can be seen days before, so the town needs a good warning and a way out. A quake has no signs, so the town needs strong houses, and people have to know what to do. For both, old data show where the danger is greatest.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "People are not only in the way of the Earth. We also change it, and there are more of us each year."
+    }
+  ]
+}

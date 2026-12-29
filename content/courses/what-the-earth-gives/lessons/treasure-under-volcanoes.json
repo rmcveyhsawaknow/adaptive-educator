@@ -1,0 +1,333 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "treasure-under-volcanoes",
+  "title": "Treasure under volcanoes",
+  "summary": "Explain why copper and oil are found only in some places.",
+  "skills": ["science.earth.resource-places"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-sink",
+        "type": "choice",
+        "skills": ["science.earth.plate-tectonics"],
+        "prompt": "An ocean plate meets a continent. What happens most often?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The ocean plate sinks below the continent."
+          },
+          {
+            "id": "b",
+            "text": "The continent sinks below the ocean plate.",
+            "feedback": "The rock of a continent is lighter."
+          },
+          {
+            "id": "c",
+            "text": "Both plates stop for good.",
+            "feedback": "They keep on pushing."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which plate is heavier?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The ocean plate is heavier, so it goes down.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Not in your yard",
+      "body": "Look at the things around you. The wire in the wall is copper. The plastic in your pen was made from oil. You can’t dig for them in your yard. Copper comes largely from a few countries, and so does oil. Who decided this? Nobody. It was the history of the rock."
+    },
+    {
+      "id": "ore",
+      "type": "text",
+      "title": "What is an ore?",
+      "body": "A **resource** is something in nature that people use. Rock with so much metal in it that digging pays is an **ore**. Copper is in nearly all rock, but far too thinly. Something has to bring it together."
+    },
+    {
+      "id": "melt",
+      "type": "scene",
+      "title": "Hot water at work",
+      "cue": "focus",
+      "target": "moving-plates",
+      "model": "moving-plates",
+      "view": "cutaway",
+      "step": "melt",
+      "body": "Here is how it can start. An ocean plate sinks below a continent. Water comes out of it and helps the hot rock above to melt. The melt rises. Now imagine very hot water that leaves the melt and streams through cracks in the rock. It carries metal along.",
+      "sources": ["nps-sub"]
+    },
+    {
+      "id": "copper",
+      "type": "text",
+      "title": "Copper in the Andes",
+      "body": "When this water cools, it leaves the metal in the cracks. Over a long time, a *copper ore* forms. This is why so much copper lies along the Andes, where a plate sinks below South America. In 2006, about 43 percent of the copper mined in the world came from there. Most of it came from Chile and Peru.",
+      "sources": ["usgs-copper"]
+    },
+    {
+      "id": "oil-trap",
+      "type": "image",
+      "title": "The story of oil",
+      "image": {
+        "src": "media/oil-trap.svg",
+        "alt": "Cut through rock in the shape of a dome. From the top: dense rock, oil, rock with gaps, old mud."
+      },
+      "body": "Oil has another story. Tiny living things sank to the bottom of a warm sea and were buried in mud. Heat and pressure turned them into oil. Oil is lighter than water, so it moved up through rock with gaps. Here, a layer of dense rock stopped it.",
+      "sources": ["eia-oil", "geo-oil"]
+    },
+    {
+      "id": "all-four",
+      "type": "text",
+      "title": "All four at once",
+      "body": "So four things must come together: a sea full of life, the right heat, rock with gaps, and a dense lid. In most places, one of them is missing. Around the Persian Gulf, all four came together over huge areas. So a few countries there hold about half of the oil that is known.",
+      "sources": ["geo-oil"]
+    },
+    {
+      "id": "nonrenewable",
+      "type": "text",
+      "title": "Used only once",
+      "body": "Both took millions of years to form. We take them out in a few hundred. So they are *nonrenewable*: on our time scale, no new ones grow."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Where to drill?",
+      "problem": "A company looks for oil at two places. Place 1 is a dome of old sea rock with a dense layer on top. Place 2 is all granite, which was once melted rock. Where should it drill, and what can still go wrong?",
+      "work": [
+        "Where was a sea? At place 1.",
+        "Where are gaps and a lid? At place 1. Granite has almost no gaps.",
+        "What is not known? If there was enough heat, or if the oil has leaked out."
+      ],
+      "answer": "It should drill at place 1. The history of the rock fits there. It is still not certain. Many wells are dry, because one of the four things was missing."
+    },
+    {
+      "id": "try-copper",
+      "type": "check",
+      "title": "Where is the copper?",
+      "item": {
+        "id": "copper-place",
+        "type": "choice",
+        "skills": ["science.earth.resource-places"],
+        "prompt": "Where would you look for a copper ore like the one in the Andes?",
+        "options": [
+          {
+            "id": "a",
+            "text": "in the middle of an old, flat plate, far away from every edge",
+            "feedback": "No plate sinks there."
+          },
+          {
+            "id": "b",
+            "text": "in the sand of a large desert",
+            "feedback": "Sand alone does not bring copper together."
+          },
+          {
+            "id": "c",
+            "text": "along an edge where one plate sinks below another"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where does the hot water come from?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There, rock melts, and hot water carries metal into cracks.",
+        "difficulty": 0.95,
+        "sources": ["usgs-copper"]
+      },
+      "others": [
+        {
+          "id": "ore-word",
+          "type": "choice",
+          "skills": ["science.earth.resource-places"],
+          "prompt": "What is an ore?",
+          "options": [
+            {
+              "id": "a",
+              "text": "rock with enough metal in it that digging pays"
+            },
+            {
+              "id": "b",
+              "text": "any rock that is dark, hard and heavy",
+              "feedback": "Weight alone does not tell."
+            },
+            {
+              "id": "c",
+              "text": "pure metal that comes out of a factory in bars",
+              "feedback": "This is what you get from the ore."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "When does it pay to dig?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There is a bit of metal in almost all rock. In an ore, there is enough.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "hot-water",
+          "type": "choice",
+          "skills": ["science.earth.resource-places"],
+          "prompt": "What is the job of the *hot water* when a copper ore forms?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It cools the magma so fast that copper falls out of the sky.",
+              "feedback": "It works in cracks below the ground."
+            },
+            {
+              "id": "b",
+              "text": "It picks up metal from a large space and leaves it in a small one."
+            },
+            {
+              "id": "c",
+              "text": "It turns other metals in the rock, such as iron, into copper.",
+              "feedback": "Water can’t do this."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is there copper in the melt before? What changes?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Hot water carries the metal. Where it cools, it leaves it behind.",
+          "difficulty": 1.45,
+          "sources": ["usgs-copper"]
+        }
+      ]
+    },
+    {
+      "id": "try-oil",
+      "type": "check",
+      "title": "Follow the oil",
+      "item": {
+        "id": "missing-lid",
+        "type": "choice",
+        "skills": ["science.earth.resource-places"],
+        "prompt": "A place had a warm sea, enough heat, and rock with gaps. But there is no dense layer on top. What do you expect?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The oil has moved up and leaked away."
+          },
+          {
+            "id": "b",
+            "text": "There is twice as much oil, because nothing is in its way.",
+            "feedback": "What stops it from moving up?"
+          },
+          {
+            "id": "c",
+            "text": "The oil has turned back into tiny living things.",
+            "feedback": "This does not happen."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does light oil do in water?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without a lid, nothing holds the oil back.",
+        "difficulty": 0.95,
+        "sources": ["geo-oil"]
+      },
+      "others": [
+        {
+          "id": "oil-from",
+          "type": "choice",
+          "skills": ["science.earth.resource-places"],
+          "prompt": "What was oil made from?",
+          "options": [
+            {
+              "id": "a",
+              "text": "from rain that sank into the ground",
+              "feedback": "This makes groundwater."
+            },
+            {
+              "id": "b",
+              "text": "from tiny living things in the sea"
+            },
+            {
+              "id": "c",
+              "text": "from lava that cooled down slowly",
+              "feedback": "This makes rock."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What sank to the bottom of the sea?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They were buried in mud, and heat and pressure did the rest.",
+          "difficulty": 0.45,
+          "sources": ["eia-oil"]
+        },
+        {
+          "id": "oil-uneven",
+          "type": "choice",
+          "skills": ["science.earth.resource-places"],
+          "prompt": "Why do some countries have a lot of oil and others have none?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Some countries have worked harder to make it.",
+              "feedback": "People do not make it. They find it."
+            },
+            {
+              "id": "b",
+              "text": "Over time, oil flows below the ground to the countries that use the most of it.",
+              "feedback": "It is stopped by rock, and not by borders."
+            },
+            {
+              "id": "c",
+              "text": "The right things came together only in some places long ago."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What had to come together?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Sea, heat, gaps and lid must all be there. It is the past of the rock that counts.",
+          "difficulty": 1.45,
+          "sources": ["geo-oil"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "The other side",
+      "problem": "Someone finds copper on one side of an ocean. Would you look for the same kind of ore on the other side? Explain what you would check.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["How does this ore form?", "What must have happened there?"],
+      "answer": "One answer: “I would look at a map of the plates. If a plate sinks below the land on that side, too, the ore could have formed there. If no plate sinks, or none did in the past, I would look at another place first.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Copper and oil matter a lot. But there is something in the ground that you need even more, and each day."
+    }
+  ]
+}

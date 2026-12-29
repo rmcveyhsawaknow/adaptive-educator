@@ -1,0 +1,831 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "what-the-earth-check",
+  "minutes": 30,
+  "title": "Show what you can do",
+  "summary": "Twenty-five questions about the land, the climate, resources, hazards and use.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "bay": "discovery-table"
+  },
+  "parts": [
+    {
+      "id": "land",
+      "title": "Land that changes",
+      "domains": ["science.earth.landscape-change"],
+      "floor": 0.15
+    },
+    {
+      "id": "climate",
+      "title": "Air, sea and climate",
+      "domains": ["science.earth.climate-patterns"],
+      "floor": 0.15
+    },
+    {
+      "id": "ground",
+      "title": "What lies in the ground",
+      "domains": ["science.earth.resource-places"],
+      "floor": 0.15
+    },
+    {
+      "id": "hazards",
+      "title": "Hazards and forecasts",
+      "domains": ["science.earth.hazard-forecasts"],
+      "floor": 0.15
+    },
+    {
+      "id": "use",
+      "title": "People and use",
+      "domains": ["science.earth.people-and-use"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "check-order-time",
+      "type": "order",
+      "skills": ["science.earth.landscape-change"],
+      "prompt": "Put these changes in order, from the *fastest* to the slowest.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "A rock falls from a cliff."
+        },
+        {
+          "id": "b",
+          "text": "A river floods its valley for a week."
+        },
+        {
+          "id": "c",
+          "text": "Waves move a beach back over 50 years."
+        },
+        {
+          "id": "d",
+          "text": "Two plates push up a mountain range."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one could you watch from start to end?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A fall takes seconds, a flood days, a beach many years, and a mountain range millions of years.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-meteor",
+      "type": "choice",
+      "skills": ["science.earth.landscape-change"],
+      "prompt": "A rock from space hits a desert and leaves a hole almost a mile wide. How does this change compare with a canyon that is a mile wide?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They are about as wide, but one was made in seconds and one over a very long time."
+        },
+        {
+          "id": "b",
+          "text": "The hole is older, because it was made by something from space.",
+          "feedback": "Where it came from does not tell its age."
+        },
+        {
+          "id": "c",
+          "text": "Both took the same time, because two holes of the same size need the same time to form.",
+          "feedback": "Size does not tell how long it took."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Compare the time and the size, one by one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Time and space are two different things. A large change can be fast or slow.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-uplift-net",
+      "type": "numeric",
+      "skills": ["science.earth.landscape-change"],
+      "prompt": "A coast rises by 6 mm a year. Waves wear off 4 mm a year. How many *meters* higher is it after 10,000 years? (The numbers are made up.)",
+      "answer": 20,
+      "unit": "m",
+      "hints": [
+        {
+          "text": "What is left of the 6 mm each year?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6 − 4 = 2 mm a year. 2 mm × 10,000 = 20,000 mm = 20 m.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-small-work",
+      "type": "choice",
+      "skills": ["science.earth.landscape-change"],
+      "prompt": "Water freezes in a crack of a rock and pushes it open by the width of a hair. This happens each winter. What follows after thousands of winters?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing, because a hair is far too thin to matter.",
+          "feedback": "Many small steps add up."
+        },
+        {
+          "id": "b",
+          "text": "The rock breaks, and pieces fall off."
+        },
+        {
+          "id": "c",
+          "text": "The rock melts.",
+          "feedback": "Ice does not melt rock."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do many small steps add up to?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A small process that goes on for long enough can break a mountain down.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-lift-wear",
+      "type": "choice",
+      "skills": ["science.earth.landscape-change"],
+      "prompt": "Which pair of processes works *against* each other?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rain wears down a hill, and wind wears it down, too.",
+          "feedback": "Both do the same."
+        },
+        {
+          "id": "b",
+          "text": "A volcano builds land, and plates lift it.",
+          "feedback": "Both make it higher."
+        },
+        {
+          "id": "c",
+          "text": "Plates lift a mountain, and ice wears it down."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "One must build, and one must take away.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One makes the mountain higher, and the other one makes it lower.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-three-places",
+      "type": "choice",
+      "skills": ["science.earth.climate-patterns"],
+      "prompt": "Look at the table. (The places are made up.) Which fact explains best why X is warmer than Y in January?",
+      "image": {
+        "src": "media/three-towns.svg",
+        "alt": "Table with made-up places, all at 60° north. X: January 1 °C, warm current. Y: −18 °C, cold current. Z: −25 °C, far from the sea."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "X lies closer to the equator than Y does.",
+          "feedback": "Look at the latitude."
+        },
+        {
+          "id": "b",
+          "text": "X has more hours of sunlight than Y in January.",
+          "feedback": "At the same latitude, the days are equally long."
+        },
+        {
+          "id": "c",
+          "text": "A warm current flows past X."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is different between X and Y?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The latitude is the same. The current is not.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-inland-z",
+      "type": "choice",
+      "skills": ["science.earth.climate-patterns"],
+      "prompt": "Look at the table. (The places are made up.) Z is even colder in January than Y, which has a cold current. What explains this?",
+      "image": {
+        "src": "media/three-towns.svg",
+        "alt": "Table with made-up places, all at 60° north. X: January 1 °C, warm current. Y: −18 °C, cold current. Z: −25 °C, far from the sea."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Land cools down faster than water, and Z is far from the sea."
+        },
+        {
+          "id": "b",
+          "text": "Z lies farther north than Y, so it gets less sunlight in January.",
+          "feedback": "Look at the latitude."
+        },
+        {
+          "id": "c",
+          "text": "A current of cold air comes out of the ground there.",
+          "feedback": "The ground does not do this."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does Y have that Z does not have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Even cold sea water keeps the air from getting as cold as it does far inland.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-climate-causes",
+      "type": "multi",
+      "skills": ["science.earth.climate-patterns"],
+      "prompt": "Two cities lie at the same latitude. Which of these can make their climates different? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "a high mountain range beside one of them"
+        },
+        {
+          "id": "b",
+          "text": "how high the Sun stands at noon in June",
+          "feedback": "At the same latitude, this is the same."
+        },
+        {
+          "id": "c",
+          "text": "a current that flows past one of them"
+        },
+        {
+          "id": "d",
+          "text": "the number of people who like warm weather",
+          "feedback": "Wishes do not change the climate."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What can differ at the same latitude?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Mountains block damp air, and currents carry heat. The angle of the Sun is the same.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-sinking-air",
+      "type": "task",
+      "skills": ["science.earth.climate-patterns"],
+      "prompt": "Show the loop of air that brings rain to the equator, with no hints.",
+      "explanation": "Warm air rises at the equator and sinks near 30 degrees. This loop brings rain to the equator and dry air to the great deserts.",
+      "difficulty": 0.45,
+      "points": 1,
+      "sources": ["noaa-global"],
+      "goal": "Make the model of the Earth transparent. Set the step in which the air turns over in loops, and press Check. Then look closely at the loop in which air rises at the equator.",
+      "materials": [
+        {
+          "id": "test-earth",
+          "name": "Earth and its air",
+          "equipment": "study-model",
+          "model": "earth-and-air"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the model transparent.",
+              "action": "set",
+              "target": "test-earth",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of the settings.",
+              "stays": true
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which the air turns over in loops.",
+              "action": "set",
+              "target": "test-earth",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "Read the names of the steps.",
+              "stays": true
+            },
+            {
+              "id": "t-loop",
+              "instruction": "Look closely at the loop in which air rises at the equator.",
+              "action": "inspect",
+              "target": "test-earth-tropical-cells",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which loops lie on both sides of the equator?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-bent-wind",
+      "type": "choice",
+      "skills": ["science.earth.climate-patterns"],
+      "prompt": "In the northern half of the Earth, a wind sets off toward the equator, straight south. In which direction does it get bent, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to its right, because the Earth turns"
+        },
+        {
+          "id": "b",
+          "text": "to its left, because the equator is warm",
+          "feedback": "Heat starts the wind. It does not bend it."
+        },
+        {
+          "id": "c",
+          "text": "not at all, because air has no weight",
+          "feedback": "Air has weight, and the bend has another cause."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the turning Earth do in the northern half?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In the northern half, moving air is bent to the right. This is the Coriolis effect.",
+      "difficulty": 1.45,
+      "sources": ["noaa-surface"]
+    },
+    {
+      "id": "check-wells",
+      "type": "choice",
+      "skills": ["science.earth.resource-places"],
+      "prompt": "Look at the drawing. All three wells get the same rain. Which one will most likely give the most water?",
+      "image": {
+        "src": "media/three-wells.svg",
+        "alt": "Cut through the ground below three wells. Well 1 ends in dense clay, well 2 in gravel, and well 3 in granite."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "well 1",
+          "feedback": "Water hardly moves through clay."
+        },
+        {
+          "id": "b",
+          "text": "well 2"
+        },
+        {
+          "id": "c",
+          "text": "well 3",
+          "feedback": "Granite has hardly any gaps."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Through which ground does water flow best?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Gravel has large gaps that are joined, so water flows to the well.",
+      "difficulty": 0.95,
+      "sources": ["usgs-aquifer"]
+    },
+    {
+      "id": "check-copper-map",
+      "type": "choice",
+      "skills": ["science.earth.resource-places"],
+      "prompt": "On a map, copper ores of one kind lie in a long, narrow band along a coast. What does the shape of the band tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A plate sinks below the land along this coast, or did so in the past."
+        },
+        {
+          "id": "b",
+          "text": "People looked for copper only along the coast.",
+          "feedback": "They have looked in many places."
+        },
+        {
+          "id": "c",
+          "text": "The sea washed the copper onto the land, piece by piece, in many large storms.",
+          "feedback": "Waves do not bring ore."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What else lies in long bands beside a coast?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Where a plate sinks, rock melts in a long band beside the edge. Hot water leaves metal there.",
+      "difficulty": 0.95,
+      "sources": ["usgs-copper"]
+    },
+    {
+      "id": "check-oil-desert",
+      "type": "choice",
+      "skills": ["science.earth.resource-places"],
+      "prompt": "Today, there is a hot desert. Below it lies a lot of oil. How can this be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Oil forms from sand that gets very hot in the sun.",
+          "feedback": "Oil comes from living things."
+        },
+        {
+          "id": "b",
+          "text": "People brought the oil there in pipes and stored it below the sand.",
+          "feedback": "It was there long before people."
+        },
+        {
+          "id": "c",
+          "text": "Long ago, a warm sea full of life covered this place."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What was oil made from?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The land has changed. The oil tells of a sea that is long gone.",
+      "difficulty": 1.45,
+      "sources": ["geo-oil"]
+    },
+    {
+      "id": "check-aquifer-years",
+      "type": "numeric",
+      "skills": ["science.earth.resource-places"],
+      "prompt": "An aquifer holds 480 units. Each year, 8 units come in, and 20 go out. After how many years is it empty? (The numbers are made up.)",
+      "answer": 40,
+      "unit": "years",
+      "hints": [
+        {
+          "text": "How much is lost each year?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "20 − 8 = 12 units are lost each year. 480 ÷ 12 = 40.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-nonrenewable",
+      "type": "choice",
+      "skills": ["science.earth.resource-places"],
+      "prompt": "Why is copper ore called *nonrenewable*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "because copper can’t be used twice",
+          "feedback": "Old copper can be melted and used again."
+        },
+        {
+          "id": "b",
+          "text": "because new ore forms far more slowly than we dig it out"
+        },
+        {
+          "id": "c",
+          "text": "because it is so heavy that nobody can carry much of it",
+          "feedback": "Weight has nothing to do with it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How long does it take to form?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It takes millions of years to form. We use it up in a much shorter time.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-quake-map",
+      "type": "choice",
+      "skills": ["science.earth.hazard-forecasts"],
+      "prompt": "Look at the map. (It is made up.) Which town should strengthen its houses *first*?",
+      "image": {
+        "src": "media/quake-map.svg",
+        "alt": "Map. Ten dots for past quakes. Nine lie along the coast in the west, close to town P. One lies in the east, near town R. Town Q has none near it."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "P"
+        },
+        {
+          "id": "b",
+          "text": "Q",
+          "feedback": "No quake is near it."
+        },
+        {
+          "id": "c",
+          "text": "R",
+          "feedback": "Only one quake is near it."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where are the most dots?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Most quakes so far were close to P. This makes it likely that the next ones will be there, too.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-map-limit",
+      "type": "choice",
+      "skills": ["science.earth.hazard-forecasts"],
+      "prompt": "Look at the map. (It is made up.) What can the map *not* tell the people of town P?",
+      "image": {
+        "src": "media/quake-map.svg",
+        "alt": "Map. Ten dots for past quakes. Nine lie along the coast in the west, close to town P. One lies in the east, near town R. Town Q has none near it."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "that more quakes have happened near them than near Q",
+          "feedback": "The dots show this."
+        },
+        {
+          "id": "b",
+          "text": "that most quakes so far were near the coast",
+          "feedback": "The dots show this."
+        },
+        {
+          "id": "c",
+          "text": "in which year the next strong quake will come"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Is it about where, or about when?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Dots show where quakes have been. They do not show when the next one comes.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-flood-chance",
+      "type": "numeric",
+      "skills": ["science.earth.hazard-forecasts"],
+      "prompt": "A river has flooded a field 9 times in 150 years. What is the chance for *one* year, in percent? (The numbers are made up.)",
+      "answer": 6,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Divide the floods by the years.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "9 ÷ 150 = 0.06, and this is 6 percent.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-ground-swells",
+      "type": "choice",
+      "skills": ["science.earth.hazard-forecasts"],
+      "prompt": "Which data would help the most to warn people of an *eruption* in the next days?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the average number of eruptions in 1,000 years",
+          "feedback": "This tells how often, but not when."
+        },
+        {
+          "id": "b",
+          "text": "how fast the number of small quakes below the volcano is growing"
+        },
+        {
+          "id": "c",
+          "text": "the exact height of the top of the volcano above the level of the sea",
+          "feedback": "This does not change before an eruption, or only a little."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one changes from day to day?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Signs that get stronger can show that something moves up right now.",
+      "difficulty": 0.95,
+      "sources": ["usgs-pinatubo"]
+    },
+    {
+      "id": "check-warning-time",
+      "type": "choice",
+      "skills": ["science.earth.hazard-forecasts"],
+      "prompt": "Hazard 1 can be seen 4 days before. Hazard 2 has no signs at all. For which one can people *leave* in time?",
+      "options": [
+        {
+          "id": "a",
+          "text": "hazard 1"
+        },
+        {
+          "id": "b",
+          "text": "hazard 2",
+          "feedback": "Without signs, nobody knows when to leave."
+        },
+        {
+          "id": "c",
+          "text": "none of the two, because people can never leave in time",
+          "feedback": "Four days can be enough."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "For which one is there time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With four days, people can go to a safe place. For hazard 2, they must be ready at all times.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-two-lands",
+      "type": "choice",
+      "skills": ["science.earth.people-and-use"],
+      "prompt": "Look at the table. (The numbers are made up.) Which sentence is right?",
+      "image": {
+        "src": "media/two-lands.svg",
+        "alt": "Table with made-up numbers. Land K: 20 million people, 5 units each. Land L: 80 million people, 2 units each."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "K uses more in all, because each person there uses more.",
+          "feedback": "Multiply. 20 × 5 = 100."
+        },
+        {
+          "id": "b",
+          "text": "L uses more in all, although each person there uses less."
+        },
+        {
+          "id": "c",
+          "text": "Both use the same in all, because the numbers even out.",
+          "feedback": "Multiply people by units for both."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Multiply people by units for each land.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "K: 20 × 5 = 100 million units. L: 80 × 2 = 160 million units.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-town-grows",
+      "type": "numeric",
+      "skills": ["science.earth.people-and-use"],
+      "prompt": "A town has 300 people who use 5 units each. It grows to 400 people who use 6 units each. By how many units does the whole use grow? (The numbers are made up.)",
+      "answer": 900,
+      "unit": "units",
+      "hints": [
+        {
+          "text": "Work out both, before and after.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Before: 300 × 5 = 1,500. After: 400 × 6 = 2,400. 2,400 − 1,500 = 900.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-fewer-people",
+      "type": "choice",
+      "skills": ["science.earth.people-and-use"],
+      "prompt": "The number of people in a country stays the same for 30 years. But its mines and its garbage grow and grow. What is the most likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each person uses more than before."
+        },
+        {
+          "id": "b",
+          "text": "The people have moved to other houses in the same country.",
+          "feedback": "This alone does not make more garbage."
+        },
+        {
+          "id": "c",
+          "text": "The country has become smaller.",
+          "feedback": "A country does not shrink like this."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which two numbers make the whole use?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Whole use is people times use per person. If the first number stays the same, the second one must have grown.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-science-role",
+      "type": "choice",
+      "skills": ["science.earth.people-and-use"],
+      "prompt": "A lake is getting lower, because farms and homes take its water. Which question can *science* answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Who has more right to the water of the lake, the farmers or the people in the homes?",
+          "feedback": "This is about what is fair. People must decide it."
+        },
+        {
+          "id": "b",
+          "text": "Should people be happy with a smaller lake?",
+          "feedback": "This is about what people want."
+        },
+        {
+          "id": "c",
+          "text": "How low will the lake be in 10 years if people take as much as now?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one can you answer with numbers?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It can be measured and worked out. What to do about it is a choice for the people.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-lower-use",
+      "type": "choice",
+      "skills": ["science.earth.people-and-use"],
+      "prompt": "Which change lowers the use of water *per person*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "More people move into the town from far away.",
+          "feedback": "Each one may still use as much."
+        },
+        {
+          "id": "b",
+          "text": "Everyone fixes the taps that drip."
+        },
+        {
+          "id": "c",
+          "text": "The town builds a second well.",
+          "feedback": "Then even more water can be used."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one changes what one person uses?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each person then uses less, with the same number of people.",
+      "difficulty": 0.45
+    }
+  ]
+}

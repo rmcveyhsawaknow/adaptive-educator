@@ -1,0 +1,273 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "more-people-more-use",
+  "title": "More people, more use",
+  "summary": "Argue with numbers how more people and more use per person change the Earth.",
+  "skills": ["science.earth.people-and-use"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-impact",
+        "type": "choice",
+        "skills": ["science.earth.human-impact"],
+        "prompt": "Which one is a way to do *less* harm to a river?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Let the rain wash oil and dirt from the streets into it.",
+            "feedback": "The oil harms the fish."
+          },
+          {
+            "id": "b",
+            "text": "Cut down the trees along its banks.",
+            "feedback": "Their roots hold the soil."
+          },
+          {
+            "id": "c",
+            "text": "Clean the used water of a town before it flows in."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one keeps dirt out of the river?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Clean water keeps the river alive.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Eight billion",
+      "body": "In 2022, there were 8 billion people on Earth. By about 2037, there will probably be 9 billion. Everyone needs food, water and a home. Does this mean that each new person does the same harm to the Earth? Let’s look at the numbers.",
+      "sources": ["un-people"]
+    },
+    {
+      "id": "two-factors",
+      "type": "text",
+      "title": "Two numbers",
+      "body": "What we take from the Earth depends on *two* numbers: how many people there are, and how much each one uses. How much one person uses is called the use **per person**. Multiply both, and you get the whole use."
+    },
+    {
+      "id": "use",
+      "type": "image",
+      "title": "What we take",
+      "image": {
+        "src": "media/use.svg",
+        "alt": "Table. In 1970, 30 billion tons in all, 23 kg a day for one person. Today, 106 billion tons in all, 39 kg a day for one person."
+      },
+      "body": "The table shows what we take each year: wood, metal, sand, oil, food and more. “All” is in billions of tons. (These are metric tons.) Since 1970, the whole has grown to more than three times as much. One person now uses 39 kg a *day*, up from 23.",
+      "sources": ["unep-use"]
+    },
+    {
+      "id": "unequal",
+      "type": "text",
+      "title": "Not the same for all",
+      "body": "The 39 kg are an average, and nobody has to be average. People in rich countries use about six times as much as people in poor ones. So a small rich country can take more from the Earth than a large poor one.",
+      "sources": ["unep-use"]
+    },
+    {
+      "id": "what-happens",
+      "type": "text",
+      "title": "How we do it counts",
+      "body": "More use leaves traces: more mines, more fields where a forest was, more waste, less water in the ground. How bad it gets depends also on *how* we do it. A can that is made from an old can needs no new ore. A house that keeps its heat in needs less fuel."
+    },
+    {
+      "id": "future",
+      "type": "text",
+      "title": "What comes, and who decides",
+      "body": "The United Nations expect that the number of people will reach its peak in the 2080s, at about 10.3 billion, and then go down slowly. But use per person could go on growing. Science can tell what follows from each choice. It can’t tell us what we *should* want. People have to decide this together.",
+      "sources": ["un-people"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Two towns",
+      "problem": "Town A has 1,000 people, and each uses 10 units a year. Town B has 3,000 people, and each uses 2 units. (The numbers are made up.) Which town uses more? What happens if everyone in B wants to live like A?",
+      "work": [
+        "A: 1,000 × 10 = 10,000 units.",
+        "B: 3,000 × 2 = 6,000 units.",
+        "B like A: 3,000 × 10 = 30,000 units."
+      ],
+      "answer": "Town A uses more, although it is smaller. If B lived like A, it would use five times as much as now. So both numbers count: people *and* use per person."
+    },
+    {
+      "id": "try-total",
+      "type": "check",
+      "title": "Do the math",
+      "item": {
+        "id": "village-use",
+        "type": "numeric",
+        "skills": ["science.earth.people-and-use"],
+        "prompt": "A village grows from 200 to 300 people. The use per person goes from 4 to 6 units. By how many units does the whole use grow? (The numbers are made up.)",
+        "answer": 1000,
+        "unit": "units",
+        "hints": [
+          {
+            "text": "Find the whole use before and after.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Before: 200 × 4 = 800. After: 300 × 6 = 1,800. 1,800 − 800 = 1,000.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "simple-use",
+          "type": "numeric",
+          "skills": ["science.earth.people-and-use"],
+          "prompt": "A town has 500 people. Each uses 100 liters of water a day. How many liters does the town use in a day?",
+          "answer": 50000,
+          "unit": "liters",
+          "hints": [
+            {
+              "text": "Multiply people by use per person.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "500 × 100 = 50,000.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "same-total",
+          "type": "numeric",
+          "skills": ["science.earth.people-and-use"],
+          "prompt": "A town grows from 400 to 500 people. In all, it uses 2,000 units, and it does not want to use more. How many units may each person use after it has grown? (The numbers are made up.)",
+          "answer": 4,
+          "unit": "units",
+          "hints": [
+            {
+              "text": "Share the 2,000 units among 500 people.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2,000 ÷ 500 = 4. Before, it was 2,000 ÷ 400 = 5.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-argue",
+      "type": "check",
+      "title": "Which claim fits?",
+      "item": {
+        "id": "best-claim",
+        "type": "choice",
+        "skills": ["science.earth.people-and-use"],
+        "prompt": "Country X has 10 million people who use 60 units each. Country Y has 50 million who use 8 units each. (The numbers are made up.) Which claim do the numbers support?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Y takes more from the Earth, because it has five times as many people.",
+            "feedback": "Multiply first. 50 × 8 = 400."
+          },
+          {
+            "id": "b",
+            "text": "X takes more from the Earth, although it has fewer people."
+          },
+          {
+            "id": "c",
+            "text": "Both take the same, because each person needs the same.",
+            "feedback": "The use per person is not the same."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Work out people × use for both.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "X: 10 × 60 = 600 million units. Y: 50 × 8 = 400 million units.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "per-person",
+          "type": "choice",
+          "skills": ["science.earth.people-and-use"],
+          "prompt": "What does “use per person” tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "how much one person uses, on average"
+            },
+            {
+              "id": "b",
+              "text": "how many people there are",
+              "feedback": "This is the other number."
+            },
+            {
+              "id": "c",
+              "text": "how much the whole country uses in a year",
+              "feedback": "For this, you must multiply."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "For how many people is this number?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is the whole use, shared among all people.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "cut-half",
+          "type": "choice",
+          "skills": ["science.earth.people-and-use"],
+          "prompt": "A country has 20 percent more people than before, but each one uses only half as much. What happened to the whole use?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It went up, because there are more people.",
+              "feedback": "The other number fell by more."
+            },
+            {
+              "id": "b",
+              "text": "It stayed the same, because one went up and one went down.",
+              "feedback": "They did not change by the same amount."
+            },
+            {
+              "id": "c",
+              "text": "It went down."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Try it with 100 people and 10 units.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Take 100 people and 10 units: 1,000. Now 120 people and 5 units: 600.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Is it only the number?",
+      "problem": "“There are too many people. This is the only problem.” Write an answer with a claim, evidence and a reason.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which two numbers count?", "What does the table show?"],
+      "answer": "One answer: “The number of people is not the only cause. Since 1970, the use per person has gone from 23 to 39 kg a day. Whole use is people times use per person, so both make it grow. And people in rich countries use about six times as much as people in poor ones.”",
+      "sources": ["unep-use"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now it is your turn. In the lab, you read maps of the Earth, find what warms a coast, and make a forecast with its limits."
+    }
+  ]
+}
