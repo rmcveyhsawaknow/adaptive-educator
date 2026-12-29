@@ -2,7 +2,7 @@ import type { EventPlace } from '../../engine/events'
 import type { NewEvent } from '../../app/storage/event-log'
 import { speakable } from '../../app/text/speakable'
 import type { Lab, LabAction } from '../../schema/content'
-import { isPlural } from '../interaction/words'
+import { isOrAre, isPlural } from '../interaction/words'
 import type { Deed, Guard, Outcome, World } from '../interaction/world'
 import {
   isSetting,
@@ -99,6 +99,8 @@ export class ProcedureSession {
   readonly #ranInto: Hazard[] = []
   /** The setting that was changed last, or the thing on which something was put or taken away. A check is about it. */
   #changedLast: { target: string; property?: string } | undefined
+  /** Steps that have to stay as they are, and were right before the deed that is going on. */
+  #stayed: Step[] = []
   /** Where the thing of the deed that is going on lies until then. */
   #liesOn: string | undefined
   /** Limits that are passed at the moment, so each time counts once. */
@@ -355,6 +357,9 @@ export class ProcedureSession {
     if (this.#alarm) return 'Read why the work stopped first.'
     const place = this.#world!.placeOf(deed.target)
     this.#liesOn = place.at === 'on' ? place.id : undefined
+    this.#stayed = this.#steps.filter(
+      (step) => step.stays && this.#done.has(step.id) && this.#checks!.isAsLeft(step),
+    )
     const wasDone = (id: string) => this.#done.has(id) || this.#early.has(id)
     const hazard = this.procedure.hazards.find((one) => this.#checks!.isUnsafe(one, deed, wasDone))
     if (hazard) {
@@ -487,6 +492,13 @@ export class ProcedureSession {
         if (surface) this.#missPlace(deed.target, surface)
       }
     }
+    // One counter too many in a box that was right. What was taken away is told at the end, since the learner may be
+    // on the way with it.
+    const spoiled =
+      deed.to &&
+      !this.#feedback &&
+      this.#stayed.find((one) => this.#done.has(one.id) && !this.#checks!.isAsLeft(one))
+    if (spoiled) this.#feedback = { kind: 'miss', text: this.#whatIsWrong(spoiled) }
     this.#settle()
     this.#changed()
   }
@@ -574,7 +586,12 @@ export class ProcedureSession {
     // It stays said until it is right, and then the next one is named.
     const again = open.find(({ id }) => this.#counted.has(id))
     if (again && this.#feedback?.kind !== 'miss')
-      this.#feedback = { kind: 'miss', text: this.#whatIsWrong(again) }
+      this.#feedback = this.#checks!.isAsLeft(again)
+        ? {
+            kind: 'good',
+            text: `That is right again. Press ${this.#guidance === 'independent' ? 'Check my work' : 'Check'}.`,
+          }
+        : { kind: 'miss', text: this.#whatIsWrong(again) }
   }
 
   /** The last look. What does not belong has to come off, and what was moved away again is open again. */
@@ -606,7 +623,10 @@ export class ProcedureSession {
 
   /** What is no longer as it was where this step put something. */
   #whatIsWrong(step: Step): string {
-    const surface = this.#nameOf(step.to!)
+    const surface = this.#nameOf(step.to ?? step.target)
+    const isCounted = step.check.type !== 'done' && step.check.property === 'placed'
+    if (step.stays && !isCounted && (!step.to || this.#checks!.placed(step) > 0))
+      return `The ${surface} ${isOrAre(surface)} not right any more. Look at ${isPlural(surface) ? 'them' : 'it'} again.`
     return this.#checks!.hasTooMany(step)
       ? `There is too much on the ${surface}. Count again.`
       : `Something that belongs on the ${surface} is gone.`

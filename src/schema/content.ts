@@ -242,6 +242,12 @@ const procedureStepSchema = z.strictObject({
     .describe(
       'Other things that are right as well when a look finds the target, such as the trees in a park',
     ),
+  stays: z
+    .boolean()
+    .optional()
+    .describe(
+      'What the step put in place or set has to be so at the end, too, such as the number of counters in a box. For place, connect and set',
+    ),
 })
 
 const hazardSchema = z.strictObject({
