@@ -1,6 +1,6 @@
 {
   "course": "letters-for-numbers",
-  "fingerprint": "d49917a95c9f276c",
+  "fingerprint": "28a5298cf4c19082",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -27,15 +27,19 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 1,
+      "rating": 3,
       "evidence": [
         {
           "place": "labs/garden-shop#build-it",
-          "note": "The lab is wrong, not the text. It accepts a patio of 11 rows with 11 tiles for a customer with 45 tiles, because the 4 rows are not looked at again. See mistakes."
+          "note": "Played at independent: 11 rows of 11 tiles no longer end the lab. It names the number of rows, and ends with 4 rows of 11."
         },
         {
-          "place": "labs/garden-shop#see-one",
-          "note": "The balances are right now. Played at independent with the pans in several orders: a level balance with one bag alone is accepted, and each other state is refused with true feedback."
+          "place": "labs/garden-shop#right-ones",
+          "note": "The new feedback fits the learner who has taken 5 away and has 2 bags against 6 ones. It is true that this is level and not the end."
+        },
+        {
+          "place": "labs/garden-shop#right-two",
+          "note": "One bag and 2 ones against 4 ones is told in the same true way, and 2 ones are accepted."
         },
         {
           "place": "assessments/letters-check",
@@ -46,7 +50,7 @@
           "note": "The new answers are right, such as 0.9 × 1.1p = 0.99p."
         }
       ],
-      "improve": "Look at rows and columns together at the last step of the patio."
+      "improve": "Nothing has to be corrected."
     },
     {
       "question": "S2",
@@ -173,14 +177,14 @@
         },
         {
           "place": "labs/garden-shop#right-ones",
-          "note": "One weak spot: every wrong move on the balance gets the same general text, and a right first move gets it too."
+          "note": "The reply on the right side now asks if five ones are gone and if half is kept, and it recognizes a level balance with two bags. The replies on the left side are still general."
         }
       ],
-      "improve": "Let the feedback on the balance speak about the side that was changed, and about what is still to do."
+      "improve": "Let the feedback on the left side of the balance say what is still to do there."
     },
     {
       "question": "T4",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "labs/garden-shop#right-ones",
@@ -192,14 +196,18 @@
         },
         {
           "place": "labs/garden-shop#right-ones",
-          "note": "The lab is wrong here. A learner who takes 5 ones off the left and then 5 off the right has done what the step says, and the balance is level. Check counts a wrong try and says that the balance must be level in the end."
+          "note": "Played at guided and independent: with 6 ones left the balance is level again, and Check still counts a try. But goal and step now say to press Check only when one bag is alone, and the reply calls the level balance a good step."
         },
         {
           "place": "labs/garden-shop#greatest",
           "note": "Building the patio for x = 5 first and then finding the greatest x with 45 tiles gives the inequality a meaning. Forgetting the 2 is caught."
+        },
+        {
+          "place": "labs/garden-shop#build-it",
+          "note": "Played with only the goal: after the answer 9 the learner has done all that the goal names, but the lab still waits for 11 columns on the patio. Check then gives a hint about the row and counts a try."
         }
       ],
-      "improve": "Accept the level balance after the ones are gone on both sides as its own step, and only then ask for one bag alone."
+      "improve": "Name the last building job of the patio in the goal. Let the learner choose the first move on the second balance and say why it is allowed."
     },
     {
       "question": "T5",
@@ -762,18 +770,11 @@
   ],
   "mistakes": [
     {
-      "role": "subject",
-      "place": "labs/garden-shop#build-it",
-      "what": "The lab accepts a patio of the wrong size. The number of rows is checked once and never again.",
-      "evidence": "Played at independent: at the last step, set the rows to 11 and press Check. It is a miss that speaks only of the row. Then set the columns to 11. The lab ends as done with 11 by 11 = 121 tiles. The customer has 45, and the patio has 4 rows. The step can say \"stays\": true, which looks at the setting again at the end.",
-      "serious": "fix first"
-    },
-    {
       "role": "teacher",
-      "place": "labs/garden-shop#right-ones",
-      "what": "Check refuses a right move at the moment when the balance is level again.",
-      "evidence": "Played at guided and independent: 5 ones off the left, Check, Done. Then 5 off the right, so 6 are left, just as the step asks. Check counts a wrong try and says the balance must be level in the end, which it is. Only 3 passes, although halving is not asked for yet. The second balance does the same after dividing by 3.",
-      "serious": "fix first"
+      "place": "labs/garden-shop#build-it",
+      "what": "The goal does not name the last job of the lab.",
+      "evidence": "Played at the level independent: the goal asks for the greatest x and for the answer on the number line. After 9 is right, the lab does not end. It waits for a patio with 11 columns, which only the hidden step asks for. A press on Check counts a wrong try.",
+      "serious": "can wait"
     }
   ],
   "disagreements": [
@@ -783,10 +784,5 @@
       "ended": "The teacher played other orders, saw the same, and changed T4 from 2 to 1."
     }
   ],
-  "issues": [
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/983",
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/987",
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1040",
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1041"
-  ]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1148"]
 }

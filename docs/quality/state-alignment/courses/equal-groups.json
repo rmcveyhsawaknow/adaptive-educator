@@ -27,15 +27,15 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "labs/pack-the-boxes#five-in-each",
-          "note": "The lab is wrong, not the text. Played in the code: a child who sets the rows to 5 instead of the tiles in a row, and then sets 5 in each row, is told Done with 5 rows of 5."
+          "note": "Played in code at guided and independent: 5 rows instead of 3 still get Done at this step, but the lab no longer ends with them. It says that the number of rows is not right any more, and ends with 3 rows of 5."
         },
         {
           "place": "labs/pack-the-boxes#jump-fives",
-          "note": "With these 5 rows, five jumps to 25 are refused, and the feedback says to jump one time for each row, which the child did. Only 15 passes."
+          "note": "Misleading, not wrong: with 5 rows left by mistake, 25 is refused with the advice to jump one time for each row, which the child did. The goal asks for 3 rows, and the lab names the rows only after 15 is set."
         },
         {
           "place": "labs/pack-the-boxes#pack-three",
@@ -50,7 +50,7 @@
           "note": "That 7 cards make equal groups in just two ways is right, and so is the answer in the next step."
         }
       ],
-      "improve": "Let the step for 5 in each row, and the one for the jumps, count only while the tiles still have 3 rows."
+      "improve": "Name the wrong number of rows before the child counts the tiles, for example with a given on the step for the jumps."
     },
     {
       "question": "S2",
@@ -188,11 +188,11 @@
     },
     {
       "question": "T4",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "labs/pack-the-boxes#five-in-each",
-          "note": "The lab accepts wrong tiles. When it asks for 5 in each row, a child who first sets the rows to 5 and then the tiles in a row to 5 has 5 rows of 5. The lab says Done, and then takes 15 as the number of tiles."
+          "note": "Played: a child who sets the rows to 5 at the step for 5 in each row, and then the tiles in a row to 5, still gets Done for 5 rows of 5. But the lab does not end. It opens the step for the 3 rows again, and ends with 3 rows of 5."
         },
         {
           "place": "labs/pack-the-boxes#pack-three",
@@ -207,7 +207,7 @@
           "note": "One jump for each row joins both halves of the course."
         }
       ],
-      "improve": "Say \"stays\": true on the step for the 3 rows. Better boxes: give 12 buttons and 3 boxes, do not say the number, and ask for the same in each."
+      "improve": "Give 12 buttons and 3 boxes, do not say the number, and ask for the same in each."
     },
     {
       "question": "T5",
@@ -488,17 +488,10 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "labs/pack-the-boxes#five-in-each",
-      "what": "The lab accepts 5 rows of tiles instead of 3, and then refuses the number that fits the tiles.",
-      "evidence": "Played in code: rows set to 3 and checked, then rows set to 5 by mistake, a natural slip when the step asks for 5 tiles in each row. The check says no. The child sets the tiles in a row to 5, and the check says Done, with 25 tiles on the table. Then 25 on the line is refused with “Jump one time for each row”, and 15 passes. The lab ends as passed. The steps three-rows and five-in-each have no “stays” and no “given”.",
-      "serious": "fix first"
-    },
-    {
-      "role": "teacher",
-      "place": "labs/pack-the-boxes#five-in-each",
-      "what": "The lab passes with 5 rows of 5 tiles, although it asks for 3 rows of 5.",
-      "evidence": "Played in code: 3 rows were right. For “5 tiles in each row” the rows were set to 5, which got feedback about one row. Then 5 in each row was set and accepted, with 25 tiles on the grid. The marker on 15 passed too, though the step asks how many tiles there are. The step three-rows has no \"stays\". Mixing up rows and tiles in a row is what children do here.",
-      "serious": "fix first"
+      "place": "labs/pack-the-boxes#jump-fives",
+      "what": "When the tiles have 5 rows by mistake, the reply to the matching number points the wrong way. The wrong rows are named only at the end.",
+      "evidence": "Played in code: rows set to 5 during the step for 5 in each row, then 5 in each row gets Done. 25 on the line fits the tiles, but is refused with “Jump one time for each row”. After 15, the lab opens the step for the rows again, so the end is right.",
+      "serious": "can wait"
     },
     {
       "role": "standards",
@@ -532,10 +525,7 @@
   ],
   "issues": [
     "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/883",
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/889",
     "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/971",
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/972",
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1040",
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1041"
+    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1148"
   ]
 }
