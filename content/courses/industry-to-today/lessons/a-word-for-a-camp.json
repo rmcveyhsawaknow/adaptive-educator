@@ -1,0 +1,326 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-word-for-a-camp",
+  "title": "A word for a camp",
+  "summary": "Explain how the time in which people write shapes the words of a history.",
+  "skills": ["social-studies.history.who-writes-history"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "variant": "how-we-got-here",
+    "bay": "orders"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-reader",
+        "type": "choice",
+        "skills": ["social-studies.history.use-a-source"],
+        "prompt": "A mayor writes about a (made-up) fire in a letter to voters. What should you keep in mind?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Letters are never true.",
+            "feedback": "Many are."
+          },
+          {
+            "id": "b",
+            "text": "The mayor wants to look good to the voters."
+          },
+          {
+            "id": "c",
+            "text": "Voters hardly ever read letters that a mayor sends.",
+            "feedback": "This does not help you to weigh it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does a mayor want from voters?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Whom a text is for shapes what it says, and how.",
+        "difficulty": 1.25
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "An order",
+      "body": "In December 1941, Japan attacked Pearl Harbor, and the United States entered the Second World War. On February 19, 1942, the president signed **Executive Order 9066**. It let the army remove people from the West Coast. It named no group. But it was used against people of Japanese descent.",
+      "sources": ["order"]
+    },
+    {
+      "id": "poster",
+      "type": "scene",
+      "title": "Who had to go",
+      "cue": "focus",
+      "target": "street-poster",
+      "body": "About 120,000 people had to leave their homes, their shops and their schools. Nearly 70,000 of them were American citizens. None of them had been charged with a crime. They were held in camps far from the coast, with guards.",
+      "sources": ["order", "words"]
+    },
+    {
+      "id": "old-words",
+      "type": "image",
+      "title": "Soft words",
+      "image": {
+        "src": "media/old-new-words.svg",
+        "alt": "Table of government words of 1942. “Evacuation”: forced from home. “Relocation center”: a guarded camp. “Non-alien”: a citizen."
+      },
+      "body": "And how did the government speak of this? It chose soft words. An “evacuation” sounds like help in a flood. A “non-alien” is simply a citizen. The word hides that the government locked up its own people.",
+      "sources": ["words"]
+    },
+    {
+      "id": "history-words",
+      "type": "text",
+      "title": "Which word fits?",
+      "body": "For a long time, books took over these words. Later, families, scholars and the National Park Service asked: do they tell what happened? Many now say **incarceration**, which means that people are locked up. The older word “internment” does not fit well: in law, it is for citizens of an *enemy country*.",
+      "sources": ["words"]
+    },
+    {
+      "id": "present",
+      "type": "text",
+      "title": "The present looks over your shoulder",
+      "body": "What had changed? No new camp was found. People’s *questions* had changed. After the fight for civil rights, more people asked what the government may do to its citizens. In 1988, a law said sorry in the name of the nation and gave \\$20,000 to each person who had been held and was still alive.\n\nThe present always looks over the shoulder of someone who writes history.",
+      "sources": ["order"]
+    },
+    {
+      "id": "careful",
+      "type": "text",
+      "title": "What does not change",
+      "body": "Does this mean that history is only opinion? No. The date of the order, the number of people and the lack of any charge are *facts*. They do not depend on when we live. What changes is which facts we ask for, and which words we find right for them."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Two signs",
+      "problem": "Two made-up signs stand at the same place. 1950: “Here stood a relocation center.” 2005: “Here, 8,000 people were locked up, without a trial.” What does each one show about its *own* time?",
+      "work": [
+        "1950: it takes over the word of the government. No one is named as harmed.",
+        "2005: it counts the people, and says what was missing: a trial.",
+        "Which facts do both share? There was a camp here."
+      ],
+      "answer": "In 1950, the town spoke like the government of the war. In 2005, it asked about rights. Both signs are sources twice: for the camp, and for the year in which they were put up."
+    },
+    {
+      "id": "try-words",
+      "type": "check",
+      "title": "Words and their time",
+      "item": {
+        "id": "words-why",
+        "type": "choice",
+        "skills": ["social-studies.history.who-writes-history"],
+        "prompt": "Why did the government speak of an “evacuation” in 1942?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The word made the act sound like help."
+          },
+          {
+            "id": "b",
+            "text": "It was the exact word for what happened.",
+            "feedback": "People were forced out, not brought to safety."
+          },
+          {
+            "id": "c",
+            "text": "No other word was known at that time.",
+            "feedback": "“Imprison” and “remove” were known."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "When do you usually hear of an evacuation?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Words can hide who does what to whom.",
+        "difficulty": 2.3,
+        "sources": ["words"]
+      },
+      "others": [
+        {
+          "id": "words-fact",
+          "type": "choice",
+          "skills": ["social-studies.history.who-writes-history"],
+          "prompt": "Which of these is a *fact* that does not depend on the time of writing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“It was a wise step in a time of danger.”",
+              "feedback": "This is a judgment."
+            },
+            {
+              "id": "b",
+              "text": "“It was a sad time.”",
+              "feedback": "This is a judgment, too."
+            },
+            {
+              "id": "c",
+              "text": "The order was signed on February 19, 1942."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one can you look up?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You can check the date. Judgments need reasons, and they can change.",
+          "difficulty": 1.84
+        },
+        {
+          "id": "words-both",
+          "type": "choice",
+          "skills": ["social-studies.history.who-writes-history"],
+          "prompt": "A made-up book of 1955 says “relocated.” One of 2015 says “incarcerated.” Both name the same dates and numbers. What explains the difference best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "One of them has the facts wrong.",
+              "feedback": "They name the same facts."
+            },
+            {
+              "id": "b",
+              "text": "The later writer asks what was done to people’s rights."
+            },
+            {
+              "id": "c",
+              "text": "The later writer was in one of the camps, and the first was not.",
+              "feedback": "Nothing here says so."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What did people think about in 2015 that few books said in 1955?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The facts are shared. The questions of the time shape the word.",
+          "difficulty": 2.75
+        }
+      ]
+    },
+    {
+      "id": "try-present",
+      "type": "check",
+      "title": "The present in a history",
+      "item": {
+        "id": "present-sign",
+        "type": "choice",
+        "skills": ["social-studies.history.who-writes-history"],
+        "prompt": "In a made-up city, a school is renamed in 2020. The man on the old sign had shut out Black children in 1920. What does this tell you about *2020*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The past of the man has changed.",
+            "feedback": "What he did stays the same."
+          },
+          {
+            "id": "b",
+            "text": "People in the city now ask who was shut out."
+          },
+          {
+            "id": "c",
+            "text": "No one in 2020 cares about history.",
+            "feedback": "They care enough to change a name."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What stays the same, and what is new?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A name on a school shows whom a city wants to honor *now*.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "present-new",
+          "type": "choice",
+          "skills": ["social-studies.history.who-writes-history"],
+          "prompt": "Why do historians write *new* books about old events?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The old events change each year.",
+              "feedback": "The past stays as it was."
+            },
+            {
+              "id": "b",
+              "text": "Old books about these events are always full of lies.",
+              "feedback": "Many are careful works."
+            },
+            {
+              "id": "c",
+              "text": "They have new questions and new sources."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What can be new, if the event is not?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each time asks what matters to it, and sometimes a box of letters turns up.",
+          "difficulty": 1.84
+        },
+        {
+          "id": "present-us",
+          "type": "choice",
+          "skills": ["social-studies.history.who-writes-history"],
+          "prompt": "“People in the past were shaped by their time. *We* see things as they really are.” What is the best answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "We are shaped by our time, too, so we should check ourselves."
+            },
+            {
+              "id": "b",
+              "text": "That is right, because we know everything that they did not.",
+              "feedback": "People in the future may smile at this."
+            },
+            {
+              "id": "c",
+              "text": "That is wrong, and so no history is better than any other.",
+              "feedback": "Some fit the evidence much better than others."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What will people in 2100 say about us?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Later readers will see things in our histories that we do not notice. That is a reason to be careful, but not to give up.",
+          "difficulty": 2.75
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your answer",
+      "problem": "Which word would you use for these camps in a school book, and why? Say also what your choice tells about our time. Think first. Then open the answer and compare.",
+      "work": ["What happened to the people?", "Which word hides this, and which one shows it?"],
+      "answer": "One answer: “I would write “incarceration,” because people were locked up without a charge. “Relocation” sounds as if they had just moved. I would also tell readers which words the government used, because this shows how it wanted to be seen. My choice shows that people today ask about rights.”",
+      "sources": ["words", "order"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: Montgomery, Alabama. The story that many people know begins with one woman in one bus. It is much longer."
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "poems-on-a-wall",
+  "title": "Poems on a wall",
+  "summary": "Say how the sources that were kept shape a history.",
+  "skills": ["social-studies.history.who-writes-history"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "variant": "how-we-got-here",
+    "bay": "arrivals"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-missing",
+        "type": "choice",
+        "skills": ["social-studies.history.limits-of-evidence"],
+        "prompt": "Only the notes of the guards are left from a (made-up) prison. What can’t they show well?",
+        "options": [
+          {
+            "id": "a",
+            "text": "how many guards there were",
+            "feedback": "They may well show this."
+          },
+          {
+            "id": "b",
+            "text": "how the prisoners felt"
+          },
+          {
+            "id": "c",
+            "text": "at what time the gates were shut",
+            "feedback": "Guards would write this down."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who wrote the notes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "We see the prison through the eyes of the guards. The prisoners are missing.",
+        "difficulty": 1.55
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "An island in the bay",
+      "body": "From 1910 to 1940, ships from Asia stopped at an island in San Francisco Bay: **Angel Island**. People from many countries were checked here. Since 1882, a law had kept most workers from China out of the country. It was the first law of the United States that shut people out by race. So people from China were questioned longest.",
+      "sources": ["angel"]
+    },
+    {
+      "id": "held",
+      "type": "text",
+      "title": "The files of one side",
+      "body": "Thousands of them were held in wooden houses, for days, for months, and some for years. Now imagine that you want to write their history in 1960. What do you have? Lists, rules, and notes of the officers who asked the questions. All of these were made by *one side*.",
+      "sources": ["angel"]
+    },
+    {
+      "id": "wall",
+      "type": "scene",
+      "title": "The wall speaks",
+      "cue": "focus",
+      "target": "carved-wall",
+      "body": "In 1970, the houses were about to be torn down. A park ranger, **Alexander Weiss**, saw signs that were cut into the walls. They were poems in Chinese. People who had been locked in here had written about longing, anger and hope.\n\nToday, a foundation lists 220 Chinese poems, and there are words in other languages, too.",
+      "sources": ["angel", "poems"]
+    },
+    {
+      "id": "changes",
+      "type": "text",
+      "title": "What the poems changed",
+      "body": "The past had not changed. The *history* had to. Before, it could tell how officers worked. Now it could also tell what it was like to wait. A history can only be as rich as the voices in its sources."
+    },
+    {
+      "id": "still",
+      "type": "text",
+      "title": "Who is still missing?",
+      "body": "And now? Are all voices there? The foundation writes that most of the Chinese people held here were “young men between 14 and 18 years of age.” Someone who could not write left no poem. So a careful historian names the gap: *“About some people, we still know little.”*",
+      "sources": ["poems"]
+    },
+    {
+      "id": "writer",
+      "type": "text",
+      "title": "Three questions to a history",
+      "body": "The writers of history matter, too. For a long time, few people asked what was on those walls. A ranger who did ask made the difference. Later, families of those who had been held there worked to save the place. Ask of every history:\n\n- *Which sources* did the writer have?\n- *Whom* did the writer listen to?\n- *What did people care about* at the time of writing?"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Read a history from its sources",
+      "problem": "A made-up book of 1950 on a gold town says: “The Chinese miners were quiet people who left no trace.” It is based on the town’s English newspaper. In 1995, letters in Chinese are found in a family’s box. What do you make of the sentence?",
+      "work": [
+        "Which source did the writer have? Only a newspaper in English.",
+        "Whom did the writer not hear? The miners themselves.",
+        "What did the letters change? They are the “trace.”"
+      ],
+      "answer": "The sentence tells us more about the writer’s sources than about the miners. They were not quiet. No one had asked for their words, or could read them."
+    },
+    {
+      "id": "try-sources",
+      "type": "check",
+      "title": "What do the sources allow?",
+      "item": {
+        "id": "sources-before",
+        "type": "choice",
+        "skills": ["social-studies.history.who-writes-history"],
+        "prompt": "Why did a history of Angel Island from before 1970 most likely say little about how people there *felt*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The people held there had no feelings about it.",
+            "feedback": "Their poems show that they had strong ones."
+          },
+          {
+            "id": "b",
+            "text": "Its writer had mostly papers made by officers."
+          },
+          {
+            "id": "c",
+            "text": "Feelings are never a part of history.",
+            "feedback": "They are, if sources show them."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which sources did people have before the poems were known?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A history is limited by the voices in its sources. The poems were there, but hardly anyone knew of them.",
+        "difficulty": 2.3,
+        "sources": ["angel"]
+      },
+      "others": [
+        {
+          "id": "sources-found",
+          "type": "choice",
+          "skills": ["social-studies.history.who-writes-history"],
+          "prompt": "What did the poems add to the history of Angel Island?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the voices of the people who were held there"
+            },
+            {
+              "id": "b",
+              "text": "the first lists of ships and of the dates when they came",
+              "feedback": "Officers had kept such lists."
+            },
+            {
+              "id": "c",
+              "text": "the rules for the officers",
+              "feedback": "These came from the government."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who cut the poems into the walls?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They let us hear those whom the files only count.",
+          "difficulty": 1.84,
+          "sources": ["poems"]
+        },
+        {
+          "id": "sources-gap",
+          "type": "choice",
+          "skills": ["social-studies.history.who-writes-history"],
+          "prompt": "A historian has read all 220 poems and writes: “Now we know how *everyone* on the island felt.” What is wrong with this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Poems are never of any use to a historian.",
+              "feedback": "They are of great use here."
+            },
+            {
+              "id": "b",
+              "text": "220 poems are too many to read well.",
+              "feedback": "This is not the problem."
+            },
+            {
+              "id": "c",
+              "text": "Not everyone wrote a poem, and some could not."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who would *not* have left a poem?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "New sources make a gap smaller, but they rarely close it.",
+          "difficulty": 2.75
+        }
+      ]
+    },
+    {
+      "id": "try-writer",
+      "type": "check",
+      "title": "Who writes?",
+      "item": {
+        "id": "writer-two",
+        "type": "choice",
+        "skills": ["social-studies.history.who-writes-history"],
+        "prompt": "Two made-up histories of one hospital: the first was written by its founder, the second one by a nurse who was fired. How should you read them?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Trust the founder, who knows the hospital best.",
+            "feedback": "The founder has a name to protect."
+          },
+          {
+            "id": "b",
+            "text": "Trust neither of them, and look for no other history of the hospital.",
+            "feedback": "Both of them know much."
+          },
+          {
+            "id": "c",
+            "text": "Ask what each one saw, and what each one might leave out."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What could each of them want readers to think?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Where someone stands shapes what they write. This helps you to read both.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "writer-ask",
+          "type": "choice",
+          "skills": ["social-studies.history.who-writes-history"],
+          "prompt": "Which question helps most to understand how a *history book* came to say what it says?",
+          "options": [
+            {
+              "id": "a",
+              "text": "How many pages and pictures does it have?",
+              "feedback": "Length says little."
+            },
+            {
+              "id": "b",
+              "text": "Which sources did its writer use?"
+            },
+            {
+              "id": "c",
+              "text": "Which color is its cover?",
+              "feedback": "This is not a part of the history."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does a writer need before writing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A writer can only tell what the sources, and the choice of sources, allow.",
+          "difficulty": 1.84
+        },
+        {
+          "id": "writer-ranger",
+          "type": "choice",
+          "skills": ["social-studies.history.who-writes-history"],
+          "prompt": "The poems had been on the walls for decades. Why did they become a part of history only after 1970?",
+          "options": [
+            {
+              "id": "a",
+              "text": "By then, some people asked whose story was missing."
+            },
+            {
+              "id": "b",
+              "text": "The poems were carved in 1970.",
+              "feedback": "They were made between 1910 and 1940."
+            },
+            {
+              "id": "c",
+              "text": "Before 1970, no one was able to read any Chinese.",
+              "feedback": "Millions of people could."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What had to change: the walls, or the people who looked at them?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A source has to be noticed. What people look for depends on what they care about.",
+          "difficulty": 2.75,
+          "sources": ["angel"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your answer",
+      "problem": "How did the poems change the history of Angel Island? And what may still be missing? Think first. Then open the answer and compare.",
+      "work": [
+        "Which sources did people use before?",
+        "What can a poem show that a list can’t?",
+        "Who left nothing behind?"
+      ],
+      "answer": "One answer: “Before, there were mostly papers by officers, so a history could tell about rules and numbers. The poems show longing and anger. Now those who were held there speak for themselves. But most of the people held there were young men, and not everyone could write. The voices of many others are still missing.”",
+      "sources": ["angel", "poems"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you read letters by people who left the South. You will make a claim, and then you will have to mend it."
+    }
+  ]
+}

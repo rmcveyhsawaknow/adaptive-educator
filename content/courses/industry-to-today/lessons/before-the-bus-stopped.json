@@ -1,0 +1,336 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "before-the-bus-stopped",
+  "title": "Before the bus stopped",
+  "summary": "Build an argument with long-term causes and a trigger.",
+  "skills": ["social-studies.history.roots-and-sparks"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "variant": "how-we-got-here",
+    "bay": "bus"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-chain",
+        "type": "choice",
+        "skills": ["social-studies.history.tangled-causes"],
+        "prompt": "In a (made-up) town, workers had asked for a safe stairway for years. One day, it fell, and all of them stopped working. Which of these had been building up for years?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the fall of the stairway",
+            "feedback": "This happened in one moment."
+          },
+          {
+            "id": "b",
+            "text": "the anger about the stairway"
+          },
+          {
+            "id": "c",
+            "text": "the day without work",
+            "feedback": "This came at the end."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which of these did not happen in one day?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The fall set things off. The anger was already there.",
+        "difficulty": 1.55
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Four days",
+      "body": "On December 1, 1955, in Montgomery, Alabama, **Rosa Parks** did not give up her seat on a bus to a white man. She was arrested. Four days later, nine out of ten Black riders stayed off the buses. They kept this up for thirteen months.\n\nHow can one arrest move a whole city in *four days*?",
+      "sources": ["boycott"]
+    },
+    {
+      "id": "council",
+      "type": "text",
+      "title": "1949",
+      "body": "Because the ground was ready. In 1949, **Mary Fair Burks** had founded the Women’s Political Council. Its members were Black women, many of them teachers. They had complained to the city about the buses again and again.",
+      "sources": ["wpc"]
+    },
+    {
+      "id": "letter",
+      "type": "text",
+      "title": "1954",
+      "body": "In May 1954, more than a year *before* the arrest, **Jo Ann Robinson** wrote to the mayor. Three of four riders were Black, and without them, the buses could not run. She warned: “even now plans are being made to ride less, or not at all, on our buses.”",
+      "sources": ["wpc"]
+    },
+    {
+      "id": "colvin",
+      "type": "text",
+      "title": "March 1955",
+      "body": "In March 1955, a student of 15 years, **Claudette Colvin**, was arrested on a bus for the same reason as Parks later. People were angry, and leaders met with the city. But there was no boycott yet. So an arrest by itself was not enough.",
+      "sources": ["boycott"]
+    },
+    {
+      "id": "leaflet",
+      "type": "scene",
+      "title": "One night in December",
+      "cue": "focus",
+      "target": "night-leaflet",
+      "body": "Then came December 1. In the night after the arrest, Robinson and others printed thousands of leaflets. A plan, a printing machine and people who would carry the leaflets: all this was there. The arrest of Parks, whom many knew and respected, was the **trigger**.",
+      "sources": ["wpc", "boycott"]
+    },
+    {
+      "id": "won",
+      "type": "text",
+      "title": "How it ended",
+      "body": "Who won? People walked, and they shared cars. Meanwhile, four women, Colvin among them, went to court. In June 1956, the judges ruled that separate seats on buses were against the Constitution, and in November, the Supreme Court agreed. In December 1956, the boycott ended.",
+      "sources": ["boycott"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "From one cause to an argument",
+      "problem": "A made-up student writes: “The boycott happened because Rosa Parks was arrested.” Make it a stronger argument.",
+      "work": [
+        "Name the trigger, and what it explains: the day.",
+        "Add at least two roots, with dates.",
+        "Test it: a similar arrest in March did *not* start a boycott. So what was different?"
+      ],
+      "answer": "“The arrest of Rosa Parks set off the boycott. But it could start in four days only because women had been planning since at least 1954, and because the anger about the buses was old. The arrest of Claudette Colvin in March shows that a trigger alone was not enough.”",
+      "sources": ["wpc", "boycott"]
+    },
+    {
+      "id": "try-roots",
+      "type": "check",
+      "title": "What was there before?",
+      "item": {
+        "id": "roots-proof",
+        "type": "choice",
+        "skills": ["social-studies.history.roots-and-sparks"],
+        "prompt": "Which fact speaks most clearly *against* the idea that the boycott came out of nowhere?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Robinson wrote of plans for it in May 1954."
+          },
+          {
+            "id": "b",
+            "text": "Parks was arrested on a Thursday evening in December.",
+            "feedback": "This is about the trigger."
+          },
+          {
+            "id": "c",
+            "text": "The boycott lasted for thirteen months.",
+            "feedback": "This shows how strong it was, not how it began."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which fact is older than December 1955?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The plan was more than a year older than the arrest.",
+        "difficulty": 2.3,
+        "sources": ["wpc"]
+      },
+      "others": [
+        {
+          "id": "roots-match",
+          "type": "match",
+          "skills": ["social-studies.history.roots-and-sparks"],
+          "prompt": "Match each fact with its part in the story.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "A council of women complained about the buses for years.",
+              "right": "a long-term cause"
+            },
+            {
+              "id": "p2",
+              "left": "Rosa Parks was arrested on December 1, 1955.",
+              "right": "the trigger"
+            },
+            {
+              "id": "p3",
+              "left": "In 1956, a court ruled against separate seats.",
+              "right": "a part of how it ended"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which one took years? Which one took one evening?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Years of work, one evening, and what came of it.",
+          "difficulty": 1.84,
+          "sources": ["wpc", "boycott"]
+        },
+        {
+          "id": "roots-colvin",
+          "type": "choice",
+          "skills": ["social-studies.history.roots-and-sparks"],
+          "prompt": "What does the arrest of Claudette Colvin add to an argument about the *causes* of the boycott?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It shows that no one cared about the buses in March.",
+              "feedback": "People were angry in March, too."
+            },
+            {
+              "id": "b",
+              "text": "It shows that Parks was not arrested in December.",
+              "feedback": "Both of them were arrested."
+            },
+            {
+              "id": "c",
+              "text": "It shows that an arrest alone did not set it off."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What was the same in March and in December, and what was not?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If the same thing happens twice and only once leads to a boycott, something else must matter as well.",
+          "difficulty": 2.75,
+          "sources": ["boycott"]
+        }
+      ]
+    },
+    {
+      "id": "try-build",
+      "type": "check",
+      "title": "Build the argument",
+      "item": {
+        "id": "build-best",
+        "type": "choice",
+        "skills": ["social-studies.history.roots-and-sparks"],
+        "prompt": "Which sentence is the best argument about *why* the boycott began?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“It began because one person was tired.”",
+            "feedback": "This names one person and no roots."
+          },
+          {
+            "id": "b",
+            "text": "“The arrest set off a plan that women had worked on for a long time.”"
+          },
+          {
+            "id": "c",
+            "text": "“It had been planned, so the arrest did not matter at all.”",
+            "feedback": "Then why did it start just four days later?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one has both a trigger and a root?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It names the trigger and the root, and says how they fit together.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "build-explain",
+          "type": "choice",
+          "skills": ["social-studies.history.roots-and-sparks"],
+          "prompt": "What does the *trigger* explain here?",
+          "options": [
+            {
+              "id": "a",
+              "text": "why the boycott began in this very week"
+            },
+            {
+              "id": "b",
+              "text": "why the buses had separate seats",
+              "feedback": "This goes back much further."
+            },
+            {
+              "id": "c",
+              "text": "why people in the city were angry about the buses",
+              "feedback": "Their anger was years old."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What could no one have known in November 1955?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A trigger explains the moment.",
+          "difficulty": 1.84
+        },
+        {
+          "id": "build-order",
+          "type": "order",
+          "skills": ["social-studies.history.roots-and-sparks"],
+          "prompt": "Put the events in order.",
+          "entries": [
+            {
+              "id": "council",
+              "text": "Mary Fair Burks founds the Women’s Political Council."
+            },
+            {
+              "id": "warning",
+              "text": "Jo Ann Robinson warns the mayor in a letter."
+            },
+            {
+              "id": "student",
+              "text": "Claudette Colvin is arrested on a bus."
+            },
+            {
+              "id": "parks",
+              "text": "Rosa Parks is arrested, and leaflets are printed."
+            },
+            {
+              "id": "ruling",
+              "text": "A court rules against separate seats."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Who warned the mayor, and when? Which arrest came first?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1949, 1954, March 1955, December 1955, 1956. Most of the story lies before the famous evening.",
+          "difficulty": 2.75,
+          "sources": ["wpc", "boycott"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your answer",
+      "problem": "Why did the boycott begin in December 1955, and not in March? Use at least three facts. Think first. Then open the answer and compare.",
+      "work": [
+        "What was there in both months?",
+        "What was different in December?",
+        "What can we not know for sure?"
+      ],
+      "answer": "One answer: “In March, there was anger, and Claudette Colvin was arrested, but no boycott came. By December, the plan of the women’s council was older and better known. Rosa Parks was known and respected by many. And the leaflets were out in one night. We can’t be sure how much each of these counted, but together they explain why it began then.”",
+      "sources": ["wpc", "boycott"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Many films and books tell this story in another way: a tired woman, a seat, and that is all. Next, you put such a story to the test."
+    }
+  ]
+}
