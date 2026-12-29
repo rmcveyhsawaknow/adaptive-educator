@@ -37,6 +37,12 @@ export const PROGRAMS: Record<string, string> = {
   'run-wall-way': 'repeat-until-goal forward if-wall left end end',
   'run-short-way': 'repeat:2 forward end left repeat:4 forward end',
   'task-robot': 'repeat-until-goal forward if-gem pick-up end end',
+  // The cart robot of Build it together. The first one of each pair has the mistake.
+  'run-team': 'repeat:3 forward end right repeat:3 forward end',
+  'fix-team': 'repeat:2 forward end right repeat:3 forward end',
+  'get-box': 'repeat:2 forward if-gem pick-up end end right repeat:3 forward end',
+  't-run': 'repeat:4 forward end left repeat:4 forward end',
+  't-fix': 'repeat:4 forward end left repeat:3 forward end',
 }
 
 /** Clears a program board and lays a program such as "repeat:4 forward end". */

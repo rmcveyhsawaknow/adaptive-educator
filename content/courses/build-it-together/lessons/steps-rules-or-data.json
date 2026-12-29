@@ -1,0 +1,269 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "steps-rules-or-data",
+  "title": "Steps, rules or data?",
+  "summary": "Decide what kind of solution fits a problem before anyone writes code.",
+  "skills": ["computing.algorithms.choose-approach"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Let’s build … what?",
+      "body": "The Harbor Street Food Bank has too much to do. Boxes pile up, and lines are long. Four students want to help: Noor, Eli, Mateo and June. “Let’s build an AI!” says Eli. “For what?” asks June. Nobody answers. (The food bank and the team are made up. The problems are not.)"
+    },
+    {
+      "id": "three",
+      "type": "image",
+      "title": "Three ways",
+      "image": {
+        "src": "media/three-ways.svg",
+        "alt": "Three kinds of solution. Fixed steps: the same way every time. Rules, if and then: a few clear cases. Data, many examples: when nobody can say the rule."
+      },
+      "body": "There is more than one way for a computer to solve a problem.\n\n- **Fixed steps**: The same steps lead to the goal each time.\n- **Rules**: “If this, then that.” You can name each case.\n- **Data**: The computer finds a pattern in many examples. This is *machine learning*.",
+      "sources": ["google-rules"]
+    },
+    {
+      "id": "questions",
+      "type": "text",
+      "title": "Three questions",
+      "body": "Ask three questions to find the best one.\n\n1. *Can I write down each step?* Then use fixed steps. Example: fill in a delivery form.\n2. *Can I write down the cases?* Then use rules. Example: milk goes to the fridge, cans go to the shelf.\n3. *Can I only show examples?* Then use data. Example: tell from a photo whether an apple is rotten. Try to write that as rules. How brown is too brown?"
+    },
+    {
+      "id": "price",
+      "type": "text",
+      "title": "What each one costs",
+      "body": "Each way has a price. Steps and rules are easy to check: you can read them. But they fail when a case comes that nobody thought of. Data can handle messy things, such as photos and speech. But you need many good examples, it makes mistakes, and it is hard to see *why*.\n\nSo take the simplest way that works. Often, you mix them: data finds the rotten apple, and a rule says what happens to it.",
+      "sources": ["google-rules"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The team lists three jobs: (1) print a label with the date of today, (2) decide which shelf a product goes on, (3) guess how many people will come on Saturday. Which way fits each?",
+      "work": [
+        "Label: always the same few steps. Fixed steps.",
+        "Shelf: a few clear cases, such as frozen, fresh and dry. Rules.",
+        "Saturday: nobody knows the rule, but there are lists of past Saturdays. Data."
+      ],
+      "answer": "Fixed steps for the label, rules for the shelf, data for Saturday. Only one of the three jobs needs data."
+    },
+    {
+      "id": "try-way",
+      "type": "check",
+      "title": "Which way fits?",
+      "item": {
+        "id": "match-ways",
+        "type": "match",
+        "skills": ["computing.algorithms.choose-approach"],
+        "prompt": "Match each job with the way that fits it best.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Turn on the light at 7 a.m. and off at 8 p.m.",
+            "right": "fixed steps"
+          },
+          {
+            "id": "p2",
+            "left": "Free delivery for people over 70 or with a doctor’s note",
+            "right": "rules"
+          },
+          {
+            "id": "p3",
+            "left": "Tell from a voice message in which language someone speaks",
+            "right": "data"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Could you write it down for someone who has never done it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A clock needs steps. A clear yes or no needs rules. Voices are too varied for a list of rules.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "what-is-ml",
+          "type": "choice",
+          "skills": ["computing.algorithms.choose-approach"],
+          "prompt": "When is a solution *based on data* a good choice?",
+          "options": [
+            {
+              "id": "a",
+              "text": "when you want to be sure of each answer",
+              "feedback": "Does it never make mistakes?"
+            },
+            {
+              "id": "b",
+              "text": "when you have many examples but can’t name the rule"
+            },
+            {
+              "id": "c",
+              "text": "when there are only two examples",
+              "feedback": "Is that enough for a pattern?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Think of the rotten apple.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The computer looks for the pattern that you can’t put into words.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "overkill",
+          "type": "choice",
+          "skills": ["computing.algorithms.choose-approach"],
+          "prompt": "Eli wants to train a program with 5,000 photos so that it can tell whether the door is open. A switch on the door costs \\$3. What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Take the photos. A program that learns is always better than a switch.",
+              "feedback": "Is newer a reason?"
+            },
+            {
+              "id": "b",
+              "text": "Use both and see which one looks better.",
+              "feedback": "What problem would the second one solve?"
+            },
+            {
+              "id": "c",
+              "text": "Take the switch. A simple rule does the job and is easy to check."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is the simplest way that works?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If open or closed can be measured, no pattern has to be guessed.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-why",
+      "type": "check",
+      "title": "Where rules fail",
+      "item": {
+        "id": "why-not-rules",
+        "type": "choice",
+        "skills": ["computing.algorithms.choose-approach"],
+        "prompt": "Why is “tell from a photo whether an apple is rotten” hard to do with rules alone?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Computers can’t store photos.",
+            "feedback": "Your phone does it all day."
+          },
+          {
+            "id": "b",
+            "text": "There are no words for the colors and the spots of an apple.",
+            "feedback": "What about “brown”?"
+          },
+          {
+            "id": "c",
+            "text": "Apples look so different that no list of rules covers them all."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Try to write the first rule. Which apple breaks it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Spots, light and kinds of apples vary. With many examples, a program can find a pattern.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "fail-case",
+          "type": "choice",
+          "skills": ["computing.algorithms.choose-approach"],
+          "prompt": "A rule says: “If it is in a can, it goes on the shelf.” When does the rule fail?",
+          "options": [
+            {
+              "id": "a",
+              "text": "when a can must be kept cold"
+            },
+            {
+              "id": "b",
+              "text": "when there are many cans",
+              "feedback": "Does the rule change with the number?"
+            },
+            {
+              "id": "c",
+              "text": "when it is Monday",
+              "feedback": "Does the rule know the day?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which can would not belong on the shelf?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Rules only know the cases that someone thought of.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "mix",
+          "type": "choice",
+          "skills": ["computing.algorithms.choose-approach"],
+          "prompt": "A program finds rotten apples in photos and is right 9 times out of 10. What should happen with an apple that it calls rotten?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Throw it away at once, since the program knows apples better than we do.",
+              "feedback": "What about the wrong one in ten?"
+            },
+            {
+              "id": "b",
+              "text": "A rule sends it to a person, who takes a second look."
+            },
+            {
+              "id": "c",
+              "text": "Nothing, because no program is perfect.",
+              "feedback": "Is right 9 out of 10 no help at all?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How can you use its strong side and still catch its mistakes?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Data does the first sorting. A rule and a person catch its mistakes.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Think of something at your school that takes too long. Would you solve it with steps, rules or data? Why?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Ask the three questions.", "Is there a way without a computer?"],
+      "answer": "For example: “The lunch line is slow because everyone asks what is in the food. I’d use fixed steps: print the list and hang it at the door. You don’t need any data for that, and maybe not even a computer.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The team knows what to build: a small cart robot that brings boxes to the counter. But how do they get it to do what they want? Someone has written that down already."
+    }
+  ]
+}

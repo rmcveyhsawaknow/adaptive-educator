@@ -1,0 +1,314 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "four-heads-one-program",
+  "title": "Four heads, one program",
+  "summary": "Share the work so that everyone has a say, and give credit for what others made.",
+  "skills": ["computing.programming.work-with-others"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-manual",
+        "type": "choice",
+        "skills": ["computing.programming.work-with-others"],
+        "prompt": "The manual says `a <= N <= b`. Can N be equal to b?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, both ends count."
+          },
+          {
+            "id": "b",
+            "text": "No, it stops before b.",
+            "feedback": "What does the line under the < mean?"
+          },
+          {
+            "id": "c",
+            "text": "Only if a is 0.",
+            "feedback": "Does the entry say so?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Read the sign aloud.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The sign ≤, typed as <=, means “less than or equal to.”",
+        "difficulty": 0.45,
+        "sources": ["py-random"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "When Eli got the flu",
+      "body": "After one week, Eli has written almost everything. He is fast. Mateo has stopped asking questions. June had an idea on day one, but nobody heard it. Then Eli gets the flu. Nobody else understands his code. What went wrong?"
+    },
+    {
+      "id": "pairs",
+      "type": "text",
+      "title": "Driver and navigator",
+      "body": "A strong way to write code is in *pairs*, at one computer. The **driver** has the keyboard. The **navigator** reads along, asks, looks things up and spots mistakes. After ten minutes or so, they **switch**. So both know the code, and no one is left out.\n\nThe switch matters. If the fastest one always drives, the other one learns little.",
+      "sources": ["ncwit-pairs"]
+    },
+    {
+      "id": "voices",
+      "type": "text",
+      "title": "A say for everyone",
+      "body": "Teams make better things when all can take part. Some habits help.\n\n- *Write first, then talk.* Each one notes two ideas in silence. Then all are read out.\n- *Say what you mean.* Explain short forms and names in the code.\n- *Make it possible to join in.* Is the text large enough? Can everyone come at this time?\n- *Argue about the idea, not the person.* “This loop runs once too often” is fine. “You always mess up” is not."
+    },
+    {
+      "id": "credit",
+      "type": "text",
+      "title": "Whose is it?",
+      "body": "The team uses a drawing of a cart that someone else made. May they? What people write or draw is protected by **copyright** from the moment they make it. This also holds for code. It is a kind of *intellectual property*: something that you own because you thought it up.\n\n- *No license?* Then you may look, but not copy. Ask.\n- *With a license?* It tells you what you may do. The *MIT License*, for example, lets you use and change code if you keep the note with the name of its maker.",
+      "sources": ["copyright-basics", "no-license", "mit-license"]
+    },
+    {
+      "id": "thanks",
+      "type": "text",
+      "title": "Say thank you",
+      "body": "Giving credit is called **attribution**. Why bother?\n\n- It is fair, and a license may ask for it.\n- Others can find the source, and with it later repairs.\n- People share more when they are thanked.\n\nOn *Scratch*, a site for young programmers, a computer adds the name of the first maker when you change a project. Researchers found that this means less to people than a real “thank you” from the person who used it.",
+      "sources": ["scratch-credit", "mit-license"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Noor finds a sound for the robot. The page says: “By Lena Okafor. Free to use and change if you name me.” How does the team give credit?",
+      "work": [
+        "What: the sound “beep-soft.”",
+        "Who: Lena Okafor.",
+        "Where: the address of the page.",
+        "What you may do, and what you changed: free to use with name. Made shorter."
+      ],
+      "answer": "In a file called CREDITS: “Sound ‘beep-soft’ by Lena Okafor, from her page (address). Used with her permission. We made it shorter.”"
+    },
+    {
+      "id": "try-team",
+      "type": "check",
+      "title": "Fix the team",
+      "item": {
+        "id": "fix-the-team",
+        "type": "choice",
+        "skills": ["computing.programming.work-with-others"],
+        "prompt": "Eli writes all the code, and the others watch. Which change helps the most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Eli types more slowly, so that the others can watch him better.",
+            "feedback": "Who would write the code then?"
+          },
+          {
+            "id": "b",
+            "text": "The others get a day off now and then, and Eli works on alone.",
+            "feedback": "Who will know the code when Eli is ill?"
+          },
+          {
+            "id": "c",
+            "text": "Two sit at one computer and switch roles every ten minutes."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How can everyone come to know the code?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Everyone writes, everyone reads, and more than one person knows each part.",
+        "difficulty": 0.95,
+        "sources": ["ncwit-pairs"]
+      },
+      "others": [
+        {
+          "id": "navigator-role",
+          "type": "choice",
+          "skills": ["computing.programming.work-with-others"],
+          "prompt": "What does the *navigator* do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "types the code",
+              "feedback": "That is the driver."
+            },
+            {
+              "id": "b",
+              "text": "reads along, asks and spots mistakes"
+            },
+            {
+              "id": "c",
+              "text": "waits until it is over",
+              "feedback": "Then why sit there?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who looks at the map in a car?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Four eyes see more than two.",
+          "difficulty": 0.45,
+          "sources": ["ncwit-pairs"]
+        },
+        {
+          "id": "quiet-idea",
+          "type": "choice",
+          "skills": ["computing.programming.work-with-others"],
+          "prompt": "In meetings, the same two people talk. June has ideas but does not say them. Which rule is the fairest and works best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "All write down two ideas first. Then each idea is read out."
+            },
+            {
+              "id": "b",
+              "text": "June must speak first in each meeting.",
+              "feedback": "How would that feel to June?"
+            },
+            {
+              "id": "c",
+              "text": "Those who talk the most know the most, so leave it as it is.",
+              "feedback": "Is that true?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What helps all four, and not only June?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Everyone gets time to think, and ideas are heard no matter who is loud. No one is put on the spot.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-credit",
+      "type": "check",
+      "title": "May we use it?",
+      "item": {
+        "id": "no-license",
+        "type": "choice",
+        "skills": ["computing.programming.work-with-others"],
+        "prompt": "You find a great piece of code on a website. There is no license and no note. What may you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Use it, since it is on the internet.",
+            "feedback": "Does “I can see it” mean “I may take it”?"
+          },
+          {
+            "id": "b",
+            "text": "Learn from it, and ask the maker before you copy it."
+          },
+          {
+            "id": "c",
+            "text": "Copy it, as long as you put your own name on top of it.",
+            "feedback": "Who made it?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What holds when nobody has given permission?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without a license, the maker keeps all rights. Many people say yes when you ask.",
+        "difficulty": 0.95,
+        "sources": ["no-license"]
+      },
+      "others": [
+        {
+          "id": "what-credit",
+          "type": "choice",
+          "skills": ["computing.programming.work-with-others"],
+          "prompt": "Which one is a good *attribution*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Some code is from the internet.”",
+              "feedback": "Could you find the maker?"
+            },
+            {
+              "id": "b",
+              "text": "“Thanks to everyone who puts such great pictures on the internet!”",
+              "feedback": "Who is “all”?"
+            },
+            {
+              "id": "c",
+              "text": "“Map drawing by Ravi Shah, from his page, used with permission.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Could a reader find the maker?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It says what, who, where from and why you may use it.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "mit-use",
+          "type": "choice",
+          "skills": ["computing.programming.work-with-others"],
+          "prompt": "A part of your program comes under the MIT License. You delete the note with the name of its maker, “because it looks untidy.” What is the problem?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Keeping the note is the condition for using the code."
+            },
+            {
+              "id": "b",
+              "text": "There is none, since this code is free for everyone to use.",
+              "feedback": "Free under which condition?"
+            },
+            {
+              "id": "c",
+              "text": "You must now pay \\$100.",
+              "feedback": "Does the license speak of money?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the license ask for?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "This license lets you do almost anything, but the note has to stay.",
+          "difficulty": 1.45,
+          "sources": ["mit-license"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Have you ever done most of the work in a group, or hardly any? What would have made it fairer?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Who decided who does what?", "Which of the habits would have helped?"],
+      "answer": "For example: “In our poster group, I drew everything because I’m good at it. The others got bored. Next time, we should switch: I sketch, someone else colors, and all of us choose the text. And I should ask first.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "There is now a fifth “team member” that never sleeps: a tool that writes code. Can you trust it?"
+    }
+  ]
+}

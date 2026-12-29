@@ -1,0 +1,318 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-number-needs-a-story",
+  "title": "A number needs a story",
+  "summary": "Choose how exactly to measure, and keep the facts that explain your data.",
+  "skills": ["computing.data.trust-results"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-watch",
+        "type": "choice",
+        "skills": ["computing.programming.check-and-improve"],
+        "prompt": "What is the best way to find out where users get stuck?",
+        "options": [
+          {
+            "id": "a",
+            "text": "explain the screen while they try",
+            "feedback": "Will you be there next time?"
+          },
+          {
+            "id": "b",
+            "text": "give them a task and watch"
+          },
+          {
+            "id": "c",
+            "text": "ask whether they like the color",
+            "feedback": "Does it show where they stop?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Say less, see more.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What people do often tells you more than what they say.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Lost at Mars",
+      "body": "In September 1999, a spacecraft reached Mars and was never heard from again. It came in far too low. One team’s software had sent numbers in *pounds*. The other team’s software took them for *newtons*. The numbers were fine. What nobody had checked was the unit. The whole mission was lost.",
+      "sources": ["iop-orbiter"]
+    },
+    {
+      "id": "meta",
+      "type": "image",
+      "title": "Data about data",
+      "image": {
+        "src": "media/metadata.svg",
+        "alt": "A table. The number 38. Unit: degrees Fahrenheit. Measured by: sensor in the fridge. When and where: May 4, 9 a.m., shelf 2."
+      },
+      "body": "“38” alone says nothing. The facts *about* data are called **metadata**: unit, place, time, who or what measured it. With them, 38 turns into an answer: “At 9 a.m., the fridge was cold enough.” Your photos have metadata, too, such as date, size and often the place.",
+      "sources": ["jstor-metadata"]
+    },
+    {
+      "id": "answers",
+      "type": "text",
+      "title": "What metadata can tell",
+      "body": "Metadata can answer questions that the data can’t. The photo shows a full shelf. The *date* says that it was full in May. The *name of the sensor* tells you that the one on shelf 2 always reads two degrees too low.\n\nBe careful with metadata of people. A photo of your cat can tell a stranger where you live if the place is stored with it.",
+      "sources": ["jstor-metadata"]
+    },
+    {
+      "id": "lists",
+      "type": "image",
+      "title": "How fine?",
+      "image": {
+        "src": "media/two-lists.svg",
+        "alt": "A table. Three boxes of apples. List A: about 10 kg each, 1 minute to weigh. List B: 9.8, 10.4 and 8.9 kg, 6 minutes to weigh."
+      },
+      "body": "How exactly should you measure? **Precision** is how fine the steps of a measurement are: 10 kilograms, or 9.8. **Granularity** is how finely the data are split: one number for the month, or one for each hour.\n\nFiner is not always better. It takes more time and storage, and it can show too much about people."
+    },
+    {
+      "id": "choose",
+      "type": "text",
+      "title": "Begin with the question",
+      "body": "So start with the *question*.\n\n- “Do we need a second van?” List A will do.\n- “Which farm sends boxes that are too light?” You need list B.\n- “When do most people come?” Count by hour. A number per month hides the rush at 5 p.m.\n\nIf you save too little, you can’t get it back. If you save everything, you pay for it and may harm someone’s privacy."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A sensor writes down the temperature of the fridge. The team can save it each second, each 15 minutes, or once a day. The question: “Was the fridge ever too warm for more than an hour?”",
+      "work": [
+        "Once a day: a warm hour can slip through.",
+        "Each second: 86,400 numbers a day, far more than needed.",
+        "Each 15 minutes: 96 numbers a day. A warm hour shows up in about four of them."
+      ],
+      "answer": "Every 15 minutes. It is fine enough for the question and still easy to store."
+    },
+    {
+      "id": "try-meta",
+      "type": "check",
+      "title": "Which fact is missing?",
+      "item": {
+        "id": "which-metadata",
+        "type": "choice",
+        "skills": ["computing.data.trust-results"],
+        "prompt": "A list says: “Deliveries: 12, 15, 9.” Which metadata do you need to find out whether deliveries are going up?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the color of the van that brought each delivery",
+            "feedback": "Does it tell you about time?"
+          },
+          {
+            "id": "b",
+            "text": "the name of the person who typed in the list",
+            "feedback": "Does it put the numbers in order?"
+          },
+          {
+            "id": "c",
+            "text": "which day or week each number belongs to"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does “going up” compare?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Going up” is about time. Without dates, you don’t know what came first.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "what-is-meta",
+          "type": "choice",
+          "skills": ["computing.data.trust-results"],
+          "prompt": "Which one is *metadata* of a photo?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the date on which it was taken"
+            },
+            {
+              "id": "b",
+              "text": "the dog in the picture",
+              "feedback": "That is the picture itself."
+            },
+            {
+              "id": "c",
+              "text": "the frame on your wall",
+              "feedback": "Is it stored with the photo?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one describes the photo?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is a fact about the photo, not a part of the picture.",
+          "difficulty": 0.45,
+          "sources": ["jstor-metadata"]
+        },
+        {
+          "id": "unit-lost",
+          "type": "choice",
+          "skills": ["computing.data.trust-results"],
+          "prompt": "Two groups add their lists of apple weights. The total looks far too high. Group A wrote kilograms, group B wrote pounds. What would have prevented this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "more numbers after the decimal point",
+              "feedback": "Would 22.05 tell you the unit?"
+            },
+            {
+              "id": "b",
+              "text": "the unit in the table, next to the numbers"
+            },
+            {
+              "id": "c",
+              "text": "a much larger table with room for more apples",
+              "feedback": "What is missing in it?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What did the Mars teams not check?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is the same mistake as at Mars. The numbers were right, but the unit was missing.",
+          "difficulty": 1.45,
+          "sources": ["iop-orbiter"]
+        }
+      ]
+    },
+    {
+      "id": "try-fine",
+      "type": "check",
+      "title": "How fine?",
+      "item": {
+        "id": "choose-granularity",
+        "type": "choice",
+        "skills": ["computing.data.trust-results"],
+        "prompt": "You want to know at which time of the day the line is longest. How should the data be split?",
+        "options": [
+          {
+            "id": "a",
+            "text": "one number for each month",
+            "feedback": "Can you see the time of day in it?"
+          },
+          {
+            "id": "b",
+            "text": "one number for each day",
+            "feedback": "Can you tell 9 a.m. from 5 p.m.?"
+          },
+          {
+            "id": "c",
+            "text": "one number for each half hour"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is the smallest piece that you need?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The question is about parts of a day, so the data must be finer than a day.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "what-precision",
+          "type": "choice",
+          "skills": ["computing.data.trust-results"],
+          "prompt": "Which measurement has the highest *precision*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "about 10 kg",
+              "feedback": "How fine is the step?"
+            },
+            {
+              "id": "b",
+              "text": "9.83 kg"
+            },
+            {
+              "id": "c",
+              "text": "10 kg",
+              "feedback": "Is there a finer one?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one has the finest steps?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is given to a hundredth of a kilogram.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "too-fine",
+          "type": "choice",
+          "skills": ["computing.data.trust-results"],
+          "prompt": "The food bank could save each visitor’s exact arrival time and home address, “just in case.” What is the best objection?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It collects more about people than the question needs."
+            },
+            {
+              "id": "b",
+              "text": "It can’t be done, since computers can’t store addresses.",
+              "feedback": "Can they?"
+            },
+            {
+              "id": "c",
+              "text": "It is of no use, since exact times are always a bit wrong.",
+              "feedback": "Are they?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which question do the addresses answer?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Data that you don’t have can’t be stolen or misused. Take only what you need.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "What does a photo on a phone say about you without showing you? Which of these facts would you share, and with whom?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Think of date, time and place.", "What could several photos tell together?"],
+      "answer": "For example: “The time and place of my photos show where I am after school each day. I’d share a photo with friends, but without the place.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now the numbers have units and dates. Can they tell you what comes next?"
+    }
+  ]
+}
