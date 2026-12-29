@@ -32,7 +32,7 @@
     {
       "id": "box",
       "name": "Steel box",
-      "about": "It holds everything, and it is tied to the ground bar. If a hot wire touches it, the breaker trips.",
+      "about": "It holds everything, and it is tied to the ground bar. If the hot wire of a circuit touches it, its breaker trips. The wires from the meter have no breaker before them here.",
       "layer": "shell",
       "group": "rest"
     },
@@ -58,12 +58,12 @@
       "about": "Two large screw clamps. They hold the hot wires from the meter. They stay live when the main breaker is off.",
       "layer": "inside",
       "group": "in",
-      "sources": ["fhb-panel"]
+      "sources": ["fhb-panel", "fhb-service"]
     },
     {
       "id": "main-breaker",
       "name": "Main breaker",
-      "about": "One large switch for the whole home. It cuts both hot wires at the same time.",
+      "about": "One large switch for the whole home. When it is off, both hot bars are dead.",
       "layer": "inside",
       "group": "in",
       "sources": ["fhb-panel"]
@@ -95,10 +95,10 @@
     {
       "id": "double-breaker",
       "name": "Double breaker",
-      "about": "It takes up two rows, so it touches both hot bars and gives 240 volts. Its handles are tied together.",
+      "about": "It takes up two rows, so it touches both hot bars and gives 240 volts. It looks like two breakers joined together.",
       "layer": "inside",
       "group": "out",
-      "sources": ["fhb-organize", "interplay"]
+      "sources": ["fhb-organize", "interplay", "bobvila"]
     },
     {
       "id": "neutral-bar",
@@ -106,7 +106,7 @@
       "about": "The white wires of the circuits end here. It carries the current back to the wire from the meter.",
       "layer": "inside",
       "group": "back",
-      "sources": ["interplay"]
+      "sources": ["interplay", "fhb-service"]
     },
     {
       "id": "ground-bar",
@@ -130,7 +130,7 @@
       "about": "They leave in cables at the bottom. Black and red are hot, white is neutral, and bare copper is the ground wire.",
       "layer": "inside",
       "group": "out",
-      "sources": ["interplay"]
+      "sources": ["fhb-service", "bobvila"]
     },
     {
       "id": "current",
@@ -195,6 +195,7 @@
       "parts": [
         "current",
         "service-wires",
+        "bar-two",
         "circuit-wires",
         "ground-bar",
         "strap",
@@ -245,6 +246,7 @@
     "A real fault trips a breaker in far less than a second. Here it takes longer, so that you can see it.",
     "Many homes have a switch outdoors, before this panel. Then that switch can make the lugs dead, and the strap is out there.",
     "The wire to the ground rod, the clamps that hold the cables, and the list of circuits are missing.",
+    "A white wire can be hot, too, for example to a water heater. Then it has to be marked with colored tape. The colors of the hot wires can differ from those here.",
     "Many new breakers have electronics and a white wire of their own."
   ],
   "sources": [
@@ -259,6 +261,31 @@
         "Three-wire service delivers 120v relative to ground, and 240v between the energized conductors.",
         "In service panels, a small area around the main breaker stays hot even after the breaker is set to the off position.",
         "This de-energizes the hot buses."
+      ]
+    },
+    {
+      "id": "fhb-service",
+      "title": "Service Panels",
+      "publisher": "Fine Homebuilding",
+      "url": "https://www.finehomebuilding.com/project-guides/wiring/service-panels",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Running down the middle of the panel, buses distribute power to the various branch circuits",
+        "At the service, neutral conductors (white wires), equipment-grounding conductors (bare copper or green insulated wires)",
+        "The terminals above the breaker remain hot even when the main is off, presenting a serious hazard when the cover is off."
+      ]
+    },
+    {
+      "id": "bobvila",
+      "title": "Electrical Panels 101",
+      "publisher": "Bob Vila",
+      "url": "https://bobvila.com/articles/wiring-a-breaker-box",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Handling 240 volts with amperage ratings from 15 to 70, these look like two switches joined together.",
+        "Typically a bare copper wire."
       ]
     },
     {
