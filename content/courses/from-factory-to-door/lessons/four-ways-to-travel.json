@@ -1,0 +1,287 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "four-ways-to-travel",
+  "title": "Four ways to travel",
+  "summary": "Weigh cost, time and weight, and choose how goods travel.",
+  "skills": ["practical.logistics.choose-transport"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-whip",
+        "type": "choice",
+        "skills": ["practical.logistics.trace-flow"],
+        "prompt": "What is the bullwhip effect?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Goods get damaged more often on a long way by sea.",
+            "feedback": "This happens, but it is something else."
+          },
+          {
+            "id": "b",
+            "text": "Prices rise from link to link.",
+            "feedback": "They do, but this is not meant."
+          },
+          {
+            "id": "c",
+            "text": "Orders swing more, the further from the customer."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What grows along the chain?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Because each link sees only the orders of the next one, and adds something to it.",
+        "difficulty": 2.4,
+        "sources": ["stability"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A grape and a spare part",
+      "body": "A grape from Chile lies in your shop in January, and costs less than you would think. A spare part for a hospital flies the same way alone, and its flight costs more than the part. Both choices are right. Why?"
+    },
+    {
+      "id": "modes",
+      "type": "image",
+      "title": "Ship, train, truck, plane",
+      "image": {
+        "src": "media/modes.svg",
+        "alt": "Made-up prices for one trip. Ship: 30 days, 60 dollars a ton. Train: 6 days, 90. Truck: 2 days, 180. Plane: 1 day, 1,500."
+      },
+      "body": "Each way has its strength. The prices here are made up, but the order is typical: water is cheap and slow, and air is fast and dear.\n\nA truck goes from *door to door*. All the others need a truck at both ends. That is why most trips are a chain of their own."
+    },
+    {
+      "id": "value",
+      "type": "text",
+      "title": "What is it worth?",
+      "body": "The price by itself does not decide. Ask what the *goods are worth*, and what a day of waiting costs. If gravel for \\$20 a ton flies for \\$1,500, it is a joke. For phones worth \\$200,000 a ton, the same flight adds less than 1%.\n\nAnd goods lose value on the way: flowers wilt, fashion goes out of season, and the money tied up in them is missing elsewhere."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "2 tons of medical gloves are worth \\$40,000. Each day on the way costs the hospital \\$300, because it has to rent gloves from others at a high price. Ship: 30 days, \\$60 a ton. Train: 6 days, \\$90 a ton. Plane: 1 day, \\$1,500 a ton. Which is the cheapest in all?",
+      "work": [
+        "Ship: 2 × 60 + 30 × 300 = \\$9,120.",
+        "Train: 2 × 90 + 6 × 300 = \\$1,980.",
+        "Plane: 2 × 1,500 + 1 × 300 = \\$3,300."
+      ],
+      "answer": "The train. The ship has the lowest price and the highest cost. If a day cost only \\$1, the ship would win: \\$150 against \\$186 for the train."
+    },
+    {
+      "id": "carbon",
+      "type": "image",
+      "title": "What the bill leaves out",
+      "image": {
+        "src": "media/carbon.svg",
+        "alt": "Kilograms of CO₂ for one short ton over one mile: plane 1.086, truck 0.186, water 0.077, train 0.021."
+      },
+      "body": "There is one more cost, which is not on the bill: the climate. For one US ton (2,000 pounds) over one mile, a plane gives off about 6 times as much CO₂ as a truck, and a truck about 9 times as much as a train. These are US averages, and only for the fuel that is burned.",
+      "sources": ["epa-factors"]
+    },
+    {
+      "id": "mix",
+      "type": "text",
+      "title": "Mix them",
+      "body": "Often a *mix* is best. The normal amount comes by ship, planned long before. When sales jump, a small part comes by plane, until the next ship is there. So you pay for speed only where you need it.\n\nGoods in containers change easily: the box stays closed, and goes from the truck to the train to the ship."
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "What does it cost in all?",
+      "item": {
+        "id": "total-cost",
+        "type": "numeric",
+        "skills": ["practical.logistics.choose-transport"],
+        "prompt": "3 tons of parts go by truck for \\$180 a ton in 2 days. Each day on the way costs \\$250. What is the cost in all, in dollars?",
+        "answer": 1040,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "The trip, and the days.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 × 180 = 540. 2 × 250 = 500. Together 1,040.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 540,
+            "feedback": "You forgot the days."
+          },
+          {
+            "answer": 790,
+            "feedback": "It takes 2 days, not 1."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "coal-way",
+          "type": "choice",
+          "skills": ["practical.logistics.choose-transport"],
+          "prompt": "80,000 tons of iron ore go from Brazil to Japan. Which way?",
+          "options": [
+            {
+              "id": "a",
+              "text": "by ship"
+            },
+            {
+              "id": "b",
+              "text": "by plane",
+              "feedback": "It would be far too heavy and dear."
+            },
+            {
+              "id": "c",
+              "text": "by truck",
+              "feedback": "There is an ocean between."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How heavy is it, how much is it worth, and is it urgent?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is heavy, cheap and in no hurry.",
+          "difficulty": 2.4,
+          "sources": ["unctad"]
+        },
+        {
+          "id": "day-worth",
+          "type": "numeric",
+          "skills": ["practical.logistics.choose-transport"],
+          "prompt": "A load by train costs \\$180 and takes 6 days. By truck, it costs \\$360 and takes 2 days. From which cost of a day on is the truck as cheap as the train, in dollars?",
+          "answer": 45,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "How much more does it cost, and how many days does it save?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The truck costs 180 more, and saves 4 days. 180 ÷ 4 = 45.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 90,
+              "feedback": "It saves 4 days, not 2."
+            },
+            {
+              "answer": 180,
+              "feedback": "Divide by the days saved."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-carbon",
+      "type": "check",
+      "title": "What does it give off?",
+      "item": {
+        "id": "carbon-truck",
+        "type": "numeric",
+        "skills": ["practical.logistics.choose-transport"],
+        "prompt": "A truck carries 10 US tons over 500 miles. At 0.186 kg of CO₂ for each ton and mile, how many kilograms are that?",
+        "answer": 930,
+        "unit": "kg",
+        "hints": [
+          {
+            "text": "First tons times miles.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "10 × 500 = 5,000 ton-miles. × 0.186 = 930.",
+        "difficulty": 2.9,
+        "sources": ["epa-factors"],
+        "mistakes": [
+          {
+            "answer": 93,
+            "feedback": "10 × 500 is 5,000, not 500."
+          },
+          {
+            "answer": 5000,
+            "feedback": "These are the ton-miles."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "ton-mile",
+          "type": "choice",
+          "skills": ["practical.logistics.choose-transport"],
+          "prompt": "What is a ton-mile?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a ton that is one mile long",
+              "feedback": "It has nothing to do with length."
+            },
+            {
+              "id": "b",
+              "text": "one ton, carried over one mile"
+            },
+            {
+              "id": "c",
+              "text": "the weight of a truck on a mile of road",
+              "feedback": "It is about the goods."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "It is made of two numbers that are multiplied.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "So 5 tons over 20 miles are 100 ton-miles, and so are 100 tons over 1 mile.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "carbon-mix",
+          "type": "numeric",
+          "skills": ["practical.logistics.choose-transport"],
+          "prompt": "A load of 20 US tons goes 1,000 miles. By truck, each ton-mile gives off 0.186 kg of CO₂, and by train 0.021 kg. The train covers 900 miles, and a truck the last 100. How many kilograms of CO₂ are saved against the truck alone?",
+          "answer": 2970,
+          "unit": "kg",
+          "hints": [
+            {
+              "text": "On which miles is something different?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only the 900 miles change: 20 × 900 × (0.186 − 0.021) = 18,000 × 0.165 = 2,970.",
+          "difficulty": 3.4,
+          "sources": ["epa-factors"],
+          "mistakes": [
+            {
+              "answer": 3300,
+              "feedback": "The last 100 miles stay the same."
+            },
+            {
+              "answer": 750,
+              "feedback": "This is what the mix gives off."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Over 80% of world trade goes by sea. Next you look into a ship, and see why it is so cheap: “Why a ship is so cheap”.",
+      "sources": ["unctad"]
+    }
+  ]
+}
