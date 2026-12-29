@@ -1,0 +1,308 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-something-fails",
+  "title": "When something fails",
+  "summary": "Explain how a relay finds a fault and why only the nearest breaker should open.",
+  "skills": ["science.energy-systems.grid-protection"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ace",
+        "type": "choice",
+        "skills": ["science.energy-systems.grid-balance"],
+        "prompt": "What is the area control error?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a number that mixes the frequency with the power crossing the lines of an area"
+          },
+          {
+            "id": "b",
+            "text": "the difference between the price of power and its cost",
+            "feedback": "It is measured in megawatts, not in dollars."
+          },
+          {
+            "id": "c",
+            "text": "how far the meter in a house is wrong over a year, added up for every house in the area",
+            "feedback": "It is worked out every few seconds for the area as a whole."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What two things must be right at once?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The reliability council gives it in megawatts, and the control system drives it to zero.",
+        "difficulty": 2.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A path that should not be there",
+      "body": "A branch falls across a line. A squirrel bridges an insulator. A digger cuts a cable. In each case a path opens where there should be none, and a current of thousands of amperes flows. Nothing can carry that for long. The job of protection is to cut it off in a fraction of a second, and to cut off as little of the grid as possible."
+    },
+    {
+      "id": "relays",
+      "type": "text",
+      "title": "What a relay does",
+      "body": "A relay watches the current. Below its setting it does nothing. Above it, it waits and then tells a breaker to open. The wait is not wasted: it is how two relays share a line. The rural utilities service lists the time-overcurrent relay and the reclosing relay among the usual devices on a distribution line, together with reclosers and sectionalizers out on the line itself.",
+      "sources": ["rus-sect"]
+    },
+    {
+      "id": "relay",
+      "type": "image",
+      "title": "Nearest one first",
+      "image": {
+        "src": "media/relay.svg",
+        "alt": "A line with relay A at its start, relay B half way and a fault beyond B. A waits 0.5 seconds, B waits 0.2. B opens first, and only its half goes dark."
+      },
+      "body": "The nearest device must open first. Here relay B sits half way along the line and waits 0.2 seconds. Relay A sits at the substation and waits 0.5 seconds for the same fault. So B clears it, and the half of the line before B stays on. If B fails, A still opens 0.3 seconds later. That second chance is called backup, and the gap between the two times is the coordination margin.",
+      "sources": ["rus-sect"]
+    },
+    {
+      "id": "reclose",
+      "type": "text",
+      "title": "Try again, then give up",
+      "body": "Most faults on an overhead line do not last. A branch burns away, a bird falls off, lightning passes. So the breaker opens, waits a moment and closes again. If the fault has gone, the lights come back after a blink. If it is still there, the breaker opens again, and after two or three tries it stays open. A sectionalizer counts those tries and opens quietly while the line is dead, which takes a smaller piece of the line off.",
+      "sources": ["rus-sect"]
+    },
+    {
+      "id": "trip",
+      "type": "scene",
+      "title": "Protecting the transformer itself",
+      "cue": "play",
+      "target": "relay",
+      "model": "substation-transformer",
+      "view": "cutaway",
+      "step": "trip",
+      "body": "Inside the transformer the fault is of another kind. An arc in the oil raises the pressure in a moment. A relay in the pipe to the conservator sees that rise, and has the breakers at both ends switch the transformer off. For the windings themselves a differential relay compares what goes in with what comes out, and the rural utilities service names it the usual main protection of a transformer.",
+      "sources": ["rus-sect", "nrc-transformer"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A fault behind relay B draws 2,000 amperes. B is set to start at 400 amperes and waits 0.25 seconds at that current. A is set to start at 600 amperes and waits 0.60 seconds. The breaker needs 0.1 seconds to open. Does the right breaker clear it, and by how much? (The numbers are made up.)",
+      "work": [
+        "Both relays see 2,000 amperes, so both start.",
+        "B opens its breaker after 0.25 + 0.1 = 0.35 seconds.",
+        "A would open after 0.60 + 0.1 = 0.70 seconds.",
+        "0.70 − 0.35 = 0.35 seconds of margin."
+      ],
+      "answer": "B clears the fault, and A still has 0.35 seconds to go when the current stops. A margin of about 0.3 seconds is usual for relays of this kind, so this pair works. If B were set to wait 0.45 seconds, the two would be too close."
+    },
+    {
+      "id": "try-protect",
+      "type": "check",
+      "title": "Clear the fault",
+      "item": {
+        "id": "margin",
+        "type": "numeric",
+        "skills": ["science.energy-systems.grid-protection"],
+        "prompt": "Relay B clears a fault 0.30 seconds after it starts. Relay A clears the same fault after 0.65 seconds. How large is the margin between them?",
+        "answer": 0.35,
+        "unit": "s",
+        "hints": [
+          {
+            "text": "Take the time of the nearer relay from the time of the farther one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.65 − 0.30 = 0.35 seconds.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 0.95,
+            "feedback": "Subtract. Do not add."
+          },
+          {
+            "answer": 0.3,
+            "feedback": "This is the time of B alone."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "who-first",
+          "type": "choice",
+          "skills": ["science.energy-systems.grid-protection"],
+          "prompt": "A fault happens beyond relay B. Which breaker should open?",
+          "options": [
+            {
+              "id": "a",
+              "text": "both of them, so that the fault is certainly gone",
+              "feedback": "Then the whole line goes dark for no reason."
+            },
+            {
+              "id": "b",
+              "text": "the breaker at B, because it is the nearest one to the fault"
+            },
+            {
+              "id": "c",
+              "text": "the breaker at A, because it is larger",
+              "feedback": "Size does not decide this."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who can cut off the fault while taking the least off?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The nearest device clears the fault, and the rest of the line keeps working.",
+          "difficulty": 2.4,
+          "sources": ["rus-sect"]
+        },
+        {
+          "id": "why-reclose",
+          "type": "choice",
+          "skills": ["science.energy-systems.grid-protection"],
+          "prompt": "Why does a breaker on an overhead line close again by itself after it opens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "because the law requires power to come back within one second",
+              "feedback": "No such rule exists."
+            },
+            {
+              "id": "b",
+              "text": "because closing again cools the breaker down",
+              "feedback": "Closing it does not cool anything."
+            },
+            {
+              "id": "c",
+              "text": "because most faults on such a line are gone within a moment"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What usually caused the fault?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A branch burns away or a bird falls off. Then the line is sound again.",
+          "difficulty": 3.4,
+          "sources": ["rus-sect"]
+        }
+      ]
+    },
+    {
+      "id": "try-setting",
+      "type": "check",
+      "title": "Set it right",
+      "item": {
+        "id": "setting-too-low",
+        "type": "choice",
+        "skills": ["science.energy-systems.grid-protection"],
+        "prompt": "A relay is set to start at 300 amperes, but the line carries 400 amperes of ordinary load on a hot day. What happens?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It trips with no fault at all, and the customers lose their power."
+          },
+          {
+            "id": "b",
+            "text": "Nothing, because it waits until a fault is there.",
+            "feedback": "It cannot tell load from a fault. It only sees current."
+          },
+          {
+            "id": "c",
+            "text": "It burns out after a while, because it is far too small for a line that carries this much.",
+            "feedback": "The setting is a number, not a size of metal."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Can the relay tell where the current is going?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A relay sees current only. A setting below the load is a trip waiting to happen.",
+        "difficulty": 2.9,
+        "sources": ["rus-sect"]
+      },
+      "others": [
+        {
+          "id": "what-differential",
+          "type": "choice",
+          "skills": ["science.energy-systems.grid-protection"],
+          "prompt": "What does a differential relay compare?",
+          "options": [
+            {
+              "id": "a",
+              "text": "what goes into the transformer with what comes out of it"
+            },
+            {
+              "id": "b",
+              "text": "the voltage of today with the voltage of yesterday",
+              "feedback": "It works in a fraction of a second."
+            },
+            {
+              "id": "c",
+              "text": "the oil level with the air pressure outside",
+              "feedback": "That is the job of other devices."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where is the fault it is looking for?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "When current goes in and does not come out, it is leaking inside the machine.",
+          "difficulty": 2.4,
+          "sources": ["rus-sect"]
+        },
+        {
+          "id": "pressure-relay",
+          "type": "choice",
+          "skills": ["science.energy-systems.grid-protection"],
+          "prompt": "Why does an arc inside the tank raise the pressure so fast?",
+          "options": [
+            {
+              "id": "a",
+              "text": "because the steel of the tank shrinks when it gets hot",
+              "feedback": "Hot steel does not shrink."
+            },
+            {
+              "id": "b",
+              "text": "because the relay pumps air into the tank as soon as it sees a fault",
+              "feedback": "A relay pumps nothing."
+            },
+            {
+              "id": "c",
+              "text": "because the arc boils the oil around it into gas in an instant"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does an arc do to the liquid around it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A great deal of heat in one spot makes gas from oil, and the tank is full.",
+          "difficulty": 3.4,
+          "sources": ["nrc-transformer"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “How a blackout spreads”. One fault is handled. Now watch several."
+    }
+  ]
+}

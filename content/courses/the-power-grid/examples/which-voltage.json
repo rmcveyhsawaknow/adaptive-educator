@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "which-voltage",
+  "title": "At which voltage should the new line run?",
+  "industry": "energy-utilities",
+  "skills": ["science.energy-systems.grid-structure"],
+  "scenario": "A utility plans a line that carries 300 megawatts to a growing town. Its old line runs at 138 kilovolts and wastes 9 megawatts as heat. The planner compares voltages for the new one.",
+  "input": {
+    "ask": "Which voltage do we build?",
+    "options": [
+      {
+        "label": "69 kV",
+        "result": 36,
+        "familiar": 9,
+        "says": "Half the voltage needs twice the current, and heat follows the square of it."
+      },
+      {
+        "label": "138 kV",
+        "result": 9,
+        "familiar": 9,
+        "says": "The same voltage as today, so both ways agree."
+      },
+      {
+        "label": "230 kV",
+        "result": 3.24,
+        "familiar": 9,
+        "says": "A higher voltage cuts the waste to a fraction of what it is now."
+      },
+      {
+        "label": "345 kV",
+        "result": 1.44,
+        "familiar": 9,
+        "says": "Almost nothing is left as heat. The towers and transformers cost more."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Power wasted as heat on the line",
+    "unit": "MW",
+    "better": "less"
+  },
+  "method": {
+    "name": "Work the heat out for each voltage",
+    "about": "Heat grows with the square of the current, and the current falls as the voltage rises."
+  },
+  "familiar": {
+    "name": "Plan with the waste of today",
+    "about": "Take the 9 megawatts of the old line, whatever the new one runs at."
+  },
+  "leavesOut": [
+    "The towers, insulators and transformers cost more at a higher voltage.",
+    "The line is not full at every hour of the year.",
+    "Rights of way and permits can decide more than the physics."
+  ],
+  "numbers": "made-up"
+}

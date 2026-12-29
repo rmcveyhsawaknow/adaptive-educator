@@ -1,0 +1,295 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-a-blackout-spreads",
+  "title": "How a blackout spreads",
+  "summary": "Explain how one failure becomes a cascade, and what brings the grid back.",
+  "skills": ["science.energy-systems.grid-protection"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-margin",
+        "type": "numeric",
+        "skills": ["science.energy-systems.grid-protection"],
+        "prompt": "Relay B clears a fault after 0.40 seconds. Relay A clears the same fault after 0.80 seconds. How large is the margin?",
+        "answer": 0.4,
+        "unit": "s",
+        "hints": [
+          {
+            "text": "Take the time of the nearer relay from the time of the farther one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.80 − 0.40 = 0.40 seconds.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 1.2,
+            "feedback": "Subtract. Do not add."
+          },
+          {
+            "answer": 0.8,
+            "feedback": "This is the time of A alone."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "An afternoon in August",
+      "body": "On 14 August 2003 the lights went out over the Great Lakes and the northeast. The joint report of the United States and Canada counts “an estimated 50 million people and 61,800 megawatts” cut off. Nothing exploded and no storm passed. A hot afternoon, some overgrown trees and blind control rooms were enough.",
+      "sources": ["blackout"]
+    },
+    {
+      "id": "cascade",
+      "type": "image",
+      "title": "Minute by minute",
+      "image": {
+        "src": "media/cascade.svg",
+        "alt": "Three boxes: 16:05 to 16:09, lines touch trees and trip. 16:09 to 16:10, their power pushes into other lines, which trip. 16:10:45, the northeast breaks away."
+      },
+      "body": "The report follows it minute by minute. Three high voltage lines in Ohio sagged into trees and tripped between 16:05 and 16:09. Each time, their power pushed into the lines beside them, which were then loaded past their own limits and tripped in turn. At 16:10:45 the northeast broke away from the rest of the Eastern Interconnection, and generators that were left on the wrong side shut down within seconds.",
+      "sources": ["blackout"]
+    },
+    {
+      "id": "causes",
+      "type": "text",
+      "title": "Four causes, none of them a broken machine",
+      "body": "The report names four causes. The utility did not understand its own system well enough. It did not keep its control room and its tools working, so its operators could not see what was happening. It did not act when its neighbours asked. And it “failed to manage adequately tree growth in its transmission rights-of-way”. None of the four is a machine that broke.",
+      "sources": ["blackout"]
+    },
+    {
+      "id": "shedding",
+      "type": "text",
+      "title": "Dropping customers to save the rest",
+      "body": "A grid has one last defence. When the frequency falls far enough, relays cut whole districts off without asking anybody, so that what is left can keep running. The reliability standard for this sets the lowest point for most of the Eastern and Western grids at 59.3 hertz. Losing a district on purpose is bad. Losing the whole interconnection is far worse.",
+      "sources": ["nerc-prc006"]
+    },
+    {
+      "id": "back",
+      "type": "text",
+      "title": "Why it takes so long",
+      "body": "Coming back is slow. Most plants need power to start: pumps, fans and control systems. So a few plants are kept that can start with nothing but their own diesel or a water head, and these feed the rest, one at a time. Load has to come back in steps that match the generation, and the frequency has to be held at every step. In 2003 some customers waited two days.",
+      "sources": ["blackout"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A line carries 600 megawatts. Two lines run beside it and each carries 600 of its own, with a limit of 900. The first line trips, and its power splits evenly over the other two. Does the grid hold? (The numbers are made up.)",
+      "work": [
+        "600 megawatts split evenly give 300 to each of the other lines.",
+        "600 + 300 = 900 megawatts on each.",
+        "Each is now exactly at its limit, with nothing to spare."
+      ],
+      "answer": "It holds for now, and only just. A grid is normally run so that it survives the loss of any one part with something left over. Here the next loss, or a hot afternoon, would start a cascade."
+    },
+    {
+      "id": "try-cascade",
+      "type": "check",
+      "title": "Count the load",
+      "item": {
+        "id": "after-trip",
+        "type": "numeric",
+        "skills": ["science.energy-systems.grid-protection"],
+        "prompt": "Four lines each carry 400 megawatts, and each can take 700. One trips, and its power splits evenly over the other three. How many megawatts does each now carry? Round to the nearest whole number.",
+        "answer": 533,
+        "unit": "MW",
+        "hints": [
+          {
+            "text": "First find how much each of the three takes over.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "400 ÷ 3 = 133.33, and 400 + 133.33 = 533.33, which is 533.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 800,
+            "feedback": "The power splits over three lines, not one."
+          },
+          {
+            "answer": 133,
+            "feedback": "This is only the part taken over."
+          },
+          {
+            "answer": 533.33,
+            "feedback": "Round to the nearest whole number."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "one-more",
+          "type": "numeric",
+          "skills": ["science.energy-systems.grid-protection"],
+          "prompt": "Two lines each carry 300 megawatts. One trips, and all of its power goes to the other. How many megawatts does the remaining line carry?",
+          "answer": 600,
+          "unit": "MW",
+          "hints": [
+            {
+              "text": "All of the power now goes one way.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "300 + 300 = 600.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 300,
+              "feedback": "The remaining line also keeps its own power."
+            },
+            {
+              "answer": 150,
+              "feedback": "Nothing is lost when a line trips."
+            }
+          ]
+        },
+        {
+          "id": "shed",
+          "type": "numeric",
+          "skills": ["science.energy-systems.grid-protection"],
+          "prompt": "A grid of 8,000 megawatts runs at 59.2 hertz and slows by 1 hertz for every 4,000 megawatts missing. How many megawatts of customers must be cut off to get back to 60.0 hertz?",
+          "answer": 3200,
+          "unit": "MW",
+          "hints": [
+            {
+              "text": "First turn the missing hertz into megawatts.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "60.0 − 59.2 = 0.8 hertz, and 0.8 × 4,000 = 3,200 megawatts.",
+          "difficulty": 3.4,
+          "sources": ["nerc-prc006"],
+          "mistakes": [
+            {
+              "answer": 800,
+              "feedback": "Multiply the hertz by 4,000."
+            },
+            {
+              "answer": 4000,
+              "feedback": "This is the number for one whole hertz."
+            },
+            {
+              "answer": 0.8,
+              "feedback": "Give the answer in megawatts."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-blackout",
+      "type": "check",
+      "title": "After the fall",
+      "item": {
+        "id": "what-cascade",
+        "type": "choice",
+        "skills": ["science.energy-systems.grid-protection"],
+        "prompt": "What makes a cascade spread?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Each line that trips pushes its power onto the lines beside it."
+          },
+          {
+            "id": "b",
+            "text": "Each power plant stops making power as soon as a line trips somewhere.",
+            "feedback": "Plants keep running until the grid itself fails around them."
+          },
+          {
+            "id": "c",
+            "text": "The voltage spreads the fault from one line to the next through the air.",
+            "feedback": "Lines are far apart, and the fault does not jump."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Where does the power of a tripped line go?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The power has to go somewhere, and the neighbours take it until they trip too.",
+        "difficulty": 2.9,
+        "sources": ["blackout"]
+      },
+      "others": [
+        {
+          "id": "trees",
+          "type": "choice",
+          "skills": ["science.energy-systems.grid-protection"],
+          "prompt": "What did the 2003 report say about trees?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A utility had not kept the trees along its lines cut back."
+            },
+            {
+              "id": "b",
+              "text": "Trees had been planted under the lines on purpose, to cool them.",
+              "feedback": "Nobody plants trees under a transmission line."
+            },
+            {
+              "id": "c",
+              "text": "A storm blew whole trees onto the lines.",
+              "feedback": "It was a hot, calm afternoon."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who was supposed to cut them?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The report names the failure to manage tree growth in the rights-of-way as one of four causes.",
+          "difficulty": 2.4,
+          "sources": ["blackout"]
+        },
+        {
+          "id": "why-shed",
+          "type": "choice",
+          "skills": ["science.energy-systems.grid-protection"],
+          "prompt": "Why do relays cut whole districts off when the frequency falls far enough?",
+          "options": [
+            {
+              "id": "a",
+              "text": "to make the customers save power until the plants have caught up with what the grid needs",
+              "feedback": "It is far too fast for anyone to save anything."
+            },
+            {
+              "id": "b",
+              "text": "because low frequency damages the meters in the houses",
+              "feedback": "Meters are not what is at risk."
+            },
+            {
+              "id": "c",
+              "text": "because a smaller load that keeps running beats an interconnection that collapses"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What happens to the rest if nothing is dropped?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Supply and demand must match. If no plant can come on, the load has to come off.",
+          "difficulty": 3.4,
+          "sources": ["nerc-prc006"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: the lab. Keep a grid at its frequency, and set a pair of relays."
+    }
+  ]
+}
