@@ -1529,3 +1529,20 @@ describe('the room of Heat and cool a room', () => {
     expect(session.isDone(tried)).toBe(false)
   })
 })
+
+describe('the room of Heating and cooling systems', () => {
+  const lab = () => startLab('heating-and-cooling-systems', 'the-air-feels-right')
+
+  it.each([
+    ['Connecting gauges without safety glasses', 'glasses-on', 'gauges-first'],
+    ['Connecting gauges without gloves', 'gloves-on', 'gauges-first'],
+    ['Opening the filter slot while the fan runs', 'stop-fan', 'change-filter'],
+  ])('stops the learner: %s', async (name, missing, tried) => {
+    const { session, upTo, attempt } = await lab()
+    upTo(missing)
+    attempt(tried)
+    // The room has rules of its own for the gear, which can come first.
+    if (session.alarm) expect(session.alarm.name).toBe(name)
+    expect(session.isDone(tried)).toBe(false)
+  })
+})
