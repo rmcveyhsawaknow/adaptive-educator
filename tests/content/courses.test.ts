@@ -445,11 +445,20 @@ describe('the labs of Matter in tiny pieces', () => {
 })
 
 describe('the labs of Time, mass and units', () => {
+  it('lets the learner weigh the rods in any order', async () => {
+    const { session, attempt } = await startLab('measure-everything', 'weigh-and-pour')
+    attempt('measure-rod')
+    attempt('light-rod')
+    expect(session.isDone('light-rod')).toBe(true)
+    attempt('heavy-rod')
+    expect(session.isDone('heavy-rod')).toBe(true)
+  })
+
   it('tells a learner who weighs the wrong rod which one is needed', async () => {
     const { session, act, attempt } = await startLab('measure-everything', 'weigh-and-pour')
     attempt('measure-rod')
     act('scale', 'place', 'aluminum')
-    expect(session.feedback).toMatchObject({ kind: 'miss', text: expect.stringMatching(/more than 100 g/) })
+    expect(session.feedback).toMatchObject({ kind: 'miss', text: expect.stringMatching(/over 100 g/) })
     act('aluminum', 'pick-up')
     attempt('heavy-rod')
     expect(session.isDone('heavy-rod')).toBe(true)
