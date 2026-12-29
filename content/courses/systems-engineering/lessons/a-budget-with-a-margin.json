@@ -1,0 +1,364 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-budget-with-a-margin",
+  "title": "A budget with a margin",
+  "summary": "Share out time, weight and error, and keep something back.",
+  "skills": ["engineering.systems.flow-down"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 21,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-chain",
+        "type": "numeric",
+        "skills": ["engineering.systems.flow-down"],
+        "prompt": "A pump hands on 80% of its power to the water, and its motor hands on 92%. The water must get 11 kW. How many kilowatts must the motor get? Give one decimal place.",
+        "answer": 14.9,
+        "unit": "kW",
+        "hints": [
+          {
+            "text": "Which share gets through both?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$11 \\div (0.80 \\times 0.92) = 14.9$ kW.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 8.1,
+            "feedback": "The motor must get *more* than the water."
+          },
+          {
+            "answer": 14.1,
+            "feedback": "The shares multiply. The losses do not add up."
+          },
+          {
+            "answer": 15.3,
+            "feedback": "The shares multiply. The losses do not add up."
+          }
+        ],
+        "tolerance": 0.06
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "It fits exactly",
+      "body": "A hiker packs for a week. The limit is 12 kg. The tent weighs 3 kg, the food 5 kg, the clothes 4 kg. “It fits!” Then it rains, and the tent is wet. It weighs 1 kg more. A plan that fits *exactly* is a plan that fails."
+    },
+    {
+      "id": "budget-pic",
+      "type": "image",
+      "title": "Who gets how much?",
+      "image": {
+        "src": "media/time-budget.svg",
+        "alt": "A time budget of 1,000 ms as a bar. A small part goes to the sensor, network and controller, and almost half to the brake. The last 300 ms are margin."
+      },
+      "body": "A factory belt must stop within 1,000 ms after a hand gets too close. Four parts need time for this, one after the other. So the total is shared out like money. Each team gets its share in writing. What nobody gets is the **margin**. It is there for surprises, and the leader of the project guards it."
+    },
+    {
+      "id": "try-budget",
+      "type": "check",
+      "title": "Share it out",
+      "item": {
+        "id": "budget-brake",
+        "type": "numeric",
+        "skills": ["engineering.systems.flow-down"],
+        "prompt": "A door for a train must open within 2,000 ms of the signal. The network takes 150 ms, the controller 250 ms, and the lock 400 ms. You keep 20% of the total as a margin. How many milliseconds are left for the motor?",
+        "answer": 800,
+        "unit": "ms",
+        "hints": [
+          {
+            "text": "How much of the 2,000 ms may you give away at all?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$2{,}000 - 400 = 1{,}600$ ms may be shared out. $1{,}600 - 150 - 250 - 400 = 800$ ms.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 1200,
+            "feedback": "Keep the margin."
+          },
+          {
+            "answer": 960,
+            "feedback": "The margin is 20% of the *total*, not of what is left."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "budget-bag",
+          "type": "numeric",
+          "skills": ["engineering.systems.flow-down"],
+          "prompt": "A drone may weigh 900 g. The frame takes 300 g, the motors 200 g, and the battery 250 g. How many grams are left as a margin?",
+          "answer": 150,
+          "unit": "g",
+          "hints": [
+            {
+              "text": "Add up the three parts.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$900 - 750 = 150$ g.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 750,
+              "feedback": "This is what the parts weigh."
+            }
+          ]
+        },
+        {
+          "id": "budget-growth",
+          "type": "numeric",
+          "skills": ["engineering.systems.flow-down"],
+          "prompt": "A machine may weigh 500 kg. Three parts are planned with 110, 150 and 80 kg. From experience, you know that parts end up 25% heavier than planned. How many kilograms may you *plan* for the fourth part?",
+          "answer": 60,
+          "unit": "kg",
+          "hints": [
+            {
+              "text": "If everything grows by 25%, how much may the plan add up to?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$500 \\div 1.25 = 400$ kg may be planned. $400 - 340 = 60$ kg.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 160,
+              "feedback": "The parts will grow."
+            },
+            {
+              "answer": 35,
+              "feedback": "If a plan grows by 25%, divide the limit by 1.25."
+            },
+            {
+              "answer": 75,
+              "feedback": "This is what it may weigh in the end. Plan for less."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-ways",
+      "type": "text",
+      "title": "When errors meet",
+      "body": "Errors are a budget, too. Five parts are stacked, and each may be a bit too long or too short. In the **worst case**, all are off in the same direction, and the errors simply add up. But if they do not depend on each other, this is very unlikely. Some are too long, and some too short. So the error of the stack is much smaller.",
+      "sources": ["errors"]
+    },
+    {
+      "id": "rss-eq",
+      "type": "math",
+      "title": "Add the squares",
+      "tex": "e = \\sqrt{e_1^2 + e_2^2 + \\dots}",
+      "spoken": "e equals the square root of e 1 squared plus e 2 squared, and so on.",
+      "body": "This is the **root sum square**, RSS. It holds only if the errors do not depend on each other. One large error counts far more than many small ones. So you improve the *largest* one first.",
+      "sources": ["errors"]
+    },
+    {
+      "id": "rss-worked",
+      "type": "example",
+      "problem": "Two parts of a mount are off by up to 0.3 mm and 0.4 mm. How far can the mount be off?",
+      "work": ["Worst case: $0.3 + 0.4 = 0.7$ mm.", "RSS: $\\sqrt{0.09 + 0.16} = 0.5$ mm."],
+      "answer": "0.7 mm at the very worst, and hardly ever more than 0.5 mm."
+    },
+    {
+      "id": "try-rss",
+      "type": "check",
+      "title": "Three joints, one hand",
+      "item": {
+        "id": "rss-three",
+        "type": "numeric",
+        "skills": ["engineering.systems.flow-down"],
+        "prompt": "A robot arm has three joints. They move its hand off target by up to 2, 3 and 6 mm. The errors do not depend on each other. How large is the error of the hand by RSS, in millimeters?",
+        "answer": 7,
+        "unit": "mm",
+        "hints": [
+          {
+            "text": "What does each error count for in an RSS?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\sqrt{4 + 9 + 36} = \\sqrt{49} = 7$ mm.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 11,
+            "feedback": "This is the worst case."
+          },
+          {
+            "answer": 49,
+            "feedback": "Take the root."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "rss-worst",
+          "type": "numeric",
+          "skills": ["engineering.systems.flow-down"],
+          "prompt": "Four parts are stacked. Each one may be up to 0.2 mm too thick. By how many millimeters can the stack be too high in the worst case?",
+          "answer": 0.8,
+          "unit": "mm",
+          "hints": [
+            {
+              "text": "What do the four errors do in the worst case?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$4 \\times 0.2 = 0.8$ mm.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 0.4,
+              "feedback": "This is the RSS. The question asks for the worst case."
+            },
+            {
+              "answer": 0.2,
+              "feedback": "All four can be too thick."
+            }
+          ]
+        },
+        {
+          "id": "rss-left",
+          "type": "numeric",
+          "skills": ["engineering.systems.flow-down"],
+          "prompt": "The aim of a telescope may be off by 9 units in all, by RSS. The mount takes 4 units, and the drive 1. How many units are left for the wind?",
+          "answer": 8,
+          "hints": [
+            {
+              "text": "What is left when you take the squares away?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$81 - 16 - 1 = 64$, and the root is 8. Much more is left than you might think.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "This is for the worst case."
+            },
+            {
+              "answer": 64,
+              "feedback": "Take the root."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-same",
+      "type": "check",
+      "title": "Off by the same machine",
+      "item": {
+        "id": "same-gauge",
+        "type": "choice",
+        "skills": ["engineering.systems.flow-down"],
+        "prompt": "You cut ten plates on one machine and stack them. The machine is set wrong: it cuts each plate 0.1 mm too thick. A colleague works out the error of the stack with RSS. What is wrong with this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The errors have one common cause."
+          },
+          {
+            "id": "b",
+            "text": "RSS works only for two parts.",
+            "feedback": "It works for any number."
+          },
+          {
+            "id": "c",
+            "text": "Nothing. RSS is always closer to the truth.",
+            "feedback": "What does it take for granted?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Do the ten errors depend on each other?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All ten are off in the same direction. So they add up to 1 mm, and RSS would say 0.3 mm.",
+        "difficulty": 3.5,
+        "sources": ["errors"]
+      },
+      "others": [
+        {
+          "id": "same-first",
+          "type": "choice",
+          "skills": ["engineering.systems.flow-down"],
+          "prompt": "Two errors add up by RSS: 10 mm and 1 mm. You have money to halve one of them. Which one?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The one of 10 mm"
+            },
+            {
+              "id": "b",
+              "text": "The one of 1 mm",
+              "feedback": "The total would stay at about 10 mm."
+            },
+            {
+              "id": "c",
+              "text": "It makes no difference.",
+              "feedback": "Try both, and compare."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Work out both.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With 5 and 1, the total is 5.1 mm. With 10 and 0.5, it stays at 10 mm.",
+          "difficulty": 3.0,
+          "sources": ["errors"]
+        },
+        {
+          "id": "same-mixed",
+          "type": "numeric",
+          "skills": ["engineering.systems.flow-down"],
+          "prompt": "Two sensors share one power supply. When its voltage is a bit wrong, both read wrong by 3 units, in the same direction. A third error of 8 units has nothing to do with it. The errors of the sensors add up. How large is the total error?",
+          "answer": 10,
+          "hints": [
+            {
+              "text": "First join the two that belong together.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The two sensors make $3 + 3 = 6$. Then $\\sqrt{6^2 + 8^2} = 10$.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 9.1,
+              "feedback": "The two sensors are off in the *same* direction."
+            },
+            {
+              "answer": 14,
+              "feedback": "The third error does not depend on them."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prove",
+      "type": "text",
+      "title": "Prove it",
+      "body": "A limit is only worth something if you can show that it is met. There are four ways: you *test* it, you *inspect* it, you *show* it at work, or you *work it out*. Decide this on the day that you write the limit down. If no one can say how to check it, it is still a wish.",
+      "sources": ["handbook"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The gap between”. Each team has its limits now. Who looks at the places where the parts meet?"
+    }
+  ]
+}
