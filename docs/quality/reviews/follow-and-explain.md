@@ -1,7 +1,7 @@
 # Review of Follow and explain
 
 - Verdict: passed
-- Fingerprint: f9d9c807cb54c3f9
+- Fingerprint: 2126505227f16af3
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -22,11 +22,11 @@
 
 ## Found and fixed
 
-| Place | What was wrong | Level | Fixed in |
-| --- | --- | --- | --- |
-| Lesson "Shades of meaning" | The example ranked words for thin bodies | Fix first | [#407](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/407) |
-| Lab "Two cards, one test", names | "the beaker 1" read badly | Can wait | [#407](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/407) |
-| Same lab, step 'sam-ph' | Two spoons of soda passed as one | Can wait | [#407](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/407) |
+| Place                            | What was wrong                           | Level     | Fixed in                                                              |
+| -------------------------------- | ---------------------------------------- | --------- | --------------------------------------------------------------------- |
+| Lesson "Shades of meaning"       | The example ranked words for thin bodies | Fix first | [#407](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/407) |
+| Lab "Two cards, one test", names | "the beaker 1" read badly                | Can wait  | [#407](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/407) |
+| Same lab, step 'sam-ph'          | Two spoons of soda passed as one         | Can wait  | [#407](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/407) |
 
 ## Not checked
 
@@ -39,3 +39,4 @@
 - None. Verdict after the recheck in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/220#issuecomment-8161031524).
 - 2026-12-28: two industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.
 - 2026-12-29: the lab "A manual and a model", a lesson step and a test task with the model of a sand filter. Everything that changed was read again, the new sources were opened, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/220#issuecomment-8173173841).
+- 2026-12-29: Rechecked after [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person. Changed: the lab “Two cards, one test”, a number word in a lesson, and the test. The test now has four parts, each with its own floor, and the task counts one point. It has 13 questions, as the lesson now says. In the lab, the pH at the end has to be the one of two spoons. Tried in the flat view: with a third spoon, the lab says what is wrong, and it ends after the beaker is emptied and the card is followed again. The lessons and the test were played in both views, too. Each changed lab was played to the end in 3D, and in flat view with the keyboard. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/220#issuecomment-8180504988).
