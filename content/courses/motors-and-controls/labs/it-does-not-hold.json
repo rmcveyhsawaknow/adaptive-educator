@@ -65,7 +65,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "They hang at the gear wall."
+          "hint": "They hang at the gear wall.",
+          "stays": true
         },
         {
           "id": "first-start",
@@ -278,7 +279,8 @@
             "value": "across-start"
           },
           "hint": "The current has to get around the start button.",
-          "feedback": "With this, it would not hold, or Stop would not work. Which button does the current have to get around?"
+          "feedback": "With this, it would not hold, or Stop would not work. Which button does the current have to get around?",
+          "stays": true
         },
         {
           "id": "dial",
@@ -293,7 +295,8 @@
             "unit": "A"
           },
           "hint": "It should show the amps on the plate: 7.6.",
-          "feedback": "The plate says 7.6 A."
+          "feedback": "The plate says 7.6 A.",
+          "stays": true
         }
       ]
     },
@@ -388,7 +391,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "You worked on this circuit, so test this button, too."
+          "hint": "You worked on this circuit, so test this button, too.",
+          "stays": true
         }
       ]
     }
@@ -416,6 +420,14 @@
         "step": "still",
         "before": "wires"
       },
+      "sources": ["cfr-147a"]
+    },
+    {
+      "id": "not-tried-2",
+      "name": "Reaching in without trying the start button",
+      "severity": "danger",
+      "teaching": "Perhaps you switched off the wrong machine. Press start before you reach in. If nothing moves, you know that it is the right one.",
+      "rule": { "type": "require-before", "step": "still", "before": "dial" },
       "sources": ["cfr-147a"]
     },
     {

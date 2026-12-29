@@ -11,7 +11,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["practical.tools.gears-mechanisms", "math.ratios.ratio-language"],
   "difficulty": 0.95,
-  "goal": "Three people need gears from you. First, look into the winch on its stand: cut it open, find the step in which the crate stays up, and look closely at the part that blocks the wheel. Then work with the gear set on the bench. You choose the teeth and the turns of the crank, which sits on the *left* gear. The set shows what the right gear does. *Before each test, look closely at the gears: is anything between the teeth?*\n\n*Orders:*\n1. **Hoist for engines.** For every 6 turns of the crank, the right gear turns *once*. The left gear has 8 teeth.\n2. **The same hoist, new place.** Now the right gear must turn the *same* way as the crank. The turns stay the same.\n3. **Fan for a forge.** For every turn of the crank, the right gear turns *5 times*. The right gear has 8 teeth. Here, the direction must be opposite again. Test it with 2 turns of the crank.",
+  "goal": "Three people need gears from you. First, look into the winch on its stand: cut it open, find the step in which the crate stays up, and look closely at the part that blocks the wheel. Then work with the two gear sets. The first one is for orders 1 and 2, and the second one is for order 3. You choose the teeth and the turns of the crank, which sits on the *left* gear. Each set shows what its right gear does. *Before each test, look closely at the gears: is anything between the teeth?*\n\n*Orders:*\n1. **Hoist for engines.** For every 6 turns of the crank, the right gear turns *once*. The left gear has 8 teeth.\n2. **The same hoist, new place.** Now the right gear must turn the *same* way as the crank. The turns stay the same.\n3. **Fan for a forge.** For every turn of the crank, the right gear turns *5 times*. The right gear has 8 teeth. Here, the right gear must turn the *opposite* way. Test it with 2 turns of the crank.",
   "materials": [
     {
       "id": "winch",
@@ -22,6 +22,11 @@
     {
       "id": "gears",
       "name": "Gear set",
+      "equipment": "gear-set"
+    },
+    {
+      "id": "fan-gears",
+      "name": "Second gear set",
       "equipment": "gear-set"
     }
   ],
@@ -251,23 +256,10 @@
       "ordered": true,
       "steps": [
         {
-          "id": "no-idler",
-          "instruction": "Make the direction opposite again.",
-          "action": "set",
-          "target": "gears",
-          "check": {
-            "type": "equals",
-            "property": "between",
-            "value": "none"
-          },
-          "hint": "What did you add for order 2?",
-          "feedback": "With a gear in the middle, both turn the same way."
-        },
-        {
           "id": "fan-right",
           "instruction": "Give the right gear the teeth that the order names.",
           "action": "set",
-          "target": "gears",
+          "target": "fan-gears",
           "check": {
             "type": "equals",
             "property": "driven",
@@ -280,7 +272,7 @@
           "id": "fan-left",
           "instruction": "Choose the teeth of the left gear.",
           "action": "set",
-          "target": "gears",
+          "target": "fan-gears",
           "check": {
             "type": "equals",
             "property": "driver",
@@ -291,19 +283,19 @@
         },
         {
           "id": "look-again",
-          "instruction": "Look closely at the gears before you turn them again. Is anything between the teeth?",
+          "instruction": "Look closely at the second gear set before you turn it. Is anything between the teeth?",
           "action": "inspect",
-          "target": "gears",
+          "target": "fan-gears",
           "check": {
             "type": "done"
           },
-          "hint": "The gears are different now. So look again."
+          "hint": "This is another set. So look again."
         },
         {
           "id": "fan-turns",
           "instruction": "The teeth are clear. Test it with 2 turns of the crank.",
           "action": "set",
-          "target": "gears",
+          "target": "fan-gears",
           "check": {
             "type": "equals",
             "property": "turns",
@@ -316,14 +308,14 @@
           "id": "fan-check",
           "instruction": "Look closely. Is the number of turns right for a fan that makes 5 turns for each turn of the crank?",
           "action": "inspect",
-          "target": "gears",
+          "target": "fan-gears",
           "check": {
             "type": "done"
           },
           "hint": "2 turns of the crank should make 2 × 5 turns.",
           "given": [
             {
-              "target": "gears",
+              "target": "fan-gears",
               "check": {
                 "type": "equals",
                 "property": "driver",
@@ -332,7 +324,7 @@
               "feedback": "Look at the left gear again. Does it have the teeth that the order asks for?"
             },
             {
-              "target": "gears",
+              "target": "fan-gears",
               "check": {
                 "type": "equals",
                 "property": "driven",
@@ -341,7 +333,7 @@
               "feedback": "Look at the right gear again. Does it turn as often as the order asks for?"
             },
             {
-              "target": "gears",
+              "target": "fan-gears",
               "check": {
                 "type": "equals",
                 "property": "between",
@@ -350,7 +342,7 @@
               "feedback": "Look at the direction again. Should there be a gear between them?"
             },
             {
-              "target": "gears",
+              "target": "fan-gears",
               "check": {
                 "type": "equals",
                 "property": "turns",
@@ -375,6 +367,14 @@
         "step": "look-clear",
         "before": "hoist-turns"
       },
+      "sources": ["osha-guard"]
+    },
+    {
+      "id": "fan-not-clear",
+      "name": "Turning gears before you look",
+      "severity": "caution",
+      "teaching": "Gears pull in whatever lies between their teeth: a finger, a sleeve, a screw. Look first. Then turn, with your other hand far away.",
+      "rule": { "type": "require-before", "step": "look-again", "before": "fan-turns" },
       "sources": ["osha-guard"]
     }
   ],
