@@ -950,12 +950,16 @@ describe('steps', () => {
       world.set('bars', 'bar-1', 5)
       world.set('bars', 'bar-2', 1)
       world.set('line', 'at', 9)
-      expect(run('inspect:end')).toBe('The bar chart is not right any more. Look at it again.')
+      const words = 'Look at “Bar chart” again. The setting “bar 1” is not right any more.'
+      expect(run('inspect:end')).toBe(words)
       expect(session.step?.id).toBe('one')
+      // Nothing was changed since, so this is no wrong try.
+      session.check()
+      expect(session.feedback?.text).toBe(words)
       world.set('bars', 'bar-1', 4)
       expect(session.result).toBeUndefined()
       session.check()
-      expect(session.result).toMatchObject({ passed: true })
+      expect(session.result).toMatchObject({ passed: true, accuracy: 1 })
     })
 
     it('does not end while a box has too many or too few', () => {

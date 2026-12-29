@@ -228,10 +228,15 @@ export class StepChecks {
     return step.stays ?? this.#staysDrawn(step)
   }
 
+  /** The step sets something on a drawing, such as a bar of a chart. */
+  isDrawn(step: Step): boolean {
+    const [unit] = this.units(step.target)
+    return isSetting(step) && unit !== undefined && DRAWN.has(this.#world.thing(unit).equipment ?? '')
+  }
+
   #staysDrawn(step: Step): boolean {
     const [unit] = this.units(step.target)
-    if (!isSetting(step) || unit === undefined || !DRAWN.has(this.#world.thing(unit).equipment ?? ''))
-      return false
+    if (unit === undefined || !this.isDrawn(step)) return false
     const propertyOf = ({ check }: Step) => (check.type === 'done' ? '' : check.property)
     // The area of a shape, for example, changes with each of its corners.
     const isWorkedOut = (one: Step) => !this.#hasControl(unit, propertyOf(one))
@@ -241,7 +246,7 @@ export class StepChecks {
         (later) =>
           later.target === step.target &&
           later.action === 'set' &&
-          (propertyOf(later) === propertyOf(step) || isWorkedOut(later) || isWorkedOut(step)),
+          (propertyOf(later) === propertyOf(step) || isWorkedOut(later) !== isWorkedOut(step)),
       )
   }
 

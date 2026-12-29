@@ -329,11 +329,17 @@ export class ProcedureSession {
     if (!this.open || this.#alarm || !step || !isSetting(step)) return
     // In a stage without an order, another setting can be right first.
     const open = this.#openSteps().filter(isSetting)
-    const right = open.find((one) => this.#checks!.passes(one))
-    if (right) {
-      this.#complete(right)
+    const isAgain = this.#counted.has(step.id)
+    const passes = (one: Step) => this.#checks!.passes(one)
+    // What was put right again needs one press for all of it.
+    const right = isAgain ? open.filter(passes) : open.filter(passes).slice(0, 1)
+    if (right.length) {
+      for (const one of right) this.#complete(one)
       // What comes next can be so already, such as a switch that is on.
       this.#settle()
+    } else if (isAgain && !this.#changedLast) {
+      // The step has just opened again, so this is no new try.
+      this.#feedback = { kind: 'miss', text: this.#whatIsWrong(step) }
     } else {
       const { target, property } = this.#changedLast ?? {}
       const about = open.filter((one) => one.target === target && !this.#checks!.passes(one))
@@ -607,6 +613,7 @@ export class ProcedureSession {
     let text: string
     if (undone.length) {
       for (const { id } of undone) this.#done.delete(id)
+      this.#changedLast = undefined
       text = this.#whatIsWrong(this.#steps.find((step) => undone.includes(step))!)
     } else if (stray) {
       const words = `Something on the ${this.#nameOf(stray)} does not belong there. Look again, and take it off.`
@@ -627,6 +634,13 @@ export class ProcedureSession {
 
   /** What is no longer as it was where this step put something. */
   #whatIsWrong(step: Step): string {
+    if (this.#checks!.isDrawn(step)) {
+      // Charts are named after what they show, such as "Trout", so their names stand on their own.
+      const { label, name, controls = [] } = this.#world!.thing(this.#checks!.units(step.target)[0]!)
+      const { check } = step
+      const setting = controls.find((one) => check.type !== 'done' && one.property === check.property)
+      return `Look at “${label ?? name}” again. ${setting ? `The setting “${setting.name}”` : 'Something there'} is not right any more.`
+    }
     const surface = this.#nameOf(step.to ?? step.target)
     const isCounted = step.check.type !== 'done' && step.check.property === 'placed'
     if (this.#checks!.stays(step) && !isCounted && (!step.to || this.#checks!.placed(step) > 0))

@@ -2,33 +2,48 @@
 import { expect, it } from 'vitest'
 import { library, play } from './play'
 
+const DRAWINGS = ['bar-chart', 'graph-board', 'tile-grid', 'grid-board']
+
 it(
   'no lab ends, and no task counts a step, while a drawing was changed after its step',
   { timeout: 120_000 },
   async () => {
-    let steps = 0
-    const missed: string[] = []
+    const wrong: string[] = []
+    let tried = 0
     for (const [id, { course, labs, assessments }] of library.courses) {
       const tasks = [...assessments.values()].flatMap(({ items, place }) =>
         items.flatMap((item) => (item.type === 'task' ? [{ ...item, place }] : [])),
       )
       for (const each of [...labs.values(), ...tasks]) {
-        const equipment = each.materials.map((material) => material.equipment ?? '')
-        if (
-          !['bar-chart', 'graph-board', 'tile-grid', 'grid-board'].some((name) => equipment.includes(name))
-        )
-          continue
+        const drawings = each.materials.filter(({ equipment = '' }) => DRAWINGS.includes(equipment))
+        const steps = each.stages
+          .flatMap((stage) => stage.steps)
+          .filter(
+            ({ action, target, check, stays }) =>
+              action === 'set' &&
+              check.type !== 'done' &&
+              stays === undefined &&
+              drawings.some((material) => material.id === target),
+          )
+        if (!steps.length) continue
         const { drawn } = await play(course, each, each.place, 'private')
-        for (const step of drawn) {
-          steps++
-          const { noticed, problems } = await play(course, each, each.place, 'private', step)
-          if (!noticed) missed.push(`${id}/${each.id}#${step}`)
+        for (const [i, step] of steps.entries()) {
+          const name = `${id}/${each.id}#${step.id}`
+          if (!drawn.includes(step.id)) {
+            // Only a later step that draws something else there lets it go.
+            if (!steps.slice(i + 1).some(({ target }) => target === step.target))
+              wrong.push(`${name} is free`)
+            continue
+          }
+          tried++
+          const { noticed, problems } = await play(course, each, each.place, 'private', step.id)
+          if (!noticed) wrong.push(name)
           else if (problems.includes('does not end after it was put right'))
-            missed.push(`${id}/${each.id}#${step} does not end`)
+            wrong.push(`${name} does not end`)
         }
       }
     }
-    expect(missed).toEqual([])
-    expect(steps).toBeGreaterThan(250)
+    expect(wrong).toEqual([])
+    expect(tried).toBeGreaterThan(250)
   },
 )

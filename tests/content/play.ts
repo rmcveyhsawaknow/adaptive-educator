@@ -407,21 +407,27 @@ export function studyIn(materials: Lab['materials']): StudyRequest | undefined {
 /** Sets what a step has set to something wrong. Returns how to put it right again. */
 function slip(world: World, { target, check }: ProcedureStep): () => void {
   const { controls = [] } = world.thing(target)
-  const numbers = controls.filter((control) => control.type === 'number')
   const property = 'property' in check ? check.property : ''
-  const control = numbers.find((one) => one.property === property) ?? numbers[0]!
-  const right = world.value(target, control.property) as number
-  world.pointAt(target)
-  world.set(target, control.property, right === control.min ? control.max : control.min)
-  return () => {
+  const numbers = controls.filter((control) => control.type === 'number')
+  const own = numbers.filter((control) => control.property === property)
+  const before = world.value(target, property)
+  const set = (name: string, value: number) => {
     world.pointAt(target)
-    world.set(target, control.property, right)
+    world.set(target, name, value)
   }
+  // An area, for example, follows from several settings, and not every one of them is free.
+  for (const control of own.length ? own : numbers) {
+    const right = world.value(target, control.property) as number
+    set(control.property, right === control.min ? control.max : control.min)
+    if (world.value(target, property) !== before) return () => set(control.property, right)
+    set(control.property, right)
+  }
+  throw new Error(`nothing changes ${property} of ${target}`)
 }
 
 /**
  * Plays a lab or a practical task from start to end, by its steps. Returns everything that went wrong. After the step
- * `slipAfter`, the learner changes what it has set by mistake.
+ * `slipAfter`, the learner changes what it has set by mistake, just before the last step.
  */
 export async function play(
   course: Pick<Course, 'id' | 'environment'>,
@@ -463,6 +469,7 @@ export async function play(
   // What is drawn has to be right at the end, although no step says so.
   const checks = new StepChecks(world, asked)
   const drawn = asked.filter((step) => step.stays === undefined && checks.stays(step)).map(({ id }) => id)
+  const slipped = asked.find(({ id }) => id === slipAfter)
   let putRight = () => {}
   let isOver = false
   for (const [index, step] of stages.flatMap(({ steps }) => steps).entries()) {
@@ -473,15 +480,18 @@ export async function play(
     else if (problem || !session.isDone(step.id))
       problems.push(`${step.id}: ${problem ?? session.feedback?.text ?? 'not done'}`)
     if (problems.length) break
-    if (step.id !== slipAfter) continue
+    if (!slipped || index !== Math.max(asked.indexOf(slipped), asked.length - 2)) continue
     // The Check of the last step ends a lab. A task goes on until the learner hands it in.
     isOver = session.result !== undefined
-    putRight = slip(world, step)
+    putRight = slip(world, slipped)
   }
-  if (slipAfter) {
+  if (slipped) {
     const passed = () => session.result?.passed === true
-    // Either it was noticed on the way, or it has to be before the end.
-    const noticed = problems.length > 0 || ((isOver || !passed()) && !task.passed.includes(slipAfter))
+    // A look at the same drawing can be the last step, and notices it as well. Otherwise the step opens again.
+    const last = asked.at(-1)!
+    const isSeen = problems.length > 0 && last.action === 'inspect' && last.target === slipped.target
+    const isOpen = !problems.length && !passed() && !session.isDone(slipped.id)
+    const noticed = (isOver || isSeen || isOpen) && !task.passed.includes(slipped.id)
     if (!problems.length && !isOver) {
       putRight()
       session.check()
