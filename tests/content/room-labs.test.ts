@@ -854,6 +854,33 @@ Object.assign(LABS, {
       ],
     ),
   },
+  'four vital signs, and the one to repeat': {
+    environment: { kind: 'science', room: 'clinic', bay: 'bed-one' },
+    lab: lab(
+      [
+        material('rub', 'hand-rub'),
+        material('patient', 'training-manikin', { values: { pulse: 76, 'odd-oxygen': 84 } }),
+        material('thermometer', 'digital-thermometer'),
+        material('watch', 'pulse-watch'),
+        material('cuff', 'pressure-cuff'),
+        material('clip', 'finger-sensor'),
+        material('record', 'bedside-record'),
+      ],
+      [
+        step('clean', 'set', 'rub', { check: range('seconds', 20, 60) }),
+        step('arm-up', 'set', 'patient', { check: equals('arm', 'on-a-pillow') }),
+        step('warmth', 'measure', 'patient', {
+          with: 'thermometer',
+          check: range('temperature', 98, 98.8),
+        }),
+        step('beats', 'measure', 'patient', { with: 'watch', check: range('pulse', 73, 79) }),
+        step('pressure', 'measure', 'patient', { with: 'cuff', check: range('systolic', 112, 120) }),
+        step('first-oxygen', 'measure', 'patient', { with: 'clip', check: range('oxygen', 84, 84) }),
+        step('mark', 'set', 'record', { check: equals('repeat', 'oxygen') }),
+        step('again', 'measure', 'patient', { with: 'clip', check: range('oxygen', 95, 100) }),
+      ],
+    ),
+  },
 } satisfies typeof LABS)
 
 describe('equipment in a lab', () => {
