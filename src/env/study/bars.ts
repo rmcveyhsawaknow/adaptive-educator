@@ -27,6 +27,8 @@ export interface Bars {
   element: HTMLElement
   /** How much of the picture they take at the bottom, in pixels. */
   readonly height: number
+  /** How much of the picture the buttons that turn the model take at its side, in pixels. */
+  readonly side: number
   /** Where the first of them starts, below what the page has at the top. */
   readonly top: number
   dispose(): void
@@ -63,6 +65,8 @@ export function mountBars(world: World, id: string, model: StudyModel, orbit: St
     'study-turn',
     button('⟲', () => orbit.step('left'), 'Turn the model to the left'),
     button('⟳', () => orbit.step('right'), 'Turn the model to the right'),
+    button('⤒', () => orbit.step('up'), 'Look at the model from higher up'),
+    button('⤓', () => orbit.step('down'), 'Look at the model from lower down'),
     button('+', () => orbit.step('closer'), 'Come closer to the model'),
     button('−', () => orbit.step('back'), 'Go back from the model'),
     button('⌂', () => orbit.reset(), 'Turn the model back to the front'),
@@ -88,6 +92,9 @@ export function mountBars(world: World, id: string, model: StudyModel, orbit: St
     element,
     get height() {
       return hidden.offsetHeight
+    },
+    get side() {
+      return turnBar.offsetWidth
     },
     get top() {
       return turnBar.offsetTop

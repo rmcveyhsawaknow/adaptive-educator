@@ -252,7 +252,7 @@ Route: `settings`, page `states`. For parents and teachers. It shows how the cou
 - **The way in** is a button on the page for grown-ups and a line in Settings, which also works before anyone is set up. Nothing on Today, Courses or Paths leads here.
 - **Two lists** at the top: the state, and the grades. Both are native `select` elements with a visible label. The state starts empty and the grades start at All. They are not filled in from the learner.
 - **The order below them** is coverage by subject, what the state tests, what it asks to graduate, the links to its department of education, and how we checked.
-- **Four words** say how well something is covered: Covered, Partly, Not covered yet, Not checked. Each has its own icon shape. Not checked is never shown as zero.
+- **Four words** say how well something is covered: Covered, Partly, Not covered yet, Not checked. Each has its own icon shape. Not checked is never shown as zero. A subject whose standards we did not find on the state's pages says Not found instead. While any standard is not checked, a line above the subjects says that the comparison goes on.
 - **A subject opens in place.** It lists the grades, then what is missing, then the courses that cover the rest.
 - **Counts** are state standards that published courses teach and test, out of all state standards in that subject and grade. If the total is not known, the page gives no count and no word other than Not checked.
 - **Every fact** has its official link and the day it was read. A fact that was not found says so. One read more than a year ago says that it may have changed. A test or rule that is about to change names the school year.

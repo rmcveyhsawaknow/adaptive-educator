@@ -72,6 +72,10 @@ const facts = (id: string, name: string, over: object = {}) => ({
 const LIST = {
   tx: facts('tx', 'Texas'),
   ut: facts('ut', 'Utah', {
+    standards: {
+      ...facts('ut', 'Utah').standards,
+      science: { status: 'not-found', looked: [read.source], checked: '2026-12-27' },
+    },
     coverage: {
       compared: '2026-12-28',
       subjects: {
@@ -114,7 +118,7 @@ const heading = (page: Page, name: string, level?: number) =>
 test('a parent finds what a state asks for, before anyone is set up', async ({ page }) => {
   await serve(page)
   await page.goto(`${DEV_URL}/#settings`)
-  await page.getByRole('link', { name: 'State standards and tests' }).click()
+  await page.getByRole('link', { name: 'How our courses fit your state' }).click()
   await expect(heading(page, 'State standards', 1)).toBeVisible()
   await expect(state(page)).toHaveValue('')
   await expect(state(page).getByRole('option')).toHaveCount(52)
@@ -241,6 +245,7 @@ test('a compared state shows what is covered, what is missing and by which cours
   await state(page).selectOption('Utah')
   await expect(heading(page, 'How our courses fit Utah', 2)).toBeVisible()
   await expect(page.getByText('We have not compared our courses with this state yet.')).toBeHidden()
+  await expect(page.getByText('We are still comparing our courses')).toBeVisible()
   const math = page
     .locator('.state-opening')
     .filter({ has: page.getByRole('button', { name: 'Math', exact: true }) })
@@ -266,12 +271,17 @@ test('a compared state shows what is covered, what is missing and by which cours
       'Not covered yet',
       'No state standards',
     ])
+    const science = table
+      .getByRole('row')
+      .filter({ has: page.getByRole('rowheader', { name: 'Science', exact: true }) })
+    await expect(science.getByRole('cell')).toHaveText(Array(4).fill('Not found'))
   }
 
-  // The WCAG checks of every screen use the real facts, which have no coverage yet.
+  // The WCAG checks of every screen use the real facts, where nothing may be missing.
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
 
   await page.getByLabel('Grades', { exact: true }).selectOption('6-8')
   await expect(math.getByText('0 of 2 state standards covered, 2 not covered yet.').first()).toBeVisible()
+  await expect(page.getByText('We are still comparing our courses')).toBeHidden()
   await expect(table).toBeHidden()
 })

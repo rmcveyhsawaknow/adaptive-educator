@@ -272,7 +272,7 @@ async function report(
       el(
         'a',
         { class: 'button plain', href: hrefTo({ name: 'settings', id: 'states' }) },
-        'State standards and tests',
+        'How our courses fit your state',
       ),
     grownUps && (await fieldsLink(context, undefined, { name: 'fields', id: FOR_GROWN_UPS })),
     el('small', {}, 'This is only on this device.'),

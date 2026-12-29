@@ -1,0 +1,430 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "grains-water-and-air",
+  "title": "Grains, water and air",
+  "summary": "Sort a soil into its three parts, and describe it with a few numbers.",
+  "skills": ["engineering.civil.soil"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 23,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "No data sheet",
+      "body": "Steel comes with a data sheet. The ground does not. You get what lies there: sand here, clay ten steps away, and an old river bed below. Yet every house, road and dam stands on it. So before you build, you must ask the soil who it is."
+    },
+    {
+      "id": "licence",
+      "type": "text",
+      "title": "What this course can do",
+      "body": "This course prepares you for study and for exams. It does not make anyone a licensed engineer. For real work that people depend on, a qualified engineer checks and signs."
+    },
+    {
+      "id": "parts-pic",
+      "type": "image",
+      "title": "Three in one",
+      "image": {
+        "src": "media/three-parts.svg",
+        "alt": "One cubic meter of soil, sorted into its parts. Air takes 0.16 m³. Water takes 0.24 m³ and has 240 kg. Grains take 0.60 m³ and have 1,590 kg."
+      },
+      "body": "**Soil** is grains with gaps between them. In the gaps are water and air. The picture sorts 1 m³ of soil into these three. In truth they are mixed, of course."
+    },
+    {
+      "id": "void-ratio",
+      "type": "math",
+      "title": "Two numbers for a soil",
+      "tex": "e = \\frac{V_{\\text{gaps}}}{V_{\\text{grains}}}, \\quad w = \\frac{m_{\\text{water}}}{m_{\\text{grains}}}",
+      "spoken": "e equals the volume of the gaps over the volume of the grains. w equals the mass of the water over the mass of the grains.",
+      "body": "The **void ratio** $e$ says how loose a soil is. The **water content** $w$ says how wet it is. Look out: both compare with the *grains*, and not with the whole. So both may be larger than 1.",
+      "sources": ["soils"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How loose, how wet and how heavy is the soil in the picture?",
+      "work": [
+        "Gaps: $0.16 + 0.24 = 0.40$ m³. So $e = 0.40 \\div 0.60 = 0.67$.",
+        "$w = 240 \\div 1{,}590 = 0.15$, or 15%.",
+        "Weight: $(1{,}590 + 240) \\times 9.81 = 17{,}950$ N."
+      ],
+      "answer": "A void ratio of 0.67, a water content of 15%, and a **unit weight** of 18 kN for each cubic meter."
+    },
+    {
+      "id": "try-void",
+      "type": "check",
+      "title": "How loose is it?",
+      "item": {
+        "id": "void-sample",
+        "type": "numeric",
+        "skills": ["engineering.civil.soil"],
+        "prompt": "In 1 m³ of sand, the grains take 0.625 m³. How large is the void ratio?",
+        "answer": 0.6,
+        "hints": [
+          {
+            "text": "How large are the gaps?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The gaps take $1 - 0.625 = 0.375$ m³. $0.375 \\div 0.625 = 0.6$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 0.375,
+            "feedback": "This compares the gaps with the whole. Compare them with the grains."
+          },
+          {
+            "answer": 1.67,
+            "feedback": "Divide the other way around."
+          },
+          {
+            "answer": 1.667,
+            "feedback": "Divide the other way around."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "void-easy",
+          "type": "numeric",
+          "skills": ["engineering.civil.soil"],
+          "prompt": "In a sample, the grains take 400 cm³, and the gaps take 200 cm³. How large is the void ratio?",
+          "answer": 0.5,
+          "hints": [
+            {
+              "text": "Gaps divided by grains.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$200 \\div 400 = 0.5$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "Divide the other way around."
+            },
+            {
+              "answer": 0.33,
+              "feedback": "This compares with the whole. Compare with the grains."
+            },
+            {
+              "answer": 0.333,
+              "feedback": "This compares with the whole. Compare with the grains."
+            }
+          ]
+        },
+        {
+          "id": "void-back",
+          "type": "numeric",
+          "skills": ["engineering.civil.soil"],
+          "prompt": "A dense gravel has a void ratio of 0.25. How many percent of its *whole* volume are gaps?",
+          "answer": 20,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "How large is the whole, if the grains take 1 m³?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "For each 1 m³ of grains there are 0.25 m³ of gaps. $0.25 \\div 1.25 = 20\\%$.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 25,
+              "feedback": "This compares with the grains. The question asks for the whole."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-wet",
+      "type": "check",
+      "title": "How wet is it?",
+      "item": {
+        "id": "wet-sample",
+        "type": "numeric",
+        "skills": ["engineering.civil.soil"],
+        "prompt": "You dig up 230 g of damp soil. After a night in the oven, 200 g are left. How large is the water content, in percent?",
+        "answer": 15,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Compare the water with the dry grains.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "30 g of water were in 200 g of grains. $30 \\div 200 = 15\\%$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 13,
+            "feedback": "Compare with the dry grains, and not with the damp soil."
+          },
+          {
+            "answer": 30,
+            "feedback": "This is the water in grams."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "wet-easy",
+          "type": "numeric",
+          "skills": ["engineering.civil.soil"],
+          "prompt": "A sample has 500 g of dry grains and 50 g of water. How large is the water content, in percent?",
+          "answer": 10,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Water divided by dry grains.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$50 \\div 500 = 0.1$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 9.1,
+              "feedback": "Divide by the grains only, and not by the whole."
+            }
+          ]
+        },
+        {
+          "id": "wet-add",
+          "type": "numeric",
+          "skills": ["engineering.civil.soil"],
+          "prompt": "Soil for a dam should have a water content of 12%. The soil on the truck has 2,000 kg of grains and a water content of 8%. How many liters of water must you add?",
+          "answer": 80,
+          "unit": "L",
+          "hints": [
+            {
+              "text": "How many percent are missing, and of what?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4% of 2,000 kg are 80 kg, and 1 kg of water is 1 L.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 240,
+              "feedback": "This is all of the water. Some of it is there already."
+            },
+            {
+              "answer": 160,
+              "feedback": "This is the water that is there already."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-heavy",
+      "type": "check",
+      "title": "How heavy is it?",
+      "item": {
+        "id": "heavy-cube",
+        "type": "numeric",
+        "skills": ["engineering.civil.soil"],
+        "prompt": "1 m³ of soil holds 1,600 kg of grains and 200 kg of water. How large is its unit weight, in kN for each cubic meter? Round to one decimal place.",
+        "answer": 17.7,
+        "unit": "kN",
+        "hints": [
+          {
+            "text": "The water counts, too.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$1{,}800 \\times 9.81 = 17{,}658$ N.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 15.7,
+            "feedback": "You left out the water."
+          },
+          {
+            "answer": 17658,
+            "feedback": "This is in newtons."
+          },
+          {
+            "answer": 1800,
+            "feedback": "This is the mass in kilograms."
+          }
+        ],
+        "tolerance": 0.06
+      },
+      "others": [
+        {
+          "id": "heavy-easy",
+          "type": "numeric",
+          "skills": ["engineering.civil.soil"],
+          "prompt": "1 m³ of soil has a mass of 2,000 kg. What does it weigh, in kilonewtons? Round to one decimal place.",
+          "answer": 19.6,
+          "unit": "kN",
+          "hints": [
+            {
+              "text": "Mass times 9.81.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$2{,}000 \\times 9.81 = 19{,}620$ N.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 19620,
+              "feedback": "This is in newtons."
+            }
+          ],
+          "tolerance": 0.06
+        },
+        {
+          "id": "heavy-soaked",
+          "type": "numeric",
+          "skills": ["engineering.civil.soil"],
+          "prompt": "Look at the soil in the picture again: 1,590 kg of grains, and gaps of 0.40 m³. After a flood, water fills *all* of the gaps. How large is the unit weight now, in kN for each cubic meter? Round to one decimal place.",
+          "answer": 19.5,
+          "unit": "kN",
+          "hints": [
+            {
+              "text": "How much water fits into the gaps?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$1{,}590 + 400 = 1{,}990$ kg. $1{,}990 \\times 9.81 = 19{,}522$ N.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 18,
+              "feedback": "This is the soil before the flood."
+            },
+            {
+              "answer": 21.9,
+              "feedback": "You added 400 kg to the water that was there. All in all, only 400 kg fit in."
+            },
+            {
+              "answer": 15.6,
+              "feedback": "You left out the water."
+            }
+          ],
+          "tolerance": 0.06
+        }
+      ]
+    },
+    {
+      "id": "sizes",
+      "type": "text",
+      "title": "How large are the grains?",
+      "body": "Then look at the size of the grains. In the handbook of the Department of Agriculture, **gravel** has 75 to 4.75 mm, and **sand** has 4.75 to 0.075 mm. All that is smaller counts as **fines**: silt and clay. You cannot see single grains of clay with your eyes.",
+      "sources": ["soils"]
+    },
+    {
+      "id": "try-size",
+      "type": "check",
+      "title": "Sand, or not?",
+      "item": {
+        "id": "size-which",
+        "type": "choice",
+        "skills": ["engineering.civil.soil"],
+        "prompt": "Engineers shake 1 kg of dry soil through a sieve with holes of 0.075 mm. 820 g fall through. What kind of soil is it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "mostly fines, such as silt and clay"
+          },
+          {
+            "id": "b",
+            "text": "mostly sand, with some gravel in it",
+            "feedback": "Sand does not fit through these holes."
+          },
+          {
+            "id": "c",
+            "text": "mostly gravel",
+            "feedback": "Gravel is far larger than these holes."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does not fit through holes of 0.075 mm?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What falls through is smaller than 0.075 mm, so it counts as fines.",
+        "difficulty": 3.2,
+        "sources": ["soils"]
+      },
+      "others": [
+        {
+          "id": "size-easy",
+          "type": "choice",
+          "skills": ["engineering.civil.soil"],
+          "prompt": "Which grain counts as sand?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one of 20 mm",
+              "feedback": "This is gravel."
+            },
+            {
+              "id": "b",
+              "text": "one of 0.01 mm",
+              "feedback": "This belongs to the fines."
+            },
+            {
+              "id": "c",
+              "text": "one of 1 mm"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look at the two limits of sand.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Sand has grains between 4.75 and 0.075 mm.",
+          "difficulty": 2.7,
+          "sources": ["soils"]
+        },
+        {
+          "id": "size-share",
+          "type": "numeric",
+          "skills": ["engineering.civil.soil"],
+          "prompt": "You sieve 500 g of dry soil. 60 g stay on the sieve with holes of 4.75 mm. 90 g fall through the one with 0.075 mm. How many percent of the soil are sand?",
+          "answer": 70,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "What lies between the two sieves?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$500 - 60 - 90 = 350$ g lie between the two sieves. $350 \\div 500 = 70\\%$.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 350,
+              "feedback": "This is in grams."
+            },
+            {
+              "answer": 30,
+              "feedback": "This is all that is *not* sand."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "press",
+      "type": "text",
+      "title": "Press it down",
+      "body": "Loose soil is weak, and it sinks. So builders spread fill in thin layers, and press down each one with a heavy roller. This is **compaction**. It makes the soil stronger, and it sinks less later. It works best at one water content, and that is different for each soil. So builders spray water on fill that is too dry, and let wet fill dry first.",
+      "sources": ["soils"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Who carries the load?”. The grains, or the water between them?"
+    }
+  ]
+}

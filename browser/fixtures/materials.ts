@@ -152,3 +152,10 @@ export const FINDINGS: Lab['materials'] = [
   { id: 'plant-row', name: 'Row', equipment: 'row' },
   ...['seed', 'sprout', 'flower'].map((name) => material(`picture-${name}`)),
 ]
+
+/** A bench with many settings and choices. */
+export const PHOTONS: Lab['materials'] = [
+  material('laser-goggles'),
+  material('data-logger'),
+  material('photon-bench', 1, { drift: 100 }, 'bench'),
+]

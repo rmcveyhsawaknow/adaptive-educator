@@ -92,12 +92,19 @@ export function coverageOfState(
     const title = links.documents.join('; ')
     const link = known.documents.find((document) => plain(document.title) === plain(title))?.link
     const placed = new Set<string>()
-    const entries = Object.entries(links.standards).flatMap(([key, { codes, repeated = [] }]) => {
+    const groups = Object.entries(links.standards).map(([key, { codes, repeated = [] }]) => {
       // A code that a state uses for several grades counts once, with the first of them.
       const own = codes.filter((code) => !placed.has(code))
       own.forEach((code) => placed.add(code))
-      const found = own.filter((code) => marks.has(code))
-      if (found.length === 0) return []
+      const grades = key === '9-12' ? [9, 10, 11, 12] : key.split(',').map(Number)
+      return { grades, own, repeated, found: own.filter((code) => marks.has(code)) }
+    })
+    const compared = new Set(groups.flatMap(({ grades, found }) => (found.length > 0 ? grades : [])))
+    const entries = groups.flatMap(({ grades, own, repeated, found }) => {
+      // The page says by itself that a grade was not compared. It cannot know of more standards for a grade that
+      // was, so those stay here, with nothing compared.
+      if (found.length === 0 && (own.length === 0 || !grades.some((grade) => compared.has(grade))))
+        return []
       // Nobody can say which of the standards behind a repeated code is meant.
       const markOf = (code: string): Mark => {
         const { mark } = marks.get(code)!
@@ -107,7 +114,7 @@ export function coverageOfState(
       const courses = [...new Set(found.flatMap((code) => [...marks.get(code)!.courses]))].sort()
       return [
         {
-          grades: key === '9-12' ? [9, 10, 11, 12] : key.split(',').map(Number),
+          grades,
           document: { title: title.slice(0, 200), ...(link && { link }) },
           ...(OLDER[subject]?.includes(crosswalk.id) && { older: true as const }),
           total: own.length,

@@ -42,7 +42,7 @@ describe('the town map', () => {
       [4, 1],
     ])
     // Over the river, in both directions
-    expect(world.actions.find(({ id }) => id === 'raise.across:flats')!.label).toBe('Move it to the east')
+    expect(world.actions.find(({ id }) => id === 'raise.across:flats')!.label).toBe('Move it to the right')
     expect(world.perform('raise.across:flats').message).toMatch(
       /^The flats is on D1\. It changed places with the school, which is now on B1\./,
     )
@@ -56,7 +56,7 @@ describe('the town map', () => {
   it('tells where a piece is, what is beside it and how far the homes are', () => {
     const world = town()
     for (const id of ['home', 'school', 'park']) put(world, id)
-    expect(move(world, 'school', 1, 2)).toContain('The school is on A2. Beside it: the home to the north.')
+    expect(move(world, 'school', 1, 2)).toContain('The school is on A2. Next to it: the home above it.')
     expect(move(world, 'park', 6, 4)).toContain('The park is on F4. The nearest home is 8 blocks away.')
     expect(world.value('map', 'farthest-park')).toBe(8)
     expect(world.value('map', 'nearest-park')).toBe(8)

@@ -8,6 +8,7 @@ import { COLOR, contactShadows, Kit, SIZE } from '../look'
 import { loadShapes } from './asset'
 import { StudyCover } from './cover'
 import { Finishes } from './finish'
+import { StudyLamp } from './lamp'
 import { advance, speed } from './model'
 import { StudyOrbit } from './orbit'
 import { StudyModelView } from './view'
@@ -20,7 +21,7 @@ import type { StudyRequest } from './world'
 const FILL = { across: 0.72, up: 0.66 }
 /** Half of the narrowest picture, as in `InteractionView`, in radians. */
 const HALF_ACROSS = (24 * Math.PI) / 180
-/** From how far above the learner looks at it, in radians. */
+/** From how far above the learner looks at it, in radians, unless the model says it. */
 const TILT = 0.2
 /** Turned a little, so that it does not look flat. */
 const TURN = -0.35
@@ -116,7 +117,7 @@ export async function addStudyModel(
       : undefined
 
   const orbit = new StudyOrbit(
-    TILT,
+    model.tilt ?? TILT,
     () => world.station === STUDY_STAND,
     (subject) => subject === id || partOf(subject) !== undefined,
   )
@@ -152,6 +153,8 @@ export async function addStudyModel(
     radius = wide / 2
     away = Math.max(size.y / 2 / Math.tan(halfUp) / FILL.up, wide / 2 / Math.tan(HALF_ACROSS) / FILL.across)
     aim.copy(center)
+    // Lower than the top of the stand, a press of the button would change nothing.
+    orbit.lowest = Math.asin(Math.max(-1, (0.03 - lift - size.y / 2) / away))
     stand()
   }
 
@@ -180,10 +183,11 @@ export async function addStudyModel(
   }
 
   let cover: StudyCover | undefined
+  const lamp = new StudyLamp(scene)
 
   return {
     ...environment,
-    inset: () => cover?.closeUp,
+    inset: () => (place.visible ? cover?.closeUp : undefined),
     cover(overlay) {
       cover = new StudyCover(world, id, model, view, orbit, scene, camera)
       overlay.append(cover.element)
@@ -193,14 +197,17 @@ export async function addStudyModel(
       }
     },
     update(frame) {
+      lamp.leave()
       environment.update?.(frame)
       place.visible = world.station === STUDY_STAND
       if (cover) cover.element.hidden = !place.visible
       if (!place.visible) {
         orbit.reset()
         orbit.update(0, true)
+        cover?.rest()
         return
       }
+      lamp.come(center, radius)
       const { delta, reducedMotion } = frame
       const running = world.value(id, 'running') === true
       const step = number('step')

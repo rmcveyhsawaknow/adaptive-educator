@@ -1,0 +1,618 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "oil-gas-and-heat-check",
+  "minutes": 36,
+  "title": "Show what you can do",
+  "summary": "Sixteen questions about oil and gas, turbines, ground heat and carbon capture, and one task at the turbine.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-source",
+      "type": "choice",
+      "skills": ["science.energy-systems.fossil-fuels"],
+      "prompt": "What is most crude oil made from?",
+      "options": [
+        {
+          "id": "a",
+          "text": "tiny living things of ancient seas"
+        },
+        {
+          "id": "b",
+          "text": "dinosaurs that sank into swamps",
+          "feedback": "Hardly any of it."
+        },
+        {
+          "id": "c",
+          "text": "rock that melted deep in the Earth",
+          "feedback": "Melted rock holds no hydrocarbons."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What lived in huge numbers in the sea?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Mud covered them, and heat turned them into oil.",
+      "difficulty": 2.4,
+      "sources": ["eia-oil"]
+    },
+    {
+      "id": "check-window",
+      "type": "numeric",
+      "skills": ["science.energy-systems.fossil-fuels"],
+      "prompt": "The surface is 20 °C, and it gets 20 °C warmer with each kilometer. How deep, in kilometers, does the oil window end? It ends at 120 °C.",
+      "answer": 5,
+      "unit": "km",
+      "hints": [
+        {
+          "text": "How many degrees are missing at the surface?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "(120 − 20) ÷ 20 = 5.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "Take away the 20 °C of the surface first."
+        },
+        {
+          "answer": 2,
+          "feedback": "This is where the window begins, at 60 °C."
+        },
+        {
+          "answer": 100,
+          "feedback": "These are degrees. Divide by 20."
+        },
+        {
+          "answer": 7,
+          "feedback": "Take the 20 °C away. Do not add it."
+        }
+      ]
+    },
+    {
+      "id": "check-seep",
+      "type": "choice",
+      "skills": ["science.energy-systems.fossil-fuels"],
+      "prompt": "In some places, oil seeps out at the surface by itself. What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The oil formed right there, in the soil.",
+          "feedback": "It is far too cool there."
+        },
+        {
+          "id": "b",
+          "text": "No dense layer has stopped the oil on its way up."
+        },
+        {
+          "id": "c",
+          "text": "The oil is heavier than water and was pushed out.",
+          "feedback": "It is lighter."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which of the four things is missing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The trap is missing or has a crack.",
+      "difficulty": 2.9,
+      "sources": ["earle-fossil"]
+    },
+    {
+      "id": "check-refinery",
+      "type": "numeric",
+      "skills": ["science.energy-systems.fossil-fuels"],
+      "prompt": "A refinery takes in 50,000 barrels a day. Each gives 12.5 gallons of diesel. A truck takes 125 gallons. How many trucks can fill up?",
+      "answer": 5000,
+      "unit": "trucks",
+      "hints": [
+        {
+          "text": "How many gallons of diesel are there in all?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "50,000 × 12.5 ÷ 125 = 5,000.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 625000,
+          "feedback": "These are gallons."
+        },
+        {
+          "answer": 400,
+          "feedback": "Do not forget the 12.5 gallons of each barrel."
+        },
+        {
+          "answer": 16800,
+          "feedback": "Only 12.5 of the 42 gallons become diesel."
+        },
+        {
+          "answer": 50000,
+          "feedback": "Multiply by 12.5, too."
+        }
+      ]
+    },
+    {
+      "id": "check-crack",
+      "type": "choice",
+      "skills": ["science.energy-systems.fossil-fuels"],
+      "prompt": "After distillation, a refinery has too much heavy oil and too little gasoline. What does it do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It runs the heavy oil through the column a second time.",
+          "feedback": "It would come out at the bottom again."
+        },
+        {
+          "id": "b",
+          "text": "It mixes the heavy oil into the gasoline.",
+          "feedback": "No engine could use this."
+        },
+        {
+          "id": "c",
+          "text": "It cracks the long molecules."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which step changes the molecules?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Sorting again changes nothing. The molecules themselves have to be split.",
+      "difficulty": 3.4,
+      "sources": ["eia-refine"]
+    },
+    {
+      "id": "check-order",
+      "type": "choice",
+      "skills": ["science.energy-systems.gas-turbines"],
+      "prompt": "In which order does the air pass through a gas turbine?",
+      "options": [
+        {
+          "id": "a",
+          "text": "turbine, cans, compressor",
+          "feedback": "The other way around."
+        },
+        {
+          "id": "b",
+          "text": "compressor, cans, turbine"
+        },
+        {
+          "id": "c",
+          "text": "cans, compressor, turbine",
+          "feedback": "The air is squeezed before the gas burns."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens to the air first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Squeeze, burn, push.",
+      "difficulty": 2.4,
+      "sources": ["doe-gt"]
+    },
+    {
+      "id": "check-net",
+      "type": "numeric",
+      "skills": ["science.energy-systems.gas-turbines"],
+      "prompt": "A turbine gives 300 megawatts. Half of this drives the compressor. The fuel gives 500 megawatts of heat. What is the efficiency in percent?",
+      "answer": 30,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "How much is left for the generator?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "300 ÷ 2 = 150, and 150 ÷ 500 = 0.3.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 60,
+          "feedback": "The compressor takes half."
+        },
+        {
+          "answer": 150,
+          "feedback": "These are megawatts. Divide by the heat."
+        },
+        {
+          "answer": 50,
+          "feedback": "This is the share of the compressor."
+        },
+        {
+          "answer": 0.3,
+          "feedback": "Write it in percent."
+        }
+      ]
+    },
+    {
+      "id": "check-hot",
+      "type": "choice",
+      "skills": ["science.energy-systems.gas-turbines"],
+      "prompt": "Why do makers want hotter gas in the turbine?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hot gas is easier to squeeze.",
+          "feedback": "It is harder. And the air is squeezed before."
+        },
+        {
+          "id": "b",
+          "text": "Hot gas keeps the blades clean.",
+          "feedback": "It does not."
+        },
+        {
+          "id": "c",
+          "text": "The gas gives back more work than the squeezing took."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What pays for the work of the compressor?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The gap between the two is what the generator gets.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "check-cc",
+      "type": "numeric",
+      "skills": ["science.energy-systems.gas-turbines"],
+      "prompt": "A gas turbine turns 36% of the heat into power. The other 64% go into the exhaust. A steam turbine turns a quarter of this into power. How efficient is the whole plant, in percent?",
+      "answer": 52,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "What does the steam turbine add?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A quarter of 64 is 16, and 36 + 16 = 52.",
+      "difficulty": 2.9,
+      "sources": ["mit-gt"],
+      "mistakes": [
+        {
+          "answer": 61,
+          "feedback": "A quarter of 64 is 16. The quarter counts only for the heat that is left."
+        },
+        {
+          "answer": 16,
+          "feedback": "This is only the steam turbine."
+        },
+        {
+          "answer": 9,
+          "feedback": "Do not multiply the two. Add them."
+        },
+        {
+          "answer": 100,
+          "feedback": "Only a quarter of the exhaust heat becomes power."
+        }
+      ]
+    },
+    {
+      "id": "check-peak",
+      "type": "choice",
+      "skills": ["science.energy-systems.gas-turbines"],
+      "prompt": "What does a combined cycle have that a simple gas turbine does not have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a boiler that uses the hot exhaust"
+        },
+        {
+          "id": "b",
+          "text": "a second fuel for the night",
+          "feedback": "It needs only one."
+        },
+        {
+          "id": "c",
+          "text": "a compressor on its own shaft",
+          "feedback": "A compressor is in both."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happens to the hot gas?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The boiler makes steam for a second turbine.",
+      "difficulty": 2.4,
+      "sources": ["ge-cc"]
+    },
+    {
+      "id": "check-leak",
+      "type": "numeric",
+      "skills": ["science.energy-systems.gas-turbines"],
+      "prompt": "A gas company delivers 990 tons of methane, and 10 more tons leak. Over 20 years, a leaked ton counts as 80 tons of CO₂. Burning a ton gives 2.75 tons. How many percent does the leak add to the effect of the burned gas? Round to a whole number.",
+      "answer": 29,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Find both effects in tons of CO₂.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "10 × 80 = 800, and 990 × 2.75 = 2,722.5. Then 800 ÷ 2,722.5 = 0.294.",
+      "difficulty": 3.4,
+      "sources": ["stanford-leak"],
+      "mistakes": [
+        {
+          "answer": 1,
+          "feedback": "This compares the masses, and not the effects."
+        },
+        {
+          "answer": 23,
+          "feedback": "Compare with the burned gas alone, and not with the sum."
+        },
+        {
+          "answer": 800,
+          "feedback": "These are tons. Compare them with the burned gas."
+        },
+        {
+          "answer": 29.4,
+          "feedback": "Round to a whole number."
+        },
+        {
+          "answer": 81,
+          "feedback": "Burning each ton gives 2.75 tons of CO₂."
+        }
+      ]
+    },
+    {
+      "id": "check-geo",
+      "type": "choice",
+      "skills": ["science.energy-systems.geothermal-and-capture"],
+      "prompt": "Where does a geothermal plant get its heat?",
+      "options": [
+        {
+          "id": "a",
+          "text": "from gas that comes up with the hot water",
+          "feedback": "It may bring up a little gas, but it does not run on it."
+        },
+        {
+          "id": "b",
+          "text": "from hot rock deep in the ground"
+        },
+        {
+          "id": "c",
+          "text": "from sunlight that warms the soil in summer",
+          "feedback": "This reaches only the top few meters."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the water flow through?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Water carries the heat up.",
+      "difficulty": 2.4,
+      "sources": ["eia-geo"]
+    },
+    {
+      "id": "check-well",
+      "type": "numeric",
+      "skills": ["science.energy-systems.geothermal-and-capture"],
+      "prompt": "A well gives 80 kilograms of water each second. The plant cools it by 100 °C. Each kilogram gives off 4.2 kilojoules for each degree. The plant turns 10% into power. How many megawatts of power is that? Give two decimals.",
+      "answer": 3.36,
+      "unit": "MW",
+      "hints": [
+        {
+          "text": "First the heat, then the part that becomes power.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "80 × 4.2 × 100 = 33,600 kilowatts of heat. 10% of it is 3,360 kilowatts.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 33.6,
+          "feedback": "This is the heat."
+        },
+        {
+          "answer": 3360,
+          "feedback": "These are kilowatts."
+        },
+        {
+          "answer": 0.8,
+          "feedback": "Do not forget the 4.2."
+        },
+        {
+          "answer": 3.4,
+          "feedback": "Give two decimals."
+        }
+      ]
+    },
+    {
+      "id": "check-egs",
+      "type": "choice",
+      "skills": ["science.energy-systems.geothermal-and-capture"],
+      "prompt": "What does an enhanced geothermal system add to hot, dry rock?",
+      "options": [
+        {
+          "id": "a",
+          "text": "heat from a gas flame at the bottom of the well",
+          "feedback": "The rock is already hot."
+        },
+        {
+          "id": "b",
+          "text": "a dense layer that keeps the heat in",
+          "feedback": "This is not needed."
+        },
+        {
+          "id": "c",
+          "text": "water, and cracks through which it can flow"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is missing in dry, dense rock?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Heat alone is not enough. Something has to carry it up.",
+      "difficulty": 2.9,
+      "sources": ["cbo-geo"]
+    },
+    {
+      "id": "check-ccs",
+      "type": "numeric",
+      "skills": ["science.energy-systems.geothermal-and-capture"],
+      "prompt": "A plant sells 500 megawatts and gives off 200 tons of CO₂ each hour. With capture, it catches 90% and sells 400 megawatts. How many *kilograms* of CO₂ does it now give off for each megawatt-hour?",
+      "answer": 50,
+      "unit": "kg",
+      "hints": [
+        {
+          "text": "What is left of the CO₂, and what is left of the power?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "20 tons are left, and 20,000 ÷ 400 = 50.",
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 40,
+          "feedback": "It sells only 400 megawatts now."
+        },
+        {
+          "answer": 400,
+          "feedback": "This is the value without capture."
+        },
+        {
+          "answer": 450,
+          "feedback": "This is what is caught."
+        },
+        {
+          "answer": 0.05,
+          "feedback": "These are tons. Give kilograms."
+        }
+      ]
+    },
+    {
+      "id": "check-cement",
+      "type": "choice",
+      "skills": ["science.energy-systems.geothermal-and-capture"],
+      "prompt": "A cement company says: “We will heat our ovens with clean power. Then we need no capture.” What does it miss?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Limestone gives off CO₂ when it is heated."
+        },
+        {
+          "id": "b",
+          "text": "Clean power cannot make an oven hot enough for anything.",
+          "feedback": "It can, although it is hard."
+        },
+        {
+          "id": "c",
+          "text": "Capture units make cement stronger.",
+          "feedback": "They have nothing to do with it."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where else does CO₂ come from in a cement plant?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "About two thirds of the CO₂ comes from the stone.",
+      "difficulty": 2.9,
+      "sources": ["brevik"]
+    },
+    {
+      "id": "check-turbine",
+      "type": "task",
+      "skills": ["science.energy-systems.gas-turbines"],
+      "prompt": "Show in the gas turbine what the hot gas pushes and where its heat goes, with no hints.",
+      "explanation": "The hot gas pushes the turbine blades. In step 5, “Heat leaves”, it flows out of the exhaust. With 420 megawatts from the fuel, 300 leave as heat and 120 turn the generator.",
+      "difficulty": 2.9,
+      "points": 3,
+      "goal": "Cut the gas turbine open. Look closely at the blades that the hot gas pushes around. Set the step whose text tells what can be done with the heat that is left. Last, set the heat from the fuel so that 300 megawatts of heat are in the exhaust.",
+      "materials": [
+        {
+          "id": "test-gt",
+          "name": "Gas turbine",
+          "equipment": "study-model",
+          "model": "gas-turbine"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-open",
+              "instruction": "Cut the gas turbine open.",
+              "action": "set",
+              "target": "test-gt",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-blades",
+              "instruction": "Look closely at the blades that the hot gas pushes around.",
+              "action": "inspect",
+              "target": "test-gt-turbine-blades",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "They are behind the cans, and they turn."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step whose text tells what can be done with the heat that is left.",
+              "action": "set",
+              "target": "test-gt",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "It is about steam for a second turbine."
+            },
+            {
+              "id": "t-fuel",
+              "instruction": "Set the heat from the fuel so that 300 megawatts of heat are in the exhaust.",
+              "action": "set",
+              "target": "test-gt",
+              "check": {
+                "type": "equals",
+                "property": "fuel",
+                "value": 420
+              },
+              "feedback": "Read the heat in the exhaust while you change the fuel."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

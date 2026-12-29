@@ -1,0 +1,300 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "choose-and-check",
+  "title": "Choose and check",
+  "summary": "Compare measures by what they do for their cost, and find out whether a project really worked.",
+  "skills": ["science.ecology.restoration"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ref",
+        "type": "choice",
+        "skills": ["science.ecology.restoration"],
+        "prompt": "What is a reference in restoration?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a list of books on the place",
+            "feedback": "It is about the place itself."
+          },
+          {
+            "id": "b",
+            "text": "what the place would be like without the damage"
+          },
+          {
+            "id": "c",
+            "text": "the cheapest plan that was offered for the whole work",
+            "feedback": "It tells the goal, and not the price."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do you compare a damaged place with?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You learn it from healthy places nearby, old records and people.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "loop",
+      "type": "image",
+      "title": "Learn while you work",
+      "image": {
+        "src": "media/loop.svg",
+        "alt": "Boxes with arrows: stop the damage, help it along, measure, change the plan, and from there back to help it along."
+      },
+      "body": "No plan is perfect. In **adaptive management**, you treat a project like an experiment: act, measure, compare with what you expected, and change the plan. This is not a sign of failure. It *is* the method.",
+      "sources": ["elwha-adapt"]
+    },
+    {
+      "id": "elwha",
+      "type": "text",
+      "title": "Two dams less",
+      "body": "A famous case is the Elwha River in Washington. Two dams had held back salmon for about a hundred years. They could use only the lowest five miles. From 2011 to 2014, both dams were taken out step by step, and more than 70 miles of river and streams were open again. Sand and mud of a century washed down to the sea. This was watched all the time. Steelhead trout and Chinook salmon are coming back, but the Chinook are still below their target. The dams had also flooded homelands and cultural sites of the Lower Elwha Klallam Tribe. In 1986, the Tribe asked the government not to renew the permits of the dams, because they blocked the fish. Today, it still works to improve the river for them.",
+      "sources": ["elwha", "elwha-adapt", "elwha-home", "elwha-tribe"]
+    },
+    {
+      "id": "islands",
+      "type": "text",
+      "title": "Rats off the island",
+      "body": "Another strong measure is to remove invasive animals from islands. Rats and cats that came with ships eat eggs and chicks. A review looked at 1,227 completed attempts to remove such animals from islands. 88% worked, not counting islands that were invaded again. It is easier on islands, because nothing walks back in. But it means killing animals. Some people say that this is cruel, and that poison can hit other animals, too. Others say that whole species of birds would die out without it.",
+      "sources": ["islands"]
+    },
+    {
+      "id": "compare",
+      "type": "text",
+      "title": "More than the price",
+      "body": "Which measure should you pay for? Three questions help:\n\n- Does it act on the *cause*?\n- What do you get for each dollar? *Cost ÷ result*\n- How sure is it? Multiply the result by the chance of success.\n\nThen look at the whole plan. The cheapest measure is useless if it depends on another one that was left out."
+    },
+    {
+      "id": "control",
+      "type": "text",
+      "title": "Compared with what?",
+      "body": "And did it work? Suppose bird numbers rise from 20 to 50 after your project. It may have been a good year for birds everywhere. So also count at a place like yours where nothing was done. If the birds there rose from 20 to 35, then your project explains only 15 of the 30 new birds."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Plan A costs \\$60,000 and brings back 40 acres of marsh, with a 50% chance. Plan B costs \\$90,000 and brings back 45 acres, with an 80% chance. Which one gives more for the money? (The numbers are made up.)",
+      "work": [
+        "A: 40 × 0.5 = 20 acres can be expected. 60,000 ÷ 20 = \\$3,000 an acre.",
+        "B: 45 × 0.8 = 36 acres. 90,000 ÷ 36 = \\$2,500 an acre."
+      ],
+      "answer": "Plan B, although it costs more. Without the chances, A would have looked better: \\$1,500 against \\$2,000 an acre."
+    },
+    {
+      "id": "try-cost",
+      "type": "check",
+      "title": "What does it cost? What does it do?",
+      "item": {
+        "id": "expected-cost",
+        "type": "numeric",
+        "skills": ["science.ecology.restoration"],
+        "prompt": "Clearing weeds costs \\$24,000 and could save 30 acres of prairie. It works in 80% of cases. How many dollars does each acre cost that you can expect to save?",
+        "answer": 1000,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "How many acres can you expect?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "30 × 0.8 = 24 acres, and 24,000 ÷ 24 = 1,000.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 800,
+            "feedback": "Count only the acres that you can expect."
+          },
+          {
+            "answer": 640,
+            "feedback": "Multiply the acres by 0.8, and not the cost."
+          },
+          {
+            "answer": 24,
+            "feedback": "These are the acres. Divide the cost by them."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "stream-strip",
+          "type": "choice",
+          "skills": ["science.ecology.restoration"],
+          "prompt": "Fertilizer washes from fields into a stream. Which measure acts on the way from the cause to the harm?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a wide strip of grass and trees along the stream"
+            },
+            {
+              "id": "b",
+              "text": "a net that catches dead fish",
+              "feedback": "The harm is already done."
+            },
+            {
+              "id": "c",
+              "text": "a sign that tells people not to swim or fish in the stream",
+              "feedback": "This protects people, but not the stream."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where does the fertilizer pass?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Such strips hold back a part of the nitrogen. In a review of studies, wide ones of more than 50 meters did so more reliably.",
+          "difficulty": 2.4,
+          "sources": ["buffers"]
+        },
+        {
+          "id": "true-effect",
+          "type": "numeric",
+          "skills": ["science.ecology.restoration"],
+          "prompt": "After a project, butterflies rise from 40 to 90. At a similar place without a project, they rise from 40 to 60. How many of the new butterflies does the project explain?",
+          "answer": 30,
+          "unit": "butterflies",
+          "hints": [
+            {
+              "text": "How many would have come anyway?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "50 − 20 = 30.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 50,
+              "feedback": "Some would have come without the project, too."
+            },
+            {
+              "answer": 20,
+              "feedback": "These would have come anyway."
+            },
+            {
+              "answer": 70,
+              "feedback": "Subtract, and do not add."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-adapt",
+      "type": "check",
+      "title": "When it goes wrong",
+      "item": {
+        "id": "off-track",
+        "type": "choice",
+        "skills": ["science.ecology.restoration"],
+        "prompt": "Two years after planting, only 30% of the young trees on a riverbank are alive. The plan expected 70%. What should the team do first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "plant the same trees again at once",
+            "feedback": "They may die of the same cause."
+          },
+          {
+            "id": "b",
+            "text": "wait until the ten years of the plan are over, and then count",
+            "feedback": "Then the money and the time are gone."
+          },
+          {
+            "id": "c",
+            "text": "find out what killed them, and change the plan"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does “adaptive” mean?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Perhaps deer ate them, or the soil was too wet. Each cause needs another answer.",
+        "difficulty": 2.9,
+        "sources": ["elwha-adapt"]
+      },
+      "others": [
+        {
+          "id": "why-islands",
+          "type": "choice",
+          "skills": ["science.ecology.restoration"],
+          "prompt": "Why does it work better to remove rats from a small island than from a coast?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Rats on islands are slower and tamer.",
+              "feedback": "They are the same rats."
+            },
+            {
+              "id": "b",
+              "text": "New rats can’t easily come back."
+            },
+            {
+              "id": "c",
+              "text": "Island rats have no young.",
+              "feedback": "They have many."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What lies around an island?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "But ships must be watched, or rats may come back.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "dam-both",
+          "type": "choice",
+          "skills": ["science.ecology.restoration"],
+          "prompt": "A town argues about an old dam. Which question is about *facts* that can be measured?",
+          "options": [
+            {
+              "id": "a",
+              "text": "How many miles of river could fish reach without it?"
+            },
+            {
+              "id": "b",
+              "text": "Is a wild river worth more than a quiet lake?",
+              "feedback": "This is about values."
+            },
+            {
+              "id": "c",
+              "text": "Should the town have the last word?",
+              "feedback": "This is about who decides."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which answer could two people check with a map?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Facts can’t decide the argument alone. But they show what each choice means.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Good fire, bad fire”. What if the thing you must bring back is fire?"
+    }
+  ]
+}
