@@ -12,7 +12,7 @@ export const BRUSH = { x: 0.111, y: 0.15, core: 0.02, r: 0.044 } as const
 export const RIBS = { inner: 0.056, outer: 0.062, from: 100, to: 165, top: 0.088 } as const
 /** Teeth stand in rings, one ring in each slot between two ribs. */
 export const STEP = 0.02
-export const RIB = 0.0118
+export const RIB = 0.013
 /** Half a seed: its length and its width. */
 export const SEED = { long: 0.0058, wide: 0.0042 } as const
 

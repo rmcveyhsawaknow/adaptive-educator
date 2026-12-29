@@ -31,7 +31,8 @@ const COLORS = {
   hopper: 0xc79c67,
   cylinder: 0xa06f3f,
   tooth: 0xc9d0d4,
-  rib: 0x8b99a5,
+  rib: 0xb4c0c9,
+  otherRib: 0x3a454f,
   core: 0x8f6338,
   bristle: 0x2e251e,
   iron: 0x59636c,
@@ -132,7 +133,7 @@ export function build(tier: Tier): StudySource {
       }
   }
 
-  // --- The iron ribs: they follow the cylinder, and then turn up into the board of the hopper ---
+  // --- The iron ribs, light and dark in turn so that each shows: they follow the cylinder, and then turn up into the board of the hopper ---
   const rib = new Shape()
   const turn = by(4, 14, 24)
   const spot = (r: number, degrees: number) => [r * cos(rad(degrees)), r * sin(rad(degrees))] as const
@@ -145,12 +146,12 @@ export function build(tier: Tier): StudySource {
   rib.closePath()
   for (const side of halves) {
     const ribs = body('ribs', named('ribs', side))
-    const add = (z: number, thick: number) =>
-      ribs(extruded(rib, thick).translate(CYLINDER.x, CYLINDER.y, side * z), 'dark-steel', COLORS.rib)
+    const add = (z: number, thick: number, color: number = COLORS.rib) =>
+      ribs(extruded(rib, thick).translate(CYLINDER.x, CYLINDER.y, side * z), 'dark-steel', color)
     add(FACE + (RIB / 2 - FACE) / 2, RIB / 2 - FACE)
-    for (let k = 1; k < 7; k++) add(STEP * k, RIB)
+    for (let k = 1; k < 7; k++) add(STEP * k, RIB, k % 2 ? COLORS.otherRib : COLORS.rib)
     // The last slot ends at a narrow rib on the end wall
-    add((STEP * 7 - RIB / 2 + HALF) / 2, HALF - STEP * 7 + RIB / 2)
+    add((STEP * 7 - RIB / 2 + HALF) / 2, HALF - STEP * 7 + RIB / 2, COLORS.otherRib)
   }
 
   // --- The brush ---
@@ -258,7 +259,7 @@ export function build(tier: Tier): StudySource {
   }
   const grain = (add: ReturnType<typeof body>, at: Point, lies: number) =>
     add(
-      new IcosahedronGeometry(1, by(0, 1, 2))
+      new IcosahedronGeometry(by(1.12, 1, 1), by(0, 1, 2))
         .scale(SEED.long, SEED.wide, SEED.wide)
         .rotateZ(lies)
         .translate(...at),
