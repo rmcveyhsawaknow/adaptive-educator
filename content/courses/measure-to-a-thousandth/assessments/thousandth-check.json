@@ -590,7 +590,7 @@
       "explanation": "The limits are 0.495 and 0.505 inch. 0.507 is too large and can be cut again. 0.493 is too small and is scrap. 0.496 is good already.",
       "difficulty": 1.35,
       "points": 9,
-      "goal": "The drawing says 0.500 ± 0.005 inch. Measure all three pins with the caliper. Then put on safety glasses. Place the pin that can be saved with a cut in the lathe. Leave the lathe off.",
+      "goal": "The drawing says 0.500 ± 0.005 inch. Measure all three pins with the caliper. Then put on safety glasses. Place the pin that can be saved with a cut in the lathe. Leave the lathe off.\n\nTo pass, place the right pin, and never switch on the lathe.",
       "materials": [
         {
           "id": "jaw-tool",
@@ -709,12 +709,28 @@
                 "type": "done"
               },
               "feedback": "Work out both limits. Which pin has steel to spare?",
-              "find": true
+              "find": true,
+              "critical": true,
+              "stays": true
             }
           ]
         }
       ],
-      "hazards": []
+      "hazards": [
+        {
+          "id": "lathe-turned-on",
+          "name": "Switching on a lathe that must stay off",
+          "severity": "danger",
+          "critical": true,
+          "teaching": "A bar that spins can grab a sleeve or a hand, and chips can fly. Nobody cuts in this task. Leave the lathe off.",
+          "rule": {
+            "type": "forbid",
+            "action": "switch-on",
+            "target": "turner"
+          },
+          "sources": ["osha-lathe", "cornell-lathe"]
+        }
+      ]
     },
     {
       "id": "check-model-task",

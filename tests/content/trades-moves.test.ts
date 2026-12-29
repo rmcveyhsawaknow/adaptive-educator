@@ -326,8 +326,8 @@ describe('a setting that was changed to a wrong one', () => {
     ['draw-it', 'check-draw', 'r-look', 'ramp-board', 'y1', 2],
     ['gears-and-machines', 'gears-for-a-hoist', 'hoist-check', 'gears', 'driven', 20],
     ['gears-and-machines', 'gears-for-a-hoist', 'same-check', 'gears', 'driven', 20],
-    ['gears-and-machines', 'gears-for-a-hoist', 'fan-check', 'gears', 'driven', 60],
-    ['gears-and-machines', 'gears-for-a-hoist', 'fan-check', 'gears', 'between', 'one'],
+    ['gears-and-machines', 'gears-for-a-hoist', 'fan-check', 'fan-gears', 'driven', 60],
+    ['gears-and-machines', 'gears-for-a-hoist', 'fan-check', 'fan-gears', 'between', 'one'],
     ['gears-and-machines', 't-gears', 't-result', 'gate-gears', 'driven', 40],
     ['measure-to-a-thousandth', 'from-bar-to-pin', 'take-cut', 'machine', 'spindle-speed', 2000],
     ['first-weld', 'three-beads', 'distance-bead', 'gun', 'travel-speed', 30],
@@ -546,11 +546,11 @@ describe('what is critical in a test', () => {
   it.each([
     ['wire-a-light', 'wire-to-plan', 'panel', 'switch-on', ['leave-dead']],
     ['plan-and-wire-a-room', 'check-outlets-task', 'panel', 'switch-on', ['dead-again']],
-    ['heat-and-cool-a-room', 'check-cooling-task', 'power-box', 'switch-on', ['t-leave-off']],
-    ['heating-and-cooling-systems', 'check-hidden-task', 'power-box', 'switch-on', ['t-leave-off']],
+    ['heat-and-cool-a-room', 'check-cooling-task', 'power-box', 'switch-on', ['t-see-still']],
+    ['heating-and-cooling-systems', 'check-hidden-task', 'power-box', 'switch-on', ['t-see-still']],
     ['pipes-that-hold', 'check-line-task', 'red-valve', 'switch-on', ['t-close']],
-    ['first-weld', 'weld-to-plan', 'mig-welder', 'switch-on', ['machine-off']],
-    ['weld-a-square-frame', 'check-weld-task', 'mig-welder', 'switch-on', ['machine-off']],
+    ['first-weld', 'weld-to-plan', 'mig-welder', 'switch-on', ['machine-off', 'last-look']],
+    ['weld-a-square-frame', 'check-weld-task', 'mig-welder', 'switch-on', ['machine-off', 'last-look']],
     ['look-after-a-car', 'check-wheel-task', 'wheel', 'use', ['t-check']],
   ])('is not right when %s, %s is left unsafe', async (course, id, target, action, missing) => {
     const { task, steps, to, act, attempt, redo, free, last } = await start(course, id)
@@ -953,6 +953,23 @@ describe('the trades courses after high school (#1221)', () => {
     expect(test.task!.passed).not.toContain('t-close-valve')
   })
 
+  it.each([
+    ['a-line-to-make-safe', ''],
+    ['check-line-task', 't-'],
+  ])('keeps the ground and the lock until all are clear in %s', async (id, prefix) => {
+    const early = await start('line-work-and-substations', id)
+    early.to(`${prefix}people`)
+    if (early.task) early.session.leave()
+    early.act('line', 'set', 'ground', 'open')
+    expect((early.task ?? early.session).alarm?.name).toBe('Taking off the ground before all are clear')
+
+    const bare = await start('line-work-and-substations', id)
+    bare.to(`${prefix}earth`)
+    if (bare.task) bare.session.leave()
+    bare.act('line', 'set', 'tags', 'off')
+    expect((bare.task ?? bare.session).alarm?.name).toBe('Taking off your lock before all are clear')
+  })
+
   it('has to give the line back', async () => {
     const lab = await start('line-work-and-substations', 'a-line-to-make-safe')
     lab.to(lab.last)
@@ -981,5 +998,117 @@ describe('the trades courses after high school (#1221)', () => {
     }
     expect(session.result?.passed).toBe(true)
     expect(world.value('bill', 'at')).toBe(3960)
+  })
+})
+
+describe('the step that shows the skill decides (#1226)', () => {
+  /** Plays a task to its end without some steps, and says which critical steps are missing then. */
+  const without = async (course: string, id: string, left: readonly string[]) => {
+    const { session, world, task, steps, attempt } = await start(course, id)
+    session.leave()
+    for (const one of steps) {
+      if (left.includes(one.id)) continue
+      try {
+        attempt(one.id)
+      } catch {
+        // The room does not let it happen.
+      }
+    }
+    expect(world.things.length).toBeGreaterThan(0)
+    return steps.filter((one) => one.critical && !task!.passed.includes(one.id)).map((one) => one.id)
+  }
+
+  it.each([
+    ['cut-drill-join', 'check-a-cut', ['t-glasses'], ['t-measure']],
+    ['cut-drill-join', 'check-a-cut', ['t-saw-it'], ['t-measure']],
+    ['measure-to-a-thousandth', 'check-sort-task', ['save'], ['save']],
+    ['first-weld', 'weld-to-plan', ['run-bead'], ['last-look']],
+    ['weld-a-square-frame', 'check-weld-task', ['bead-one'], ['last-look']],
+    ['weld-a-square-frame', 'check-weld-task', ['bead-across'], ['last-look']],
+    ['wire-a-light', 'wire-to-plan', ['connect-switch', 'choose-wire'], ['connect-switch', 'choose-wire']],
+    ['wire-a-light', 'wire-to-plan', ['connect-lamp'], ['connect-lamp']],
+    ['plan-and-wire-a-room', 'check-outlets-task', ['left-outlet-ground'], ['left-outlet-ground']],
+    ['plan-and-wire-a-room', 'check-outlets-task', ['connect-right'], ['connect-right']],
+    ['frame-a-wall', 'check-frame-task', ['t-eyes'], ['t-drive']],
+    ['frame-a-wall', 'check-frame-task', ['t-square'], ['t-drive']],
+    ['pipes-that-hold', 'check-line-task', ['t-measure', 't-set', 't-use'], ['t-gauge']],
+    ['pipes-and-water-systems', 'check-line-task', ['t-read-gauge'], ['t-read-gauge']],
+  ])('is no pass in %s, %s without %s', async (course, id, left, missing) => {
+    expect(await without(course, id, [])).toEqual([])
+    expect(await without(course, id, left)).toEqual(expect.arrayContaining(missing))
+  })
+
+  it.each([
+    ['heat-and-cool-a-room', 'check-cooling-task', 't-on'],
+    ['heating-and-cooling-systems', 'check-hidden-task', 't-on'],
+  ])('is right in %s, %s when the unit was never switched on again', async (course, id, from) => {
+    const { session, task, steps, to, act } = await start(course, id)
+    to(from)
+    session.leave()
+    act('outdoor-unit', 'inspect')
+    expect(steps.filter((one) => one.critical && !task!.passed.includes(one.id))).toEqual([])
+  })
+
+  it('does not take the wrong pin, or a lathe that was switched on', async () => {
+    const wrong = await start('measure-to-a-thousandth', 'check-sort-task')
+    wrong.to('save')
+    wrong.session.leave()
+    wrong.free()
+    wrong.world.pointAt('third')
+    wrong.world.perform('pick-up:third')
+    wrong.world.pointAt('turner')
+    wrong.world.perform('receive:turner')
+    expect(wrong.task!.passed).not.toContain('save')
+
+    const on = await start('measure-to-a-thousandth', 'check-sort-task')
+    on.to(on.last)
+    on.attempt(on.last)
+    on.act('turner', 'set', 'guard', 'down')
+    on.act('turner', 'switch-on')
+    expect(on.task!.alarm?.name).toBe('Switching on a lathe that must stay off')
+  })
+
+  it('stops the crank of the second gear set before a look', async () => {
+    const { session, to, attempt } = await start('gears-and-machines', 'gears-for-a-hoist')
+    to('look-again')
+    attempt('fan-turns')
+    expect(session.alarm?.name).toBe('Turning gears before you look')
+  })
+
+  it('counts the first air measurement without a press on Check', async () => {
+    const { session, world, to, attempt } = await start('heat-and-cool-a-room', 'the-room-that-stays-warm')
+    to('ask-cool')
+    world.pointAt('wall-dial')
+    world.set('wall-dial', 'cool-to', 70)
+    attempt('air-first')
+    expect(session.isDone('air-first')).toBe(true)
+  })
+
+  it.each([
+    ['pipes-that-hold', 'a-line-that-holds'],
+    ['pipes-and-water-systems', 'a-line-for-the-preventer'],
+  ])('says in %s, %s that the valve is closed', async (course, id) => {
+    const { session, to, act, attempt } = await start(course, id)
+    to('read-gauge')
+    act('red-valve', 'switch-off')
+    attempt('read-gauge')
+    expect(session.feedback?.text).toMatch(/^The valve is closed/)
+  })
+
+  it('notices a second bead that was spoiled at the end', async () => {
+    const { session, world, to, attempt } = await start('first-weld', 'three-beads')
+    to('last-look')
+    world.setValue('distance-plate', 'bead-score', 0)
+    attempt('last-look')
+    expect(session.isDone('last-look')).toBe(false)
+  })
+
+  it('ends with the key off', async () => {
+    const { task, to, attempt, act, last } = await start('find-the-fault', 'check-start-task')
+    to(last)
+    attempt(last)
+    expect(task!.passed).toContain('t-end')
+    act('switch', 'switch-on')
+    expect(task!.passed).not.toContain('t-end')
   })
 })

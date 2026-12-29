@@ -171,13 +171,24 @@
       "prompt": "A drain is 1 7/8 inches wide outside and runs 18 feet. It falls 1/4 inch on each foot. How much room does it need under the floor, in inches? You may write a decimal.",
       "answer": 6.375,
       "unit": "in",
-      "hints": [{ "text": "Work out the fall, and add the pipe.", "cost": 0.25 }],
+      "hints": [
+        {
+          "text": "Work out the fall, and add the pipe.",
+          "cost": 0.25
+        }
+      ],
       "explanation": "18 × 1/4 = 4 1/2 inches. 4 1/2 + 1 7/8 = 6 3/8 inches.",
       "difficulty": 2.9,
       "sources": ["jlc-drains"],
       "mistakes": [
-        { "answer": 4.5, "feedback": "The pipe itself needs room, too." },
-        { "answer": 1.875, "feedback": "This is only the pipe." }
+        {
+          "answer": 4.5,
+          "feedback": "The pipe itself needs room, too."
+        },
+        {
+          "answer": 1.875,
+          "feedback": "This is only the pipe."
+        }
       ],
       "tolerance": 0.005
     },
@@ -602,7 +613,7 @@
       "difficulty": 2.9,
       "points": 10,
       "sources": ["copper", "cfr-133", "jlc-drains"],
-      "goal": "*The job card:* Between the fittings, you see 16 7/8 inches of the pipe on the street side, and 8 1/4 inches of the pipe on the pump side. Each one goes 1 inch into a fitting at each end. The line has to hold 60 psi for ten minutes. The drain is 2 inches wide, and has to fall 1/4 inch on each foot.\n\nProtect yourself. Cut and smooth the pipe on the street side first, then the other one. Set both to go in all the way, and join them with the coupling. Open the valve, measure, and close it again. Then set the drain, and prove its fall.\n\nTo pass, wear safety glasses, and smooth both cut edges. Set both pipes to go in all the way before the water comes on, and leave the valve closed.",
+      "goal": "*The job card:* Between the fittings, you see 16 7/8 inches of the pipe on the street side, and 8 1/4 inches of the pipe on the pump side. Each one goes 1 inch into a fitting at each end. The line has to hold 60 psi for ten minutes. The drain is 2 inches wide, and has to fall 1/4 inch on each foot.\n\nProtect yourself. Cut and smooth the pipe on the street side first, then the other one. Set both to go in all the way, and join them with the coupling. Open the valve, measure, and close it again. Then set the drain, and prove its fall.\n\nTo pass, cut both pipes to the right length, and show that the line holds the pressure. Wear safety glasses, and smooth both cut edges. Set both pipes to go in all the way before the water comes on, and leave the valve closed.",
       "materials": [
         {
           "id": "street-piece",
@@ -856,7 +867,7 @@
             },
             {
               "id": "t-read-gauge",
-              "instruction": "Measure the pressure, now and after ten minutes.",
+              "instruction": "Show that the line, cut to the right lengths, holds the pressure for ten minutes.",
               "action": "measure",
               "target": "wall-board",
               "with": "dial",
@@ -867,8 +878,17 @@
                 "max": 60,
                 "unit": "psi"
               },
-              "feedback": "The pressure has dropped. Something leaks.",
+              "feedback": "Both pipes need the length of the card and a smooth edge. They go in all the way, and the valve is open while you measure. Then the pressure stays at 60 psi.",
               "given": [
+                {
+                  "target": "red-valve",
+                  "check": {
+                    "type": "equals",
+                    "property": "on",
+                    "value": true
+                  },
+                  "feedback": "The valve is closed, so no water presses on the pipes. Open the valve, and measure again."
+                },
                 {
                   "target": "street-piece",
                   "check": {
@@ -891,7 +911,10 @@
                   },
                   "feedback": "The pipe on the pump side does not have the length of the job card any more. Start again with new pipes."
                 }
-              ]
+              ],
+              "critical": true,
+              "until": ["street-piece", "pump-piece", "coupling"],
+              "stays": true
             },
             {
               "id": "t-close-valve",
