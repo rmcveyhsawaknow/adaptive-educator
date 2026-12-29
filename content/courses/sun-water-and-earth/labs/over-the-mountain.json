@@ -1,0 +1,369 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "over-the-mountain",
+  "minutes": 13,
+  "title": "Over the mountain, into the graph",
+  "summary": "Send damp air over a mountain, and graph the fresh water of the Earth.",
+  "place": {
+    "bay": "discovery-table"
+  },
+  "sources": ["nps-olym", "usgs-where"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.earth.four-spheres", "science.earth.where-water-is"],
+  "difficulty": -0.2,
+  "goal": "You have a box of air, a bar chart and two charts for cards.\n\n1. Use the **box of air**. Make air by the sea: 20 °C, with 10 g of water vapor. Look closely at it. Then the wind pushes it up a mountain, where it is 5 °C. Look what falls. About 3 g of the water are gone now. So set the water vapor to 7 g, and let the air come down on the far side, to 20 °C. Look closely once more.\n2. Think of all **fresh** water as 100 cups. About 69 are ice and snow, 30 are in the ground, and 1 is all the rest. Set the three bars of **Fresh water** to this, in the same order.\n3. Put each card on **Salty** or on **Fresh**.",
+  "materials": [
+    {
+      "id": "air",
+      "name": "Box of air",
+      "equipment": "weather-model"
+    },
+    {
+      "id": "fresh-bars",
+      "name": "Fresh water",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 100,
+        "step": 1
+      }
+    },
+    {
+      "id": "salty-chart",
+      "name": "Salty",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "fresh-chart",
+      "name": "Fresh",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "ocean-card",
+      "name": "Indian Ocean",
+      "equipment": "card"
+    },
+    {
+      "id": "ice-card",
+      "name": "Ice of Antarctica",
+      "equipment": "card"
+    },
+    {
+      "id": "well-card",
+      "name": "Water in the ground under Kansas",
+      "equipment": "card"
+    },
+    {
+      "id": "sea-card",
+      "name": "Mediterranean Sea",
+      "equipment": "card"
+    },
+    {
+      "id": "lake-card",
+      "name": "Lake Superior",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "mountain",
+      "title": "Air over a mountain",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "sea-air",
+          "instruction": "Make air by the sea. Leave it at 20 °C, and set the water vapor to 10 g.",
+          "action": "set",
+          "target": "air",
+          "check": {
+            "type": "range",
+            "property": "vapor",
+            "min": 10,
+            "max": 10
+          },
+          "hint": "Set the water vapor to 10.",
+          "feedback": "The water vapor should be 10 g."
+        },
+        {
+          "id": "look-sea",
+          "instruction": "Look closely at the air. What does the sky look like?",
+          "action": "inspect",
+          "target": "air",
+          "check": {
+            "type": "equals",
+            "property": "sky",
+            "value": "clear"
+          },
+          "hint": "Look closely at the box of air.",
+          "feedback": "The air should be at 20 °C, with 10 g of water vapor.",
+          "given": [
+            {
+              "target": "air",
+              "check": {
+                "type": "range",
+                "property": "temperature",
+                "min": 20,
+                "max": 20
+              },
+              "feedback": "The temperature should be 20 °C. Set it back, and look again."
+            },
+            {
+              "target": "air",
+              "check": {
+                "type": "range",
+                "property": "vapor",
+                "min": 10,
+                "max": 10
+              },
+              "feedback": "The water vapor should be 10 g. Set it back, and look again."
+            }
+          ]
+        },
+        {
+          "id": "go-up",
+          "instruction": "The wind pushes this air up a mountain. Up there, it is 5 °C. Set the temperature.",
+          "action": "set",
+          "target": "air",
+          "check": {
+            "type": "range",
+            "property": "temperature",
+            "min": 5,
+            "max": 5
+          },
+          "hint": "Set the temperature to 5.",
+          "feedback": "The temperature should be 5 °C."
+        },
+        {
+          "id": "look-up",
+          "instruction": "Look closely again. What falls on this side of the mountain?",
+          "action": "inspect",
+          "target": "air",
+          "check": {
+            "type": "equals",
+            "property": "sky",
+            "value": "rain"
+          },
+          "hint": "Look closely at the box of air.",
+          "feedback": "The air should be at 5 °C, with 10 g of water vapor.",
+          "given": [
+            {
+              "target": "air",
+              "check": {
+                "type": "range",
+                "property": "temperature",
+                "min": 5,
+                "max": 5
+              },
+              "feedback": "The temperature should be 5 °C. Set it back, and look again."
+            },
+            {
+              "target": "air",
+              "check": {
+                "type": "range",
+                "property": "vapor",
+                "min": 10,
+                "max": 10
+              },
+              "feedback": "The water vapor should be 10 g. Set it back, and look again."
+            }
+          ]
+        },
+        {
+          "id": "lost-rain",
+          "instruction": "About 3 g of water have fallen. Set the water vapor to the 7 g that are left.",
+          "action": "set",
+          "target": "air",
+          "check": {
+            "type": "range",
+            "property": "vapor",
+            "min": 7,
+            "max": 7
+          },
+          "hint": "10 − 3 = 7.",
+          "feedback": "The water vapor should be 7 g."
+        },
+        {
+          "id": "come-down",
+          "instruction": "The air comes down on the far side. It warms up to 20 °C. Set the temperature.",
+          "action": "set",
+          "target": "air",
+          "check": {
+            "type": "range",
+            "property": "temperature",
+            "min": 20,
+            "max": 20
+          },
+          "hint": "Set the temperature to 20.",
+          "feedback": "The temperature should be 20 °C."
+        },
+        {
+          "id": "look-far",
+          "instruction": "Look closely once more. Is this air as damp as it was by the sea? Which side of the mountain gets more rain?",
+          "action": "inspect",
+          "target": "air",
+          "check": {
+            "type": "range",
+            "property": "humidity",
+            "min": 38,
+            "max": 43
+          },
+          "hint": "Look closely at the box of air.",
+          "feedback": "The air should be at 20 °C, with 7 g of water vapor.",
+          "given": [
+            {
+              "target": "air",
+              "check": {
+                "type": "range",
+                "property": "temperature",
+                "min": 20,
+                "max": 20
+              },
+              "feedback": "The temperature should be 20 °C. Set it back, and look again."
+            },
+            {
+              "target": "air",
+              "check": {
+                "type": "range",
+                "property": "vapor",
+                "min": 7,
+                "max": 7
+              },
+              "feedback": "The water vapor should be 7 g. Set it back, and look again."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graph-it",
+      "title": "Graph the fresh water",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "bar-ice",
+          "instruction": "Think of all fresh water as 100 cups. 69 of them are ice and snow. Set bar 1 of the chart Fresh water.",
+          "action": "set",
+          "target": "fresh-bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 69
+          },
+          "hint": "Bar 1 is ice and snow.",
+          "feedback": "Bar 1 should be at 69."
+        },
+        {
+          "id": "bar-ground",
+          "instruction": "30 cups are in the ground. Set bar 2.",
+          "action": "set",
+          "target": "fresh-bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 30
+          },
+          "hint": "Bar 2 is the water in the ground.",
+          "feedback": "Bar 2 should be at 30."
+        },
+        {
+          "id": "bar-rest",
+          "instruction": "All the rest is 1 cup: lakes, rivers, damp soil and clouds. Set bar 3.",
+          "action": "set",
+          "target": "fresh-bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 1
+          },
+          "hint": "Bar 3 is all the rest.",
+          "feedback": "Bar 3 should be at 1."
+        }
+      ]
+    },
+    {
+      "id": "sort-it",
+      "title": "Salty or fresh?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-ocean-card",
+          "instruction": "Is it salty or fresh? Put the card on the right chart: “Indian Ocean”.",
+          "action": "place",
+          "target": "ocean-card",
+          "to": "salty-chart",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Where did the salty water of the 100 cups lie?",
+          "feedback": "Think of the 100 cups. Which places held the salty water?",
+          "find": true
+        },
+        {
+          "id": "put-ice-card",
+          "instruction": "Is it salty or fresh? Put the card on the right chart: “Ice of Antarctica”.",
+          "action": "place",
+          "target": "ice-card",
+          "to": "fresh-chart",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Where did the salty water of the 100 cups lie?",
+          "feedback": "Think of the 100 cups. Which places held the salty water?",
+          "find": true
+        },
+        {
+          "id": "put-well-card",
+          "instruction": "Is it salty or fresh? Put the card on the right chart: “Water in the ground under Kansas”.",
+          "action": "place",
+          "target": "well-card",
+          "to": "fresh-chart",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Where did the salty water of the 100 cups lie?",
+          "feedback": "Think of the 100 cups. Which places held the salty water?",
+          "find": true
+        },
+        {
+          "id": "put-sea-card",
+          "instruction": "Is it salty or fresh? Put the card on the right chart: “Mediterranean Sea”.",
+          "action": "place",
+          "target": "sea-card",
+          "to": "salty-chart",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Where did the salty water of the 100 cups lie?",
+          "feedback": "Think of the 100 cups. Which places held the salty water?",
+          "find": true
+        },
+        {
+          "id": "put-lake-card",
+          "instruction": "Is it salty or fresh? Put the card on the right chart: “Lake Superior”.",
+          "action": "place",
+          "target": "lake-card",
+          "to": "fresh-chart",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Where did the salty water of the 100 cups lie?",
+          "feedback": "Think of the 100 cups. Which places held the salty water?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 13,
+    "passScore": 0.7
+  }
+}

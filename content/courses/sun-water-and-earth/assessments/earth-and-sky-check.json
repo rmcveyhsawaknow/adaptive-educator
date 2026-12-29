@@ -1,0 +1,824 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "earth-and-sky-check",
+  "minutes": 22,
+  "title": "Show what you can do",
+  "summary": "Twenty-three questions about plants, food, stars, water and the people who protect it.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "plants",
+      "title": "What plants are made of",
+      "domains": ["science.life.plant-matter"],
+      "floor": 0.18
+    },
+    {
+      "id": "food",
+      "title": "Energy in food",
+      "domains": ["science.life.food-energy"],
+      "floor": 0.15
+    },
+    {
+      "id": "stars",
+      "title": "The sun and the stars",
+      "domains": ["science.earth.star-brightness"],
+      "floor": 0.15
+    },
+    {
+      "id": "spheres",
+      "title": "Four parts of the Earth",
+      "domains": ["science.earth.four-spheres"],
+      "floor": 0.15
+    },
+    {
+      "id": "water",
+      "title": "Where the water is",
+      "domains": ["science.earth.where-water-is"],
+      "floor": 0.15
+    },
+    {
+      "id": "protect",
+      "title": "People who protect a place",
+      "domains": ["science.earth.protect-resources"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "check-pumpkin",
+      "type": "choice",
+      "skills": ["science.life.plant-matter"],
+      "prompt": "A pumpkin seed is tiny. In fall, the pumpkin weighs 20 pounds. Where did most of this come from?",
+      "options": [
+        {
+          "id": "a",
+          "text": "from the soil under it",
+          "feedback": "Soil gives only a few minerals."
+        },
+        {
+          "id": "b",
+          "text": "from the light of the sun",
+          "feedback": "Light gives energy, but no stuff."
+        },
+        {
+          "id": "c",
+          "text": "from air and water"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What goes in at the leaves? What goes in at the roots?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Leaves take in a gas from the air, and roots take in water. The plant builds itself from these.",
+      "difficulty": -0.5,
+      "sources": ["asu-plant"]
+    },
+    {
+      "id": "check-pot",
+      "type": "choice",
+      "skills": ["science.life.plant-matter"],
+      "prompt": "Kofi weighs the dry soil in a pot. He grows a sunflower in it. At the end, he dries and weighs the soil again. What will he find?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The soil lost very little."
+        },
+        {
+          "id": "b",
+          "text": "The soil lost as much as the plant gained.",
+          "feedback": "Then the plant would be made of soil."
+        },
+        {
+          "id": "c",
+          "text": "The soil got much heavier.",
+          "feedback": "The plant does not turn into soil in one summer."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Think of the willow in the tub.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is like the willow. The plant takes only a few minerals from the soil.",
+      "difficulty": 0,
+      "sources": ["csb-helmont"]
+    },
+    {
+      "id": "check-mars",
+      "type": "choice",
+      "skills": ["science.life.plant-matter"],
+      "prompt": "People want to grow beans in a space station. There is no soil on board. What must the beans have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "soil from Earth, or they can’t grow",
+          "feedback": "Lettuce grows without soil, too."
+        },
+        {
+          "id": "b",
+          "text": "air, water, light and a few minerals"
+        },
+        {
+          "id": "c",
+          "text": "light only, since it feeds them",
+          "feedback": "Light gives energy. The stuff must come from somewhere, too."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What did the lettuce in water have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Beans build themselves from air and water. They need light for energy, and a few minerals.",
+      "difficulty": 0.5,
+      "sources": ["usda-water", "asu-plant"]
+    },
+    {
+      "id": "check-plant",
+      "type": "task",
+      "skills": ["science.life.plant-matter"],
+      "prompt": "Show the two ways in which stuff gets into a plant, with no hints.",
+      "explanation": "Air goes in through tiny holes in the leaves. Water goes in at the roots. From these two, the plant builds sugar, and then all of its parts.",
+      "difficulty": 0,
+      "points": 1,
+      "sources": ["asu-plant", "stem-tubes"],
+      "goal": "Cut the plant open. Look closely at the small parts where air goes in. Then set the step in which the roots take in the water from the soil.",
+      "materials": [
+        {
+          "id": "test-plant",
+          "name": "Bean plant",
+          "equipment": "study-model",
+          "model": "bean-plant"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-cut",
+              "instruction": "Cut the plant open.",
+              "action": "set",
+              "target": "test-plant",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-air",
+              "instruction": "Look closely at the small parts where air goes in.",
+              "action": "inspect",
+              "target": "test-plant-leaf-holes",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "They are on the leaves, and they are very small."
+            },
+            {
+              "id": "t-water",
+              "instruction": "Set the step in which the roots take in the water from the soil.",
+              "action": "set",
+              "target": "test-plant",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 1
+              },
+              "feedback": "Where are the blue drops? They should still be in the soil."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-soup",
+      "type": "order",
+      "skills": ["science.life.food-energy"],
+      "prompt": "Tao eats chicken soup. Put the way of the energy in order. Start where it comes from.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "sunlight falls on a field"
+        },
+        {
+          "id": "b",
+          "text": "wheat stores energy in its grain"
+        },
+        {
+          "id": "c",
+          "text": "a chicken eats the grain"
+        },
+        {
+          "id": "d",
+          "text": "Tao eats the soup"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who can catch light?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Wheat catches the light. The chicken eats the wheat, and Tao eats the chicken.",
+      "difficulty": 0,
+      "sources": ["doe-food"]
+    },
+    {
+      "id": "check-owl",
+      "type": "choice",
+      "skills": ["science.life.food-energy"],
+      "prompt": "An owl hunts mice at night. Where did the energy in its body come from first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "from the moon",
+          "feedback": "Plants do not store the light of the moon."
+        },
+        {
+          "id": "b",
+          "text": "from the sun"
+        },
+        {
+          "id": "c",
+          "text": "from the mice",
+          "feedback": "The mice got it from the plants that they ate."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What did the mice eat?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The mice ate seeds. The plants that made them caught the light of the sun.",
+      "difficulty": -0.5,
+      "sources": ["doe-food"]
+    },
+    {
+      "id": "check-uses",
+      "type": "multi",
+      "skills": ["science.life.food-energy"],
+      "prompt": "A dog sleeps in the snow. What does its body do with energy from food? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "It keeps the body warm."
+        },
+        {
+          "id": "b",
+          "text": "It catches light.",
+          "feedback": "Only plants can do this."
+        },
+        {
+          "id": "c",
+          "text": "It repairs a cut on the paw."
+        },
+        {
+          "id": "d",
+          "text": "It turns snow into food.",
+          "feedback": "Snow has no energy that a body can use."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "A body can’t make energy from nothing. What does it use it for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A body stays warm and heals, even in its sleep.",
+      "difficulty": 0,
+      "sources": ["doe-food", "tpwd-warm"]
+    },
+    {
+      "id": "check-no-sun",
+      "type": "choice",
+      "skills": ["science.life.food-energy"],
+      "prompt": "Thick dust hides the sun for many months. Which animals run out of food?",
+      "options": [
+        {
+          "id": "a",
+          "text": "only animals that eat plants",
+          "feedback": "What happens then to those that eat these animals?"
+        },
+        {
+          "id": "b",
+          "text": "only animals that eat meat",
+          "feedback": "What does their food eat?"
+        },
+        {
+          "id": "c",
+          "text": "both plant eaters and meat eaters"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Follow the chain from the plants on.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Plants can’t store energy without light. So plant eaters go hungry, and then those that eat them.",
+      "difficulty": 0.5,
+      "sources": ["doe-food"]
+    },
+    {
+      "id": "check-flash",
+      "type": "choice",
+      "skills": ["science.earth.star-brightness"],
+      "prompt": "Two flashlights are the same. One is near you, and one is across a field. Why does the near one look brighter?",
+      "options": [
+        {
+          "id": "a",
+          "text": "More of its light gets to your eyes."
+        },
+        {
+          "id": "b",
+          "text": "It is new, so it gives off more light.",
+          "feedback": "They are the same."
+        },
+        {
+          "id": "c",
+          "text": "Its light comes to you much faster.",
+          "feedback": "Light from both is equally fast."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happens to light on a long way?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Light spreads out on its way. From far away, only a little gets to you.",
+      "difficulty": -0.5,
+      "sources": ["nasa-ask"]
+    },
+    {
+      "id": "check-table",
+      "type": "choice",
+      "skills": ["science.earth.star-brightness"],
+      "prompt": "Look at the table. Which star gives off the most light, and which one looks brightest from Earth?",
+      "image": {
+        "src": "media/four-stars.svg",
+        "alt": "Table of light, as times the sun, and light-years away. Sun: 1, less than 1. Sirius: 26, 9. Vega: 60, 25. Betelgeuse: over 40,000, over 400."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Betelgeuse gives off the most, and it also looks brightest",
+          "feedback": "It gives off the most. But look how far away it is."
+        },
+        {
+          "id": "b",
+          "text": "the sun gives off the most, and it also looks brightest",
+          "feedback": "Look at how much light the others give off."
+        },
+        {
+          "id": "c",
+          "text": "Betelgeuse gives off the most, and the sun looks brightest"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "These are two different questions.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Betelgeuse gives off over 40,000 times as much light. The sun looks brightest, because it is so close.",
+      "difficulty": 0,
+      "sources": ["unlv-stars"]
+    },
+    {
+      "id": "check-closer",
+      "type": "choice",
+      "skills": ["science.earth.star-brightness"],
+      "prompt": "What if Vega came as close to us as the sun is? What would we see?",
+      "image": {
+        "src": "media/four-stars.svg",
+        "alt": "Table of light, as times the sun, and light-years away. Sun: 1, less than 1. Sirius: 26, 9. Vega: 60, 25. Betelgeuse: over 40,000, over 400."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It would look just as bright as the sun.",
+          "feedback": "It gives off about 60 times as much light."
+        },
+        {
+          "id": "b",
+          "text": "It would look much brighter than the sun."
+        },
+        {
+          "id": "c",
+          "text": "It would still be a tiny dot.",
+          "feedback": "It is a dot only because it is far away."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Then both are equally close. What is left to compare?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At the same distance, the star that gives off more light looks brighter.",
+      "difficulty": 0.5,
+      "sources": ["unlv-stars", "nasa-ask"]
+    },
+    {
+      "id": "check-planet",
+      "type": "choice",
+      "skills": ["science.earth.star-brightness"],
+      "prompt": "Which reason best backs up this claim? “The sun looks brighter than other stars because it is closer.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "The sun is yellow, and many stars are blue.",
+          "feedback": "Color does not tell how far away a star is."
+        },
+        {
+          "id": "b",
+          "text": "The sun goes down in the west each evening.",
+          "feedback": "This comes from the turning of the Earth."
+        },
+        {
+          "id": "c",
+          "text": "Many far stars give off more light."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one shows that light alone is not the reason?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If the light alone counted, those stars would look brighter than the sun.",
+      "difficulty": 0,
+      "sources": ["unlv-stars"]
+    },
+    {
+      "id": "check-match",
+      "type": "match",
+      "skills": ["science.earth.four-spheres"],
+      "prompt": "Match each change with the parts of the Earth that meet.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Waves break a cliff.",
+          "right": "water and land"
+        },
+        {
+          "id": "p2",
+          "left": "Wind blows a tree over.",
+          "right": "air and living things"
+        },
+        {
+          "id": "p3",
+          "left": "Fish swim in a lake.",
+          "right": "living things and water"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is a cliff land, water, air or a living thing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Take the two things in each sentence, and ask what each one is.",
+      "difficulty": -0.5,
+      "sources": ["nasa-spheres"]
+    },
+    {
+      "id": "check-roots",
+      "type": "choice",
+      "skills": ["science.earth.four-spheres"],
+      "prompt": "Tree roots grow into a crack and split a rock. Which part changes which?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The land changes the living things.",
+          "feedback": "Who does the splitting?"
+        },
+        {
+          "id": "b",
+          "text": "Living things change the land."
+        },
+        {
+          "id": "c",
+          "text": "Water changes the land.",
+          "feedback": "That happens, too. But here it is the roots."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who does it, and what is changed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Roots are part of the biosphere. Rock is part of the geosphere.",
+      "difficulty": 0,
+      "sources": ["nasa-spheres"]
+    },
+    {
+      "id": "check-side",
+      "type": "choice",
+      "skills": ["science.earth.four-spheres"],
+      "prompt": "Damp wind always blows from the west over a high mountain. Where would you find a thick rain forest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "on the west side"
+        },
+        {
+          "id": "b",
+          "text": "on the east side",
+          "feedback": "When the air gets there, much of its water has fallen."
+        },
+        {
+          "id": "c",
+          "text": "on both sides the same",
+          "feedback": "The mountain makes the two sides different."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "On which side does the air go up?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The air must go up on the west side. It gets cold there, and rain falls.",
+      "difficulty": 0.5,
+      "sources": ["nps-olym"]
+    },
+    {
+      "id": "check-change",
+      "type": "choice",
+      "skills": ["science.earth.four-spheres"],
+      "prompt": "A long dry time turns a lake into dust. What can happen next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The dust makes new rain fall into the lake.",
+          "feedback": "Dust does not bring the water back."
+        },
+        {
+          "id": "b",
+          "text": "The dust can’t leave the lake.",
+          "feedback": "Think of the Sahara."
+        },
+        {
+          "id": "c",
+          "text": "Wind carries the dust far away."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Think of the trip from the Sahara.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The water is gone, so the land is loose. Then the air can move it.",
+      "difficulty": 0,
+      "sources": ["nasa-dust"]
+    },
+    {
+      "id": "check-glass",
+      "type": "choice",
+      "skills": ["science.earth.where-water-is"],
+      "prompt": "Which sentence is true about the water on Earth?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Most of it is fresh and in rivers.",
+          "feedback": "Rivers hold only a tiny part."
+        },
+        {
+          "id": "b",
+          "text": "Most of it is salty and in the oceans."
+        },
+        {
+          "id": "c",
+          "text": "Half is salty, and half is fresh.",
+          "feedback": "Think of the 100 cups."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Think of the two bars.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "About 97 of 100 cups are salty.",
+      "difficulty": -0.5,
+      "sources": ["usgs-where"]
+    },
+    {
+      "id": "check-ground",
+      "type": "numeric",
+      "skills": ["science.earth.where-water-is"],
+      "prompt": "Look at the table. How many more cups are ice and snow than water in the ground?",
+      "image": {
+        "src": "media/thousand-cups.svg",
+        "alt": "Table of 1,000 cups of fresh water. Ice and snow: 687. In the ground: 301. All the rest: 12."
+      },
+      "answer": 386,
+      "unit": "cups",
+      "hints": [
+        {
+          "text": "Take away the smaller number.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "687 − 301 = 386. There is more than twice as much ice as water in the ground.",
+      "difficulty": 0,
+      "sources": ["usgs-where"]
+    },
+    {
+      "id": "check-bars",
+      "type": "choice",
+      "skills": ["science.earth.where-water-is"],
+      "prompt": "You draw the table as a bar graph. What does it look like?",
+      "image": {
+        "src": "media/thousand-cups.svg",
+        "alt": "Table of 1,000 cups of fresh water. Ice and snow: 687. In the ground: 301. All the rest: 12."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "one high bar, one that is less than half as high, and a very low one"
+        },
+        {
+          "id": "b",
+          "text": "three bars of almost the same height",
+          "feedback": "Compare 687 with 12."
+        },
+        {
+          "id": "c",
+          "text": "two very low bars for ice and ground, and one high bar for all the rest",
+          "feedback": "All the rest is only 12 cups."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which number is the largest? Which one is tiny?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "687 is the highest, 301 is less than half of it, and 12 is hardly to be seen.",
+      "difficulty": 0,
+      "sources": ["usgs-where"]
+    },
+    {
+      "id": "check-save",
+      "type": "choice",
+      "skills": ["science.earth.where-water-is"],
+      "prompt": "All rivers and lakes together hold a tiny part of the water. Why do they matter so much?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They hold more water than the ice.",
+          "feedback": "Ice holds far more."
+        },
+        {
+          "id": "b",
+          "text": "They make the oceans salty enough.",
+          "feedback": "This is not why people need them."
+        },
+        {
+          "id": "c",
+          "text": "They are fresh and easy to get to."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who can use the ice of Antarctica?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Ice is far away, and water in the ground must be pumped up. Rivers and lakes are close to people.",
+      "difficulty": 0.5,
+      "sources": ["usgs-where"]
+    },
+    {
+      "id": "check-source",
+      "type": "choice",
+      "skills": ["science.earth.protect-resources"],
+      "prompt": "A town drinks from a river. A farm upstream lets cows stand in the water. Which plan uses what you learned?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Drink less water in the town.",
+          "feedback": "The water still gets dirty upstream."
+        },
+        {
+          "id": "b",
+          "text": "Put a fence and bushes along the river."
+        },
+        {
+          "id": "c",
+          "text": "Move the sign with the name of the river.",
+          "feedback": "This does not change the water."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where does the dirt get into the water?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Clean land upstream makes clean water downstream. The bushes also hold the soil.",
+      "difficulty": 0,
+      "sources": ["dec-nyc", "usgs-shed"]
+    },
+    {
+      "id": "check-forest",
+      "type": "choice",
+      "skills": ["science.earth.protect-resources"],
+      "prompt": "People count their trees each year. They cut only as many as grow back. What do they protect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a forest that they can use for a long time"
+        },
+        {
+          "id": "b",
+          "text": "a forest that nobody may ever walk in",
+          "feedback": "They do cut wood. But not too much."
+        },
+        {
+          "id": "c",
+          "text": "a high price for the wood that they sell",
+          "feedback": "The plan is about the trees."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is there after 100 years?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The forest does not get smaller. So their children can use it, too.",
+      "difficulty": -0.5,
+      "sources": ["usfs-menominee"]
+    },
+    {
+      "id": "check-proof",
+      "type": "choice",
+      "skills": ["science.earth.protect-resources"],
+      "prompt": "Farmers let trees grow in their fields. How can they show that this helps?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They ask people if the trees in the fields look nice.",
+          "feedback": "This does not tell about the soil or the grain."
+        },
+        {
+          "id": "b",
+          "text": "They measure the grain of one field, just one time.",
+          "feedback": "What would they compare it with?"
+        },
+        {
+          "id": "c",
+          "text": "They compare fields with and without trees."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What must they compare?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A fair comparison shows if the trees make the difference.",
+      "difficulty": 0.5,
+      "sources": ["usgs-niger"]
+    }
+  ]
+}

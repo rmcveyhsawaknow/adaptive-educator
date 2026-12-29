@@ -1,0 +1,306 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "near-star-far-stars",
+  "title": "One near star, many far stars",
+  "summary": "Find out why the sun outshines all the other stars.",
+  "skills": ["science.earth.star-brightness"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 9,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-sun",
+        "type": "choice",
+        "skills": ["science.life.food-energy"],
+        "prompt": "A snake eats a mouse. The mouse ate seeds. Where was the energy first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "in the sun"
+          },
+          {
+            "id": "b",
+            "text": "in the mouse",
+            "feedback": "The mouse got it from the seeds."
+          },
+          {
+            "id": "c",
+            "text": "in the seeds",
+            "feedback": "The seeds are from a plant. Where did the plant get it?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Go back step by step.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The plant caught the light of the sun, and kept some energy in its seeds.",
+        "difficulty": 0,
+        "sources": ["doe-food"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A very bright star",
+      "body": "The sun is so bright that you can’t see the other stars by day. At night, the stars look like tiny dots. But the sun is a star, too. So is it the brightest star of all?",
+      "sources": ["nasa-space"]
+    },
+    {
+      "id": "lamps",
+      "type": "image",
+      "title": "Two lamps in the dark",
+      "image": {
+        "src": "media/two-lamps.svg",
+        "alt": "Two lamps of the same kind in the dark. One is 5 steps away and looks large and bright. One is 60 steps away and looks small and dim."
+      },
+      "body": "Here are two lamps. They are just the same. One is close, and one is far away. The near one *looks* much brighter. The light of the far lamp spreads out. So less of it gets to your eyes.",
+      "sources": ["nasa-ask"]
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Two different things",
+      "body": "So two things matter. How much light does a star *give off*? And how *far away* is it? We say how bright it **looks**, and how much light it **gives off**. These are not the same.",
+      "sources": ["nasa-ask"]
+    },
+    {
+      "id": "how-far",
+      "type": "text",
+      "title": "How close is close?",
+      "body": "The sun is about 93 million miles away. That is close for a star. Think of this way as *one* step. Then the next star is more than 250,000 steps away. You would walk for days.",
+      "sources": ["nasa-space"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Four stars",
+      "image": {
+        "src": "media/four-stars.svg",
+        "alt": "Table of light, as times the sun, and light-years away. Sun: 1, less than 1. Sirius: 26, 9. Vega: 60, 25. Betelgeuse: over 40,000, over 400."
+      },
+      "body": "A **light-year** is how far light goes in one year. It is a very long way. Now look at the table. All three far stars give off *more* light than the sun. The sun looks brightest, because it is so close.",
+      "sources": ["unlv-stars"]
+    },
+    {
+      "id": "safe",
+      "type": "text",
+      "title": "Keep your eyes safe",
+      "body": "Never look right at the sun, not even with sunglasses. It can hurt your eyes for good.",
+      "sources": ["aao-sun"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Sirius looks brighter than Betelgeuse. But Betelgeuse gives off far more light. How can that be?",
+      "work": [
+        "Look at the light: over 40,000 against 26. Betelgeuse wins.",
+        "Look at the distance: over 400 light-years against 9. Betelgeuse is much farther away.",
+        "Its light spreads out on the long way."
+      ],
+      "answer": "Betelgeuse looks less bright because it is so far away. Distance makes the difference.",
+      "sources": ["unlv-stars", "nasa-ask"]
+    },
+    {
+      "id": "try-stars",
+      "type": "check",
+      "title": "Read the stars",
+      "item": {
+        "id": "move-away",
+        "type": "choice",
+        "skills": ["science.earth.star-brightness"],
+        "prompt": "What if the sun were as far away as Sirius is? How would it look?",
+        "image": {
+          "src": "media/four-stars.svg",
+          "alt": "Table of light, as times the sun, and light-years away. Sun: 1, less than 1. Sirius: 26, 9. Vega: 60, 25. Betelgeuse: over 40,000, over 400."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "just as large and bright as it does now",
+            "feedback": "Think of the two lamps. What does distance do?"
+          },
+          {
+            "id": "b",
+            "text": "brighter than Sirius",
+            "feedback": "Then both are equally far away. Which one gives off more light?"
+          },
+          {
+            "id": "c",
+            "text": "like a dot, and less bright than Sirius"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Both would be 9 light-years away. Which one gives off more light?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "At the same distance, the star that gives off more light looks brighter. That is Sirius.",
+        "difficulty": 0,
+        "sources": ["unlv-stars"]
+      },
+      "others": [
+        {
+          "id": "why-sun",
+          "type": "choice",
+          "skills": ["science.earth.star-brightness"],
+          "prompt": "Why does the sun look so much brighter than Vega?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The sun gives off more light.",
+              "feedback": "Look at the table. Vega gives off about 60 times as much."
+            },
+            {
+              "id": "b",
+              "text": "The sun is much closer to us."
+            },
+            {
+              "id": "c",
+              "text": "Vega shines only at night.",
+              "feedback": "Vega shines all the time. By day, the sky is too bright to see it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look at both numbers in the table.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Vega gives off more light, but it is very far away.",
+          "difficulty": -0.5,
+          "sources": ["unlv-stars"]
+        },
+        {
+          "id": "same-look",
+          "type": "choice",
+          "skills": ["science.earth.star-brightness"],
+          "prompt": "Two stars look equally bright. Star A is twice as far away as star B. What can you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Star A gives off more light."
+            },
+            {
+              "id": "b",
+              "text": "Star B gives off more light.",
+              "feedback": "B is closer. So it needs less light to look as bright."
+            },
+            {
+              "id": "c",
+              "text": "Both give off the same light.",
+              "feedback": "Then the far one would look less bright."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Think of two lamps. What must the far one be like to look as bright?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The light of A spreads out more on its way. To look the same, A must give off more.",
+          "difficulty": 0.5,
+          "sources": ["nasa-ask"]
+        }
+      ]
+    },
+    {
+      "id": "try-lamps",
+      "type": "check",
+      "title": "On your street",
+      "item": {
+        "id": "street-lamps",
+        "type": "choice",
+        "skills": ["science.earth.star-brightness"],
+        "prompt": "You look down a long street at night. All the street lamps are the same. What do you see?",
+        "options": [
+          {
+            "id": "a",
+            "text": "All of them look equally bright.",
+            "feedback": "They give off the same light. But they are not equally far away."
+          },
+          {
+            "id": "b",
+            "text": "The farthest one looks brightest.",
+            "feedback": "Its light spreads out the most on its way to you."
+          },
+          {
+            "id": "c",
+            "text": "The nearest one looks brightest."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which lamp is like the sun?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is like the stars: the same light looks less bright from far away.",
+        "difficulty": 0,
+        "sources": ["nasa-ask"]
+      },
+      "others": [
+        {
+          "id": "claim-check",
+          "type": "choice",
+          "skills": ["science.earth.star-brightness"],
+          "prompt": "Nora says: “The brightest dot at night is the star that gives off the most light.” What would show that she is wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a star that is red and not white",
+              "feedback": "Color does not tell us how much light it gives off."
+            },
+            {
+              "id": "b",
+              "text": "a dimmer star that gives off more light"
+            },
+            {
+              "id": "c",
+              "text": "a night on which clouds hide most stars",
+              "feedback": "Clouds only hide the stars."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Think of Sirius and Betelgeuse.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Sirius looks brightest at night. Betelgeuse looks less bright, but it gives off far more light.",
+          "difficulty": 0.5,
+          "sources": ["unlv-stars"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your own words",
+      "problem": "“The sun looks brightest, so it must be the strongest star.” Is that right? Use two facts.\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Fact 1: other stars, such as Vega, give off more light than the sun.",
+        "Fact 2: the sun is far closer to us than any other star."
+      ],
+      "answer": "No. Vega gives off about 60 times as much light. The sun looks brighter only because it is so close.",
+      "sources": ["unlv-stars", "nasa-space"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you come back down to Earth. You see how land, water, air and living things work on each other."
+    }
+  ]
+}
