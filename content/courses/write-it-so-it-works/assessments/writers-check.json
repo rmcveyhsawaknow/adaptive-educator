@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "writers-check",
-  "minutes": 32,
+  "minutes": 38,
   "title": "Show what you can do",
-  "summary": "Twenty-eight questions about new texts: plan them, repair them, and choose what works for the reader.",
+  "summary": "Thirty-five questions about new texts: plan them, repair them, and choose what works for the reader.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -19,13 +19,13 @@
       "id": "explain",
       "title": "Explanations",
       "domains": ["ela.writing.explain-with-a-plan"],
-      "floor": 0.25
+      "floor": 0.15
     },
     {
       "id": "story",
       "title": "Stories",
       "domains": ["ela.writing.shape-a-story"],
-      "floor": 0.25
+      "floor": 0.15
     },
     {
       "id": "revise",
@@ -37,7 +37,7 @@
       "id": "sentences",
       "title": "Sentences",
       "domains": ["ela.language.build-sentences"],
-      "floor": 0.25
+      "floor": 0.15
     },
     {
       "id": "place",
@@ -55,7 +55,7 @@
       "id": "marks",
       "title": "Marks",
       "domains": ["ela.language.marks-that-matter"],
-      "floor": 0.25
+      "floor": 0.15
     },
     {
       "id": "voice",
@@ -139,7 +139,7 @@
         },
         {
           "id": "r",
-          "text": "Now, patients have to walk half a mile from the nearest stop."
+          "text": "Without this stop, patients have to walk half a mile from the nearest one."
         },
         {
           "id": "o",
@@ -219,7 +219,8 @@
         }
       ],
       "explanation": "It explains the link between the salt and the string. Without it, the text only tells what happens.",
-      "difficulty": 0.95
+      "difficulty": 0.95,
+      "sources": ["regina-ice"]
     },
     {
       "id": "check-expl-define",
@@ -251,6 +252,37 @@
       ],
       "explanation": "The word has two meanings. A good writer thinks of what the reader may get wrong.",
       "difficulty": 1.45
+    },
+    {
+      "id": "check-expl-heading",
+      "type": "choice",
+      "skills": ["ela.writing.explain-with-a-plan"],
+      "prompt": "A long text explains how a bridge is built. Readers say that they get lost. What helps **most**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a longer title in larger letters",
+          "feedback": "That helps at the start. What about the rest?"
+        },
+        {
+          "id": "b",
+          "text": "a heading for each stage of the work"
+        },
+        {
+          "id": "c",
+          "text": "more facts about famous bridges",
+          "feedback": "Then there is even more to get lost in."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What works like a sign along the way?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each heading tells the reader where they are in the process.",
+      "difficulty": 0.95
     },
     {
       "id": "check-story-show",
@@ -312,6 +344,37 @@
         }
       ],
       "explanation": "It shows how long he has been waiting, and that he cannot do anything else.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-story-teller",
+      "type": "choice",
+      "skills": ["ela.writing.shape-a-story"],
+      "prompt": "A story begins: “I had never seen my grandmother run.” Which sentence stays with the same **narrator**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She took my hand and pulled me along."
+        },
+        {
+          "id": "b",
+          "text": "She took his hand and pulled him along.",
+          "feedback": "Who is “he”? The story began with “I.”"
+        },
+        {
+          "id": "c",
+          "text": "The girl felt her grandmother take her hand.",
+          "feedback": "Who tells the story now?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who tells the story? Which words would this person use?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“My” and “me” belong to the “I” who tells the story.",
       "difficulty": 0.95
     },
     {
@@ -388,7 +451,7 @@
         },
         {
           "id": "b",
-          "text": "Set the commas first, and then see if there is time left for the rest.",
+          "text": "Fix the commas first, and then see if there is time left for the rest.",
           "feedback": "Which one matters more to the reader?"
         },
         {
@@ -503,6 +566,68 @@
       ],
       "explanation": "“Since” names the reason.",
       "difficulty": 0.95
+    },
+    {
+      "id": "check-type",
+      "type": "choice",
+      "skills": ["ela.language.build-sentences"],
+      "prompt": "“When the lights went out, everyone laughed.” What kind of sentence is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "simple",
+          "feedback": "Count the verbs that have a subject."
+        },
+        {
+          "id": "b",
+          "text": "compound",
+          "feedback": "Can both parts stand alone?"
+        },
+        {
+          "id": "c",
+          "text": "complex"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which part can stand alone? Which one cannot?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Everyone laughed” can stand alone. “When the lights went out” cannot.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-phrase",
+      "type": "choice",
+      "skills": ["ela.language.build-sentences"],
+      "prompt": "“*Before the storm*, we took in the chairs.” What does the phrase “before the storm” do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It tells who took in the chairs.",
+          "feedback": "That was “we.”"
+        },
+        {
+          "id": "b",
+          "text": "It tells when we took in the chairs."
+        },
+        {
+          "id": "c",
+          "text": "It tells why the chairs were outside.",
+          "feedback": "Does it say anything about that?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who, when, or why?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is a phrase, and its job is to tell the time.",
+      "difficulty": 0.45
     },
     {
       "id": "check-emphasis",
@@ -722,6 +847,68 @@
       "difficulty": 0.95
     },
     {
+      "id": "check-shift",
+      "type": "choice",
+      "skills": ["ela.language.verbs-at-work"],
+      "prompt": "“We swept the floor, and then the windows were washed by us.” Which repair keeps **one voice**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The floor was swept, and then we washed the windows.",
+          "feedback": "It still jumps. Now it goes from passive to active."
+        },
+        {
+          "id": "b",
+          "text": "We swept the floor, and then by us the windows were washed.",
+          "feedback": "Only the order has changed."
+        },
+        {
+          "id": "c",
+          "text": "We swept the floor, and then we washed the windows."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Is each half active or passive?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both halves are active, and “we” do the work in both.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-infinitive",
+      "type": "choice",
+      "skills": ["ela.language.verbs-at-work"],
+      "prompt": "In which sentence does an **infinitive** work as a noun?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To win was her only goal."
+        },
+        {
+          "id": "b",
+          "text": "She won by two points.",
+          "feedback": "“Won” is the main verb."
+        },
+        {
+          "id": "c",
+          "text": "The winning team got a cake.",
+          "feedback": "“Winning” describes the team."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where do you see “to” and a verb?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“To win” is the subject. You could say: “*Victory* was her only goal.”",
+      "difficulty": 0.95
+    },
+    {
       "id": "check-hidden",
       "type": "choice",
       "skills": ["ela.language.verbs-at-work"],
@@ -815,6 +1002,37 @@
       "difficulty": 0.95
     },
     {
+      "id": "check-dash",
+      "type": "choice",
+      "skills": ["ela.language.marks-that-matter"],
+      "prompt": "You want the reader to stop before the surprise. Which sentence does that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He lifted the lid—nothing."
+        },
+        {
+          "id": "b",
+          "text": "He lifted the lid and he saw nothing.",
+          "feedback": "Where does the reader stop?"
+        },
+        {
+          "id": "c",
+          "text": "He (lifted) the lid, nothing.",
+          "feedback": "What do the parentheses do here?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Read them aloud. Where is the break?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The dash makes a sudden stop, and the short word after it hits hard.",
+      "difficulty": 0.95
+    },
+    {
       "id": "check-ellipsis",
       "type": "choice",
       "skills": ["ela.language.marks-that-matter"],
@@ -849,7 +1067,7 @@
       "id": "check-tone",
       "type": "choice",
       "skills": ["ela.language.one-voice"],
-      "prompt": "Which sentence fits into a formal letter?",
+      "prompt": "Which sentence fits a formal letter?",
       "options": [
         {
           "id": "a",
