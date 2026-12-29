@@ -10,6 +10,7 @@ import {
   SkinnedMesh,
   Vector2,
   Vector3,
+  type BufferGeometry,
   type Object3D,
   type PerspectiveCamera,
   type Scene,
@@ -121,6 +122,8 @@ const MAX_VERTICAL_FOV = 78
 /** A thing lower than this counts as flat. */
 const FLAT_METERS = 0.01
 const OUTLINE_METERS = 0.012
+/** The widest frame around a flat thing that is seen from far off and from low down. */
+const WIDEST_FRAME = 0.05
 /** Where else to look when a finger just misses, in pixels. */
 const NEAR_MISSES = [12, 24]
 
@@ -499,30 +502,55 @@ export class InteractionView {
     this.#outlined = subject
     const object = subject ? this.#setup.objects[subject] : undefined
     const meshes: Mesh[] = []
-    object?.traverse((node) => {
+    // What lies on the thing keeps its own look, so that it can be seen and counted.
+    const others = new Set<Object3D>()
+    for (const { id } of this.#world.things) {
+      const place = this.#world.placeOf(id)
+      const other = this.#setup.objects[id]
+      if (id !== subject && place.at === 'on' && other) others.add(other)
+    }
+    const collect = (node: Object3D) => {
+      if (node !== object && others.has(node)) return
+      node.children.forEach(collect)
       if (!(node instanceof Mesh) || node instanceof InstancedMesh || node instanceof SkinnedMesh) return
       // A part that changes size would stretch its outline.
       if (!node.userData.resizes) meshes.push(node)
-    })
+    }
+    if (object) collect(object)
     // Far away the rim is wider, so that it still shows.
-    const far = object ? boundsOf(object).getCenter(new Vector3()).distanceTo(this.#stationPose().eye) : 0
-    const rim = OUTLINE_METERS * Math.max(1, far / 5)
+    const sight = object
+      ? boundsOf(object).getCenter(new Vector3()).sub(this.#stationPose().eye)
+      : new Vector3(0, 0, 1)
+    const far = sight.length()
+    const upright = OUTLINE_METERS * Math.max(1, far / 5)
     for (const mesh of meshes) {
-      const { geometry } = mesh
+      // A thing made of many small parts names a plain shape, because the parts would show through its top.
+      const geometry = (mesh.userData.rim as BufferGeometry | undefined) ?? mesh.geometry
       if (!geometry.boundingBox) geometry.computeBoundingBox()
       const size = geometry.boundingBox!.getSize(new Vector3())
       const center = geometry.boundingBox!.getCenter(new Vector3())
       // The same shape, a little larger and seen from inside, shows only as a rim around the thing.
       const outline = new Mesh(geometry, this.#outlineMaterial)
       const world = mesh.getWorldScale(new Vector3())
+      const height = size.y * Math.abs(world.y)
+      const isFlat = height > 0 && height < FLAT_METERS
+      let rim = upright
+      if (isFlat) {
+        // A frame that lies down looks narrower the lower the eye is.
+        const up = new Vector3(0, 1, 0).applyQuaternion(mesh.getWorldQuaternion(new Quaternion()))
+        const slope = Math.max(Math.abs(up.dot(sight)) / far, 0.01)
+        rim = MathUtils.clamp(Math.max(0.008, 0.003 * far) / slope, upright, WIDEST_FRAME)
+      }
       for (const axis of ['x', 'y', 'z'] as const) {
         const extent = Math.max(size[axis] * Math.abs(world[axis]), 0.001)
         outline.scale[axis] = 1 + (2 * rim) / extent
         outline.position[axis] = center[axis] * (1 - outline.scale[axis])
       }
-      // The rim of a flat thing would sink into the table that it lies on.
-      const height = size.y * Math.abs(world.y)
-      if (height > 0 && height < FLAT_METERS) outline.position.y += (rim + height / 4) / Math.abs(world.y)
+      // A flat thing gets a flat frame just above the table. Stretched upward, its layers would come out on top.
+      if (isFlat) {
+        outline.scale.y = 0.01
+        outline.position.y = geometry.boundingBox!.min.y + size.y / 4
+      }
       outline.raycast = () => {}
       outline.userData.outline = true
       mesh.add(outline)
@@ -531,7 +559,11 @@ export class InteractionView {
   }
 
   #clearOutline() {
-    for (const outline of this.#outlines) outline.removeFromParent()
+    for (const outline of this.#outlines) {
+      // A plain shape that only the outline uses is not in the scene, where the stage would find and free it.
+      if (outline.geometry !== (outline.parent as Mesh | null)?.geometry) outline.geometry.dispose()
+      outline.removeFromParent()
+    }
     this.#outlines = []
     this.#outlined = null
   }
@@ -807,7 +839,15 @@ export class InteractionView {
         return
       }
       x = ((point.x + 1) / 2) * width
-      y = ((1 - point.y) / 2) * height - 12
+      // What lies on a mat must stay in sight, so the list goes above its far edge and not above its middle.
+      const tops = [point]
+      if (this.#world.thing(focus).holds)
+        for (const edge of [box.min.x, box.max.x])
+          for (const far of [box.min.z, box.max.z]) {
+            const corner = new Vector3(edge, box.max.y, far).project(this.#camera)
+            if (Math.abs(corner.z) <= 1) tops.push(corner)
+          }
+      y = ((1 - Math.max(...tops.map((top) => top.y))) / 2) * height - 12
       const across = [box.min.x, box.max.x].flatMap((edge) =>
         [box.min.z, box.max.z].map((depth) => {
           const corner = new Vector3(edge, (box.min.y + box.max.y) / 2, depth).project(this.#camera)

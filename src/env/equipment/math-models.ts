@@ -31,7 +31,7 @@ const BLOCK_COLOR: Record<number, number> = {
   1000: COLOR.denim,
 }
 
-function blocks(values?: Values): Kit {
+function blocks(values?: Values): Group {
   const cubes = cubesOf(values)
   const [wide, high, deep] = { 1: [1, 1, 1], 10: [10, 1, 1], 100: [10, 1, 10], 1000: [10, 10, 10] }[cubes]!
   const [w, h, d] = [wide, high, deep].map((count) => count! * UNIT) as [number, number, number]
@@ -46,7 +46,11 @@ function blocks(values?: Values): Kit {
     kit.add(new BoxGeometry(w + over, h + over, line), COLOR.iron, { at: [0, h / 2, i * UNIT - d / 2] })
   for (let i = 1; i < high!; i++)
     kit.add(new BoxGeometry(w + over, line, d + over), COLOR.iron, { at: [0, i * UNIT, 0] })
-  return kit
+  const object = kit.build()
+  // The highlight goes around the block. It leaves out the lines, which would stand up out of the top.
+  const rim = new BoxGeometry(w, h, d).translate(0, h / 2, 0)
+  for (const part of object.children) part.userData.rim = rim
+  return object
 }
 
 const COIN_RADIUS: Record<number, number> = { 1: 0.028, 5: 0.031, 10: 0.026, 25: 0.035, 50: 0.043 }
@@ -431,7 +435,7 @@ export function buildMath(equipment: string, values?: Values): MathModel {
     if (Object.hasOwn(SOLIDS, equipment)) return SOLID_MODELS[equipment]!()
     switch (equipment) {
       case 'base-ten':
-        return { object: blocks(values).build() }
+        return { object: blocks(values) }
       case 'coin': {
         const cents = values?.cents ?? 1
         const radius = COIN_RADIUS[cents] ?? 0.03
