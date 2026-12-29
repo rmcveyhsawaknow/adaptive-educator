@@ -12,12 +12,14 @@ The app will show where people are needed, now and later, beside each field of s
 
 No single office counts jobs for the whole world the way BLS does for the United States. World figures come from agencies that each cover one area, such as the International Energy Agency for energy, the World Health Organization for health workers and UNESCO for teachers. Where nobody has a figure, the app says so. A missing figure does not mean that a field is not needed.
 
-## Four kinds of numbers
+## Six kinds of numbers
 
-- **Count:** people or jobs that were counted or estimated for a past year.
+- **Count:** people or jobs that a statistics office counted for a past year.
 - **Projection:** what an official office expects, if its assumptions hold.
+- **Estimate by an agency:** what an agency such as the World Health Organization worked out. Nobody counted everyone.
 - **Survey:** what people or companies answered. It is an opinion, not a count.
 - **Industry study:** a study by companies or their associations. They often want more people to join their field, so read it with care.
+- **What could happen:** a number that holds only if countries take extra steps. It is not what is expected.
 
 ## What to keep in mind
 

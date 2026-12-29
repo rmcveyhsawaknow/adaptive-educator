@@ -54,11 +54,14 @@ export const DIRECTION_LABELS: Record<Direction, string> = {
 }
 
 /** How far to trust it. The weakest kind of number behind it decides. */
-export type Confidence = 'official' | 'survey' | 'industry-study' | 'direction-only' | 'none'
+export type Confidence =
+  'official' | 'estimate' | 'survey' | 'industry-study' | 'scenario' | 'direction-only' | 'none'
 export const CONFIDENCE_LABELS: Record<Confidence, string> = {
   official: 'Official projection',
+  estimate: 'Estimate by an agency',
   survey: 'Survey',
   'industry-study': 'Industry study',
+  scenario: 'What could happen',
   'direction-only': 'Direction only',
   none: 'No figure',
 }
@@ -88,7 +91,12 @@ export interface Need {
   /** A year, over the projected years. Mostly to replace people who leave. */
   openings?: Figure
   /** After the projected years. A direction and its reasons, never a number. */
-  later: { direction: Direction; drivers: NeedDriver[] }
+  later: {
+    direction: Direction
+    drivers: NeedDriver[]
+    /** Reasons that look no further than the projected years, so they set no direction for later. */
+    early: NeedDriver[]
+  }
   /** Its jobs, in the order of the content, each with its own numbers. Pay is never averaged. */
   jobs: JobNeed[]
   /** Everything else that was published about it, such as people missing or to be hired. */
@@ -104,6 +112,7 @@ const same = (a: NeedRecord['when'], b: NeedRecord['when']) =>
   endOf(a) === endOf(b) && startOf(a) === startOf(b)
 const startOf = (when: NeedRecord['when']) => ('year' in when ? when.year : when.from)
 const endOf = (when: NeedRecord['when']) => ('year' in when ? when.year : when.to)
+const isExpected = ({ kind }: NeedRecord) => kind !== 'scenario'
 const isNumber = (record: NeedRecord): record is NumberRecord => record.measure !== 'education'
 /** The newest, and of the same age the one that comes first. */
 const newest = <T extends NeedRecord>(records: readonly T[]): T | undefined =>
@@ -138,6 +147,8 @@ export class NeedModel {
   readonly #drivers: readonly NeedDriver[]
   readonly #records = new Map<string, NeedRecord[]>()
   readonly #year: number
+  /** The last year of the official projection of all jobs. After it comes later. */
+  readonly #projectedTo: number
 
   /** @param year The present one. Numbers for later years are not shown as now, and older growth not as ahead. */
   constructor({ fields, industries, need, drivers }: FieldList, year: number) {
@@ -153,6 +164,12 @@ export class NeedModel {
       if (list) list.push(record)
       else this.#records.set(key, [record])
     }
+    const all = this.#records.get(`group ${NEED.allWork}`) ?? []
+    this.#projectedTo = Math.max(
+      ...all
+        .filter(({ kind, measure }) => kind === 'projection' && measure === 'change-percent')
+        .map(({ when }) => endOf(when)),
+    )
   }
 
   /** Undefined when there is no such field. */
@@ -189,7 +206,9 @@ export class NeedModel {
     const about = (key: string) =>
       (this.#records.get(key) ?? []).filter((record) => record.place === place).filter(isNumber)
     // Numbers about the field itself are for fields without a code. Codes are official, so they go first.
-    const groups = [codes.map(about), [about(own)]]
+    const published = [codes.map(about), [about(own)]]
+    // What holds only if something is done is told beside the others. It is never the growth or the people now.
+    const groups = published.map((lists) => lists.map((records) => records.filter(isExpected)))
     const first = (find: (list: NumberRecord[][]) => Figure | undefined) =>
       groups.reduce<Figure | undefined>((found, list) => found ?? find(list), undefined)
 
@@ -199,13 +218,16 @@ export class NeedModel {
     const allWork = percent && this.#allWork(percent)
     const pace = percent && allWork && paceOf(percent.value, allWork.value)
     const reasons = drivers.filter((driver) => driver.place === place)
-    const later = { direction: directionOf(reasons), drivers: reasons }
+    const isEarly = ({ until }: NeedDriver) => until !== undefined && until <= this.#projectedTo
+    const lasting = reasons.filter((driver) => !isEarly(driver))
+    const later = { direction: directionOf(lasting), drivers: lasting, early: reasons.filter(isEarly) }
     const isElsewhere = (record: NumberRecord) => {
+      if (!isExpected(record)) return false
       if (record.measure === 'employed') return this.#isNow(record) || record.kind === 'projection'
       if (record.measure === 'change-percent') return this.#isAhead(record)
       return record.measure === 'openings' || record.measure === 'pay'
     }
-    const more = groups
+    const more = published
       .flat(2)
       .filter((record) => !isElsewhere(record))
       .map(figure)
@@ -228,7 +250,7 @@ export class NeedModel {
     const records = (this.#records.get(`occupation ${code}`) ?? []).filter(
       (record) => record.place === place,
     )
-    const numbers = [records.filter(isNumber)]
+    const numbers = [records.filter(isNumber).filter(isExpected)]
     const education = newest(records.filter((record) => record.measure === 'education'))
     const entries = {
       employed: total(numbers, 'employed', this.#isNow),
@@ -400,12 +422,20 @@ function directionOf(drivers: readonly NeedDriver[]): Direction {
   return has('rising') ? 'rising' : has('falling') ? 'falling' : has('steady') ? 'steady' : 'unknown'
 }
 
-const KINDS: readonly NeedRecord['kind'][] = ['count', 'projection', 'survey', 'industry-study']
+/** The surest first. */
+const KINDS: readonly NeedRecord['kind'][] = [
+  'count',
+  'projection',
+  'estimate',
+  'survey',
+  'industry-study',
+  'scenario',
+]
 const weakest = (kinds: readonly NeedRecord['kind'][]) =>
   KINDS[Math.max(...kinds.map((kind) => KINDS.indexOf(kind)))]!
 
 function confidenceOf(figures: readonly Figure[], direction: Direction): Confidence {
   if (!figures.length) return direction === 'unknown' ? 'none' : 'direction-only'
   const kind = weakest(figures.map((entry) => entry.kind))
-  return kind === 'survey' || kind === 'industry-study' ? kind : 'official'
+  return kind === 'count' || kind === 'projection' ? 'official' : kind
 }

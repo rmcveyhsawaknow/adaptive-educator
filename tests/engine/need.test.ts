@@ -191,7 +191,7 @@ describe('need', () => {
     const need = model.field('civil', 'world')!
     expect(figures(need)).toEqual([])
     expect(need).toMatchObject({
-      later: { direction: 'unknown', drivers: [] },
+      later: { direction: 'unknown', drivers: [], early: [] },
       confidence: 'none',
       small: false,
     })
@@ -216,6 +216,16 @@ describe('need', () => {
     expect(model.field('press', 'us')!.later.direction).toBe('unknown')
     expect(model.field('press', 'us')!.later.drivers).toHaveLength(2)
     expect(model.field('physics', 'us')!.later.direction).toBe('steady')
+  })
+
+  it('takes no direction for later from a reason that ends within the projected years', () => {
+    const until = (year: number) =>
+      new NeedModel({ ...list, drivers: [{ ...driver('rising', ['civil']), until: year }] }, 2026).field(
+        'civil',
+        'us',
+      )!.later
+    expect(until(2035)).toMatchObject({ direction: 'unknown', drivers: [], early: [{ until: 2035 }] })
+    expect(until(2036)).toMatchObject({ direction: 'rising', drivers: [{ until: 2036 }], early: [] })
   })
 
   it('never gives a number without a source and its years', () => {
@@ -247,6 +257,21 @@ describe('need', () => {
       expect(need.now).toMatchObject({ value: 30_000 })
       expect(need.small).toBe(true)
       expect(need.more).toMatchObject([{ value: 250_000 }])
+    })
+
+    it('does not take what could happen as growth or as people now', () => {
+      const need = quantum(
+        about({ value: 30_000, when: { year: 2024 }, kind: 'estimate' }),
+        about({ value: 90_000, when: { year: 2025 }, kind: 'scenario' }),
+        about({ ...ahead, value: 40, kind: 'scenario' }),
+      )
+      expect(need.now).toMatchObject({ value: 30_000 })
+      expect(need.growth).toBeUndefined()
+      expect(need.more.map(({ value }) => value)).toEqual([90_000, 40])
+      expect(need.confidence).toBe('scenario')
+      expect(quantum(about({ value: 30_000, when: { year: 2024 }, kind: 'estimate' })).confidence).toBe(
+        'estimate',
+      )
     })
 
     it('does not take past growth as growth ahead', () => {

@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { serveFields } from './fixtures/fields'
+import { FIELDS, serveFields } from './fixtures/fields'
 import { DEV_URL, expect, test } from './helpers'
 
 const heading = (page: Page) => page.getByRole('heading', { level: 1 })
@@ -91,6 +91,16 @@ test('a teenager sees need now, in ten years and later, with the source of each 
   await expect(need(page).getByText('We found no number for all of it worldwide.')).toBeVisible()
   await need(page).getByRole('button', { name: 'How sure is this?' }).click()
   await expect(page.getByRole('dialog').getByText('A projection can be wrong.')).toBeVisible()
+  await expect(page.getByRole('dialog').getByText('Not what is expected.')).toBeVisible()
+})
+
+test('a reason that ends within the ten years gives no direction for later', async ({ page }) => {
+  await createLearner(page, '9-12', 9)
+  await serveFields(page, { ...FIELDS, drivers: FIELDS.drivers.map((one) => ({ ...one, until: 2033 })) })
+  await open(page, '#fields=physics')
+  await expect(need(page).getByText('We found no source that looks that far ahead.')).toBeVisible()
+  await need(page).getByText('Old lines are replaced: rising').click()
+  await expect(need(page).getByText('This looks ahead only to 2033')).toBeVisible()
 })
 
 test('a child sees no job numbers, and grown-ups see them with the years of the child', async ({

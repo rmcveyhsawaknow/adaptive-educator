@@ -23,7 +23,7 @@ How many people work in a job or an industry, how that is expected to change, an
 
 ## Rules
 
-- **Count and projection** are only for statistical offices and international agencies. A survey is an opinion. A study by an industry says so, because the industry wants workers.
+- **Count and projection** are only for statistical offices. What an international agency worked out is an `estimate`. A number that holds only if countries take extra steps is a `scenario`. A survey is an opinion. A study by an industry says so, because the industry wants workers.
 - **No number for a year that nobody projects.** Such a reason becomes a driver with a direction.
 - **Growth and openings are different things.** Give both, or say why one is missing.
 - **Pay** is the US median of employees, without people who work for themselves.

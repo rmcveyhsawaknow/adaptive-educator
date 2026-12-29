@@ -72,7 +72,7 @@ Reading: the pure sciences grow near the average. The strong need is where a sci
 
 ## The world
 
-By 2030 employers expect 170 million new roles and 92 million displaced. Nearly 40% of the skills used at work change, and 63% of employers call the skills gap their main barrier ([World Economic Forum, Future of Jobs 2025](https://www.weforum.org/media/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/), a survey of more than 1,000 employers, so opinion and not a count). Energy figures are above. The data set should add the health worker shortfall (World Health Organization), teachers needed (UNESCO) and employment by sector (International Labour Organization). This research did not read those figures.
+By 2030 employers expect 170 million new roles and 92 million displaced. Nearly 40% of the skills used at work change, and 63% of employers call the skills gap a main barrier ([World Economic Forum, Future of Jobs 2025](https://www.weforum.org/media/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/), a survey of more than 1,000 employers, so opinion and not a count). Energy figures are above. The data set should add the health worker shortfall (World Health Organization), teachers needed (UNESCO) and employment by sector (International Labour Organization). This research did not read those figures.
 
 ## Fields with high need that the owner did not name
 

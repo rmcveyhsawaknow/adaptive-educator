@@ -141,17 +141,27 @@ export function needSection({
       'div',
       { class: 'card need-figure' },
       el('b', {}, 'Later: ', markElement(mark)),
-      later.drivers.length === 0 && el('p', {}, 'We found no source that says where it is heading.'),
-      ...later.drivers.map(({ title, body, until, direction, sources }) =>
+      later.drivers.length === 0 &&
         el(
+          'p',
+          {},
+          later.early.length
+            ? 'We found no source that looks that far ahead.'
+            : 'We found no source that says where it is heading.',
+        ),
+      ...[...later.drivers, ...later.early].map((driver) => {
+        const { title, body, until, direction, sources } = driver
+        return el(
           'details',
           {},
           el('summary', {}, `${title}: ${directionMark(direction).word.toLowerCase()}`),
           el('p', {}, body),
+          later.early.includes(driver) &&
+            el('p', {}, `This looks ahead only to ${until}, so it does not say what comes later.`),
           el('small', {}, `Direction only${until ? `, up to ${until}` : ''}. Sources:`),
           el('ul', {}, ...sources.map(link)),
-        ),
-      ),
+        )
+      }),
     )
   }
 
@@ -321,8 +331,13 @@ const howSure = () => {
             ...[
               ['Official count', 'A statistics office counted it.'],
               ['Official projection', 'A statistics office worked it out for about ten years.'],
+              [
+                'Estimate by an agency',
+                'A large agency, such as the World Health Organization, worked it out. Nobody counted everyone.',
+              ],
               ['Survey', 'What employers say they expect. An opinion.'],
               ['Industry study', 'Made or paid for by the industry itself.'],
+              ['What could happen', 'Only if countries take extra steps. Not what is expected.'],
               ['Direction only', 'A cause we know, such as more older people. No count.'],
             ].flatMap(([label, text]) => [el('dt', {}, el('b', {}, label)), el('dd', {}, text)]),
           ),
