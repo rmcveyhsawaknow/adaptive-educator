@@ -1,7 +1,7 @@
 # Review of How living things work
 
 - Verdict: passed
-- Fingerprint: 3a0b7717f8b20a90
+- Fingerprint: 2e3ade0108e85a86
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -35,3 +35,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - The study model of a bean plant has its own review.
 - 2026-12-28: `course.json` now names two people who use what the course teaches. Both fit the course, and nothing else has changed.
 - 2026-12-29: Rechecked by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person: the test now needs at least one right answer in each skill. New: a question on a dry meadow, one on a stem, and three model answers. In the lab “A leaf, a body and a meadow” two new steps look at the plant, and send the learner back when the light, the water or the days were changed. That was tried with wrong settings. OpenStax and National Geographic are no longer cited. The three new sources were opened and support their sentences. The whole course was played again in 3D, and in flat view with the keyboard.
+- 2026-12-29: Rechecked by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person. New for [#948](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/948): the lesson “From sense to action”, with a chart from the senses to the brain and the muscles, and two test questions. So 4-LS1-2 is now named, practiced and tested. The new source was opened through a tool that sums up pages, and it supports its sentences. Every new number and answer was worked out. Each lesson, the test and the task were played to the end in 3D, and in flat view with the keyboard. The labs did not change. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/948#issuecomment-8177748131).

@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "share-and-multiply",
-  "minutes": 22,
+  "minutes": 25,
   "title": "Show what you can do",
-  "summary": "Seventeen questions on multiplying, sharing and dividing fractions, and on line plots.",
+  "summary": "Nineteen questions on multiplying, sharing and dividing fractions, and on line plots.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -19,7 +19,7 @@
       "id": "line-plots",
       "title": "Line plots",
       "domains": ["math.data.line-plots"],
-      "floor": 0.25
+      "floor": 0.15
     },
     {
       "id": "as-division",
@@ -241,6 +241,35 @@
       ]
     },
     {
+      "id": "check-plot-even",
+      "type": "numeric",
+      "skills": ["math.data.line-plots"],
+      "prompt": "Each X is one can of sand. The sand is shared out so that each can has the same. How many pounds are in each one? Type a fraction.",
+      "image": {
+        "src": "media/sand-cans.svg",
+        "alt": "A line plot of sand in cans, in pounds. 0: none. 1 fourth: none. 1 half: none. 3 fourths: 4 marks. 1: 2 marks."
+      },
+      "answer": "5/6",
+      "hints": [
+        {
+          "text": "How much sand is there in all? How many cans share it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 × $\\frac{3}{4}$ = 3 and 2 × 1 = 2. That is 5 pounds in all. 5 ÷ 6 = $\\frac{5}{6}$.",
+      "difficulty": 0.6,
+      "mistakes": [
+        {
+          "answer": "5/1",
+          "feedback": "That is all the sand. Now share it among 6 cans."
+        },
+        {
+          "answer": "7/4",
+          "feedback": "You added only $\\frac{3}{4}$ and 1. There are 4 cans of one kind and 2 of the other."
+        }
+      ]
+    },
+    {
       "id": "check-share-cheese",
       "type": "numeric",
       "skills": ["math.fractions.as-division"],
@@ -430,6 +459,37 @@
           "feedback": "That is a full can. Take $\\frac{3}{4}$ of it."
         }
       ]
+    },
+    {
+      "id": "check-look-first",
+      "type": "choice",
+      "skills": ["math.fractions.multiply"],
+      "prompt": "Do **not** work it out. What do you know about $\\frac{11}{10}$ × $\\frac{8}{9}$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is less than $\\frac{8}{9}$.",
+          "feedback": "Then you would multiply by a number less than 1. Is $\\frac{11}{10}$ less than 1?"
+        },
+        {
+          "id": "b",
+          "text": "It is more than $\\frac{8}{9}$."
+        },
+        {
+          "id": "c",
+          "text": "It is just as much as $\\frac{8}{9}$.",
+          "feedback": "That is so when you multiply by 1. $\\frac{11}{10}$ is not 1."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is $\\frac{11}{10}$ less than 1, or more?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$\\frac{11}{10}$ is a little more than 1. So the answer is a little more than $\\frac{8}{9}$.",
+      "difficulty": 0.1
     },
     {
       "id": "check-rice-pots",
