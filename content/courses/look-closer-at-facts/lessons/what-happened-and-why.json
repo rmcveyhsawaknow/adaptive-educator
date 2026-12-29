@@ -1,0 +1,220 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-happened-and-why",
+  "title": "What happened, and why",
+  "summary": "Explain steps and causes, and how people and events act on each other.",
+  "skills": ["ela.informational.how-and-why"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ship",
+        "type": "choice",
+        "skills": ["ela.informational.main-ideas-summary"],
+        "prompt": "“A lighthouse needs a keeper less and less. Motors turn the lamps now. A sensor turns them on when it gets dark. Someone comes by only now and then to check.” What is the main idea?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A sensor turns the lamps on",
+            "feedback": "That is one detail. What do all the sentences show?"
+          },
+          {
+            "id": "b",
+            "text": "Keepers had a hard and lonely job",
+            "feedback": "Does this text tell about the job of the keepers?"
+          },
+          {
+            "id": "c",
+            "text": "Machines now do most of the work"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do all the details have in common?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The motors, the sensor and the short visits all show that machines do the work.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Why was it dark?",
+      "body": "“In November, its light went on again.” Good. But why was it off?"
+    },
+    {
+      "id": "chain",
+      "type": "image",
+      "title": "A chain of causes",
+      "image": {
+        "src": "media/cause-chain.svg",
+        "alt": "Four boxes joined by arrows. The sea takes the sand. The lighthouse is in danger. People move it. It is safe for now."
+      },
+      "body": "A **cause** makes something happen. What happens is the **effect**. An effect can be the cause of the next thing. So you get a chain."
+    },
+    {
+      "id": "picture",
+      "type": "image",
+      "title": "Before and after",
+      "image": {
+        "src": "media/the-long-move.svg",
+        "alt": "The sea is at the left. Near it, a dashed tower: before. An arrow marked 2,900 feet points right, away from the sea, to the same tower: after."
+      },
+      "body": "The picture shows the same trip. Now the words “2,900 feet” and “away from the sea” are easier to see."
+    },
+    {
+      "id": "signal",
+      "type": "text",
+      "title": "Words that join",
+      "body": "Small words show how things belong together.\n\n- “Because”, “so”, “that is why”: a cause and its effect.\n\n- “First”, “next”, “then”, “after”: the order of steps.\n\nNot every “then” is a cause. “Workers put in beams. Then it was June.” The beams did not make it June."
+    },
+    {
+      "id": "people",
+      "type": "text",
+      "title": "People and events",
+      "body": "People act on each other, too. Some people wanted a wall. Others wanted to move the tower. They did not agree. So scientists were asked, and they looked at ten plans. After their answer, the move was planned.",
+      "sources": ["nps-move", "nps-faq"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Why were the jacks set again after each push?",
+      "work": [
+        "How far did they push? 5 feet.",
+        "How long was the trip? 2,900 feet.",
+        "So one push was not enough."
+      ],
+      "answer": "A jack could push the tower only 5 feet. To go on, it had to be moved up and set again. That is why the trip was made of many small pushes.",
+      "sources": ["nps-move", "nps-faq"]
+    },
+    {
+      "id": "try-why",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "order-move",
+        "type": "order",
+        "skills": ["ela.informational.how-and-why"],
+        "prompt": "Put the steps of the move in order.",
+        "entries": [
+          {
+            "id": "beams",
+            "text": "Steel beams take the place of the old base"
+          },
+          {
+            "id": "lift",
+            "text": "Jacks lift the tower"
+          },
+          {
+            "id": "push",
+            "text": "Jacks push the tower to the new place"
+          },
+          {
+            "id": "light",
+            "text": "The light goes on again"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What must be under the tower before it goes up?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The beams have to hold the tower before it can be lifted. Only a lifted tower can be pushed.",
+        "difficulty": -0.6,
+        "sources": ["nps-move", "nps-faq"]
+      },
+      "others": [
+        {
+          "id": "cause-of",
+          "type": "choice",
+          "skills": ["ela.informational.how-and-why"],
+          "prompt": "Why was the sea much closer in 1970 than in 1870?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The lighthouse had moved to the beach",
+              "feedback": "When did the tower move? And which way?"
+            },
+            {
+              "id": "b",
+              "text": "Wind and waves had carried sand away"
+            },
+            {
+              "id": "c",
+              "text": "People had built a wall",
+              "feedback": "Some people wanted a wall. Does the text say that it was built?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the text call erosion?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "That is erosion. It took the beach away, bit by bit.",
+          "difficulty": -1.1,
+          "sources": ["nps-move", "nps-faq"]
+        },
+        {
+          "id": "scientists",
+          "type": "choice",
+          "skills": ["ela.informational.how-and-why"],
+          "prompt": "People did not agree about the lighthouse. What did the scientists do that helped?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They built a wall to try it out",
+              "feedback": "Does the text tell of a wall that was built?"
+            },
+            {
+              "id": "b",
+              "text": "They pushed the tower to its place with jacks",
+              "feedback": "That was the work of others, later."
+            },
+            {
+              "id": "c",
+              "text": "They compared ten plans and named the best"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What did they look at?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Now there was a reason to choose one plan. So the study led to the move.",
+          "difficulty": -0.1,
+          "sources": ["nps-move", "nps-faq"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Abbie’s father sails away. The lamps burn all the same. How do these two facts belong together?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Who lit the lamps before?", "What had Abbie learned?"],
+      "answer": "He was the keeper, and Abbie was his helper. Because she had learned the work from him, the lamps could burn while he was gone.",
+      "sources": ["uslhs-burgess", "nehs-burgess", "lhf-matinicus"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: words that you meet when you read about a subject."
+    }
+  ]
+}

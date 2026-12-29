@@ -1,0 +1,246 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-the-author-thinks",
+  "title": "What the author thinks",
+  "summary": "Tell your view from the author’s, and check which reasons hold up a point.",
+  "skills": ["ela.informational.authors-reasons"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-plan",
+        "type": "choice",
+        "skills": ["ela.informational.compare-structures"],
+        "prompt": "“The lamp was too weak. Ships did not see it in time. So the keepers put a large glass lens around it.” What is the plan of this text?",
+        "options": [
+          {
+            "id": "a",
+            "text": "problem and solution"
+          },
+          {
+            "id": "b",
+            "text": "compare",
+            "feedback": "Does it put two things side by side?"
+          },
+          {
+            "id": "c",
+            "text": "steps for doing something at home",
+            "feedback": "Does it tell you to do something?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What goes wrong? What do they do about it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The weak lamp is the problem. The lens is the solution.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Same facts",
+      "body": "Two people read the same facts about the same lighthouse. One wants to keep it. The other one does not. How can that be?"
+    },
+    {
+      "id": "letter",
+      "type": "text",
+      "title": "A letter to the newspaper (made up)",
+      "body": "**Leave the lights on!** by Rosa Lind\n\nOur town wants to switch off the old lighthouse. That would be a mistake. Small boats have no costly screens. At night, their crews still look for the light. Visitors come to see it, too, and then they eat and shop in our town. And it is the most beautiful thing we have."
+    },
+    {
+      "id": "chart",
+      "type": "image",
+      "title": "A point and its reasons",
+      "image": {
+        "src": "media/point-and-reasons.svg",
+        "alt": "Three boxes, each with the word reason. Arrows lead up from them to one box: the point."
+      },
+      "body": "What an author wants you to believe is the **point**. What holds it up is a **reason**. A fact that you can check is good **evidence** for it."
+    },
+    {
+      "id": "check-it",
+      "type": "text",
+      "title": "Can you check it?",
+      "body": "Look at each sentence in Rosa’s letter.\n\n- “At night, their crews still look for the light.” You can ask the crews. This is evidence.\n\n- “… it is the most beautiful thing we have.” You cannot check this. It is what Rosa thinks."
+    },
+    {
+      "id": "your-view",
+      "type": "text",
+      "title": "Your view and the author’s",
+      "body": "What do **you** think? You may agree with Rosa or not. Keep the two apart: “Rosa thinks that the light should stay on. I think …” You can also like a letter and still find a weak reason in it."
+    },
+    {
+      "id": "joined",
+      "type": "text",
+      "title": "How sentences lean on each other",
+      "body": "Sentences lean on each other. “Small boats have no costly screens. At night, their crews still look for the light.” The first sentence gives the reason for the second one. If you leave it out, a reader asks: why do they look for it?"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Rosa makes a second point: the light helps the shops. Which reason holds it up?",
+      "work": [
+        "Look for the sentence about shops.",
+        "“Visitors come to see it, too, and then they eat and shop in our town.”",
+        "Is it about the boats? No. So the boats do not help this point."
+      ],
+      "answer": "The visitors are the reason. They come for the light, and then they spend money in the town."
+    },
+    {
+      "id": "try-reason",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "which-reason",
+        "type": "choice",
+        "skills": ["ela.informational.authors-reasons"],
+        "prompt": "Point: “The library should open on Sundays.” Which reason holds it up **best**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The library is a red building near the station.",
+            "feedback": "Does the color help anyone on a Sunday?"
+          },
+          {
+            "id": "b",
+            "text": "Many people work all week and are free only on Sundays."
+          },
+          {
+            "id": "c",
+            "text": "I like Sundays more than all the other days of the week.",
+            "feedback": "That tells what one person likes. Why should the library open?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one tells why it should be this day?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It tells who would need it, and why on this day. And you can check it.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "author-view",
+          "type": "choice",
+          "skills": ["ela.informational.authors-reasons"],
+          "prompt": "“The bridge is 200 feet long. It was built in 1950. It is far too ugly for our town.” Which sentence tells what the **author thinks**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“The bridge is 200 feet long.”",
+              "feedback": "You could measure that."
+            },
+            {
+              "id": "b",
+              "text": "“It was built in 1950.”",
+              "feedback": "You could look that up."
+            },
+            {
+              "id": "c",
+              "text": "“It is far too ugly for our town.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one can you not check?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Nobody can measure “ugly”. Another person may like the bridge.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "no-help",
+          "type": "choice",
+          "skills": ["ela.informational.authors-reasons"],
+          "prompt": "An author writes: “Bikes are good for our town. They need little room. They make no smoke. My first bike was blue.” Which sentence does **not** help the point?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“They need little room.”",
+              "feedback": "Does a town have more room when fewer cars park there?"
+            },
+            {
+              "id": "b",
+              "text": "“They make no smoke.”",
+              "feedback": "Is clean air good for a town?"
+            },
+            {
+              "id": "c",
+              "text": "“My first bike was blue.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Ask after each sentence: is that good for the town?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The color of one bike does not show that bikes are good for the town.",
+          "difficulty": -0.1
+        },
+        {
+          "id": "sentence-link",
+          "type": "choice",
+          "skills": ["ela.informational.authors-reasons"],
+          "prompt": "“Our bus was full. So we walked.” How do the two sentences belong together?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The first one is the reason for the second one"
+            },
+            {
+              "id": "b",
+              "text": "The second one says the same in other words",
+              "feedback": "Is walking the same as a full bus?"
+            },
+            {
+              "id": "c",
+              "text": "The first one tells what happened after the second one",
+              "feedback": "What came first? Look at “so”."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which small word joins them?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“So” shows it: they walked because the bus was full.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Do you agree with Rosa? Give your own view, and one reason from the letter or a new one.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Say first what Rosa thinks.", "Then say what you think. Use “because”."],
+      "answer": "One good answer: “Rosa wants to keep the light on. I agree, because the crews of small boats need it.” Another one: “Rosa wants to keep it on. I do not agree. A lamp costs money, and she does not say how much.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: one storm, told by two people."
+    }
+  ]
+}
