@@ -15,12 +15,12 @@
         "id": "recall-name",
         "type": "choice",
         "skills": ["science.physics.atomic-spectra"],
-        "prompt": "A line at 588 nm shows up in an unknown lamp. What do you know?",
+        "prompt": "A line at 588 nm shows up in an unknown lamp. Your wavelengths are good to about 5 nm. Helium has a line at 588, and neon has one at 585. What do you know?",
         "options": [
           {
             "id": "a",
             "text": "It is helium.",
-            "feedback": "Neon has a line close by, at 585."
+            "feedback": "With an error of 5 nm, it could be neon as well."
           },
           {
             "id": "b",
@@ -28,8 +28,8 @@
           },
           {
             "id": "c",
-            "text": "It is hydrogen.",
-            "feedback": "It has no line near 588."
+            "text": "It is neon.",
+            "feedback": "With an error of 5 nm, it could be helium as well."
           }
         ],
         "answer": "b",
@@ -80,7 +80,7 @@
           "id": "recall-name-hard",
           "type": "numeric",
           "skills": ["science.physics.atomic-spectra"],
-          "prompt": "A grating has *d* = 833.3 nm. In the first order, a line stands at 36.9°, and its sine is 0.600. How much energy has one of its photons, in eV?",
+          "prompt": "A grating has *d* = 833.3 nm. In the first order, a line stands at 36.9°, and its sine is 0.600. How much energy does one of its photons have, in eV?",
           "answer": 2.48,
           "unit": "eV",
           "hints": [
@@ -126,7 +126,7 @@
       "id": "probability",
       "type": "text",
       "title": "The wave of chance",
-      "body": "So the wave does not tell where *one* photon goes. It tells how likely each place is. Where the waves add up, many photons arrive. Where they cancel, none do. For a single photon, you can only give a **probability**. This is not because we know too little about it. It is how nature works, as far as every test so far has shown.",
+      "body": "So the wave does not tell where *one* photon goes. It tells how likely each place is. Where the waves add up, many photons arrive. Where they cancel, none do. For a single photon, you can only give a **probability**. Quantum physics gives nothing more than this, and experiments agree with it.",
       "sources": ["single"]
     },
     {
@@ -237,14 +237,15 @@
       "title": "Matter is a wave, too",
       "tex": "\\lambda = \\frac{h}{p} = \\frac{h}{mv}",
       "spoken": "Lambda equals h over p, or h over m v.",
-      "body": "In 1923, Louis de Broglie turned the question around. If waves can act like particles, then particles should act like waves. *p* is the **momentum**, mass times speed. The electron was soon seen to make stripes as well. So do atoms and even large molecules.",
-      "sources": ["photons"]
+      "body": "In the 1920s, Louis de Broglie turned the question around. If waves can act like particles, then particles should act like waves. *p* is the **momentum**, mass times speed. Soon, electrons were seen to make rings and stripes as well. So do atoms and even large molecules.",
+      "sources": ["photons", "electron-rings"]
     },
     {
       "id": "electron-rule",
       "type": "text",
       "title": "How long is the wave?",
-      "body": "For an electron that has run through a voltage *U*, not too high, there is a handy rule:\n\n$\\lambda\\,[\\text{nm}] = \\frac{1.23}{\\sqrt{U\\,[\\text{V}]}}$\n\nFor everyday things, *h* is so small that you never notice the wave. A ball of 0.2 kg at 10 m/s has a wavelength of 3 × 10⁻³⁴ m."
+      "body": "For an electron that has run through a voltage *U*, not too high, there is a handy rule:\n\n$\\lambda\\,[\\text{nm}] = \\frac{1.23}{\\sqrt{U\\,[\\text{V}]}}$\n\nFor everyday things, *h* is so small that you never notice the wave. A ball of 0.2 kg at 10 m/s has a wavelength of 3 × 10⁻³⁴ m.",
+      "sources": ["electron-rings"]
     },
     {
       "id": "worked",
@@ -274,6 +275,10 @@
         "mistakes": [
           {
             "answer": 0.00137,
+            "feedback": "Take the square root of the voltage."
+          },
+          {
+            "answer": 0.001367,
             "feedback": "Take the square root of the voltage."
           },
           {

@@ -3,7 +3,7 @@
   "id": "light-check",
   "minutes": 40,
   "title": "Show what you can do",
-  "summary": "Fifteen questions about waves, photons and spectra, and one task at the model of a spectrometer.",
+  "summary": "Sixteen questions about waves, photons and spectra, and one task at the model of a spectrometer.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -145,11 +145,38 @@
       "sources": ["waves"]
     },
     {
+      "id": "check-slit",
+      "type": "numeric",
+      "skills": ["science.physics.interference"],
+      "prompt": "Light of 600 nm goes through one slit, 0.20 mm wide. The screen is at 3.0 m. How far from the middle is the *first* dark place, in mm?",
+      "answer": 9,
+      "unit": "mm",
+      "hints": [
+        {
+          "text": "*a* sin θ = λ, and the angle is tiny.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.0000006 × 3.0 ÷ 0.0002 = 0.009 m = 9 mm.",
+      "difficulty": 2.4,
+      "sources": ["two-slits"],
+      "mistakes": [
+        {
+          "answer": 18,
+          "feedback": "This is the width of the whole bright band."
+        },
+        {
+          "answer": 0.009,
+          "feedback": "This is in meters."
+        }
+      ]
+    },
+    {
       "id": "check-energy",
       "type": "numeric",
       "skills": ["science.physics.photons"],
-      "prompt": "A photon has 620 nm. How much energy has it, in eV?",
-      "answer": 2,
+      "prompt": "Infrared light has a wavelength of 775 nm. How much energy does one of its photons have, in eV?",
+      "answer": 1.6,
       "unit": "eV",
       "hints": [
         {
@@ -157,11 +184,11 @@
           "cost": 0.25
         }
       ],
-      "explanation": "1,240 ÷ 620 = 2.",
+      "explanation": "1,240 ÷ 775 = 1.6.",
       "difficulty": 1.9,
       "mistakes": [
         {
-          "answer": 0.5,
+          "answer": 0.625,
           "feedback": "Turn the division around."
         }
       ]
@@ -170,7 +197,7 @@
       "id": "check-free",
       "type": "numeric",
       "skills": ["science.physics.photons"],
-      "prompt": "Light of 250 nm falls on silver with a work function of 4.3 eV. How much energy can an electron have at most, in eV? Round to two decimals.",
+      "prompt": "Light of 250 nm falls on silver with a work function of about 4.3 eV. How much energy can an electron have at most, in eV? Round to two decimals.",
       "answer": 0.66,
       "unit": "eV",
       "hints": [
@@ -198,31 +225,31 @@
       "id": "check-brighter",
       "type": "choice",
       "skills": ["science.physics.photons"],
-      "prompt": "Violet light sets electrons free from a metal. You make it half as bright. What changes?",
+      "prompt": "Green light sets electrons free from a metal. Now you take violet light with *half as many* photons in a second. What changes?",
       "options": [
         {
           "id": "a",
-          "text": "The electrons have half the energy.",
-          "feedback": "Each photon is as large as before."
+          "text": "More electrons come out, and each is slower.",
+          "feedback": "Fewer photons come, but each one brings more."
         },
         {
           "id": "b",
-          "text": "Nothing comes out any more.",
-          "feedback": "The photons still bring enough."
+          "text": "Nothing changes, because both effects cancel.",
+          "feedback": "The number and the energy are two different things."
         },
         {
           "id": "c",
-          "text": "Half as many electrons come out."
+          "text": "Fewer electrons come out, but they can be faster."
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "What is there less of?",
+          "text": "What does the number of photons decide, and what does the color decide?",
           "cost": 0.25
         }
       ],
-      "explanation": "Half as many photons come, and each one does what it did before.",
+      "explanation": "Fewer photons set fewer electrons free. Each violet photon brings more energy, so more is left.",
       "difficulty": 2.4,
       "sources": ["photons"]
     },
@@ -261,31 +288,31 @@
       "id": "check-dot",
       "type": "choice",
       "skills": ["science.physics.photons"],
-      "prompt": "One single photon goes through two slits. What does the screen show?",
+      "prompt": "You send photons through two slits, one after another. What is different after 5,000 of them than after five?",
       "options": [
         {
           "id": "a",
-          "text": "one dot"
+          "text": "Now the stripes show."
         },
         {
           "id": "b",
-          "text": "a full set of stripes",
-          "feedback": "For this, you need many photons."
+          "text": "Now the dots have melted into a smooth picture.",
+          "feedback": "Each photon still gives a dot of its own."
         },
         {
           "id": "c",
-          "text": "nothing, because it cancels itself",
-          "feedback": "It always lands somewhere."
+          "text": "Nothing, because the photons never meet.",
+          "feedback": "Look at where many of them land."
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "How does a photon give off its energy?",
+          "text": "What can you see in many dots, but not in five?",
           "cost": 0.25
         }
       ],
-      "explanation": "The stripes build up from many dots.",
+      "explanation": "Each photon gives one dot. Only many dots show where they are likely to land.",
       "difficulty": 1.9,
       "sources": ["single"]
     },
@@ -293,8 +320,8 @@
       "id": "check-ionize",
       "type": "numeric",
       "skills": ["science.physics.atomic-spectra"],
-      "prompt": "How much energy does it take to pull the electron out of a hydrogen atom that is in the state *n* = 3, in eV? Round to two decimals.",
-      "answer": 1.51,
+      "prompt": "How much energy does it take to pull the electron out of a hydrogen atom that is in the state *n* = 5, in eV? Round to two decimals.",
+      "answer": 0.54,
       "unit": "eV",
       "hints": [
         {
@@ -302,7 +329,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "13.6 ÷ 9 = 1.51.",
+      "explanation": "13.6 ÷ 25 = 0.544.",
       "difficulty": 2.9,
       "sources": ["hydrogen"],
       "mistakes": [
@@ -311,7 +338,7 @@
           "feedback": "This is from the ground state."
         },
         {
-          "answer": 4.53,
+          "answer": 2.72,
           "feedback": "Divide by *n* squared."
         }
       ],
@@ -321,29 +348,33 @@
       "id": "check-jump",
       "type": "numeric",
       "skills": ["science.physics.atomic-spectra"],
-      "prompt": "An electron in hydrogen falls from *n* = 6 to *n* = 2. Which wavelength comes out, in nm? Round to a whole number.",
-      "answer": 410,
-      "unit": "nm",
+      "prompt": "An electron in hydrogen falls from *n* = 6 to *n* = 2. How much energy does the photon carry, in eV? Round to two decimals.",
+      "answer": 3.02,
+      "unit": "eV",
       "hints": [
         {
           "text": "Find both levels first.",
           "cost": 0.25
         }
       ],
-      "explanation": "−13.6 ÷ 36 = −0.378, and −3.40. The difference is 3.02 eV. 1,240 ÷ 3.02 = 410.",
+      "explanation": "−13.6 ÷ 36 = −0.38 eV, and −13.6 ÷ 4 = −3.40 eV. The difference is 3.02 eV.",
       "difficulty": 3.4,
       "sources": ["hydrogen", "nist-lines"],
       "mistakes": [
         {
-          "answer": 365,
+          "answer": 3.4,
           "feedback": "Use the *difference* of the two levels."
         },
         {
-          "answer": 328,
+          "answer": 3.78,
           "feedback": "Subtract the levels. Do not add them."
+        },
+        {
+          "answer": 0.38,
+          "feedback": "This is the upper level only."
         }
       ],
-      "tolerance": 1.5
+      "tolerance": 0.01
     },
     {
       "id": "check-lamp",
@@ -394,17 +425,17 @@
         },
         {
           "id": "c",
-          "text": "There is cooler hydrogen between its hot parts and us."
+          "text": "There is hydrogen between its hotter parts and us."
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "What does cool gas do with light?",
+          "text": "What does a gas in front of a bright light do?",
           "cost": 0.25
         }
       ],
-      "explanation": "Cool gas takes in the colors that fit its steps.",
+      "explanation": "Gas in the outer layers takes in the colors that fit its steps.",
       "difficulty": 2.9,
       "sources": ["webb"]
     },

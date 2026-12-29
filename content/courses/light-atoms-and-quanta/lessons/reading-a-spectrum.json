@@ -104,7 +104,8 @@
       "id": "hook",
       "type": "text",
       "title": "An element from the Sun",
-      "body": "In 1868, scientists found a yellow line in the light of the Sun that belonged to no known element. They named it after the Greek word for the Sun. Only years later was it found on Earth. How can you find an element on a star that nobody can visit?"
+      "body": "In 1868, scientists found a yellow line in the light of the Sun that belonged to no known element. They named it after the Greek word for the Sun. Only years later was it found on Earth. How can you find an element on a star that nobody can visit?",
+      "sources": ["sun-history"]
     },
     {
       "id": "lamp-on",
@@ -117,6 +118,13 @@
       "step": "glow",
       "body": "This is a grating **spectrometer**. The lamp holds a little hydrogen. A current makes it glow. Its light falls on a narrow slit, so that each line in the end is a thin picture of this slit.",
       "sources": ["siena"]
+    },
+    {
+      "id": "lamp-care",
+      "type": "text",
+      "title": "Care with gas lamps",
+      "body": "The thin glass tube of a gas lamp runs on a high voltage, and it gets hot. Never touch it while it is on. To change it, switch off the supply first, and let the tube cool down.",
+      "sources": ["tubes", "siena"]
     },
     {
       "id": "straighten",
@@ -162,13 +170,13 @@
         "src": "media/fingerprints.svg",
         "alt": "Lines in nm. Hydrogen: 410, 434, 486, 656. Helium: 447, 492, 502, 588, 668. Mercury: 405, 436, 546, 577, 579. Neon: 585, 614, 633, 640, 703."
       },
-      "body": "Each element has its own set of lines, like a fingerprint. To name a gas, compare *several* lines. One line alone can fool you. Both helium and neon have one near 587. And a weak line may be too dim to see.",
-      "sources": ["webb"]
+      "body": "Each element has its own set of lines, like a fingerprint. To name a gas, compare *several* lines. One line alone can fool you: helium has one at 588, and neon one at 585. And a weak line may be too dim to see.",
+      "sources": ["webb", "nist-lines", "helium-lines", "mercury-lines", "neon-lines"]
     },
     {
       "id": "worked",
       "type": "example",
-      "problem": "An unknown lamp has lines at 436, 546 and 578 nm. Your angles are good to about 2 nm. Which gas is it?",
+      "problem": "An unknown lamp has lines at 436, 546 and 578 nm. Your wavelengths are good to about 5 nm. Which gas is it?",
       "work": [
         "*Hydrogen:* 434 would fit, but nothing near 546. Out.",
         "*Helium:* nothing near 546. Out.",
@@ -184,7 +192,7 @@
         "id": "name-now",
         "type": "choice",
         "skills": ["science.physics.atomic-spectra"],
-        "prompt": "A lamp shows lines at 447, 502, 588 and 668 nm. Which gas is it?",
+        "prompt": "A lamp shows lines at 447, 502, 588 and 668 nm. Which gas is it? Hydrogen: 410, 434, 486, 656. Helium: 447, 492, 502, 588, 668. Mercury: 405, 436, 546, 577, 579. Neon: 585, 614, 633, 640, 703.",
         "options": [
           {
             "id": "a",
@@ -249,7 +257,7 @@
           "id": "name-hard",
           "type": "choice",
           "skills": ["science.physics.atomic-spectra"],
-          "prompt": "A lamp shows 434, 486, 546 and 656 nm. All lines are sharp. What is in it?",
+          "prompt": "A lamp shows 434, 486, 546 and 656 nm. All lines are sharp. What is in it? Hydrogen: 410, 434, 486, 656. Helium: 447, 492, 502, 588, 668. Mercury: 405, 436, 546, 577, 579. Neon: 585, 614, 633, 640, 703.",
           "options": [
             {
               "id": "a",
@@ -284,10 +292,10 @@
       "title": "Reading the stars",
       "image": {
         "src": "media/bright-and-dark.svg",
-        "alt": "Above: four bright lines on black, hot gas. Below: a rainbow with four dark lines at the same places, light through cool gas."
+        "alt": "Above: four bright lines on black, hot gas. Below: a rainbow with four dark lines at the same places, light through gas in front of a star."
       },
-      "body": "The Sun’s light has thousands of dark lines. Cooler gas in its outer layers takes these colors out. So we know what stars are made of, without going there. In the same way, telescopes look at the light that shines through the air of far planets.",
-      "sources": ["webb"]
+      "body": "The Sun’s light has many dark lines. Gas in its outer layers takes these colors out. This gas is cooler than what lies below, but still thousands of degrees hot. So some of its hydrogen is already in the state *n* = 2, and can take in visible light. In this way, we know what stars are made of, without going there.",
+      "sources": ["sun-history", "star-lines"]
     },
     {
       "id": "why",
@@ -297,7 +305,7 @@
         "id": "why-dark-lines",
         "type": "choice",
         "skills": ["science.physics.atomic-spectra"],
-        "prompt": "*Why* are the dark lines of cool hydrogen at the same places as the bright ones of hot hydrogen?",
+        "prompt": "*Why* are the dark lines of hydrogen in starlight at the same places as the bright ones of a hydrogen lamp?",
         "options": [
           {
             "id": "a",
@@ -305,7 +313,7 @@
           },
           {
             "id": "b",
-            "text": "Cool gas reflects the light of hot gas.",
+            "text": "The gas reflects the light like a mirror.",
             "feedback": "It takes light in. It is not a mirror."
           },
           {
