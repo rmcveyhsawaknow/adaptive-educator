@@ -4,7 +4,7 @@
 - Fingerprint: 0e1d253d746930a7
 - Reviewed: 2026-12-29
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
-- Owner sign-off: **open** for the [safety sentences](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/631#issuecomment-8172415313). The course must not be published before it
+- Owner sign-off: Ryan McVey, 2026-12-29, "approved", for the [safety sentences](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/631#issuecomment-8172415313) with the fingerprint 0e1d253d746930a7. See the [sign-off comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/631#issuecomment-8187088478)
 
 ## Points
 
