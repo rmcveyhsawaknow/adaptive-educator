@@ -295,7 +295,7 @@
     {
       "id": "start",
       "title": "Set and start",
-      "ordered": true,
+      "ordered": false,
       "steps": [
         {
           "id": "set-current",
@@ -321,7 +321,14 @@
             "property": "on",
             "value": true
           }
-        },
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Switch it on",
+      "ordered": true,
+      "steps": [
         {
           "id": "machine-on",
           "instruction": "Switch on the welder.",
@@ -411,11 +418,9 @@
           "action": "use",
           "target": "distance-plate",
           "with": "gun",
-          "check": {
-            "type": "done"
-          },
+          "check": { "type": "range", "property": "bead-score", "min": 0.35, "max": 1 },
           "hint": "Read the message about the bead. One thing is still wrong.",
-          "feedback": "Use the plates for the distance bead.",
+          "feedback": "This bead is not better than the first. Look at the lean of the gun, too. Then run the bead again.",
           "given": [
             {
               "target": "mig-welder",
@@ -508,6 +513,11 @@
           },
           "given": [
             {
+              "target": "distance-plate",
+              "check": { "type": "range", "property": "bead-score", "min": 0.35, "max": 1 },
+              "feedback": "The second bead is not better than the first any more. Switch the welder on, set the gun, and run it once more."
+            },
+            {
               "target": "angle-plate",
               "check": {
                 "type": "range",
@@ -567,6 +577,38 @@
         "before": "machine-on"
       },
       "sources": ["tdi-welding", "cfr-1910-252"]
+    },
+    {
+      "id": "no-glasses-machine-on",
+      "name": "Welding without safety glasses under the helmet",
+      "severity": "danger",
+      "teaching": "The helmet is lifted between beads, and then chips can fly into your eyes. Wear your safety glasses under the helmet, too.",
+      "rule": { "type": "require-before", "step": "wear-glasses", "before": "machine-on" },
+      "sources": ["osu-arc"]
+    },
+    {
+      "id": "no-glasses-speed-bead",
+      "name": "Welding without safety glasses under the helmet",
+      "severity": "danger",
+      "teaching": "The helmet is lifted between beads, and then chips can fly into your eyes. Wear your safety glasses under the helmet, too.",
+      "rule": { "type": "require-before", "step": "wear-glasses", "before": "speed-bead" },
+      "sources": ["osu-arc"]
+    },
+    {
+      "id": "no-glasses-distance-bead",
+      "name": "Welding without safety glasses under the helmet",
+      "severity": "danger",
+      "teaching": "The helmet is lifted between beads, and then chips can fly into your eyes. Wear your safety glasses under the helmet, too.",
+      "rule": { "type": "require-before", "step": "wear-glasses", "before": "distance-bead" },
+      "sources": ["osu-arc"]
+    },
+    {
+      "id": "no-glasses-angle-bead",
+      "name": "Welding without safety glasses under the helmet",
+      "severity": "danger",
+      "teaching": "The helmet is lifted between beads, and then chips can fly into your eyes. Wear your safety glasses under the helmet, too.",
+      "rule": { "type": "require-before", "step": "wear-glasses", "before": "angle-bead" },
+      "sources": ["osu-arc"]
     },
     {
       "id": "no-extraction",

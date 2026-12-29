@@ -3,7 +3,7 @@
   "id": "builders-check",
   "minutes": 23,
   "title": "Builder’s check",
-  "summary": "Twelve questions, one task with a model, and one joint that you mark and nail at the bench.",
+  "summary": "Thirteen questions, one task with a model, and one joint that you mark and nail at the bench.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -337,6 +337,27 @@
       "sources": ["wood-handbook"]
     },
     {
+      "id": "screw-true",
+      "type": "multi",
+      "skills": ["practical.tools.fasteners"],
+      "prompt": "Which **two** things are true of a screw? Pick every right answer.",
+      "options": [
+        { "id": "a", "text": "It pulls two boards together." },
+        { "id": "b", "text": "It has to dry in a clamp.", "feedback": "That is true of glue." },
+        { "id": "c", "text": "It can be taken out again." },
+        {
+          "id": "d",
+          "text": "It holds best without a thread.",
+          "feedback": "The thread is what grips the wood."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [{ "text": "Think of what the thread does when you turn the screw.", "cost": 0.25 }],
+      "explanation": "The thread grips the lower board and pulls it up. Turn the screw the other way, and it comes out.",
+      "difficulty": 0.95,
+      "sources": ["wood-handbook"]
+    },
+    {
       "id": "longest-nail",
       "type": "numeric",
       "skills": ["practical.tools.fasteners"],
@@ -530,7 +551,8 @@
               "check": {
                 "type": "done"
               },
-              "feedback": "Use the hammer on the end board, which the vise holds."
+              "feedback": "Use the hammer on the end board, which the vise holds.",
+              "critical": true
             }
           ]
         }

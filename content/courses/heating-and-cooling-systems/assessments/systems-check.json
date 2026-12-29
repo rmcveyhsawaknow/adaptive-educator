@@ -3,7 +3,7 @@
   "id": "systems-check",
   "minutes": 45,
   "title": "Show what you can do",
-  "summary": "Eighteen questions about readings, air and refrigerant, and two tasks with your hands.",
+  "summary": "Nineteen questions about readings, air and refrigerant, and two tasks with your hands.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -13,7 +13,7 @@
       "id": "readings",
       "title": "Reading the two pressures",
       "domains": ["practical.climate-systems.cycle-readings"],
-      "floor": 0.3
+      "floor": 0.4
     },
     {
       "id": "air",
@@ -312,6 +312,31 @@
       "explanation": "4 × 400 = 1,600 cfm. 1,600 − 1,200 = 400.",
       "difficulty": 2.9,
       "sources": ["achr-air"]
+    },
+    {
+      "id": "check-held-back",
+      "type": "multi",
+      "skills": ["practical.climate-systems.air-flow"],
+      "prompt": "A room at the end of a long duct gets too little air. What can hold the air back? Pick every right answer.",
+      "options": [
+        { "id": "a", "text": "A soft pipe that is squeezed together." },
+        {
+          "id": "b",
+          "text": "A duct that is wider than it has to be.",
+          "feedback": "In a wider duct, the air is slower and rubs less."
+        },
+        { "id": "c", "text": "A filter full of dust." },
+        {
+          "id": "d",
+          "text": "A leak in the duct that was closed with tape made for it.",
+          "feedback": "Then more air gets to the room, not less."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [{ "text": "What makes it harder for the fan to push the air?", "cost": 0.25 }],
+      "explanation": "A squeezed pipe can hold the air back four to eight times as much. A full filter uses up the push of the fan as well.",
+      "difficulty": 2.9,
+      "sources": ["ducts"]
     },
     {
       "id": "check-heat",
@@ -787,7 +812,8 @@
                 "property": "dirty-coil",
                 "value": 0
               },
-              "feedback": "Something still keeps the heat from getting out."
+              "feedback": "Something still keeps the heat from getting out.",
+              "critical": true
             },
             {
               "id": "t-on",
@@ -842,7 +868,8 @@
               "to": "indoor-unit",
               "check": {
                 "type": "done"
-              }
+              },
+              "stays": true
             },
             {
               "id": "t-start",

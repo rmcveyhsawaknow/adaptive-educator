@@ -523,6 +523,10 @@ export async function play(
     const noticed = (isOver || isSeen || isOpen) && !task.passed.includes(slipped.id)
     if (!problems.length && !isOver) {
       putRight()
+      // A look that the slip has undone has to be taken again.
+      for (const step of stages.flatMap(({ steps }) => steps))
+        if (step.until && step.stays && !session.isDone(step.id))
+          doStep(world, session, step, piecesOf(lab.materials, step.target))
       session.check()
       if (!passed()) problems.push('does not end after it was put right')
     }

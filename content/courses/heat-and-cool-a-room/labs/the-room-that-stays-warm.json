@@ -161,6 +161,14 @@
           "feedback": "Set it to 70 °F."
         },
         {
+          "id": "power-there",
+          "instruction": "Make sure that the cut-off switch is on.",
+          "action": "switch-on",
+          "target": "power-box",
+          "check": { "type": "equals", "property": "on", "value": true },
+          "hint": "It is the gray box above the outdoor unit."
+        },
+        {
           "id": "air-first",
           "instruction": "Measure the air at the indoor unit.",
           "action": "measure",
@@ -229,7 +237,8 @@
               "feedback": "The cut-off is on, and the fan of the outdoor unit can turn. Switch the cut-off off, and look again."
             }
           ],
-          "feedback": "The cut-off is on, and the fan of the outdoor unit can turn. Switch the cut-off off, and look again."
+          "feedback": "The cut-off is on, and the fan of the outdoor unit can turn. Switch the cut-off off, and look again.",
+          "until": ["power-box"]
         },
         {
           "id": "brush-fins",
@@ -302,7 +311,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "It goes into the opening near the floor."
+          "hint": "It goes into the opening near the floor.",
+          "stays": true
         },
         {
           "id": "cool-again",

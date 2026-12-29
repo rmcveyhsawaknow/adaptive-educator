@@ -3,7 +3,7 @@
   "id": "wiring-check",
   "minutes": 28,
   "title": "Wiring check",
-  "summary": "Eleven questions, one task with a model of a switch, and one light that you wire and test by yourself.",
+  "summary": "Twelve questions, one task with a model of a switch, and one light that you wire and test by yourself.",
   "passScore": 0.75,
   "delivery": {
     "mode": "fixed"
@@ -95,6 +95,31 @@
       "explanation": "A meter that shows 0 on a live outlet is broken. You still know nothing about the wires.",
       "difficulty": 1.7,
       "sources": ["fluke-isolation"]
+    },
+    {
+      "id": "check-before-hands",
+      "type": "multi",
+      "skills": ["practical.safety.lockout"],
+      "prompt": "What must be done before a hand goes into the box? Pick every right answer.",
+      "options": [
+        { "id": "a", "text": "The breaker is off, and your own lock is on it." },
+        {
+          "id": "b",
+          "text": "The switch on the wall is off.",
+          "feedback": "The box can still be live when the switch is off."
+        },
+        { "id": "c", "text": "A meter that you tested shows that the box is dead." },
+        {
+          "id": "d",
+          "text": "The label on the breaker names the right room.",
+          "feedback": "A label can be wrong. What proves that the box is dead?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [{ "text": "What keeps the power off? And what proves that it is off?", "cost": 0.25 }],
+      "explanation": "The lock keeps the power off. The tested meter proves that it is off. You need both.",
+      "difficulty": 1.7,
+      "sources": ["cfr-333", "fluke-isolation"]
     },
     {
       "id": "check-key",
@@ -593,7 +618,8 @@
               "to": "board",
               "check": {
                 "type": "done"
-              }
+              },
+              "stays": true
             },
             {
               "id": "connect-switch",
@@ -604,7 +630,8 @@
               "check": {
                 "type": "done"
               },
-              "hint": "The switch has a green screw too."
+              "hint": "The switch has a green screw too.",
+              "stays": true
             },
             {
               "id": "choose-wire",
@@ -629,7 +656,10 @@
                 "type": "equals",
                 "property": "tight",
                 "value": true
-              }
+              },
+              "critical": true,
+              "until": ["lamp-cable"],
+              "stays": true
             }
           ]
         },

@@ -167,7 +167,7 @@
     {
       "id": "start",
       "title": "Set and start",
-      "ordered": true,
+      "ordered": false,
       "steps": [
         {
           "id": "set-current",
@@ -193,7 +193,14 @@
             "property": "on",
             "value": true
           }
-        },
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Switch it on",
+      "ordered": true,
+      "steps": [
         {
           "id": "machine-on",
           "instruction": "Switch on the welder. See that it starts.",
@@ -232,6 +239,14 @@
         "before": "machine-on"
       },
       "sources": ["tdi-welding", "cfr-1910-252"]
+    },
+    {
+      "id": "no-glasses-machine-on",
+      "name": "Welding without safety glasses under the helmet",
+      "severity": "danger",
+      "teaching": "The helmet is lifted between beads, and then chips can fly into your eyes. Wear your safety glasses under the helmet, too.",
+      "rule": { "type": "require-before", "step": "wear-glasses", "before": "machine-on" },
+      "sources": ["osu-arc"]
     },
     {
       "id": "no-extraction",

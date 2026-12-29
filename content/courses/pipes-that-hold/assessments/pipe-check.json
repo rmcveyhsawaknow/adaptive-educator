@@ -3,7 +3,7 @@
   "id": "pipe-check",
   "minutes": 40,
   "title": "Show what you can do",
-  "summary": "Eighteen questions about lengths, falls, round openings, pressure, faults and checking, and two tasks with your hands.",
+  "summary": "Nineteen questions about lengths, falls, round openings, pressure, faults and checking, and two tasks with your hands.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -579,6 +579,27 @@
       "sources": ["icc"]
     },
     {
+      "id": "check-leak-signs",
+      "type": "multi",
+      "skills": ["practical.working.quality-check"],
+      "prompt": "A new line is under pressure, and its valve is closed. You wait ten minutes. Which signs say that it leaks? Pick every right answer.",
+      "options": [
+        { "id": "a", "text": "The gauge fell from 60 to 52 psi." },
+        { "id": "b", "text": "The gauge still shows 60 psi.", "feedback": "Then no water got out." },
+        { "id": "c", "text": "The dry paper below a joint is wet now." },
+        {
+          "id": "d",
+          "text": "One joint is older than the others.",
+          "feedback": "An old joint can be tight. What shows that water gets out?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [{ "text": "What changes when water gets out?", "cost": 0.25 }],
+      "explanation": "Water that gets out takes the pressure with it, and it wets the paper.",
+      "difficulty": 0.9,
+      "sources": ["ncosfm"]
+    },
+    {
       "id": "check-proof",
       "type": "choice",
       "skills": ["practical.working.quality-check"],
@@ -757,7 +778,8 @@
                 "property": "sharp",
                 "value": false
               },
-              "feedback": "The edge is still sharp."
+              "feedback": "The edge is still sharp.",
+              "critical": true
             }
           ]
         },

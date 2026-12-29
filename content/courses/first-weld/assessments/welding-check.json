@@ -3,7 +3,7 @@
   "id": "welding-check",
   "minutes": 25,
   "title": "First weld check",
-  "summary": "Nine questions, one task with a model of the gun, and one bead that you plan and run by yourself.",
+  "summary": "Ten questions, one task with a model of the gun, and one bead that you plan and run by yourself.",
   "passScore": 0.75,
   "delivery": {
     "mode": "fixed"
@@ -420,7 +420,7 @@
       "explanation": "At 1 amp for each thousandth of an inch, 0.100 inch steel starts at 100 amps. The gear and the extractor come before the arc. A steady 15 inches a minute gives an even bead.",
       "difficulty": 2.4,
       "points": 6,
-      "goal": "One even bead on 0.100 inch steel, made at the right current and with no unsafe step. To pass, put on the helmet and start the fume extractor before you switch on the welder. Leave the welder off at the end.",
+      "goal": "One even bead on 0.100 inch steel, made at the right current and with no unsafe step. To pass, put on your glasses and the helmet, and start the fume extractor before you switch on the welder. Leave the welder off at the end.",
       "materials": [
         {
           "id": "mig-welder",
@@ -600,7 +600,8 @@
                 "type": "equals",
                 "property": "on",
                 "value": true
-              }
+              },
+              "critical": true
             },
             {
               "id": "set-speed",
@@ -717,6 +718,23 @@
             "before": "machine-on"
           },
           "sources": ["tdi-welding", "cfr-1910-252"]
+        },
+        {
+          "id": "no-glasses-machine-on",
+          "name": "Welding without safety glasses under the helmet",
+          "severity": "danger",
+          "critical": true,
+          "teaching": "The helmet is lifted between beads, and then chips can fly into your eyes. Wear your safety glasses under the helmet, too.",
+          "rule": { "type": "require-before", "step": "wear-glasses", "before": "machine-on" },
+          "sources": ["osu-arc"]
+        },
+        {
+          "id": "no-glasses-run-bead",
+          "name": "Welding without safety glasses under the helmet",
+          "severity": "danger",
+          "teaching": "The helmet is lifted between beads, and then chips can fly into your eyes. Wear your safety glasses under the helmet, too.",
+          "rule": { "type": "require-before", "step": "wear-glasses", "before": "run-bead" },
+          "sources": ["osu-arc"]
         },
         {
           "id": "no-extraction",

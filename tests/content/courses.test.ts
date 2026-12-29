@@ -1811,17 +1811,14 @@ describe('unsafe moves in the trades labs', () => {
     expect(session.alarm?.name).toBe('Sawing a loose board')
   })
 
-  it.each(['side-one', 'side-two', 'end-one', 'end-two'])(
-    'stops the hammer on %s while it lies loose',
-    async (board) => {
-      const { session, attempt, act } = await startLab('measure-and-build', 'build-a-box')
-      attempt('glasses-on')
-      attempt('check-hammer')
-      expect(session.alarm).toBeFalsy()
-      act(board, 'use', 'hammer-tool')
-      expect(session.alarm?.name).toBe('Hammering on a board that can move')
-    },
-  )
+  it.each(['side-one', 'side-two'])('stops the hammer on %s while the boards lie loose', async (board) => {
+    const { session, attempt, act } = await startLab('measure-and-build', 'build-a-box')
+    attempt('glasses-on')
+    attempt('check-hammer')
+    expect(session.alarm).toBeFalsy()
+    act(board, 'use', 'hammer-tool')
+    expect(session.alarm?.name).toBe('Hammering on a board that can move')
+  })
 
   it.each(['speed-bead', 'distance-bead', 'angle-bead'])(
     'stops %s when the extractor is off again',

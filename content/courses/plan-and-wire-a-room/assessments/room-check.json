@@ -3,7 +3,7 @@
   "id": "room-check",
   "minutes": 45,
   "title": "Show what you can do",
-  "summary": "Eighteen questions about plans, power, cables, diagrams and safety, and two tasks with your hands.",
+  "summary": "Nineteen questions about plans, power, cables, diagrams and safety, and two tasks with your hands.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -314,6 +314,36 @@
       "explanation": "The plate stops most nails and screws.",
       "difficulty": 2.2,
       "sources": ["larimer", "manitoba"]
+    },
+    {
+      "id": "check-before-closing",
+      "type": "multi",
+      "skills": ["practical.electrical.cables"],
+      "prompt": "An inspector looks at a cable before the wall is closed. The wire is 14 AWG. The rules are those of the county in the lesson. What is right? Pick every right answer.",
+      "options": [
+        { "id": "a", "text": "The breaker has 15 amps." },
+        {
+          "id": "b",
+          "text": "The cable runs 1/2 inch from the edge of a stud, without a plate.",
+          "feedback": "It needs at least 1 1/4 inches, or a steel plate."
+        },
+        { "id": "c", "text": "A clamp holds the cable 8 inches from the box." },
+        {
+          "id": "d",
+          "text": "In the box, 2 inches of free wire are left.",
+          "feedback": "The electrician needs 6 inches to work with."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What do the rules say about the breaker, the stud, the clamp and the box?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "14 AWG goes with 15 amps at most. The first clamp has to be within 12 inches of the box.",
+      "difficulty": 1.7,
+      "sources": ["larimer", "purdue-wire"]
     },
     {
       "id": "check-rung",
@@ -765,7 +795,8 @@
               "to": "board",
               "check": {
                 "type": "done"
-              }
+              },
+              "stays": true
             },
             {
               "id": "left-outlet-hot",
@@ -814,7 +845,8 @@
               "to": "board",
               "check": {
                 "type": "done"
-              }
+              },
+              "stays": true
             },
             {
               "id": "right-outlet-hot",
@@ -866,7 +898,10 @@
                 "property": "tight",
                 "value": true
               },
-              "feedback": "Some screws are still loose."
+              "feedback": "Some screws are still loose.",
+              "critical": true,
+              "until": ["left-outlet", "right-outlet"],
+              "stays": true
             }
           ]
         },

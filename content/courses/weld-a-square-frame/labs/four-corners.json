@@ -572,6 +572,26 @@
           "hint": "A spark can glow where nobody sees it.",
           "given": [
             {
+              "target": "corner-a",
+              "check": { "type": "range", "property": "bead-score", "min": 0.8, "max": 1 },
+              "feedback": "The bead on corner A is not good any more. Switch the welder on, and weld that corner once more. Then switch it off, and look around again."
+            },
+            {
+              "target": "corner-b",
+              "check": { "type": "range", "property": "bead-score", "min": 0.8, "max": 1 },
+              "feedback": "The bead on corner B is not good any more. Switch the welder on, and weld that corner once more. Then switch it off, and look around again."
+            },
+            {
+              "target": "corner-c",
+              "check": { "type": "range", "property": "bead-score", "min": 0.8, "max": 1 },
+              "feedback": "The bead on corner C is not good any more. Switch the welder on, and weld that corner once more. Then switch it off, and look around again."
+            },
+            {
+              "target": "corner-d",
+              "check": { "type": "range", "property": "bead-score", "min": 0.8, "max": 1 },
+              "feedback": "The bead on corner D is not good any more. Switch the welder on, and weld that corner once more. Then switch it off, and look around again."
+            },
+            {
               "target": "mig-welder",
               "check": {
                 "type": "equals",
@@ -682,6 +702,54 @@
         "before": "machine-on"
       },
       "sources": ["tdi-welding", "cfr-1910-252"]
+    },
+    {
+      "id": "no-glasses-machine-on",
+      "name": "Welding without safety glasses under the helmet",
+      "severity": "danger",
+      "teaching": "The helmet is lifted between beads, and then chips can fly into your eyes. Wear your safety glasses under the helmet, too.",
+      "rule": { "type": "require-before", "step": "wear-glasses", "before": "machine-on" },
+      "sources": ["cfr-1910-133"]
+    },
+    {
+      "id": "no-glasses-bead-test",
+      "name": "Welding without safety glasses under the helmet",
+      "severity": "danger",
+      "teaching": "The helmet is lifted between beads, and then chips can fly into your eyes. Wear your safety glasses under the helmet, too.",
+      "rule": { "type": "require-before", "step": "wear-glasses", "before": "bead-test" },
+      "sources": ["cfr-1910-133"]
+    },
+    {
+      "id": "no-glasses-bead-first",
+      "name": "Welding without safety glasses under the helmet",
+      "severity": "danger",
+      "teaching": "The helmet is lifted between beads, and then chips can fly into your eyes. Wear your safety glasses under the helmet, too.",
+      "rule": { "type": "require-before", "step": "wear-glasses", "before": "bead-first" },
+      "sources": ["cfr-1910-133"]
+    },
+    {
+      "id": "no-glasses-bead-second",
+      "name": "Welding without safety glasses under the helmet",
+      "severity": "danger",
+      "teaching": "The helmet is lifted between beads, and then chips can fly into your eyes. Wear your safety glasses under the helmet, too.",
+      "rule": { "type": "require-before", "step": "wear-glasses", "before": "bead-second" },
+      "sources": ["cfr-1910-133"]
+    },
+    {
+      "id": "no-glasses-bead-third",
+      "name": "Welding without safety glasses under the helmet",
+      "severity": "danger",
+      "teaching": "The helmet is lifted between beads, and then chips can fly into your eyes. Wear your safety glasses under the helmet, too.",
+      "rule": { "type": "require-before", "step": "wear-glasses", "before": "bead-third" },
+      "sources": ["cfr-1910-133"]
+    },
+    {
+      "id": "no-glasses-bead-fourth",
+      "name": "Welding without safety glasses under the helmet",
+      "severity": "danger",
+      "teaching": "The helmet is lifted between beads, and then chips can fly into your eyes. Wear your safety glasses under the helmet, too.",
+      "rule": { "type": "require-before", "step": "wear-glasses", "before": "bead-fourth" },
+      "sources": ["cfr-1910-133"]
     },
     {
       "id": "no-extraction-1",

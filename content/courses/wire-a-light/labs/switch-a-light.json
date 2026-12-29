@@ -195,7 +195,8 @@
             "unit": "V"
           },
           "hint": "Off, locked, and then?",
-          "feedback": "There is still voltage on the board. Check the breaker."
+          "feedback": "There is still voltage on the board. Check the breaker.",
+          "until": ["panel"]
         },
         {
           "id": "meter-again",
@@ -239,7 +240,8 @@
           "to": "board",
           "check": {
             "type": "done"
-          }
+          },
+          "stays": true
         },
         {
           "id": "connect-switch",
@@ -249,7 +251,8 @@
           "to": "board",
           "check": {
             "type": "done"
-          }
+          },
+          "stays": true
         },
         {
           "id": "choose-wire",
@@ -276,7 +279,9 @@
             "property": "tight",
             "value": true
           },
-          "hint": "You need the screwdriver. A loose joint gets hot, and a loose wire can slip off its screw and make a short circuit."
+          "hint": "You need the screwdriver. A loose joint gets hot, and a loose wire can slip off its screw and make a short circuit.",
+          "until": ["lamp-cable"],
+          "stays": true
         }
       ]
     },
