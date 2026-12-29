@@ -46,6 +46,7 @@ const LABS = [
       await slide(page, 'Step', 3)
       await press(page, 'Check')
       await act(page, 'inspect:engine-crankshaft')
+      await act(page, 'switch.running:engine')
       await slide(page, 'Throttle', 60)
       await press(page, 'Check')
     },
