@@ -1,0 +1,349 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "matter-goes-around",
+  "title": "Matter goes around",
+  "summary": "Follow matter through a wood, also through dead leaves and those who eat them.",
+  "skills": ["science.life.matter-energy-flow"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-plant-matter",
+        "type": "choice",
+        "skills": ["science.life.plant-matter"],
+        "prompt": "Where does most of the matter of a tree come from?",
+        "options": [
+          {
+            "id": "a",
+            "text": "from the soil alone",
+            "feedback": "The soil gives only a small part."
+          },
+          {
+            "id": "b",
+            "text": "from sunlight, which turns into wood",
+            "feedback": "Light is energy, and not matter."
+          },
+          {
+            "id": "c",
+            "text": "from air and water"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does a leaf take in?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A tree builds itself mostly from carbon dioxide in the air and from water.",
+        "difficulty": 0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Where do the leaves go?",
+      "body": "Each autumn, a forest in the northeast drops tons of leaves. The next autumn, it drops tons again. So why are we not up to our necks in old leaves? Someone must be cleaning up. Let’s find out who.",
+      "sources": ["hb-soil-life"]
+    },
+    {
+      "id": "look",
+      "type": "scene",
+      "title": "Under your feet",
+      "cue": "focus",
+      "target": "forest-plot",
+      "model": "forest-plot",
+      "view": "cutaway",
+      "body": "This is a piece of a wood with the ground cut open. Look below the trees. On top lie dead leaves. Under them is dark topsoil. Pale threads run through it. They belong to *fungi*, the same kind of living thing as mushrooms.",
+      "sources": ["hb-soil-life"]
+    },
+    {
+      "id": "web",
+      "type": "image",
+      "title": "Two ways through the wood",
+      "image": {
+        "src": "media/wood-web.svg",
+        "alt": "Food web of a wood. Green leaves to caterpillar to warbler to hawk. Green leaves fall as dead leaves, then to fungi, springtail and salamander."
+      },
+      "body": "Follow the arrows on the left: leaf, caterpillar, warbler, hawk. This part starts with *living* plants. Now follow the right side. It starts with *dead* leaves. Fungi feed on them. Tiny jumping animals called springtails eat fungi. And a salamander eats springtails.",
+      "sources": ["zoo-warbler", "hb-soil-life", "pmc-salamander"]
+    },
+    {
+      "id": "names",
+      "type": "text",
+      "title": "Three jobs",
+      "body": "You need three words for this. A **producer** makes its own food, like a tree. A **consumer** eats others, like the warbler. A **decomposer** breaks down dead matter, like fungi and bacteria. One gram of forest soil can hold a billion bacteria!",
+      "sources": ["hb-soil-life"]
+    },
+    {
+      "id": "rot",
+      "type": "scene",
+      "title": "What rot does",
+      "cue": "focus",
+      "target": "forest-plot",
+      "model": "forest-plot",
+      "view": "cutaway",
+      "step": "rots",
+      "body": "Fungi and bacteria do most of the work. Earthworms and tiny animals chew the leaves into bits. This makes it easier. Part of the matter goes into the air as carbon dioxide, because decomposers breathe out, too. The rest stays in the soil for a while.",
+      "sources": ["hb-soil-life", "hb-carbon"]
+    },
+    {
+      "id": "again",
+      "type": "scene",
+      "title": "And up again",
+      "cue": "focus",
+      "target": "forest-plot",
+      "model": "forest-plot",
+      "view": "cutaway",
+      "step": "nitrogen-up",
+      "body": "Now roots can take up what the rot has set free, such as nitrogen. The tree uses it to build new leaves. The matter has gone around! No one brings new nitrogen each year in a truck. The wood uses it again and again.",
+      "sources": ["hb-carbon"]
+    },
+    {
+      "id": "round",
+      "type": "image",
+      "title": "The circle",
+      "image": {
+        "src": "media/round.svg",
+        "alt": "Matter goes in a circle: soil and air, plants, animals, dead matter, and back to soil and air. One arrow goes straight from plants to dead matter."
+      },
+      "body": "So matter moves in a circle. It goes from the parts that are *not* alive, such as soil and air, into living things, and back again. Nothing is lost, and nothing comes from nowhere. It only changes its place and its form."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A carbon atom is in the air today. Tell one way in which it could get into a salamander and back into the air.",
+      "work": [
+        "Who can take carbon out of the air? Only a producer. So it goes into a leaf.",
+        "The leaf falls. A fungus feeds on it, a springtail eats the fungus, and a salamander eats the springtail.",
+        "How does carbon leave an animal? It breathes out carbon dioxide."
+      ],
+      "answer": "Air, leaf, dead leaf, fungus, springtail, salamander, air. Another way could go through a caterpillar and a bird."
+    },
+    {
+      "id": "try-web",
+      "type": "check",
+      "title": "In the web",
+      "item": {
+        "id": "no-fungi",
+        "type": "choice",
+        "skills": ["science.life.matter-energy-flow"],
+        "prompt": "What would happen if all decomposers in a wood stopped working?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing, because they are too small to matter.",
+            "feedback": "They do most of the work with dead matter."
+          },
+          {
+            "id": "b",
+            "text": "Dead matter would pile up, and plants would run short of nutrients."
+          },
+          {
+            "id": "c",
+            "text": "The animals would eat the dead leaves in their place, and all would go on.",
+            "feedback": "Only a few can feed on dead leaves without them."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where would the matter be stuck?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The matter would be stuck in the dead leaves. Roots could not get it back.",
+        "difficulty": 0.95,
+        "sources": ["hb-soil-life"]
+      },
+      "others": [
+        {
+          "id": "job-match",
+          "type": "match",
+          "skills": ["science.life.matter-energy-flow"],
+          "prompt": "Match each living thing with its job.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "maple tree",
+              "right": "producer"
+            },
+            {
+              "id": "p2",
+              "left": "hawk",
+              "right": "consumer"
+            },
+            {
+              "id": "p3",
+              "left": "fungus on dead leaves",
+              "right": "decomposer"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Who makes its own food from light?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The maple makes its own food. The hawk eats others. The fungus breaks down dead matter.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "web-change",
+          "type": "choice",
+          "skills": ["science.life.matter-energy-flow"],
+          "prompt": "Look at the food web. A cold spring kills most caterpillars. Which one is hit *least* by this in the same summer?",
+          "image": {
+            "src": "media/wood-web.svg",
+            "alt": "Food web of a wood. Green leaves to caterpillar to warbler to hawk. Green leaves fall as dead leaves, then to fungi, springtail and salamander."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "the salamander"
+            },
+            {
+              "id": "b",
+              "text": "the warbler",
+              "feedback": "Caterpillars are its food."
+            },
+            {
+              "id": "c",
+              "text": "the large hawk",
+              "feedback": "It eats warblers here."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one is not on the way that goes through the caterpillar?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The salamander feeds on the other side of the web, which starts with dead leaves.",
+          "difficulty": 1.45,
+          "sources": ["zoo-warbler", "pmc-salamander"]
+        }
+      ]
+    },
+    {
+      "id": "try-matter",
+      "type": "check",
+      "title": "Where is it now?",
+      "item": {
+        "id": "log-weight",
+        "type": "choice",
+        "skills": ["science.life.matter-energy-flow"],
+        "prompt": "A dead log gets lighter each year until it is gone. Where has its matter gone?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It has turned into nothing, because it was dead matter.",
+            "feedback": "Matter does not vanish."
+          },
+          {
+            "id": "b",
+            "text": "It has all turned into heat.",
+            "feedback": "Heat is energy. Matter stays matter."
+          },
+          {
+            "id": "c",
+            "text": "into the air, the soil and other living things"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who has used the log? What did they give off?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Decomposers build their bodies from the log, breathe out carbon dioxide, and leave the rest in the soil.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "alive-or-not",
+          "type": "choice",
+          "skills": ["science.life.matter-energy-flow"],
+          "prompt": "Matter moves between living and *nonliving* parts of an ecosystem. Which one is a nonliving part?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a mushroom",
+              "feedback": "It is alive and feeds."
+            },
+            {
+              "id": "b",
+              "text": "the air"
+            },
+            {
+              "id": "c",
+              "text": "a springtail",
+              "feedback": "It is a small animal."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one does not eat, grow or breathe?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Air is not alive. But plants take carbon dioxide from it.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "jar-garden",
+          "type": "choice",
+          "skills": ["science.life.matter-energy-flow"],
+          "prompt": "A small garden lives for years in a closed glass jar. Light can get in, but no matter can. How can the plants still grow new leaves?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Light comes in and turns into the matter of new leaves.",
+              "feedback": "Light brings energy, and no matter."
+            },
+            {
+              "id": "b",
+              "text": "The plants need no matter to grow.",
+              "feedback": "Each new leaf is made of matter."
+            },
+            {
+              "id": "c",
+              "text": "Old leaves rot, and the plants use the matter again."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "No matter comes in. So where must it come from?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The matter goes around inside the jar. Decomposers in the soil set it free, and the plants take it up.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "The clean park",
+      "problem": "A park worker says: “We rake up all leaves and take them away each fall. Now the trees do not grow well.” Explain what could be wrong.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What is in the leaves?", "Who would have used them? Who would have got it back?"],
+      "answer": "One answer: “The leaves hold nutrients. Fungi and bacteria would break them down, and the roots would take them up again. If the leaves go away each year, the circle is broken. The park could leave some leaves under the trees.”",
+      "sources": ["hb-soil-life"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Matter goes around. Does energy do the same? No! Next, you see why there are so few hawks."
+    }
+  ]
+}

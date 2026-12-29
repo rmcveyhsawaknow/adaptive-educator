@@ -1,0 +1,310 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "choose-a-plan",
+  "title": "Choose a plan",
+  "summary": "Compare plans with goals, limits and points, and give your reasons.",
+  "skills": ["science.life.protect-ecosystems"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-cause",
+        "type": "choice",
+        "skills": ["science.life.protect-ecosystems"],
+        "prompt": "Someone takes dead fish out of a pond each week. Does this plan work on the *cause*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No, because the pond still gets fertilizer."
+          },
+          {
+            "id": "b",
+            "text": "Yes, because then the pond looks clean.",
+            "feedback": "It looks clean. But will new fish die?"
+          },
+          {
+            "id": "c",
+            "text": "Yes, because dead fish make the water sick first.",
+            "feedback": "What came before the dead fish?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What comes first in the chain?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The fish are the last step of the chain. The first step goes on.",
+        "difficulty": 0.45,
+        "sources": ["epa-effects"]
+      }
+    },
+    {
+      "id": "pond",
+      "type": "text",
+      "title": "Mill Pond is sick",
+      "body": "Mill Pond is green and smells. After each rain, a pipe brings water from the lawns and streets above it, with fertilizer in it. The town has \\$5,000. Four people have a plan. (We made up the pond, the plans and the numbers.)"
+    },
+    {
+      "id": "criteria",
+      "type": "text",
+      "title": "Goals and limits",
+      "body": "First, say what a good plan must do. These are your **criteria**: It should work on the cause. It should help many kinds of living things. Then say what it may *not* do. These are the **constraints**, or limits: It may not cost more than \\$5,000."
+    },
+    {
+      "id": "plans",
+      "type": "image",
+      "title": "Four plans",
+      "image": {
+        "src": "media/plans.svg",
+        "alt": "Table of plans. Points for cause and life, 0 to 3, then cost. A net: 0, 2, $800. B rain garden: 3, 3, $4,000. C new pipe: 3, 1, $9,000. D signs: 1, 0, $200."
+      },
+      "body": "Now give points from 0 to 3 for each goal. Plan A fishes out the algae with a net. Plan B lets the water from the pipe run through a *rain garden*, a hollow with plants that hold back dirt and fertilizer. Plan C leads the pipe past the pond to the river. Plan D puts up signs."
+    },
+    {
+      "id": "limit-first",
+      "type": "text",
+      "title": "Limits come first",
+      "body": "Check the limits first. Plan C costs \\$9,000. It is out, even if it had the most points. A limit is a door: you get through, or you don’t. The points come after that. Plan A has 2 points, plan B has 6, and plan D has 1."
+    },
+    {
+      "id": "weigh",
+      "type": "text",
+      "title": "What counts more?",
+      "body": "Not all goals are equally important. You can count one of them twice. This is called **weighting**. If the cause counts twice, plan B gets 3 + 3 + 3 = 9. Say *why* you count it twice. Someone else may see it in another way."
+    },
+    {
+      "id": "trade",
+      "type": "text",
+      "title": "No plan is perfect",
+      "body": "Even the best plan has a weak side. A rain garden needs land and care. Plan C would only send the trouble to the river. When you give up one good thing to get another, this is a *trade-off*. Name it. An honest plan is easier to trust."
+    },
+    {
+      "id": "spray",
+      "type": "text",
+      "title": "The quick way",
+      "body": "What about a poison against algae, such as copper? It works fast. But the nutrients stay, so the algae often come back soon. And if many algae die at once, their rot can take the oxygen from the fish. Experts say that it does not help for long without other steps.",
+      "sources": ["osu-copper"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Is plan B better than plan D if the town has only \\$1,000?",
+      "work": [
+        "Check the limit first. Plan B costs \\$4,000. It is out.",
+        "What is left? Plans A and D.",
+        "Compare the points: A has 0 + 2 = 2, and D has 1 + 0 = 1.",
+        "What do both lack? Neither does much about the cause."
+      ],
+      "answer": "With \\$1,000, plan B is not possible. Plan A has the most points of those that are left. But it has to be done again and again. The town could ask gardeners to use less fertilizer. This costs almost nothing and works on the cause."
+    },
+    {
+      "id": "try-limits",
+      "type": "check",
+      "title": "Limits and points",
+      "item": {
+        "id": "limit-or-goal",
+        "type": "choice",
+        "skills": ["science.life.protect-ecosystems"],
+        "prompt": "A school wants to help the birds on its land. Which sentence is a *limit*, and not a goal?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“The plan should bring more kinds of birds.”",
+            "feedback": "This tells what a good plan does. You can reach more or less of it."
+          },
+          {
+            "id": "b",
+            "text": "“The work must be done by June 1.”"
+          },
+          {
+            "id": "c",
+            "text": "“The plan should also be nice to look at.”",
+            "feedback": "This is a goal, too."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one is a door that you pass or do not pass?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You keep the date, or you do not. A limit is yes or no.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "too-dear",
+          "type": "choice",
+          "skills": ["science.life.protect-ecosystems"],
+          "prompt": "A club has \\$300. Plan X has 9 points and costs \\$450. Plan Y has 7 points and costs \\$250. Which one can it choose?",
+          "options": [
+            {
+              "id": "a",
+              "text": "plan X, because it has the most points",
+              "feedback": "Can the club pay for it?"
+            },
+            {
+              "id": "b",
+              "text": "both plans together",
+              "feedback": "Together they cost \\$700."
+            },
+            {
+              "id": "c",
+              "text": "plan Y, because it fits the limit"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What comes first, the limit or the points?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Check the limit first. Plan X costs too much.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "weighted",
+          "type": "numeric",
+          "skills": ["science.life.protect-ecosystems"],
+          "prompt": "A plan has 3 points for “works on the cause,” 1 point for “helps many kinds” and 2 points for “needs little care.” The cause counts *twice*. How many points does the plan get in all?",
+          "answer": 9,
+          "unit": "points",
+          "hints": [
+            {
+              "text": "Take the points for the cause two times. Then add the others.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3 × 2 + 1 + 2 = 9.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "Which plan?",
+      "item": {
+        "id": "dune-plan",
+        "type": "choice",
+        "skills": ["science.life.protect-ecosystems"],
+        "prompt": "People walk over a sand dune, and the grass that holds it dies. The town has \\$5,000. Look at the table. Which plan is best?",
+        "image": {
+          "src": "media/beach-plans.svg",
+          "alt": "Table of plans for a dune, with points for cause and life, then cost. E fence: 2, 3, $3,000. F rake: 0, 0, $500. G wall: 1, 0, $20,000."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "plan E"
+          },
+          {
+            "id": "b",
+            "text": "plan F",
+            "feedback": "It is cheap. But what does it do for the cause and for life?"
+          },
+          {
+            "id": "c",
+            "text": "plan G",
+            "feedback": "Look at the cost."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Check the limit. Then add the points.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Plan G is over the limit. Plan E works on the cause: it keeps feet off the grass. It has 5 points, and F has 0.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "which-cause",
+          "type": "choice",
+          "skills": ["science.life.protect-ecosystems"],
+          "prompt": "Cows walk through a stream, and its banks break down. Which plan works on the *cause*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "take the mud out of the stream each spring with a machine",
+              "feedback": "The cows will make new mud."
+            },
+            {
+              "id": "b",
+              "text": "put up a fence and give the cows water elsewhere"
+            },
+            {
+              "id": "c",
+              "text": "put more fish into the stream",
+              "feedback": "The fish do not stop the cows."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What breaks the banks?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If the cows stay out, plants can grow on the banks again.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "good-reason",
+          "type": "choice",
+          "skills": ["science.life.protect-ecosystems"],
+          "prompt": "Which argument for a plan is the strongest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Plan K is the best, because everyone who has seen it likes it very much and wants to start at once.”",
+              "feedback": "What does it do for the place?"
+            },
+            {
+              "id": "b",
+              "text": "“Plan K is the best, because it is new.”",
+              "feedback": "New is not the same as good."
+            },
+            {
+              "id": "c",
+              "text": "“Plan K halved the algae in two ponds like ours. But it needs care each month.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one tells you what happened when someone tried it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It gives evidence from ponds that are alike, and it names the weak side.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Tell the town",
+      "problem": "You have to tell the town about plan B. Write three sentences: what it does about the cause, one other good side and one weak side.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["How does the fertilizer get into the pond?", "What does a rain garden need?"],
+      "answer": "One answer: “The rain garden catches the water from the pipe, so less fertilizer gets into the pond. Its plants also feed insects and birds. But it needs land, and someone has to weed it.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now it is your turn. In the lab, you sort pairs, build a food web, follow the energy and choose a plan for another pond."
+    }
+  ]
+}
