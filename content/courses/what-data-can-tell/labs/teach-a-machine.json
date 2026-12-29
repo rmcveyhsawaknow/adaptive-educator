@@ -8,7 +8,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["computing.data.clean-data", "computing.data.machine-learning", "computing.data.chart-data"],
   "difficulty": 1.5,
-  "goal": "You are the computer. (All penguins here are made up.) Do parts 1 to 5 in order.\n\n1. Sort the five rows of the notebook. Put each one on the chart “Use it”, “Fix it” or “Ask the team”. All lengths should be in mm. Put a row on “Fix it” if you are sure how to repair it.\n2. Train the model. It has one rule: a penguin with a flipper longer than the cut is a Gentoo. In the training data, the Adélie flippers are 183, 187, 192 and 197 mm long. The Gentoo flippers are 213, 216, 221 and 229 mm long. Set the marker of the number line exactly halfway between the longest Adélie and the shortest Gentoo. Press Check.\n3. Test the model with the five cards “New penguin”. Each card shows the length and the true species. Would the model be right? Put each card on “The model is right” or “The model is wrong”.\n4. Improve the model. The team sends one more example for the training: an Adélie with a flipper of 207 mm. Set the marker halfway between the longest Adélie and the shortest Gentoo again. Press Check. Then test the new model with the Adélie of 208 mm again: put the card “Second test: 208 mm, Adélie” where it belongs.\n5. The team tests both models with many more penguins. The old one makes 9 mistakes, and the new one makes 4. Draw this on both bar charts. Bar 1 is the old model, and bar 2 is the new one. Chart A goes up to 10, and chart B goes up to 100. Then put each headline on the sheet of the chart that makes it look true. Both charts are correct. Which one would you show, and what would you write below it?",
+  "goal": "You are the computer. (All penguins here are made up.) Do parts 1 to 5 in order.\n\n1. Sort the five rows of the notebook. Put each one on the chart “Use it”, “Fix it” or “Ask the team”. All lengths should be in mm. Put a row on “Fix it” if you are sure how to repair it.\n2. Train the model. It has one rule: a penguin with a flipper longer than the cut is a Gentoo. In the training data, the Adélie flippers are 183, 187, 192 and 197 mm long. The Gentoo flippers are 213, 216, 221 and 229 mm long. Set the marker of the number line exactly halfway between the longest Adélie and the shortest Gentoo. Press Check.\n3. Test the model with the five cards “New penguin”. Each card shows the length and the true species. Would the model be right? Put each card on “The model is right” or “The model is wrong”.\n4. Improve the model. The team sends one more example for the training: an Adélie with a flipper of 207 mm. Set the marker halfway between the longest Adélie and the shortest Gentoo again. Press Check. Then test the new model with the Adélie of 208 mm again: put the card “Second test: 208 mm, Adélie” on “Now it is right” or “Still wrong”.\n5. The team tests both models with many more penguins. The old one makes 9 mistakes, and the new one makes 4. Draw this on both bar charts. Bar 1 is the old model, and bar 2 is the new one. Chart A goes up to 10, and chart B goes up to 100. Then put each headline on the sheet of the chart that makes it look true. Both charts are correct. Which one would you show, and what would you write below it?",
   "materials": [
     {
       "id": "use",
@@ -76,6 +76,17 @@
       "name": "Chart “The model is wrong”",
       "equipment": "chart",
       "only": true
+    },
+    {
+      "id": "now-right",
+      "name": "Chart “Now it is right”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "now-wrong",
+      "name": "Chart “Still wrong”",
+      "equipment": "chart"
     },
     {
       "id": "t-two",
@@ -355,17 +366,17 @@
         },
         {
           "id": "test-again",
-          "instruction": "Test the penguin of 208 mm, an Adélie, a second time. Would the model with the *new* cut at 210 mm be right? Put the card “Second test: 208 mm, Adélie” on the chart that fits.",
+          "instruction": "Test the penguin of 208 mm, an Adélie, a second time. Would the model with the *new* cut at 210 mm be right? Put the card “Second test: 208 mm, Adélie” on “Now it is right” or “Still wrong”.",
           "action": "place",
           "target": "t-again",
-          "to": "right",
+          "to": "now-right",
           "check": {
             "type": "equals",
             "property": "placed",
             "value": 1
           },
           "hint": "Is 208 mm longer or shorter than the new cut? What does the model say?",
-          "feedback": "The model says “Gentoo” if the flipper is longer than 210 mm. Then compare this with the true species.",
+          "feedback": "The model says “Gentoo” if the flipper is longer than 210 mm. Then compare this with the true species. This card goes on “Now it is right” or “Still wrong.”",
           "find": true
         },
         {

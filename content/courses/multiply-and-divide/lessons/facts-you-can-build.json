@@ -5,7 +5,7 @@
   "summary": "Use facts you know to find the ones you do not know yet.",
   "skills": ["math.operations.times-tables"],
   "modalities": ["read", "watch", "interact", "hands-on"],
-  "minutes": 10,
+  "minutes": 11,
   "steps": [
     {
       "id": "hook",
@@ -35,6 +35,12 @@
       "type": "text",
       "title": "Double it, and double again",
       "body": "You can also double. 4 times a number is 2 times, and then 2 times again. For 4 × 7: 2 × 7 = 14, and 14 + 14 = 28."
+    },
+    {
+      "id": "choose-first",
+      "type": "text",
+      "title": "Choose what comes first",
+      "body": "Three numbers, such as 7 × 5 × 2? You may choose which two to multiply first. 5 × 2 = 10 is easy, and 7 × 10 = 70. The other way, 7 × 5 = 35, and 35 × 2 = 70. It is the same product."
     },
     {
       "id": "nine",
@@ -140,6 +146,83 @@
             {
               "answer": 48,
               "feedback": "You took 6 away from 54. Ask: 6 times what is 54?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-split",
+      "type": "check",
+      "item": {
+        "id": "split-nine",
+        "type": "numeric",
+        "skills": ["math.operations.times-tables"],
+        "prompt": "You can split 7 × 9 into two easier parts. What number goes in the box? 7 × 9 = 7 × 5 + 7 × □",
+        "answer": 4,
+        "hints": [
+          {
+            "text": "The 9 is split into 5 and what?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "9 = 5 + 4. So 7 × 9 is 7 × 5 and 7 × 4 together: 35 + 28 = 63.",
+        "difficulty": -1.3,
+        "mistakes": [
+          {
+            "answer": 9,
+            "feedback": "Then you would have 7 × 5 too many. Split the 9 into 5 and the rest."
+          },
+          {
+            "answer": 2,
+            "feedback": "5 and 2 make 7. But here the 9 is split."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "turn-eight",
+          "type": "numeric",
+          "skills": ["math.operations.times-tables"],
+          "prompt": "You know that 3 × 8 = 24. What is 8 × 3?",
+          "answer": 24,
+          "hints": [
+            {
+              "text": "Think of 3 rows of 8. Now turn the picture on its side.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Turn it around, and the product stays the same. 8 × 3 is 24, too.",
+          "difficulty": -1.8,
+          "mistakes": [
+            {
+              "answer": 11,
+              "feedback": "You added 8 and 3. Turn 3 × 8 around."
+            }
+          ]
+        },
+        {
+          "id": "double-nine",
+          "type": "numeric",
+          "skills": ["math.operations.times-tables"],
+          "prompt": "You know that 2 × 9 = 18. How much is 4 × 9?",
+          "answer": 36,
+          "hints": [
+            {
+              "text": "4 groups are 2 groups, and then 2 groups again.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4 × 9 is 2 × 9 two times: 18 + 18 = 36.",
+          "difficulty": -0.8,
+          "mistakes": [
+            {
+              "answer": 20,
+              "feedback": "You added 2. You need 2 more *groups* of 9."
+            },
+            {
+              "answer": 27,
+              "feedback": "That is 3 × 9. You need one more 9."
             }
           ]
         }

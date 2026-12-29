@@ -1,0 +1,356 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-price-of-a-narrow-pipe",
+  "title": "The price of a narrow pipe",
+  "summary": "Choose a pipe that wastes little power and does not burst.",
+  "skills": ["engineering.capstone.dam-pipe"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 25,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Cheap to buy, dear to run",
+      "body": "The pipe is 800 meters long, and all of it is steel. A narrow pipe is cheap to buy. But you pay for it every evening, for the next fifty years. A wide pipe wastes almost nothing. But it needs more steel, and it wants to burst more easily. How wide do you make it?"
+    },
+    {
+      "id": "loss-math",
+      "type": "math",
+      "title": "What the pipe takes",
+      "tex": "h_f = \\left(\\frac{f \\cdot L}{D} + K\\right) \\cdot \\frac{v^2}{2g}",
+      "spoken": "h f equals, in brackets, f times L over D, plus K, times v squared over 2 g",
+      "body": "$h_f$ is the head that is lost. $L$ is the length of the pipe, $D$ its width inside, and $v$ the speed of the water. $f$ stands for the friction at the wall, and $K$ for bends and valves.",
+      "sources": ["losses"]
+    },
+    {
+      "id": "loss-ex",
+      "type": "example",
+      "problem": "A pipe is 2 m wide and 500 m long. It carries 12 m³/s. $f$ is 0.012, and $K$ is 0.5. How much head is lost?",
+      "work": [
+        "Area: $\\pi \\cdot 2^2 / 4 = 3.14$ m². Speed: $12 \\div 3.14 = 3.82$ m/s.",
+        "Brackets: $0.012 \\times 500 \\div 2 + 0.5 = 3.5$.",
+        "$3.82^2 \\div 19.62 = 0.744$ m. Head lost: $3.5 \\times 0.744 = 2.6$ m."
+      ],
+      "answer": "About 2.6 m"
+    },
+    {
+      "id": "loss-pic",
+      "type": "image",
+      "title": "Where the bargain ends",
+      "image": {
+        "src": "media/loss-by-width.svg",
+        "alt": "The head lost falls steeply with the width of the pipe. At 2.5 m wide, 7.2 m of head are lost. At 3 m, it is 3.0 m. At 4 m, it is only 0.8 m."
+      },
+      "body": "This is the pipe of our station, with 30 m³/s in it. From 2.5 to 3 m, you win more than 4 m of head. From 3 to 4 m, you win only about 2 m more, and you pay for at least a third more steel. If the wall must get thicker, it is more still. So the first step is a bargain, and the last one is not."
+    },
+    {
+      "id": "try-width",
+      "type": "check",
+      "item": {
+        "id": "pipe-speed",
+        "type": "numeric",
+        "skills": ["engineering.capstone.dam-pipe"],
+        "prompt": "A pipe is 4 m wide inside, and 50 m³/s flow through it. How fast is the water, in m/s? Give two decimal places.",
+        "answer": 3.98,
+        "unit": "m/s",
+        "hints": [
+          {
+            "text": "First find the area of the opening.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Area: $\\pi \\cdot 4^2 / 4 = 12.57$ m². $50 \\div 12.57 = 3.98$ m/s.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 12.5,
+            "feedback": "Divide by the area, not by the width."
+          },
+          {
+            "answer": 0.99,
+            "feedback": "The width goes from side to side. The radius is half of it."
+          },
+          {
+            "answer": 12.57,
+            "feedback": "This is the area. Now find the speed."
+          }
+        ],
+        "tolerance": 0.02
+      },
+      "others": [
+        {
+          "id": "pipe-speed-easy",
+          "type": "numeric",
+          "skills": ["engineering.capstone.dam-pipe"],
+          "prompt": "The opening of a pipe has 5 m². It carries 20 m³/s. How fast is the water, in m/s?",
+          "answer": 4,
+          "unit": "m/s",
+          "hints": [
+            {
+              "text": "Speed is flow divided by area.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$20 \\div 5 = 4$ m/s.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 100,
+              "feedback": "Divide, do not multiply."
+            },
+            {
+              "answer": 0.25,
+              "feedback": "Divide the flow by the area."
+            }
+          ]
+        },
+        {
+          "id": "pipe-width-needed",
+          "type": "numeric",
+          "skills": ["engineering.capstone.dam-pipe"],
+          "prompt": "A pipe must carry 22 m³/s, and the water may not be faster than 4 m/s. How wide must it be at least, in meters? Give two decimal places.",
+          "answer": 2.65,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "Which area do you need?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Area: $22 \\div 4 = 5.5$ m². $D = \\sqrt{4 \\times 5.5 \\div \\pi} = 2.65$ m.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 5.5,
+              "feedback": "This is the area. Which width has it?"
+            },
+            {
+              "answer": 1.32,
+              "feedback": "This is the radius."
+            },
+            {
+              "answer": 2.35,
+              "feedback": "This would be a square, not a circle."
+            }
+          ],
+          "tolerance": 0.01
+        }
+      ]
+    },
+    {
+      "id": "hoop-math",
+      "type": "math",
+      "title": "What bursts a pipe",
+      "tex": "\\sigma = \\frac{p \\cdot D}{2t}",
+      "spoken": "sigma equals p times D, divided by 2 t",
+      "body": "$\\sigma$ is the stress in the pipe wall. $p$ is the pressure inside, and $t$ the thickness of the wall. With $p$ in megapascals, $D$ and $t$ can both be in meters.",
+      "sources": ["welded"]
+    },
+    {
+      "id": "try-wall",
+      "type": "check",
+      "item": {
+        "id": "wall-stress",
+        "type": "numeric",
+        "skills": ["engineering.capstone.dam-pipe"],
+        "prompt": "At the lower end of a pipe, the pressure is 2.4 MPa. The pipe is 2.5 m wide, and its wall is 25 mm thick. How large is the stress in the wall, in MPa?",
+        "answer": 120,
+        "unit": "MPa",
+        "hints": [
+          {
+            "text": "Turn the millimeters into meters.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$2.4 \\times 2.5 \\div (2 \\times 0.025) = 120$ MPa.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 240,
+            "feedback": "The pipe has a wall on both sides. Do not forget the 2."
+          },
+          {
+            "answer": 0.12,
+            "feedback": "Turn the millimeters into meters."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "wall-stress-easy",
+          "type": "numeric",
+          "skills": ["engineering.capstone.dam-pipe"],
+          "prompt": "A pipe is 2 m wide, its wall is 0.02 m thick, and the pressure is 2 MPa. How large is the stress in the wall, in MPa?",
+          "answer": 100,
+          "unit": "MPa",
+          "hints": [
+            {
+              "text": "Put the numbers into the formula.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$2 \\times 2 \\div (2 \\times 0.02) = 100$ MPa.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 200,
+              "feedback": "Do not forget the 2 below the line."
+            },
+            {
+              "answer": 0.04,
+              "feedback": "Divide by the wall, do not multiply."
+            }
+          ]
+        },
+        {
+          "id": "wall-needed",
+          "type": "numeric",
+          "skills": ["engineering.capstone.dam-pipe"],
+          "prompt": "The pressure in a pipe can reach 3.6 MPa, and the pipe is 3 m wide. The steel may carry 150 MPa. How thick must the wall be at least, in millimeters?",
+          "answer": 36,
+          "unit": "mm",
+          "hints": [
+            {
+              "text": "Solve the formula for $t$.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$t = 3.6 \\times 3 \\div (2 \\times 150) = 0.036$ m, or 36 mm.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 72,
+              "feedback": "Two walls share the load."
+            },
+            {
+              "answer": 0.036,
+              "feedback": "This is in meters."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bend-text",
+      "type": "text",
+      "title": "The push that needs a mountain",
+      "body": "At the powerhouse, the pipe turns from the slope to level. There, the water pushes the bend outward. In our station, this push is as large as the weight of about 1,650 tons. The steel alone cannot hold it. So the bend sits in a block of concrete, and the block sits in the rock. Here, a fluids number becomes a civil job.",
+      "sources": ["welded", "plant"]
+    },
+    {
+      "id": "try-wider",
+      "type": "check",
+      "item": {
+        "id": "wider-same-wall",
+        "type": "choice",
+        "skills": ["engineering.capstone.dam-pipe"],
+        "prompt": "The team makes the pipe wider, to save power. The wall stays as thick as before, and so does the highest pressure. What must they check again?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the stress in the wall, and the push on the bend"
+          },
+          {
+            "id": "b",
+            "text": "only the head that is lost",
+            "feedback": "It gets smaller. That was the wish."
+          },
+          {
+            "id": "c",
+            "text": "nothing, because slower water is always safer",
+            "feedback": "Slower water helps. But look at the formula for the wall."
+          },
+          {
+            "id": "d",
+            "text": "only the weight of the water in the upper lake",
+            "feedback": "The lake has not changed."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Look for $D$ in the formula for the wall.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A wider pipe has a larger opening for the pressure to push on. So the stress in the wall and the push on the bend both grow.",
+        "difficulty": 3.5
+      },
+      "others": [
+        {
+          "id": "wider-thicker",
+          "type": "choice",
+          "skills": ["engineering.capstone.dam-pipe"],
+          "prompt": "The stress in a pipe wall is too high. The pressure cannot change. What helps?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a longer pipe",
+              "feedback": "The length is not in the formula for the wall."
+            },
+            {
+              "id": "b",
+              "text": "a thicker wall"
+            },
+            {
+              "id": "c",
+              "text": "a wider pipe",
+              "feedback": "Then the stress grows."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which letter in the formula stands below the line?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In $\\sigma = pD / 2t$, a larger $t$ makes the stress smaller.",
+          "difficulty": 3.0
+        },
+        {
+          "id": "wider-trade",
+          "type": "choice",
+          "skills": ["engineering.capstone.dam-pipe"],
+          "prompt": "Pipe A saves 1 MW against pipe B, but it costs more to build. Which question decides between them?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Which pipe has the smaller loss?",
+              "feedback": "You know this already. It is A."
+            },
+            {
+              "id": "b",
+              "text": "Which pipe can the team build faster?",
+              "feedback": "This may matter, but it does not weigh the saved power."
+            },
+            {
+              "id": "c",
+              "text": "Which pipe looks stronger in a drawing?",
+              "feedback": "A drawing does not weigh cost against power."
+            },
+            {
+              "id": "d",
+              "text": "What is the saved power worth over the years?"
+            }
+          ],
+          "answer": "d",
+          "hints": [
+            {
+              "text": "One cost comes once, and one comes back each evening.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You compare what you pay once with what you save each evening, as long as the station runs. Neither number decides alone.",
+          "difficulty": 4.0
+        }
+      ]
+    },
+    {
+      "id": "so",
+      "type": "text",
+      "title": "What to remember",
+      "body": "- The loss grows with the *square* of the speed. A little more width helps a lot, up to a point.\n- $\\sigma = pD / 2t$. A wider pipe needs a thicker wall.\n- A bend must be held still.\n\nNext, the water meets the machine."
+    }
+  ]
+}

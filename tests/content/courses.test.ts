@@ -454,6 +454,25 @@ describe('the labs of Time, mass and units', () => {
     expect(session.isDone('heavy-rod')).toBe(true)
   })
 
+  it('tells a learner who weighs the wrong rod which one is needed', async () => {
+    const { session, act, attempt } = await startLab('measure-everything', 'weigh-and-pour')
+    attempt('measure-rod')
+    act('scale', 'place', 'aluminum')
+    expect(session.feedback).toMatchObject({ kind: 'miss', text: expect.stringMatching(/over 100 g/) })
+    act('aluminum', 'pick-up')
+    attempt('heavy-rod')
+    expect(session.isDone('heavy-rod')).toBe(true)
+  })
+
+  it('does not end when more water was poured in after the beaker weighed 250 g', async () => {
+    const { session, upTo, act } = await startLab('measure-everything', 'weigh-and-pour')
+    upTo('stone-in')
+    act('beaker', 'use', 'water')
+    act('cylinder', 'place', 'pebble')
+    act('cylinder', 'inspect')
+    expect(session.result).toBeFalsy()
+  })
+
   it('counts a look at the cylinder only when the pebble is in it', async () => {
     const { session, upTo, attempt, act } = await startLab('measure-everything', 'weigh-and-pour')
     act('cylinder', 'inspect')
@@ -742,18 +761,110 @@ describe('the lab of A closer look at stories', () => {
     expect(session.isDone('put-friends')).toBe(true)
   })
 
-  it('asks for the line that proves it when another line is marked', async () => {
-    const { session, upTo, act, attempt } = await lab()
-    upTo('mark-proud')
-    act('highlighter', 'pick-up')
-    act('line-word', 'mark', 'highlighter')
-    expect(session.isDone('mark-proud')).toBe(false)
-    expect(session.feedback?.kind).toBe('miss')
+  it('does not end while a line that proves nothing lies on a chart', async () => {
+    const { session, world, upTo, act, attempt } = await lab()
+    upTo('prove-proud')
+    act('proud', 'place', 'line-word')
+    expect(session.isDone('prove-proud')).toBe(false)
+    expect(session.feedback).toMatchObject({
+      kind: 'miss',
+      text: expect.stringMatching(/^Look only at the cards that begin with “Line”/),
+    })
+    attempt('prove-proud')
+    attempt('prove-like')
     expect(session.result).toBeFalsy()
-    act('line-word', 'mark', 'highlighter')
-    attempt('mark-proud')
-    attempt('mark-friends')
+    act('line-word', 'pick-up')
+    world.perform('put-back:line-word')
     expect(session.result).toBeTruthy()
+  })
+})
+
+describe('the lab of A closer look at facts', () => {
+  const lab = () => startLab('look-closer-at-facts', 'plan-a-crab-chart')
+
+  it('takes a fact for one point only, and the fact about the month for none', async () => {
+    const { session, world, upTo, act, attempt } = await lab()
+    upTo('put-fish')
+    for (const [chart, fact] of [
+      ['danger', 'fact-month'],
+      ['help', 'fact-cars'],
+    ] as const) {
+      act(chart, 'place', fact)
+      expect(session.feedback).toMatchObject({
+        kind: 'miss',
+        text: expect.stringMatching(/^The chart “.*” needs facts/),
+      })
+      act(fact, 'pick-up')
+      world.perform(`put-back:${fact}`)
+    }
+    for (const step of ['put-fish', 'put-cars', 'put-bridges', 'put-closed']) attempt(step)
+    expect(session.isDone('put-closed')).toBe(true)
+  })
+
+  it('does not take a detail for the main idea', async () => {
+    const { session, act } = await lab()
+    act('main', 'place', 'idea-eggs')
+    expect(session.isDone('put-idea')).toBe(false)
+    expect(session.feedback?.kind).toBe('miss')
+  })
+
+  it('does not end while a plain fact lies on the chart for the view', async () => {
+    const { session, world, upTo, act, attempt } = await lab()
+    upTo('put-view')
+    act('view', 'place', 'line-males')
+    expect(session.isDone('put-view')).toBe(false)
+    expect(session.feedback).toMatchObject({
+      kind: 'miss',
+      text: expect.stringMatching(/^Look only at the cards that begin with “Line”/),
+    })
+    attempt('put-view')
+    attempt('put-cause')
+    expect(session.result).toBeFalsy()
+    act('line-males', 'pick-up')
+    world.perform('put-back:line-males')
+    expect(session.result).toBeTruthy()
+  })
+})
+
+describe('the lab of Find out and write about it', () => {
+  const lab = () => startLab('find-out-and-write', 'a-report-about-hail')
+
+  it('does not take a true note that leaves the question open', async () => {
+    const { session, world, act, attempt } = await lab()
+    act('notes', 'place', 'note-largest')
+    expect(session.feedback).toMatchObject({
+      kind: 'miss',
+      text: expect.stringMatching(/how a piece of hail grows/),
+    })
+    act('note-largest', 'pick-up')
+    world.perform('put-back:note-largest')
+    attempt('put-up')
+    attempt('put-drops')
+    expect(session.isDone('put-drops')).toBe(true)
+  })
+
+  it('sends a report back whose cards do not lie in order', async () => {
+    const { session, upTo, act } = await lab()
+    upTo('lay-report')
+    const lay = (cards: string[]) => {
+      for (const card of cards) act('report', 'place', card)
+      session.check()
+    }
+    lay(['start', 'then', 'first', 'end'])
+    expect(session.isDone('lay-report')).toBe(false)
+    expect(session.feedback).toMatchObject({ kind: 'miss', text: expect.stringMatching(/“First,”/) })
+    for (const card of ['start', 'then', 'first', 'end']) act(card, 'pick-up')
+    lay(['start', 'first', 'then', 'end'])
+    expect(session.isDone('lay-report')).toBe(true)
+  })
+
+  it('asks for the comma between the call and the name', async () => {
+    const { session, upTo, act } = await lab()
+    upTo('lay-sentence')
+    for (const card of ['come', 'omar', 'comma', 'bang']) act('sentence', 'place', card)
+    session.check()
+    expect(session.isDone('lay-sentence')).toBe(false)
+    expect(session.feedback).toMatchObject({ kind: 'miss', text: expect.stringMatching(/comma/) })
   })
 })
 
@@ -838,12 +949,112 @@ describe('the lab of Multiply and share fractions', () => {
   it('speaks about the job the strip was laid on, and lets the learner go on', async () => {
     const { session, act } = await startLab('multiply-fractions', 'change-the-recipe')
     act('milk', 'place', 'halves')
-    expect(session.feedback?.text).toMatch(/not the right strip yet.*fill the milk strip/)
+    expect(session.feedback?.text).toMatch(/2 strips of one size must fill \*the milk strip/)
     act('honey', 'place', 'sixths')
     expect(session.feedback?.text).toMatch(/honey strip/)
     act('sixths', 'pick-up')
     lay(act, 4, 'twelfths', 'honey')
     expect(session.isDone('honey-share')).toBe(true)
+  })
+})
+
+describe('the labs that the second evaluation of grades 3 to 8 played', () => {
+  it('wants the question before the gem is picked up', async () => {
+    const { session, world, upTo, attempt, act } = await startLab('start-to-code', 'fix-two-machines')
+    upTo('see-gems')
+    expect(session.isDone('get-gems')).toBe(true)
+    // The program without "if gem" and its end brings the gems, too.
+    world.setValue('robot-board', 'blocks', 9)
+    act('robot-board', 'inspect')
+    expect(session.isDone('see-gems')).toBe(false)
+    expect(session.feedback?.text).toMatch(/if gem, pick up and end/)
+    world.setValue('robot-board', 'blocks', 11)
+    attempt('see-gems')
+    expect(session.isDone('see-gems')).toBe(true)
+  })
+
+  it('looks at the lock of the message again when it arrives', async () => {
+    const { session, world, upTo, attempt, act } = await startLab(
+      'safe-and-connected',
+      'get-the-message-through',
+    )
+    upTo('look-arrived')
+    world.setValue('net', 'lock', 'open')
+    act('net', 'inspect')
+    expect(session.isDone('look-arrived')).toBe(false)
+    expect(session.feedback?.text).toMatch(/Lock it/)
+    world.setValue('net', 'lock', 'locked')
+    attempt('look-arrived')
+    expect(session.isDone('look-arrived')).toBe(true)
+  })
+
+  it('does not end while the two pack lines show different numbers', async () => {
+    const { session, world, upTo } = await startLab('long-division-and-factors', 'kits-for-sports-day')
+    upTo('ribbon-packs')
+    world.set('medals', 'at', 80)
+    world.set('ribbons', 'at', 40)
+    session.check()
+    expect(session.result).toBeFalsy()
+    world.set('medals', 'at', 40)
+    session.check()
+    expect(session.result).toBeTruthy()
+  })
+
+  it('does not take kits that do not fit together', async () => {
+    const { session, world, upTo, act } = await startLab('long-division-and-factors', 'kits-for-sports-day')
+    upTo('look-kits')
+    world.set('bars', 'rows', 7)
+    world.set('bars', 'columns', 12)
+    act('bars', 'inspect')
+    expect(session.isDone('look-kits')).toBe(false)
+  })
+
+  it('does not leave a wrong label on the time shelf', async () => {
+    const { session, upTo, act, attempt } = await startLab('ancient-egypt', 'curators-table')
+    upTo('label-the-crew')
+    act('youngest-place', 'place', 'label-everyone')
+    attempt('label-the-crew')
+    expect(session.result).toBeFalsy()
+  })
+
+  it('does not take the longitude of the ship while the latitude is wrong', async () => {
+    const { session, world, upTo, act } = await startLab('find-your-way', 'turn-the-globe')
+    upTo('ship-look')
+    world.set('globe', 'latitude', -40)
+    act('globe', 'inspect')
+    expect(session.result).toBeFalsy()
+    expect(session.feedback?.text).toMatch(/latitude/)
+    world.set('globe', 'latitude', 40)
+    act('globe', 'inspect')
+    expect(session.result).toBeTruthy()
+  })
+
+  it('stops at the second spoon, as the clear card says', async () => {
+    const { session, upTo, act } = await startLab('follow-and-explain', 'two-cards')
+    upTo('clear-last')
+    for (let i = 0; i < 4; i++) act('beaker-one', 'use', 'soda')
+    act('beaker-one', 'measure', 'meter')
+    expect(session.isDone('clear-last')).toBe(false)
+    expect(session.feedback?.text).toMatch(/2 spoons/)
+  })
+
+  it('looks at the whole town map at the end', async () => {
+    const { session, world, upTo, act } = await startLab('my-place', 'map-a-town')
+    upTo('look-map')
+    world.set('shop', 'across', 3)
+    act('town', 'inspect')
+    expect(session.result).toBeFalsy()
+    world.set('shop', 'across', 1)
+    act('town', 'inspect')
+    expect(session.result).toBeTruthy()
+  })
+
+  it('wants the marker for the seats to stay where it was right', async () => {
+    const { session, world, upTo, attempt } = await startLab('work-with-large-numbers', 'plan-the-trip')
+    upTo('round-price')
+    world.set('seats', 'at', 0)
+    attempt('round-price')
+    expect(session.result).toBeFalsy()
   })
 })
 
@@ -2309,7 +2520,9 @@ describe('the labs that the evaluation of grades 6 to 8 played', () => {
     act('wrong', 'place', 't-five')
     expect(session.isDone('test-five')).toBe(true)
     for (const id of ['test-one', 'test-two', 'test-three', 'test-four', 'second-cut']) attempt(id)
-    act('right', 'place', 't-again')
+    act('now-wrong', 'place', 't-again')
+    expect(session.feedback).toMatchObject({ kind: 'miss', text: expect.stringMatching(/210 mm/) })
+    act('now-right', 'place', 't-again')
     expect(session.isDone('test-again')).toBe(true)
   })
 

@@ -1,0 +1,346 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-does-it",
+  "title": "Who does it?",
+  "summary": "Use verb forms that work as nouns and adjectives, and choose between active and passive.",
+  "skills": ["ela.language.verbs-at-work"],
+  "modalities": ["read", "interact"],
+  "minutes": 9,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-dangling",
+        "type": "choice",
+        "skills": ["ela.language.place-and-trim"],
+        "prompt": "What is wrong with “Singing loudly, the car drove by”?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The word “loudly” is spelled wrong.",
+            "feedback": "It is right. Who is singing?"
+          },
+          {
+            "id": "b",
+            "text": "It has too many words.",
+            "feedback": "It has six. Who is singing?"
+          },
+          {
+            "id": "c",
+            "text": "It sounds as if the car were singing."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What stands right after the comma?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The person who sings is missing. “Singing loudly, *Mom* drove by.”",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Mistakes were made",
+      "body": "“Mistakes were made.” By whom? Someone has built this sentence so that you ask, or so that you forget to ask."
+    },
+    {
+      "id": "verbals",
+      "type": "text",
+      "title": "Verbs with another job",
+      "body": "A verb can take on another job. In “*Baking* takes time,” it works as a noun. That is a **gerund**. In “the *burned* loaf,” it works as an adjective. That is a **participle**. In “I want *to bake*,” the **infinitive**, with *to*, works as a noun, just like “I want *bread*.” All three are called **verbals**.",
+      "sources": ["towson-verbals"]
+    },
+    {
+      "id": "voices",
+      "type": "image",
+      "title": "Active and passive",
+      "image": {
+        "src": "media/two-voices.svg",
+        "alt": "Two boxes. “The dog ate the cake.” Who did it? The dog. “The cake was eaten.” Who did it? Not said."
+      },
+      "body": "In the **active voice**, the subject does something. In the **passive voice**, something is done to the subject. The one who does it comes later, with “by,” or not at all.",
+      "sources": ["ccss-l8"]
+    },
+    {
+      "id": "choose",
+      "type": "text",
+      "title": "When to use which?",
+      "body": "Most of the time, active is better. It is shorter, and everybody can see who does what. But the passive has its uses. You do not know who did it: “My bike was stolen.” Or the person does not matter: “The bridge was built in 1920.” Watch out when it *hides* someone: “The window was broken,” says your brother.",
+      "sources": ["ccss-l8", "nara-passive"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Make this clear: “It was decided that the oven will be closed.”",
+      "work": [
+        "Who decided? The sentence does not say.",
+        "Ask, or look it up: the town council.",
+        "Make the council the subject."
+      ],
+      "answer": "“The town council decided to close the oven.” Now the reader knows whom to write to."
+    },
+    {
+      "id": "try-voice",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "to-active",
+        "type": "choice",
+        "skills": ["ela.language.verbs-at-work"],
+        "prompt": "Which sentence is in the active voice?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The oven was cleaned by the students.",
+            "feedback": "The oven does nothing here. Something is done to it."
+          },
+          {
+            "id": "b",
+            "text": "The students cleaned the oven."
+          },
+          {
+            "id": "c",
+            "text": "The oven had been cleaned on the day before the bread day.",
+            "feedback": "Who cleaned it? The sentence does not say."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "In which one does the subject do the work?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The students are the subject, and they do something.",
+        "difficulty": 0.95,
+        "sources": ["ccss-l8"]
+      },
+      "others": [
+        {
+          "id": "verbal-job",
+          "type": "choice",
+          "skills": ["ela.language.verbs-at-work"],
+          "prompt": "“*Swimming* keeps you fit.” What job does the word “swimming” do here?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It works as a noun: it is what keeps you fit."
+            },
+            {
+              "id": "b",
+              "text": "It works as the main verb of the sentence.",
+              "feedback": "The main verb is “keeps.”"
+            },
+            {
+              "id": "c",
+              "text": "It describes a person who is in the water.",
+              "feedback": "Is there a person in the sentence?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Could you put a noun such as “sport” in its place?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is the subject, just as in “Sport keeps you fit.” So it is a gerund.",
+          "difficulty": 0.45,
+          "sources": ["towson-verbals"]
+        },
+        {
+          "id": "infinitive-job",
+          "type": "choice",
+          "skills": ["ela.language.verbs-at-work"],
+          "prompt": "“Our plan is *to sell* the bread at noon.” What job does “to sell” do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is the main verb of the sentence.",
+              "feedback": "The main verb is “is.”"
+            },
+            {
+              "id": "b",
+              "text": "It describes the bread.",
+              "feedback": "Does it tell what the bread is like?"
+            },
+            {
+              "id": "c",
+              "text": "It works as a noun and names the plan."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What could stand in its place?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You could put a noun there: “Our plan is a *sale*.” So this infinitive works as a noun.",
+          "difficulty": 0.95,
+          "sources": ["towson-verbals"]
+        },
+        {
+          "id": "passive-good",
+          "type": "choice",
+          "skills": ["ela.language.verbs-at-work"],
+          "prompt": "In which case is the passive the better choice?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Our class painted the fence. → The fence was painted by our class.",
+              "feedback": "Your class would like to be the subject. We know who did it, so the active is clearer."
+            },
+            {
+              "id": "b",
+              "text": "My dog ate my homework. → My homework was eaten by my dog.",
+              "feedback": "The first one is short and clear."
+            },
+            {
+              "id": "c",
+              "text": "Somebody has stolen the bell. → The bell has been stolen."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "In which one do you *not* know who did it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Nobody knows who it was, and the bell is what the text is about.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-hide",
+      "type": "check",
+      "title": "Who is hiding?",
+      "item": {
+        "id": "who-hides",
+        "type": "choice",
+        "skills": ["ela.language.verbs-at-work"],
+        "prompt": "A company writes: “Some letters were lost.” Why might it use the passive here?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because a letter cannot be the subject of an active sentence.",
+            "feedback": "“A letter came.” It can. Who is missing?"
+          },
+          {
+            "id": "b",
+            "text": "Because the letters were lost a long time ago.",
+            "feedback": "The passive does not tell when."
+          },
+          {
+            "id": "c",
+            "text": "Because it does not want to say who lost them."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What would the active sentence be?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The active form would be: “We lost some letters.” That sounds like a mistake that somebody made.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "participle-find",
+          "type": "choice",
+          "skills": ["ela.language.verbs-at-work"],
+          "prompt": "In which one does a verb form work as an adjective?",
+          "options": [
+            {
+              "id": "a",
+              "text": "We bake every Friday.",
+              "feedback": "Here, “bake” is the main verb."
+            },
+            {
+              "id": "b",
+              "text": "We ate the baked apples."
+            },
+            {
+              "id": "c",
+              "text": "Baking is fun.",
+              "feedback": "Here, it works as a noun."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which verb form tells you what something is like?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Baked” describes the apples. It is a participle.",
+          "difficulty": 0.45,
+          "sources": ["towson-verbals"]
+        },
+        {
+          "id": "shift-voice",
+          "type": "choice",
+          "skills": ["ela.language.verbs-at-work"],
+          "prompt": "“We mixed the dough, and then it was put into the oven by us.” What is the best repair?",
+          "options": [
+            {
+              "id": "a",
+              "text": "We mixed the dough and put it into the oven."
+            },
+            {
+              "id": "b",
+              "text": "The dough was mixed, and then we put it into the oven.",
+              "feedback": "It still changes from one voice to the other."
+            },
+            {
+              "id": "c",
+              "text": "We mixed the dough, and then by us it was put into the oven.",
+              "feedback": "Only the order has changed. Which voice is it?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which voice does it start with? Stay with it.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The writer has jumped from active to passive for no reason. Stay in one voice.",
+          "difficulty": 1.45,
+          "sources": ["ccss-l8"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Look at “Homework must be handed in by Friday.” Who has to do it? Is the passive a good choice here?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "The students have to do it. The sentence does not say so.",
+        "Everybody in class knows it.",
+        "“You” would be more direct."
+      ],
+      "answer": "It works, because all readers know who is meant. But “Please hand in your homework by Friday” is friendlier and clearer. Choose by asking what your reader needs."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you use verbs to show what is real, and what is only possible."
+    }
+  ]
+}

@@ -918,6 +918,103 @@ describe('steps', () => {
       return { session, world, run, move, of }
     }
 
+    it('looks at a drawing again at the end without being asked to', () => {
+      const materials: Procedure['materials'] = [
+        { id: 'bars', name: 'Bar chart', equipment: 'bar-chart', values: { bars: 2, to: 10 } },
+        { id: 'tiles', name: 'Tiles', equipment: 'tile-grid' },
+        { id: 'line', name: 'Number line', equipment: 'number-line', values: { from: 0, to: 10, step: 1 } },
+      ]
+      const set = (id: string, target: string, property: string, value: number, stays?: boolean) =>
+        step(id, 'set', target, { check: equals(property, value), stays })
+      const { session, world, run } = play(materials, [
+        set('one', 'bars', 'bar-1', 4),
+        set('trial', 'bars', 'bar-2', 6, false),
+        set('few', 'tiles', 'rows', 2),
+        set('many', 'tiles', 'rows', 5),
+        // Worked out from the rows, so the rows of the step before cannot stay.
+        set('area', 'tiles', 'area', 12),
+        set('at', 'line', 'at', 3),
+      ])
+      const go = (target: string, property: string, value: number) => {
+        world.set(target, property, value)
+        session.check()
+      }
+      go('bars', 'bar-1', 4)
+      go('bars', 'bar-2', 6)
+      go('tiles', 'rows', 2)
+      go('tiles', 'rows', 5)
+      world.set('tiles', 'columns', 6)
+      go('tiles', 'rows', 2)
+      go('line', 'at', 3)
+      // The trial and the marker may move on. The first bar may not.
+      world.set('bars', 'bar-1', 5)
+      world.set('bars', 'bar-2', 1)
+      world.set('line', 'at', 9)
+      const words = 'Look at “Bar chart” again. The setting “bar 1” is not right any more.'
+      expect(run('inspect:end')).toBe(words)
+      expect(session.step?.id).toBe('one')
+      // Nothing was changed since, so this is no wrong try.
+      session.check()
+      expect(session.feedback?.text).toBe(words)
+      world.set('bars', 'bar-1', 4)
+      expect(session.result).toBeUndefined()
+      session.check()
+      expect(session.result).toMatchObject({ passed: true, accuracy: 1 })
+    })
+
+    it('counts no press of Check without a change when two bars are wrong', () => {
+      const chart = {
+        id: 'bars',
+        name: 'Chart “Output”',
+        equipment: 'bar-chart',
+        values: { bars: 2, to: 10 },
+      }
+      const bar = (id: string, property: string, value: number) =>
+        step(id, 'set', 'bars', { check: equals(property, value), stays: undefined })
+      const { session, world, run } = play([chart], [bar('one', 'bar-1', 4), bar('two', 'bar-2', 6)])
+      const go = (property: string, value: number) => {
+        world.set('bars', property, value)
+        session.check()
+      }
+      go('bar-1', 4)
+      go('bar-2', 6)
+      world.set('bars', 'bar-1', 0)
+      world.set('bars', 'bar-2', 0)
+      expect(run('inspect:end')).toBe(
+        'Look at Chart “Output” again. The setting “bar 1” is not right any more.',
+      )
+      go('bar-1', 4)
+      session.check()
+      expect(session.feedback?.text).toMatch(/“bar 2” is not right any more/)
+      go('bar-2', 6)
+      expect(session.result).toMatchObject({ passed: true, accuracy: 1 })
+    })
+
+    it('takes moving a card in a row that opened again for a new try', () => {
+      const cards = ['tree', 'seed', 'sprout']
+      const materials = [
+        { id: 'row', name: 'Story', equipment: 'row' },
+        ...cards.map((name) => ({ id: name, name, equipment: `picture-${name}` })),
+      ]
+      const check = { type: 'equals' as const, property: 'order', value: 'seed-sprout-tree' }
+      const { session, world, run, move } = play(materials, [
+        step('order', 'set', 'row', { check, stays: undefined, feedback: 'First the seed.' }),
+      ])
+      for (const name of ['seed', 'sprout', 'tree']) move(name, 'row')
+      session.check()
+      world.set('tree', 'position', 1)
+      const words = 'Look at “Story” again. Something there is not right any more.'
+      expect(run('inspect:end')).toBe(words)
+      session.check()
+      expect(session.feedback?.text).toBe(words)
+      world.set('tree', 'position', 2)
+      session.check()
+      expect(session.feedback?.text).toBe('First the seed.')
+      world.set('tree', 'position', 3)
+      session.check()
+      expect(session.result).toMatchObject({ passed: true })
+    })
+
     it('does not end while a box has too many or too few', () => {
       const boxes = ['box-1', 'box-2', 'box-3']
       const { session, move, run } = play(

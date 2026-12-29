@@ -1,0 +1,351 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "match-it-to-the-grid",
+  "title": "Match it to the grid",
+  "summary": "Choose the size of the motor-generator, and bring its power to the line.",
+  "skills": ["engineering.capstone.machine-grid", "engineering.capstone.control-protect"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "It seems to fit",
+      "body": "A salesperson offers you a motor-generator “for 50 megawatts”. The town needs 50 megawatts. It seems to fit. If you sign, the machine will overheat in the first night. What did you miss?"
+    },
+    {
+      "id": "look-grid",
+      "type": "scene",
+      "title": "From the rotor to the line",
+      "cue": "show",
+      "target": "pumped-storage",
+      "model": "pumped-storage",
+      "view": "cutaway",
+      "step": "to-the-grid",
+      "body": "Look at the way of the power. It goes from the rotor to the copper of the stator. Copper bars lead it to the transformer, and the line takes it away. At night, it comes in the same way.",
+      "sources": ["pjm"]
+    },
+    {
+      "id": "rating-math",
+      "type": "math",
+      "title": "Why megawatts are not enough",
+      "tex": "S = \\frac{P}{\\cos\\varphi}, \\quad I = \\frac{S}{\\sqrt{3} \\cdot U}",
+      "spoken": "S equals P over cosine phi, and I equals S over root 3 times U",
+      "body": "The copper gets hot from the *current*, whether the current brings useful power or not. So the size of a machine is given as $S$, in **megavolt-amperes** (MVA). $\\cos\\varphi$ is the power factor, and $U$ the voltage.",
+      "sources": ["utah", "heat"]
+    },
+    {
+      "id": "rating-ex",
+      "type": "example",
+      "problem": "At night, a motor takes 45 MW from the grid, at a power factor of 0.9. In the evening, the same machine gives 42 MW. How large must it be?",
+      "work": ["The night is harder: 45 MW.", "$45 \\div 0.9 = 50$ MVA."],
+      "answer": "At least 50 MVA"
+    },
+    {
+      "id": "try-rating",
+      "type": "check",
+      "item": {
+        "id": "rating-night",
+        "type": "numeric",
+        "skills": ["engineering.capstone.machine-grid"],
+        "prompt": "A machine gives 68 MW in the evening and takes 72 MW at night. The power factor is 0.9 both times. How large must it be at least, in MVA?",
+        "answer": 80,
+        "unit": "MVA",
+        "hints": [
+          {
+            "text": "Which of the two makes it hotter?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The night decides: $72 \\div 0.9 = 80$ MVA.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 75.6,
+            "feedback": "The night is harder than the evening."
+          },
+          {
+            "answer": 75.56,
+            "feedback": "The night is harder than the evening."
+          },
+          {
+            "answer": 64.8,
+            "feedback": "Divide by the power factor."
+          },
+          {
+            "answer": 72,
+            "feedback": "The power factor counts, too."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "rating-easy",
+          "type": "numeric",
+          "skills": ["engineering.capstone.machine-grid"],
+          "prompt": "A machine gives 36 MW at a power factor of 0.9. How many MVA is this?",
+          "answer": 40,
+          "unit": "MVA",
+          "hints": [
+            {
+              "text": "MVA are never fewer than megawatts.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$36 \\div 0.9 = 40$ MVA.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 32.4,
+              "feedback": "Divide by the power factor."
+            }
+          ]
+        },
+        {
+          "id": "rating-load",
+          "type": "numeric",
+          "skills": ["engineering.capstone.machine-grid"],
+          "prompt": "A motor-generator has a rating of 75 MVA. At night it takes 63 MW, at a power factor of 0.9. How many percent of its rating does it use? Round to a whole number.",
+          "answer": 93,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "First turn the megawatts into MVA.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$63 \\div 0.9 = 70$ MVA. $70 \\div 75 = 0.93$, or 93%.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 84,
+              "feedback": "Compare MVA with MVA."
+            },
+            {
+              "answer": 107,
+              "feedback": "Divide what it uses by its rating."
+            },
+            {
+              "answer": 76,
+              "feedback": "Divide by the power factor."
+            }
+          ],
+          "tolerance": 0.5
+        }
+      ]
+    },
+    {
+      "id": "try-current",
+      "type": "check",
+      "item": {
+        "id": "current-machine",
+        "type": "numeric",
+        "skills": ["engineering.capstone.machine-grid"],
+        "prompt": "A generator gives 40 MW at 13.8 kV, with a power factor of 0.9. How large is the current in each wire, in amperes? Round to the nearest ten.",
+        "answer": 1860,
+        "unit": "A",
+        "hints": [
+          {
+            "text": "Find $S$ first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$40 \\div 0.9 = 44.4$ MVA. $44{,}400{,}000 \\div (\\sqrt{3} \\times 13{,}800) = 1{,}860$ A.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 3220,
+            "feedback": "Do not forget the root of 3."
+          },
+          {
+            "answer": 1670,
+            "feedback": "Divide by the power factor first."
+          },
+          {
+            "answer": 2900,
+            "feedback": "You left out both the power factor and the root of 3."
+          }
+        ],
+        "tolerance": 6
+      },
+      "others": [
+        {
+          "id": "current-line",
+          "type": "numeric",
+          "skills": ["engineering.capstone.machine-grid"],
+          "prompt": "A transformer raises the voltage to ten times as much. On the low side, 2,000 A flow. How many amperes flow on the high side? Leave out the losses.",
+          "answer": 200,
+          "unit": "A",
+          "hints": [
+            {
+              "text": "The power is the same on both sides.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Ten times the voltage, a tenth of the current: 200 A.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 20000,
+              "feedback": "Then the power would grow a hundred times."
+            },
+            {
+              "answer": 2000,
+              "feedback": "The power stays the same, and the voltage does not."
+            }
+          ]
+        },
+        {
+          "id": "current-line-loss",
+          "type": "numeric",
+          "skills": ["engineering.capstone.machine-grid"],
+          "prompt": "A line has 2 ohms in each of its three wires. How many kilowatts does it lose in all when 300 A flow in each wire?",
+          "answer": 540,
+          "unit": "kW",
+          "hints": [
+            {
+              "text": "The loss in one wire is $I^2 R$.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One wire: $300^2 \\times 2 = 180{,}000$ W. Three wires: 540 kW.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 180,
+              "feedback": "The line has three wires."
+            },
+            {
+              "answer": 1.8,
+              "feedback": "The current counts squared."
+            }
+          ],
+          "tolerance": 1
+        }
+      ]
+    },
+    {
+      "id": "sync-text",
+      "type": "text",
+      "title": "Before you join the grid",
+      "body": "A machine that stands still cannot simply be joined to the grid. It would be torn into step within an instant. So the operator first brings it to its speed. Then its voltage must match the grid in three ways. It must be as high, swing just as fast, and stand at the same point of its swing. Only then does the breaker close.",
+      "sources": ["sync", "heat"]
+    },
+    {
+      "id": "try-sync",
+      "type": "check",
+      "item": {
+        "id": "sync-order",
+        "type": "order",
+        "skills": ["engineering.capstone.control-protect"],
+        "prompt": "The station stands still. The town needs power. Put the steps in order.",
+        "entries": [
+          {
+            "id": "gates-little",
+            "text": "Open the gates a little."
+          },
+          {
+            "id": "full-speed",
+            "text": "Bring the machine to 360 rpm."
+          },
+          {
+            "id": "same-swing",
+            "text": "Match the voltage to the swing of the grid."
+          },
+          {
+            "id": "breaker",
+            "text": "Close the breaker."
+          },
+          {
+            "id": "gates-more",
+            "text": "Open the gates further."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What would happen if the gates were wide open before the breaker is closed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First the machine must turn, then match the grid, then join it. Only a machine that is joined can take the full push of the water.",
+        "difficulty": 3.5,
+        "sources": ["sync", "heat"]
+      },
+      "others": [
+        {
+          "id": "sync-why",
+          "type": "choice",
+          "skills": ["engineering.capstone.control-protect"],
+          "prompt": "When may the breaker between machine and grid close?",
+          "options": [
+            {
+              "id": "a",
+              "text": "as soon as the machine turns",
+              "feedback": "It may be too slow, or out of step."
+            },
+            {
+              "id": "b",
+              "text": "when both swing in step"
+            },
+            {
+              "id": "c",
+              "text": "when the gates are wide open",
+              "feedback": "Then nothing would hold the machine back."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Think of jumping on a merry-go-round.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Voltage, frequency and the point of the swing must fit. Then hardly any current rushes in.",
+          "difficulty": 3.0
+        },
+        {
+          "id": "sync-early",
+          "type": "choice",
+          "skills": ["engineering.capstone.control-protect"],
+          "prompt": "A machine without a load has its gates wide open. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It gives full power to the town.",
+              "feedback": "It is not joined to the grid."
+            },
+            {
+              "id": "b",
+              "text": "It stays at 360 rpm, because the grid holds it.",
+              "feedback": "No grid is joined to it."
+            },
+            {
+              "id": "c",
+              "text": "It pumps the water back up.",
+              "feedback": "Water still flows down."
+            },
+            {
+              "id": "d",
+              "text": "It runs faster and faster."
+            }
+          ],
+          "answer": "d",
+          "hints": [
+            {
+              "text": "Where can the power of the water go?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Nothing takes the power that the water brings. So all of it goes into speed.",
+          "difficulty": 4.0
+        }
+      ]
+    },
+    {
+      "id": "so",
+      "type": "text",
+      "title": "What to remember",
+      "body": "- Size the machine in MVA, and for the harder of its two jobs.\n- Ten times the voltage means a tenth of the current.\n- First speed, then swing, then the breaker, then the load.\n\nAnd what if the grid suddenly lets go? This is next."
+    }
+  ]
+}

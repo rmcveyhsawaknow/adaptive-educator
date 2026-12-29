@@ -1,0 +1,314 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "first-hand-second-hand",
+  "title": "First hand, second hand",
+  "summary": "Tell sources from the time from later ones, and compare how two authors write about one event.",
+  "skills": ["ela.informational.first-and-second-hand"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 9,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-word",
+        "type": "choice",
+        "skills": ["ela.informational.words-in-sources"],
+        "prompt": "You meet a hard word in an old text. What is a good first step?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Skip it, since the rest of the text will do.",
+            "feedback": "What if it is the one word that turns the meaning around?"
+          },
+          {
+            "id": "b",
+            "text": "Use the meaning that it has today, without checking it.",
+            "feedback": "It may have changed. What can you check first?"
+          },
+          {
+            "id": "c",
+            "text": "Look at the words around it."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where are the nearest hints?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The sentence often explains the word. After that, look inside it, or look it up.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Who knows best?",
+      "body": "Two people tell you about a goal. One was on the field. The other has read every report, and has watched the video ten times. Whom do you ask?"
+    },
+    {
+      "id": "kinds",
+      "type": "text",
+      "title": "Two kinds of sources",
+      "body": "A **primary source** comes from the time and from people who were there: a letter, a list of deaths, a report by someone who took part. A **secondary source** was made later by someone who has studied the primary ones, such as a history book. Neither kind is always better. The one is close. The other sees the whole."
+    },
+    {
+      "id": "question-decides",
+      "type": "text",
+      "title": "It depends on what you ask",
+      "body": "The same text can be both. It depends on your question. Snow’s book from 1855 is a primary source for *what Snow thought*. For the question “What happened in the workhouse?” it is less close, because others told him."
+    },
+    {
+      "id": "whitehead",
+      "type": "text",
+      "title": "A man who changed his mind",
+      "body": "Henry Whitehead was a priest in the parish, and he knew the families. He thought that Snow was wrong, and that a careful search would show it. So he went from house to house, to some of them four or five times. In June 1855 he wrote: “Slowly and I may add reluctantly,” he had come to believe that the water of the pump was connected with the outbreak.",
+      "sources": ["ucla-whitehead"]
+    },
+    {
+      "id": "two-authors",
+      "type": "text",
+      "title": "Two authors, one event",
+      "body": "Now you have two authors who were both there. They agree on the pump, but they shape their texts in different ways. Snow builds a case, with numbers and houses. Whitehead tells how his own mind changed. Always ask: What does each one put first? What does only one of them tell?",
+      "sources": ["snow-1855", "ucla-whitehead"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Why does it count so much that *Whitehead* came to the same result?",
+      "work": [
+        "Snow wanted to show that it was the water. So he might see what he hopes to see.",
+        "Whitehead wanted to show the opposite.",
+        "He knew the people, and he asked again and again."
+      ],
+      "answer": "Someone who hoped to prove Snow wrong ended up agreeing. That is stronger than one more friend of Snow’s who agrees.",
+      "sources": ["ucla-whitehead"]
+    },
+    {
+      "id": "try-kinds",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "which-primary",
+        "type": "choice",
+        "skills": ["ela.informational.first-and-second-hand"],
+        "prompt": "You ask: “What did people in 1854 believe about cholera?” Which one is a **primary** source?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a doctor’s letter from September 1854"
+          },
+          {
+            "id": "b",
+            "text": "a museum’s web page on the history of cholera",
+            "feedback": "When was it made?"
+          },
+          {
+            "id": "c",
+            "text": "a book from 2006 that retells the story of the outbreak",
+            "feedback": "When was it written?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one was made at that time?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It comes from the time, and from someone who was in the middle of it.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "which-secondary",
+          "type": "choice",
+          "skills": ["ela.informational.first-and-second-hand"],
+          "prompt": "Which one is a **secondary** source about 1854?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Snow’s own map of the deaths",
+              "feedback": "He made it at that time, and he was there."
+            },
+            {
+              "id": "b",
+              "text": "a textbook chapter on Dr. Snow"
+            },
+            {
+              "id": "c",
+              "text": "the list of the people who died in that week",
+              "feedback": "It was written in that week."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one was made long after the event?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It was written much later, by someone who read the older sources.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "question-turns",
+          "type": "choice",
+          "skills": ["ela.informational.first-and-second-hand"],
+          "prompt": "Suppose that a film about Snow was made in 1950. For which question is this film a **primary** source?",
+          "options": [
+            {
+              "id": "a",
+              "text": "How did cholera spread in 1854?",
+              "feedback": "For that, the film is late, and it may be invented."
+            },
+            {
+              "id": "b",
+              "text": "What did Broad Street look like in 1854?",
+              "feedback": "For that, the film is only a guess."
+            },
+            {
+              "id": "c",
+              "text": "How did people in 1950 like to think of Snow?"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "From which time is the film?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The film comes from 1950. So it is a witness of 1950, and not of 1854.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-authors",
+      "type": "check",
+      "title": "Two authors",
+      "item": {
+        "id": "same-event",
+        "type": "choice",
+        "skills": ["ela.informational.first-and-second-hand"],
+        "prompt": "Two made-up texts. **Text 1:** “On the 8th, the handle came off the pump, and the deaths stopped.” **Text 2:** “When the handle came off on the 8th, the deaths had been falling for days.” How do the two differ?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They give two different dates.",
+            "feedback": "Look again. Both say the 8th."
+          },
+          {
+            "id": "b",
+            "text": "Text 1 makes it look like a cause. Text 2 leaves that open."
+          },
+          {
+            "id": "c",
+            "text": "Text 1 is about the pump, and Text 2 is about something quite different.",
+            "feedback": "Both are about the handle and the deaths. What does Text 2 add?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does the reader think after each text?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both give the same date. But Text 2 gives one more fact, and that changes the picture.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "what-only-one",
+          "type": "choice",
+          "skills": ["ela.informational.first-and-second-hand"],
+          "prompt": "Which question can only **Whitehead’s** text answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Where was the pump?",
+              "feedback": "Many sources tell that."
+            },
+            {
+              "id": "b",
+              "text": "Did Snow believe that the water was to blame?",
+              "feedback": "Snow tells us that himself."
+            },
+            {
+              "id": "c",
+              "text": "How did a man come to give up his first opinion?"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What happened only to him?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "He is the one who changed his mind, and he writes about it.",
+          "difficulty": 0.45,
+          "sources": ["ucla-whitehead"]
+        },
+        {
+          "id": "late-but-good",
+          "type": "choice",
+          "skills": ["ela.informational.first-and-second-hand"],
+          "prompt": "A book from our time knows something about the outbreak that Snow and Whitehead could not know in 1855. What could that be?",
+          "options": [
+            {
+              "id": "a",
+              "text": "which bacterium was in the water"
+            },
+            {
+              "id": "b",
+              "text": "how the people in the street talked about it",
+              "feedback": "They were there. Who would know that better?"
+            },
+            {
+              "id": "c",
+              "text": "what the families told them at the door",
+              "feedback": "They heard it themselves."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What has been found out since then?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "People knew nothing certain about it in 1854. A later source can bring in new knowledge.",
+          "difficulty": 1.45,
+          "sources": ["cdc-cholera"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A great-grandmother tells you about a flood when she was six. Is that a good source? What could you do to check it?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "She was there. So it is a primary source.",
+        "But she was six, and it was long ago. Memory changes.",
+        "A newspaper of that day has the date and the height of the water."
+      ],
+      "answer": "It is good for how the flood felt to a child. For numbers and dates, check it with something that was written at the time."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you sort out what is a fact, and what somebody only thinks."
+    }
+  ]
+}

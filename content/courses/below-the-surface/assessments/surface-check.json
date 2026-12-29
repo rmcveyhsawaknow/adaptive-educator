@@ -1,0 +1,814 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "surface-check",
+  "minutes": 30,
+  "title": "Show what you can do",
+  "summary": "Twenty-four questions about new texts: a card, a map, a bowl of soup, and more.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "infer",
+      "title": "Between the lines",
+      "domains": ["ela.literature.infer-and-cite"],
+      "floor": 0.25
+    },
+    {
+      "id": "theme",
+      "title": "Theme and summary",
+      "domains": ["ela.literature.theme-development"],
+      "floor": 0.25
+    },
+    {
+      "id": "people",
+      "title": "People and events",
+      "domains": ["ela.literature.characters-and-events"],
+      "floor": 0.25
+    },
+    {
+      "id": "words",
+      "title": "Words and tone",
+      "domains": ["ela.literature.words-and-tone"],
+      "floor": 0.25
+    },
+    {
+      "id": "form",
+      "title": "Form",
+      "domains": ["ela.literature.form-and-meaning"],
+      "floor": 0.25
+    },
+    {
+      "id": "view",
+      "title": "Who tells it",
+      "domains": ["ela.literature.viewpoints"],
+      "floor": 0.25
+    },
+    {
+      "id": "screen",
+      "title": "Page and screen",
+      "domains": ["ela.literature.page-and-screen"],
+      "floor": 0.25
+    },
+    {
+      "id": "old-new",
+      "title": "Old and new",
+      "domains": ["ela.literature.old-and-new"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "check-not-enough",
+      "type": "choice",
+      "skills": ["ela.literature.infer-and-cite"],
+      "prompt": "“Everybody on the team signed the card for Coach Reyes. Everybody but Elif. ‘Later,’ she said, and she put the pen back just where it had been. After practice, she stayed and picked up the cones, though it was not her turn. In the locker room lay the card with its twenty names. *Thanks for everything! We’ll miss you!* Elif turned it over. On the empty back, she wrote in very small letters: *You were the only one who asked why I was late.* Then she put the card down again with the names on top. The next day, Coach Reyes came across the field. ‘Elif,’ he said. ‘I always read the back first.’”\n\nWhich words prove best that Elif wants to keep her message **private**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Everybody but Elif.”",
+          "feedback": "That shows that she has not signed. Why does she turn the card over later?"
+        },
+        {
+          "id": "b",
+          "text": "“… she put the card down again with the names on top.”"
+        },
+        {
+          "id": "c",
+          "text": "“… she stayed and picked up the cones, though it was not her turn.”",
+          "feedback": "That is about the cones."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does she do so that nobody sees it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With the names on top, nobody sees that there is something on the back.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-hints",
+      "type": "multi",
+      "skills": ["ela.literature.infer-and-cite"],
+      "prompt": "“Everybody on the team signed the card for Coach Reyes. Everybody but Elif. ‘Later,’ she said, and she put the pen back just where it had been. After practice, she stayed and picked up the cones, though it was not her turn. In the locker room lay the card with its twenty names. *Thanks for everything! We’ll miss you!* Elif turned it over. On the empty back, she wrote in very small letters: *You were the only one who asked why I was late.* Then she put the card down again with the names on top. The next day, Coach Reyes came across the field. ‘Elif,’ he said. ‘I always read the back first.’”\n\nElif cares about the coach more than she lets the team see. Which details back this up? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "She stays and picks up the cones."
+        },
+        {
+          "id": "b",
+          "text": "There are twenty names on the card.",
+          "feedback": "That is about the others."
+        },
+        {
+          "id": "c",
+          "text": "She writes to him in very small letters."
+        },
+        {
+          "id": "d",
+          "text": "The coach comes across the field.",
+          "feedback": "That tells what *he* does."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Look for things that Elif does when no one is looking.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She does something for him when nobody asks, and she writes to him so that nobody notices.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-infer-late",
+      "type": "choice",
+      "skills": ["ela.literature.infer-and-cite"],
+      "prompt": "“Everybody on the team signed the card for Coach Reyes. Everybody but Elif. ‘Later,’ she said, and she put the pen back just where it had been. After practice, she stayed and picked up the cones, though it was not her turn. In the locker room lay the card with its twenty names. *Thanks for everything! We’ll miss you!* Elif turned it over. On the empty back, she wrote in very small letters: *You were the only one who asked why I was late.* Then she put the card down again with the names on top. The next day, Coach Reyes came across the field. ‘Elif,’ he said. ‘I always read the back first.’”\n\n“You were the only one who asked why I was late.” What can you infer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Others saw that she was late, but did not ask about it."
+        },
+        {
+          "id": "b",
+          "text": "She was late only once, and nobody saw it.",
+          "feedback": "“The only one who asked”: so did others see it?"
+        },
+        {
+          "id": "c",
+          "text": "The coach was angry with her each time that she was late.",
+          "feedback": "She thanks him. Would she thank him for that?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Think about the words “the only one.”",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“The only one” means that there were others who could have asked. The coach saw a person, and not just someone late.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-theme-card",
+      "type": "choice",
+      "skills": ["ela.literature.theme-development"],
+      "prompt": "“Everybody on the team signed the card for Coach Reyes. Everybody but Elif. ‘Later,’ she said, and she put the pen back just where it had been. After practice, she stayed and picked up the cones, though it was not her turn. In the locker room lay the card with its twenty names. *Thanks for everything! We’ll miss you!* Elif turned it over. On the empty back, she wrote in very small letters: *You were the only one who asked why I was late.* Then she put the card down again with the names on top. The next day, Coach Reyes came across the field. ‘Elif,’ he said. ‘I always read the back first.’”\n\nWhich theme fits this story best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Always write your name on a card.",
+          "feedback": "That is advice about cards. What did the coach do for Elif?"
+        },
+        {
+          "id": "b",
+          "text": "Sports make you strong and healthy.",
+          "feedback": "Does the story show that?"
+        },
+        {
+          "id": "c",
+          "text": "A small sign of care can mean a lot to someone."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did the coach do that nobody else did?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One question from the coach meant more to Elif than all the names on the front. And he notices her again at the end.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-summary-card",
+      "type": "choice",
+      "skills": ["ela.literature.theme-development"],
+      "prompt": "“Everybody on the team signed the card for Coach Reyes. Everybody but Elif. ‘Later,’ she said, and she put the pen back just where it had been. After practice, she stayed and picked up the cones, though it was not her turn. In the locker room lay the card with its twenty names. *Thanks for everything! We’ll miss you!* Elif turned it over. On the empty back, she wrote in very small letters: *You were the only one who asked why I was late.* Then she put the card down again with the names on top. The next day, Coach Reyes came across the field. ‘Elif,’ he said. ‘I always read the back first.’”\n\nWhich one is the best **summary**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Elif is shy, and that is a pity. She should tell people what she feels.",
+          "feedback": "That tells what someone thinks of her. What happens?"
+        },
+        {
+          "id": "b",
+          "text": "Elif does not sign a farewell card with the team. Later, she secretly thanks the coach on its back, and he finds it."
+        },
+        {
+          "id": "c",
+          "text": "Elif picks up the cones, reads what others wrote, and puts the pen back just where it was.",
+          "feedback": "These are details. What is the main thing that she does?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for the main events, told without an opinion.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It gives the main events in order. It does not judge, and it leaves out the cones and the pen.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-back-front",
+      "type": "choice",
+      "skills": ["ela.literature.theme-development"],
+      "prompt": "“Everybody on the team signed the card for Coach Reyes. Everybody but Elif. ‘Later,’ she said, and she put the pen back just where it had been. After practice, she stayed and picked up the cones, though it was not her turn. In the locker room lay the card with its twenty names. *Thanks for everything! We’ll miss you!* Elif turned it over. On the empty back, she wrote in very small letters: *You were the only one who asked why I was late.* Then she put the card down again with the names on top. The next day, Coach Reyes came across the field. ‘Elif,’ he said. ‘I always read the back first.’”\n\nThe front of the card and its back come up again and again. How do they help the theme to grow?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The front has what everybody says, and the back has what one person could not say openly."
+        },
+        {
+          "id": "b",
+          "text": "The front is for the team, and the back is for the date.",
+          "feedback": "What does Elif write on the back?"
+        },
+        {
+          "id": "c",
+          "text": "They show that the card is too small for the names of twenty people and a message.",
+          "feedback": "Is there no room left on the front?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is on each side? What does the coach say about them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“I always read the back first” tells us that the coach looks behind what people show. That is what he did for Elif.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-coach-line",
+      "type": "choice",
+      "skills": ["ela.literature.characters-and-events"],
+      "prompt": "“Everybody on the team signed the card for Coach Reyes. Everybody but Elif. ‘Later,’ she said, and she put the pen back just where it had been. After practice, she stayed and picked up the cones, though it was not her turn. In the locker room lay the card with its twenty names. *Thanks for everything! We’ll miss you!* Elif turned it over. On the empty back, she wrote in very small letters: *You were the only one who asked why I was late.* Then she put the card down again with the names on top. The next day, Coach Reyes came across the field. ‘Elif,’ he said. ‘I always read the back first.’”\n\nWhat does the coach’s last line show about him?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He does not like what the others wrote on the front.",
+          "feedback": "Does he say anything against them?"
+        },
+        {
+          "id": "b",
+          "text": "He did not find her message.",
+          "feedback": "How could he then talk about the back?"
+        },
+        {
+          "id": "c",
+          "text": "He looks for what people do not say openly."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look at the words “always” and “first.”",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He reads the back *first*, and *always*. He knows that the important things are often hidden.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-snow-pass",
+      "type": "choice",
+      "skills": ["ela.literature.characters-and-events"],
+      "prompt": "“For two days, snow closed the pass, and the two drivers had to share one small hut. On the first evening, they drew a line on the floor. On the second, the stove went out. In the morning, both slept on the same side, under both coats.” What does the setting do in this text?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It gives the drivers time to repair their trucks.",
+          "feedback": "Does the text tell about repairs?"
+        },
+        {
+          "id": "b",
+          "text": "It makes two people give up their fight."
+        },
+        {
+          "id": "c",
+          "text": "It shows that the drivers are old friends.",
+          "feedback": "Would old friends draw a line on the floor?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do they do on the first evening? What has changed in the morning?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The cold is stronger than the line. The place pushes them together.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-push",
+      "type": "choice",
+      "skills": ["ela.literature.characters-and-events"],
+      "prompt": "“‘You’ll never leave this town,’ said her uncle, and he laughed. Dara laughed, too. That night, she counted the money in the tin.” What does the uncle’s line do for the plot?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It gives Dara the last push to leave."
+        },
+        {
+          "id": "b",
+          "text": "It makes Dara give up a plan that she had made.",
+          "feedback": "Why does she count the money that night?"
+        },
+        {
+          "id": "c",
+          "text": "It shows that Dara agrees with him.",
+          "feedback": "She laughs. But what does she do afterward?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does she do on the same night, and why?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She hides what she thinks. But his line is the reason why she looks into the tin on that very night.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-still-right",
+      "type": "choice",
+      "skills": ["ela.literature.words-and-tone"],
+      "prompt": "My grandfather’s map has a town that is gone  \nand a river that moved in the night.  \nHe folds it as gently as folding a song,  \nand he says that the map is still right.\n\nStill right for the road where he first learned to ride,  \nstill right for the bridge and the mill.  \nThe lake now lies over them, silent and wide.  \nHe can walk through the streets if he’s still.\n\nThe town is gone. What does the grandfather mean by “the map is still right”?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The town will be built again soon.",
+          "feedback": "Does any line say that?"
+        },
+        {
+          "id": "b",
+          "text": "It is right for the world that he remembers."
+        },
+        {
+          "id": "c",
+          "text": "He has not seen the lake yet and does not know about it.",
+          "feedback": "Where does he “walk” in the last line?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "For which things is it “still right”?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The road, the bridge and the mill are under the lake. But in his memory they are all there.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-fold-song",
+      "type": "choice",
+      "skills": ["ela.literature.words-and-tone"],
+      "prompt": "My grandfather’s map has a town that is gone  \nand a river that moved in the night.  \nHe folds it as gently as folding a song,  \nand he says that the map is still right.\n\nStill right for the road where he first learned to ride,  \nstill right for the bridge and the mill.  \nThe lake now lies over them, silent and wide.  \nHe can walk through the streets if he’s still.\n\n“He folds it as gently as folding a song.” What does the comparison tell us?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He sings each time that he folds the map.",
+          "feedback": "It says “as.” So is there a real song?"
+        },
+        {
+          "id": "b",
+          "text": "The map is made of old sheet music.",
+          "feedback": "It is a comparison. What do a song and the map share for him?"
+        },
+        {
+          "id": "c",
+          "text": "The map is something dear to him that he treats with care."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How do you treat something that you love?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You cannot fold a song. But you treat it with care, because it means something to you.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-two-stills",
+      "type": "choice",
+      "skills": ["ela.literature.words-and-tone"],
+      "prompt": "My grandfather’s map has a town that is gone  \nand a river that moved in the night.  \nHe folds it as gently as folding a song,  \nand he says that the map is still right.\n\nStill right for the road where he first learned to ride,  \nstill right for the bridge and the mill.  \nThe lake now lies over them, silent and wide.  \nHe can walk through the streets if he’s still.\n\n“Still” comes four times. What is special about the last one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Here it can mean “quiet,” like the lake."
+        },
+        {
+          "id": "b",
+          "text": "Here it means “even now,” as in the lines before.",
+          "feedback": "Try it: “if he is even now.” Does that work?"
+        },
+        {
+          "id": "c",
+          "text": "Here it is only there for the rhyme.",
+          "feedback": "It does rhyme with “mill.” But what must he do to walk through the streets?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the word mean in “Sit still!”?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Still right” means “right even now.” “If he’s still” means “if he is quiet and does not move.” So the word that held on to the past becomes the way back into it.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-stanza-two",
+      "type": "choice",
+      "skills": ["ela.literature.form-and-meaning"],
+      "prompt": "My grandfather’s map has a town that is gone  \nand a river that moved in the night.  \nHe folds it as gently as folding a song,  \nand he says that the map is still right.\n\nStill right for the road where he first learned to ride,  \nstill right for the bridge and the mill.  \nThe lake now lies over them, silent and wide.  \nHe can walk through the streets if he’s still.\n\nWhat do we find out only in the **second** stanza?",
+      "options": [
+        {
+          "id": "a",
+          "text": "that the town is gone",
+          "feedback": "Look at the first line of the poem."
+        },
+        {
+          "id": "b",
+          "text": "that the map is old",
+          "feedback": "The first stanza tells of a town that is gone."
+        },
+        {
+          "id": "c",
+          "text": "why the town is gone"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which line explains what happened to the town?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first stanza is like a riddle. The line about the lake solves it.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-notice",
+      "type": "choice",
+      "skills": ["ela.literature.form-and-meaning"],
+      "prompt": "My grandfather’s map has a town that is gone  \nand a river that moved in the night.  \nHe folds it as gently as folding a song,  \nand he says that the map is still right.\n\nStill right for the road where he first learned to ride,  \nstill right for the bridge and the mill.  \nThe lake now lies over them, silent and wide.  \nHe can walk through the streets if he’s still.\n\n**A notice (made up):** “In 1952, the valley was flooded for a new dam. All 212 people were moved to higher ground.”\n\nHow do the two texts differ in how they are built?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both tell what happened in the order of time.",
+          "feedback": "Where does the poem start: before the flood, or long after it?"
+        },
+        {
+          "id": "b",
+          "text": "The notice gives the event at once, and the poem lets us find it out."
+        },
+        {
+          "id": "c",
+          "text": "The notice hides the reason, and the poem gives it in the first line.",
+          "feedback": "Look again. Which text names the dam?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "When do you learn about the water in each text?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The notice has facts: a year, a dam, a number. The poem starts with a strange map, and it makes us ask why.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-form-effect",
+      "type": "choice",
+      "skills": ["ela.literature.form-and-meaning"],
+      "prompt": "A story is told only through notes on a kitchen door: “Gone to work. Soup is in the pot.” “Thanks. I got an A.” “Great! Home late again.” “I know.” What does this form do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It lets us feel that the two hardly ever meet."
+        },
+        {
+          "id": "b",
+          "text": "It tells us exactly why the parent works so much.",
+          "feedback": "Do the notes give a reason?"
+        },
+        {
+          "id": "c",
+          "text": "It makes the story sound like an official report.",
+          "feedback": "How do the notes sound? Who writes to whom?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "When do people write notes and do not talk?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People who often see each other can talk. The form itself shows what is missing.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-rosa-wrong",
+      "type": "choice",
+      "skills": ["ela.literature.viewpoints"],
+      "prompt": "**Rosa.** I left the soup at her door and rang the bell. Nobody came. So she does not want my help, I thought, and I took the stairs down.\n\n**Mrs. Lind.** It takes me four minutes to get from the bed to the door. When I opened it, there was only soup, still warm. I called down the stairs, but the front door had just fallen shut.\n\nWhy does Rosa think that Mrs. Lind does not want her help?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nobody comes to the door for a while."
+        },
+        {
+          "id": "b",
+          "text": "Mrs. Lind calls down the stairs.",
+          "feedback": "Does Rosa hear that?"
+        },
+        {
+          "id": "c",
+          "text": "The soup is still warm.",
+          "feedback": "Who sees that?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does Rosa see and hear at the door?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She knows nothing about the four minutes. So she draws the wrong conclusion.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-lind-reader",
+      "type": "choice",
+      "skills": ["ela.literature.viewpoints"],
+      "prompt": "**Rosa.** I left the soup at her door and rang the bell. Nobody came. So she does not want my help, I thought, and I took the stairs down.\n\n**Mrs. Lind.** It takes me four minutes to get from the bed to the door. When I opened it, there was only soup, still warm. I called down the stairs, but the front door had just fallen shut.\n\nWhat do **we** know that Rosa does not?",
+      "options": [
+        {
+          "id": "a",
+          "text": "that Mrs. Lind did not like the soup",
+          "feedback": "Does she say so?"
+        },
+        {
+          "id": "b",
+          "text": "that the front door fell shut",
+          "feedback": "Who walks out of that door?"
+        },
+        {
+          "id": "c",
+          "text": "that Mrs. Lind tried to answer"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does Mrs. Lind do after Rosa has gone?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "We read both parts. So we know that she was on her way, and that she called.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-suspense",
+      "type": "choice",
+      "skills": ["ela.literature.viewpoints"],
+      "prompt": "In a film, we see that the ice in the middle of a lake is thin. Then two children come with their skates, and they laugh. Why is this scene so hard to watch?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The children know about the danger, and they go on anyway.",
+          "feedback": "They laugh. Do they know it?"
+        },
+        {
+          "id": "b",
+          "text": "We know about the danger, and we cannot tell them."
+        },
+        {
+          "id": "c",
+          "text": "Nobody knows about the danger, not even we.",
+          "feedback": "What do we see before the children come?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who knows about the ice, and who does not?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "This is dramatic irony. What we know turns a happy scene into a tense one.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-film-tool",
+      "type": "choice",
+      "skills": ["ela.literature.page-and-screen"],
+      "prompt": "A film shows a girl alone at a long table with twelve empty chairs. The camera is far away. What does the long shot do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It lets us see what she thinks.",
+          "feedback": "Can you see her face from far away?"
+        },
+        {
+          "id": "b",
+          "text": "It makes her look lonely."
+        },
+        {
+          "id": "c",
+          "text": "It shows us that she is rich.",
+          "feedback": "What fills most of the picture?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What takes up most of the picture?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She is small, and the empty chairs fill the picture.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-page-only",
+      "type": "choice",
+      "skills": ["ela.literature.page-and-screen"],
+      "prompt": "“She smiled, and she hated him for it.” Why is this sentence hard to film?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A film cannot show a smile.",
+          "feedback": "It can. What can it not show so easily?"
+        },
+        {
+          "id": "b",
+          "text": "A film cannot show two people at once in the same picture.",
+          "feedback": "It can. Which part of the sentence can you **not** see?"
+        },
+        {
+          "id": "c",
+          "text": "You can see the smile, but not what is behind it."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which half of the sentence could you see?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A writer can look into a head. A film needs a look, a hand or a sound to show what she feels.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-film-change",
+      "type": "choice",
+      "skills": ["ela.literature.page-and-screen"],
+      "prompt": "In a book, a boy finds a letter from his father and reads it alone. In the film, he reads it aloud to his sister. What is the best way to judge this change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask what it does: now we hear the words, and he is not alone."
+        },
+        {
+          "id": "b",
+          "text": "It is a mistake, because a film must follow the book.",
+          "feedback": "Films often change things. What does this change *do*?"
+        },
+        {
+          "id": "c",
+          "text": "It is good, because two actors are better than one.",
+          "feedback": "Why would that be so? What does the sister change in the scene?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do we gain? What do we lose?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The change has a reason, since a film needs sound. And it has a price: the lonely moment is gone. A good judge names both.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-ant-same",
+      "type": "choice",
+      "skills": ["ela.literature.old-and-new"],
+      "prompt": "**Old fable, retold.** All summer, the ant carried grain, and the grasshopper sang. In winter, the hungry grasshopper came to the ant. “You sang all summer?” said the ant. “Then dance now!” And she turned her back on it.\n\n**New story.** All summer, the ants carried grain, and the grasshopper sang. In winter, the grasshopper knocked at their door. It was dark in there, and no one had spoken for days. “We have food,” said the oldest ant. “But we have forgotten how the summer sounded.”\n\nWhat has the new story kept from the old one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One works, one sings, and winter comes."
+        },
+        {
+          "id": "b",
+          "text": "The hungry one is sent away.",
+          "feedback": "What do the ants say in the new story?"
+        },
+        {
+          "id": "c",
+          "text": "The ones who worked make fun of the singer.",
+          "feedback": "Is that true for the new story, too?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Go through both stories. How far are they alike?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The start is almost the same. What happens at the door is new.",
+      "difficulty": 0.45,
+      "sources": ["loc-ant"]
+    },
+    {
+      "id": "check-ant-new",
+      "type": "choice",
+      "skills": ["ela.literature.old-and-new"],
+      "prompt": "**Old fable, retold.** All summer, the ant carried grain, and the grasshopper sang. In winter, the hungry grasshopper came to the ant. “You sang all summer?” said the ant. “Then dance now!” And she turned her back on it.\n\n**New story.** All summer, the ants carried grain, and the grasshopper sang. In winter, the grasshopper knocked at their door. It was dark in there, and no one had spoken for days. “We have food,” said the oldest ant. “But we have forgotten how the summer sounded.”\n\nWhat does the new story say that the old one does not?",
+      "options": [
+        {
+          "id": "a",
+          "text": "You have to save food for the winter.",
+          "feedback": "That is the lesson of the old one."
+        },
+        {
+          "id": "b",
+          "text": "Songs are work that people need, too."
+        },
+        {
+          "id": "c",
+          "text": "Ants and grasshoppers should not mix.",
+          "feedback": "Do the ants send him away in the new story?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do the ants need in the new story?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The ants have food, but they are missing something: “… we have forgotten how the summer sounded.”",
+      "difficulty": 0.95,
+      "sources": ["loc-ant"]
+    },
+    {
+      "id": "check-real-made-up",
+      "type": "choice",
+      "skills": ["ela.literature.old-and-new"],
+      "prompt": "A story tells of a girl who sells newspapers on the evening of the first steps on the Moon. The record says that about 650 million people watched it. The story says: “She sold nothing all evening. The street was empty. Every window was blue.” How does the writer use the record?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The writer does not use it, since the number is missing.",
+          "feedback": "Which fact is hidden in the blue windows?"
+        },
+        {
+          "id": "b",
+          "text": "The writer changes it, since nobody watches the Moon in this story.",
+          "feedback": "What is behind the blue windows?"
+        },
+        {
+          "id": "c",
+          "text": "The writer turns the number into something that you can see."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Why are the windows blue, and where is everyone?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Blue windows are the light of televisions. The empty street shows that all the people are inside, watching.",
+      "difficulty": 1.45,
+      "sources": ["nasa-moon"]
+    }
+  ]
+}
