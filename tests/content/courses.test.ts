@@ -1620,6 +1620,32 @@ describe('the room of Heating and cooling systems', () => {
   })
 })
 
+describe('the lab of pipes and water systems', () => {
+  const lab = () => startLab('pipes-and-water-systems', 'a-line-for-the-preventer')
+
+  it.each([
+    ['Cutting a pipe without safety glasses', 'glasses-on', 'street-cut'],
+    ['Joining a pipe with a sharp edge', 'street-smooth', 'join-street'],
+    ['Joining a pipe with a sharp edge', 'pump-smooth', 'join-pump'],
+    ['Water on before a pipe is in all the way', 'push-pump', 'open-valve'],
+  ])('stops the learner: %s, %s', async (name, missing, tried) => {
+    const { session, upTo, attempt } = await lab()
+    upTo(missing)
+    attempt(tried)
+    // The room has a rule of its own for the glasses, which comes first.
+    if (missing !== 'glasses-on') expect(session.alarm?.name).toBe(name)
+    expect(session.isDone(tried)).toBe(false)
+  })
+
+  it('finds the drain too flat, and lets it clear at the end', async () => {
+    const { world, upTo } = await lab()
+    upTo('set-fall')
+    expect(world.value('waste-pipe', 'fall')).toBeLessThan(0.25)
+    upTo('check-fall')
+    expect(world.value('waste-pipe', 'fall')).toBe(0.25)
+  })
+})
+
 describe('the lab of electrical work after the first circuit', () => {
   const lab = () => startLab('electrical-work-after-the-first-circuit', 'the-breaker-that-will-not-stay-on')
 
