@@ -1,0 +1,210 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-the-sign-turns",
+  "title": "When the sign turns around",
+  "summary": "Solve inequalities, and say when < becomes >.",
+  "skills": ["math.algebra.linear-inequalities"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-letters",
+        "type": "choice",
+        "skills": ["math.algebra.linear-inequalities"],
+        "prompt": "Solve $dx + 5 = f$ for x. Here d is not 0.",
+        "options": [
+          {
+            "id": "a",
+            "text": "$x = \\frac{f - 5}{d}$"
+          },
+          {
+            "id": "b",
+            "text": "$x = \\frac{f}{d} - 5$",
+            "feedback": "Take 5 away first. Then divide all of $f - 5$ by d."
+          },
+          {
+            "id": "c",
+            "text": "$x = \\frac{f + 5}{d}$",
+            "feedback": "5 was added. So take it away from both sides."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What was done to x last? Undo that first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Take 5 from both sides, and divide both sides by d.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "How long will it last?",
+      "body": "A cordless saw starts the day with 100% battery. Each hour of work takes 8%. The crew stops at 20%, to save the battery. For how many hours can they work? In symbols: $100 - 8h \\ge  20$."
+    },
+    {
+      "id": "same",
+      "type": "text",
+      "title": "What stays the same",
+      "body": "An **inequality** compares two amounts with <, >, ≤ or ≥. Most steps work as in an equation. You may add or subtract the same number on both sides. You may multiply or divide by the same **positive** number.\n\nFrom $100 - 8h \\ge  20$ you get $-8h \\ge  -80$. Now you need to divide by −8. Stop here for a moment."
+    },
+    {
+      "id": "mirror",
+      "type": "image",
+      "title": "Look in the mirror",
+      "image": {
+        "src": "media/mirror.svg",
+        "alt": "Two number lines. Above: 2 is left of 5, and 2 is less than 5. Below: −5 is left of −2, and −2 is greater than −5."
+      },
+      "body": "2 is less than 5. Take the opposites, and all numbers land on the other side of 0. Now −2 is **greater** than −5. Multiplying or dividing by a negative number is such a mirror. The order turns around, so the sign must turn, too."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Turn the sign",
+      "problem": "For how many hours can the saw work? $100 - 8h \\ge  20$",
+      "work": [
+        "Take 100 from both sides: $-8h \\ge  -80$.",
+        "Divide by −8, and turn the sign: $h \\le  10$.",
+        "Test a number: h = 5 leaves 60%, and that is enough. h = 12 leaves 4%, and that is too little."
+      ],
+      "answer": "At most 10 hours."
+    },
+    {
+      "id": "avoid",
+      "type": "example",
+      "title": "Or avoid the mirror",
+      "problem": "Solve $3(x - 2) < 5x + 8$.",
+      "work": [
+        "Multiply out: $3x - 6 < 5x + 8$.",
+        "Take 3x from both sides, so that no negative number appears: $-6 < 2x + 8$.",
+        "Take 8 from both sides: $-14 < 2x$. Divide by 2: $-7 < x$."
+      ],
+      "answer": "$x > -7$. Here nothing had to turn."
+    },
+    {
+      "id": "try-inequality",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "minus-four-x",
+        "type": "choice",
+        "skills": ["math.algebra.linear-inequalities"],
+        "prompt": "Solve $11 - 4x > 31$.",
+        "options": [
+          {
+            "id": "a",
+            "text": "$x > -5$",
+            "feedback": "You divided by −4. Turn the sign."
+          },
+          {
+            "id": "b",
+            "text": "$x < -5$"
+          },
+          {
+            "id": "c",
+            "text": "$x < 5$",
+            "feedback": "31 − 11 = 20, and 20 ÷ (−4) = −5."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Take 11 from both sides. By what do you divide then?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$-4x > 20$. Divide by −4, and turn the sign: $x < -5$. Test −6: 11 + 24 = 35, and that is more than 31.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "plus-three-x",
+          "type": "choice",
+          "skills": ["math.algebra.linear-inequalities"],
+          "prompt": "Solve $3x + 7 \\le  25$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x \\ge  6$",
+              "feedback": "You divided by 3. That is positive, so the sign stays."
+            },
+            {
+              "id": "b",
+              "text": "$x \\le  32$",
+              "feedback": "Take 7 away, and divide by 3."
+            },
+            {
+              "id": "c",
+              "text": "$x \\le  6$"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Is the number you divide by positive or negative?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$3x \\le  18$, so $x \\le  6$. 3 is positive, and nothing turns.",
+          "difficulty": 1.2
+        },
+        {
+          "id": "letters-sign",
+          "type": "choice",
+          "skills": ["math.algebra.linear-inequalities"],
+          "prompt": "Solve $ax + 6 < 2$ for x, when a is **negative**.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x > \\frac{-4}{a}$"
+            },
+            {
+              "id": "b",
+              "text": "$x < \\frac{-4}{a}$",
+              "feedback": "a is negative. What happens to the sign when you divide by it?"
+            },
+            {
+              "id": "c",
+              "text": "$x > \\frac{8}{a}$",
+              "feedback": "2 − 6 is −4."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Take 6 from both sides. Then look at a.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$ax < -4$. Dividing by a negative a turns the sign. Test a = −2: $x > 2$. With x = 3, −6 + 6 = 0, and that is less than 2.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Sam solves $-x < 4$ and writes $x < -4$. How can you show with one number that this is wrong? What is right?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Take a number that Sam allows, such as −5.", "Put it into $-x < 4$."],
+      "answer": "With x = −5, −x is 5, and 5 is not less than 4. So Sam’s answer is wrong. Right is $x > -4$. Test x = 0: 0 < 4 is true."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, two equations with two unknowns come together."
+    }
+  ]
+}

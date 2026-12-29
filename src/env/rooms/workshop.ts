@@ -5,8 +5,6 @@ import { buildShop, placed, WALL, type Bay } from '../equipment/shop'
 import { COLOR, Kit, SAFETY, SIZE, type Vec3 } from '../look'
 import type { SceneModule } from '../registry'
 import { table } from './furniture'
-import { BUILDING_BAYS, BUILDING_VIEWS } from './workshop-building'
-import { METAL_BAYS, METAL_INDICATORS, METAL_VIEWS } from './workshop-metal'
 import { WORKSHOP_MODELS } from './workshop-tools'
 import { SERVICE_BAYS, SERVICE_INDICATORS, SERVICE_VIEWS } from './workshop-service'
 import { TRADE_BAYS, TRADE_INDICATORS, viewTrades } from './workshop-trades'
@@ -286,9 +284,8 @@ function automotiveBay(): Bay {
 }
 
 /** From left to right. The gear wall is in the middle, so no bay is far from it. */
-const BAYS: Record<string, () => Bay> = {
-  ...BUILDING_BAYS,
-  'cutting-bay': METAL_BAYS['cutting-bay']!,
+const baysWith = (left: Record<string, () => Bay>, right: Record<string, () => Bay>) => ({
+  ...left,
   'welding-booth': weldingBooth,
   'electrical-bench': electricalBench,
   'climate-bench': TRADE_BAYS['climate-bench']!,
@@ -296,29 +293,36 @@ const BAYS: Record<string, () => Bay> = {
   'gear-wall': gearWall,
   'woodworking-bench': woodworkingBench,
   'machining-bench': TRADE_BAYS['machining-bench']!,
-  'metal-shop': METAL_BAYS['metal-shop']!,
+  ...right,
   'automotive-bay': automotiveBay,
   ...SERVICE_BAYS,
-}
+})
 
-export const create: SceneModule['create'] = (_context, { bay = '' }, world) => {
+// Downloads of their own, because one part of the app may not be larger than 60 KB. They are asked for at once,
+// so that they come together.
+const more = Promise.all([import('./workshop-sites'), import('./workshop-metal')])
+
+export const create: SceneModule['create'] = async (_context, { bay = '' }, world) => {
+  const [{ SITE_BAYS, SITE_MODELS, SITE_VIEWS }, metal] = await more
+  const { 'cutting-bay': cuttingBay, ...metalBays } = metal.METAL_BAYS
+  const bays = baysWith({ ...SITE_BAYS, 'cutting-bay': cuttingBay! }, metalBays)
   const work = viewWork(world)
   const shop = buildShop(world, {
-    bays: BAYS,
-    models: WORKSHOP_MODELS,
+    bays,
+    models: WORKSHOP_MODELS.with({ ...SITE_MODELS, ...metal.METAL_MODELS }),
     shape: work.shape,
-    indicators: INDICATORS,
+    indicators: { ...INDICATORS, ...metal.METAL_INDICATORS },
     ends: COLOR.slate,
     floor: COLOR.concrete,
     post: COLOR.iron,
-    tableBay: Object.hasOwn(BAYS, bay) ? bay : 'gear-wall',
+    tableBay: Object.hasOwn(bays, bay) ? bay : 'gear-wall',
   })
   const { scene, camera, objects, views } = shop
   const slots = work.slots(objects, shop.slots)
   const showTrades = viewTrades(world, objects, slots, {
     ...SERVICE_VIEWS,
-    ...BUILDING_VIEWS,
-    ...METAL_VIEWS,
+    ...SITE_VIEWS,
+    ...metal.METAL_VIEWS,
   })
 
   const particles = new Particles()
@@ -367,7 +371,7 @@ export const create: SceneModule['create'] = (_context, { bay = '' }, world) => 
     },
     dispose: unsubscribe,
     studyAt: shop.tableAt,
-    interaction: { world, objects, views, slots, closeUps: Object.keys(BAYS) },
+    interaction: { world, objects, views, slots, closeUps: Object.keys(bays) },
   }
 }
 
@@ -380,5 +384,4 @@ const INDICATORS: Record<string, Vec3> = {
   'band-saw': [0.08, 1.86, 0.09],
   ...TRADE_INDICATORS,
   ...SERVICE_INDICATORS,
-  ...METAL_INDICATORS,
 }
