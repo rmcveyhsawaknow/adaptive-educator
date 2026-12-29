@@ -162,7 +162,7 @@ A place is written `<folder>/<file>#<id>`, such as `lessons/same-amount#two-stri
 | Field                   | Meaning                                                                                                                                           |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `course`, `fingerprint` | From `npm run check:reviews`. When the course changes later, its result is out of date. The report says so, and the course needs a new evaluation |
-| `guide`                 | `trial` for the two results made with the first draft of this page, otherwise the date of this page                                               |
+| `guide`                 | The date of this page. `trial` stood for the two results made with its first draft                                                                |
 | `reviewers`             | For each role, `ai` or `person`, and the date                                                                                                     |
 | `ratings`               | Question, rating, evidence with places, and what to improve                                                                                       |
 | `coverage`              | Code, `full`, `part` or `none`, where it is taught, practiced and tested, and what is missing                                                     |
@@ -174,14 +174,16 @@ A place is written `<folder>/<file>#<id>`, such as `lessons/same-amount#two-stri
 
 ## Results by group
 
-| Group                   | Results                                  | Courses           |
-| ----------------------- | ---------------------------------------- | ----------------- |
-| Kindergarten to grade 2 | [What was found](state-alignment/k-2.md) | 17, December 2026 |
-| Grades 3 to 5           | [What was found](state-alignment/3-5.md) | 25, December 2026 |
-| Grades 6 to 8           | [What was found](state-alignment/6-8.md) | 37, December 2026 |
+| Group                   | Results                                     | Courses           |
+| ----------------------- | ------------------------------------------- | ----------------- |
+| Kindergarten to grade 2 | [What was found](state-alignment/k-2.md)    | 17, December 2026 |
+| Grades 3 to 5           | [What was found](state-alignment/3-5.md)    | 25, December 2026 |
+| Grades 6 to 8           | [What was found](state-alignment/6-8.md)    | 37, December 2026 |
+| Grades 9 to 12          | [What was found](state-alignment/9-12.md)   | 25, December 2026 |
+| Trades                  | [What was found](state-alignment/trades.md) | 16, December 2026 |
 
 ## What the trial changed
 
 On 2026-12-27 four agent sessions tried a first draft on [Fractions](state-alignment/courses/fractions.json) and [Measurement and hand tools](state-alignment/courses/measure-and-build.json). Both courses had passed their content review. The panel still found a lab that refuses a correct mark, and assessments that can be passed without one of the skills (#362, #363).
 
-The draft did not say what counts as practiced or tested, how a wrong lab check is rated, or how `C1` follows from the coverage. `T4` asked two questions at once. These rules came out of that. The two results use the draft, so they have no `T5` and no lines for the coded parts of a standard. Evaluate both courses again with their wave.
+The draft did not say what counts as practiced or tested, how a wrong lab check is rated, or how `C1` follows from the coverage. `T4` asked two questions at once. These rules came out of that. Both courses were evaluated again with their wave by the rules of this page.
