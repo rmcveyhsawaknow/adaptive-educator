@@ -282,9 +282,16 @@ test('reading stops at the next question, and the next lesson reads by itself', 
   await withLearner(page, 'k-2')
   await page.goto(`${DEV_URL}/#course=sample-fractions&assessment=unit-check`)
   await page.getByRole('button', { name: 'Start' }).click()
-  await page.getByRole('button', { name: 'Read aloud' }).click()
-  expect((await said(page)).at(-1)!.text).toContain('A bar is split into 6 equal parts.')
+  // A check reads its questions by itself too.
+  await expect
+    .poll(async () => (await said(page)).at(-1)!.text)
+    .toContain('A bar is split into 6 equal parts.')
   await page.getByRole('button', { name: 'Next' }).click()
+  await expect(page.getByRole('heading', { name: /^Question 2/ })).toBeVisible()
+  const [stopped, next] = (await said(page)).slice(-2).map(({ text }) => text)
+  expect(stopped).toBe('(stop)')
+  expect(next).not.toContain('A bar is split into 6 equal parts.')
+  await page.getByRole('button', { name: 'Stop reading' }).click()
   expect((await said(page)).at(-1)!.text).toBe('(stop)')
   await page.evaluate(() => {
     location.hash = '#course=sample-fractions&lesson=one-part'

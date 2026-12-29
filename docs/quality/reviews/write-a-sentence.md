@@ -1,7 +1,7 @@
 # Review of Write a sentence
 
 - Verdict: passed
-- Fingerprint: 1dfd3f2a68429a66
+- Fingerprint: ae98f2e7316f9ab3
 - Reviewed: 2026-12-29
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -10,7 +10,7 @@
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages
 - [x] Every answer, wrong option, number and lab range was worked out again
-- [x] Every standard named is taught and tested, and quoted only where its license allows. L.K.1.f, L.K.2.b, L.2.1, L.2.2.a, L.2.4 and RI.2.5
+- [x] Every standard named is taught and tested, and quoted only where its license allows. L.K.1.f, L.K.2.b, L.2.1, L.2.2.a, L.2.4.a, L.2.4.c, L.2.4.d, L.2.4.e and RI.2.5
 - [x] Reading level, text length and new words fit the age band. Grade -0.3 by Flesch-Kincaid, at most two new words in a lesson
 - [x] People, places, jobs and examples are fair and varied, taken together
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
@@ -37,4 +37,4 @@ The [first review](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/2
 
 ## Later changes
 
-None.
+- 2026-12-29: changed in [#899](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/899) after the state evaluation ([#884](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/884)): end marks in two questions, "because", "is" and "are", and the caption of the frog. The changed lessons and the test were played again, by keyboard in flat view and in 3D. Facts, answers and pictures of the changed parts were checked again.

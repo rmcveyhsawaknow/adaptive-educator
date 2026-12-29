@@ -6,7 +6,7 @@ import { createItemView, type ItemView } from '../assessment/item-view.ts'
 import { feedbackFor, isEmpty } from '../assessment/score.ts'
 import { SPEEDS, type Narration, type Narrator } from '../narrator.ts'
 import { boardMath, boardText } from '../text/board-text.ts'
-import { itemWords } from '../text/item-words.ts'
+import { aloudOf, givesPrompt, itemWords } from '../text/item-words.ts'
 import { pictureElement } from '../picture.ts'
 import { inlineMarkdown, markdown } from '../text/markdown.ts'
 import { mathElement } from '../text/math.ts'
@@ -111,7 +111,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
   }
 
   const heard = () => {
-    readAloud = true
+    if (session.step.type === 'check') readAloud = givesPrompt(aloudOf(session.item))
   }
 
   /** What there is to hear on a step: what the page shows now, and nothing it still hides. */
@@ -364,6 +364,8 @@ export function createLessonView(options: LessonViewOptions): LessonView {
                   onPress() {
                     session.takeHint()
                     showItem(feedback)
+                    const hint = item.hints![session.check.hints - 1]!
+                    if (narrate) narrator.play({ words: `Here is a hint: ${speakable(hint.text)}` })
                     ;(box.querySelector('.lesson-hints > :last-child') as HTMLElement).focus()
                     onProgress?.()
                   },

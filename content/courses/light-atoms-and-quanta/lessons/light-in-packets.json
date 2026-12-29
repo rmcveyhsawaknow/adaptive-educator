@@ -1,0 +1,381 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "light-in-packets",
+  "title": "Light in packets",
+  "summary": "Find the energy of one photon, and the number of photons in a beam.",
+  "skills": ["science.physics.photons"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-grating",
+        "type": "numeric",
+        "skills": ["science.physics.interference"],
+        "prompt": "A grating has 400 lines in each millimeter. In the first order, a line has a sine of 0.20. What is its wavelength, in nm?",
+        "answer": 500,
+        "unit": "nm",
+        "hints": [
+          {
+            "text": "How far is it from one line to the next?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "*d* = 2,500 nm. 2,500 × 0.20 = 500.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 80,
+            "feedback": "Find *d* first: 1,000,000 nm ÷ 400."
+          },
+          {
+            "answer": 12500,
+            "feedback": "Multiply by the sine."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-grating-easy",
+          "type": "choice",
+          "skills": ["science.physics.interference"],
+          "prompt": "Which light does a grating turn away the most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "violet",
+              "feedback": "Its wave is the shortest."
+            },
+            {
+              "id": "b",
+              "text": "green",
+              "feedback": "There is a longer wave."
+            },
+            {
+              "id": "c",
+              "text": "red"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one has the longest wave?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Red has the longest wave, and *d* sin θ = λ.",
+          "difficulty": 1.9,
+          "sources": ["siena"]
+        },
+        {
+          "id": "recall-grating-hard",
+          "type": "numeric",
+          "skills": ["science.physics.interference"],
+          "prompt": "In the *second* order, a line has a sine of 0.60. The grating has *d* = 2,000 nm. What is its wavelength, in nm?",
+          "answer": 600,
+          "unit": "nm",
+          "hints": [
+            {
+              "text": "Here, *m* is 2.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2,000 × 0.60 ÷ 2 = 600.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 1200,
+              "feedback": "Divide by the order."
+            },
+            {
+              "answer": 2400,
+              "feedback": "Divide by the order. Do not multiply."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Grain in the dark",
+      "body": "In a photo taken in very dim light, the picture is full of grain. It looks as if someone had thrown sand at it. With more light, the grain goes away. A part of this grain comes from the camera. But a part comes from the light itself. If light is a smooth wave, why is a dim picture not just *dark* and smooth?"
+    },
+    {
+      "id": "photon",
+      "type": "text",
+      "title": "Packets of light",
+      "body": "Light brings its energy in packets. One packet is a **photon**. You cannot have half of one. In bright light, there are so many that you do not notice. In dim light, only few reach each spot of the camera, and by chance some spots get more than others.",
+      "sources": ["photons"]
+    },
+    {
+      "id": "energy",
+      "type": "math",
+      "title": "The size of a packet",
+      "tex": "E = hf = \\frac{hc}{\\lambda}",
+      "spoken": "E equals h f, or h c over lambda.",
+      "body": "The energy of one photon depends only on the frequency *f*, or on the wavelength. *h* is **Planck’s constant**, 6.626 × 10⁻³⁴ J·s. *c* is the speed of light, 3.00 × 10⁸ m/s. A short wave means a large packet.",
+      "sources": ["photons", "planck"]
+    },
+    {
+      "id": "ev",
+      "type": "text",
+      "title": "A better unit",
+      "body": "In joules, these numbers are tiny. So we use the **electronvolt** (eV). It is the energy that an electron gets from 1 volt: 1 eV = 1.602 × 10⁻¹⁹ J. With it, there is a handy rule:\n\n$E\\,[\\text{eV}] = \\frac{1240}{\\lambda\\,[\\text{nm}]}$\n\nYou can check it: multiply *h* by *c*, and divide by 1.602 × 10⁻¹⁹."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How much energy does one photon of violet light with 400 nm have, and one of red light with 700 nm?",
+      "work": ["*Violet:* 1,240 ÷ 400 = 3.1 eV.", "*Red:* 1,240 ÷ 700 = 1.8 eV."],
+      "answer": "3.1 eV and 1.8 eV. All light that people can see lies between."
+    },
+    {
+      "id": "photon-check",
+      "type": "check",
+      "item": {
+        "id": "photon-now",
+        "type": "numeric",
+        "skills": ["science.physics.photons"],
+        "prompt": "Ultraviolet light has a wavelength of 248 nm. How much energy does one of its photons have, in eV?",
+        "answer": 5,
+        "unit": "eV",
+        "hints": [
+          {
+            "text": "Use the handy rule.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1,240 ÷ 248 = 5.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 0.2,
+            "feedback": "Turn the division around."
+          },
+          {
+            "answer": 307520,
+            "feedback": "Divide by the wavelength."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "photon-easy",
+          "type": "choice",
+          "skills": ["science.physics.photons"],
+          "prompt": "Which photon carries the most energy?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one of red light",
+              "feedback": "It has the longest wave of the three."
+            },
+            {
+              "id": "b",
+              "text": "one of green light",
+              "feedback": "There is a shorter wave."
+            },
+            {
+              "id": "c",
+              "text": "one of ultraviolet light"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which wave is the shortest?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The shorter the wave, the larger the packet.",
+          "difficulty": 1.9,
+          "sources": ["photons"]
+        },
+        {
+          "id": "photon-hard",
+          "type": "numeric",
+          "skills": ["science.physics.photons"],
+          "prompt": "A photon has 2.0 eV. Which wavelength does a photon with *three times* this energy have, in nm? Round to a whole number.",
+          "answer": 207,
+          "unit": "nm",
+          "hints": [
+            {
+              "text": "Find the new energy first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3 × 2.0 = 6.0 eV. 1,240 ÷ 6.0 = 206.7.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 1860,
+              "feedback": "More energy means a *shorter* wave."
+            },
+            {
+              "answer": 620,
+              "feedback": "This is the wavelength of the first photon."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "packets-picture",
+      "type": "image",
+      "title": "Many or large",
+      "image": {
+        "src": "media/packets.svg",
+        "alt": "Weak violet: 3 large dots with 3 eV each. Bright red: 9 small dots with 1.9 eV each."
+      },
+      "body": "Two things are easy to mix up. The **intensity** of a beam tells how much energy arrives in each second. The *color* tells how large each packet is. Bright red light has *many* small packets. Weak violet light has *few* large ones. No amount of red makes one large packet.",
+      "sources": ["photons"]
+    },
+    {
+      "id": "worked-count",
+      "type": "example",
+      "problem": "A small laser gives 1.0 mW of light with 620 nm. How many photons leave it in a second?",
+      "work": [
+        "*One photon:* 1,240 ÷ 620 = 2.0 eV = 3.2 × 10⁻¹⁹ J.",
+        "*In a second:* 1.0 mW gives 0.0010 J.",
+        "0.0010 ÷ (3.2 × 10⁻¹⁹) = 3.1 × 10¹⁵."
+      ],
+      "answer": "About 3 million billion. No wonder that a beam looks smooth."
+    },
+    {
+      "id": "count-check",
+      "type": "check",
+      "item": {
+        "id": "count-now",
+        "type": "numeric",
+        "skills": ["science.physics.photons"],
+        "prompt": "A sensor receives 200 photons of 310 nm. How much energy is this, in eV?",
+        "answer": 800,
+        "unit": "eV",
+        "hints": [
+          {
+            "text": "Find the energy of one photon first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1,240 ÷ 310 = 4 eV each. 200 × 4 = 800.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 4,
+            "feedback": "This is one photon."
+          },
+          {
+            "answer": 50,
+            "feedback": "Multiply by the number of photons."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "count-easy",
+          "type": "choice",
+          "skills": ["science.physics.photons"],
+          "prompt": "You make a green lamp twice as bright. What changes?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Twice as many photons leave it in a second."
+            },
+            {
+              "id": "b",
+              "text": "Each photon has twice the energy.",
+              "feedback": "This would change the color."
+            },
+            {
+              "id": "c",
+              "text": "Each photon is twice as fast.",
+              "feedback": "All light has the same speed in empty space."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Has the color changed?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The color stays the same, so each photon stays the same.",
+          "difficulty": 1.9,
+          "sources": ["photons"]
+        },
+        {
+          "id": "count-hard",
+          "type": "numeric",
+          "skills": ["science.physics.photons"],
+          "prompt": "A violet lamp with 400 nm and an infrared lamp with 800 nm give the same power. The violet one gives 6 million photons in a second. How many *million* does the infrared one give?",
+          "answer": 12,
+          "hints": [
+            {
+              "text": "How much energy does a photon of each have?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A photon with 800 nm has half the energy. So it takes twice as many for the same power.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 3,
+              "feedback": "Its photons are smaller. So it needs *more* of them."
+            },
+            {
+              "answer": 6,
+              "feedback": "The power is the same, but the photons are not."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-grain",
+        "type": "choice",
+        "skills": ["science.physics.photons"],
+        "prompt": "*Why* does the grain go away when more light falls on the camera?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The photons get larger.",
+            "feedback": "Their size depends only on the color."
+          },
+          {
+            "id": "b",
+            "text": "The photons spread out into a wave.",
+            "feedback": "They still arrive one by one."
+          },
+          {
+            "id": "c",
+            "text": "With many photons, the differences by chance are small compared with the total."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do chance differences do when you count more?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If each spot gets 10,000 photons, a few more or fewer do not show. With 5, they do.",
+        "difficulty": 2.4,
+        "sources": ["photons"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Light comes in photons, each with $E = \\frac{hc}{\\lambda}$.\n- Quick rule: 1,240 ÷ wavelength in nm gives the energy in eV.\n- Color tells how large a packet is. Intensity tells how much energy arrives in each second."
+    }
+  ]
+}

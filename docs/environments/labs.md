@@ -187,7 +187,7 @@ A `bar-chart` has `bars` in its `values`, from 1 to 8 and 4 unless set, `most` f
 
 ### Pictures, letters and words
 
-For learners who cannot read yet. The screen of a lab reads its goal, steps, hints and feedback aloud for them (grades K to 2, or when it is switched on in the settings).
+For learners who cannot read yet. The screen of a lab reads its goal, steps, hints and feedback aloud for them by itself (grades K to 2, or when it is switched on in the settings). The button Read aloud repeats the step with the feedback and the hints on the page.
 
 | `equipment`   |                                                                                                                          |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------ |
