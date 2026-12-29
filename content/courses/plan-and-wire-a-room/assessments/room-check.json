@@ -3,7 +3,7 @@
   "id": "room-check",
   "minutes": 45,
   "title": "Show what you can do",
-  "summary": "Eighteen questions about plans, power, cables, diagrams and safety, and two tasks with your hands.",
+  "summary": "Nineteen questions about plans, power, cables, diagrams and safety, and two tasks with your hands.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -314,6 +314,36 @@
       "explanation": "The plate stops most nails and screws.",
       "difficulty": 2.2,
       "sources": ["larimer", "manitoba"]
+    },
+    {
+      "id": "check-before-closing",
+      "type": "multi",
+      "skills": ["practical.electrical.cables"],
+      "prompt": "An inspector looks at a cable before the wall is closed. The wire is 14 AWG. The rules are those of the county in the lesson. What is right? Pick every right answer.",
+      "options": [
+        { "id": "a", "text": "The breaker has 15 amps." },
+        {
+          "id": "b",
+          "text": "The outer cover of the cable is torn where it goes through a stud.",
+          "feedback": "The cover protects the wires. A torn cable has to be replaced."
+        },
+        { "id": "c", "text": "A clamp holds the cable 8 inches from the box." },
+        {
+          "id": "d",
+          "text": "In the box, 2 inches of free wire are left.",
+          "feedback": "The electrician needs 6 inches to work with."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What do the rules say about the breaker, the clamp and the box? And what protects the wires?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "14 AWG goes with 15 amps at most. The first clamp has to be within 12 inches of the box.",
+      "difficulty": 1.7,
+      "sources": ["larimer", "purdue-wire"]
     },
     {
       "id": "check-rung",
@@ -628,7 +658,7 @@
       "difficulty": 2.5,
       "points": 10,
       "sources": ["cfr-333", "fluke-isolation", "fluke-outlets"],
-      "goal": "Two outlets for a workbench, a left one and a right one. Both always have power, and both have a ground. Work as safely as on a real circuit. Use the meter twice at each outlet: first read hot to neutral, then hot to ground. Leave the board dead, and prove it.",
+      "goal": "Two outlets for a workbench, a left one and a right one. Both always have power, and both have a ground. Work as safely as on a real circuit. Use the meter twice at each outlet: first read hot to neutral, then hot to ground. Leave the board dead, and prove it. To pass, keep your safety glasses on. Work on the board only when you have proved it dead and your lock is on. Tighten every screw. Cut the power at the end, and prove that the board is dead.",
       "materials": [
         {
           "id": "board",
@@ -732,7 +762,8 @@
                 "max": 1,
                 "unit": "V"
               },
-              "feedback": "There is still voltage on the board. Check the breaker."
+              "feedback": "There is still voltage on the board. Check the breaker.",
+              "until": ["panel"]
             },
             {
               "id": "meter-again",
@@ -764,7 +795,8 @@
               "to": "board",
               "check": {
                 "type": "done"
-              }
+              },
+              "stays": true
             },
             {
               "id": "left-outlet-hot",
@@ -813,7 +845,8 @@
               "to": "board",
               "check": {
                 "type": "done"
-              }
+              },
+              "stays": true
             },
             {
               "id": "right-outlet-hot",
@@ -865,7 +898,10 @@
                 "property": "tight",
                 "value": true
               },
-              "feedback": "Some screws are still loose."
+              "feedback": "Some screws are still loose.",
+              "critical": true,
+              "until": ["left-outlet", "right-outlet"],
+              "stays": true
             }
           ]
         },
@@ -957,7 +993,7 @@
             },
             {
               "id": "kill",
-              "instruction": "Cut the power.",
+              "instruction": "Cut the power at the end.",
               "action": "switch-off",
               "target": "panel",
               "check": {
@@ -965,11 +1001,12 @@
                 "property": "on",
                 "value": false
               },
-              "feedback": "The breaker is still on."
+              "feedback": "The breaker is still on.",
+              "stays": true
             },
             {
               "id": "dead-again",
-              "instruction": "Show that the board is dead.",
+              "instruction": "Show that the board is dead when you leave it.",
               "action": "measure",
               "target": "board",
               "with": "meter",
@@ -980,7 +1017,10 @@
                 "max": 1,
                 "unit": "V"
               },
-              "feedback": "There is still voltage on the board."
+              "feedback": "There is still voltage on the board.",
+              "until": ["panel"],
+              "stays": true,
+              "critical": true
             },
             {
               "id": "meter-last",
@@ -1016,6 +1056,7 @@
           "id": "bare-eyes-1",
           "name": "Near live parts without safety glasses",
           "severity": "danger",
+          "critical": true,
           "teaching": "A wrong connection can make a bright flash and throw hot bits of metal. Put your safety glasses on before you measure, and keep them on until the board is dead.",
           "rule": {
             "type": "require-before",
@@ -1028,6 +1069,7 @@
           "id": "bare-eyes-2",
           "name": "Near live parts without safety glasses",
           "severity": "danger",
+          "critical": true,
           "teaching": "A wrong connection can make a bright flash and throw hot bits of metal. Put your safety glasses on before you measure, and keep them on until the board is dead.",
           "rule": {
             "type": "require-before",
@@ -1040,6 +1082,7 @@
           "id": "bare-eyes-3",
           "name": "Near live parts without safety glasses",
           "severity": "danger",
+          "critical": true,
           "teaching": "A wrong connection can make a bright flash and throw hot bits of metal. Put your safety glasses on before you measure, and keep them on until the board is dead.",
           "rule": {
             "type": "require-before",
@@ -1052,6 +1095,7 @@
           "id": "bare-eyes-4",
           "name": "Near live parts without safety glasses",
           "severity": "danger",
+          "critical": true,
           "teaching": "A wrong connection can make a bright flash and throw hot bits of metal. Put your safety glasses on before you measure, and keep them on until the board is dead.",
           "rule": {
             "type": "require-before",
@@ -1064,6 +1108,7 @@
           "id": "bare-eyes-5",
           "name": "Near live parts without safety glasses",
           "severity": "danger",
+          "critical": true,
           "teaching": "A wrong connection can make a bright flash and throw hot bits of metal. Put your safety glasses on before you measure, and keep them on until the board is dead.",
           "rule": {
             "type": "require-before",
@@ -1088,6 +1133,7 @@
           "id": "no-lock-1",
           "name": "Working without your lock on the breaker",
           "severity": "danger",
+          "critical": true,
           "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
           "rule": {
             "type": "require-before",
@@ -1100,6 +1146,7 @@
           "id": "not-dead-1",
           "name": "Working on a board that nobody tested",
           "severity": "danger",
+          "critical": true,
           "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
           "rule": {
             "type": "require-before",
@@ -1112,6 +1159,7 @@
           "id": "no-lock-2",
           "name": "Working without your lock on the breaker",
           "severity": "danger",
+          "critical": true,
           "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
           "rule": {
             "type": "require-before",
@@ -1124,6 +1172,7 @@
           "id": "not-dead-2",
           "name": "Working on a board that nobody tested",
           "severity": "danger",
+          "critical": true,
           "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
           "rule": {
             "type": "require-before",
@@ -1136,6 +1185,7 @@
           "id": "no-lock-3",
           "name": "Working without your lock on the breaker",
           "severity": "danger",
+          "critical": true,
           "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
           "rule": {
             "type": "require-before",
@@ -1148,6 +1198,7 @@
           "id": "not-dead-3",
           "name": "Working on a board that nobody tested",
           "severity": "danger",
+          "critical": true,
           "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
           "rule": {
             "type": "require-before",
@@ -1160,6 +1211,7 @@
           "id": "no-lock-4",
           "name": "Working without your lock on the breaker",
           "severity": "danger",
+          "critical": true,
           "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
           "rule": {
             "type": "require-before",
@@ -1172,6 +1224,7 @@
           "id": "not-dead-4",
           "name": "Working on a board that nobody tested",
           "severity": "danger",
+          "critical": true,
           "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
           "rule": {
             "type": "require-before",
@@ -1184,6 +1237,7 @@
           "id": "no-lock-5",
           "name": "Working without your lock on the breaker",
           "severity": "danger",
+          "critical": true,
           "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
           "rule": {
             "type": "require-before",
@@ -1196,6 +1250,7 @@
           "id": "not-dead-5",
           "name": "Working on a board that nobody tested",
           "severity": "danger",
+          "critical": true,
           "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
           "rule": {
             "type": "require-before",
@@ -1208,6 +1263,7 @@
           "id": "no-lock-6",
           "name": "Working without your lock on the breaker",
           "severity": "danger",
+          "critical": true,
           "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
           "rule": {
             "type": "require-before",
@@ -1220,6 +1276,7 @@
           "id": "not-dead-6",
           "name": "Working on a board that nobody tested",
           "severity": "danger",
+          "critical": true,
           "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
           "rule": {
             "type": "require-before",
@@ -1232,6 +1289,7 @@
           "id": "no-lock-7",
           "name": "Working without your lock on the breaker",
           "severity": "danger",
+          "critical": true,
           "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
           "rule": {
             "type": "require-before",
@@ -1244,6 +1302,7 @@
           "id": "not-dead-7",
           "name": "Working on a board that nobody tested",
           "severity": "danger",
+          "critical": true,
           "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
           "rule": {
             "type": "require-before",
@@ -1256,6 +1315,7 @@
           "id": "no-lock-8",
           "name": "Working without your lock on the breaker",
           "severity": "danger",
+          "critical": true,
           "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
           "rule": {
             "type": "require-before",
@@ -1268,6 +1328,7 @@
           "id": "not-dead-8",
           "name": "Working on a board that nobody tested",
           "severity": "danger",
+          "critical": true,
           "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
           "rule": {
             "type": "require-before",
@@ -1280,6 +1341,7 @@
           "id": "no-lock-9",
           "name": "Working without your lock on the breaker",
           "severity": "danger",
+          "critical": true,
           "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
           "rule": {
             "type": "require-before",
@@ -1292,6 +1354,7 @@
           "id": "not-dead-9",
           "name": "Working on a board that nobody tested",
           "severity": "danger",
+          "critical": true,
           "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
           "rule": {
             "type": "require-before",
