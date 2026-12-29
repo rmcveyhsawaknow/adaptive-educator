@@ -1,0 +1,468 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "one-motor-and-its-risks",
+  "minutes": 40,
+  "title": "One motor and its risks",
+  "summary": "Pay for a motor in yen, send it across the sea, and find the weakest link in its chain.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["social-studies.economics.exchange-and-supply-chains"],
+  "difficulty": 2.9,
+  "sources": ["stl-dollar", "stl-trade"],
+  "goal": "A company in New York builds electric bikes. Its motors come from Japan by ship. The numbers are made up. Do parts 1 to 5 in order. Choose “Check my work” after each thing you set, before you change it again. The globe and the ship stand away from the work table.\n\n1. *The price.* A motor costs 18,000 yen. On the chart “Motor in dollars”, set bar 1 to its price at 100 yen for one dollar, and bar 2 to its price at 150 yen.\n2. *The route.* Lay the red thread from Yokohama to New York through the Panama Canal, read how long it is, and check. Then lead it past Cape Town instead, and check again. Set the line “Kilometers” to how many *thousand* kilometers longer this is, rounded to a whole number. (The thread takes the shortest way, even over land. Real trips are longer.)\n3. *The ship.* Cut the ship open, and look closely at the engine, which burns more fuel on a longer trip. Set the ship to the lowest number of containers at which the income covers the cost of the trip, and check. Then set it to 8 thousand containers, and check again. The detour costs \\$1,200,000 more for the whole trip. Set the line “Dollars” to how much this is for each container.\n4. *The chain.* The motor arrives on time in 90% of cases, the battery in 80%, and the frame in 75%. One delay has nothing to do with another. On the chart “All on time”, set bar 1 to the percent of cases in which all three are on time. Then a second supplier raises the frame to 100%. Set bar 2 to the new percent.\n5. *Who cheers?* The dollar gets stronger. Put each card on “Gains” or “Loses”.",
+  "materials": [
+    {
+      "id": "globe",
+      "name": "Globe",
+      "equipment": "globe",
+      "values": {
+        "layers": 1
+      }
+    },
+    {
+      "id": "p-yokohama",
+      "name": "Yokohama",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": 35.4,
+        "longitude": 139.6
+      }
+    },
+    {
+      "id": "p-newyork",
+      "name": "New York",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": 40.7,
+        "longitude": -74
+      }
+    },
+    {
+      "id": "p-panama",
+      "name": "Panama Canal",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": 9.1,
+        "longitude": -79.7
+      }
+    },
+    {
+      "id": "p-cape",
+      "name": "Cape Town",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": -33.9,
+        "longitude": 18.4
+      }
+    },
+    {
+      "id": "thread",
+      "name": "Red thread",
+      "equipment": "route"
+    },
+    {
+      "id": "cargo-ship",
+      "name": "Container ship",
+      "equipment": "study-model",
+      "model": "container-ship"
+    },
+    {
+      "id": "dollars",
+      "name": "Chart “Motor in dollars”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 2,
+        "most": 240,
+        "step": 10
+      }
+    },
+    {
+      "id": "km",
+      "name": "Line “Kilometers”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 20,
+        "step": 1,
+        "start": 0,
+        "label-every": 2
+      }
+    },
+    {
+      "id": "per-box",
+      "name": "Line “Dollars”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 400,
+        "step": 10,
+        "start": 0,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "on-time",
+      "name": "Chart “All on time”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 2,
+        "most": 100,
+        "step": 1
+      }
+    },
+    {
+      "id": "up",
+      "name": "Chart “Gains”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "down",
+      "name": "Chart “Loses”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "w-trip",
+      "name": "Card “A family from Ohio travels to Japan”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-shop",
+      "name": "Card “A shop in Texas imports kettles from abroad”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-farm",
+      "name": "Card “A farmer in Iowa sells corn to buyers abroad”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-hotel",
+      "name": "Card “A hotel in Florida hosts guests from Europe”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-mill",
+      "name": "Card “A US steel mill competes with foreign steel”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-fly",
+      "name": "Card “A student in Maine pays tuition in Canada”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "price",
+      "title": "The price",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "b-old",
+          "instruction": "A motor costs 18,000 yen. One dollar buys 100 yen. On “Motor in dollars”, set bar 1 to the price in dollars.",
+          "action": "set",
+          "target": "dollars",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 180
+          },
+          "hint": "How many times do 100 yen fit into the price?",
+          "feedback": "Divide 18,000 by 100."
+        },
+        {
+          "id": "b-new",
+          "instruction": "The motor still costs 18,000 yen. One dollar now buys 150 yen. Set bar 2 to the price in dollars.",
+          "action": "set",
+          "target": "dollars",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 120
+          },
+          "hint": "The dollar has become stronger. Should the price go up or down?",
+          "feedback": "Divide 18,000 by 150."
+        }
+      ]
+    },
+    {
+      "id": "way",
+      "title": "The route",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "t-from",
+          "instruction": "Start the red thread in Yokohama, Japan.",
+          "action": "set",
+          "target": "thread",
+          "check": {
+            "type": "equals",
+            "property": "from",
+            "value": "p-yokohama"
+          },
+          "hint": "Choose the red thread, and set its start.",
+          "feedback": "The trip starts in Yokohama."
+        },
+        {
+          "id": "t-to",
+          "instruction": "End the red thread in New York.",
+          "action": "set",
+          "target": "thread",
+          "check": {
+            "type": "equals",
+            "property": "to",
+            "value": "p-newyork"
+          },
+          "hint": "Set the end of the thread.",
+          "feedback": "The trip ends in New York."
+        },
+        {
+          "id": "t-panama",
+          "instruction": "Lead the thread through the Panama Canal. Read how long it is, and write the number down.",
+          "action": "set",
+          "target": "thread",
+          "check": {
+            "type": "equals",
+            "property": "via",
+            "value": "p-panama"
+          },
+          "hint": "Set the stop on the way.",
+          "feedback": "The stop on the way should be the Panama Canal."
+        },
+        {
+          "id": "t-cape",
+          "instruction": "Now lead it past Cape Town instead. Read how long it is.",
+          "action": "set",
+          "target": "thread",
+          "check": {
+            "type": "equals",
+            "property": "via",
+            "value": "p-cape"
+          },
+          "hint": "Change the stop on the way.",
+          "feedback": "The stop on the way should be Cape Town."
+        },
+        {
+          "id": "t-longer",
+          "instruction": "How many *thousand* kilometers longer is the route past Cape Town than through the Panama Canal? Round to a whole number, and set the line “Kilometers”.",
+          "action": "set",
+          "target": "km",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 10
+          },
+          "hint": "Subtract the shorter route from the longer one.",
+          "feedback": "Did you round to whole thousands?"
+        }
+      ]
+    },
+    {
+      "id": "ship",
+      "title": "The ship",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "s-open",
+          "instruction": "Go to the ship, and cut it open.",
+          "action": "set",
+          "target": "cargo-ship",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open."
+        },
+        {
+          "id": "s-engine",
+          "instruction": "Which part burns more fuel on a longer trip? Look closely at it.",
+          "action": "inspect",
+          "target": "cargo-ship-engine",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is deep in the back of the ship.",
+          "feedback": "What turns the propeller?",
+          "find": true
+        },
+        {
+          "id": "s-even",
+          "instruction": "Set the lowest number of containers at which the income covers the cost of the trip.",
+          "action": "set",
+          "target": "cargo-ship",
+          "check": {
+            "type": "equals",
+            "property": "boxes",
+            "value": 5
+          },
+          "hint": "Change the number, and compare income and cost each time.",
+          "feedback": "Compare income and cost. Is the income at least as high? Would a lower number also work?"
+        },
+        {
+          "id": "s-eight",
+          "instruction": "Set the ship to 8 thousand containers.",
+          "action": "set",
+          "target": "cargo-ship",
+          "check": {
+            "type": "equals",
+            "property": "boxes",
+            "value": 8
+          },
+          "hint": "The number of containers is one of its settings.",
+          "feedback": "It should carry 8 thousand."
+        },
+        {
+          "id": "s-per",
+          "instruction": "The detour costs \\$1,200,000 more for the whole trip. The ship carries 8,000 containers. Set the line “Dollars” to the extra cost for each container.",
+          "action": "set",
+          "target": "per-box",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 150
+          },
+          "hint": "All containers share the extra cost.",
+          "feedback": "Divide 1,200,000 by 8,000."
+        }
+      ]
+    },
+    {
+      "id": "links",
+      "title": "The chain",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "c-all",
+          "instruction": "The motor arrives on time in 90% of cases, the battery in 80%, and the frame in 75%. On “All on time”, set bar 1 to the percent of cases in which all three are on time.",
+          "action": "set",
+          "target": "on-time",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 54
+          },
+          "hint": "All three must arrive. What do you do with the chances?",
+          "feedback": "0.9 × 0.8 × 0.75, in percent."
+        },
+        {
+          "id": "c-second",
+          "instruction": "A second supplier raises the frame to 100%. The motor stays at 90%, and the battery at 80%. Set bar 2 to the new percent.",
+          "action": "set",
+          "target": "on-time",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 72
+          },
+          "hint": "Do the same with the new number.",
+          "feedback": "0.9 × 0.8 × 1, in percent."
+        }
+      ]
+    },
+    {
+      "id": "cheers",
+      "title": "Who cheers?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-w-trip",
+          "instruction": "The dollar gets stronger. “A family from Ohio travels to Japan.” Put the card on “Gains” or “Loses”.",
+          "action": "place",
+          "target": "w-trip",
+          "to": "up",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do they pay with dollars abroad, or do they sell to people with other money?",
+          "feedback": "Those who buy abroad gain. Those who sell to foreign buyers, or compete with imports, lose."
+        },
+        {
+          "id": "put-w-shop",
+          "instruction": "The dollar gets stronger. “A shop in Texas imports kettles from abroad.” Put the card on “Gains” or “Loses”.",
+          "action": "place",
+          "target": "w-shop",
+          "to": "up",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do they pay with dollars abroad, or do they sell to people with other money?",
+          "feedback": "Those who buy abroad gain. Those who sell to foreign buyers, or compete with imports, lose."
+        },
+        {
+          "id": "put-w-farm",
+          "instruction": "The dollar gets stronger. “A farmer in Iowa sells corn to buyers abroad.” Put the card on “Gains” or “Loses”.",
+          "action": "place",
+          "target": "w-farm",
+          "to": "down",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do they pay with dollars abroad, or do they sell to people with other money?",
+          "feedback": "Those who buy abroad gain. Those who sell to foreign buyers, or compete with imports, lose."
+        },
+        {
+          "id": "put-w-hotel",
+          "instruction": "The dollar gets stronger. “A hotel in Florida hosts guests from Europe.” Put the card on “Gains” or “Loses”.",
+          "action": "place",
+          "target": "w-hotel",
+          "to": "down",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do they pay with dollars abroad, or do they sell to people with other money?",
+          "feedback": "Those who buy abroad gain. Those who sell to foreign buyers, or compete with imports, lose."
+        },
+        {
+          "id": "put-w-mill",
+          "instruction": "The dollar gets stronger. “A US steel mill competes with foreign steel.” Put the card on “Gains” or “Loses”.",
+          "action": "place",
+          "target": "w-mill",
+          "to": "down",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do they pay with dollars abroad, or do they sell to people with other money?",
+          "feedback": "Those who buy abroad gain. Those who sell to foreign buyers, or compete with imports, lose."
+        },
+        {
+          "id": "put-w-fly",
+          "instruction": "The dollar gets stronger. “A student in Maine pays tuition in Canada.” Put the card on “Gains” or “Loses”.",
+          "action": "place",
+          "target": "w-fly",
+          "to": "up",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do they pay with dollars abroad, or do they sell to people with other money?",
+          "feedback": "Those who buy abroad gain. Those who sell to foreign buyers, or compete with imports, lose."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 40,
+    "passScore": 0.7
+  }
+}
