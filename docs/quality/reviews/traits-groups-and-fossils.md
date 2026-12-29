@@ -1,7 +1,7 @@
 # Review of Traits, groups and fossils
 
 - Verdict: passed
-- Fingerprint: 0ce09f074a5a085c
+- Fingerprint: 5c9feaf98532f6fd
 - Reviewed: 2026-12-29
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -31,4 +31,4 @@ Nothing had to be fixed before release.
 
 ## Later changes
 
-None.
+- 2026-12-29: Rechecked after [#1161](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1161) by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not a person and not the author. The changed lab was finished in 3D, and in flat view with the keyboard. The goal now says to press Check at each find. I followed only the goal, in flat view, with the drill at 5, 15 and 25 meters. All three finds counted, and the lab ended with 100%. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1024#issuecomment-8187644767).

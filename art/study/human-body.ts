@@ -12,7 +12,7 @@ import type { Body, StudySource, Tier } from './kit.ts'
 
 await MeshoptSimplifier.ready
 
-const COLORS = {
+export const COLORS = {
   skin: 0xc98d6b,
   hair: 0x2e2019,
   white: 0xf2eee6,
@@ -41,9 +41,9 @@ export const BONES = [
   'foot-bones',
 ] as const
 
-/** Reads the shapes that human-body-source.ts stored. */
-export function stored(): Map<string, Mesh> {
-  const packed = gunzipSync(readFileSync(join(import.meta.dirname, 'human-body.bin.gz')))
+/** Reads the shapes that human-body-source.ts or bending-arm-source.ts stored. */
+export function stored(file = 'human-body.bin.gz'): Map<string, Mesh> {
+  const packed = gunzipSync(readFileSync(join(import.meta.dirname, file)))
   const bytes = packed.buffer.slice(packed.byteOffset, packed.byteOffset + packed.length)
   const size = new DataView(bytes).getUint32(0, true)
   const list = JSON.parse(new TextDecoder().decode(bytes.slice(4, 4 + size))) as {
@@ -85,7 +85,7 @@ export function pieces({ places, index }: Mesh): Mesh[] {
 }
 
 /** Leaves out the points that no triangle uses. */
-function compact({ places, index }: Mesh): Mesh {
+export function compact({ places, index }: Mesh): Mesh {
   const kept = new Map<number, number>()
   const out: number[] = []
   const next = index.map((i) => {
@@ -103,7 +103,7 @@ function rough({ places, index }: Mesh, goal: number): Uint32Array | undefined {
   return made.length ? made : undefined
 }
 
-function lighter(mesh: Mesh, share: number): Mesh {
+export function lighter(mesh: Mesh, share: number): Mesh {
   if (share >= 1) return mesh
   // A small bone keeps the shape of a small box at least.
   const triangles = mesh.index.length / 3
@@ -177,7 +177,7 @@ export function walled({ places, index }: Mesh, thickness: number): Mesh {
 /** Of the real size, so that the figure stands on a table and is about 60 centimeters tall. */
 export const SCALE = 0.36
 
-function geometryOf({ places, index }: Mesh): BufferGeometry {
+export function geometryOf({ places, index }: Mesh): BufferGeometry {
   const made = new BufferGeometry()
   made.setAttribute('position', new BufferAttribute(places, 3))
   made.setIndex(new BufferAttribute(index, 1))

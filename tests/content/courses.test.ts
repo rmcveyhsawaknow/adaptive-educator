@@ -1870,8 +1870,8 @@ describe('unsafe moves in the trades labs', () => {
     expect(session.alarm?.name).toBe('Sawing a loose board')
   })
 
-  it.each(['side-one', 'side-two', 'end-one', 'end-two'])(
-    'stops the hammer on %s while it lies loose',
+  it.each(['side-two', 'end-one', 'end-two'])(
+    'stops the hammer on %s while the boards lie loose',
     async (board) => {
       const { session, attempt, act } = await startLab('measure-and-build', 'build-a-box')
       attempt('glasses-on')

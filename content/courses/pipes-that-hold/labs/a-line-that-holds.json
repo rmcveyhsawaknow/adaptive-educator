@@ -146,7 +146,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "They hang at the gear wall."
+          "hint": "They hang at the gear wall.",
+          "stays": true
         },
         {
           "id": "measure-pipe",
@@ -311,7 +312,27 @@
             "unit": "psi"
           },
           "hint": "The gauge tells you both numbers.",
-          "feedback": "The pressure falls, so a joint leaks. Close the valve. Then look for a sharp edge, and check how deep both pipes go in."
+          "feedback": "The pressure falls, so a joint leaks. Close the valve. Then look for a sharp edge, and check how deep both pipes go in.",
+          "until": ["long-pipe", "short-pipe", "coupling"],
+          "stays": true,
+          "given": [
+            {
+              "target": "long-pipe",
+              "check": {
+                "type": "range",
+                "property": "length",
+                "min": 18.375,
+                "max": 18.375,
+                "unit": "in"
+              },
+              "feedback": "The long pipe does not have the length that the card asks for. If it is too short, start the lab again with a new pipe."
+            },
+            {
+              "target": "long-pipe",
+              "check": { "type": "equals", "property": "sharp", "value": false },
+              "feedback": "The end of the long pipe is sharp. Close the valve, take the pipe off, and smooth it."
+            }
+          ]
         },
         {
           "id": "close-valve",
@@ -321,7 +342,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "Shut the water off when the test is over. This wall then drains by itself."
+          "hint": "Shut the water off when the test is over. This wall then drains by itself.",
+          "stays": true
         }
       ]
     },

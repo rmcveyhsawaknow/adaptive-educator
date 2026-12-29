@@ -95,12 +95,12 @@ For a single number, such as one about the whole world or from a survey:
 | `exactness` | Optional: `about`, `at-least`, `more-than`, `less-than` or `up-to`, when the source says so |
 | `place` | `us` or `world`. For a part of the world, write `world` and name the part in `name` |
 | `when` | `{ "year": 2025 }`, or `{ "from": 2025, "to": 2035 }`. A change and hires always have a period, `employed` and `pay` always one year |
-| `kind` | `count`, `projection`, `survey` or `industry-study`. The app shows it, so an employer survey never looks like a count |
+| `kind` | `count`, `projection`, `estimate`, `survey`, `industry-study` or `scenario`. The app shows it, so an employer survey never looks like a count |
 | `sources`, `note` | At least one source. `note` is what a reader has to know to read the number right |
 
 ### Drivers
 
-A driver is a reason why the need moves beyond the official ten years. It has a `title`, a `body`, a `direction` (`rising`, `steady`, `falling`, `unknown`), a `place`, the `fields` or `industries` it moves, `sources`, and optionally `until`, the year its source looks ahead to. It has no number, because nobody counts jobs that far ahead.
+A driver is a reason why the need moves beyond the official ten years. It has a `title`, a `body`, a `direction` (`rising`, `steady`, `falling`, `unknown`), a `place`, the `fields` or `industries` it moves, `sources`, and optionally `until`, the year its source looks ahead to. A driver that ends within the ten years is still shown, but it sets no direction for later. It has no number, because nobody counts jobs that far ahead.
 
 ## People
 

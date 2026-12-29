@@ -1,0 +1,371 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "bending-arm",
+  "name": "Bending arm",
+  "kind": "living",
+  "summary": "A left arm of a grown man, seen from its outer side and shown at a smaller size. Watch how the muscles in front bend the elbow and how the muscle behind straightens it.",
+  "cut": {
+    "axis": "z",
+    "at": -0.005,
+    "keeps": -1,
+    "removes": "the half of the skin toward you"
+  },
+  "layers": [
+    {
+      "id": "muscles",
+      "name": "Muscles",
+      "hides": ["skin"]
+    },
+    {
+      "id": "pair",
+      "name": "Muscle pair",
+      "hides": ["deltoid", "forearm-muscles", "hand-muscles"]
+    },
+    {
+      "id": "bones",
+      "name": "Bones",
+      "hides": ["biceps", "brachialis", "triceps"]
+    }
+  ],
+  "groups": [
+    {
+      "id": "pair",
+      "name": "The muscles that work against each other"
+    },
+    {
+      "id": "muscle",
+      "name": "Other muscles"
+    },
+    {
+      "id": "bone",
+      "name": "Bones"
+    },
+    {
+      "id": "around",
+      "name": "Outside and helpers"
+    }
+  ],
+  "parts": [
+    {
+      "id": "skin",
+      "name": "Skin",
+      "about": "Here it is one thin wall. In a real arm, fat lies between the skin and the muscles.",
+      "layer": "shell",
+      "group": "around",
+      "sources": ["bodyparts3d"]
+    },
+    {
+      "id": "biceps",
+      "name": "Biceps",
+      "about": "On the front of the upper arm, with its full name biceps brachii. Its two heads start at the shoulder blade. They end in one tendon at the radius, just below the elbow.",
+      "layer": "inside",
+      "group": "pair",
+      "sources": ["biceps"]
+    },
+    {
+      "id": "brachialis",
+      "name": "Brachialis",
+      "about": "Under the biceps. It runs from the lower half of the upper arm bone to the ulna and helps to bend the elbow.",
+      "layer": "inside",
+      "group": "pair",
+      "sources": ["brachialis"]
+    },
+    {
+      "id": "triceps",
+      "name": "Triceps",
+      "about": "On the back of the upper arm, with its full name triceps brachii. Its three heads end in one tendon at the tip of the elbow. It straightens the elbow.",
+      "layer": "inside",
+      "group": "pair",
+      "sources": ["triceps"]
+    },
+    {
+      "id": "deltoid",
+      "name": "Shoulder muscle",
+      "about": "Called the deltoid. A thick cap over the shoulder. It moves the upper arm, so it does not change here.",
+      "layer": "inside",
+      "group": "muscle",
+      "sources": ["upper"]
+    },
+    {
+      "id": "forearm-muscles",
+      "name": "Muscles of the forearm",
+      "about": "Many slim muscles with long tendons. They move the wrist and the fingers. One of them, the brachioradialis, also helps to bend the elbow.",
+      "layer": "inside",
+      "group": "muscle",
+      "sources": ["upper", "elbow"]
+    },
+    {
+      "id": "hand-muscles",
+      "name": "Small muscles of the hand",
+      "about": "Short muscles in the palm. They keep still here.",
+      "layer": "inside",
+      "group": "muscle"
+    },
+    {
+      "id": "shoulder-bones",
+      "name": "Shoulder blade and collarbone",
+      "about": "Only their outer ends, up to the plate. The biceps and one head of the triceps start at the shoulder blade.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["biceps", "triceps"]
+    },
+    {
+      "id": "upper-arm-bone",
+      "name": "Upper arm bone",
+      "about": "Called the humerus. Its lower end is round like a spool, and the ulna turns on it.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["elbow"]
+    },
+    {
+      "id": "ulna",
+      "name": "Ulna",
+      "about": "The bone of the forearm on the side of the little finger. Its upper end grips the upper arm bone like a hook. The tip behind is the point that you feel at your elbow.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["elbow", "triceps"]
+    },
+    {
+      "id": "radius",
+      "name": "Radius",
+      "about": "The bone of the forearm on the side of the thumb. The biceps pulls at it.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["biceps"]
+    },
+    {
+      "id": "hand-bones",
+      "name": "Bones of the hand",
+      "about": "Eight in the wrist, five in the palm and fourteen in the fingers.",
+      "layer": "inside",
+      "group": "bone"
+    },
+    {
+      "id": "pull-front",
+      "name": "Pull of the muscles in front",
+      "about": "A purple arrow in front of the upper arm. It is there while the biceps and the brachialis pull.",
+      "layer": "outside",
+      "group": "around"
+    },
+    {
+      "id": "pull-back",
+      "name": "Pull of the muscle behind",
+      "about": "A purple arrow behind the upper arm. It is there while the triceps pulls.",
+      "layer": "outside",
+      "group": "around"
+    },
+    {
+      "id": "holder",
+      "name": "Stand",
+      "about": "It holds the model. The gray plate closes the arm where it is cut off from the trunk.",
+      "layer": "outside",
+      "group": "around"
+    }
+  ],
+  "steps": [
+    {
+      "id": "hang",
+      "name": "The arm hangs down",
+      "body": "The elbow is almost straight. No arrow is there, because neither muscle has to pull. The biceps is long and slim.",
+      "parts": [
+        "biceps",
+        "brachialis",
+        "triceps",
+        "shoulder-bones",
+        "upper-arm-bone",
+        "ulna",
+        "radius",
+        "holder"
+      ],
+      "at": 0.03,
+      "sources": ["terms"]
+    },
+    {
+      "id": "bend",
+      "name": "The muscles in front pull",
+      "body": "The biceps and the brachialis get shorter and pull the forearm up. A muscle can only pull. The bones turn around the elbow as a door turns on its hinge.",
+      "parts": ["pull-front", "biceps", "brachialis", "radius", "ulna", "upper-arm-bone", "holder"],
+      "at": 0.25,
+      "sources": ["skeletal", "elbow", "contraction"]
+    },
+    {
+      "id": "bent",
+      "name": "The elbow is bent",
+      "body": "The biceps is short and thick now. Behind the bone, the triceps is stretched longer and thinner. The front muscles still pull, but the arm keeps still: they hold it up.",
+      "parts": [
+        "pull-front",
+        "biceps",
+        "brachialis",
+        "triceps",
+        "ulna",
+        "radius",
+        "upper-arm-bone",
+        "shoulder-bones",
+        "holder"
+      ],
+      "at": 0.45,
+      "sources": ["contraction", "skeletal"]
+    },
+    {
+      "id": "push",
+      "name": "The muscle behind pulls",
+      "body": "Think of the hand pressing something down. Now the triceps gets shorter. It pulls at the tip of the ulna behind the elbow, and the forearm swings back down. The biceps lets go and gets longer.",
+      "parts": ["pull-back", "triceps", "ulna", "biceps", "upper-arm-bone", "holder"],
+      "at": 0.72,
+      "sources": ["triceps", "terms"]
+    },
+    {
+      "id": "straight",
+      "name": "The arm is straight again",
+      "body": "The triceps is short and the biceps is long. Each of the two undoes what the other one did. Such muscles are called a pair of antagonists.",
+      "parts": ["triceps", "biceps", "brachialis", "upper-arm-bone", "ulna", "radius", "holder"],
+      "at": 0.93,
+      "sources": ["triceps", "skeletal"]
+    }
+  ],
+  "speed": {
+    "from": 0.08,
+    "to": 0.08
+  },
+  "facts": [
+    {
+      "text": "You do not always need the triceps to straighten your arm. When you lower a cup slowly, the weight pulls the forearm down. The muscles in front keep pulling, but a little less, and get longer while they work.",
+      "sources": ["contraction", "skeletal"]
+    },
+    {
+      "text": "An elbow can bend by about 150 degrees. This model bends by 100 degrees.",
+      "sources": ["elbow"]
+    },
+    {
+      "text": "The biceps does more than bend the elbow. It also turns the palm up, as when you tighten a screw with your right hand.",
+      "sources": ["biceps"]
+    },
+    {
+      "text": "Tendons are strong bands that connect muscles to bones. When a tendon is pulled, it pulls its bone along.",
+      "sources": ["skeletal"]
+    }
+  ],
+  "simplifies": [
+    "This is the arm of one man. People differ in size, shape, skin and in the exact form of their muscles.",
+    "The change of the muscles is worked out from their length: a muscle that gets shorter gets thicker, so that it keeps about the same amount of flesh. It was not measured in a real arm.",
+    "The arrows only show which muscles pull. Their length does not show how hard.",
+    "In a real arm both sides often pull a little at the same time, to keep the elbow steady.",
+    "Only the elbow moves. The shoulder, the wrist and the fingers keep still, and the forearm does not turn.",
+    "The arm is cut off from the trunk along a plane. The muscles around the shoulder blade, the chest muscle and the broad back muscle are left out, and so is a small muscle on the inner side of the upper arm.",
+    "Fat, vessels, nerves, ligaments and cartilage are left out. In a real arm they fill the gaps that you see here.",
+    "At the tip of the elbow, the skin of this model stands about two centimeters off the bone. In a real arm it lies almost right on it.",
+    "Here the tendons do not stretch at all, so only the red part of a muscle changes its length.",
+    "In front of the bent elbow, flesh is pressed together and bulges to the sides. The model shows only a fold there.",
+    "The colors are chosen so that parts can be told apart."
+  ],
+  "sources": [
+    {
+      "id": "biceps",
+      "title": "Biceps",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Biceps",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The biceps muscle has two heads, the short head and the long head",
+        "The most important of these functions is to supinate the forearm and flex the elbow."
+      ]
+    },
+    {
+      "id": "brachialis",
+      "title": "Brachialis muscle",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Brachialis_muscle",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The brachialis flexes the arm at the elbow joint.",
+        "Its fibers converge to a thick tendon which is inserted into the tuberosity of the ulna"
+      ]
+    },
+    {
+      "id": "triceps",
+      "title": "Triceps",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Triceps",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "It consists of three parts: the medial, lateral, and long head.",
+        "The fibers converge to a single tendon to insert onto the olecranon process of the ulna",
+        "The triceps is an extensor muscle of the elbow joint and an antagonist of the biceps and brachialis muscles."
+      ]
+    },
+    {
+      "id": "elbow",
+      "title": "Elbow",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Elbow",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Is a simple hinge-joint, and allows for movements of flexion and extension only.",
+        "The range of movement in the elbow is from 0 degrees of elbow extension to 150 degrees of elbow flexion."
+      ]
+    },
+    {
+      "id": "contraction",
+      "title": "Muscle contraction",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Muscle_contraction",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "In concentric contraction, muscle tension is sufficient to overcome the load, and the muscle shortens as it contracts.",
+        "An isometric contraction of a muscle generates tension without changing length."
+      ]
+    },
+    {
+      "id": "terms",
+      "title": "Anatomical terms of muscle",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Anatomical_terms_of_muscle",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["As one muscle contracts, the other relaxes."]
+    },
+    {
+      "id": "skeletal",
+      "title": "Anatomy and Physiology, 7.3 Skeletal Muscle",
+      "publisher": "Open RN, Wisconsin Technical College System (CC BY 4.0)",
+      "url": "https://wtcs.pressbooks.pub/anatphys/chapter/7-3-skeletal-muscle/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Skeletal muscles contract and pull on tendons, which then pull on bones to create movement.",
+        "A muscle with the opposite action of the prime mover is called an antagonist.",
+        "The biceps brachii flexes the forearm, whereas the triceps brachii extends it.",
+        "Tendons are strong bands of dense, regular connective tissue that connect muscles to bones."
+      ]
+    },
+    {
+      "id": "upper",
+      "title": "Muscles of the Upper Extremity",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/muscular/groups/upper.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The pectoralis major, latissimus dorsi, deltoid, and rotator cuff muscles connect to the humerus and move the arm.",
+        "The 20 or more muscles that cause most wrist, hand, and finger movements are located along the forearm."
+      ]
+    },
+    {
+      "id": "bodyparts3d",
+      "title": "BodyParts3D",
+      "publisher": "The Database Center for Life Science",
+      "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/",
+      "accessed": "2026-12-29",
+      "use": "adapted",
+      "quotes": [
+        "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International"
+      ],
+      "license": "cc-by"
+    }
+  ]
+}
