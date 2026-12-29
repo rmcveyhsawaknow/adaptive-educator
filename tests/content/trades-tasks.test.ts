@@ -13,6 +13,7 @@ const COURSES = [
   'cut-and-choose-metals',
   'under-the-car',
   'conduit-and-the-code',
+  'sinks-toilets-water-heaters',
   'measure-to-a-thousandth',
   'find-the-fault',
   'frame-a-wall',

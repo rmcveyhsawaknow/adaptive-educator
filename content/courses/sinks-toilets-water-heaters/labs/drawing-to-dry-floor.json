@@ -1,0 +1,520 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "drawing-to-dry-floor",
+  "minutes": 28,
+  "title": "From the drawing to a dry floor",
+  "summary": "Join a pipe, set a sink and a toilet, test them hard, and make a water heater safe.",
+  "sources": [
+    "drawings",
+    "cement",
+    "p-trap",
+    "traps",
+    "wax",
+    "valve",
+    "relief-pipe",
+    "scalds"
+  ],
+  "guidance": [
+    "guided",
+    "hinted",
+    "independent"
+  ],
+  "skills": [
+    "practical.plumbing.drawing",
+    "practical.plumbing.plastic-pipe",
+    "practical.plumbing.fixtures",
+    "practical.plumbing.water-heater"
+  ],
+  "difficulty": 1.6,
+  "goal": "A small bathroom has to be finished. The large model on its own stand is there to be looked at.\n\n1. *Look.* Cut the large model open. Set the step in which the valve opens. Then look closely at the part that comes off its opening.\n2. *The pipe.* Join a new piece of plastic pipe. You get only one try with each piece. If a joint goes wrong, take a new one.\n3. *The sink.* Open the sheet with the heights. Set the trap, and test the sink with much water.\n4. *The toilet.* It was lifted for the new floor. Now it has to stand firm and dry.\n5. *The water heater.* It stands in the next room, and it is not safe. A family with small children lives here, and there is no mixing valve. Find *both* things that are wrong, put them right, and leave the heater on.\n\nThis workshop leaves some things out. In a real one:\n\n- You wear gloves for primer and cement, and work in fresh air.\n- A joint has to cure before water may run. The label says how long.\n- Before a toilet is lifted, its valve is closed, and the tank and bowl are emptied. Two people lift it.\n- The breaker of an electric heater is switched off and locked, and somebody proves that it is dead.\n- A trained person works on the heater, and finds out why somebody put a cap on.\n- The code of your state says which heights, traps and vents are right. In many places, an inspector looks at the work.\n- Germs can grow in water that is only warm. A plumber can fit a valve that mixes, so that the tank may be hotter.",
+  "materials": [
+    {
+      "id": "model",
+      "name": "Large model",
+      "equipment": "study-model",
+      "model": "relief-valve"
+    },
+    {
+      "id": "glasses",
+      "name": "Safety glasses",
+      "equipment": "safety-glasses"
+    },
+    {
+      "id": "pipe",
+      "name": "Plastic pipe",
+      "equipment": "plastic-pipe"
+    },
+    {
+      "id": "primer",
+      "name": "Primer",
+      "equipment": "pipe-primer"
+    },
+    {
+      "id": "cement",
+      "name": "Pipe cement",
+      "equipment": "pipe-cement"
+    },
+    {
+      "id": "drawing",
+      "name": "Plumbing drawing",
+      "equipment": "plumbing-drawing",
+      "values": {
+        "drain-height": 18,
+        "supply-height": 21,
+        "slope": 0.25
+      }
+    },
+    {
+      "id": "sink",
+      "name": "Sink",
+      "equipment": "wash-basin"
+    },
+    {
+      "id": "toilet",
+      "name": "Toilet",
+      "equipment": "toilet"
+    },
+    {
+      "id": "heater",
+      "name": "Water heater",
+      "equipment": "water-heater"
+    }
+  ],
+  "stages": [
+    {
+      "id": "look",
+      "title": "The large model",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "see-inside",
+          "instruction": "Set the view of the large model to cutaway.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Choose the view in which the front is gone."
+        },
+        {
+          "id": "see-open",
+          "instruction": "Set the step in which the valve opens.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "Red dots run down the pipe in this step.",
+          "feedback": "It is the step in which hot water runs to the floor."
+        },
+        {
+          "id": "find-disc",
+          "instruction": "Look closely at the part that comes off its opening.",
+          "action": "inspect",
+          "target": "model-disc",
+          "check": {
+            "type": "done"
+          },
+          "hint": "A spring pushes against it.",
+          "feedback": "Look into the brass box, at the left end of the spring.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "pipe-stage",
+      "title": "The pipe",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "glasses-on",
+          "instruction": "Put on what protects your eyes.",
+          "action": "wear",
+          "target": "glasses",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They lie with the tools.",
+          "feedback": "Primer can splash."
+        },
+        {
+          "id": "smooth",
+          "instruction": "Get the cut end ready.",
+          "action": "set",
+          "target": "pipe",
+          "check": {
+            "type": "equals",
+            "property": "cut-end",
+            "value": "smooth"
+          },
+          "hint": "What do rough edges do to the cement?",
+          "feedback": "The end is still rough.",
+          "stays": true
+        },
+        {
+          "id": "prime",
+          "instruction": "Soften the plastic.",
+          "action": "use",
+          "target": "pipe",
+          "with": "primer",
+          "check": {
+            "type": "done"
+          },
+          "hint": "This is what the purple liquid is for.",
+          "feedback": "No primer is on the pipe."
+        },
+        {
+          "id": "glue",
+          "instruction": "Put on what joins the parts.",
+          "action": "use",
+          "target": "pipe",
+          "with": "cement",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Do it while the primer is wet.",
+          "feedback": "No cement is on the pipe."
+        },
+        {
+          "id": "turn",
+          "instruction": "Push the pipe in, so that the cement spreads.",
+          "action": "set",
+          "target": "pipe",
+          "check": {
+            "type": "equals",
+            "property": "turn",
+            "value": "quarter-turn"
+          },
+          "hint": "You twist it as you push.",
+          "feedback": "Without a turn, dry stripes stay.",
+          "stays": true
+        },
+        {
+          "id": "hold",
+          "instruction": "Keep it in its place.",
+          "action": "set",
+          "target": "pipe",
+          "check": {
+            "type": "equals",
+            "property": "held",
+            "value": "yes"
+          },
+          "hint": "At least half a minute.",
+          "feedback": "You let go too soon.",
+          "stays": true
+        },
+        {
+          "id": "sound",
+          "instruction": "Look closely at the joint.",
+          "action": "inspect",
+          "target": "pipe",
+          "check": {
+            "type": "equals",
+            "property": "joint",
+            "value": "sound"
+          },
+          "hint": "Look closely at the pipe.",
+          "feedback": "The joint is weak. Take a new pipe, and do each step."
+        }
+      ]
+    },
+    {
+      "id": "sink-stage",
+      "title": "The sink",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "sheet",
+          "instruction": "Open the sheet that shows how high the pipes come out of the wall.",
+          "action": "set",
+          "target": "drawing",
+          "check": {
+            "type": "equals",
+            "property": "sheet",
+            "value": "sink-detail"
+          },
+          "hint": "It shows one wall, with all its sizes.",
+          "feedback": "Think about which view shows this."
+        },
+        {
+          "id": "trap",
+          "instruction": "Choose the trap.",
+          "action": "set",
+          "target": "sink",
+          "check": {
+            "type": "equals",
+            "property": "trap",
+            "value": "right"
+          },
+          "hint": "Where must the water stay?",
+          "feedback": "The bend has to keep water in it.",
+          "stays": true
+        },
+        {
+          "id": "nuts",
+          "instruction": "Fasten the trap.",
+          "action": "set",
+          "target": "sink",
+          "check": {
+            "type": "equals",
+            "property": "slip-nuts",
+            "value": "hand-tight"
+          },
+          "hint": "How tight do nuts of plastic have to be?",
+          "feedback": "The nuts of the trap are loose.",
+          "stays": true
+        },
+        {
+          "id": "close",
+          "instruction": "Get the sink ready for a hard test.",
+          "action": "set",
+          "target": "sink",
+          "check": {
+            "type": "equals",
+            "property": "stopper",
+            "value": "closed"
+          },
+          "hint": "The sink has to be full.",
+          "feedback": "With an open stopper, the sink does not fill."
+        },
+        {
+          "id": "fill",
+          "instruction": "Fill it.",
+          "action": "set",
+          "target": "sink",
+          "check": {
+            "type": "equals",
+            "property": "supply",
+            "value": "on"
+          },
+          "hint": "Open the supply valves.",
+          "feedback": "The sink was not filled."
+        },
+        {
+          "id": "let-out",
+          "instruction": "Let all the water out at once.",
+          "action": "set",
+          "target": "sink",
+          "check": {
+            "type": "equals",
+            "property": "stopper",
+            "value": "open"
+          },
+          "hint": "Open the stopper.",
+          "feedback": "The water is still in the sink."
+        },
+        {
+          "id": "dry",
+          "instruction": "Look closely at the trap and the floor.",
+          "action": "inspect",
+          "target": "sink",
+          "check": {
+            "type": "equals",
+            "property": "leak",
+            "value": "none"
+          },
+          "hint": "Look closely at the sink.",
+          "feedback": "The sink was not tested with much water, it leaks, or its trap keeps no water.",
+          "given": [
+            {
+              "target": "sink",
+              "check": {
+                "type": "equals",
+                "property": "drains",
+                "value": "well"
+              },
+              "feedback": "The trap does not keep its water."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toilet-stage",
+      "title": "The toilet",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "ring",
+          "instruction": "Give the toilet what it needs below.",
+          "action": "set",
+          "target": "toilet",
+          "check": {
+            "type": "equals",
+            "property": "ring",
+            "value": "new"
+          },
+          "hint": "It was lifted before.",
+          "feedback": "The old ring is pressed flat. It does not seal again.",
+          "stays": true
+        },
+        {
+          "id": "bolts",
+          "instruction": "Fasten the toilet.",
+          "action": "set",
+          "target": "toilet",
+          "check": {
+            "type": "equals",
+            "property": "bolts",
+            "value": "evenly"
+          },
+          "hint": "How do you keep the bowl from cracking?",
+          "feedback": "One side is tight, and the other is loose.",
+          "stays": true
+        },
+        {
+          "id": "firm",
+          "instruction": "Look closely at the toilet and its foot.",
+          "action": "inspect",
+          "target": "toilet",
+          "check": {
+            "type": "equals",
+            "property": "leak",
+            "value": false
+          },
+          "hint": "Look closely at the toilet.",
+          "feedback": "Water shows at the foot of the toilet, or nobody has looked."
+        }
+      ]
+    },
+    {
+      "id": "heater-stage",
+      "title": "The water heater",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "off",
+          "instruction": "Make the heater safe to work on.",
+          "action": "set",
+          "target": "heater",
+          "check": {
+            "type": "equals",
+            "property": "power",
+            "value": "off"
+          },
+          "hint": "Live wires sit behind its cover.",
+          "feedback": "The power of the heater was not switched off."
+        },
+        {
+          "id": "cooler",
+          "instruction": "Set a temperature that is safe for a home with small children.",
+          "action": "set",
+          "target": "heater",
+          "check": {
+            "type": "range",
+            "property": "temperature",
+            "min": 100,
+            "max": 120,
+            "unit": "°F"
+          },
+          "hint": "Think of the table with the seconds.",
+          "feedback": "This home has no mixing valve. For such a home, a US safety agency names 120 °F.",
+          "stays": true
+        },
+        {
+          "id": "open",
+          "instruction": "Put the relief pipe right.",
+          "action": "set",
+          "target": "heater",
+          "check": {
+            "type": "equals",
+            "property": "relief-pipe",
+            "value": "open-end"
+          },
+          "hint": "Where does the water go when the valve opens?",
+          "feedback": "The end of the relief pipe is closed.",
+          "stays": true
+        },
+        {
+          "id": "on",
+          "instruction": "Switch the heater on again.",
+          "action": "set",
+          "target": "heater",
+          "check": {
+            "type": "equals",
+            "property": "power",
+            "value": "on"
+          },
+          "hint": "Use the power of the heater.",
+          "feedback": "The heater is still off.",
+          "stays": true
+        },
+        {
+          "id": "safe",
+          "instruction": "Look closely at the heater before you leave.",
+          "action": "inspect",
+          "target": "heater",
+          "check": {
+            "type": "equals",
+            "property": "safe",
+            "value": true
+          },
+          "hint": "Look closely at the heater.",
+          "feedback": "Nobody has looked, the water is too hot, or the relief pipe is closed."
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "no-primer",
+      "name": "Putting on cement without primer",
+      "severity": "caution",
+      "teaching": "Without primer, the plastic stays hard, and the joint gets weak. Wipe on the primer first.",
+      "rule": {
+        "type": "require-before",
+        "step": "prime",
+        "before": "glue"
+      },
+      "sources": [
+        "cement"
+      ]
+    },
+    {
+      "id": "loose-water",
+      "name": "Opening the valves before the trap is tight",
+      "severity": "caution",
+      "teaching": "The water would run into the cupboard. Set the trap, and tighten its nuts first.",
+      "rule": {
+        "type": "require-before",
+        "step": "nuts",
+        "before": "fill",
+        "exact": true
+      },
+      "sources": [
+        "p-trap"
+      ]
+    },
+    {
+      "id": "heat-closed",
+      "name": "Switching the heater on with a cap on its relief pipe",
+      "severity": "danger",
+      "teaching": "If the water gets too hot now, it has no way out, and the tank can explode. Open the end of the pipe first.",
+      "rule": {
+        "type": "require-before",
+        "step": "open",
+        "before": "on",
+        "exact": true
+      },
+      "sources": [
+        "valve",
+        "relief-pipe"
+      ]
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.5,
+      "order": 0.15,
+      "safety": 0.35,
+      "time": 0
+    },
+    "targetMinutes": 26,
+    "passScore": 0.75
+  }
+}

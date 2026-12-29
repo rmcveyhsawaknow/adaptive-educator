@@ -1125,7 +1125,11 @@ describe('a conduit, and a box that has to be dead', () => {
       )
       const world = await openWorld(roomFor(environment).room, request)
       const task = new TaskSession(world, { procedure: item })
-      const nobody = { step: undefined, check: () => {}, isDone: () => false } as unknown as ProcedureSession
+      const nobody = {
+        step: undefined,
+        check: () => {},
+        isDone: () => false,
+      } as unknown as ProcedureSession
       for (const step of item.stages.flatMap(({ steps }) => steps)) {
         if (step.id !== wrong) doStep(world, nobody, step, piecesOf(item.materials, step.target))
         else if (wrong === 't-second') {
@@ -1146,5 +1150,58 @@ describe('a conduit, and a box that has to be dead', () => {
     act('glasses', 'place')
     attempt(`${p}dead`)
     expect((task ?? session).alarm?.name).toMatch(/without safety glasses/)
+  })
+})
+
+// #1115: a bathroom, and the heater in the next room.
+describe('a bathroom and its water heater', () => {
+  const PLACES = [
+    ['drawing-to-dry-floor', ''],
+    ['check-bath-task', 't-'],
+  ] as const
+  const COURSE = 'sinks-toilets-water-heaters'
+  it('notices cement on a pipe without primer', async () => {
+    const { session, to, attempt } = await start(COURSE, 'drawing-to-dry-floor')
+    to('prime')
+    attempt('glue')
+    expect(session.alarm?.name).toMatch(/without primer/)
+  })
+  it.each(PLACES)('stops each unsafe move in %s', async (id, p) => {
+    for (const [at, move, name] of [
+      ['nuts', 'fill', /before the trap is tight/],
+      ['open', 'on', /with a cap on its relief pipe/],
+    ] as const) {
+      const { session, task, to, attempt } = await start(COURSE, id)
+      to(p + at)
+      attempt(p + move)
+      expect((task ?? session).alarm?.name, move).toMatch(name)
+    }
+  })
+  it.each(PLACES)('does not accept a heater that was made too hot again in %s', async (id, p) => {
+    const { session, task, world, to, act, attempt } = await start(COURSE, id)
+    to(`${p}safe`)
+    act('heater', 'set', 'power', 'off')
+    world.pointAt('heater')
+    world.set('heater', 'temperature', 140)
+    act('heater', 'set', 'power', 'on')
+    expect(world.value('heater', 'safe')).toBe(false)
+    attempt(`${p}safe`)
+    expect(session.isDone(`${p}safe`)).toBe(false)
+    if (task) expect(task.passed).not.toContain('t-safe')
+  })
+  it.each(PLACES)('does not accept a sink without water in its trap in %s', async (id, p) => {
+    const { session, world, to, act, attempt } = await start(COURSE, id)
+    to(`${p}trap`)
+    act('sink', 'set', 'trap', 'flat')
+    for (const step of ['nuts', 'close', 'fill', 'let-out', 'dry']) attempt(p + step)
+    expect(world.value('sink', 'drains')).not.toBe('well')
+    expect(session.isDone(`${p}dry`)).toBe(false)
+  })
+  it.each(PLACES)('stops a learner who closes the relief pipe again in %s', async (id, p) => {
+    const { session, task, to, act, attempt } = await start(COURSE, id)
+    to(`${p}on`)
+    act('heater', 'set', 'relief-pipe', 'capped')
+    attempt(`${p}on`)
+    expect((task ?? session).alarm?.name).toMatch(/with a cap on its relief pipe/)
   })
 })

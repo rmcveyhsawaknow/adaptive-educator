@@ -1,0 +1,412 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-valve-that-saves-the-house",
+  "title": "The valve that saves the house",
+  "summary": "See what a relief valve does, and set a safe temperature.",
+  "skills": [
+    "practical.plumbing.water-heater"
+  ],
+  "modalities": [
+    "read",
+    "watch",
+    "interact"
+  ],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-trap",
+        "type": "choice",
+        "skills": [
+          "practical.plumbing.fixtures"
+        ],
+        "prompt": "What keeps sewer gas out of a bathroom?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the lid of the toilet",
+            "feedback": "Gas goes around it."
+          },
+          {
+            "id": "b",
+            "text": "the paint on the pipes",
+            "feedback": "Gas comes through open drains."
+          },
+          {
+            "id": "c",
+            "text": "water in the bend of each drain"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What stays in the bend?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each trap keeps a little water.",
+        "difficulty": 1.2,
+        "sources": [
+          "traps"
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A dry floor",
+      "body": "Water drips from a pipe beside the water heater. It is annoying. So Ben’s uncle screws a cap on the pipe. The floor is dry. And the heater has just become the most dangerous thing in the house."
+    },
+    {
+      "id": "heat",
+      "type": "scene",
+      "title": "Hot above, cold below",
+      "cue": "show",
+      "target": "relief-valve",
+      "model": "relief-valve",
+      "view": "cutaway",
+      "step": "heat",
+      "body": "Here is an electric water heater, cut open. Two **elements** heat the water. Hot water rises. So the hot water is at the top, and the cold water at the bottom.",
+      "sources": [
+        "heater"
+      ]
+    },
+    {
+      "id": "use",
+      "type": "scene",
+      "title": "While you shower",
+      "cue": "show",
+      "target": "relief-valve",
+      "model": "relief-valve",
+      "view": "cutaway",
+      "step": "use",
+      "body": "Somebody takes a shower. Hot water leaves at the top. Cold water comes in through a long tube, the **dip tube**. It ends near the bottom, so the cold water does not mix with the hot water above.",
+      "sources": [
+        "heater"
+      ]
+    },
+    {
+      "id": "too-hot",
+      "type": "scene",
+      "title": "When it does not stop",
+      "cue": "show",
+      "target": "relief-valve",
+      "model": "relief-valve",
+      "view": "cutaway",
+      "step": "too-hot",
+      "body": "A **thermostat** switches the elements off when the water is hot enough. What if it fails? The water gets hotter and hotter. Water that gets hot needs *more space*. But the tank is full. So the pressure rises.",
+      "sources": [
+        "valve"
+      ]
+    },
+    {
+      "id": "opens",
+      "type": "scene",
+      "title": "The valve opens",
+      "cue": "show",
+      "target": "relief-valve",
+      "model": "relief-valve",
+      "view": "cutaway",
+      "step": "opens",
+      "body": "Now the **relief valve** has its great moment. At about 210 °F, or 99 °C, it opens. It also opens when the pressure is above its limit, often 150 psi, about 10 bar. Hot water runs out through a pipe to the floor. The tank stays whole.",
+      "sources": [
+        "valve"
+      ]
+    },
+    {
+      "id": "capped",
+      "type": "scene",
+      "title": "Never close this pipe",
+      "cue": "show",
+      "target": "relief-valve",
+      "model": "relief-valve",
+      "view": "cutaway",
+      "step": "capped",
+      "body": "And with a cap on the pipe? The valve opens, but the water can go nowhere. The tank can *explode*.\n\nSo the US model codes say: the pipe ends open, at most 6 inches above the floor. It has no thread at its end, so that nobody can screw a cap on. And it may not be thinner than the opening of the valve.",
+      "sources": [
+        "valve",
+        "relief-pipe"
+      ]
+    },
+    {
+      "id": "drip",
+      "type": "text",
+      "title": "A valve that drips",
+      "body": "What if it drips? Then the valve is telling you something. It may be worn, or the pressure may be too high. Do *not* close it, and do not open it to look: the water behind it can burn you. Call a plumber.",
+      "sources": [
+        "valve",
+        "relief-pipe"
+      ]
+    },
+    {
+      "id": "burn",
+      "type": "text",
+      "title": "How fast water burns",
+      "body": "Hot water hurts more people than you think. This is how fast it burns an adult badly:\n\n| Water | Time |\n| --- | --- |\n| 150 °F (66 °C) | 2 seconds |\n| 140 °F (60 °C) | 6 seconds |\n| 130 °F (54 °C) | 30 seconds |\n| 120 °F (49 °C) | 5 minutes |\n\nMost of the people who are hurt or killed are old, or children under five.",
+      "sources": [
+        "scalds"
+      ]
+    },
+    {
+      "id": "set",
+      "type": "text",
+      "title": "120 or 140?",
+      "body": "So how hot? For homes in the US, a safety agency asks everybody to choose *120 °F*, or 49 °C.\n\nBut germs called **Legionella** like warm water. In Canada, a rule for new tanks asks for 140 °F, or 60 °C, *together with* a valve that mixes in cold water before the tap. Large buildings do this, too. Never turn up the heat without such a valve.",
+      "sources": [
+        "scalds",
+        "germs",
+        "canada"
+      ]
+    },
+    {
+      "id": "who",
+      "type": "text",
+      "title": "Who does what",
+      "body": "A person at home may look at the temperature and the open end of the pipe. All else is for trained people: live wires sit behind the covers, and gas heaters burn gas and make fumes. Before anybody works on an electric heater, its breaker is off and locked.",
+      "sources": [
+        "valve"
+      ]
+    },
+    {
+      "id": "trade",
+      "type": "text",
+      "title": "How people get in",
+      "body": "Who becomes a plumber? In Texas, a **journeyman** plumber needs 8,000 hours of work in the trade and has to pass a test. Before, you register as an **apprentice**. In Ontario, in Canada, the training has 9,000 hours, about five years. Part of it is school. There, nobody may work as a plumber without the right papers.\n\nRules differ from state to state. Apprentices earn money while they learn. Ask your state, or a plumber near you.",
+      "sources": [
+        "texas",
+        "ontario",
+        "apprentice"
+      ]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A tap mixes 3 gallons of hot water at 140 °F with 1 gallon of cold water at 60 °F. How warm is the mix?",
+      "work": [
+        "Hot: 3 × 140 = 420. Cold: 1 × 60 = 60.",
+        "420 + 60 = 480, for 4 gallons.",
+        "480 ÷ 4 = 120."
+      ],
+      "answer": "120 °F."
+    },
+    {
+      "id": "try-valve",
+      "type": "check",
+      "title": "The relief pipe",
+      "item": {
+        "id": "cap-drip",
+        "type": "choice",
+        "skills": [
+          "practical.plumbing.water-heater"
+        ],
+        "prompt": "The relief pipe drips into a bucket. Your neighbor wants to close it with a cap. What do you say?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Leave it open, and call a plumber.”"
+          },
+          {
+            "id": "b",
+            "text": "“Good idea, but use a strong cap.”",
+            "feedback": "A strong cap makes it worse."
+          },
+          {
+            "id": "c",
+            "text": "“Close it only at night, and open it in the morning.”",
+            "feedback": "The danger does not wait for the day."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What happens when the valve opens?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The pipe is the only way out for water that is too hot.",
+        "difficulty": 1.5,
+        "sources": [
+          "relief-pipe",
+          "valve"
+        ]
+      },
+      "others": [
+        {
+          "id": "pipe-end",
+          "type": "numeric",
+          "skills": [
+            "practical.plumbing.water-heater"
+          ],
+          "prompt": "A relief valve sits 58 inches above the floor. Its pipe has to end 6 inches above the floor or lower. How many inches long must the pipe be at least?",
+          "answer": 52,
+          "unit": "in",
+          "hints": [
+            {
+              "text": "How far may the end stay above the floor?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "58 − 6 = 52.",
+          "difficulty": 2.0,
+          "sources": [
+            "relief-pipe"
+          ],
+          "mistakes": [
+            {
+              "answer": 64,
+              "feedback": "You added. The end is above the floor."
+            }
+          ]
+        },
+        {
+          "id": "why-press",
+          "type": "choice",
+          "skills": [
+            "practical.plumbing.water-heater"
+          ],
+          "prompt": "Why does the pressure rise when a full, closed tank gets hotter?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Because hot water is heavier.",
+              "feedback": "It is lighter, in fact."
+            },
+            {
+              "id": "b",
+              "text": "Because hot water needs more space."
+            },
+            {
+              "id": "c",
+              "text": "Because more cold water flows in from the street.",
+              "feedback": "A higher pressure in the tank keeps it out."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does water do when it gets hot?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The tank cannot grow with the water.",
+          "difficulty": 2.5,
+          "sources": [
+            "valve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-hot",
+      "type": "check",
+      "title": "How hot?",
+      "item": {
+        "id": "turn-up",
+        "type": "choice",
+        "skills": [
+          "practical.plumbing.water-heater"
+        ],
+        "prompt": "A family has a small child. The shower runs cold too soon, so they turn the heater to 145 °F. There is no mixing valve. What is the danger?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The heater uses less power now.",
+            "feedback": "It uses more, and that is not the danger."
+          },
+          {
+            "id": "b",
+            "text": "The child can be burned badly within seconds."
+          },
+          {
+            "id": "c",
+            "text": "The water gets too much pressure in the shower.",
+            "feedback": "Not from this change."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look at the table.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "At 140 °F, six seconds are enough for an adult.",
+        "difficulty": 2.0,
+        "sources": [
+          "scalds"
+        ]
+      },
+      "others": [
+        {
+          "id": "mix",
+          "type": "numeric",
+          "skills": [
+            "practical.plumbing.water-heater"
+          ],
+          "prompt": "A valve mixes 2 gallons at 140 °F with 2 gallons at 70 °F. How warm is the mix, in °F?",
+          "answer": 105,
+          "unit": "°F",
+          "hints": [
+            {
+              "text": "Both parts are the same size.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 × 140 + 2 × 70 = 420, and 420 ÷ 4 = 105.",
+          "difficulty": 2.5,
+          "mistakes": [
+            {
+              "answer": 210,
+              "feedback": "You added the temperatures."
+            }
+          ]
+        },
+        {
+          "id": "canada-rule",
+          "type": "choice",
+          "skills": [
+            "practical.plumbing.water-heater"
+          ],
+          "prompt": "Water is stored at 140 °F in a hotel. How can the guests shower safely?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They have to be quick.",
+              "feedback": "Six seconds are enough for a burn."
+            },
+            {
+              "id": "b",
+              "text": "It is not possible.",
+              "feedback": "It is done every day."
+            },
+            {
+              "id": "c",
+              "text": "A valve mixes in cold water before the tap."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What stands between the tank and the tap?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The hot tank keeps germs down, and the valve protects the skin.",
+          "difficulty": 1.5,
+          "sources": [
+            "canada",
+            "germs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now you do it all. In the lab, you read a drawing, join a pipe, set a sink and a toilet, and make a heater safe."
+    }
+  ]
+}
