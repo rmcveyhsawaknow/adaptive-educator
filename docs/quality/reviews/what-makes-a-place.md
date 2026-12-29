@@ -1,7 +1,7 @@
 # Review of What makes a place
 
 - Verdict: passed
-- Fingerprint: d8a95ca42f1c2eeb
+- Fingerprint: a9e4106f2b516f50
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -39,4 +39,4 @@ These points can wait:
 
 ## Later changes
 
-None yet.
+- 2026-12-29, [#1349](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1349), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd): The [state evaluation](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340) found points that the first review had missed. The question on millet shows the main foods on the map of climates now. The dots and colors of the new picture were compared with the two older maps. One reply spoke of a table where there is a map. The course was played again in 3D and flat.
