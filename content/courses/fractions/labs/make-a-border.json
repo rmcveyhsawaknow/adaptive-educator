@@ -154,8 +154,8 @@
       ]
     },
     {
-      "id": "build",
-      "title": "Build the border",
+      "id": "plan",
+      "title": "Plan the border",
       "ordered": true,
       "steps": [
         {
@@ -172,29 +172,43 @@
           "hint": "Change the half inch of strip A to eighths. Then add the wholes and the eighths.",
           "feedback": "Strip A is $1\\frac{4}{8}$ inches, and strip B is $2\\frac{3}{8}$ inches. Add the wholes. Then add the eighths.",
           "find": true
-        },
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "title": "Lay strips A and B",
+      "ordered": false,
+      "steps": [
         {
           "id": "place-a",
-          "instruction": "Place strip A at the left end of the card.",
+          "instruction": "Place strip A on the card, end to end with strip B.",
           "action": "place",
           "target": "strip-a",
           "to": "card",
           "check": {
             "type": "done"
           },
-          "hint": "Line up the left ends."
+          "hint": "Start at an end of the card. The strips touch and do not overlap."
         },
         {
           "id": "place-b",
-          "instruction": "Place strip B next to strip A.",
+          "instruction": "Place strip B on the card, end to end with strip A.",
           "action": "place",
           "target": "strip-b",
           "to": "card",
           "check": {
             "type": "done"
           },
-          "hint": "The ends should touch."
-        },
+          "hint": "Start at an end of the card. The strips touch and do not overlap."
+        }
+      ]
+    },
+    {
+      "id": "last-strip",
+      "title": "Close the gap",
+      "ordered": true,
+      "steps": [
         {
           "id": "place-last",
           "instruction": "Place the strip that fits the bare part of the edge.",
@@ -207,7 +221,8 @@
             "value": 1
           },
           "hint": "Work out how much is bare first. Look at your marker. How far is it from there to 5?",
-          "feedback": "Strips A and B make $3\\frac{7}{8}$ inches. The bare part is $5 - 3\\frac{7}{8}$. Which strip is that long?"
+          "feedback": "Strips A and B make $3\\frac{7}{8}$ inches. The bare part is $5 - 3\\frac{7}{8}$. Which strip is that long?",
+          "find": true
         }
       ]
     },
@@ -229,7 +244,7 @@
             "max": 5.03,
             "unit": "in"
           },
-          "hint": "Measure from the left end of strip A to the right end of the last strip.",
+          "hint": "Pick up the ruler, and measure the card with it. The three strips should reach from end to end.",
           "feedback": "If it is longer or shorter than 5 inches, check the last strip first."
         }
       ]
