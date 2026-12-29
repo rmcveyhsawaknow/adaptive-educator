@@ -1,0 +1,329 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-a-forecast",
+  "title": "Read a forecast",
+  "summary": "Read a climate forecast with its range, and say what makes the range wide.",
+  "skills": ["science.earth.climate-forecast"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-single",
+        "type": "choice",
+        "skills": ["science.earth.climate-change"],
+        "prompt": "One very cold winter in your town: what does it say about the climate of the Earth?",
+        "options": [
+          {
+            "id": "a",
+            "text": "very little, because it is one place and one season"
+          },
+          {
+            "id": "b",
+            "text": "that the climate of the whole Earth is getting colder",
+            "feedback": "One winter is weather."
+          },
+          {
+            "id": "c",
+            "text": "that the measurements are wrong",
+            "feedback": "A cold winter fits into a warming world."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Weather or climate?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A trend needs many places and many years.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Not one number, but a range",
+      "body": "“How warm will it be when I am old?” Nobody can give you one number. But scientists can say much more than “we do not know.” They give a *range*, and they say what it depends on. Reading such a range is a skill for life: doctors, banks and weather services speak this way, too."
+    },
+    {
+      "id": "how",
+      "type": "text",
+      "title": "How a climate model works",
+      "body": "A climate model cuts the air and the sea into boxes. For each box, a computer works out how heat, water and wind move to the next ones, step by step. The rules are the laws of physics. Then comes a test: start the model in the past, and see if it finds the climate that people really measured.",
+      "sources": ["how-models"]
+    },
+    {
+      "id": "checked",
+      "type": "text",
+      "title": "Were old forecasts right?",
+      "body": "Old forecasts can be checked, too. A study looked at 17 forecasts that were made between 1970 and 2007. Ten of them came close to the warming that was then measured. Some of the others had the physics right, but had guessed wrongly how much gas people would give off. With the true amounts of gas put in, 14 of the 17 came close.",
+      "sources": ["models-right"]
+    },
+    {
+      "id": "ranges",
+      "type": "image",
+      "title": "Three stories, three ranges",
+      "image": {
+        "src": "media/ranges.svg",
+        "alt": "Bars for warming until about 2090. Very low emissions: 1.0 to 1.8 °C. Middle: 2.1 to 3.5 °C. Very high: 3.3 to 5.7 °C."
+      },
+      "body": "Here is a forecast for the years 2081 to 2100: how much warmer the Earth will be than around 1850 to 1900. Each bar is for another *story* of what people will do. In the first one, we soon stop giving off more than is taken up. In the last one, we burn much more than today. If people follow a story, the warming will *very likely* lie inside its bar.",
+      "sources": ["ipcc"]
+    },
+    {
+      "id": "two-kinds",
+      "type": "text",
+      "title": "Two kinds of not knowing",
+      "body": "See two kinds of “we do not know.” *Between* the bars, the question is what people will do. That is a choice, and no computer can work it out. *Within* a bar, the question is how strongly the Earth answers, for example how clouds will change. Better science can make this part smaller.",
+      "sources": ["ipcc"]
+    },
+    {
+      "id": "uneven",
+      "type": "text",
+      "title": "Not the same everywhere",
+      "body": "The world number is an average. Land warms more than the sea: in 2011 to 2020, land was about 1.6 °C warmer than around 1850 to 1900, and the sea about 0.9 °C. Rain changes, too. The heaviest rain in a day gets about 7 percent heavier for each degree. So what matters for a town is the forecast for its own place.",
+      "sources": ["ipcc"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Use a forecast",
+      "problem": "The heaviest rain in a made-up town brings 100 mm in a day. The world gets 2 °C warmer. How heavy is it then, at about 7 percent more for each degree?",
+      "work": [
+        "7 percent for each degree, 2 degrees: about 14 percent.",
+        "14 percent of 100 mm is 14 mm.",
+        "100 + 14 = 114"
+      ],
+      "answer": "It brings about 114 mm in a day. That is a careful estimate: a single storm can be weaker or stronger.",
+      "sources": ["ipcc"]
+    },
+    {
+      "id": "try-range",
+      "type": "check",
+      "title": "Read the range",
+      "item": {
+        "id": "range-overlap",
+        "type": "choice",
+        "skills": ["science.earth.climate-forecast"],
+        "prompt": "Look at the bars. The middle story reaches from 2.1 to 3.5 °C, and the very high one from 3.3 to 5.7 °C. What does this tell us?",
+        "image": {
+          "src": "media/ranges.svg",
+          "alt": "Bars for warming until about 2090. Very low emissions: 1.0 to 1.8 °C. Middle: 2.1 to 3.5 °C. Very high: 3.3 to 5.7 °C."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Both stories lead to the same warming.",
+            "feedback": "They share only a small piece."
+          },
+          {
+            "id": "b",
+            "text": "The very high story is certain to be warmer by 3 °C.",
+            "feedback": "A range does not give one certain difference."
+          },
+          {
+            "id": "c",
+            "text": "The very high story is warmer in nearly all cases."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How much of the two bars overlaps?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The two bars overlap only between 3.3 and 3.5 °C.",
+        "difficulty": 2.0,
+        "sources": ["ipcc"]
+      },
+      "others": [
+        {
+          "id": "range-read",
+          "type": "choice",
+          "skills": ["science.earth.climate-forecast"],
+          "prompt": "What does a range from 1.0 to 1.8 °C mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It gets 1.0 °C warmer in summer and 1.8 °C warmer in winter.",
+              "feedback": "The range is for the average of the whole year."
+            },
+            {
+              "id": "b",
+              "text": "The warming will very likely lie between these two numbers."
+            },
+            {
+              "id": "c",
+              "text": "Scientists have measured two different results.",
+              "feedback": "It is a forecast, and not a measurement."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is it one result, or the space for the result?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A range says between which numbers the result should lie.",
+          "difficulty": 1.55,
+          "sources": ["ipcc"]
+        },
+        {
+          "id": "range-smaller",
+          "type": "choice",
+          "skills": ["science.earth.climate-forecast"],
+          "prompt": "Which step chooses *between* the bars, and does not make a bar narrower?",
+          "options": [
+            {
+              "id": "a",
+              "text": "deciding how much coal we will burn"
+            },
+            {
+              "id": "b",
+              "text": "measuring clouds better from space",
+              "feedback": "This makes the answer of the Earth clearer."
+            },
+            {
+              "id": "c",
+              "text": "testing models on the climate of the past",
+              "feedback": "This shows which models answer as the real Earth does."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one is a choice, and not a question of science?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A decision chooses between the bars. It does not tell how strongly the Earth answers.",
+          "difficulty": 2.45,
+          "sources": ["ipcc"]
+        }
+      ]
+    },
+    {
+      "id": "try-trust",
+      "type": "check",
+      "title": "Can we trust it?",
+      "item": {
+        "id": "trust-test",
+        "type": "choice",
+        "skills": ["science.earth.climate-forecast"],
+        "prompt": "Why do scientists let a climate model work out the *past*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The past is easier to work out than the future.",
+            "feedback": "For the model, both are the same work."
+          },
+          {
+            "id": "b",
+            "text": "They can compare its answer with measurements."
+          },
+          {
+            "id": "c",
+            "text": "They want to know what people did wrong in those years.",
+            "feedback": "Nobody can do this."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do we have for the past, but not for the future?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If a model gets the past wrong, it should not be trusted for the future.",
+        "difficulty": 2.0,
+        "sources": ["models-right"]
+      },
+      "others": [
+        {
+          "id": "rain-more",
+          "type": "numeric",
+          "skills": ["science.earth.climate-forecast"],
+          "prompt": "The heaviest rain in a made-up place brings 200 mm in a day. It gets about 7 percent heavier for each degree of warming. How many mm more does it bring at 1 °C of warming?",
+          "answer": 14,
+          "unit": "mm",
+          "hints": [
+            {
+              "text": "What is 1 percent of 200?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "7 percent of 200 are 14.",
+          "difficulty": 1.55,
+          "mistakes": [
+            {
+              "answer": 214,
+              "feedback": "This is the whole rain. How much *more* is it than before?"
+            },
+            {
+              "answer": 7,
+              "feedback": "This is the percent. What is 7 percent of 200 mm?"
+            }
+          ]
+        },
+        {
+          "id": "trust-gas",
+          "type": "choice",
+          "skills": ["science.earth.climate-forecast"],
+          "prompt": "A forecast from 1988 said that it would get warmer than it really did. It had assumed that people would give off more gas than they did. How can you test its *physics* fairly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Throw it away, because its number was wrong.",
+              "feedback": "Then you mix up two different mistakes."
+            },
+            {
+              "id": "b",
+              "text": "Wait another 30 years without changing anything in it.",
+              "feedback": "The wrong amount of gas would stay in it."
+            },
+            {
+              "id": "c",
+              "text": "Put in the true amount of gas, and compare again."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What was wrong: the rules, or what was put in?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Then only the physics is left to be tested.",
+          "difficulty": 2.45,
+          "sources": ["models-right"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Weather and climate",
+      "problem": "A neighbor says: “They can’t even tell me the weather in two weeks. How can they know the climate in 2090?” What do you answer? Think first. Then open the answer and compare.",
+      "work": [
+        "What is the difference between one day and an average?",
+        "Can you say today which season will be warmer?"
+      ],
+      "answer": "One answer: “A forecast for one day needs every detail. A climate forecast is about the average of many years, and this depends on how much energy comes in and goes out. I live north of the equator. In January, I can’t tell you the weather of July 5. But I am sure that July will be warmer than January.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you make a forecast for one place: how high will the sea stand at a town?"
+    }
+  ]
+}

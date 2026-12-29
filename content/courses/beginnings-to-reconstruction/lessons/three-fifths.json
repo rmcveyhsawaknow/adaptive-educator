@@ -1,0 +1,313 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "three-fifths",
+  "title": "Three fifths",
+  "summary": "Follow the causes and the hidden effects of one rule in the Constitution.",
+  "skills": ["social-studies.history.tangled-causes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "variant": "we-the-people",
+    "bay": "people"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-effect",
+        "type": "choice",
+        "skills": ["social-studies.history.causes-effects"],
+        "prompt": "What makes one event the *cause* of another?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It came before the other one.",
+            "feedback": "This is not enough. Many things come before."
+          },
+          {
+            "id": "b",
+            "text": "It is named on the same page of a history book as the other one.",
+            "feedback": "This says nothing about causes."
+          },
+          {
+            "id": "c",
+            "text": "Without it, the other would hardly have happened so."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Does everything that comes before also cause something?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A cause must come first, but it must also make a difference.",
+        "difficulty": 1.25
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Who counts?",
+      "body": "In the summer of 1787, men from the states met in Philadelphia to write a Constitution. States with more people were to have more seats in the House of Representatives. But whom do you count? Hundreds of thousands of people were held in slavery. They could not vote, and no one asked them.",
+      "sources": ["constitution", "gin-prologue"]
+    },
+    {
+      "id": "deal",
+      "type": "text",
+      "title": "A deal",
+      "body": "Delegates from the lower South wanted enslaved people counted, since this would give their states more seats. Several others were against it. In the end, they made a deal. For seats, a state could count all free people and “three fifths of all other Persons.” Native people who paid no taxes were not counted at all. The word “slavery” does not stand there, but everyone knew who was meant.",
+      "sources": ["clause", "constitution"]
+    },
+    {
+      "id": "not-value",
+      "type": "text",
+      "title": "What the rule did",
+      "body": "Many people think that this rule said how much a person was “worth.” It did something else: it shared out *power*. Enslaved people got nothing from it: no vote, no voice, no part of a right. The more people were held in slavery in a state, the more seats its *free* voters got."
+    },
+    {
+      "id": "calc",
+      "type": "image",
+      "title": "Do the math",
+      "image": {
+        "src": "media/count-it.svg",
+        "alt": "Made-up table. North: 320,000 free, 0 enslaved, 320,000 counted. South: 200,000 free, 200,000 enslaved, 320,000 counted."
+      },
+      "body": "Look at two made-up states. In the South, three fifths of 200,000 are 120,000. 200,000 + 120,000 = 320,000. So both states count the same, although far fewer people in the South were free. Suppose there is 1 seat for each 40,000 counted: both get *8 seats*. With free people only, the South would get 5."
+    },
+    {
+      "id": "effects",
+      "type": "text",
+      "title": "Effects of an effect",
+      "body": "In real life, four southern states got a total of eleven more representatives through this rule in 1793. And it went further. The number of votes that a state has when the president is elected depends on its seats. So the rule reached into the White House, too. An effect can have effects of its own.",
+      "sources": ["clause-effect", "constitution"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Seats for whom?",
+      "problem": "A made-up state has 90,000 free people and 50,000 enslaved people. There is 1 seat for each 30,000 counted. How many seats does it get through the rule, and how many would it get for free people only?",
+      "work": [
+        "Three fifths of 50,000: divide by 5, times 3. This is 30,000.",
+        "Counted: 90,000 + 30,000 = 120,000. 120,000 ÷ 30,000 = 4 seats.",
+        "Free people only: 90,000 ÷ 30,000 = 3 seats."
+      ],
+      "answer": "It gets 4 seats and not 3. The extra seat goes to those who hold people in slavery, not to the people who are counted for it."
+    },
+    {
+      "id": "try-count",
+      "type": "check",
+      "title": "Count and compare",
+      "item": {
+        "id": "count-state",
+        "type": "numeric",
+        "skills": ["social-studies.history.tangled-causes"],
+        "prompt": "A made-up state has 150,000 free people and 100,000 enslaved people. How many does it count for seats under the three-fifths rule?",
+        "answer": 210000,
+        "unit": "people",
+        "hints": [
+          {
+            "text": "First work out three fifths of 100,000.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Three fifths of 100,000 are 60,000. 150,000 + 60,000 = 210,000.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 250000,
+            "feedback": "You counted everyone in full."
+          },
+          {
+            "answer": 150000,
+            "feedback": "You left out the three fifths."
+          },
+          {
+            "answer": 60000,
+            "feedback": "This is only the three fifths. Add the free people."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "count-gain",
+          "type": "choice",
+          "skills": ["social-studies.history.tangled-causes"],
+          "prompt": "Who gained power through the three-fifths rule?",
+          "options": [
+            {
+              "id": "a",
+              "text": "free voters in states with slavery"
+            },
+            {
+              "id": "b",
+              "text": "the people who were held in slavery",
+              "feedback": "They had no vote and no seat."
+            },
+            {
+              "id": "c",
+              "text": "free voters in states without slavery",
+              "feedback": "Their share of the power got smaller."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who voted for the people in these seats?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "More seats for the same number of free people means more power for each of them.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "count-extra",
+          "type": "numeric",
+          "skills": ["social-studies.history.tangled-causes"],
+          "prompt": "A made-up state has 240,000 free people and 100,000 enslaved people. There is 1 seat for each 30,000 counted. How many seats does it get *more* than for its free people only?",
+          "answer": 2,
+          "unit": "seats",
+          "hints": [
+            {
+              "text": "Work out the seats with the rule and without it.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With the rule: 240,000 + 60,000 = 300,000, so 10 seats. Free only: 8 seats. 10 − 8 = 2.",
+          "difficulty": 2.45,
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "This is the number with the rule. How many of these are extra?"
+            },
+            {
+              "answer": 8,
+              "feedback": "This is the number for free people only."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-effects",
+      "type": "check",
+      "title": "Follow the effects",
+      "item": {
+        "id": "effects-president",
+        "type": "choice",
+        "skills": ["social-studies.history.tangled-causes"],
+        "prompt": "How did a rule about the *House* also change who became *president*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The House chooses the president each time.",
+            "feedback": "It does so only in special cases."
+          },
+          {
+            "id": "b",
+            "text": "The electoral votes of a state depend on its seats."
+          },
+          {
+            "id": "c",
+            "text": "The president always has to come from the state with the most people.",
+            "feedback": "There is no such rule."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does the number of electors depend on?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each state has as many electors as it has senators and representatives. More seats mean more electors.",
+        "difficulty": 2.0,
+        "sources": ["constitution"]
+      },
+      "others": [
+        {
+          "id": "effects-cause",
+          "type": "choice",
+          "skills": ["social-studies.history.tangled-causes"],
+          "prompt": "Why did delegates from the lower South want enslaved people counted?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They wanted to give them the vote.",
+              "feedback": "Nobody at the table asked for this."
+            },
+            {
+              "id": "b",
+              "text": "They wanted to pay more taxes.",
+              "feedback": "More taxes were not what they were after."
+            },
+            {
+              "id": "c",
+              "text": "It would give their states more seats."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What were the seats for?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Seats in the House mean power over laws, also over laws on slavery.",
+          "difficulty": 1.55,
+          "sources": ["clause"]
+        },
+        {
+          "id": "effects-chain",
+          "type": "order",
+          "skills": ["social-studies.history.tangled-causes"],
+          "prompt": "Put this chain of causes and effects in order.",
+          "entries": [
+            {
+              "id": "count",
+              "text": "The Constitution counts three fifths of the enslaved people."
+            },
+            {
+              "id": "seats",
+              "text": "States with slavery get more seats in the House."
+            },
+            {
+              "id": "votes",
+              "text": "They have more votes in Congress than their free people alone would give them."
+            },
+            {
+              "id": "laws",
+              "text": "Laws against slavery are harder to pass."
+            }
+          ],
+          "hints": [
+            {
+              "text": "What did the rule change first?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each step makes the next one possible. A deal over numbers helped to guard slavery for decades.",
+          "difficulty": 2.45,
+          "sources": ["clause", "clause-effect"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your answer",
+      "problem": "A friend says: “The three-fifths rule was good for enslaved people, because it counted them at least in part.” What do you answer? Think first. Then open the answer and compare.",
+      "work": ["Who got the seats?", "What did enslaved people get?"],
+      "answer": "One answer: “It did not help them. They still had no vote and no rights. The rule gave extra seats to states with slavery, and the free voters there used these seats. It even gave more power to those who wanted to keep slavery. If they had not been counted at all, these states would have had less power.”",
+      "sources": ["clause", "clause-effect"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you open a small machine. It made some people rich, and it made slavery grow."
+    }
+  ]
+}

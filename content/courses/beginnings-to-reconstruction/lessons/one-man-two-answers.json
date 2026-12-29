@@ -1,0 +1,330 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-man-two-answers",
+  "title": "One man, two answers",
+  "summary": "Explain why the same person told the story of the war in two ways.",
+  "skills": ["social-studies.history.why-they-saw-it"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "variant": "we-the-people",
+    "bay": "war"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-change",
+        "type": "choice",
+        "skills": ["social-studies.history.change-over-time"],
+        "prompt": "What can change over time, although the past itself stays as it was?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the year in which something happened",
+            "feedback": "This stays the same."
+          },
+          {
+            "id": "b",
+            "text": "the way people look back on it"
+          },
+          {
+            "id": "c",
+            "text": "who was there when it happened",
+            "feedback": "This stays the same, too."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Can the past change? Can our view of it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What happened has happened. But people ask new questions, and they have new reasons.",
+        "difficulty": 1.25
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Room four: what was it about?",
+      "body": "In the winter of 1861, one southern state after another left the Union. They formed a new country, the Confederacy. War began in April. By 1865, hundreds of thousands were dead. *What was it about?* You might think that this is easy to find out. We only have to ask those who started it."
+    },
+    {
+      "id": "state",
+      "type": "scene",
+      "title": "A state explains itself",
+      "cue": "focus",
+      "target": "mississippi-page",
+      "body": "Mississippi wrote down its reasons in January 1861. Near the start, it says: “Our position is thoroughly identified with the institution of slavery — the greatest material interest of the world.” It also complained that northern states did not send back people who had fled from slavery.",
+      "sources": ["mississippi"]
+    },
+    {
+      "id": "stephens-one",
+      "type": "text",
+      "title": "Stephens in 1861",
+      "body": "In March 1861, a few weeks before the war, **Alexander Stephens** gave a speech. He was the vice president of the Confederacy. Slavery, he said, “was the immediate cause of the late rupture and present revolution.” He called it a “great truth” that Black people were not equal to white people. This false idea was to be the “corner-stone” of his new country.",
+      "sources": ["stephens-speech"]
+    },
+    {
+      "id": "stephens-two",
+      "type": "scene",
+      "title": "Stephens in 1868",
+      "cue": "focus",
+      "target": "stephens-volume",
+      "body": "In 1868, the war was lost, and slavery was banned. Stephens wrote a thick book. Now he said that slavery “was but the question” on which two ideas of government clashed. The war, he wrote, was a “strife” about how much power the states and the center should have.",
+      "sources": ["stephens-book"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "What had changed?",
+      "image": {
+        "src": "media/two-answers.svg",
+        "alt": "Table on Stephens. 1861, before the war: the cause is slavery, the “corner-stone.” 1868, after it: a fight over power, slavery only “the question.”"
+      },
+      "body": "The same man, seven years apart. What had changed? Not the past. His *situation* had changed. In 1861, he wanted to win people for a country built on slavery. In 1868, few outside the South would respect a defeat for slavery. A fight about principles sounded better.",
+      "sources": ["stephens-speech", "stephens-book"]
+    },
+    {
+      "id": "lost",
+      "type": "text",
+      "title": "A story that lived on",
+      "body": "Others told the story in the same way. It got a name: the **Lost Cause**. In this story, slavery was not the reason for the war, and enslaved people had been “faithful.” Historians today reject this. They look at what the states wrote *before* they lost. Yet the story lived on for a long time, and you may still hear parts of it.",
+      "sources": ["lost-story", "lost-cause"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Why did the story change?",
+      "problem": "A made-up mill burned down in 1900. The day after, the owner told the police: “I locked the doors, because workers stole.” In 1920, he wrote: “Our doors were always open.” Explain the change.",
+      "work": [
+        "What did he know on the first day? He did not yet see that locked doors would be blamed.",
+        "What was at stake in 1920? His name.",
+        "Which one is closer to what happened? The first one. It even hurt him."
+      ],
+      "answer": "The facts did not change, but his reasons to tell them did. After the fire, people blamed the locked doors. So he had a reason to leave them out."
+    },
+    {
+      "id": "try-shift",
+      "type": "check",
+      "title": "What shaped the story?",
+      "item": {
+        "id": "shift-why",
+        "type": "choice",
+        "skills": ["social-studies.history.why-they-saw-it"],
+        "prompt": "What explains best why Stephens told a different story in 1868?",
+        "options": [
+          {
+            "id": "a",
+            "text": "He had found new papers about the winter of 1861.",
+            "feedback": "He knew the facts from the start."
+          },
+          {
+            "id": "b",
+            "text": "He had been too young in 1861 to understand it.",
+            "feedback": "He was vice president in 1861."
+          },
+          {
+            "id": "c",
+            "text": "His side had lost, and slavery had been banned."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What had happened between 1861 and 1868?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "To defend slavery openly no longer helped his cause. A fight about government sounded better.",
+        "difficulty": 2.0,
+        "sources": ["stephens-speech", "stephens-book"]
+      },
+      "others": [
+        {
+          "id": "shift-reason",
+          "type": "choice",
+          "skills": ["social-studies.history.why-they-saw-it"],
+          "prompt": "Which reason did Mississippi name near the start of its declaration of 1861?",
+          "options": [
+            {
+              "id": "a",
+              "text": "slavery"
+            },
+            {
+              "id": "b",
+              "text": "taxes on tea",
+              "feedback": "This was another quarrel, long before."
+            },
+            {
+              "id": "c",
+              "text": "the building of railroads",
+              "feedback": "It is not named there."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What was its position “identified with”?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It called slavery the “greatest material interest of the world.”",
+          "difficulty": 1.55,
+          "sources": ["mississippi"]
+        },
+        {
+          "id": "shift-rights",
+          "type": "choice",
+          "skills": ["social-studies.history.why-they-saw-it"],
+          "prompt": "Mississippi also complained that northern states used their own laws to protect people who had fled from slavery. What does this say about the idea that the war was only about “the rights of states”?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It backs it up, since Mississippi speaks for all states’ rights.",
+              "feedback": "It speaks *against* what northern states did."
+            },
+            {
+              "id": "b",
+              "text": "It wanted states to have fewer rights when this helped slavery."
+            },
+            {
+              "id": "c",
+              "text": "It has nothing to do with this idea.",
+              "feedback": "Read again whose laws are meant."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Whose rights did it want to limit?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It did not defend the rights of every state. It defended slavery, sometimes with the rights of states and sometimes against them.",
+          "difficulty": 2.45,
+          "sources": ["mississippi"]
+        }
+      ]
+    },
+    {
+      "id": "try-later",
+      "type": "check",
+      "title": "Read a later story",
+      "item": {
+        "id": "later-monument",
+        "type": "choice",
+        "skills": ["social-studies.history.why-they-saw-it"],
+        "prompt": "A made-up monument of 1910 says: “They fell for the rights of their states.” What does this text tell us most about?",
+        "options": [
+          {
+            "id": "a",
+            "text": "why the war began in 1861",
+            "feedback": "Better sources for this were written in 1861."
+          },
+          {
+            "id": "b",
+            "text": "how people in 1910 wanted the war to be seen"
+          },
+          {
+            "id": "c",
+            "text": "how many soldiers of the town had died in the war",
+            "feedback": "It gives no number."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "When were these words chosen, and by whom?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A monument speaks about the time that built it at least as much as about the time that it shows.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "later-close",
+          "type": "choice",
+          "skills": ["social-studies.history.why-they-saw-it"],
+          "prompt": "You want to know why states left the Union. Which source stands closest to the decision?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a book from 1868",
+              "feedback": "It was written after the war was lost."
+            },
+            {
+              "id": "b",
+              "text": "a school play from 1920",
+              "feedback": "It is much later."
+            },
+            {
+              "id": "c",
+              "text": "a declaration of a state from January 1861"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one was written at that moment?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It was written when the state left, by those who decided it.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "later-both",
+          "type": "choice",
+          "skills": ["social-studies.history.why-they-saw-it"],
+          "prompt": "“Stephens is a bad source, because he said two different things.” What is the best answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Both texts are useful, each for another question."
+            },
+            {
+              "id": "b",
+              "text": "Right. We should read neither of them.",
+              "feedback": "Then we would lose what the change shows."
+            },
+            {
+              "id": "c",
+              "text": "Only the later text counts, because he had more time to think.",
+              "feedback": "He also had new reasons."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What can you learn from the *difference*?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The speech shows what he wanted in 1861. The book shows how the memory of the war was shaped after it.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your answer",
+      "problem": "Someone tells you: “The Civil War was not about slavery. Even Stephens wrote so.” Answer them with sources. Think first. Then open the answer and compare.",
+      "work": ["When did he write this?", "What did he and Mississippi say before the war?"],
+      "answer": "One answer: “He wrote this in 1868, after his side had lost. In March 1861, he said that slavery was the immediate cause. Mississippi wrote in January 1861 that its position was “identified with” slavery. The words from the time of the decision count more. The later book shows how people wanted the war to be remembered.”",
+      "sources": ["stephens-speech", "stephens-book", "mississippi"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Slavery was the cause of the war. But who ended it? Next, you meet three men at a fort, and a mother with a pen."
+    }
+  ]
+}

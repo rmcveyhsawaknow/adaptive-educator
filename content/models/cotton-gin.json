@@ -1,0 +1,270 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "cotton-gin",
+  "name": "Cotton gin with wire teeth",
+  "kind": "machine",
+  "summary": "A hand-turned gin from the 1790s. Look inside to see how it pulls cotton fiber away from the seeds.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the machine"
+  },
+  "groups": [
+    {
+      "id": "drive",
+      "name": "What a person turns"
+    },
+    {
+      "id": "work",
+      "name": "What cleans the cotton"
+    },
+    {
+      "id": "cotton",
+      "name": "Cotton and seeds"
+    },
+    {
+      "id": "box",
+      "name": "The box"
+    }
+  ],
+  "parts": [
+    {
+      "id": "crank",
+      "name": "Crank",
+      "about": "An iron arm with a wooden handle, at the front. One person turns it, and the toothed cylinder turns with it.",
+      "layer": "outside",
+      "group": "drive",
+      "cut": true,
+      "sources": ["letter"]
+    },
+    {
+      "id": "band",
+      "name": "Wheels and crossed band",
+      "about": "A rope runs around a large wheel and a small one, crossed like the number 8. In this model, the cross makes the brush turn the other way. The small wheel makes it turn faster.",
+      "layer": "outside",
+      "group": "drive",
+      "cut": true,
+      "sources": ["whitney"]
+    },
+    {
+      "id": "hopper",
+      "name": "Hopper",
+      "about": "Two slanted boards that make a box, open at the top. A person puts cotton with its seeds in here.",
+      "layer": "shell",
+      "group": "work",
+      "sources": ["whitney"]
+    },
+    {
+      "id": "cylinder",
+      "name": "Cylinder",
+      "about": "A thick wooden roller. It lies below the hopper and carries the teeth.",
+      "layer": "shell",
+      "group": "work",
+      "sources": ["whitney", "georgia"]
+    },
+    {
+      "id": "teeth",
+      "name": "Wire teeth",
+      "about": "Short, leaning wires in rings around the cylinder. They hook into the fiber and pull it along.",
+      "layer": "inside",
+      "group": "work",
+      "cut": true,
+      "sources": ["whitney", "georgia"]
+    },
+    {
+      "id": "ribs",
+      "name": "Iron ribs",
+      "about": "Curved bars side by side, light and dark in turn, with narrow slots between them. The teeth and the fiber fit through the slots. The seeds do not.",
+      "layer": "inside",
+      "group": "work",
+      "cut": true,
+      "sources": ["whitney", "georgia"]
+    },
+    {
+      "id": "brush",
+      "name": "Brush",
+      "about": "A roller with rows of dark bristles, behind the cylinder. It sweeps the clean fiber off the teeth.",
+      "layer": "inside",
+      "group": "work",
+      "cut": true,
+      "sources": ["whitney"]
+    },
+    {
+      "id": "cotton",
+      "name": "Cotton with seeds",
+      "about": "White, soft lumps, as they were picked in the field. Fiber grows on each seed and holds on to it tightly.",
+      "layer": "outside",
+      "group": "cotton",
+      "cut": true,
+      "sources": ["georgia"]
+    },
+    {
+      "id": "seeds",
+      "name": "Seeds",
+      "about": "Brown and a little longer than wide. They stay above the ribs, slide down, and fall out at the left.",
+      "layer": "inside",
+      "group": "cotton",
+      "cut": true,
+      "sources": ["whitney"]
+    },
+    {
+      "id": "lint",
+      "name": "Clean fiber",
+      "about": "White fiber without seeds. It rides on the teeth, then on the brush, and falls in a heap at the right.",
+      "layer": "outside",
+      "group": "cotton",
+      "cut": true,
+      "sources": ["whitney"]
+    },
+    {
+      "id": "frame",
+      "name": "Frame and cover",
+      "about": "Wooden end walls hold both rollers. In this model, they stand on short legs, and a cover lies over the brush.",
+      "layer": "shell",
+      "group": "box",
+      "sources": ["whitney"]
+    },
+    {
+      "id": "board",
+      "name": "Board",
+      "about": "The wooden board that carries the model.",
+      "layer": "outside",
+      "group": "box"
+    }
+  ],
+  "steps": [
+    {
+      "id": "fill",
+      "name": "Cotton goes in",
+      "body": "The hopper is full of cotton as it came from the field. Brown seeds sit in the white fiber, and the fiber holds on to them.",
+      "parts": ["cotton", "seeds", "hopper"],
+      "at": 0.04,
+      "sources": ["georgia"]
+    },
+    {
+      "id": "turn",
+      "name": "A person turns the crank",
+      "body": "The crank turns the cylinder with its teeth. The crossed band turns the brush the other way, and faster.",
+      "parts": ["crank", "band", "cylinder", "brush"],
+      "at": 0.2,
+      "sources": ["whitney", "letter"]
+    },
+    {
+      "id": "comb",
+      "name": "Teeth pull the fiber",
+      "body": "The teeth come up through the slots between the ribs. They hook the fiber and pull it through the slots.",
+      "parts": ["teeth", "ribs", "lint", "cotton"],
+      "at": 0.36,
+      "sources": ["whitney", "georgia"]
+    },
+    {
+      "id": "stop",
+      "name": "The seeds stay behind",
+      "body": "A seed is wider than a slot. So the ribs hold it back, and the fiber tears off. The bare seeds slide down over the ribs and fall out at the left.",
+      "parts": ["seeds", "ribs"],
+      "at": 0.55,
+      "sources": ["whitney"]
+    },
+    {
+      "id": "sweep",
+      "name": "The brush clears the teeth",
+      "body": "The bristles move faster than the teeth. They sweep the fiber off and throw it onto the heap at the right. The teeth come back empty for more.",
+      "parts": ["brush", "teeth", "lint"],
+      "at": 0.76,
+      "sources": ["whitney"]
+    }
+  ],
+  "speed": {
+    "from": 0.04,
+    "to": 0.04
+  },
+  "facts": [
+    {
+      "text": "One such gin could clean up to 50 pounds of cotton a day. By hand, one person could clean about one pound a day.",
+      "sources": ["georgia", "prologue"]
+    },
+    {
+      "text": "The machine cleaned cotton, but people still had to plant and pick it. Enslaved people were forced to do much of this work, and their number grew.",
+      "sources": ["georgia", "prologue"]
+    },
+    {
+      "text": "In 1793, Whitney wrote that an enslaved man had to clean 50 pounds of cotton a day with his gin.",
+      "sources": ["letter"]
+    },
+    {
+      "text": "The National Archives counts six “slave states” in 1790 and 15 in 1860.",
+      "sources": ["na-lesson"]
+    }
+  ],
+  "simplifies": [
+    "The model is small. Whitney wrote that a cylinder may be 6 to 9 inches thick and 2 to 5 feet long.",
+    "Real gins had many more teeth and slots. Whitney wanted at least 7/16 of an inch between the rows of teeth, and at most 1/12 of an inch between the teeth in a row.",
+    "The teeth, the ribs and the seeds are drawn too large next to the cylinder.",
+    "Only a few tufts and seeds move, so that you can follow them. In a real gin, fiber comes through all slots at once.",
+    "The hopper never gets empty here, and the heaps do not grow.",
+    "Whitney’s ribs were cut into a thick block of wood with metal on it. Here they are single bars.",
+    "Whitney used a leather band. Two extra wheels made the brush turn the other way. Here a crossed rope does that job.",
+    "Nobody is shown at the machine. In 1793, Whitney wrote that an enslaved man had to clean 50 pounds a day with his gin.",
+    "The cover and the legs are our choice. Whitney let the clean cotton fly into a closed room.",
+    "Whitney’s hopper had a side that moved and wires that let the seeds out. A wall below kept seeds and fiber apart. These are left out.",
+    "Colors are chosen so that the parts can be told apart. Real ribs all look alike."
+  ],
+  "sources": [
+    {
+      "id": "whitney",
+      "title": "Eli Whitney’s Description of the Cotton Gin, 1793",
+      "publisher": "Founders Online, National Archives",
+      "url": "https://founders.archives.gov/documents/Jefferson/01-27-02-0223",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "It has transverse grooves or openings 1.2.3.4 &c through which the rows of teeth pass as the cylinder revolves.",
+        "The seeds being too large to pass through the breastwork are there stopped.",
+        "It turns in a direction contrary from that of the cylinder.",
+        "Its use is to brush the cotton from the teeth after it is forced through the grooves",
+        "on the left hand of which or the side beneath the hopper, the seeds fall."
+      ]
+    },
+    {
+      "id": "letter",
+      "title": "Eli Whitney to Thomas Jefferson, 24 November 1793",
+      "publisher": "Founders Online, National Archives",
+      "url": "https://founders.archives.gov/documents/Jefferson/01-27-02-0407",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["requires the strength of one man to keep it in constant motion"]
+    },
+    {
+      "id": "prologue",
+      "title": "The Cotton Gin Patent",
+      "publisher": "Prologue Magazine, National Archives, 2004",
+      "url": "https://www.archives.gov/publications/prologue/2004/fall/cotton-gin-patent",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["The yield of raw cotton doubled each decade after 1800."]
+    },
+    {
+      "id": "georgia",
+      "title": "Cotton Gins",
+      "publisher": "New Georgia Encyclopedia",
+      "url": "https://www.georgiaencyclopedia.org/articles/business-economy/cotton-gins/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "consists of wire teeth mounted on a boxed rotating cylinder",
+        "pulls cotton fiber through small grates to separate the seeds",
+        "did not reduce the number of enslaved laborers needed to grow and pick the cotton"
+      ]
+    },
+    {
+      "id": "na-lesson",
+      "title": "Eli Whitney’s Patent for the Cotton Gin",
+      "publisher": "National Archives, Educator Resources",
+      "url": "https://www.archives.gov/education/lessons/cotton-gin-patent",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["In 1790, there were six \"slave states\"; in 1860 there were 15."]
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-stitch-and-a-question",
+  "title": "A stitch and a question",
+  "summary": "Let one answer lead you to the next question.",
+  "skills": ["social-studies.history.questions-that-grow"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "variant": "how-we-got-here",
+    "bay": "shop"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-question",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.questions-to-ask"],
+        "prompt": "Which question is best for starting a study of a (made-up) mill town?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Did the town have a mill?",
+            "feedback": "The answer is one word, and you know it."
+          },
+          {
+            "id": "b",
+            "text": "How did the mill change life in the town?"
+          },
+          {
+            "id": "c",
+            "text": "Why have mills always been so bad for towns?",
+            "feedback": "This question has already made up its mind."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one would send you looking?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A good question is open. Its answer is not known yet, and sources can help with it.",
+        "difficulty": 1.25
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "From a shop floor to today",
+      "body": "This course goes from the factories of 1900 to our own time. In each of its five rooms, you ask how a history is *made*.\n\nSome parts tell of death at work, of racism and of attacks. Take a break when you need one, and talk with someone you trust."
+    },
+    {
+      "id": "blouse",
+      "type": "scene",
+      "title": "What does a blouse cost?",
+      "cue": "focus",
+      "target": "white-blouse",
+      "body": "Start with something small. Around 1910, women all over the country wore a blouse like this one, called a **shirtwaist**. Factories made it cheaply. *What did it really cost?* This is a **large question**. No single source can answer it. You need **helper questions**, small ones that a source can answer.",
+      "sources": ["triangle"]
+    },
+    {
+      "id": "see-needle",
+      "type": "scene",
+      "title": "Ask the machine",
+      "cue": "focus",
+      "target": "sewing-machine",
+      "model": "sewing-machine",
+      "view": "cutaway",
+      "step": "down",
+      "body": "First helper question: *how could sewing get so fast?* Here, the machine itself is the source. Look inside. The needle carries the upper thread down through the cloth.",
+      "sources": ["sewing"]
+    },
+    {
+      "id": "see-hook",
+      "type": "scene",
+      "title": "One stitch",
+      "cue": "focus",
+      "target": "sewing-machine",
+      "model": "sewing-machine",
+      "view": "cutaway",
+      "step": "around",
+      "body": "A turning **hook** catches the loop and leads it around the **bobbin** with the lower thread. So the two threads lock in the cloth. A belt or a motor could drive this many times a second.",
+      "sources": ["sewing"]
+    },
+    {
+      "id": "grows",
+      "type": "text",
+      "title": "An answer opens a question",
+      "body": "The machine has answered: a stitch takes less than a second. But look what happens now. The answer opens *new* questions. Who sat at the machine? For how many hours? For what pay? The machine can’t tell. So the next question sends you to a new source."
+    },
+    {
+      "id": "shepherd",
+      "type": "text",
+      "title": "A reporter remembers",
+      "body": "Here is a real case. In March 1911, the reporter **William Shepherd** saw dead workers in front of a factory for shirtwaists. He wrote: “I remembered their great strike of last year.” The workers, he went on, had “demanded more sanitary conditions and more safety precautions in the shops.”\n\nSomeone who reads this for the *fire* suddenly has to ask about the *strike*.",
+      "sources": ["shepherd"]
+    },
+    {
+      "id": "chain",
+      "type": "image",
+      "title": "A chain of questions",
+      "image": {
+        "src": "media/question-chain.svg",
+        "alt": "Made-up table. The machine: fast stitches; who sat there? Pay list: 7 dollars a week; enough to live? Price list: rent 3 dollars; who else paid?"
+      },
+      "body": "The table shows such a chain for a made-up shop. Each row has a source, its answer, and the question that comes out of it."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "The next question",
+      "problem": "Large question: “Did the railroad help a made-up town?” You read a list of shops. In 1880 there were 5, and in 1890 there were 25. What do you ask next, and where do you look?",
+      "work": [
+        "What does the list answer? There was more trade.",
+        "What does it leave open? Who gained by it, and who did not.",
+        "Where could the answer be? In tax lists, letters or a newspaper of the town."
+      ],
+      "answer": "A good next question is: “Who owned the new shops?” It grows out of the answer, it can be checked, and it leads back to the large question."
+    },
+    {
+      "id": "try-helper",
+      "type": "check",
+      "title": "Find a helper question",
+      "item": {
+        "id": "helper-cost",
+        "type": "choice",
+        "skills": ["social-studies.history.questions-that-grow"],
+        "prompt": "Your large question is: “What did a cheap blouse cost the people who made it?” Which helper question fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "How many buttons did the blouse have?",
+            "feedback": "This says nothing about the people."
+          },
+          {
+            "id": "b",
+            "text": "Is it wrong to buy cheap things?",
+            "feedback": "No source can settle this by itself."
+          },
+          {
+            "id": "c",
+            "text": "How many hours a day did they sew?"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one can a source answer *and* leads back to the large question?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Hours can be found in sources, and they are a part of what the work cost these people.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "helper-machine",
+          "type": "choice",
+          "skills": ["social-studies.history.questions-that-grow"],
+          "prompt": "Which question can the *machine* itself answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "How does the upper thread get around the lower one?"
+            },
+            {
+              "id": "b",
+              "text": "How much was a worker paid for each finished blouse?",
+              "feedback": "A machine keeps no pay list."
+            },
+            {
+              "id": "c",
+              "text": "Did the workers like their shop?",
+              "feedback": "For this, you need their words."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What can you see when you look inside?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You can open the machine and watch the hook.",
+          "difficulty": 1.84
+        },
+        {
+          "id": "helper-new",
+          "type": "choice",
+          "skills": ["social-studies.history.questions-that-grow"],
+          "prompt": "A made-up pay list shows that women earned half of what men earned in the same shop. Which *new* question grows out of this source?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Did the shop pay wages?",
+              "feedback": "The list has already answered this."
+            },
+            {
+              "id": "b",
+              "text": "Did women and men do the same work there?"
+            },
+            {
+              "id": "c",
+              "text": "Is the list written in ink, or only in pencil?",
+              "feedback": "This may matter for its age, but it does not grow out of what it says."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the list leave you wondering about?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The list shows the difference, but not the reason. Now you know what to look for next.",
+          "difficulty": 2.75
+        }
+      ]
+    },
+    {
+      "id": "try-next",
+      "type": "check",
+      "title": "Where next?",
+      "item": {
+        "id": "next-shepherd",
+        "type": "choice",
+        "skills": ["social-studies.history.questions-that-grow"],
+        "prompt": "You read Shepherd’s report to learn about the fire. He mentions the strike of the year before. What should you do with this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Skip it, since your topic is the fire.",
+            "feedback": "It may help to explain the fire."
+          },
+          {
+            "id": "b",
+            "text": "Ask what the workers had demanded, and what they got."
+          },
+          {
+            "id": "c",
+            "text": "Change your topic, and forget about the fire.",
+            "feedback": "The strike can help with your first question."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Could the strike have something to do with the fire?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A source can point to a part of the story that you had not thought of.",
+        "difficulty": 2.3,
+        "sources": ["shepherd"]
+      },
+      "others": [
+        {
+          "id": "next-where",
+          "type": "choice",
+          "skills": ["social-studies.history.questions-that-grow"],
+          "prompt": "You now ask: “What did the strikers want?” Where would you look first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in the machine",
+              "feedback": "It does not know."
+            },
+            {
+              "id": "b",
+              "text": "in a cookbook for families from 1910",
+              "feedback": "It is from the right time, but about something else."
+            },
+            {
+              "id": "c",
+              "text": "in a newspaper of the strikers"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who would have written down their demands?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The question tells you which kind of source you need.",
+          "difficulty": 1.84
+        },
+        {
+          "id": "next-order",
+          "type": "order",
+          "skills": ["social-studies.history.questions-that-grow"],
+          "prompt": "A class studies a made-up mine. Put its steps in the order in which each one grows out of the last.",
+          "entries": [
+            {
+              "id": "large",
+              "text": "It asks: “Was the mine good for the town?”"
+            },
+            {
+              "id": "list",
+              "text": "It reads a list of accidents: 40 in one year."
+            },
+            {
+              "id": "why",
+              "text": "It asks: “Why were there so many?”"
+            },
+            {
+              "id": "report",
+              "text": "It looks for the reports of the mine inspector."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which step has to come before the class can ask about accidents?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The large question led to the list, the list led to a new question, and this one led to the next source.",
+          "difficulty": 2.75
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your answer",
+      "problem": "You find an old photo of a (made-up) factory with fifty children in front of it. Write a large question, and then two helper questions with a source for each. Think first. Then open the answer and compare.",
+      "work": ["What can the photo answer by itself?", "What does it make you wonder?"],
+      "answer": "One answer: “Large question: Why did children work in factories? The photo shows about how old they were. My first helper question is: How much did their parents earn? A pay list could tell. My second one is: Was there a law about school? For this, I would look in the laws of the state.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: one afternoon in March 1911, and what had led to it."
+    }
+  ]
+}
