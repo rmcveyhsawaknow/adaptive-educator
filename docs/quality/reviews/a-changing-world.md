@@ -1,8 +1,8 @@
 # Review of A changing world
 
 - Verdict: passed
-- Fingerprint: 0c81042e7dd98bcc
-- Reviewed: 2026-12-28
+- Fingerprint: b46651c424f3fb01
+- Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -11,10 +11,10 @@
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. A few right facts go beyond their source. They are named in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/305#issuecomment-8168537119)
 - [x] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. D2.His.1, D2.His.2 and D2.His.16 for grades 9 to 12
-- [x] Reading level, text length and new words fit the age band. Grade 2.4 to 4.1 by Flesch-Kincaid. See the [first review](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/305#issuecomment-8163077478)
+- [x] Reading level, text length and new words fit the age band. Grade 2.3 to 6.4 by Flesch-Kincaid. See the [first review](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/305#issuecomment-8163077478)
 - [x] People, places, jobs and examples are fair and varied, taken together
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
-- [x] Assessment items cover every skill at three difficulties, and none gives away another. Four to six questions for each of the four skills, with a task
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. Four to six questions for each skill, the task included
 - [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
 - [x] The whole course was finished in 3D
 - [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
@@ -34,4 +34,4 @@
 
 ## Later changes
 
-None.
+- 2026-12-29: corrections after the state evaluation. Every change was read again and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/305#issuecomment-8183681740).

@@ -10,7 +10,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["science.matter.stoichiometry", "science.matter.nuclear"],
   "difficulty": 2.3,
-  "sources": ["os-stoich", "os-yield", "os-energy", "os-decay", "nrc"],
+  "sources": ["mit-yield", "doe-nuclear", "nrc"],
   "goal": "Do parts 1 to 4 in order.\n\n1. *Plan it.* You want 6.6 g of carbon dioxide. One mole weighs 44 g. NaHCO₃ and the acid in vinegar react one to one, and give one CO₂. One mole of NaHCO₃ weighs 84 g, and a level spoon of it 4.2 g. One pour of vinegar holds 0.04 moles of acid. Go to the work table. Set the first line to the moles of gas. Set the second to the spoons, and the third to the pours. Use the smallest number of pours that brings enough acid.\n2. *Make it.* Put on the goggles. Rinse the beaker in the sink. Pour in the vinegar that you planned, and put the beaker on the scale. Add your spoons of soda, one at a time. Read the scale. Then look closely at the beaker.\n3. *Split it.* Go to the reactor vessel, and cut it open. Look closely at the parts that catch neutrons to control the chain. Set the step in which a second nucleus splits. Then set the power at which the water goes out at 320 °C.\n4. *Sort it.* On the work table, put each card on “Fission”, “Fusion” or “Decay”.",
   "materials": [
     {
@@ -137,7 +137,8 @@
             "max": 0.151
           },
           "hint": "Divide the grams by the mass of one mole.",
-          "feedback": "How many times does 44 go into 6.6? It is less than one."
+          "feedback": "How many times does 44 go into 6.6? It is less than one.",
+          "stays": true
         },
         {
           "id": "plan-spoons",
@@ -150,7 +151,8 @@
             "value": 3
           },
           "hint": "First find how many moles are in one spoon: 4.2 ÷ 84.",
-          "feedback": "Turn one spoon into moles. How many of these make up your moles of gas?"
+          "feedback": "Turn one spoon into moles. How many of these make up your moles of gas?",
+          "stays": true
         },
         {
           "id": "plan-pours",
@@ -163,7 +165,8 @@
             "value": 4
           },
           "hint": "You need at least as many moles of acid as of soda.",
-          "feedback": "Compare the moles of acid in your pours with the moles of soda. Is there enough? Would one pour less be enough, too?"
+          "feedback": "Compare the moles of acid in your pours with the moles of soda. Is there enough? Would one pour less be enough, too?",
+          "stays": true
         }
       ]
     },
@@ -244,14 +247,27 @@
         },
         {
           "id": "look-back",
-          "instruction": "You added 12.6 g, but the scale went up by only 6.0 g. So 6.6 g went away as gas, as planned. Look closely at the beaker.",
+          "instruction": "Three spoons of soda are 12.6 g, but the scale should go up by only 6.0 g, to 306.0 g. So 6.6 g went away as gas, as planned. Look closely at the beaker.",
           "action": "inspect",
           "target": "beaker",
           "check": {
             "type": "done"
           },
           "hint": "Look closely at the beaker.",
-          "feedback": "Look closely at the beaker on the scale."
+          "feedback": "Look closely at the beaker on the scale. It should show 306.0 g.",
+          "given": [
+            {
+              "target": "beaker",
+              "check": {
+                "type": "range",
+                "property": "mass",
+                "min": 305.9,
+                "max": 306.1,
+                "unit": "g"
+              },
+              "feedback": "The scale should show 306.0 g. That is 200 mL of vinegar and exactly 3 spoons of soda. Empty the beaker into the sink, and start again: 4 pours, then 3 spoons."
+            }
+          ]
         }
       ]
     },

@@ -1,13 +1,39 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "government-in-action-check",
-  "minutes": 42,
+  "minutes": 44,
   "title": "Show what you can do",
-  "summary": "Nineteen questions about powers, policies, movements and plans, and one task that tests a rule.",
+  "summary": "Twenty questions about powers, policies, movements and plans, and one task that tests a rule.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "constitution-debates",
+      "title": "The Constitution",
+      "domains": ["social-studies.civics.constitution-debates"],
+      "floor": 0.15
+    },
+    {
+      "id": "policy-outcomes",
+      "title": "Policies",
+      "domains": ["social-studies.civics.policy-outcomes"],
+      "floor": 0.12
+    },
+    {
+      "id": "work-for-change",
+      "title": "Working for change",
+      "domains": ["social-studies.civics.work-for-change"],
+      "floor": 0.15
+    },
+    {
+      "id": "take-action",
+      "title": "Taking action",
+      "domains": ["social-studies.inquiry.take-action"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "check-kinds",
@@ -39,7 +65,7 @@
       ],
       "explanation": "Congress can choose to coin money. The president has no choice about carrying out the laws. A national church is forbidden.",
       "difficulty": 1.85,
-      "sources": ["const"]
+      "sources": ["na-const", "na-rights"]
     },
     {
       "id": "check-ways",
@@ -316,6 +342,41 @@
       ],
       "explanation": "It names the gain, the cost and the gap.",
       "difficulty": 2.8
+    },
+    {
+      "id": "check-bikes-two",
+      "type": "multi",
+      "skills": ["social-studies.civics.policy-outcomes"],
+      "prompt": "A made-up city lends bicycles for free. The goal is fewer cars downtown. Which results show that the goal is being reached? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Counts show 15% fewer cars downtown, and no more than before on the roads around it."
+        },
+        {
+          "id": "b",
+          "text": "Many people who borrow a bicycle say that they used to drive downtown."
+        },
+        {
+          "id": "c",
+          "text": "The city spent all the money that it had planned to spend.",
+          "feedback": "This shows what went in, and not what came out."
+        },
+        {
+          "id": "d",
+          "text": "The city now has more bicycles to lend.",
+          "feedback": "This is a part of the policy. Did fewer people drive?"
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "Which results are about cars?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A policy is judged by its goal. Fewer cars, and riders who used to drive, show that it works. Money and bicycles are the means.",
+      "difficulty": 2.3
     },
     {
       "id": "check-means-new",
@@ -606,7 +667,7 @@
       "prompt": "Judge a policy by its rule and by what happens on the road, with no hints.",
       "explanation": "In step 5, nitrogen, carbon dioxide and water leave. At 300 °C, the model changes 65% of the gas, and at 275 °C only 50%. Short trips leave the converter cold. So a car can pass the test and still make dirty air.",
       "difficulty": 2.3,
-      "points": 3,
+      "points": 1,
       "goal": "A made-up rule says: at least 60% of the gas must be changed. Make the outer parts of the converter transparent. Set the step in which the changed gases go out. Then set the *lowest* temperature at which the model meets the rule. Last, put the card with the problem that the rule does *not* see on the chart “Gap in the rule”. The rule is tested only after a long drive, when the converter is hot.",
       "materials": [
         {

@@ -1,13 +1,45 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "earth-check",
-  "minutes": 45,
+  "minutes": 47,
   "title": "Show what you can do",
-  "summary": "Twenty-two questions about loops, resources, plans and stars, and one task at the Sun.",
+  "summary": "Twenty-three questions about loops, resources, plans and stars, and one task at the Sun.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "earth-systems",
+      "title": "Earth’s systems",
+      "domains": ["science.earth.earth-systems"],
+      "floor": 0.15
+    },
+    {
+      "id": "resource-tradeoffs",
+      "title": "Resources",
+      "domains": ["science.earth.resource-tradeoffs"],
+      "floor": 0.15
+    },
+    {
+      "id": "break-down-problems",
+      "title": "Cutting problems",
+      "domains": ["science.practices.break-down-problems"],
+      "floor": 0.15
+    },
+    {
+      "id": "evaluate-solutions",
+      "title": "Weighing plans",
+      "domains": ["science.practices.evaluate-solutions"],
+      "floor": 0.15
+    },
+    {
+      "id": "stars",
+      "title": "Stars",
+      "domains": ["science.earth.stars"],
+      "floor": 0.12
+    }
+  ],
   "items": [
     {
       "id": "check-sphere",
@@ -247,6 +279,41 @@
         }
       ],
       "explanation": "Most power is used when the sun shines, and the batteries cover the night.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-costs-outside",
+      "type": "multi",
+      "skills": ["science.earth.resource-tradeoffs"],
+      "prompt": "A company wants to build a dam in a made-up valley. Which *costs* fall on others, and not on the company? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fish can no longer reach the place where they lay eggs."
+        },
+        {
+          "id": "b",
+          "text": "Forty families must leave their homes."
+        },
+        {
+          "id": "c",
+          "text": "The dam brings in money from power.",
+          "feedback": "This is a benefit, and the company counts it."
+        },
+        {
+          "id": "d",
+          "text": "The company pays for the concrete.",
+          "feedback": "This is a cost, but it stands in the company’s own books."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "Who pays for each one: the company, or somebody else?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Fish, and the people who move, pay a price that does not stand in the books of the company. A fair benefit-cost ratio counts it.",
       "difficulty": 1.7
     },
     {
@@ -539,7 +606,7 @@
       ],
       "explanation": "A star like the Sun has hydrogen in its core for about 10 billion years. Then it becomes a red giant.",
       "difficulty": 2.3,
-      "sources": ["os-life"]
+      "sources": ["atnf", "nasa-lives"]
     },
     {
       "id": "check-lives",
@@ -571,7 +638,7 @@
       ],
       "explanation": "More mass presses the core harder and makes it hotter.",
       "difficulty": 2.3,
-      "sources": ["os-life"]
+      "sources": ["atnf", "nasa-lives"]
     },
     {
       "id": "check-model",
@@ -603,7 +670,7 @@
       ],
       "explanation": "Fusion needs the core to be the hottest place.",
       "difficulty": 2.8,
-      "sources": ["nasa-interior", "os-neutrino"]
+      "sources": ["nasa-interior", "nobel-sun"]
     },
     {
       "id": "check-iron",
@@ -676,7 +743,7 @@
       "prompt": "Show what you know about the Sun, with no hints.",
       "explanation": "In the outer zone, gas itself carries the energy: it is the convective zone. Neutrinos fly straight out. In step 1, two protons join, and one becomes a neutron. In 5 seconds, the Sun fuses 3,000 million tons of hydrogen.",
       "difficulty": 2.3,
-      "points": 3,
+      "points": 1,
       "goal": "Cut the Sun open. Look closely at the *zone* in which hot gas rises and sinks. Set the step in which protons first join in pairs. Last, set the seconds so that the Sun has fused 3,000 million tons of hydrogen.",
       "materials": [
         {
