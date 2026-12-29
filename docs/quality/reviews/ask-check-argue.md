@@ -1,7 +1,7 @@
 # Review of Ask, check, argue: the case of the first flag
 
 - Verdict: passed
-- Fingerprint: 5f529797790b1fd7
+- Fingerprint: aec73c658e1ff5d8
 - Reviewed: 2026-12-29
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
@@ -33,4 +33,4 @@ Nothing had to be fixed before release.
 
 ## Later changes
 
-None.
+- 2026-12-29, [#1338](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1338), rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for the points of the state evaluation in [#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340). The course now teaches, practices and tests small questions with words of two meanings (D1.3.3-5). The sample argument no longer takes “after” for “because.” The picture of the years was looked at. The changed lessons and the test were played in flat view, and the first lesson in 3D, too.

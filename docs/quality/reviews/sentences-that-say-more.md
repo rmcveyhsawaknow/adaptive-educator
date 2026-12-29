@@ -1,7 +1,7 @@
 # Review of Sentences that say more
 
 - Verdict: passed
-- Fingerprint: dcffdfd0e35fcbc5
+- Fingerprint: ebdefd3a563d00a1
 - Reviewed: 2026-12-29
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
@@ -35,4 +35,4 @@
 
 ## Later changes
 
-None.
+- 2026-12-29, [#1338](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1338), rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for the points of the state evaluation in [#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340). Two texts on “had” and “has” now name the form of the verb. They are right. Nothing else changed.

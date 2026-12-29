@@ -1,14 +1,14 @@
 # Review of Take part
 
 - Verdict: passed
-- Fingerprint: 215bfd89c3de5032
+- Fingerprint: d913653d5e19b54d
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
 ## Points
 
-- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. All 21 pages were read
+- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. All 22 pages were read
 - [x] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. D2.Civ and D4 codes. Codes only, checked against the code lists. The texts of the standards are not in the repository
 - [x] Reading level, text length and new words fit the age band. Grade 1 to 4 by Flesch-Kincaid. The limit is 6 to 8
@@ -33,4 +33,4 @@ Nothing had to be fixed.
 
 ## Later changes
 
-None yet.
+- 2026-12-29, [#1349](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1349), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd): The [state evaluation](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340) found points that the first review had missed. The lesson “Ways to decide compared” now says that Congress needs two-thirds of the votes in each house to pass a law after a veto. The page of the National Archives says the same. The question on juries is about a trial for a serious crime. The course was played again in 3D and flat.

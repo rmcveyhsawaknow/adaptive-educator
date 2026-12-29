@@ -5,7 +5,7 @@
   "summary": "Read a label, and find first aid, storage and safety gear in a data sheet within a minute.",
   "skills": ["practical.safety.data-sheets"],
   "modalities": ["read", "interact"],
-  "minutes": 13,
+  "minutes": 15,
   "steps": [
     {
       "id": "recall",
@@ -68,7 +68,7 @@
         "src": "media/sheet.svg",
         "alt": "Table of sections. 1: name and who to call. 2: dangers. 4: first aid. 5: fire. 6: spill. 7: use and storage. 8: what to wear."
       },
-      "body": "The **safety data sheet** tells you more. It always has the same 16 sections, in the same order. So you need not read it all. Learn these seven, and you find your way in *any* sheet in the world that follows this system.\n\nRead section 2, 4 and 8 *before* you open the can. And keep the sheet where everybody can get at it, not locked up in an office.",
+      "body": "The **safety data sheet** tells you more. It always has the same 16 sections, in the same order. So you need not read it all. Learn these seven, and you find your way in *any* sheet in the world that follows this system.\n\nRead sections 2, 4, 5 and 8 *before* you open the can. And keep the sheet where everybody can get at it, not locked up in an office.",
       "sources": ["hazcom", "sheet-card"]
     },
     {
@@ -77,6 +77,13 @@
       "title": "Three sections of our glue",
       "body": "**Something is in an eye? Start to rinse at once.** Someone else reads the sheet meanwhile, and calls for help. Do this also when there is no sheet.\n\nThis is what the sheet of Site Bond 40 says, in words that real sheets use, too:\n\n- **Section 4, eyes:** Rinse carefully with water for several minutes. If it still hurts, get medical help.\n- **Section 4, breathing:** Bring the person to fresh air.\n- **Section 7:** Use it only outdoors or where there is a lot of fresh air. Keep the can closed. Keep flames and sparks away.\n- **Section 8:** Wear safety goggles.\n\nMany real sheets add: take out contact lenses, if this is easy, and go on rinsing.\n\nFor a real material, only *its own* sheet counts. The next glue may need something else.",
       "sources": ["label-words", "flammable"]
+    },
+    {
+      "id": "fire",
+      "type": "text",
+      "title": "When something burns",
+      "body": "**Something burns? Do not stop to read.** People come first:\n\n- Warn everybody near you, and get out.\n- Call the fire department once you are outside. In the US, the number is 911.\n- Stay out until the fire department says that it is safe.\n\nLeave the fire extinguisher to people who were trained for it. If you have the slightest doubt, get out.\n\nSo read section 5 *before* you start. It says how a fire of this material is put out.",
+      "sources": ["fire-plan", "fire-out", "fire-doubt", "sheet-card"]
     },
     {
       "id": "bottle",
@@ -314,6 +321,43 @@
           "sources": ["hazcom", "label-words"]
         }
       ]
+    },
+    {
+      "id": "try-fire",
+      "type": "check",
+      "title": "It burns",
+      "item": {
+        "id": "rag-burns",
+        "type": "choice",
+        "skills": ["practical.safety.data-sheets"],
+        "prompt": "A rag with thinner catches fire on the workbench. You never learned to use a fire extinguisher. What do you do first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Get the sheet, and open section 5.",
+            "feedback": "You read it before you start. Now there is no time for it."
+          },
+          {
+            "id": "b",
+            "text": "Warn the others, and get out."
+          },
+          {
+            "id": "c",
+            "text": "Look for the fire extinguisher, and try it.",
+            "feedback": "This is for people who were trained for it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What comes first, people or things?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "People come first. You call the fire department once you are outside.",
+        "difficulty": 1.2,
+        "sources": ["fire-plan", "fire-out", "fire-doubt"]
+      }
     },
     {
       "id": "next",

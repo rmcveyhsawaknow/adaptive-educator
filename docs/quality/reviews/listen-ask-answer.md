@@ -1,7 +1,7 @@
 # Review of Listen, ask, answer
 
 - Verdict: passed
-- Fingerprint: 77f18d7b722d2d3d
+- Fingerprint: 96a90a9180e1ac92
 - Reviewed: 2026-12-29
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
@@ -33,4 +33,4 @@ Nothing had to be fixed before release.
 
 ## Later changes
 
-None.
+- 2026-12-29, [#1338](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1338), rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for the points of the state evaluation in [#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340). The sample answers no longer add a reason that the talk did not give, and the talk says “almost all” wild tuatara. Three cards of the lab have clearer names. The lab was played to 100% in 3D and in flat view, and the lessons in flat view.
