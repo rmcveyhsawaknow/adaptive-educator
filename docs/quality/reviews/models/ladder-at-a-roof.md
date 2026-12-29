@@ -3,7 +3,7 @@
 - Verdict: passed
 - Fingerprint: 247c44b17603e85c
 - Reviewed: 2026-12-29
-- Reviewer: REPLACE-PR
+- Reviewer: #1224
 
 ## Points
 
@@ -32,21 +32,21 @@ All of them as text only.
 
 ## Found and fixed
 
-| Place                              | What was wrong                                                                                               | Level     | Fixed in   |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------ | --------- | ---------- |
-| Roof edge, all steps               | The rails stopped about 3.7 inches in front of the edge that they should rest on. They now touch it          | Fix first | REPLACE-PR |
-| Ground strip, steps 1 and 2        | The distance was counted from below the edge, but the wall stood 4.7 inches further back. Now they agree     | Fix first | REPLACE-PR |
-| Distance "from the wall"           | Wrong for a roof that sticks out over its wall. `simplifies` now says so                                     | Fix first | REPLACE-PR |
-| Ground strip, cutaway              | It floated, because the ground beneath it was cut away                                                       | Fix first | REPLACE-PR |
-| Tie ropes                          | The loop ran through the rail. It now goes around it                                                         | Fix first | REPLACE-PR |
-| Feet                               | The text promised that the rubber keeps the ladder from sliding                                              | Fix first | REPLACE-PR |
-| Tie the top                        | The text promised that the top cannot move, and did not say who ties it                                      | Fix first | REPLACE-PR |
-| At rest                            | The model opened with the ladder at the unsafe angle, without a word about it                                | Fix first | REPLACE-PR |
-| Climb                              | Hands and boots went through the rung that they pass. They now move around it                                | Can wait  | REPLACE-PR |
-| Climb                              | "Tools go up in another way" had no source, and did not fit the course                                       | Can wait  | REPLACE-PR |
-| Too close to the wall              | It did not say what can happen                                                                               | Can wait  | REPLACE-PR |
-| Warning label                      | The source did not speak of what a label tells                                                               | Can wait  | REPLACE-PR |
-| Too close to the wall, Tie the top | The source named did not speak of tipping over backward, or of tying both sides. The OSHA guide is now named | Can wait  | REPLACE-PR |
+| Place                              | What was wrong                                                                                               | Level     | Fixed in |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------ | --------- | -------- |
+| Roof edge, all steps               | The rails stopped about 3.7 inches in front of the edge that they should rest on. They now touch it          | Fix first | #1224    |
+| Ground strip, steps 1 and 2        | The distance was counted from below the edge, but the wall stood 4.7 inches further back. Now they agree     | Fix first | #1224    |
+| Distance "from the wall"           | Wrong for a roof that sticks out over its wall. `simplifies` now says so                                     | Fix first | #1224    |
+| Ground strip, cutaway              | It floated, because the ground beneath it was cut away                                                       | Fix first | #1224    |
+| Tie ropes                          | The loop ran through the rail. It now goes around it                                                         | Fix first | #1224    |
+| Feet                               | The text promised that the rubber keeps the ladder from sliding                                              | Fix first | #1224    |
+| Tie the top                        | The text promised that the top cannot move, and did not say who ties it                                      | Fix first | #1224    |
+| At rest                            | The model opened with the ladder at the unsafe angle, without a word about it                                | Fix first | #1224    |
+| Climb                              | Hands and boots went through the rung that they pass. They now move around it                                | Can wait  | #1224    |
+| Climb                              | "Tools go up in another way" had no source, and did not fit the course                                       | Can wait  | #1224    |
+| Too close to the wall              | It did not say what can happen                                                                               | Can wait  | #1224    |
+| Warning label                      | The source did not speak of what a label tells                                                               | Can wait  | #1224    |
+| Too close to the wall, Tie the top | The source named did not speak of tipping over backward, or of tying both sides. The OSHA guide is now named | Can wait  | #1224    |
 
 ## Not checked
 
