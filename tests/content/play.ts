@@ -41,8 +41,8 @@ export const PROGRAMS: Record<string, string> = {
   'run-team': 'repeat:3 forward end right repeat:3 forward end',
   'fix-team': 'repeat:2 forward end right repeat:3 forward end',
   'get-box': 'repeat:2 forward if-gem pick-up end end right repeat:3 forward end',
-  't-run': 'repeat:4 forward end left repeat:4 forward end',
-  't-fix': 'repeat:4 forward end left repeat:3 forward end',
+  't-run': 'repeat:4 forward end left repeat:3 forward end',
+  't-fix': 'repeat:4 forward end right repeat:3 forward end',
 }
 
 /** Clears a program board and lays a program such as "repeat:4 forward end". */

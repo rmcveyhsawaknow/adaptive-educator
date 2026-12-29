@@ -17,7 +17,7 @@
     "computing.algorithms.fair-algorithms"
   ],
   "difficulty": 1,
-  "goal": "The food bank and all numbers are made up. Do parts 1 to 6.\n\n1. *Which way fits?* Put the three cards that begin with “Job” on the charts **“Fixed steps”**, **“Rules”** and **“Data”**.\n2. *Test the code.* The request was: “Boxes *up to and including* 10 kg go by robot. Heavier ones wait for two people.” The machine wrote: `if kg < 10: robot, else: two people`. Try 4, 10 and 11 kg. Put each card on **“The code is right”** or **“The code is wrong”**.\n3. *Repair the program.* The robot starts on A1 and looks up. The counter is on D3. Another team left this program: *repeat 3, forward, end, turn right, repeat 3, forward, end*. On which square does it end? Put the card on **“My guess”**. Then build exactly this program and switch the robot on. Now change it so that the robot gets to D3.\n4. *Amal’s wish.* A box waits on A3. The robot should pick it up *if* it is there, and still end on D3. Add *if gem*, *pick up* and *end*. (The board shows the box as a gem.) Switch the robot on, then look closely at the robot board.\n5. *Users.* Put the four cards with feedback on **“Change the program”**, **“Change the screen”** or **“Ask more first”**. Then read this: Boxes are given out from 9 a.m., first come, first served. By 11, all are gone. People who work until 3 never get one. Put the rule that repairs this on **“New rule”**.\n6. *Forecast.* The graph shows six days. Across: families who signed up. Up: boxes needed. Set the slope and the start of the line. It should run through the middle of the dots, with three above and three below. Six families have signed up for tomorrow. Put the number of boxes on **“Forecast”**.",
+  "goal": "The food bank and all numbers are made up. If you can, work with a partner: one lays the pieces, the other one reads along, and you switch after each part. Do parts 1 to 6.\n\n1. *Which way fits?* Put the three cards that begin with “Job” on the charts **“Fixed steps”**, **“Rules”** and **“Data”**, one card on each chart.\n2. *Test the code.* The request was: “Boxes *up to and including* 10 kg go by robot. Heavier ones wait for two people.” The machine wrote: `if kg < 10: robot, else: two people`. Try 4, 10 and 11 kg. Put each card on **“The code is right”** or **“The code is wrong”**.\n3. *Repair the program.* The robot starts on A1 and looks up. The counter is on D3. Another team left this program: *repeat 3, forward, end, turn right, repeat 3, forward, end*. On which square does it end? Put the card on **“My guess”**. Then build exactly this program and switch the robot on. Now change it so that the robot gets to D3.\n4. *Amal’s wish.* A box waits on A3. The robot should pick it up *if* it is there, and still end on D3. The board shows the box as a gem, and its manual says: “*If gem*: does the blocks up to *end* only when there is a gem on this square. *Pick up*: takes the gem on this square.” Add *if gem*, *pick up* and *end*. Switch the robot on, then look closely at the robot board.\n5. *Users.* Put the four cards with feedback on **“Change the program”**, **“Change the screen”** or **“Ask more first”**. Then read this: Boxes are given out from 9 a.m., first come, first served. By 11, all are gone. People who work until 3 never get one. Put the rule that repairs this on **“New rule”**.\n6. *Forecast.* The graph shows six days. Across: families who signed up. Up: boxes needed. First set the slope of the line: from 1 family to 7 families, how many more boxes is that for each family? Then set the start, so that three dots are above the line and three are below. Six families have signed up for tomorrow. Put the number of boxes on **“Forecast”**. Last, three cards begin with “Report.” Put the one that belongs in an honest summary on **“Limits”**.",
   "materials": [
     {
       "id": "steps",
@@ -38,8 +38,8 @@
       "only": true
     },
     {
-      "id": "job-door",
-      "name": "Job: Open the door at 8 every morning and close it at 5",
+      "id": "job-label",
+      "name": "Job: Print the date, the name and the shelf on each label, always in this order",
       "equipment": "card"
     },
     {
@@ -170,22 +170,22 @@
     },
     {
       "id": "say-leo",
-      "name": "Leo: “I can’t tell which light is on. They differ only in color.”",
+      "name": "Leo: “I can’t tell which button is which. They differ only in color.”",
       "equipment": "card"
     },
     {
       "id": "say-rosa",
-      "name": "Rosa: “The words are so small that I can’t read them from my wheelchair.”",
+      "name": "Rosa: “The screen is so high that I can’t reach it from my wheelchair.”",
       "equipment": "card"
     },
     {
       "id": "say-stop",
-      "name": "Three helpers: “It always turns the wrong way at the stairs.”",
+      "name": "Three helpers: “It always turns the wrong way at the shelves.”",
       "equipment": "card"
     },
     {
       "id": "say-bad",
-      "name": "A note with no name: “I don’t like it.”",
+      "name": "Omar: “I don’t like it.”",
       "equipment": "card"
     },
     {
@@ -254,6 +254,27 @@
       "id": "box-30",
       "name": "30 boxes",
       "equipment": "card"
+    },
+    {
+      "id": "limits",
+      "name": "Chart “Limits”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "rep-any",
+      "name": "Report: The line is right for any number of families.",
+      "equipment": "card"
+    },
+    {
+      "id": "rep-few",
+      "name": "Report: We saw only six days, and none with more than 8 families.",
+      "equipment": "card"
+    },
+    {
+      "id": "rep-lot",
+      "name": "Report: Six dots are a lot, so nothing can be missing.",
+      "equipment": "card"
     }
   ],
   "stages": [
@@ -263,10 +284,10 @@
       "ordered": false,
       "steps": [
         {
-          "id": "put-door",
-          "instruction": "Which way fits this job? Put the card on the right chart: “Open the door at 8 every morning and close it at 5”.",
+          "id": "put-label",
+          "instruction": "Which way fits this job? Put the card on the right chart: “Print the date, the name and the shelf on each label, always in this order”.",
           "action": "place",
-          "target": "job-door",
+          "target": "job-label",
           "to": "steps",
           "check": {
             "type": "range",
@@ -443,6 +464,16 @@
             {
               "target": "robot-board",
               "check": {
+                "type": "range",
+                "property": "blocks",
+                "min": 10,
+                "max": 16
+              },
+              "feedback": "Add *if gem* and its *end*, too. Then the program also fits a day without a box. Switch the robot on, and look again."
+            },
+            {
+              "target": "robot-board",
+              "check": {
                 "type": "equals",
                 "property": "at-goal",
                 "value": true
@@ -508,7 +539,7 @@
         },
         {
           "id": "put-bad",
-          "instruction": "What should the team do about this? Put the card on the right chart: “A note with no name”.",
+          "instruction": "What should the team do about this? Put the card on the right chart: “Omar”.",
           "action": "place",
           "target": "say-bad",
           "to": "ask",
@@ -586,6 +617,22 @@
           },
           "hint": "Go to 6 across, then up to the line.",
           "feedback": "Take the start of the line and add the slope six times.",
+          "find": true
+        },
+        {
+          "id": "put-limits",
+          "instruction": "Which sentence belongs in an honest summary of this graph? Put the card on the chart “Limits.”",
+          "action": "place",
+          "target": "rep-few",
+          "to": "limits",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "How many days are there? What is the highest number of families?",
+          "feedback": "Look at the dots. Do they back up this sentence?",
           "find": true
         }
       ]

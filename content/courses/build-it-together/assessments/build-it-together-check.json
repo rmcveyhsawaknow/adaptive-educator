@@ -234,33 +234,64 @@
       "id": "check-end-point",
       "type": "choice",
       "skills": ["computing.programming.work-with-others"],
-      "prompt": "The Python manual says about `range()`: “The given end point is never part of the generated sequence.” Which numbers does `range(1, 5)` give?",
+      "prompt": "The Python manual says about `range()`: “The given end point is never part of the generated sequence.” How many numbers does `range(3, 8)` give?",
       "options": [
         {
           "id": "a",
-          "text": "1, 2, 3, 4, 5",
-          "feedback": "What does the manual say about the end point?"
+          "text": "6",
+          "feedback": "Is 8 one of them?"
         },
         {
           "id": "b",
-          "text": "1, 2, 3, 4"
+          "text": "5"
         },
         {
           "id": "c",
-          "text": "2, 3, 4",
-          "feedback": "Does it leave out the first one, too?"
+          "text": "8",
+          "feedback": "Where does it start?"
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "Which number is the end point?",
+          "text": "Write them down, one by one.",
           "cost": 0.25
         }
       ],
-      "explanation": "It starts with 1 and stops before 5.",
-      "difficulty": 1.45,
+      "explanation": "3, 4, 5, 6, 7: five numbers.",
+      "difficulty": 0.95,
       "sources": ["py-functions"]
+    },
+    {
+      "id": "check-why-credit",
+      "type": "choice",
+      "skills": ["computing.programming.work-with-others"],
+      "prompt": "(Made up.) A team uses a free drawing. Its license does not ask for a name. One member says: “Then we leave it out.” What speaks for naming the maker all the same?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Without a name, the drawing can’t be printed.",
+          "feedback": "Can a printer tell?"
+        },
+        {
+          "id": "b",
+          "text": "A name makes the drawing belong to the team.",
+          "feedback": "Does thanks change who made it?"
+        },
+        {
+          "id": "c",
+          "text": "It is fair, and others can find the source and its later repairs."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who gains something from the name?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A license says what you must do. Giving credit is also about being fair and about helping the next reader.",
+      "difficulty": 1.45
     },
     {
       "id": "check-credit-parts",
@@ -399,11 +430,11 @@
       "id": "check-robot-task",
       "type": "task",
       "skills": ["computing.programming.check-and-improve"],
-      "prompt": "Test a program that a machine wrote, and repair it, with no hints.",
-      "explanation": "The program walks four squares up in place of three. With *repeat 3* in the second loop, the robot stops on E5.",
+      "prompt": "(Made up.) Test a program from an AI tool, and repair it, with no hints.",
+      "explanation": "The robot looks to the right. When it turns left, it looks up and bumps into the edge. With *turn right*, it looks down and gets from E5 to E2.",
       "difficulty": 1.2,
       "points": 1,
-      "goal": "The request was: “Start on A2, look to the right, and go to the charger on E5.” An AI tool gave this answer: *repeat 4, forward, end, turn left, repeat 4, forward, end*. Build exactly this program and switch the robot on. Then change it so that the robot ends on E5, and switch it on again.",
+      "goal": "The request was: “Start on A5, look to the right, and go to the charger on E2.” An AI tool gave this answer: *repeat 4, forward, end, turn left, repeat 3, forward, end*. Build exactly this program and switch the robot on. Then change it so that the robot ends on E2, and switch it on again.",
       "materials": [
         {
           "id": "t-board",
@@ -413,10 +444,10 @@
             "columns": 6,
             "rows": 6,
             "start-column": 1,
-            "start-row": 2,
+            "start-row": 5,
             "start-way": 1,
             "goal-column": 5,
-            "goal-row": 5
+            "goal-row": 2
           }
         },
         {
@@ -463,13 +494,13 @@
               "check": {
                 "type": "equals",
                 "property": "program",
-                "value": "repeat-4-forward-end-left-repeat-4-forward-end"
+                "value": "repeat-4-forward-end-left-repeat-3-forward-end"
               },
               "feedback": "Lay it exactly as it is written, also if you see the mistake already."
             },
             {
               "id": "t-fix",
-              "instruction": "Change the program so that the robot ends on E5. Switch it on again.",
+              "instruction": "Change the program so that the robot ends on E2. Switch it on again.",
               "action": "switch-on",
               "target": "t-board",
               "check": {
@@ -477,7 +508,7 @@
                 "property": "at-goal",
                 "value": true
               },
-              "feedback": "Compare the square where it stops with E5."
+              "feedback": "Compare the square where it stops with E2. Which way did it go from E5?"
             }
           ]
         }
@@ -516,35 +547,36 @@
       "difficulty": 0.45
     },
     {
-      "id": "check-feedback-plan",
+      "id": "check-judge-app",
       "type": "choice",
       "skills": ["computing.programming.check-and-improve"],
-      "prompt": "(Made up.) Eight people try a map app. Six get lost at the same button. One wants a new logo. What do you do?",
+      "prompt": "(Made up.) A town let 30 residents try its trash app, changed it, and let them try again. The map shows the trash days only by color, without words. Which question gets a yes, and which a no?",
       "options": [
         {
           "id": "a",
-          "text": "Explain to the six of them how the button works, and leave it.",
-          "feedback": "And to the next thousand users?"
+          "text": "Was it tried out and changed: no. Can everyone use it: yes.",
+          "feedback": "What did the 30 residents do? Who can’t tell the colors apart?"
         },
         {
           "id": "b",
-          "text": "Change the logo first, since it is quick.",
-          "feedback": "Does it help anyone find the way?"
+          "text": "Both get a yes.",
+          "feedback": "What about people who can’t tell the colors apart?"
         },
         {
           "id": "c",
-          "text": "Change the button, and let new people try the same task."
+          "text": "Was it tried out and changed: yes. Can everyone use it: no."
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "What will help the people who come after these eight?",
+          "text": "Go through both questions, one at a time.",
           "cost": 0.25
         }
       ],
-      "explanation": "You repair what most stumble over, and test with the same task whether it helped.",
-      "difficulty": 0.95
+      "explanation": "Testing twice is good design. But color alone shuts out people who can’t tell the colors apart. Words or shapes would help.",
+      "difficulty": 0.95,
+      "sources": ["hcd-principles"]
     },
     {
       "id": "check-everyone",
@@ -641,7 +673,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "In summer, there are no school buses and other trips. The data can’t speak for the other ten months.",
+      "explanation": "In summer, there are no school buses, and people make other trips. The data can’t speak for the other ten months.",
       "difficulty": 0.95
     },
     {
