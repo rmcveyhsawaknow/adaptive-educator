@@ -1,0 +1,211 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "fact-or-opinion",
+  "title": "Fact or opinion?",
+  "summary": "Tell what you can check from what someone thinks.",
+  "skills": ["social-studies.inquiry.facts-and-accounts"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "place": {
+    "variant": "long-ago-and-now",
+    "bay": "day-room"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-where",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.find-sources"],
+        "prompt": "Where do you find the name of the person who wrote a letter?",
+        "options": [
+          {
+            "id": "a",
+            "text": "at the top",
+            "feedback": "There you find the place and the day."
+          },
+          {
+            "id": "b",
+            "text": "at the end"
+          },
+          {
+            "id": "c",
+            "text": "on the stamp",
+            "feedback": "A stamp does not have it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do you write last?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You put your name at the end of a letter.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Better?",
+      "transcript": "Grace wrote: “You would look a great deal better.” Is that so? Can you check it?"
+    },
+    {
+      "id": "two",
+      "type": "image",
+      "title": "Two kinds",
+      "image": {
+        "src": "media/fact-opinion.svg",
+        "alt": "Two boxes. Fact: an apple has a stem. Opinion: it is the best fruit."
+      },
+      "body": "You can check a **fact**: Does this apple have a stem? Look! An **opinion** is what someone thinks: It is the best fruit. A friend may think something else.",
+      "sources": ["c3"]
+    },
+    {
+      "id": "letter",
+      "type": "text",
+      "title": "About Grace",
+      "body": "Grace was 11 years old. You can check that. It is a fact. She wrote that he would look better with a beard. That is what she thought. It is an opinion.",
+      "sources": ["loc-grace", "npm-grace"]
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Words that help",
+      "body": "Look out for words such as best, better, ugly, fun and nice. They often tell you what someone thinks."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Tom gets a card. He says: “It has two pages, and it is funny.” Is that a fact or an opinion?",
+      "work": [
+        "Can you count the pages? Yes. That is a fact.",
+        "Is it funny? You may think so. I may not."
+      ],
+      "answer": "It is both. The first part is a fact. The next part is an opinion."
+    },
+    {
+      "id": "try-fact",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "find-fact",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.facts-and-accounts"],
+        "prompt": "Which one is a fact?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The train has six cars."
+          },
+          {
+            "id": "b",
+            "text": "Trains are more fun than ships.",
+            "feedback": "Some people like ships more."
+          },
+          {
+            "id": "c",
+            "text": "It is a nice train.",
+            "feedback": "Nice is what someone thinks."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one can you check?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You can count the cars. So you can check it.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "find-opinion",
+          "type": "choice",
+          "skills": ["social-studies.inquiry.facts-and-accounts"],
+          "prompt": "Which one is an opinion?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The cat is on the bed.",
+              "feedback": "You can look and check it."
+            },
+            {
+              "id": "b",
+              "text": "Cats are the best pets."
+            },
+            {
+              "id": "c",
+              "text": "The cat has four white legs.",
+              "feedback": "You can count and check it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one can you not check?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Best is what someone thinks. A friend may like dogs best.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "check-how",
+          "type": "choice",
+          "skills": ["social-studies.inquiry.facts-and-accounts"],
+          "prompt": "A book says: “The bridge was made in 1910.” How can you check this fact?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ask a friend if it is nice.",
+              "feedback": "Nice is an opinion. It does not tell the year."
+            },
+            {
+              "id": "b",
+              "text": "Walk over the bridge to see how long it is.",
+              "feedback": "How long it is does not tell the year."
+            },
+            {
+              "id": "c",
+              "text": "Look for the year in one more source."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What else can tell you the year?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If two good sources tell the same year, you can trust it more.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Is it bad to have an opinion? Say your own answer first. Then read on.",
+      "work": ["Grace had one. She had a reason, too.", "Everyone thinks something."],
+      "answer": "No. Just say that it is what you think, and tell why."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Listen to an ad. Find one fact and one opinion in it."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, two people tell one story."
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-makes-a-triangle",
+  "title": "What makes a triangle?",
+  "summary": "Find what must be there, and what can change.",
+  "skills": ["math.geometry.where-and-why"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-below",
+        "type": "choice",
+        "skills": ["math.geometry.where-and-why"],
+        "prompt": "The lamp is above the bed. Where is the bed?",
+        "options": [
+          {
+            "id": "a",
+            "text": "below the lamp"
+          },
+          {
+            "id": "b",
+            "text": "above the lamp",
+            "feedback": "That is where the lamp is."
+          },
+          {
+            "id": "c",
+            "text": "behind the lamp",
+            "feedback": "One is up, and one is down."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one is lower?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The lamp is above, so the bed is below.",
+        "difficulty": -3.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "So many!",
+      "transcript": "One is big. One is small. One is thin, and one stands on its tip. Can they all be triangles?"
+    },
+    {
+      "id": "same",
+      "type": "image",
+      "title": "All of them are triangles",
+      "image": {
+        "src": "media/same-shape.svg",
+        "alt": "Four triangles. One is big, one is small and upside down, one is thin, and one leans."
+      },
+      "body": "Yes! Each one has three straight sides and three corners. All the sides meet. Color and size do not matter.",
+      "sources": ["ccss-1g"]
+    },
+    {
+      "id": "not",
+      "type": "image",
+      "title": "None of these",
+      "image": {
+        "src": "media/not-triangles.svg",
+        "alt": "Three shapes that are not triangles. One is open. One has round sides. One has four sides."
+      },
+      "body": "These are not triangles. One is open. One has round sides. One has four sides.",
+      "sources": ["ccss-1g"]
+    },
+    {
+      "id": "solid",
+      "type": "text",
+      "title": "Solid shapes",
+      "body": "You can do this with solid shapes, too. A cube has six faces. Each face is a square. A big cube and a small cube have the same parts.",
+      "sources": ["ccss-kg"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A shape is green and has four sides. Two sides are long, and two are short. Is it a square?",
+      "work": ["Does it have four sides? Yes.", "Are all sides as long as each other? No."],
+      "answer": "It is not a square. All sides of a square are as long as each other."
+    },
+    {
+      "id": "try-must",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "what-must-be",
+        "type": "choice",
+        "skills": ["math.geometry.where-and-why"],
+        "prompt": "What must a shape have to be a square?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It must be blue.",
+            "feedback": "A red square is a square, too."
+          },
+          {
+            "id": "b",
+            "text": "It must be big.",
+            "feedback": "A small square is a square, too."
+          },
+          {
+            "id": "c",
+            "text": "It must have four sides."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What can you not change?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Color and size can change. A square always has four sides, and they are all as long as each other.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "pick-triangle",
+          "type": "choice",
+          "skills": ["math.geometry.where-and-why"],
+          "prompt": "Which one is a triangle?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a shape with three straight sides that meet"
+            },
+            {
+              "id": "b",
+              "text": "a shape with three round sides",
+              "feedback": "The sides of a triangle are straight."
+            },
+            {
+              "id": "c",
+              "text": "three straight lines that do not meet",
+              "feedback": "Then it is open. All sides must meet."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do all triangles have?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A triangle is closed and has three straight sides.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "turned-square",
+          "type": "choice",
+          "skills": ["math.geometry.where-and-why"],
+          "prompt": "You turn a square so that it stands on one corner. What is it now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a triangle",
+              "feedback": "Count the sides. Did one go away?"
+            },
+            {
+              "id": "b",
+              "text": "a square"
+            },
+            {
+              "id": "c",
+              "text": "a circle",
+              "feedback": "A circle has no sides and no corners."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Did the sides change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It still has four sides that are all as long as each other. Turning does not change the shape.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "try-cube",
+      "type": "check",
+      "title": "Two solid shapes",
+      "item": {
+        "id": "cube-and-can",
+        "type": "choice",
+        "skills": ["math.geometry.where-and-why"],
+        "prompt": "This box is a cube. This can is a cylinder. What is **different**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Just the can is solid.",
+            "feedback": "You can pick up both. Both are solid."
+          },
+          {
+            "id": "b",
+            "text": "Just the box has a flat part.",
+            "feedback": "A can has a flat top and a flat bottom."
+          },
+          {
+            "id": "c",
+            "text": "The can has a round side."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one can roll? Why?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A can is round on its side, so it can roll. All parts of a cube are flat.",
+        "difficulty": -2.6
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A friend says: “This is no triangle. It is upside down.” What do you say? Say your own answer first. Then read on.",
+      "work": ["Count the sides: three.", "Do they all meet? Yes."],
+      "answer": "It is a triangle. You can turn it as you like."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Find two things that have the same shape, but not the same size."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you make shapes."
+    }
+  ]
+}

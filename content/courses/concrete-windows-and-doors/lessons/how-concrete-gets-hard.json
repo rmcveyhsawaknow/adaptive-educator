@@ -1,0 +1,309 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-concrete-gets-hard",
+  "title": "How concrete gets hard",
+  "summary": "Protect your skin, and keep new concrete damp until it is strong.",
+  "skills": ["practical.concrete.cure"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-yards",
+        "type": "numeric",
+        "skills": ["practical.concrete.order"],
+        "prompt": "A form holds 81 cubic feet. How many cubic yards are these?",
+        "answer": 3,
+        "unit": "yd³",
+        "hints": [
+          {
+            "text": "Divide by 27.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "81 ÷ 27 = 3.",
+        "difficulty": 1.2,
+        "sources": ["volume"],
+        "mistakes": [
+          {
+            "answer": 27,
+            "feedback": "You divided by 3."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "It did not even hurt",
+      "body": "Marek kneels in wet concrete all morning. It is cool, and it does not hurt. In the evening he takes off his jeans. The skin on his knees is raw, and it burns deep. Why didn’t he feel it in time?"
+    },
+    {
+      "id": "burn",
+      "type": "text",
+      "title": "Dress before you pour",
+      "body": "Cement and water make a strong **base**, the opposite of an acid. It can burn skin badly. And often it does not hurt at first. When you feel it, the harm is done. Some people also get a rash from it that comes back again and again.\n\nSo, *before* you pour:\n\n- waterproof gloves that fit well, so that nothing runs into them\n- high waterproof boots, with the pants tucked in and tape around the top, and long sleeves taped to the gloves\n- waterproof kneepads if you kneel\n- eye protection",
+      "sources": ["cement", "burns"]
+    },
+    {
+      "id": "wash",
+      "type": "text",
+      "title": "On skin or in an eye",
+      "body": "Is wet concrete on your skin? Wash it off at once with clean cool water, and keep on rinsing. Take off wet clothes. Do not wait until it hurts. A splash in the eye: rinse it with clean water for at least 15 minutes, and get to a doctor.\n\n**If skin burns, hurts or gets sores, go to a doctor right away.**",
+      "sources": ["cement", "burns"]
+    },
+    {
+      "id": "water-inside",
+      "type": "text",
+      "title": "It does not dry, it drinks",
+      "body": "Most people think that concrete gets hard because it *dries*. This is wrong. The cement *takes in* the water and builds tiny crystals with it. This is called **hydration**. It even works under water.\n\nSo two things follow:\n\n- Too much water in the mix makes it easy to spread, but *weaker*. Never add water on your own to make the work easier.\n- Too little water *later* makes it weak, too. If it dries out early, hydration stops.",
+      "sources": ["curing", "water"]
+    },
+    {
+      "id": "keep-damp",
+      "type": "text",
+      "title": "Three to seven days",
+      "body": "To **cure** concrete means to keep it damp and not too cold after it is poured. People spray it, lay wet cloths on it, cover it with plastic, or spray on a film. Typically, this takes *3 to 7 days*.\n\nConcrete that is left in dry air can lose up to *half* of its strength. And keep it above 50 °F (10 °C). In hot weather and wind it dries faster, so begin early.",
+      "sources": ["curing"]
+    },
+    {
+      "id": "joints",
+      "type": "text",
+      "title": "A crack in the right place",
+      "body": "Concrete shrinks a little while it gets hard. So it wants to crack. You can’t forbid this, but you can choose *where*. A **joint** is a groove, a quarter as deep as the slab is thick. The crack follows the groove, where nobody sees it.\n\nPut joints no further apart than *24 to 36 times* the thickness. For 4 inches, this is 96 to 144 inches, or 8 to 12 feet. And never more than 15 feet, however thick the slab is.",
+      "sources": ["joints"]
+    },
+    {
+      "id": "dust",
+      "type": "text",
+      "title": "Later: the dust",
+      "body": "Hard concrete has its own danger. Saw, drill or grind it, and fine dust fills the air. The dust holds **silica**. If you breathe it in for a long time, it scars the lungs, and this never heals. So workers saw with water running onto the blade, and use drills that catch the dust. And they do not sweep dry where this would fill the air with dust.",
+      "sources": ["silica"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A slab is 5 inches thick. How deep do the grooves have to be, and how far apart may they be at most?",
+      "work": [
+        "A quarter of 5 inches is 1 1/4 inches.",
+        "36 × 5 = 180 inches. This is 15 feet. Closer is better: 24 × 5 = 120 inches, or 10 feet."
+      ],
+      "answer": "1 1/4 inches deep, and 10 to 15 feet apart.",
+      "sources": ["joints"]
+    },
+    {
+      "id": "try-dry",
+      "type": "check",
+      "title": "After the pour",
+      "item": {
+        "id": "hot-day",
+        "type": "choice",
+        "skills": ["practical.concrete.cure"],
+        "prompt": "A slab was poured this morning. It is hot and windy. In the evening it feels hard. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Leave it open, so that it can dry.",
+            "feedback": "Then hydration stops, and it stays weak."
+          },
+          {
+            "id": "b",
+            "text": "Keep it damp for days."
+          },
+          {
+            "id": "c",
+            "text": "Turn on fans to help it.",
+            "feedback": "They dry it out even faster."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Does concrete dry, or does it need its water?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It feels hard, but it is far from strong. It needs its water for 3 to 7 days.",
+        "difficulty": 1.7,
+        "sources": ["curing"]
+      },
+      "others": [
+        {
+          "id": "why-hard",
+          "type": "choice",
+          "skills": ["practical.concrete.cure"],
+          "prompt": "Why does concrete get hard?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The water leaves it, and the sand sticks together.",
+              "feedback": "If the water leaves early, it stays weak."
+            },
+            {
+              "id": "b",
+              "text": "It cools down.",
+              "feedback": "It even gets warm at first."
+            },
+            {
+              "id": "c",
+              "text": "The cement and the water build crystals."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What happens to the water?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "This is hydration. It needs water.",
+          "difficulty": 1.2,
+          "sources": ["curing"]
+        },
+        {
+          "id": "soup",
+          "type": "choice",
+          "skills": ["practical.concrete.cure"],
+          "prompt": "The concrete is stiff and hard to spread. A coworker wants to spray water into the truck. What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Stop. Ask the boss first.”"
+            },
+            {
+              "id": "b",
+              "text": "“Good idea, but only a little.”",
+              "feedback": "Each gallon counts. Nobody adds water on their own."
+            },
+            {
+              "id": "c",
+              "text": "“Put the water on the ground instead.”",
+              "feedback": "Then it mixes from below, and nobody knows how much."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does more water do to the strength?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "More water than planned makes the concrete weaker. Only the person in charge may decide this with the driver, and it is written down.",
+          "difficulty": 2.2,
+          "sources": ["water"]
+        }
+      ]
+    },
+    {
+      "id": "try-skin",
+      "type": "check",
+      "title": "Skin and grooves",
+      "item": {
+        "id": "in-glove",
+        "type": "choice",
+        "skills": ["practical.concrete.cure"],
+        "prompt": "Wet concrete has run into Bea’s glove. It does not hurt. The truck is half empty. What does she do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "She goes on, and washes in the break.",
+            "feedback": "In the break, the harm may be done."
+          },
+          {
+            "id": "b",
+            "text": "She stops and washes at once."
+          },
+          {
+            "id": "c",
+            "text": "She puts a second glove over it.",
+            "feedback": "Then the concrete is shut in at her skin."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "When do you feel a cement burn?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A cement burn often does not hurt at first. So she washes with clean water now, and takes dry gloves.",
+        "difficulty": 1.7,
+        "sources": ["cement"]
+      },
+      "others": [
+        {
+          "id": "kneel",
+          "type": "choice",
+          "skills": ["practical.concrete.cure"],
+          "prompt": "What do you wear if you have to kneel in wet concrete?",
+          "options": [
+            {
+              "id": "a",
+              "text": "waterproof kneepads"
+            },
+            {
+              "id": "b",
+              "text": "two pairs of jeans",
+              "feedback": "Cloth soaks it up, and holds it at your skin."
+            },
+            {
+              "id": "c",
+              "text": "nothing special, if you are quick",
+              "feedback": "A short time can be enough."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What happens to cloth in wet concrete?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Wet cloth keeps the cement on your skin. Waterproof pads keep it away.",
+          "difficulty": 1.2,
+          "sources": ["cement"]
+        },
+        {
+          "id": "joint-how",
+          "type": "choice",
+          "skills": ["practical.concrete.cure"],
+          "prompt": "A slab is 6 inches thick. Which groove is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1/2 inch deep, and wide",
+              "feedback": "This is too shallow. The crack may run beside it."
+            },
+            {
+              "id": "b",
+              "text": "1 1/2 in deep"
+            },
+            {
+              "id": "c",
+              "text": "6 inches deep, right through",
+              "feedback": "This cuts the slab in two."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Take a quarter of the thickness.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A quarter of 6 inches is 1 1/2 inches.",
+          "difficulty": 2.2,
+          "sources": ["joints"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The slab is hard, and the walls stand on it. Go on with “Level, square and dry”, and close the hole in the wall."
+    }
+  ]
+}

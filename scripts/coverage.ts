@@ -27,10 +27,7 @@ export function coverageOf({ skills, courses }: ContentLibrary): CoveredSkill[] 
   )
 }
 
-/**
- * For each code list, how many of its standards a skill cites. This is not in docs/content/coverage.md, because nearly
- * every course changes it and pull requests would conflict there.
- */
+/** For each code list, how many of its standards a skill cites. */
 export function standardsCited({ skills }: ContentLibrary, content: ReadonlyMap<string, string>) {
   // A standard counts once, whichever of its lettered parts is cited.
   const whole = (code: string) => code.replace(/\.[a-j]$/, '')
@@ -49,4 +46,54 @@ export function standardsCited({ skills }: ContentLibrary, content: ReadonlyMap<
         },
       ]),
   )
+}
+
+/** All skills by subject, grade band and domain, as Markdown. Not kept in a file, because nearly every course changes it. */
+export function skillTable(library: ContentLibrary): string {
+  const skills = coverageOf(library)
+  const bands: Record<GradeBandId, string> = {
+    'k-2': 'K-2',
+    '3-5': '3-5',
+    '6-8': '6-8',
+    '9-12': '9-12',
+    'college-career': 'College and career',
+  }
+  const table = (heading: string, columns: string[], rows: string[][]) =>
+    [
+      `## ${heading}`,
+      '',
+      ...[columns, columns.map(() => '---'), ...rows].map((row) => `| ${row.join(' | ')} |`),
+      '',
+    ].join('\n')
+  const cell = (list: CoveredSkill[]) =>
+    `${list.filter(({ baseline }) => baseline).length} of ${list.length}`
+  const name = (grade: number) => (grade === 0 ? 'K' : `${grade}`)
+  const subjects = [...library.subjects.values()].map(({ id, title }) => ({
+    title,
+    own: skills.filter(({ subject }) => subject === id),
+  }))
+  return [
+    'Each cell gives the baseline skills out of all skills. Baseline skills are the fundamentals that every learner is guaranteed.',
+    '',
+    table(
+      'By subject and grade band',
+      ['Subject', ...Object.values(bands), 'All'],
+      subjects.map(({ title, own }) => [
+        title,
+        ...Object.keys(bands).map((id) => cell(own.filter(({ band }) => band === id))),
+        cell(own),
+      ]),
+    ),
+    table(
+      'By domain',
+      ['Subject', 'Domain', 'Skills', 'Grades'],
+      subjects.flatMap(({ title, own }) =>
+        [...new Set(own.map(({ id }) => id.split('.')[1]!))].map((domain) => {
+          const list = own.filter(({ id }) => id.split('.')[1] === domain)
+          const grades = list.map(({ grade }) => grade)
+          return [title, domain, cell(list), `${name(Math.min(...grades))} to ${name(Math.max(...grades))}`]
+        }),
+      ),
+    ),
+  ].join('\n')
 }

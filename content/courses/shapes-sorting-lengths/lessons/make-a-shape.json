@@ -1,0 +1,252 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "make-a-shape",
+  "title": "Make a shape",
+  "summary": "Build and draw shapes with sides and corners.",
+  "skills": ["math.geometry.make-shapes"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-not-matter",
+        "type": "choice",
+        "skills": ["math.geometry.where-and-why"],
+        "prompt": "You paint a triangle red. What is it now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a square",
+            "feedback": "Count the sides. Is there a new one?"
+          },
+          {
+            "id": "b",
+            "text": "a triangle"
+          },
+          {
+            "id": "c",
+            "text": "a circle",
+            "feedback": "It still has three sides."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Did the sides change?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Color does not change the shape. It has three sides, as before.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Sticks and clay",
+      "transcript": "You have some sticks and some balls of clay. What can you build?"
+    },
+    {
+      "id": "sticks",
+      "type": "image",
+      "title": "Build it",
+      "image": {
+        "src": "media/sticks.svg",
+        "alt": "Three shapes made of sticks and balls. The first has three sticks, the next has four, the last has five."
+      },
+      "body": "A stick is a side. A ball of clay is a corner. Three sticks need three balls.",
+      "sources": ["ccss-kg"]
+    },
+    {
+      "id": "names",
+      "type": "image",
+      "title": "More sides",
+      "image": {
+        "src": "media/five-six.svg",
+        "alt": "A shape with five sides, and a shape with six sides."
+      },
+      "body": "A shape with five sides is a **pentagon**. A shape with six sides is a **hexagon**.",
+      "sources": ["ccss-2g"]
+    },
+    {
+      "id": "two",
+      "type": "image",
+      "title": "Two make one",
+      "image": {
+        "src": "media/two-make.svg",
+        "alt": "Two triangles. After the arrow, they make one square."
+      },
+      "body": "You can put shapes together, too. These two triangles make a square.",
+      "sources": ["ccss-kg"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Draw a shape with four corners. Must it be a square?",
+      "work": [
+        "Make four dots. Join them with straight lines.",
+        "Now you have four sides. They can be long or short."
+      ],
+      "answer": "No. It can be a rectangle, or a shape that leans. It just has to have four corners."
+    },
+    {
+      "id": "try-make",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "sticks-for-hexagon",
+        "type": "choice",
+        "skills": ["math.geometry.make-shapes"],
+        "prompt": "You want to build a hexagon. How many sticks do you need?",
+        "options": [
+          {
+            "id": "a",
+            "text": "five",
+            "feedback": "Five sticks make a pentagon."
+          },
+          {
+            "id": "b",
+            "text": "eight",
+            "feedback": "That is too many. How many sides does a hexagon have?"
+          },
+          {
+            "id": "c",
+            "text": "six"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "One stick for each side.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A hexagon has six sides. So you need six sticks.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "clay-for-triangle",
+          "type": "choice",
+          "skills": ["math.geometry.make-shapes"],
+          "prompt": "You build a triangle with three sticks. How many balls of clay do you need for the corners?",
+          "options": [
+            {
+              "id": "a",
+              "text": "three"
+            },
+            {
+              "id": "b",
+              "text": "two",
+              "feedback": "Then one corner has no clay."
+            },
+            {
+              "id": "c",
+              "text": "four",
+              "feedback": "Count the corners of a triangle."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "One ball for each corner.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A triangle has three corners. Each one needs a ball of clay.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "dots-five",
+          "type": "choice",
+          "skills": ["math.geometry.make-shapes"],
+          "prompt": "You make five dots and join them in a ring with straight lines. What do you get?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a circle",
+              "feedback": "A circle has no straight sides."
+            },
+            {
+              "id": "b",
+              "text": "a pentagon"
+            },
+            {
+              "id": "c",
+              "text": "a hexagon",
+              "feedback": "A hexagon has six corners."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Each dot is a corner.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Five dots are five corners. A shape with five corners is a pentagon.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "try-compose",
+      "type": "check",
+      "title": "Put them together",
+      "item": {
+        "id": "two-squares-make",
+        "type": "choice",
+        "skills": ["math.geometry.make-shapes"],
+        "prompt": "You put two squares side by side. What do you get?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a rectangle"
+          },
+          {
+            "id": "b",
+            "text": "a triangle",
+            "feedback": "Count the sides of the new shape."
+          },
+          {
+            "id": "c",
+            "text": "a bigger square",
+            "feedback": "It is wider now, but not taller."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Draw it. Are all sides as long as each other?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The new shape has two long sides and two short sides. It is a rectangle.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "You have two sticks. Why can you not make a shape that is closed? Say your own answer first. Then read on.",
+      "work": ["Lay two sticks so that they meet.", "The other ends do not meet."],
+      "answer": "You need at least three straight sides to close it."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Draw a shape with five corners. Draw one more that looks different."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you compare and sort things."
+    }
+  ]
+}
