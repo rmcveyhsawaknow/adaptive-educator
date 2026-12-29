@@ -10,14 +10,14 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | --- | --- | --- | --- | --- | --- | --- |
 | Arts | 0 of 2 | 0 of 6 | 0 of 8 | 0 of 2 | 0 of 0 | 0 of 18 |
 | Computing | 0 of 0 | 0 of 8 | 0 of 15 | 0 of 6 | 0 of 0 | 0 of 29 |
-| English | 23 of 23 | 42 of 42 | 39 of 39 | 12 of 14 | 0 of 0 | 116 of 118 |
+| English | 23 of 23 | 42 of 42 | 39 of 39 | 20 of 22 | 0 of 0 | 124 of 126 |
 | Engineering | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 75 | 0 of 75 |
 | Geography | 4 of 4 | 7 of 7 | 7 of 7 | 4 of 5 | 0 of 0 | 22 of 23 |
 | Health and care | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 21 | 0 of 21 |
 | Math | 26 of 26 | 43 of 43 | 38 of 38 | 16 of 26 | 0 of 3 | 123 of 136 |
 | Practical skills | 1 of 1 | 3 of 13 | 4 of 17 | 0 of 13 | 0 of 30 | 8 of 74 |
 | Science | 10 of 10 | 37 of 37 | 51 of 54 | 16 of 22 | 0 of 144 | 114 of 267 |
-| Social studies | 8 of 8 | 21 of 21 | 24 of 24 | 10 of 12 | 0 of 18 | 63 of 83 |
+| Social studies | 8 of 8 | 21 of 21 | 30 of 30 | 10 of 12 | 0 of 18 | 69 of 89 |
 
 ## By domain
 
@@ -34,7 +34,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | English | foundations | 11 of 11 | K to 5 |
 | English | vocabulary | 7 of 7 | K to 9 |
 | English | literature | 26 of 27 | K to 11 |
-| English | informational | 31 of 31 | 1 to 11 |
+| English | informational | 39 of 39 | 1 to 11 |
 | English | writing | 24 of 25 | 1 to 11 |
 | English | language | 12 of 12 | 2 to 9 |
 | English | speaking | 5 of 5 | 1 to 9 |
@@ -106,7 +106,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Science | pharma | 0 of 12 | 13 to 14 |
 | Science | ecology | 0 of 18 | 13 to 14 |
 | Social studies | civics | 21 of 21 | K to 11 |
-| Social studies | economics | 16 of 35 | 1 to 14 |
+| Social studies | economics | 22 of 41 | 1 to 14 |
 | Social studies | history | 17 of 18 | 2 to 12 |
 | Social studies | inquiry | 9 of 9 | 4 to 10 |
 
