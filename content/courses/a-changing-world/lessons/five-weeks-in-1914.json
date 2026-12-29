@@ -1,0 +1,304 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "five-weeks-in-1914",
+  "title": "Five weeks in 1914",
+  "summary": "Tell the spark of an event from its deeper causes.",
+  "skills": ["social-studies.history.world-turning-points"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "variant": "a-changing-world",
+    "bay": "war"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-japan",
+        "type": "choice",
+        "skills": ["social-studies.history.world-turning-points"],
+        "prompt": "What made Japan’s new leaders hurry after 1868?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They wanted to please the shogun again.",
+            "feedback": "He had just lost his power."
+          },
+          {
+            "id": "b",
+            "text": "Unfair treaties showed the danger."
+          },
+          {
+            "id": "c",
+            "text": "They had run out of rice.",
+            "feedback": "This is not what drove them."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What had foreign countries made Japan sign?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They wanted a strong country that could end the treaties.",
+        "difficulty": 2,
+        "sources": ["afe-meiji"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A shot",
+      "body": "June 28, 1914. In Sarajevo, a young man from Bosnia shoots Franz Ferdinand, who would have become emperor of Austria-Hungary. Terrible, but such things had happened before without a war. *Why not this time?*",
+      "sources": ["iwm-1914"]
+    },
+    {
+      "id": "weeks",
+      "type": "text",
+      "title": "Day by day",
+      "body": "Follow the five weeks.\n\n- July 5: Germany promises Austria-Hungary full support.\n- July 23: Austria-Hungary sends Serbia an **ultimatum**: demands with a threat.\n- July 28: Austria-Hungary declares war on Serbia.\n- July 30: Russia, a friend of Serbia, calls up its army.\n- August 1 and 3: Germany declares war on Russia, and then on France.\n- August 4: Germany marches into Belgium. Britain joins the war.",
+      "sources": ["iwm-1914"]
+    },
+    {
+      "id": "spark",
+      "type": "image",
+      "title": "Spark and deeper causes",
+      "image": {
+        "src": "media/spark.svg",
+        "alt": "Boxes with arrows. Deeper causes: alliances, empires (long before), wars in the Balkans (shortly before). Spark: shots in Sarajevo. Each leads to: war."
+      },
+      "body": "Historians tell the **spark**, which sets something off, from the **deeper causes**, which made it possible. Europe was split into two groups, the *alliances*. Germany and Austria-Hungary had been allies since 1879, and France and Russia since the 1890s. The great powers competed for colonies, built more ships and guns, and stirred up national pride. And there had just been two wars in the Balkans.",
+      "sources": ["iwm-causes", "iwm-1914"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Would there have been a war without the shots in Sarajevo?",
+      "work": [
+        "The spark was needed for *this* war at *this* time.",
+        "But the deeper causes were there: alliances, armies ready to go, and rivals.",
+        "In each week, leaders also had a choice. Germany could have said no on July 5."
+      ],
+      "answer": "We can’t know. But we can say this: the spark alone does not explain it, and the deeper causes alone do not, either. People made decisions in between.",
+      "sources": ["iwm-causes", "iwm-1914"]
+    },
+    {
+      "id": "try-kind",
+      "type": "check",
+      "title": "Spark or deeper cause?",
+      "item": {
+        "id": "deeper-cause",
+        "type": "choice",
+        "skills": ["social-studies.history.world-turning-points"],
+        "prompt": "Which one is a *deeper cause* of the war?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the shots in Sarajevo on June 28",
+            "feedback": "This was the spark."
+          },
+          {
+            "id": "b",
+            "text": "the ultimatum of July 23",
+            "feedback": "This is a decision in the five weeks."
+          },
+          {
+            "id": "c",
+            "text": "the alliance of France and Russia"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one was there long before 1914?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It was about 20 years old. It made it likely that a small war would become a large one.",
+        "difficulty": 2,
+        "sources": ["iwm-causes"]
+      },
+      "others": [
+        {
+          "id": "how-many-days",
+          "type": "numeric",
+          "skills": ["social-studies.history.world-turning-points"],
+          "prompt": "How many days passed from the shots on June 28 to the first declaration of war on July 28?",
+          "answer": 30,
+          "unit": "days",
+          "hints": [
+            {
+              "text": "June has 30 days.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 days are left in June, and 28 days of July: 30.",
+          "difficulty": 1.55,
+          "sources": ["iwm-1914"],
+          "mistakes": [
+            {
+              "answer": 28,
+              "feedback": "Do not forget the last two days of June."
+            },
+            {
+              "answer": 31,
+              "feedback": "June has 30 days, and not 31."
+            }
+          ]
+        },
+        {
+          "id": "chain-of-friends",
+          "type": "choice",
+          "skills": ["social-studies.history.world-turning-points"],
+          "prompt": "A small country is attacked. Two large countries have promised to help it, and three have promised to help the attacker. What did the alliances of 1914 do in the same way?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They pulled more countries in."
+            },
+            {
+              "id": "b",
+              "text": "They made sure that no war could begin.",
+              "feedback": "This was the hope. Look at what happened."
+            },
+            {
+              "id": "c",
+              "text": "They kept all wars far away from Europe.",
+              "feedback": "The war began in Europe."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Count how many countries are at war in the end.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each promise pulled the next country in.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "helmet",
+      "type": "scene",
+      "title": "A war of empires",
+      "cue": "focus",
+      "target": "war-helmet",
+      "body": "Why do we call it a *world* war? The powers had empires. Close to 1.5 million Indians served, and people from many other colonies, too. Nobody had asked these peoples whether they wanted this war. Walk to the helmet.",
+      "sources": ["tna-india"]
+    },
+    {
+      "id": "try-world",
+      "type": "check",
+      "title": "Why the whole world?",
+      "item": {
+        "id": "why-india",
+        "type": "choice",
+        "skills": ["social-studies.history.world-turning-points"],
+        "prompt": "Why did Indian soldiers fight in Belgium?",
+        "options": [
+          {
+            "id": "a",
+            "text": "India had an alliance with Belgium.",
+            "feedback": "India could not make alliances of its own."
+          },
+          {
+            "id": "b",
+            "text": "Britain ruled India."
+          },
+          {
+            "id": "c",
+            "text": "Germany had attacked India first.",
+            "feedback": "The war began in Europe."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who ruled India in 1914?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The empire was the context that made the war so wide.",
+        "difficulty": 2,
+        "sources": ["tna-india"]
+      },
+      "others": [
+        {
+          "id": "why-britain",
+          "type": "choice",
+          "skills": ["social-studies.history.world-turning-points"],
+          "prompt": "What brought Britain into the war on August 4?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Germany marched into Belgium."
+            },
+            {
+              "id": "b",
+              "text": "Serbia attacked Britain.",
+              "feedback": "Serbia was far away, and a friend of Britain’s friends."
+            },
+            {
+              "id": "c",
+              "text": "The emperor of Austria-Hungary died.",
+              "feedback": "He lived until 1916."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What did Germany do on that day?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Britain had promised to protect Belgium.",
+          "difficulty": 1.55,
+          "sources": ["iwm-1914"]
+        },
+        {
+          "id": "almost-fate",
+          "type": "choice",
+          "skills": ["social-studies.history.world-turning-points"],
+          "prompt": "“With such alliances, the war was sure to come.” What speaks *against* this sentence?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The alliances were secret and not known to anyone.",
+              "feedback": "Some terms were secret, but leaders knew that the alliances existed."
+            },
+            {
+              "id": "b",
+              "text": "The war lasted for four years.",
+              "feedback": "This is about later."
+            },
+            {
+              "id": "c",
+              "text": "Leaders had chances to stop."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What did people decide in the five weeks?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Deeper causes make something likely. They do not make it certain.",
+          "difficulty": 2.45,
+          "sources": ["iwm-causes"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Votes won and lost”. In America, something great was won in 1870, and lost again."
+    }
+  ]
+}

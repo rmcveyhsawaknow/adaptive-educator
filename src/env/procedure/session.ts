@@ -1,0 +1,689 @@
+import type { EventPlace } from '../../engine/events'
+import type { NewEvent } from '../../app/storage/event-log'
+import { speakable } from '../../app/text/speakable'
+import type { Lab, LabAction } from '../../schema/content'
+import { isPlural } from '../interaction/words'
+import type { Deed, Guard, Outcome, World } from '../interaction/world'
+import {
+  isSetting,
+  isUndone,
+  StepChecks,
+  type Hazard,
+  type Procedure,
+  type Stage,
+  type Step,
+} from './checks'
+
+// Follows a learner through the steps of a lab or a practical task, whatever room it happens in. It only
+// watches the `World` and may refuse a deed. No three.js and no DOM.
+
+export type { Procedure, Stage, Step }
+
+/** Guided and hinted labs show each step. Independent ones show the goal only. */
+export type Guidance = Lab['guidance'][number]
+
+export interface Feedback {
+  /** `stop` is for safety, `order` for something that comes later, `find` for what the learner has to find. */
+  kind: 'good' | 'miss' | 'order' | 'stop' | 'find'
+  /** Markdown. */
+  text: string
+}
+
+export interface StepResult {
+  step: Step
+  misses: number
+  hints: number
+}
+
+export interface ProcedureResult {
+  /** From 0 to 1. */
+  accuracy: number
+  order: number
+  safety: number
+  /** The parts put together by the weights of the rubric. Time never counts. */
+  score: number
+  passed: boolean
+  seconds: number
+  /** Steps that took more than one try. */
+  missed: StepResult[]
+  /** Hazards the learner ran into, each once. */
+  hazards: Hazard[]
+}
+
+export interface ProcedureOptions {
+  procedure: Procedure
+  place: EventPlace
+  skills: string[]
+  difficulty: number
+  rubric?: Pick<Lab['rubric'], 'weights' | 'passScore'>
+  guidance: Guidance
+  record?: (...events: NewEvent[]) => void
+  /** Called after every change. */
+  onChange?: () => void
+  /** Milliseconds. Replaced in tests. */
+  now?: () => number
+}
+
+/** What each safety mistake takes off the safety score. The room's own rules count like a caution. */
+const COST = { danger: 0.5, caution: 0.25 }
+
+/** Doing these before their turn does no harm, and preparing well is good work. */
+const FREE: ReadonlySet<LabAction> = new Set(['inspect', 'pick-up', 'wear', 'measure', 'set', 'switch-off'])
+
+const round = (seconds: number) => Math.round(seconds * 10) / 10
+
+/** Properties that describe the result of one attempt, and not of work that grows. */
+const JUDGED = /^bead-|-score$|^(gems|number|goal-blocks)$/
+
+export class ProcedureSession {
+  readonly procedure: Procedure
+  readonly #options: ProcedureOptions
+  readonly #now: () => number
+  readonly #steps: readonly Step[]
+  readonly #done = new Set<string>()
+  /** What is left when every step is done but something lies where it does not belong. */
+  #tidying: Step | undefined
+  /** What the check of a step looked at before the last deed. */
+  readonly #before = new Map<string, number | boolean | string | undefined>()
+  /** Steps whose deed was done before their turn. */
+  readonly #early = new Set<string>()
+  /** Steps that were done once, also when what they put in place was taken away again. */
+  readonly #counted = new Set<string>()
+  readonly #misses = new Map<string, number>()
+  readonly #hints = new Map<string, number>()
+  /** Steps that were read aloud. Without step by step words, the goal is all there is to read. */
+  readonly #heard = new Set<string>()
+  #heardGoal = false
+  /** Steps that were tried before their turn, although the order matters. */
+  readonly #outOfOrder = new Set<string>()
+  readonly #ranInto: Hazard[] = []
+  /** Limits that are passed at the moment, so each time counts once. */
+  readonly #beyond = new Set<string>()
+  #unsafe = 0
+  /** The step that a guided lab has pointed out. */
+  #shownStep = ''
+  #guidance: Guidance
+  #world: World | undefined
+  /** Set together with the room. */
+  #checks: StepChecks | undefined
+  #detach = () => {}
+  #feedback: Feedback | undefined
+  #alarm: Hazard | undefined
+  #result: ProcedureResult | undefined
+  #begun = false
+  #left = false
+  #since: number | undefined
+  #total = 0
+  /** Time since the last step was done. */
+  #onStep = 0
+
+  constructor(options: ProcedureOptions) {
+    const { procedure, guidance, now = () => performance.now() } = options
+    this.procedure = procedure
+    this.#options = options
+    this.#guidance = guidance
+    this.#now = now
+    this.#steps = procedure.stages.flatMap(({ steps }) => steps)
+  }
+
+  get guidance(): Guidance {
+    return this.#guidance
+  }
+
+  /** The learner is working on it now. */
+  get open(): boolean {
+    return this.#begun && !this.#left && !this.#result
+  }
+
+  get ready(): boolean {
+    return this.#world !== undefined
+  }
+
+  get stage(): Stage | undefined {
+    const { stages } = this.procedure
+    const open = stages.find(({ steps }) => steps.some(({ id }) => !this.#done.has(id)))
+    return open ?? (this.#tidying && stages.at(-1))
+  }
+
+  /** The step to do now. In a stage without an order, the first one that is left. */
+  get step(): Step | undefined {
+    return this.stage?.steps.find(({ id }) => !this.#done.has(id)) ?? this.#tidying
+  }
+
+  /** How many steps are done, and how many there are. */
+  get progress(): { done: number; of: number } {
+    return { done: this.#done.size, of: this.#steps.length }
+  }
+
+  isDone(step: string): boolean {
+    return this.#done.has(step)
+  }
+
+  get feedback(): Feedback | undefined {
+    return this.#feedback
+  }
+
+  /** The hazard that stopped the work. Nothing can be done until `goOn` is called. */
+  get alarm(): Hazard | undefined {
+    return this.#alarm
+  }
+
+  get result(): ProcedureResult | undefined {
+    return this.#result
+  }
+
+  /** The hint of the open step, once the learner asked for it. */
+  get hint(): string | undefined {
+    return this.step && this.#hints.has(this.step.id) ? this.step.hint : undefined
+  }
+
+  /** The learner says when a setting is right, because moving through the right value is not knowing it. */
+  get needsCheck(): boolean {
+    return this.step !== undefined && isSetting(this.step)
+  }
+
+  /** Follows what happens in this room from now on. It must be a new one, with the materials set out. */
+  attach(world: World): void {
+    if (this.#left || this.#result) return // the room took longer than the learner
+    this.#detach()
+    this.#world = world
+    this.#checks = new StepChecks(world, this.#steps, this.procedure.materials)
+    const removeGuard = world.addGuard(this.#guard)
+    const unsubscribe = world.subscribe((outcome) => outcome && this.#follow(outcome))
+    this.#detach = () => {
+      removeGuard()
+      unsubscribe()
+      this.#world = undefined
+    }
+    // A machine can start above a limit. That is not the learner's doing.
+    for (const hazard of this.procedure.hazards)
+      if (this.#checks!.isBeyond(hazard)) this.#beyond.add(hazard.id)
+    this.resume()
+    this.#settle()
+    this.#changed()
+  }
+
+  /** Starts. The clock runs from here. */
+  begin(): void {
+    if (this.#begun) return
+    this.#begun = true
+    this.#options.record?.({ verb: 'started', ...this.#options.place })
+    this.resume()
+    this.#settle()
+    this.#changed()
+  }
+
+  pause(): void {
+    this.#tick()
+    this.#since = undefined
+  }
+
+  resume(): void {
+    if (this.open && !this.#alarm && this.#world) this.#since ??= this.#now()
+  }
+
+  /** The learner leaves. Work that is not finished is recorded, and starts again next time. */
+  leave(): void {
+    if (this.open) {
+      this.pause()
+      this.#options.record?.({ verb: 'left', ...this.#options.place, seconds: round(this.#total) })
+    }
+    this.#left = true
+    this.#detach()
+  }
+
+  /** Shows the steps of an independent lab. */
+  showSteps(): void {
+    this.#guidance = 'hinted'
+    this.#changed()
+  }
+
+  takeHint(): void {
+    const { step } = this
+    if (!step?.hint) return
+    this.#hints.set(step.id, 1)
+    this.#changed()
+  }
+
+  /** Takes the learner to what the open step is about, wherever it is. */
+  showMe(): void {
+    const [world, { step }] = [this.#world, this]
+    const next = this.#nextThing()
+    if (next) world!.pointAt(next)
+    if (next || !world || !step?.find) return
+    // It leads to the place, and the rest is the task. It says the same whatever the learner holds.
+    const [unit] = this.#checks!.units(step.target)
+    const home = unit && world.thing(unit).station
+    const station = world.stations.find(({ id }) => id === home)
+    if (station) world.pointAt(station.id)
+    this.#feedback = {
+      kind: 'find',
+      text: `Finding the right one is your task${station ? `. Start at the ${station.name}` : ''}, and look closely at each.`,
+    }
+    this.#changed()
+  }
+
+  /** What the learner needs for the open step. Nothing when they have to find it themselves. */
+  #nextThing(): string | undefined {
+    const { step } = this
+    if (!step || !this.#world) return
+    const held = this.#world.held
+    const has = (id: string) => held !== null && this.#checks!.material(held) === id
+    // First the tool, then the place for it, as the learner would do it.
+    const order = step.find
+      ? [step.with, held && !(step.with && has(step.with)) ? step.to : undefined]
+      : [
+          step.with,
+          ['place', 'connect'].includes(step.action) ? step.target : undefined,
+          step.to,
+          step.target,
+        ]
+    const next = order.find((id) => id && !has(id)) ?? (step.find ? undefined : step.target)
+    if (!next) return undefined
+    const units = this.#checks!.units(next)
+    return units.find((id) => this.#world!.placeOf(id).at === 'home') ?? units[0] ?? next
+  }
+
+  /** A step was read aloud, or the goal. Tell it once the learner really hears it. */
+  markReadAloud(step?: Step): void {
+    if (step) this.#heard.add(step.id)
+    else this.#heardGoal = true
+  }
+
+  /** Checks a setting. */
+  check(): void {
+    const { step } = this
+    if (!this.open || this.#alarm || !step || !isSetting(step)) return
+    // In a stage without an order, another setting can be right first.
+    const right = this.#openSteps().find((one) => isSetting(one) && this.#checks!.passes(one))
+    if (right) this.#complete(right)
+    else this.#miss(step)
+    if (!this.#openSteps().length) this.#finishWhenTidy()
+    this.#changed()
+  }
+
+  /** The learner has read why it was dangerous. */
+  goOn(): void {
+    this.#alarm = undefined
+    this.#feedback = undefined
+    if (this.#tidying) this.#finishWhenTidy()
+    this.resume()
+    this.#changed()
+  }
+
+  /** Refuses what is dangerous or comes too early, before it happens. */
+  readonly #guard: Guard = (deed) => {
+    if (!this.open) return null
+    if (this.#alarm) return 'Read why the work stopped first.'
+    const wasDone = (id: string) => this.#done.has(id) || this.#early.has(id)
+    const hazard = this.procedure.hazards.find((one) => this.#checks!.isUnsafe(one, deed, wasDone))
+    if (hazard) {
+      this.#stop(hazard)
+      this.#changed()
+      return { message: `Stop. ${hazard.name}. ${speakable(hazard.teaching)}`, unsafe: true }
+    }
+    const matching = this.#steps.filter((step) => this.#checks!.matches(step, deed))
+    for (const step of matching) this.#before.set(step.id, this.#checks!.valueFor(step, deed.target))
+    if (this.#openSteps().some((step) => matching.includes(step))) return null
+    const attempt = this.#openSteps().find((step) => this.#checks!.isAttempt(step, deed))
+    // Before it is time to find something, nothing tells the right one from the others.
+    const hidden = attempt
+      ? undefined
+      : this.#steps.find(
+          (step) => step.find && !this.#done.has(step.id) && this.#checks!.isAttempt(step, deed),
+        )
+    const later = matching.find(({ id }) => !this.#done.has(id)) ?? hidden
+    if (!later) return null
+    // Looking at each thing is how one finds something, also at one that a later step asks for.
+    if (attempt && this.#isLooking(deed)) return null
+    // The wrong one now, although a later step asks for it.
+    if (attempt && (attempt.action === 'mark' || attempt.find)) {
+      this.#miss(attempt)
+      this.#changed()
+      return speakable(this.#feedback!.text)
+    }
+    // Doing something again is fine, for example switching a circuit back on.
+    const free =
+      FREE.has(deed.action) ||
+      (deed.action === 'place' && !deed.to) ||
+      matching.some(({ id }) => this.#done.has(id))
+    // Going on to the next thing says that the settings before it are right.
+    const goesOn = this.#comesNext(later)
+    for (let { step } = this; step && step !== later && isSetting(step); step = this.step) {
+      if (!this.#checks!.passes(step)) {
+        if (free) return null
+        // Something much later says nothing about the setting, so its feedback would only give it away.
+        if (!goesOn) break
+        this.#miss(step)
+        this.#changed()
+        return speakable(this.#feedback!.text)
+      }
+      this.#complete(step)
+      if (this.#openSteps().includes(later)) {
+        this.#changed()
+        return null
+      }
+    }
+    if (free) return null
+    this.#outOfOrder.add(later.id)
+    const first = this.step!
+    this.#feedback = {
+      kind: 'order',
+      text:
+        this.#guidance === 'independent'
+          ? 'Something else has to be done before that.'
+          : `That comes later. First: ${first.instruction}`,
+    }
+    this.#changed()
+    return speakable(this.#feedback.text)
+  }
+
+  #follow({ deed, done, message, unsafe, readings }: Outcome) {
+    if (!this.open || this.#alarm) return
+    if (!done) {
+      // The room has safety rules of its own, such as goggles for chemicals.
+      if (unsafe) {
+        this.#unsafe++
+        this.#feedback = { kind: 'stop', text: message }
+        this.#changed()
+      }
+      return
+    }
+    this.#feedback = undefined
+    this.#checkLimits()
+    const steps = this.#openSteps()
+    const matching = steps.filter((candidate) => this.#checks!.matches(candidate, deed))
+    // Two steps can ask for the same thing with different results, in any order.
+    const passes = (candidate: Step) =>
+      this.#counted.has(candidate.id)
+        ? this.#checks!.isBack(candidate)
+        : this.#checks!.passes(candidate, readings, deed.target)
+    const step = matching.find((candidate) => !isSetting(candidate) && passes(candidate)) ?? matching[0]
+    if (step) {
+      if (isSetting(step)) {
+        // It counts once the learner checks it.
+      } else if (passes(step)) this.#complete(step)
+      else if (this.#checks!.missing(step, deed.target) || !this.#isCloser(step, deed))
+        this.#miss(step, deed.target)
+    } else if (this.#isLooking(deed)) {
+      // A wrong one is told but is no miss, and it does not count early for a later step. Someone who works alone
+      // has not been told what to find.
+      if (this.#guidance !== 'independent')
+        this.#feedback = {
+          kind: 'find',
+          text: `That is the ${this.#world!.thing(deed.target).name}, not what you have to find. Keep looking.`,
+        }
+    } else {
+      const others = this.#steps.filter((other) => this.#checks!.matches(other, deed))
+      // A look at something with a check counts only while the check is true, so it has to come at its turn.
+      const early = others.filter(
+        (other) =>
+          (other.action !== 'inspect' || other.check.type === 'done') &&
+          !this.#checks!.missing(other, deed.target),
+      )
+      if (!others.some(({ id }) => this.#done.has(id))) for (const { id } of early) this.#early.add(id)
+      // The same thing with another tool or in another place, or another thing in its place. Doing any step again or early is no mistake.
+      const isNear = ({ action, target, to }: Step) =>
+        action === deed.action &&
+        // Another setting of the same thing is no wrong answer, such as the next step of a study model.
+        action !== 'set' &&
+        (target === this.#checks!.material(deed.target)
+          ? !to || deed.to
+          : to && deed.to && to === this.#checks!.material(deed.to)) &&
+        // A vise or a shelf of the room is not a wrong place, only a stop on the way.
+        (!deed.to || this.procedure.materials.some(({ id }) => id === this.#checks!.material(deed.to!)))
+      const almost =
+        others.length === 0 && !isUndone(deed)
+          ? (steps.find(isNear) ??
+            // The wrong card was marked, for example.
+            steps.find((one) => one.action === 'mark' && this.#checks!.isAttempt(one, deed)))
+          : undefined
+      if (almost) this.#miss(almost)
+      else if (deed.to && !others.length) {
+        const surface = this.#checks!.strayOn(deed.target)
+        if (surface) this.#missPlace(deed.target, surface)
+      }
+    }
+    this.#settle()
+    this.#changed()
+  }
+
+  /** The learner looks for what the open step is about, and this could be it. */
+  #isLooking(deed: Deed): boolean {
+    const { step } = this
+    return Boolean(step?.find && deed.action === 'inspect' && this.#checks!.isAttempt(step, deed))
+  }
+
+  /** Only settings are left before this step can be done. */
+  #comesNext(later: Step): boolean {
+    // Work that is ticked off by itself is no work left.
+    const isDone = (step: Step) =>
+      this.#done.has(step.id) ||
+      isSetting(step) ||
+      this.#checks!.holds(step) ||
+      (step.action === 'inspect' && this.#early.has(step.id))
+    const next = this.#steps.find((step) => (step === later ? !this.#done.has(step.id) : !isDone(step)))
+    const stage = this.procedure.stages.find(({ steps }) => steps.includes(later))!
+    return next === later || (!stage.ordered && next !== undefined && stage.steps.includes(next))
+  }
+
+  /** Steps that can be done now. */
+  #openSteps(): Step[] {
+    const { stage, step } = this
+    if (!stage || !step || step === this.#tidying) return []
+    // Everything was done once, so the order no longer matters.
+    if (this.#counted.has(step.id)) return this.#steps.filter(({ id }) => !this.#done.has(id))
+    return stage.ordered ? [step] : stage.steps.filter(({ id }) => !this.#done.has(id))
+  }
+
+  /** Ticks off steps that are already true, so nobody has to undo something only to do it again. */
+  #settle() {
+    const world = this.#world
+    if (!this.open || !world) return
+    for (;;) {
+      const step = this.#openSteps().find(
+        (candidate) =>
+          !isSetting(candidate) &&
+          ((this.#counted.has(candidate.id)
+            ? this.#checks!.isBack(candidate)
+            : this.#checks!.holds(candidate)) ||
+            (candidate.action === 'inspect' && this.#early.has(candidate.id))),
+      )
+      if (!step) break
+      // When the room was like this from the start, it says nothing about the learner.
+      this.#complete(step, this.#early.has(step.id))
+    }
+    const open = this.#openSteps()
+    if (!open.length) return this.#finishWhenTidy()
+    // It stays said until it is right, and then the next one is named.
+    const again = open.find(({ id }) => this.#counted.has(id))
+    if (again && this.#feedback?.kind !== 'miss')
+      this.#feedback = { kind: 'miss', text: this.#whatIsWrong(again) }
+  }
+
+  /** The last look. What does not belong has to come off, and what was moved away again is open again. */
+  #finishWhenTidy() {
+    if (!this.open) return
+    const [stray] = this.#checks!.strays()
+    const undone = this.#checks!.undone()
+    this.#tidying = undefined
+    let text: string
+    if (undone.length) {
+      for (const { id } of undone) this.#done.delete(id)
+      text = this.#whatIsWrong(this.#steps.find((step) => undone.includes(step))!)
+    } else if (stray) {
+      const words = `Something on the ${this.#nameOf(stray)} does not belong there. Look again, and take it off.`
+      // The words are the open step then, unless the learner works without the steps.
+      text = this.#guidance === 'independent' ? words : 'Not finished yet.'
+      this.#tidying = {
+        id: ':take-off', // no step of a lab can have this id
+        instruction: words,
+        action: 'pick-up',
+        target: stray,
+        check: { type: 'done' },
+        find: true,
+      }
+    } else return this.#finish()
+    // What was just said about one thing helps more.
+    if (this.#feedback?.kind !== 'miss') this.#feedback = { kind: 'miss', text }
+  }
+
+  /** What is no longer as it was where this step put something. */
+  #whatIsWrong(step: Step): string {
+    const surface = this.#nameOf(step.to!)
+    return this.#checks!.hasTooMany(step)
+      ? `There is too much on the ${surface}. Count again.`
+      : `Something that belongs on the ${surface} is gone.`
+  }
+
+  #nameOf(id: string): string {
+    return this.#world!.thing(this.#checks!.units(id)[0] ?? id).name
+  }
+
+  /** A wrong card on a chart whose steps are done, for example. It counts against the last of them. */
+  #missPlace(id: string, surface: string) {
+    const step = this.#checks!.stepsOn(surface).findLast((one) => this.#done.has(one.id))
+    if (step) this.#miss(step)
+    const { name } = this.#world!.thing(id)
+    this.#feedback = {
+      kind: 'miss',
+      text: `The ${name} ${isPlural(name) ? 'do' : 'does'} not belong on the ${this.#nameOf(surface)}.`,
+    }
+  }
+
+  #complete(step: Step, byLearner = true) {
+    this.#tick()
+    this.#done.add(step.id)
+    if (byLearner && !this.#counted.has(step.id))
+      this.#recordTry(step, 1, (this.#misses.get(step.id) ?? 0) + 1)
+    this.#onStep = 0
+    this.#counted.add(step.id)
+    this.#feedback = { kind: 'good', text: 'Done.' }
+  }
+
+  #miss(step: Step, unit?: string) {
+    this.#tick()
+    const misses = (this.#misses.get(step.id) ?? 0) + 1
+    this.#misses.set(step.id, misses)
+    // It was right once already, so this is another try.
+    this.#recordTry(step, 0, misses + (this.#counted.has(step.id) ? 1 : 0))
+    this.#onStep = 0
+    const text =
+      this.#checks!.missing(step, unit)?.feedback ??
+      step.feedback ??
+      (this.#guidance === 'independent'
+        ? 'Not yet. Look at the result again.'
+        : `Not yet. ${step.instruction}`)
+    this.#feedback = { kind: 'miss', text }
+  }
+
+  #recordTry(step: Step, score: number, attempt: number) {
+    const { place, skills, difficulty, record } = this.#options
+    record?.({
+      verb: 'performed',
+      ...place,
+      object: step.id,
+      skills,
+      difficulty,
+      score,
+      hints: this.#hints.get(step.id) ?? 0,
+      attempt,
+      seconds: round(this.#onStep),
+      readAloud: this.#guidance === 'independent' ? this.#heardGoal : this.#heard.has(step.id),
+      modality: 'hands-on',
+    })
+  }
+
+  #stop(hazard: Hazard) {
+    this.#ranInto.push(hazard)
+    this.#alarm ??= hazard
+    this.#feedback = undefined
+    // Reading about safety takes the time it takes.
+    this.pause()
+    this.#options.record?.({ verb: 'endangered', ...this.#options.place, object: hazard.id })
+  }
+
+  /** A limit can also be passed by what follows from a deed, such as a temperature that rises. */
+  #checkLimits() {
+    for (const hazard of this.procedure.hazards) {
+      if (!this.#checks!.isBeyond(hazard)) this.#beyond.delete(hazard.id)
+      else if (!this.#beyond.has(hazard.id)) {
+        this.#beyond.add(hazard.id)
+        this.#stop(hazard)
+      }
+    }
+  }
+
+  /** Some steps take several goes, such as filling a beaker. Getting closer without going past is no mistake. */
+  #isCloser(step: Step, { target }: Deed): boolean {
+    const { check } = step
+    const after = this.#checks!.valueFor(step, target)
+    if (step.action === 'measure' || check.type === 'done' || typeof after !== 'number') return false
+    // These judge one attempt, so a better one that is still not right needs its feedback too.
+    if (JUDGED.test(check.property)) return false
+    const [min, max] =
+      check.type === 'range' ? [check.min, check.max] : [Number(check.value), Number(check.value)]
+    const start = this.#before.get(step.id)
+    const before = typeof start === 'number' ? start : 0
+    return before < min ? after > before && after < min : after < before && after > max
+  }
+
+  #tick() {
+    if (this.#since === undefined) return
+    const now = this.#now()
+    this.#total += (now - this.#since) / 1000
+    this.#onStep += (now - this.#since) / 1000
+    this.#since = now
+  }
+
+  #finish() {
+    const { place, rubric, record } = this.#options
+    const { weights, passScore } = rubric ?? {
+      weights: { accuracy: 1, order: 0, safety: 0, time: 0 },
+      passScore: 0,
+    }
+    const share = (values: number[]) => values.reduce((sum, value) => sum + value, 0) / values.length
+    // The same as a second try elsewhere: half, and after that a quarter.
+    const accuracy = share(this.#steps.map(({ id }) => [1, 0.5][this.#misses.get(id) ?? 0] ?? 0.25))
+    const order = 1 - this.#outOfOrder.size / this.#steps.length
+    const lost = this.#ranInto.reduce((sum, { severity }) => sum + COST[severity], 0)
+    const safety = Math.max(0, 1 - lost - this.#unsafe * COST.caution)
+    const counted = weights.accuracy + weights.order + weights.safety
+    const score = counted
+      ? (accuracy * weights.accuracy + order * weights.order + safety * weights.safety) / counted
+      : accuracy
+    this.#result = {
+      accuracy,
+      order,
+      safety,
+      score,
+      passed: score >= passScore - 1e-9,
+      seconds: round(this.#total),
+      missed: this.#steps.flatMap((step) => {
+        const misses = this.#misses.get(step.id)
+        return misses ? [{ step, misses, hints: this.#hints.get(step.id) ?? 0 }] : []
+      }),
+      hazards: [...new Set(this.#ranInto)],
+    }
+    this.#since = undefined
+    this.#alarm = undefined
+    record?.({
+      verb: 'completed',
+      ...place,
+      seconds: round(this.#total),
+      score: Math.min(1, score),
+      modality: 'hands-on',
+    })
+  }
+
+  #changed() {
+    // A guided lab highlights what each new step needs, when it is in reach.
+    const { step } = this
+    if (this.open && this.#guidance === 'guided' && this.#world && step && step.id !== this.#shownStep) {
+      this.#shownStep = step.id
+      const next = this.#nextThing()
+      if (next && this.#world.reachable.some(({ id }) => id === next)) this.#world.setFocus(next)
+    }
+    this.#options.onChange?.()
+  }
+}

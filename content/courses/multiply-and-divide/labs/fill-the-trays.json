@@ -1,0 +1,142 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "fill-the-trays",
+  "minutes": 12,
+  "title": "Fill the trays",
+  "summary": "Make equal groups with counters. Then share some out fairly.",
+  "skills": ["math.operations.multiply-meaning"],
+  "difficulty": -1.3,
+  "guidance": ["guided", "hinted", "independent"],
+  "goal": "First show 3 × 4: put 4 counters in each of the trays 1, 2 and 3. Then 6 counters are left. Share them all between trays 4 and 5, so that both hold the same number. If a tray has too many, move a counter.",
+  "materials": [
+    {
+      "id": "counters",
+      "name": "Counter",
+      "equipment": "counter",
+      "quantity": 18
+    },
+    {
+      "id": "tray-1",
+      "name": "Tray 1",
+      "equipment": "tray"
+    },
+    {
+      "id": "tray-2",
+      "name": "Tray 2",
+      "equipment": "tray"
+    },
+    {
+      "id": "tray-3",
+      "name": "Tray 3",
+      "equipment": "tray"
+    },
+    {
+      "id": "tray-4",
+      "name": "Tray 4",
+      "equipment": "tray"
+    },
+    {
+      "id": "tray-5",
+      "name": "Tray 5",
+      "equipment": "tray"
+    }
+  ],
+  "stages": [
+    {
+      "id": "groups-stage",
+      "title": "Make 3 groups of 4",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "fill-1",
+          "instruction": "Put 4 counters in tray 1.",
+          "action": "place",
+          "target": "counters",
+          "to": "tray-1",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 4
+          },
+          "hint": "3 × 4 means 3 groups of 4. Each tray is one group.",
+          "feedback": "Each of the first three trays needs 4 counters."
+        },
+        {
+          "id": "fill-2",
+          "instruction": "Put 4 counters in tray 2.",
+          "action": "place",
+          "target": "counters",
+          "to": "tray-2",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 4
+          },
+          "hint": "3 × 4 means 3 groups of 4. Each tray is one group.",
+          "feedback": "Each of the first three trays needs 4 counters."
+        },
+        {
+          "id": "fill-3",
+          "instruction": "Put 4 counters in tray 3.",
+          "action": "place",
+          "target": "counters",
+          "to": "tray-3",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 4
+          },
+          "hint": "3 × 4 means 3 groups of 4. Each tray is one group.",
+          "feedback": "Each of the first three trays needs 4 counters."
+        }
+      ]
+    },
+    {
+      "id": "share-stage",
+      "title": "Share 6 counters",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "share-4",
+          "instruction": "6 counters are left. Share them between trays 4 and 5. Put the fair number in tray 4.",
+          "action": "place",
+          "target": "counters",
+          "to": "tray-4",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 3
+          },
+          "hint": "6 ÷ 2 = ? Put one in each tray, and go around again.",
+          "feedback": "Both trays must get the same number, and no counter may be left over."
+        },
+        {
+          "id": "share-5",
+          "instruction": "6 counters are left. Share them between trays 4 and 5. Put the fair number in tray 5.",
+          "action": "place",
+          "target": "counters",
+          "to": "tray-5",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 3
+          },
+          "hint": "6 ÷ 2 = ? Put one in each tray, and go around again.",
+          "feedback": "Both trays must get the same number, and no counter may be left over."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 12,
+    "passScore": 0.7
+  },
+  "sources": ["ccss-3-oa"]
+}

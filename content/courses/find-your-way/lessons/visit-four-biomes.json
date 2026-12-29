@@ -1,0 +1,217 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "visit-four-biomes",
+  "title": "Visit four biomes",
+  "summary": "Go to four places and look for the clues.",
+  "skills": ["geography.environment.biomes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-tundra",
+        "type": "choice",
+        "skills": ["geography.environment.biomes"],
+        "prompt": "What makes a place tundra?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Much rain, warm months and tall trees",
+            "feedback": "That is a rainforest."
+          },
+          {
+            "id": "b",
+            "text": "Great cold, little rain and low plants"
+          },
+          {
+            "id": "c",
+            "text": "Hot days, little rain and few plants",
+            "feedback": "That is a desert."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of the coldest of the four biomes.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The tundra is very cold and dry, and its plants stay low.",
+        "difficulty": 0,
+        "sources": ["nasa-tundra"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Go and look",
+      "body": "Numbers tell you a lot about a place. But what would you see if you stood there? Visit four places. At each one, find one clue in the plants and one in the ground."
+    },
+    {
+      "id": "go-forest",
+      "type": "scene",
+      "title": "The rainforest",
+      "cue": "focus",
+      "target": "giant-tree",
+      "body": "You stand near **Manaus**, close to the equator. A river flows past, and trees stand close together. One giant tree rises above the others. Under their roof of leaves it is dark, so few plants grow on the ground.",
+      "sources": ["nasa-rainforest"]
+    },
+    {
+      "id": "go-desert",
+      "type": "scene",
+      "title": "The desert",
+      "cue": "focus",
+      "target": "desert-bush",
+      "body": "Now you are near **Cairo**, in the desert. The ground is bare. A real bush here has few leaves, and that saves water. Compare it with the giant tree of the rainforest. What is missing here?",
+      "sources": ["nasa-desert"]
+    },
+    {
+      "id": "go-grass",
+      "type": "scene",
+      "title": "The grassland",
+      "cue": "focus",
+      "target": "stream-trees",
+      "body": "This is grassland near **Austin**. Grass grows everywhere, but trees stand only by the water. That is a clue: there is rain, but trees need more water than most grass does.",
+      "sources": ["nasa-grassland"]
+    },
+    {
+      "id": "go-tundra",
+      "type": "scene",
+      "title": "The tundra",
+      "cue": "focus",
+      "target": "low-tree",
+      "body": "This is the tundra near **Aklavik** in late January. The Sun is low, because it has only just come back after weeks below the horizon. Look for the tree. It is hardly higher than the snow, and the snow keeps it from the worst cold. Under your feet the ground is frozen.",
+      "sources": ["nasa-tundra"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Someone sends you a photo. You see bare ground, stones and one low bush with very few leaves. The sun is high. Which biome is it?",
+      "work": [
+        "The plants: one bush that saves water. That fits a desert.",
+        "Could it be tundra? Tundra has low plants too, but they are mosses, grasses and small shrubs, and the summer ground is often wet.",
+        "The ground: dry and bare. That fits a desert as well."
+      ],
+      "answer": "Most likely a desert. Two clues agree. To be surer, you would need two numbers: the rain in a year and the temperature.",
+      "sources": ["nasa-desert", "nasa-tundra"]
+    },
+    {
+      "id": "try-photo",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "photo-clue",
+        "type": "choice",
+        "skills": ["geography.environment.biomes"],
+        "prompt": "A photo shows bare sand up to the horizon. In one spot, palms and green plants stand close together. What is the best explanation?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Water comes up from the ground in that spot"
+          },
+          {
+            "id": "b",
+            "text": "A rainforest has just begun to grow there",
+            "feedback": "A rainforest needs far more rain than a desert gets."
+          },
+          {
+            "id": "c",
+            "text": "It rains much more there than right beside it",
+            "feedback": "Rain does not stop at the edge of such a small spot."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What do the plants have there that they lack all around?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Rain falls on the whole area, and it is not enough. The plants must get their water another way. A spring can bring it up from below.",
+        "difficulty": 0.5,
+        "sources": ["nasa-desert", "nasa-siwa"]
+      },
+      "others": [
+        {
+          "id": "few-leaves",
+          "type": "choice",
+          "skills": ["geography.environment.biomes"],
+          "prompt": "Why is it useful for a desert bush to have only a few leaves?",
+          "options": [
+            {
+              "id": "a",
+              "text": "So that animals can see through it",
+              "feedback": "Think of what a desert has very little of."
+            },
+            {
+              "id": "b",
+              "text": "So that it can grow faster",
+              "feedback": "Fewer leaves do not make a plant grow faster."
+            },
+            {
+              "id": "c",
+              "text": "So that it loses less water"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is scarce in a desert?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Plants lose water through their leaves. Fewer leaves save water.",
+          "difficulty": 0,
+          "sources": ["nasa-desert"]
+        },
+        {
+          "id": "snow-blanket",
+          "type": "choice",
+          "skills": ["geography.environment.biomes"],
+          "prompt": "A winter in the tundra brings very little snow. What could happen to the low trees?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They grow taller, because they get more light",
+              "feedback": "In a tundra winter, no plant grows. The cold is the danger."
+            },
+            {
+              "id": "b",
+              "text": "More of them freeze, because they lie bare"
+            },
+            {
+              "id": "c",
+              "text": "Nothing changes, because snow is cold too",
+              "feedback": "Snow is cold, but the air above it can be far colder."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the snow do for the trees?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Snow works like a blanket. It keeps out the worst cold. Without it, twigs and buds can freeze.",
+          "difficulty": 1,
+          "sources": ["nasa-tundra"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Your four places are simple pictures. What would you hear, smell and feel at each one? What can a picture not show?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you will read the numbers of real places, and see how people change a biome."
+    }
+  ]
+}

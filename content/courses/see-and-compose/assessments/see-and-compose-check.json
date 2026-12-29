@@ -1,0 +1,875 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "see-and-compose-check",
+  "minutes": 32,
+  "title": "Show what you can do",
+  "summary": "Twenty-five questions about color, depth, messages, better versions, belonging and judging, and one hands-on task with a painting.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "variant": "art-gallery",
+    "bay": "near-and-far"
+  },
+  "items": [
+    {
+      "id": "check-lantern",
+      "type": "choice",
+      "skills": ["arts.visual.color-composition"],
+      "prompt": "A street scene is painted in cool blues. Which lamp stands out most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a warm yellow one"
+        },
+        {
+          "id": "b",
+          "text": "a gray-blue one",
+          "feedback": "It is as cool as the street."
+        },
+        {
+          "id": "c",
+          "text": "a dark blue one",
+          "feedback": "It is as cool as the street."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which color is not cool?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A warm color in a cool picture jumps out.",
+      "difficulty": 0.05,
+      "sources": ["nga-color"]
+    },
+    {
+      "id": "check-balance",
+      "type": "choice",
+      "skills": ["arts.visual.color-composition"],
+      "prompt": "In which picture are both halves about equally heavy?",
+      "image": {
+        "src": "media/t-weight.svg",
+        "alt": "A: three dark circles, all at the left. B: one large dark circle at the left, two small red ones at the right. C: three dark circles, all at the right."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A",
+          "feedback": "Everything is on the left."
+        },
+        {
+          "id": "b",
+          "text": "B"
+        },
+        {
+          "id": "c",
+          "text": "C",
+          "feedback": "Everything is on the right."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which things draw the eye? Compare the left half with the right half.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The one large, dark circle is balanced by two small, bright ones.",
+      "difficulty": 0.5,
+      "sources": ["getty-principles"]
+    },
+    {
+      "id": "check-tools",
+      "type": "match",
+      "skills": ["arts.visual.color-composition"],
+      "prompt": "Match each wish with a tool.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "The eye should walk from the gate to the well.",
+          "right": "a line of stones between them"
+        },
+        {
+          "id": "p2",
+          "left": "The page should feel calm.",
+          "right": "a lot of empty space"
+        },
+        {
+          "id": "p3",
+          "left": "The key on the table should be seen first.",
+          "right": "a strong contrast at one place"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What makes the eye move? What lets it rest?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Lines lead, space calms, and contrast catches the eye.",
+      "difficulty": 0.55
+    },
+    {
+      "id": "check-complement",
+      "type": "choice",
+      "skills": ["arts.visual.color-composition"],
+      "prompt": "A designer sets violet letters on yellow. The page looks very strong, almost too loud. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both colors are cool.",
+          "feedback": "Yellow is a warm color."
+        },
+        {
+          "id": "b",
+          "text": "Both colors have just the same value.",
+          "feedback": "Yellow is light, and violet is dark."
+        },
+        {
+          "id": "c",
+          "text": "They face each other on the wheel."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where are the two colors on the wheel?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Complementary colors make each other stronger. Here, light and dark differ, too.",
+      "difficulty": 1,
+      "sources": ["nga-color"]
+    },
+    {
+      "id": "check-overlap",
+      "type": "choice",
+      "skills": ["arts.visual.perspective"],
+      "prompt": "In a picture, a fence hides the legs of a horse. What is in front?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the horse",
+          "feedback": "Could the fence then hide its legs?"
+        },
+        {
+          "id": "b",
+          "text": "the fence"
+        },
+        {
+          "id": "c",
+          "text": "You can’t tell.",
+          "feedback": "One covers the other."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does it mean when one thing covers another?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What covers something is closer.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-vanish",
+      "type": "choice",
+      "skills": ["arts.visual.perspective"],
+      "prompt": "The edges of a street and of a wall run away from you. Which point is the vanishing point?",
+      "image": {
+        "src": "media/t-point.svg",
+        "alt": "A blue horizon with three points: P at the left, Q right of it, R farther to the right. Four brown lines run from the edges of the picture and meet at Q."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "P",
+          "feedback": "Do the brown lines meet there?"
+        },
+        {
+          "id": "b",
+          "text": "R",
+          "feedback": "Do the brown lines meet there?"
+        },
+        {
+          "id": "c",
+          "text": "Q"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Follow each brown line to its end.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All four brown lines meet at Q, on the horizon.",
+      "difficulty": 0.95,
+      "sources": ["smart-onepoint"]
+    },
+    {
+      "id": "check-street",
+      "type": "match",
+      "skills": ["arts.visual.perspective"],
+      "prompt": "You draw a street that runs straight away from you. Match each thing with how you draw it.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "the edges of the roofs along the street",
+          "right": "slanted, toward one point"
+        },
+        {
+          "id": "p2",
+          "left": "the corners of the houses",
+          "right": "upright"
+        },
+        {
+          "id": "p3",
+          "left": "a bus stop far down the street",
+          "right": "small, and in pale colors"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which of them runs away from you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Upright lines stay upright. What runs away goes to the vanishing point. Far things are small and pale.",
+      "difficulty": 1,
+      "sources": ["smart-onepoint", "libre-air"]
+    },
+    {
+      "id": "check-railroad",
+      "type": "choice",
+      "skills": ["arts.visual.perspective"],
+      "prompt": "Zoe draws railroad tracks that run away from her. The rails meet at the horizon. But the wooden ties look like a ladder that stands up. What did she most likely do wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All gaps are equally large."
+        },
+        {
+          "id": "b",
+          "text": "The rails should not meet.",
+          "feedback": "In a drawing, they do."
+        },
+        {
+          "id": "c",
+          "text": "The horizon is too high.",
+          "feedback": "It is as high as her eyes. What about the ties?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happens to gaps that are far away?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The gaps must shrink toward the vanishing point. The ties must get shorter, too.",
+      "difficulty": 1.45,
+      "sources": ["smart-onepoint"]
+    },
+    {
+      "id": "check-valley",
+      "type": "choice",
+      "skills": ["arts.visual.perspective"],
+      "prompt": "A painting shows a valley. The hills at the back are dark, sharp and full of leaves. The valley looks flat, like a wall. What helps most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "darker clouds",
+          "feedback": "The sky is not the problem."
+        },
+        {
+          "id": "b",
+          "text": "a second road at the front",
+          "feedback": "What pushes the hills to the back?"
+        },
+        {
+          "id": "c",
+          "text": "paler hills with fewer details"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does a lot of air do to the look of a hill?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Air makes far things paler, bluer and less sharp.",
+      "difficulty": 1.4,
+      "sources": ["libre-air"]
+    },
+    {
+      "id": "check-one-line",
+      "type": "choice",
+      "skills": ["arts.visual.visual-message"],
+      "prompt": "A poster has a drawing of a toothbrush. Which words add the most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“This is a toothbrush.”",
+          "feedback": "People can see this."
+        },
+        {
+          "id": "b",
+          "text": "“Two minutes, twice a day.”"
+        },
+        {
+          "id": "c",
+          "text": "“Drawn with colored pencils.”",
+          "feedback": "Does this help anyone to brush?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What can’t you see in the drawing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They say what the picture can’t show.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "check-kite",
+      "type": "choice",
+      "skills": ["arts.visual.visual-message"],
+      "prompt": "What is the biggest problem of this poster?",
+      "image": {
+        "src": "media/t-kite.svg",
+        "alt": "A poster with a red kite. “Kite day” stands at the top in pale blue on pale blue. Small dark text: “Bring some string” and “Sunday, 2 p.m., lake”."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It shows a kite.",
+          "feedback": "The kite fits the message."
+        },
+        {
+          "id": "b",
+          "text": "It gives the day.",
+          "feedback": "People need to know this."
+        },
+        {
+          "id": "c",
+          "text": "The title hardly stands out."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Read it from across the room. What do you miss?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Pale blue on pale blue has almost no contrast. The title should be seen first.",
+      "difficulty": 1.35,
+      "sources": ["planetary-poster"]
+    },
+    {
+      "id": "check-hierarchy",
+      "type": "order",
+      "skills": ["arts.visual.visual-message"],
+      "prompt": "You make a sign for a swimming pool. Order the lines from the largest letters to the smallest.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Closed today"
+        },
+        {
+          "id": "b",
+          "text": "Open again on Monday at 8 a.m."
+        },
+        {
+          "id": "c",
+          "text": "Questions? Ask at the town hall."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does a person with a towel need to know first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Everyone needs the first line. Only a few need the last one.",
+      "difficulty": 1.4,
+      "sources": ["unt-poster"]
+    },
+    {
+      "id": "check-choose",
+      "type": "choice",
+      "skills": ["arts.visual.visual-message"],
+      "prompt": "A flyer should tell newcomers, who speak many languages, that a free language café opens. Which plan is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Two people with cups, “Hello” in five languages, day and place"
+        },
+        {
+          "id": "b",
+          "text": "A long, friendly letter about the history of the café",
+          "feedback": "Who could read it? What should they know in three seconds?"
+        },
+        {
+          "id": "c",
+          "text": "A large photo of the building, and “Everyone here knows us!”",
+          "feedback": "Do newcomers know them?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who will see it, and what can they understand?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The picture shows what happens there. The greetings say “you are welcome”. The day and the place do the rest.",
+      "difficulty": 1.85
+    },
+    {
+      "id": "check-fresh",
+      "type": "choice",
+      "skills": ["arts.visual.revise-artwork"],
+      "prompt": "You have worked on a drawing for hours. How can you see it with fresh eyes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Draw even longer without a break.",
+          "feedback": "Your eyes are tired already."
+        },
+        {
+          "id": "b",
+          "text": "Look at it in a mirror."
+        },
+        {
+          "id": "c",
+          "text": "Show it with a long talk first.",
+          "feedback": "Then people see what you say."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How can the same picture look new to you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In a mirror, your own picture looks new, and mistakes jump out.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "check-plan",
+      "type": "choice",
+      "skills": ["arts.visual.revise-artwork"],
+      "prompt": "Criterion: “The room in the picture feels empty and lonely.” It is not met. Which plan fits *best*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use thicker paper.",
+          "feedback": "Does paper change how the room feels?"
+        },
+        {
+          "id": "b",
+          "text": "Change the walls, the floor and the light at once.",
+          "feedback": "Then you can’t tell which change helped."
+        },
+        {
+          "id": "c",
+          "text": "Take out most of the chairs, and compare."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What could make a room feel full?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It changes one thing that the criterion is about. Then you can see whether it helped.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "check-cup",
+      "type": "choice",
+      "skills": ["arts.visual.revise-artwork"],
+      "prompt": "Criterion for a cup: “It is easy to hold.” The first cup slips out of wet hands. Friends love its color. What should the potter do next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a handle to the next cup, and test it."
+        },
+        {
+          "id": "b",
+          "text": "Keep this cup as it is, because friends love it.",
+          "feedback": "They love the color. What was the criterion?"
+        },
+        {
+          "id": "c",
+          "text": "Paint the next cup in a much brighter color.",
+          "feedback": "Would it be easier to hold?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which criterion is not met?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The change fits the criterion, and the test shows whether it worked.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "check-keep",
+      "type": "choice",
+      "skills": ["arts.visual.revise-artwork"],
+      "prompt": "Goal: a cover that makes people curious. In version 1, 8 of 10 people want to know more. In version 2, 5 of 10 do, but you like its colors better. What is the best next step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take version 2, because you like its colors.",
+          "feedback": "What was the goal?"
+        },
+        {
+          "id": "b",
+          "text": "Take version 1, and try only the colors."
+        },
+        {
+          "id": "c",
+          "text": "Throw both away.",
+          "feedback": "Version 1 works for 8 of 10."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which version meets the goal? What else was changed in version 2?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Version 1 meets the goal better. Perhaps the colors were not the problem. One change at a time will show it.",
+      "difficulty": 1.85
+    },
+    {
+      "id": "check-stole",
+      "type": "choice",
+      "skills": ["arts.responding.art-culture"],
+      "prompt": "A narrow kente cloth at a graduation *represents* something. What does this mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It keeps the student warm.",
+          "feedback": "This is a use of cloth, but not a meaning."
+        },
+        {
+          "id": "b",
+          "text": "It shows who got the best grades.",
+          "feedback": "Anyone who graduates can wear one. What does it stand for?"
+        },
+        {
+          "id": "c",
+          "text": "It stands for roots and pride."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do people think of when they see it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It stands for African roots, for pride and for unity.",
+      "difficulty": 0.9,
+      "sources": ["mia-kente"]
+    },
+    {
+      "id": "check-do",
+      "type": "match",
+      "skills": ["arts.responding.art-culture"],
+      "prompt": "Match each work with what it does for its group.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "A new school holds a contest for its first flag.",
+          "right": "It helps to start an identity."
+        },
+        {
+          "id": "p2",
+          "left": "Every winter, a village builds the same giant lantern.",
+          "right": "It makes an identity stronger."
+        },
+        {
+          "id": "p3",
+          "left": "Women who fish carve nets and waves on their doors.",
+          "right": "It shows what their life is about."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one is the first of its kind? Which one is done again and again?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "To establish, to reinforce and to reflect.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "check-crest",
+      "type": "choice",
+      "skills": ["arts.responding.art-culture"],
+      "prompt": "A family of the Northwest Coast raises a pole in front of its house. What does the pole tell visitors?",
+      "options": [
+        {
+          "id": "a",
+          "text": "who the family is, and its rights"
+        },
+        {
+          "id": "b",
+          "text": "which gods to pray to",
+          "feedback": "The poles are not prayed to."
+        },
+        {
+          "id": "c",
+          "text": "how old the tree was",
+          "feedback": "This is not what the figures are for."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What are crests?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The crests show where the family comes from and what belongs to it.",
+      "difficulty": 1.4,
+      "sources": ["ubc-poles"]
+    },
+    {
+      "id": "check-textbook",
+      "type": "choice",
+      "skills": ["arts.responding.art-culture"],
+      "prompt": "In one city, women from Somalia paint a mural about their own lives. Before, the only picture of them there was an old one by a traveler. Why does the new mural matter?",
+      "options": [
+        {
+          "id": "a",
+          "text": "New paint lasts longer than old paint.",
+          "feedback": "It is not about the paint."
+        },
+        {
+          "id": "b",
+          "text": "Now they decide how they are shown."
+        },
+        {
+          "id": "c",
+          "text": "Travelers never draw well.",
+          "feedback": "The skill is not the point. Who tells the story?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who made each picture?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The group shows itself. This can change how others see them, and how their children see themselves.",
+      "difficulty": 1.85
+    },
+    {
+      "id": "check-judgment",
+      "type": "choice",
+      "skills": ["arts.responding.judge-art"],
+      "prompt": "Which sentence is a *judgment with a reason*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“I hate it.”",
+          "feedback": "This is only a feeling."
+        },
+        {
+          "id": "b",
+          "text": "“My teacher and my uncle both like it.”",
+          "feedback": "This is about other people, and not about the picture."
+        },
+        {
+          "id": "c",
+          "text": "“It is dull. Everything is the same gray.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one names something that you can see?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It makes a claim and names something in the picture.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "check-criterion",
+      "type": "choice",
+      "skills": ["arts.responding.judge-art"],
+      "prompt": "A bench in a park looks beautiful, but it is so high that children and older people can’t sit on it. Which criterion does it fail?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It should serve everyone in the park."
+        },
+        {
+          "id": "b",
+          "text": "It should be nice to look at.",
+          "feedback": "It is beautiful."
+        },
+        {
+          "id": "c",
+          "text": "It should look different from others.",
+          "feedback": "We do not know this. What is the problem?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who can’t use it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A work can pass one criterion and fail another one. Say which one you use.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "check-support",
+      "type": "choice",
+      "skills": ["arts.responding.judge-art"],
+      "prompt": "Complete the argument. Claim: “This photo makes the street look lonely.” Criterion: “A lonely picture has a lot of empty space.” Which evidence fits *both*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The photographer lived alone for years.",
+          "feedback": "This is about the person, and not about the photo."
+        },
+        {
+          "id": "b",
+          "text": "One tiny figure stands in a wide street."
+        },
+        {
+          "id": "c",
+          "text": "The photo won a prize for its strong mood.",
+          "feedback": "A prize does not show what is in the photo."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one names something in the photo that matches the criterion?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You can see it in the photo. It fits the claim, and it fits the criterion.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "check-other-side",
+      "type": "choice",
+      "skills": ["arts.responding.judge-art"],
+      "prompt": "You argue that a wall with 200 painted hands is a good memorial for a flood. Someone says: “A memorial needs a statue of a hero.” Which answer makes your argument *stronger*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Statues are old-fashioned, and hardly anyone makes them today. So no one wants one.”",
+          "feedback": "This gives no reason from the work."
+        },
+        {
+          "id": "b",
+          "text": "“You are the only one who thinks so.”",
+          "feedback": "How many people think so does not matter here."
+        },
+        {
+          "id": "c",
+          "text": "“A hero is one person. The flood hit everyone, and each hand is one of them.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which answer speaks about the hands and about the goal?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It takes the other view seriously, names a criterion, and points to what can be seen.",
+      "difficulty": 1.85
+    },
+    {
+      "id": "check-layers",
+      "type": "task",
+      "skills": ["arts.visual.revise-artwork"],
+      "prompt": "Plan a late change for a painter, with no hints.",
+      "explanation": "The criterion is not met, because the tree draws the eye first. The painting is in step 4: the colors are on, and the varnish is not. So the painter covers the tree with new top paint, and asks again.",
+      "difficulty": 1.4,
+      "points": 3,
+      "goal": "A painter has set a criterion: “People should notice the house first.” Five friends look at the picture. All five notice the *tree* first. All colors are already on the cloth, but there is no varnish yet. Set the view to *transparent*. Set the step that the painting is in. Then look closely at the layer in which the painter should cover the tree.",
+      "materials": [
+        {
+          "id": "test-painting",
+          "name": "Oil painting",
+          "equipment": "study-model",
+          "model": "framed-painting"
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-layers-stage",
+          "title": "A late change",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-see",
+              "instruction": "Make the outer parts transparent.",
+              "action": "set",
+              "target": "test-painting",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-stage",
+              "instruction": "Set the step that the painting is in. All colors are on, and there is no varnish yet.",
+              "action": "set",
+              "target": "test-painting",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "Which step comes just before the varnish?"
+            },
+            {
+              "id": "t-cover",
+              "instruction": "Look closely at the layer in which the painter should cover the tree.",
+              "action": "inspect",
+              "target": "test-painting-paint",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "New paint goes on top of the old. Which layer with colors lies on top?",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

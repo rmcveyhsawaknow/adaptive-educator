@@ -1,0 +1,557 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "plan-a-fair-trial",
+  "minutes": 35,
+  "title": "Plan a fair trial",
+  "summary": "Sort the phases, follow medicines through them, plan a small trial, and find the flaws in others.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.pharma.trial-phases", "science.pharma.trial-bias", "science.pharma.trial-ethics"],
+  "difficulty": 2.9,
+  "sources": ["fda-phases", "itt", "belmont"],
+  "goal": "The medicines and the trials are made up. The percentages for the phases are rounded from the FDA.\n\n1. *Phases.* Put each question on the chart of the phase that answers it.\n2. *What is left.* 1,000 medicines enter phase 1. 70% get past it. Of these, 33% get past phase 2. Of those, 26% get past phase 3. Set bar 1 to the number left after phase 1, bar 2 after phase 2, and bar 3 after phase 3. Round to the nearest ten, and check after each one.\n3. *My plan.* You plan a trial. Put each card on the chart “In my plan” or “Not in my plan”.\n4. *The result.* 200 people were drawn into the medicine group. 20 stopped, and all 20 fell ill. Of the 180 others, 10 fell ill. Set the line “Percent” to the percentage that fell ill among all who were drawn, and check. In the placebo group, 50 of 200 fell ill. Set the line “People” to how many people must take the medicine, so that one is spared.\n5. *Flaws.* Each card tells what went wrong in a trial. Put it on its chart: the draw, the blinding or the consent.",
+  "materials": [
+    {
+      "id": "p1",
+      "name": "Chart “Phase 1”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "p2",
+      "name": "Chart “Phase 2”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "p3",
+      "name": "Chart “Phase 3”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "p4",
+      "name": "Chart “Phase 4”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "bars",
+      "name": "Medicines that are left",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 1000,
+        "step": 10
+      }
+    },
+    {
+      "id": "yes",
+      "name": "Chart “In my plan”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "no",
+      "name": "Chart “Not in my plan”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "percent",
+      "name": "Line “Percent”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 50,
+        "step": 1,
+        "start": 0,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "people",
+      "name": "Line “People”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 40,
+        "step": 1,
+        "start": 0,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "draw",
+      "name": "Chart “The draw”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "blind",
+      "name": "Chart “The blinding”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "cons",
+      "name": "Chart “The consent”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "p-dose",
+      "name": "Card “Which dose do 30 people tolerate?”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-harm",
+      "name": "Card “Does the first dose in a human do harm?”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-sign",
+      "name": "Card “Do 150 patients show a first effect?”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-best",
+      "name": "Card “Is it better than today’s best, in 2,000 patients?”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-rare",
+      "name": "Card “Which rare harm appears in everyday use?”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-years",
+      "name": "Card “What happens after ten years on the market?”",
+      "equipment": "card"
+    },
+    {
+      "id": "d-draw",
+      "name": "Card “A computer draws the group by chance”",
+      "equipment": "card"
+    },
+    {
+      "id": "d-pick",
+      "name": "Card “The doctor picks who gets the medicine”",
+      "equipment": "card"
+    },
+    {
+      "id": "d-alike",
+      "name": "Card “Both pills look and taste the same”",
+      "equipment": "card"
+    },
+    {
+      "id": "d-visit",
+      "name": "Card “Only the medicine group gets extra visits”",
+      "equipment": "card"
+    },
+    {
+      "id": "d-count",
+      "name": "Card “Everyone is counted in the group that was drawn”",
+      "equipment": "card"
+    },
+    {
+      "id": "d-later",
+      "name": "Card “The main question is chosen when the results are in”",
+      "equipment": "card"
+    },
+    {
+      "id": "f-monday",
+      "name": "Card “Whoever comes first gets the new pill, and the rest get the old one”",
+      "equipment": "card"
+    },
+    {
+      "id": "f-list",
+      "name": "Card “The nurse can read the next group on an open list”",
+      "equipment": "card"
+    },
+    {
+      "id": "f-color",
+      "name": "Card “The new pill is red, and the placebo is white”",
+      "equipment": "card"
+    },
+    {
+      "id": "f-judge",
+      "name": "Card “The doctor who gave the medicine also judges how patients look”",
+      "equipment": "card"
+    },
+    {
+      "id": "f-form",
+      "name": "Card “The form does not mention a known risk”",
+      "equipment": "card"
+    },
+    {
+      "id": "f-exit",
+      "name": "Card “Patients who want to leave are told that they can’t”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "phases",
+      "title": "Phases",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-p-dose",
+          "instruction": "Which phase answers this? “Which dose do 30 people tolerate?” Put the card on its chart.",
+          "action": "place",
+          "target": "p-dose",
+          "to": "p1",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How many people are there, and is the medicine already on sale?",
+          "feedback": "Phase 1 looks at safety and dose, phase 2 for a first effect, phase 3 compares, and phase 4 comes after approval."
+        },
+        {
+          "id": "put-p-harm",
+          "instruction": "Which phase answers this? “Does the first dose in a human do harm?” Put the card on its chart.",
+          "action": "place",
+          "target": "p-harm",
+          "to": "p1",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How many people are there, and is the medicine already on sale?",
+          "feedback": "Phase 1 looks at safety and dose, phase 2 for a first effect, phase 3 compares, and phase 4 comes after approval."
+        },
+        {
+          "id": "put-p-sign",
+          "instruction": "Which phase answers this? “Do 150 patients show a first effect?” Put the card on its chart.",
+          "action": "place",
+          "target": "p-sign",
+          "to": "p2",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How many people are there, and is the medicine already on sale?",
+          "feedback": "Phase 1 looks at safety and dose, phase 2 for a first effect, phase 3 compares, and phase 4 comes after approval."
+        },
+        {
+          "id": "put-p-best",
+          "instruction": "Which phase answers this? “Is it better than today’s best, in 2,000 patients?” Put the card on its chart.",
+          "action": "place",
+          "target": "p-best",
+          "to": "p3",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How many people are there, and is the medicine already on sale?",
+          "feedback": "Phase 1 looks at safety and dose, phase 2 for a first effect, phase 3 compares, and phase 4 comes after approval."
+        },
+        {
+          "id": "put-p-rare",
+          "instruction": "Which phase answers this? “Which rare harm appears in everyday use?” Put the card on its chart.",
+          "action": "place",
+          "target": "p-rare",
+          "to": "p4",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How many people are there, and is the medicine already on sale?",
+          "feedback": "Phase 1 looks at safety and dose, phase 2 for a first effect, phase 3 compares, and phase 4 comes after approval."
+        },
+        {
+          "id": "put-p-years",
+          "instruction": "Which phase answers this? “What happens after ten years on the market?” Put the card on its chart.",
+          "action": "place",
+          "target": "p-years",
+          "to": "p4",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How many people are there, and is the medicine already on sale?",
+          "feedback": "Phase 1 looks at safety and dose, phase 2 for a first effect, phase 3 compares, and phase 4 comes after approval."
+        }
+      ]
+    },
+    {
+      "id": "left",
+      "title": "What is left",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "b-one",
+          "instruction": "1,000 medicines enter phase 1, and 70% get past it. Set bar 1 to the number that is left.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 700
+          },
+          "hint": "What is 70% of 1,000?",
+          "feedback": "1,000 × 0.70."
+        },
+        {
+          "id": "b-two",
+          "instruction": "Of the medicines in bar 1, 33% get past phase 2. Set bar 2 to the number that is left, rounded to the nearest ten.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 230
+          },
+          "hint": "Take the part from what is left, and not from 1,000.",
+          "feedback": "700 × 0.33. Then round to the nearest ten."
+        },
+        {
+          "id": "b-three",
+          "instruction": "Of the medicines in bar 2, 26% get past phase 3. Set bar 3 to the number that is left, rounded to the nearest ten.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 60
+          },
+          "hint": "Take the part from what is left, and not from 1,000.",
+          "feedback": "230 × 0.26. Then round to the nearest ten."
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "My plan",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-d-draw",
+          "instruction": "You plan a trial. Does this belong in it? “A computer draws the group by chance” Put the card on its chart.",
+          "action": "place",
+          "target": "d-draw",
+          "to": "yes",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it keep the two groups alike, from the start to the end?",
+          "feedback": "Ask what could make the groups differ, apart from the medicine."
+        },
+        {
+          "id": "put-d-pick",
+          "instruction": "You plan a trial. Does this belong in it? “The doctor picks who gets the medicine” Put the card on its chart.",
+          "action": "place",
+          "target": "d-pick",
+          "to": "no",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it keep the two groups alike, from the start to the end?",
+          "feedback": "Ask what could make the groups differ, apart from the medicine."
+        },
+        {
+          "id": "put-d-alike",
+          "instruction": "You plan a trial. Does this belong in it? “Both pills look and taste the same” Put the card on its chart.",
+          "action": "place",
+          "target": "d-alike",
+          "to": "yes",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it keep the two groups alike, from the start to the end?",
+          "feedback": "Ask what could make the groups differ, apart from the medicine."
+        },
+        {
+          "id": "put-d-visit",
+          "instruction": "You plan a trial. Does this belong in it? “Only the medicine group gets extra visits” Put the card on its chart.",
+          "action": "place",
+          "target": "d-visit",
+          "to": "no",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it keep the two groups alike, from the start to the end?",
+          "feedback": "Ask what could make the groups differ, apart from the medicine."
+        },
+        {
+          "id": "put-d-count",
+          "instruction": "You plan a trial. Does this belong in it? “Everyone is counted in the group that was drawn” Put the card on its chart.",
+          "action": "place",
+          "target": "d-count",
+          "to": "yes",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it keep the two groups alike, from the start to the end?",
+          "feedback": "Ask what could make the groups differ, apart from the medicine."
+        },
+        {
+          "id": "put-d-later",
+          "instruction": "You plan a trial. Does this belong in it? “The main question is chosen when the results are in” Put the card on its chart.",
+          "action": "place",
+          "target": "d-later",
+          "to": "no",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "When must the goal of a trial be fixed?",
+          "feedback": "Whoever picks the question after seeing the results can always find a “success”."
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "title": "The result",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "r-percent",
+          "instruction": "200 people were drawn into the medicine group. 20 stopped, and all 20 fell ill. Of the 180 others, 10 fell ill. What percentage fell ill among all who were drawn? Set the line “Percent”.",
+          "action": "set",
+          "target": "percent",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 15
+          },
+          "hint": "Who belongs in the count?",
+          "feedback": "20 + 10 fell ill. Divide by all 200."
+        },
+        {
+          "id": "r-people",
+          "instruction": "In the medicine group, 30 of 200 fell ill, and in the placebo group, 50 of 200. How many people must take the medicine, so that one is spared? Set the line “People”.",
+          "action": "set",
+          "target": "people",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 10
+          },
+          "hint": "How many of 200 were spared?",
+          "feedback": "20 of 200 were spared. So how many people for one?"
+        }
+      ]
+    },
+    {
+      "id": "flaws",
+      "title": "Flaws",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-f-monday",
+          "instruction": "What went wrong here? “Whoever comes first gets the new pill, and the rest get the old one” Put the card on its chart.",
+          "action": "place",
+          "target": "f-monday",
+          "to": "draw",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it go wrong before the patient has a group, after that, or in the yes itself?",
+          "feedback": "Ask when it goes wrong. Before a patient has a group: the draw. After that, because someone can tell who got what: the blinding. If the yes is not free or not informed: the consent."
+        },
+        {
+          "id": "put-f-list",
+          "instruction": "What went wrong here? “The nurse can read the next group on an open list” Put the card on its chart.",
+          "action": "place",
+          "target": "f-list",
+          "to": "draw",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it go wrong before the patient has a group, after that, or in the yes itself?",
+          "feedback": "Ask when it goes wrong. Before a patient has a group: the draw. After that, because someone can tell who got what: the blinding. If the yes is not free or not informed: the consent."
+        },
+        {
+          "id": "put-f-color",
+          "instruction": "What went wrong here? “The new pill is red, and the placebo is white” Put the card on its chart.",
+          "action": "place",
+          "target": "f-color",
+          "to": "blind",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it go wrong before the patient has a group, after that, or in the yes itself?",
+          "feedback": "Ask when it goes wrong. Before a patient has a group: the draw. After that, because someone can tell who got what: the blinding. If the yes is not free or not informed: the consent."
+        },
+        {
+          "id": "put-f-judge",
+          "instruction": "What went wrong here? “The doctor who gave the medicine also judges how patients look” Put the card on its chart.",
+          "action": "place",
+          "target": "f-judge",
+          "to": "blind",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it go wrong before the patient has a group, after that, or in the yes itself?",
+          "feedback": "Ask when it goes wrong. Before a patient has a group: the draw. After that, because someone can tell who got what: the blinding. If the yes is not free or not informed: the consent."
+        },
+        {
+          "id": "put-f-form",
+          "instruction": "What went wrong here? “The form does not mention a known risk” Put the card on its chart.",
+          "action": "place",
+          "target": "f-form",
+          "to": "cons",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it go wrong before the patient has a group, after that, or in the yes itself?",
+          "feedback": "Ask when it goes wrong. Before a patient has a group: the draw. After that, because someone can tell who got what: the blinding. If the yes is not free or not informed: the consent."
+        },
+        {
+          "id": "put-f-exit",
+          "instruction": "What went wrong here? “Patients who want to leave are told that they can’t” Put the card on its chart.",
+          "action": "place",
+          "target": "f-exit",
+          "to": "cons",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it go wrong before the patient has a group, after that, or in the yes itself?",
+          "feedback": "Ask when it goes wrong. Before a patient has a group: the draw. After that, because someone can tell who got what: the blinding. If the yes is not free or not informed: the consent."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 35,
+    "passScore": 0.7
+  }
+}

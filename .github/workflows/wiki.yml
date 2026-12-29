@@ -1,0 +1,55 @@
+name: Publish the wiki
+
+# Makes the wiki from docs/wiki/, content/, the reviews and the issues: after every merge into develop, and once a day
+# for what changes without a merge, such as labels and closed issues. GitHub starts scheduled and manual runs only
+# when this file is on the default branch, main, so those begin with the first release.
+on:
+  push:
+    branches: [develop]
+  schedule:
+    - cron: '17 10 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: wiki
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # A scheduled run starts on main. The wiki describes develop.
+          ref: develop
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Write the pages and push them
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          wiki="$RUNNER_TEMP/wiki"
+          # GitHub creates the wiki repository only when someone saves the first page by hand.
+          if ! git clone --quiet --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git" "$wiki"; then
+            echo "::warning::The wiki has no pages yet. Save any first page at https://github.com/${GITHUB_REPOSITORY}/wiki/_new, then run this workflow again."
+            exit 0
+          fi
+          node scripts/build-wiki.ts "$wiki"
+          cd "$wiki"
+          git add --all
+          if git diff --cached --quiet; then
+            echo "The wiki is up to date."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --quiet -m "Update from $GITHUB_SHA"
+          git push --quiet

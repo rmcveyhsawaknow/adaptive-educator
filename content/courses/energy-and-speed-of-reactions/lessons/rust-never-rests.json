@@ -1,0 +1,216 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "rust-never-rests",
+  "title": "Rust never rests",
+  "summary": "Explain corrosion as a cell, and choose a way to stop it.",
+  "skills": ["science.chemistry.electrochemistry"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-cell",
+        "type": "numeric",
+        "skills": ["science.chemistry.electrochemistry"],
+        "prompt": "What is the voltage of a cell of zinc (−0.76 V) and lead (−0.13 V), each with 1 mol/L?",
+        "answer": 0.63,
+        "unit": "V",
+        "hints": [
+          {
+            "text": "Higher minus lower.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "−0.13 − (−0.76) = 0.63 V.",
+        "difficulty": 2.4,
+        "sources": ["nernst"],
+        "mistakes": [
+          {
+            "answer": -0.63,
+            "feedback": "Subtract the lower one from the higher one."
+          },
+          {
+            "answer": 0.89,
+            "feedback": "Both are negative. Subtract, and do not add."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "New valve, eaten steel",
+      "body": "A steel scuba tank has a brass valve. Water gets in where they meet. The valve still looks new, but the *steel* beside it is eaten away. Why the steel, and why just there?",
+      "sources": ["nasa"]
+    },
+    {
+      "id": "cell",
+      "type": "text",
+      "title": "A cell without a switch",
+      "body": "**Corrosion** of a metal is a cell without a voltmeter. You need an anode, a cathode, a path of metal for the electrons, and a liquid with ions, an **electrolyte**. Salt water is a good one. When iron rusts, iron is the anode: Fe → Fe²⁺ + 2 e⁻. Oxygen and water take the electrons. This is why rusting needs *both* air and water, and why salt makes it faster.",
+      "sources": ["nasa", "rust"]
+    },
+    {
+      "id": "galvanic",
+      "type": "text",
+      "title": "Bad neighbors",
+      "body": "When two metals touch in salt water, the more active one becomes the anode and corrodes *faster* than alone. The other one is protected. This is **galvanic corrosion**. The farther apart the two metals are in the series, the worse it is.",
+      "sources": ["nasa"]
+    },
+    {
+      "id": "scratch",
+      "type": "image",
+      "title": "A bodyguard of zinc",
+      "image": {
+        "src": "media/scratch.svg",
+        "alt": "Iron with a coat of zinc. A scratch goes down to the iron, and water stands in it. Arrows show electrons that run from the zinc on both sides into the iron."
+      },
+      "body": "Now turn this into a tool. Steel with a coat of *zinc* is **galvanized**. Even when it gets scratched, the zinc is the anode, and the iron is safe. The zinc gives itself up: it is a **sacrificial anode**. Ships carry blocks of zinc, and pipes in the ground are joined to blocks of zinc or magnesium. When a block is used up, it is replaced. With *tin*, it is the other way around. If the coat of a tin can is scratched, the iron rusts.",
+      "sources": ["rust", "control", "anodes"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A steel tank stands in wet soil. Take the values of E° from the table. Which of these metals can protect it: copper (+0.34 V), magnesium (−2.37 V) or lead (−0.13 V)? Iron has −0.44 V.",
+      "work": [
+        "The protector has to be the anode. So its E° must be *lower* than −0.44 V.",
+        "Copper and lead are higher. With them, the steel would be the anode, and rust faster.",
+        "Magnesium is lower."
+      ],
+      "answer": "Only magnesium.",
+      "sources": ["nasa", "nernst"]
+    },
+    {
+      "id": "other",
+      "type": "text",
+      "title": "Keep them apart",
+      "body": "There are other ways. Paint keeps water and air out, as long as it is whole. Plastic washers *separate* two metals, so that no electrons can cross. And it helps to choose metals that are close together in the series.",
+      "sources": ["nasa", "control"]
+    },
+    {
+      "id": "try-protect",
+      "type": "check",
+      "title": "Protect the steel",
+      "item": {
+        "id": "gate-hinges",
+        "type": "choice",
+        "skills": ["science.chemistry.electrochemistry"],
+        "prompt": "A steel gate by the sea gets new hinges. You can choose hinges of copper, or galvanized steel hinges. Which are better for the *gate*, and why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the galvanized ones, because the zinc corrodes first"
+          },
+          {
+            "id": "b",
+            "text": "the copper ones, because copper itself does not rust",
+            "feedback": "The hinges would last. But what happens to the steel that touches them?"
+          },
+          {
+            "id": "c",
+            "text": "either, as paint alone decides",
+            "feedback": "Paint gets scratched. What happens then?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which metal becomes the anode in each case?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Next to copper, the steel would be the anode. Next to zinc, it is the cathode, and safe.",
+        "difficulty": 2.9,
+        "sources": ["nasa", "rust"]
+      },
+      "others": [
+        {
+          "id": "rust-needs",
+          "type": "choice",
+          "skills": ["science.chemistry.electrochemistry"],
+          "prompt": "Where does an iron nail rust *least*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in tap water, open to the air",
+              "feedback": "Both air and water are there."
+            },
+            {
+              "id": "b",
+              "text": "in dry air in a desert"
+            },
+            {
+              "id": "c",
+              "text": "in sea water, open to the air",
+              "feedback": "Salt makes it even faster."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Rusting needs two things.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Without water, there is no electrolyte. So the cell cannot work.",
+          "difficulty": 2.4,
+          "sources": ["rust"]
+        },
+        {
+          "id": "used-up-zinc",
+          "type": "choice",
+          "skills": ["science.chemistry.electrochemistry"],
+          "prompt": "A diver finds the zinc blocks on a ship nearly gone. The hull has no rust. What should be done?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing, because the hull has no rust.",
+              "feedback": "Why does it have none? And what comes when the zinc is gone?"
+            },
+            {
+              "id": "b",
+              "text": "Take the blocks off, because they attract corrosion.",
+              "feedback": "They do. That is their job."
+            },
+            {
+              "id": "c",
+              "text": "Put on new blocks. The old ones did their job."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who has been giving away the electrons?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The zinc was the anode, and has protected the steel. Once it is gone, the steel is next.",
+          "difficulty": 3.4,
+          "sources": ["rust", "control"]
+        }
+      ]
+    },
+    {
+      "id": "used",
+      "type": "text",
+      "title": "Where this is used",
+      "body": "**Batteries** are cells that are built to run for a long time. Some plants split water into **hydrogen** and oxygen. They run a cell backward, with power from outside. **Pipelines** in the ground are tested at least once a year, to see whether the protection still works. *What our simple picture leaves out:* on some metals, such as stainless steel, a thin film forms and protects them.",
+      "sources": ["cells", "pipes", "nasa"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Would you hang a zinc block on a hull made of wood?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: the lab “Heat and volts”. You measure one reaction in a cup, and predict another in volts."
+    }
+  ]
+}

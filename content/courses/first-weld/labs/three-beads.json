@@ -1,0 +1,576 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "three-beads",
+  "minutes": 23,
+  "place": {
+    "bay": "welding-booth"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.45,
+      "order": 0.2,
+      "safety": 0.35,
+      "time": 0
+    },
+    "targetMinutes": 23,
+    "passScore": 0.75
+  },
+  "title": "Three beads",
+  "summary": "Look inside a gun. Then run three beads. Each one trains one thing: speed, distance, then angle.",
+  "skills": ["practical.welding.bead", "practical.welding.safety"],
+  "difficulty": 2,
+  "goal": "First, cut open the model of the gun on its stand. It is only a model. Find the part that passes the current into the wire. Stop at the step “Gas keeps the air out”, and find the part that lets the gas out through openings in its side. Stop at the step “The gun travels”, and find the solid metal that the puddle leaves behind.\n\nThen run three beads on $\\frac{1}{8}$ inch steel. First set the speed to 15 inches a minute, then let $\\frac{3}{8}$ inch of wire show, then lean the gun 10 to 15 degrees. Each bead should be better than the one before.",
+  "materials": [
+    {
+      "id": "mig-welder",
+      "name": "MIG welder",
+      "equipment": "welder"
+    },
+    {
+      "id": "extractor",
+      "name": "Fume extractor",
+      "equipment": "fume-hood"
+    },
+    {
+      "id": "extinguisher",
+      "name": "Fire extinguisher",
+      "equipment": "fire-extinguisher"
+    },
+    {
+      "id": "glasses",
+      "name": "Safety glasses",
+      "equipment": "safety-glasses"
+    },
+    {
+      "id": "jacket",
+      "name": "Welding jacket",
+      "equipment": "welding-jacket"
+    },
+    {
+      "id": "helmet",
+      "name": "Welding helmet, shade 10",
+      "equipment": "welding-helmet"
+    },
+    {
+      "id": "gloves",
+      "name": "Welding gloves",
+      "equipment": "welding-gloves"
+    },
+    {
+      "id": "speed-plate",
+      "name": "Plates for the speed bead",
+      "equipment": "steel-plate",
+      "values": {
+        "thickness": 0.125
+      }
+    },
+    {
+      "id": "distance-plate",
+      "name": "Plates for the distance bead",
+      "equipment": "steel-plate",
+      "values": {
+        "thickness": 0.125
+      }
+    },
+    {
+      "id": "angle-plate",
+      "name": "Plates for the angle bead",
+      "equipment": "steel-plate",
+      "values": {
+        "thickness": 0.125
+      }
+    },
+    {
+      "id": "brush",
+      "name": "Wire brush",
+      "equipment": "wire-brush"
+    },
+    {
+      "id": "gun",
+      "name": "Welding gun",
+      "equipment": "welding-gun"
+    },
+    {
+      "id": "model-gun",
+      "name": "Model of a MIG gun",
+      "equipment": "study-model",
+      "model": "mig-gun"
+    }
+  ],
+  "stages": [
+    {
+      "id": "look-stage",
+      "title": "Look inside the gun",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-gun",
+          "instruction": "Set the view of the model to cut open.",
+          "action": "set",
+          "target": "model-gun",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the model.",
+          "feedback": "The model is still closed. Set its view to cut open."
+        },
+        {
+          "id": "find-tip",
+          "instruction": "Which part passes the current into the wire? Find it, and look closely at it.",
+          "action": "inspect",
+          "target": "model-gun-contact-tip",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The wire slides through it and touches it, just before it comes out.",
+          "feedback": "Look for the last piece of metal that the wire touches inside the gun.",
+          "find": true
+        },
+        {
+          "id": "step-gas",
+          "instruction": "Go through the steps and read them. Stop at the one in which the gas covers the puddle.",
+          "action": "set",
+          "target": "model-gun",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "The gun is already on its way along the joint.",
+          "feedback": "Is this step about the gas and what it keeps away?"
+        },
+        {
+          "id": "find-diffuser",
+          "instruction": "Which part lets the gas out through openings in its side? Find it, and look closely at it.",
+          "action": "inspect",
+          "target": "model-gun-diffuser",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It sits at the end of the neck, inside the nozzle.",
+          "feedback": "Follow the blue dots down the neck. Where do they come out?",
+          "find": true
+        },
+        {
+          "id": "step-travel",
+          "instruction": "Stop at the step in which the gun moves along the joint.",
+          "action": "set",
+          "target": "model-gun",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "A few ripples lie behind the arc in this step.",
+          "feedback": "Read the names of the steps. In which one does the gun move on?"
+        },
+        {
+          "id": "find-bead",
+          "instruction": "Which part is the solid metal that the puddle leaves behind? Find it, and look closely at it.",
+          "action": "inspect",
+          "target": "model-gun-bead",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It lies between the two plates, and it has ripples.",
+          "feedback": "This part should be made by the puddle, and it should be solid.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "get-ready",
+      "title": "Get ready",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "check-extinguisher",
+          "instruction": "Look around. Move things that burn at least 35 feet (11 m) away and close the screen. Then find the fire extinguisher.",
+          "action": "inspect",
+          "target": "extinguisher",
+          "check": {
+            "type": "done"
+          }
+        },
+        {
+          "id": "check-machine",
+          "instruction": "Look at the cables, the gun and the clamp. If you see damage, leave the machine off and tell your teacher.",
+          "action": "inspect",
+          "target": "mig-welder",
+          "check": {
+            "type": "done"
+          }
+        },
+        {
+          "id": "wear-glasses",
+          "instruction": "Put on the safety glasses.",
+          "action": "wear",
+          "target": "glasses",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look at the gear wall."
+        }
+      ]
+    },
+    {
+      "id": "clean",
+      "title": "Clean the steel",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "brush-speed",
+          "instruction": "Brush the first plates until the metal is bright.",
+          "action": "use",
+          "target": "speed-plate",
+          "with": "brush",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Glasses first. Then take the wire brush."
+        },
+        {
+          "id": "brush-distance",
+          "instruction": "Brush the second plates.",
+          "action": "use",
+          "target": "distance-plate",
+          "with": "brush",
+          "check": {
+            "type": "done"
+          }
+        },
+        {
+          "id": "brush-angle",
+          "instruction": "Brush the third plates.",
+          "action": "use",
+          "target": "angle-plate",
+          "with": "brush",
+          "check": {
+            "type": "done"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dress",
+      "title": "Dress",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "wear-jacket",
+          "instruction": "Put on the welding jacket and close the collar.",
+          "action": "wear",
+          "target": "jacket",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look at the gear wall."
+        },
+        {
+          "id": "wear-helmet",
+          "instruction": "Put on the welding helmet. Lower it before every arc.",
+          "action": "wear",
+          "target": "helmet",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look at the gear wall."
+        },
+        {
+          "id": "wear-gloves",
+          "instruction": "Put on the welding gloves. Check that they are dry and have no holes.",
+          "action": "wear",
+          "target": "gloves",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look at the gear wall."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Set and start",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-current",
+          "instruction": "Set the current for steel that is $\\frac{1}{8}$ inch thick.",
+          "action": "set",
+          "target": "mig-welder",
+          "check": {
+            "type": "equals",
+            "property": "amperage",
+            "value": 125
+          },
+          "hint": "1 amp for each thousandth of an inch.",
+          "feedback": "$\\frac{1}{8}$ inch is 0.125 inch, or 125 thousandths."
+        },
+        {
+          "id": "hood-on",
+          "instruction": "Switch on the fume extractor.",
+          "action": "switch-on",
+          "target": "extractor",
+          "check": {
+            "type": "equals",
+            "property": "on",
+            "value": true
+          }
+        },
+        {
+          "id": "machine-on",
+          "instruction": "Switch on the welder.",
+          "action": "switch-on",
+          "target": "mig-welder",
+          "check": {
+            "type": "equals",
+            "property": "on",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "beads",
+      "title": "Run three beads",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-speed",
+          "instruction": "Pick up the gun. Set the travel speed to 15 inches a minute.",
+          "action": "set",
+          "target": "gun",
+          "check": {
+            "type": "range",
+            "property": "travel-speed",
+            "min": 13,
+            "max": 17,
+            "unit": "in/min"
+          },
+          "hint": "Travel speed is how fast the gun moves along the joint.",
+          "feedback": "The plan asks for 15 inches a minute. Too fast makes a thin bead. Too slow piles it up."
+        },
+        {
+          "id": "speed-bead",
+          "instruction": "Run the first bead. Only the speed is right so far. What does the bead tell you?",
+          "action": "use",
+          "target": "speed-plate",
+          "with": "gun",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Read the message about the bead. It names what to change first.",
+          "feedback": "Use the plates for the speed bead."
+        },
+        {
+          "id": "set-distance",
+          "instruction": "Let $\\frac{3}{8}$ inch of wire show.",
+          "action": "set",
+          "target": "gun",
+          "check": {
+            "type": "range",
+            "property": "stick-out",
+            "min": 0.375,
+            "max": 0.5,
+            "unit": "in"
+          },
+          "hint": "The tip should stay as far from the steel as a pencil is thick, and a little more.",
+          "feedback": "Too far away, the weld loses heat and gas. Too close, the tip can touch the puddle."
+        },
+        {
+          "id": "distance-bead",
+          "instruction": "Run the second bead. Now the speed and the distance are right.",
+          "action": "use",
+          "target": "distance-plate",
+          "with": "gun",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Read the message about the bead. One thing is still wrong.",
+          "feedback": "Use the plates for the distance bead."
+        },
+        {
+          "id": "set-angle",
+          "instruction": "Lean the gun 10 to 15 degrees from straight up.",
+          "action": "set",
+          "target": "gun",
+          "check": {
+            "type": "range",
+            "property": "travel-angle",
+            "min": 8,
+            "max": 17,
+            "unit": "degrees"
+          },
+          "hint": "Straight up is 0 degrees.",
+          "feedback": "Aim for 10 or 15 degrees from straight up."
+        },
+        {
+          "id": "angle-bead",
+          "instruction": "Run the third bead. Now all three are right.",
+          "action": "use",
+          "target": "angle-plate",
+          "with": "gun",
+          "check": {
+            "type": "range",
+            "property": "bead-score",
+            "min": 0.8,
+            "max": 1
+          },
+          "hint": "Check the speed, the wire and the angle before you start.",
+          "feedback": "Read the message about the bead and change what it names. Then weld again."
+        }
+      ]
+    },
+    {
+      "id": "shut-down",
+      "title": "Shut down",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "machine-off",
+          "instruction": "Switch off the welder.",
+          "action": "switch-off",
+          "target": "mig-welder",
+          "check": {
+            "type": "equals",
+            "property": "on",
+            "value": false
+          }
+        },
+        {
+          "id": "look-at-beads",
+          "instruction": "The steel is still hot, so do not touch it. Look at your last bead and compare it with the first. What changed?",
+          "action": "inspect",
+          "target": "angle-plate",
+          "check": {
+            "type": "done"
+          }
+        },
+        {
+          "id": "last-look",
+          "instruction": "Mark the steel HOT. Look around for smoke and glowing sparks before you leave.",
+          "action": "inspect",
+          "target": "extinguisher",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Keep watching for as long as your shop asks, at least 30 minutes where a fire could start."
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "no-helmet",
+      "name": "An arc without a helmet",
+      "severity": "danger",
+      "teaching": "The arc can burn your eyes within seconds, and you may not feel it until hours later. The helmet goes on before the machine does.",
+      "rule": {
+        "type": "require-before",
+        "step": "wear-helmet",
+        "before": "machine-on"
+      },
+      "sources": ["tdi-welding", "cfr-1910-252"]
+    },
+    {
+      "id": "no-extraction",
+      "name": "Welding without fume extraction",
+      "severity": "danger",
+      "teaching": "Welding smoke can damage your lungs over time. The extractor has to run before the first smoke, close to the weld.",
+      "rule": {
+        "type": "require-before",
+        "step": "hood-on",
+        "before": "machine-on"
+      },
+      "sources": ["osha-3647"]
+    },
+    {
+      "id": "no-extraction-speed-bead",
+      "name": "Welding without fume extraction",
+      "severity": "danger",
+      "teaching": "Welding smoke can damage your lungs over time. The extractor has to run before the first smoke, close to the weld.",
+      "rule": {
+        "type": "require-before",
+        "step": "hood-on",
+        "before": "speed-bead"
+      },
+      "sources": ["osha-3647"]
+    },
+    {
+      "id": "no-extraction-distance-bead",
+      "name": "Welding without fume extraction",
+      "severity": "danger",
+      "teaching": "Welding smoke can damage your lungs over time. The extractor has to run before the first smoke, close to the weld.",
+      "rule": {
+        "type": "require-before",
+        "step": "hood-on",
+        "before": "distance-bead"
+      },
+      "sources": ["osha-3647"]
+    },
+    {
+      "id": "no-extraction-angle-bead",
+      "name": "Welding without fume extraction",
+      "severity": "danger",
+      "teaching": "Welding smoke can damage your lungs over time. The extractor has to run before the first smoke, close to the weld.",
+      "rule": {
+        "type": "require-before",
+        "step": "hood-on",
+        "before": "angle-bead"
+      },
+      "sources": ["osha-3647"]
+    },
+    {
+      "id": "no-fire-check",
+      "name": "A spark with nothing ready for a fire",
+      "severity": "caution",
+      "teaching": "Sparks can start a fire. Before the first spark, clear away what burns, close the screen and find the extinguisher.",
+      "rule": {
+        "type": "require-before",
+        "step": "check-extinguisher",
+        "before": "machine-on"
+      },
+      "sources": ["cfr-1910-252"]
+    },
+    {
+      "id": "hot-speed-plate",
+      "name": "Picking up steel that can be hot",
+      "severity": "danger",
+      "teaching": "Steel stays hot long after it stops glowing. Never touch it to find out. Leave the plates where they are.",
+      "rule": {
+        "type": "forbid",
+        "action": "pick-up",
+        "target": "speed-plate"
+      },
+      "sources": ["cfr-1910-252", "miller-gun"]
+    },
+    {
+      "id": "hot-distance-plate",
+      "name": "Picking up steel that can be hot",
+      "severity": "danger",
+      "teaching": "Steel stays hot long after it stops glowing. Never touch it to find out. Leave the plates where they are.",
+      "rule": {
+        "type": "forbid",
+        "action": "pick-up",
+        "target": "distance-plate"
+      },
+      "sources": ["cfr-1910-252", "miller-gun"]
+    },
+    {
+      "id": "hot-angle-plate",
+      "name": "Picking up steel that can be hot",
+      "severity": "danger",
+      "teaching": "Steel stays hot long after it stops glowing. Never touch it to find out. Leave the plates where they are.",
+      "rule": {
+        "type": "forbid",
+        "action": "pick-up",
+        "target": "angle-plate"
+      },
+      "sources": ["cfr-1910-252", "miller-gun"]
+    }
+  ],
+  "sources": ["bernard-parts", "bernard-front", "wa-glossary", "patent-diffuser"]
+}

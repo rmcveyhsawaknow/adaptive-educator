@@ -1,0 +1,201 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "three-jobs",
+  "title": "Three jobs",
+  "summary": "See who makes laws, who carries them out and who judges.",
+  "skills": ["social-studies.civics.levels-of-government"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 9,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-levels",
+        "type": "choice",
+        "skills": ["social-studies.civics.levels-of-government"],
+        "prompt": "Your city runs a library. It wants to stay open longer. Who can decide this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The government of the country",
+            "feedback": "That is far away. Whose library is it?"
+          },
+          {
+            "id": "b",
+            "text": "The city council"
+          },
+          {
+            "id": "c",
+            "text": "The governor of the state",
+            "feedback": "The governor works for the whole state. Whose library is it?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which leaders work only for this city?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is the library of the city. The city council decides for the city.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Is that fair?",
+      "body": "You play a game. One player makes the rules. The same player is the judge. And the same player can win. Would you like to play?"
+    },
+    {
+      "id": "jobs",
+      "type": "image",
+      "title": "Three branches",
+      "image": {
+        "src": "media/three-jobs.svg",
+        "alt": "Three jobs. Make laws: a group that votes. Carry out: a leader and helpers. Judge: courts and judges."
+      },
+      "body": "The work of a government has three parts. We call them **branches**. One branch makes the laws. One branch carries them out. That means it does what the laws say. One branch judges. It decides if someone broke a law.",
+      "sources": ["usa-branches", "nebraska-constitution"]
+    },
+    {
+      "id": "country",
+      "type": "text",
+      "title": "In the whole country",
+      "body": "In the United States, *Congress* makes the laws for the whole country. The *president* and many helpers carry them out. The *courts* judge. The states do it in the same way.",
+      "sources": ["usa-branches", "wh-state-local"]
+    },
+    {
+      "id": "split",
+      "type": "text",
+      "title": "Why three?",
+      "body": "Why split it up? So that no one has all the power. If one branch does something wrong, the others can stop it. The president can say no to a new law. The courts can say that a law is not allowed.",
+      "sources": ["usa-branches"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A state makes a law: “Everyone in a boat needs a life vest.” What does each branch do?",
+      "work": [
+        "Make: The group of lawmakers talked about it and voted yes.",
+        "Carry out: The governor’s helpers check the boats on the lake.",
+        "Judge: A man says that his raft is not a boat. A judge listens and decides."
+      ],
+      "answer": "One law, three jobs."
+    },
+    {
+      "id": "try-branch",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "snow-law",
+        "type": "choice",
+        "skills": ["social-studies.civics.levels-of-government"],
+        "prompt": "A woman gets a fine, so she has to pay money. She says it is a mistake. Who decides if she is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The people who made the law",
+            "feedback": "They write laws. Who looks at one case?"
+          },
+          {
+            "id": "b",
+            "text": "The mayor’s helpers",
+            "feedback": "They may have given her the fine. Would that be fair?"
+          },
+          {
+            "id": "c",
+            "text": "A judge in a court"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who can listen to both sides?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A judge listens to both sides and decides. The judge did not write the law, and did not give her the fine.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "who-votes",
+          "type": "choice",
+          "skills": ["social-studies.civics.levels-of-government"],
+          "prompt": "Which job does Congress have?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It makes laws"
+            },
+            {
+              "id": "b",
+              "text": "It drives the fire trucks",
+              "feedback": "That is work for a town."
+            },
+            {
+              "id": "c",
+              "text": "It judges people",
+              "feedback": "That is the job of the courts."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Congress is a group that votes. What does it vote about?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Congress is a big group. It talks and votes about new laws for the country.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "too-much-power",
+          "type": "choice",
+          "skills": ["social-studies.civics.levels-of-government"],
+          "prompt": "In a made-up land, the king makes the laws. He is also the only judge. A baker says that the king took her oven. What is the problem?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The king has too much work to do on each day of the week.",
+              "feedback": "Maybe. But think of the baker. Who will judge?"
+            },
+            {
+              "id": "b",
+              "text": "The baker should have made a law about ovens first.",
+              "feedback": "Who makes the laws in this land?"
+            },
+            {
+              "id": "c",
+              "text": "The king would judge what he did himself."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who will decide if the king did something wrong?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The baker has nobody to go to. That is why many countries split the three jobs.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "think",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Who makes the rules in your home or in your class? Who checks them? Who decides when there is a fight?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: why do people have a government at all?"
+    }
+  ]
+}

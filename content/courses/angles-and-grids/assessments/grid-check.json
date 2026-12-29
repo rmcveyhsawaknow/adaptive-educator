@@ -1,0 +1,544 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "grid-check",
+  "minutes": 21,
+  "title": "Show what you can do",
+  "summary": "Seventeen questions about angles, lines, shapes and points on a grid.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-kind",
+      "type": "choice",
+      "skills": ["math.measurement.angles"],
+      "prompt": "An angle has 165 degrees. What kind of angle is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "acute",
+          "feedback": "An acute angle has less than 90 degrees."
+        },
+        {
+          "id": "b",
+          "text": "obtuse"
+        },
+        {
+          "id": "c",
+          "text": "right",
+          "feedback": "A right angle has exactly 90 degrees."
+        },
+        {
+          "id": "d",
+          "text": "straight",
+          "feedback": "A straight angle has exactly 180 degrees."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Compare it with a right angle and with a straight line.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "165 is between 90 and 180.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-wheel",
+      "type": "numeric",
+      "skills": ["math.measurement.angles"],
+      "prompt": "A round cake is cut into 9 equal slices. How many degrees is the angle of one slice?",
+      "answer": 40,
+      "hints": [
+        {
+          "text": "How many degrees are in a full turn?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "360 ÷ 9 = 40.",
+      "difficulty": -0.6,
+      "mistakes": [
+        {
+          "answer": 20,
+          "feedback": "You shared 180. That is only half a turn."
+        },
+        {
+          "answer": 9,
+          "feedback": "That is the number of slices. Share the full turn among them."
+        }
+      ]
+    },
+    {
+      "id": "check-read",
+      "type": "numeric",
+      "skills": ["math.measurement.angles"],
+      "prompt": "How many degrees is this angle?",
+      "image": {
+        "src": "media/measure-120.svg",
+        "alt": "A protractor. One ray points left, through the outer 0. The other one is at the outer 120, which is the inner 60."
+      },
+      "answer": 120,
+      "hints": [
+        {
+          "text": "Which row has its 0 on a ray? Is the angle wider than a square corner?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One ray goes through the outer 0. So read the outer row: 120.",
+      "difficulty": -0.6,
+      "mistakes": [
+        {
+          "answer": 60,
+          "feedback": "That is the other row. This angle is wider than a square corner."
+        }
+      ]
+    },
+    {
+      "id": "check-draw",
+      "type": "choice",
+      "skills": ["math.measurement.angles"],
+      "prompt": "You draw an angle of 110 degrees. Your first ray goes through the 0 of the *outer* row. Where do you make the dot?",
+      "options": [
+        {
+          "id": "a",
+          "text": "at 110 in the inner row",
+          "feedback": "That row does not start at your ray. The angle would have only 70 degrees."
+        },
+        {
+          "id": "b",
+          "text": "at 110 in the outer row"
+        },
+        {
+          "id": "c",
+          "text": "at 70 in the outer row",
+          "feedback": "Then the angle would have 70 degrees."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which row starts at your first ray?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The outer row starts at your ray. So count in that row, up to 110.",
+      "difficulty": -0.3
+    },
+    {
+      "id": "check-part",
+      "type": "numeric",
+      "skills": ["math.measurement.angles"],
+      "prompt": "A right angle is cut into two parts. One part is 47 degrees. How many degrees is the other part?",
+      "answer": 43,
+      "hints": [
+        {
+          "text": "How many degrees do both parts have together?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "90 − 47 = 43.",
+      "difficulty": -0.6,
+      "mistakes": [
+        {
+          "answer": 133,
+          "feedback": "You took 47 away from 180. That is a straight line. A right angle is smaller."
+        },
+        {
+          "answer": 137,
+          "feedback": "You added. 90 is already both parts together."
+        },
+        {
+          "answer": 53,
+          "feedback": "Check it: 53 + 47 = 100."
+        }
+      ]
+    },
+    {
+      "id": "check-straight",
+      "type": "numeric",
+      "skills": ["math.measurement.angles"],
+      "prompt": "The three angles make a straight line. How many degrees is the one in the middle?",
+      "image": {
+        "src": "media/straight-test.svg",
+        "alt": "A straight line. Two rays go up from one point on it. From left to right, the three angles are 48 degrees, a question mark and 55 degrees."
+      },
+      "answer": 77,
+      "hints": [
+        {
+          "text": "How many degrees does a straight line have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "55 + 48 = 103. 180 − 103 = 77.",
+      "difficulty": -0.1,
+      "mistakes": [
+        {
+          "answer": 103,
+          "feedback": "Those are the two angles that you know. How much more makes 180?"
+        },
+        {
+          "answer": 257,
+          "feedback": "You took 103 away from 360. That is all the way around."
+        },
+        {
+          "answer": 87,
+          "feedback": "Check it: 55 + 48 + 87 = 190."
+        }
+      ]
+    },
+    {
+      "id": "check-ends",
+      "type": "choice",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "Think of a beam of light. It starts at a lamp, runs straight, and never ends. What does it look like?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a line",
+          "feedback": "A line goes on in *both* directions."
+        },
+        {
+          "id": "b",
+          "text": "a ray"
+        },
+        {
+          "id": "c",
+          "text": "a line segment",
+          "feedback": "A line segment stops at both ends."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many ends does it have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A ray has one end. On the other side it goes on.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-pairs",
+      "type": "choice",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "Which pair of lines is perpendicular?",
+      "image": {
+        "src": "media/three-pairs.svg",
+        "alt": "Three pairs of lines. A stays side by side. B crosses with narrow and wide angles. C crosses with four square corners, and is turned a little."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Pair A",
+          "feedback": "These two never meet. They are parallel."
+        },
+        {
+          "id": "b",
+          "text": "Pair B",
+          "feedback": "They cross, but not with a square corner."
+        },
+        {
+          "id": "c",
+          "text": "Pair C"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look for a square corner. It can be turned.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The lines of pair C cross with a right angle.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-shape",
+      "type": "choice",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "A shape has two pairs of parallel sides. All four sides are equal, and no angle is a right angle. What is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a rhombus"
+        },
+        {
+          "id": "b",
+          "text": "a square",
+          "feedback": "A square has four right angles."
+        },
+        {
+          "id": "c",
+          "text": "a rectangle",
+          "feedback": "A rectangle has four right angles."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do four equal sides tell you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Four equal sides make it a rhombus. It is no square, since it has no right angle.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-triangle",
+      "type": "choice",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "The angles of a triangle are 25, 65 and 90 degrees. What kind of triangle is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "an acute triangle",
+          "feedback": "Two of the angles are acute. But look at the largest one."
+        },
+        {
+          "id": "b",
+          "text": "a right triangle"
+        },
+        {
+          "id": "c",
+          "text": "an obtuse triangle",
+          "feedback": "No angle is larger than 90 degrees."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look at the largest angle.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One angle has exactly 90 degrees.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-always",
+      "type": "multi",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "Which shapes *always* have perpendicular sides? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "a square"
+        },
+        {
+          "id": "b",
+          "text": "a rhombus",
+          "feedback": "Only a rhombus that is also a square has them."
+        },
+        {
+          "id": "c",
+          "text": "a rectangle"
+        },
+        {
+          "id": "d",
+          "text": "a right triangle"
+        }
+      ],
+      "answers": ["a", "c", "d"],
+      "hints": [
+        {
+          "text": "Which ones always have a right angle?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Squares, rectangles and right triangles have a right angle. There, two sides are perpendicular.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-find",
+      "type": "choice",
+      "skills": ["math.geometry.coordinate-plane"],
+      "prompt": "Which point is at (6, 1)?",
+      "image": {
+        "src": "media/points-test.svg",
+        "alt": "A grid with three points. J is 1 across and 6 up. K is 6 across and 1 up. L is 6 across and 6 up."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Point J",
+          "feedback": "J is 1 across and 6 up. That is (1, 6)."
+        },
+        {
+          "id": "b",
+          "text": "Point K"
+        },
+        {
+          "id": "c",
+          "text": "Point L",
+          "feedback": "L is 6 across, but it is also 6 up."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which number tells you how far to go across?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "K is 6 across and 1 up.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-name-point",
+      "type": "choice",
+      "skills": ["math.geometry.coordinate-plane"],
+      "prompt": "What are the coordinates of point M?",
+      "image": {
+        "src": "media/point-m.svg",
+        "alt": "A grid with one point. M is 3 across and 7 up."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "(7, 3)",
+          "feedback": "That is 7 across and 3 up. Which number comes first?"
+        },
+        {
+          "id": "b",
+          "text": "(3, 0)",
+          "feedback": "That is on the x-axis, right below M."
+        },
+        {
+          "id": "c",
+          "text": "(3, 7)"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How far across is M? How far up?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "M is 3 across and 7 up.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-zero",
+      "type": "choice",
+      "skills": ["math.geometry.coordinate-plane"],
+      "prompt": "A point has the x-coordinate 0 and the y-coordinate 5. How do you get there from the origin?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Go up 5, and do not go across."
+        },
+        {
+          "id": "b",
+          "text": "Go across 5, and do not go up.",
+          "feedback": "The first number tells how far to go across. It is 0."
+        },
+        {
+          "id": "c",
+          "text": "You are there already.",
+          "feedback": "The origin is (0, 0)."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does each number tell you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The x-coordinate is 0, so you do not go across. The y-coordinate is 5, so you go up 5.",
+      "difficulty": 0.2
+    },
+    {
+      "id": "check-savings",
+      "type": "numeric",
+      "skills": ["math.geometry.coordinate-plane"],
+      "prompt": "The graph shows how much money Bilal has saved. How many dollars more does he have after week 5 than after week 2?",
+      "image": {
+        "src": "media/savings.svg",
+        "alt": "A graph with weeks across and dollars up. The points are 1 at week 1, 3 at week 2, 4 at week 3, 4 at week 4 and 8 at week 5."
+      },
+      "answer": 5,
+      "hints": [
+        {
+          "text": "How high is the point at week 5? How high is it at week 2?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "After week 5 he has 8 dollars. After week 2 he has 3. 8 − 3 = 5.",
+      "difficulty": 0,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "That is how many weeks lie between them, or what he has after week 2. How many *dollars* more is it?"
+        },
+        {
+          "answer": 8,
+          "feedback": "That is what he has after week 5. How much *more* is it?"
+        },
+        {
+          "answer": 11,
+          "feedback": "You added. How much *more* is it?"
+        }
+      ]
+    },
+    {
+      "id": "check-walk",
+      "type": "numeric",
+      "skills": ["math.geometry.coordinate-plane"],
+      "prompt": "On a town map, each step is one block. You walk straight from (2, 3) to (2, 8). Then you walk straight to (6, 8). How many blocks do you walk in all?",
+      "answer": 9,
+      "hints": [
+        {
+          "text": "How far do you go up? How far do you go across?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From 3 to 8 is 5 blocks up. From 2 to 6 is 4 blocks across. 5 + 4 = 9.",
+      "difficulty": 0.5,
+      "mistakes": [
+        {
+          "answer": 5,
+          "feedback": "That is only the first part of the walk."
+        },
+        {
+          "answer": 14,
+          "feedback": "6 and 8 tell you where you are at the end. You did not start at 0."
+        }
+      ]
+    },
+    {
+      "id": "check-corner",
+      "type": "choice",
+      "skills": ["math.geometry.coordinate-plane"],
+      "prompt": "Three corners of a rectangle are at (3, 2), (3, 6) and (9, 2). Where is the fourth corner?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(6, 9)",
+          "feedback": "Check the order. The first number tells how far across."
+        },
+        {
+          "id": "b",
+          "text": "(9, 6)"
+        },
+        {
+          "id": "c",
+          "text": "(9, 3)",
+          "feedback": "It must be as high as (3, 6). What is its second number then?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Draw the three points. Which corner is missing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is right above (9, 2), so it is 9 across. It is as high as (3, 6), so it is 6 up.",
+      "difficulty": 0
+    }
+  ]
+}

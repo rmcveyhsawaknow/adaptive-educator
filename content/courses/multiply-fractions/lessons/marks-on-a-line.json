@@ -1,0 +1,186 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "marks-on-a-line",
+  "title": "Marks on a line",
+  "summary": "Show measurements on a line plot, and use it to solve problems.",
+  "skills": ["math.data.line-plots"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-laps",
+        "type": "numeric",
+        "skills": ["math.fractions.multiply-whole"],
+        "prompt": "One lap is $\\frac{2}{5}$ of a mile. Kemi runs 3 laps. How many miles is that? Type a fraction, or a mixed number with a space after the whole number.",
+        "answer": "6/5",
+        "hints": [
+          {
+            "text": "How many fifths are in one lap?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 × 2 fifths = 6 fifths.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": "6/15",
+            "feedback": "That is only as much as one lap. The pieces are still fifths, and there are 3 laps."
+          },
+          {
+            "answer": "5/5",
+            "feedback": "You added 3 and 2. Each of the 3 laps is 2 fifths."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Ten pencils",
+      "body": "The class measures 10 used pencils. Here is the list, in inches: $4\\frac{1}{2}$, 4, 5, $4\\frac{1}{2}$, $4\\frac{1}{4}$, 5, $4\\frac{1}{2}$, 4, 5, $4\\frac{1}{2}$. Which length comes up most? It is hard to see in a list."
+    },
+    {
+      "id": "plot",
+      "type": "image",
+      "title": "See it at once",
+      "image": {
+        "src": "media/pencils.svg",
+        "alt": "A line plot of pencil lengths in inches. 4: 2 marks. 4 and 1 fourth: 1 mark. 4 and 1 half: 4 marks. 4 and 3 fourths: none. 5: 3 marks."
+      },
+      "body": "This is a **line plot**. The line is like a piece of a ruler. Each X is one pencil. The tallest stack is at $4\\frac{1}{2}$. No pencil is $4\\frac{3}{4}$ inches long, but the place for it is still there."
+    },
+    {
+      "id": "make",
+      "type": "text",
+      "title": "Make your own",
+      "body": "To make a line plot:\n\n1. Find the shortest and the longest one. The line goes from one to the other.\n\n2. Mark equal steps, such as fourths.\n\n3. Put one X for each thing. Stack the X marks when two are the same.\n\n4. Count the X marks. There must be as many as in your list."
+    },
+    {
+      "id": "questions",
+      "type": "text",
+      "title": "Ask it something",
+      "body": "A line plot can answer more than “how many”. How much longer is the longest pencil than the shortest one? 5 − 4 = 1 inch. How long are the two shortest ones, end to end? 4 + 4 = 8 inches."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Lay the four pencils of $4\\frac{1}{2}$ inches end to end. How long is the line?",
+      "work": [
+        "4 pencils with 4 whole inches each: 4 × 4 = 16.",
+        "4 pencils with $\\frac{1}{2}$ inch more each: 4 × $\\frac{1}{2}$ = $\\frac{4}{2}$ = 2.",
+        "16 + 2 = 18."
+      ],
+      "answer": "The line is 18 inches long."
+    },
+    {
+      "id": "try-beans",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "bean-difference",
+        "type": "numeric",
+        "skills": ["math.data.line-plots"],
+        "prompt": "Look at the line plot of bean plants. What is the difference between the tallest and the shortest plant, in feet? Type a fraction.",
+        "image": {
+          "src": "media/beans-plot.svg",
+          "alt": "A line plot of plant height in feet. 1 eighth: 1 mark. 2 eighths: 3 marks. 3 eighths: 2 marks. 4 eighths: none. 5 eighths: 2 marks."
+        },
+        "answer": "4/8",
+        "hints": [
+          {
+            "text": "Read the first and the last place that has an X.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The tallest is $\\frac{5}{8}$ and the shortest is $\\frac{1}{8}$. 5 eighths take away 1 eighth is $\\frac{4}{8}$. That is the same as $\\frac{1}{2}$.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": "5/8",
+            "feedback": "That is the tallest plant. Take away the shortest one."
+          },
+          {
+            "answer": "6/8",
+            "feedback": "You added. The difference tells how much more one is."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "beans-count",
+          "type": "numeric",
+          "skills": ["math.data.line-plots"],
+          "prompt": "How many bean plants are **taller** than $\\frac{2}{8}$ of a foot?",
+          "image": {
+            "src": "media/beans-plot.svg",
+            "alt": "A line plot of plant height in feet. 1 eighth: 1 mark. 2 eighths: 3 marks. 3 eighths: 2 marks. 4 eighths: none. 5 eighths: 2 marks."
+          },
+          "answer": 4,
+          "hints": [
+            {
+              "text": "Count only the X marks to the right of 2 eighths.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 plants are at $\\frac{3}{8}$, and 2 are at $\\frac{5}{8}$. 2 + 2 = 4.",
+          "difficulty": -1.1,
+          "mistakes": [
+            {
+              "answer": 7,
+              "feedback": "You counted the ones at 2 eighths too. They are not taller."
+            },
+            {
+              "answer": 2,
+              "feedback": "Look further along the line. There are more marks."
+            }
+          ]
+        },
+        {
+          "id": "beans-total",
+          "type": "numeric",
+          "skills": ["math.data.line-plots"],
+          "prompt": "The three plants at $\\frac{2}{8}$ of a foot are laid end to end. How long is that, in feet? Type a fraction.",
+          "image": {
+            "src": "media/beans-plot.svg",
+            "alt": "A line plot of plant height in feet. 1 eighth: 1 mark. 2 eighths: 3 marks. 3 eighths: 2 marks. 4 eighths: none. 5 eighths: 2 marks."
+          },
+          "answer": "6/8",
+          "hints": [
+            {
+              "text": "Three plants, each 2 eighths long.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3 × 2 eighths = 6 eighths. That is the same as $\\frac{3}{4}$.",
+          "difficulty": -0.1,
+          "mistakes": [
+            {
+              "answer": "2/8",
+              "feedback": "That is one plant. There are three."
+            },
+            {
+              "answer": "5/8",
+              "feedback": "You added 3 and 2. Take 2 eighths three times."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why do you leave a place on the line for a length that nobody has?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: what to do when things do not share out evenly."
+    }
+  ]
+}

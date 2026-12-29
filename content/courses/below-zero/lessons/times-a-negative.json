@@ -1,0 +1,221 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "times-a-negative",
+  "title": "Times a negative number",
+  "summary": "Multiply and divide with negative numbers.",
+  "skills": ["math.numbers.integer-operations"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-subtract",
+        "type": "numeric",
+        "skills": ["math.numbers.integer-operations"],
+        "prompt": "What is 4 − (−9)?",
+        "answer": 13,
+        "hints": [
+          {
+            "text": "Add the opposite.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 + 9 = 13.",
+        "difficulty": 0.7,
+        "mistakes": [
+          {
+            "answer": -5,
+            "feedback": "That is 4 − 9. The opposite of −9 is 9."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Run the film backward",
+      "body": "A submarine goes down 2 meters every second. Now it is at −20 meters. In 3 seconds, it will be 6 meters lower. Now run the film *backward*. Where was the submarine 3 seconds *ago*?"
+    },
+    {
+      "id": "one-negative",
+      "type": "text",
+      "title": "One minus sign",
+      "body": "3 × (−2) is three times −2: (−2) + (−2) + (−2) = −6. The order does not matter, so (−2) × 3 is −6, too. One negative number and one positive number give a *negative* answer."
+    },
+    {
+      "id": "pattern",
+      "type": "image",
+      "title": "Follow the pattern",
+      "image": {
+        "src": "media/sign-table.svg",
+        "alt": "A table. 3 times −2 is −6, 2 times −2 is −4, 1 times −2 is −2, 0 times −2 is 0. Then −1 and −2 times −2, with question marks."
+      },
+      "body": "Look at the answers from top to bottom: −6, −4, −2, 0. Each one is 2 more. If the pattern goes on, −1 × (−2) = 2 and −2 × (−2) = 4. Two negative numbers give a *positive* answer."
+    },
+    {
+      "id": "must-be",
+      "type": "text",
+      "title": "Why it must be so",
+      "body": "Take 3 groups of −2 and then −3 groups of −2. Together, that is 3 + (−3) = 0 groups. So both parts must make 0. The first part is −6. So the second part must be 6."
+    },
+    {
+      "id": "film",
+      "type": "text",
+      "title": "Back to the film",
+      "body": "The submarine is at −20 meters now. “3 seconds ago” is −3 seconds. −3 × (−2) = 6, so it was 6 meters higher: at −14 meters."
+    },
+    {
+      "id": "divide",
+      "type": "text",
+      "title": "Divide, too",
+      "body": "Division has the same rules, since it undoes multiplying. −12 ÷ 3 = −4, because 3 × (−4) = −12. And −12 ÷ (−3) = 4. For a fraction, it does not matter where the one minus sign is: −$\\frac{3}{4}$ = $\\frac{−3}{4}$ = $\\frac{3}{−4}$. But you can never divide by zero. 6 ÷ 0 would ask: What number times 0 makes 6? There is none.",
+      "sources": ["os-integers", "os-fractions"]
+    },
+    {
+      "id": "group",
+      "type": "text",
+      "title": "Multiply in any order",
+      "body": "You can multiply in any order, too. For −4 × 7 × (−25), start with −4 × (−25) = 100. Then 100 × 7 = 700."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A lake is getting lower. In 5 weeks, its level changes by −40 centimeters. How much does it change in a week? What was the level 2 weeks ago, compared with now?",
+      "work": ["−40 ÷ 5 = −8 centimeters each week.", "2 weeks ago is −2 weeks. −2 × (−8) = 16."],
+      "answer": "It changes by −8 centimeters a week. Two weeks ago, it was 16 centimeters *higher* than now."
+    },
+    {
+      "id": "try-times",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "diver-steps",
+        "type": "numeric",
+        "skills": ["math.numbers.integer-operations"],
+        "prompt": "A diver starts at the surface and goes down 4 meters each minute. At what height is the diver after 7 minutes, in meters? Use a negative number for below the surface.",
+        "answer": -28,
+        "hints": [
+          {
+            "text": "What number shows 4 meters down?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "7 × (−4) = −28.",
+        "difficulty": 0.8,
+        "mistakes": [
+          {
+            "answer": 28,
+            "feedback": "That is above the surface."
+          },
+          {
+            "answer": -11,
+            "feedback": "You added. Each of the 7 minutes gives 4 meters down."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "sign-only",
+          "type": "choice",
+          "skills": ["math.numbers.integer-operations"],
+          "prompt": "Which one is positive?",
+          "options": [
+            {
+              "id": "a",
+              "text": "−8 × 5",
+              "feedback": "One minus sign makes it negative."
+            },
+            {
+              "id": "b",
+              "text": "−8 × (−5)"
+            },
+            {
+              "id": "c",
+              "text": "8 × (−5)",
+              "feedback": "One minus sign makes it negative."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Count the minus signs.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two negative numbers give a positive product: 40.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "three-signs",
+          "type": "numeric",
+          "skills": ["math.numbers.integer-operations"],
+          "prompt": "What is −2 × (−3) × (−4)?",
+          "answer": -24,
+          "hints": [
+            {
+              "text": "Do it in two steps.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "−2 × (−3) = 6. Then 6 × (−4) = −24.",
+          "difficulty": 1.2,
+          "mistakes": [
+            {
+              "answer": 24,
+              "feedback": "Do it in two steps, and look at the sign after each one."
+            },
+            {
+              "answer": -9,
+              "feedback": "You added the numbers."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-divide",
+      "type": "check",
+      "title": "Share a debt",
+      "item": {
+        "id": "share-debt",
+        "type": "numeric",
+        "skills": ["math.numbers.integer-operations"],
+        "prompt": "Four friends owe \\$90 together, so their balance is −90. They share the debt equally. What is the balance of each one, in dollars?",
+        "answer": -22.5,
+        "hints": [
+          {
+            "text": "Is it still a debt after they share it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "−90 ÷ 4 = −22.5. Each one owes \\$22.50.",
+        "difficulty": 0.9,
+        "mistakes": [
+          {
+            "answer": 22.5,
+            "feedback": "That would mean that each one *has* \\$22.50."
+          },
+          {
+            "answer": -86,
+            "feedback": "You added 4 to −90. Divide the debt by 4."
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Make up a story",
+      "body": "Make up a story for −5 × (−3) = 15. Use a film that runs backward, or debts that someone takes away."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Fractions, decimals and signs”. You put it all together."
+    }
+  ]
+}

@@ -1,0 +1,551 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "orders-check",
+  "minutes": 20,
+  "title": "Show what you can do",
+  "summary": "Fifteen questions and a task about the parts of a computer, exact steps, loops and choices.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-input",
+      "type": "choice",
+      "skills": ["computing.systems.parts"],
+      "prompt": "Which one is for *input*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a printer",
+          "feedback": "It puts something out on paper."
+        },
+        {
+          "id": "b",
+          "text": "a screen",
+          "feedback": "It shows you something."
+        },
+        {
+          "id": "c",
+          "text": "a mouse"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one sends something *into* the computer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With a mouse, you tell the computer something.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-storage",
+      "type": "choice",
+      "skills": ["computing.systems.parts"],
+      "prompt": "You switch your tablet off and on again. Your photos are still there. Where were they?",
+      "options": [
+        {
+          "id": "a",
+          "text": "in storage"
+        },
+        {
+          "id": "b",
+          "text": "in memory",
+          "feedback": "Memory is cleared when the power is off."
+        },
+        {
+          "id": "c",
+          "text": "in the screen",
+          "feedback": "The screen only shows them."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which place is like the cupboard?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Storage keeps files without power.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-laptop",
+      "type": "task",
+      "skills": ["computing.systems.parts"],
+      "prompt": "Show what you know about the parts of a laptop, with no hints.",
+      "explanation": "The letter comes in through a key. The processor works on it, and the screen shows it: that is output. Memory holds what the laptop uses right now, and it loses this when the power goes off.",
+      "difficulty": 0.1,
+      "points": 3,
+      "sources": ["oak-computer", "unm-memory"],
+      "goal": "Cut the laptop open. Set the step in which the output appears for the first time. Then look closely at the card that loses the letter when the power goes off.",
+      "materials": [
+        {
+          "id": "test-laptop",
+          "name": "Laptop",
+          "equipment": "study-model",
+          "model": "laptop"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-cut",
+              "instruction": "Cut the laptop open.",
+              "action": "set",
+              "target": "test-laptop",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-output",
+              "instruction": "Set the step in which the output appears for the first time.",
+              "action": "set",
+              "target": "test-laptop",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "Output is what comes out for you to see. Where does it appear first?"
+            },
+            {
+              "id": "t-memory",
+              "instruction": "Look closely at the card that loses the letter when the power goes off.",
+              "action": "inspect",
+              "target": "test-laptop-memory",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "That is another part. Which one holds only what is used right now?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-together",
+      "type": "order",
+      "skills": ["computing.systems.parts"],
+      "prompt": "You add 2 and 3 in a calculator app and save the answer. Put the steps in order.",
+      "entries": [
+        {
+          "id": "taps",
+          "text": "The touch screen takes in your taps."
+        },
+        {
+          "id": "add",
+          "text": "The app tells the processor to add."
+        },
+        {
+          "id": "show",
+          "text": "The screen shows 5."
+        },
+        {
+          "id": "save",
+          "text": "You tap *Save*, and storage keeps the answer."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What must come in before anything can be added?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Input, then the work, then output. Last, the answer is stored. The app gives the orders, and the parts carry them out.",
+      "difficulty": 0.2
+    },
+    {
+      "id": "check-hard-soft",
+      "type": "choice",
+      "skills": ["computing.systems.parts"],
+      "prompt": "A tablet has a good camera. But it can only take photos after you put a photo app on it. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The app is a better camera.",
+          "feedback": "The app has no lens. What does it do?"
+        },
+        {
+          "id": "b",
+          "text": "The camera has no power.",
+          "feedback": "It is the same camera, with the same power."
+        },
+        {
+          "id": "c",
+          "text": "It needs software."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one can you touch? Which one gives the orders?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The camera is hardware. The app is software: it tells the camera, the processor and the storage what to do. Both must work together.",
+      "difficulty": 0.4
+    },
+    {
+      "id": "check-processor",
+      "type": "choice",
+      "skills": ["computing.systems.parts"],
+      "prompt": "A game works out if your ball hit the wall. Which part does this work, and which part shows it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The screen does it, and the memory shows it.",
+          "feedback": "Which part can you see?"
+        },
+        {
+          "id": "b",
+          "text": "The keyboard does it, and the screen shows it.",
+          "feedback": "The keyboard takes in what you type."
+        },
+        {
+          "id": "c",
+          "text": "The processor does it, and the screen shows it."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who carries out orders? What do you look at?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The processor carries out the orders of the game. The screen shows the result.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-exact",
+      "type": "choice",
+      "skills": ["computing.algorithms.step-instructions"],
+      "prompt": "Which step could a robot follow?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn the knob to number 3."
+        },
+        {
+          "id": "b",
+          "text": "Cook it until it is good.",
+          "feedback": "How does a robot know that it is good?"
+        },
+        {
+          "id": "c",
+          "text": "Take a few spoons.",
+          "feedback": "How many is “a few”?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where does the robot not have to guess?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is exact. There is nothing to guess.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-trace",
+      "type": "choice",
+      "skills": ["computing.algorithms.step-instructions"],
+      "prompt": "The robot is on E1 and looks to the left. The program is: forward, forward, right, forward. Where does it end?",
+      "image": {
+        "src": "media/check-grid.svg",
+        "alt": "A grid, columns A to E and rows 1 to 4. The robot is on E1. It looks to the left."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "on C1",
+          "feedback": "After the turn, it goes one more square."
+        },
+        {
+          "id": "b",
+          "text": "on C2"
+        },
+        {
+          "id": "c",
+          "text": "on B1",
+          "feedback": "It turns before the last forward. Which way does it look then?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Say after each command where it is and which way it looks.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It goes to D1 and C1. When it looks to the left, a right turn makes it look up. So it goes to C2.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-debug",
+      "type": "choice",
+      "skills": ["computing.algorithms.step-instructions", "computing.algorithms.repeat-decide"],
+      "prompt": "The robot is on A1 and looks up. It should end on C4. The program is: step 1, repeat 2 times (forward); step 2, right; step 3, repeat 2 times (forward). Go through it step by step. Which fix works?",
+      "options": [
+        {
+          "id": "a",
+          "text": "step 3: repeat 3 times",
+          "feedback": "Then it ends on D3. It is still in row 3."
+        },
+        {
+          "id": "b",
+          "text": "step 2: left",
+          "feedback": "Then it leaves the grid."
+        },
+        {
+          "id": "c",
+          "text": "step 1: repeat 3 times"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where is the robot after step 1? Where should it be?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Step 1 ends on A3, but the robot must reach row 4 first. With 3 rounds, it goes to A4, turns right and ends on C4.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-next-move",
+      "type": "choice",
+      "skills": ["computing.algorithms.step-instructions"],
+      "prompt": "Lena changed one step to fix a bug. The program still ends in the wrong place. What should she do next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Go through it again, one step at a time."
+        },
+        {
+          "id": "b",
+          "text": "Change all the other steps, too.",
+          "feedback": "Then she cannot tell which change helped."
+        },
+        {
+          "id": "c",
+          "text": "Run it again without a change.",
+          "feedback": "A computer does the same thing each time."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How did she find the first place where it goes wrong?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There may be a second bug, or her fix was wrong. She finds out by following each step.",
+      "difficulty": 0.4
+    },
+    {
+      "id": "check-pattern",
+      "type": "choice",
+      "skills": ["computing.algorithms.repeat-decide"],
+      "prompt": "Red, red, blue, red, red, blue, red, red, blue. Which loop makes this pattern?",
+      "options": [
+        {
+          "id": "a",
+          "text": "repeat 3 times: red, blue",
+          "feedback": "How many reds come before each blue?"
+        },
+        {
+          "id": "b",
+          "text": "repeat 3 times: red, red, blue"
+        },
+        {
+          "id": "c",
+          "text": "repeat 9 times: red, red, blue",
+          "feedback": "How often does the pattern come?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Say the colors out loud. Which part comes again and again?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One round is *red, red, blue*. It comes 3 times.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-loop-end",
+      "type": "choice",
+      "skills": ["computing.algorithms.repeat-decide"],
+      "prompt": "The robot is on A1 and looks up. It runs this program. Where does it end?",
+      "image": {
+        "src": "media/check-loop.svg",
+        "alt": "Blocks: repeat 2 times; inside it, forward, forward and right; end."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "on C3"
+        },
+        {
+          "id": "b",
+          "text": "on A5",
+          "feedback": "It turns after two squares."
+        },
+        {
+          "id": "c",
+          "text": "on A3",
+          "feedback": "That is the end of round 1."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Go round by round.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Round 1: up to A3, then it looks right. Round 2: to C3, then it looks down.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-else",
+      "type": "choice",
+      "skills": ["computing.algorithms.repeat-decide"],
+      "prompt": "A lamp is on. It runs this: “If it is dark, light on. Else, light off.” It is noon and bright. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The light goes on.",
+          "feedback": "Is it dark?"
+        },
+        {
+          "id": "b",
+          "text": "Nothing, since it only works at night.",
+          "feedback": "What does the *else* part say?"
+        },
+        {
+          "id": "c",
+          "text": "The light goes off."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Is the condition true or false?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“It is dark” is false. So the lamp does the *else* part.",
+      "difficulty": 0.2
+    },
+    {
+      "id": "check-build",
+      "type": "order",
+      "skills": ["computing.algorithms.repeat-decide"],
+      "prompt": "Build this program. A button is pressed. Then a lamp blinks 3 times. After that, it checks if it is dark. If so, the light goes on. If not, it goes off.",
+      "entries": [
+        {
+          "id": "when",
+          "text": "When the button is pressed:"
+        },
+        {
+          "id": "loop",
+          "text": "repeat 3 times: blink"
+        },
+        {
+          "id": "if",
+          "text": "if it is dark: light on"
+        },
+        {
+          "id": "else",
+          "text": "else: light off"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What makes the program start? What is asked last?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The event comes first, because it starts the program. Then the loop runs. Last comes the choice, with its two ways.",
+      "difficulty": 0.4
+    },
+    {
+      "id": "check-event",
+      "type": "choice",
+      "skills": ["computing.algorithms.repeat-decide"],
+      "prompt": "A clap should switch on a night light. Which program fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Repeat 5 times: light on.",
+          "feedback": "Nothing waits for the clap."
+        },
+        {
+          "id": "b",
+          "text": "When clap: light on."
+        },
+        {
+          "id": "c",
+          "text": "If the light is on: clap.",
+          "feedback": "The person claps, not the light."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What must happen first? Which word waits for it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The clap is the event. The program waits for it and then runs.",
+      "difficulty": 0.1
+    },
+    {
+      "id": "check-when-stop",
+      "type": "choice",
+      "skills": ["computing.algorithms.repeat-decide"],
+      "prompt": "A robot must drive to the end of a hall. It does not know how long the hall is. Which program works in every hall?",
+      "options": [
+        {
+          "id": "a",
+          "text": "repeat until a wall is ahead: forward"
+        },
+        {
+          "id": "b",
+          "text": "repeat 20 times: forward",
+          "feedback": "What if the hall is longer or shorter?"
+        },
+        {
+          "id": "c",
+          "text": "if no wall is ahead: forward",
+          "feedback": "That is asked only once. So it goes one square at most."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "The number of squares is not known. What can the robot look for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It goes on until a wall is ahead. That works in a short hall and in a long one.",
+      "difficulty": 0.5
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-long-chain",
+  "title": "One long chain",
+  "summary": "Explain how a chain grows from small molecules, and how its length and shape decide what a plastic can do.",
+  "skills": ["science.chemistry.polymers"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 24,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ester",
+        "type": "choice",
+        "skills": ["science.chemistry.organic-reactions"],
+        "prompt": "An ester with a little acid in water stops reacting when part of it is still there. What would break all of it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "more of the acid that works as the catalyst",
+            "feedback": "A catalyst does not move the equilibrium."
+          },
+          {
+            "id": "b",
+            "text": "a lid on the flask",
+            "feedback": "Nothing changes when nothing can leave."
+          },
+          {
+            "id": "c",
+            "text": "sodium hydroxide in place of the acid"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How can you close the way back?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The base turns the acid that forms into a salt. So the way back is closed.",
+        "difficulty": 2.9,
+        "sources": ["hydrolysis"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Bag, cap, rope",
+      "body": "A shopping bag stretches. A bottle cap is stiff and tough. A rope for ships can hold a car. All three can be made of the same gas, ethylene. How?"
+    },
+    {
+      "id": "see-monomer",
+      "type": "scene",
+      "title": "Small molecules, long chain",
+      "cue": "show",
+      "target": "polymer-chain",
+      "model": "polymer-chain",
+      "view": "complete",
+      "step": "monomer",
+      "body": "Above you see *ethylene*, which is also called ethene. Such a small molecule that can join many others is a **monomer**. The green brackets show one free molecule, and the same atoms as a *unit* of the chain. The long chain is a **polymer**.",
+      "sources": ["alkenes"]
+    },
+    {
+      "id": "see-opens",
+      "type": "scene",
+      "title": "Open and join",
+      "cue": "show",
+      "target": "polymer-chain",
+      "model": "polymer-chain",
+      "view": "complete",
+      "step": "opens",
+      "body": "The chain has an electron without a partner at its end, a **radical**. It attacks the second bond of the next molecule. One electron makes the new bond, and the other one is left over at the new end. So it can go on. Nothing is lost. This is **addition polymerization**. Chains that grow like this get many side branches. For straighter chains, makers use a special catalyst.",
+      "sources": ["radical", "alkenes"]
+    },
+    {
+      "id": "mass",
+      "type": "math",
+      "title": "How long is it?",
+      "tex": "M = n \\times M_{\\text{unit}}",
+      "spoken": "The molar mass of a chain is the number of units, n, times the molar mass of one unit.",
+      "body": "*n* is the **degree of polymerization**. A unit of polyethylene, C₂H₄, has 28 g/mol. With 10,000 units, one mole of chains weighs 280,000 g, or 280 kg. In real life, no two chains are equally long. So makers give an *average*.",
+      "sources": ["ethylene", "alkenes"]
+    },
+    {
+      "id": "see-packed",
+      "type": "scene",
+      "title": "How chains lie",
+      "cue": "show",
+      "target": "polymer-chain",
+      "model": "polymer-chain",
+      "view": "cutaway",
+      "step": "packed",
+      "body": "Cut the plastic open. In some regions, chains lie side by side in folds: they are **crystalline**. In others they are tangled: **amorphous**. One chain often runs through both. The crystalline regions make it stiff and dense. The tangled ones let it bend.",
+      "sources": ["alkenes", "ties"]
+    },
+    {
+      "id": "branches",
+      "type": "text",
+      "title": "Same gas, other shape",
+      "body": "Now back to the bag and the cap. In *low density* polyethylene, chains have many **side branches**. They cannot pack well. So it is soft and bends easily: good for bags. In *high density* polyethylene, the chains are nearly straight. They pack closely, and the plastic is stiffer and melts at a higher temperature: good for caps and pipes. Longer chains also tangle more, and hold together better.",
+      "sources": ["alkenes", "sorting"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A batch of polyethylene has an average of 140 kg/mol. How many units has an average chain? How long would it be if you pulled it straight? One unit adds 0.255 nm.",
+      "work": [
+        "140 kg = 140,000 g. 140,000 ÷ 28.0 = 5,000 units.",
+        "5,000 × 0.255 nm = 1,275 nm, or about 1.3 µm."
+      ],
+      "answer": "5,000 units, and 1.3 µm. This is about the length of a bacterium, at a width of less than a nanometer.",
+      "sources": ["ethylene", "cell"]
+    },
+    {
+      "id": "try-chain",
+      "type": "check",
+      "title": "Units in a chain",
+      "item": {
+        "id": "units-propylene",
+        "type": "numeric",
+        "skills": ["science.chemistry.polymers"],
+        "prompt": "Polypropylene has units of C₃H₆ (42 g/mol). A sample has an average of 126 kg/mol. How many units does an average chain have?",
+        "answer": 3000,
+        "hints": [
+          {
+            "text": "Turn kg into g. Then divide by the mass of one unit.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "126,000 ÷ 42 = 3,000.",
+        "difficulty": 2.9,
+        "sources": ["alkenes"],
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "Turn kg into g first."
+          },
+          {
+            "answer": 4500,
+            "feedback": "This would be for ethylene, with 28 g/mol."
+          },
+          {
+            "answer": 5292,
+            "feedback": "Divide by the mass of a unit."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "what-is-lost",
+          "type": "choice",
+          "skills": ["science.chemistry.polymers"],
+          "prompt": "1,000 molecules of ethylene join to one chain. What is true for the mass?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The chain weighs less, because the second bonds are gone.",
+              "feedback": "Bonds are electrons. They are still there."
+            },
+            {
+              "id": "b",
+              "text": "The chain weighs as much as the 1,000 molecules."
+            },
+            {
+              "id": "c",
+              "text": "The chain weighs more, because it has new bonds.",
+              "feedback": "No atom was added."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Does anything leave?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In an addition, all atoms stay.",
+          "difficulty": 2.4,
+          "sources": ["alkenes"]
+        },
+        {
+          "id": "branch-effect",
+          "type": "choice",
+          "skills": ["science.chemistry.polymers"],
+          "prompt": "A maker of film changes the process. Now the chains have more side branches, but the same mass. What happens to the film?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It gets softer, less dense, and melts at a lower temperature."
+            },
+            {
+              "id": "b",
+              "text": "It gets stiffer, because the branches hook into each other.",
+              "feedback": "What do branches do to the packing?"
+            },
+            {
+              "id": "c",
+              "text": "Nothing changes, because the units and the mass of the chains are still the same.",
+              "feedback": "Mass is not all. How do the chains lie?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Can branched chains lie side by side?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Branches keep the chains apart. So there is less crystalline plastic.",
+          "difficulty": 3.4,
+          "sources": ["alkenes", "sorting"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Recyclers want to keep high and low density polyethylene apart, though both are made of the same units. Why?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Chains that live”. Your muscles, your hair and your genes are polymers, too."
+    }
+  ]
+}

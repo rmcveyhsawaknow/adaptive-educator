@@ -1,0 +1,221 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-line-through-the-cloud",
+  "title": "A line through the cloud",
+  "summary": "Fit a line to dots, and use it to predict.",
+  "skills": ["math.data.scatter-plots"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-association",
+        "type": "choice",
+        "skills": ["math.data.scatter-plots"],
+        "prompt": "The more floors a building has, the longer it takes to walk up. Which association is this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "negative",
+            "feedback": "More goes with *more* here."
+          },
+          {
+            "id": "b",
+            "text": "none",
+            "feedback": "The number of floors matters."
+          },
+          {
+            "id": "c",
+            "text": "positive"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "When one gets larger, what does the other do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both numbers go up together.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "which",
+      "type": "image",
+      "title": "Which line fits?",
+      "image": {
+        "src": "media/three-lines.svg",
+        "alt": "A scatter plot whose dots go up. Line p goes up through the middle of the dots. Line q is level. Line s goes up above all dots."
+      },
+      "body": "Which line describes these dots best? Line q ignores that they go up. Line s lies above all of them. Line p goes through the middle, with about as many dots above as below. The dots are close to it. Such a line is a **line of best fit**, or a trend line."
+    },
+    {
+      "id": "geyser",
+      "type": "image",
+      "title": "Predict with the line",
+      "image": {
+        "src": "media/geyser-line.svg",
+        "alt": "The scatter plot of the geyser with a line. It starts at 36, and passes 78 at 3 minutes and 106 at 5 minutes."
+      },
+      "body": "Now we lay a line through the geyser dots. After an eruption of 3 minutes, we read a wait of about 78 minutes. No dot is there. The line still lets us **predict**. The rule of the line is y = 14x + 36. Here, x is the length of the eruption, and y is the wait."
+    },
+    {
+      "id": "meaning",
+      "type": "text",
+      "title": "What the numbers mean",
+      "body": "What do the two numbers mean? The slope is 14: for each extra minute of eruption, people wait about 14 minutes more. The **start** is the height of the line at x = 0. It is also called the **y-intercept**. Here, 36 would be the wait after an eruption of 0 minutes. That makes no sense here! A line is good only near the dots."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A trend line for young trees is y = 0.4x + 1.2. Here, x is the age in years, and y is the height in meters. How tall is a 5-year-old tree, by this line? What does 0.4 mean?",
+      "work": ["0.4 × 5 = 2, and 2 + 1.2 = 3.2.", "0.4 is the slope: the change for one more year."],
+      "answer": "About 3.2 meters. The trees grow about 0.4 meters each year."
+    },
+    {
+      "id": "try-predict",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "predict-price",
+        "type": "numeric",
+        "skills": ["math.data.scatter-plots"],
+        "prompt": "A trend line for used bikes is y = 260 − 35x. Here, x is the age in years, and y is the price in dollars. What price does it predict for a 4-year-old bike?",
+        "answer": 120,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "Put 4 in for x.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "35 × 4 = 140, and 260 − 140 = 120.",
+        "difficulty": 1.35,
+        "mistakes": [
+          {
+            "answer": 900,
+            "feedback": "Multiply before you subtract."
+          },
+          {
+            "answer": 140,
+            "feedback": "That is how much the price has gone down."
+          },
+          {
+            "answer": 400,
+            "feedback": "The line goes down. Subtract."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "slope-meaning",
+          "type": "choice",
+          "skills": ["math.data.scatter-plots"],
+          "prompt": "A trend line for plants is y = 2x + 5. Here, x is the time in weeks, and y is the height in centimeters. What does the 2 mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Each week, the plants grow about 2 centimeters."
+            },
+            {
+              "id": "b",
+              "text": "The plants were 2 centimeters high at the start.",
+              "feedback": "That is the 5."
+            },
+            {
+              "id": "c",
+              "text": "After 2 weeks, they are 5 centimeters high.",
+              "feedback": "After 2 weeks, it is 2 × 2 + 5 = 9."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is it the start or the change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The slope tells the change for one more week.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "line-from-points",
+          "type": "numeric",
+          "skills": ["math.data.scatter-plots"],
+          "prompt": "A trend line goes through (10, 44) and (30, 104). What does it predict for x = 25?",
+          "answer": 89,
+          "hints": [
+            {
+              "text": "First find the slope from the two points.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The slope is 60 ÷ 20 = 3. The start is 44 − 30 = 14. And 3 × 25 + 14 = 89.",
+          "difficulty": 1.8,
+          "mistakes": [
+            {
+              "answer": 75,
+              "feedback": "That is 3 × 25. Add the start."
+            },
+            {
+              "answer": 119,
+              "feedback": "You added 44 to 75. The start is the height at x = 0."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-limits",
+      "type": "check",
+      "title": "Too far",
+      "item": {
+        "id": "too-far",
+        "type": "choice",
+        "skills": ["math.data.scatter-plots"],
+        "prompt": "A trend line for children from 4 to 12 years is y = 6x + 78. Here, x is the age in years, and y is the height in centimeters. For 40 years, it gives 318 centimeters. What is wrong?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing. Some adults are that tall.",
+            "feedback": "Nobody is more than 3 meters tall."
+          },
+          {
+            "id": "b",
+            "text": "40 years is far away from the data."
+          },
+          {
+            "id": "c",
+            "text": "The slope should be negative.",
+            "feedback": "Children do grow taller."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "For which ages were the data collected?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "People stop growing. A line is good only near the dots.",
+        "difficulty": 1.6
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Try it",
+      "body": "Draw eight dots that go up, and lay a ruler through them. Ask someone else to do the same. Are your lines the same? Why is that all right?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Counted in two ways”. What if the answers are words, not numbers?"
+    }
+  ]
+}

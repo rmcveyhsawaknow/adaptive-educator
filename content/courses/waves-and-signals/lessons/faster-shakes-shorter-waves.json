@@ -1,0 +1,237 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "faster-shakes-shorter-waves",
+  "title": "Faster shakes, shorter waves",
+  "summary": "Show how frequency and wavelength belong together.",
+  "skills": ["science.waves.wave-model"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-square",
+        "type": "choice",
+        "skills": ["science.waves.wave-model"],
+        "prompt": "The amplitude of a sound doubles. How much energy does it carry now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "twice as much",
+            "feedback": "The energy grows with the square."
+          },
+          {
+            "id": "b",
+            "text": "half as much",
+            "feedback": "A larger amplitude means more energy."
+          },
+          {
+            "id": "c",
+            "text": "4 times as much"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Multiply 2 by itself.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 × 2 = 4.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Shake it",
+      "body": "Shake one end of a long rope slowly. Long, lazy waves travel along it. Now shake it fast. What is different? Try it with a jump rope or a long scarf."
+    },
+    {
+      "id": "trade",
+      "type": "text",
+      "title": "A trade",
+      "body": "The waves travel along the rope at the *same speed* each time. But if you shake faster, the next crest starts sooner. So it is closer behind the one before it. A higher frequency gives a **shorter wavelength**. Shake twice as fast, and the waves are half as long."
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Fit them in",
+      "image": {
+        "src": "media/springs.svg",
+        "alt": "A table for a spring. 1 shake each second: wavelength 2 m. 2 shakes: 1 m. 4 shakes: a question mark."
+      },
+      "body": "Look at the first two rows. They belong to one spring. Each second, the waves travel 2 meters. With 1 shake, one wave fills the 2 meters. With 2 shakes, two waves must fit in. So each one is 1 meter long. With 4 shakes, each wave is 2 ÷ 4 = 0.5 meters long."
+    },
+    {
+      "id": "pitch",
+      "type": "text",
+      "title": "High and low notes",
+      "body": "We hear the frequency of a sound as its **pitch**. A high note has a high frequency, and a low note has a low one. People can hear from about 20 Hz up to 20,000 Hz. Amplitude and frequency are two different things. A high note can be soft or loud.",
+      "sources": ["dosits-hearing", "dosits-pitch"]
+    },
+    {
+      "id": "medium",
+      "type": "text",
+      "title": "The speed",
+      "body": "What decides the speed? The material that the wave travels through. It is called the **medium**. A tight rope carries waves faster than a loose one. Sound travels about 340 meters each second in air, but about 1,500 in the ocean.",
+      "sources": ["dosits", "nasa-anatomy", "ucsc-rope"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Waves travel 6 meters along a rope in each second. You shake it 3 times a second. How long is each wave?",
+      "work": ["3 waves must fit into 6 meters.", "6 ÷ 3 = 2."],
+      "answer": "Each wave is 2 meters long."
+    },
+    {
+      "id": "try-length",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "wave-length",
+        "type": "numeric",
+        "skills": ["science.waves.wave-model"],
+        "prompt": "Waves travel 8 meters along a spring in each second. You shake it 5 times a second. How many meters long is each wave?",
+        "answer": 1.6,
+        "unit": "meters",
+        "hints": [
+          {
+            "text": "How many waves must fit into the 8 meters?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 waves fit into 8 meters. 8 ÷ 5 = 1.6.",
+        "difficulty": 0.7,
+        "mistakes": [
+          {
+            "answer": 40,
+            "feedback": "You multiplied. 5 waves share the 8 meters."
+          },
+          {
+            "answer": 0.625,
+            "feedback": "You divided 5 by 8. The 5 waves share the 8 meters."
+          },
+          {
+            "answer": 3,
+            "feedback": "You subtracted. The 5 waves share the 8 meters."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "slower-shake",
+          "type": "choice",
+          "skills": ["science.waves.wave-model"],
+          "prompt": "You shake a rope more *slowly*. What happens to the waves?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They get longer."
+            },
+            {
+              "id": "b",
+              "text": "They get shorter.",
+              "feedback": "That happens when you shake faster."
+            },
+            {
+              "id": "c",
+              "text": "They get higher.",
+              "feedback": "How high they are depends on how far you move your hand."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Does the next crest start sooner or later?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The next crest starts later. So it is farther behind.",
+          "difficulty": 0.25
+        },
+        {
+          "id": "two-notes",
+          "type": "choice",
+          "skills": ["science.waves.wave-model"],
+          "prompt": "Two notes travel through the same air. Note 1 has a frequency of 200 Hz, and note 2 has 800 Hz. What is true of their wavelengths?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Both have the same wavelength.",
+              "feedback": "They have the same speed, but not the same frequency."
+            },
+            {
+              "id": "b",
+              "text": "Note 2 has a wavelength 4 times as long.",
+              "feedback": "A higher frequency gives shorter waves."
+            },
+            {
+              "id": "c",
+              "text": "Note 1 has a wavelength 4 times as long."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which note has more waves in each second?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4 times the frequency means one quarter of the wavelength, because the speed is the same.",
+          "difficulty": 0.95
+        }
+      ]
+    },
+    {
+      "id": "try-sound",
+      "type": "check",
+      "title": "One long note",
+      "item": {
+        "id": "louder-not-higher",
+        "type": "choice",
+        "skills": ["science.waves.wave-model"],
+        "prompt": "A singer holds one note and gets louder. What changes in the sound wave?",
+        "options": [
+          {
+            "id": "a",
+            "text": "only the frequency",
+            "feedback": "Then the note would get higher or lower."
+          },
+          {
+            "id": "b",
+            "text": "only the amplitude"
+          },
+          {
+            "id": "c",
+            "text": "the amplitude and the frequency",
+            "feedback": "The note stays the same."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which number belongs to loud? Which one to the note?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Louder means a larger amplitude. The same note means the same frequency.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "A water piano",
+      "body": "Fill three glasses with different amounts of water. Tap them gently with a spoon. Which one gives the highest note? Which glass do you think vibrates (shakes) fastest?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Bounce, pass or soak up”. What happens when a wave hits something?"
+    }
+  ]
+}

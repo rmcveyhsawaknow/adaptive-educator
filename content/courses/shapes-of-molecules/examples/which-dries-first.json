@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "which-dries-first",
+  "title": "Which liquid dries first?",
+  "industry": "chemicals-materials",
+  "skills": ["science.chemistry.intermolecular-forces"],
+  "scenario": "A paint maker in Ghana compares four liquids that could thin a paint. A liquid with a low boiling point usually dries fast. The team wants a good guess about the order before it orders samples.",
+  "input": {
+    "ask": "Which liquid do they look at?",
+    "options": [
+      {
+        "label": "pentane, C₅H₁₂",
+        "result": 1,
+        "familiar": 3,
+        "says": "It is not polar and not very large. Its molecules hardly hold on to each other, although they are heavier than those of ethanol."
+      },
+      {
+        "label": "acetone, C₃H₆O",
+        "result": 2,
+        "familiar": 2,
+        "says": "Here the mass leads to the right place, by luck."
+      },
+      {
+        "label": "ethanol, C₂H₆O",
+        "result": 3,
+        "familiar": 1,
+        "says": "It has the lightest molecules of the four. But it forms hydrogen bonds, so it boils much later than its mass suggests."
+      },
+      {
+        "label": "octane, C₈H₁₈",
+        "result": 4,
+        "familiar": 4,
+        "says": "It has many electrons and long molecules. Mass and dispersion forces go together here, so both ways agree."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Place in the order of boiling, 1 is first"
+  },
+  "method": {
+    "name": "Compare the forces",
+    "about": "Look for hydrogen bonds, for polar groups, and for the number of electrons. The measured boiling points confirm the order: 36, 56, 78 and 126 °C."
+  },
+  "familiar": {
+    "name": "Compare the mass",
+    "about": "Assume that light molecules boil first."
+  },
+  "leavesOut": [
+    "How well each liquid dissolves the paint.",
+    "Fire and health. All four burn easily, and nobody should breathe much of their vapor.",
+    "Air, heat and the thickness of the paint, which change how fast it dries."
+  ],
+  "numbers": "measured",
+  "sources": ["wb-pentane", "wb-acetone", "wb-ethanol", "wb-octane"]
+}

@@ -1,0 +1,209 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "make-it-dead",
+  "title": "Make it dead first",
+  "summary": "Why a circuit has to be dead, locked and tested before anyone touches it.",
+  "skills": ["practical.safety.lockout"],
+  "modalities": ["read", "listen", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "statement",
+      "type": "text",
+      "title": "What this course is",
+      "body": "This simulation teaches ideas, steps and safety. It does not replace hands-on training with a qualified teacher.\n\n**Do not open a switch, an outlet or a breaker panel at home.** Not even with the breaker off. In many places only a licensed electrician may do this work."
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Off is not dead",
+      "body": "Samira switched off the light at the wall. Now she wants to change the lamp holder. Her teacher says: \"Stop. Is it dead?\" \"The light is off,\" says Samira. \"That was not my question,\" says her teacher."
+    },
+    {
+      "id": "body",
+      "type": "text",
+      "title": "How little it takes",
+      "body": "A 15 amp breaker lets 15 amps flow without tripping. A person is hurt by far less. This is roughly what happens when current flows through the body from hand to foot for one second:\n\n- **About 0.001 A**: a faint tingle.\n\n- **From about 0.006 A**: a painful shock. A little higher, the muscles tighten, and many people cannot let go.\n\n- **From about 0.05 A**: breathing can stop, and a person can die.\n\nSo a breaker does not protect **you**. It keeps the wires from overheating.",
+      "sources": ["osha-3075"]
+    },
+    {
+      "id": "steps",
+      "type": "text",
+      "title": "Six steps",
+      "body": "Workers make a circuit dead in the same order every time. US workplace rules ask them to switch off, lock and test, and other countries have rules much like these. Checking the tester before and after is good practice at any voltage.\n\n1. **Find** the breaker that feeds the circuit. Tell the people it affects.\n\n2. **Switch it off.** A wall switch is not enough.\n\n3. **Lock and tag** it. Your own lock, with your name. Now nobody can switch it on while your hands are inside.\n\n4. **Test the tester.** Set it to AC volts. Try it on something you know is live.\n\n5. **Test the circuit**: hot to neutral, hot to ground, and neutral to ground. All three have to show 0.\n\n6. **Test the tester again.** A broken meter also says zero.\n\nA US electrician may use a multimeter that is rated for the job, or a voltage tester. A British safety guide advises against multimeters here, because their use has caused accidents. It asks for a tester made for this job. On a wrong setting, a multimeter can show 0 on a live wire.",
+      "sources": ["cfr-333", "fluke-isolation", "esf-guide-2", "ecm-receptacle", "fluke-absence"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Samira switched off the breaker labeled \"Kitchen\". Her meter shows 0 volts at the lamp. Is that proof?",
+      "work": [
+        "The label could be wrong. But she did measure at the lamp itself. Good.",
+        "Does the meter work? She tries it on a live outlet. It shows 0 volts there as well.",
+        "So the meter is broken, and the first 0 means nothing."
+      ],
+      "answer": "No. She needs a meter that works, and she has to test again. She tests it before **and** after."
+    },
+    {
+      "id": "listen",
+      "type": "narrated",
+      "title": "Say it before every job",
+      "transcript": "Off. Locked. Tested. Say it before every job. Off, at the breaker. Locked, with your own lock. Tested, with a meter that you have just seen working."
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "dead-order",
+        "type": "order",
+        "skills": ["practical.safety.lockout"],
+        "prompt": "Put the steps in a safe order.",
+        "entries": [
+          {
+            "id": "off",
+            "text": "Switch off the breaker"
+          },
+          {
+            "id": "lock",
+            "text": "Right after that, put your own lock and tag on it"
+          },
+          {
+            "id": "tester",
+            "text": "With the lock on, try your meter on something you know is live"
+          },
+          {
+            "id": "test",
+            "text": "Measure the wires you will work on"
+          },
+          {
+            "id": "again",
+            "text": "Try your meter on the live source again"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What keeps someone else from switching it on?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First the source is off, then it is locked so that it stays off. The test comes last, with a meter you have checked before and after.",
+        "difficulty": 1.7,
+        "sources": ["cfr-333", "fluke-isolation"]
+      },
+      "others": [
+        {
+          "id": "wall-switch",
+          "type": "choice",
+          "skills": ["practical.safety.lockout"],
+          "prompt": "Why is the wall switch not enough to make a lamp holder safe?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A wall switch wears out sooner than a breaker",
+              "feedback": "Even a brand new switch is not enough."
+            },
+            {
+              "id": "b",
+              "text": "Someone can flip it, and some wires in the box may still be live"
+            },
+            {
+              "id": "c",
+              "text": "It uses too much current",
+              "feedback": "A switch uses no current of its own."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which wires does the switch not open?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A wall switch opens one wire in one place. Other wires in the box can stay live, and nothing stops the next person from flipping it.",
+          "difficulty": 1.2,
+          "sources": ["cfr-333"]
+        },
+        {
+          "id": "two-locks",
+          "type": "choice",
+          "skills": ["practical.safety.lockout"],
+          "prompt": "Two people work on the same circuit. One of them finishes early. What should the lock look like?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Each person has their own lock on the breaker"
+            },
+            {
+              "id": "b",
+              "text": "One lock, and both know where the key is",
+              "feedback": "Then one person could switch it on while the other still works."
+            },
+            {
+              "id": "c",
+              "text": "No lock, because they can see each other",
+              "feedback": "People turn around, and a third person may come by."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who should decide when it is safe for you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With one lock each, the power stays off until the last person has taken off their own lock.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "try-breaker",
+      "type": "check",
+      "item": {
+        "id": "breaker-and-you",
+        "type": "choice",
+        "skills": ["practical.safety.lockout"],
+        "prompt": "A friend says: \"If I touch a wire, the breaker trips and saves me.\" What do you answer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "That is right, it trips at once",
+            "feedback": "A current far too small to trip a breaker can kill."
+          },
+          {
+            "id": "b",
+            "text": "That is right, if the breaker is new",
+            "feedback": "Its age does not change what it is made for."
+          },
+          {
+            "id": "c",
+            "text": "No. A deadly current is far too small to trip a 15 amp breaker"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Compare 0.05 amps with 15 amps.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Around 0.05 amps can kill. A 15 amp breaker does not even notice that. It protects the wires.",
+        "difficulty": 1.4,
+        "sources": ["osha-3075"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Your meter shows 0 volts and your teacher still asks you to test it again. Is that a waste of time? What could happen without it?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "First, the lab: prove that a board is dead. The board there is live for a moment, and that is safe only because it is a simulation. Real live parts may be measured only by trained people, or by learners with a qualified teacher beside them. After that, you will look at the wires themselves."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "memory-wall",
+  "title": "How many qubits can a laptop follow?",
+  "industry": "it-software",
+  "skills": ["science.quantum.state-vectors"],
+  "scenario": "A software firm sells a simulator for quantum circuits. It keeps every number of the column in memory. A customer asks how many qubits will fit on a laptop with 16 gigabytes.",
+  "input": {
+    "ask": "How many qubits should be simulated?",
+    "options": [
+      {
+        "label": "20",
+        "result": 0.017,
+        "familiar": 0.017,
+        "says": "No problem on any laptop."
+      },
+      {
+        "label": "25",
+        "result": 0.54,
+        "familiar": 0.021,
+        "says": "Five more qubits need 32 times as much."
+      },
+      {
+        "label": "30",
+        "result": 17,
+        "familiar": 0.025,
+        "says": "This is just too much for the laptop."
+      },
+      {
+        "label": "35",
+        "result": 550,
+        "familiar": 0.029,
+        "says": "Now it takes a large server."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Memory needed",
+    "unit": "gigabytes"
+  },
+  "method": {
+    "name": "Double for each qubit",
+    "about": "2 to the power of the number of qubits, 16 bytes for each number."
+  },
+  "familiar": {
+    "name": "Grow in step with the qubits",
+    "about": "Half again as many qubits, so half again as much memory."
+  },
+  "leavesOut": [
+    "There are tricks that need less memory for circuits with few links.",
+    "The time grows as fast as the memory."
+  ],
+  "numbers": "made-up"
+}

@@ -1,0 +1,210 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "inside-a-computer",
+  "title": "Inside a computer",
+  "summary": "Find out how something goes in, gets worked out and comes out.",
+  "skills": ["computing.systems.parts"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 9,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A tap and a letter",
+      "body": "You tap a letter, and it shows up on the screen. It feels as if nothing happens in between. But a lot does! Who sees your tap? Who draws the letter? Let us look inside."
+    },
+    {
+      "id": "three",
+      "type": "image",
+      "title": "In, work, out",
+      "image": {
+        "src": "media/computer-way.svg",
+        "alt": "Three boxes with arrows: input, processor, output."
+      },
+      "body": "Something comes in. Something is worked out. Something goes out. This is the way through a computer.",
+      "sources": ["ncce", "oak-computer"]
+    },
+    {
+      "id": "in-out",
+      "type": "text",
+      "title": "In and out",
+      "body": "**Input** is what goes into a computer. A keyboard, a mouse and a microphone are for input. **Output** is what comes out. A screen, a speaker and a printer are for output. A touch screen does both.",
+      "sources": ["lumen-devices", "ncce"]
+    },
+    {
+      "id": "processor",
+      "type": "text",
+      "title": "The part that works",
+      "body": "The **processor** carries out the orders, one after the other. It is very fast. But it does not think as you do. It does what the orders say, and nothing else.",
+      "sources": ["oak-computer"]
+    },
+    {
+      "id": "one-letter",
+      "type": "scene",
+      "title": "One letter, from key to screen",
+      "cue": "focus",
+      "target": "laptop",
+      "model": "laptop",
+      "view": "cutaway",
+      "step": "show",
+      "body": "This laptop is cut open. Someone tapped the orange A key. Signals ran from the key to the processor, and it worked out what to do. Now signals run on to the screen (blue dots), and it shows an A.",
+      "sources": ["lumen-devices", "oak-computer"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You press a key on a small music keyboard, and you hear a sound. What does each part do?",
+      "work": [
+        "Your finger presses a key. That is the input.",
+        "The processor gets a signal from the key. It works out which sound belongs to it.",
+        "The speaker plays the sound. That is the output."
+      ],
+      "answer": "Input, then processor, then output."
+    },
+    {
+      "id": "try-sort",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "in-or-out",
+        "type": "match",
+        "skills": ["computing.systems.parts"],
+        "prompt": "What is each part for? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "microphone",
+            "right": "takes sound in"
+          },
+          {
+            "id": "p2",
+            "left": "printer",
+            "right": "puts words on paper"
+          },
+          {
+            "id": "p3",
+            "left": "processor",
+            "right": "carries out the orders"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Does something go in, come out or get worked out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A microphone is for input, and a printer is for output. The processor does the work in between.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "camera",
+          "type": "choice",
+          "skills": ["computing.systems.parts"],
+          "prompt": "You take a photo with a tablet. What is the camera for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "output",
+              "feedback": "The picture goes *into* the tablet."
+            },
+            {
+              "id": "b",
+              "text": "input"
+            },
+            {
+              "id": "c",
+              "text": "working out the orders",
+              "feedback": "The processor does that."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which way does the picture go?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The camera brings a picture into the tablet.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "touch-both",
+          "type": "choice",
+          "skills": ["computing.systems.parts"],
+          "prompt": "You draw a line on a touch screen with your finger, and the line shows up. What is the screen doing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "both input and output"
+            },
+            {
+              "id": "b",
+              "text": "only input",
+              "feedback": "You can also *see* the line."
+            },
+            {
+              "id": "c",
+              "text": "only output",
+              "feedback": "How does the tablet know where your finger is?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the screen feel? What does it show?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It takes in where your finger is, and it shows the line.",
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": "try-way",
+      "type": "check",
+      "title": "The way through",
+      "item": {
+        "id": "way-through",
+        "type": "order",
+        "skills": ["computing.systems.parts"],
+        "prompt": "You say “stop” to a toy robot, and a red lamp goes on. Put the steps in order.",
+        "entries": [
+          {
+            "id": "in",
+            "text": "The microphone takes in your voice."
+          },
+          {
+            "id": "work",
+            "text": "The processor finds out what the word means for the robot."
+          },
+          {
+            "id": "out",
+            "text": "The lamp goes on."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What must the robot get before it can work anything out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Input comes first, then the work, then the output.",
+        "difficulty": -0.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Look around",
+      "body": "Look around at home or at school. Which things take an input and give an output? What about a doorbell or a calculator?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you find out where a computer keeps things."
+    }
+  ]
+}

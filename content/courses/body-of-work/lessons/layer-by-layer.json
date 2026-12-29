@@ -1,0 +1,355 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "layer-by-layer",
+  "title": "Layer by layer",
+  "summary": "See how a painting is built, when a change is easy, and how a work stays safe on the wall.",
+  "skills": ["arts.visual.body-of-work"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "place": {
+    "variant": "one-idea-many-works",
+    "bay": "again"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-criteria",
+        "type": "choice",
+        "skills": ["arts.visual.body-of-work"],
+        "prompt": "Which note is an *examination*, the first step of a revision?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“I will make the dog larger.”",
+            "feedback": "This is already a plan."
+          },
+          {
+            "id": "b",
+            "text": "“I wanted to show how lonely he is in this big city.”",
+            "feedback": "This is a thought about why. It comes second."
+          },
+          {
+            "id": "c",
+            "text": "“The dog is as small as the man’s shoe.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one only describes what is there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says what can be seen, and nothing else.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A building with many floors",
+      "body": "A painting looks like one thin sheet. But behind the colors, there is a small building with many floors. If you know the floors, you know when you can still change something. And you know what can break."
+    },
+    {
+      "id": "cut",
+      "type": "scene",
+      "title": "Look inside",
+      "cue": "show",
+      "target": "framed-painting",
+      "model": "framed-painting",
+      "view": "cutaway",
+      "body": "Here is a small oil painting, cut open. The layers end one after another, so you can see most of them. At the far left is the wood. It is called a *stretcher*, because the canvas is stretched over it.",
+      "sources": ["cci-paint", "mci"]
+    },
+    {
+      "id": "prepare",
+      "type": "scene",
+      "title": "Prepare the cloth",
+      "cue": "show",
+      "target": "framed-painting",
+      "model": "framed-painting",
+      "view": "cutaway",
+      "step": "prepare",
+      "body": "First comes a thin layer of glue. It is called *size*, and it keeps the oil away from the cloth. Then comes the **ground**, an even layer to paint on.",
+      "sources": ["cci-paint", "mci"]
+    },
+    {
+      "id": "sketch",
+      "type": "scene",
+      "title": "The cheapest moment",
+      "cue": "show",
+      "target": "framed-painting",
+      "model": "framed-painting",
+      "view": "cutaway",
+      "step": "draw",
+      "body": "Now the sketch. This is the moment to look and judge. To move the house now, you wipe off a few lines. Later, you would have to paint over finished colors.",
+      "sources": ["ng-under"]
+    },
+    {
+      "id": "finish",
+      "type": "scene",
+      "title": "The last film",
+      "cue": "show",
+      "target": "framed-painting",
+      "model": "framed-painting",
+      "view": "cutaway",
+      "step": "finish",
+      "body": "Color goes on in layers, from quiet areas to bright details. At the end, many painters add **varnish**, a clear film over the paint.",
+      "sources": ["cci-paint", "mci"]
+    },
+    {
+      "id": "keep",
+      "type": "text",
+      "title": "Keep it safe",
+      "body": "To keep a work safe is called **preservation**. Some rules help every work:\n\n- Never touch the painted side or the open back.\n- Hold a small work with both hands. A larger one needs two people.\n- A stiff board on the back guards the canvas from bumps and dust.\n- Keep it out of the sun, and away from heaters and damp walls.",
+      "sources": ["cci-paint", "cci-board"]
+    },
+    {
+      "id": "light",
+      "type": "image",
+      "title": "Brightness times hours",
+      "image": {
+        "src": "media/light.svg",
+        "alt": "Table. Dim room: 50 lux for 800 hours, dose 40,000 lux hours. By a window: 800 lux for 800 hours, dose 640,000 lux hours."
+      },
+      "body": "Light is a slow enemy. It fades colors, and nothing brings them back. The harm depends on the *dose*: the brightness in **lux** times the hours. The table shows 100 days with 8 hours each. By the window, a work gets 16 times as much. (The 800 lux are made up. Museums often use 50 lux for works that fade fast.)",
+      "sources": ["cci-light"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A school shows a watercolor for 60 days, 7 hours a day, at 50 lux. How large is the dose? And how many days could it hang at 150 lux for the same dose? (The numbers are made up.)",
+      "work": [
+        "Hours: 60 × 7 = 420.",
+        "Dose: 50 × 420 = 21,000 lux hours.",
+        "At 150 lux, the light is three times as strong. So it may hang for a third of the time: 60 ÷ 3 = 20 days."
+      ],
+      "answer": "21,000 lux hours. At 150 lux, it reaches this dose after only 20 days.",
+      "sources": ["cci-light"]
+    },
+    {
+      "id": "try-layers",
+      "type": "check",
+      "title": "Which floor?",
+      "item": {
+        "id": "layers",
+        "type": "order",
+        "skills": ["arts.visual.body-of-work"],
+        "prompt": "Put the layers of an oil painting in order, from the back to the front.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "canvas"
+          },
+          {
+            "id": "b",
+            "text": "glue (size)"
+          },
+          {
+            "id": "c",
+            "text": "ground"
+          },
+          {
+            "id": "d",
+            "text": "paint"
+          },
+          {
+            "id": "e",
+            "text": "varnish"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What touches the cloth first? What do you see last?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Glue protects the cloth, the ground carries the paint, and the varnish lies over everything.",
+        "difficulty": 2.0,
+        "sources": ["cci-paint", "mci"]
+      },
+      "others": [
+        {
+          "id": "why-size",
+          "type": "choice",
+          "skills": ["arts.visual.body-of-work"],
+          "prompt": "Why does a painter put glue on the canvas before the paint?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It keeps the oil away from the cloth."
+            },
+            {
+              "id": "b",
+              "text": "It holds the frame.",
+              "feedback": "The frame comes last and does not need this glue."
+            },
+            {
+              "id": "c",
+              "text": "It makes the colors brighter and stronger.",
+              "feedback": "You can’t see it under the ground."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is in oil paint that could harm cloth?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Oil would harm the cloth over time.",
+          "difficulty": 1.55,
+          "sources": ["cci-paint"]
+        },
+        {
+          "id": "when-change",
+          "type": "choice",
+          "skills": ["arts.visual.body-of-work"],
+          "prompt": "Sam wants to move a tree in an oil painting. The first colors are dry, and the top paint is not on yet. What is true?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is as easy as in the sketch.",
+              "feedback": "The first colors must be painted over, too."
+            },
+            {
+              "id": "b",
+              "text": "It is too late for any change.",
+              "feedback": "Many painters change things at this point."
+            },
+            {
+              "id": "c",
+              "text": "It costs more than in the sketch, but less than after the varnish."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many layers are already there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With each layer, a change means more work.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-dose",
+      "type": "check",
+      "title": "Count the light",
+      "item": {
+        "id": "dose",
+        "type": "numeric",
+        "skills": ["arts.visual.body-of-work"],
+        "prompt": "A drawing hangs at 50 lux for 90 days, 6 hours a day. How many lux hours is this?",
+        "answer": 27000,
+        "unit": "lux hours",
+        "hints": [
+          {
+            "text": "First find the hours, and then multiply by the light.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "90 × 6 = 540 hours, and 50 × 540 = 27,000.",
+        "difficulty": 2.0,
+        "sources": ["cci-light"],
+        "mistakes": [
+          {
+            "answer": 540,
+            "feedback": "These are the hours. Now multiply by the light."
+          },
+          {
+            "answer": 4500,
+            "feedback": "Do not forget the 6 hours a day."
+          },
+          {
+            "answer": 300,
+            "feedback": "This is one day only."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "carry",
+          "type": "choice",
+          "skills": ["arts.visual.body-of-work"],
+          "prompt": "You carry a *small* painting on canvas to the hall. Where do you hold it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "with one hand, by the wire on the back",
+              "feedback": "It swings, and the canvas can hit something."
+            },
+            {
+              "id": "b",
+              "text": "flat on the painted side, so that it can’t fall",
+              "feedback": "Never touch the painted side."
+            },
+            {
+              "id": "c",
+              "text": "with both hands, by the sides of the frame"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which part can you touch without harm?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The frame is there to be held. The picture is not.",
+          "difficulty": 1.55,
+          "sources": ["cci-paint"]
+        },
+        {
+          "id": "half-light",
+          "type": "choice",
+          "skills": ["arts.visual.body-of-work"],
+          "prompt": "A print may hang for 40 days at 200 lux. Its owner wants to show it for 120 days with the same dose. What must change?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The room must be a third as warm.",
+              "feedback": "Heat is not part of the dose of light."
+            },
+            {
+              "id": "b",
+              "text": "The light must go down to about 67 lux."
+            },
+            {
+              "id": "c",
+              "text": "Nothing, because the days do not count.",
+              "feedback": "Each hour adds to the dose."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "If the hours triple, what must happen to the light?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Three times as many hours need a third of the light: 200 ÷ 3 is about 67.",
+          "difficulty": 2.45,
+          "sources": ["cci-light"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Look for faded colors",
+      "body": "Look at a picture or a poster in your home. How much sun does it get? Is one side paler than the other?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Choose what stays”. You have too many works, and you must leave some out."
+    }
+  ]
+}

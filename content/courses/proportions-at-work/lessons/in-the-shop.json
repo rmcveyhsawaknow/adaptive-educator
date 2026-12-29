@@ -1,0 +1,280 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "in-the-shop",
+  "title": "In the shop",
+  "summary": "Work out prices with discounts, markups and taxes.",
+  "skills": ["math.ratios.percent-change"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-percent",
+        "type": "choice",
+        "skills": ["math.ratios.percent-change"],
+        "prompt": "A pond was 50 cm deep. Now it is 40 cm deep. By how many percent did it fall?",
+        "options": [
+          {
+            "id": "a",
+            "text": "by 10%",
+            "feedback": "It fell by 10 *centimeters*. Compare that with 50."
+          },
+          {
+            "id": "b",
+            "text": "by 25%",
+            "feedback": "You compared with 40. That is the new depth."
+          },
+          {
+            "id": "c",
+            "text": "by 20%"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How much did it fall? Compare it with the start.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It fell by 10 cm. 10 ÷ 50 = 0.20, and that is 20%.",
+        "difficulty": 0.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Is it enough?",
+      "body": "A backpack costs \\$45. A sign says “20% off”. In this town, 8% sales tax is added at the end. You have \\$40. Is that enough?"
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Less and more",
+      "body": "A **discount** makes a price lower. **Sales tax** is added to the price of many things in the United States. The rate is not the same everywhere.",
+      "sources": ["im-percent", "wiki-sales-tax"]
+    },
+    {
+      "id": "bar",
+      "type": "image",
+      "title": "One step",
+      "image": {
+        "src": "media/sale-bar.svg",
+        "alt": "Two bars. Old price: 100 percent. You pay: 80 percent. The other 20 percent is the discount."
+      },
+      "body": "With 20% off, you pay 80%. So you can find the new price in one step: multiply by 0.8. With 8% tax, you pay 108%. So multiply by 1.08.",
+      "sources": ["im-percent"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Is \\$40 enough for the backpack? It costs \\$45, with 20% off and 8% tax.",
+      "work": [
+        "The discount first: 0.8 × 45 = \\$36.",
+        "Then the tax on the new price: 1.08 × 36 = 38.88."
+      ],
+      "answer": "You pay \\$38.88, so \\$40 is enough. Without the discount, it would be 1.08 × 45 = \\$48.60."
+    },
+    {
+      "id": "try-sale",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "lamp-sale",
+        "type": "numeric",
+        "skills": ["math.ratios.percent-change"],
+        "prompt": "A bike trailer costs \\$120. It is 35% off. What is the new price, in dollars?",
+        "answer": 78,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "What percent of the price is left?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You pay 65%. 0.65 × 120 = 78.",
+        "difficulty": 0.8,
+        "mistakes": [
+          {
+            "answer": 42,
+            "feedback": "That is what you save."
+          },
+          {
+            "answer": 85,
+            "feedback": "You took away \\$35. But 35% of 120 is not 35."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "chair-save",
+          "type": "numeric",
+          "skills": ["math.ratios.percent-change"],
+          "prompt": "A chair costs \\$80. It is 25% off. How many dollars do you save?",
+          "answer": 20,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "Which fraction is 25%?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "25% is one fourth. 80 ÷ 4 = 20.",
+          "difficulty": 0.5,
+          "mistakes": [
+            {
+              "answer": 60,
+              "feedback": "That is what you pay. How much do you save?"
+            },
+            {
+              "answer": 25,
+              "feedback": "25% means 25 for each 100. The chair costs only \\$80."
+            }
+          ]
+        },
+        {
+          "id": "before-sale",
+          "type": "numeric",
+          "skills": ["math.ratios.percent-change"],
+          "prompt": "In a sale, everything is 30% off. A pair of boots now costs \\$63. What did they cost before, in dollars?",
+          "answer": 90,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "What percent of the old price is \\$63?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "\\$63 is 70% of the old price. 10% is 63 ÷ 7 = 9, so 100% is 90.",
+          "difficulty": 1.4,
+          "mistakes": [
+            {
+              "answer": 81.9,
+              "feedback": "You added 30% of 63. But the sale took off 30% of the *old* price."
+            },
+            {
+              "answer": 93,
+              "feedback": "You added 30. But 30% is not \\$30."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "markup",
+      "type": "text",
+      "title": "Markup and tip",
+      "body": "A shop buys a lamp for \\$20. It adds a **markup** of 60% and sells the lamp for 1.6 × 20 = \\$32. Some people also add a **tip** to thank the person who serves them. A 15% tip on \\$20 is \\$3.",
+      "sources": ["wiki-markup", "im-percent"]
+    },
+    {
+      "id": "try-markup",
+      "type": "check",
+      "title": "Add a percent",
+      "item": {
+        "id": "kettle",
+        "type": "numeric",
+        "skills": ["math.ratios.percent-change"],
+        "prompt": "A shop buys a kettle for \\$25 and adds a markup of 40%. For how many dollars does it sell the kettle?",
+        "answer": 35,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "How much is 40% of \\$25?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "40% of 25 is 10. 25 + 10 = 35. Or: 1.4 × 25 = 35.",
+        "difficulty": 0.8,
+        "mistakes": [
+          {
+            "answer": 10,
+            "feedback": "That is only the markup."
+          },
+          {
+            "answer": 65,
+            "feedback": "You added \\$40. But 40% of 25 is less than that."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "meal-tip",
+          "type": "numeric",
+          "skills": ["math.ratios.percent-change"],
+          "prompt": "A meal costs \\$30. A family adds a tip of 15%. How many dollars do they pay in all?",
+          "answer": 34.5,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "Find 10% first. Then find 5%.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10% of 30 is 3, and 5% is 1.50. So the tip is 4.50, and 30 + 4.50 = 34.50.",
+          "difficulty": 0.6,
+          "mistakes": [
+            {
+              "answer": 4.5,
+              "feedback": "That is only the tip."
+            },
+            {
+              "answer": 45,
+              "feedback": "You added \\$15. But 15% of 30 is less than that."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "Two discounts",
+      "item": {
+        "id": "two-discounts",
+        "type": "choice",
+        "skills": ["math.ratios.percent-change"],
+        "prompt": "A coat costs \\$200. It is 50% off. With a coupon, you get another 20% off the *new* price. How much do you save in all, in percent?",
+        "options": [
+          {
+            "id": "a",
+            "text": "70%",
+            "feedback": "The 20% is taken from \\$100, not from \\$200."
+          },
+          {
+            "id": "b",
+            "text": "60%"
+          },
+          {
+            "id": "c",
+            "text": "30%",
+            "feedback": "You subtracted. Work out the price after each step."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is the price after the first step? And after the second?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Half of \\$200 is \\$100. 20% off is \\$80. You save \\$120 of \\$200, and that is 60%.",
+        "difficulty": 1.4
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Does it matter if the tax or the discount comes first? Try it with a price of \\$100, and explain what you find."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Interest and errors”. Percents also tell what a loan costs, and how good a guess is."
+    }
+  ]
+}

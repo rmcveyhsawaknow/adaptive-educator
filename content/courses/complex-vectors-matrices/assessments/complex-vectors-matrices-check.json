@@ -1,0 +1,740 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "complex-vectors-matrices-check",
+  "minutes": 42,
+  "title": "Show what you can do",
+  "summary": "Twenty-four questions about complex numbers, vectors and matrices.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-root",
+      "type": "numeric",
+      "skills": ["math.numbers.complex-numbers"],
+      "prompt": "$\\sqrt{-196} = bi$. Which positive number is b?",
+      "answer": 14,
+      "hints": [
+        {
+          "text": "Which number times itself is 196?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "(14i)² = 196 × (−1) = −196.",
+      "difficulty": 1.85,
+      "mistakes": [
+        {
+          "answer": 98,
+          "feedback": "Ask for the square root, and not for half."
+        },
+        {
+          "answer": -14,
+          "feedback": "The question asks for a positive number."
+        }
+      ]
+    },
+    {
+      "id": "check-real",
+      "type": "choice",
+      "skills": ["math.numbers.complex-numbers"],
+      "prompt": "Is −12 a complex number?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, it has no i.",
+          "feedback": "The imaginary part can be 0."
+        },
+        {
+          "id": "b",
+          "text": "No, it is negative.",
+          "feedback": "a and b can be any real numbers."
+        },
+        {
+          "id": "c",
+          "text": "Yes, −12 = −12 + 0i."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Can b be 0 in a + bi?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A complex number has the form a + bi. Here, b is 0.",
+      "difficulty": 1.9
+    },
+    {
+      "id": "check-subtract-complex",
+      "type": "choice",
+      "skills": ["math.numbers.complex-numbers"],
+      "prompt": "What is (9 − 4i) − (2 − 11i)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7 + 7i"
+        },
+        {
+          "id": "b",
+          "text": "7 − 15i",
+          "feedback": "−4 − (−11) is −4 + 11."
+        },
+        {
+          "id": "c",
+          "text": "11 − 15i",
+          "feedback": "This is the sum."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Subtract both parts. Watch the signs.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "9 − 2 = 7, and −4 + 11 = 7.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "check-multiply",
+      "type": "choice",
+      "skills": ["math.numbers.complex-numbers"],
+      "prompt": "What is (5 − 2i)(3 + i)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "13 − i",
+          "feedback": "−2i × i is −2i². What is i²?"
+        },
+        {
+          "id": "b",
+          "text": "17 − i"
+        },
+        {
+          "id": "c",
+          "text": "15 − 2i",
+          "feedback": "There are four products."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Multiply each part by each part.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "15 + 5i − 6i − 2i² = 15 − i + 2.",
+      "difficulty": 2.35
+    },
+    {
+      "id": "check-solve",
+      "type": "choice",
+      "skills": ["math.numbers.complex-numbers"],
+      "prompt": "What are the solutions of $x^2 + 8x + 41 = 0$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "−8 ± 10i",
+          "feedback": "Divide by 2 in the last step."
+        },
+        {
+          "id": "b",
+          "text": "There is no solution of any kind.",
+          "feedback": "There is no *real* one."
+        },
+        {
+          "id": "c",
+          "text": "−4 ± 5i"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What stands under the root in the quadratic formula?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "64 − 164 = −100. So x = (−8 ± 10i) ÷ 2.",
+      "difficulty": 2.8
+    },
+    {
+      "id": "check-same",
+      "type": "choice",
+      "skills": ["math.numbers.vectors"],
+      "prompt": "An arrow goes from (0, 1) to (3, 3). Which arrow shows the same vector?",
+      "options": [
+        {
+          "id": "a",
+          "text": "from (3, 3) to (0, 1)",
+          "feedback": "This one points the other way."
+        },
+        {
+          "id": "b",
+          "text": "from (4, 0) to (7, 2)"
+        },
+        {
+          "id": "c",
+          "text": "from (0, 0) to (2, 3)",
+          "feedback": "This one goes 2 across and 3 up."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Take end minus start for each one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both go 3 across and 2 up.",
+      "difficulty": 2.15
+    },
+    {
+      "id": "check-length",
+      "type": "numeric",
+      "skills": ["math.numbers.vectors"],
+      "prompt": "A vector v goes from (−8, 12) to (12, −9). What is |v|?",
+      "answer": 29,
+      "hints": [
+        {
+          "text": "Find the components first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "v = ⟨20, −21⟩. 400 + 441 = 841, and 29² = 841.",
+      "difficulty": 2.6,
+      "mistakes": [
+        {
+          "answer": 41,
+          "feedback": "You added 20 and 21. Use the Pythagorean theorem."
+        },
+        {
+          "answer": 5,
+          "feedback": "Take end minus start: 12 − (−8) and −9 − 12."
+        }
+      ]
+    },
+    {
+      "id": "check-direction",
+      "type": "numeric",
+      "skills": ["math.numbers.vectors"],
+      "prompt": "What is the direction of ⟨−8, 6⟩, in degrees? Count counterclockwise from the right. Round to one decimal place.",
+      "answer": 143.1,
+      "tolerance": 0.15,
+      "unit": "°",
+      "hints": [
+        {
+          "text": "Does the arrow point to the left or to the right?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The calculator shows about −36.9°. The arrow points to the left, so add 180°.",
+      "difficulty": 3.1,
+      "mistakes": [
+        {
+          "answer": -36.9,
+          "feedback": "This points right and down."
+        },
+        {
+          "answer": 36.9,
+          "feedback": "This points right and up."
+        },
+        {
+          "answer": 126.9,
+          "feedback": "You divided 8 by 6. Take up over across."
+        }
+      ]
+    },
+    {
+      "id": "check-ground",
+      "type": "numeric",
+      "skills": ["math.numbers.vectors"],
+      "prompt": "A drone flies east through the air at 36 kilometers per hour. The wind blows it south at 15 kilometers per hour. How fast does it move over the ground, in kilometers per hour?",
+      "answer": 39,
+      "unit": "km/h",
+      "hints": [
+        {
+          "text": "The two directions make a right angle.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The sum is ⟨36, −15⟩. 1,296 + 225 = 1,521, and 39² = 1,521.",
+      "difficulty": 2.6,
+      "mistakes": [
+        {
+          "answer": 51,
+          "feedback": "You added the speeds. They have different directions."
+        },
+        {
+          "answer": 21,
+          "feedback": "You subtracted the speeds."
+        }
+      ]
+    },
+    {
+      "id": "check-picture",
+      "type": "choice",
+      "skills": ["math.numbers.vectors"],
+      "prompt": "Which equation fits the picture?",
+      "image": {
+        "src": "media/t-tip.svg",
+        "alt": "Three arrows. u and r start at the same point. w starts at the tip of u and ends at the tip of r."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "r = u + w"
+        },
+        {
+          "id": "b",
+          "text": "u = r + w",
+          "feedback": "r and w do not follow each other, tip to tail."
+        },
+        {
+          "id": "c",
+          "text": "w = u + r",
+          "feedback": "u and r start at the same point. Do they lead to w?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Follow the arrows with your finger.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First u, then w. r goes from the start to the end.",
+      "difficulty": 2.15
+    },
+    {
+      "id": "check-sum-length",
+      "type": "choice",
+      "skills": ["math.numbers.vectors"],
+      "prompt": "|a| = 7 and |b| = 4. The two vectors point in different directions, and not opposite ones. What do you know about |a + b|?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is 11.",
+          "feedback": "Only if both point the same way."
+        },
+        {
+          "id": "b",
+          "text": "It is 3.",
+          "feedback": "Only if they point in opposite directions."
+        },
+        {
+          "id": "c",
+          "text": "It is between 3 and 11."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Draw a and b tip to tail.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The direct way is shorter than 7 + 4. And it is longer than 7 − 4.",
+      "difficulty": 2.65
+    },
+    {
+      "id": "check-difference",
+      "type": "choice",
+      "skills": ["math.numbers.vectors"],
+      "prompt": "What is ⟨−3, 5⟩ − 2 × ⟨4, −2⟩?",
+      "options": [
+        {
+          "id": "a",
+          "text": "⟨5, 1⟩",
+          "feedback": "You added. Subtract the doubled vector."
+        },
+        {
+          "id": "b",
+          "text": "⟨−11, 9⟩"
+        },
+        {
+          "id": "c",
+          "text": "⟨−11, 1⟩",
+          "feedback": "5 − (−4) is 5 + 4."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "First double the second vector.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2 × ⟨4, −2⟩ = ⟨8, −4⟩. −3 − 8 = −11, and 5 + 4 = 9.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "check-tips",
+      "type": "choice",
+      "skills": ["math.numbers.vectors"],
+      "prompt": "The vectors p and q both start at (0, 0). p ends at (2, 6), and q ends at (5, 1). Which arrow shows p − q?",
+      "options": [
+        {
+          "id": "a",
+          "text": "from (5, 1) to (2, 6)"
+        },
+        {
+          "id": "b",
+          "text": "from (2, 6) to (5, 1)",
+          "feedback": "This is q − p."
+        },
+        {
+          "id": "c",
+          "text": "from (0, 0) to (7, 7)",
+          "feedback": "This is p + q."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What must you add to q to get p?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "q + (p − q) = p. So the arrow leads from the tip of q to the tip of p.",
+      "difficulty": 3.05
+    },
+    {
+      "id": "check-scale",
+      "type": "numeric",
+      "skills": ["math.numbers.vectors"],
+      "prompt": "v = ⟨9, −40⟩. What is |−3v|?",
+      "answer": 123,
+      "hints": [
+        {
+          "text": "Find |v| first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "|v| = 41, and 3 × 41 = 123.",
+      "difficulty": 2.65,
+      "mistakes": [
+        {
+          "answer": -123,
+          "feedback": "A length is never negative."
+        },
+        {
+          "answer": 41,
+          "feedback": "This is |v|."
+        },
+        {
+          "answer": 147,
+          "feedback": "You added 27 and 120."
+        }
+      ]
+    },
+    {
+      "id": "check-factor",
+      "type": "choice",
+      "skills": ["math.numbers.vectors"],
+      "prompt": "For which c is cv shorter than v and points the opposite way?",
+      "options": [
+        {
+          "id": "a",
+          "text": "c = 0.5",
+          "feedback": "This one points the same way as v."
+        },
+        {
+          "id": "b",
+          "text": "c = −2",
+          "feedback": "This one is longer than v."
+        },
+        {
+          "id": "c",
+          "text": "c = −0.5"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the sign do? What does the size do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The minus turns it around, and 0.5 makes it half as long.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-forces",
+      "type": "choice",
+      "skills": ["math.numbers.vectors"],
+      "prompt": "A force of 20 newtons pulls at 60°. A force of 16 newtons pulls at the same point, at 180°. What are the magnitude and the direction of the sum?",
+      "options": [
+        {
+          "id": "a",
+          "text": "about 18.3 newtons at 109.1°"
+        },
+        {
+          "id": "b",
+          "text": "about 18.3 newtons at −70.9°",
+          "feedback": "The magnitude is right. But this arrow points right and down."
+        },
+        {
+          "id": "c",
+          "text": "about 36 newtons at 120°",
+          "feedback": "You added the magnitudes and took the middle of the angles. Add the components."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Write both forces with components.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "⟨10, 17.32⟩ + ⟨−16, 0⟩ = ⟨−6, 17.32⟩. 36 + 300 = 336, and its root is about 18.3. The calculator shows about −70.9°. The arrow points to the left, so add 180°.",
+      "difficulty": 3.1
+    },
+    {
+      "id": "check-meaning",
+      "type": "choice",
+      "skills": ["math.numbers.matrices"],
+      "prompt": "The numbers are made up. A shop writes its rentals into $\\begin{bmatrix} 14 & 9 & 3 \\\\ 11 & 16 & 5 \\end{bmatrix}$. The rows are Monday and Tuesday. The columns are bikes, scooters and boats. What does 16 stand for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "scooters on Tuesday"
+        },
+        {
+          "id": "b",
+          "text": "scooters on Monday",
+          "feedback": "16 is in the second row."
+        },
+        {
+          "id": "c",
+          "text": "boats on Tuesday",
+          "feedback": "16 is in the second column."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "In which row and in which column is it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Row 2 is Tuesday, and column 2 is scooters.",
+      "difficulty": 2.15
+    },
+    {
+      "id": "check-raise",
+      "type": "choice",
+      "skills": ["math.numbers.matrices"],
+      "prompt": "A matrix P holds all the prices in a store. Each price goes up by 10%. How do you get the new matrix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.1 × P",
+          "feedback": "This is only the part that is added."
+        },
+        {
+          "id": "b",
+          "text": "1.1 × P"
+        },
+        {
+          "id": "c",
+          "text": "P + a matrix full of 10s",
+          "feedback": "This adds 10 dollars to each price."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you multiply one price by?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "100% + 10% = 110% = 1.1. Each entry is multiplied by it.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-combine",
+      "type": "choice",
+      "skills": ["math.numbers.matrices"],
+      "prompt": "A = $\\begin{bmatrix} 7 & 0 \\\\ -4 & 9 \\end{bmatrix}$ and B = $\\begin{bmatrix} 2 & -3 \\\\ 1 & 4 \\end{bmatrix}$. What is A − 2B?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\begin{bmatrix} 3 & -6 \\\\ -6 & 1 \\end{bmatrix}$",
+          "feedback": "0 − (−6) is positive."
+        },
+        {
+          "id": "b",
+          "text": "$\\begin{bmatrix} 5 & 3 \\\\ -5 & 5 \\end{bmatrix}$",
+          "feedback": "This is A − B."
+        },
+        {
+          "id": "c",
+          "text": "$\\begin{bmatrix} 3 & 6 \\\\ -6 & 1 \\end{bmatrix}$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "First double each entry of B.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "7 − 4 = 3, 0 + 6 = 6, −4 − 2 = −6, and 9 − 8 = 1.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "check-size",
+      "type": "choice",
+      "skills": ["math.numbers.matrices"],
+      "prompt": "A is a 4 × 2 matrix. Which matrix B can you use for AB?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a 4 × 2 matrix",
+          "feedback": "For plus, this is right. For times, compare the inner numbers."
+        },
+        {
+          "id": "b",
+          "text": "a 2 × 5 matrix"
+        },
+        {
+          "id": "c",
+          "text": "a 5 × 4 matrix",
+          "feedback": "This works for BA."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How long is a row of A?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 × 2 and 2 × 5: the inner numbers match.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-product",
+      "type": "choice",
+      "skills": ["math.numbers.matrices"],
+      "prompt": "What is $\\begin{bmatrix} 2 & -1 \\\\ 4 & 0 \\end{bmatrix} \\times \\begin{bmatrix} 3 & 1 \\\\ 5 & -2 \\end{bmatrix}$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\begin{bmatrix} 1 & 4 \\\\ 12 & 4 \\end{bmatrix}$"
+        },
+        {
+          "id": "b",
+          "text": "$\\begin{bmatrix} 6 & -1 \\\\ 20 & 0 \\end{bmatrix}$",
+          "feedback": "You multiplied place by place."
+        },
+        {
+          "id": "c",
+          "text": "$\\begin{bmatrix} 10 & -3 \\\\ 2 & -5 \\end{bmatrix}$",
+          "feedback": "This is the other order."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Take each row of the first with each column of the second.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6 − 5 = 1, 2 + 2 = 4, 12 + 0 = 12, and 4 + 0 = 4.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "check-corner",
+      "type": "choice",
+      "skills": ["math.numbers.matrices"],
+      "prompt": "A corner of a figure is at (4, −2). Each corner is multiplied by $\\begin{bmatrix} 3 & -1 \\\\ 2 & 5 \\end{bmatrix}$. Where does this corner go?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(10, −2)",
+          "feedback": "−1 × (−2) is positive."
+        },
+        {
+          "id": "b",
+          "text": "(8, −14)",
+          "feedback": "Take the rows of the matrix, and not the columns."
+        },
+        {
+          "id": "c",
+          "text": "(14, −2)"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Row 1 times the corner gives the first number.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3 × 4 + 2 = 14, and 2 × 4 − 10 = −2.",
+      "difficulty": 3.1
+    },
+    {
+      "id": "check-flip",
+      "type": "choice",
+      "skills": ["math.numbers.matrices"],
+      "prompt": "Which matrix flips a figure across the *x-axis*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\begin{bmatrix} 1 & 0 \\\\ 0 & -1 \\end{bmatrix}$"
+        },
+        {
+          "id": "b",
+          "text": "$\\begin{bmatrix} -1 & 0 \\\\ 0 & 1 \\end{bmatrix}$",
+          "feedback": "This flips it across the y-axis."
+        },
+        {
+          "id": "c",
+          "text": "$\\begin{bmatrix} 0 & -1 \\\\ 1 & 0 \\end{bmatrix}$",
+          "feedback": "This is a quarter turn."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where do (1, 0) and (0, 1) go?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "(1, 0) stays, and (0, 1) goes to (0, −1).",
+      "difficulty": 2.65
+    },
+    {
+      "id": "check-area",
+      "type": "numeric",
+      "skills": ["math.numbers.matrices"],
+      "prompt": "A figure has area 6. Each corner is multiplied by $\\begin{bmatrix} 2 & 5 \\\\ 4 & 1 \\end{bmatrix}$. What is the new area?",
+      "answer": 108,
+      "hints": [
+        {
+          "text": "Find ad − bc. Then take its absolute value.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The determinant is 2 − 20 = −18. The absolute value is 18, and 18 × 6 = 108.",
+      "difficulty": 3.05,
+      "mistakes": [
+        {
+          "answer": -108,
+          "feedback": "An area is never negative."
+        },
+        {
+          "answer": 132,
+          "feedback": "Subtract 5 × 4. Do not add it."
+        },
+        {
+          "answer": 18,
+          "feedback": "This tells how many times as large it is."
+        }
+      ]
+    }
+  ]
+}

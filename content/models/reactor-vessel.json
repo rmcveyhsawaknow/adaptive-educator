@@ -1,0 +1,290 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "reactor-vessel",
+  "name": "Reactor vessel",
+  "kind": "machine",
+  "summary": "The heart of a nuclear power plant, in small. The real vessel is about 12 meters (39 feet) high. Uranium splits in it, and water carries the heat away.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half"
+  },
+  "groups": [
+    {
+      "id": "holds",
+      "name": "Holds it in"
+    },
+    {
+      "id": "heats",
+      "name": "Makes heat"
+    },
+    {
+      "id": "controls",
+      "name": "Controls it"
+    },
+    {
+      "id": "water",
+      "name": "Water"
+    },
+    {
+      "id": "particles",
+      "name": "Particles"
+    }
+  ],
+  "parts": [
+    {
+      "id": "vessel",
+      "name": "Steel vessel",
+      "about": "A steel pot, about 20 centimeters (8 inches) thick in a real plant. It holds the fuel and hot water under very high pressure.",
+      "layer": "shell",
+      "group": "holds",
+      "sources": ["hko", "wna"]
+    },
+    {
+      "id": "lid",
+      "name": "Lid",
+      "about": "A heavy dome with a ring of bolts. It is taken off when old fuel is changed for new fuel.",
+      "layer": "shell",
+      "group": "holds",
+      "sources": ["hko"]
+    },
+    {
+      "id": "drives",
+      "name": "Rod drives",
+      "about": "Motors on top of the lid. They pull the control rods up, or let them down.",
+      "layer": "outside",
+      "group": "controls",
+      "cut": true,
+      "sources": ["nrc", "energy"]
+    },
+    {
+      "id": "barrel",
+      "name": "Core barrel",
+      "about": "A thin steel wall around the fuel. Cool water goes down outside it, and hot water comes up inside it.",
+      "layer": "shell",
+      "group": "holds",
+      "sources": ["wna"]
+    },
+    {
+      "id": "fuel",
+      "name": "Fuel rods",
+      "about": "Metal tubes full of small ceramic pellets with uranium. They stand in bundles, with room for water between them.",
+      "layer": "inside",
+      "group": "heats",
+      "cut": true,
+      "sources": ["nrc", "energy"]
+    },
+    {
+      "id": "control-rods",
+      "name": "Control rods",
+      "about": "Dark rods that catch neutrons. Farther in, they slow the chain reaction down. All the way in, they stop it.",
+      "layer": "inside",
+      "group": "controls",
+      "cut": true,
+      "sources": ["nrc", "openstax"]
+    },
+    {
+      "id": "uranium",
+      "name": "Uranium nucleus",
+      "about": "A heap of protons (red) and neutrons (white). A real nucleus of uranium-235 has 92 protons and 143 neutrons.",
+      "layer": "inside",
+      "group": "particles",
+      "sources": ["openstax"]
+    },
+    {
+      "id": "pieces",
+      "name": "New nuclei",
+      "about": "The two parts of a split uranium nucleus, here barium and krypton. They are smaller, and most kinds are radioactive.",
+      "layer": "inside",
+      "group": "particles",
+      "sources": ["openstax"]
+    },
+    {
+      "id": "neutrons",
+      "name": "Free neutrons",
+      "about": "Single white balls. Each split sets two or three of them free. One of them can split the next nucleus.",
+      "layer": "inside",
+      "group": "particles",
+      "sources": ["openstax", "nrc"]
+    },
+    {
+      "id": "cool-water",
+      "name": "Cool water",
+      "about": "Blue drops. The water comes in at about 290 °C (554 °F). It stays liquid, because the pressure is so high.",
+      "layer": "inside",
+      "group": "water",
+      "sources": ["hko", "nrc"]
+    },
+    {
+      "id": "hot-water",
+      "name": "Hot water",
+      "about": "Red drops. The water takes up heat between the fuel rods, and carries it out on the right.",
+      "layer": "inside",
+      "group": "water",
+      "sources": ["hko", "nrc"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "water-in",
+      "name": "Water comes in",
+      "body": "Water comes in on the left. It flows down along the wall and turns under the fuel.",
+      "parts": ["cool-water", "barrel"],
+      "at": 0.08,
+      "sources": ["hko"]
+    },
+    {
+      "id": "hit",
+      "name": "A neutron hits",
+      "body": "A neutron flies to a uranium nucleus in the fuel and is caught.",
+      "parts": ["neutrons", "uranium"],
+      "at": 0.32,
+      "closeUp": "fuel",
+      "sources": ["openstax"]
+    },
+    {
+      "id": "split",
+      "name": "The nucleus splits",
+      "body": "The nucleus splits into two smaller ones. Three neutrons fly off, and a lot of energy is set free.",
+      "parts": ["pieces", "neutrons"],
+      "at": 0.4,
+      "closeUp": "fuel",
+      "sources": ["openstax"]
+    },
+    {
+      "id": "catch",
+      "name": "Rods catch one",
+      "body": "One neutron flies up into a control rod. It is caught there, and splits nothing.",
+      "parts": ["control-rods", "neutrons"],
+      "at": 0.48,
+      "closeUp": "fuel",
+      "sources": ["nrc"]
+    },
+    {
+      "id": "slow",
+      "name": "Water slows neutrons",
+      "body": "Another neutron bumps into the water and gets slower. A slow neutron is more easily caught by uranium.",
+      "parts": ["neutrons"],
+      "at": 0.52,
+      "closeUp": "fuel",
+      "sources": ["energy", "wna"]
+    },
+    {
+      "id": "chain",
+      "name": "The next one splits",
+      "body": "The slow neutron splits a second nucleus. When each split leads to one more, the chain reaction runs steadily.",
+      "parts": ["pieces", "neutrons", "uranium"],
+      "at": 0.68,
+      "closeUp": "fuel",
+      "sources": ["openstax", "nrc"]
+    },
+    {
+      "id": "water-out",
+      "name": "Heat goes out",
+      "body": "The hot water leaves on the right. In another part of the plant, its heat makes the steam that turns a turbine.",
+      "parts": ["hot-water"],
+      "at": 0.86,
+      "sources": ["nrc"]
+    }
+  ],
+  "settings": [
+    {
+      "property": "power",
+      "name": "power",
+      "min": 25,
+      "max": 100,
+      "step": 25,
+      "value": 25,
+      "unit": "%"
+    }
+  ],
+  "speed": {
+    "setting": "power",
+    "from": 0.06,
+    "to": 0.12
+  },
+  "readings": [
+    {
+      "property": "water-out",
+      "name": "water going out",
+      "setting": "power",
+      "from": 300,
+      "to": 330,
+      "unit": "°C"
+    }
+  ],
+  "facts": [
+    {
+      "text": "The reactor does not burn anything. The heat comes from nuclei that split.",
+      "sources": ["nrc", "energy"]
+    },
+    {
+      "text": "Water has two jobs here: it carries the heat away, and it slows the neutrons down.",
+      "sources": ["energy"]
+    },
+    {
+      "text": "Splitting 1 kilogram of uranium-235 gives about 2.5 million times as much energy as burning 1 kilogram of coal.",
+      "sources": ["openstax"]
+    }
+  ],
+  "simplifies": [
+    "Nuclei, neutrons and drops of water are drawn enormously too large. In a real reactor, far too many nuclei split each second to count.",
+    "A real reactor has 150 to 250 bundles with more than 200 thin rods in each. Here there are 37 bundles with 9 thick rods.",
+    "The water that goes out gets hotter with the power in a straight line, with rounded numbers. It comes in at 290 °C each time.",
+    "The control rods stand still here. In a real plant, they and a substance in the water are used to change the power.",
+    "Uranium splits into many different pairs. Barium and krypton are only one of them."
+  ],
+  "sources": [
+    {
+      "id": "nrc",
+      "title": "Unit 3: Nuclear Reactors/Energy Generation",
+      "publisher": "United States Nuclear Regulatory Commission",
+      "url": "https://www.nrc.gov/education-regulatory-research/the-student-corner/unit-3-nuclear-reactorsenergy-generation",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["the heart of the nuclear power plant"]
+    },
+    {
+      "id": "energy",
+      "title": "NUCLEAR 101: How Does a Nuclear Reactor Work?",
+      "publisher": "United States Department of Energy",
+      "url": "https://www.energy.gov/ne/articles/nuclear-101-how-does-nuclear-reactor-work",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["helps slow down the neutrons produced by fission to sustain the chain reaction"]
+    },
+    {
+      "id": "openstax",
+      "title": "Chemistry 2e, section 21.4: Transmutation and Nuclear Energy",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/chemistry-2e/pages/21-4-transmutation-and-nuclear-energy",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Control rods are made of boron, cadmium, hafnium, or other elements that are able to absorb neutrons."
+      ]
+    },
+    {
+      "id": "hko",
+      "title": "Primary Coolant System",
+      "publisher": "Hong Kong Observatory",
+      "url": "https://www.hko.gov.hk/en/radiation/monitoring/primary_coolant_system.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["about 12 metres high", "about 290 degree C", "about 330 degree C"]
+    },
+    {
+      "id": "wna",
+      "title": "Nuclear Power Reactors",
+      "publisher": "World Nuclear Association",
+      "url": "https://world-nuclear.org/information-library/nuclear-power-reactors/overview/nuclear-power-reactors",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "a large reactor would have about 150-250 fuel assemblies",
+        "kept under about 150 times atmospheric pressure to prevent it boiling"
+      ]
+    }
+  ]
+}

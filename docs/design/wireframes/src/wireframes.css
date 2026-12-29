@@ -1,0 +1,202 @@
+/* Wireframes only. Real color, type and spacing come from the design tokens in issue #9. */
+:root {
+  --ink: #22262e;
+  --soft: #5d6470;
+  --line: #b9bec7;
+  --fill: #eef0f3;
+  --mid: #d5d9df;
+  --paper: #fff;
+  --mark: #b65a00;
+  --mark-fill: #fff1de;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f7f8f9;
+  color: var(--ink);
+  font-family: Inter, system-ui, sans-serif;
+  line-height: 1.35;
+}
+h1, h2, h3, p, ol, ul {
+  margin: 0;
+}
+.sheet {
+  display: inline-flex;
+  gap: 28px;
+  padding: 24px 28px 28px;
+}
+.sheet + .sheet {
+  border-top: 1px solid var(--line);
+}
+figure {
+  margin: 0;
+  width: 360px;
+}
+figure.wide {
+  width: 960px;
+}
+figcaption {
+  min-height: 70px;
+  font-size: 15px;
+  color: var(--soft);
+}
+figcaption b {
+  display: block;
+  color: var(--ink);
+  font-size: 18px;
+}
+
+/* A 360 by 640 frame is the smallest phone we design for. */
+.frame {
+  --hit: 48px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 640px;
+  overflow: hidden;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 22px;
+  font-size: 16px;
+}
+.wide .frame {
+  height: 560px;
+}
+.k2 { font-size: 21px; --hit: 64px; }
+.g35 { font-size: 18px; --hit: 56px; }
+.g68, .g912, .adult { font-size: 16px; }
+.frame small { font-size: 0.82em; color: var(--soft); }
+.frame.k2 small { font-size: 0.78em; }
+.frame h2 { font-size: 1.35em; line-height: 1.2; }
+.frame h3 { font-size: 1em; }
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 54px;
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--line);
+}
+header b { flex: 1; padding-left: 6px; font-size: 16px; }
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+}
+.body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  overflow: hidden;
+}
+.foot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px 14px;
+}
+.row { display: flex; gap: 8px; align-items: center; }
+.row > .btn { flex: 1; }
+.grow { flex: 1; min-width: 0; }
+.center { text-align: center; align-items: center; justify-content: center; }
+.push { margin-top: auto; }
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--hit);
+  padding: 4px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.15;
+}
+.btn.main { background: var(--ink); color: #fff; }
+.btn.quiet { border-color: transparent; text-decoration: underline; font-weight: 500; }
+.btn.left { justify-content: flex-start; text-align: left; font-weight: 500; }
+.on { border-color: var(--mark) !important; background: var(--mark-fill); box-shadow: inset 0 0 0 1px var(--mark); }
+.card { display: flex; flex-direction: column; gap: 4px; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 12px; }
+.card.row { flex-direction: row; gap: 10px; }
+.tag { align-self: flex-start; padding: 1px 8px; border: 1.5px solid var(--soft); border-radius: 99px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.why { color: var(--soft); font-size: 0.86em; }
+.grid { display: grid; grid-template-columns: repeat(var(--n, 2), 1fr); gap: 8px; }
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: calc(var(--hit) + 26px);
+  padding: 6px 4px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  text-align: center;
+  font-size: 0.86em;
+  line-height: 1.15;
+}
+.tile.short { min-height: var(--hit); }
+.say { display: flex; gap: 8px; align-items: center; }
+.say .icon { flex: none; padding: 7px; width: 40px; height: 40px; border: 2px solid var(--ink); border-radius: 50%; }
+.icon { width: 26px; height: 26px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.k2 .tile .icon { width: 38px; height: 38px; }
+.bar { position: relative; height: 10px; border-radius: 9px; background: var(--mid); }
+.bar i { display: block; height: 100%; border-radius: 9px; background: var(--ink); }
+.bar u { position: absolute; top: -4px; width: 3px; height: 18px; background: var(--mark); }
+.range { position: relative; height: 12px; border-radius: 9px; background: var(--fill); border: 1px solid var(--line); }
+.range i { position: absolute; top: 0; height: 100%; border-radius: 9px; background: var(--mid); }
+.range b { position: absolute; top: -3px; width: 4px; height: 16px; background: var(--ink); }
+.scene { position: relative; flex: none; background: var(--fill); border-bottom: 1px solid var(--line); overflow: hidden; }
+.card .scene, .pic .scene { border: 0; border-radius: 8px; }
+.scene > svg:not(.icon) { display: block; width: 100%; height: 100%; }
+.scene .icon { width: 44px; height: 44px; }
+.over { position: absolute; left: 10px; right: 10px; display: flex; gap: 8px; }
+.pill { padding: 5px 11px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 13.5px; font-weight: 600; }
+.pill.light { background: #fff; color: var(--ink); border: 1.5px solid var(--ink); }
+.note { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1.5px solid var(--mark); border-radius: 12px; background: var(--mark-fill); font-size: 0.92em; }
+.note .icon { color: var(--mark); }
+.sk { border-radius: 8px; background: var(--mid); }
+nav { display: flex; border-top: 1px solid var(--line); }
+nav span { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0 10px; font-size: 13px; color: var(--soft); }
+.k2 nav span { font-size: 17px; }
+nav .here { color: var(--ink); font-weight: 700; box-shadow: inset 0 3px var(--mark); }
+.avatar { width: 46px; height: 46px; border: 2px solid var(--ink); border-radius: 50%; background: var(--fill); display: grid; place-items: center; flex: none; }
+.scrim { position: absolute; inset: 0; background: rgb(34 38 46 / 55%); display: flex; align-items: flex-end; }
+.dialog { width: 100%; padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; background: #fff; border-radius: 20px 20px 0 0; }
+.field { min-height: var(--hit); display: flex; align-items: center; padding: 0 12px; border: 2px solid var(--ink); border-radius: 10px; }
+.split { display: flex; flex: 1; min-height: 0; }
+.split > .scene { flex: 1; height: auto !important; border: 0; border-right: 1px solid var(--line); }
+.split > .panel { width: 340px; display: flex; flex-direction: column; }
+.mark { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.mark .icon { width: 20px; height: 20px; }
+.out { display: flex; align-items: center; gap: 6px; min-height: 30px; text-decoration: underline; }
+.out .icon { width: 20px; height: 20px; }
+.frame table { width: 100%; border-collapse: collapse; }
+.frame th, .frame td { padding: 9px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+.seg { display: flex; flex: 1; border: 1.5px solid var(--ink); border-radius: 12px; overflow: hidden; }
+.seg span { flex: 1 1 auto; display: grid; place-items: center; min-height: 44px; padding: 0 4px; font-size: 13.5px; font-weight: 600; text-align: center; }
+.seg span + span { border-left: 1px solid var(--line); }
+.seg .on { background: var(--ink); color: #fff; box-shadow: none; }
+.body > .seg { flex: none; }
+.group { margin-bottom: -6px; font-size: 14px; }
+.tile.field-tile { justify-content: flex-start; min-height: 84px; }
+.field-tile .bar { width: 84%; height: 7px; margin: 3px 0; }
+.field-tile em { display: inline-flex; align-items: center; gap: 3px; font-size: 12.5px; font-style: normal; font-weight: 600; white-space: nowrap; }
+.field-tile em .icon { width: 16px; height: 16px; }
+.fits .icon { fill: currentColor; }
+.years { position: relative; height: 54px; }
+.years .track { position: relative; height: 12px; border: 1.5px dashed var(--soft); border-radius: 9px; }
+.years i { position: absolute; inset: 0 auto 0 0; border-radius: 9px 0 0 9px; background: var(--ink); }
+.years s { position: absolute; top: -5px; width: 3px; height: 20px; background: var(--mark); }
+.years span { position: absolute; top: 18px; font-size: 12.5px; color: var(--soft); line-height: 1.2; }
+.years span b { display: block; color: var(--ink); }
+.panel.edge { border-left: 1px solid var(--line); }

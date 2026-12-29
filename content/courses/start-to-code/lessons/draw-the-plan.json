@@ -1,0 +1,310 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "draw-the-plan",
+  "title": "Draw the plan",
+  "summary": "Read a flowchart with questions and loops.",
+  "skills": ["computing.algorithms.flowcharts"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-trace",
+        "type": "numeric",
+        "skills": ["computing.programming.variables"],
+        "prompt": "`n = 6`. Then `n = n * 2`. Then `n = n - 5`. What is in n?",
+        "answer": 7,
+        "hints": [
+          {
+            "text": "Write down n after each line.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6, then 12, then 7.",
+        "difficulty": 0.5,
+        "mistakes": [
+          {
+            "answer": 1,
+            "feedback": "You left out the second line."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "First the plan",
+      "body": "No one builds a house by putting one brick on another and hoping for the best. There is a plan first. What could the plan of a program look like?"
+    },
+    {
+      "id": "shapes",
+      "type": "image",
+      "title": "Four shapes",
+      "image": {
+        "src": "media/shapes.svg",
+        "alt": "Four shapes. Rounded: begin or end. Slanted: in or out. Rectangle: one step of work. Diamond: a yes-or-no question."
+      },
+      "body": "A **flowchart** is a drawing of the steps of a program. You follow the arrows. Each shape has a meaning. The slanted one is for what a person types, sees or hears. The diamond is a question that can be answered with yes or no. It is the only shape with two ways out.",
+      "sources": ["harper-flow"]
+    },
+    {
+      "id": "ticket",
+      "type": "image",
+      "title": "A machine for tickets",
+      "image": {
+        "src": "media/ticket-chart.svg",
+        "alt": "A flowchart. Start. Ask for the age. Is age less than 6? Yes: price = 0. No: price = 4. Both ways: show price. Stop."
+      },
+      "body": "A bus company wants a ticket machine. Children under 6 ride for free. All others pay \\$4. Put your finger on *start* and go through it for a child of 5. Then do it again for a person of 40. The sign `<` means *less than*."
+    },
+    {
+      "id": "bell",
+      "type": "image",
+      "title": "An arrow that goes back",
+      "image": {
+        "src": "media/bell-chart.svg",
+        "alt": "A flowchart. count = 0. Is count less than 3? No: stop. Yes: ring the bell, then count = count + 1, and back to the question."
+      },
+      "body": "An arrow can also go *back*. Then a part is done again: this is a **loop**. Here, a variable counts the rounds. How many times does the bell ring? When `count` is 0, 1 and 2, the answer is yes. When it is 3, the answer is no. So it rings 3 times."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A plant pot has a sensor. If the soil is dry, a pump should run for 5 seconds. Then the machine waits for an hour and looks again. It never stops. Which shapes do you need?",
+      "work": [
+        "A slanted shape: read the sensor.",
+        "A diamond: is the soil dry?",
+        "Yes: a rectangle, “run the pump for 5 seconds”. No: go on.",
+        "A rectangle, “wait for an hour”, and an arrow back to the sensor."
+      ],
+      "answer": "One slanted shape, one diamond, two rectangles and an arrow that goes back. There is a start, but no stop."
+    },
+    {
+      "id": "try-shape",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "shape-job",
+        "type": "match",
+        "skills": ["computing.algorithms.flowcharts"],
+        "prompt": "You draw a flowchart for a vending machine. Match each step with its shape.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Did the person pay enough?",
+            "right": "diamond"
+          },
+          {
+            "id": "p2",
+            "left": "Show “Thank you” on the screen.",
+            "right": "slanted shape"
+          },
+          {
+            "id": "p3",
+            "left": "Take 1 away from the number of drinks.",
+            "right": "rectangle"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one is a question? Which one is something that a person sees?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A question needs a diamond. Showing something is output. Working something out is a step.",
+        "difficulty": 0.45
+      },
+      "others": [
+        {
+          "id": "two-ways",
+          "type": "choice",
+          "skills": ["computing.algorithms.flowcharts"],
+          "prompt": "Why do two arrows leave a diamond?",
+          "options": [
+            {
+              "id": "a",
+              "text": "One is for yes and one is for no."
+            },
+            {
+              "id": "b",
+              "text": "One is for the start and one is for the stop.",
+              "feedback": "What is written in a diamond?"
+            },
+            {
+              "id": "c",
+              "text": "One is for the first round and one for the second.",
+              "feedback": "What is written in a diamond?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is written in a diamond?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The answer decides which way the program goes.",
+          "difficulty": 0
+        },
+        {
+          "id": "ticket-six",
+          "type": "choice",
+          "skills": ["computing.algorithms.flowcharts"],
+          "prompt": "Look at the flowchart. Someone who is *exactly* 6 buys a ticket. What does the machine show?",
+          "image": {
+            "src": "media/ticket-chart.svg",
+            "alt": "A flowchart. Start. Ask for the age. Is age less than 6? Yes: price = 0. No: price = 4. Both ways: show price. Stop."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "0",
+              "feedback": "Is 6 less than 6?"
+            },
+            {
+              "id": "b",
+              "text": "4"
+            },
+            {
+              "id": "c",
+              "text": "nothing",
+              "feedback": "Every way leads to “show price”."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is 6 less than 6?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6 is not less than 6. So the answer is no, and the price is 4.",
+          "difficulty": 1
+        }
+      ]
+    },
+    {
+      "id": "try-door",
+      "type": "check",
+      "title": "Follow the arrows",
+      "item": {
+        "id": "door-loop",
+        "type": "choice",
+        "skills": ["computing.algorithms.flowcharts"],
+        "prompt": "Look at the flowchart of a door. Someone types a wrong word twice, and then the right one. What happens?",
+        "image": {
+          "src": "media/door-chart.svg",
+          "alt": "A flowchart. Ask for the word. Is the word right? Yes: open the door, stop. No: beep, and back to asking."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "two beeps, then the door opens"
+          },
+          {
+            "id": "b",
+            "text": "one beep, then the door stays shut",
+            "feedback": "Where does the arrow go after a beep?"
+          },
+          {
+            "id": "c",
+            "text": "three beeps, then the door opens",
+            "feedback": "Does it beep for the right word?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Follow the arrows with your finger, once for each word.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After each wrong word, the door beeps and asks again. The third word is right.",
+        "difficulty": 0.5
+      },
+      "others": [
+        {
+          "id": "find-loop",
+          "type": "choice",
+          "skills": ["computing.algorithms.flowcharts"],
+          "prompt": "How can you see a loop in a flowchart?",
+          "options": [
+            {
+              "id": "a",
+              "text": "An arrow goes back to an earlier step."
+            },
+            {
+              "id": "b",
+              "text": "There is a rounded shape at the end.",
+              "feedback": "This shows the stop."
+            },
+            {
+              "id": "c",
+              "text": "All the arrows point down.",
+              "feedback": "Then each step is done once."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What must happen so that a step is done twice?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Going back means doing it again.",
+          "difficulty": 0.05
+        },
+        {
+          "id": "bell-never",
+          "type": "choice",
+          "skills": ["computing.algorithms.flowcharts"],
+          "prompt": "In the chart of the bell, someone forgets the step `count = count + 1`. What happens?",
+          "image": {
+            "src": "media/bell-chart.svg",
+            "alt": "A flowchart. count = 0. Is count less than 3? No: stop. Yes: ring the bell, then count = count + 1, and back to the question."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "The bell rings and never stops."
+            },
+            {
+              "id": "b",
+              "text": "The bell rings only one time.",
+              "feedback": "What is the answer to the question in round 2?"
+            },
+            {
+              "id": "c",
+              "text": "The bell does not ring at all.",
+              "feedback": "What is the answer in round 1?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is in `count` after each round?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "`count` stays 0, so the answer is always yes. This is called an *endless loop*.",
+          "difficulty": 1
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Try it on paper",
+      "body": "Draw a flowchart for something that you do each morning. Use at least one diamond. Can someone else follow it?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “From problem to plan”, you make a plan of your own."
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "any-shape-at-all",
+  "title": "Any shape at all",
+  "summary": "Cut shapes into triangles and rectangles, and find lengths on a grid.",
+  "skills": ["math.geometry.area-polygons"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-triangle",
+        "type": "numeric",
+        "skills": ["math.geometry.area-polygons"],
+        "prompt": "A triangle has a base of 10 inches and a height of 5 inches. What is its area in square inches?",
+        "answer": 25,
+        "unit": "square inches",
+        "hints": [
+          {
+            "text": "It is half of a parallelogram.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\frac{1}{2}$ × 10 × 5 = 25.",
+        "difficulty": 0.4,
+        "mistakes": [
+          {
+            "answer": 50,
+            "feedback": "That is the parallelogram. Take half."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "The wall of a barn",
+      "image": {
+        "src": "media/barn.svg",
+        "alt": "A wall: a rectangle, 10 wide and 6 high, with a triangle on top, 4 high."
+      },
+      "body": "You want to paint this wall of a barn. All lengths are in meters. There is no rule for “barn wall”. What can you do?"
+    },
+    {
+      "id": "split",
+      "type": "text",
+      "title": "Cut it into pieces",
+      "body": "Cut it into shapes that you know. The rectangle has 10 × 6 = 60. The triangle has the same base, 10, and it is 4 high: $\\frac{1}{2}$ × 10 × 4 = 20. Together, that is 80 square meters."
+    },
+    {
+      "id": "trapezoid",
+      "type": "image",
+      "title": "Two triangles",
+      "image": {
+        "src": "media/trapezoid.svg",
+        "alt": "A shape with two parallel sides, 12 at the bottom and 8 at the top, 5 high. A line from corner to corner makes two triangles."
+      },
+      "body": "A shape with one pair of parallel sides is a **trapezoid**. Cut it from corner to corner. Both triangles are 5 high. One has the base 12, and the other has the base 8. So the area is 30 + 20 = 50."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A tabletop is a trapezoid. Its parallel sides are 120 and 70 centimeters long, and they are 60 centimeters apart. What is its area?",
+      "work": [
+        "Triangle with the base 120: $\\frac{1}{2}$ × 120 × 60 = 3,600.",
+        "Triangle with the base 70: $\\frac{1}{2}$ × 70 × 60 = 2,100.",
+        "Together: 3,600 + 2,100 = 5,700."
+      ],
+      "answer": "5,700 square centimeters."
+    },
+    {
+      "id": "try-split",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "trapezoid-area",
+        "type": "numeric",
+        "skills": ["math.geometry.area-polygons"],
+        "prompt": "A trapezoid has parallel sides of 9 and 5 feet. They are 6 feet apart. What is its area in square feet?",
+        "answer": 42,
+        "unit": "square feet",
+        "hints": [
+          {
+            "text": "Cut it into two triangles. How high is each one?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\frac{1}{2}$ × 9 × 6 = 27, and $\\frac{1}{2}$ × 5 × 6 = 15. 27 + 15 = 42.",
+        "difficulty": 0.6,
+        "mistakes": [
+          {
+            "answer": 84,
+            "feedback": "You added two whole parallelograms. Each triangle is only half of one."
+          },
+          {
+            "answer": 54,
+            "feedback": "That is a rectangle of 9 by 6. It is too big."
+          },
+          {
+            "answer": 30,
+            "feedback": "That is a rectangle of 5 by 6. It is too small."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "small-house",
+          "type": "numeric",
+          "skills": ["math.geometry.area-polygons"],
+          "prompt": "A shape is made of a rectangle, 6 wide and 4 high, and a triangle on top of it. The triangle has the same base and is 3 high. What is the whole area?",
+          "answer": 33,
+          "hints": [
+            {
+              "text": "Work out the two pieces, one at a time.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6 × 4 = 24. $\\frac{1}{2}$ × 6 × 3 = 9. 24 + 9 = 33.",
+          "difficulty": 0.2,
+          "mistakes": [
+            {
+              "answer": 42,
+              "feedback": "You did not take half for the triangle."
+            },
+            {
+              "answer": 24,
+              "feedback": "That is only the rectangle."
+            }
+          ]
+        },
+        {
+          "id": "cut-corner",
+          "type": "numeric",
+          "skills": ["math.geometry.area-polygons"],
+          "prompt": "A tabletop is 12 by 9 inches. One corner is cut off, as in the picture. What is its area in square inches?",
+          "image": {
+            "src": "media/cut-corner.svg",
+            "alt": "A rectangle, 12 wide and 9 high, with the top right corner cut off. The missing triangle has sides of 4 and 3."
+          },
+          "answer": 102,
+          "unit": "square inches",
+          "hints": [
+            {
+              "text": "Start with the whole rectangle. What is missing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "12 × 9 = 108. The missing triangle is $\\frac{1}{2}$ × 4 × 3 = 6. 108 − 6 = 102.",
+          "difficulty": 0.95,
+          "mistakes": [
+            {
+              "answer": 96,
+              "feedback": "You took away a whole rectangle of 4 by 3. Only half of it is missing."
+            },
+            {
+              "answer": 108,
+              "feedback": "That is the whole rectangle. A corner is missing."
+            },
+            {
+              "answer": 114,
+              "feedback": "The corner is cut off, not added."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grid",
+      "type": "image",
+      "title": "Shapes on a grid",
+      "image": {
+        "src": "media/grid-room.svg",
+        "alt": "A rectangle on a grid: A (−4, −2), B (3, −2), C (3, 1), D (−4, 1)."
+      },
+      "body": "On a grid, the corners tell you the lengths. A is (−4, −2), and B is (3, −2). They are on the same level, so only the first numbers count: from −4 to 3, it is 4 + 3 = 7. From B to C, it is 2 + 1 = 3. So the area is 21 square units. Are both numbers on the *same* side of zero? Then subtract. From 2 to 7, it is 7 − 2 = 5."
+    },
+    {
+      "id": "try-grid",
+      "type": "check",
+      "title": "Use the corners",
+      "item": {
+        "id": "grid-triangle-area",
+        "type": "numeric",
+        "skills": ["math.geometry.area-polygons"],
+        "prompt": "What is the area of the triangle PQR, in square units?",
+        "image": {
+          "src": "media/grid-triangle.svg",
+          "alt": "A triangle on a grid: P at −2 and −1, Q at 4 and −1, R at 4 and 3."
+        },
+        "answer": 12,
+        "hints": [
+          {
+            "text": "How long are PQ and QR? Look at which side of zero the points are.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From P to Q, it is 2 + 4 = 6. From Q to R, it is 1 + 3 = 4. $\\frac{1}{2}$ × 6 × 4 = 12.",
+        "difficulty": 0.8,
+        "mistakes": [
+          {
+            "answer": 24,
+            "feedback": "That is the rectangle. The triangle is half of it."
+          },
+          {
+            "answer": 2,
+            "feedback": "You took 4 − 2 and 3 − 1. The points are on different sides of zero, so add: 2 + 4 and 1 + 3."
+          },
+          {
+            "answer": 4,
+            "feedback": "That is only the length of QR."
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Try it",
+      "body": "On grid paper, mark (−2, 1), (3, 1), (3, 4), (0, 6) and (−2, 4). Join them in order. Cut the shape in two different ways. Do you get the same area?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Unfold the box”. You will turn a solid into a flat shape."
+    }
+  ]
+}

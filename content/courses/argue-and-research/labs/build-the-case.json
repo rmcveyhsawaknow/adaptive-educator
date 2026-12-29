@@ -1,0 +1,224 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "build-the-case",
+  "minutes": 15,
+  "title": "Build the case",
+  "summary": "Choose the cards that make a strong and fair argument, and leave the weak ones on the desk.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["ela.writing.argument", "ela.writing.research"],
+  "difficulty": 1,
+  "goal": "The town of Lindale could start a tool library, a place where people borrow tools as they borrow books. Build the argument **for** it. Put one card on each chart. On “Claim” goes the sentence that says what the town should do, without looking back at any reasons. On “Reason 1: Tools cost a lot” and “Reason 2: Many would use it” goes evidence that fits the reason and that you can trust. On “The other side” goes a worry, told fairly. On “Our answer” goes the card that shows how this worry can be solved. On “Ending” goes the card that looks back at both reasons, says what should happen next, and adds no new reason. Five cards are left over.",
+  "materials": [
+    {
+      "id": "chart-claim",
+      "name": "Chart “Claim”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "chart-money",
+      "name": "Chart “Reason 1: Tools cost a lot”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "chart-use",
+      "name": "Chart “Reason 2: Many would use it”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "chart-other",
+      "name": "Chart “The other side”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "chart-answer",
+      "name": "Chart “Our answer”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "chart-end",
+      "name": "Chart “Ending”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "fan-club",
+      "name": "A tool fan club, on its own page: 97 of our 100 members want a tool library.",
+      "equipment": "card"
+    },
+    {
+      "id": "repairs",
+      "name": "That can happen. In the town of Marrow, a small fee has paid for all repairs, says its yearly report.",
+      "equipment": "card"
+    },
+    {
+      "id": "what-it-is",
+      "name": "A tool library is a place that lends out tools.",
+      "equipment": "card"
+    },
+    {
+      "id": "one-year",
+      "name": "Tools are costly, and many people would borrow them. So the town should try it for a year and see how well it works.",
+      "equipment": "card"
+    },
+    {
+      "id": "haters",
+      "name": "Some people are against it because they hate every new idea.",
+      "equipment": "card"
+    },
+    {
+      "id": "prices",
+      "name": "Hardware store price list, this year: A drill, a saw and a ladder cost $310 together.",
+      "equipment": "card"
+    },
+    {
+      "id": "famous",
+      "name": "And it would also make Lindale famous, so let us start right now.",
+      "equipment": "card"
+    },
+    {
+      "id": "should",
+      "name": "Lindale should open a tool library in the old fire station.",
+      "equipment": "card"
+    },
+    {
+      "id": "never",
+      "name": "Our tools will never break, as everyone knows.",
+      "equipment": "card"
+    },
+    {
+      "id": "worry",
+      "name": "Some people fear that tools will come back broken, and that the town will have to pay.",
+      "equipment": "card"
+    },
+    {
+      "id": "survey",
+      "name": "Town survey of 400 homes, chosen at random: 236 would borrow a tool this year.",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "build",
+      "title": "Build the argument",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-claim",
+          "instruction": "Which card says what the town should do, and where? Put it on the chart “Claim”.",
+          "action": "place",
+          "target": "should",
+          "to": "chart-claim",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Two cards say what should happen. Which one could open the argument?",
+          "feedback": "The chart “Claim” needs a sentence that says what the town should do. It does not look back at any reasons. Take this card off, and try another card or chart.",
+          "find": true
+        },
+        {
+          "id": "put-money",
+          "instruction": "Which card shows what people have to pay if they buy their tools? Put it where it belongs.",
+          "action": "place",
+          "target": "prices",
+          "to": "chart-money",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Where can you see prices, and who names them?",
+          "feedback": "The chart “Reason 1: Tools cost a lot” needs prices, and the name of the source. Take this card off, and try another card or chart.",
+          "find": true
+        },
+        {
+          "id": "put-use",
+          "instruction": "Two cards tell how many people want a tool library. Put the one that you can trust more where it belongs.",
+          "action": "place",
+          "target": "survey",
+          "to": "chart-use",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who was asked? Do these people stand for the whole town?",
+          "feedback": "The chart “Reason 2: Many would use it” needs numbers from people who stand for the whole town, not only for fans of tools. Take this card off, and try another card or chart.",
+          "find": true
+        },
+        {
+          "id": "put-other",
+          "instruction": "Two cards tell about people who are against it. Put the fair one where it belongs.",
+          "action": "place",
+          "target": "worry",
+          "to": "chart-other",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which card would these people agree with?",
+          "feedback": "The chart “The other side” needs a worry, told so that the people who have it would agree with it. Take this card off, and try another card or chart.",
+          "find": true
+        },
+        {
+          "id": "put-answer",
+          "instruction": "Two cards talk about whether broken tools are a problem. Put the better answer where it belongs.",
+          "action": "place",
+          "target": "repairs",
+          "to": "chart-answer",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which card says how the problem was solved, and how we know that?",
+          "feedback": "The chart “Our answer” needs a card that shows how the worry can be solved, and how we know it. Take this card off, and try another card or chart.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "Finish it",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-end",
+          "instruction": "Read your argument from the claim on. Which card ends it well? Put it where it belongs.",
+          "action": "place",
+          "target": "one-year",
+          "to": "chart-end",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which card comes back to the claim, and which one starts a new reason?",
+          "feedback": "The chart “Ending” needs a card that looks back at both reasons, says what should happen next, and adds no new reason. Take this card off, and try another card or chart.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 15,
+    "passScore": 0.7
+  }
+}

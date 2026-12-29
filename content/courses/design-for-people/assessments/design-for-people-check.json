@@ -1,0 +1,617 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "design-for-people-check",
+  "minutes": 27,
+  "title": "Show what you can do",
+  "summary": "Seventeen questions about needs, models and who gets in, and one hands-on task with a ticket machine.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-need",
+      "type": "choice",
+      "skills": ["computing.design.user-needs"],
+      "prompt": "Ali says: “I need a louder doorbell.” What need may be behind this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to own a new doorbell",
+          "feedback": "This is a thing. What is it for?"
+        },
+        {
+          "id": "b",
+          "text": "to have a loud house",
+          "feedback": "Ali wants to hear one thing only."
+        },
+        {
+          "id": "c",
+          "text": "to know when someone is there"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is a doorbell for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A light that flashes or a message on the phone could meet this need, too.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-ask",
+      "type": "choice",
+      "skills": ["computing.design.user-needs"],
+      "prompt": "A team plans a new school library. What should they say to learn the most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Tell me about your last visit there.”"
+        },
+        {
+          "id": "b",
+          "text": "“Do you like books?”",
+          "feedback": "You learn little from yes or no."
+        },
+        {
+          "id": "c",
+          "text": "“The old library is awful, don’t you think?”",
+          "feedback": "This pushes people toward an answer."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one makes people tell you a story?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It asks for a story about something that really happened.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "check-people",
+      "type": "match",
+      "skills": ["computing.design.user-needs"],
+      "prompt": "A museum plans a guide on a small screen. Match each visitor with what helps.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "a visitor who can’t see",
+          "right": "a voice that describes the objects"
+        },
+        {
+          "id": "p2",
+          "left": "a visitor who can’t hear",
+          "right": "captions for the films"
+        },
+        {
+          "id": "p3",
+          "left": "a visitor from another country",
+          "right": "a choice of languages"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does each visitor miss without help?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One guide can offer all three.",
+      "difficulty": 1.4,
+      "sources": ["w3c-principles"]
+    },
+    {
+      "id": "check-error",
+      "type": "choice",
+      "skills": ["computing.design.user-needs"],
+      "prompt": "Which message helps a user the most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Error 912”",
+          "feedback": "What should the user do now?"
+        },
+        {
+          "id": "b",
+          "text": "“No paper. Please call the desk.”"
+        },
+        {
+          "id": "c",
+          "text": "“Something went wrong!”",
+          "feedback": "What should the user do now?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one says what to do next?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says what is wrong and what to do.",
+      "difficulty": 0.9,
+      "sources": ["w3c-principles"]
+    },
+    {
+      "id": "check-reach",
+      "type": "choice",
+      "skills": ["computing.design.user-needs"],
+      "prompt": "All parts should be 15 to 48 inches above the floor. What has to move?",
+      "image": {
+        "src": "media/t-reach.svg",
+        "alt": "A machine with a scale in inches. From 15 to 48 is marked “easy to reach”. Screen at 44, card slot at 60, coin return at 10."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "the screen and the card slot",
+          "feedback": "The screen is at 44 inches."
+        },
+        {
+          "id": "b",
+          "text": "only the card slot",
+          "feedback": "Look at the lower end, too."
+        },
+        {
+          "id": "c",
+          "text": "the card slot and the coin return"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Check each part: is it between 15 and 48?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The card slot is at 60 inches, and the coin return is at 10. One is too high, and one is too low.",
+      "difficulty": 1.35,
+      "sources": ["access-reach"]
+    },
+    {
+      "id": "check-first",
+      "type": "choice",
+      "skills": ["computing.design.user-needs"],
+      "prompt": "Ten people test a game. Which problem do you fix first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One can’t start, because it needs sound."
+        },
+        {
+          "id": "b",
+          "text": "Seven say that level 2 is a little slow.",
+          "feedback": "That is a problem, but can they still play?"
+        },
+        {
+          "id": "c",
+          "text": "Nine would like more colors.",
+          "feedback": "This is a wish. Can they play without it?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which problem ends the game for someone?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It keeps a person out, and with this person everyone who can’t hear. Being stopped counts more than being slowed down.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "check-with",
+      "type": "choice",
+      "skills": ["computing.design.user-needs"],
+      "prompt": "A team without blind members builds an app for blind people. What is the best way to work?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Close your eyes and try it for a minute.",
+          "feedback": "A minute does not teach you what blind people know."
+        },
+        {
+          "id": "b",
+          "text": "Design it together with blind people."
+        },
+        {
+          "id": "c",
+          "text": "Read about it, and show it when it is done.",
+          "feedback": "Then it is too late for large changes."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who knows most about it? When should they come in?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People who live with it every day know what works. So they should be there from the start.",
+      "difficulty": 1.85
+    },
+    {
+      "id": "check-shapes",
+      "type": "match",
+      "skills": ["computing.design.model-3d"],
+      "prompt": "Match each move with what it does.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "add",
+          "right": "joins two solids"
+        },
+        {
+          "id": "p2",
+          "left": "cut",
+          "right": "takes one solid away from the other"
+        },
+        {
+          "id": "p3",
+          "left": "rotate",
+          "right": "turns a solid"
+        },
+        {
+          "id": "p4",
+          "left": "copy",
+          "right": "makes a second one"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one makes a hole?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With these four moves, you can build a great deal.",
+      "difficulty": 0.95,
+      "sources": ["freecad-manual"]
+    },
+    {
+      "id": "check-two",
+      "type": "choice",
+      "skills": ["computing.design.model-3d"],
+      "prompt": "How were these two shapes made?",
+      "image": {
+        "src": "media/t-shapes.svg",
+        "alt": "Shape 1 is a box with a round hole in the front. Shape 2 is a cylinder with a cone on top."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Both were added.",
+          "feedback": "Look at the hole in shape 1."
+        },
+        {
+          "id": "b",
+          "text": "1 was cut, 2 was added."
+        },
+        {
+          "id": "c",
+          "text": "1 was added, 2 was cut.",
+          "feedback": "Which one has a hole?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one has a hole?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Shape 1 is a box with a cylinder cut out. Shape 2 is a cylinder with a cone added on top.",
+      "difficulty": 1.05
+    },
+    {
+      "id": "check-tower",
+      "type": "numeric",
+      "skills": ["computing.design.model-3d"],
+      "prompt": "A box of 30 cm height stands on the floor. A cone of 20 cm height stands on it. How high is the tip of the cone, in cm?",
+      "answer": 50,
+      "unit": "cm",
+      "hints": [
+        {
+          "text": "Where does the cone start?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "30 + 20 = 50.",
+      "difficulty": 0.5,
+      "mistakes": [
+        {
+          "answer": 20,
+          "feedback": "The cone starts on top of the box."
+        },
+        {
+          "answer": 10,
+          "feedback": "Add the two heights."
+        }
+      ]
+    },
+    {
+      "id": "check-inside",
+      "type": "numeric",
+      "skills": ["computing.design.model-3d"],
+      "prompt": "A vase is 90 mm wide on the outside. Its wall should be 5 mm thick all around. How wide is the cylinder that you cut out, in mm?",
+      "answer": 80,
+      "unit": "mm",
+      "hints": [
+        {
+          "text": "How many times do you cross the wall from one side to the other?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There is a wall on both sides. 90 − 5 − 5 = 80.",
+      "difficulty": 1.4,
+      "mistakes": [
+        {
+          "answer": 85,
+          "feedback": "There is a wall on both sides."
+        },
+        {
+          "answer": 100,
+          "feedback": "The inside is smaller than the outside."
+        }
+      ]
+    },
+    {
+      "id": "check-build",
+      "type": "order",
+      "skills": ["computing.design.model-3d"],
+      "prompt": "You build the front of a birdhouse. A round door should go through a flat board and a ring on it. Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Make a flat box for the board."
+        },
+        {
+          "id": "b",
+          "text": "Add a flat cylinder to its front as the ring."
+        },
+        {
+          "id": "c",
+          "text": "Place a thinner, longer cylinder through ring and board."
+        },
+        {
+          "id": "d",
+          "text": "Cut this cylinder away."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What must be there before you can place the cylinder that cuts?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The cut comes last. A ring that is added after the cut would close the door.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-factors",
+      "type": "match",
+      "skills": ["computing.design.who-it-helps"],
+      "prompt": "A bank closes its offices and works only online. Match each person with what keeps them out.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Ed’s farm has no internet.",
+          "right": "network"
+        },
+        {
+          "id": "p2",
+          "left": "Mrs. Novak reads only Czech, and the website is in English.",
+          "right": "language"
+        },
+        {
+          "id": "p3",
+          "left": "Raj has a laptop, but no one has shown Raj how to use it.",
+          "right": "skills"
+        },
+        {
+          "id": "p4",
+          "left": "The website does not work with Kim’s screen reader.",
+          "right": "design"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is missing for each person?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each person needs something else, so one solution will not do for all.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "check-door",
+      "type": "choice",
+      "skills": ["computing.design.who-it-helps"],
+      "prompt": "A swimming pool sells tickets only by card. Which change lets the most people in?",
+      "options": [
+        {
+          "id": "a",
+          "text": "take cash as well"
+        },
+        {
+          "id": "b",
+          "text": "take more kinds of cards",
+          "feedback": "People without any card still can’t pay."
+        },
+        {
+          "id": "c",
+          "text": "sell tickets in an app",
+          "feedback": "Most apps need a card or a bank account, too."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who can’t pay by card?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Some people have no bank account.",
+      "difficulty": 0.9,
+      "sources": ["fdic-2023"]
+    },
+    {
+      "id": "check-affected",
+      "type": "choice",
+      "skills": ["computing.design.who-it-helps"],
+      "prompt": "A city tests cars without drivers. Who is affected and did not choose it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the people who ride in them",
+          "feedback": "They chose to get in."
+        },
+        {
+          "id": "b",
+          "text": "the company that builds them",
+          "feedback": "It decided to do this."
+        },
+        {
+          "id": "c",
+          "text": "people who cross the street"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who meets the cars without wanting to?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They share the street with the cars. So they should have a say, too.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "check-decision",
+      "type": "choice",
+      "skills": ["computing.design.who-it-helps"],
+      "prompt": "Delivery robots in a town beep all the time, so that blind people can hear them. People who sleep nearby complain. Which change helps both groups?",
+      "options": [
+        {
+          "id": "a",
+          "text": "no sound at all",
+          "feedback": "Then blind people can’t hear them."
+        },
+        {
+          "id": "b",
+          "text": "beep only when someone is near"
+        },
+        {
+          "id": "c",
+          "text": "a louder beep, but only by day",
+          "feedback": "What about blind people at night?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does each group need?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "When and how loudly it beeps is a design decision. Test the change with both groups.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "check-place",
+      "type": "choice",
+      "skills": ["computing.design.who-it-helps"],
+      "prompt": "In a made-up plan, drones could bring medicine to two places. The village is hours from a pharmacy. The city has one on every corner, and many homes lie under the route. Which judgment is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use them in both, because new is better.",
+          "feedback": "What does the city gain? Who hears the noise?"
+        },
+        {
+          "id": "b",
+          "text": "Use them in neither, because some complain.",
+          "feedback": "Then the village loses a real help."
+        },
+        {
+          "id": "c",
+          "text": "Start in the village, and ask in the city."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does each place gain, and what does it lose?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The same drone helps one place a lot and the other one little. In the city, the people under the route should be asked first.",
+      "difficulty": 1.85
+    },
+    {
+      "id": "check-machine",
+      "type": "task",
+      "skills": ["computing.design.user-needs"],
+      "prompt": "Find where a design fails a user, with no hints.",
+      "explanation": "Nia chose with the raised keys, so step 1 went well. Step 2 needs a coin, but the voice did not say so. A voice that says “Please put in a coin” helps. So does a sign with raised dots beside the slot.",
+      "difficulty": 1.4,
+      "points": 3,
+      "goal": "A team tests a ticket machine with Nia, who can’t see. She has a coin in her hand. With the headphones and the raised keys, she chooses a ticket. Then the voice is silent, and she waits. No ticket comes. Make the outer parts transparent. Set the first step that can’t happen until Nia does something more. Then look closely at the part that her fingers must find next.",
+      "materials": [
+        {
+          "id": "test-machine",
+          "name": "Ticket machine",
+          "equipment": "study-model",
+          "model": "ticket-machine"
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-machine-stage",
+          "title": "Where does it fail?",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the outer parts transparent.",
+              "action": "set",
+              "target": "test-machine",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the first step that can’t happen until Nia does something more.",
+              "action": "set",
+              "target": "test-machine",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 2
+              },
+              "feedback": "She has chosen. What does the machine need from her now?"
+            },
+            {
+              "id": "t-slot",
+              "instruction": "Look closely at the part that her fingers must find next.",
+              "action": "inspect",
+              "target": "test-machine-coin-slot",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "What is in her hand, and where does it go?",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

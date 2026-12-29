@@ -1,0 +1,191 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-the-car-tells-you",
+  "title": "What the car tells you",
+  "summary": "Use what you hear, feel and measure to find a fault, one test at a time.",
+  "skills": ["practical.tools.troubleshoot"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-force",
+        "type": "numeric",
+        "skills": ["science.forces.pressure"],
+        "prompt": "The pedal pushes with 600 N on a piston of 6 cm². The piston in the caliper has 24 cm². With how many newtons does it press?",
+        "answer": 2400,
+        "unit": "N",
+        "hints": [
+          {
+            "text": "First find the pressure in the fluid.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "600 ÷ 6 = 100 N on each cm². 100 × 24 = 2,400 N.",
+        "difficulty": 0.9,
+        "sources": ["illinois"],
+        "mistakes": [
+          {
+            "answer": 600,
+            "feedback": "The pressure is the same on both sides, not the force."
+          },
+          {
+            "answer": 100,
+            "feedback": "This is the push on each cm²."
+          },
+          {
+            "answer": 150,
+            "feedback": "You multiplied by 6 and divided by 24. Turn it around."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Soft every Monday",
+      "body": "“My front tire is soft again,” says Ana. “I put air in it every Monday.” Her brother says: “Buy a new tire.” Her aunt says: “Buy a new valve.” Both cost money. How can she find out who is right before she buys anything?"
+    },
+    {
+      "id": "listen",
+      "type": "text",
+      "title": "Noise, feel, and when",
+      "body": "A car tells you a lot. Write down *what* happens, and *when*:\n\n- **A high squeal while you drive.** On many pads, a small metal tab touches the disc when the pad is mostly worn. It is there to warn you. The squeal may stop for a moment when you brake.\n- **Grinding.** The pad may be gone, and metal rubs on metal.\n- **The car pulls to one side.** One brake or one tire may work harder than the other.\n- **A soft pedal.** Think of air, or of a leak.\n- **Shaking.** Only when you brake? Look at the discs first. At one speed, without the brake? Look at the wheels first.\n\nBrakes are a job for a trained mechanic. Your job is to notice, to say it, and not to drive on.",
+      "sources": ["haynes-pads", "aaa-brakes"]
+    },
+    {
+      "id": "one-test",
+      "type": "text",
+      "title": "One test at a time",
+      "body": "Now to the soft tire. The rule from “Find the fault” still holds: *one test at a time*, the simplest one first.\n\n1. Measure the pressure when the tire is cold. The car should not have been driven for three hours. Warm air presses harder, and would fool you.\n2. Fill the tire to the number on the label in the door frame. The number on the tire itself is not the one you want.\n3. Brush soapy water on the valve. Bubbles? The leak is there. No bubbles? Go on.\n4. Do the same with the tread, and then with the edge of the wheel.",
+      "sources": ["nhtsa", "nhtsa-pdf", "schwab"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Ana’s label says 33 psi. All four tires were at 33 last Monday. Today, cold, she reads 33, 33, 33 and 27. Soapy water makes bubbles at the valve of the soft tire, and nowhere else. What does she buy?",
+      "work": [
+        "Three tires kept their air. So it is not the weather, and the gauge is good.",
+        "One tire lost 6 psi in a week. So it has a leak.",
+        "The bubbles show the place: the valve. The tread and the edge are tight."
+      ],
+      "answer": "A new valve, and not a new tire. Then she measures again a week later. Only this proves that the fault is gone."
+    },
+    {
+      "id": "try-fault",
+      "type": "check",
+      "title": "What do you test first?",
+      "item": {
+        "id": "all-four",
+        "type": "choice",
+        "skills": ["practical.tools.troubleshoot"],
+        "prompt": "On a cold morning, *all four* tires show 3 psi less than a week ago. What do you think of first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Four nails, one in each tire.",
+            "feedback": "Four faults at the same moment are rare."
+          },
+          {
+            "id": "b",
+            "text": "One cause that acts on all four."
+          },
+          {
+            "id": "c",
+            "text": "A leak in the valve of the front left tire.",
+            "feedback": "This would explain only one of them."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do all four tires share?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All four changed by the same amount. Cold air presses less. Fill them, and measure again next week.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "when-squeal",
+          "type": "choice",
+          "skills": ["practical.tools.troubleshoot"],
+          "prompt": "A car squeals while it drives. Each time the driver brakes, the sound stops for a moment. Where do you look first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "at the brake pads"
+            },
+            {
+              "id": "b",
+              "text": "at the tire pressure",
+              "feedback": "Tire pressure does not change when you brake."
+            },
+            {
+              "id": "c",
+              "text": "at the engine oil",
+              "feedback": "The oil has nothing to do with the brake."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What changes at the moment when the sound stops?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The sound changes with the brake. So the cause is most likely there.",
+          "difficulty": 1.2,
+          "sources": ["haynes-pads"]
+        },
+        {
+          "id": "swap-test",
+          "type": "choice",
+          "skills": ["practical.tools.troubleshoot"],
+          "prompt": "The gauge at the gas station shows 20 psi for a tire that looks fine. The label says 33. What is the best next test?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Let air into the tire until the gauge shows 33.",
+              "feedback": "If the gauge is wrong, the tire gets far too full."
+            },
+            {
+              "id": "b",
+              "text": "Buy a new tire, because 20 is dangerous.",
+              "feedback": "You do not know yet if the tire is the fault."
+            },
+            {
+              "id": "c",
+              "text": "Measure the same tire with another gauge."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What two things could be wrong here?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The tire or the gauge can be wrong. A second gauge changes just one thing.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "tires",
+      "type": "text",
+      "title": "Once a month",
+      "body": "Too little air is more than a small fault. The tire bends more, and gets hot. It can burst while you drive. NHTSA, the US office for road safety, says to check all tires *once a month*, and the spare tire, too.\n\nLook at the grooves as well. When the tread is worn down to 2/32 inch, the tire has to be replaced. You can check with a penny. Put it into a groove with Lincoln’s head down. Can you see the top of his head? Then it is time for new tires.",
+      "sources": ["nhtsa", "nhtsa-pdf"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Oil, and a job that is checked”, you end a job so that you can trust it."
+    }
+  ]
+}

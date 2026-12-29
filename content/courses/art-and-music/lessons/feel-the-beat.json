@@ -1,0 +1,267 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "feel-the-beat",
+  "title": "Feel the beat",
+  "summary": "Find the steady beat, and keep it while you clap a rhythm.",
+  "skills": ["arts.music.steady-beat"],
+  "modalities": ["read", "watch", "listen", "interact"],
+  "minutes": 8,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-because",
+        "type": "choice",
+        "skills": ["arts.responding.describe-art"],
+        "prompt": "“The picture feels cold because …” Which ending is a proof?",
+        "options": [
+          {
+            "id": "a",
+            "text": "… I do not like winter.",
+            "feedback": "That tells about you."
+          },
+          {
+            "id": "b",
+            "text": "… it is old.",
+            "feedback": "An old picture can feel warm."
+          },
+          {
+            "id": "c",
+            "text": "… all its colors are blue and white."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one can you point at?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Everyone can see the colors in the picture.",
+        "difficulty": -0.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Bump, bump, bump",
+      "body": "Put two fingers on the side of your neck. Can you feel it? Bump, bump, bump. Your heart keeps going, again and again. Music has something like a heart, too."
+    },
+    {
+      "id": "beat-picture",
+      "type": "image",
+      "title": "See it first",
+      "image": {
+        "src": "media/beat-dots.svg",
+        "alt": "Two rows of dots. In the upper row, all dots are the same distance apart. In the lower row, some are close together and some far apart."
+      },
+      "body": "Look at the dots. Each dot is a clap. In which row can you tell where the next dot comes?"
+    },
+    {
+      "id": "beat",
+      "type": "narrated",
+      "title": "The steady beat",
+      "transcript": "Listen to eight claps, or tap along the upper row of dots. The time from each clap to the next one is always the same. Clap, clap, clap, clap, clap, clap, clap, clap. This is a **steady beat**. Clap along!",
+      "audio": {
+        "src": "media/steady.mp3"
+      },
+      "sources": ["cuny-elements"]
+    },
+    {
+      "id": "not-steady",
+      "type": "narrated",
+      "title": "What went wrong?",
+      "transcript": "Now listen again. Some claps come too soon, and some too late. Clap, clap-clap … clap-clap …… clap-clap. You cannot march to this. The beat is not steady.",
+      "audio": {
+        "src": "media/not-steady.mp3"
+      }
+    },
+    {
+      "id": "tempo",
+      "type": "narrated",
+      "title": "Fast or slow",
+      "transcript": "A beat can be fast or slow. First you hear eight fast claps. Then you hear four slow ones. Both are steady. How fast the beat goes is called the **tempo**.",
+      "audio": {
+        "src": "media/fast-slow.mp3"
+      },
+      "sources": ["cuny-elements"]
+    },
+    {
+      "id": "metronome",
+      "type": "scene",
+      "title": "A machine for the beat",
+      "cue": "focus",
+      "target": "metronome",
+      "model": "metronome",
+      "view": "complete",
+      "step": "slow",
+      "body": "This is a **metronome**. Musicians use it to practice with a steady beat. Its arm swings from side to side, and it clicks each time. The four blue dots show four slow clicks.",
+      "sources": ["wiki-metronome"]
+    },
+    {
+      "id": "rhythm",
+      "type": "text",
+      "title": "Beat and rhythm",
+      "body": "A song has more sounds than its beat. Say “ap-ple, pear, ap-ple, pear”. Some sounds are short, and some are long. This pattern of long and short sounds is the **rhythm**. Your feet can keep the beat while your hands clap the rhythm. You can also tap, nod or roll to the beat.",
+      "sources": ["omt-rhythm"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How can Tala learn a new rhythm from her drum teacher?",
+      "work": [
+        "First she listens, and does not play.",
+        "Then her feet step the steady beat.",
+        "She claps the rhythm on top. If she gets lost, her feet still keep the beat."
+      ],
+      "answer": "Listen first. Then keep the beat with your feet, and echo the rhythm with your hands."
+    },
+    {
+      "id": "try-steady",
+      "type": "check",
+      "title": "Steady or not?",
+      "item": {
+        "id": "which-steady",
+        "type": "choice",
+        "skills": ["arts.music.steady-beat"],
+        "prompt": "Which one has a steady beat?",
+        "options": [
+          {
+            "id": "a",
+            "text": "raindrops from a tree",
+            "feedback": "Some come soon, and some come late."
+          },
+          {
+            "id": "b",
+            "text": "a ticking clock"
+          },
+          {
+            "id": "c",
+            "text": "cars that drive by",
+            "feedback": "Nobody knows when the next one comes."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where do you know when the next sound comes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A clock ticks again and again, with the same time in between.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "faster-song",
+          "type": "choice",
+          "skills": ["arts.music.steady-beat"],
+          "prompt": "The drummer plays the beat faster. What do the dancers do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They step faster."
+            },
+            {
+              "id": "b",
+              "text": "They stop.",
+              "feedback": "The beat still goes on."
+            },
+            {
+              "id": "c",
+              "text": "They sing higher.",
+              "feedback": "The beat got faster, not higher."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do feet do with the beat?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The steps follow the beat.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "claps-between",
+          "type": "choice",
+          "skills": ["arts.music.steady-beat"],
+          "prompt": "Your feet step a steady beat. Your hands clap two times for each step. What are your hands doing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They make the beat slower.",
+              "feedback": "Your feet still step as before."
+            },
+            {
+              "id": "b",
+              "text": "They broke the beat.",
+              "feedback": "The beat goes on in your feet."
+            },
+            {
+              "id": "c",
+              "text": "They clap a rhythm on top of the beat."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What did your feet do? Did that change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The beat stays the same. The hands can do something else on top of it.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "try-echo",
+      "type": "check",
+      "title": "Be an echo",
+      "item": {
+        "id": "learn-echo",
+        "type": "order",
+        "skills": ["arts.music.steady-beat"],
+        "prompt": "You want to echo a rhythm. Put the steps in order.",
+        "entries": [
+          {
+            "id": "listen",
+            "text": "Stay still and listen to all of it."
+          },
+          {
+            "id": "feet",
+            "text": "Now start the beat with your feet or fingers."
+          },
+          {
+            "id": "clap",
+            "text": "Clap the rhythm while the beat keeps going."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What must you do before you can copy something?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First you listen, so you know the rhythm. Then the beat starts. The rhythm goes on top.",
+        "difficulty": -2.8
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Try it out",
+      "body": "Play a song that you like. You can also put a hand on a speaker or a drum and feel it. Move to its beat. Then clap how the words go. Can you do both at once?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you open a metronome yourself. After that, you learn to write a rhythm down, so that others can play it."
+    }
+  ]
+}

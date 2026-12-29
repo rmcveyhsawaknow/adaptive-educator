@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "ai-reads-xrays",
+  "title": "For whom does the AI tool fail?",
+  "industry": "healthcare",
+  "skills": ["computing.data.judge-ai"],
+  "scenario": "A clinic tests an AI tool that marks broken bones on X-rays. It learned mostly from adults. The clinic treats children too, and the tool is right for 95 of 100 adults but only for 60 of 100 children.",
+  "input": {
+    "ask": "How many of 100 patients are children?",
+    "options": [
+      {
+        "label": "0 children",
+        "result": 95,
+        "familiar": 95,
+        "says": "For this clinic, the number on the box is true."
+      },
+      {
+        "label": "10 children",
+        "result": 91.5,
+        "familiar": 95,
+        "says": "The total still looks good. It hides that the tool fails for one group."
+      },
+      {
+        "label": "50 children",
+        "result": 77.5,
+        "familiar": 95,
+        "says": "The average drops, and the parents would like to know why."
+      },
+      {
+        "label": "90 children",
+        "result": 63.5,
+        "familiar": 95,
+        "says": "In a clinic for children, the tool is hardly of use."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Pictures read right",
+    "unit": "of 100"
+  },
+  "method": {
+    "name": "Test each group",
+    "about": "Try the tool on your own patients, and look at each group alone."
+  },
+  "familiar": {
+    "name": "Trust the box",
+    "about": "Take the number that the maker prints."
+  },
+  "leavesOut": [
+    "A doctor has to check every picture anyway.",
+    "More pictures of children can make the tool better."
+  ],
+  "numbers": "made-up"
+}

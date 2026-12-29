@@ -1,0 +1,217 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-far-to-trust",
+  "title": "How far to trust it",
+  "summary": "Judge a source by who made it, why, and how they know.",
+  "skills": ["social-studies.inquiry.evaluate-sources"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-false-conflict",
+        "type": "choice",
+        "skills": ["ela.informational.conflicting-texts"],
+        "prompt": "**Text 1:** “The library lent out 9,000 items in 2023.” **Text 2:** “In 2023 people borrowed 6,000 books from the library.” What do you check first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Which text has the larger number",
+            "feedback": "Larger does not mean better."
+          },
+          {
+            "id": "b",
+            "text": "Which of the two texts sounds more serious and careful",
+            "feedback": "Tone tells you nothing about the count."
+          },
+          {
+            "id": "c",
+            "text": "Whether “items” and “books” mean the same"
+          },
+          {
+            "id": "d",
+            "text": "Who wrote the longer text",
+            "feedback": "Length tells you nothing about the count."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Do both texts count the same thing?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A library also lends movies, games and more. If items are more than books, both numbers can be true.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A famous sentence",
+      "body": "“The Great Wall of China is the only thing built by people that you can see from the Moon.” Maybe you have heard this. How could you find out if it is true?"
+    },
+    {
+      "id": "ask",
+      "type": "text",
+      "title": "Three questions for a source",
+      "body": "Ask three things about a source:\n\n- *Who* made it, and how do they know?\n\n- *Why* did they make it? To inform, to sell, to win you over?\n\n- *Does it fit* my question? A good source about one thing can be useless for another."
+    },
+    {
+      "id": "sideways",
+      "type": "image",
+      "title": "Read sideways",
+      "image": {
+        "src": "media/sideways.svg",
+        "alt": "In the middle, the page you found. Lines lead to another newspaper, an office that counts things, a page about the author, and the first source."
+      },
+      "body": "People who check facts for a living do not stay on a page for long. They leave it and look at what *others* say about it. This is called **lateral reading**, which means reading sideways.",
+      "sources": ["edutopia-lateral"]
+    },
+    {
+      "id": "wall",
+      "type": "example",
+      "title": "The famous sentence, checked",
+      "problem": "Is the Great Wall visible from the Moon?",
+      "work": [
+        "Leave the page with the sentence. Look for someone who has been there.",
+        "NASA writes that the story is older than space travel: it dates back to at least 1938. So nobody could have known it from their own eyes.",
+        "Alan Bean, an astronaut of Apollo 12, said that nothing made by people can be seen from there.",
+        "Read on in another place. Scientific American comes to the same answer. Even from close above Earth the wall is hard to see, since it has nearly the color of the land around it."
+      ],
+      "answer": "No. An old story is not evidence, however often it is repeated.",
+      "sources": ["nasa-wall", "sciam-wall"]
+    },
+    {
+      "id": "interest",
+      "type": "text",
+      "title": "Someone who wants something",
+      "body": "A source with an interest is not worthless. The bike club wants the path to look good, but its numbers may be right. Ask who counted, and how. Then look for a source that wants something else, or nothing at all. If both agree, you can be surer."
+    },
+    {
+      "id": "try-source",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "energy-bar",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.evaluate-sources"],
+        "prompt": "You want to know if the energy bar “Zipp” helps runners. Which source should you trust **most** for this question?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The website of Zipp, with a report on 200 happy runners",
+            "feedback": "Who made it, and what do they want? How were the 200 chosen?"
+          },
+          {
+            "id": "b",
+            "text": "An Olympic runner who eats it in an ad",
+            "feedback": "The runner is an expert at running, but is paid by the maker."
+          },
+          {
+            "id": "c",
+            "text": "A newspaper article about how the bar is made",
+            "feedback": "It may be reliable. But does it fit your question?"
+          },
+          {
+            "id": "d",
+            "text": "A university test that compared two groups of runners for a month"
+          }
+        ],
+        "answer": "d",
+        "hints": [
+          {
+            "text": "Who gains something if you believe it? And which source fits the question?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The testers compare two groups, and a university does not sell the bar. You should still ask who paid for the test. The newspaper may be right, but it answers another question.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "fit-question",
+          "type": "choice",
+          "skills": ["social-studies.inquiry.evaluate-sources"],
+          "prompt": "The diary of a baker from 1890 is real and carefully kept. For which question is it a **good** source?",
+          "options": [
+            {
+              "id": "a",
+              "text": "What did one baker’s day look like?"
+            },
+            {
+              "id": "b",
+              "text": "How many bakers were there in the whole country?",
+              "feedback": "Could one baker know that?"
+            },
+            {
+              "id": "c",
+              "text": "How do people bake bread today?",
+              "feedback": "The diary is from 1890."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What could this person know from their own life?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The baker wrote down their own days. That says little about a whole country, and nothing about today.",
+          "difficulty": 0.85
+        },
+        {
+          "id": "chain",
+          "type": "choice",
+          "skills": ["social-studies.inquiry.evaluate-sources"],
+          "prompt": "Ten news sites say that a town will close its zoo. Each one names another of the ten as its source. How strong is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Very strong, as ten sites are more than one or two sites",
+              "feedback": "Do ten sites know it, or do they repeat each other?"
+            },
+            {
+              "id": "b",
+              "text": "Worthless, so the zoo will stay open",
+              "feedback": "Weak evidence for a claim does not show the opposite."
+            },
+            {
+              "id": "c",
+              "text": "Weak, until one of them names the town or the zoo"
+            },
+            {
+              "id": "d",
+              "text": "Fairly strong, as each one names a source",
+              "feedback": "Follow the names. Where do they end?"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Follow the chain. Where does it end?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The sites point at each other in a circle. Nobody shows how they know it. Ask the town or the zoo, or look for their own statement.",
+          "difficulty": 1.85
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "You agree with a post, and it makes you feel good. Why is that a moment to be careful?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You can weigh evidence alone. It works better with others. Next: how to talk about it."
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "from-moons-to-galaxies",
+  "title": "From moons to galaxies",
+  "summary": "Describe what gravity holds together, from small to huge.",
+  "skills": ["science.earth.solar-system"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-orbit",
+        "type": "choice",
+        "skills": ["science.earth.solar-system"],
+        "prompt": "Why does Earth not fall *into* the Sun?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is moving fast sideways."
+          },
+          {
+            "id": "b",
+            "text": "The Sun does not pull it.",
+            "feedback": "The Sun pulls it all the time."
+          },
+          {
+            "id": "c",
+            "text": "Other planets hold it back.",
+            "feedback": "Their pull is far too weak."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What two things does an orbit need?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The pull only bends its path, because Earth keeps moving.",
+        "difficulty": 0.75
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Sitting still?",
+      "body": "You are sitting still. Really? Earth spins. It also flies around the Sun. And the Sun flies through space at about half a million miles an hour, and takes us along. Where are we going?",
+      "sources": ["wsu-galaxy", "nasa-sun"]
+    },
+    {
+      "id": "system",
+      "type": "text",
+      "title": "The Sun’s family",
+      "body": "The Sun has about 99.8% of all the mass in the **solar system**. So its gravity controls the solar system. Eight planets go around it. So do **asteroids**, which are chunks of rock, and **comets**, which are mostly ice. Many planets have moons, held by the planet’s own gravity.",
+      "sources": ["nasa-sun", "nasa-system", "nasa-comets"]
+    },
+    {
+      "id": "galaxy",
+      "type": "image",
+      "title": "Our galaxy",
+      "image": {
+        "src": "media/galaxy.svg",
+        "alt": "A spiral of many stars with a bright center. A dot between center and edge is marked: our Sun."
+      },
+      "body": "The Sun is one of a huge number of stars in the Milky Way, maybe 400 billion. That is our **galaxy**: a huge group of stars, gas and dust. Gravity holds it together, too. The Sun goes around its center once in about 230 million years. (This is a drawing. We are inside, so nobody can take a picture like this.)",
+      "sources": ["nasa-galaxies", "nasa-sun", "wsu-galaxy"]
+    },
+    {
+      "id": "who-pulls",
+      "type": "text",
+      "title": "The same rule",
+      "body": "What pulls on the Sun? Not one single thing, but *all* the mass in the galaxy together. Each star pulls on all the others. The same rule works everywhere: things with mass attract each other.",
+      "sources": ["wsu-galaxy"]
+    },
+    {
+      "id": "how-formed",
+      "type": "text",
+      "title": "Gravity builds",
+      "body": "Gravity also builds. In a cloud of gas and dust, small clumps pull in more and more. That is how stars and planets form. It also explains why large worlds are round. Gravity pulls everything toward the middle."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A layer of rock is 460 million years old. How many times has the Sun gone around the galaxy since then?",
+      "work": ["One trip takes about 230 million years.", "460 ÷ 230 = 2."],
+      "answer": "About twice.",
+      "sources": ["nasa-sun"]
+    },
+    {
+      "id": "try-hold",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "galaxy-holds",
+        "type": "choice",
+        "skills": ["science.earth.solar-system"],
+        "prompt": "What keeps the stars of a galaxy together?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the light of the stars",
+            "feedback": "Light flies away in all directions."
+          },
+          {
+            "id": "b",
+            "text": "the empty space around the stars",
+            "feedback": "Empty space does not hold anything."
+          },
+          {
+            "id": "c",
+            "text": "the gravity of all its mass"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What pulls on everything with mass?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All the stars, gas and dust pull on each other.",
+        "difficulty": 0.95,
+        "sources": ["nasa-galaxies"]
+      },
+      "others": [
+        {
+          "id": "who-around",
+          "type": "match",
+          "skills": ["science.earth.solar-system"],
+          "prompt": "What goes around what? Match.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "the Moon",
+              "right": "Earth"
+            },
+            {
+              "id": "p2",
+              "left": "Earth",
+              "right": "the Sun"
+            },
+            {
+              "id": "p3",
+              "left": "the Sun",
+              "right": "the center of the galaxy"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Go from small to large.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each one is held by the gravity of a larger mass.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "why-sun-rules",
+          "type": "choice",
+          "skills": ["science.earth.solar-system"],
+          "prompt": "Jupiter pulls on Earth, too. It is always at least 4 times as far from Earth as the Sun is. Why does Earth go around the Sun, and not around Jupiter?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Jupiter is made of gas, and gas has no gravity.",
+              "feedback": "Everything with mass has gravity, and so does gas."
+            },
+            {
+              "id": "b",
+              "text": "The Sun has far more mass and is closer to us."
+            },
+            {
+              "id": "c",
+              "text": "Jupiter spins too fast.",
+              "feedback": "Spinning does not change the pull."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Compare the mass and the distance of both.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "More mass and a smaller distance both make the pull of the Sun much stronger.",
+          "difficulty": 1.35,
+          "sources": ["nssdc-facts", "sp-gravity"]
+        }
+      ]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "Small to huge",
+      "item": {
+        "id": "order-size",
+        "type": "order",
+        "skills": ["science.earth.solar-system"],
+        "prompt": "Put them in order, from smallest to largest.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "the Moon"
+          },
+          {
+            "id": "b",
+            "text": "Earth"
+          },
+          {
+            "id": "c",
+            "text": "the Sun"
+          },
+          {
+            "id": "d",
+            "text": "the solar system"
+          },
+          {
+            "id": "e",
+            "text": "the Milky Way"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one contains the others?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each one is far larger than the one before.",
+        "difficulty": 0.8
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your address in space",
+      "body": "Write your address in space. Start with your country and your planet. What comes next? Go on as far as you can. (Leave out your name and your street.)"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A model on the road”. How big would the solar system be if Earth were a pea?"
+    }
+  ]
+}

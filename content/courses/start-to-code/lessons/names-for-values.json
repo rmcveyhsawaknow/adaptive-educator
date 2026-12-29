@@ -1,0 +1,277 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "names-for-values",
+  "title": "Names for values",
+  "summary": "Keep numbers, words and yes-or-no facts in a program.",
+  "skills": ["computing.programming.variables"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "What the game remembers",
+      "body": "A game shows your name, your points and how many lives you have left. You close your eyes for a second, and the points have gone up. Where does the game keep all of this?"
+    },
+    {
+      "id": "variable",
+      "type": "text",
+      "title": "A name with a value",
+      "body": "A program keeps a value under a name. This is called a **variable**, because the value can vary (change). `score = 10` puts the value 10 under the name `score`. The equals sign here is an order: *put the right side into the name on the left side*. It is not a question.",
+      "sources": ["py-intro"]
+    },
+    {
+      "id": "code",
+      "type": "image",
+      "title": "Your first program",
+      "image": {
+        "src": "media/first.svg",
+        "alt": "Code (in = indented). 1: score = 10. 2: name = \"Ada\". 3: game_over = False. 4: print(name). 5: print(score)."
+      },
+      "body": "This is **Python**, a programming language. The computer reads one line after the other. `print` shows a value on the screen. So this program shows `Ada` and then `10`.",
+      "sources": ["py-intro"]
+    },
+    {
+      "id": "types",
+      "type": "text",
+      "title": "Three kinds of values",
+      "body": "Values come in different kinds, called **data types**.\n\n- *Numbers*, such as `10` or `2.5`, are for counting and measuring.\n- *Text*, such as `\"Ada\"`, stands in quotation marks. Programmers call it a **string**.\n- *True or false*: `True` and `False` are for facts that are right or wrong, such as `game_over`. They are called **Booleans**.\n\nA good name says what is inside: `lives` is better than `x`.",
+      "sources": ["py-intro", "py-types"]
+    },
+    {
+      "id": "join",
+      "type": "image",
+      "title": "Why 3 + 4 can be 34",
+      "image": {
+        "src": "media/join.svg",
+        "alt": "Code (in = indented). 1: x = \"3\". 2: y = \"4\". 3: print(x + y)."
+      },
+      "body": "The type matters. With numbers, `3 + 4` is 7. But here the marks make `x` and `y` text. For text, `+` means *put together*. So this program shows `34`!",
+      "sources": ["py-intro"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A bakery in Lima, Peru, wants an app for orders. Which variables could it need, and of which type?",
+      "work": [
+        "Who ordered? `customer = \"Rosa\"`: text.",
+        "How many rolls? `rolls = 12`: a number.",
+        "Is it paid? `paid = False`: true or false."
+      ],
+      "answer": "Three variables with three types. When Rosa pays, the app runs `paid = True`."
+    },
+    {
+      "id": "try-types",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "which-type",
+        "type": "match",
+        "skills": ["computing.programming.variables"],
+        "prompt": "Match each value with its data type.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "`\"12 Oak Street\"`",
+            "right": "text"
+          },
+          {
+            "id": "p2",
+            "left": "`12`",
+            "right": "number"
+          },
+          {
+            "id": "p3",
+            "left": "`True`",
+            "right": "true or false"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Where are quotation marks?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The quotation marks make the first one text, even if there is a number in it.",
+        "difficulty": 0.5
+      },
+      "others": [
+        {
+          "id": "assign",
+          "type": "choice",
+          "skills": ["computing.programming.variables"],
+          "prompt": "What does `lives = 3` do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It asks if lives is 3.",
+              "feedback": "The equals sign is an order here."
+            },
+            {
+              "id": "b",
+              "text": "It puts 3 under the name lives."
+            },
+            {
+              "id": "c",
+              "text": "It shows a 3 on the screen.",
+              "feedback": "To show it, you need `print`."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is it a question or an order?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The value on the right goes into the name on the left.",
+          "difficulty": 0.05
+        },
+        {
+          "id": "phone",
+          "type": "choice",
+          "skills": ["computing.programming.variables"],
+          "prompt": "A phone number starts with 0: 0171 555. Why should a program keep it as *text*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A number would lose the 0 in front."
+            },
+            {
+              "id": "b",
+              "text": "Text takes up less room on the screen.",
+              "feedback": "This is not the reason. What happens to a 0 in front of a number?"
+            },
+            {
+              "id": "c",
+              "text": "Numbers can’t be longer than six digits.",
+              "feedback": "They can be much longer."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How would a calculator show 0171?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "As a number, 0171 is just 171. You also never add two phone numbers.",
+          "difficulty": 1
+        }
+      ]
+    },
+    {
+      "id": "try-print",
+      "type": "check",
+      "title": "What does it show?",
+      "item": {
+        "id": "print-what",
+        "type": "choice",
+        "skills": ["computing.programming.variables"],
+        "prompt": "What does this show? First line: `city = \"Oslo\"`. Second line: `print(\"city\")`.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Oslo",
+            "feedback": "Look at the marks in the second line."
+          },
+          {
+            "id": "b",
+            "text": "nothing",
+            "feedback": "`print` shows something."
+          },
+          {
+            "id": "c",
+            "text": "city"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Is `\"city\"` a name or a string?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In quotation marks, `\"city\"` is just a word. Without them, `print(city)` would show `Oslo`.",
+        "difficulty": 0.45,
+        "sources": ["py-intro"]
+      },
+      "others": [
+        {
+          "id": "good-name",
+          "type": "choice",
+          "skills": ["computing.programming.variables"],
+          "prompt": "Which is the best name for a variable with the number of wins?",
+          "options": [
+            {
+              "id": "a",
+              "text": "`wins`"
+            },
+            {
+              "id": "b",
+              "text": "`x`",
+              "feedback": "No one can guess what is inside."
+            },
+            {
+              "id": "c",
+              "text": "`thing2`",
+              "feedback": "Will you still know in a month what this is?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which name tells you what is inside?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A good name says what the value means.",
+          "difficulty": 0.0
+        },
+        {
+          "id": "mixed",
+          "type": "choice",
+          "skills": ["computing.programming.variables"],
+          "prompt": "`a = \"5\"` and `b = \"2\"`. What does `print(a + b)` show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "7",
+              "feedback": "Look at the marks. Are these numbers?"
+            },
+            {
+              "id": "b",
+              "text": "10",
+              "feedback": "Nothing is multiplied here."
+            },
+            {
+              "id": "c",
+              "text": "52"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does `+` do with text?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both values are text, so `+` puts them together.",
+          "difficulty": 0.95
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Look inside",
+      "body": "Think of a game or an app that you like. Name one number, one text and one true-or-false value that it must keep."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Follow the values”, the values start to change."
+    }
+  ]
+}

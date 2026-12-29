@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "old-tablets",
+  "title": "How much medicine is left in old tablets?",
+  "industry": "pharma-life-sciences",
+  "skills": ["science.chemistry.instrument-analysis"],
+  "scenario": "A company in Denmark stores tablets for a year and then measures how much of the medicine is left. A part of it breaks down. The product of the breakdown takes in half as much light as the medicine, at the same wavelength.",
+  "input": {
+    "ask": "How much of the medicine has broken down?",
+    "options": [
+      {
+        "label": "none",
+        "result": 0,
+        "familiar": 0,
+        "says": "There is only one substance. Light alone gives the right number."
+      },
+      {
+        "label": "4 percent",
+        "result": 0,
+        "familiar": 2,
+        "says": "By light alone, 98 percent are left. The truth is 96."
+      },
+      {
+        "label": "10 percent",
+        "result": 0,
+        "familiar": 5,
+        "says": "By light alone, 95 percent are left. A rule that asks for at least 95 would seem to be met."
+      },
+      {
+        "label": "20 percent",
+        "result": 0,
+        "familiar": 10,
+        "says": "By light alone, 90 percent are left. One in five parts is gone, and the light shows only half of the loss."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "How far the result is off",
+    "unit": "percentage points",
+    "better": "less"
+  },
+  "method": {
+    "name": "Separate first, then measure",
+    "about": "A column takes the medicine and its product apart. Then each peak is measured on its own."
+  },
+  "familiar": {
+    "name": "Measure the absorbance of the whole solution",
+    "about": "It is fast and cheap. All the light that is taken in counts as medicine."
+  },
+  "leavesOut": [
+    "Whether the product of the breakdown is harmful.",
+    "The scatter of each measurement.",
+    "The hours that a good separation needs."
+  ],
+  "numbers": "made-up"
+}

@@ -1,0 +1,305 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-bridge-for-bears",
+  "title": "A bridge for bears",
+  "summary": "Design a solution that protects biodiversity, compare plans, and make yours better.",
+  "skills": ["science.life.biodiversity"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-causes",
+        "type": "choice",
+        "skills": ["science.life.biodiversity"],
+        "prompt": "A swamp is dried out to build houses. Which of the five causes is this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "invasive species",
+            "feedback": "Did a new species come in?"
+          },
+          {
+            "id": "b",
+            "text": "pollution",
+            "feedback": "Was something harmful added?"
+          },
+          {
+            "id": "c",
+            "text": "land and sea use"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What was the land before, and what is it now?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "People use the land in a new way.",
+        "difficulty": 2.0,
+        "sources": ["unep-drivers"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A highway through a park",
+      "body": "The Trans-Canada Highway runs through Banff National Park. Elk, wolves and bears need to cross it. Cars go fast. How would *you* solve this? Think of two ideas before you read on.",
+      "sources": ["parks-crossings"]
+    },
+    {
+      "id": "banff",
+      "type": "text",
+      "title": "What Canada did",
+      "body": "Canada built fences along the road, and ways to cross it: 6 bridges covered with grass and trees, and 38 tunnels. Collisions with large animals fell by more than 80%. From 1996 to 2012, large animals crossed more than 150,000 times. But the shy ones needed time. It took grizzly bears up to five years to start using them.",
+      "sources": ["parks-crossings"]
+    },
+    {
+      "id": "loop",
+      "type": "image",
+      "title": "The design loop",
+      "image": {
+        "src": "media/design-loop.svg",
+        "alt": "A loop of five boxes with arrows: define, ideas, compare, build, measure, and back to define."
+      },
+      "body": "Engineers and biologists work in a loop:\n\n- *Define* the problem. What must the solution do? These are the **criteria**. What limits it, such as money, time and space? These are the **constraints**.\n- Collect *ideas*.\n- *Compare* them with the criteria.\n- *Build* one, *measure* what happens, and make it better."
+    },
+    {
+      "id": "tradeoffs",
+      "type": "text",
+      "title": "Every plan has a price",
+      "body": "No plan is perfect. Fences, often built together with crossings, cut collisions by about 80 to 99%. Without crossings, fences also cut the forest in two. Signs are cheap, but drivers may not slow down. What you give up to get something else is a **trade-off**.",
+      "sources": ["fhwa-fences"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A made-up road has 50 collisions a year. The town wants fewer, and animals must still get across. It can spend \\$3 million. Plan A: fence only, \\$1 million, 80% fewer collisions, but no animal can cross. Plan B: fence and two tunnels, \\$2.8 million, 80% fewer, animals can cross. Plan C: fence and a bridge, \\$6 million, 90% fewer. Which one fits?",
+      "work": [
+        "Criteria: fewer collisions, and animals must still get across. Constraint: \\$3 million.",
+        "A costs little, but it splits the forest. It misses a criterion.",
+        "C is best for animals, but it breaks the limit.",
+        "B meets both criteria, and it costs less than \\$3 million."
+      ],
+      "answer": "Plan B. Collisions fall from 50 to 10 a year, because 20% of 50 is 10."
+    },
+    {
+      "id": "try-compare",
+      "type": "check",
+      "title": "Compare plans",
+      "item": {
+        "id": "choose-plan",
+        "type": "choice",
+        "skills": ["science.life.biodiversity"],
+        "prompt": "Newly hatched sea turtles crawl toward the bright lights of a beach town. Red light disturbs them less than white light. Criteria: the turtles find the sea, and people can walk safely at night. Which plan meets both?",
+        "options": [
+          {
+            "id": "a",
+            "text": "low red lamps that point to the ground"
+          },
+          {
+            "id": "b",
+            "text": "no lights at all, from the beach up to the main street",
+            "feedback": "Can people walk safely then?"
+          },
+          {
+            "id": "c",
+            "text": "brighter lamps on taller poles along the beach",
+            "feedback": "Where would the turtles go?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Check each plan against both criteria.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "People see the ground, and the turtles are drawn away less.",
+        "difficulty": 2.0,
+        "sources": ["fwc-lights"]
+      },
+      "others": [
+        {
+          "id": "criterion-or-limit",
+          "type": "choice",
+          "skills": ["science.life.biodiversity"],
+          "prompt": "“The plan may cost at most \\$20,000.” What is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a criterion",
+              "feedback": "A criterion says what the plan must achieve."
+            },
+            {
+              "id": "b",
+              "text": "a constraint"
+            },
+            {
+              "id": "c",
+              "text": "a trade-off",
+              "feedback": "A trade-off is what you give up."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Does it say what the plan must do, or what limits it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It limits what you can do.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "collisions-left",
+          "type": "numeric",
+          "skills": ["science.life.biodiversity"],
+          "prompt": "A made-up road has 120 collisions with deer a year. A fence with crossings cuts this by 85%. How many are left?",
+          "answer": 18,
+          "hints": [
+            {
+              "text": "What percent are left?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "15% are left: 0.15 × 120 = 18.",
+          "difficulty": 2.5,
+          "mistakes": [
+            {
+              "answer": 102,
+              "feedback": "This is how many are *prevented*."
+            },
+            {
+              "answer": 35,
+              "feedback": "85 is a percent. Take 15% of 120."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refine",
+      "type": "text",
+      "title": "Measure, then make it better",
+      "body": "A good plan has a way to find out if it works. Measure *before* and *after*. Better still, compare with a similar place where nothing was changed. Then **refine** the plan: change what does not work yet. In Banff, studies showed that grizzly bears, wolves and elk like wide, open crossings. Black bears and cougars like long, narrow ones. So it helps to build both kinds.",
+      "sources": ["parks-crossings"]
+    },
+    {
+      "id": "try-refine",
+      "type": "check",
+      "title": "Make it better",
+      "item": {
+        "id": "refine-boxes",
+        "type": "choice",
+        "skills": ["science.life.biodiversity"],
+        "prompt": "A school puts up 20 boxes for bees. Two hang in the sun, and 18 in the shade. After a year, the two in the sun are full, and the others are empty. What is the best next step?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Give up, because bees do not like boxes.",
+            "feedback": "Two of them are full."
+          },
+          {
+            "id": "b",
+            "text": "Buy 20 more of the same boxes for the same shady place.",
+            "feedback": "What do the empty ones tell you?"
+          },
+          {
+            "id": "c",
+            "text": "Move some of the boxes into the sun, and count again."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is different about the two full boxes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The data gives a clue. Test it by changing one thing.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "fair-measure",
+          "type": "choice",
+          "skills": ["science.life.biodiversity"],
+          "prompt": "A town digs a pond for frogs. How can it best find out if the pond helps?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Count the frogs before and after, and at another place, too."
+            },
+            {
+              "id": "b",
+              "text": "Ask the workers who dug the pond if they think it was worth it.",
+              "feedback": "Their opinion is not a count of frogs."
+            },
+            {
+              "id": "c",
+              "text": "Count the frogs once, a week after it was dug.",
+              "feedback": "What would you compare the number with?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do you compare with what?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Without a “before”, you do not know if there are more. The other place shows what would have happened anyway.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "side-effect",
+          "type": "choice",
+          "skills": ["science.life.biodiversity"],
+          "prompt": "To save a rare plant, a park fences it in against deer. The plant does well. But now tall grass begins to cover it, because no deer eat the grass. How do you refine the plan?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Take the fence away for good, and let the deer in.",
+              "feedback": "Then they eat the rare plant again."
+            },
+            {
+              "id": "b",
+              "text": "Keep the fence, and cut the grass twice a year."
+            },
+            {
+              "id": "c",
+              "text": "Build a second fence around the first one.",
+              "feedback": "Does this stop the grass?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What works? What is the new problem?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It keeps what works, and it solves the new problem.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "task",
+      "type": "text",
+      "title": "Your own plan",
+      "body": "Pick a living thing near you that has a problem. Write down: one criterion, one constraint, two ideas, and how you would measure success. Show it to somebody who will ask hard questions. Then change one thing in your plan."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: the lab “Read, change, protect”. You read a message, change one letter, sort evidence, and choose a plan for a road."
+    }
+  ]
+}

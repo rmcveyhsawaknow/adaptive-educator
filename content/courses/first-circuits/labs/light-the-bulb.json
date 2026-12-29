@@ -1,0 +1,556 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "light-the-bulb",
+  "minutes": 18,
+  "title": "Light the bulb",
+  "summary": "Build a circuit, change one thing at a time, improve it, and name four secret bars.",
+  "place": {
+    "bay": "circuit-bench"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "science.electricity.simple-circuit",
+    "science.electricity.conductors",
+    "science.practices.fair-test"
+  ],
+  "difficulty": -0.2,
+  "goal": "Work at the bench first. The power supply takes the place of a battery. *Volts* tell how hard it pushes. The ammeter shows how much current flows. More current makes a brighter bulb. Leave the supply at 6 volts. Connect the first bulb to the board, switch on, and measure the current through the bulb. Change only the volts, to 12, and measure again. Then switch off, and connect the second bulb in the same loop. Switch on, and measure the current through the second bulb. Both bulbs are dim now. Improve the circuit: switch off, and change the wiring to parallel. That gives each bulb its own loop. Switch on, and measure the second bulb again. Last, find out what the four secret bars are made of. Put bars A, B, C and D in the sample tester, one after another. Each time, watch the lamp and the magnet, and look at the bar. Write down what you find out. Then put each bar on the tray with the right name.",
+  "materials": [
+    {
+      "id": "supply",
+      "name": "Power supply",
+      "equipment": "power-supply"
+    },
+    {
+      "id": "board",
+      "name": "Circuit board",
+      "equipment": "circuit-board"
+    },
+    {
+      "id": "bulb-one",
+      "name": "First bulb",
+      "equipment": "bulb"
+    },
+    {
+      "id": "bulb-two",
+      "name": "Second bulb",
+      "equipment": "bulb"
+    },
+    {
+      "id": "meter",
+      "name": "Ammeter",
+      "equipment": "ammeter"
+    },
+    {
+      "id": "tester",
+      "name": "Sample tester",
+      "equipment": "sample-tester"
+    },
+    {
+      "id": "bar-a",
+      "name": "Bar A",
+      "equipment": "material-sample",
+      "values": {
+        "material": 2
+      }
+    },
+    {
+      "id": "bar-b",
+      "name": "Bar B",
+      "equipment": "material-sample",
+      "values": {
+        "material": 7
+      }
+    },
+    {
+      "id": "bar-c",
+      "name": "Bar C",
+      "equipment": "material-sample",
+      "values": {
+        "material": 1
+      }
+    },
+    {
+      "id": "bar-d",
+      "name": "Bar D",
+      "equipment": "material-sample",
+      "values": {
+        "material": 6
+      }
+    },
+    {
+      "id": "copper-tray",
+      "name": "Copper",
+      "equipment": "tray"
+    },
+    {
+      "id": "glass-tray",
+      "name": "Glass",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "iron-tray",
+      "name": "Iron",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "aluminum-tray",
+      "name": "Aluminum",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "rubber-tray",
+      "name": "Rubber",
+      "equipment": "tray",
+      "only": true
+    }
+  ],
+  "stages": [
+    {
+      "id": "one-loop",
+      "title": "One loop",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "connect-one",
+          "instruction": "Connect the first bulb to the board.",
+          "action": "connect",
+          "target": "bulb-one",
+          "to": "board",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The supply is off. That is the time to connect parts.",
+          "feedback": "Connect the first bulb to the circuit board."
+        },
+        {
+          "id": "on-one",
+          "instruction": "The supply is set to 6 volts. Volts tell how hard it pushes. Switch it on.",
+          "action": "switch-on",
+          "target": "supply",
+          "check": {
+            "type": "equals",
+            "property": "on",
+            "value": true
+          },
+          "hint": "Use the switch on the power supply.",
+          "feedback": "Switch on the power supply."
+        },
+        {
+          "id": "measure-six",
+          "instruction": "How much current flows? Use the ammeter on the first bulb.",
+          "action": "measure",
+          "target": "bulb-one",
+          "with": "meter",
+          "check": {
+            "type": "range",
+            "property": "current",
+            "min": 39,
+            "max": 41,
+            "unit": "mA"
+          },
+          "hint": "Pick up the ammeter, and use it on the first bulb.",
+          "feedback": "Measure the first bulb, at 6 volts.",
+          "given": [
+            {
+              "target": "supply",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": true
+              },
+              "feedback": "The supply is off, so no current flows. Switch it on first."
+            },
+            {
+              "target": "supply",
+              "check": {
+                "type": "range",
+                "property": "voltage",
+                "min": 6,
+                "max": 6
+              },
+              "feedback": "Set the supply to 6 volts first."
+            }
+          ]
+        },
+        {
+          "id": "twelve-volts",
+          "instruction": "Now change only one thing. Set the supply to 12 volts.",
+          "action": "set",
+          "target": "supply",
+          "check": {
+            "type": "range",
+            "property": "voltage",
+            "min": 12,
+            "max": 12
+          },
+          "hint": "Set the voltage to 12.",
+          "feedback": "The voltage should be 12."
+        },
+        {
+          "id": "measure-twelve",
+          "instruction": "Guess first: more current, or less? Then measure the first bulb again.",
+          "action": "measure",
+          "target": "bulb-one",
+          "with": "meter",
+          "check": {
+            "type": "range",
+            "property": "current",
+            "min": 79,
+            "max": 81,
+            "unit": "mA"
+          },
+          "hint": "Use the ammeter on the first bulb.",
+          "feedback": "Measure the first bulb, at 12 volts.",
+          "given": [
+            {
+              "target": "supply",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": true
+              },
+              "feedback": "The supply is off, so no current flows. Switch it on first."
+            },
+            {
+              "target": "supply",
+              "check": {
+                "type": "range",
+                "property": "voltage",
+                "min": 12,
+                "max": 12
+              },
+              "feedback": "Set the supply to 12 volts first."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second-bulb",
+      "title": "A second bulb",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "off",
+          "instruction": "What will a second bulb do in the same loop? Guess first. Then switch off the supply.",
+          "action": "switch-off",
+          "target": "supply",
+          "check": {
+            "type": "equals",
+            "property": "on",
+            "value": false
+          },
+          "hint": "A wrong connection can get hot enough to burn. So always switch off before you change a circuit.",
+          "feedback": "Switch off the power supply first."
+        },
+        {
+          "id": "connect-two",
+          "instruction": "Connect the second bulb to the board, in the same loop.",
+          "action": "connect",
+          "target": "bulb-two",
+          "to": "board",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Put the second bulb next to the first one.",
+          "feedback": "Connect the second bulb to the circuit board."
+        },
+        {
+          "id": "on-two",
+          "instruction": "Leave the supply at 12 volts, and switch it on.",
+          "action": "switch-on",
+          "target": "supply",
+          "check": {
+            "type": "equals",
+            "property": "on",
+            "value": true
+          },
+          "hint": "Use the switch on the power supply.",
+          "feedback": "Switch on the power supply."
+        },
+        {
+          "id": "measure-two",
+          "instruction": "Measure the current through the second bulb. Is it as much as one bulb alone had at 12 volts?",
+          "action": "measure",
+          "target": "bulb-two",
+          "with": "meter",
+          "check": {
+            "type": "range",
+            "property": "current",
+            "min": 39,
+            "max": 41,
+            "unit": "mA"
+          },
+          "hint": "Use the ammeter on the second bulb.",
+          "feedback": "Measure the second bulb. Leave the wiring in series, and the supply at 12 volts.",
+          "given": [
+            {
+              "target": "supply",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": true
+              },
+              "feedback": "The supply is off, so no current flows. Switch it on first."
+            },
+            {
+              "target": "supply",
+              "check": {
+                "type": "range",
+                "property": "voltage",
+                "min": 12,
+                "max": 12
+              },
+              "feedback": "Set the supply to 12 volts first."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "improve-it",
+      "title": "Improve it",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "off-again",
+          "instruction": "Half the current: both bulbs are dim. Now improve the circuit. Switch off first.",
+          "action": "switch-off",
+          "target": "supply",
+          "check": {
+            "type": "equals",
+            "property": "on",
+            "value": false
+          },
+          "hint": "A wrong connection can get hot enough to burn. So always switch off before you change a circuit.",
+          "feedback": "Switch off the power supply first."
+        },
+        {
+          "id": "own-loops",
+          "instruction": "Give each bulb its own loop. Change the wiring of the board to parallel.",
+          "action": "set",
+          "target": "board",
+          "check": {
+            "type": "equals",
+            "property": "layout",
+            "value": "parallel"
+          },
+          "hint": "The circuit board has a setting for the wiring.",
+          "feedback": "The wiring should be parallel, so that each bulb has its own loop."
+        },
+        {
+          "id": "on-three",
+          "instruction": "Switch on the supply, still at 12 volts.",
+          "action": "switch-on",
+          "target": "supply",
+          "check": {
+            "type": "equals",
+            "property": "on",
+            "value": true
+          },
+          "hint": "Use the switch on the power supply.",
+          "feedback": "Switch on the power supply."
+        },
+        {
+          "id": "measure-three",
+          "instruction": "Did it help? Measure the second bulb again.",
+          "action": "measure",
+          "target": "bulb-two",
+          "with": "meter",
+          "check": {
+            "type": "range",
+            "property": "current",
+            "min": 79,
+            "max": 81,
+            "unit": "mA"
+          },
+          "hint": "Use the ammeter on the second bulb.",
+          "feedback": "Measure the second bulb. The wiring should be parallel, and the supply at 12 volts.",
+          "given": [
+            {
+              "target": "supply",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": true
+              },
+              "feedback": "The supply is off, so no current flows. Switch it on first."
+            },
+            {
+              "target": "supply",
+              "check": {
+                "type": "range",
+                "property": "voltage",
+                "min": 12,
+                "max": 12
+              },
+              "feedback": "Set the supply to 12 volts first."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-bars",
+      "title": "Test the four bars",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "test-a",
+          "instruction": "Put bar A in the sample tester. Does the lamp light? Does the magnet pull the bar? How does it look? Write down what you find out.",
+          "action": "place",
+          "target": "bar-a",
+          "to": "tester",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Put the bar on the sample tester.",
+          "feedback": "Now test bar A."
+        },
+        {
+          "id": "out-a",
+          "instruction": "Take bar A out again, and put it back.",
+          "action": "pick-up",
+          "target": "bar-a",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Only one bar fits in the tester at a time.",
+          "feedback": "First take the bar out of the tester."
+        },
+        {
+          "id": "test-b",
+          "instruction": "Put bar B in the sample tester. Does the lamp light? Does the magnet pull the bar? How does it look? Write it down.",
+          "action": "place",
+          "target": "bar-b",
+          "to": "tester",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Put the bar on the sample tester.",
+          "feedback": "Now test bar B."
+        },
+        {
+          "id": "out-b",
+          "instruction": "Take bar B out again, and put it back.",
+          "action": "pick-up",
+          "target": "bar-b",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Only one bar fits in the tester at a time.",
+          "feedback": "First take the bar out of the tester."
+        },
+        {
+          "id": "test-c",
+          "instruction": "Put bar C in the sample tester. Does the lamp light? Does the magnet pull the bar? How does it look? Write it down.",
+          "action": "place",
+          "target": "bar-c",
+          "to": "tester",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Put the bar on the sample tester.",
+          "feedback": "Now test bar C."
+        },
+        {
+          "id": "out-c",
+          "instruction": "Take bar C out again, and put it back.",
+          "action": "pick-up",
+          "target": "bar-c",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Only one bar fits in the tester at a time.",
+          "feedback": "First take the bar out of the tester."
+        },
+        {
+          "id": "test-d",
+          "instruction": "Put bar D in the sample tester. Does the lamp light? Does the magnet pull the bar? How does it look? Write it down.",
+          "action": "place",
+          "target": "bar-d",
+          "to": "tester",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Put the bar on the sample tester.",
+          "feedback": "Now test bar D."
+        }
+      ]
+    },
+    {
+      "id": "name-bars",
+      "title": "Name the four bars",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "name-a",
+          "instruction": "What is bar A made of? Put it on the tray with that name.",
+          "action": "place",
+          "target": "bar-a",
+          "to": "aluminum-tray",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Use your three clues: the lamp, the magnet and how the bar looks.",
+          "feedback": "This name does not fit all three clues: the lamp, the magnet and how the bar looks.",
+          "find": true
+        },
+        {
+          "id": "name-b",
+          "instruction": "What is bar B made of? Put it on the tray with that name.",
+          "action": "place",
+          "target": "bar-b",
+          "to": "rubber-tray",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Use your three clues: the lamp, the magnet and how the bar looks.",
+          "feedback": "This name does not fit all three clues: the lamp, the magnet and how the bar looks.",
+          "find": true
+        },
+        {
+          "id": "name-c",
+          "instruction": "What is bar C made of? Put it on the tray with that name.",
+          "action": "place",
+          "target": "bar-c",
+          "to": "iron-tray",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Use your three clues: the lamp, the magnet and how the bar looks.",
+          "feedback": "This name does not fit all three clues: the lamp, the magnet and how the bar looks.",
+          "find": true
+        },
+        {
+          "id": "name-d",
+          "instruction": "What is bar D made of? Put it on the tray with that name.",
+          "action": "place",
+          "target": "bar-d",
+          "to": "glass-tray",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Use your three clues: the lamp, the magnet and how the bar looks.",
+          "feedback": "This name does not fit all three clues: the lamp, the magnet and how the bar looks.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0,
+      "safety": 0.2,
+      "time": 0
+    },
+    "targetMinutes": 18,
+    "passScore": 0.7
+  }
+}

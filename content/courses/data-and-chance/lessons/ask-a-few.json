@@ -1,0 +1,229 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "ask-a-few",
+  "title": "Ask a few, learn about many",
+  "summary": "Choose a fair sample, and use it to estimate.",
+  "skills": ["math.data.sampling"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-mad",
+        "type": "numeric",
+        "skills": ["math.data.summarize-data"],
+        "prompt": "What is the mean absolute deviation of 1, 2, 3 and 14?",
+        "answer": 4.5,
+        "hints": [
+          {
+            "text": "First find the mean. How far is each number from it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The mean is 20 ÷ 4 = 5. The distances are 4, 3, 2 and 9. 18 ÷ 4 = 4.5.",
+        "difficulty": 0.7,
+        "mistakes": [
+          {
+            "answer": 5,
+            "feedback": "That is the mean."
+          },
+          {
+            "answer": 13,
+            "feedback": "That is the range."
+          },
+          {
+            "answer": 18,
+            "feedback": "Divide the sum of the distances by 4."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Not everyone",
+      "body": "The U.S. Census Bureau wants to know how people live. It asks about more than 40 topics. Every year, it picks about 3.5 million addresses. That is a lot, but far from all. How can the answers of some tell about everyone?",
+      "sources": ["census-acs"]
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "All, and a part",
+      "body": "All the people or things that you want to know about are the **population**. The part that you really ask or measure is the **sample**.",
+      "sources": ["im-chance", "im-sampling"]
+    },
+    {
+      "id": "fair",
+      "type": "text",
+      "title": "Fair or not",
+      "body": "You want to know if the students at your school like sports. If you ask only at the soccer field, almost all say yes. Your sample is **biased**: it does not stand for the whole school. In a **random sample**, everyone has the same chance to be chosen. You could draw names from a box. That is the best way to a fair sample.",
+      "sources": ["im-sampling"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A school has 600 students. In a random sample of 40, 14 come by bike. About how many students of the school come by bike?",
+      "work": ["The part in the sample is 14 ÷ 40 = 0.35, or 35%.", "35% of 600 is 0.35 × 600 = 210."],
+      "answer": "About 210 students."
+    },
+    {
+      "id": "try-estimate",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "estimate-lunch",
+        "type": "numeric",
+        "skills": ["math.data.sampling"],
+        "prompt": "A camp has 450 children. In a random sample of 30, 12 want pasta. About how many children of the camp want pasta?",
+        "answer": 180,
+        "unit": "children",
+        "hints": [
+          {
+            "text": "What part of the sample wants pasta?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "12 ÷ 30 = 0.4, and 0.4 × 450 = 180.",
+        "difficulty": 1,
+        "mistakes": [
+          {
+            "answer": 270,
+            "feedback": "Those do not want pasta."
+          },
+          {
+            "answer": 432,
+            "feedback": "You subtracted 18. Use the *part* of the sample."
+          },
+          {
+            "answer": 40,
+            "feedback": "That is the percent. Now take 40% of 450."
+          },
+          {
+            "answer": 15,
+            "feedback": "You divided 450 by 30. Now multiply by 12."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "which-sample",
+          "type": "choice",
+          "skills": ["math.data.sampling"],
+          "prompt": "You want to know how much people in a town like the library. Which sample is best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "60 people who come out of the library",
+              "feedback": "They already use the library."
+            },
+            {
+              "id": "b",
+              "text": "60 of your friends, and the families of your friends",
+              "feedback": "They may be alike."
+            },
+            {
+              "id": "c",
+              "text": "60 people drawn at random from all in town"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "In which sample has everyone the same chance?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Everyone in town has the same chance to be chosen.",
+          "difficulty": 0.55
+        },
+        {
+          "id": "tagged-fish",
+          "type": "numeric",
+          "skills": ["math.data.sampling"],
+          "prompt": "Workers mark 80 fish in a lake and let them go. Later, they catch 50 fish at random. 4 of these are marked. About how many fish are in the lake?",
+          "answer": 1000,
+          "unit": "fish",
+          "hints": [
+            {
+              "text": "What part of the second catch is marked? The 80 marked fish are the same part of all fish.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4 of 50 is 8%. So 80 fish are about 8% of all fish. 80 ÷ 0.08 = 1,000.",
+          "difficulty": 1.4,
+          "mistakes": [
+            {
+              "answer": 4000,
+              "feedback": "You multiplied 80 by 50. Also divide by 4."
+            },
+            {
+              "answer": 320,
+              "feedback": "You multiplied 80 by 4."
+            },
+            {
+              "answer": 6.4,
+              "feedback": "That is 8% of 80. But 80 *is* 8% of all."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vary",
+      "type": "text",
+      "title": "Another sample, another number",
+      "body": "Take another random sample of 40 students. Will it again be exactly 14 with a bike? Perhaps 12, or 17. That is normal. Samples **vary**. So take several, and look at how far apart they are. With larger samples, the results lie closer together."
+    },
+    {
+      "id": "try-vary",
+      "type": "check",
+      "title": "Five samples",
+      "item": {
+        "id": "several-samples",
+        "type": "choice",
+        "skills": ["math.data.sampling"],
+        "prompt": "Five random samples of 50 voters each give 26, 24, 27, 25 and 23 votes for Lee. There are 2,000 voters. What can you say?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Lee will get about 1,000 votes, perhaps some more or fewer."
+          },
+          {
+            "id": "b",
+            "text": "Lee will get exactly 1,000 votes.",
+            "feedback": "A sample gives an estimate. Look how much the five samples vary."
+          },
+          {
+            "id": "c",
+            "text": "You cannot say anything about the votes, because the samples do not agree.",
+            "feedback": "They are close together, all near 25 of 50."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What do the five samples have in common?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The mean is 25 of 50, and that is half. Half of 2,000 is 1,000. The samples lie between 23 and 27.",
+        "difficulty": 1.1
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A website asks: “Do you like our site?” 98% of the answers say yes. Who answers such a question? Who does not?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Two groups side by side”. Is one group really taller than the other?"
+    }
+  ]
+}

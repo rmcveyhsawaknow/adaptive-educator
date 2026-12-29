@@ -1,0 +1,40 @@
+# Review of Maps and biomes
+
+- Verdict: passed
+- Fingerprint: b2b4195c4183418a
+- Reviewed: 2026-12-27
+- Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
+- Owner sign-off: not needed. This is not a trades course
+
+## Points
+
+- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages
+- [x] Every answer, wrong option, number and lab range was worked out again. This includes the squares, scales and points of both map pictures, and the ranges of the globe lab
+- [x] Every standard named is taught and tested, and quoted only where its license allows. D2.Geo.3.3-5, D2.Geo.5.6-8
+- [x] Reading level, text length and new words fit the age band. Grade 0.5 to 2.9 by Flesch-Kincaid. The limit is 6 to 8
+- [x] People, places, jobs and examples are fair and varied, taken together. Places and knowledge come from many parts of the world. The charts of the Marshall Islands are shown as a skill of their own
+- [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
+- [x] Assessment items cover every skill at three difficulties, and none gives away another
+- [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
+- [x] The whole course was finished in 3D. The four places on the globe were looked at as well
+- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
+- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All pictures are our own
+
+## Found and fixed
+
+| Place | What was wrong | Level | Fixed in |
+| --- | --- | --- | --- |
+| Journey `four-biomes`, in 3D | The small map marked a place in the sea instead of each biome | Fix first | [#201](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/201) |
+| `sort-the-biomes`, `visit-four-biomes`, `sun-rain-and-life`, `read-a-place` | Four statements were not on their cited pages. Now with sources, and the one on farmland is more exact | Fix first | [#325](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/325) |
+
+## Not checked
+
+- In the globe lab, a learner can move the latitude away while finding the longitude, and still pass. The lab says to keep it. Fix planned in [#194](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/194).
+- Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
+- The last part of the long page on the Mackenzie Delta was not read.
+- No geographer has read the course.
+- No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2026-12-28: two industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.

@@ -1,0 +1,230 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-a-place",
+  "title": "Read a place",
+  "summary": "What numbers can tell you about a place you have never seen.",
+  "skills": ["geography.environment.biomes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-biome",
+        "type": "choice",
+        "skills": ["geography.environment.biomes"],
+        "prompt": "Which two things decide most about which plants can grow in a place?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Longitude and time of day",
+            "feedback": "Longitude alone says nothing about the climate."
+          },
+          {
+            "id": "b",
+            "text": "Warmth and rain"
+          },
+          {
+            "id": "c",
+            "text": "Borders and roads",
+            "feedback": "Plants do not know about borders."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does every plant need?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Together, warmth and rain make the climate, and the climate decides what can grow.",
+        "difficulty": 0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A letter from somewhere",
+      "body": "You get a letter with no name of a place in it. It says only: \"It is about 30 °C all year, and it rained again today.\" What do you already know?"
+    },
+    {
+      "id": "rain-bars",
+      "type": "image",
+      "title": "Rain in four cities",
+      "image": {
+        "src": "media/rain.svg",
+        "alt": "Bars for rain in a year. Cairo 28 mm, Aklavik 266 mm, Austin 828 mm, Manaus 2,323 mm."
+      },
+      "body": "The cities are Cairo in Egypt, Aklavik in Canada, Austin in the United States and Manaus in Brazil. These are averages for a whole year, from 1970 to 2000. Rain is measured by how deep the water would stand if none of it ran off. In Manaus it would be over your head. In Cairo it would hardly cover your toes.",
+      "sources": ["nasa-desert", "nasa-tundra", "nasa-grassland", "nasa-rainforest"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Cairo is at 30° N and gets 28 mm of rain a year. What can you say about it?",
+      "work": [
+        "Latitude: 30° N is north of the tropics, but far from the pole. Expect hot summers.",
+        "Rain: 28 mm is very little, much less than 300 mm.",
+        "Little rain and hot summers fit a desert."
+      ],
+      "answer": "Cairo lies in the desert biome. People can live there in large numbers because the Nile brings water from far away.",
+      "sources": ["nasa-desert", "cities"]
+    },
+    {
+      "id": "try-numbers",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "read-clues",
+        "type": "choice",
+        "skills": ["geography.environment.biomes"],
+        "prompt": "A place is at 3° S. It gets 2,300 mm of rain a year, and every month is about as warm as the last. Which biome fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Grassland",
+            "feedback": "Grassland gets less than half as much rain."
+          },
+          {
+            "id": "b",
+            "text": "Rainforest"
+          },
+          {
+            "id": "c",
+            "text": "Desert",
+            "feedback": "A desert gets less than 300 mm."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look at all three clues: latitude, rain and warmth.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is close to the equator, warm all year and very wet. All three clues fit a rainforest.",
+        "difficulty": 0.5
+      },
+      "others": [
+        {
+          "id": "very-dry",
+          "type": "choice",
+          "skills": ["geography.environment.biomes"],
+          "prompt": "A place gets 50 mm of rain in a whole year. The days are hot. Which biome is it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Desert"
+            },
+            {
+              "id": "b",
+              "text": "Tropical rainforest",
+              "feedback": "A rainforest gets at least 2,000 mm."
+            },
+            {
+              "id": "c",
+              "text": "Grassland",
+              "feedback": "Grass needs much more rain, about 500 mm or more."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is this a lot of rain, or very little?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "50 mm is very little rain, and the days are hot. That is a desert.",
+          "difficulty": 0
+        },
+        {
+          "id": "same-latitude",
+          "type": "choice",
+          "skills": ["geography.environment.biomes"],
+          "prompt": "Two places are both at 30° N. One is a desert and the other a green, rainy region. What is the best explanation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "One of the numbers must be wrong",
+              "feedback": "Many places at the same latitude have different climates."
+            },
+            {
+              "id": "b",
+              "text": "The Sun climbs much higher in the sky at one of them",
+              "feedback": "At the same latitude, the Sun climbs equally high through the year."
+            },
+            {
+              "id": "c",
+              "text": "Winds bring rain from the sea to one of them, but not to the other"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does latitude tell you, and what does it leave out?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Latitude says much about warmth and little about rain. Rain depends on winds, mountains and the sea.",
+          "difficulty": 1
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "type": "text",
+      "title": "People change biomes",
+      "body": "People live in every one of these biomes, and they change them. Many grasslands have rich soil. In the United States, most of the **prairie** with tall grass has been plowed and turned into fields for crops. South of the Sahara lies the **Sahel**, a wide belt of dry land. Some of it has lost its plants, through drought and through the way land was used. There, African countries work together on the **Great Green Wall**. The African Union began it in 2007, and it is meant to reach about 8,000 kilometers across the continent. It is not really a wall. It is a patchwork of grassland, trees and farms that people bring back to life.",
+      "sources": ["nps-prairie", "unccd-wall", "unccd-mosaic"]
+    },
+    {
+      "id": "try-people",
+      "type": "check",
+      "item": {
+        "id": "people-and-biome",
+        "type": "choice",
+        "skills": ["geography.environment.biomes"],
+        "prompt": "A large farm in a dry grassland clears all the trees and shrubs and leaves the soil bare. What is likely to happen next?",
+        "options": [
+          {
+            "id": "a",
+            "text": "More rain will fall, because clouds have more room",
+            "feedback": "Trees do not take room from clouds."
+          },
+          {
+            "id": "b",
+            "text": "Wind and rain carry away soil, and less can grow"
+          },
+          {
+            "id": "c",
+            "text": "Nothing, because the climate is the same",
+            "feedback": "The climate is not everything. Roots and shade matter too."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do roots do for the soil?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Roots hold the soil, and shade keeps it moist. Without them the good soil is lost, and then even grass has a hard time.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Which biome do you live in? What would a visitor see that shows it? What have people changed?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "Next, the lab",
+      "body": "Now to the work table. You will sort clues by biome. After that comes the final check."
+    }
+  ]
+}

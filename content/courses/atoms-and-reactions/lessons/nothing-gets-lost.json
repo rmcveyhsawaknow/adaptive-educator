@@ -1,0 +1,231 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "nothing-gets-lost",
+  "title": "Nothing gets lost",
+  "summary": "Count the atoms before and after.",
+  "skills": ["science.matter.balance-reactions"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-cook",
+        "type": "choice",
+        "skills": ["science.matter.chemical-reactions"],
+        "prompt": "Which one makes a **new substance**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "An egg turns firm in a hot pan"
+          },
+          {
+            "id": "b",
+            "text": "Fog forms over a lake in the morning",
+            "feedback": "Fog is water. A gas turned into tiny drops."
+          },
+          {
+            "id": "c",
+            "text": "Salt disappears in a pot of hot water",
+            "feedback": "The salt dissolved. Let the water dry up, and it is back."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "In which one can you not get the old substance back?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Cool the egg, and it does not turn runny again. Cooking has changed what it is made of.",
+        "difficulty": 0.95,
+        "sources": ["rsc-changes", "explo-egg"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Where did the gas go?",
+      "body": "A gas bottle for a camping stove gets lighter each time you cook. In the end it is empty. Nothing leaked out. Did the gas vanish?"
+    },
+    {
+      "id": "rearrange",
+      "type": "text",
+      "title": "New partners",
+      "body": "In a reaction, atoms do not appear or vanish. They only change partners. What goes in are the **reactants**. What comes out are the **products**. The same atoms are in both.",
+      "sources": ["acs-ch6"]
+    },
+    {
+      "id": "burn",
+      "type": "image",
+      "title": "Count both sides",
+      "image": {
+        "src": "media/methane-burns.svg",
+        "alt": "Left: CH4 and two O2. An arrow. Right: CO2 and two H2O. Both sides have 1 C, 4 H and 4 O."
+      },
+      "body": "Methane burns in a gas stove. Count the atoms on each side of the arrow. Left: 1 C, 4 H and 4 O. Right: 1 C, 4 H and 4 O. Not one is missing.",
+      "sources": ["acs-ch6-l1"]
+    },
+    {
+      "id": "equation",
+      "type": "math",
+      "title": "A balanced equation",
+      "tex": "CH_4 + 2\\,O_2 \\rightarrow CO_2 + 2\\,H_2O",
+      "spoken": "One methane plus two oxygen makes one carbon dioxide plus two water.",
+      "body": "This is the same in signs. The **large** number in front counts molecules. The small number counts atoms inside one molecule. So $2\\,H_2O$ is 2 molecules, with 4 H and 2 O in all.",
+      "sources": ["acs-ch6-l1"]
+    },
+    {
+      "id": "balance",
+      "type": "text",
+      "title": "Balance it",
+      "body": "An equation is **balanced** when each kind of atom has the same count on both sides. To balance one, change only the large numbers. If you change a small number, you have written down another substance. $H_2O$ is water, but $H_2O_2$ is not.",
+      "sources": ["acs-ch6-l1"]
+    },
+    {
+      "id": "mass",
+      "type": "text",
+      "title": "The scale agrees",
+      "body": "Each atom keeps its mass. So if no atom is lost, no mass is lost. This is the **conservation of mass**. The gas in the bottle did not vanish. It joined with oxygen from the air, and turned into carbon dioxide and water vapor. Those went off into the air. Weigh the gas and the oxygen it used. Then weigh all that came out of the flame. The two numbers are the same.",
+      "sources": ["acs-ch6", "acs-ch6-l1"]
+    },
+    {
+      "id": "stops",
+      "type": "text",
+      "title": "When does it stop?",
+      "body": "A reaction needs all of its reactants. A gas stove goes out when you shut off the methane, though there is plenty of oxygen. The reaction stops as soon as one reactant is used up. What is left of the other one stays as it is."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A steel wool pad weighs 10.0 g. It rusts, and now it weighs 11.2 g. Were new atoms made?",
+      "work": [
+        "Atoms are not made in a reaction. So they came from somewhere else.",
+        "Iron rusts by joining with oxygen, and some water, from the air.",
+        "11.2 − 10.0 = 1.2 g."
+      ],
+      "answer": "No. The pad took in 1.2 g from the air, most of it oxygen.",
+      "sources": ["nsta-nails", "acs-ch6"]
+    },
+    {
+      "id": "balance-one",
+      "type": "example",
+      "title": "Balance one step by step",
+      "problem": "Balance $Na + Cl_2 \\rightarrow NaCl$.",
+      "work": [
+        "Left: 1 Na and 2 Cl. Right: 1 Na and 1 Cl. There is too little Cl on the right.",
+        "Write a large 2 in front of NaCl. Now the right has 2 Na and 2 Cl.",
+        "Now there is too little Na on the left. Write a large 2 in front of Na."
+      ],
+      "answer": "$2\\,Na + Cl_2 \\rightarrow 2\\,NaCl$. Both sides have 2 Na and 2 Cl."
+    },
+    {
+      "id": "try-boxes",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "ammonia-after",
+        "type": "choice",
+        "skills": ["science.matter.balance-reactions"],
+        "prompt": "The first box shows molecules before a reaction. Which box can show what the same atoms have formed after it?",
+        "image": {
+          "src": "media/ammonia-boxes.svg",
+          "alt": "Before: one N2 and three H2. Box A: two NH3. Box B: one NH3 and two H2. Box C: three NH3."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Box A"
+          },
+          {
+            "id": "b",
+            "text": "Box B",
+            "feedback": "Count the N atoms. There were 2 before."
+          },
+          {
+            "id": "c",
+            "text": "Box C",
+            "feedback": "Count the N atoms. There were 2 before."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Count N and H in the first box. Then find the same numbers.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Before: 2 N and 6 H. Box A has 2 N and 6 H as well. In box B an N is missing, and box C has one too many.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "plaster-bag",
+          "type": "numeric",
+          "skills": ["science.matter.balance-reactions"],
+          "prompt": "A sealed bag holds 60 g of plaster and water. The mix reacts, gets warm and turns hard. Then the bag is opened, and 2 g of water dries off. How many grams are left?",
+          "answer": 58,
+          "unit": "g",
+          "hints": [
+            {
+              "text": "What changes the mass: the reaction, or what gets away?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In the sealed bag, it stayed 60 g. Then 2 g left as water vapor. 60 − 2 = 58.",
+          "difficulty": 0.85,
+          "mistakes": [
+            {
+              "answer": 60,
+              "feedback": "That was right while the bag was closed. What left after it was opened?"
+            },
+            {
+              "answer": 62,
+              "feedback": "Water left the bag. Did it get heavier or lighter?"
+            }
+          ]
+        },
+        {
+          "id": "balance-aluminum",
+          "type": "numeric",
+          "skills": ["science.matter.balance-reactions"],
+          "prompt": "Aluminum and chlorine react: $2\\,Al + 3\\,Cl_2 \\rightarrow {?}\\,AlCl_3$. Which number belongs in place of the question mark?",
+          "answer": 2,
+          "hints": [
+            {
+              "text": "Count the Al atoms on the left. Then check the Cl.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Left: 2 Al and 3 × 2 = 6 Cl. Each $AlCl_3$ has 1 Al and 3 Cl. So two of them use up all the atoms.",
+          "difficulty": 1.85,
+          "mistakes": [
+            {
+              "answer": 1,
+              "feedback": "Then one Al and three Cl would be missing on the right."
+            },
+            {
+              "answer": 6,
+              "feedback": "That is the number of Cl atoms. Each $AlCl_3$ holds three of them."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A tree grows from a small seed. It takes in carbon dioxide from the air, and water. Where do the atoms in its wood come from?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in the lab: a reaction on a scale. Find out why it stops. **Never close vinegar and baking soda in a jar or a bottle.** The gas pushes on the walls, and they can burst.",
+      "sources": ["acs-safety", "nsta-closed"]
+    }
+  ]
+}

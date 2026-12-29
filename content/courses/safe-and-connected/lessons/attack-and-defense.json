@@ -1,0 +1,306 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "attack-and-defense",
+  "title": "Attack and defense",
+  "summary": "Match common attacks with what really helps against them.",
+  "skills": ["computing.systems.stay-secure"],
+  "modalities": ["read", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-sign",
+        "type": "choice",
+        "skills": ["computing.systems.stay-secure"],
+        "prompt": "Which words are a warning sign in a message?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“See you on Monday at the museum.”",
+            "feedback": "There is no hurry, no gift, and no secret."
+          },
+          {
+            "id": "b",
+            "text": "“Act now, or you lose everything!”"
+          },
+          {
+            "id": "c",
+            "text": "“The meeting is in room 12.”",
+            "feedback": "There is no hurry, no gift, and no secret."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one wants you to hurry?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The sender uses fear and hurry so that you act before you think.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A morning without files",
+      "body": "One morning, a hospital can’t open a single file. On each screen there is the same text: *Pay, and you will get your files back.* What has happened?"
+    },
+    {
+      "id": "malware",
+      "type": "text",
+      "title": "Software that does harm",
+      "body": "Software that is made to do harm is called **malware**. It can come with a file in an email, a game from a strange website or a hole in an old program. Some malware watches what you type. **Ransomware** encrypts all files. Then the attackers want money for the key. This is what hit the hospital.",
+      "sources": ["cf-attacks"]
+    },
+    {
+      "id": "ddos",
+      "type": "text",
+      "title": "A crowd at the door",
+      "body": "In a **DDoS attack**, thousands of devices send junk to a website at the same time. Many of these devices were taken over with malware, and their owners do not know it. Nothing is stolen. But the website can’t answer real people any more, as if a crowd blocked the door of a store.",
+      "sources": ["cf-attacks", "cf-ddos"]
+    },
+    {
+      "id": "defense",
+      "type": "text",
+      "title": "Five defenses",
+      "body": "What helps?\n\n- *Updates* close holes in programs. Let your devices install them by themselves.\n- *Backups* are copies of your files in another place. With a good copy, you do not need to pay.\n- *Apps* only from the store of your device, and nothing from strangers.\n- *MFA* and long passwords protect accounts.\n- *Filters* in front of a website sort out junk.",
+      "sources": ["ftc-phishing", "cf-attacks"]
+    },
+    {
+      "id": "limits",
+      "type": "text",
+      "title": "Nothing stops everything",
+      "body": "No defense stops everything. A backup does not prevent an attack, but it makes the damage smaller. A long password does nothing against junk that floods a website. So ask two things about each defense: *What does it stop? What does it not stop?* And it has a price, such as time, money or a few more clicks."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A small library in Peru has one computer with the list of all books. There is money for only *one* change this month: a backup disk, or a faster internet line. Which one?",
+      "work": [
+        "What could go wrong? Ransomware, a fire, a broken disk. In each case, the list is lost.",
+        "A backup in another building helps against all three.",
+        "A faster line helps against none of them."
+      ],
+      "answer": "The backup. It does not stop an attack, but the library can go on the next day. (The library is made up.)"
+    },
+    {
+      "id": "try-match",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "attack-defense",
+        "type": "match",
+        "skills": ["computing.systems.stay-secure"],
+        "prompt": "Match each attack with the defense that helps best.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "A program tries thousands of passwords.",
+            "right": "a long password and MFA"
+          },
+          {
+            "id": "p2",
+            "left": "Ransomware locks all files.",
+            "right": "a backup in another place"
+          },
+          {
+            "id": "p3",
+            "left": "Junk from many devices floods a website.",
+            "right": "filters that sort out junk"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does each attack want: to get in, to take files, or to block?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each attack needs its own answer.",
+        "difficulty": 1,
+        "sources": ["cf-attacks"]
+      },
+      "others": [
+        {
+          "id": "malware-word",
+          "type": "choice",
+          "skills": ["computing.systems.stay-secure"],
+          "prompt": "What is *malware*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "an old computer",
+              "feedback": "Its age does no harm by itself."
+            },
+            {
+              "id": "b",
+              "text": "a mistake in a program",
+              "feedback": "A mistake is made by accident. Malware is made on purpose."
+            },
+            {
+              "id": "c",
+              "text": "software that is made to do harm"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What could the first part of the word mean?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "*Mal* means “bad”.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "update-why",
+          "type": "choice",
+          "skills": ["computing.systems.stay-secure"],
+          "prompt": "“I never update. My tablet works fine.” Why is this risky?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Known holes stay open."
+            },
+            {
+              "id": "b",
+              "text": "Old programs stop after a year.",
+              "feedback": "They often go on. What about attackers?"
+            },
+            {
+              "id": "c",
+              "text": "An update makes the screen brighter.",
+              "feedback": "Think of safety."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do updates close?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "When a hole is fixed, attackers learn about it, too. They look for devices without the update.",
+          "difficulty": 1.4,
+          "sources": ["ftc-phishing"]
+        }
+      ]
+    },
+    {
+      "id": "try-judge",
+      "type": "check",
+      "title": "Is it enough?",
+      "item": {
+        "id": "judge-defense",
+        "type": "choice",
+        "skills": ["computing.systems.stay-secure"],
+        "prompt": "A club has strong passwords, but no backups. Which attack would hurt it most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "someone guesses a password",
+            "feedback": "Here the club is well prepared."
+          },
+          {
+            "id": "b",
+            "text": "ransomware"
+          },
+          {
+            "id": "c",
+            "text": "a flood of junk on its website",
+            "feedback": "That blocks the site for a while. What stays lost for good?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which attack is about files?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without a copy, the files may be gone for good. Even if the club pays, it may not get them back.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "ddos-steal",
+          "type": "choice",
+          "skills": ["computing.systems.stay-secure"],
+          "prompt": "A DDoS attack hits a store’s website. What do customers notice?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The website does not load."
+            },
+            {
+              "id": "b",
+              "text": "Their passwords have been changed.",
+              "feedback": "Nothing is taken in this attack."
+            },
+            {
+              "id": "c",
+              "text": "All prices have gone up.",
+              "feedback": "The attack does not change the website."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does a crowd at the door of a store do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is flooded with junk and can’t answer.",
+          "difficulty": 0.5,
+          "sources": ["cf-ddos"]
+        },
+        {
+          "id": "not-enough",
+          "type": "choice",
+          "skills": ["computing.systems.stay-secure"],
+          "prompt": "A school blocks all links in emails. What does this do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It stops all attacks.",
+              "feedback": "What about a phone call, or a USB stick?"
+            },
+            {
+              "id": "b",
+              "text": "It does nothing useful.",
+              "feedback": "Many tricks use links."
+            },
+            {
+              "id": "c",
+              "text": "It stops some tricks only."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does it stop? What does it not stop? What does it cost?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It has a benefit and a gap. It also has a price: useful links are blocked, too.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "A question to ask",
+      "body": "Ask at home or at school: Is there a backup? Where is it? When was it last tested?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “What your data says”, no one attacks you. You give the data away."
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "bounce-pass-or-soak-up",
+  "title": "Bounce, pass or soak up",
+  "summary": "Model how light and sound are reflected, transmitted and absorbed.",
+  "skills": ["science.waves.wave-materials"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-medium",
+        "type": "choice",
+        "skills": ["science.waves.wave-model"],
+        "prompt": "What decides how fast a sound travels?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the material it goes through"
+          },
+          {
+            "id": "b",
+            "text": "how loud or soft the sound is",
+            "feedback": "Loud and soft sounds are equally fast."
+          },
+          {
+            "id": "c",
+            "text": "how high or low the note is",
+            "feedback": "High and low notes are equally fast."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Where was sound faster, and why?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is faster in water than in air.",
+        "difficulty": 0.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One clap, two rooms",
+      "body": "Clap your hands in an empty room with bare walls. It rings. Then clap in a room with a carpet, curtains and a bed. It sounds dull. The clap was the same. What did the rooms do to it?"
+    },
+    {
+      "id": "three",
+      "type": "image",
+      "title": "Three ways",
+      "image": {
+        "src": "media/three-ways.svg",
+        "alt": "Three pictures of a wave that hits a slab. Reflected: it bounces off. Transmitted: it comes out the other side. Absorbed: it ends inside the slab."
+      },
+      "body": "When a wave hits matter, three things can happen. It can bounce off: it is **reflected**. It can go through: it is **transmitted**. Or the matter can take up its energy: it is **absorbed**. Most of the time, all three happen at once.",
+      "sources": ["nasa-behaviors"]
+    },
+    {
+      "id": "shares",
+      "type": "image",
+      "title": "They add up",
+      "image": {
+        "src": "media/shares.svg",
+        "alt": "Shares of light. Clear window: 86% transmitted, a little reflected or absorbed. White wall: 80% reflected, 20% absorbed. Black cloth: 96% absorbed."
+      },
+      "body": "No energy gets lost. The three parts always add up to 100%. The picture shows what may happen to light at three things. (The numbers are made up as an example.) Look at the clear window. Most of the light goes through, but a little is reflected. So you can see yourself in it at night."
+    },
+    {
+      "id": "warm",
+      "type": "text",
+      "title": "Absorbed light warms",
+      "body": "Where does absorbed energy go? It makes the matter a little warmer. That is why a black shirt in the Sun feels hotter than a white one. It absorbs more of the light.",
+      "sources": ["nasa-behaviors"]
+    },
+    {
+      "id": "sound",
+      "type": "text",
+      "title": "Sound at a wall",
+      "body": "Sound does the same. Hard, smooth walls reflect it. If the wall is far away, you hear an **echo**. Soft things with many tiny holes, such as curtains and carpets, absorb it. A thin door lets some of it through. A heavy wall lets much less through.",
+      "sources": ["uo-acoustics"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A curtain reflects 25% of the light that hits it. 5% goes through. What happens to the rest? How would you draw this?",
+      "work": [
+        "The parts add up to 100%. 100 − 25 − 5 = 70.",
+        "Draw three arrows: a small one back, a tiny one through, and a big one that ends inside."
+      ],
+      "answer": "70% is absorbed. It warms the curtain a little."
+    },
+    {
+      "id": "try-shares",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "sunglasses",
+        "type": "numeric",
+        "skills": ["science.waves.wave-materials"],
+        "prompt": "Sunglasses reflect 10% of the light and absorb 72%. What percent of the light gets to your eyes?",
+        "answer": 18,
+        "unit": "percent",
+        "hints": [
+          {
+            "text": "All three parts add up to 100%.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "100 − 10 − 72 = 18.",
+        "difficulty": 0.95,
+        "mistakes": [
+          {
+            "answer": 82,
+            "feedback": "That is what does *not* get through."
+          },
+          {
+            "answer": 28,
+            "feedback": "You took away only the absorbed part."
+          },
+          {
+            "answer": 90,
+            "feedback": "You took away only the reflected part."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "match-ways",
+          "type": "match",
+          "skills": ["science.waves.wave-materials"],
+          "prompt": "Match each story with what happens to the wave.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "You hear your shout come back from a cliff.",
+              "right": "reflected"
+            },
+            {
+              "id": "p2",
+              "left": "You hear your neighbor’s music in your room.",
+              "right": "transmitted"
+            },
+            {
+              "id": "p3",
+              "left": "A thick rug makes steps sound softer.",
+              "right": "absorbed"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Does the wave come back, go through, or end inside?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Back, through, or taken up: these are the three ways.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "quiet-room",
+          "type": "choice",
+          "skills": ["science.waves.wave-materials"],
+          "prompt": "A music room is much too loud, because each sound rings for a long time. Which change helps most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Paint the bare walls in a dark color.",
+              "feedback": "Dark paint absorbs light, but it hardly changes the sound."
+            },
+            {
+              "id": "b",
+              "text": "Put glass in front of the walls.",
+              "feedback": "Glass is hard and reflects sound."
+            },
+            {
+              "id": "c",
+              "text": "Hang thick curtains on the walls."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which material takes up sound?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Curtains absorb a lot of the sound, so it cannot bounce again and again.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "try-model",
+      "type": "check",
+      "title": "Draw the arrows",
+      "item": {
+        "id": "draw-foil",
+        "type": "choice",
+        "skills": ["science.waves.wave-materials"],
+        "prompt": "You draw a model of light that hits shiny metal foil. No light comes out the other side. Which arrows do you need?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a large one back, a small one that ends inside"
+          },
+          {
+            "id": "b",
+            "text": "a large one through the foil, a small one back",
+            "feedback": "No light comes out the other side."
+          },
+          {
+            "id": "c",
+            "text": "only one that ends inside the foil",
+            "feedback": "Then the foil would look black."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Why does the foil look bright?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Shiny foil reflects most of the light and absorbs a little.",
+        "difficulty": 0.75
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Test it",
+      "body": "Take a flashlight and test ten things at home. Which let light through? Which reflect it? Which absorb most of it? (Never shine a light into anyone’s eyes.) Make a table."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Why a leaf is green”. What do materials do with colors?"
+    }
+  ]
+}

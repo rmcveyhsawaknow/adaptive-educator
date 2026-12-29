@@ -1,0 +1,128 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "inside-an-engine",
+  "minutes": 8,
+  "title": "Inside an engine",
+  "summary": "Open an engine and follow the energy from the fuel to the turning shaft.",
+  "sources": ["nasa-engine", "windsor-crank"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.energy.energy-types"],
+  "difficulty": 0.8,
+  "goal": "You have a model of a small gasoline engine (a petrol engine). Work from 1 to 3.\n\n1. Cut the engine open. Find the part that the hot gas pushes.\n2. Go through the steps of the engine. Stop at the step in which the fuel gives its energy away. Then find the part that turns the push into a spin.\n3. Let the engine run. Set the throttle so that it turns about 4,000 times a minute.",
+  "materials": [
+    {
+      "id": "engine",
+      "name": "Gasoline engine",
+      "equipment": "study-model",
+      "model": "petrol-engine"
+    }
+  ],
+  "stages": [
+    {
+      "id": "open-stage",
+      "title": "Open the engine",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "look-engine",
+          "instruction": "Look closely at the engine from the outside.",
+          "action": "inspect",
+          "target": "engine",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Choose the engine, and look closely at it."
+        },
+        {
+          "id": "cut-engine",
+          "instruction": "Set the view to cut open.",
+          "action": "set",
+          "target": "engine",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the engine. Choose “cut open”.",
+          "feedback": "The engine is still closed. Set the view to cut open."
+        },
+        {
+          "id": "find-piston",
+          "instruction": "Which part does the hot gas push down? Find it, and look closely at it.",
+          "action": "inspect",
+          "target": "engine-piston",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is a metal plug that slides up and down in the cylinder.",
+          "feedback": "That is another part. Look inside the cylinder, below the gas.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "chain-stage",
+      "title": "Follow the energy",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "bang-step",
+          "instruction": "Go through the steps of the engine and read them. Stop at the step in which the fuel gives its energy away.",
+          "action": "set",
+          "target": "engine",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "It starts with a spark.",
+          "feedback": "That is not the step. In which one does the fuel burn?"
+        },
+        {
+          "id": "find-crank",
+          "instruction": "The piston moves up and down. Find the part that turns this into a spin, and look closely at it.",
+          "action": "inspect",
+          "target": "engine-crankshaft",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is a shaft with an arm, below the piston. A rod joins them.",
+          "feedback": "That is another part. Follow the rod down from the piston.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "speed-stage",
+      "title": "Set the speed",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-speed",
+          "instruction": "Let the engine run. Then set the throttle so that it turns about 4,000 times a minute.",
+          "action": "set",
+          "target": "engine",
+          "check": {
+            "type": "range",
+            "property": "engine-speed",
+            "min": 3800,
+            "max": 4200
+          },
+          "hint": "More throttle means more fuel and air, and a faster engine. Look closely at the engine to read its speed.",
+          "feedback": "Read the engine speed. Is it too low or too high? Change the throttle by one step."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.7
+  }
+}

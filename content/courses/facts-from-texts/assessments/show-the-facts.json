@@ -1,0 +1,305 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "show-the-facts",
+  "minutes": 12,
+  "title": "Show what you can do",
+  "summary": "Nine questions on charts, diagrams, reports and talks.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "bay": "desk"
+  },
+  "items": [
+    {
+      "id": "check-soup-pots",
+      "type": "choice",
+      "skills": ["ela.informational.diagrams-text"],
+      "prompt": "The words say: “One big pot holds 30 bowls of soup.” On which days was one pot enough?",
+      "image": {
+        "src": "media/soup.svg",
+        "alt": "A bar chart of bowls of soup sold. The bar for Monday ends at 20, for Tuesday at 60 and for Wednesday at 25."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "On all three days",
+          "feedback": "Look at Tuesday. Is 60 more than 30?"
+        },
+        {
+          "id": "b",
+          "text": "On Monday and Wednesday"
+        },
+        {
+          "id": "c",
+          "text": "On Tuesday only",
+          "feedback": "On Tuesday 60 bowls were sold. That takes more than one pot."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which bars end before 30?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One pot is 30 bowls. Monday had 20 and Wednesday had 25. Both are under 30. Tuesday had 60, so it took two pots.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-title",
+      "type": "choice",
+      "skills": ["ela.informational.diagrams-text"],
+      "prompt": "You see a bar chart. What tells you what is counted?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The title of the chart"
+        },
+        {
+          "id": "b",
+          "text": "The colors of the bars",
+          "feedback": "Colors only help to tell the bars apart."
+        },
+        {
+          "id": "c",
+          "text": "The length of the page",
+          "feedback": "The page has nothing to do with it."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do you read first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The title says what the chart is about and what is counted.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-diagram-adds",
+      "type": "choice",
+      "skills": ["ela.informational.diagrams-text"],
+      "prompt": "The words say: “The lamp needs two batteries.” The diagram shows both batteries with the plus end up. What does the diagram add?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How many batteries it needs",
+          "feedback": "The words tell you that already."
+        },
+        {
+          "id": "b",
+          "text": "What the lamp costs",
+          "feedback": "Neither of them tells you that."
+        },
+        {
+          "id": "c",
+          "text": "Which way the batteries go"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Take away what the words tell. What is left?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The words say how many. Only the diagram shows which way they go.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-play-both",
+      "type": "choice",
+      "skills": ["ela.informational.two-accounts"],
+      "prompt": "**Nadia writes:** “I was on stage when the lights went out. It felt like an hour! I sang on in the dark.”\n\n**The school paper writes:** “The lights were off for 4 minutes. A fuse had blown. The play went on.”\n\nWhat do both reports say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A fuse had blown",
+          "feedback": "Only the school paper tells why."
+        },
+        {
+          "id": "b",
+          "text": "The lights went out"
+        },
+        {
+          "id": "c",
+          "text": "Someone was singing",
+          "feedback": "Only Nadia tells about the song."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Check each answer in both reports.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Nadia writes “the lights went out”. The school paper writes “the lights were off”. That is the same fact.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-firsthand",
+      "type": "choice",
+      "skills": ["ela.informational.two-accounts"],
+      "prompt": "Which words show that a report is **firsthand**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“People say it was loud.”",
+          "feedback": "This writer heard it from other people."
+        },
+        {
+          "id": "b",
+          "text": "“The book says it was loud.”",
+          "feedback": "This writer read about it."
+        },
+        {
+          "id": "c",
+          "text": "“I stood there. It was loud.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which writer was there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“I stood there” tells you that the writer was there.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-river",
+      "type": "choice",
+      "skills": ["ela.informational.two-accounts"],
+      "prompt": "**A fisher writes:** “The new dam is bad. I catch half as many fish.”\n\n**A farmer writes:** “The new dam is good. My field gets water all summer.”\n\nHow can both reports be true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The dam does different things for each of them"
+        },
+        {
+          "id": "b",
+          "text": "One of them has not seen the dam",
+          "feedback": "Both tell what it did for them. So both know it."
+        },
+        {
+          "id": "c",
+          "text": "They write about two different dams",
+          "feedback": "Both write about the new dam."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does each one need from the river?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The fisher looks at the fish. The farmer looks at the water for the field. Each tells about one part.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-talk-end",
+      "type": "choice",
+      "skills": ["ela.speaking.present-topic"],
+      "prompt": "Ada’s talk was about how owls hunt. Which is the best end?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“So that is how owls hunt in the dark.”"
+        },
+        {
+          "id": "b",
+          "text": "“Today I will tell you how owls hunt.”",
+          "feedback": "That is how a talk starts."
+        },
+        {
+          "id": "c",
+          "text": "“My brother also has a warm blue coat.”",
+          "feedback": "That is not about owls."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one says the main point again?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says the main point again. So the listeners know what to keep.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-talk-fact",
+      "type": "choice",
+      "skills": ["ela.speaking.present-topic"],
+      "prompt": "Your topic is: why our town needs a new bridge. Which is a key fact?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The river has a pretty name",
+          "feedback": "The name does not tell why a bridge is needed."
+        },
+        {
+          "id": "b",
+          "text": "The old bridge is shut to trucks"
+        },
+        {
+          "id": "c",
+          "text": "I saw a duck by the river",
+          "feedback": "That is fun, but it does not help your topic."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one gives a reason?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It gives a reason for a new bridge. That is what your talk is about.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-talk-help",
+      "type": "choice",
+      "skills": ["ela.speaking.present-topic"],
+      "prompt": "Leo’s topic is: how to pack for a hike. Leo tells five facts about water, food and shoes. Then Leo tells three about a dog. A friend says: “I am lost.” What helps most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Say all of the facts a bit louder",
+          "feedback": "The friend could hear Leo. The problem is something else."
+        },
+        {
+          "id": "b",
+          "text": "Tell two more facts about the dog",
+          "feedback": "The dog is not part of the topic."
+        },
+        {
+          "id": "c",
+          "text": "Leave out the facts about the dog"
+        },
+        {
+          "id": "d",
+          "text": "Put the dog first, then the shoes",
+          "feedback": "A new order does not help. The dog still does not fit the topic."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which facts help with the topic?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A key fact has to help the topic. The dog does not help anyone to pack.",
+      "difficulty": -0.1,
+      "sources": ["toastmasters"]
+    }
+  ]
+}

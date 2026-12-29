@@ -1,0 +1,303 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-garden-in-a-jar",
+  "title": "A garden in a jar",
+  "summary": "Use a model with numbers to track carbon in a closed system.",
+  "skills": ["science.life.carbon-cycle"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-two",
+        "type": "choice",
+        "skills": ["science.life.carbon-cycle"],
+        "prompt": "What do cellular respiration and fire have in common?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Both put carbon dioxide into the air."
+          },
+          {
+            "id": "b",
+            "text": "Both take carbon dioxide out of the air.",
+            "feedback": "What do you breathe out?"
+          },
+          {
+            "id": "c",
+            "text": "Both destroy carbon atoms for good.",
+            "feedback": "Atoms are not destroyed."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What do you breathe out? What does a fire give off?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In both, carbon joins with oxygen.",
+        "difficulty": 1.7,
+        "sources": ["nasa-carbon"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The closed bottle",
+      "body": "A garden in a closed bottle can stay green for years. Nobody waters it, and nobody opens it. Why does it not run out of anything?",
+      "sources": ["msu-terrarium"]
+    },
+    {
+      "id": "closed",
+      "type": "text",
+      "title": "Same atoms, new places",
+      "body": "A jar like this is almost a *closed system*. Matter does not get in or out. Only light comes in, and heat goes out. So the number of carbon atoms in the jar never changes. Only their *place* changes: air, plant or soil."
+    },
+    {
+      "id": "model",
+      "type": "image",
+      "title": "One week in the jar",
+      "image": {
+        "src": "media/jar.svg",
+        "alt": "A jar with a plant and soil. Arrows: 60 from the air to the plant, 35 from the plant to the air, 10 from the plant to the soil, 21 from the soil to the air."
+      },
+      "body": "Here is a simple model with made-up numbers. They stand for milligrams of carbon in one week. The plant takes 60 out of the air. It breathes 35 back. Dead leaves bring 10 into the soil. Tiny living things in the soil breathe out 21."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "At the start, the air has 20, the plant has 50, and the soil has 80. How much does the *air* have after the week?",
+      "work": [
+        "Out of the air: 60 into the plant.",
+        "Into the air: 35 from the plant, and 21 from the soil. Together: 56.",
+        "20 − 60 + 56 = 16."
+      ],
+      "answer": "16 milligrams. The plant took 60, though the air had only 20 at the start. This works because the same atoms go around several times in a week."
+    },
+    {
+      "id": "try-jar",
+      "type": "check",
+      "title": "Do the sums",
+      "item": {
+        "id": "plant-after",
+        "type": "numeric",
+        "skills": ["science.life.carbon-cycle"],
+        "prompt": "At the start, the plant has 50. How much carbon does the plant have after the week?",
+        "image": {
+          "src": "media/jar.svg",
+          "alt": "A jar. 60 from the air to the plant, 35 from the plant to the air, 10 from the plant to the soil, 21 from the soil to the air."
+        },
+        "answer": 65,
+        "unit": "mg",
+        "hints": [
+          {
+            "text": "What comes into the plant? What leaves it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "50 + 60 − 35 − 10 = 65.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 75,
+            "feedback": "Do not forget the dead leaves."
+          },
+          {
+            "answer": 110,
+            "feedback": "What does the plant breathe out, and what does it drop?"
+          },
+          {
+            "answer": 100,
+            "feedback": "Do not forget what the plant breathes out."
+          },
+          {
+            "answer": 85,
+            "feedback": "Dead leaves leave the plant. Take 10 away, and do not add it."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "total-jar",
+          "type": "numeric",
+          "skills": ["science.life.carbon-cycle"],
+          "prompt": "At the start, there are 20 in the air, 50 in the plant and 80 in the soil. The jar is closed. How much carbon is in the whole jar after the week?",
+          "answer": 150,
+          "unit": "mg",
+          "hints": [
+            {
+              "text": "Can carbon leave a closed jar?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "20 + 50 + 80 = 150. Nothing gets in or out, so the total stays the same.",
+          "difficulty": 1.25,
+          "mistakes": [
+            {
+              "answer": 130,
+              "feedback": "Do not forget the air."
+            }
+          ]
+        },
+        {
+          "id": "weeks-to-balance",
+          "type": "numeric",
+          "skills": ["science.life.carbon-cycle"],
+          "prompt": "In a different week, the plant takes 48 out of the air. Plant and soil together breathe out 41. The air had 20 at the start. How much is in the air after *two* such weeks?",
+          "answer": 6,
+          "unit": "mg",
+          "hints": [
+            {
+              "text": "How much does the air lose in one week?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each week the air loses 48 − 41 = 7. After two weeks: 20 − 14 = 6.",
+          "difficulty": 2.2,
+          "mistakes": [
+            {
+              "answer": 13,
+              "feedback": "This is after one week."
+            },
+            {
+              "answer": 34,
+              "feedback": "Does the air gain or lose?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "day-night",
+      "type": "text",
+      "title": "Down by day, up by night",
+      "body": "Look at one day. In the light, the plant does more photosynthesis than respiration. So the carbon dioxide in the jar goes *down*. At night, only respiration goes on, in the plant *and* in the soil. So it goes *up*.",
+      "sources": ["nasa-carbon", "osu-growth"]
+    },
+    {
+      "id": "model-limits",
+      "type": "text",
+      "title": "What the model leaves out",
+      "body": "A model is good for some questions, and not for others. Ours shows that the total stays the same. It does not show why the plant grows more slowly when the air has less carbon dioxide. It has no ocean, no rocks and no fire. Always ask: what does this model leave out?"
+    },
+    {
+      "id": "try-dark",
+      "type": "check",
+      "title": "Think with the model",
+      "item": {
+        "id": "dark-week",
+        "type": "choice",
+        "skills": ["science.life.carbon-cycle"],
+        "prompt": "You put a cloth over the jar for a week, so it is dark. What happens to the carbon dioxide in the air of the jar?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It goes down, because the plant takes in more of it in the dark.",
+            "feedback": "Can the plant do photosynthesis in the dark?"
+          },
+          {
+            "id": "b",
+            "text": "It goes up, because respiration goes on without photosynthesis."
+          },
+          {
+            "id": "c",
+            "text": "It stays the same, because the jar is closed.",
+            "feedback": "The *total* stays the same. What about the air alone?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which of the two reactions needs light?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Plant and soil still respire. But nothing takes the gas out of the air.",
+        "difficulty": 1.75,
+        "sources": ["nasa-carbon", "osu-growth"]
+      },
+      "others": [
+        {
+          "id": "what-comes-in",
+          "type": "choice",
+          "skills": ["science.life.carbon-cycle"],
+          "prompt": "What must come into a closed jar again and again, so that the plant can live?",
+          "options": [
+            {
+              "id": "a",
+              "text": "fresh air",
+              "feedback": "The gases go around in the jar."
+            },
+            {
+              "id": "b",
+              "text": "new soil",
+              "feedback": "The matter stays in the jar."
+            },
+            {
+              "id": "c",
+              "text": "light"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does not go around, but flows through?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Matter goes around, but energy does not. It leaves as heat.",
+          "difficulty": 1.3,
+          "sources": ["msu-terrarium"]
+        },
+        {
+          "id": "model-missing",
+          "type": "choice",
+          "skills": ["science.life.carbon-cycle"],
+          "prompt": "You want to use the jar as a model for the whole Earth. Which important part is missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "an ocean that takes up and gives off carbon dioxide"
+            },
+            {
+              "id": "b",
+              "text": "plants that take carbon dioxide out of the air",
+              "feedback": "The jar has a plant."
+            },
+            {
+              "id": "c",
+              "text": "living things in the soil that break down dead leaves",
+              "feedback": "The jar has them."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which store is in the picture of the four stores, but not in the jar?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The ocean is a huge store, and the jar has none.",
+          "difficulty": 2.2,
+          "sources": ["noaa-cycle"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Our own jar",
+      "body": "Is the Earth a closed jar? What comes in from space, and what goes out?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The Earth breathes”. You can see day and night in the jar. What do you see on the whole planet?"
+    }
+  ]
+}

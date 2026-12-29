@@ -1,0 +1,305 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "if-this-then-that",
+  "title": "If this, then that",
+  "summary": "Let a program choose what to do.",
+  "skills": ["computing.algorithms.repeat-decide"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-loop",
+        "type": "numeric",
+        "skills": ["computing.algorithms.repeat-decide"],
+        "prompt": "Repeat 6 times (hop), then clap. Count each hop and each clap as one move. How many moves are there in all?",
+        "answer": 7,
+        "hints": [
+          {
+            "text": "What stands after the loop?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 hops and 1 clap. 6 + 1 = 7.",
+        "difficulty": -0.4,
+        "mistakes": [
+          {
+            "answer": 12,
+            "feedback": "The clap is not in the loop."
+          },
+          {
+            "answer": 6,
+            "feedback": "Do not forget the clap."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Rain or no rain?",
+      "body": "You pack your bag tonight. But you do not know if it will rain tomorrow. Can you write steps that are right on a dry day *and* on a wet day?"
+    },
+    {
+      "id": "if",
+      "type": "image",
+      "title": "Ask first",
+      "image": {
+        "src": "media/if-else.svg",
+        "alt": "A question, “Is it raining?”, with two arrows. Yes leads to “take boots”. No leads to “wear sandals”."
+      },
+      "body": "A program can ask a question, too. *If* it is raining, *then* take boots. **Else**, wear sandals. *Else* means: in all other cases. Only one of the two ways is taken.",
+      "sources": ["ncce"]
+    },
+    {
+      "id": "condition",
+      "type": "text",
+      "title": "True or false",
+      "body": "The question is called a **condition**. It must have a clear answer: true or false. “It is raining” works. “The weather is nice” does not. People do not agree on what is nice.",
+      "sources": ["ncce"]
+    },
+    {
+      "id": "until",
+      "type": "text",
+      "title": "Until …",
+      "body": "A condition can also end a loop. “Repeat *until* the bowl is empty: eat one spoon.” You do not have to know how many spoons there are. The loop looks again before each round.",
+      "sources": ["ncce"]
+    },
+    {
+      "id": "event",
+      "type": "text",
+      "title": "When it happens",
+      "body": "What makes a program start? Often it is an **event**. That is something that happens, such as a tap, a key or a loud sound. “*When* the bell is pressed, play a song.” The program waits for the event. Then it runs its steps.",
+      "sources": ["csta-event"]
+    },
+    {
+      "id": "together",
+      "type": "image",
+      "title": "Loop and choice",
+      "image": {
+        "src": "media/until-program.svg",
+        "alt": "Blocks: repeat until goal. Inside it: if wall ahead. Inside the if: right. End of the if. Then forward. End of the repeat."
+      },
+      "body": "Now put both together. The robot looks ahead before each move. If there is a wall or the edge, it turns right. Then it goes forward. It does this until it is on the goal."
+    },
+    {
+      "id": "path",
+      "type": "image",
+      "title": "The way to E4",
+      "image": {
+        "src": "media/grid-until.svg",
+        "alt": "A grid with 5 columns and 4 rows. The robot starts on A1 and faces up. A line goes up to A4 and right to E4. There is a flag on E4."
+      },
+      "body": "Here is its way. It goes up. On A4, the edge is ahead, so it turns right. Then it goes on to the flag. The same program also works on a much bigger grid. The flag must be in the same corner."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A fan has a little computer. It should run only when the room is warmer than 25 degrees Celsius (77 degrees Fahrenheit). Write its steps.",
+      "work": [
+        "What is the question? “Is it warmer than 25 °C?” The answer is yes or no.",
+        "If yes: fan on. Else: fan off.",
+        "The room can change. So it must ask again and again: put it into a loop."
+      ],
+      "answer": "Repeat all the time: if it is warmer than 25 °C, fan on, else fan off."
+    },
+    {
+      "id": "try-if",
+      "type": "check",
+      "title": "True or false?",
+      "item": {
+        "id": "door-program",
+        "type": "choice",
+        "skills": ["computing.algorithms.repeat-decide"],
+        "prompt": "A shop door is open. It runs this: “If someone is near, open. Else, close.” Nobody is near now. What does the door do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It opens.",
+            "feedback": "That is for when someone is near."
+          },
+          {
+            "id": "b",
+            "text": "It closes."
+          },
+          {
+            "id": "c",
+            "text": "It does nothing.",
+            "feedback": "What does the *else* part say?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is the condition true or false right now?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The condition is false. So the door does the *else* part.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "good-condition",
+          "type": "choice",
+          "skills": ["computing.algorithms.repeat-decide"],
+          "prompt": "Which one is a good condition for a computer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The number is bigger than 10."
+            },
+            {
+              "id": "b",
+              "text": "The song is good.",
+              "feedback": "People do not agree on that."
+            },
+            {
+              "id": "c",
+              "text": "The room is a little warm.",
+              "feedback": "How much is “a little”?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where can nobody argue about the answer?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is always clear if that is true or false.",
+          "difficulty": -0.6
+        },
+        {
+          "id": "two-ifs",
+          "type": "choice",
+          "skills": ["computing.algorithms.repeat-decide"],
+          "prompt": "A ticket program says: “If age is under 6, the price is \\$0. Else, if age is under 18, it is \\$4. Else, it is \\$9.” What does Mai pay? She is 6 years old.",
+          "options": [
+            {
+              "id": "a",
+              "text": "\\$0",
+              "feedback": "Is 6 *under* 6?"
+            },
+            {
+              "id": "b",
+              "text": "\\$9",
+              "feedback": "That is for people who are 18 or older."
+            },
+            {
+              "id": "c",
+              "text": "\\$4"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Go through the questions in order. Stop at the first one that is true.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6 is not under 6. So the program goes on. 6 is under 18, so the price is \\$4.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "try-event",
+      "type": "check",
+      "title": "Three kinds of parts",
+      "item": {
+        "id": "event-or-not",
+        "type": "match",
+        "skills": ["computing.algorithms.repeat-decide"],
+        "prompt": "What is each part of this program? “When the button is pressed: repeat 3 times: blink. If it is dark, light on.” Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "When the button is pressed",
+            "right": "an event that starts it"
+          },
+          {
+            "id": "p2",
+            "left": "repeat 3 times",
+            "right": "a loop"
+          },
+          {
+            "id": "p3",
+            "left": "If it is dark",
+            "right": "a choice"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which word waits? Which word counts? Which word asks?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "*When* waits for something to happen. *Repeat* does a thing again. *If* asks a question.",
+        "difficulty": 0.1
+      }
+    },
+    {
+      "id": "try-until",
+      "type": "check",
+      "title": "When to stop",
+      "item": {
+        "id": "which-until",
+        "type": "choice",
+        "skills": ["computing.algorithms.repeat-decide"],
+        "prompt": "You want to pick up all toys from the floor. You do not know how many there are. Which loop works?",
+        "options": [
+          {
+            "id": "a",
+            "text": "repeat 10 times: pick up a toy",
+            "feedback": "What if there are 12 toys, or 3?"
+          },
+          {
+            "id": "b",
+            "text": "repeat until the floor is empty: look at a toy",
+            "feedback": "Looking does not move a toy. It would never end."
+          },
+          {
+            "id": "c",
+            "text": "repeat until the floor is empty: pick up a toy"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Does the loop work for any number of toys? Does it ever end?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It stops when the floor is empty, and each round brings it closer to that.",
+        "difficulty": 0.2
+      }
+    },
+    {
+      "id": "all-parts",
+      "type": "example",
+      "problem": "Write a program for a school bell. It should ring 3 times when it is time for a break. On a rainy day, it should also say: “Stay inside.”",
+      "work": [
+        "What starts it? “When the clock shows 10:00.” That is the event.",
+        "What comes again? “Repeat 3 times: ring.” That is the loop.",
+        "What must it ask? “If it is raining: say *Stay inside*. Else: say *Go out and play*.” That is the choice."
+      ],
+      "answer": "When the clock shows 10:00: repeat 3 times: ring. If it is raining: say “Stay inside”. Else: say “Go out and play”."
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Write your own",
+      "body": "Now write a program for a night light on paper. Start with *when*. Use one *repeat* and one *if … else*. Read it to someone. Can they act it out?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next comes the lab. You program the robot yourself."
+    }
+  ]
+}

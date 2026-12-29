@@ -1,0 +1,464 @@
+{
+  "title": "Adaptive Educator state",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "$schema": { "$ref": "#/definitions/__schema0" },
+    "id": { "$ref": "#/definitions/__schema1" },
+    "name": { "$ref": "#/definitions/__schema2" },
+    "agency": { "$ref": "#/definitions/__schema3" },
+    "standards": { "$ref": "#/definitions/__schema8" },
+    "tests": { "$ref": "#/definitions/__schema43" },
+    "graduation": { "$ref": "#/definitions/__schema66" }
+  },
+  "required": ["id", "name", "agency", "standards", "tests", "graduation"],
+  "additionalProperties": false,
+  "description": "Standards, tests and graduation in one US state, with a source and a date for every fact",
+  "definitions": {
+    "__schema0": { "type": "string" },
+    "__schema1": {
+      "type": "string",
+      "enum": [
+        "al",
+        "ak",
+        "az",
+        "ar",
+        "ca",
+        "co",
+        "ct",
+        "de",
+        "dc",
+        "fl",
+        "ga",
+        "hi",
+        "id",
+        "il",
+        "in",
+        "ia",
+        "ks",
+        "ky",
+        "la",
+        "me",
+        "md",
+        "ma",
+        "mi",
+        "mn",
+        "ms",
+        "mo",
+        "mt",
+        "ne",
+        "nv",
+        "nh",
+        "nj",
+        "nm",
+        "ny",
+        "nc",
+        "nd",
+        "oh",
+        "ok",
+        "or",
+        "pa",
+        "ri",
+        "sc",
+        "sd",
+        "tn",
+        "tx",
+        "ut",
+        "vt",
+        "va",
+        "wa",
+        "wv",
+        "wi",
+        "wy"
+      ]
+    },
+    "__schema2": { "type": "string", "maxLength": 200, "pattern": "^[^\\r\\n]*$" },
+    "__schema3": {
+      "type": "object",
+      "properties": {
+        "name": { "$ref": "#/definitions/__schema2" },
+        "link": { "$ref": "#/definitions/__schema4" },
+        "source": { "$ref": "#/definitions/__schema5" },
+        "moreSources": { "$ref": "#/definitions/__schema6" },
+        "checked": { "$ref": "#/definitions/__schema7" }
+      },
+      "required": ["name", "link", "source", "checked"],
+      "additionalProperties": false,
+      "description": "The department of education"
+    },
+    "__schema4": { "type": "string", "maxLength": 500, "format": "uri", "pattern": "^https://" },
+    "__schema5": {
+      "description": "The state's own page that says so",
+      "allOf": [{ "$ref": "#/definitions/__schema4" }]
+    },
+    "__schema6": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema4" } },
+    "__schema7": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+      "description": "The day the source was read"
+    },
+    "__schema8": {
+      "type": "object",
+      "properties": {
+        "math": { "$ref": "#/definitions/__schema9" },
+        "ela": { "$ref": "#/definitions/__schema9" },
+        "science": { "$ref": "#/definitions/__schema9" },
+        "social-studies": { "$ref": "#/definitions/__schema9" },
+        "arts": { "$ref": "#/definitions/__schema9" },
+        "computing": { "$ref": "#/definitions/__schema9" },
+        "practical": { "$ref": "#/definitions/__schema9" }
+      },
+      "required": ["math", "ela", "science", "social-studies", "arts", "computing", "practical"],
+      "additionalProperties": false,
+      "description": "Every subject is there, also when nothing was found"
+    },
+    "__schema9": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": { "$ref": "#/definitions/__schema10" },
+            "documents": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema11" } }
+          },
+          "required": ["status", "documents"],
+          "additionalProperties": false
+        },
+        { "$ref": "#/definitions/__schema36" },
+        { "$ref": "#/definitions/__schema39" }
+      ]
+    },
+    "__schema10": { "type": "string", "const": "found" },
+    "__schema11": {
+      "type": "object",
+      "properties": {
+        "title": { "$ref": "#/definitions/__schema2" },
+        "link": { "$ref": "#/definitions/__schema12" },
+        "grades": { "$ref": "#/definitions/__schema13" },
+        "adopted": { "$ref": "#/definitions/__schema16" },
+        "inUse": { "$ref": "#/definitions/__schema18" },
+        "until": { "$ref": "#/definitions/__schema19" },
+        "codeExample": { "$ref": "#/definitions/__schema20" },
+        "relation": { "$ref": "#/definitions/__schema22" },
+        "basedOn": { "$ref": "#/definitions/__schema24" },
+        "basedOnOther": { "$ref": "#/definitions/__schema27" },
+        "note": { "$ref": "#/definitions/__schema29" },
+        "source": { "$ref": "#/definitions/__schema5" },
+        "moreSources": { "$ref": "#/definitions/__schema6" },
+        "checked": { "$ref": "#/definitions/__schema7" },
+        "missing": { "$ref": "#/definitions/__schema31" },
+        "notSet": { "$ref": "#/definitions/__schema35" }
+      },
+      "required": ["title", "link", "source", "checked"],
+      "additionalProperties": false
+    },
+    "__schema12": {
+      "description": "Where to read the standards",
+      "allOf": [{ "$ref": "#/definitions/__schema4" }]
+    },
+    "__schema13": { "description": "Kindergarten is 0", "allOf": [{ "$ref": "#/definitions/__schema14" }] },
+    "__schema14": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema15" } },
+    "__schema15": { "type": "integer", "minimum": 0, "maximum": 12 },
+    "__schema16": {
+      "description": "Year the state adopted them",
+      "allOf": [{ "$ref": "#/definitions/__schema17" }]
+    },
+    "__schema17": { "type": "integer", "minimum": 1980, "maximum": 2050 },
+    "__schema18": {
+      "description": "Year schools have to use them, counted from the fall",
+      "allOf": [{ "$ref": "#/definitions/__schema17" }]
+    },
+    "__schema19": {
+      "description": "Year of the spring in which their use ends, when a new version is decided",
+      "allOf": [{ "$ref": "#/definitions/__schema17" }]
+    },
+    "__schema20": {
+      "description": "A code as the state writes it, such as \"111.6(b)(3)(A)\"",
+      "allOf": [{ "$ref": "#/definitions/__schema21" }]
+    },
+    "__schema21": { "type": "string", "maxLength": 80, "pattern": "^[^\\r\\n]*$" },
+    "__schema22": {
+      "description": "To the shared standards: taken over unchanged, changed or extended, or written by the state itself",
+      "allOf": [{ "$ref": "#/definitions/__schema23" }]
+    },
+    "__schema23": { "type": "string", "enum": ["adopted", "adapted", "own"] },
+    "__schema24": {
+      "description": "Ids from content/standards/sources.json",
+      "allOf": [{ "$ref": "#/definitions/__schema25" }]
+    },
+    "__schema25": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema26" } },
+    "__schema26": { "type": "string" },
+    "__schema27": {
+      "description": "Names of shared standards that have no id there",
+      "allOf": [{ "$ref": "#/definitions/__schema28" }]
+    },
+    "__schema28": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema2" } },
+    "__schema29": { "allOf": [{ "$ref": "#/definitions/__schema30" }] },
+    "__schema30": {
+      "type": "string",
+      "maxLength": 400,
+      "pattern": "^[^\\r\\n]*$",
+      "description": "In our own words. Never the text of a standard"
+    },
+    "__schema31": {
+      "description": "Fields that were looked for and not found",
+      "allOf": [{ "$ref": "#/definitions/__schema32" }],
+      "$ref": "#/definitions/__schema34"
+    },
+    "__schema32": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema33" } },
+    "__schema33": { "type": "string", "enum": ["grades", "adopted", "inUse", "codeExample", "relation"] },
+    "__schema34": { "allOf": [{ "$ref": "#/definitions/__schema32" }] },
+    "__schema35": {
+      "description": "Fields without one answer: left open by the state, or not the same throughout",
+      "allOf": [{ "$ref": "#/definitions/__schema32" }],
+      "$ref": "#/definitions/__schema34"
+    },
+    "__schema36": {
+      "type": "object",
+      "properties": {
+        "status": { "$ref": "#/definitions/__schema37" },
+        "source": { "$ref": "#/definitions/__schema5" },
+        "moreSources": { "$ref": "#/definitions/__schema6" },
+        "checked": { "$ref": "#/definitions/__schema7" },
+        "note": { "$ref": "#/definitions/__schema38" }
+      },
+      "required": ["status", "source", "checked"],
+      "additionalProperties": false,
+      "description": "The state says it has none"
+    },
+    "__schema37": { "type": "string", "const": "none" },
+    "__schema38": { "allOf": [{ "$ref": "#/definitions/__schema30" }] },
+    "__schema39": {
+      "type": "object",
+      "properties": {
+        "status": { "$ref": "#/definitions/__schema40" },
+        "looked": { "$ref": "#/definitions/__schema41" },
+        "checked": { "$ref": "#/definitions/__schema7" },
+        "note": { "$ref": "#/definitions/__schema42" }
+      },
+      "required": ["status", "looked", "checked"],
+      "additionalProperties": false,
+      "description": "Looked for and not found. Never a guess"
+    },
+    "__schema40": { "type": "string", "const": "not-found" },
+    "__schema41": {
+      "minItems": 1,
+      "type": "array",
+      "items": { "$ref": "#/definitions/__schema4" },
+      "description": "The pages that were read"
+    },
+    "__schema42": { "allOf": [{ "$ref": "#/definitions/__schema30" }] },
+    "__schema43": {
+      "oneOf": [
+        { "$ref": "#/definitions/__schema44" },
+        { "$ref": "#/definitions/__schema36" },
+        { "$ref": "#/definitions/__schema39" }
+      ],
+      "description": "Every test the state gives to all students of a grade or course"
+    },
+    "__schema44": {
+      "type": "object",
+      "properties": {
+        "status": { "$ref": "#/definitions/__schema10" },
+        "tests": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema45" } },
+        "notFound": {
+          "description": "Subjects where the pages leave unclear whether there is a test",
+          "allOf": [{ "$ref": "#/definitions/__schema64" }]
+        }
+      },
+      "required": ["status", "tests"],
+      "additionalProperties": false
+    },
+    "__schema45": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/__schema46" },
+        "name": { "$ref": "#/definitions/__schema2" },
+        "link": { "$ref": "#/definitions/__schema47" },
+        "subjects": { "$ref": "#/definitions/__schema48" },
+        "grades": { "$ref": "#/definitions/__schema50" },
+        "once": { "$ref": "#/definitions/__schema51" },
+        "courses": { "$ref": "#/definitions/__schema53" },
+        "schoolYear": { "$ref": "#/definitions/__schema55" },
+        "until": { "$ref": "#/definitions/__schema57" },
+        "note": { "$ref": "#/definitions/__schema58" },
+        "source": { "$ref": "#/definitions/__schema5" },
+        "moreSources": { "$ref": "#/definitions/__schema6" },
+        "checked": { "$ref": "#/definitions/__schema7" },
+        "missing": { "$ref": "#/definitions/__schema59" },
+        "notSet": { "$ref": "#/definitions/__schema63" }
+      },
+      "required": ["id", "name", "link", "subjects", "source", "checked"],
+      "additionalProperties": false
+    },
+    "__schema46": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "__schema47": {
+      "description": "The official page about the test",
+      "allOf": [{ "$ref": "#/definitions/__schema4" }]
+    },
+    "__schema48": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema49" } },
+    "__schema49": {
+      "type": "string",
+      "enum": ["math", "ela", "science", "social-studies", "arts", "computing", "practical"]
+    },
+    "__schema50": { "description": "Kindergarten is 0", "allOf": [{ "$ref": "#/definitions/__schema14" }] },
+    "__schema51": {
+      "description": "Each student takes it in only one of these grades",
+      "allOf": [{ "$ref": "#/definitions/__schema52" }]
+    },
+    "__schema52": { "type": "boolean", "const": true },
+    "__schema53": {
+      "description": "For a test at the end of a course, such as \"Algebra I\"",
+      "allOf": [{ "$ref": "#/definitions/__schema54" }]
+    },
+    "__schema54": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema2" } },
+    "__schema55": {
+      "description": "The school year that the page speaks of",
+      "allOf": [{ "$ref": "#/definitions/__schema56" }]
+    },
+    "__schema56": { "type": "string", "pattern": "^20\\d\\d-\\d\\d$" },
+    "__schema57": {
+      "description": "Year of the last spring it is given, when that is decided",
+      "allOf": [{ "$ref": "#/definitions/__schema17" }]
+    },
+    "__schema58": { "allOf": [{ "$ref": "#/definitions/__schema30" }] },
+    "__schema59": {
+      "description": "Fields that were looked for and not found",
+      "allOf": [{ "$ref": "#/definitions/__schema60" }],
+      "$ref": "#/definitions/__schema62"
+    },
+    "__schema60": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema61" } },
+    "__schema61": { "type": "string", "enum": ["schoolYear"] },
+    "__schema62": { "allOf": [{ "$ref": "#/definitions/__schema60" }] },
+    "__schema63": {
+      "description": "Fields without one answer: left open by the state, or not the same throughout",
+      "allOf": [{ "$ref": "#/definitions/__schema60" }],
+      "$ref": "#/definitions/__schema62"
+    },
+    "__schema64": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema65" } },
+    "__schema65": {
+      "type": "string",
+      "enum": ["math", "ela", "science", "social-studies", "arts", "computing", "practical"]
+    },
+    "__schema66": {
+      "oneOf": [
+        { "$ref": "#/definitions/__schema67" },
+        { "$ref": "#/definitions/__schema36" },
+        { "$ref": "#/definitions/__schema39" }
+      ],
+      "description": "What each diploma asks for, the standard one first"
+    },
+    "__schema67": {
+      "type": "object",
+      "properties": {
+        "status": { "$ref": "#/definitions/__schema10" },
+        "diplomas": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema68" } }
+      },
+      "required": ["status", "diplomas"],
+      "additionalProperties": false
+    },
+    "__schema68": {
+      "type": "object",
+      "properties": {
+        "name": { "$ref": "#/definitions/__schema69" },
+        "decidedBy": { "$ref": "#/definitions/__schema70" },
+        "classOf": { "$ref": "#/definitions/__schema71" },
+        "enteringGrade9": { "$ref": "#/definitions/__schema72" },
+        "unit": { "$ref": "#/definitions/__schema73" },
+        "total": { "$ref": "#/definitions/__schema74" },
+        "subjects": { "$ref": "#/definitions/__schema76" },
+        "test": { "$ref": "#/definitions/__schema81" },
+        "testNote": { "$ref": "#/definitions/__schema83" },
+        "other": { "$ref": "#/definitions/__schema84" },
+        "note": { "$ref": "#/definitions/__schema86" },
+        "source": { "$ref": "#/definitions/__schema5" },
+        "moreSources": { "$ref": "#/definitions/__schema6" },
+        "checked": { "$ref": "#/definitions/__schema7" },
+        "missing": { "$ref": "#/definitions/__schema87" },
+        "notSet": { "$ref": "#/definitions/__schema91" }
+      },
+      "required": ["name", "decidedBy", "source", "checked"],
+      "additionalProperties": false
+    },
+    "__schema69": {
+      "description": "The diploma, or the rules, as the state calls them",
+      "allOf": [{ "$ref": "#/definitions/__schema2" }]
+    },
+    "__schema70": {
+      "type": "string",
+      "enum": ["state", "district", "both"],
+      "description": "\"both\" when the state sets a minimum and districts add to it"
+    },
+    "__schema71": {
+      "description": "The first graduating class these rules are for",
+      "allOf": [{ "$ref": "#/definitions/__schema17" }]
+    },
+    "__schema72": {
+      "description": "Year of the fall in which these students start grade 9, when the state counts so",
+      "allOf": [{ "$ref": "#/definitions/__schema17" }]
+    },
+    "__schema73": { "type": "string", "enum": ["credits", "years", "courses"] },
+    "__schema74": { "description": "Counted in `unit`", "allOf": [{ "$ref": "#/definitions/__schema75" }] },
+    "__schema75": { "type": "number", "exclusiveMinimum": 0, "maximum": 400 },
+    "__schema76": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema77" } },
+    "__schema77": {
+      "type": "object",
+      "properties": {
+        "areas": { "$ref": "#/definitions/__schema78" },
+        "amount": { "$ref": "#/definitions/__schema75" },
+        "note": { "$ref": "#/definitions/__schema80" }
+      },
+      "required": ["areas", "amount"],
+      "additionalProperties": false
+    },
+    "__schema78": {
+      "minItems": 1,
+      "type": "array",
+      "items": { "$ref": "#/definitions/__schema79" },
+      "description": "Several when the student may choose between them"
+    },
+    "__schema79": {
+      "type": "string",
+      "enum": [
+        "math",
+        "ela",
+        "science",
+        "social-studies",
+        "arts",
+        "computing",
+        "practical",
+        "health-pe",
+        "languages",
+        "personal-finance",
+        "electives",
+        "other"
+      ]
+    },
+    "__schema80": { "allOf": [{ "$ref": "#/definitions/__schema30" }] },
+    "__schema81": {
+      "description": "Whether a test has to be passed: always, as one of several ways, or never",
+      "allOf": [{ "$ref": "#/definitions/__schema82" }]
+    },
+    "__schema82": { "type": "string", "enum": ["required", "one-of-several", "none"] },
+    "__schema83": { "allOf": [{ "$ref": "#/definitions/__schema30" }] },
+    "__schema84": {
+      "description": "Everything else that is asked, such as a civics course",
+      "allOf": [{ "$ref": "#/definitions/__schema85" }]
+    },
+    "__schema85": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema30" } },
+    "__schema86": { "allOf": [{ "$ref": "#/definitions/__schema30" }] },
+    "__schema87": {
+      "description": "Fields that were looked for and not found",
+      "allOf": [{ "$ref": "#/definitions/__schema88" }],
+      "$ref": "#/definitions/__schema90"
+    },
+    "__schema88": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema89" } },
+    "__schema89": { "type": "string", "enum": ["classOf", "unit", "total", "subjects", "test"] },
+    "__schema90": { "allOf": [{ "$ref": "#/definitions/__schema88" }] },
+    "__schema91": {
+      "description": "Fields without one answer: left open by the state, or not the same throughout",
+      "allOf": [{ "$ref": "#/definitions/__schema88" }],
+      "$ref": "#/definitions/__schema90"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "patch-on-the-wing",
+  "title": "When must the mechanic look again?",
+  "industry": "aerospace",
+  "skills": ["engineering.core.failure-modes"],
+  "scenario": "A mechanic finds a crack of 2 mm beside a rivet. The engineers know from tests how it grows: slowly at first, and then faster. It gets dangerous at 25 mm.",
+  "input": {
+    "ask": "How many flights has the crack had time to grow?",
+    "options": [
+      {
+        "label": "1,000 flights",
+        "result": 2.8,
+        "familiar": 3,
+        "says": "Hardly any change. It is easy to think that it has stopped."
+      },
+      {
+        "label": "3,000 flights",
+        "result": 5.7,
+        "familiar": 5,
+        "says": "Twice as long as before. A good inspection finds it now."
+      },
+      {
+        "label": "5,000 flights",
+        "result": 11.3,
+        "familiar": 7,
+        "says": "It doubles again every 2,000 flights."
+      },
+      {
+        "label": "7,000 flights",
+        "result": 22.6,
+        "familiar": 9,
+        "says": "Almost too late. A straight-line guess still sees no danger."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Length of the crack",
+    "unit": "mm"
+  },
+  "method": {
+    "name": "Growth from tests",
+    "about": "The longer a crack is, the faster it grows. Here it doubles every 2,000 flights."
+  },
+  "familiar": {
+    "name": "Same every 1,000 flights",
+    "about": "Think that it grows by one millimeter in each 1,000 flights."
+  },
+  "leavesOut": [
+    "Real cracks do not double so evenly.",
+    "Rust and rough air speed them up.",
+    "Airlines follow rules from the maker and the FAA. They repair or replace the part, often as soon as a crack is found."
+  ],
+  "numbers": "made-up"
+}

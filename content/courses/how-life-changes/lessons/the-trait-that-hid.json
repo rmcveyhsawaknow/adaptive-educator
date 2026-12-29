@@ -1,0 +1,256 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-trait-that-hid",
+  "title": "The trait that hid",
+  "summary": "Explain how a trait can disappear and come back.",
+  "skills": ["science.life.inheritance"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ways",
+        "type": "choice",
+        "skills": ["science.life.inheritance"],
+        "prompt": "Why do sisters often look different, even with the same parents?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They have different numbers of genes.",
+            "feedback": "They have the same number."
+          },
+          {
+            "id": "b",
+            "text": "Each gets all genes from only one parent.",
+            "feedback": "Each gets half from the mother and half from the father."
+          },
+          {
+            "id": "c",
+            "text": "Each got a different mix of alleles."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does each parent pass on?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Chance decides which allele of each pair a child gets.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "Lost and found",
+      "image": {
+        "src": "media/three-generations.svg",
+        "alt": "Parents: a round and a wrinkled pea. Children: four round peas. Grandchildren: three round peas and a wrinkled one."
+      },
+      "body": "In 1856, a monk named Gregor Mendel began to work with pea plants. He *crossed* plants from round and from wrinkled peas: he used pollen from one to make seeds on the other. *All* their offspring were round. Then he let each of these plants fertilize itself. The wrinkled peas were back! Where had they been?",
+      "sources": ["jic-mendel", "mendel"]
+    },
+    {
+      "id": "flower",
+      "type": "scene",
+      "title": "Inside a pea flower",
+      "cue": "focus",
+      "target": "pea-flower",
+      "model": "pea-flower",
+      "view": "cutaway",
+      "step": "pollen",
+      "body": "How can one plant fertilize itself? Here is a pea flower, cut open. The yellow anthers make the pollen, which comes from the father. The green ovary holds the egg cells, which come from the mother. Here, one plant makes both. The pollen drops on the stigma of the same flower while it is still shut.\n\nTo cross two plants, Mendel had to open the flower early. He took out the anthers, and brought pollen from another plant by hand.",
+      "sources": ["mendel"]
+    },
+    {
+      "id": "pairs",
+      "type": "text",
+      "title": "Pairs of letters",
+      "body": "Mendel’s idea: each plant has two alleles for this trait. Let us call them R (round) and r (wrinkled). The first plants were RR and rr. Each gave one allele to its offspring. So all of these were Rr.",
+      "sources": ["mendel"]
+    },
+    {
+      "id": "dominant",
+      "type": "text",
+      "title": "One hides the other",
+      "body": "An Rr pea is round. One R is enough. We say: R is **dominant**. It hides the r. The allele r is **recessive**. You see its trait only if there is no R, as in rr. But an Rr plant still *has* the r. It can pass it on.",
+      "sources": ["asu-genetics"]
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Inside and outside",
+      "body": "Now we need two words. The pair of alleles is the **genotype**, such as Rr. What you can see is the **phenotype**, such as “round”. RR and Rr have different genotypes, but the same phenotype.",
+      "sources": ["asu-genetics"]
+    },
+    {
+      "id": "not-better",
+      "type": "text",
+      "title": "What dominant does not mean",
+      "body": "Be careful: “dominant” does not mean stronger, better or more common. It only tells which allele shows when both are present. And most traits are not so simple. Many genes together decide your eye color. Your height also depends on food and health.",
+      "sources": ["ml-traits"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "In mice, black fur (B) is dominant over brown (b). A black mouse and a brown mouse have a brown child. What are the genotypes?",
+      "work": [
+        "Brown fur shows only with bb. So the child and the brown parent are bb.",
+        "The child got one b from the black parent, too. So the black parent must have a b."
+      ],
+      "answer": "The brown parent and the child are bb. The black parent is Bb."
+    },
+    {
+      "id": "try-hidden",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "two-blacks",
+        "type": "choice",
+        "skills": ["science.life.inheritance"],
+        "prompt": "In mice, black fur (B) is dominant over brown (b). Two black mice have a brown child. How is this possible?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A gene of the child has turned brown by itself.",
+            "feedback": "Look for a simpler reason. What can a black mouse hide?"
+          },
+          {
+            "id": "b",
+            "text": "Both parents are Bb."
+          },
+          {
+            "id": "c",
+            "text": "One parent is BB, and the other is Bb.",
+            "feedback": "Then every child gets at least one B."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What genotype must the brown child have?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The child is bb. It got one b from each parent. Black hid the b in both.",
+        "difficulty": 1.4
+      },
+      "others": [
+        {
+          "id": "phenotype",
+          "type": "choice",
+          "skills": ["science.life.inheritance"],
+          "prompt": "R (round) is dominant over r (wrinkled). Which pea is wrinkled?",
+          "options": [
+            {
+              "id": "a",
+              "text": "RR",
+              "feedback": "It has two alleles for round."
+            },
+            {
+              "id": "b",
+              "text": "Rr",
+              "feedback": "One R is enough to make it round."
+            },
+            {
+              "id": "c",
+              "text": "rr"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "When does a recessive trait show?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A recessive trait shows only if both alleles are recessive.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "which-sure",
+          "type": "choice",
+          "skills": ["science.life.inheritance"],
+          "prompt": "R (round) is dominant over r (wrinkled). For which pea do you know the genotype just by looking?",
+          "options": [
+            {
+              "id": "a",
+              "text": "for a round pea",
+              "feedback": "It can be RR or Rr."
+            },
+            {
+              "id": "b",
+              "text": "for both of them",
+              "feedback": "A round pea has two possible genotypes."
+            },
+            {
+              "id": "c",
+              "text": "for a wrinkled pea"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many genotypes look round? How many look wrinkled?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Wrinkled means rr for sure. Round can be RR or Rr.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "try-words",
+      "type": "check",
+      "title": "Read the letters",
+      "item": {
+        "id": "words-pairs",
+        "type": "match",
+        "skills": ["science.life.inheritance"],
+        "prompt": "In mice, B (black) is dominant over b (brown). Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Bb",
+            "right": "black, and it can have brown children"
+          },
+          {
+            "id": "p2",
+            "left": "BB",
+            "right": "black, and all its children are black"
+          },
+          {
+            "id": "p3",
+            "left": "bb",
+            "right": "brown"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one hides an allele?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One B makes the fur black. Only a mouse with a b can pass on a b.",
+        "difficulty": 1.25
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "“Everyone in my family has brown eyes, so no child can have blue ones.” What would you reply?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A square of chances”. Mendel’s numbers were no accident."
+    }
+  ]
+}

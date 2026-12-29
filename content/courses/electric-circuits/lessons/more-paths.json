@@ -1,0 +1,184 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "more-paths",
+  "title": "More paths: parallel",
+  "summary": "In parallel, each part has a branch of its own and gets the full voltage.",
+  "skills": ["science.electricity.series-parallel"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One off, one on",
+      "body": "In your kitchen, one lamp can be off while another is on. If they were on one loop, that could not work. How are they wired?"
+    },
+    {
+      "id": "parallel",
+      "type": "image",
+      "title": "Two ways around",
+      "image": {
+        "src": "media/parallel.svg",
+        "alt": "A power supply of 9 V. The wires split into two branches. One has a 100 ohm resistor and the other has a 200 ohm resistor. Then they join again."
+      },
+      "body": "Now there are two ways around. Each branch goes straight from one side of the supply to the other. Parts on separate branches are in **parallel**.",
+      "sources": ["wiki-series-parallel"]
+    },
+    {
+      "id": "rules",
+      "type": "text",
+      "title": "What the meters show",
+      "body": "The rules are the other way round from series.\n\n- Each branch gets the **full voltage** of the supply.\n- The **current splits**. The branches add up to the current from the supply.",
+      "sources": ["wiki-series-parallel"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A 100 ohm and a 200 ohm resistor are in parallel on 6 V. Alone on 6 V, they carry 60 mA and 30 mA. How much current leaves the supply?",
+      "work": [
+        "Each branch gets the full 6 V, just as if it were alone.",
+        "So the branches carry 60 mA and 30 mA.",
+        "They add up: $60 + 30 = 90$."
+      ],
+      "answer": "90 mA leave the supply."
+    },
+    {
+      "id": "try-total",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "second-branch",
+        "type": "numeric",
+        "skills": ["science.electricity.series-parallel"],
+        "prompt": "Two resistors are in parallel. The supply gives 80 mA. One branch carries 50 mA. How much does the other branch carry?",
+        "answer": 30,
+        "unit": "mA",
+        "hints": [
+          {
+            "text": "What do the two branches add up to?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The branches add up to the current from the supply: $80 - 50 = 30$ mA.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "branch-volts",
+          "type": "numeric",
+          "skills": ["science.electricity.series-parallel"],
+          "prompt": "Two lamps are in parallel on a 9 V supply. How many volts does each lamp get?",
+          "answer": 9,
+          "unit": "V",
+          "hints": [
+            {
+              "text": "Does a branch share the voltage with the others?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each branch goes straight to the supply, so each lamp gets the full 9 V.",
+          "difficulty": 0.15
+        },
+        {
+          "id": "add-a-lamp",
+          "type": "numeric",
+          "skills": ["science.electricity.series-parallel"],
+          "prompt": "Three equal lamps in parallel draw 120 mA in all. You add two more of the same lamps in parallel. How much current leaves the supply now?",
+          "answer": 200,
+          "unit": "mA",
+          "hints": [
+            {
+              "text": "How much does one lamp carry?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each lamp carries $120 \\div 3 = 40$ mA. Five lamps carry $5 \\times 40 = 200$ mA.",
+          "difficulty": 1.75
+        }
+      ]
+    },
+    {
+      "id": "add-branch",
+      "type": "check",
+      "item": {
+        "id": "one-more-branch",
+        "type": "choice",
+        "skills": ["science.electricity.series-parallel"],
+        "prompt": "You add one more branch to a parallel circuit. What happens to the current from the supply?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It gets smaller, because there is more to hold it back.",
+            "feedback": "That is true in series. Here the charge gets one more path."
+          },
+          {
+            "id": "b",
+            "text": "It gets larger, because there is one more path."
+          },
+          {
+            "id": "c",
+            "text": "It stays the same and is shared by more branches.",
+            "feedback": "The other branches keep their current. The new one adds to it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Do the old branches change?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Every branch gets the full voltage and draws its own current. A new branch adds its current to the total.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "look-back",
+      "type": "check",
+      "item": {
+        "id": "back-to-series",
+        "type": "choice",
+        "skills": ["science.electricity.series-parallel"],
+        "prompt": "From the last lesson. Two different resistors are in series. What is the same for both?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The current"
+          },
+          {
+            "id": "b",
+            "text": "The voltage",
+            "feedback": "They share the voltage. The larger resistance gets more."
+          },
+          {
+            "id": "c",
+            "text": "The resistance",
+            "feedback": "They are different resistors."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How many paths are there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One loop means one path, so the same current flows through both.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Many devices plugged into one circuit in a home draw a large current together. Why does each one add to the total? Too much current can overheat the wires. A fuse or a circuit breaker opens the circuit before that happens.",
+      "sources": ["osha-3075"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "Next, the lab",
+      "body": "In the lab you will wire the same two resistors both ways. Before you measure the total in parallel, work out what it should be."
+    }
+  ]
+}

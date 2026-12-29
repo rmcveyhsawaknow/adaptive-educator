@@ -1,0 +1,340 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "one-path-or-two",
+  "minutes": 18,
+  "place": {
+    "bay": "circuit-bench"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.6,
+      "order": 0.2,
+      "safety": 0.2,
+      "time": 0
+    },
+    "targetMinutes": 18,
+    "passScore": 0.7
+  },
+  "title": "One path or two",
+  "summary": "Wire the same two resistors in series and then in parallel, and compare what the meters show.",
+  "skills": ["science.electricity.series-parallel", "science.electricity.current-voltage"],
+  "difficulty": 0.95,
+  "goal": "Find out how current and voltage are shared in series and in parallel.",
+  "materials": [
+    {
+      "id": "supply",
+      "name": "Power supply",
+      "equipment": "power-supply"
+    },
+    {
+      "id": "board",
+      "name": "Circuit board",
+      "equipment": "circuit-board"
+    },
+    {
+      "id": "small-resistor",
+      "name": "100 ohm resistor",
+      "equipment": "resistor-100"
+    },
+    {
+      "id": "large-resistor",
+      "name": "200 ohm resistor",
+      "equipment": "resistor-200"
+    },
+    {
+      "id": "volt-meter",
+      "name": "Voltmeter",
+      "equipment": "voltmeter"
+    },
+    {
+      "id": "amp-meter",
+      "name": "Ammeter",
+      "equipment": "ammeter"
+    }
+  ],
+  "stages": [
+    {
+      "id": "build-series",
+      "title": "Build one loop",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "add-small",
+          "instruction": "Connect the 100 ohm resistor to the board.",
+          "action": "connect",
+          "target": "small-resistor",
+          "to": "board",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Check that the supply is off."
+        },
+        {
+          "id": "add-large",
+          "instruction": "Connect the 200 ohm resistor to the board.",
+          "action": "connect",
+          "target": "large-resistor",
+          "to": "board",
+          "check": {
+            "type": "done"
+          }
+        },
+        {
+          "id": "see-series",
+          "instruction": "Look at the board. The wiring is set to series.",
+          "action": "inspect",
+          "target": "board",
+          "check": {
+            "type": "equals",
+            "property": "layout",
+            "value": "series"
+          },
+          "feedback": "Set the wiring to series first."
+        },
+        {
+          "id": "set-nine",
+          "instruction": "Set the supply to 9 V.",
+          "action": "set",
+          "target": "supply",
+          "check": {
+            "type": "equals",
+            "property": "voltage",
+            "value": 9
+          }
+        },
+        {
+          "id": "series-on",
+          "instruction": "Switch on the supply.",
+          "action": "switch-on",
+          "target": "supply",
+          "check": {
+            "type": "equals",
+            "property": "on",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "measure-series",
+      "title": "Measure in series",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "series-current-small",
+          "instruction": "Measure the current through the 100 ohm resistor.",
+          "action": "measure",
+          "target": "small-resistor",
+          "with": "amp-meter",
+          "check": {
+            "type": "range",
+            "property": "current",
+            "min": 29,
+            "max": 31,
+            "unit": "mA"
+          },
+          "hint": "Use the ammeter.",
+          "feedback": "Both resistors must be on the board, in series, at 9 V."
+        },
+        {
+          "id": "series-current-large",
+          "instruction": "Measure the current through the 200 ohm resistor.",
+          "action": "measure",
+          "target": "large-resistor",
+          "with": "amp-meter",
+          "check": {
+            "type": "range",
+            "property": "current",
+            "min": 29,
+            "max": 31,
+            "unit": "mA"
+          },
+          "hint": "There is only one path.",
+          "feedback": "Both resistors must be on the board, in series, at 9 V."
+        },
+        {
+          "id": "series-voltage-small",
+          "instruction": "Measure the voltage across the 100 ohm resistor.",
+          "action": "measure",
+          "target": "small-resistor",
+          "with": "volt-meter",
+          "check": {
+            "type": "range",
+            "property": "voltage",
+            "min": 2.9,
+            "max": 3.1,
+            "unit": "V"
+          },
+          "hint": "Use the voltmeter.",
+          "feedback": "Both resistors must be on the board, in series, at 9 V."
+        },
+        {
+          "id": "series-voltage-large",
+          "instruction": "Measure the voltage across the 200 ohm resistor.",
+          "action": "measure",
+          "target": "large-resistor",
+          "with": "volt-meter",
+          "check": {
+            "type": "range",
+            "property": "voltage",
+            "min": 5.9,
+            "max": 6.1,
+            "unit": "V"
+          },
+          "hint": "The two parts share 9 V.",
+          "feedback": "Both resistors must be on the board, in series, at 9 V."
+        }
+      ]
+    },
+    {
+      "id": "rewire",
+      "title": "Change to two branches",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "off-to-rewire",
+          "instruction": "Switch off the supply.",
+          "action": "switch-off",
+          "target": "supply",
+          "check": {
+            "type": "equals",
+            "property": "on",
+            "value": false
+          },
+          "hint": "Always switch off before you change a circuit."
+        },
+        {
+          "id": "set-parallel",
+          "instruction": "Set the wiring to parallel.",
+          "action": "set",
+          "target": "board",
+          "check": {
+            "type": "equals",
+            "property": "layout",
+            "value": "parallel"
+          }
+        },
+        {
+          "id": "parallel-on",
+          "instruction": "Switch on the supply.",
+          "action": "switch-on",
+          "target": "supply",
+          "check": {
+            "type": "equals",
+            "property": "on",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "measure-parallel",
+      "title": "Measure in parallel",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "parallel-voltage-small",
+          "instruction": "Measure the voltage across the 100 ohm resistor.",
+          "action": "measure",
+          "target": "small-resistor",
+          "with": "volt-meter",
+          "check": {
+            "type": "range",
+            "property": "voltage",
+            "min": 8.9,
+            "max": 9.1,
+            "unit": "V"
+          },
+          "hint": "Each branch goes straight to the supply.",
+          "feedback": "The wiring must be parallel, at 9 V."
+        },
+        {
+          "id": "parallel-voltage-large",
+          "instruction": "Measure the voltage across the 200 ohm resistor.",
+          "action": "measure",
+          "target": "large-resistor",
+          "with": "volt-meter",
+          "check": {
+            "type": "range",
+            "property": "voltage",
+            "min": 8.9,
+            "max": 9.1,
+            "unit": "V"
+          },
+          "hint": "Each branch goes straight to the supply.",
+          "feedback": "The wiring must be parallel, at 9 V."
+        },
+        {
+          "id": "parallel-current-small",
+          "instruction": "Measure the current through the 100 ohm resistor.",
+          "action": "measure",
+          "target": "small-resistor",
+          "with": "amp-meter",
+          "check": {
+            "type": "range",
+            "property": "current",
+            "min": 89,
+            "max": 91,
+            "unit": "mA"
+          },
+          "hint": "It gets the full 9 V now.",
+          "feedback": "The wiring must be parallel, at 9 V."
+        },
+        {
+          "id": "parallel-current-large",
+          "instruction": "Measure the current through the 200 ohm resistor.",
+          "action": "measure",
+          "target": "large-resistor",
+          "with": "amp-meter",
+          "check": {
+            "type": "range",
+            "property": "current",
+            "min": 44,
+            "max": 46,
+            "unit": "mA"
+          },
+          "hint": "It has twice the resistance of the other branch.",
+          "feedback": "The wiring must be parallel, at 9 V."
+        }
+      ]
+    },
+    {
+      "id": "predict-total",
+      "title": "Predict the total",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "total-current",
+          "instruction": "Work out the total current from your two readings. Then measure it at the board.",
+          "action": "measure",
+          "target": "board",
+          "with": "amp-meter",
+          "check": {
+            "type": "range",
+            "property": "current",
+            "min": 134,
+            "max": 136,
+            "unit": "mA"
+          },
+          "hint": "Add the currents of the two branches.",
+          "feedback": "Measure at the board, not at one of the resistors."
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "live-wiring",
+      "name": "Changing a circuit with the power on",
+      "severity": "caution",
+      "teaching": "Low voltage does not mean no danger. A wrong connection can damage parts, or make them hot enough to burn you. A person who touches two points can become part of the loop. So people who work on circuits switch the power off first, every time.",
+      "rule": {
+        "type": "require-before",
+        "step": "off-to-rewire",
+        "before": "set-parallel"
+      },
+      "sources": ["osha-3075"]
+    }
+  ]
+}

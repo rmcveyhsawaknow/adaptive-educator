@@ -1,0 +1,845 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "weather-water-climate-check",
+  "minutes": 31,
+  "title": "Show what you can do",
+  "summary": "Twenty-five questions about water, weather, human impact and climate.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-lake",
+      "type": "choice",
+      "skills": ["science.earth.water-cycle"],
+      "prompt": "A lake in a hot, dry valley has a river that flows in, but none that flows out. Yet it does not overflow. Where does the water go?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It turns into salt.",
+          "feedback": "Water does not turn into salt."
+        },
+        {
+          "id": "b",
+          "text": "It evaporates."
+        },
+        {
+          "id": "c",
+          "text": "It flows back up the river.",
+          "feedback": "Gravity pulls water down."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How can water leave without a river?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "As much water goes into the air as the river brings in. Some of it may also sink into the ground.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-well",
+      "type": "order",
+      "skills": ["science.earth.water-cycle"],
+      "prompt": "Water starts in the ocean and ends in a well. Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "It evaporates."
+        },
+        {
+          "id": "b",
+          "text": "It condenses into a cloud."
+        },
+        {
+          "id": "c",
+          "text": "It falls as snow on a mountain."
+        },
+        {
+          "id": "d",
+          "text": "The snow melts, and the water sinks into the ground."
+        },
+        {
+          "id": "e",
+          "text": "It is pumped up from a well."
+        }
+      ],
+      "hints": [
+        {
+          "text": "How does water get from the ocean into the air?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The Sun drives the evaporation and the melting. Gravity makes the snow fall and the water sink.",
+      "difficulty": 0.35
+    },
+    {
+      "id": "check-engine",
+      "type": "choice",
+      "skills": ["science.earth.water-cycle"],
+      "prompt": "The Sun shines on a snowy hill. The snow melts, and the water runs down to a creek. What drives the two steps?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gravity melts it, and the Sun moves it.",
+          "feedback": "It is the other way around."
+        },
+        {
+          "id": "b",
+          "text": "The Sun melts it, and gravity moves it."
+        },
+        {
+          "id": "c",
+          "text": "The Sun drives both of the steps.",
+          "feedback": "What pulls the water downhill?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What warms the snow? What pulls the water?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The Sun gives the energy to melt the snow. Gravity pulls the water down.",
+      "difficulty": 0.55
+    },
+    {
+      "id": "check-forest",
+      "type": "choice",
+      "skills": ["science.earth.water-cycle"],
+      "prompt": "A large forest is cut down. Use the water cycle: what is likely to change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Less vapor goes into the air there."
+        },
+        {
+          "id": "b",
+          "text": "More vapor goes into the air there.",
+          "feedback": "What did the leaves do?"
+        },
+        {
+          "id": "c",
+          "text": "The ocean gets much less salty.",
+          "feedback": "One forest does not change the ocean."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do leaves give off?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without the trees, there is far less transpiration. So the air gets less water from the land.",
+      "difficulty": 1
+    },
+    {
+      "id": "check-fog",
+      "type": "numeric",
+      "skills": ["science.earth.water-cycle"],
+      "prompt": "At 15 °C, one cubic meter of air can hold about 13 g of vapor. At 5 °C, it can hold about 7 g. In the evening, the air is at 15 °C and holds 10 g. During the night, it cools to 5 °C. How many grams of water become drops of fog?",
+      "answer": 3,
+      "unit": "grams",
+      "hints": [
+        {
+          "text": "How much vapor is there? How much fits in at 5 °C?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At 5 °C, only 7 g fit in. 10 − 7 = 3.",
+      "difficulty": 0.9,
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "You took 13 − 7. But the air held only 10 g."
+        },
+        {
+          "answer": 10,
+          "feedback": "That is all of the vapor. Some of it still fits in."
+        },
+        {
+          "answer": 7,
+          "feedback": "That is what stays in the air."
+        }
+      ]
+    },
+    {
+      "id": "check-snow",
+      "type": "choice",
+      "skills": ["science.earth.water-cycle"],
+      "prompt": "High up in a cloud it is far below 0 °C. How can snow form there?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clouds pick up snow from the mountains.",
+          "feedback": "Most snow forms in the cloud itself."
+        },
+        {
+          "id": "b",
+          "text": "Rain always falls first, and it freezes on the ground.",
+          "feedback": "Then you would get ice, not flakes."
+        },
+        {
+          "id": "c",
+          "text": "Vapor turns into ice crystals."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is in the air of a cloud, and what does the cold do to it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If it is cold enough, water vapor becomes ice without first becoming rain.",
+      "difficulty": 0.65
+    },
+    {
+      "id": "check-mass",
+      "type": "choice",
+      "skills": ["science.earth.weather-fronts"],
+      "prompt": "Air stays over northern Canada for two weeks in January. Then it moves to Chicago. What does it bring?",
+      "options": [
+        {
+          "id": "a",
+          "text": "cold, dry air"
+        },
+        {
+          "id": "b",
+          "text": "warm, damp air",
+          "feedback": "Northern Canada is not warm in January."
+        },
+        {
+          "id": "c",
+          "text": "cool air with a lot of rain",
+          "feedback": "This air comes from cold land and holds little water."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is it like in northern Canada in January?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An air mass is like the place where it formed.",
+      "difficulty": 0.4
+    },
+    {
+      "id": "check-map-now",
+      "type": "choice",
+      "skills": ["science.earth.weather-fronts"],
+      "prompt": "Look at the map. The front moves east. Which town will feel it *next*?",
+      "image": {
+        "src": "media/test-map.svg",
+        "alt": "A weather map. L in the northwest, H in the southeast. A line with triangles runs south from the L and points east. P is west of it, Q just east, R far east."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "P",
+          "feedback": "P lies behind the front already."
+        },
+        {
+          "id": "b",
+          "text": "Q"
+        },
+        {
+          "id": "c",
+          "text": "R",
+          "feedback": "R lies farther away than Q."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "To which side do the triangles point?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The triangles point east, and Q is the first town in their way.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-map-after",
+      "type": "choice",
+      "skills": ["science.earth.weather-fronts"],
+      "prompt": "Look at the map again. What is the weather most likely like in town R, near the H?",
+      "image": {
+        "src": "media/test-map.svg",
+        "alt": "A weather map. L in the northwest, H in the southeast. A line with triangles runs south from the L and points east. P is west of it, Q just east, R far east."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "mostly clear, with little wind"
+        },
+        {
+          "id": "b",
+          "text": "heavy rain, because an H means a lot of rain",
+          "feedback": "H stands for high pressure."
+        },
+        {
+          "id": "c",
+          "text": "a storm, because the front is over R now",
+          "feedback": "The front is still far away in the west."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does air do in a high?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In a high, air sinks and dries. So there are few clouds.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "check-table",
+      "type": "choice",
+      "skills": ["science.earth.weather-fronts"],
+      "prompt": "Read the table. On Tuesday, light rain fell for many hours. What most likely passed that night?",
+      "image": {
+        "src": "media/test-data.svg",
+        "alt": "A table. Monday: pressure high, 2 °C at noon, clear. Tuesday: falling, 5 °C, light rain. Wednesday: steady, 12 °C, sunny."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "a cold front",
+          "feedback": "Then it would be cooler on Wednesday."
+        },
+        {
+          "id": "b",
+          "text": "no front at all",
+          "feedback": "The temperature rose by 10 °C in two days, and it rained for hours."
+        },
+        {
+          "id": "c",
+          "text": "a warm front"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What happened to the temperature after the rain?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Steady rain came first, and then it got much warmer.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "check-wedge",
+      "type": "choice",
+      "skills": ["science.earth.weather-fronts"],
+      "prompt": "In a tank, a wall holds blue cold water on one side and red warm water on the other. You pull out the wall. Which *front* does it show when the cold water moves?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a warm front, because red water moves down",
+          "feedback": "Watch what the cold water does."
+        },
+        {
+          "id": "b",
+          "text": "a cold front, because cold water slides below"
+        },
+        {
+          "id": "c",
+          "text": "a stationary front, because water cannot rise",
+          "feedback": "The warm water is lifted."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which water is denser? Where will it go?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The denser cold water pushes in below, and the warm water is lifted. Cold air does the same.",
+      "difficulty": 0.75
+    },
+    {
+      "id": "check-wind",
+      "type": "choice",
+      "skills": ["science.earth.weather-fronts"],
+      "prompt": "Town A has high pressure. Town B, not far away, has low pressure. What will the air near the ground do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It will stay still over both of the towns.",
+          "feedback": "A difference in pressure makes air move."
+        },
+        {
+          "id": "b",
+          "text": "It will flow from B toward A.",
+          "feedback": "Air moves away from high pressure."
+        },
+        {
+          "id": "c",
+          "text": "It will flow from A toward B."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where does the air press harder?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Air flows from high to low pressure. This is wind. On its way, it curves.",
+      "difficulty": 1.1
+    },
+    {
+      "id": "check-less",
+      "type": "numeric",
+      "skills": ["science.earth.human-impact"],
+      "prompt": "From a parking lot, 9,000 liters ran off in a storm. Then half of it was changed so that rain can sink in. In a storm of the same size, 5,400 liters ran off. By what percent did the runoff fall?",
+      "answer": 40,
+      "unit": "percent",
+      "hints": [
+        {
+          "text": "First find how many liters fewer ran off.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "9,000 − 5,400 = 3,600. 3,600 ÷ 9,000 = 0.40 = 40%.",
+      "difficulty": 1.05,
+      "mistakes": [
+        {
+          "answer": 60,
+          "feedback": "That is what still runs off. By how much did it *fall*?"
+        },
+        {
+          "answer": 50,
+          "feedback": "Half of the lot was changed, but the runoff did not fall by half. Use the liters."
+        },
+        {
+          "answer": 3600,
+          "feedback": "That is in liters. The question asks for a percent."
+        }
+      ]
+    },
+    {
+      "id": "check-criteria",
+      "type": "choice",
+      "skills": ["science.earth.human-impact"],
+      "prompt": "A town wants to keep trash out of its harbor. Which one is a *constraint*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At least 70% of the trash must be caught.",
+          "feedback": "This says what it must do. It is a criterion."
+        },
+        {
+          "id": "b",
+          "text": "The town has only \\$5,000."
+        },
+        {
+          "id": "c",
+          "text": "Trash harms sea turtles.",
+          "feedback": "This is the reason, not a limit."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one is a limit?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A constraint is a limit, such as money, time or space.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-designs",
+      "type": "choice",
+      "skills": ["science.earth.human-impact"],
+      "prompt": "The town needs a design that catches at least 70% of the trash, costs at most \\$5,000 and lets fish pass. A is a fine net across the river, B is signs, and C is screens in the street drains. Which one do you choose?",
+      "image": {
+        "src": "media/test-designs.svg",
+        "alt": "A table. A, fine net: 95% caught, $3,000, fish cannot pass. B, signs: 30%, $1,000, fish can. C, screens in the drains: 80%, $4,000, fish can."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A",
+          "feedback": "Fish cannot pass."
+        },
+        {
+          "id": "b",
+          "text": "B",
+          "feedback": "It catches only 30%."
+        },
+        {
+          "id": "c",
+          "text": "C"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Test each design against all three points.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only C meets the criterion and both constraints.",
+      "difficulty": 1.3
+    },
+    {
+      "id": "check-plan",
+      "type": "choice",
+      "skills": ["science.earth.human-impact"],
+      "prompt": "Mud washes into a creek from a bare field. Next spring, a town will plant bushes along the creek. How can it find out if they help?",
+      "options": [
+        {
+          "id": "a",
+          "text": "measure the mud each month, before and after"
+        },
+        {
+          "id": "b",
+          "text": "ask the store that sells the bushes for its opinion",
+          "feedback": "The store wants to sell them. Measure it yourself."
+        },
+        {
+          "id": "c",
+          "text": "look at the creek once, on a dry day",
+          "feedback": "One look tells little. And rain is what brings the mud."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do you compare, and how often?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "To see a change, you need the same measurement again and again, before and after.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "check-lights",
+      "type": "choice",
+      "skills": ["science.earth.human-impact"],
+      "prompt": "Bright lights on a beach at night lead young sea turtles away from the ocean. Which plan deals with the *cause*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Put up signs about turtles for visitors.",
+          "feedback": "The lights would still be on."
+        },
+        {
+          "id": "b",
+          "text": "Count the turtles that get lost each night.",
+          "feedback": "That is monitoring. It does not change the cause."
+        },
+        {
+          "id": "c",
+          "text": "Turn the lights off when the turtles hatch."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What makes the turtles go the wrong way?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without the light, the young turtles find the ocean. Counting them shows if the plan works.",
+      "difficulty": 0.7,
+      "sources": ["nps-turtles"]
+    },
+    {
+      "id": "check-soil",
+      "type": "choice",
+      "skills": ["science.earth.human-impact"],
+      "prompt": "A class tests a small model of a rain garden. Water stands in it for four days. Which change should they test first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a taller sign next to the garden",
+          "feedback": "A sign does not move water."
+        },
+        {
+          "id": "b",
+          "text": "soil that lets water through faster"
+        },
+        {
+          "id": "c",
+          "text": "a lining that keeps the water in",
+          "feedback": "Then the water would stand even longer."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Why does the water stay?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The water should be gone within 48 hours, so that mosquitoes cannot breed.",
+      "difficulty": 1.2,
+      "sources": ["harford-garden"]
+    },
+    {
+      "id": "check-garden",
+      "type": "task",
+      "skills": ["science.earth.water-cycle"],
+      "prompt": "Show where the water of a storm goes, with no hints.",
+      "explanation": "Water that sinks in can become groundwater. Roots help the water on its way, because they make small gaps in the soil.",
+      "difficulty": 1.2,
+      "points": 3,
+      "goal": "Cut the garden open. Set the step in which water sinks down to the groundwater. Then look closely at the part that makes small gaps in the soil, so that water gets in.",
+      "materials": [
+        {
+          "id": "test-garden",
+          "name": "Rain garden",
+          "equipment": "study-model",
+          "model": "rain-garden"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the garden open.",
+              "action": "set",
+              "target": "test-garden",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-deep",
+              "instruction": "Set the step in which water sinks down to the groundwater.",
+              "action": "set",
+              "target": "test-garden",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "The groundwater is the lowest layer. When does water get there?"
+            },
+            {
+              "id": "t-roots",
+              "instruction": "Look closely at the part that makes small gaps in the soil.",
+              "action": "inspect",
+              "target": "test-garden-roots",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "What grows through the soil?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-claim",
+      "type": "choice",
+      "skills": ["science.earth.climate-change"],
+      "prompt": "Which one is evidence for a change of *climate*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A long heat wave hit southern Spain last July.",
+          "feedback": "That is one event."
+        },
+        {
+          "id": "b",
+          "text": "Tuesday was the hottest day of this year.",
+          "feedback": "That is one day."
+        },
+        {
+          "id": "c",
+          "text": "Lakes freeze later than they did 100 years ago."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one covers a long time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It compares many years at many places.",
+      "difficulty": 0.95,
+      "sources": ["epa-ice"]
+    },
+    {
+      "id": "check-volcano",
+      "type": "choice",
+      "skills": ["science.earth.climate-change"],
+      "prompt": "A friend says: “The extra carbon dioxide comes from volcanoes, not from people.” Which question helps most to test this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How hot is the lava of a volcano when it comes out?",
+          "feedback": "Heat does not tell you how much gas comes out."
+        },
+        {
+          "id": "b",
+          "text": "How much does each one give off in a year?"
+        },
+        {
+          "id": "c",
+          "text": "Which volcano on Earth is the tallest?",
+          "feedback": "Height does not tell you how much gas comes out."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What would you need to compare?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You can measure both. People give off at least 60 times as much each year.",
+      "difficulty": 1.4,
+      "sources": ["noaa-volcano"]
+    },
+    {
+      "id": "check-night",
+      "type": "choice",
+      "skills": ["science.earth.climate-change"],
+      "prompt": "On a clear night, it often gets colder than on a cloudy night. Which idea from this course explains it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clouds send some heat back down."
+        },
+        {
+          "id": "b",
+          "text": "Clouds make heat of their own.",
+          "feedback": "They take up heat from the ground. They do not make it."
+        },
+        {
+          "id": "c",
+          "text": "The Moon warms the ground through the clouds.",
+          "feedback": "Moonlight gives almost no heat."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happens to the heat that leaves the ground?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Clouds and water vapor take up heat from the ground and send part of it back, like greenhouse gases.",
+      "difficulty": 1.15,
+      "sources": ["psu-clouds"]
+    },
+    {
+      "id": "check-suspect",
+      "type": "choice",
+      "skills": ["science.earth.climate-change"],
+      "prompt": "Imagine a planet where the Sun gets stronger, and the gases in the air stay the same. What would you measure there?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lower air gets warmer, and upper air gets cooler.",
+          "feedback": "That is what more greenhouse gases do."
+        },
+        {
+          "id": "b",
+          "text": "All of the air gets warmer."
+        },
+        {
+          "id": "c",
+          "text": "Upper air gets warmer, and lower air stays as it was.",
+          "feedback": "More sunlight would also warm the ground and the air above it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which parts of the air get more sunlight?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "More sunlight warms the air from top to bottom. On Earth, the upper air has cooled. So the Sun is not the main cause here.",
+      "difficulty": 1.6
+    },
+    {
+      "id": "check-fuel",
+      "type": "choice",
+      "skills": ["science.earth.climate-change"],
+      "prompt": "Which finding points to *fossil fuels* as the source of the extra carbon dioxide?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Glaciers have been shrinking for many years.",
+          "feedback": "That shows warming. It does not show where the gas comes from."
+        },
+        {
+          "id": "b",
+          "text": "The ocean is higher than 100 years ago.",
+          "feedback": "That shows warming. It does not show where the gas comes from."
+        },
+        {
+          "id": "c",
+          "text": "Carbon in the air has the mark of old fuel."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which finding is about the gas itself?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Carbon from coal, oil and gas has its own mark. Scientists find it in the air.",
+      "difficulty": 1.3,
+      "sources": ["noaa-humans"]
+    },
+    {
+      "id": "check-short",
+      "type": "choice",
+      "skills": ["science.earth.climate-change"],
+      "prompt": "In the middle of the 1900s, the average temperature of Earth hardly rose for some years. Most of the warming has come since 1975. What is the best conclusion?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Carbon dioxide has no effect at all on the temperature.",
+          "feedback": "Something else can hide a trend for some time."
+        },
+        {
+          "id": "b",
+          "text": "The rise since 1975 must be a mistake.",
+          "feedback": "Many kinds of data show it."
+        },
+        {
+          "id": "c",
+          "text": "Something hid the warming for a while."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Can there be more than one cause at a time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Tiny particles from factories reflected sunlight and hid part of the warming. Then the effect of the gases became stronger than that.",
+      "difficulty": 1.85,
+      "sources": ["nasa-world"]
+    }
+  ]
+}

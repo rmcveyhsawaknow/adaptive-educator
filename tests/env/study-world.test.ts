@@ -1,0 +1,170 @@
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import engine from '../../content/models/petrol-engine.json'
+import type { EnvironmentId } from '../../src/engine/environment'
+import { STUDY_STAND, WORK_TABLE } from '../../src/env/equipment/order'
+import { describePlace } from '../../src/env/interaction/describe'
+import { ProcedureSession } from '../../src/env/procedure/session'
+import { openWorld, ROOMS } from '../../src/env/registry'
+import { STUDY_MODEL } from '../../src/env/study/model'
+import type { StudyRequest } from '../../src/env/study/world'
+import type { Lab, StudyModel } from '../../src/schema/content'
+
+const study: StudyRequest = {
+  id: 'engine',
+  name: 'Old petrol engine',
+  model: engine as StudyModel,
+  media: (file) => file,
+}
+const material = { id: 'engine', name: 'Old petrol engine', equipment: STUDY_MODEL, model: 'petrol-engine' }
+const open = (room: EnvironmentId, others: Lab['materials'] = []) =>
+  openWorld(ROOMS[room]!, { materials: [material, ...others], study })
+
+describe.each(Object.keys(ROOMS) as EnvironmentId[])('a study model in the %s', (room) => {
+  it('stands ready where the learner starts, and nothing else is set out for it', async () => {
+    const world = await open(room)
+    expect(world.station).toBe(STUDY_STAND)
+    expect(world.reachable.map(({ id }) => id)).toEqual([
+      'engine',
+      ...engine.parts.map(({ id }) => `engine-${id}`),
+    ])
+    expect(world.stations.some(({ id }) => id === WORK_TABLE)).toBe(false)
+    // The room is there as well.
+    expect(world.stations.length).toBeGreaterThan(1)
+    world.perform(world.actions.find(({ deed }) => deed.action === 'travel')!.id)
+    world.tidy()
+    expect(world.station).toBe(STUDY_STAND)
+  })
+
+  it('lets a lab ask for a view, a part, a step and a setting', async () => {
+    const step = (id: string, action: string, target: string, check: object, more: object = {}) => ({
+      id,
+      instruction: 'Do it.',
+      action,
+      target,
+      check,
+      hints: [],
+      ...more,
+    })
+    const lab = {
+      goal: 'Find out how an engine works.',
+      materials: [material],
+      hazards: [],
+      stages: [
+        {
+          id: 'look',
+          title: 'Look inside',
+          ordered: true,
+          steps: [
+            step('open', 'set', 'engine', { type: 'equals', property: 'view', value: 'cutaway' }),
+            step('find', 'inspect', 'engine-piston', { type: 'done' }, { find: true }),
+            step('second', 'inspect', 'engine-crankshaft', { type: 'done' }, { find: true }),
+            step('burn', 'set', 'engine', { type: 'equals', property: 'step', value: 3 }),
+            step('fast', 'set', 'engine', {
+              type: 'range',
+              property: 'engine-speed',
+              min: 5900,
+              max: 6000,
+            }),
+            step('run', 'switch-on', 'engine', { type: 'equals', property: 'running', value: true }),
+          ],
+        },
+      ],
+    } as unknown as Lab
+    const world = await open(room)
+    const session = new ProcedureSession({
+      procedure: lab,
+      place: { course: 'x', type: 'lab', activity: 'x' },
+      skills: [],
+      difficulty: 0,
+      guidance: 'guided',
+      now: () => 0,
+    })
+    session.attach(world)
+    session.begin()
+    world.perform('choose.view.cutaway:engine')
+    // Another part is no miss, also when a later step asks for it, but the learner hears that it is not the one.
+    for (const part of ['engine-barrel', 'engine-crankshaft']) {
+      expect(world.perform(`inspect:${part}`).done).toBe(true)
+      expect(session.feedback).toMatchObject({ kind: 'find' })
+      expect(session.feedback!.text).toMatch(/^That is the \S+, not what you have to find/)
+    }
+    world.perform('inspect:engine-piston')
+    expect(session.isDone('find')).toBe(true)
+    expect(session.isDone('second')).toBe(false)
+    world.perform('inspect:engine-crankshaft')
+    expect(session.isDone('second')).toBe(true)
+    world.set('engine', 'step', 3)
+    expect(world.set('engine', 'throttle', 100).message).toBe(
+      'Throttle: 100 %. Engine speed: 6,000 turns a minute.',
+    )
+    world.perform('switch.running:engine')
+    expect(lab.stages[0]!.steps.map(({ id }) => session.isDone(id))).toEqual(Array(6).fill(true))
+    expect(session.result).toMatchObject({ accuracy: 1 })
+  })
+})
+
+describe('what a study model does', () => {
+  it('leaves the start to the table when a lab brings other things too', async () => {
+    const world = await open('study-nook', [{ id: 'ruler', name: 'Ruler', equipment: 'ruler' }])
+    expect(world.station).toBe(WORK_TABLE)
+    expect(world.perform(`travel:${STUDY_STAND}`).message).toMatch(
+      /^You are at the stand with the old petrol engine\./,
+    )
+  })
+
+  it('says what a view shows, and why a part inside a closed model cannot be looked at', async () => {
+    const world = await open('museum')
+    expect(world.perform('inspect:engine-piston')).toMatchObject({
+      done: false,
+      message: 'The piston is inside. Make the old petrol engine transparent or cut it open first.',
+    })
+    expect(world.perform('inspect:engine-barrel').done).toBe(true)
+    expect(world.value('engine', 'part')).toBe('barrel')
+    expect(world.perform('choose.view.transparent:engine').message).toMatch(/clear like glass/)
+    expect(world.value('engine', 'part')).toBe('none')
+    expect(world.perform('inspect:engine-piston').message).toMatch(/slides up and down/)
+    expect(world.perform('inspect:engine').message).toMatch(/clear like glass/)
+  })
+
+  it('holds still at a step, and leaves it to run', async () => {
+    const world = await open('classroom')
+    world.perform('switch.running:engine')
+    expect(world.set('engine', 'step', 1).message).toMatch(/The inlet valve is open/)
+    expect(world.value('engine', 'running')).toBe(false)
+    world.perform('switch.running:engine')
+    expect(world.value('engine', 'step')).toBe(0)
+  })
+
+  it('brings all parts back when the learner turns away', async () => {
+    const world = await open('museum')
+    world.setFocus('engine-barrel')
+    world.perform('inspect:engine-barrel')
+    world.setFocus('engine-head')
+    expect(world.value('engine', 'part')).toBe('barrel')
+    world.setFocus(null)
+    expect(world.value('engine', 'part')).toBe('none')
+  })
+
+  it('has its readings in the description at any time', async () => {
+    const world = await open('classroom')
+    expect(describePlace(world)).toMatch(/engine speed [\d,]+ turns a minute/)
+    world.set('engine', 'throttle', 100)
+    expect(describePlace(world)).toContain('engine speed 6,000 turns a minute')
+  })
+
+  it('does not look at a part that a view has taken off', async () => {
+    const layers = [{ id: 'open', name: 'without its cover', hides: ['cover'] }]
+    const world = await openWorld(ROOMS.museum!, { study: { ...study, model: { ...study.model, layers } } })
+    world.perform('choose.view.open:engine')
+    expect(world.perform('inspect:engine-cover')).toMatchObject({
+      done: false,
+      message: 'The valve cover is taken off in this view. Choose another view to see it.',
+    })
+    expect(world.perform('inspect:engine-head').done).toBe(true)
+  })
+
+  it('is in the guide for lab authors', () => {
+    expect(readFileSync('docs/environments/labs.md', 'utf8')).toContain('`study-model`')
+  })
+})

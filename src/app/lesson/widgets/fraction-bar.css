@@ -1,0 +1,36 @@
+.widget {
+  display: grid;
+  gap: var(--gap);
+}
+.widget-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-small);
+}
+.widget-actions [aria-disabled='true'] {
+  opacity: 0.5;
+}
+.fraction-bar {
+  display: flex;
+  height: calc(var(--target) * 1.5);
+  overflow: hidden;
+  border: 2px solid var(--edge);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+}
+.fraction-bar > span {
+  flex: 1;
+}
+.fraction-bar > span + span {
+  border-inline-start: 2px solid var(--edge);
+}
+.fraction-bar > .shaded {
+  background: var(--chosen-edge);
+}
+/* High contrast mode drops backgrounds, and here the shading is the message. */
+@media (forced-colors: active) {
+  .fraction-bar > .shaded {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}

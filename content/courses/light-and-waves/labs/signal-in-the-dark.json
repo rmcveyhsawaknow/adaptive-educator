@@ -1,0 +1,266 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "signal-in-the-dark",
+  "minutes": 15,
+  "title": "A signal in the dark",
+  "summary": "Make waves on a long spring, aim a ray of light, and choose the best signal for two villages.",
+  "place": {
+    "bay": "physics-table"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.waves.wave-patterns", "science.waves.light-see", "science.practices.design-solution"],
+  "difficulty": -0.2,
+  "goal": "First, use the long spring. Make its waves higher: set the height of the shake to 10 cm. Then change only how often it shakes. Stop when it is 0.5 m from one crest to the next. Look closely at the spring to check it. Next, use the light box with the mirror. Aim the ray so that it bounces off at 50 degrees. Look closely at that, too. Last, help two villages. They need a signal that can be *seen* at night. It may weigh 2 kg or less, and cost $20 or less. Go to the work table. Put each idea on the right chart: “Fits” or “Does not fit”. Then look at the ideas that fit. Put the one that can flash the fastest on the “Build this one” chart.",
+  "materials": [
+    {
+      "id": "spring",
+      "name": "Long spring",
+      "equipment": "wave-spring"
+    },
+    {
+      "id": "light",
+      "name": "Light box",
+      "equipment": "light-box"
+    },
+    {
+      "id": "sign",
+      "name": "Painted sign · 2 kg · $10 · no light",
+      "equipment": "card"
+    },
+    {
+      "id": "flashlight",
+      "name": "Flashlight · 2 kg · $12 · 10 flashes a minute",
+      "equipment": "card"
+    },
+    {
+      "id": "spotlight",
+      "name": "Spotlight · 3 kg · $18 · 30 flashes a minute",
+      "equipment": "card"
+    },
+    {
+      "id": "lantern",
+      "name": "Lantern with a flap · 2 kg · $20 · 25 flashes a minute",
+      "equipment": "card"
+    },
+    {
+      "id": "bell",
+      "name": "Big bell · 2 kg · $18 · no light",
+      "equipment": "card"
+    },
+    {
+      "id": "fits",
+      "name": "“Fits” chart",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "fails",
+      "name": "“Does not fit” chart",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "build",
+      "name": "“Build this one” chart",
+      "equipment": "chart",
+      "only": true
+    }
+  ],
+  "stages": [
+    {
+      "id": "make-waves",
+      "title": "Make waves",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "higher",
+          "instruction": "Set the height of the shake to 10 cm. This makes the amplitude larger. Look at the wavelength: it stays the same.",
+          "action": "set",
+          "target": "spring",
+          "check": {
+            "type": "range",
+            "property": "amplitude",
+            "min": 10,
+            "max": 10
+          },
+          "hint": "Look for the setting called “height of the shake”.",
+          "feedback": "The height of the shake should be 10 cm."
+        },
+        {
+          "id": "closer",
+          "instruction": "Now change only how often the spring shakes. Make it 0.5 m from one crest to the next.",
+          "action": "set",
+          "target": "spring",
+          "check": {
+            "type": "range",
+            "property": "frequency",
+            "min": 4,
+            "max": 4
+          },
+          "hint": "More shakes each second put the crests closer together. Read the distance each time.",
+          "feedback": "Read how far it is from one crest to the next. It should be 0.5 m.",
+          "find": true
+        },
+        {
+          "id": "look-spring",
+          "instruction": "Look closely at the spring. How far is it from one crest to the next now?",
+          "action": "inspect",
+          "target": "spring",
+          "check": {
+            "type": "range",
+            "property": "wavelength",
+            "min": 0.5,
+            "max": 0.5
+          },
+          "hint": "The distance should be 0.5 m.",
+          "feedback": "The distance should be 0.5 m. Is the spring still loose? Change only how often it shakes."
+        }
+      ]
+    },
+    {
+      "id": "aim-light",
+      "title": "Aim the light",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "bounce",
+          "instruction": "Aim the ray at the mirror so that it bounces off at 50 degrees.",
+          "action": "set",
+          "target": "light",
+          "check": {
+            "type": "range",
+            "property": "angle",
+            "min": 50,
+            "max": 50
+          },
+          "hint": "Light bounces off a mirror at the same slant.",
+          "feedback": "Read the angle at which the ray bounces off. It should be 50 degrees.",
+          "find": true
+        },
+        {
+          "id": "look-ray",
+          "instruction": "Look closely at the light box. Compare the slant on both sides of the mirror.",
+          "action": "inspect",
+          "target": "light",
+          "check": {
+            "type": "range",
+            "property": "out-angle",
+            "min": 50,
+            "max": 50
+          },
+          "hint": "Both slants should be 50 degrees.",
+          "feedback": "The ray should bounce off at 50 degrees.",
+          "given": [
+            {
+              "target": "light",
+              "check": {
+                "type": "equals",
+                "property": "piece",
+                "value": "mirror"
+              },
+              "feedback": "The ray does not hit the mirror now. Set the surface to mirror."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare-ideas",
+      "title": "Compare the ideas",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "sort-sign",
+          "instruction": "The signal must be seen at night, weigh 2 kg or less, and cost $20 or less. Where does this idea belong: “Painted sign”?",
+          "action": "place",
+          "target": "sign",
+          "to": "fails",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Check three things: seen at night, weight, cost.",
+          "feedback": "Check this idea again: Can it be seen at night? Is it 2 kg or less? Is it $20 or less?"
+        },
+        {
+          "id": "sort-flashlight",
+          "instruction": "The signal must be seen at night, weigh 2 kg or less, and cost $20 or less. Where does this idea belong: “Flashlight”?",
+          "action": "place",
+          "target": "flashlight",
+          "to": "fits",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Check three things: seen at night, weight, cost.",
+          "feedback": "Check this idea again: Can it be seen at night? Is it 2 kg or less? Is it $20 or less?"
+        },
+        {
+          "id": "sort-spotlight",
+          "instruction": "The signal must be seen at night, weigh 2 kg or less, and cost $20 or less. Where does this idea belong: “Spotlight”?",
+          "action": "place",
+          "target": "spotlight",
+          "to": "fails",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Check three things: seen at night, weight, cost.",
+          "feedback": "Check this idea again: Can it be seen at night? Is it 2 kg or less? Is it $20 or less?"
+        },
+        {
+          "id": "sort-lantern",
+          "instruction": "The signal must be seen at night, weigh 2 kg or less, and cost $20 or less. Where does this idea belong: “Lantern with a flap”?",
+          "action": "place",
+          "target": "lantern",
+          "to": "fits",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Check three things: seen at night, weight, cost.",
+          "feedback": "Check this idea again: Can it be seen at night? Is it 2 kg or less? Is it $20 or less?"
+        },
+        {
+          "id": "sort-bell",
+          "instruction": "The signal must be seen at night, weigh 2 kg or less, and cost $20 or less. Where does this idea belong: “Big bell”?",
+          "action": "place",
+          "target": "bell",
+          "to": "fails",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Check three things: seen at night, weight, cost.",
+          "feedback": "Check this idea again: Can it be seen at night? Is it 2 kg or less? Is it $20 or less?"
+        }
+      ]
+    },
+    {
+      "id": "choose-one",
+      "title": "Choose one",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "choose",
+          "instruction": "Look at the ideas that fit. Which one can send a message the fastest? Put it on the “Build this one” chart.",
+          "action": "place",
+          "target": "lantern",
+          "to": "build",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Compare the flashes a minute.",
+          "feedback": "It has to fit all limits, and flash faster than the other one that fits.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 15,
+    "passScore": 0.7
+  }
+}

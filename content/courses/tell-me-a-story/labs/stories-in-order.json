@@ -1,0 +1,187 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "stories-in-order",
+  "minutes": 7,
+  "title": "Stories in order",
+  "summary": "Lay the pictures of two stories in order. Then find the ones that fit a topic.",
+  "skills": ["ela.literature.retell", "ela.informational.main-topic"],
+  "goal": "The first rack shows the story of the tree. The second rack shows the story of the rain. On the tray are only the pictures that fit in a book about animals.",
+  "difficulty": -4.3,
+  "materials": [
+    {
+      "id": "first-rack",
+      "name": "First rack",
+      "equipment": "row"
+    },
+    {
+      "id": "second-rack",
+      "name": "Second rack",
+      "equipment": "row"
+    },
+    {
+      "id": "animal-book",
+      "name": "Tray “Book about animals”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "tree",
+      "name": "Tree",
+      "equipment": "picture-tree"
+    },
+    {
+      "id": "seed",
+      "name": "Seed",
+      "equipment": "picture-seed"
+    },
+    {
+      "id": "sprout",
+      "name": "Sprout",
+      "equipment": "picture-sprout"
+    },
+    {
+      "id": "umbrella",
+      "name": "Umbrella",
+      "equipment": "picture-umbrella"
+    },
+    {
+      "id": "sun",
+      "name": "Sun",
+      "equipment": "picture-sun"
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud",
+      "equipment": "picture-cloud"
+    },
+    {
+      "id": "rain",
+      "name": "Rain",
+      "equipment": "picture-rain"
+    },
+    {
+      "id": "key",
+      "name": "Key",
+      "equipment": "picture-key"
+    },
+    {
+      "id": "pig",
+      "name": "Pig",
+      "equipment": "picture-pig"
+    },
+    {
+      "id": "duck",
+      "name": "Duck",
+      "equipment": "picture-duck"
+    },
+    {
+      "id": "snake",
+      "name": "Snake",
+      "equipment": "picture-snake"
+    }
+  ],
+  "stages": [
+    {
+      "id": "tree-story",
+      "title": "The tree",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "order-tree",
+          "instruction": "Listen. Omar planted a seed. A small sprout came up. At the end, it was a big tree. Lay three pictures in order on the first rack.",
+          "action": "set",
+          "target": "first-rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "seed-sprout-tree"
+          },
+          "hint": "What was there first?",
+          "feedback": "Start on the left. First the seed, then the sprout, then the tree."
+        }
+      ]
+    },
+    {
+      "id": "rain-story",
+      "title": "The rain",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "order-rain",
+          "instruction": "Listen. The sun was up. Then a cloud came. It began to rain. So Mei took an umbrella. Lay four pictures in order on the second rack.",
+          "action": "set",
+          "target": "second-rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "sun-cloud-rain-umbrella"
+          },
+          "hint": "Say the story again. What comes first?",
+          "feedback": "Start on the left. Say it: sun, cloud, rain, umbrella."
+        }
+      ]
+    },
+    {
+      "id": "topic",
+      "title": "A book about animals",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "fit-pig",
+          "instruction": "Find an animal with a flat, round nose. Lay it on the tray.",
+          "action": "place",
+          "target": "pig",
+          "to": "animal-book",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It is pink.",
+          "feedback": "Is that an animal? An animal can move and eat."
+        },
+        {
+          "id": "fit-duck",
+          "instruction": "Find an animal that can swim and fly. Lay it on the tray.",
+          "action": "place",
+          "target": "duck",
+          "to": "animal-book",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It has a beak.",
+          "feedback": "Is that an animal? An animal can move and eat."
+        },
+        {
+          "id": "fit-snake",
+          "instruction": "Find an animal with no legs. Lay it on the tray.",
+          "action": "place",
+          "target": "snake",
+          "to": "animal-book",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It is long and thin.",
+          "feedback": "Is that an animal? An animal can move and eat."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["ccss-rlk", "ccss-ri1"]
+}

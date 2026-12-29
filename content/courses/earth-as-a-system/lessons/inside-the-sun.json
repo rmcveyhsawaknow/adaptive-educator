@@ -1,0 +1,332 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "inside-the-sun",
+  "title": "Inside the Sun",
+  "summary": "Use a model to explain where sunlight comes from, and how long it will last.",
+  "skills": ["science.earth.stars"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-score",
+        "type": "numeric",
+        "skills": ["science.practices.evaluate-solutions"],
+        "prompt": "Two criteria: low cost (weight 2) and little noise (weight 5). A plan gets 4 points for cost and 3 for noise. How many weighted points is this?",
+        "answer": 23,
+        "unit": "points",
+        "hints": [
+          {
+            "text": "Points × weight, and then add.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 × 2 + 3 × 5 = 8 + 15 = 23.",
+        "difficulty": 2,
+        "mistakes": [
+          {
+            "answer": 7,
+            "feedback": "Use the weights, too."
+          },
+          {
+            "answer": 26,
+            "feedback": "You switched the weights."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Old light",
+      "body": "The light on your hand left the Sun about 8 minutes ago. But the energy in it is far older. It was set free in the core before there were any cities. What takes so long?",
+      "sources": ["nasa-sun", "nasa-interior"]
+    },
+    {
+      "id": "look-inside",
+      "type": "scene",
+      "title": "Cut the Sun open",
+      "cue": "show",
+      "target": "the-sun",
+      "model": "the-sun",
+      "view": "cutaway",
+      "body": "The *core* is the only place where fusion happens. It is about 15 million °C (27 million °F) hot. Around it lies the *radiative zone*. Outside is the *convective zone*, where hot gas rises and sinks like soup in a pot.",
+      "sources": ["nasa-sun", "nasa-interior"]
+    },
+    {
+      "id": "helium",
+      "type": "scene",
+      "title": "From hydrogen to helium",
+      "cue": "show",
+      "target": "the-sun",
+      "model": "the-sun",
+      "view": "cutaway",
+      "step": "helium-4",
+      "body": "In several steps, four protons become one helium nucleus. It has a little less mass than the four protons had. This mass leaves as energy: **E = m × c²**, where c is the speed of light.",
+      "sources": ["os-sun", "nasa-interior"]
+    },
+    {
+      "id": "way-out",
+      "type": "scene",
+      "title": "The long way out",
+      "cue": "show",
+      "target": "the-sun",
+      "model": "the-sun",
+      "view": "cutaway",
+      "step": "zigzag",
+      "body": "The energy is caught and sent on again and again, each time in a new direction. So it needs more than 100,000 years to get through. Then the gas carries it up, and it leaves as light.",
+      "sources": ["nasa-sun", "nasa-interior"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The Sun turns 4 million tons of mass into energy *each second*. How much energy is this?",
+      "work": [
+        "4 million tons = 4 × 10⁹ kg",
+        "c² = (3 × 10⁸)² = 9 × 10¹⁶",
+        "E = 4 × 10⁹ × 9 × 10¹⁶ = 3.6 × 10²⁶ joules"
+      ],
+      "answer": "3.6 × 10²⁶ joules each second. That is a 36 with 25 zeros.",
+      "sources": ["os-sun"]
+    },
+    {
+      "id": "try-path",
+      "type": "check",
+      "title": "Follow the energy",
+      "item": {
+        "id": "energy-path",
+        "type": "order",
+        "skills": ["science.earth.stars"],
+        "prompt": "Put the way of the energy in order, from the core to your skin.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Protons join, and a little mass becomes energy."
+          },
+          {
+            "id": "b",
+            "text": "Light zigzags through the radiative zone."
+          },
+          {
+            "id": "c",
+            "text": "Hot gas carries the energy up."
+          },
+          {
+            "id": "d",
+            "text": "Light leaves the surface and crosses space."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Start in the core, and go outward zone by zone.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Fusion in the core, then light, then moving gas, and light again.",
+        "difficulty": 2.3,
+        "sources": ["nasa-interior"]
+      },
+      "others": [
+        {
+          "id": "where-fusion",
+          "type": "choice",
+          "skills": ["science.earth.stars"],
+          "prompt": "Where in the Sun does fusion happen?",
+          "options": [
+            {
+              "id": "a",
+              "text": "at the surface, where we see the light",
+              "feedback": "It is far too cool there."
+            },
+            {
+              "id": "b",
+              "text": "in all zones, but slowly",
+              "feedback": "Only one zone is hot enough."
+            },
+            {
+              "id": "c",
+              "text": "only in the core"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where is it hottest?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only there is it hot and dense enough.",
+          "difficulty": 1.85,
+          "sources": ["nasa-interior"]
+        },
+        {
+          "id": "sun-minute",
+          "type": "numeric",
+          "skills": ["science.earth.stars"],
+          "prompt": "The Sun fuses 600 million tons of hydrogen each second. About 0.7% of this mass becomes energy. How many million tons become energy in 10 seconds?",
+          "answer": 42,
+          "unit": "million tons",
+          "hints": [
+            {
+              "text": "First the hydrogen in 10 seconds. Then 0.7% of it.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "600 × 10 = 6,000 million tons, and 6,000 × 0.007 = 42.",
+          "difficulty": 2.8,
+          "sources": ["os-sun"],
+          "mistakes": [
+            {
+              "answer": 4.2,
+              "feedback": "This is for one second."
+            },
+            {
+              "answer": 4200,
+              "feedback": "0.7% is 0.007."
+            },
+            {
+              "answer": 420,
+              "feedback": "0.7% is 0.007, and not 0.07."
+            },
+            {
+              "answer": 40,
+              "feedback": "The model rounds to 4 million tons each second. Work it out with 0.7%."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "type": "text",
+      "title": "How do we know?",
+      "body": "Nobody has been in the core. How do we know? Fusion also makes *neutrinos*. Hardly anything stops these tiny particles, so they fly straight out. Detectors deep underground catch a few of them. Their number and energy fit the steps of fusion in our model. A model that predicts what is then measured is a strong one.",
+      "sources": ["os-neutrino"]
+    },
+    {
+      "id": "life",
+      "type": "image",
+      "title": "The life of the Sun",
+      "image": {
+        "src": "media/sun-life.svg",
+        "alt": "A time line in billions of years. From 0 to 10, the Sun fuses hydrogen in its core. Point A is at 4.5. Point B is at 10."
+      },
+      "body": "Two forces hold the Sun in balance: gravity pulls inward, and the pressure of the hot gas pushes outward. The Sun is about 4.5 billion years old. Its core has hydrogen for about 10 billion years in all. When that runs out, the core shrinks and heats up, and the outer layers swell. The Sun becomes a **red giant**. Later, the outer layers drift away, and a small, hot rest is left: a *white dwarf*.",
+      "sources": ["nasa-stars", "os-life", "nasa-sun"]
+    },
+    {
+      "id": "try-life",
+      "type": "check",
+      "title": "What lies ahead",
+      "item": {
+        "id": "sun-end",
+        "type": "choice",
+        "skills": ["science.earth.stars"],
+        "prompt": "What happens at point B on the time line?",
+        "image": {
+          "src": "media/sun-life.svg",
+          "alt": "A time line in billions of years. From 0 to 10, the Sun fuses hydrogen in its core. Point A is at 4.5. Point B is at 10."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Its core runs out of hydrogen."
+          },
+          {
+            "id": "b",
+            "text": "The Sun goes out like a lamp.",
+            "feedback": "It gets larger and brighter first."
+          },
+          {
+            "id": "c",
+            "text": "Gravity stops, and the Sun flies apart.",
+            "feedback": "Gravity never stops."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What ends at 10 billion years?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Then hydrogen burns in a shell around the core, and the Sun becomes a red giant.",
+        "difficulty": 2.3,
+        "sources": ["os-life"]
+      },
+      "others": [
+        {
+          "id": "time-left",
+          "type": "numeric",
+          "skills": ["science.earth.stars"],
+          "prompt": "Look at the time line. A is today. For how many more billion years does the Sun have hydrogen in its core?",
+          "image": {
+            "src": "media/sun-life.svg",
+            "alt": "A time line in billions of years. From 0 to 10, the Sun fuses hydrogen in its core. Point A is at 4.5. Point B is at 10."
+          },
+          "answer": 5.5,
+          "unit": "billion years",
+          "hints": [
+            {
+              "text": "From A to B.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10 − 4.5 = 5.5.",
+          "difficulty": 1.85,
+          "mistakes": [
+            {
+              "answer": 4.5,
+              "feedback": "This time has already passed."
+            },
+            {
+              "answer": 10,
+              "feedback": "This is the whole time."
+            }
+          ]
+        },
+        {
+          "id": "balance-break",
+          "type": "choice",
+          "skills": ["science.earth.stars"],
+          "prompt": "Imagine that fusion got *faster* for a moment. What would the balance do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Gravity would get stronger and stop all fusion.",
+              "feedback": "Gravity depends on the mass, and this hardly changes."
+            },
+            {
+              "id": "b",
+              "text": "The core would swell and cool, and fusion would slow."
+            },
+            {
+              "id": "c",
+              "text": "Fusion would get faster and faster until the Sun blew up.",
+              "feedback": "Hot gas pushes outward. What happens to it then?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "More heat means more pressure. What does the gas do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is a balancing loop. That is why the Sun shines so evenly.",
+          "difficulty": 2.8,
+          "sources": ["nasa-stars"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Made in a star”. Where do the iron in your blood and the gold in a ring come from?"
+    }
+  ]
+}

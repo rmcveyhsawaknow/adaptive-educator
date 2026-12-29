@@ -1,0 +1,219 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "build-a-function",
+  "title": "Build a function",
+  "summary": "Write a linear function for a real situation, and say what its numbers mean.",
+  "skills": ["math.functions.linear-functions"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-function",
+        "type": "choice",
+        "skills": ["math.functions.define-functions"],
+        "prompt": "What makes a rule a function?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Each output has exactly one input.",
+            "feedback": "Two inputs may have the same output."
+          },
+          {
+            "id": "b",
+            "text": "It can be drawn as a straight line.",
+            "feedback": "There are functions with curves, too."
+          },
+          {
+            "id": "c",
+            "text": "Each input has exactly one output."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Think of the snack machine.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If you know the input, there is only one possible output.",
+        "difficulty": 1.2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The candle",
+      "body": "You light a tall candle. After 3 hours, it is 12 centimeters high. After 7 hours, it is 4 centimeters high. How high was it at the start? When will it be gone?"
+    },
+    {
+      "id": "candle",
+      "type": "image",
+      "title": "Find both numbers",
+      "image": {
+        "src": "media/candle.svg",
+        "alt": "A graph with hours across and centimeters up. A line goes down from 18, through 12 at 3 hours and 4 at 7 hours, to 0 at 9 hours."
+      },
+      "body": "In 4 hours, it lost 8 centimeters. That is 2 centimeters an hour. So the **rate of change** is −2: it tells how much the output changes for each 1 of the input. Go back 3 hours from 12 centimeters: 12 + 3 × 2 = 18. This is the **initial value**, at the start."
+    },
+    {
+      "id": "rule",
+      "type": "text",
+      "title": "The rule, and its limits",
+      "body": "So the height after x hours is $y = -2x + 18$. It has the form $y = mx + b$, and its graph is a line. We call it a **linear function**. The candle is gone when y is 0: $-2x + 18 = 0$, so x = 9. After 9 hours, the rule no longer fits. No candle is −2 centimeters high."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A phone shows how full it is while it charges. After 10 minutes, it is at 32%. After 25 minutes, it is at 62%. It charges at a steady rate. Let x be the minutes and y the percent. Find the function.",
+      "work": [
+        "In 15 minutes, it gained 30%. So the rate is 30 ÷ 15 = 2% a minute.",
+        "At 10 minutes, it was at 32%. Go back: 32 − 10 × 2 = 12.",
+        "Check with 25: 2 × 25 + 12 = 62."
+      ],
+      "answer": "$y = 2x + 12$. It was at 12% at the start."
+    },
+    {
+      "id": "try-build",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "taxi-function",
+        "type": "choice",
+        "skills": ["math.functions.linear-functions"],
+        "prompt": "A taxi ride of 4 miles costs \\$17, and one of 10 miles costs \\$35. The price is a linear function of the miles. Which rule fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$y = 4.25x$",
+            "feedback": "That fits 4 miles only. Try 10."
+          },
+          {
+            "id": "b",
+            "text": "$y = 3x + 5$"
+          },
+          {
+            "id": "c",
+            "text": "$y = 3x + 17$",
+            "feedback": "\\$17 is the price for 4 miles, not for 0."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How much more do 6 more miles cost?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 more miles cost \\$18 more, so \\$3 a mile. And 17 − 4 × 3 = 5.",
+        "difficulty": 1.4
+      },
+      "others": [
+        {
+          "id": "rate-only",
+          "type": "numeric",
+          "skills": ["math.functions.linear-functions"],
+          "prompt": "A plant is 20 centimeters high on day 2 and 35 centimeters high on day 7. It grows at a steady rate. How many centimeters does it grow in a day?",
+          "answer": 3,
+          "unit": "centimeters",
+          "hints": [
+            {
+              "text": "How much did it grow, and in how many days?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "15 centimeters in 5 days. 15 ÷ 5 = 3.",
+          "difficulty": 0.9,
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "You divided 35 by 7. But the plant was not 0 centimeters high on day 0."
+            },
+            {
+              "answer": 15,
+              "feedback": "That is for all 5 days."
+            }
+          ]
+        },
+        {
+          "id": "when-empty",
+          "type": "numeric",
+          "skills": ["math.functions.linear-functions"],
+          "prompt": "A bath holds 150 liters. After 4 minutes with the drain open, 102 liters are left. It drains at a steady rate. After how many minutes, counted from the start, is it empty?",
+          "answer": 12.5,
+          "unit": "minutes",
+          "hints": [
+            {
+              "text": "How many liters run out in one minute?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "48 liters in 4 minutes is 12 a minute. $150 - 12x = 0$, so x = 12.5.",
+          "difficulty": 1.8,
+          "mistakes": [
+            {
+              "answer": 8.5,
+              "feedback": "That is the time for the 102 liters that are left. Add the first 4 minutes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-meaning",
+      "type": "check",
+      "title": "What the numbers mean",
+      "item": {
+        "id": "what-means",
+        "type": "match",
+        "skills": ["math.functions.linear-functions"],
+        "prompt": "You rent a sound system. The price is $y = 15x + 40$, with x for the hours. What does each part mean? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "15",
+            "right": "the price for each hour"
+          },
+          {
+            "id": "p2",
+            "left": "40",
+            "right": "what you pay before the first hour"
+          },
+          {
+            "id": "p3",
+            "left": "$15x$",
+            "right": "what you pay for all hours"
+          },
+          {
+            "id": "p4",
+            "left": "y",
+            "right": "what you pay in all"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Put in 0 hours. What do you pay?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "15 is the rate of change, and 40 is the initial value.",
+        "difficulty": 1.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Many things grow at a steady rate only for a while. Would a rule for the height of a child between 5 and 8 also work at 40?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Straight or not?” You will read stories from graphs, and find out which rules make no line."
+    }
+  ]
+}

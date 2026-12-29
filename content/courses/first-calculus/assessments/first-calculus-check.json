@@ -1,0 +1,568 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "first-calculus-check",
+  "minutes": 38,
+  "title": "Show what you can do",
+  "summary": "Twenty questions about limits and derivatives.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-table",
+      "type": "numeric",
+      "skills": ["math.functions.limits"],
+      "prompt": "f(0.9) = 3.61, f(0.99) = 3.9601, f(1.01) = 4.0401 and f(1.1) = 4.41. Which limit do they suggest, as x goes to 1?",
+      "answer": 4,
+      "hints": [
+        {
+          "text": "Which number do both sides come close to?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both sides come close to 4.",
+      "difficulty": 2.15,
+      "mistakes": [
+        {
+          "answer": 1,
+          "feedback": "This is where x goes."
+        }
+      ]
+    },
+    {
+      "id": "check-graph",
+      "type": "numeric",
+      "skills": ["math.functions.limits"],
+      "prompt": "What is the limit of this function, as x goes to 4?",
+      "image": {
+        "src": "media/t-limit.svg",
+        "alt": "A line rises from (0, 1) toward an open circle at (4, 4). From there, a line falls to (8, 0). A filled dot is at (4, 6)."
+      },
+      "answer": 4,
+      "hints": [
+        {
+          "text": "Follow the line from the left, and then from the right.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From both sides, the graph runs to the open circle at height 4. The dot at 6 does not matter.",
+      "difficulty": 2.6,
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "This is the *value* at 4. What happens near 4?"
+        },
+        {
+          "answer": 5,
+          "feedback": "A limit is not a mean."
+        }
+      ]
+    },
+    {
+      "id": "check-cancel",
+      "type": "numeric",
+      "skills": ["math.functions.limits"],
+      "prompt": "What is the limit of $\\frac{x^2 + 3x - 10}{x - 2}$, as x goes to 2?",
+      "answer": 7,
+      "hints": [
+        {
+          "text": "Factor the top. One factor cancels.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "(x − 2)(x + 5) over x − 2 is x + 5. This goes to 7.",
+      "difficulty": 2.65,
+      "mistakes": [
+        {
+          "answer": 0,
+          "feedback": "0 over 0 is not 0."
+        },
+        {
+          "answer": 5,
+          "feedback": "Put 2 into x + 5."
+        },
+        {
+          "answer": -3,
+          "feedback": "The top is (x − 2)(x + 5)."
+        }
+      ]
+    },
+    {
+      "id": "check-exists",
+      "type": "choice",
+      "skills": ["math.functions.limits"],
+      "prompt": "A graph comes close to 2 from the left of x = 6, and close to 2 from the right. f(6) = 8. What is the limit at 6?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "8",
+          "feedback": "This is the value at 6. The limit asks about values *near* 6."
+        },
+        {
+          "id": "c",
+          "text": "There is none.",
+          "feedback": "Do both sides agree?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which numbers do the two sides come close to?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both one-sided limits are 2.",
+      "difficulty": 2.15
+    },
+    {
+      "id": "check-infinity",
+      "type": "numeric",
+      "skills": ["math.functions.limits"],
+      "prompt": "What is the limit of $\\frac{9x^2 + 4}{3x^2 - x}$, as x grows without end?",
+      "answer": 3,
+      "hints": [
+        {
+          "text": "Which terms count for a very large x?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The fastest terms are 9x² and 3x². 9 ÷ 3 = 3.",
+      "difficulty": 2.6,
+      "mistakes": [
+        {
+          "answer": 0,
+          "feedback": "Top and bottom grow equally fast."
+        },
+        {
+          "answer": -4,
+          "feedback": "You used the terms that hardly matter."
+        }
+      ]
+    },
+    {
+      "id": "check-continuous",
+      "type": "numeric",
+      "skills": ["math.functions.limits"],
+      "prompt": "For x < 3, f(x) = x² + 1. For x ≥ 3, f(x) = kx − 2. For which k is there *no jump* at 3?",
+      "answer": 4,
+      "hints": [
+        {
+          "text": "Make the two one-sided limits equal.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From the left, 10. From the right, 3k − 2. So 3k = 12, and k = 4.",
+      "difficulty": 3.1,
+      "mistakes": [
+        {
+          "answer": 10,
+          "feedback": "This is the limit from the left."
+        },
+        {
+          "answer": 12,
+          "feedback": "This is 3k."
+        }
+      ]
+    },
+    {
+      "id": "check-settle",
+      "type": "choice",
+      "skills": ["math.functions.limits"],
+      "prompt": "Which one has *no* limit, as x grows without end?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{x + 100}{x^2}$",
+          "feedback": "The bottom wins. It goes to 0."
+        },
+        {
+          "id": "b",
+          "text": "$5 + 0.9^x$",
+          "feedback": "0.9 to a large power is almost 0. It goes to 5."
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{x^2 + 1}{x}$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Try x = 1,000 in each one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is x + $\\frac{1}{x}$. This grows without end.",
+      "difficulty": 3.1
+    },
+    {
+      "id": "check-average",
+      "type": "numeric",
+      "skills": ["math.functions.derivatives"],
+      "prompt": "A drone is 4t² feet high after t seconds. What is its average speed from 2 to 5 seconds, in feet per second?",
+      "answer": 28,
+      "unit": "ft/s",
+      "hints": [
+        {
+          "text": "How far does it go? How long does it take?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "100 − 16 = 84 feet in 3 seconds. 84 ÷ 3 = 28.",
+      "difficulty": 2.15,
+      "mistakes": [
+        {
+          "answer": 84,
+          "feedback": "This is the distance. Divide it by the time."
+        },
+        {
+          "answer": 20,
+          "feedback": "You divided 100 by 5. It starts at 2 seconds."
+        }
+      ]
+    },
+    {
+      "id": "check-rate-table",
+      "type": "numeric",
+      "skills": ["math.functions.derivatives"],
+      "prompt": "A tank holds 90 liters at 0 minutes, 78 at 4 minutes, 48 at 10 minutes and 40 at 15 minutes. What is the average rate of change from 4 to 10 minutes, in liters per minute?",
+      "answer": -5,
+      "hints": [
+        {
+          "text": "How much does the water change? In how many minutes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "(48 − 78) ÷ (10 − 4) = −30 ÷ 6 = −5. On average, the tank loses 5 liters per minute.",
+      "difficulty": 2.6,
+      "mistakes": [
+        {
+          "answer": 5,
+          "feedback": "The water goes down, so the rate is negative."
+        },
+        {
+          "answer": -30,
+          "feedback": "This is the change. Divide it by the 6 minutes."
+        },
+        {
+          "answer": -4.2,
+          "feedback": "This is the rate from 0 to 10 minutes."
+        }
+      ]
+    },
+    {
+      "id": "check-rate-graph",
+      "type": "numeric",
+      "skills": ["math.functions.derivatives"],
+      "prompt": "Estimate the average rate of change from x = 2 to x = 6. Type a decimal.",
+      "image": {
+        "src": "media/t-rate.svg",
+        "alt": "A rising curve that is steepest in the middle. It goes through (0, 1), (2, 3), (6, 9) and (8, 11)."
+      },
+      "answer": 1.5,
+      "hints": [
+        {
+          "text": "Read the heights at 2 and at 6.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From (2, 3) to (6, 9): 6 up for 4 across. 6 ÷ 4 = 1.5.",
+      "difficulty": 2.2,
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "This is the rise. Divide it by the run."
+        },
+        {
+          "answer": 1.25,
+          "feedback": "This is the rate from 0 to 8."
+        }
+      ]
+    },
+    {
+      "id": "check-tangent",
+      "type": "numeric",
+      "skills": ["math.functions.derivatives"],
+      "prompt": "The straight line touches the curve f at P (3, 2). What is f′(3)?",
+      "image": {
+        "src": "media/t-tangent.svg",
+        "alt": "A bowl-shaped curve. At P (3, 2), a straight line touches it. The line goes through (2, 1) and (7, 6)."
+      },
+      "answer": 1,
+      "hints": [
+        {
+          "text": "It is the slope of the straight line.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The line goes from (3, 2) to (7, 6): 4 up for 4 across.",
+      "difficulty": 2.6,
+      "mistakes": [
+        {
+          "answer": 2,
+          "feedback": "This is f(3), the height."
+        },
+        {
+          "answer": 3,
+          "feedback": "This is x."
+        }
+      ]
+    },
+    {
+      "id": "check-definition",
+      "type": "choice",
+      "skills": ["math.functions.derivatives"],
+      "prompt": "Which one is f′(4) for f(x) = x²?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{(4 + h)^2 - 16}{h}, \\text{ with } h = 1$",
+          "feedback": "This is an average over a step of 1."
+        },
+        {
+          "id": "b",
+          "text": "$\\lim_{h \\to 0} \\frac{(4 + h)^2 - 16}{h}$"
+        },
+        {
+          "id": "c",
+          "text": "$\\lim_{h \\to 0} \\left((4 + h)^2 - 16\\right)$",
+          "feedback": "You must divide by h. This one goes to 0."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "It is a rate, and a limit.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is the limit of the average rates of change.",
+      "difficulty": 2.65
+    },
+    {
+      "id": "check-from-definition",
+      "type": "numeric",
+      "skills": ["math.functions.derivatives"],
+      "prompt": "For a function f, $\\frac{f(2 + h) - f(2)}{h} = \\frac{5h + 3h^2}{h}$. What is f′(2)?",
+      "answer": 5,
+      "hints": [
+        {
+          "text": "Cancel h first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Cancel h: 5 + 3h. As h goes to 0, this goes to 5.",
+      "difficulty": 3.1,
+      "mistakes": [
+        {
+          "answer": 8,
+          "feedback": "This is for h = 1."
+        },
+        {
+          "answer": 0,
+          "feedback": "0 over 0 is not 0. Cancel first."
+        }
+      ]
+    },
+    {
+      "id": "check-units",
+      "type": "choice",
+      "skills": ["math.functions.derivatives"],
+      "prompt": "L(d) is the length of a glacier in meters, d days after May 1. L′(30) = −0.4. What does it mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "After 30 days, it is 0.4 meters shorter than on May 1.",
+          "feedback": "This compares two days. L′ is a rate at one moment."
+        },
+        {
+          "id": "b",
+          "text": "Its length is −0.4 meters.",
+          "feedback": "A length can’t be negative. L′ is a rate."
+        },
+        {
+          "id": "c",
+          "text": "On day 30, it shrinks by 0.4 meters per day."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which units does L′ have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A derivative is a rate at one moment: meters per day.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "check-power",
+      "type": "choice",
+      "skills": ["math.functions.derivatives"],
+      "prompt": "What is the derivative of f(x) = x⁵ + 3x²?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5x⁴ + 6x"
+        },
+        {
+          "id": "b",
+          "text": "5x⁴ + 3x",
+          "feedback": "3x² gives 3 × 2x."
+        },
+        {
+          "id": "c",
+          "text": "x⁴ + 6x",
+          "feedback": "The 5 comes to the front."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Take it term by term.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "x⁵ gives 5x⁴. 3x² gives 6x.",
+      "difficulty": 2.15
+    },
+    {
+      "id": "check-slope",
+      "type": "numeric",
+      "skills": ["math.functions.derivatives"],
+      "prompt": "f(x) = 2x³ − 7x. What is the slope of its graph at x = −1?",
+      "answer": -1,
+      "hints": [
+        {
+          "text": "Find f′(x). Then put in −1. Mind the square.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "f′(x) = 6x² − 7. At −1: 6 − 7 = −1.",
+      "difficulty": 2.6,
+      "mistakes": [
+        {
+          "answer": 5,
+          "feedback": "This is f(−1), the height."
+        },
+        {
+          "answer": -13,
+          "feedback": "(−1)² is +1."
+        }
+      ]
+    },
+    {
+      "id": "check-best",
+      "type": "numeric",
+      "skills": ["math.functions.derivatives"],
+      "prompt": "A farmer sells x sacks of rice. The profit is P(x) = −0.5x² + 40x − 200 dollars. What is the *largest profit*, in dollars?",
+      "answer": 600,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "Where is the slope 0? Then find the profit there.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "P′(x) = −x + 40 = 0, so x = 40. P(40) = −800 + 1,600 − 200 = 600.",
+      "difficulty": 3.1,
+      "mistakes": [
+        {
+          "answer": 40,
+          "feedback": "This is the number of sacks. What is the profit then?"
+        },
+        {
+          "answer": 800,
+          "feedback": "Do not forget the −200."
+        }
+      ]
+    },
+    {
+      "id": "check-top",
+      "type": "numeric",
+      "skills": ["math.functions.derivatives"],
+      "prompt": "A ball is h(t) = −5t² + 30t meters high after t seconds. After how many seconds is it at the top?",
+      "answer": 3,
+      "unit": "s",
+      "hints": [
+        {
+          "text": "What is its velocity at the top?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "h′(t) = −10t + 30 = 0. So t = 3.",
+      "difficulty": 2.65,
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "Then it is back on the ground."
+        },
+        {
+          "answer": 45,
+          "feedback": "This is the height at the top."
+        }
+      ]
+    },
+    {
+      "id": "check-sign",
+      "type": "choice",
+      "skills": ["math.functions.derivatives"],
+      "prompt": "On which part of a hill-shaped graph is f′ negative?",
+      "options": [
+        {
+          "id": "a",
+          "text": "on the way up, left of the top",
+          "feedback": "There, the slope is positive."
+        },
+        {
+          "id": "b",
+          "text": "on the way down, right of the top"
+        },
+        {
+          "id": "c",
+          "text": "exactly at the top",
+          "feedback": "There, the slope is 0."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where do the values fall?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The values fall, so the slope is negative.",
+      "difficulty": 2.15
+    },
+    {
+      "id": "check-acceleration",
+      "type": "numeric",
+      "skills": ["math.functions.derivatives"],
+      "prompt": "A sled is s(t) = t³ + 2t² meters down a hill after t seconds. What is its acceleration at t = 2, in meters per second, each second?",
+      "answer": 16,
+      "hints": [
+        {
+          "text": "Take the derivative twice.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Velocity: 3t² + 4t. Acceleration: 6t + 4. At 2: 16.",
+      "difficulty": 3.1,
+      "mistakes": [
+        {
+          "answer": 20,
+          "feedback": "This is the velocity at 2 seconds."
+        },
+        {
+          "answer": 12,
+          "feedback": "Do not forget the 4."
+        }
+      ]
+    }
+  ]
+}

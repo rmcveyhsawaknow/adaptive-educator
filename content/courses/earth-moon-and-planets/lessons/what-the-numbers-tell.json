@@ -1,0 +1,280 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-the-numbers-tell",
+  "title": "What the numbers tell",
+  "summary": "Read data about the planets, and find patterns.",
+  "skills": ["science.earth.solar-system"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-scale",
+        "type": "choice",
+        "skills": ["science.earth.solar-system"],
+        "prompt": "In a scale model, Earth is a pea, 80 yards from the Sun. Why does Neptune stand more than a mile away?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is so large.",
+            "feedback": "Its size does not decide its place."
+          },
+          {
+            "id": "b",
+            "text": "The Sun pushes the large planets far away.",
+            "feedback": "The Sun pulls it."
+          },
+          {
+            "id": "c",
+            "text": "All distances shrink by the same factor."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does “scale” mean?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Neptune is 30 times as far from the Sun as Earth. In the model it is 30 times as far, too.",
+        "difficulty": 0.8,
+        "sources": ["nssdc-facts"]
+      }
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Compared with Earth",
+      "image": {
+        "src": "media/planet-table.svg",
+        "alt": "A table with Earth as 1. Mars: diameter 0.5, mass 0.1, year 1.9. Jupiter: 11, 318, 12. Neptune: 4, 17, 164."
+      },
+      "body": "In this table, everything is compared with Earth. *Diameter* means the width of a planet. The numbers are rounded. Jupiter has about 318 times the mass of Earth, and its year lasts about 12 of our years. What else do you notice?",
+      "sources": ["nssdc-ratio"]
+    },
+    {
+      "id": "two-groups",
+      "type": "text",
+      "title": "Rocky or giant",
+      "body": "The planets form two groups. Mercury, Venus, Earth and Mars are small. They are made mostly of rock and metal. Jupiter, Saturn, Uranus and Neptune are huge. They are made mostly of gas, liquid and ice, and Jupiter has no real ground to stand on. All four have rings.",
+      "sources": ["nasa-system", "nasa-jupiter"]
+    },
+    {
+      "id": "year",
+      "type": "text",
+      "title": "Longer years",
+      "body": "There is another pattern. The farther a planet is from the Sun, the longer its year. It has farther to go. The pull of the Sun is also weaker out there, so the planet moves more slowly.",
+      "sources": ["nssdc-facts", "sp-gravity"]
+    },
+    {
+      "id": "surface",
+      "type": "text",
+      "title": "Jumping on Mars",
+      "body": "How strongly does a world pull you down? That depends on its mass *and* on its size. On the Moon, gravity is only one sixth as strong as on Earth. On Mars, it is a bit more than a third.",
+      "sources": ["nssdc-ratio"]
+    },
+    {
+      "id": "evidence",
+      "type": "text",
+      "title": "Where data come from",
+      "body": "How do we know all this? People watch the sky with telescopes on Earth and in space. Spacecraft have flown past planets as far out as Neptune. Rovers drive around on Mars. They send back pictures and numbers. New data can change what we think.",
+      "sources": ["nasa-neptune", "nasa-mars"]
+    },
+    {
+      "id": "layers",
+      "type": "image",
+      "title": "Layers",
+      "image": {
+        "src": "media/layers.svg",
+        "alt": "A table. Radius and crust in kilometers. Earth: 6,371 and about 30. Mars: 3,390 and 10 to 50. Moon: 1,740 and 40 to 60."
+      },
+      "body": "Data also show what a world is like inside and outside. The **crust** is its hard outer layer of rock. The **atmosphere** is the layer of gas around it. Earth has a thick one, Mars a thin one, and the Moon almost none. The **radius** goes from the center to the surface. Now compare: which world has the thickest crust *for its size*?",
+      "sources": ["nasa-earth", "nasa-mars", "nasa-moon", "nasa-moon-in"]
+    },
+    {
+      "id": "inside",
+      "type": "scene",
+      "title": "Into the Moon",
+      "cue": "focus",
+      "target": "the-moon",
+      "model": "the-moon",
+      "view": "cutaway",
+      "step": "today",
+      "body": "For its size, the Moon has the thickest crust of the three. Here it is, cut open. Most of it is the **mantle**, a thick layer of solid rock. In the middle is the **core**. It has a lot of iron. Its outer part is melted, and its inner part is solid.\n\nLook at the edge. On the right is the side that faces Earth. There the crust is about 40 km thick. On the far side, on the left, it is about 60 km.",
+      "sources": ["nasa-moon", "nasa-moon-in"]
+    },
+    {
+      "id": "plains",
+      "type": "scene",
+      "title": "Why is it dark there?",
+      "cue": "focus",
+      "target": "the-moon",
+      "model": "the-moon",
+      "view": "complete",
+      "step": "lava-rises",
+      "body": "When you look at the Moon, you see dark patches. Here you see how they began. Long ago, huge rocks hit the Moon and left wide, round basins. Later, glowing lava came up from below and filled many of them. Then it cooled and turned into dark rock. So a look at the ground can tell you what happened billions of years ago.",
+      "sources": ["nasa-form", "asu-moon"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "On Earth, a rock is pulled down with a force of 30 pounds. How strong is the pull on the same rock on the Moon?",
+      "work": ["Gravity on the Moon is one sixth of Earth’s.", "30 ÷ 6 = 5."],
+      "answer": "5 pounds. The *mass* of the rock is still the same.",
+      "sources": ["nssdc-ratio"]
+    },
+    {
+      "id": "try-data",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "mystery-planet",
+        "type": "choice",
+        "skills": ["science.earth.solar-system"],
+        "prompt": "Telescopes find a planet that orbits another star. It is 10 times as wide as Earth, and it is mostly gas. Which planet is it most like?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Mars",
+            "feedback": "Mars is small and made of rock."
+          },
+          {
+            "id": "b",
+            "text": "Venus",
+            "feedback": "Venus is a rocky planet, nearly as wide as Earth."
+          },
+          {
+            "id": "c",
+            "text": "Saturn"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Does it belong to the rocky group or to the giants?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Saturn is a giant planet made mostly of gas, about 9.5 times as wide as Earth.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "which-group",
+          "type": "choice",
+          "skills": ["science.earth.solar-system"],
+          "prompt": "Which planets are made mostly of rock and metal?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the four closest to the Sun"
+            },
+            {
+              "id": "b",
+              "text": "the four that have rings around them",
+              "feedback": "The planets with rings are the giants."
+            },
+            {
+              "id": "c",
+              "text": "all eight",
+              "feedback": "The giants are mostly gas, liquid and ice."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Think of our own planet and its neighbors.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Mercury, Venus, Earth and Mars are the rocky planets.",
+          "difficulty": 0.5,
+          "sources": ["nasa-system"]
+        },
+        {
+          "id": "ceres",
+          "type": "choice",
+          "skills": ["science.earth.solar-system"],
+          "prompt": "A small world called Ceres orbits the Sun between Mars and Jupiter. Mars has a year of 1.9 Earth years, and Jupiter one of 12. Which year fits Ceres?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1 year",
+              "feedback": "Then it would be as close to the Sun as Earth."
+            },
+            {
+              "id": "b",
+              "text": "4.6 years"
+            },
+            {
+              "id": "c",
+              "text": "29 years",
+              "feedback": "Saturn’s year is that long, and Saturn is farther out than Jupiter."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How does the year change with distance?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The farther out, the longer the year. So it must be between 1.9 and 12.",
+          "difficulty": 1.35
+        }
+      ]
+    },
+    {
+      "id": "try-mass",
+      "type": "check",
+      "title": "Wide or massive?",
+      "item": {
+        "id": "not-by-size",
+        "type": "choice",
+        "skills": ["science.earth.solar-system"],
+        "prompt": "Uranus is a little wider than Neptune. Uranus has 14.5 times the mass of Earth, and Neptune has 17 times. A spacecraft passes each one at the same distance from its center. Which one pulls it more strongly?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Uranus",
+            "feedback": "You compared the widths. Compare the masses."
+          },
+          {
+            "id": "b",
+            "text": "both the same",
+            "feedback": "Their masses are different."
+          },
+          {
+            "id": "c",
+            "text": "Neptune"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What makes gravity strong: the width or the mass?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "At the same distance, only the mass counts. Neptune has more.",
+        "difficulty": 1.15,
+        "sources": ["nssdc-ratio"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your mission",
+      "body": "You may send one spacecraft to one planet or moon. Which one do you choose? What would you want to measure?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A cut through the Moon”. You will look for the layers yourself. After that, you move the Moon and Earth."
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-parent-or-two",
+  "title": "One parent or two",
+  "summary": "Compare two ways to reproduce, and explain why children differ.",
+  "skills": ["science.life.inheritance"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-change",
+        "type": "choice",
+        "skills": ["science.life.ecosystem-change"],
+        "prompt": "Which one is a change in the *nonliving* part of an ecosystem?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A new kind of crab comes into a bay.",
+            "feedback": "A crab is alive."
+          },
+          {
+            "id": "b",
+            "text": "A river dries up for months."
+          },
+          {
+            "id": "c",
+            "text": "A disease kills most of the bees.",
+            "feedback": "Bees are alive."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one is not about a living thing?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Water is nonliving. When it is gone, many populations change.",
+        "difficulty": 0.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A child from a bump",
+      "body": "A hydra is a tiny animal in ponds. Sometimes, a small bump grows on its side. The bump gets arms and a mouth. Then it breaks off and lives on its own. This is a young hydra, and it had only one parent. How is it like its parent?",
+      "sources": ["fsu-hydra"]
+    },
+    {
+      "id": "genes",
+      "type": "text",
+      "title": "Genes and alleles",
+      "body": "Remember that DNA in the nucleus holds the instructions for a cell. A **gene** is a piece of this DNA. It helps to decide a **trait**, a feature such as the color of a flower. Genes come in slightly different forms. These forms are called **alleles**.",
+      "sources": ["ml-gene"]
+    },
+    {
+      "id": "one",
+      "type": "text",
+      "title": "One parent",
+      "body": "One parent alone can have young. This is **asexual reproduction**. The parent copies all its genes for them. So all the **offspring**, its young, have the same genes as the parent. A flatworm can even split in two, and each half grows whole again.",
+      "sources": ["fsu-hydra", "mit-regrow"]
+    },
+    {
+      "id": "two",
+      "type": "text",
+      "title": "Two parents",
+      "body": "With two parents, it is **sexual reproduction**. Most animals and plants have *two* alleles of each gene. A parent gives only one of the two to a child, by chance. So the child gets one allele from the mother and one from the father. Each child gets a new mix.",
+      "sources": ["ml-gene"]
+    },
+    {
+      "id": "model",
+      "type": "image",
+      "title": "A simple model",
+      "image": {
+        "src": "media/two-ways.svg",
+        "alt": "Left: one parent Aa, three offspring, all Aa. Right: two parents, Aa and Aa, and offspring AA, Aa and aa."
+      },
+      "body": "This picture is a *model*. A and a are two alleles of one gene. On the left, all offspring are alike. On the right, they can differ. Living things have thousands of genes. So brothers and sisters are almost never the same. (Identical twins are special. They come from one *fertilized* egg that split in two.)"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A gardener cuts a branch from a plant and puts it into the soil. It grows roots. Will its flowers look like those of the old plant?",
+      "work": [
+        "There is only one parent. No second plant took part.",
+        "So the new plant has the same genes."
+      ],
+      "answer": "Yes, most likely. Only the place can make a small difference, such as less light."
+    },
+    {
+      "id": "try-ways",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "same-genes",
+        "type": "choice",
+        "skills": ["science.life.inheritance"],
+        "prompt": "A sea star loses an arm with a piece of its center. The piece grows into a new sea star. What is true of its genes?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They are the same as those of the old one."
+          },
+          {
+            "id": "b",
+            "text": "It has half of them.",
+            "feedback": "The cells of the arm hold a full set of genes."
+          },
+          {
+            "id": "c",
+            "text": "They are a new mix.",
+            "feedback": "A new mix needs egg cells and sperm cells. Here, the body just grew back."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How many parents are there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "This is asexual reproduction. All cells come from the one parent.",
+        "difficulty": 1.35,
+        "sources": ["flmnh-star", "fsu-hydra"]
+      },
+      "others": [
+        {
+          "id": "how-many",
+          "type": "choice",
+          "skills": ["science.life.inheritance"],
+          "prompt": "One pea plant is tall. Another has purple flowers. Their offspring is tall and has purple flowers. How did it get its genes?",
+          "options": [
+            {
+              "id": "a",
+              "text": "all from the tall parent",
+              "feedback": "Then where do the purple flowers come from?"
+            },
+            {
+              "id": "b",
+              "text": "all from the parent that it looks more like",
+              "feedback": "Each parent gives one allele of each gene."
+            },
+            {
+              "id": "c",
+              "text": "one allele of each gene from each parent"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many parents are there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Offspring of two parents get one allele of each gene from each parent.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "sick-field",
+          "type": "choice",
+          "skills": ["science.life.inheritance"],
+          "prompt": "All plants in a field were grown from pieces of one plant. A new disease comes. Why could it kill them *all*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Plants with one parent are always weak.",
+              "feedback": "They can be strong. What is alike in all of them?"
+            },
+            {
+              "id": "b",
+              "text": "They all have the same genes."
+            },
+            {
+              "id": "c",
+              "text": "A disease changes the genes of plants that touch.",
+              "feedback": "The genes were alike before the disease came."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do all these plants share?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If one cannot fight the disease, none of them can. In a mixed field, some plants might survive.",
+          "difficulty": 1.8,
+          "sources": ["ucb-potato"]
+        }
+      ]
+    },
+    {
+      "id": "try-compare",
+      "type": "check",
+      "title": "Two ways",
+      "item": {
+        "id": "compare-ways",
+        "type": "match",
+        "skills": ["science.life.inheritance"],
+        "prompt": "Which one fits? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "asexual reproduction",
+            "right": "one parent, and offspring with the same genes"
+          },
+          {
+            "id": "p2",
+            "left": "sexual reproduction",
+            "right": "two parents, and offspring that differ"
+          },
+          {
+            "id": "p3",
+            "left": "an allele",
+            "right": "one form of a gene"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How many parents does each way need?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With one parent, genes are copied. With two parents, they are mixed.",
+        "difficulty": 1.1
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "One hydra alone can fill a whole pond. So why do so many living things use two parents? Think of a pond that slowly changes."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The trait that hid”. A monk counts thousands of peas."
+    }
+  ]
+}

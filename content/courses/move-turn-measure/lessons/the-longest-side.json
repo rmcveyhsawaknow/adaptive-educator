@@ -1,0 +1,281 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-longest-side",
+  "title": "The longest side",
+  "summary": "Use the Pythagorean theorem, and see why it is true.",
+  "skills": ["math.geometry.pythagoras"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-estimate",
+        "type": "numeric",
+        "skills": ["math.numbers.square-roots"],
+        "prompt": "What is √40 to the nearest tenth?",
+        "answer": 6.3,
+        "hints": [
+          {
+            "text": "Between which two whole numbers does it lie?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6.3 × 6.3 = 39.69, and 6.4 × 6.4 = 40.96. 39.69 is closer.",
+        "difficulty": 1.3,
+        "mistakes": [
+          {
+            "answer": 6.4,
+            "feedback": "6.4 × 6.4 = 40.96. Try 6.3. Which is closer?"
+          },
+          {
+            "answer": 20,
+            "feedback": "You took half."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "Count the tiles",
+      "image": {
+        "src": "media/three-squares.svg",
+        "alt": "A right triangle with sides of 3, 4 and 5. On each side sits a square of small tiles: 9, 16 and 25 tiles."
+      },
+      "body": "This triangle has a right angle. On each side sits a square made of tiles. Count the tiles: 9, 16 and 25. What do you notice?"
+    },
+    {
+      "id": "theorem",
+      "type": "text",
+      "title": "Small + small = large",
+      "body": "9 + 16 = 25. The two small squares together are as large as the big one. This works for *every* triangle with a right angle. The two short sides are the **legs**, a and b. The longest side lies across from the right angle. It is the **hypotenuse**, c."
+    },
+    {
+      "id": "rule",
+      "type": "math",
+      "title": "The rule",
+      "tex": "a^2 + b^2 = c^2",
+      "spoken": "a squared plus b squared equals c squared",
+      "body": "This is the **Pythagorean theorem**. It is named after Pythagoras of ancient Greece. But people in Babylon, now in Iraq, used it more than 1,000 years earlier. We know this from their clay tablets.",
+      "sources": ["mt-babylon", "sep-pythagoras"]
+    },
+    {
+      "id": "proof",
+      "type": "image",
+      "title": "Why it works",
+      "image": {
+        "src": "media/why-it-works.svg",
+        "alt": "Two large squares of the same size, with sides a + b. Left: four equal triangles leave the square c² free. Right: they leave the squares a² and b²."
+      },
+      "body": "Why is it true? Both large squares are equally large. On the left, four right triangles lie in the corners. The white shape has four sides of c. At each of its corners, two triangle angles make 90° together, so 90° is left for the white angle. It is a square: c². On the right, the same four triangles lie in two pairs. There, a² and b² are left. The same amount is left each time. So c² = a² + b²."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The legs of a right triangle are 5 and 12 feet long. How long is the hypotenuse?",
+      "work": ["5² + 12² = 25 + 144 = 169.", "c² = 169, so c = √169 = 13."],
+      "answer": "13 feet."
+    },
+    {
+      "id": "try-hyp",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "hypotenuse",
+        "type": "numeric",
+        "skills": ["math.geometry.pythagoras"],
+        "prompt": "The legs of a right triangle are 9 and 12 inches long. How many inches long is the hypotenuse?",
+        "answer": 15,
+        "unit": "inches",
+        "hints": [
+          {
+            "text": "Square both legs. What do you do with the sum?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "81 + 144 = 225, and √225 = 15.",
+        "difficulty": 1.2,
+        "mistakes": [
+          {
+            "answer": 21,
+            "feedback": "You added the legs. Add their *squares*."
+          },
+          {
+            "answer": 225,
+            "feedback": "That is c². Now take the square root."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "area-squares",
+          "type": "numeric",
+          "skills": ["math.geometry.pythagoras"],
+          "prompt": "The squares on the legs of a right triangle have areas of 20 and 16. What is the area of the square on the hypotenuse?",
+          "answer": 36,
+          "hints": [
+            {
+              "text": "What is true for the three squares?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "20 + 16 = 36.",
+          "difficulty": 0.9,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "You subtracted. The large square is as big as both together."
+            },
+            {
+              "answer": 6,
+              "feedback": "That is the length of the hypotenuse."
+            },
+            {
+              "answer": 656,
+              "feedback": "20 and 16 are areas already. Do not square them again."
+            }
+          ]
+        },
+        {
+          "id": "screen-height",
+          "type": "numeric",
+          "skills": ["math.geometry.pythagoras"],
+          "prompt": "A screen is 26 inches from corner to corner, and 24 inches wide. How many inches high is it?",
+          "answer": 10,
+          "unit": "inches",
+          "hints": [
+            {
+              "text": "Which side is the longest one here?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$24^2 + h^2 = 26^2$. So h² = 676 − 576 = 100, and h = 10.",
+          "difficulty": 1.6,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "You subtracted the lengths. Subtract their squares."
+            },
+            {
+              "answer": 100,
+              "feedback": "That is h². Now take the square root."
+            },
+            {
+              "answer": 35.4,
+              "feedback": "You added the squares. The longest side is known here, so subtract."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "worked-leg",
+      "type": "example",
+      "problem": "A wire goes from the top of a pole to the ground. It is 17 feet long and ends 8 feet from the pole. How high is the pole?",
+      "work": [
+        "The wire is across from the right angle, so it is c.",
+        "h² + 8² = 17², so h² = 289 − 64 = 225.",
+        "h = √225 = 15."
+      ],
+      "answer": "15 feet."
+    },
+    {
+      "id": "try-leg",
+      "type": "check",
+      "title": "Find a leg",
+      "item": {
+        "id": "leg-from-hyp",
+        "type": "numeric",
+        "skills": ["math.geometry.pythagoras"],
+        "prompt": "A slide is 25 feet long. Its lower end is 24 feet from the foot of the ladder. The ladder stands straight up. How many feet high is the top of the slide?",
+        "answer": 7,
+        "unit": "feet",
+        "hints": [
+          {
+            "text": "Which side is across from the right angle?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "h² = 625 − 576 = 49, and √49 = 7.",
+        "difficulty": 1.4,
+        "mistakes": [
+          {
+            "answer": 1,
+            "feedback": "You subtracted the lengths. Subtract their squares."
+          },
+          {
+            "answer": 49,
+            "feedback": "That is h². Now take the square root."
+          },
+          {
+            "answer": 34.7,
+            "feedback": "You added the squares. The longest side is known here, so subtract."
+          }
+        ]
+      }
+    },
+    {
+      "id": "converse",
+      "type": "text",
+      "title": "Is the corner right?",
+      "body": "It also works backward. If a² + b² = c² is true for three sides, the triangle has a right angle. Builders use this: they measure 3 feet along one wall and 4 feet along the other. If it is 5 feet across, the corner is right."
+    },
+    {
+      "id": "converse-why",
+      "type": "text",
+      "title": "Why backward works",
+      "body": "Why does it work backward? Build a right triangle with the legs a and b. Its longest side is √(a² + b²), and that is c. So it has the same three sides as yours. Three sides give only one triangle. So yours has a right angle, too."
+    },
+    {
+      "id": "try-right",
+      "type": "check",
+      "title": "Test the corner",
+      "item": {
+        "id": "is-it-right",
+        "type": "choice",
+        "skills": ["math.geometry.pythagoras"],
+        "prompt": "Which sides make a right triangle?",
+        "options": [
+          {
+            "id": "a",
+            "text": "16, 30 and 34"
+          },
+          {
+            "id": "b",
+            "text": "5, 6 and 8",
+            "feedback": "25 + 36 = 61, not 64."
+          },
+          {
+            "id": "c",
+            "text": "4, 5 and 9",
+            "feedback": "4 + 5 is just 9. They do not even make a triangle."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Test a² + b² = c². The longest side is c.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "256 + 900 = 1,156, and 34 × 34 = 1,156.",
+        "difficulty": 1.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Try it",
+      "body": "Double all sides of the triangle with 3, 4 and 5. Does it still have a right angle? Test it. Does it work with any other factor?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Straight across”. You will find distances on a map and inside a box."
+    }
+  ]
+}

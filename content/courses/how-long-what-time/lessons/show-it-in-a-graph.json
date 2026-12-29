@@ -1,0 +1,213 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "show-it-in-a-graph",
+  "title": "Show it in a graph",
+  "summary": "Read a graph, and make one.",
+  "skills": ["math.data.picture-bar-graphs"],
+  "modalities": ["listen", "watch", "hands-on"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-shop",
+        "type": "choice",
+        "skills": ["math.measurement.money"],
+        "prompt": "A toy costs \\$7. You pay with a ten-dollar bill. How much do you get back?",
+        "options": [
+          {
+            "id": "a",
+            "text": "\\$17",
+            "feedback": "You added. You want to know what is left."
+          },
+          {
+            "id": "b",
+            "text": "\\$7",
+            "feedback": "That is what the toy costs."
+          },
+          {
+            "id": "c",
+            "text": "\\$3"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Take the price away from 10.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$10 - 7 = 3$.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "See it at once",
+      "transcript": "Ana has a box of stamps. Some show apples. Some show shells, and some show fish. How can she show how many there are?"
+    },
+    {
+      "id": "pictures",
+      "type": "image",
+      "title": "Draw pictures",
+      "image": {
+        "src": "media/fruit-pictures.svg",
+        "alt": "Three rows of pictures. There are five apples, three shells, and six fish."
+      },
+      "body": "This is a picture graph. Each picture stands for one stamp.",
+      "sources": ["ccss-2md"]
+    },
+    {
+      "id": "bars",
+      "type": "image",
+      "title": "Draw bars",
+      "image": {
+        "src": "media/fruit-bars.svg",
+        "alt": "Three bars. Apples go up to five, shells to three, and fish to six."
+      },
+      "body": "This is a bar graph of the same stamps. Go to the top of a bar. Then look to the left and read the number.",
+      "sources": ["ccss-2md"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Look at the stamps again. How many more fish than apples are there?",
+      "work": ["There are 6 fish and 5 apples.", "$6 - 5 = 1$."],
+      "answer": "There is 1 more fish."
+    },
+    {
+      "id": "try-graph",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "pets-more",
+        "type": "choice",
+        "skills": ["math.data.picture-bar-graphs"],
+        "prompt": "The graph shows the pets in a class. How many more cats than dogs are there?",
+        "image": {
+          "src": "media/pets-bars.svg",
+          "alt": "A bar graph of pets. Cats 7, dogs 4, birds 2, fish 5."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "3"
+          },
+          {
+            "id": "b",
+            "text": "11",
+            "feedback": "You added. How many more means: take away."
+          },
+          {
+            "id": "c",
+            "text": "7",
+            "feedback": "That is all the cats."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Read the bar for cats. Then read the one for dogs.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There are 7 cats and 4 dogs. $7 - 4 = 3$.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "trips-most",
+          "type": "choice",
+          "skills": ["math.data.picture-bar-graphs"],
+          "prompt": "The graph shows how children come to school. How many children walk?",
+          "image": {
+            "src": "media/trips-bars.svg",
+            "alt": "A bar graph of trips to school. Bus 8, walk 6, bike 3."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "8",
+              "feedback": "That is the bar for the bus."
+            },
+            {
+              "id": "b",
+              "text": "6"
+            },
+            {
+              "id": "c",
+              "text": "3",
+              "feedback": "That is the bar for the bike."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Find the bar for walk. Go to the top. Then look left.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The bar for “walk” goes up to 6.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "pick-the-graph",
+          "type": "choice",
+          "skills": ["math.data.picture-bar-graphs"],
+          "prompt": "There are 4 red hats, 2 blue hats, and 5 green hats. Which bar graph shows that?",
+          "image": {
+            "src": "media/three-graphs.svg",
+            "alt": "Three bar graphs, each with red (R), blue (B) and green (G). Graph 1: 5, 2, 4. Graph 2: 4, 2, 5. Graph 3: 2, 4, 5."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "1",
+              "feedback": "Here, red goes up to 5. Check each bar."
+            },
+            {
+              "id": "b",
+              "text": "3",
+              "feedback": "Here, red goes up to 2. Check each bar."
+            },
+            {
+              "id": "c",
+              "text": "2"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Check the red bar first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In graph 2, red goes up to 4, blue to 2, and green to 5.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "make",
+      "type": "text",
+      "title": "Make a graph",
+      "body": "Now make your own. Ask some people: which do you like best, a cat, a dog, or a bird? Draw one box for each answer. Put the boxes on top of each other.",
+      "sources": ["ccss-2md"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "What can you see in a graph faster than in a list of words?"
+    },
+    {
+      "id": "lab",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you measure, set the time, and pay."
+    }
+  ]
+}

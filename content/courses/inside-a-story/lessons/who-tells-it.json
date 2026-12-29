@@ -1,0 +1,208 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-tells-it",
+  "title": "Who tells it?",
+  "summary": "How the storyteller changes what you see.",
+  "skills": ["ela.literature.point-of-view"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-snow",
+        "type": "choice",
+        "skills": ["ela.literature.poetry"],
+        "prompt": "Snow on the roof,  \nsnow on the wall.\n\nOne small track.  \nWho came to call?\n\nWhat does stanza 2 add?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It says again that there is snow",
+            "feedback": "It speaks of something new in the snow."
+          },
+          {
+            "id": "b",
+            "text": "It tells us that spring has come",
+            "feedback": "There is still snow for the track."
+          },
+          {
+            "id": "c",
+            "text": "It adds a guest that we do not see"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is new in stanza 2?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Stanza 1 shows a still, white place. Stanza 2 adds a track, and with it a question.",
+        "difficulty": 0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One party, two stories",
+      "body": "You and your friend both tell about the same party. Why are your two stories not the same?"
+    },
+    {
+      "id": "narrator",
+      "type": "text",
+      "title": "The storyteller",
+      "body": "The one who tells a story is the **narrator**. Sometimes the narrator is a person **in** the story. Then you read “I” and “my”. Sometimes the narrator is outside. Then you read “he”, “she” and “they” for everyone. Do not count the words inside quotation marks. Characters say those. Look at the rest.",
+      "sources": ["owl-fiction"]
+    },
+    {
+      "id": "two-ways",
+      "type": "image",
+      "title": "I or she?",
+      "image": {
+        "src": "media/i-or-she.svg",
+        "alt": "Two boxes. I hit the drum: the narrator is Nilu. Nilu hit the drum: the narrator is outside."
+      },
+      "body": "The same drum, the same beat. But in the first one, Nilu tells it. In the second one, someone tells about her."
+    },
+    {
+      "id": "grandpa",
+      "type": "text",
+      "title": "The Drum, told by Grandpa",
+      "body": "Now let Grandpa tell it.\n\nI saw the cloth on the drum as soon as I came home. I said nothing. Nilu did not eat. I asked if she was ill, and she said that she was fine. I lay awake too. I hoped that she would come to me. When she shook my arm in the dark, I was so glad."
+    },
+    {
+      "id": "shape",
+      "type": "text",
+      "title": "What we did not know",
+      "body": "The first story kept a secret from us: Grandpa knew all the time! A narrator who is in the story can tell only what that person sees, knows and thinks. A narrator outside can know more, or can stay close to one person. The Drum stayed close to Nilu. So ask: who tells this? What can this person **not** know?"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "In the first story, Grandpa “looked at the split for a long time”. Why does it not say what he thinks?",
+      "work": [
+        "Who tells it? Someone outside, who stays close to Nilu.",
+        "What can Nilu see? Only his face.",
+        "Who could tell us his thoughts? Only Grandpa."
+      ],
+      "answer": "The story stays with Nilu. So we wait and worry, just as she does."
+    },
+    {
+      "id": "try-cat",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "cat-narrator",
+        "type": "choice",
+        "skills": ["ela.literature.point-of-view"],
+        "prompt": "“The big one came home late again. I sat by my bowl and looked at it. At last it understood. It always takes so long.” Who tells the story?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A cat or a dog"
+          },
+          {
+            "id": "b",
+            "text": "A person who comes home",
+            "feedback": "Who is “the big one”? And who has the bowl?"
+          },
+          {
+            "id": "c",
+            "text": "Someone outside the story",
+            "feedback": "Look for “I” and “my”."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who says “I” here? What does this “I” sit by?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The narrator sits by a bowl and waits for “the big one”. So a pet tells it. The person is the big one.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "inside-or-outside",
+          "type": "choice",
+          "skills": ["ela.literature.point-of-view"],
+          "prompt": "Which narrator is **in** the story?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Ravi opened the box and smiled.”",
+              "feedback": "“Ravi” is seen from outside."
+            },
+            {
+              "id": "b",
+              "text": "“I opened the box, and Ravi smiled.”"
+            },
+            {
+              "id": "c",
+              "text": "“Open it!” said Ravi. She did.",
+              "feedback": "Outside the quotation marks, there is no “I” or “my”. So the narrator is outside."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look for “I”.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“I” opened the box. So the narrator was there and did it.",
+          "difficulty": -0.5
+        },
+        {
+          "id": "new-narrator",
+          "type": "choice",
+          "skills": ["ela.literature.point-of-view"],
+          "prompt": "A story is told by a girl who is lost in a market. Now her father tells it. What do we get that we did not have?",
+          "options": [
+            {
+              "id": "a",
+              "text": "How the market looks from where she stands",
+              "feedback": "That is what the girl can tell."
+            },
+            {
+              "id": "b",
+              "text": "What the girl thinks when she sees no one",
+              "feedback": "Only the girl knows that."
+            },
+            {
+              "id": "c",
+              "text": "What he does and thinks while he looks for her"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does only the father know?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The father knows his own steps and thoughts. He cannot know hers.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Tell the start of The Drum as the drum itself. What does the drum know? What does it feel?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, a new story on cards. Use the clues to find out who Bo is."
+    }
+  ]
+}

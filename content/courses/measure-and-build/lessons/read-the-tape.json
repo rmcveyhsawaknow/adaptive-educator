@@ -1,0 +1,214 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-the-tape",
+  "title": "Read the tape",
+  "summary": "The marks on a tape are fractions. Their length tells you which.",
+  "skills": ["practical.measuring.tape-sixteenth"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "And a bit",
+      "body": "\"It is 2 inches and a bit,\" says Adaeze. Her partner cuts a board of 2 inches and a different bit. Now the two boards do not match. How can they both say the same size?"
+    },
+    {
+      "id": "one-inch",
+      "type": "image",
+      "title": "Inside one inch",
+      "image": {
+        "src": "media/one-inch.svg",
+        "alt": "One inch on a tape. The longest mark inside is one half. Shorter ones show fourths, then eighths, and the shortest show sixteenths."
+      },
+      "body": "This is one inch, made large. It has 16 equal spaces. The longest mark in the middle is $\\frac{1}{2}$. The next longest are the fourths, then the eighths. The shortest marks are the **sixteenths**."
+    },
+    {
+      "id": "same",
+      "type": "math",
+      "title": "One mark, many names",
+      "tex": "\\frac{8}{16} = \\frac{4}{8} = \\frac{2}{4} = \\frac{1}{2}",
+      "spoken": "eight sixteenths equals four eighths, two fourths and one half",
+      "body": "You know this from fractions. One mark on the tape has many names. Builders use the shortest one."
+    },
+    {
+      "id": "example-tape",
+      "type": "image",
+      "title": "Read a board",
+      "image": {
+        "src": "media/tape-two-eleven-sixteenths.svg",
+        "alt": "A board above a tape. A part after 0 is left out. The board starts at 0 and ends 11 small spaces after 2."
+      },
+      "body": "The zigzag shows where a part of the tape is left out. The board passes 2 inches. Then count the small spaces: 11 of 16. It is $2\\frac{11}{16}$ inches long. A quick way: $\\frac{1}{2}$ is 8 spaces, and 3 more make 11."
+    },
+    {
+      "id": "hook-moves",
+      "type": "text",
+      "title": "Why the hook wiggles",
+      "body": "The metal hook at the end of the tape moves a little. That is on purpose. It moves by its own thickness. Hook it over an edge, and the reading is right. Push it against a wall, and it is right too.",
+      "sources": ["toh-hook"]
+    },
+    {
+      "id": "no-snapping",
+      "type": "text",
+      "title": "Let it in slowly",
+      "body": "Do not let the tape snap back into its case. Its thin steel edge can cut you. Let it in slowly.",
+      "sources": ["hd-tape"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A board passes 1 inch and covers 10 more spaces. How long is it?",
+      "work": [
+        "Each space is $\\frac{1}{16}$ inch, so 10 spaces are $\\frac{10}{16}$.",
+        "Divide both numbers by 2: $\\frac{10}{16}$ = $\\frac{5}{8}$."
+      ],
+      "answer": "It is $1\\frac{5}{8}$ inches long."
+    },
+    {
+      "id": "try-reading",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "read-seven-eighths",
+        "type": "numeric",
+        "skills": ["practical.measuring.tape-sixteenth"],
+        "prompt": "How long is the board, in inches? For a mixed number, write a space after the whole number, as in 1 1/2.",
+        "image": {
+          "src": "media/tape-one-seven-eighths.svg",
+          "alt": "A board above a tape with 16 spaces in each inch. A part near 0 is left out. The board starts at 0 and ends 14 spaces after 1."
+        },
+        "answer": "15/8",
+        "unit": "in",
+        "hints": [
+          {
+            "text": "It ends 2 small spaces before 2.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It passes 1 and covers 14 more spaces. $\\frac{14}{16}$ = $\\frac{7}{8}$, so it is $1\\frac{7}{8}$ inches.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "read-spaces",
+          "type": "numeric",
+          "skills": ["practical.measuring.tape-sixteenth"],
+          "prompt": "A board passes 3 inches and then covers 4 of the 16 small spaces. How long is it, in inches? For a mixed number, write a space after the whole number, as in 1 1/2.",
+          "answer": "13/4",
+          "unit": "in",
+          "hints": [
+            {
+              "text": "What is a simpler name for 4 sixteenths?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4 of 16 spaces is $\\frac{4}{16}$ = $\\frac{1}{4}$. The board is $3\\frac{1}{4}$ inches long.",
+          "difficulty": -0.8
+        },
+        {
+          "id": "halfway-sixteenth",
+          "type": "numeric",
+          "skills": ["practical.measuring.tape-sixteenth"],
+          "prompt": "Which mark is exactly halfway between $\\frac{1}{4}$ inch and $\\frac{3}{8}$ inch? Answer with a fraction of an inch.",
+          "answer": "5/16",
+          "unit": "in",
+          "hints": [
+            {
+              "text": "Change both to sixteenths.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In sixteenths they are $\\frac{4}{16}$ and $\\frac{6}{16}$. Halfway is $\\frac{5}{16}$.",
+          "difficulty": 0.8
+        },
+        {
+          "id": "compare-marks",
+          "type": "choice",
+          "skills": ["math.fractions.compare"],
+          "prompt": "Which is longer, $\\frac{5}{8}$ inch or $\\frac{9}{16}$ inch?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\frac{5}{8}$ inch"
+            },
+            {
+              "id": "b",
+              "text": "$\\frac{9}{16}$ inch",
+              "feedback": "9 is more than 5, but sixteenths are half as long as eighths."
+            },
+            {
+              "id": "c",
+              "text": "They are the same",
+              "feedback": "Change $\\frac{5}{8}$ to sixteenths, then compare."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Change eighths to sixteenths.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$\\frac{5}{8}$ = $\\frac{10}{16}$. 10 sixteenths is one more than 9 sixteenths.",
+          "difficulty": -0.6
+        }
+      ]
+    },
+    {
+      "id": "look-back",
+      "type": "check",
+      "item": {
+        "id": "back-to-start",
+        "type": "choice",
+        "skills": ["practical.safety.protective-gear"],
+        "prompt": "From the last lesson. You find a crack in the handle of your hammer. What comes first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Finish the nail you started",
+            "feedback": "The handle can break on the next swing."
+          },
+          {
+            "id": "b",
+            "text": "Stop and put the hammer aside"
+          },
+          {
+            "id": "c",
+            "text": "Turn the hammer around and use the other side",
+            "feedback": "The handle is still cracked."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What could happen on the next swing?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Stop at once. A cracked handle can break, and the head can fly off.",
+        "difficulty": 0,
+        "sources": ["osha-3080"]
+      }
+    },
+    {
+      "id": "metric",
+      "type": "text",
+      "title": "Inches and millimeters",
+      "body": "Many workshops measure in millimeters. An inch is exactly 25.4 millimeters, so a sixteenth is about 1.6 millimeters. With millimeters there are no fractions to simplify. With inches it is easy to halve things. Learn the one that people around you use, and be able to read both.",
+      "sources": ["nist-inch"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A board can be half a sixteenth too long and still work in a box. When would that be too much?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You can read a length. Next you will add and subtract lengths, to work out boards that fit."
+    }
+  ]
+}

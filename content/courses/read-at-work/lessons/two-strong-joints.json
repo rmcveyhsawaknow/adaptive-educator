@@ -1,0 +1,307 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-strong-joints",
+  "title": "Two strong joints",
+  "summary": "Use the semicolon and the colon, and check your spelling.",
+  "skills": ["ela.language.style"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-parallel",
+        "type": "choice",
+        "skills": ["ela.language.style"],
+        "prompt": "Which list is parallel?",
+        "options": [
+          {
+            "id": "a",
+            "text": "fast, safe and it costs little",
+            "feedback": "The last part is a whole clause."
+          },
+          {
+            "id": "b",
+            "text": "fast, safely and cheap",
+            "feedback": "“Safely” has another form than “fast” and “cheap”."
+          },
+          {
+            "id": "c",
+            "text": "fast, safe and cheap"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Does each word fit after “It is …”?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All three are adjectives.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Too weak",
+      "body": "“The tank was full, the gauge showed 0.” Many people write this. It is a mistake: a comma alone is too weak to hold two whole sentences together. What is strong enough?"
+    },
+    {
+      "id": "joints",
+      "type": "image",
+      "title": "Semicolon and colon",
+      "image": {
+        "src": "media/joints.svg",
+        "alt": "Two pairs of boxes. The tank was full; the light was off. We saw the cause: a blocked filter."
+      },
+      "body": "A **semicolon** joins two independent clauses that are close in meaning. A **colon** says: here it comes! After it, there is a list or an explanation.",
+      "sources": ["owl-punctuation", "unh-semicolons"]
+    },
+    {
+      "id": "semicolon",
+      "type": "text",
+      "title": "The semicolon test",
+      "body": "Test for a semicolon: can each side stand alone as a sentence? If so, a period works, and so does a semicolon.\n\nWords such as *however*, *therefore* and *moreover* often follow it, with a comma after them: “The tank was full; however, the gauge showed 0.”\n\nDo not put a semicolon in front of a dependent clause: “We stopped because it was dark.” Here you need no mark at all.",
+      "sources": ["unh-semicolons", "unc-patterns"]
+    },
+    {
+      "id": "colon",
+      "type": "text",
+      "title": "The colon test",
+      "body": "Test for a colon before a list: is the part in front of it a whole sentence? “You need three things: gloves, a rag and oil.” But write “You need gloves, a rag and oil” without a colon, because “You need” is not complete.\n\nA colon can also bring in a quotation: The sign says one thing: “Keep out.”",
+      "sources": ["swarthmore-colons"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Join: “The belt is new.” “It still slips.” Use “however”.",
+      "work": [
+        "Both can stand alone. So a comma is not enough.",
+        "Put a semicolon after the first one.",
+        "Then write “however” and a comma."
+      ],
+      "answer": "“The belt is new; however, it still slips.”"
+    },
+    {
+      "id": "try-semicolon",
+      "type": "check",
+      "title": "Semicolon or not?",
+      "item": {
+        "id": "where-semicolon",
+        "type": "choice",
+        "skills": ["ela.language.style"],
+        "prompt": "Which sentence is correct?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The office is closed; you can leave the package next door."
+          },
+          {
+            "id": "b",
+            "text": "The office is closed, you can leave the package next door.",
+            "feedback": "Both sides can stand alone. A comma is too weak."
+          },
+          {
+            "id": "c",
+            "text": "The office is closed; because it is a holiday.",
+            "feedback": "“Because it is a holiday” cannot stand alone."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Can each side stand alone?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both sides can stand alone, and they belong together.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "which-mark",
+          "type": "choice",
+          "skills": ["ela.language.style"],
+          "prompt": "Which mark is missing? “Bring two things ▢ a pen and your badge.”",
+          "options": [
+            {
+              "id": "a",
+              "text": "a semicolon",
+              "feedback": "“A pen and your badge” cannot stand alone."
+            },
+            {
+              "id": "b",
+              "text": "a question mark",
+              "feedback": "Nobody asks anything here."
+            },
+            {
+              "id": "c",
+              "text": "a colon"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What follows: a sentence or a list?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The first part is a whole sentence, and a list follows.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "therefore-mark",
+          "type": "choice",
+          "skills": ["ela.language.style"],
+          "prompt": "Which sentence is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The road was icy, therefore, we drove slowly.",
+              "feedback": "Both sides can stand alone. A comma is too weak."
+            },
+            {
+              "id": "b",
+              "text": "The road was icy; therefore, we drove slowly."
+            },
+            {
+              "id": "c",
+              "text": "The road was icy therefore; we drove slowly.",
+              "feedback": "“Therefore” belongs to the second part."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where does the second whole sentence begin?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The semicolon joins the two clauses. A comma follows “therefore”.",
+          "difficulty": 2.15
+        }
+      ]
+    },
+    {
+      "id": "spelling",
+      "type": "text",
+      "title": "The checker does not see it",
+      "body": "A wrong letter can cost trust, or more. Read slowly, and use a spell checker. But it does not catch every mistake. “Check the break” may pass, because *break* is a real word. The mechanic will still wonder.\n\n- *their* (it belongs to them), *there* (a place)\n- *its* (belongs to it), *it’s* (it is)\n- *your* (belongs to you), *you’re* (you are)\n- *lose* (not find any more), *loose* (not tight)\n- *brake* (it stops a car), *break* (a pause, or to damage)\n- *affect* is mostly a verb, and *effect* is mostly a noun"
+    },
+    {
+      "id": "try-spelling",
+      "type": "check",
+      "title": "Check the spelling",
+      "item": {
+        "id": "find-misspelled",
+        "type": "choice",
+        "skills": ["ela.language.style"],
+        "prompt": "Which sentence has *no* mistake?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Do not loose the key to the cabinet.",
+            "feedback": "“Loose” means “not tight”."
+          },
+          {
+            "id": "b",
+            "text": "The workers left there tools outside.",
+            "feedback": "“There” is a place."
+          },
+          {
+            "id": "c",
+            "text": "It’s time to change the oil."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Say “it is” in the place of “it’s”. Does it fit?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“It’s” is short for “it is”. The other two need “lose” and “their”.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "spell-separate",
+          "type": "choice",
+          "skills": ["ela.language.style"],
+          "prompt": "Which word is spelled correctly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "separate"
+            },
+            {
+              "id": "b",
+              "text": "seperate",
+              "feedback": "Think of “a rat” in the middle."
+            },
+            {
+              "id": "c",
+              "text": "separete",
+              "feedback": "There are two a’s in this word."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Say the word slowly. Which vowel comes after the p?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Many people get this one wrong. There is “a rat” in “separate”.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "effect-affect",
+          "type": "choice",
+          "skills": ["ela.language.style"],
+          "prompt": "Which sentence is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The heat effected the glue.",
+              "feedback": "Here you need the verb. It starts with “a”."
+            },
+            {
+              "id": "b",
+              "text": "The heat had an effect on the glue."
+            },
+            {
+              "id": "c",
+              "text": "The heat had an affect on the glue.",
+              "feedback": "Here you need the noun. It starts with “e”."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is it a verb or a noun here?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "*Affect* is mostly a verb, and *effect* is mostly a noun.",
+          "difficulty": 2.15
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Love it or leave it",
+      "body": "Some writers use no semicolons at all, and others love them. When does a semicolon say more than a period?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A report someone can use”. What does your reader need to know?"
+    }
+  ]
+}

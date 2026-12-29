@@ -1,0 +1,315 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "cable-and-breaker",
+  "title": "Cable and breaker",
+  "summary": "See how a breaker opens by itself, and choose cable and breaker for a room.",
+  "skills": ["practical.electrical.cables"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-amps",
+        "type": "numeric",
+        "skills": ["science.electricity.electric-power"],
+        "prompt": "A 1,440 watt grill runs on 120 volts. How many amps does it draw?",
+        "answer": 12,
+        "unit": "A",
+        "hints": [
+          {
+            "text": "Watts divided by volts.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1,440 ÷ 120 = 12 amps.",
+        "difficulty": 1.7,
+        "sources": ["alabama"],
+        "mistakes": [
+          {
+            "answer": 172800,
+            "feedback": "You multiplied. Divide."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A bigger one?",
+      "body": "“It keeps clicking off,” says Jonas. “I will put in a bigger one, and it will be quiet.” His aunt is an electrician. She goes pale. “Then it really will be quiet,” she says. “Until the wall burns.” What does she mean?"
+    },
+    {
+      "id": "normal",
+      "type": "scene",
+      "title": "What is inside?",
+      "cue": "show",
+      "target": "circuit-breaker",
+      "model": "circuit-breaker",
+      "view": "cutaway",
+      "step": "normal",
+      "body": "Here is a breaker from an electrical panel, cut open. The yellow dots show the way of the current: across the **contacts**, through the **arm** and the **coil**, and down a **strip of two metals**. So the breaker feels all the current that the room takes. The hook holds the arm down.",
+      "sources": ["mindset", "digikey"]
+    },
+    {
+      "id": "two-ways",
+      "type": "text",
+      "title": "Heat and magnet",
+      "body": "It can open in two ways:\n\n- **By heat, slowly.** A little too much current warms the strip. One of its metals grows faster, so the strip bends, until the hook lets go. A short peak does no harm. An overload that lasts opens it.\n- **By a magnet, at once.** In a short circuit, the current is so strong that the coil pushes a small rod against the strip.\n\nWhen the contacts open, a bright **arc** jumps between them. Steel plates below cut it into short pieces, so that it goes out. After that, the handle often stands in the middle. Play the steps of the model to see both.",
+      "sources": ["digikey", "mindset", "sce"]
+    },
+    {
+      "id": "match",
+      "type": "text",
+      "title": "Breaker and wire",
+      "body": "The breaker looks after the *wire* in the wall. It does not know what you plug in. And an ordinary breaker does not protect a person from a shock. For common copper cable in US homes:\n\n- 14 AWG wire: 15 amps at most.\n- 12 AWG wire: 20 amps at most.\n- 10 AWG wire: 30 amps at most.\n\nA smaller number means a thicker wire. If any piece of a circuit is 14 AWG, the breaker may have 15 amps at most. So do not mix sizes on one circuit. Jonas has 14 AWG in his wall. Behind a breaker of 30 amps, it can get hot, and nothing clicks.",
+      "sources": ["larimer", "boise", "osha-3075", "mindset", "purdue-wire"]
+    },
+    {
+      "id": "fires",
+      "type": "text",
+      "title": "Why it matters",
+      "body": "Each year from 2014 to 2016, electricity started about 24,000 home fires in the United States. In almost one of three, the coat of a wire was the first thing that burned.",
+      "sources": ["usfa"]
+    },
+    {
+      "id": "circuits",
+      "type": "text",
+      "title": "How many circuits?",
+      "body": "How many circuits does a home need? In one county in Colorado, a circuit of 15 amps may serve up to 600 square feet of living area. Circuits of 20 amps may serve up to 800. In Manitoba, one circuit of 15 amps may have up to 12 lights and outlets. Many US codes also ask for protection that notices dangerous arcs, for example in a damaged cable. It is called **AFCI**. Bedrooms need it, and often most other rooms. It does not find every loose wire.",
+      "sources": ["larimer", "manitoba", "cpsc-afci"]
+    },
+    {
+      "id": "safe-way",
+      "type": "text",
+      "title": "A safe way through the wall",
+      "body": "In the wall, the cable needs a safe way, too. In that county it is held within 12 inches of a box with a clamp, and then every 4 1/2 feet. Where it goes through a stud, it stays at least 1 1/4 inches from the edge. If that is not possible, a steel plate at least 1/16 inch thick has to cover it. It stops most nails and screws. In each box, 6 inches of free wire are left to work with.",
+      "sources": ["larimer"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Lucía’s room is 16 by 10 feet. Her brother’s room is 20 by 12 feet. Can one circuit of 15 amps serve both, by the 600-square-foot rule? Which cable does it need?",
+      "work": [
+        "Her room: 16 × 10 = 160 square feet.",
+        "His room: 20 × 12 = 240 square feet.",
+        "Together: 400 square feet. That is less than 600."
+      ],
+      "answer": "Yes, one circuit is allowed. It needs 14 AWG wire or thicker. Big heaters would still need a circuit of their own."
+    },
+    {
+      "id": "try-match",
+      "type": "check",
+      "title": "Do they fit?",
+      "item": {
+        "id": "mix",
+        "type": "choice",
+        "skills": ["practical.electrical.cables"],
+        "prompt": "A circuit has a 20 amp breaker and 12 AWG cable. One outlet more is added, with 14 AWG cable that was left over. What now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is fine, because most of the cable is thick.",
+            "feedback": "All the current for the new outlet goes through the thin piece."
+          },
+          {
+            "id": "b",
+            "text": "It is fine, because only one lamp will be plugged in.",
+            "feedback": "Nobody knows what the next person plugs in."
+          },
+          {
+            "id": "c",
+            "text": "It is wrong: the thin piece may carry only 15 amps."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which piece of the cable is the weakest?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The breaker lets 20 amps flow all day. That is too much for 14 AWG.",
+        "difficulty": 1.7,
+        "sources": ["larimer", "boise"]
+      },
+      "others": [
+        {
+          "id": "for-20",
+          "type": "choice",
+          "skills": ["practical.electrical.cables"],
+          "prompt": "Which copper wire do you need at least for a breaker of 20 amps?",
+          "options": [
+            {
+              "id": "a",
+              "text": "14 AWG",
+              "feedback": "This is for 15 amps."
+            },
+            {
+              "id": "b",
+              "text": "12 AWG"
+            },
+            {
+              "id": "c",
+              "text": "16 AWG",
+              "feedback": "A larger number is a thinner wire."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "A smaller number is a thicker wire.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "12 AWG is made for up to 20 amps here.",
+          "difficulty": 1.2,
+          "sources": ["larimer"]
+        },
+        {
+          "id": "thicker-ok",
+          "type": "choice",
+          "skills": ["practical.electrical.cables"],
+          "prompt": "A circuit has 12 AWG cable everywhere, and a breaker of 15 amps. What do you report?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is safe. The wire could even carry more."
+            },
+            {
+              "id": "b",
+              "text": "It is dangerous. Both numbers must match exactly.",
+              "feedback": "The breaker opens long before this wire gets hot."
+            },
+            {
+              "id": "c",
+              "text": "The breaker must be changed to 30 amps.",
+              "feedback": "That is too much for 12 AWG."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is the danger: a wire that is too thin, or too thick?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The breaker opens at a current that this wire carries easily.",
+          "difficulty": 2.2,
+          "sources": ["larimer", "osha-3075"]
+        }
+      ]
+    },
+    {
+      "id": "try-trip",
+      "type": "check",
+      "title": "Why did it click?",
+      "item": {
+        "id": "which-way",
+        "type": "choice",
+        "skills": ["practical.electrical.cables"],
+        "prompt": "A breaker holds for ten minutes. Then it opens. Which part opened it, and why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the strip, because a little too much current warmed it slowly"
+          },
+          {
+            "id": "b",
+            "text": "the coil, because there was a short circuit",
+            "feedback": "The magnet acts at once."
+          },
+          {
+            "id": "c",
+            "text": "the handle, because somebody touched it",
+            "feedback": "Nobody was there."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which of the two ways needs time?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Heat needs time. Too many things were on at once.",
+        "difficulty": 1.7,
+        "sources": ["digikey", "mindset"]
+      },
+      "others": [
+        {
+          "id": "at-once",
+          "type": "choice",
+          "skills": ["practical.electrical.cables"],
+          "prompt": "You switch a breaker on, and it opens in the same moment. What is the most likely reason?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A lamp too many is on.",
+              "feedback": "Then it would hold for a while."
+            },
+            {
+              "id": "b",
+              "text": "Hot touches neutral or ground somewhere."
+            },
+            {
+              "id": "c",
+              "text": "The room is too cold.",
+              "feedback": "The strip does not decide here."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Heat needs time. The magnet does not.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A short circuit makes a very strong current, and the magnet acts at once.",
+          "difficulty": 1.2,
+          "sources": ["digikey"]
+        },
+        {
+          "id": "bigger",
+          "type": "choice",
+          "skills": ["practical.electrical.cables"],
+          "prompt": "A breaker of 15 amps on 14 AWG wire opens each evening. Which answer is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Put in 20 amps, because the wire has some room to spare.",
+              "feedback": "Do not count on it. 15 amps is the limit here."
+            },
+            {
+              "id": "b",
+              "text": "Hold the handle, so that it can’t open.",
+              "feedback": "Most breakers open anyway, and it is dangerous."
+            },
+            {
+              "id": "c",
+              "text": "Find out what runs, and move the big loads to another circuit."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the breaker protect?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The breaker does its job. The load is too large for this circuit.",
+          "difficulty": 2.2,
+          "sources": ["larimer", "mindset"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “From plan to wires”, one cable has to feed two outlets and a lamp."
+    }
+  ]
+}

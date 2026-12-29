@@ -1,0 +1,284 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-question-many-inputs",
+  "title": "One question about many inputs",
+  "summary": "Explain what a quantum computer gains by asking about a mix of inputs, and what it does not.",
+  "skills": ["science.quantum.ask-many-inputs"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "All at once?",
+      "body": "“A quantum computer tries all answers at once.” You can read this in many places. If it were so simple, any puzzle would be solved in one step. What is wrong with the sentence?"
+    },
+    {
+      "id": "box",
+      "type": "text",
+      "title": "A box that answers",
+      "body": "Think of a **black box**. You put in some digits, and it gives back 0 or 1. You can’t look inside. All you can do is ask. Asking once is a **query**. Many problems have this form: is this password right? Is this schedule allowed? To compare two methods, we count their queries.",
+      "sources": ["deutsch-jozsa", "grover"]
+    },
+    {
+      "id": "mix",
+      "type": "text",
+      "title": "The catch",
+      "body": "A quantum computer can put a *mix* of all inputs into the box. The box then writes each answer into the phase of its input. If the answer is 1, the phase turns by 180 degrees. So one query reaches all inputs. But now you measure. What do you get? *One* input, chosen by chance. The other answers are lost.",
+      "sources": ["deutsch-jozsa"]
+    },
+    {
+      "id": "cancel",
+      "type": "text",
+      "title": "Let the wrong answers cancel",
+      "body": "So a second step is needed. More gates let the parts of the mix meet. Parts with the same phase add up, and parts with opposite phases cancel. A good quantum algorithm is built so that the *wrong* answers cancel. This is the art of it, and it works only for some problems.",
+      "sources": ["hope-hype", "deutsch-jozsa"]
+    },
+    {
+      "id": "circuit",
+      "type": "image",
+      "title": "One query is enough",
+      "image": {
+        "src": "media/one-query.svg",
+        "alt": "Three lines for three qubits. Each has an H box, then a tall box over all three lines, named black box, and then another H box."
+      },
+      "body": "Here is a problem where it works perfectly. Someone promises that the box is one of two kinds:\n\n- **constant**: it gives the same answer for every input.\n- **balanced**: it gives 0 for half of the inputs, and 1 for the other half.\n\nThe circuit asks once. If the box is constant, the result is 000 for certain. If it is balanced, all parts that lead to 000 cancel, and 000 never comes up. This is the **Deutsch-Jozsa algorithm**.",
+      "sources": ["deutsch-jozsa"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A box has 3 input digits. How many queries does an ordinary computer need to be *certain* which kind it is?",
+      "work": [
+        "There are 2 · 2 · 2 = 8 inputs.",
+        "The first 4 answers may all be the same, even if the box is balanced.",
+        "The fifth answer decides."
+      ],
+      "answer": "Up to 5 queries. The quantum circuit needs 1.",
+      "sources": ["deutsch-jozsa"]
+    },
+    {
+      "id": "fair",
+      "type": "text",
+      "title": "A fair comparison",
+      "body": "Be fair to the ordinary computer. If you may be wrong once in a while, a few inputs picked at random will tell you the kind of box, too. After 10 equal answers, a balanced box is very unlikely. So the large lead is there only if you must be *certain*. The algorithm is famous because it shows the trick, not because it is useful.",
+      "sources": ["deutsch-jozsa"]
+    },
+    {
+      "id": "try-kinds",
+      "type": "check",
+      "title": "Constant or balanced?",
+      "item": {
+        "id": "kinds-queries",
+        "type": "numeric",
+        "skills": ["science.quantum.ask-many-inputs"],
+        "prompt": "A box with 5 input digits is constant or balanced. How many queries may an ordinary computer need to be certain?",
+        "answer": 17,
+        "unit": "queries",
+        "hints": [
+          {
+            "text": "How many inputs are half of all? One more query decides.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There are 32 inputs. The first 16 answers may all be the same. The next one decides.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 16,
+            "feedback": "These answers could all be the same, even in a balanced box."
+          },
+          {
+            "answer": 32,
+            "feedback": "You can stop when more than half are the same."
+          },
+          {
+            "answer": 6,
+            "feedback": "Each more digit doubles the number of inputs."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "kinds-easy",
+          "type": "choice",
+          "skills": ["science.quantum.ask-many-inputs"],
+          "prompt": "A box gives 1 for every input. Which kind is it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "balanced",
+              "feedback": "Then half of the answers would be 0."
+            },
+            {
+              "id": "b",
+              "text": "constant"
+            },
+            {
+              "id": "c",
+              "text": "neither, because it never gives 0",
+              "feedback": "Constant only means that all answers are the same."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Do the answers differ?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All answers are the same, so the box is constant.",
+          "difficulty": 2.7,
+          "sources": ["deutsch-jozsa"]
+        },
+        {
+          "id": "kinds-hard",
+          "type": "choice",
+          "skills": ["science.quantum.ask-many-inputs"],
+          "prompt": "A box with 3 input digits gives 1 for only one of its 8 inputs. You run the circuit from this lesson 20 times. What do you see?",
+          "options": [
+            {
+              "id": "a",
+              "text": "always 000, because the box is nearly constant",
+              "feedback": "One of the eight parts has the opposite phase, so they do not all add up."
+            },
+            {
+              "id": "b",
+              "text": "never 000, because the answers differ",
+              "feedback": "Seven parts have the same phase, and only one is opposite. They can’t cancel."
+            },
+            {
+              "id": "c",
+              "text": "000 in some runs, and other results in others"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Seven parts have one phase, and one part has the opposite phase. What is left?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "This box breaks the promise. The parts that lead to 000 neither all add up nor all cancel.",
+          "difficulty": 3.7,
+          "sources": ["deutsch-jozsa"]
+        }
+      ]
+    },
+    {
+      "id": "try-gain",
+      "type": "check",
+      "title": "What do you gain?",
+      "item": {
+        "id": "gain-last",
+        "type": "choice",
+        "skills": ["science.quantum.ask-many-inputs"],
+        "prompt": "You leave out the last H gates of the circuit and measure right after the box. What do you learn?",
+        "options": [
+          {
+            "id": "a",
+            "text": "nothing about the kind of box"
+          },
+          {
+            "id": "b",
+            "text": "the answer for every input, one after another",
+            "feedback": "Each run gives one input by chance. The answers are in the phases."
+          },
+          {
+            "id": "c",
+            "text": "the kind of box, but with some errors",
+            "feedback": "Look at the chances. Has the box changed them?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does a phase do to the counts in Z?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The box changes only phases. So all inputs come up equally often, whatever kind of box it is.",
+        "difficulty": 3.2,
+        "sources": ["deutsch-jozsa"]
+      },
+      "others": [
+        {
+          "id": "gain-easy",
+          "type": "choice",
+          "skills": ["science.quantum.ask-many-inputs"],
+          "prompt": "A mix of 8 inputs goes through a box. How many results does one measurement give?",
+          "options": [
+            {
+              "id": "a",
+              "text": "8",
+              "feedback": "The mix is gone after the measurement."
+            },
+            {
+              "id": "b",
+              "text": "4, because half of them cancel",
+              "feedback": "Without more gates, nothing cancels."
+            },
+            {
+              "id": "c",
+              "text": "1"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does a measurement always give?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A measurement gives one result, whatever the mix was.",
+          "difficulty": 2.7,
+          "sources": ["deutsch-jozsa"]
+        },
+        {
+          "id": "gain-hard",
+          "type": "choice",
+          "skills": ["science.quantum.ask-many-inputs"],
+          "prompt": "A colleague says: “It asks about a million inputs at once, so every program runs a million times faster.” What is the best reply?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Only a thousand times, because half of the inputs cancel.”",
+              "feedback": "There is no such fixed number."
+            },
+            {
+              "id": "b",
+              "text": "“Only if the wrong answers can be made to cancel.”"
+            },
+            {
+              "id": "c",
+              "text": "“Yes, once the machines have enough qubits.”",
+              "feedback": "More qubits do not make the answers readable."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What happens at the measurement?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One query reaches all inputs, but a measurement gives only one result. The gain depends on the problem.",
+          "difficulty": 3.7,
+          "sources": ["hope-hype", "deutsch-jozsa"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Say it better",
+      "body": "Rewrite the sentence “A quantum computer tries all answers at once” so that it is true. Use no more than 25 words."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Search with marks and mirrors”. This algorithm works for a much wider kind of problem."
+    }
+  ]
+}

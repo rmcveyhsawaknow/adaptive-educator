@@ -1,0 +1,231 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "wire-cable-breaker",
+  "title": "Wire, cable, breaker",
+  "summary": "Which wire does which job, and why a breaker has to fit its wire.",
+  "skills": ["practical.electrical.cables"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-dead",
+        "type": "choice",
+        "skills": ["practical.safety.lockout"],
+        "prompt": "You have switched off the breaker and locked it. What is the next step?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Loosen the first screw",
+            "feedback": "Nothing has shown yet that the wires are dead."
+          },
+          {
+            "id": "b",
+            "text": "Check that your meter works, then measure"
+          },
+          {
+            "id": "c",
+            "text": "Take the lock off again",
+            "feedback": "The lock stays on until your work is done."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Off, locked, and then?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Off and locked is not yet proof. A meter that works gives you the proof.",
+        "difficulty": 1.2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Three wires",
+      "body": "You open a new roll of cable. Under the jacket there are three wires. Two have a colored coat and one is bare. Which one can hurt you?"
+    },
+    {
+      "id": "colors",
+      "type": "image",
+      "title": "What the colors say",
+      "image": {
+        "src": "media/cable-colors.svg",
+        "alt": "Two cables. United States: black hot, white neutral, bare copper ground. Europe and many other places: brown live, blue neutral, green and yellow earth."
+      },
+      "body": "Until you have tested them, treat all three as live. This is what each one is for.\n\n- **Hot** (or live) brings the current from the breaker.\n\n- **Neutral** carries it back. It can hurt you too when something is wired wrong or a connection is open.\n\n- **Ground** (or earth) carries no current on a normal day. If a hot wire touches a metal case, the ground wire gives the current a good path back. Then the breaker trips.\n\nColors tell you what a wire **should** be. Only a meter tells you what it is. In older houses you may find other colors.",
+      "sources": ["purdue-wire", "rs-colors"]
+    },
+    {
+      "id": "size",
+      "type": "text",
+      "title": "How thick?",
+      "body": "In the US, wire size has a number called **AWG**. A smaller number means a **thicker** wire. For common copper cable in homes:\n\n- 14 AWG goes with a breaker of 15 amps at most.\n\n- 12 AWG goes with 20 amps at most.\n\n- 10 AWG goes with 30 amps at most.\n\nA cable marked **14-2 with ground** has two insulated 14 AWG wires and a ground wire. Most of the world gives the size in square millimeters. There, a bigger number means a thicker wire.",
+      "sources": ["purdue-wire"]
+    },
+    {
+      "id": "breaker",
+      "type": "text",
+      "title": "The breaker guards the wire",
+      "body": "Too much current makes a wire hot, and a hot wire in a wall can start a fire. The breaker switches off before that happens. So it has to fit the **wire**. If a breaker keeps tripping, never put in a bigger one. Find out why it trips.\n\nIn the US, things that run for three hours or more are planned with a margin. They should use no more than 80 percent of the breaker, so 12 amps on a 15 amp breaker.",
+      "sources": ["osha-3075", "iaei-loads"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A 1,500 watt heater and a 900 watt microwave run on one 120 volt circuit with a 15 amp breaker. What happens?",
+      "work": [
+        "Watts divided by volts give amps.",
+        "Together: $1{,}500 + 900 = 2{,}400$ watts.",
+        "$2{,}400 \\div 120 = 20$ amps.",
+        "20 amps is more than 15 amps."
+      ],
+      "answer": "The breaker trips after a while. The wire is safe. The answer is to move one of the two to another circuit, not to fit a 20 amp breaker."
+    },
+    {
+      "id": "try-load",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "kettle-load",
+        "type": "numeric",
+        "skills": ["practical.electrical.cables"],
+        "prompt": "A 1,200 watt kettle runs on 120 volts. How many amps does it draw?",
+        "answer": 10,
+        "unit": "A",
+        "hints": [
+          {
+            "text": "Divide watts by volts.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$1{,}200 \\div 120 = 10$ amps.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "which-wire-returns",
+          "type": "choice",
+          "skills": ["practical.electrical.cables"],
+          "prompt": "In a US cable, which wire carries the current **back** in normal use?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Black",
+              "feedback": "Black is hot. It brings the current."
+            },
+            {
+              "id": "b",
+              "text": "Bare copper",
+              "feedback": "The ground carries current only when something has gone wrong."
+            },
+            {
+              "id": "c",
+              "text": "White"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which two wires carry current on a normal day?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "White is the neutral. The current comes in on the black wire and goes back on the white one.",
+          "difficulty": 1.2,
+          "sources": ["purdue-wire"]
+        },
+        {
+          "id": "bigger-breaker",
+          "type": "choice",
+          "skills": ["practical.electrical.cables"],
+          "prompt": "A 15 amp breaker on 14 AWG wire trips every evening. A neighbor puts in a 20 amp breaker, and it stops tripping. What is wrong now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The wire can overheat before the breaker switches off"
+            },
+            {
+              "id": "b",
+              "text": "Nothing, the problem is solved",
+              "feedback": "The warning is gone, but the wire still carries too much."
+            },
+            {
+              "id": "c",
+              "text": "The breaker will wear out faster",
+              "feedback": "That is not the danger. The wire in the wall is."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the breaker protect?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "14 AWG goes with 15 amps at most. Now the breaker allows more than the wire can take for long.",
+          "difficulty": 2.2,
+          "sources": ["purdue-wire"]
+        }
+      ]
+    },
+    {
+      "id": "try-match",
+      "type": "check",
+      "item": {
+        "id": "wire-breaker",
+        "type": "match",
+        "skills": ["practical.electrical.cables"],
+        "prompt": "Match each copper cable with the largest breaker that goes with it.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "14 AWG",
+            "right": "15 amps"
+          },
+          {
+            "id": "p2",
+            "left": "12 AWG",
+            "right": "20 amps"
+          },
+          {
+            "id": "p3",
+            "left": "10 AWG",
+            "right": "30 amps"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which wire is the thickest?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A smaller AWG number means a thicker wire, and a thicker wire can carry more.",
+        "difficulty": 1.7,
+        "sources": ["purdue-wire"]
+      }
+    },
+    {
+      "id": "volts",
+      "type": "text",
+      "title": "Around the world",
+      "body": "A home outlet in the US gives about 120 volts. In much of the world it is about 230 volts. The rules and colors differ as well. The ideas stay the same: hot, neutral, ground, and a breaker that fits the wire."
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why does the number go **down** when AWG wire gets thicker? Guess first. It has to do with how often the metal is pulled through a smaller hole."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You know the wires. Next, you will read the drawing that tells you where they go."
+    }
+  ]
+}

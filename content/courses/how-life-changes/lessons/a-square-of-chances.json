@@ -1,0 +1,254 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-square-of-chances",
+  "title": "A square of chances",
+  "summary": "Use a square to predict how many offspring show a trait.",
+  "skills": ["science.life.inheritance"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-hidden",
+        "type": "choice",
+        "skills": ["science.life.inheritance"],
+        "prompt": "A plant is Rr, and R (round) is dominant. What is true?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It looks round, and it can pass on r."
+          },
+          {
+            "id": "b",
+            "text": "It looks half round and half wrinkled.",
+            "feedback": "One R is enough to make it round."
+          },
+          {
+            "id": "c",
+            "text": "It looks round, and it has lost the r.",
+            "feedback": "It still has the r. It is only hidden."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does dominant mean?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The r is hidden, but it is still there.",
+        "difficulty": 1.15
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "5,474 and 1,850",
+      "body": "Mendel counted the grandchildren of his peas. There were 5,474 round peas and 1,850 wrinkled ones. That is nearly 3 to 1. Why this ratio? The answer is a game of chance.",
+      "sources": ["mendel"]
+    },
+    {
+      "id": "chance",
+      "type": "scene",
+      "title": "Two coins",
+      "cue": "focus",
+      "target": "pea-flower",
+      "model": "pea-flower",
+      "view": "cutaway",
+      "step": "meet",
+      "body": "This plant is Rr. Orange cells carry R, and purple ones carry r. Each seed gets one allele with the egg cell and one with the pollen. For both, R and r are equally likely, as with a coin. So two coins fall for each seed. Which pairs do you see?",
+      "sources": ["asu-genetics"]
+    },
+    {
+      "id": "square",
+      "type": "image",
+      "title": "The square",
+      "image": {
+        "src": "media/round-square.svg",
+        "alt": "A square with four boxes. R and r stand above it and beside it. In the boxes: RR, Rr, Rr, rr."
+      },
+      "body": "A **Punnett square** shows all the ways. Write the alleles of one parent on top, and those of the other at the side. Each box joins the letter above it with the letter beside it. All four boxes are equally likely.",
+      "sources": ["asu-genetics"]
+    },
+    {
+      "id": "read",
+      "type": "text",
+      "title": "Three of four",
+      "body": "Now read the boxes. One is RR, two are Rr, and one is rr. Three of four boxes have an R, so they are round. One of four is wrinkled. So we expect about 3 round peas for each wrinkled one. This is Mendel’s 3 to 1."
+    },
+    {
+      "id": "luck",
+      "type": "scene",
+      "title": "Likely, not sure",
+      "cue": "focus",
+      "target": "pea-flower",
+      "model": "pea-flower",
+      "view": "cutaway",
+      "step": "peas",
+      "body": "The same flower has become a pod. Five peas are round, and one is wrinkled. Is that 3 to 1? Not quite. The square tells what is *likely*, not what is sure. In the next pod, all could be round. Among thousands of peas, luck evens out. Then the result comes close to 3 to 1.",
+      "sources": ["asu-genetics"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A plant with Rr is crossed with one that is rr. Of 60 peas, how many do you expect to be wrinkled?",
+      "work": [
+        "Top: R and r. Side: r and r. The boxes are Rr, rr, Rr, rr.",
+        "Two of four boxes are rr. That is one half.",
+        "Half of 60 is 30."
+      ],
+      "answer": "About 30 peas."
+    },
+    {
+      "id": "try-square",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "expect-wrinkled",
+        "type": "numeric",
+        "skills": ["science.life.inheritance"],
+        "prompt": "R (round) is dominant over r (wrinkled). Two Rr plants are crossed. Of 200 peas, how many do you expect to be *wrinkled*?",
+        "answer": 50,
+        "hints": [
+          {
+            "text": "How many of the four boxes are rr?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One of the four boxes is rr. A quarter of 200 is 50.",
+        "difficulty": 1.45,
+        "mistakes": [
+          {
+            "answer": 150,
+            "feedback": "That is the number of round peas."
+          },
+          {
+            "answer": 100,
+            "feedback": "Two of four boxes are Rr. But they look round."
+          },
+          {
+            "answer": 66.7,
+            "feedback": "3 to 1 means 1 of 4, not 1 of 3."
+          },
+          {
+            "answer": 67,
+            "feedback": "3 to 1 means 1 of 4, not 1 of 3."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "boxes-count",
+          "type": "numeric",
+          "skills": ["science.life.inheritance"],
+          "prompt": "Both parents are Rr. In how many of the four boxes of the square is there at least one R?",
+          "answer": 3,
+          "hints": [
+            {
+              "text": "Write down all four boxes first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The boxes are RR, Rr, Rr and rr. Three of them have an R.",
+          "difficulty": 0.95,
+          "mistakes": [
+            {
+              "answer": 1,
+              "feedback": "Only one box is RR. But Rr has an R, too."
+            },
+            {
+              "answer": 2,
+              "feedback": "Two boxes are Rr. Count RR as well."
+            },
+            {
+              "answer": 4,
+              "feedback": "One box is rr."
+            }
+          ]
+        },
+        {
+          "id": "rr-cross",
+          "type": "choice",
+          "skills": ["science.life.inheritance"],
+          "prompt": "A round pea plant could be RR or Rr. You cross it with a wrinkled one, rr. Of 40 peas, 19 are wrinkled. What was the round plant?",
+          "options": [
+            {
+              "id": "a",
+              "text": "RR",
+              "feedback": "Then every pea would get an R and be round."
+            },
+            {
+              "id": "b",
+              "text": "Rr"
+            },
+            {
+              "id": "c",
+              "text": "You cannot tell.",
+              "feedback": "Draw the square for RR and rr. Could there be wrinkled peas?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Draw both squares. Which one has rr in it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With RR, no pea could be wrinkled. With Rr, about half are, and 19 of 40 is close.",
+          "difficulty": 1.85
+        }
+      ]
+    },
+    {
+      "id": "try-luck",
+      "type": "check",
+      "title": "Only four peas",
+      "item": {
+        "id": "four-seeds",
+        "type": "choice",
+        "skills": ["science.life.inheritance"],
+        "prompt": "Two Rr plants make a pod with 4 peas. None is wrinkled. What does this show?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The square is wrong.",
+            "feedback": "The square tells what is likely, not what is sure."
+          },
+          {
+            "id": "b",
+            "text": "The plants have lost their r alleles.",
+            "feedback": "They still have them. Each pea just happened to get at least one R."
+          },
+          {
+            "id": "c",
+            "text": "Chance: with only 4 peas, this happens often."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How sure can you be with just four peas?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each pea has a chance of 3 in 4 to be round. Four round ones in a row happen in about 1 of 3 pods.",
+        "difficulty": 1.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Mendel counted more than 7,000 peas for this one trait. Why did he not stop after 20?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab “Six peas from one flower”, you follow the alleles yourself. After that comes “The dry year”. On an island, the size of a beak decides who lives."
+    }
+  ]
+}

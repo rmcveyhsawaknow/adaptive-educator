@@ -1,0 +1,331 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-can-read-it",
+  "title": "Who can read it?",
+  "summary": "Learn how a lock keeps a message secret on its way.",
+  "skills": ["computing.systems.stay-secure", "computing.systems.networks"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-router",
+        "type": "choice",
+        "skills": ["computing.systems.networks"],
+        "prompt": "A router breaks down. Your video goes on. What has happened?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The packets take another route."
+          },
+          {
+            "id": "b",
+            "text": "The video was on your phone all the time.",
+            "feedback": "It comes in while you watch."
+          },
+          {
+            "id": "c",
+            "text": "A control center has fixed the router.",
+            "feedback": "There is no such center."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What do routers do when one route is closed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A neighbor of the router sends the packets over other routers.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A postcard",
+      "body": "Your message passes through many computers on its way. You do not own most of them. It is a bit like a postcard. Who could read it?"
+    },
+    {
+      "id": "encrypt",
+      "type": "text",
+      "title": "A lock for words",
+      "body": "To keep it secret, your device can *lock* the message before it leaves. This is called **encryption**. It turns the message into a jumble, such as `x8#Kq2`. Only someone with the right **key** can turn it back. A key is a long secret number. On the way, others see only a jumble in place of your words.",
+      "sources": ["isoc-encryption"]
+    },
+    {
+      "id": "https",
+      "type": "text",
+      "title": "What https tells you",
+      "body": "Look at the address of a website. If it starts with `https`, the connection between you and the website is encrypted. The `s` stands for *secure*. But be careful: this only says that no one can read along on the way. It does *not* say that the website is honest. A thief can have an `https` address, too.",
+      "sources": ["isoc-encryption", "ftc-wifi"]
+    },
+    {
+      "id": "router-look",
+      "type": "scene",
+      "title": "A look into a router",
+      "cue": "show",
+      "target": "wifi-router",
+      "model": "wifi-router",
+      "view": "cutaway",
+      "step": "look",
+      "body": "This router stands in a home. Its front is cut away. A packet for a laptop has come in. The *processor* reads its address. Then it looks into a list in the *memory*: which way leads to the laptop? It does not need to read your words for this.",
+      "sources": ["cf-router", "st-inside"]
+    },
+    {
+      "id": "header",
+      "type": "text",
+      "title": "The envelope stays open",
+      "body": "The header can’t be locked for the routers. They have to read it, as you have just seen. So someone on the way may still see *which* website you visit, and when. They just can’t see what you do there.",
+      "sources": ["cf-packet", "eff-comm"]
+    },
+    {
+      "id": "router-waves",
+      "type": "scene",
+      "title": "Out by radio",
+      "cue": "show",
+      "target": "wifi-router",
+      "model": "wifi-router",
+      "view": "cutaway",
+      "step": "wireless",
+      "body": "The next packets are for a phone. They leave by radio. Any device within range can receive the waves, also a neighbor’s. A cable leads to one device only. So a home Wi-Fi needs a lock of its own. Ask the adult who looks after yours: Is encryption on? Was the password from the factory changed for a long one?",
+      "sources": ["ftc-home-wifi", "cisa-home", "cf-router"]
+    },
+    {
+      "id": "wifi",
+      "type": "text",
+      "title": "Free Wi-Fi",
+      "body": "Free Wi-Fi at an airport or a café is handy. But others there can receive the same waves, and you do not know who runs it. Most websites are encrypted today, so it is usually safe. Still, look for the `https` first. If you are not sure about the Wi-Fi, leave things such as banking for later.",
+      "sources": ["ftc-wifi", "cf-attacks"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Ines writes “The key is under the mat” to her brother. She uses an app that encrypts messages from end to end. That means: only the two phones have the key. Who can read what?",
+      "work": [
+        "Her phone locks the message. A router sees the address and a jumble.",
+        "The company that runs the app passes the jumble on. It has no key.",
+        "Her brother’s phone has the key and shows the message."
+      ],
+      "answer": "Only the two phones show the message. But anyone who holds her brother’s unlocked phone can read it, too.",
+      "sources": ["eff-comm"]
+    },
+    {
+      "id": "try-lock",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "router-sees",
+        "type": "choice",
+        "skills": ["computing.systems.stay-secure"],
+        "prompt": "You log in to a website with `https`. What can a router on the way see?",
+        "options": [
+          {
+            "id": "a",
+            "text": "your password",
+            "feedback": "It is encrypted."
+          },
+          {
+            "id": "b",
+            "text": "nothing at all",
+            "feedback": "It has to know where to send the packet."
+          },
+          {
+            "id": "c",
+            "text": "where the packet goes"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does a router need for its job?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The header must be readable, and the rest is a jumble.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "encrypt-word",
+          "type": "choice",
+          "skills": ["computing.systems.stay-secure"],
+          "prompt": "What does *encryption* do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It turns a message into a jumble."
+            },
+            {
+              "id": "b",
+              "text": "It makes a message shorter.",
+              "feedback": "The aim is not to save room."
+            },
+            {
+              "id": "c",
+              "text": "It deletes a message after a day.",
+              "feedback": "It is still there, but who can read it?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do people on the way see?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only someone with the key can turn it back.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "https-honest",
+          "type": "choice",
+          "skills": ["computing.systems.stay-secure"],
+          "prompt": "A website offers new phones for \\$20. Its address starts with `https`. A friend says: “So it is safe to pay there.” What do you answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, the s means that the shop is honest.",
+              "feedback": "What does the s say about the *way*? And about the shop?"
+            },
+            {
+              "id": "b",
+              "text": "No, only the connection is protected."
+            },
+            {
+              "id": "c",
+              "text": "No, `https` is always a trick.",
+              "feedback": "Most honest websites use it, too."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who is at the other end?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "No one can read your card number on the way. But a thief at the other end gets it.",
+          "difficulty": 1.45,
+          "sources": ["ftc-wifi"]
+        }
+      ]
+    },
+    {
+      "id": "try-wifi",
+      "type": "check",
+      "title": "What is wise?",
+      "item": {
+        "id": "where-risk",
+        "type": "match",
+        "skills": ["computing.systems.stay-secure"],
+        "prompt": "Match each situation with the best advice.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Free Wi-Fi at a station, and you want to look up train times",
+            "right": "fine: nothing secret is sent"
+          },
+          {
+            "id": "p2",
+            "left": "You are not sure who runs the Wi-Fi, and you want to log in to a bank",
+            "right": "wait until you are at home"
+          },
+          {
+            "id": "p3",
+            "left": "A website without the `s` asks for a password",
+            "right": "do not type it, and leave the website"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What could someone learn if they read along?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It depends on what you send, and on whether the way is encrypted.",
+        "difficulty": 1
+      },
+      "others": [
+        {
+          "id": "key-who",
+          "type": "choice",
+          "skills": ["computing.systems.stay-secure"],
+          "prompt": "Who can read a message that is encrypted from end to end?",
+          "options": [
+            {
+              "id": "a",
+              "text": "everyone who has the app",
+              "feedback": "Each chat has keys of its own."
+            },
+            {
+              "id": "b",
+              "text": "all routers on the way",
+              "feedback": "They see only a jumble."
+            },
+            {
+              "id": "c",
+              "text": "only the sender and the receiver"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who has the key?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only their two devices have the key.",
+          "difficulty": 0.5,
+          "sources": ["eff-comm"]
+        },
+        {
+          "id": "meta-see",
+          "type": "choice",
+          "skills": ["computing.systems.stay-secure"],
+          "prompt": "Two people only send each other encrypted messages. What can someone who watches the network *still* find out?",
+          "options": [
+            {
+              "id": "a",
+              "text": "what they write",
+              "feedback": "This is a jumble."
+            },
+            {
+              "id": "b",
+              "text": "how often they write"
+            },
+            {
+              "id": "c",
+              "text": "nothing",
+              "feedback": "What about the headers?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What stays readable?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The packets still show that a phone sends something, when, and how often. The company that runs the app can also see who writes to whom.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Postcard or letter?",
+      "body": "Which of your messages would you write on a postcard? Which ones would you not?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Keys to your account”, someone tries to guess your password."
+    }
+  ]
+}

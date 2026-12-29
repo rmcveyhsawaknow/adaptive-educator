@@ -1,0 +1,252 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "one-balloon-two-reports",
+  "minutes": 12,
+  "title": "One balloon, two reports",
+  "summary": "Sort what two reports say about a balloon. Then plan a short talk.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["ela.informational.two-accounts", "ela.speaking.present-topic"],
+  "difficulty": -0.3,
+  "goal": "A balloon came down at Hill School. Mina was there. A newspaper wrote about it too. First, find the two cards that tell the same fact. Put them on the chart for both. Next, put what only one report tells on its own chart. Two cards give a number for the crowd. Put the one that you trust more on the chart for the better number. At the end, plan a talk on the chart for my talk. Use only talk cards. It needs a start, a key fact and an end.",
+  "materials": [
+    {
+      "id": "chart-both",
+      "name": "Chart for both reports",
+      "equipment": "chart"
+    },
+    {
+      "id": "chart-mina",
+      "name": "Chart for Mina only",
+      "equipment": "chart"
+    },
+    {
+      "id": "chart-paper",
+      "name": "Chart for the newspaper only",
+      "equipment": "chart"
+    },
+    {
+      "id": "chart-number",
+      "name": "Chart for the better number",
+      "equipment": "chart"
+    },
+    {
+      "id": "chart-talk",
+      "name": "Chart for my talk",
+      "equipment": "chart"
+    },
+    {
+      "id": "mina-land",
+      "name": "Card from Mina: “A balloon came down on our field!”",
+      "equipment": "card"
+    },
+    {
+      "id": "mina-rope",
+      "name": "Card from Mina: “My hands shook when I held the rope.”",
+      "equipment": "card"
+    },
+    {
+      "id": "mina-crowd",
+      "name": "Card from Mina: “I think 500 people came to look.”",
+      "equipment": "card"
+    },
+    {
+      "id": "paper-land",
+      "name": "Newspaper card: “A balloon landed at Hill School.”",
+      "equipment": "card"
+    },
+    {
+      "id": "paper-pilot",
+      "name": "Newspaper card: “The wind dropped, so the pilot had to land.”",
+      "equipment": "card"
+    },
+    {
+      "id": "paper-crowd",
+      "name": "Newspaper card: “Teachers counted 120 people.”",
+      "equipment": "card"
+    },
+    {
+      "id": "talk-start",
+      "name": "Talk card: “I will tell you how a balloon came to our school.”",
+      "equipment": "card"
+    },
+    {
+      "id": "talk-fact",
+      "name": "Talk card: “The wind dropped, so the pilot had to land.”",
+      "equipment": "card"
+    },
+    {
+      "id": "talk-extra",
+      "name": "Talk card: “I had soup for lunch that day.”",
+      "equipment": "card"
+    },
+    {
+      "id": "talk-end",
+      "name": "Talk card: “So that is how we got a balloon in our field.”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "same",
+      "title": "What do both say?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "both-mina",
+          "instruction": "Find the card where Mina tells what the balloon did. Put it on the chart for both reports.",
+          "action": "place",
+          "target": "mina-land",
+          "to": "chart-both",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Look for a card from Mina about the field.",
+          "feedback": "That card does not tell what the balloon did, or it is on the wrong chart. Find what Mina writes about the balloon."
+        },
+        {
+          "id": "both-paper",
+          "instruction": "Find the card where the newspaper tells the same fact. Put it on the same chart.",
+          "action": "place",
+          "target": "paper-land",
+          "to": "chart-both",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Look for a card from the newspaper with other words for “came down”.",
+          "feedback": "That card tells something else, or it is on the wrong chart. Which words mean “came down”?"
+        }
+      ]
+    },
+    {
+      "id": "only",
+      "title": "What does only one say?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "only-mina",
+          "instruction": "Find the card that tells how Mina felt. Put it on the chart for Mina only.",
+          "action": "place",
+          "target": "mina-rope",
+          "to": "chart-mina",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What did Mina’s hands do?",
+          "feedback": "Leave the crowd numbers for the next part. Which card from Mina tells how Mina felt? It goes on Mina’s chart."
+        },
+        {
+          "id": "only-paper",
+          "instruction": "Find the card that tells why the pilot had to land. Put it on the chart for the newspaper only.",
+          "action": "place",
+          "target": "paper-pilot",
+          "to": "chart-paper",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Look for the word “wind” on a newspaper card.",
+          "feedback": "Leave the crowd numbers for the next part. Which newspaper card gives a reason? It goes on the newspaper’s chart."
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "title": "Which number?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-count",
+          "instruction": "The reports give two numbers for the crowd. Put the one that you trust more on the chart for the better number.",
+          "action": "place",
+          "target": "paper-crowd",
+          "to": "chart-number",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "One number is a guess. The other was counted.",
+          "feedback": "Ask how the writer knows. Did someone count, or did someone guess? Take this card off, and choose again."
+        }
+      ]
+    },
+    {
+      "id": "talk",
+      "title": "Plan the talk",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "talk-first",
+          "instruction": "Now plan a talk. Use only the talk cards. Find the one that names the topic. Put it on the chart for my talk.",
+          "action": "place",
+          "target": "talk-start",
+          "to": "chart-talk",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which card says what the talk will be about?",
+          "feedback": "Your listeners need the topic first. Which talk card names it?"
+        },
+        {
+          "id": "talk-next",
+          "instruction": "Find a key fact. It tells why the balloon came down. Put it on your talk.",
+          "action": "place",
+          "target": "talk-fact",
+          "to": "chart-talk",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Look for a card that gives a reason.",
+          "feedback": "Use only the talk cards here. Which talk card tells why the balloon came down?"
+        },
+        {
+          "id": "talk-last",
+          "instruction": "Find the end of the talk. It says the main point again. Put it on your talk.",
+          "action": "place",
+          "target": "talk-end",
+          "to": "chart-talk",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Look for the word “So”.",
+          "feedback": "The end says the main point again. Which talk card does this?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 12,
+    "passScore": 0.7
+  }
+}

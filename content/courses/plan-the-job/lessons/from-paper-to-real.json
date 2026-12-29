@@ -1,0 +1,296 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "from-paper-to-real",
+  "title": "From paper to real",
+  "summary": "Measure a drawing and work out the real size.",
+  "skills": ["practical.drawings.read-scale"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-chain",
+        "type": "choice",
+        "skills": ["practical.drawings.read-plan"],
+        "prompt": "Two rooms lie side by side. Together they are 11 m long, and one is 6.5 m. How long is the other one?",
+        "options": [
+          {
+            "id": "a",
+            "text": "4.5 m"
+          },
+          {
+            "id": "b",
+            "text": "5.5 m",
+            "feedback": "6.5 + 5.5 = 12. That is too much."
+          },
+          {
+            "id": "c",
+            "text": "17.5 m",
+            "feedback": "Both together are only 11 m."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "The parts make the whole.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "11 − 6.5 = 4.5.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "scale",
+      "type": "text",
+      "title": "What does an inch stand for?",
+      "body": "A plan can’t show each size. Sometimes you have to measure. For this you need the **scale**. It says what a length on paper stands for. On many plans in the United States, $\\frac{1}{4}$ inch stands for 1 foot. Other plans say 1 : 50. This means: everything is really 50 times as long as on paper.",
+      "sources": ["libre-scales"]
+    },
+    {
+      "id": "ruler",
+      "type": "image",
+      "title": "Count the quarters",
+      "image": {
+        "src": "media/ruler.svg",
+        "alt": "A wall with a window on a plan. Under it lies a ruler in inches with a mark at each quarter. The wall starts at 0 and ends halfway between 3 and 4."
+      },
+      "body": "This wall is 3$\\frac{1}{2}$ inches long on paper. The scale is $\\frac{1}{4}$ inch to 1 foot. So ask: how many quarters of an inch are there? There are 4 in each inch. 3$\\frac{1}{2}$ × 4 = 14. The real wall is 14 feet long."
+    },
+    {
+      "id": "metric",
+      "type": "text",
+      "title": "One to fifty",
+      "body": "With 1 : 50, you multiply. A wall that is 7 cm long on paper is 7 × 50 = 350 cm, or 3.5 m. Many people like a shortcut: at 1 : 50, 2 cm on paper is 1 m. At 1 : 100, 1 cm on paper is 1 m."
+    },
+    {
+      "id": "bar",
+      "type": "image",
+      "title": "A bar that shrinks, too",
+      "image": {
+        "src": "media/scale-bar.svg",
+        "alt": "A bar with five equal parts in black and white. The numbers 0 to 5 stand below it, and the word “meters”."
+      },
+      "body": "Be careful with copies! If a plan is printed smaller, a ruler gives you wrong sizes. This is why many plans have a **scale bar**. It shrinks together with the plan. Lay a strip of paper along a wall, mark the length, and hold it against the bar.",
+      "sources": ["illustrarch-bar"]
+    },
+    {
+      "id": "check",
+      "type": "text",
+      "title": "Test it first",
+      "body": "Before you trust your ruler, test it. Find a wall with a number on it. Measure it on paper, work out the real size, and compare. If they agree, you can go on. If not, the copy or the scale is wrong. And a written number always beats your ruler.",
+      "sources": ["usfa-scales"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A plan of a library in Nairobi has the scale 1 : 50. The reading room is 12.4 cm by 9 cm on paper. A written size says that the short side is 4.5 m. How long is the long side, and how large is the room?",
+      "work": [
+        "Test first: 9 × 50 = 450 cm, or 4.5 m. This agrees with the written size.",
+        "Now the long side: 12.4 × 50 = 620 cm.",
+        "620 cm is 6.2 m.",
+        "Now the area, with the real lengths: 6.2 × 4.5 = 27.9 square meters."
+      ],
+      "answer": "The room is 6.2 m by 4.5 m, and it has 27.9 square meters."
+    },
+    {
+      "id": "try-inch",
+      "type": "check",
+      "title": "Inches and feet",
+      "item": {
+        "id": "inch-wall",
+        "type": "numeric",
+        "skills": ["practical.drawings.read-scale"],
+        "prompt": "On a plan, 1/4 inch stands for 1 foot. A wall is 5 inches long on paper. How long is the real wall, in feet?",
+        "answer": 20,
+        "unit": "ft",
+        "hints": [
+          {
+            "text": "How many quarters of an inch are in 5 inches?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There are 4 quarters in each inch. 5 × 4 = 20.",
+        "difficulty": 0.95,
+        "mistakes": [
+          {
+            "answer": 1.25,
+            "feedback": "You divided by 4. Is a real wall shorter than on paper?"
+          },
+          {
+            "answer": 5,
+            "feedback": "Each inch stands for more than one foot. How many quarters are in an inch?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "one-cm",
+          "type": "numeric",
+          "skills": ["practical.drawings.read-scale"],
+          "prompt": "On a plan, 1 cm stands for 1 m. A garden is 14 cm long on paper. How long is it really, in meters?",
+          "answer": 14,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "What does each centimeter stand for?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each centimeter on paper is 1 meter.",
+          "difficulty": 0.45,
+          "mistakes": [
+            {
+              "answer": 1.4,
+              "feedback": "Each centimeter stands for a whole meter."
+            },
+            {
+              "answer": 1400,
+              "feedback": "This is the length in centimeters."
+            }
+          ]
+        },
+        {
+          "id": "half-inch-scale",
+          "type": "numeric",
+          "skills": ["practical.drawings.read-scale"],
+          "prompt": "On a plan, 1/2 inch stands for 1 foot. A shed is 8 ft 6 in. long. How many inches long is it on paper?",
+          "answer": 4.25,
+          "unit": "in.",
+          "hints": [
+            {
+              "text": "Write 8 ft 6 in. as a number of feet. Then take half an inch for each foot.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "8 ft 6 in. is 8.5 feet. 8.5 × 1/2 = 4.25 inches.",
+          "difficulty": 1.45,
+          "mistakes": [
+            {
+              "answer": 17,
+              "feedback": "Each foot is only half an inch, and not two inches."
+            },
+            {
+              "answer": 4.3,
+              "feedback": "6 inches is half a foot, and not 0.6 of a foot."
+            },
+            {
+              "answer": 4,
+              "feedback": "What about the 6 inches?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-copy",
+      "type": "check",
+      "title": "Two sizes for one wall",
+      "item": {
+        "id": "shrunk-copy",
+        "type": "choice",
+        "skills": ["practical.drawings.read-scale"],
+        "prompt": "You measure a wall on a copy and work out 5.6 m. The plan says in numbers that this wall is 8 m. What is most likely?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The wall has shrunk.",
+            "feedback": "Real walls do not shrink."
+          },
+          {
+            "id": "b",
+            "text": "You can take the middle, 6.8 m.",
+            "feedback": "Then it is surely wrong."
+          },
+          {
+            "id": "c",
+            "text": "The copy was printed smaller."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What can a printer do to a plan?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Use the written sizes, or the scale bar.",
+        "difficulty": 1
+      },
+      "others": [
+        {
+          "id": "what-150",
+          "type": "choice",
+          "skills": ["practical.drawings.read-scale"],
+          "prompt": "What does the scale 1 : 50 mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The real thing is 50 times as long."
+            },
+            {
+              "id": "b",
+              "text": "The real thing is 50 cm long.",
+              "feedback": "It is about a ratio, and not about one length."
+            },
+            {
+              "id": "c",
+              "text": "The plan is 50 times as long.",
+              "feedback": "Then the plan would be larger than the house."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one is longer, the house or the plan?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1 cm on paper is 50 cm in real life.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "bar-metric",
+          "type": "numeric",
+          "skills": ["practical.drawings.read-scale"],
+          "prompt": "On a scale bar, 5 meters are 4 cm long. A hall is 10 cm long on the same paper. How long is the real hall, in meters?",
+          "answer": 12.5,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "How many meters does 1 cm stand for?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each centimeter is 5 ÷ 4 = 1.25 m. 10 × 1.25 = 12.5.",
+          "difficulty": 1.4,
+          "mistakes": [
+            {
+              "answer": 8,
+              "feedback": "You turned the ratio around. 4 cm are 5 m, so 10 cm must be more than 10 m."
+            },
+            {
+              "answer": 50,
+              "feedback": "5 meters belong to 4 cm, and not to 1 cm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Measure a map",
+      "body": "Find a map of a zoo, a mall or your town. Look for its scale bar. How far is it from the entrance to your favorite place?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “How much do you need?”, you turn a plan into a list."
+    }
+  ]
+}

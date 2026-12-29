@@ -1,0 +1,312 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "choose-what-stays",
+  "title": "Choose what stays",
+  "summary": "Select works for a show with clear reasons, and leave out good ones.",
+  "skills": ["arts.visual.body-of-work"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "variant": "one-idea-many-works",
+    "bay": "sixty"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-light",
+        "type": "choice",
+        "skills": ["arts.visual.body-of-work"],
+        "prompt": "Two copies of the same print hang in a school: one at 100 lux for 30 days, one at 50 lux for 60 days, both 8 hours a day. Which one gets more light?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the first one, because its light is stronger",
+            "feedback": "It also hangs for half as long."
+          },
+          {
+            "id": "b",
+            "text": "neither: the dose is the same"
+          },
+          {
+            "id": "c",
+            "text": "the second one, because it hangs longer",
+            "feedback": "Its light is only half as strong."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Multiply the light by the days for each.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Half the light for twice the time is the same dose.",
+        "difficulty": 2.0,
+        "sources": ["cci-light"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "23 photos, 8 places",
+      "body": "You have 23 photos for “Hands that wait”. The wall has room for eight. Your three favorite photos do not fit the idea at all. What do you do?"
+    },
+    {
+      "id": "curate",
+      "type": "text",
+      "title": "Four questions",
+      "body": "A person who chooses and orders works for a show is a **curator**. To *curate* means to choose with a reason. You ask four things about each work:\n\n- *Idea:* does it speak to the theme?\n- *New:* does it add something that no other one says?\n- *Quality:* is it made well enough to be looked at for a long time?\n- *Safe:* can it hang here without harm?\n\nThen look at the set as a whole. Is a part of the story missing?"
+    },
+    {
+      "id": "panels",
+      "type": "scene",
+      "title": "A set that was split",
+      "cue": "focus",
+      "target": "panel-plan",
+      "body": "In 1942, two museums wanted Jacob Lawrence’s 60 panels. They split them by odd and even numbers. So each museum has pieces of the whole story, from the start to the end. What would a visitor miss if one had taken panels 1 to 30?",
+      "sources": ["moma-1995", "moma-learn"]
+    },
+    {
+      "id": "split",
+      "type": "text",
+      "title": "One work or sixty?",
+      "body": "There is a second reason for care here. Lawrence painted all 60 at the same time, one color after another. He saw them as *one* work. Is it right to split it? You can argue for both sides: more people can see it in two cities, but hardly anyone sees it whole. A curator has to weigh such things and say why.",
+      "sources": ["moma-learn"]
+    },
+    {
+      "id": "darlings",
+      "type": "text",
+      "title": "Leave out good ones",
+      "body": "The hardest part is to leave out a good work. A picture that does not fit weakens the others, even if it is your best one. Put it aside for another show. And watch out for twins: two works that say the same. Keep the stronger one."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Lina has five photos left for one last place in “Hands that wait”. Which one? (This example is made up.)",
+      "work": [
+        "A: a laughing face, no hands. It does not fit the idea.",
+        "B: hands on a phone. She already has two of these. It adds nothing new.",
+        "C: hands that fold a paper boat. New, sharp, and it fits.",
+        "D: hands that braid hair, but very blurred.",
+        "E: C once more, from the side. It is a twin of C."
+      ],
+      "answer": "Photo C. It fits, it is new, and it is well made. A goes into the box for another show."
+    },
+    {
+      "id": "try-reason",
+      "type": "check",
+      "title": "Why not this one?",
+      "item": {
+        "id": "why-out",
+        "type": "match",
+        "skills": ["arts.visual.body-of-work"],
+        "prompt": "A show is called “Our river at work”. Match each work that is left out with the reason.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "a fine portrait of a cat",
+            "right": "It does not fit the idea."
+          },
+          {
+            "id": "p2",
+            "left": "a second photo of the same ferry",
+            "right": "It adds nothing new."
+          },
+          {
+            "id": "p3",
+            "left": "an old pastel that sheds dust at each touch",
+            "right": "It can’t hang here without harm."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which question does each work fail?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each one fails another question: idea, new, or safe.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "curator-does",
+          "type": "choice",
+          "skills": ["arts.visual.body-of-work"],
+          "prompt": "What does a *curator* do for a show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "paints all the works that hang on the wall",
+              "feedback": "Artists make the works."
+            },
+            {
+              "id": "b",
+              "text": "sells the tickets",
+              "feedback": "This is another job."
+            },
+            {
+              "id": "c",
+              "text": "chooses works, and has a reason for each"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who decided how the 60 panels were shared?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "To curate means to choose and order with a reason.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "missing-part",
+          "type": "choice",
+          "skills": ["arts.visual.body-of-work"],
+          "prompt": "For “A day at the market”, a class has 14 great photos. All of them were taken between 9 and 11 in the morning. What should the curator do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Take the best eight of them, because all of these photos are great.",
+              "feedback": "What does the title promise?"
+            },
+            {
+              "id": "b",
+              "text": "Ask for photos of the early setup and of the evening."
+            },
+            {
+              "id": "c",
+              "text": "Take all 14, because more is better.",
+              "feedback": "They would still show only two hours."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Compare the title with what the set shows.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each photo is good, but the set does not tell a whole day.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "One place is free",
+      "item": {
+        "id": "choose-one",
+        "type": "choice",
+        "skills": ["arts.visual.body-of-work"],
+        "prompt": "The show “Bread of the world” has loaves from Mexico, India and Egypt. One place is free. Which work adds the most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "one more tortilla from Mexico, very well drawn",
+            "feedback": "It is a twin of a work that is already there."
+          },
+          {
+            "id": "b",
+            "text": "a flatbread from Ethiopia, drawn well"
+          },
+          {
+            "id": "c",
+            "text": "a very fine drawing of a red bicycle",
+            "feedback": "It has nothing to do with bread."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one fits, and says something new?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It fits the idea, and it is new in this set.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "best-left-out",
+          "type": "choice",
+          "skills": ["arts.visual.body-of-work"],
+          "prompt": "Your best drawing does not fit the theme of your show. What is best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Keep it for another show."
+            },
+            {
+              "id": "b",
+              "text": "Hang it in the middle, because it is the best.",
+              "feedback": "Then the theme gets lost."
+            },
+            {
+              "id": "c",
+              "text": "Change the title of the show to “Many things”.",
+              "feedback": "Then nothing holds the works together."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is more important here: one work, or the set?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A work that does not fit weakens the set.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "split-set",
+          "type": "choice",
+          "skills": ["arts.visual.body-of-work"],
+          "prompt": "A set of 20 photos shows one house from the first stone to the last nail. Two schools want ten each. Both want to show how a house grows. Which way to split fits best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "School 1 gets photos 1 to 10, and school 2 gets the rest.",
+              "feedback": "Then one school has no roof, and the other one no first stone."
+            },
+            {
+              "id": "b",
+              "text": "Each school takes its favorites.",
+              "feedback": "Then the story may have large gaps."
+            },
+            {
+              "id": "c",
+              "text": "One gets the odd numbers, and one gets the even numbers."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What did the two museums do with the 60 panels?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Then both have every part of the story, only with smaller steps left out.",
+          "difficulty": 2.45,
+          "sources": ["moma-learn"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Leave out four",
+      "body": "Take ten photos from your phone that belong to one idea. Now leave out four. For each one, say which question it failed."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “On the wall”. You find the right height, the right order and the right words."
+    }
+  ]
+}

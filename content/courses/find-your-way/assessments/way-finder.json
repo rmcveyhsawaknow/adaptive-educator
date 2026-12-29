@@ -1,0 +1,344 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "way-finder",
+  "minutes": 22,
+  "title": "Way finder check",
+  "summary": "Eleven questions and tasks about maps, coordinates and biomes.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-east",
+      "type": "choice",
+      "skills": ["geography.maps.directions-scale"],
+      "prompt": "On a map, north is up. The library is straight to the left of the station. Which way is the library from the station?",
+      "options": [
+        {
+          "id": "a",
+          "text": "East",
+          "feedback": "East is right when north is up."
+        },
+        {
+          "id": "b",
+          "text": "West"
+        },
+        {
+          "id": "c",
+          "text": "South",
+          "feedback": "South is down when north is up."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Face north. Where is your left hand?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "When north is up, left is west.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-scale",
+      "type": "numeric",
+      "skills": ["geography.maps.directions-scale"],
+      "prompt": "On a map, 1 cm stands for 20 km. Two cities are 7 cm apart on the map. How many kilometers apart are they?",
+      "answer": 140,
+      "unit": "km",
+      "hints": [
+        {
+          "text": "How many kilometers does each centimeter stand for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$7 \\times 20 = 140$ km.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-hemisphere",
+      "type": "choice",
+      "skills": ["geography.maps.lat-long"],
+      "prompt": "Which place is south of the equator and west of the prime meridian?",
+      "options": [
+        {
+          "id": "a",
+          "text": "12° S, 77° W"
+        },
+        {
+          "id": "b",
+          "text": "30° N, 31° E",
+          "feedback": "This is north and east."
+        },
+        {
+          "id": "c",
+          "text": "34° S, 151° E",
+          "feedback": "This is south, but east."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Look for two letters.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "S is south of the equator, and W is west of the prime meridian.",
+      "difficulty": -0.5,
+      "sources": ["cities"]
+    },
+    {
+      "id": "check-point-d",
+      "type": "choice",
+      "skills": ["geography.maps.lat-long"],
+      "prompt": "What are the coordinates of point D?",
+      "image": {
+        "src": "media/grid.svg",
+        "alt": "World grid. D is on the second line above the equator and on the first line to the right of the prime meridian. Lines are 30° apart."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "30° N, 60° E",
+          "feedback": "That is point A."
+        },
+        {
+          "id": "b",
+          "text": "60° S, 30° E",
+          "feedback": "D is above the equator."
+        },
+        {
+          "id": "c",
+          "text": "60° N, 30° E"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Latitude first: how far up from the equator?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "D is on the second line above the equator, 60° N, and on the first line to the right, 30° E.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-ratio",
+      "type": "numeric",
+      "skills": ["geography.maps.directions-scale"],
+      "prompt": "A map has the scale 1:25,000. A trail is 8 cm long on the map. How many kilometers is it on the ground?",
+      "answer": 2,
+      "unit": "km",
+      "hints": [
+        {
+          "text": "Find the centimeters first. 100,000 cm make one kilometer.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$8 \\times 25{,}000 = 200{,}000$ cm. That is 2,000 m, or 2 km.",
+      "difficulty": 0.3
+    },
+    {
+      "id": "check-degrees",
+      "type": "numeric",
+      "skills": ["geography.maps.lat-long"],
+      "prompt": "A ship sails straight north from 4° S to 8° N. About how many kilometers is that? Use 111 km for each degree.",
+      "answer": 1332,
+      "tolerance": 10,
+      "unit": "km",
+      "hints": [
+        {
+          "text": "The ship crosses the equator. How many degrees in all?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From 4° S to the equator is 4 degrees, and then 8 more. $12 \\times 111 = 1{,}332$ km.",
+      "difficulty": 0.5,
+      "sources": ["noaa-latitude"]
+    },
+    {
+      "id": "check-globe",
+      "type": "task",
+      "skills": ["geography.maps.lat-long"],
+      "prompt": "Show on a globe how two numbers make one address, with no hints.",
+      "explanation": "Counting to the east starts at the prime meridian. A latitude is a whole ring, and a longitude is a whole line from pole to pole. The two cross at one point only. So you need both numbers.",
+      "difficulty": 0.4,
+      "points": 2,
+      "sources": ["wiki-longitude", "wiki-latitude"],
+      "goal": "Find the line from which you count degrees to the east and to the west, and look closely at it. Then set the step in which the two coordinates lead to one place.",
+      "materials": [
+        {
+          "id": "test-globe",
+          "name": "Globe that opens",
+          "equipment": "study-model",
+          "model": "address-globe"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-start",
+              "instruction": "From which line do you count degrees to the east and to the west? Look closely at it.",
+              "action": "inspect",
+              "target": "test-globe-prime",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "This line has the longitude 0°."
+            },
+            {
+              "id": "t-place",
+              "instruction": "Set the step in which the two coordinates lead to one place.",
+              "action": "set",
+              "target": "test-globe",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "One number alone gives a whole ring or a whole line. When do you see a single place?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-tundra",
+      "type": "choice",
+      "skills": ["geography.environment.biomes"],
+      "prompt": "Mosses and low shrubs grow here. The ground below is frozen all year. Which biome is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Desert",
+          "feedback": "A desert is dry, but its ground is not frozen all year."
+        },
+        {
+          "id": "b",
+          "text": "Tundra"
+        },
+        {
+          "id": "c",
+          "text": "Grassland",
+          "feedback": "Grass with deep roots cannot grow in frozen ground."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which biome is the coldest?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Frozen ground with only mosses and low shrubs is typical of tundra. The roots of trees have little room there.",
+      "difficulty": 0,
+      "sources": ["nasa-tundra"]
+    },
+    {
+      "id": "check-angle",
+      "type": "choice",
+      "skills": ["geography.environment.biomes"],
+      "prompt": "You shine a flashlight straight down on a table, and then at a low angle. The light makes a small bright spot, and then a long pale one. What does this show about the Earth?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Why the poles get less warmth on each piece of ground"
+        },
+        {
+          "id": "b",
+          "text": "Why it rains more near the equator",
+          "feedback": "The flashlight shows warmth, not rain."
+        },
+        {
+          "id": "c",
+          "text": "Why there is day and night",
+          "feedback": "That comes from the turning of the Earth."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where on Earth does sunlight come in at a low angle?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Near the poles, sunlight comes in at a low angle. It spreads out like the long pale spot.",
+      "difficulty": 0.5,
+      "sources": ["jpl-earth"]
+    },
+    {
+      "id": "check-match",
+      "type": "match",
+      "skills": ["geography.environment.biomes"],
+      "prompt": "Match each place with its biome.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "2,400 mm of rain, warm in every month",
+          "right": "Rainforest"
+        },
+        {
+          "id": "p2",
+          "left": "90 mm of rain, hot days and cold nights",
+          "right": "Desert"
+        },
+        {
+          "id": "p3",
+          "left": "750 mm of rain, tall grass, few trees",
+          "right": "Grassland"
+        },
+        {
+          "id": "p4",
+          "left": "200 mm of rain and snow, very cold for most of the year",
+          "right": "Tundra"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Start with the place that gets the most rain.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Rain sorts out the first three. Two places are dry, and there the temperature decides.",
+      "difficulty": 0.5,
+      "sources": ["nasa-rainforest", "nasa-desert", "nasa-grassland", "nasa-tundra"]
+    },
+    {
+      "id": "check-explain",
+      "type": "choice",
+      "skills": ["geography.environment.biomes"],
+      "prompt": "A town at 45° N gets 200 mm of rain. A town at the same latitude, on the other side of the mountains, gets 1,500 mm. What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Latitude decides how much it rains",
+          "feedback": "Both towns have the same latitude, but not the same rain."
+        },
+        {
+          "id": "b",
+          "text": "The measurements were made in different years",
+          "feedback": "That would not explain such a big difference."
+        },
+        {
+          "id": "c",
+          "text": "You need more than latitude to know the biome of a place"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is the same for both towns? What is different?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The mountains keep rain away from one of the towns. Latitude tells about warmth. You also need to know the rain.",
+      "difficulty": 1
+    }
+  ]
+}

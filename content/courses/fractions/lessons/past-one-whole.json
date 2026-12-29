@@ -1,0 +1,230 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "past-one-whole",
+  "title": "Past one whole",
+  "summary": "Trade parts for wholes, and wholes for parts.",
+  "skills": ["math.fractions.add-like"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Is one jug enough?",
+      "body": "Two pots of rice each need $1\\frac{3}{4}$ cups of water. You have a jug that holds 4 cups. Will one full jug be enough for both?"
+    },
+    {
+      "id": "five-fourths",
+      "type": "image",
+      "title": "More than one strip",
+      "image": {
+        "src": "media/five-fourths.svg",
+        "alt": "Two strips cut into 4 equal parts. All 4 parts of the first strip are shaded, and 1 part of the second."
+      },
+      "body": "5 fourths fill one whole strip, and 1 fourth is left over. We write $1\\frac{1}{4}$. A whole number with a fraction is a **mixed number**."
+    },
+    {
+      "id": "trade",
+      "type": "math",
+      "title": "Trade parts for a whole",
+      "tex": "\\frac{5}{4} = \\frac{4}{4} + \\frac{1}{4} = 1\\frac{1}{4}",
+      "spoken": "five fourths equals four fourths plus one fourth, which is one and one fourth",
+      "body": "4 fourths make 1 whole. To type $1\\frac{1}{4}$ as an answer, write 1, then a space, then 1/4."
+    },
+    {
+      "id": "add",
+      "type": "example",
+      "problem": "How much is $1\\frac{3}{4}$ + $1\\frac{3}{4}$?",
+      "work": [
+        "Add the wholes: $1 + 1 = 2$.",
+        "Add the fourths: $3 + 3 = 6$ fourths.",
+        "Trade 4 of the fourths for 1 whole: $\\frac{6}{4}$ = $1\\frac{2}{4}$.",
+        "Put them together: $2 + 1\\frac{2}{4} = 3\\frac{2}{4}$."
+      ],
+      "answer": "It is $3\\frac{2}{4}$, or $3\\frac{1}{2}$ cups. One jug of 4 cups is enough."
+    },
+    {
+      "id": "try-adding",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-mixed-add",
+        "type": "numeric",
+        "skills": ["math.fractions.add-like"],
+        "prompt": "What is $2\\frac{3}{5}$ + $1\\frac{4}{5}$?",
+        "answer": "22/5",
+        "hints": [
+          {
+            "text": "How many fifths do you have? Trade 5 of them for a whole.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The wholes make 3. The fifths make 7, which is $1\\frac{2}{5}$. Together that is $4\\frac{2}{5}$.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": "37/10",
+            "feedback": "You added the bottom numbers too. Add the wholes, then count the parts. Their size stays the same."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "try-mixed-add-small",
+          "type": "numeric",
+          "skills": ["math.fractions.add-like"],
+          "prompt": "What is $1\\frac{1}{5}$ + $2\\frac{3}{5}$?",
+          "answer": "19/5",
+          "hints": [
+            {
+              "text": "Add the wholes. Then add the fifths.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The wholes make 3. The fifths make 4. Together that is $3\\frac{4}{5}$.",
+          "difficulty": -1.4,
+          "mistakes": [
+            {
+              "answer": "17/5",
+              "feedback": "You added the bottom numbers too. Add the wholes, then count the parts. Their size stays the same."
+            }
+          ]
+        },
+        {
+          "id": "try-mixed-add-three",
+          "type": "numeric",
+          "skills": ["math.fractions.add-like"],
+          "prompt": "What is $1\\frac{5}{8}$ + $2\\frac{7}{8}$ + $\\frac{3}{8}$?",
+          "answer": "39/8",
+          "hints": [
+            {
+              "text": "Add all the eighths first. How many wholes do they make?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The wholes make 3. The eighths make $5 + 7 + 3 = 15$, which is $1\\frac{7}{8}$. Together that is $4\\frac{7}{8}$.",
+          "difficulty": 0.2,
+          "mistakes": [
+            {
+              "answer": "29/8",
+              "feedback": "You added the bottom numbers too. Add the wholes, then count the parts. Their size stays the same."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subtract",
+      "type": "example",
+      "title": "Trade the other way",
+      "problem": "How much is $3\\frac{1}{4}$ − $1\\frac{3}{4}$?",
+      "work": [
+        "You cannot take 3 fourths from 1 fourth.",
+        "Trade 1 whole for 4 fourths: $3\\frac{1}{4}$ = $2\\frac{5}{4}$.",
+        "Take away the wholes: $2 - 1 = 1$. Take away the fourths: $5 - 3 = 2$."
+      ],
+      "answer": "It is $1\\frac{2}{4}$, or $1\\frac{1}{2}$."
+    },
+    {
+      "id": "try-subtracting",
+      "type": "check",
+      "item": {
+        "id": "try-mixed-subtract",
+        "type": "numeric",
+        "skills": ["math.fractions.add-like"],
+        "prompt": "What is $5 - 2\\frac{3}{8}$?",
+        "answer": "21/8",
+        "hints": [
+          {
+            "text": "5 has no eighths yet. Trade one whole for 8 of them.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Trade 1 whole for 8 eighths: $5 = 4\\frac{8}{8}$. Then $4\\frac{8}{8}$ − $2\\frac{3}{8}$ = $2\\frac{5}{8}$.",
+        "difficulty": -0.1,
+        "mistakes": [
+          {
+            "answer": "27/8",
+            "feedback": "You took 2 from 5 and kept the $\\frac{3}{8}$. But the $\\frac{3}{8}$ must be taken away too."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "try-mixed-subtract-small",
+          "type": "numeric",
+          "skills": ["math.fractions.add-like"],
+          "prompt": "What is $4\\frac{5}{6}$ − $1\\frac{4}{6}$?",
+          "answer": "19/6",
+          "hints": [
+            {
+              "text": "Take away the wholes. Then take away the sixths.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$4 - 1 = 3$ wholes and $5 - 4 = 1$ sixth. That is $3\\frac{1}{6}$.",
+          "difficulty": -1
+        },
+        {
+          "id": "try-mixed-subtract-twice",
+          "type": "numeric",
+          "skills": ["math.fractions.add-like"],
+          "prompt": "A roll has $6$ meters of tape. You use $1\\frac{7}{10}$ meters, then $2\\frac{6}{10}$ meters. How many meters are left?",
+          "answer": "17/10",
+          "unit": "meters",
+          "hints": [
+            {
+              "text": "Add what you used first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You used $3\\frac{13}{10}$, which is $4\\frac{3}{10}$ meters. $6 - 4\\frac{3}{10} = 1\\frac{7}{10}$.",
+          "difficulty": 0.6,
+          "mistakes": [
+            {
+              "answer": "43/10",
+              "feedback": "That is what is left after the first piece. Take away the second piece as well."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look-back",
+      "type": "check",
+      "item": {
+        "id": "back-to-like-parts",
+        "type": "numeric",
+        "skills": ["math.fractions.add-like"],
+        "prompt": "From the last lesson. What is $\\frac{3}{7}$ + $\\frac{2}{7}$?",
+        "answer": "5/7",
+        "hints": [
+          {
+            "text": "The parts are the same size. Count them.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both are sevenths. 3 sevenths and 2 sevenths make 5 sevenths.",
+        "difficulty": -1,
+        "mistakes": [
+          {
+            "answer": "5/14",
+            "feedback": "You added the bottom numbers too. They only name the size of the parts, and that stays the same."
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "In the example you traded 1 whole for 4 fourths. What would you trade it for if the parts were fifths?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "So far the parts have matched. Next you will add parts of different sizes."
+    }
+  ]
+}

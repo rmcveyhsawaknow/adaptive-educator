@@ -1,0 +1,211 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "make-a-border",
+  "minutes": 12,
+  "place": {
+    "bay": "desk"
+  },
+  "hazards": [],
+  "guidance": ["guided", "hinted", "independent"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 12,
+    "passScore": 0.7
+  },
+  "title": "Make a border that fits",
+  "summary": "Measure paper strips and join three of them to fit a card exactly.",
+  "skills": ["math.fractions.add-like", "math.fractions.add-unlike"],
+  "difficulty": 0,
+  "goal": "Cover the 5 inch edge of a card with three strips. Leave no gap and no overlap.",
+  "materials": [
+    {
+      "id": "ruler",
+      "name": "Ruler marked in eighths of an inch",
+      "equipment": "ruler"
+    },
+    {
+      "id": "card",
+      "name": "Card with a 5 inch edge",
+      "equipment": "paper-card",
+      "values": {
+        "length": 5
+      }
+    },
+    {
+      "id": "strip-a",
+      "name": "Strip A",
+      "equipment": "paper-strip",
+      "values": {
+        "length": 1.5
+      }
+    },
+    {
+      "id": "strip-b",
+      "name": "Strip B",
+      "equipment": "paper-strip",
+      "values": {
+        "length": 2.375
+      }
+    },
+    {
+      "id": "strip-c",
+      "name": "Strip C",
+      "equipment": "paper-strip",
+      "values": {
+        "length": 1.125
+      }
+    },
+    {
+      "id": "strip-d",
+      "name": "Strip D",
+      "equipment": "paper-strip",
+      "values": {
+        "length": 1.25
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "measure",
+      "title": "Measure the strips",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "measure-a",
+          "instruction": "Measure strip A, in inches.",
+          "action": "measure",
+          "target": "strip-a",
+          "with": "ruler",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 1.44,
+            "max": 1.56,
+            "unit": "in"
+          },
+          "hint": "Put the 0 mark at the left end. Each small space is $\\frac{1}{8}$ inch.",
+          "feedback": "Check that the strip starts at 0, not at the edge of the ruler. Then count the small spaces after the last whole inch."
+        },
+        {
+          "id": "measure-b",
+          "instruction": "Measure strip B, in inches.",
+          "action": "measure",
+          "target": "strip-b",
+          "with": "ruler",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 2.315,
+            "max": 2.435,
+            "unit": "in"
+          },
+          "hint": "Put the 0 mark at the left end. Each small space is $\\frac{1}{8}$ inch.",
+          "feedback": "Check that the strip starts at 0, not at the edge of the ruler. Then count the small spaces after the last whole inch."
+        },
+        {
+          "id": "measure-c",
+          "instruction": "Measure strip C, in inches.",
+          "action": "measure",
+          "target": "strip-c",
+          "with": "ruler",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 1.065,
+            "max": 1.185,
+            "unit": "in"
+          },
+          "hint": "Put the 0 mark at the left end. Each small space is $\\frac{1}{8}$ inch.",
+          "feedback": "Check that the strip starts at 0, not at the edge of the ruler. Then count the small spaces after the last whole inch."
+        },
+        {
+          "id": "measure-d",
+          "instruction": "Measure strip D, in inches.",
+          "action": "measure",
+          "target": "strip-d",
+          "with": "ruler",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 1.19,
+            "max": 1.31,
+            "unit": "in"
+          },
+          "hint": "Put the 0 mark at the left end. Each small space is $\\frac{1}{8}$ inch.",
+          "feedback": "Check that the strip starts at 0, not at the edge of the ruler. Then count the small spaces after the last whole inch."
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "title": "Build the border",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "place-a",
+          "instruction": "Place strip A at the left end of the card.",
+          "action": "place",
+          "target": "strip-a",
+          "to": "card",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Line up the left ends."
+        },
+        {
+          "id": "place-b",
+          "instruction": "Place strip B next to strip A.",
+          "action": "place",
+          "target": "strip-b",
+          "to": "card",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The ends should touch."
+        },
+        {
+          "id": "place-last",
+          "instruction": "Place the strip that fits the bare part of the edge.",
+          "action": "place",
+          "target": "strip-c",
+          "to": "card",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Work out how much is bare first. Add the lengths of strips A and B in eighths. Then take the sum from 5 inches.",
+          "feedback": "Strips A and B make $3\\frac{7}{8}$ inches. The bare part is $5 - 3\\frac{7}{8}$. Which strip is that long?"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Check your work",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "measure-border",
+          "instruction": "Measure the whole border.",
+          "action": "measure",
+          "target": "card",
+          "with": "ruler",
+          "check": {
+            "type": "range",
+            "property": "covered",
+            "min": 4.97,
+            "max": 5.03,
+            "unit": "in"
+          },
+          "hint": "Measure from the left end of strip A to the right end of the last strip.",
+          "feedback": "If it is longer or shorter than 5 inches, check the last strip first."
+        }
+      ]
+    }
+  ]
+}

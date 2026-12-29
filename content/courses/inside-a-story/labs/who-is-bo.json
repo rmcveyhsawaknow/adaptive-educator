@@ -1,0 +1,235 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "who-is-bo",
+  "minutes": 12,
+  "title": "Who is Bo?",
+  "summary": "Read a story on cards. Sort the clues, find a hint and a metaphor, and choose the theme.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "ela.literature.characters",
+    "ela.literature.infer",
+    "ela.literature.theme",
+    "ela.vocabulary.figurative"
+  ],
+  "difficulty": -0.7,
+  "goal": "The cards tell a story. Bo and his little cousin sit in a hut by a lake, and a storm comes. Read cards 1 to 6 first. Two cards show that Bo is careful. Put them on the chart “Bo is careful”. Two cards show that Bo is kind. Put them on the chart “Bo is kind”. On one card, Bo hides how he feels. Put it on the chart “Bo hides a feeling”. One card has a metaphor. Put it on the chart “Metaphor”. At the end, choose the best theme, and put it on the chart “What the story teaches”.",
+  "materials": [
+    {
+      "id": "chart-careful",
+      "name": "Chart “Bo is careful”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "chart-kind",
+      "name": "Chart “Bo is kind”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "chart-hides",
+      "name": "Chart “Bo hides a feeling”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "chart-metaphor",
+      "name": "Chart “Metaphor”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "chart-theme",
+      "name": "Chart “What the story teaches”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "knots",
+      "name": "Card 1: Bo tied the boat with two knots. Then he pulled at each one.",
+      "equipment": "card"
+    },
+    {
+      "id": "wolf",
+      "name": "Card 2: The wind was a wolf at the door.",
+      "equipment": "card"
+    },
+    {
+      "id": "maps",
+      "name": "Card 3: “The roof may leak,” said Bo. He put the maps in a tin box.",
+      "equipment": "card"
+    },
+    {
+      "id": "blanket",
+      "name": "Card 4: Bo put the only dry blanket around his little cousin.",
+      "equipment": "card"
+    },
+    {
+      "id": "tired",
+      "name": "Card 5: “I am not tired,” said Bo. His eyes fell shut.",
+      "equipment": "card"
+    },
+    {
+      "id": "soup",
+      "name": "Card 6: He gave her the big bowl of soup and took the small one.",
+      "equipment": "card"
+    },
+    {
+      "id": "theme-care",
+      "name": "Theme: You can care for others even when it is hard for you.",
+      "equipment": "card"
+    },
+    {
+      "id": "theme-boat",
+      "name": "Theme: The boat had two good knots.",
+      "equipment": "card"
+    },
+    {
+      "id": "theme-storm",
+      "name": "Theme: Storms.",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "sort",
+      "title": "What the cards show",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-knots",
+          "instruction": "Read cards 1 to 6. Which one shows that Bo is careful with the boat? Put it on the chart “Bo is careful”.",
+          "action": "place",
+          "target": "knots",
+          "to": "chart-careful",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What does a careful person do after tying a knot?",
+          "feedback": "A careful person checks things and plans ahead. Take this card off, and try another.",
+          "find": true
+        },
+        {
+          "id": "put-maps",
+          "instruction": "Find one more card where Bo thinks ahead. Put it on the same chart.",
+          "action": "place",
+          "target": "maps",
+          "to": "chart-careful",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Bo thinks of something that has not happened yet.",
+          "feedback": "A careful person checks things and plans ahead. Take this card off, and try another.",
+          "find": true
+        },
+        {
+          "id": "put-blanket",
+          "instruction": "Which card shows that Bo keeps someone else warm? Put it on the chart “Bo is kind”.",
+          "action": "place",
+          "target": "blanket",
+          "to": "chart-kind",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "There is only one dry thing in the hut.",
+          "feedback": "A kind person thinks of others first. Whom does Bo think of on this card? Take this card off, and try another.",
+          "find": true
+        },
+        {
+          "id": "put-soup",
+          "instruction": "Find one more card where Bo is kind. Put it on the same chart.",
+          "action": "place",
+          "target": "soup",
+          "to": "chart-kind",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Look at the food.",
+          "feedback": "A kind person thinks of others first. Whom does Bo think of on this card? Take this card off, and try another.",
+          "find": true
+        },
+        {
+          "id": "put-tired",
+          "instruction": "On one card, Bo says one thing, and his body says another. Put it on the chart “Bo hides a feeling”.",
+          "action": "place",
+          "target": "tired",
+          "to": "chart-hides",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What do your eyes do when you are tired?",
+          "feedback": "Look for a card where Bo speaks. Do his words fit what his body does? Take this card off, and try another.",
+          "find": true
+        },
+        {
+          "id": "put-metaphor",
+          "instruction": "On one card, a thing is called an animal, but it is not one. Put it on the chart “Metaphor”.",
+          "action": "place",
+          "target": "wolf",
+          "to": "chart-metaphor",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which animal is named?",
+          "feedback": "A metaphor says that one thing is another. Take this card off, and try another.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "teach",
+      "title": "What the story teaches",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-theme",
+          "instruction": "Three cards begin with “Theme”. One is only a topic, and one is a detail. Put the real theme on the chart “What the story teaches”.",
+          "action": "place",
+          "target": "theme-care",
+          "to": "chart-theme",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "A theme is a whole sentence that is true for other people too.",
+          "feedback": "Is that true for many people, or only for this boat? Is it a whole sentence? Take this card off, and try another.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 12,
+    "passScore": 0.7
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "turn-a-formula-around",
+  "title": "Turn a formula around",
+  "summary": "Solve a formula for the letter that you need.",
+  "skills": ["math.algebra.rearrange-formulas"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-figures",
+        "type": "choice",
+        "skills": ["math.numbers.quantities"],
+        "prompt": "A wire is 2.0 meters long and has a mass of 17.38 grams. How do you report the mass of one meter?",
+        "options": [
+          {
+            "id": "a",
+            "text": "8.69 g",
+            "feedback": "The length has only two significant figures."
+          },
+          {
+            "id": "b",
+            "text": "8.7 g"
+          },
+          {
+            "id": "c",
+            "text": "9 g",
+            "feedback": "You may keep two digits."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which number has fewer significant figures?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "17.38 ÷ 2.0 = 8.69. The length 2.0 has two significant figures.",
+        "difficulty": 1.7,
+        "sources": ["os-accuracy"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Six times the same work",
+      "body": "You bake with a recipe from Lisbon. It gives six oven temperatures in degrees Celsius. Your oven shows Fahrenheit. The only formula that you remember goes the other way: $C = \\frac{5}{9}(F - 32)$. Do you want to solve an equation six times?"
+    },
+    {
+      "id": "idea",
+      "type": "text",
+      "title": "Solve once, use often",
+      "body": "Solve it *once*, with letters. You want F alone on one side. Do the same steps as with numbers, and undo what was done to F, from the outside in. The other letters are numbers that you do not know yet. The result is a new formula for all six temperatures.",
+      "sources": ["os-formula"]
+    },
+    {
+      "id": "fahrenheit",
+      "type": "example",
+      "problem": "Solve $C = \\frac{5}{9}(F - 32)$ for F.",
+      "work": [
+        "Undo “times $\\frac{5}{9}$”: multiply both sides by $\\frac{9}{5}$. $\\frac{9}{5}C = F - 32$.",
+        "Undo “minus 32”: add 32. $\\frac{9}{5}C + 32 = F$.",
+        "Test it with 100 °C: 1.8 × 100 + 32 = 212 °F. Water boils there at sea level."
+      ],
+      "answer": "$F = \\frac{9}{5}C + 32$",
+      "sources": ["os-formula"]
+    },
+    {
+      "id": "try-solve",
+      "type": "check",
+      "title": "Undo from the outside in",
+      "item": {
+        "id": "solve-for-t",
+        "type": "choice",
+        "skills": ["math.algebra.rearrange-formulas"],
+        "prompt": "The cost of a repair is $C = 60 + 45h$, with h hours of work. Which formula gives the hours?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$h = \\frac{C}{45} - 60$",
+            "feedback": "60 dollars are not 60 hours. Take them away before you divide."
+          },
+          {
+            "id": "b",
+            "text": "$h = \\frac{C + 60}{45}$",
+            "feedback": "To undo “60 +”, subtract."
+          },
+          {
+            "id": "c",
+            "text": "$h = \\frac{C - 60}{45}$"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What was done to h last? Undo it first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Subtract 60. Then divide everything by 45.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "solve-dist",
+          "type": "choice",
+          "skills": ["math.algebra.rearrange-formulas"],
+          "prompt": "The distance is $d = rt$, with the rate r and the time t. Which formula gives the time?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$t = \\frac{d}{r}$"
+            },
+            {
+              "id": "b",
+              "text": "$t = \\frac{r}{d}$",
+              "feedback": "Try it: 100 miles at 50 miles per hour take 2 hours."
+            },
+            {
+              "id": "c",
+              "text": "$t = d - r$",
+              "feedback": "r is a factor. Undo it by dividing."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which operation stands between r and t?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Divide both sides by r.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "solve-b",
+          "type": "choice",
+          "skills": ["math.algebra.rearrange-formulas"],
+          "prompt": "The area of a trapezoid is $A = \\frac{1}{2}h(a + b)$. Solve for b.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$b = \\frac{2A - a}{h}$",
+              "feedback": "Divide by h first. Then subtract a."
+            },
+            {
+              "id": "b",
+              "text": "$b = \\frac{2A}{h} - a$"
+            },
+            {
+              "id": "c",
+              "text": "$b = \\frac{A}{2h} - a$",
+              "feedback": "To undo “half of”, multiply by 2."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which three things were done to b? Undo the last one first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Multiply by 2, divide by h, then subtract a.",
+          "difficulty": 2.15
+        }
+      ]
+    },
+    {
+      "id": "factor",
+      "type": "text",
+      "title": "The same letter twice",
+      "body": "Sometimes the letter that you want appears in *two* places: $P = a + ar$. Then you can’t undo it in one step. Bring it together first: $P = a(1 + r)$. Now divide: $a = \\frac{P}{1 + r}$. Taking out a common factor in this way is called **factoring**. It is multiplying out, but backward."
+    },
+    {
+      "id": "square",
+      "type": "text",
+      "title": "A letter squared",
+      "body": "If the letter is squared, a square root undoes this. The area of a circle is $A = \\pi r^2$. Divide by π: $r^2 = \\frac{A}{\\pi}$. So $r = \\sqrt{\\frac{A}{\\pi}}$. The equation has a negative solution, too. But a radius can’t be negative, so you leave it out."
+    },
+    {
+      "id": "try-hard",
+      "type": "check",
+      "title": "Harder ones",
+      "item": {
+        "id": "two-places",
+        "type": "choice",
+        "skills": ["math.algebra.rearrange-formulas"],
+        "prompt": "A price p with tax rate t comes to $T = p + pt$. You know T and t. Which formula gives the price?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$p = T - t$",
+            "feedback": "t is a rate, such as 0.08, and not an amount."
+          },
+          {
+            "id": "b",
+            "text": "$p = \\frac{T}{1 + t}$"
+          },
+          {
+            "id": "c",
+            "text": "$p = \\frac{T}{2t}$",
+            "feedback": "p + pt is not 2pt."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "The letter p appears in two places. Bring them together.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Factor out p: T = p(1 + t). Then divide by 1 + t.",
+        "difficulty": 1.75
+      },
+      "others": [
+        {
+          "id": "use-square",
+          "type": "numeric",
+          "skills": ["math.algebra.rearrange-formulas"],
+          "prompt": "A square garden has the area $A = s^2$. How long is one side, in meters, if A is 81 square meters?",
+          "answer": 9,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "What undoes “squared”?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Take the square root: $s = \\sqrt{A}$, and $\\sqrt{81} = 9$.",
+          "difficulty": 1.3,
+          "mistakes": [
+            {
+              "answer": 40.5,
+              "feedback": "“Squared” is not “times 2”."
+            }
+          ]
+        },
+        {
+          "id": "fall-time",
+          "type": "choice",
+          "skills": ["math.algebra.rearrange-formulas"],
+          "prompt": "Something falls $d = \\frac{1}{2}gt^2$ meters in t seconds. The number g stands for gravity. Which formula gives the time?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$t = \\frac{\\sqrt{2d}}{g}$",
+              "feedback": "The root goes over all that is on the other side, and g is a part of this."
+            },
+            {
+              "id": "b",
+              "text": "$t = \\frac{2d}{g}$",
+              "feedback": "This is t squared."
+            },
+            {
+              "id": "c",
+              "text": "$t = \\sqrt{\\frac{2d}{g}}$"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "First get $t^2$ alone. What comes last?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Multiply by 2, divide by g, and take the square root last.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Test your formula",
+      "body": "Your new formula might be wrong. How can you test it in one minute, without solving it again?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “From a story to an equation”. This time nobody gives you the formula."
+    }
+  ]
+}

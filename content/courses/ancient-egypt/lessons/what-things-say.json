@@ -1,0 +1,288 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-things-say",
+  "title": "What things can say",
+  "summary": "How to question an object, and when to look for more evidence.",
+  "skills": ["social-studies.history.sources-kinds"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "place": {
+    "variant": "ancient-egypt",
+    "bay": "daily-life"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-primary",
+        "type": "choice",
+        "skills": ["social-studies.history.sources-kinds"],
+        "prompt": "A museum shows a basket from ancient Egypt and a new sign that explains it. Which one is the primary source?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The sign",
+            "feedback": "The sign was written today. It explains the past."
+          },
+          {
+            "id": "b",
+            "text": "Neither, because a basket has no words",
+            "feedback": "A primary source does not need words."
+          },
+          {
+            "id": "c",
+            "text": "The basket"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one was there at the time?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The basket was made in the time we study. The sign is a secondary source.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "What would they find of yours?",
+      "body": "Someone digs up your home 4,000 years from now. They find a spoon, a phone that does not work and one shoe. What would they get right about you? What would they get wrong?"
+    },
+    {
+      "id": "see-bakery",
+      "type": "scene",
+      "title": "Look at the bakery",
+      "cue": "focus",
+      "target": "bakery-model",
+      "body": "A model of a bakery and a brewery. Women grind grain, and men shape dough and mix beer.",
+      "sources": ["met-bakery"]
+    },
+    {
+      "id": "three-questions",
+      "type": "text",
+      "title": "Three questions",
+      "body": "To judge a source, ask three things.\n\n1. **Who made it, and when?** Were they there?\n2. **Why was it made?** To record, to teach, to praise, to sell?\n3. **What is missing?** Who or what does it leave out?"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Question the model",
+      "problem": "The bakery model was made for the tomb of a rich official. Is it a photo of a real bakery?",
+      "work": [
+        "**Who and when?** An artist who lived then and knew such places. That is good evidence.",
+        "**Why?** To give a rich man food forever. So it shows the work going well.",
+        "**What is missing?** Tired workers, burnt bread, accidents. And who the bakers were."
+      ],
+      "answer": "It is good evidence for the tools and the steps of baking. It is weak evidence for how the workers felt or lived.",
+      "sources": ["met-bakery", "met-meketre"]
+    },
+    {
+      "id": "try-limits",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "what-model-cannot-say",
+        "type": "choice",
+        "skills": ["social-studies.history.sources-kinds"],
+        "prompt": "Which question can the bakery model answer **best**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Which tools and steps bakers used"
+          },
+          {
+            "id": "b",
+            "text": "How much bakers liked their work",
+            "feedback": "The model was not made to show feelings."
+          },
+          {
+            "id": "c",
+            "text": "What bakers ate at home",
+            "feedback": "It shows them only at work."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What can you see in the model itself?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The artist shows the tools and the steps in detail. The rest is not in the model.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "who-made-it",
+          "type": "choice",
+          "skills": ["social-studies.history.sources-kinds"],
+          "prompt": "You find an old letter. Which question should you ask first to judge it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Is it easy to read?",
+              "feedback": "Clear writing does not make the words true."
+            },
+            {
+              "id": "b",
+              "text": "Who wrote it, and when?"
+            },
+            {
+              "id": "c",
+              "text": "How much would it cost?",
+              "feedback": "The price does not tell you what it proves."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do you need to know about the writer?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If you know who wrote it and when, you can judge what the writer could know, and why they wrote.",
+          "difficulty": 0.4
+        },
+        {
+          "id": "two-sources-agree",
+          "type": "choice",
+          "skills": ["social-studies.history.sources-kinds"],
+          "prompt": "You want to show that bread was a main food of the workers. Which pair of sources makes the **strongest** case?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Two paintings by the same artist",
+              "feedback": "They come from one person, so they are really one view."
+            },
+            {
+              "id": "b",
+              "text": "A novel and a film about Egypt",
+              "feedback": "Both were made in our time and may be invented."
+            },
+            {
+              "id": "c",
+              "text": "Bread molds from a workers’ town and a list of bread given out as pay"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which two sources do not depend on each other?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The two sources are of different kinds, and they were made for different reasons. When they agree, the case is strong.",
+          "difficulty": 1.75
+        },
+        {
+          "id": "find-evidence",
+          "type": "choice",
+          "skills": ["ela.informational.cite-evidence"],
+          "prompt": "A label says: \"The board has three rows of ten squares. No complete rules were found.\" Which words support the claim \"We do not know exactly how to play\"?",
+          "options": [
+            {
+              "id": "a",
+              "text": "\"The board has three rows\"",
+              "feedback": "That describes the board, not the rules."
+            },
+            {
+              "id": "b",
+              "text": "\"ten squares\"",
+              "feedback": "That describes the board, not the rules."
+            },
+            {
+              "id": "c",
+              "text": "\"No complete rules were found\""
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which words are about playing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The claim is about how to play, so the evidence must be about the rules.",
+          "difficulty": -0.3
+        }
+      ]
+    },
+    {
+      "id": "see-senet",
+      "type": "scene",
+      "title": "A game with lost rules",
+      "cue": "focus",
+      "target": "senet-board",
+      "body": "A game board with three rows of ten squares. The board and the pieces are here, but no one has found the full rules.",
+      "sources": ["met-games-essay", "bkm-senet"]
+    },
+    {
+      "id": "layers",
+      "type": "image",
+      "title": "How deep, how old",
+      "image": {
+        "src": "media/dig-layers.svg",
+        "alt": "Three layers of ground. Layer 1 on top holds a stone with writing, layer 2 a chisel and layer 3 at the bottom a piece of a clay bread mold."
+      },
+      "body": "How old is a thing? One clue is where it lay. Soil builds up over time, so the bottom layer is usually the oldest. This tells when a thing was buried. It may have been made earlier. That is why archaeologists write down exactly where each thing was. Once it is moved, that clue is lost.",
+      "sources": ["nps-layers", "nps-dating", "nps-context"]
+    },
+    {
+      "id": "dates",
+      "type": "text",
+      "title": "From an order to a date",
+      "body": "Layers only give an order. Other clues give a date. A ruler’s name on a tool tells whose time it is from. And things that were once alive, such as wood or grain, can be tested in a lab with **radiocarbon dating**.",
+      "sources": ["nps-dating", "met-chisel"]
+    },
+    {
+      "id": "try-layers",
+      "type": "check",
+      "item": {
+        "id": "order-layers",
+        "type": "order",
+        "skills": ["social-studies.history.sources-kinds"],
+        "prompt": "A dig finds one thing in each layer. Nobody has dug there before. Put the finds in the order they were buried, from first to last.",
+        "entries": [
+          {
+            "id": "pot",
+            "text": "A pot in the bottom layer"
+          },
+          {
+            "id": "beads",
+            "text": "Beads in the second layer from the bottom"
+          },
+          {
+            "id": "coin",
+            "text": "A coin just under the grass"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which layer was there first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The bottom layer was there first. Each layer above it came later.",
+        "difficulty": 0.95,
+        "sources": ["nps-layers"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Someone sells an old bowl and says it was \"found in Egypt\", but not where or next to what. What can a museum no longer find out?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next come people who worked hard on how they would be remembered: the rulers."
+    }
+  ]
+}

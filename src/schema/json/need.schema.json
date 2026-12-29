@@ -1,0 +1,338 @@
+{
+  "title": "Adaptive Educator need",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "$schema": { "$ref": "#/definitions/__schema0" },
+    "id": { "$ref": "#/definitions/__schema2" },
+    "title": { "$ref": "#/definitions/__schema3" },
+    "sources": { "$ref": "#/definitions/__schema4" },
+    "tables": { "$ref": "#/definitions/__schema11" },
+    "records": { "$ref": "#/definitions/__schema35" },
+    "drivers": { "$ref": "#/definitions/__schema56" }
+  },
+  "required": ["id", "title", "sources"],
+  "additionalProperties": false,
+  "description": "How many people work somewhere, how that changes, and what drives it, each with its source",
+  "definitions": {
+    "__schema0": {
+      "description": "Path to the JSON Schema, for editor help",
+      "allOf": [{ "$ref": "#/definitions/__schema1" }]
+    },
+    "__schema1": { "type": "string" },
+    "__schema2": { "type": "string", "maxLength": 64, "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "__schema3": { "type": "string", "maxLength": 160, "pattern": "^[^\\r\\n]*$" },
+    "__schema4": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema5" } },
+    "__schema5": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/__schema2" },
+        "title": { "$ref": "#/definitions/__schema3" },
+        "publisher": { "$ref": "#/definitions/__schema3" },
+        "url": { "$ref": "#/definitions/__schema6" },
+        "accessed": { "$ref": "#/definitions/__schema7" },
+        "use": { "$ref": "#/definitions/__schema8" },
+        "license": { "$ref": "#/definitions/__schema9" }
+      },
+      "required": ["id", "title", "publisher", "url", "accessed", "use"],
+      "additionalProperties": false
+    },
+    "__schema6": { "type": "string", "format": "uri" },
+    "__schema7": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
+    "__schema8": {
+      "type": "string",
+      "enum": ["reference", "adapted"],
+      "description": "\"reference\" for facts checked against it, \"adapted\" when its text or media is reused"
+    },
+    "__schema9": {
+      "description": "Required when use is \"adapted\". Only these licenses are accepted",
+      "allOf": [{ "$ref": "#/definitions/__schema10" }]
+    },
+    "__schema10": { "type": "string", "enum": ["public-domain", "cc0", "cc-by"] },
+    "__schema11": { "type": "array", "items": { "$ref": "#/definitions/__schema12" } },
+    "__schema12": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/__schema2" },
+        "about": { "$ref": "#/definitions/__schema13" },
+        "place": { "$ref": "#/definitions/__schema14" },
+        "from": { "$ref": "#/definitions/__schema15" },
+        "to": { "$ref": "#/definitions/__schema15" },
+        "payYear": { "$ref": "#/definitions/__schema16" },
+        "sources": { "$ref": "#/definitions/__schema17" },
+        "rows": { "$ref": "#/definitions/__schema19" }
+      },
+      "required": ["id", "about", "place", "from", "to", "sources", "rows"],
+      "additionalProperties": false,
+      "description": "An official projection for many occupations or industries over one period"
+    },
+    "__schema13": {
+      "type": "string",
+      "enum": ["occupation", "naics"],
+      "description": "Which kind of code the rows have"
+    },
+    "__schema14": { "type": "string", "enum": ["us", "world"] },
+    "__schema15": { "type": "integer", "minimum": 1990, "maximum": 2100 },
+    "__schema16": { "allOf": [{ "$ref": "#/definitions/__schema15" }] },
+    "__schema17": {
+      "description": "Ids of the sources that give all numbers of the table",
+      "allOf": [{ "$ref": "#/definitions/__schema18" }]
+    },
+    "__schema18": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema2" } },
+    "__schema19": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema20" } },
+    "__schema20": {
+      "type": "object",
+      "properties": {
+        "code": { "$ref": "#/definitions/__schema21" },
+        "name": { "$ref": "#/definitions/__schema3" },
+        "employed": { "$ref": "#/definitions/__schema22" },
+        "projected": { "$ref": "#/definitions/__schema24" },
+        "changePercent": { "$ref": "#/definitions/__schema25" },
+        "openings": { "$ref": "#/definitions/__schema26" },
+        "pay": { "$ref": "#/definitions/__schema27" },
+        "payExactness": { "$ref": "#/definitions/__schema29" },
+        "education": { "$ref": "#/definitions/__schema31" },
+        "sources": { "$ref": "#/definitions/__schema33" },
+        "note": { "$ref": "#/definitions/__schema34" }
+      },
+      "required": ["code", "name"],
+      "additionalProperties": false
+    },
+    "__schema21": { "type": "string", "description": "SOC or NAICS code, as `about` says" },
+    "__schema22": {
+      "description": "People employed in the year `from`, as a full number",
+      "allOf": [{ "$ref": "#/definitions/__schema23" }]
+    },
+    "__schema23": { "type": "integer", "minimum": 0, "maximum": 9007199254740991, "multipleOf": 100 },
+    "__schema24": {
+      "description": "People employed in the year `to`, as a full number",
+      "allOf": [{ "$ref": "#/definitions/__schema23" }]
+    },
+    "__schema25": { "type": "number", "minimum": -100 },
+    "__schema26": {
+      "description": "Openings a year over the period, as a full number",
+      "allOf": [{ "$ref": "#/definitions/__schema23" }]
+    },
+    "__schema27": {
+      "description": "Median pay a year in US dollars, in `payYear`",
+      "allOf": [{ "$ref": "#/definitions/__schema28" }]
+    },
+    "__schema28": { "type": "number", "minimum": 0 },
+    "__schema29": {
+      "description": "\"at-least\" for the highest pay, which offices cap",
+      "allOf": [{ "$ref": "#/definitions/__schema30" }]
+    },
+    "__schema30": { "type": "string", "enum": ["about", "at-least", "more-than", "less-than", "up-to"] },
+    "__schema31": {
+      "description": "What people usually have when they start",
+      "allOf": [{ "$ref": "#/definitions/__schema32" }]
+    },
+    "__schema32": {
+      "type": "string",
+      "enum": [
+        "none",
+        "high-school",
+        "some-college",
+        "certificate",
+        "associate",
+        "bachelor",
+        "master",
+        "doctorate"
+      ]
+    },
+    "__schema33": {
+      "description": "Only when this row is from elsewhere than the rest of the table",
+      "allOf": [{ "$ref": "#/definitions/__schema18" }]
+    },
+    "__schema34": { "type": "string", "maxLength": 300, "pattern": "^[^\\r\\n]*$" },
+    "__schema35": {
+      "description": "Single numbers that are in no table",
+      "allOf": [{ "$ref": "#/definitions/__schema36" }]
+    },
+    "__schema36": { "type": "array", "items": { "$ref": "#/definitions/__schema37" } },
+    "__schema37": {
+      "oneOf": [{ "$ref": "#/definitions/__schema38" }, { "$ref": "#/definitions/__schema55" }]
+    },
+    "__schema38": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/__schema2" },
+        "name": { "$ref": "#/definitions/__schema39" },
+        "about": { "$ref": "#/definitions/__schema40" },
+        "place": { "$ref": "#/definitions/__schema46" },
+        "when": { "$ref": "#/definitions/__schema47" },
+        "kind": { "$ref": "#/definitions/__schema50" },
+        "sources": { "$ref": "#/definitions/__schema51" },
+        "note": { "$ref": "#/definitions/__schema52" },
+        "measure": {
+          "type": "string",
+          "enum": [
+            "employed",
+            "change-percent",
+            "change-count",
+            "openings",
+            "pay",
+            "hires",
+            "shortfall",
+            "needed",
+            "share-percent"
+          ],
+          "description": "employed: people employed. change-percent: change in percent over the period. change-count: people more, or fewer when below zero, over the period. openings: openings a year, also those left by people who retire or change jobs. pay: median pay a year in US dollars. hires: people to be hired over the whole period, also in place of those who leave. shortfall: people missing. needed: people needed by that year, also in place of those who leave. share-percent: share in percent, with the whole in `name`"
+        },
+        "value": { "type": "number", "description": "The full number: 368900, not 368.9 thousand" },
+        "exactness": {
+          "description": "How the source limits the number. Left out when it gives it as it is",
+          "allOf": [{ "$ref": "#/definitions/__schema54" }]
+        }
+      },
+      "required": ["id", "name", "about", "place", "when", "kind", "sources", "measure", "value"],
+      "additionalProperties": false
+    },
+    "__schema39": {
+      "description": "What or who is counted, for example \"Civil engineers\"",
+      "allOf": [{ "$ref": "#/definitions/__schema3" }]
+    },
+    "__schema40": {
+      "type": "object",
+      "properties": {
+        "occupation": { "$ref": "#/definitions/__schema41" },
+        "naics": { "$ref": "#/definitions/__schema42" },
+        "field": { "$ref": "#/definitions/__schema43" },
+        "industry": { "$ref": "#/definitions/__schema44" },
+        "group": { "$ref": "#/definitions/__schema45" }
+      },
+      "additionalProperties": false,
+      "minProperties": 1,
+      "maxProperties": 1
+    },
+    "__schema41": { "type": "string", "pattern": "^\\d{2}-\\d{4}$" },
+    "__schema42": { "type": "string", "pattern": "^(\\d{2,6}|\\d{2}-\\d{2})$" },
+    "__schema43": {
+      "description": "Only when no code fits, such as for quantum computing",
+      "allOf": [{ "$ref": "#/definitions/__schema2" }]
+    },
+    "__schema44": {
+      "description": "Only when no code fits",
+      "allOf": [{ "$ref": "#/definitions/__schema2" }]
+    },
+    "__schema45": {
+      "description": "A total that is none of these, such as \"all-work\" or \"stem\"",
+      "allOf": [{ "$ref": "#/definitions/__schema2" }]
+    },
+    "__schema46": { "type": "string", "enum": ["us", "world"] },
+    "__schema47": {
+      "anyOf": [{ "$ref": "#/definitions/__schema48" }, { "$ref": "#/definitions/__schema49" }],
+      "description": "The year it was counted, or the period it covers"
+    },
+    "__schema48": {
+      "type": "object",
+      "properties": { "year": { "$ref": "#/definitions/__schema15" } },
+      "required": ["year"],
+      "additionalProperties": false
+    },
+    "__schema49": {
+      "type": "object",
+      "properties": {
+        "from": { "$ref": "#/definitions/__schema15" },
+        "to": { "$ref": "#/definitions/__schema15" }
+      },
+      "required": ["from", "to"],
+      "additionalProperties": false
+    },
+    "__schema50": {
+      "type": "string",
+      "enum": ["count", "projection", "survey", "industry-study"],
+      "description": "\"count\" and \"projection\" only from a statistical office or an international agency. The app shows the kind"
+    },
+    "__schema51": {
+      "description": "Ids of the sources that give this number",
+      "allOf": [{ "$ref": "#/definitions/__schema18" }]
+    },
+    "__schema52": {
+      "description": "What a reader has to know to read it right",
+      "allOf": [{ "$ref": "#/definitions/__schema53" }]
+    },
+    "__schema53": { "type": "string", "maxLength": 300, "pattern": "^[^\\r\\n]*$" },
+    "__schema54": { "type": "string", "enum": ["about", "at-least", "more-than", "less-than", "up-to"] },
+    "__schema55": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/__schema2" },
+        "name": { "$ref": "#/definitions/__schema39" },
+        "about": { "$ref": "#/definitions/__schema40" },
+        "place": { "$ref": "#/definitions/__schema46" },
+        "when": { "$ref": "#/definitions/__schema47" },
+        "kind": { "$ref": "#/definitions/__schema50" },
+        "sources": { "$ref": "#/definitions/__schema51" },
+        "note": { "$ref": "#/definitions/__schema52" },
+        "measure": {
+          "type": "string",
+          "const": "education",
+          "description": "What people usually have when they start"
+        },
+        "value": {
+          "type": "string",
+          "enum": [
+            "none",
+            "high-school",
+            "some-college",
+            "certificate",
+            "associate",
+            "bachelor",
+            "master",
+            "doctorate"
+          ]
+        }
+      },
+      "required": ["id", "name", "about", "place", "when", "kind", "sources", "measure", "value"],
+      "additionalProperties": false
+    },
+    "__schema56": {
+      "description": "What moves the need beyond the official ten years. Shown as a direction, never as a count",
+      "allOf": [{ "$ref": "#/definitions/__schema57" }]
+    },
+    "__schema57": { "type": "array", "items": { "$ref": "#/definitions/__schema58" } },
+    "__schema58": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/__schema2" },
+        "title": { "$ref": "#/definitions/__schema59" },
+        "body": { "$ref": "#/definitions/__schema60" },
+        "direction": { "$ref": "#/definitions/__schema61" },
+        "place": { "$ref": "#/definitions/__schema62" },
+        "until": { "$ref": "#/definitions/__schema63" },
+        "fields": { "$ref": "#/definitions/__schema64" },
+        "industries": { "$ref": "#/definitions/__schema65" },
+        "sources": { "$ref": "#/definitions/__schema18" }
+      },
+      "required": ["id", "title", "body", "direction", "place", "sources"],
+      "additionalProperties": false
+    },
+    "__schema59": {
+      "description": "For example \"People live longer\"",
+      "allOf": [{ "$ref": "#/definitions/__schema3" }]
+    },
+    "__schema60": {
+      "type": "string",
+      "maxLength": 500,
+      "pattern": "^[^\\r\\n]*$",
+      "description": "Why it changes the need for people. No count for a year nobody projects"
+    },
+    "__schema61": {
+      "type": "string",
+      "enum": ["rising", "steady", "falling", "unknown"],
+      "description": "Where the need for people in these fields and industries goes"
+    },
+    "__schema62": { "type": "string", "enum": ["us", "world"] },
+    "__schema63": {
+      "description": "How far the source looks ahead",
+      "allOf": [{ "$ref": "#/definitions/__schema15" }]
+    },
+    "__schema64": { "allOf": [{ "$ref": "#/definitions/__schema18" }] },
+    "__schema65": { "allOf": [{ "$ref": "#/definitions/__schema18" }] }
+  }
+}

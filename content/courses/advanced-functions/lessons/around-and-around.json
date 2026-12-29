@@ -1,0 +1,297 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "around-and-around",
+  "title": "Around and around",
+  "summary": "See how a turning wheel makes a sine wave.",
+  "skills": ["math.functions.trig-functions"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-inside",
+        "type": "choice",
+        "skills": ["math.functions.transform-functions"],
+        "prompt": "The graph of f has a hill at x = 10. Where is the hill of f(5x)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "at x = 50",
+            "feedback": "Inside is backward."
+          },
+          {
+            "id": "b",
+            "text": "at x = 2"
+          },
+          {
+            "id": "c",
+            "text": "at x = 5",
+            "feedback": "Which x makes 5x equal to 10?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which x makes 5x equal to 10?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 × 2 = 10. So at x = 2, f(5x) is f(10).",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A ride in a big wheel",
+      "body": "You sit in a big wheel. Up, slowly over the top, down, and up again. Draw your height over time. Is it a zigzag? No: near the top, your height hardly changes. In the middle, you go up fast. Which function does this?"
+    },
+    {
+      "id": "circle",
+      "type": "image",
+      "title": "Sine as a height",
+      "image": {
+        "src": "media/wheel.svg",
+        "alt": "A circle with radius 1. The line from the center to a point on it is 30° above the center line. The point is sin 30° above the center line."
+      },
+      "body": "Take a circle with radius 1. The angle starts on the right and turns **counterclockwise**, against the hands of a clock. Look at the right triangle: its hypotenuse is 1. So the height of the point above the center line is exactly the sine of the angle.\n\nNow let the point go on. At 90°, it is at the top: the height is 1. At 180°, it is 0. At 270°, it is −1. At 360°, it is back. So we can say what the sine of *any* angle is: the height on this circle."
+    },
+    {
+      "id": "cosine",
+      "type": "text",
+      "title": "Cosine starts at the top",
+      "body": "And the cosine? It tells you how far the point is to the *right* of the center. It starts at 1, for 0°. It is 0 at 90°, −1 at 180°, and 1 again at 360°. So the graph of the cosine has the same shape as that of the sine. It only starts at the top."
+    },
+    {
+      "id": "seat",
+      "type": "image",
+      "title": "From the wheel to the wave",
+      "image": {
+        "src": "media/seat.svg",
+        "alt": "A wave over 24 minutes. The height starts at 22 meters, rises to 42 at minute 3, falls to 2 at minute 9, and is back at 22 at minute 12. Then it repeats."
+      },
+      "body": "A wheel has a radius of 20 meters. Its center is 22 meters above the ground. One turn takes 12 minutes. After t minutes, it has turned by $\\frac{t}{12}$ of 360°, or 30t degrees. You start at the height of the center and go up. So\n\n$h(t) = 22 + 20 \\times \\sin(30t°)$.\n\nThis is just the sine curve, stretched, squeezed and moved up. A function that repeats like this is **periodic**.",
+      "sources": ["os-calc-terms"]
+    },
+    {
+      "id": "radians",
+      "type": "text",
+      "title": "Two ways to measure a turn",
+      "body": "In science books, you will often see 2π in place of 360°. This is the distance around the circle with radius 1. Angles measured this way are in **radians**. Calculators can do both. For this course, set yours to degrees."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How high are you after 1 minute, and after 7 minutes?",
+      "work": [
+        "After 1 minute: the angle is 30°. The sine is 0.5. So h = 22 + 20 × 0.5 = 32.",
+        "After 7 minutes: the angle is 210°. This is 30° past 180°. So the point is *below* the center line, and the sine is −0.5.",
+        "h = 22 + 20 × (−0.5) = 12."
+      ],
+      "answer": "32 meters and 12 meters."
+    },
+    {
+      "id": "try-height",
+      "type": "check",
+      "title": "How high?",
+      "item": {
+        "id": "seat-height",
+        "type": "numeric",
+        "skills": ["math.functions.trig-functions"],
+        "prompt": "Another wheel follows $h(t) = 14 + 12 \\times \\sin(45t°)$, with t in minutes. How high is the seat after 6 minutes, in meters?",
+        "answer": 2,
+        "unit": "m",
+        "hints": [
+          {
+            "text": "What is the angle after 6 minutes? Where is the point then?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "45 × 6 = 270. The sine of 270° is −1. 14 − 12 = 2.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 26,
+            "feedback": "This is the top, at 90°."
+          },
+          {
+            "answer": 14,
+            "feedback": "This is the height of the center."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "sine-values",
+          "type": "match",
+          "skills": ["math.functions.trig-functions"],
+          "prompt": "Match each angle with its sine.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "90°",
+              "right": "1"
+            },
+            {
+              "id": "p2",
+              "left": "180°",
+              "right": "0"
+            },
+            {
+              "id": "p3",
+              "left": "270°",
+              "right": "−1"
+            },
+            {
+              "id": "p4",
+              "left": "30°",
+              "right": "0.5"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Where is the point: top, bottom, on the center line, or a bit above it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The sine is the height of the point on the circle with radius 1.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "same-sine",
+          "type": "numeric",
+          "skills": ["math.functions.trig-functions"],
+          "prompt": "The sine of 30° is 0.5. Which other angle between 0° and 360° has the sine 0.5?",
+          "answer": 150,
+          "unit": "°",
+          "hints": [
+            {
+              "text": "On the circle, which other point is just as high?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The point at the same height on the left side is 30° before 180°.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 210,
+              "feedback": "This point is below the center line: −0.5."
+            },
+            {
+              "answer": 330,
+              "feedback": "This point is below the center line: −0.5."
+            },
+            {
+              "answer": 60,
+              "feedback": "The sine of 60° is about 0.87."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-turn",
+      "type": "check",
+      "title": "How far around?",
+      "item": {
+        "id": "one-turn",
+        "type": "numeric",
+        "skills": ["math.functions.trig-functions"],
+        "prompt": "A wheel turns once in 8 minutes. By how many degrees has it turned after 3 minutes?",
+        "answer": 135,
+        "unit": "°",
+        "hints": [
+          {
+            "text": "How many degrees does it turn in 1 minute?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 ÷ 8 of 360° is 135°. Or: 45° each minute.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 120,
+            "feedback": "This would be a third of a turn."
+          },
+          {
+            "answer": 45,
+            "feedback": "This is for 1 minute."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "cos-start",
+          "type": "choice",
+          "skills": ["math.functions.trig-functions"],
+          "prompt": "Which one *starts* at its highest value, at 0°?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the sine",
+              "feedback": "It starts at 0."
+            },
+            {
+              "id": "b",
+              "text": "the cosine"
+            },
+            {
+              "id": "c",
+              "text": "both of them",
+              "feedback": "Only one of them does."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look at the point on the right side of the circle.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "cos 0° = 1.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "big-angle",
+          "type": "numeric",
+          "skills": ["math.functions.trig-functions"],
+          "prompt": "What is the sine of 450°?",
+          "answer": 1,
+          "hints": [
+            {
+              "text": "Take away a full turn.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "450 − 360 = 90. After a full turn, the point is at 90° again.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 0,
+              "feedback": "At 450°, the point is not on the center line."
+            },
+            {
+              "answer": -1,
+              "feedback": "This is at 270°."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "A lamp on a wheel",
+      "body": "Tie a lamp to a bicycle wheel. The wheel turns but does not roll. Watch it at night from the side. What path do you see? What curve is its height?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Tune the wave”. Three numbers are enough to describe a tide, a sound or the length of the days."
+    }
+  ]
+}

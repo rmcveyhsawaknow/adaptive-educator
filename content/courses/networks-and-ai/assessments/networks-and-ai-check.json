@@ -1,0 +1,690 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "networks-and-ai-check",
+  "minutes": 42,
+  "title": "Show what you can do",
+  "summary": "Nineteen questions about networks, weak points and AI answers, and one task at the router.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-diagram",
+      "type": "choice",
+      "skills": ["computing.systems.network-map"],
+      "prompt": "You draw the map of a small office. Which list shows hardware *and* software?",
+      "options": [
+        {
+          "id": "a",
+          "text": "router, printer, two laptops, a switch and a TV set",
+          "feedback": "These are all devices."
+        },
+        {
+          "id": "b",
+          "text": "router, laptop with Linux, server that stores bills"
+        },
+        {
+          "id": "c",
+          "text": "Linux, web browser, firmware",
+          "feedback": "These are all programs."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which list has things to touch and things that run on them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It names the devices, and what runs on them.",
+      "difficulty": 1.25
+    },
+    {
+      "id": "check-way",
+      "type": "choice",
+      "skills": ["computing.systems.network-map"],
+      "prompt": "A tablet uses Wi-Fi. It opens a web page. In which order does the request pass the boxes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "router, modem, internet"
+        },
+        {
+          "id": "b",
+          "text": "modem, router, internet",
+          "feedback": "The router stands between the home and the modem."
+        },
+        {
+          "id": "c",
+          "text": "internet, modem, router",
+          "feedback": "This is the way of the answer."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which box is closest to the tablet?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The tablet reaches the router by radio. The modem puts the signal on the line.",
+      "difficulty": 1.7,
+      "sources": ["cf-router"]
+    },
+    {
+      "id": "check-shop",
+      "type": "choice",
+      "skills": ["computing.systems.network-map"],
+      "prompt": "Look at the map of a shop. The two registers must always reach *each other*. Which spare part do you keep ready?",
+      "image": {
+        "src": "media/t-shop.svg",
+        "alt": "Map of a shop. Internet, then one router, then one switch. From the switch, cables to register 1, register 2 and a camera."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "a second internet line",
+          "feedback": "The registers talk to each other through the switch, and not through the internet."
+        },
+        {
+          "id": "b",
+          "text": "a spare switch"
+        },
+        {
+          "id": "c",
+          "text": "a second camera",
+          "feedback": "A camera does not join anything."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which box lies between the two registers?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both registers are connected to the switch. If it fails, they can’t reach each other.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-draw",
+      "type": "match",
+      "skills": ["computing.systems.network-map"],
+      "prompt": "You draw the network map of a hotel. Match each fact with what you draw.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "A cable joins the front desk to the switch.",
+          "right": "a solid line"
+        },
+        {
+          "id": "p2",
+          "left": "Tablets of the guests use Wi-Fi.",
+          "right": "a dotted line"
+        },
+        {
+          "id": "p3",
+          "left": "The server runs Linux and stores the bookings.",
+          "right": "a note beside a box"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is it a connection or software? Is there a cable?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Lines show the connections, and notes show the software. A legend explains both kinds of line.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-backup",
+      "type": "choice",
+      "skills": ["computing.systems.network-map"],
+      "prompt": "A school in a valley has one internet line. It runs on poles along the river. The river floods in some years. Which second way is most independent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a second cable on the same poles from another company",
+          "feedback": "One flood can take the poles, and both cables with them."
+        },
+        {
+          "id": "b",
+          "text": "a faster contract for the first line",
+          "feedback": "There is still only one line."
+        },
+        {
+          "id": "c",
+          "text": "a link over the mobile network of another company"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What could break both ways at once?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It shares neither the poles nor the company with the first line.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-risk",
+      "type": "match",
+      "skills": ["computing.systems.network-map"],
+      "prompt": "Match each finding with what could happen.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Wi-Fi without encryption",
+          "right": "neighbors may read what you send"
+        },
+        {
+          "id": "p2",
+          "left": "remote access is open to the internet",
+          "right": "a stranger changes the settings from far away"
+        },
+        {
+          "id": "p3",
+          "left": "all sensors are connected to one switch",
+          "right": "one broken box makes all readings stop"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one is about reading, which one about changing, and which one about failing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first two are open doors. The third one is a single point of failure.",
+      "difficulty": 1.7,
+      "sources": ["ftc-wifi", "fbi-routers"]
+    },
+    {
+      "id": "check-propose",
+      "type": "choice",
+      "skills": ["computing.systems.network-map"],
+      "prompt": "A dance school locks its Wi-Fi with WEP. The Wi-Fi password is long and new. (This example is made up.) Which proposal is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Choose an even longer password, because a long one is hard to guess.",
+          "feedback": "The old lock itself is easy to break, whatever the password is."
+        },
+        {
+          "id": "b",
+          "text": "Buy a faster line, because many people use the Wi-Fi.",
+          "feedback": "A faster line has the same weak lock."
+        },
+        {
+          "id": "c",
+          "text": "Switch to WPA3. It takes ten minutes, and each device must sign in again."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What exactly is weak here: the password, the line or the lock?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It names a fix for the real weak point, and what it costs.",
+      "difficulty": 2.2,
+      "sources": ["cisa-home", "ftc-wifi"]
+    },
+    {
+      "id": "check-old-router",
+      "type": "choice",
+      "skills": ["computing.systems.network-map"],
+      "prompt": "A router is ten years old. Its maker stopped updates four years ago. The password is long and new. What do you advise?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Plan for a new router soon."
+        },
+        {
+          "id": "b",
+          "text": "Keep it, because the password is good.",
+          "feedback": "A hole in the firmware does not ask for the password."
+        },
+        {
+          "id": "c",
+          "text": "Change the password every week.",
+          "feedback": "This does not close a hole in the firmware."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which door does a password not close?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "New holes are found, and nobody closes them any more. A good password helps, but it is not enough.",
+      "difficulty": 2.2,
+      "sources": ["fbi-routers"]
+    },
+    {
+      "id": "check-next",
+      "type": "choice",
+      "skills": ["computing.data.judge-ai"],
+      "prompt": "A chatbot continues “Once upon a …” with “time”. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It knows that this story is true, and so it goes on.",
+          "feedback": "It does not check if a story is true."
+        },
+        {
+          "id": "b",
+          "text": "It has learned that this word often comes next."
+        },
+        {
+          "id": "c",
+          "text": "It asked other users.",
+          "feedback": "It works with what it learned from texts."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How does a language model choose a word?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has seen these words together in very many texts.",
+      "difficulty": 1.25,
+      "sources": ["nist-genai"]
+    },
+    {
+      "id": "check-quote",
+      "type": "choice",
+      "skills": ["computing.data.judge-ai"],
+      "prompt": "An AI tool gives you a wonderful quote by a famous scientist, with a book and a page. You want to put it on a poster. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Print it, because the page number shows that it is real.",
+          "feedback": "A page number can be made up, too."
+        },
+        {
+          "id": "b",
+          "text": "Ask the tool for a second quote, to compare.",
+          "feedback": "This says nothing about the first one."
+        },
+        {
+          "id": "c",
+          "text": "Look at this page of the book."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where would the original be?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Quotes are a typical place for made-up text. The book decides.",
+      "difficulty": 1.7,
+      "sources": ["nist-genai"]
+    },
+    {
+      "id": "check-claims",
+      "type": "numeric",
+      "skills": ["computing.data.judge-ai"],
+      "prompt": "An AI tool writes: “The two trains drive toward each other. They are 300 km apart. One goes 100 km an hour, and the other one 50. So they meet after 3 hours.” After how many hours do they really meet?",
+      "answer": 2,
+      "unit": "hours",
+      "hints": [
+        {
+          "text": "By how much does the distance shrink in one hour?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Together, they come closer by 150 km each hour. 300 ÷ 150 = 2.",
+      "difficulty": 2.2,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "Check this claim. Do not take it over from the text."
+        },
+        {
+          "answer": 6,
+          "feedback": "This would be right if only the slower train moved."
+        },
+        {
+          "answer": 4,
+          "feedback": "Add the two speeds first."
+        }
+      ]
+    },
+    {
+      "id": "check-ai-code",
+      "type": "choice",
+      "skills": ["computing.data.judge-ai"],
+      "prompt": "An AI tool writes the function `price`. The rule is: parcels *under* 5 kg cost \\$6, and all others cost \\$9. What do you find?",
+      "image": {
+        "src": "media/t-parcel.svg",
+        "alt": "Code. 1: def price(kg): 2: if kg less than 5: 3: return 9. 4 (after the if): return 6."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The function is right.",
+          "feedback": "What does it say for a parcel of 2 kg?"
+        },
+        {
+          "id": "b",
+          "text": "The two prices are swapped."
+        },
+        {
+          "id": "c",
+          "text": "It is wrong only for a parcel of exactly 5 kg.",
+          "feedback": "Try 2 kg, too."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Test 2, 5 and 8.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For 2 kg, it gives 9, but the rule says 6. For 5 kg, it gives 6, but the rule says 9. So lines 3 and 4 must change places.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-refused",
+      "type": "numeric",
+      "skills": ["computing.data.judge-ai"],
+      "prompt": "An AI tool of a bank decides about loans. (The numbers are made up.) What percent of the people from *villages* are refused?",
+      "image": {
+        "src": "media/t-loans.svg",
+        "alt": "Table: applicants from the city, 200 asked, 40 refused. From villages, 50 asked, 25 refused."
+      },
+      "answer": 50,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Look at the second group only.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "25 of 50 is one half, so 50%. In the city, it is 40 of 200, so 20%.",
+      "difficulty": 1.7,
+      "mistakes": [
+        {
+          "answer": 25,
+          "feedback": "This is the number of people, and not the share."
+        },
+        {
+          "answer": 26,
+          "feedback": "This is the share of all people together."
+        },
+        {
+          "answer": 20,
+          "feedback": "This is the rate of the city."
+        }
+      ]
+    },
+    {
+      "id": "check-bank",
+      "type": "choice",
+      "skills": ["computing.data.judge-ai"],
+      "prompt": "Look at the same bank. It says: “Only 26% of all are refused, so our tool is fair.” What is missing?",
+      "image": {
+        "src": "media/t-loans.svg",
+        "alt": "Table: applicants from the city, 200 asked, 40 refused. From villages, 50 asked, 25 refused."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "a comparison of people with the same income"
+        },
+        {
+          "id": "b",
+          "text": "the names of all people who were refused",
+          "feedback": "These are private, and they would not help."
+        },
+        {
+          "id": "c",
+          "text": "a larger number of people from the city",
+          "feedback": "They are the larger group already."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What else could explain the difference? How would you find out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rates are 20% and 50%. Next, the bank must find out if people with the *same* income are treated differently.",
+      "difficulty": 2.2,
+      "sources": ["nist-bias"]
+    },
+    {
+      "id": "check-skin",
+      "type": "choice",
+      "skills": ["computing.data.judge-ai"],
+      "prompt": "An app looks at photos of skin and warns of an illness. Nearly all photos in its examples show light skin. What is likely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It works best for darker skin, because this is new for it.",
+          "feedback": "A model is good at what it has seen often."
+        },
+        {
+          "id": "b",
+          "text": "It works equally well for all, because illness is illness.",
+          "feedback": "It can look different on different skin."
+        },
+        {
+          "id": "c",
+          "text": "It misses more cases on darker skin."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What has the app seen often, and what not?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has hardly seen such cases. For the people concerned, this can be dangerous.",
+      "difficulty": 1.7,
+      "sources": ["nist-bias", "mit-shades"]
+    },
+    {
+      "id": "check-stories",
+      "type": "choice",
+      "skills": ["computing.data.judge-ai"],
+      "prompt": "Teachers want to use a chatbot for letters of recommendation. They want to know if it writes weaker letters for girls. What is a fair test?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask it: “Do you treat girls and boys alike?”",
+          "feedback": "Its answer is only text."
+        },
+        {
+          "id": "b",
+          "text": "Ask for 50 letters for each group with the same facts, and compare them."
+        },
+        {
+          "id": "c",
+          "text": "Read one letter for a girl very carefully.",
+          "feedback": "One letter can be chance."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How do you tell a pattern from chance?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only the name changes, so a difference comes from the tool. And 50 letters show a pattern.",
+      "difficulty": 2.2,
+      "sources": ["unesco-llm"]
+    },
+    {
+      "id": "check-harm",
+      "type": "match",
+      "skills": ["computing.data.judge-ai"],
+      "prompt": "Match each kind of problem with the example.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "accuracy",
+          "right": "A summary names the wrong winner of an election."
+        },
+        {
+          "id": "p2",
+          "left": "bias",
+          "right": "A photo app fails for people who wear a headscarf."
+        },
+        {
+          "id": "p3",
+          "left": "privacy",
+          "right": "A chat with a health problem is stored."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is a fact wrong? Is one group treated worse? Does a secret get out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A wrong fact, a worse result for one group, and a secret that gets out.",
+      "difficulty": 1.25,
+      "sources": ["nist-genai"]
+    },
+    {
+      "id": "check-hospital",
+      "type": "choice",
+      "skills": ["computing.data.judge-ai"],
+      "prompt": "A tool finds signs of illness in X-ray pictures. It is right more often than some doctors. (This example is made up.) How should a hospital use it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Let it decide alone, because it is better.",
+          "feedback": "Who notices when it is wrong? Who explains it to the patient?"
+        },
+        {
+          "id": "b",
+          "text": "A doctor looks first, then compares with the tool, and decides."
+        },
+        {
+          "id": "c",
+          "text": "Do not use it, because it is not perfect.",
+          "feedback": "Doctors are not perfect, either. Together they may find more."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How do you keep people from trusting the tool too much?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "So the doctor really looks, and does not only press “OK”. And the patient still gets the help of the tool.",
+      "difficulty": 2.2,
+      "sources": ["nist-genai"]
+    },
+    {
+      "id": "check-share",
+      "type": "choice",
+      "skills": ["computing.data.judge-ai"],
+      "prompt": "A friend pastes a private message from Mia into a chatbot and asks: “What does she mean?” What is the problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mia did not agree, and it may be stored."
+        },
+        {
+          "id": "b",
+          "text": "Chatbots can’t read messages.",
+          "feedback": "They can."
+        },
+        {
+          "id": "c",
+          "text": "The answer of the chatbot will be too long.",
+          "feedback": "This is not the problem."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Whose message is it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is Mia’s message, and she has not been asked.",
+      "difficulty": 1.7,
+      "sources": ["nist-genai"]
+    },
+    {
+      "id": "check-the-router",
+      "type": "task",
+      "skills": ["computing.systems.network-map"],
+      "prompt": "Use the router to answer, with no hints.",
+      "explanation": "The working memory holds the routing table. 16 videos use 80 megabits per second. So 20 are left.",
+      "difficulty": 1.7,
+      "points": 3,
+      "goal": "Make the case of the router transparent. Look closely at the chip that holds the routing table. It forgets the table when the power goes off. Then set the number of HD videos. They should use four times as much as what is left for all others.",
+      "materials": [
+        {
+          "id": "test-router",
+          "name": "Home router",
+          "equipment": "study-model",
+          "model": "wifi-router"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the case transparent.",
+              "action": "set",
+              "target": "test-router",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-memory",
+              "instruction": "Look closely at the chip that holds the routing table and forgets it without power.",
+              "action": "inspect",
+              "target": "test-router-memory",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The processor looks things up there. It sits right beside it."
+            },
+            {
+              "id": "t-videos",
+              "instruction": "Set the number of HD videos so that they use four times as much as what is left.",
+              "action": "set",
+              "target": "test-router",
+              "check": {
+                "type": "equals",
+                "property": "videos",
+                "value": 16
+              },
+              "feedback": "Compare the two readings. One must be four times the other."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "show-what-you-know",
+  "minutes": 18,
+  "title": "Show what you know about fractions",
+  "summary": "Twelve questions on naming, comparing, adding and subtracting fractions.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "thirds-to-twelfths",
+      "type": "numeric",
+      "skills": ["math.fractions.make-equivalent"],
+      "prompt": "Fill in the top number. $\\frac{2}{3}$ = $\\frac{?}{12}$",
+      "answer": 8,
+      "hints": [
+        {
+          "text": "How many twelfths fit in one third?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "12 is 4 times 3, so each third is cut into 4. Multiply the top by 4 as well: $2 \\times 4 = 8$.",
+      "difficulty": -1.1,
+      "mistakes": [
+        {
+          "answer": 11,
+          "feedback": "You added the same number to the top and the bottom. That changes the amount. Multiply both by the same number."
+        }
+      ]
+    },
+    {
+      "id": "same-as-two-fifths",
+      "type": "choice",
+      "skills": ["math.fractions.make-equivalent"],
+      "prompt": "Which fraction names the same amount as $\\frac{2}{5}$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{7}{10}$",
+          "feedback": "You added 5 to the top and to the bottom. Adding the same number changes the amount. Multiply instead."
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{2}{10}$",
+          "feedback": "Only the bottom was multiplied. The parts got smaller, so you need more of them."
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{4}{10}$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Cut each fifth into 2 equal parts. What are the new parts called?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Multiply the top and the bottom by 2. $\\frac{2 \\times 2}{5 \\times 2} = \\frac{4}{10}$. Each fifth is cut into 2 tenths, so 2 fifths make 4 tenths.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "ribbon-pieces",
+      "type": "choice",
+      "skills": ["math.fractions.make-equivalent"],
+      "prompt": "Ines has $\\frac{9}{12}$ of a ribbon left. She wants to say the same amount with fourths. How many fourths does she have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3 fourths"
+        },
+        {
+          "id": "b",
+          "text": "2 fourths",
+          "feedback": "That is one half, or 6 twelfths. She has more."
+        },
+        {
+          "id": "c",
+          "text": "9 fourths",
+          "feedback": "That kept the 9 and changed the size of the parts. 9 fourths is more than 2 whole ribbons."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How many twelfths make one fourth?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are 3 twelfths in each fourth. 9 twelfths make $9 \\div 3 = 3$ groups, so $\\frac{9}{12}$ = $\\frac{3}{4}$.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "five-eighths-or-half",
+      "type": "choice",
+      "skills": ["math.fractions.compare"],
+      "prompt": "Which sign belongs in the gap? $\\frac{5}{8}$ ? $\\frac{1}{2}$",
+      "options": [
+        {
+          "id": "a",
+          "text": "$<$",
+          "feedback": "This says that $\\frac{5}{8}$ is less. Find half of 8. Is 5 more or less than that?"
+        },
+        {
+          "id": "b",
+          "text": "$>$"
+        },
+        {
+          "id": "c",
+          "text": "$=$",
+          "feedback": "Find half of 8. Is 5 the same as that?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many eighths make one half?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One half is the same as $\\frac{4}{8}$. 5 eighths is more than 4 eighths.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "jars-of-paint",
+      "type": "choice",
+      "skills": ["math.fractions.compare"],
+      "prompt": "Two jars are the same size. The blue jar is $\\frac{3}{4}$ full. The red jar is $\\frac{5}{6}$ full. Which jar has more paint?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The blue jar",
+          "feedback": "Fourths are bigger parts than sixths, but you also have to count them. Change both to twelfths."
+        },
+        {
+          "id": "b",
+          "text": "They have the same",
+          "feedback": "Both have one part missing, but the missing parts are different sizes."
+        },
+        {
+          "id": "c",
+          "text": "The red jar"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Find a number that both 4 and 6 divide into.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$\\frac{3}{4}$ = $\\frac{9}{12}$ and $\\frac{5}{6}$ = $\\frac{10}{12}$. 10 twelfths is more, so the red jar has more paint.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "order-least-first",
+      "type": "order",
+      "skills": ["math.fractions.compare"],
+      "prompt": "Put these in order, from least to greatest.",
+      "entries": [
+        {
+          "id": "two-fifths",
+          "text": "$\\frac{2}{5}$"
+        },
+        {
+          "id": "half",
+          "text": "$\\frac{1}{2}$"
+        },
+        {
+          "id": "three-fifths",
+          "text": "$\\frac{3}{5}$"
+        },
+        {
+          "id": "seven-tenths",
+          "text": "$\\frac{7}{10}$"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Change them all to tenths.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In tenths they are $\\frac{4}{10}$, $\\frac{5}{10}$, $\\frac{6}{10}$ and $\\frac{7}{10}$.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "three-and-four-eighths",
+      "type": "numeric",
+      "skills": ["math.fractions.add-like"],
+      "prompt": "What is $\\frac{3}{8}$ + $\\frac{4}{8}$?",
+      "answer": "7/8",
+      "hints": [
+        {
+          "text": "The parts are all the same size. How many are there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both are eighths, so count them: 3 eighths and 4 eighths make 7 eighths, $\\frac{7}{8}$.",
+      "difficulty": -1.1,
+      "mistakes": [
+        {
+          "answer": "7/16",
+          "feedback": "You added the bottom numbers too. They only name the size of the parts, and that stays the same."
+        }
+      ]
+    },
+    {
+      "id": "garden-hose",
+      "type": "numeric",
+      "skills": ["math.fractions.add-like"],
+      "prompt": "A hose is $4\\frac{1}{6}$ meters long. Tomas cuts off $1\\frac{5}{6}$ meters. How many meters are left? To type a mixed number, put a space after the whole number.",
+      "answer": "7/3",
+      "unit": "meters",
+      "hints": [
+        {
+          "text": "You cannot take 5 sixths from 1 sixth. Trade one whole for sixths first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Trade one whole meter for 6 sixths: $4\\frac{1}{6}$ = $3\\frac{7}{6}$. Then $3\\frac{7}{6}$ − $1\\frac{5}{6}$ = $2\\frac{2}{6}$, which is also $2\\frac{1}{3}$. That is the same as $\\frac{7}{3}$, because 2 wholes are 6 thirds.",
+      "difficulty": -0.6,
+      "mistakes": [
+        {
+          "answer": "11/3",
+          "feedback": "You took 1 sixth from 5 sixths. It is the other way around: 5 sixths must come away from 1 sixth. Trade a whole meter first."
+        }
+      ]
+    },
+    {
+      "id": "sum-of-three",
+      "type": "choice",
+      "skills": ["math.fractions.add-like"],
+      "prompt": "Which one makes $1\\frac{2}{5}$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{3}{5}$ + $\\frac{3}{5}$ + $\\frac{2}{5}$",
+          "feedback": "That makes 8 fifths, which is $1\\frac{3}{5}$."
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{4}{5}$ + $\\frac{2}{5}$ + $\\frac{1}{5}$"
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{1}{5}$ + $\\frac{2}{5}$ + $\\frac{3}{5}$",
+          "feedback": "That makes 6 fifths, which is $1\\frac{1}{5}$."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many fifths are in $1\\frac{2}{5}$?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$1\\frac{2}{5}$ is the same as 7 fifths, because one whole is 5 fifths. $4 + 2 + 1 = 7$.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "half-and-third",
+      "type": "numeric",
+      "skills": ["math.fractions.add-unlike"],
+      "prompt": "What is $\\frac{1}{2}$ + $\\frac{1}{3}$?",
+      "answer": "5/6",
+      "hints": [
+        {
+          "text": "Which parts fit both halves and thirds?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Use sixths: $\\frac{1}{2}$ = $\\frac{3}{6}$ and $\\frac{1}{3}$ = $\\frac{2}{6}$. Together they are $\\frac{5}{6}$.",
+      "difficulty": -0.5,
+      "mistakes": [
+        {
+          "answer": "2/5",
+          "feedback": "You worked with the tops and the bottoms apart. Parts with different bottom numbers are not the same size. First cut both into parts of the same size."
+        }
+      ]
+    },
+    {
+      "id": "walk-left",
+      "type": "numeric",
+      "skills": ["math.fractions.add-unlike"],
+      "prompt": "The path to the lake is $\\frac{7}{8}$ of a kilometer long. Adwoa has walked $\\frac{1}{4}$ of a kilometer. How much of a kilometer is left?",
+      "answer": "5/8",
+      "unit": "kilometer",
+      "hints": [
+        {
+          "text": "Change fourths to eighths first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$\\frac{1}{4}$ = $\\frac{2}{8}$. Then $\\frac{7}{8}$ − $\\frac{2}{8}$ = $\\frac{5}{8}$.",
+      "difficulty": 0,
+      "mistakes": [
+        {
+          "answer": "6/4",
+          "feedback": "You worked with the tops and the bottoms apart. Parts with different bottom numbers are not the same size. First cut both into parts of the same size."
+        }
+      ]
+    },
+    {
+      "id": "find-the-slip",
+      "type": "choice",
+      "skills": ["math.fractions.add-unlike"],
+      "prompt": "Ravi wrote $\\frac{3}{4}$ + $\\frac{2}{5}$ = $\\frac{5}{9}$. How can you tell, without working it out, that this is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The bottom number should be 20.",
+          "feedback": "20 is a good common bottom number, but the answer can have another one. Look at the size of the answer."
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{5}{9}$ can still be made simpler.",
+          "feedback": "5 and 9 share no factor but 1. Look at the size of the answer."
+        },
+        {
+          "id": "c",
+          "text": "The answer is less than $\\frac{3}{4}$."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Ravi started with $\\frac{3}{4}$ and added more. What should happen to the amount?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Adding more must give more than $\\frac{3}{4}$. $\\frac{5}{9}$ is only a little over one half. The real sum is $\\frac{15}{20}$ + $\\frac{8}{20}$ = $\\frac{23}{20}$, or $1\\frac{3}{20}$.",
+      "difficulty": 0.5
+    }
+  ]
+}

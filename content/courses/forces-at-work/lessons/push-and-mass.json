@@ -1,0 +1,193 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "push-and-mass",
+  "title": "Push harder, or carry less",
+  "summary": "How force and mass change motion, and how to test it fairly.",
+  "skills": ["science.forces.force-mass-motion"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two ways to go faster",
+      "body": "You pull a loaded wagon. It gets up to speed slowly. You can pull harder, or you can take half the load out. Which helps more? And how could you find out for sure?"
+    },
+    {
+      "id": "net",
+      "type": "text",
+      "title": "What counts is what is left",
+      "body": "Often several forces act on a thing at once. What counts is the **net force**, which is what is left when you add them up. A pull of 50 N forward and friction of 20 N backward leave 30 N forward. Forces are measured in newtons (N).",
+      "sources": ["openstax-4-3"]
+    },
+    {
+      "id": "law",
+      "type": "text",
+      "title": "Newton’s second law",
+      "body": "A net force changes motion. It speeds a thing up, slows it down or turns it. How quickly the speed or direction changes is called **acceleration**.\n\n- More net force on the same mass: **more** acceleration.\n\n- The same net force on more mass: **less** acceleration.\n\nThis is Newton’s second law. Twice the force gives twice the acceleration. Twice the mass gives half of it. So for your wagon, twice the pull or half the total mass helps equally, if friction is small.",
+      "sources": ["openstax-4-3"]
+    },
+    {
+      "id": "formula",
+      "type": "math",
+      "title": "As a formula",
+      "tex": "a = \\frac{F}{m}",
+      "spoken": "Acceleration equals net force divided by mass.",
+      "body": "With force in newtons and mass in kilograms, the acceleration comes out in meters per second, for each second. We write m/s². A net force of 30 N on 10 kg gives 3 m/s². So the speed grows by 3 m/s each second.",
+      "sources": ["openstax-4-3"]
+    },
+    {
+      "id": "push-needed",
+      "type": "example",
+      "title": "From motion back to force",
+      "problem": "A 40 kg cart should speed up at 0.2 m/s². Friction pushes back with 5 N. How hard must you push?",
+      "work": [
+        "Turn the formula around: net force is mass times acceleration.",
+        "40 × 0.2 = 8, so the net force must be 8 N.",
+        "Friction takes away 5 N of your push. So you need 8 + 5 = 13."
+      ],
+      "answer": "You must push with 13 N.",
+      "sources": ["openstax-4-3"]
+    },
+    {
+      "id": "fair",
+      "type": "text",
+      "title": "A fair test",
+      "body": "A test shows the effect of one thing only if just that thing changes. **Change** one thing. **Measure** one thing. Keep everything else the same.\n\nWrite the plan down before you start. Run it more than once, because real measurements differ a little each time."
+    },
+    {
+      "id": "runs",
+      "type": "image",
+      "title": "Read the runs",
+      "image": {
+        "src": "media/sled-runs.svg",
+        "alt": "A table of three runs over the same distance. Run 1: 20 N, 10 kg, 3.2 s. Run 2: 40 N, 10 kg, 2.2 s. Run 3: 40 N, 20 kg, 3.2 s."
+      },
+      "body": "A sled is pushed over the same distance three times. The numbers are worked out for ice without friction. Look for two runs that differ in only one thing."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Which runs show what more **mass** does?",
+      "work": [
+        "Runs 1 and 3 have different masses, but also different pushes. That is not fair.",
+        "Runs 2 and 3 have the same push, 40 N. Only the mass differs.",
+        "Run 2 took 2.2 s. Run 3 took 3.2 s."
+      ],
+      "answer": "Runs 2 and 3. With the same push, more mass took more time to cover the distance."
+    },
+    {
+      "id": "try-runs",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "which-runs-force",
+        "type": "choice",
+        "skills": ["science.forces.force-mass-motion"],
+        "prompt": "Four runs with a fan cart on the same track. Which two runs show what a stronger **fan** does?",
+        "image": {
+          "src": "media/fan-runs.svg",
+          "alt": "A table. Run A: low fan, 1 kg, 5 s. Run B: high fan, 1 kg, 3.5 s. Run C: high fan, 2 kg, 5 s. Run D: low fan, 2 kg, 7 s."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "A and C",
+            "feedback": "Here the fan and the mass both change."
+          },
+          {
+            "id": "b",
+            "text": "A and B"
+          },
+          {
+            "id": "c",
+            "text": "B and C",
+            "feedback": "Here only the mass changes. That shows what mass does."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "The mass has to be the same in both runs.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A and B have the same mass, 1 kg. Only the fan changes.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "net-force-boat",
+          "type": "numeric",
+          "skills": ["science.forces.force-mass-motion"],
+          "prompt": "A motor pushes a boat forward with 90 N. The water pushes back with 60 N. How large is the net force, in newtons?",
+          "answer": 30,
+          "unit": "N",
+          "hints": [
+            {
+              "text": "They work against each other. What is left?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The forces point in opposite directions. 90 − 60 = 30.",
+          "difficulty": 0.45,
+          "mistakes": [
+            {
+              "answer": 150,
+              "feedback": "You added them. But they point in opposite directions."
+            }
+          ]
+        },
+        {
+          "id": "keep-acceleration",
+          "type": "choice",
+          "skills": ["science.forces.force-mass-motion"],
+          "prompt": "A truck gets a load, so its mass is now **3 times** as large. The driver wants the same acceleration as before. What net force is needed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The same force",
+              "feedback": "With the same force, the acceleration would be a third."
+            },
+            {
+              "id": "b",
+              "text": "A third of the force",
+              "feedback": "Less force on more mass gives far less acceleration."
+            },
+            {
+              "id": "c",
+              "text": "3 times the force"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What has to happen to F, if m grows and a stays the same?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Acceleration is force divided by mass. If the mass is 3 times as large, the force has to grow by the same factor.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "ramp",
+      "type": "text",
+      "title": "A ramp that pulls",
+      "body": "In the lab, a ramp does the pulling. Gravity pulls the cart straight down, and part of that pull acts along the ramp. A steeper ramp gives a larger pull.\n\nBe careful with the mass. Gravity pulls harder on a heavier cart. So a weight on the cart changes **two** things: the mass and the pull."
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Friction works against most things you push. How could it make a test look as if mass mattered more than it does?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next comes the lab. You will time a cart, and change only one thing from run to run."
+    }
+  ]
+}

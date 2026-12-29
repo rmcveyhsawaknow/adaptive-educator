@@ -1,0 +1,299 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-runs-out-first",
+  "title": "What runs out first",
+  "summary": "Find the reactant that limits a reaction, and judge how well a real one went.",
+  "skills": ["science.matter.stoichiometry"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-bridge",
+        "type": "numeric",
+        "skills": ["science.matter.stoichiometry"],
+        "prompt": "C + O₂ → CO₂. How many grams of CO₂ form when 60 grams of carbon burn? (C is 12, and CO₂ is 44.)",
+        "answer": 220,
+        "unit": "grams",
+        "hints": [
+          {
+            "text": "Turn the grams of carbon into moles first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "60 ÷ 12 = 5 moles, and 5 × 44 = 220.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 60,
+            "feedback": "Oxygen is added, so the gas weighs more."
+          },
+          {
+            "answer": 44,
+            "feedback": "This is for one mole of carbon."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "Nine wheels, five frames",
+      "image": {
+        "src": "media/bikes.svg",
+        "alt": "Nine wheels and five bike frames. They make 4 bikes. One wheel and one frame are left."
+      },
+      "body": "You have 9 wheels and 5 frames. How many bikes can you build? Four, and then the wheels run out. It does not help to order more frames."
+    },
+    {
+      "id": "limit",
+      "type": "text",
+      "title": "It stops the show",
+      "body": "In a reaction, it is the same. A **reactant** is a substance that goes into a reaction. The one that runs out first is the **limiting reactant**. It decides how much you get. The other one is *in excess*, and some of it is left over. The limiting one is not always the one with fewer grams, or even fewer moles. It depends on the recipe.",
+      "sources": ["os-yield"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "2 H₂ + O₂ → 2 H₂O. You have 6 moles of hydrogen and 4 moles of oxygen. How much water can form?",
+      "work": [
+        "With all the H₂: 6 moles give 6 moles of water.",
+        "With all the O₂: 4 moles would give 8 moles of water.",
+        "The smaller number wins, so hydrogen runs out first.",
+        "6 moles of H₂ use 3 moles of O₂. One mole of O₂ is left."
+      ],
+      "answer": "6 moles of water. Hydrogen is the limiting reactant.",
+      "sources": ["os-yield"]
+    },
+    {
+      "id": "try-limit",
+      "type": "check",
+      "title": "Which one stops it?",
+      "item": {
+        "id": "mgo-limit",
+        "type": "numeric",
+        "skills": ["science.matter.stoichiometry"],
+        "prompt": "2 Mg + O₂ → 2 MgO. A closed jar holds 5 moles of magnesium and 2 moles of oxygen. How many moles of MgO can form at most?",
+        "answer": 4,
+        "unit": "moles",
+        "hints": [
+          {
+            "text": "Work it out twice, once for each reactant. Then take the smaller result.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The Mg could give 5, but the O₂ gives only 4. One mole of Mg is left.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 5,
+            "feedback": "This would need 2.5 moles of oxygen."
+          },
+          {
+            "answer": 2,
+            "feedback": "Each O₂ gives *two* MgO."
+          },
+          {
+            "answer": 7,
+            "feedback": "Moles are not simply added."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "sandwich-limit",
+          "type": "choice",
+          "skills": ["science.matter.stoichiometry"],
+          "prompt": "A cheese sandwich takes 2 slices of bread and 1 slice of cheese. You have 14 slices of bread and 9 of cheese. What limits you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the bread"
+            },
+            {
+              "id": "b",
+              "text": "the cheese, because there are fewer slices of it",
+              "feedback": "How many sandwiches does each one allow?"
+            },
+            {
+              "id": "c",
+              "text": "neither, because there is enough of both",
+              "feedback": "Something is always left here. What is it?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How many sandwiches can you make from the bread? And from the cheese?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The bread is enough for 7 sandwiches, and the cheese for 9.",
+          "difficulty": 1.85,
+          "sources": ["os-yield"]
+        },
+        {
+          "id": "limit-grams",
+          "type": "choice",
+          "skills": ["science.matter.stoichiometry"],
+          "prompt": "N₂ + 3 H₂ → 2 NH₃. A tank holds 28 grams of N₂ and 4 grams of H₂. (N₂ is 28, and H₂ is 2.) What runs out first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the N₂, because there is only 1 mole of it, and 2 moles of H₂",
+              "feedback": "The recipe needs 3 moles of H₂ for each N₂."
+            },
+            {
+              "id": "b",
+              "text": "the H₂, because 1 mole of N₂ needs 3 moles, and there are 2"
+            },
+            {
+              "id": "c",
+              "text": "neither, because the masses on both sides of an equation are equal",
+              "feedback": "This is true for what has reacted. Is there enough of both?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Turn both into moles. Then look at the recipe.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "28 grams of N₂ are 1 mole. 4 grams of H₂ are 2 moles, which is less than 3.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "short-air",
+      "type": "text",
+      "title": "When oxygen runs short",
+      "body": "Sometimes a flame gets too little oxygen. Then a fuel such as propane also makes **carbon monoxide**, CO. You cannot see or smell this gas, and it can kill.\n\n*Stay safe*: never use a camping stove, a charcoal grill or a generator indoors, not even with open windows. Put a carbon monoxide alarm near every place where people sleep. Headache, dizziness, weakness and an upset stomach are warning signs. If you notice them, or if the alarm sounds, go outside at once and call for emergency help.",
+      "sources": ["cdc-co", "cpsc-co"]
+    },
+    {
+      "id": "yield",
+      "type": "text",
+      "title": "How well did it go?",
+      "body": "Even then, you seldom get all you could. Some sticks to the glass, and some reacts in another way. So chemists compare:\n\n**percent yield** = what you got ÷ what you could get, as a percent\n\nIf 50 grams were possible, and you got 40, the yield is 80%.",
+      "sources": ["os-yield"]
+    },
+    {
+      "id": "green",
+      "type": "text",
+      "title": "Less waste",
+      "body": "There is a second question: how much of what goes *in* ends up in the product at all? The pain medicine ibuprofen was first made in six steps. Only about 40% of the mass of the starting materials ended up in it. The rest was waste. In the 1990s, a new way with three steps brought it to about 80%. Less waste is good for the river *and* for the budget.",
+      "sources": ["os-yield"]
+    },
+    {
+      "id": "try-yield",
+      "type": "check",
+      "title": "Judge the result",
+      "item": {
+        "id": "yield-copper",
+        "type": "numeric",
+        "skills": ["science.matter.stoichiometry"],
+        "prompt": "By the equation, 25 grams of copper could form. A group gets 21 grams. What is the percent yield?",
+        "answer": 84,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Divide what they got by what they could get.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "21 ÷ 25 = 0.84, which is 84%.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 119,
+            "feedback": "You divided the other way around. A yield above 100% should make you suspicious."
+          },
+          {
+            "answer": 4,
+            "feedback": "This is what is missing, in grams."
+          },
+          {
+            "answer": 16,
+            "feedback": "This is the part that is missing, in percent."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "yield-easy",
+          "type": "numeric",
+          "skills": ["science.matter.stoichiometry"],
+          "prompt": "20 grams were possible, and you got 10 grams. What is the percent yield?",
+          "answer": 50,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Which part of 20 is 10?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10 ÷ 20 is one half.",
+          "difficulty": 1.85,
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "These are the grams. Turn them into a percent."
+            },
+            {
+              "answer": 200,
+              "feedback": "You divided the other way around."
+            }
+          ]
+        },
+        {
+          "id": "too-good",
+          "type": "choice",
+          "skills": ["science.matter.stoichiometry"],
+          "prompt": "A student dries a product and weighs it. The yield is 112%. What is the most likely reason?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The reaction went especially well, because it was warm that day.",
+              "feedback": "Can you get more than all the atoms allow?"
+            },
+            {
+              "id": "b",
+              "text": "Some new atoms formed during the reaction.",
+              "feedback": "In a chemical reaction, atoms are never made."
+            },
+            {
+              "id": "c",
+              "text": "There is still some water in the product."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What else could be on the scale?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "No reaction makes more than the limiting reactant allows. So something else was weighed as well.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your own limit",
+      "body": "A cook, a bike shop and a chemist all have a limiting part. What limits *you* this week: time, money, sleep, or something else? Would more of the others help?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Inside the nucleus”. In all of this, no atom ever changed. Is that always so?"
+    }
+  ]
+}

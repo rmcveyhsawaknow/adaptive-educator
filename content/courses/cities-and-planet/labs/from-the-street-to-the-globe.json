@@ -1,0 +1,575 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "from-the-street-to-the-globe",
+  "minutes": 40,
+  "title": "From the street to the globe",
+  "summary": "Test a street in the rain, find the best place for a hospital, catch a map that stretches the world, and sort how a region changes.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "geography.environment.sustainability",
+    "geography.maps.spatial-analysis",
+    "geography.maps.projections",
+    "geography.regions.region-change",
+    "geography.movement.population"
+  ],
+  "difficulty": 2.0,
+  "sources": ["fhwa", "usgs-maps", "nasa-aral"],
+  "goal": "Do parts 1 to 4 in order. The street is on its own stand, the globe is in the room, and all else is on the work table.\n\n1. *The street.* Cut it open. Set the step in which water soaks into the ground. Then set the largest share of covered ground at which no more than 30% of the rain runs off.\n2. *The hospital.* Three homes are at A4, E2 and F4 on the town map. Put them there. Then find a place for the hospital so that each home has at most 3 blocks to go. Distances count along the streets. (The town is made up.)\n3. *The map that stretches.* On a Mercator map, two ways look equally long: from pin A to pin B, and from pin C to pin D. Measure both with the thread on the globe. The thread shows the shortest way over the ground. Then set both number lines, in thousand kilometers, rounded.\n4. *A region changes.* A river moves away from a harbor town. (This town is made up.) Put each card on the chart of the kind of change that it shows.",
+  "materials": [
+    {
+      "id": "street",
+      "name": "City street",
+      "equipment": "study-model",
+      "model": "city-street"
+    },
+    {
+      "id": "globe",
+      "name": "Globe",
+      "equipment": "globe",
+      "values": {
+        "layers": 1
+      }
+    },
+    {
+      "id": "pin-a",
+      "name": "Pin A",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": 0,
+        "longitude": 10
+      }
+    },
+    {
+      "id": "pin-b",
+      "name": "Pin B",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": 0,
+        "longitude": 70
+      }
+    },
+    {
+      "id": "pin-c",
+      "name": "Pin C",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": 60,
+        "longitude": 10
+      }
+    },
+    {
+      "id": "pin-d",
+      "name": "Pin D",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": 60,
+        "longitude": 70
+      }
+    },
+    {
+      "id": "thread",
+      "name": "Red thread",
+      "equipment": "route"
+    },
+    {
+      "id": "line-ab",
+      "name": "Number line “A to B”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 12,
+        "step": 1,
+        "start": 0,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "line-cd",
+      "name": "Number line “C to D”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 12,
+        "step": 1,
+        "start": 0,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "town",
+      "name": "Town map",
+      "equipment": "town-map"
+    },
+    {
+      "id": "home-1",
+      "name": "Home 1",
+      "equipment": "town-house"
+    },
+    {
+      "id": "home-2",
+      "name": "Home 2",
+      "equipment": "town-house"
+    },
+    {
+      "id": "home-3",
+      "name": "Home 3",
+      "equipment": "town-house"
+    },
+    {
+      "id": "clinic",
+      "name": "Hospital",
+      "equipment": "town-hospital"
+    },
+    {
+      "id": "nature",
+      "name": "Chart “Nature”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "trade",
+      "name": "Chart “Trade”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "land",
+      "name": "Chart “Land use”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "c-sand",
+      "name": "Card “Sand fills the bay.”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-salt",
+      "name": "Card “Salt water gets into the wells.”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-ship",
+      "name": "Card “Ships sell their goods in another town.”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-buy",
+      "name": "Card “The town now buys fish from far away.”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-dock",
+      "name": "Card “The docks become a park.”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-field",
+      "name": "Card “Rice fields become pasture.”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "street-stage",
+      "title": "The street",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Cut the street open.",
+          "action": "set",
+          "target": "street",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open."
+        },
+        {
+          "id": "see-soak",
+          "instruction": "Set the step in which water soaks into the ground.",
+          "action": "set",
+          "target": "street",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "Go through the steps. Watch the rain garden.",
+          "feedback": "In this step, drops sink below the rain garden."
+        },
+        {
+          "id": "most-paved",
+          "instruction": "Set the largest share of covered ground at which no more than 30% of the rain runs off.",
+          "action": "set",
+          "target": "street",
+          "check": {
+            "type": "equals",
+            "property": "paved",
+            "value": 40
+          },
+          "hint": "Raise the share step by step, and read how much runs off.",
+          "feedback": "Is it 30% or less? Would one step more still be allowed?"
+        }
+      ]
+    },
+    {
+      "id": "town-stage",
+      "title": "The hospital",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-home-1",
+          "instruction": "Put home 1 on the town map.",
+          "action": "place",
+          "target": "home-1",
+          "to": "town",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Pick it up from the table, and put it on the map.",
+          "feedback": "It belongs on the town map."
+        },
+        {
+          "id": "home-1-down",
+          "instruction": "Move home 1 to row 4.",
+          "action": "set",
+          "target": "home-1",
+          "check": {
+            "type": "equals",
+            "property": "down",
+            "value": 4
+          },
+          "hint": "Row 1 is in the north, at the top.",
+          "feedback": "It should be in row 4."
+        },
+        {
+          "id": "put-home-2",
+          "instruction": "Put home 2 on the town map.",
+          "action": "place",
+          "target": "home-2",
+          "to": "town",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Pick it up from the table, and put it on the map.",
+          "feedback": "It belongs on the town map."
+        },
+        {
+          "id": "home-2-across",
+          "instruction": "Move home 2 to column E.",
+          "action": "set",
+          "target": "home-2",
+          "check": {
+            "type": "equals",
+            "property": "across",
+            "value": 5
+          },
+          "hint": "The columns go from A in the west to F in the east.",
+          "feedback": "It should be in column E."
+        },
+        {
+          "id": "home-2-down",
+          "instruction": "Move home 2 to row 2.",
+          "action": "set",
+          "target": "home-2",
+          "check": {
+            "type": "equals",
+            "property": "down",
+            "value": 2
+          },
+          "hint": "Row 1 is in the north, at the top.",
+          "feedback": "It should be in row 2."
+        },
+        {
+          "id": "put-home-3",
+          "instruction": "Put home 3 on the town map.",
+          "action": "place",
+          "target": "home-3",
+          "to": "town",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Pick it up from the table, and put it on the map.",
+          "feedback": "It belongs on the town map."
+        },
+        {
+          "id": "home-3-across",
+          "instruction": "Move home 3 to column F.",
+          "action": "set",
+          "target": "home-3",
+          "check": {
+            "type": "equals",
+            "property": "across",
+            "value": 6
+          },
+          "hint": "The columns go from A in the west to F in the east.",
+          "feedback": "It should be in column F."
+        },
+        {
+          "id": "home-3-down",
+          "instruction": "Move home 3 to row 4.",
+          "action": "set",
+          "target": "home-3",
+          "check": {
+            "type": "equals",
+            "property": "down",
+            "value": 4
+          },
+          "hint": "Row 1 is in the north, at the top.",
+          "feedback": "It should be in row 4."
+        },
+        {
+          "id": "put-clinic",
+          "instruction": "Put the hospital on the map.",
+          "action": "place",
+          "target": "clinic",
+          "to": "town",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Any free square will do at first. If you move it onto a taken square, the two change places.",
+          "feedback": "It belongs on the town map."
+        },
+        {
+          "id": "clinic-across",
+          "instruction": "Find the column for the hospital. Each home should have at most 3 blocks to go.",
+          "action": "set",
+          "target": "clinic",
+          "check": {
+            "type": "equals",
+            "property": "across",
+            "value": 4
+          },
+          "hint": "Look for a square between the three homes. Count the blocks along the streets to each home.",
+          "feedback": "From this column, one home always has more than 3 blocks to go. Which one?"
+        },
+        {
+          "id": "clinic-down",
+          "instruction": "Find the row for the hospital, by the same rule.",
+          "action": "set",
+          "target": "clinic",
+          "check": {
+            "type": "equals",
+            "property": "down",
+            "value": 4
+          },
+          "hint": "Move it one row at a time. After each move, count the blocks to each of the three homes.",
+          "feedback": "From this square, one home still has more than 3 blocks to go. Which one?"
+        },
+        {
+          "id": "three-blocks",
+          "instruction": "Look closely at the town map. Count the blocks from the hospital to each home.",
+          "action": "inspect",
+          "target": "town",
+          "check": {
+            "type": "range",
+            "property": "farthest-hospital",
+            "min": 1,
+            "max": 3
+          },
+          "hint": "Count the columns and the rows between the hospital and a home. Then add them.",
+          "feedback": "One home is still more than 3 blocks away. Move the hospital."
+        }
+      ]
+    },
+    {
+      "id": "globe-stage",
+      "title": "The map that stretches",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "ab-from",
+          "instruction": "Start the red thread at pin A.",
+          "action": "set",
+          "target": "thread",
+          "check": {
+            "type": "equals",
+            "property": "from",
+            "value": "pin-a"
+          },
+          "hint": "Choose the red thread, and set its start.",
+          "feedback": "It should start at pin A."
+        },
+        {
+          "id": "ab-to",
+          "instruction": "End it at pin B. Read how long it is.",
+          "action": "set",
+          "target": "thread",
+          "check": {
+            "type": "equals",
+            "property": "to",
+            "value": "pin-b"
+          },
+          "hint": "Set the end of the thread.",
+          "feedback": "It should end at pin B."
+        },
+        {
+          "id": "ab-line",
+          "instruction": "Set the line “A to B” to its length in thousand kilometers, rounded.",
+          "action": "set",
+          "target": "line-ab",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 7
+          },
+          "hint": "Divide the length by 1,000. Then round.",
+          "feedback": "Read the length again. How many thousands is it, rounded?"
+        },
+        {
+          "id": "cd-from",
+          "instruction": "Now start the thread at pin C.",
+          "action": "set",
+          "target": "thread",
+          "check": {
+            "type": "equals",
+            "property": "from",
+            "value": "pin-c"
+          },
+          "hint": "Change the start of the thread.",
+          "feedback": "It should start at pin C."
+        },
+        {
+          "id": "cd-to",
+          "instruction": "End it at pin D. Read how long it is.",
+          "action": "set",
+          "target": "thread",
+          "check": {
+            "type": "equals",
+            "property": "to",
+            "value": "pin-d"
+          },
+          "hint": "Change the end of the thread.",
+          "feedback": "It should end at pin D."
+        },
+        {
+          "id": "cd-line",
+          "instruction": "Set the line “C to D” to its length in thousand kilometers, rounded.",
+          "action": "set",
+          "target": "line-cd",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 3
+          },
+          "hint": "Divide the length by 1,000. Then round.",
+          "feedback": "Read the length again. How many thousands is it, rounded?"
+        }
+      ]
+    },
+    {
+      "id": "region-stage",
+      "title": "A region changes",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "sort-sand",
+          "instruction": "Which kind of change does “Sand fills the bay.” show? Put it on that chart.",
+          "action": "place",
+          "target": "c-sand",
+          "to": "nature",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about nature, about buying and selling, or about what the land is used for?",
+          "feedback": "Read the card again. Is it about nature, about buying and selling, or about what the land is used for?"
+        },
+        {
+          "id": "sort-salt",
+          "instruction": "Which kind of change does “Salt water gets into the wells.” show? Put it on that chart.",
+          "action": "place",
+          "target": "c-salt",
+          "to": "nature",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about nature, about buying and selling, or about what the land is used for?",
+          "feedback": "Read the card again. Is it about nature, about buying and selling, or about what the land is used for?"
+        },
+        {
+          "id": "sort-ship",
+          "instruction": "Which kind of change does “Ships sell their goods in another town.” show? Put it on that chart.",
+          "action": "place",
+          "target": "c-ship",
+          "to": "trade",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about nature, about buying and selling, or about what the land is used for?",
+          "feedback": "Read the card again. Is it about nature, about buying and selling, or about what the land is used for?"
+        },
+        {
+          "id": "sort-buy",
+          "instruction": "Which kind of change does “The town now buys fish from far away.” show? Put it on that chart.",
+          "action": "place",
+          "target": "c-buy",
+          "to": "trade",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about nature, about buying and selling, or about what the land is used for?",
+          "feedback": "Read the card again. Is it about nature, about buying and selling, or about what the land is used for?"
+        },
+        {
+          "id": "sort-dock",
+          "instruction": "Which kind of change does “The docks become a park.” show? Put it on that chart.",
+          "action": "place",
+          "target": "c-dock",
+          "to": "land",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about nature, about buying and selling, or about what the land is used for?",
+          "feedback": "Read the card again. Is it about nature, about buying and selling, or about what the land is used for?"
+        },
+        {
+          "id": "sort-field",
+          "instruction": "Which kind of change does “Rice fields become pasture.” show? Put it on that chart.",
+          "action": "place",
+          "target": "c-field",
+          "to": "land",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about nature, about buying and selling, or about what the land is used for?",
+          "feedback": "Read the card again. Is it about nature, about buying and selling, or about what the land is used for?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 40,
+    "passScore": 0.7
+  }
+}

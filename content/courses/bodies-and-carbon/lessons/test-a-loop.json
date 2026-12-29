@@ -1,0 +1,305 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "test-a-loop",
+  "title": "Test a loop",
+  "summary": "Plan an investigation of a feedback loop, and judge how good its data is.",
+  "skills": ["science.life.homeostasis"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-positive",
+        "type": "choice",
+        "skills": ["science.life.homeostasis"],
+        "prompt": "What do all examples of positive feedback have in common?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They are good for the person.",
+            "feedback": "Heat stroke is not."
+          },
+          {
+            "id": "b",
+            "text": "They keep a value in the body close to its set point.",
+            "feedback": "That is what negative feedback does."
+          },
+          {
+            "id": "c",
+            "text": "A change leads to more of the same change."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Think of the howl of the loudspeaker.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "So they need a clear end.",
+        "difficulty": 1.7,
+        "sources": ["sp-homeostasis"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two or ten?",
+      "body": "“After sports, my heart goes back to normal in two minutes,” says one student. “Mine needs ten,” says another. How would you find out who is right?"
+    },
+    {
+      "id": "question",
+      "type": "text",
+      "title": "A question, and what to expect",
+      "body": "Start with a question that data can answer: *How long does it take until the pulse is back near its resting value after two minutes of steps?* The heart is an effector. In exercise it beats faster, so that the muscles get more oxygen. If a loop controls it, the pulse should go up during the exercise, and then come *back* when the muscles need less."
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "Five things to decide",
+      "body": "Then plan:\n\n- *What do you change?* Exercise or rest.\n- *What do you measure?* The pulse, in beats a minute. When, and how often?\n- *What do you keep the same?* The person, the steps, the speed, the time of day.\n- *How many times?* At least three tries, and more than one person.\n- *What do you compare with?* The pulse at rest, *before* the exercise."
+    },
+    {
+      "id": "data",
+      "type": "image",
+      "title": "Look for the pattern",
+      "image": {
+        "src": "media/pulse-data.svg",
+        "alt": "Pulse after a run, in beats a minute, at 0, 1, 2, 3, 4 minutes. Try 1: 144, 112, 92, 80, 74. Try 2: 150, 116, 95, 83, 75. Try 3: 147, 120, 95, 80, 76."
+      },
+      "body": "Here is a made-up set of data for one student. At rest, the pulse was 72. In all three tries it falls quickly at first, and then more slowly. After 4 minutes, it is near 72. This fits with a loop that controls the heart. It does not prove it alone."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What is the mean pulse of the three tries after 1 minute? How far apart are they?",
+      "work": [
+        "Add: 112 + 116 + 120 = 348.",
+        "Divide by 3: 348 ÷ 3 = 116. (It is also the middle value here, but only by chance.)",
+        "The highest minus the lowest: 120 − 112 = 8."
+      ],
+      "answer": "The mean is 116 beats a minute, and the tries are 8 beats apart."
+    },
+    {
+      "id": "try-data",
+      "type": "check",
+      "title": "Work with the data",
+      "item": {
+        "id": "mean-three",
+        "type": "numeric",
+        "skills": ["science.life.homeostasis"],
+        "prompt": "Look at the table. What is the mean pulse after 3 minutes, in beats a minute?",
+        "image": {
+          "src": "media/pulse-data.svg",
+          "alt": "Pulse after a run, in beats a minute, at 0, 1, 2, 3, 4 minutes. Try 1: 144, 112, 92, 80, 74. Try 2: 150, 116, 95, 83, 75. Try 3: 147, 120, 95, 80, 76."
+        },
+        "answer": 81,
+        "hints": [
+          {
+            "text": "Take the column for minute 3. Add the three values, and divide.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "80 + 83 + 80 = 243, and 243 ÷ 3 = 81.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 243,
+            "feedback": "This is the sum. Divide it by 3."
+          },
+          {
+            "answer": 94,
+            "feedback": "This is the mean for minute 2."
+          },
+          {
+            "answer": 75,
+            "feedback": "This is the mean for minute 4."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "range-zero",
+          "type": "numeric",
+          "skills": ["science.life.homeostasis"],
+          "prompt": "Look at the table. At minute 0, how many beats lie between the highest and the lowest try?",
+          "image": {
+            "src": "media/pulse-data.svg",
+            "alt": "Pulse after a run, in beats a minute, at 0, 1, 2, 3, 4 minutes. Try 1: 144, 112, 92, 80, 74. Try 2: 150, 116, 95, 83, 75. Try 3: 147, 120, 95, 80, 76."
+          },
+          "answer": 6,
+          "hints": [
+            {
+              "text": "Find the highest and the lowest value in the column for minute 0.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "150 − 144 = 6.",
+          "difficulty": 1.25,
+          "mistakes": [
+            {
+              "answer": 147,
+              "feedback": "This is the mean."
+            },
+            {
+              "answer": 3,
+              "feedback": "Compare the highest with the *lowest*."
+            }
+          ]
+        },
+        {
+          "id": "what-shows-loop",
+          "type": "choice",
+          "skills": ["science.life.homeostasis"],
+          "prompt": "Which part of the data fits a *feedback loop* best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The pulse is 144 beats a minute or higher right after the run.",
+              "feedback": "This shows that exercise has an effect. What shows the way back?"
+            },
+            {
+              "id": "b",
+              "text": "The pulse always comes back to near its resting value."
+            },
+            {
+              "id": "c",
+              "text": "Try 2 has the highest pulse at the start.",
+              "feedback": "This tells about one try, not about a loop."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does negative feedback do with a change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The heart is an effector. When the muscles need less, the loop slows it down again. The return fits negative feedback.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "type": "text",
+      "title": "What could be wrong?",
+      "body": "Good scientists also say what their data can’t show. A finger on the wrist can miscount by a few beats. If you count for 15 seconds and multiply by 4, a mistake of 1 beat becomes 4. One student is not all people. And the test must be safe and free: nobody has to take part, and anyone can stop at any time. People with a heart or breathing problem should not do it without asking a doctor."
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Make the plan better",
+      "item": {
+        "id": "improve-plan",
+        "type": "choice",
+        "skills": ["science.life.homeostasis"],
+        "prompt": "A group measures the pulse of one student once, right after a run. Then they write: “A loop brings the pulse back.” What is the most important thing to add?",
+        "options": [
+          {
+            "id": "a",
+            "text": "measure at rest, and several times after the run"
+          },
+          {
+            "id": "b",
+            "text": "let the student run until they can’t go on",
+            "feedback": "This is not safe. And does it show the way back?"
+          },
+          {
+            "id": "c",
+            "text": "write the result in larger letters on the poster",
+            "feedback": "What data is missing to show that something comes *back*?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What do you need to know to see that something comes back?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without a value at rest and values after the run, nobody can see a return.",
+        "difficulty": 1.75
+      },
+      "others": [
+        {
+          "id": "keep-same",
+          "type": "choice",
+          "skills": ["science.life.homeostasis"],
+          "prompt": "You compare how fast the pulse falls when you sit and when you walk slowly. What should stay the same?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the way of resting",
+              "feedback": "This is what you want to compare."
+            },
+            {
+              "id": "b",
+              "text": "nothing, because each try is new",
+              "feedback": "Then you could not tell what made the difference."
+            },
+            {
+              "id": "c",
+              "text": "the exercise before the rest"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do you change on purpose? What not?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Then a difference comes from the way of resting.",
+          "difficulty": 1.3
+        },
+        {
+          "id": "count-longer",
+          "type": "choice",
+          "skills": ["science.life.homeostasis"],
+          "prompt": "A student counts beats for 10 seconds and multiplies by 6. Another counts for 30 seconds and multiplies by 2. Both miscount by 1 beat. What is true?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Both results are wrong by 1 beat a minute.",
+              "feedback": "The mistake gets multiplied, too."
+            },
+            {
+              "id": "b",
+              "text": "The first is off by 6 beats a minute, and the second by 2."
+            },
+            {
+              "id": "c",
+              "text": "The first is better, because it takes less time.",
+              "feedback": "Which mistake gets larger?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Multiply the mistake, too.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The mistake grows with the number that you multiply by. But in 30 seconds the pulse already falls. So there is a trade-off.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "task",
+      "type": "text",
+      "title": "Your own test",
+      "body": "Plan your own test: how does your breathing change after two minutes of movement that suits you, such as stairs, dancing or pushing a wheelchair? Write down the five things to decide, and one limit. Then try it if you are healthy and an adult agrees. What surprised you?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The travels of a carbon atom”. We go from your body to the whole planet."
+    }
+  ]
+}

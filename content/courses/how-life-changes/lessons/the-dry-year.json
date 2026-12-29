@@ -1,0 +1,265 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-dry-year",
+  "title": "The dry year",
+  "summary": "Explain how a population changes when some survive more often.",
+  "skills": ["science.life.natural-selection"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-square",
+        "type": "choice",
+        "skills": ["science.life.inheritance"],
+        "prompt": "Two plants with Rr are crossed. What fraction of the offspring will probably be rr?",
+        "options": [
+          {
+            "id": "a",
+            "text": "half",
+            "feedback": "Half are Rr."
+          },
+          {
+            "id": "b",
+            "text": "a quarter"
+          },
+          {
+            "id": "c",
+            "text": "three quarters",
+            "feedback": "Three quarters have at least one R."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of the four boxes.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One of the four boxes in the square is rr.",
+        "difficulty": 1.4
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "No rain",
+      "body": "Daphne Major is a tiny island in the Pacific Ocean. Small birds called ground finches live there and eat seeds. Two scientists, Rosemary and Peter Grant, measured their beaks for many years. In 1977, there was almost no rain. What happened next surprised many people.",
+      "sources": ["pbs-finch", "ou-finch"]
+    },
+    {
+      "id": "variation",
+      "type": "text",
+      "title": "Not all alike",
+      "body": "Finches of one species are not all alike. Some have a deep, strong beak, and some have a small one. Such differences are called **variation**. The Grants also knew that young birds take after their parents. So the size of the beak is **inherited**: it is passed on with the genes.",
+      "sources": ["ou-finch"]
+    },
+    {
+      "id": "data",
+      "type": "image",
+      "title": "Before and after",
+      "image": {
+        "src": "media/finch-data.svg",
+        "alt": "A table of the mean beak depth. All birds before the drought: 9.2 mm. Birds that survived and had young: 9.9 mm. Their young: 9.7 mm."
+      },
+      "body": "In the drought, small, soft seeds soon ran out. Large, hard seeds were left. Birds with deep beaks could crack them. Many birds with small beaks starved. Look at the data. Beak *depth* is the height of the beak from top to bottom. No beak had grown. The mean went up because more birds with deep beaks had survived. Their young had deep beaks, too.",
+      "sources": ["ou-finch", "pbs-finch"]
+    },
+    {
+      "id": "steps",
+      "type": "text",
+      "title": "Three things it needs",
+      "body": "In the next years, the survivors had young. These inherited deep beaks. So the *population* had changed. This is **natural selection**. It needs three things. There is variation in a trait. The trait is inherited. And those with one form survive and have young more often.",
+      "sources": ["ou-finch", "pbs-finch"]
+    },
+    {
+      "id": "not-try",
+      "type": "text",
+      "title": "Nobody tries",
+      "body": "No bird grew a deeper beak because it needed one. Each bird kept the beak it had. The *share* of deep beaks grew, because the others died more often. A single bird does not evolve. The population does.",
+      "sources": ["ou-finch"]
+    },
+    {
+      "id": "adaptation",
+      "type": "text",
+      "title": "It depends on the place",
+      "body": "An inherited trait that helps a living thing to survive and have young in its place is an **adaptation**. “Helps” depends on the place and the time. Later, large seeds became rare on the island. Then smaller beaks did better.",
+      "sources": ["pbs-finch"]
+    },
+    {
+      "id": "mice",
+      "type": "image",
+      "title": "Dark rock, light rock",
+      "image": {
+        "src": "media/two-grounds.svg",
+        "alt": "Two grounds, one of dark lava and one of light rock. On each sits a dark mouse and a light mouse. The mouse that matches is hard to see."
+      },
+      "body": "Rock pocket mice live in deserts of the Southwest. On dark lava, most are dark. On light rock, most are light. Owls hunt mice. Tests with another kind of mouse showed that owls can tell dark from light fur, even at night. So scientists think that owls shaped these mice, too.",
+      "sources": ["nachman"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Use natural selection to explain why most mice on dark lava are dark.",
+      "work": [
+        "Variation: some mice were born dark, and some light.",
+        "Survival: owls probably saw the light ones more easily on dark lava. So more dark ones lived and had young.",
+        "Inheritance: their young were often dark, too."
+      ],
+      "answer": "From generation to generation, the share of dark mice grew."
+    },
+    {
+      "id": "try-explain",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "why-thick-fur",
+        "type": "choice",
+        "skills": ["science.life.natural-selection"],
+        "prompt": "Over many cold centuries, the foxes of a region got thicker fur. Which explanation is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Each fox grew thicker fur because it was cold, and passed that on.",
+            "feedback": "What a fox gets in its life does not change its genes."
+          },
+          {
+            "id": "b",
+            "text": "Foxes with thick fur survived more often, and their young inherited it."
+          },
+          {
+            "id": "c",
+            "text": "The foxes knew that they needed thick fur, and changed their genes.",
+            "feedback": "Nobody can change genes by wanting to."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who had more young: foxes with thin fur, or with thick fur?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They had more young, and these inherited the thick fur.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "three-things",
+          "type": "choice",
+          "skills": ["science.life.natural-selection"],
+          "prompt": "All the snails of a pond have exactly the same genes for their shells. Birds eat many of them. Can natural selection change the shells?",
+          "options": [
+            {
+              "id": "a",
+              "text": "No, there is no inherited variation."
+            },
+            {
+              "id": "b",
+              "text": "Yes, the birds choose the best ones.",
+              "feedback": "If all are alike in their genes, there are no “best ones” to pass on."
+            },
+            {
+              "id": "c",
+              "text": "Yes, the snails will grow harder shells to be safe.",
+              "feedback": "Snails cannot decide that."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which of the three things is missing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Selection needs differences that are passed on.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "wet-years",
+          "type": "choice",
+          "skills": ["science.life.natural-selection"],
+          "prompt": "After the drought come very wet years. Small, soft seeds are plentiful, and large seeds are rare. Finches with small beaks eat small seeds faster. What do you expect?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The mean beak depth keeps growing.",
+              "feedback": "What helped in the dry year may not help now."
+            },
+            {
+              "id": "b",
+              "text": "The birds with deep beaks make their beaks smaller.",
+              "feedback": "A bird keeps the beak it has."
+            },
+            {
+              "id": "c",
+              "text": "The mean beak depth falls."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which birds find food easily now?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Now small beaks help. These birds have more young, and the mean moves back.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "In the right order",
+      "item": {
+        "id": "drought-order",
+        "type": "order",
+        "skills": ["science.life.natural-selection"],
+        "prompt": "Put the story of the finches in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Birds differ in the size of their beaks."
+          },
+          {
+            "id": "b",
+            "text": "A drought leaves mostly large, hard seeds."
+          },
+          {
+            "id": "c",
+            "text": "More birds with deep beaks survive."
+          },
+          {
+            "id": "d",
+            "text": "They pass deep beaks on to their young."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What must be there *before* the drought?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Variation comes first. Then come survival and inheritance.",
+        "difficulty": 1.15,
+        "sources": ["ou-finch", "pbs-finch"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A lifter trains for years and gets huge muscles. Will the lifter’s children be born with huge muscles? Explain why or why not."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Moths and percentages”. How fast can a population change?"
+    }
+  ]
+}

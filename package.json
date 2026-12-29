@@ -1,0 +1,59 @@
+{
+  "name": "adaptive-educator",
+  "version": "0.0.1",
+  "description": "An adaptive learning experience for all ages that runs in the browser.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "build": "tsc --noEmit && vite build",
+    "build:portable": "npm run build && node scripts/build-portable.ts",
+    "check:hosts": "node scripts/check-hosts.ts",
+    "check:size": "node scripts/check-size.ts",
+    "check:assets": "node scripts/check-assets.ts",
+    "check:reviews": "node scripts/check-reviews.ts",
+    "assets": "node scripts/build-assets.ts",
+    "preview": "vite preview",
+    "board": "node scripts/project-board.ts",
+    "wiki:pictures": "node scripts/wiki-pictures.ts",
+    "content:check": "node scripts/content-check.ts",
+    "content:new": "node scripts/content-new.ts",
+    "content:lint": "node scripts/content-lint.ts",
+    "content:coverage": "node scripts/content-coverage.ts",
+    "content:states": "node scripts/content-states.ts",
+    "content:schema": "node scripts/content-schema.ts",
+    "format": "prettier --write src tests browser scripts content art docs/design/reference *.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rmcveyhsawaknow/adaptive-educator.git"
+  },
+  "homepage": "https://rmcveyhsawaknow.github.io/adaptive-educator/",
+  "dependencies": {
+    "@fontsource/andika": "6.0.1",
+    "idb": "8.0.4",
+    "katex": "0.19.4",
+    "three": "0.187.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "@playwright/test": "1.63.0",
+    "@types/node": "26.6.12",
+    "@types/three": "0.187.0",
+    "fake-indexeddb": "6.2.9",
+    "meshoptimizer": "1.3.0",
+    "prettier": "3.10.3",
+    "sharp": "0.35.6",
+    "typescript": "7.1.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-city-changes-a-place",
+  "title": "A city changes a place",
+  "summary": "Judge what building does to nature and to the life of a neighborhood.",
+  "skills": ["geography.environment.sustainability"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ground",
+        "type": "choice",
+        "skills": ["geography.environment.sustainability"],
+        "prompt": "What happens to the rain when a forest becomes a parking lot?",
+        "options": [
+          {
+            "id": "a",
+            "text": "More runs off, and less soaks in."
+          },
+          {
+            "id": "b",
+            "text": "Less runs off, and more soaks in.",
+            "feedback": "It is the other way around."
+          },
+          {
+            "id": "c",
+            "text": "Nothing changes, because the rain is the same.",
+            "feedback": "The ground is not the same."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What can water do on asphalt?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "About half of the rain soaks in on natural ground, and far less on asphalt.",
+        "difficulty": 2.0,
+        "sources": ["fhwa"]
+      }
+    },
+    {
+      "id": "sinking",
+      "type": "text",
+      "title": "The city that sinks",
+      "body": "*Mexico City* stands on the bed of an old lake. The city has about 20 million people, and it pumps much of its water from the ground. Without the water, and under the weight of the city, the old lake bed is pressed together. The city *sinks*. Between October 2025 and January 2026, some parts sank by more than 2 centimeters (over half an inch) a month. Roads, houses, water pipes and the subway crack.",
+      "sources": ["nasa-mexico"]
+    },
+    {
+      "id": "heat",
+      "type": "text",
+      "title": "The city that heats up",
+      "body": "*Cities are warmer.* Roofs and streets take in the heat of the sun, and few trees give shade. By day, a city is about 1 to 7 °F (0.5 to 4 °C) warmer than the land around it. This is a **heat island**.\n\n*Medellín* in Colombia planted 30 green corridors with trees along its roads and rivers. The city says that they cut the extra heat by 2 °C (3.6 °F). But hills where poorer families live still have few trees.",
+      "sources": ["epa-heat", "wef-medellin"]
+    },
+    {
+      "id": "culture",
+      "type": "text",
+      "title": "The road through Rondo",
+      "body": "*A place is also its people.* Rondo was the largest Black neighborhood of St. Paul, Minnesota. In the 1950s and 1960s, a highway was built through it. About 600 families lost their homes. The neighbors fought, and they stopped a plan to build a part of the road high above the street.",
+      "sources": ["mnhs-rondo"]
+    },
+    {
+      "id": "judge",
+      "type": "text",
+      "title": "Four questions",
+      "body": "So when you judge a **settlement**, a place where people live, ask four questions.\n\n1. What does it do to land, water, air and heat?\n2. What does it do to the people who already live there, and to their way of life?\n3. Who gains, and who pays?\n4. Can it go on for a long time? What can go on without using up its base is **sustainable**."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A town wants to build 400 homes on a wetland where families have gathered wild rice for generations. Judge the plan. (This example is made up.)",
+      "work": [
+        "Nature: The wetland holds storm water. Without it, floods get worse.",
+        "People: The families lose a harvest that is part of their culture.",
+        "Gain and cost: 400 families get homes. Others pay with floods and a lost tradition.",
+        "Time: A wetland can’t be bought back."
+      ],
+      "answer": "The need for homes is real, but this site costs too much. The town could build higher homes near the train station, and ask the families before it plans."
+    },
+    {
+      "id": "try-effects",
+      "type": "check",
+      "title": "What kind of effect?",
+      "item": {
+        "id": "nature-or-culture",
+        "type": "match",
+        "skills": ["geography.environment.sustainability"],
+        "prompt": "A dam is built, and a valley fills with water. Match each effect with its kind.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Fish can no longer swim up the river.",
+            "right": "effect on nature"
+          },
+          {
+            "id": "p2",
+            "left": "An old market town and its graves lie under water.",
+            "right": "effect on culture"
+          },
+          {
+            "id": "p3",
+            "left": "A city gets power without coal.",
+            "right": "gain for many people"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it about animals and plants, about a way of life, or about a benefit?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One project can have all three at once.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "why-sinks",
+          "type": "choice",
+          "skills": ["geography.environment.sustainability"],
+          "prompt": "Mexico City sinks, partly because of its own weight. What is the other main cause?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It pumps water out of the ground below it."
+            },
+            {
+              "id": "b",
+              "text": "Its houses are very old and have not been repaired.",
+              "feedback": "The age of a house does not press the ground together."
+            },
+            {
+              "id": "c",
+              "text": "The sea rises around it.",
+              "feedback": "It lies high above the sea."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the city take out of the ground?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "When the water is gone, the weight of the city presses the old lake bed together.",
+          "difficulty": 1.55,
+          "sources": ["nasa-mexico"]
+        },
+        {
+          "id": "who-gets-trees",
+          "type": "choice",
+          "skills": ["geography.environment.sustainability"],
+          "prompt": "A city plants 10,000 trees, all in its rich center. Which question is still open?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Do trees really give shade on a hot summer day?",
+              "feedback": "They do."
+            },
+            {
+              "id": "b",
+              "text": "Do those who suffer most from the heat get any?"
+            },
+            {
+              "id": "c",
+              "text": "Do trees need water?",
+              "feedback": "They do, but this does not tell who gains."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who gains, and who does not?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A project can be good for nature and still leave people out.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-judge",
+      "type": "check",
+      "title": "Judge a plan",
+      "item": {
+        "id": "sustainable-plan",
+        "type": "choice",
+        "skills": ["geography.environment.sustainability"],
+        "prompt": "A desert town needs more water for new homes. Which plan can go on the longest?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pump the old groundwater faster.",
+            "feedback": "It will run out, and the ground may sink."
+          },
+          {
+            "id": "b",
+            "text": "Clean used water and use it again."
+          },
+          {
+            "id": "c",
+            "text": "Let each new home dig its own well.",
+            "feedback": "All wells drink from the same water."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which plan does not use something up?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It does not use up the base that the town lives on.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "ask-first",
+          "type": "choice",
+          "skills": ["geography.environment.sustainability"],
+          "prompt": "A highway is planned through an old neighborhood. What should come first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "tear down the houses, and explain later",
+              "feedback": "Then it is too late."
+            },
+            {
+              "id": "b",
+              "text": "ask the people who live there"
+            },
+            {
+              "id": "c",
+              "text": "order the asphalt",
+              "feedback": "First find out what the road would do to people."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who would lose the most?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They know what the place means, and they would pay the highest price.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "full-judgment",
+          "type": "choice",
+          "skills": ["geography.environment.sustainability"],
+          "prompt": "Which judgment of a new airport is the most complete?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It brings 3,000 jobs, so it is good.",
+              "feedback": "What about nature and neighbors?"
+            },
+            {
+              "id": "b",
+              "text": "It is loud, so it is bad.",
+              "feedback": "What about the jobs?"
+            },
+            {
+              "id": "c",
+              "text": "It brings jobs, but noise and lost farmland hit two villages."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one answers the most of the four questions?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It names a gain, two costs, and who pays them. Then people can weigh them.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try",
+      "type": "text",
+      "title": "Your area",
+      "body": "Choose one change in your area: a new store, a road or a park. Answer the four questions in one sentence each."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The sea that went away”. This time, a whole region changes."
+    }
+  ]
+}

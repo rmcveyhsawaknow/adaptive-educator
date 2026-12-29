@@ -1,0 +1,218 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "search-and-sort",
+  "title": "Search and sort",
+  "summary": "Find sources with good search words, and choose the ones to trust.",
+  "skills": ["ela.writing.research"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-plan",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.plan-inquiry"],
+        "prompt": "Big question: “Should our town keep its old cinema?” Which small question can the records of the cinema answer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Is an old cinema more beautiful than a new one?",
+            "feedback": "Can a record tell you what is beautiful?"
+          },
+          {
+            "id": "b",
+            "text": "Would people in the town miss the cinema if it closed?",
+            "feedback": "Whom would you have to ask about that?"
+          },
+          {
+            "id": "c",
+            "text": "How many tickets were sold in each year?"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What would a cinema write down?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Tickets are counted, so the records can answer it. For the other two questions you need people.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Millions of pages",
+      "body": "Mateo types “trees” into a search tool. He gets millions of pages, from garden shops to family trees. None of the first ten helps. What went wrong?"
+    },
+    {
+      "id": "words",
+      "type": "image",
+      "title": "Good search words",
+      "image": {
+        "src": "media/search-words.svg",
+        "alt": "Three searches. “trees”: too much. “birch, May, our street”: too little. “city trees cool air”: a good start."
+      },
+      "body": "**Search terms** are the words that you type into a search. Leave out small words like “the” and “how”. If you find too much, add a word. If you find too little, take one away.",
+      "sources": ["iu-search", "unr-search"]
+    },
+    {
+      "id": "tricks",
+      "type": "text",
+      "title": "When you are stuck",
+      "body": "Three more tricks:\n\n- Try a word that means the same: *cool*, *heat*, *temperature*.\n\n- Put quotation marks around words that belong together: “urban heat”. Then many search tools look for exactly these words, side by side.\n\n- Learn from what you find. Scientists write “heat island” for a city that is hotter than the land around it. Now you have a better term.",
+      "sources": ["iu-search", "epa-heat"]
+    },
+    {
+      "id": "trust",
+      "type": "text",
+      "title": "Can you trust it?",
+      "body": "Next, sort what you found. For each source, ask two things. Is it **credible**: does the writer know the subject, and do they want to sell you something? Is it **accurate**: does it say where its facts come from, is it recent enough, and do others say the same?"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Three pages, one question",
+      "problem": "You want to know: “How much do trees cool a city?” You find three pages. Which one do you use?",
+      "work": [
+        "*A shop for young trees* says: “Trees make your street 20 degrees cooler!” The shop sells trees, and it names no source.",
+        "*A blog* tells how nice it is under an oak tree. That is true for the writer, but nothing was measured.",
+        "*The US Environmental Protection Agency* (EPA) names a review of 308 studies. On average, city forests were about 3 °F (1.6 °C) cooler than parts of a city without green."
+      ],
+      "answer": "Use the page of the EPA. It names its studies, and it has no trees to sell. Then look for a second source.",
+      "sources": ["epa-trees"]
+    },
+    {
+      "id": "questions",
+      "type": "text",
+      "title": "New questions",
+      "body": "A good answer brings new questions. City *forests* are cooler. But what about one row of trees on a street? And how many years does a young tree need before it gives much shade? Write such questions down. They tell you where to look next."
+    },
+    {
+      "id": "try-search",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "which-page",
+        "type": "choice",
+        "skills": ["ela.writing.research"],
+        "prompt": "You need to know how much sleep people of your age need. Which page is the most credible?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A shop that sells beds and explains why you need a new one",
+            "feedback": "What does the shop want from you?"
+          },
+          {
+            "id": "b",
+            "text": "A post by a student who sleeps five hours and feels fine",
+            "feedback": "That is one person. What about all the others?"
+          },
+          {
+            "id": "c",
+            "text": "A children’s hospital that names the studies it used"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who knows the subject, and shows where the facts come from?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The hospital knows the subject, and you can check its studies.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "bees-search",
+          "type": "choice",
+          "skills": ["ela.writing.research"],
+          "prompt": "You ask: “Can honey bees live well on the roofs of a city?” Your search “bees” gives millions of pages. What do you try next?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“bees bees bees”",
+              "feedback": "The same word again finds the same pages."
+            },
+            {
+              "id": "b",
+              "text": "“honey bees city roofs”"
+            },
+            {
+              "id": "c",
+              "text": "“can they live well there”",
+              "feedback": "Which of these words tells the search tool about bees or roofs?"
+            },
+            {
+              "id": "d",
+              "text": "“animals”",
+              "feedback": "Would that give you fewer pages, or more?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which words in your question carry its meaning?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It has the words that matter most in your question, and leaves out the small ones.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "new-question",
+          "type": "choice",
+          "skills": ["ela.writing.research"],
+          "prompt": "You ask: “Why did the frogs leave our pond?” A biologist writes that frogs in ponds like yours often leave when the water gets too warm. Which **new** question moves your research forward best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "How warm has our pond been in the last few summers?"
+            },
+            {
+              "id": "b",
+              "text": "What do frogs eat, where do they sleep, and how long do they live?",
+              "feedback": "That is about frogs. Does it help you to find out why they left?"
+            },
+            {
+              "id": "c",
+              "text": "Why did the frogs leave our pond?",
+              "feedback": "That is the question you started with. What does the biologist’s answer make you want to know?"
+            },
+            {
+              "id": "d",
+              "text": "Do other animals like warm water?",
+              "feedback": "What do you need to know about your own pond?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How could you test if the biologist’s reason fits your pond?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The source gives a possible reason. The new question tests if it is true for your pond.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "You find two pages with the same number, and one has copied it from the other. Do you now have two sources?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You have good sources. How do you use them without copying? That is next."
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "travels-of-a-carbon-atom",
+  "title": "The travels of a carbon atom",
+  "summary": "Follow carbon between air, living things, ocean, and rocks.",
+  "skills": ["science.life.carbon-cycle"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-test",
+        "type": "choice",
+        "skills": ["science.life.homeostasis"],
+        "prompt": "You want to show that the pulse *comes back* after exercise. What do you need?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the pulse of a very fast runner, measured one time at the finish",
+            "feedback": "One value can’t show a way back."
+          },
+          {
+            "id": "b",
+            "text": "the pulse at rest, and several values after the exercise"
+          },
+          {
+            "id": "c",
+            "text": "the highest pulse that a person can reach",
+            "feedback": "This is one value. What shows the way back?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What must you know to see a return?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You compare the later values with the value at rest.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "An old atom in your thumb",
+      "body": "There is a carbon atom in your thumb. Before that, it may have been in a leaf of rice, or in the shell of a snail. It may even have been in the breath of a dinosaur. How can one atom get around so much?"
+    },
+    {
+      "id": "spheres",
+      "type": "image",
+      "title": "Four stores",
+      "image": {
+        "src": "media/spheres.svg",
+        "alt": "Four boxes: air, living things, ocean, rocks and soil. Arrows go both ways between the first three. Others lead into the rocks and soil, and one to the air."
+      },
+      "body": "Atoms do not wear out. Carbon moves between four large stores: the *air*, the *living things*, the *water*, and the *rocks and soil*. A store is called a **reservoir**. The whole path is the **carbon cycle**.",
+      "sources": ["noaa-cycle"]
+    },
+    {
+      "id": "two-reactions",
+      "type": "text",
+      "title": "In and out",
+      "body": "Two reactions do most of the work between air and living things:\n\n- *Photosynthesis*: carbon dioxide + water + light energy → sugar + oxygen. It takes carbon *out* of the air.\n- *Cellular respiration*: sugar + oxygen → carbon dioxide + water + energy for the cell. It puts carbon *back*.\n\nPlants do both. Algae and water plants do, too, but they take carbon dioxide from the water. Animals eat plants, and so they get carbon in their food.",
+      "sources": ["nasa-carbon", "noaa-cycle"]
+    },
+    {
+      "id": "decomposers",
+      "type": "text",
+      "title": "Nothing is wasted",
+      "body": "And what about dead leaves and dead animals? *Decomposers*, such as fungi and bacteria, use them as food. They respire, too. So most of that carbon goes back into the air.",
+      "sources": ["noaa-cycle"]
+    },
+    {
+      "id": "water-rock",
+      "type": "text",
+      "title": "The slow way",
+      "body": "Carbon dioxide also dissolves in the ocean, and comes out again. Many sea animals build shells from carbon in the water. Over a very long time, shells can turn into limestone. Some dead plants and tiny sea life were buried without oxygen. Over millions of years, they became coal, oil and gas. These are **fossil fuels**.",
+      "sources": ["nasa-carbon", "noaa-cycle"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How can a carbon atom from the breath of a cow get into the shell of a mussel?",
+      "work": [
+        "The cow breathes it out as carbon dioxide: now it is in the *air*.",
+        "The gas dissolves in the *ocean*.",
+        "The mussel takes carbon from the water and builds its shell."
+      ],
+      "answer": "Cow, air, ocean, shell. Later, the shell may become part of a rock.",
+      "sources": ["nasa-carbon"]
+    },
+    {
+      "id": "try-path",
+      "type": "check",
+      "title": "Follow the atom",
+      "item": {
+        "id": "order-path",
+        "type": "order",
+        "skills": ["science.life.carbon-cycle"],
+        "prompt": "A carbon atom goes from the air into the body of a hawk. Put its stops in order.",
+        "entries": [
+          {
+            "id": "air",
+            "text": "in carbon dioxide in the air"
+          },
+          {
+            "id": "grass",
+            "text": "in sugar in a blade of grass"
+          },
+          {
+            "id": "mouse",
+            "text": "in the muscle of a mouse"
+          },
+          {
+            "id": "hawk",
+            "text": "in the wing of a hawk"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who can take carbon out of the air?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Photosynthesis takes it out of the air. Then it travels in food.",
+        "difficulty": 1.75,
+        "sources": ["nasa-carbon"]
+      },
+      "others": [
+        {
+          "id": "out-of-air",
+          "type": "choice",
+          "skills": ["science.life.carbon-cycle"],
+          "prompt": "Which process takes carbon *out* of the air?",
+          "options": [
+            {
+              "id": "a",
+              "text": "photosynthesis"
+            },
+            {
+              "id": "b",
+              "text": "cellular respiration",
+              "feedback": "It gives carbon dioxide off."
+            },
+            {
+              "id": "c",
+              "text": "burning wood",
+              "feedback": "This gives carbon dioxide off."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do leaves take in?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Plants build sugar with it.",
+          "difficulty": 1.25,
+          "sources": ["nasa-carbon"]
+        },
+        {
+          "id": "fungi-gone",
+          "type": "choice",
+          "skills": ["science.life.carbon-cycle"],
+          "prompt": "What if there were suddenly no more decomposers? What would happen to the carbon?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It would go back into the air much faster.",
+              "feedback": "Who breaks the dead leaves down now?"
+            },
+            {
+              "id": "b",
+              "text": "Nothing, because the green plants do all of the work.",
+              "feedback": "Who sends the carbon of dead plants back?"
+            },
+            {
+              "id": "c",
+              "text": "More and more would stay in dead leaves and wood."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who uses dead leaves as food?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Without them, dead matter would pile up. Less carbon dioxide would go back to the air, and plants would lack it.",
+          "difficulty": 2.2,
+          "sources": ["noaa-cycle"]
+        }
+      ]
+    },
+    {
+      "id": "try-match",
+      "type": "check",
+      "title": "Which way does it go?",
+      "item": {
+        "id": "match-move",
+        "type": "match",
+        "skills": ["science.life.carbon-cycle"],
+        "prompt": "Match each process with the way that the carbon goes.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "photosynthesis",
+            "right": "from the air into a plant"
+          },
+          {
+            "id": "p2",
+            "left": "respiration of a horse",
+            "right": "from a living thing into the air"
+          },
+          {
+            "id": "p3",
+            "left": "building a shell",
+            "right": "from the ocean into a hard part"
+          },
+          {
+            "id": "p4",
+            "left": "burying dead sea life",
+            "right": "from living things toward the rocks"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Where is the carbon before, and where is it afterwards?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each process moves carbon from one store to another.",
+        "difficulty": 1.7,
+        "sources": ["nasa-carbon"]
+      },
+      "others": [
+        {
+          "id": "plants-respire",
+          "type": "choice",
+          "skills": ["science.life.carbon-cycle"],
+          "prompt": "Which sentence about plants is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They do only photosynthesis, both by day and by night.",
+              "feedback": "Their cells need energy at night, too."
+            },
+            {
+              "id": "b",
+              "text": "They do only cellular respiration.",
+              "feedback": "Then where would their sugar come from?"
+            },
+            {
+              "id": "c",
+              "text": "They do photosynthesis and cellular respiration."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do the cells of a plant live on at night?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They make sugar, and they also use it.",
+          "difficulty": 1.25,
+          "sources": ["nasa-carbon", "osu-growth"]
+        },
+        {
+          "id": "mass-of-tree",
+          "type": "choice",
+          "skills": ["science.life.carbon-cycle"],
+          "prompt": "A log burns, and only a little ash is left. Where is most of the carbon now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in the air, as carbon dioxide"
+            },
+            {
+              "id": "b",
+              "text": "nowhere, because fire destroys carbon atoms",
+              "feedback": "Fire does not destroy atoms."
+            },
+            {
+              "id": "c",
+              "text": "in the ash, because ash is black and heavy",
+              "feedback": "Ash weighs very little compared with the log."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What gas does a fire give off?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The carbon joined with oxygen. The atoms are all still there.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your own atom",
+      "body": "Choose something near you that contains carbon: paper, bread, a plastic pen. Tell its story. Where was the carbon before?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A garden in a jar”. What if nothing gets in or out but light and heat?"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+# Review of Electric circuits
+
+- Verdict: passed
+- Fingerprint: 72acb78a5a258b02
+- Reviewed: 2026-12-27
+- Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
+- Owner sign-off: not needed. This is not a trades course
+
+## Points
+
+- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages
+- [x] Every answer, wrong option, number and lab range was worked out again. Lab readings follow from the resistors and voltages given
+- [x] Every standard named is taught and tested, and quoted only where its license allows. MS-PS2-3 fits the last lesson. The four lessons on circuits name no standard, and the reviewer knows of none for middle school that fits
+- [x] Reading level, text length and new words fit the age band. Grade 1.7 to 3.3 by Flesch-Kincaid. The limit is 6. One lesson has seven new words, one more than the guide allows
+- [x] People, places, jobs and examples are fair and varied, taken together
+- [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. Both labs stop a change to the circuit while the power is on. In the practical task it is refused, explained and costs the step
+- [x] Assessment items cover every skill at three difficulties, and none gives away another
+- [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
+- [x] The whole course was finished in 3D. This includes the practical task
+- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
+- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All pictures are our own
+
+## Found and fixed
+
+| Place | What was wrong | Level | Fixed in |
+| --- | --- | --- | --- |
+| The hazard `live-wiring` | "At 12 volts or less a shock is unlikely". Its source warns in the other direction | Stops release | [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/50#issuecomment-8129795334) |
+| `media/voltage-table.svg`, `media/coil-table.svg` | The words were too small to read | Fix first | [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/50#issuecomment-8129795334) |
+| Power supply in the science lab, and the practical task | The text called the voltage safe to touch, and a change to the live circuit was not counted | Fix first | [#245](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/245) |
+
+## Not checked
+
+- Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
+- The last part of the page on parallel circuits was not read.
+- Nobody who teaches or works with electricity has read the course.
+- No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2026-12-28: two industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.

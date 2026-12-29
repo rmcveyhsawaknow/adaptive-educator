@@ -1,0 +1,555 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "places-check",
+  "minutes": 22,
+  "title": "Show what you can do",
+  "summary": "Fifteen questions and a task about continents, homes, changes and towns.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-continent-e",
+      "type": "choice",
+      "skills": ["geography.regions.continents-oceans"],
+      "prompt": "Look at the map. Which continent is under the letter E?",
+      "image": {
+        "src": "media/letters-land.svg",
+        "alt": "A world map without names. The letters A to F stand on six continents."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Australia"
+        },
+        {
+          "id": "b",
+          "text": "Antarctica",
+          "feedback": "That one is at the bottom of the map."
+        },
+        {
+          "id": "c",
+          "text": "Africa",
+          "feedback": "Africa is south of Europe."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "It is the only one of these with water on all sides and no ice.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Australia is southeast of Asia. It is the smallest continent.",
+      "difficulty": -0.7
+    },
+    {
+      "id": "check-ocean-between",
+      "type": "choice",
+      "skills": ["geography.regions.continents-oceans"],
+      "prompt": "A sailor goes from Japan straight east to Mexico. Which ocean does the sailor cross?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the Indian Ocean",
+          "feedback": "That one is south of Asia."
+        },
+        {
+          "id": "b",
+          "text": "the Pacific Ocean"
+        },
+        {
+          "id": "c",
+          "text": "the Arctic Ocean",
+          "feedback": "That one is in the far north."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Japan is at the right edge of many maps. What comes after the edge?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The Pacific lies between Asia and the Americas.",
+      "difficulty": -0.3
+    },
+    {
+      "id": "check-brazil",
+      "type": "choice",
+      "skills": ["geography.regions.continents-oceans"],
+      "prompt": "Look at the map. Which letter is on Brazil?",
+      "image": {
+        "src": "media/letters-countries.svg",
+        "alt": "A world map without names. The letters A to E stand on five countries."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A",
+          "feedback": "That is Canada."
+        },
+        {
+          "id": "b",
+          "text": "C",
+          "feedback": "That is Nigeria."
+        },
+        {
+          "id": "c",
+          "text": "B"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "On which continent is Brazil?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Brazil is the largest country in South America.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-map-choice",
+      "type": "choice",
+      "skills": ["geography.regions.continents-oceans"],
+      "prompt": "You want to know how many bridges cross the river in your town. Which map helps most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a map that shows only your town"
+        },
+        {
+          "id": "b",
+          "text": "a map of your whole country",
+          "feedback": "Small bridges are not on it."
+        },
+        {
+          "id": "c",
+          "text": "a globe with all the continents",
+          "feedback": "It shows only the largest rivers."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What must you be able to see on the map?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A map of a small area has room for details, such as bridges.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-alike-different",
+      "type": "choice",
+      "skills": ["geography.regions.compare-places"],
+      "prompt": "City A has cold winters, and hot water from the ground heats the homes. In City B, it is hot all year, and machines cool the homes. What is *alike*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Homes need heat in winter.",
+          "feedback": "That is true only for City A."
+        },
+        {
+          "id": "b",
+          "text": "People make their homes comfortable."
+        },
+        {
+          "id": "c",
+          "text": "It is hot all year.",
+          "feedback": "That is true only for City B."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which sentence is true for both cities?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People in both cities do something about the temperature inside. One city heats, and the other one cools.",
+      "difficulty": -1.2
+    },
+    {
+      "id": "check-ger",
+      "type": "task",
+      "skills": ["geography.regions.compare-places"],
+      "prompt": "Show how a home can fit the place where it stands, with no hints.",
+      "explanation": "The felt keeps the cold wind out. The roof and the wall come apart, so that the family can take the home along.",
+      "difficulty": -0.9,
+      "points": 3,
+      "sources": ["ger", "uw-dwellings", "af-ger"],
+      "goal": "First, look closely at the part of the ger that keeps the cold wind out. Next, set the step in which the roof is down, but the round wall still stands. Then look closely at the many sticks that went from the wall up to the ring.",
+      "materials": [
+        {
+          "id": "test-ger",
+          "name": "Ger",
+          "equipment": "study-model",
+          "model": "felt-tent"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-felt",
+              "instruction": "Look closely at the part that keeps the cold wind out.",
+              "action": "inspect",
+              "target": "test-ger-felt",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "That is another part. What lies around the wall and over the roof?"
+            },
+            {
+              "id": "t-off",
+              "instruction": "Set the step in which the roof is down, but the round wall still stands.",
+              "action": "set",
+              "target": "test-ger",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "Look at the roof. Then look at the wall. Which of them is still in its place?"
+            },
+            {
+              "id": "t-poles",
+              "instruction": "Look closely at the many sticks that went from the wall up to the ring.",
+              "action": "inspect",
+              "target": "test-ger-poles",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "That is another part. These sticks are straight, and there are many of them."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-compare-table",
+      "type": "choice",
+      "skills": ["geography.regions.compare-places"],
+      "prompt": "Look at the table. Which sentence is true for *both* cities?",
+      "image": {
+        "src": "media/two-homes.svg",
+        "alt": "A table. Ulaanbaatar: minus 16 degrees on a January day, minus 28 at night, 22 on a July day, 10 at night. Cotonou: 31, 23, 28, 23."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A January night is below 0 °C.",
+          "feedback": "That is true only for Ulaanbaatar."
+        },
+        {
+          "id": "b",
+          "text": "A January day is warmer than a July day.",
+          "feedback": "That is true only for Cotonou."
+        },
+        {
+          "id": "c",
+          "text": "A July day has more than 20 °C."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Check each sentence in both columns.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A July day has 22 °C in Ulaanbaatar and 28 °C in Cotonou.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "check-why-dry",
+      "type": "choice",
+      "skills": ["geography.regions.compare-places"],
+      "prompt": "Two places are equally far from the equator, and equally high. One is a green forest. The other one is a desert. What is the most likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It rains much more in the forest."
+        },
+        {
+          "id": "b",
+          "text": "The forest is much closer to the Sun.",
+          "feedback": "Both are equally far from the equator. What else do plants need?"
+        },
+        {
+          "id": "c",
+          "text": "The desert is on a map with fewer colors.",
+          "feedback": "A map does not change what grows."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do plants need besides light?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both get about the same sunlight. Rain makes the difference: in a desert, it hardly ever rains.",
+      "difficulty": -0.7
+    },
+    {
+      "id": "check-adapt",
+      "type": "choice",
+      "skills": ["geography.environment.people-change-places"],
+      "prompt": "It snows a lot in a mountain village. Which idea *fits in* with the snow and leaves the land as it is?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They blast a tunnel under the pass.",
+          "feedback": "That changes the mountain."
+        },
+        {
+          "id": "b",
+          "text": "They walk on wide snowshoes."
+        },
+        {
+          "id": "c",
+          "text": "They cut a road through the forest.",
+          "feedback": "That changes the forest."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "After which idea does the land look the same as before?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With snowshoes, people change how they walk. The land stays as it is.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-modify",
+      "type": "choice",
+      "skills": ["geography.environment.people-change-places"],
+      "prompt": "People pile sand and rock into a shallow bay. Now an airport stands there. What did they do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They fit in, and the bay is the same.",
+          "feedback": "Is there still water in that spot?"
+        },
+        {
+          "id": "b",
+          "text": "They changed the climate of the whole bay.",
+          "feedback": "The weather is as it was before."
+        },
+        {
+          "id": "c",
+          "text": "They changed the place to get what they need."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is different in the bay now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Land is now where water was. So people changed the place.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-effect",
+      "type": "choice",
+      "skills": ["geography.environment.people-change-places"],
+      "prompt": "A new channel will take half of the water of a mountain lake to dry fields. What is a good question to ask first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Who else needs the water of the lake?"
+        },
+        {
+          "id": "b",
+          "text": "How many days will it take to dig?",
+          "feedback": "That does not tell us who is helped or hurt."
+        },
+        {
+          "id": "c",
+          "text": "Which lake in the world is the largest?",
+          "feedback": "That does not tell us about this lake."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Think of the people and animals at the lake.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A change that helps one place can hurt another one. The Aral Sea shows what can happen.",
+      "difficulty": 0.1
+    },
+    {
+      "id": "check-culture",
+      "type": "choice",
+      "skills": ["geography.environment.people-change-places"],
+      "prompt": "Two groups live in the same dry grassland. One lights small, planned fires, as its elders taught. The other one digs wide, bare strips to stop big fires. Why do they act in different ways?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only one group has dry grass.",
+          "feedback": "Both live in the same grassland."
+        },
+        {
+          "id": "b",
+          "text": "Each group uses what it has learned."
+        },
+        {
+          "id": "c",
+          "text": "The climate is different for each group.",
+          "feedback": "It is the same place."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is the same for both? What is different?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The place is the same. What people have learned and value is different, so they choose different ways.",
+      "difficulty": -0.2
+    },
+    {
+      "id": "check-settle",
+      "type": "choice",
+      "skills": ["geography.movement.settlement"],
+      "prompt": "Long ago, farmers lived next to a river that flooded each year. The flood left dark mud on their fields. Why did many of them stay?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They did not know about the floods.",
+          "feedback": "The river flooded each year."
+        },
+        {
+          "id": "b",
+          "text": "The floods kept the fields dry all year.",
+          "feedback": "A flood brings water."
+        },
+        {
+          "id": "c",
+          "text": "The mud made the soil good for plants."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did the flood leave behind?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The river brought a resource: good soil. For many farmers, that was worth the danger.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-railroad",
+      "type": "choice",
+      "skills": ["geography.movement.settlement"],
+      "prompt": "A new railroad stops in one village, but not in the next one. Twenty years later, only one of them is a big town. Which one, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the one with the station, since goods can come and go"
+        },
+        {
+          "id": "b",
+          "text": "the one without it, since it is a quiet place",
+          "feedback": "Quiet is nice. But how do goods get in and out?"
+        },
+        {
+          "id": "c",
+          "text": "the one without it, since its fields are larger",
+          "feedback": "Fields give food. But how do goods get to other towns?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can people do in a village with a station?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A way to move people and goods is a reason to settle, just like water or soil.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-ghost-town",
+      "type": "choice",
+      "skills": ["geography.movement.settlement"],
+      "prompt": "A silver mine is empty, and there is no other work in the town. What will most people do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "stay, since the houses are there",
+          "feedback": "Houses alone do not give them work."
+        },
+        {
+          "id": "b",
+          "text": "move to a place with work"
+        },
+        {
+          "id": "c",
+          "text": "dig for silver in the same mine",
+          "feedback": "It is empty."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Why did people come in the first place?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People came for the silver. When a resource runs out, many people move on.",
+      "difficulty": 0.1
+    },
+    {
+      "id": "check-stone-camp",
+      "type": "choice",
+      "skills": ["geography.movement.settlement"],
+      "prompt": "Look at the map. People want to dig stone for new roads. Which spot is best for their camp?",
+      "image": {
+        "src": "media/new-town.svg",
+        "alt": "A map with a river, a forest and hills. A is by the river, next to the forest. B is high up in the hills. C is on open land, far from the river."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A",
+          "feedback": "A is close to wood and water. Where is the stone?"
+        },
+        {
+          "id": "b",
+          "text": "C",
+          "feedback": "C is on open, flat land."
+        },
+        {
+          "id": "c",
+          "text": "B"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where does the ground have a lot of rock?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The hills are made of rock. People often settle close to the resource that they need.",
+      "difficulty": -0.6
+    }
+  ]
+}

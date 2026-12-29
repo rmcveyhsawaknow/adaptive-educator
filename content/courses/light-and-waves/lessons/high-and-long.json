@@ -1,0 +1,277 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "high-and-long",
+  "title": "How high, how long?",
+  "summary": "Use two measurements to compare waves.",
+  "skills": ["science.waves.wave-patterns"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ribbon",
+        "type": "choice",
+        "skills": ["science.waves.wave-patterns"],
+        "prompt": "A wave runs along a rope. What does one point of the rope do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It goes up and down."
+          },
+          {
+            "id": "b",
+            "text": "It runs along with the wave.",
+            "feedback": "The wave runs along. Does the rope go with it?"
+          },
+          {
+            "id": "c",
+            "text": "Nothing at all.",
+            "feedback": "The wave gets to each point. What does it do there?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Think of a ribbon tied to that point. How does it move?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each point moves up and down. Only the energy runs along.",
+        "difficulty": -0.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Huge or tiny?",
+      "body": "“The waves were huge!” says Tomás. “No, they were tiny,” says Ama. Both saw the same sea. How can they tell a friend what the waves were *really* like?"
+    },
+    {
+      "id": "parts",
+      "type": "image",
+      "title": "Two measurements",
+      "image": {
+        "src": "media/wave-parts.svg",
+        "alt": "A wave with a dashed line in its middle. An arrow from crest to crest: wavelength. An arrow from the middle line up to a crest: amplitude."
+      },
+      "body": "The top of a wave is a *crest*, and the bottom is a *trough*. The **wavelength** is the distance from one crest to the next. The **amplitude** is how high the crest is above the middle line."
+    },
+    {
+      "id": "compare",
+      "type": "image",
+      "title": "Same length, more height",
+      "image": {
+        "src": "media/two-waves.svg",
+        "alt": "Two waves under each other. Their crests are the same distance apart. Wave B goes much higher and lower than wave A."
+      },
+      "body": "Compare A and B. The crests are just as far apart. So the wavelength is the same. But B has a larger amplitude. It carries more energy.",
+      "sources": ["slh-waves"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "From its lowest point to its highest point, a wave measures 60 cm. How large is its amplitude?",
+      "work": [
+        "The amplitude goes from the *middle* line to the crest.",
+        "The middle is halfway between the lowest and the highest point.",
+        "Half of 60 is 30."
+      ],
+      "answer": "Its amplitude is 30 cm."
+    },
+    {
+      "id": "try-which",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "longest-wave",
+        "type": "choice",
+        "skills": ["science.waves.wave-patterns"],
+        "prompt": "Look at the three waves. Which one is just as *high* as A, but has a shorter wavelength?",
+        "image": {
+          "src": "media/three-waves.svg",
+          "alt": "Three waves. A is low, with crests far apart. B is high, with crests far apart. C is low, with crests close together."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "B",
+            "feedback": "B is higher than A."
+          },
+          {
+            "id": "b",
+            "text": "C"
+          },
+          {
+            "id": "c",
+            "text": "both B and C",
+            "feedback": "B is higher than A."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "First find a wave that is as high as A. Then look at its crests.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A and C have the same amplitude. In C, the crests are closer together.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "name-it",
+          "type": "choice",
+          "skills": ["science.waves.wave-patterns"],
+          "prompt": "Ama ties a string from one crest of a paper wave to the next crest. Then she measures the string. What does she know now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the amplitude",
+              "feedback": "That is measured from the middle line up to a crest."
+            },
+            {
+              "id": "b",
+              "text": "how many waves there are",
+              "feedback": "She measures only one string."
+            },
+            {
+              "id": "c",
+              "text": "the wavelength"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Does she measure up and down, or along the wave?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The wavelength is the distance from crest to crest.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "how-many-waves",
+          "type": "choice",
+          "skills": ["science.waves.wave-patterns"],
+          "prompt": "A wave has a wavelength of 3 meters. One crest is at your boat. How far away is the 4th crest after it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "7 meters",
+              "feedback": "You added 4 and 3. How many times do you go 3 meters?"
+            },
+            {
+              "id": "b",
+              "text": "12 meters"
+            },
+            {
+              "id": "c",
+              "text": "9 meters",
+              "feedback": "You counted 3 wavelengths. Count again from your boat to the 4th crest."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Draw the wave, and count the wavelengths.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "From one crest to the next it is 3 meters. 4 × 3 = 12.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "try-storm",
+      "type": "check",
+      "title": "Two days at the beach",
+      "item": {
+        "id": "storm-energy",
+        "type": "choice",
+        "skills": ["science.waves.wave-patterns"],
+        "prompt": "The picture shows the sea at one beach on two days. On which day do the waves carry more energy?",
+        "image": {
+          "src": "media/storm-day.svg",
+          "alt": "Two waves with crests just as far apart. Wave 1 is low. Wave 2 is high."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "on day 1",
+            "feedback": "Compare how high the waves are."
+          },
+          {
+            "id": "b",
+            "text": "on day 2"
+          },
+          {
+            "id": "c",
+            "text": "It is the same on both days.",
+            "feedback": "The wavelength is the same. What about the amplitude?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which of the two measurements is different?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The wavelength is the same on both days. But on day 2 the amplitude is larger, so the waves carry more energy.",
+        "difficulty": -0.3
+      }
+    },
+    {
+      "id": "try-cork",
+      "type": "check",
+      "title": "A cork on the pond",
+      "item": {
+        "id": "cork-higher",
+        "type": "choice",
+        "skills": ["science.waves.wave-patterns"],
+        "prompt": "A cork floats on a pond. First, low waves pass. Then waves with a larger amplitude pass. What changes for the cork?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is carried away with the waves.",
+            "feedback": "The wave moves on. The cork stays near its place."
+          },
+          {
+            "id": "b",
+            "text": "It goes up and down farther."
+          },
+          {
+            "id": "c",
+            "text": "Nothing changes for the cork.",
+            "feedback": "The crests are higher now. Where is the cork when a crest comes?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where is the cork at a crest? And at a trough?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A larger amplitude means higher crests and deeper troughs. The cork goes up and down with them.",
+        "difficulty": -0.2
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Draw a wave with a small amplitude and a long wavelength. Then draw one with a large amplitude and a short wavelength. Which one would you like to swim in?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you find out what light has to do with seeing."
+    }
+  ]
+}

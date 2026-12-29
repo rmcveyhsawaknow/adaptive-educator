@@ -1,0 +1,109 @@
+{
+  "title": "Adaptive Educator skills",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "$schema": { "$ref": "#/definitions/__schema0" },
+    "id": { "$ref": "#/definitions/__schema2" },
+    "skills": { "$ref": "#/definitions/__schema3" }
+  },
+  "required": ["id", "skills"],
+  "additionalProperties": false,
+  "description": "The skills of one subject",
+  "definitions": {
+    "__schema0": {
+      "description": "Path to the JSON Schema, for editor help",
+      "allOf": [{ "$ref": "#/definitions/__schema1" }]
+    },
+    "__schema1": { "type": "string" },
+    "__schema2": { "type": "string", "maxLength": 64, "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "__schema3": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema4" } },
+    "__schema4": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "allOf": [
+            { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)+$" },
+            { "type": "string", "pattern": "^[^.]+\\.[^.]+\\.[^.]+$" },
+            { "$ref": "#/definitions/__schema5" }
+          ]
+        },
+        "name": {
+          "description": "What the learner can do, for example \"Compare fractions\"",
+          "allOf": [{ "$ref": "#/definitions/__schema6" }]
+        },
+        "grade": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16,
+          "description": "The school year it is usually learned, from kindergarten (0) to 12. 13 to 16 are the years after school, in college or in training for a career"
+        },
+        "challenge": {
+          "description": "Difficulty within its grade. \"on-grade\" unless set",
+          "allOf": [{ "$ref": "#/definitions/__schema7" }]
+        },
+        "prerequisites": { "type": "array", "items": { "$ref": "#/definitions/__schema5" } },
+        "standards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "framework": {
+                "description": "Standards framework, for example \"ccss-math\" or \"ngss\"",
+                "allOf": [{ "$ref": "#/definitions/__schema2" }]
+              },
+              "code": {
+                "type": "string",
+                "maxLength": 60,
+                "allOf": [
+                  { "type": "string", "pattern": "^[^\\r\\n]*$" },
+                  { "type": "string", "pattern": "^\\S(.*\\S)?$" }
+                ],
+                "description": "The published code only. Do not copy the text of the standard (docs/licensing.md)"
+              }
+            },
+            "required": ["framework", "code"],
+            "additionalProperties": false
+          }
+        },
+        "aptitudes": {
+          "type": "object",
+          "properties": {
+            "verbal": { "$ref": "#/definitions/__schema8" },
+            "quantitative": { "$ref": "#/definitions/__schema10" },
+            "spatial": { "$ref": "#/definitions/__schema11" },
+            "mechanical": { "$ref": "#/definitions/__schema12" },
+            "procedural": { "$ref": "#/definitions/__schema13" },
+            "scientific": { "$ref": "#/definitions/__schema14" },
+            "creative": { "$ref": "#/definitions/__schema15" },
+            "social": { "$ref": "#/definitions/__schema16" }
+          },
+          "additionalProperties": false,
+          "description": "How much each kind of strength matters here. Adds up to 1. See docs/adaptive/skill-graph.md"
+        },
+        "baseline": {
+          "type": "boolean",
+          "description": "Part of the fundamentals every learner is guaranteed"
+        }
+      },
+      "required": ["id", "name", "grade", "prerequisites", "standards", "aptitudes", "baseline"],
+      "additionalProperties": false
+    },
+    "__schema5": {
+      "type": "string",
+      "maxLength": 120,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)+$"
+    },
+    "__schema6": { "type": "string", "maxLength": 160, "pattern": "^[^\\r\\n]*$" },
+    "__schema7": { "type": "string", "enum": ["easier", "on-grade", "harder"] },
+    "__schema8": { "allOf": [{ "$ref": "#/definitions/__schema9" }] },
+    "__schema9": { "type": "number", "minimum": 0, "maximum": 1 },
+    "__schema10": { "allOf": [{ "$ref": "#/definitions/__schema9" }] },
+    "__schema11": { "allOf": [{ "$ref": "#/definitions/__schema9" }] },
+    "__schema12": { "allOf": [{ "$ref": "#/definitions/__schema9" }] },
+    "__schema13": { "allOf": [{ "$ref": "#/definitions/__schema9" }] },
+    "__schema14": { "allOf": [{ "$ref": "#/definitions/__schema9" }] },
+    "__schema15": { "allOf": [{ "$ref": "#/definitions/__schema9" }] },
+    "__schema16": { "allOf": [{ "$ref": "#/definitions/__schema9" }] }
+  }
+}

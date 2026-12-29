@@ -1,0 +1,313 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "which-chart",
+  "title": "Which chart?",
+  "summary": "Choose the kind of chart that answers your question.",
+  "skills": ["computing.data.chart-data"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-sort",
+        "type": "choice",
+        "skills": ["computing.data.clean-data"],
+        "prompt": "A table lists 60 lakes with their depth. How do you find the five deepest ones most quickly?",
+        "options": [
+          {
+            "id": "a",
+            "text": "filter by name",
+            "feedback": "The name does not tell the depth."
+          },
+          {
+            "id": "b",
+            "text": "sort by depth"
+          },
+          {
+            "id": "c",
+            "text": "add up all depths",
+            "feedback": "A sum tells nothing about one lake."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which tool puts rows in order?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After sorting, the five deepest are at the top.",
+        "difficulty": 1.05
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Before you draw",
+      "body": "You can draw the same table in many ways. But a chart is an answer. So the first thing you need is not a chart. What do you need first?"
+    },
+    {
+      "id": "kinds",
+      "type": "image",
+      "title": "Four charts, four questions",
+      "image": {
+        "src": "media/kinds.svg",
+        "alt": "Four small charts. Bars, a line, a scatter plot with dots, and a histogram with bars that touch."
+      },
+      "body": "You need a *question*. Each kind of chart answers another one.\n\n- **Bars** compare groups.\n- A **line** shows change over time.\n- A **scatter plot** shows if two numbers go together. Each dot is one thing.\n- A **histogram** shows how one number is spread. Each bar is a range, such as 10 to 19 years.",
+      "sources": ["statcan-charts"]
+    },
+    {
+      "id": "pie",
+      "type": "text",
+      "title": "And pies?",
+      "body": "A *pie chart* shows parts of a whole. It works for a few slices that clearly differ. If the slices are many or almost alike, bars are the better choice.",
+      "sources": ["statcan-charts"]
+    },
+    {
+      "id": "time",
+      "type": "text",
+      "title": "What a line says",
+      "body": "On a line chart, time needs true steps. The space for ten years must be ten times as wide as the space for one year. And a line says: “There was something in between.” Between Monday and Tuesday, there was. Between a cat and a dog, there is nothing."
+    },
+    {
+      "id": "labels",
+      "type": "text",
+      "title": "Help the reader",
+      "body": "A reader was not there when you made the table. So tell them on the chart what the numbers mean. Name both axes, with the unit. Give the chart a title. Say where the data comes from. And do not let color do all the work, because some people can’t tell red from green."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You have the flipper length and the mass of 300 penguins. You ask: “Are penguins with longer flippers heavier?” Which chart do you draw?",
+      "work": [
+        "There are two numbers for each penguin.",
+        "You want to know if they go together.",
+        "So each penguin gets one dot: flipper length across, mass up."
+      ],
+      "answer": "A scatter plot. If the dots go up to the right, longer flippers go with more mass."
+    },
+    {
+      "id": "try-chart",
+      "type": "check",
+      "title": "Question and chart",
+      "item": {
+        "id": "chart-for",
+        "type": "match",
+        "skills": ["computing.data.chart-data"],
+        "prompt": "Match each question with the best chart.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "How did the temperature change during one day?",
+            "right": "line"
+          },
+          {
+            "id": "p2",
+            "left": "Which of five parks has the most trees?",
+            "right": "bars"
+          },
+          {
+            "id": "p3",
+            "left": "Do taller students have longer arms?",
+            "right": "scatter plot"
+          },
+          {
+            "id": "p4",
+            "left": "How are the ages of 500 runners spread?",
+            "right": "histogram"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it about time, about groups, about two numbers, or about one number and its spread?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First the question, then the chart.",
+        "difficulty": 1.35,
+        "sources": ["statcan-charts"]
+      },
+      "others": [
+        {
+          "id": "no-unit",
+          "type": "choice",
+          "skills": ["computing.data.chart-data"],
+          "prompt": "A bar chart about dogs has the numbers 10, 20 and 30 at the side, and no words. What can’t you know?",
+          "options": [
+            {
+              "id": "a",
+              "text": "if it means pounds or years"
+            },
+            {
+              "id": "b",
+              "text": "which bar is the longest",
+              "feedback": "You can see this."
+            },
+            {
+              "id": "c",
+              "text": "how many bars there are",
+              "feedback": "You can count them."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do the numbers count?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each axis needs a name and a unit.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "twelve-slices",
+          "type": "choice",
+          "skills": ["computing.data.chart-data"],
+          "prompt": "A pie chart shows 12 sports. All slices have almost the same size. What would be better?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a pie chart with brighter colors",
+              "feedback": "The slices would still look alike."
+            },
+            {
+              "id": "b",
+              "text": "bars, sorted by length"
+            },
+            {
+              "id": "c",
+              "text": "a line from sport to sport",
+              "feedback": "What is between soccer and tennis?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Could you tell which slice is larger?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With bars, small differences are easier to see. Sorting helps, too.",
+          "difficulty": 1.8,
+          "sources": ["statcan-charts"]
+        }
+      ]
+    },
+    {
+      "id": "try-line",
+      "type": "check",
+      "title": "What does a line say?",
+      "item": {
+        "id": "pet-line",
+        "type": "choice",
+        "skills": ["computing.data.chart-data"],
+        "prompt": "Lena counts cats, dogs and fish in her street. She draws three points and joins them with a line. What is wrong with this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The line is too thin.",
+            "feedback": "A thick line would have the same problem."
+          },
+          {
+            "id": "b",
+            "text": "There should be more animals.",
+            "feedback": "Three groups are fine for a chart."
+          },
+          {
+            "id": "c",
+            "text": "Nothing lies between them."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What would the middle of the line mean?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A line says that the number changes from one point to the next. Cats do not change into dogs. Bars are right here.",
+        "difficulty": 1.4
+      },
+      "others": [
+        {
+          "id": "two-numbers",
+          "type": "choice",
+          "skills": ["computing.data.chart-data"],
+          "prompt": "What does *one dot* in a scatter plot stand for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one group",
+              "feedback": "Groups get bars."
+            },
+            {
+              "id": "b",
+              "text": "one thing with two numbers"
+            },
+            {
+              "id": "c",
+              "text": "one month",
+              "feedback": "For change over time, you would use a line."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How many numbers does it take to place a dot?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One number says how far across, the other one how far up.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "uneven-years",
+          "type": "choice",
+          "skills": ["computing.data.chart-data"],
+          "prompt": "A line chart shows the years 2000, 2010, 2020, 2021 and 2022, all with the same space in between. What is misleading?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ten years look like one."
+            },
+            {
+              "id": "b",
+              "text": "There are too few years.",
+              "feedback": "Five points can be enough."
+            },
+            {
+              "id": "c",
+              "text": "The years should go from right to left.",
+              "feedback": "Time usually goes from left to right."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How much time is in each step?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A slow change over ten years looks as steep as a quick one in a single year.",
+          "difficulty": 1.85
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your question",
+      "body": "Think of a question about your school that a chart could answer. Which two things would you write down for each person or day? Which chart would it be?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “One table, two stories”, the same numbers say two different things."
+    }
+  ]
+}

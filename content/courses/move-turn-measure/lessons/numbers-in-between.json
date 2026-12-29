@@ -1,0 +1,239 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "numbers-in-between",
+  "title": "Numbers in between",
+  "summary": "Tell rational from irrational numbers, and find where roots lie.",
+  "skills": ["math.numbers.square-roots"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-root",
+        "type": "numeric",
+        "skills": ["math.numbers.square-roots"],
+        "prompt": "What is √144?",
+        "answer": 12,
+        "hints": [
+          {
+            "text": "Which number times itself is 144?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "12 × 12 = 144.",
+        "difficulty": 1,
+        "mistakes": [
+          {
+            "answer": 72,
+            "feedback": "You took half."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Not quite 2",
+      "body": "Type √2 into a calculator. You see 1.414213562. Now type 1.414213562 × 1.414213562. Is the answer exactly 2? What is going on?"
+    },
+    {
+      "id": "rational",
+      "type": "text",
+      "title": "Numbers from fractions",
+      "body": "A number that you can write as a fraction of whole numbers is a **rational number**. Its decimal ends, as in $\\frac{3}{8}$ = 0.375, or it repeats, as in $\\frac{1}{3}$ = 0.333… Whole numbers are rational, too: 5 = $\\frac{5}{1}$."
+    },
+    {
+      "id": "irrational",
+      "type": "text",
+      "title": "And all the others",
+      "body": "For √2, there is no such fraction. Its decimal never ends and never repeats. It is an **irrational number**. π is irrational, too, and so is √20. Is the square root of a whole number not a whole number? Then it is irrational."
+    },
+    {
+      "id": "line",
+      "type": "image",
+      "title": "Between two whole numbers",
+      "image": {
+        "src": "media/root-line.svg",
+        "alt": "A number line from 1 to 4. √2 is near 1.4, √3 near 1.7, √5 near 2.2, √8 near 2.8 and √12 near 3.5."
+      },
+      "body": "They all have an exact place on the number line. To find it, look for the perfect squares on both sides: 5 lies between 4 and 9, so √5 lies between 2 and 3. It is closer to 2, because 5 is closer to 4."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Find √30 to the nearest tenth.",
+      "work": [
+        "25 < 30 < 36. So √30 lies between 5 and 6.",
+        "Try 5.5: 5.5 × 5.5 = 30.25. That is a little too much.",
+        "Try 5.4: 5.4 × 5.4 = 29.16. That is farther away from 30."
+      ],
+      "answer": "√30 ≈ 5.5. The sign ≈ means “is about”."
+    },
+    {
+      "id": "repeat",
+      "type": "text",
+      "title": "Catch the repeating part",
+      "body": "Every decimal that repeats is a fraction. Here is a trick to find it. Let x = 0.272727… Two digits repeat, so take 100 times as much: $100x$ = 27.272727… Now subtract x. All the endless digits are gone: $99x = 27$. So x = $\\frac{27}{99}$ = $\\frac{3}{11}$."
+    },
+    {
+      "id": "try-estimate",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "root-70",
+        "type": "numeric",
+        "skills": ["math.numbers.square-roots"],
+        "prompt": "What is √70 to the nearest tenth?",
+        "answer": 8.4,
+        "hints": [
+          {
+            "text": "Between which two whole numbers is it? Then try tenths.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8.4 × 8.4 = 70.56, and 8.3 × 8.3 = 68.89. 70.56 is closer to 70.",
+        "difficulty": 1.4,
+        "mistakes": [
+          {
+            "answer": 8.3,
+            "feedback": "8.3 × 8.3 = 68.89. Try 8.4 as well. Which is closer to 70?"
+          },
+          {
+            "answer": 35,
+            "feedback": "You took half."
+          },
+          {
+            "answer": 8.5,
+            "feedback": "8.5 × 8.5 = 72.25. That is too much."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "which-irrational",
+          "type": "choice",
+          "skills": ["math.numbers.square-roots"],
+          "prompt": "Which number is irrational?",
+          "options": [
+            {
+              "id": "a",
+              "text": "√16",
+              "feedback": "It is exactly 4."
+            },
+            {
+              "id": "b",
+              "text": "√20"
+            },
+            {
+              "id": "c",
+              "text": "0.333…",
+              "feedback": "It is $\\frac{1}{3}$."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one cannot be written as a fraction?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "No whole number times itself is 20, and no fraction either.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "repeat-fraction",
+          "type": "choice",
+          "skills": ["math.numbers.square-roots"],
+          "prompt": "Which fraction is 0.454545…?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\frac{45}{100}$",
+              "feedback": "That is 0.45. It ends."
+            },
+            {
+              "id": "b",
+              "text": "$\\frac{4}{5}$",
+              "feedback": "That is 0.8."
+            },
+            {
+              "id": "c",
+              "text": "$\\frac{5}{11}$"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Call it x. What is 100x − x?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Call it x. Then 100x = 45.4545…, and 99x = 45. So x = $\\frac{45}{99}$ = $\\frac{5}{11}$.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "On the number line",
+      "item": {
+        "id": "order-roots",
+        "type": "order",
+        "skills": ["math.numbers.square-roots"],
+        "prompt": "Put the numbers in order, from least to greatest.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "√8"
+          },
+          {
+            "id": "b",
+            "text": "3"
+          },
+          {
+            "id": "c",
+            "text": "π"
+          },
+          {
+            "id": "d",
+            "text": "√10"
+          },
+          {
+            "id": "e",
+            "text": "3.2"
+          }
+        ],
+        "hints": [
+          {
+            "text": "9 lies between 8 and 10. So where does 3 go?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "√8 is about 2.83, π is about 3.14, and √10 is about 3.16.",
+        "difficulty": 1.5
+      }
+    },
+    {
+      "id": "pi-squared",
+      "type": "text",
+      "title": "Estimate with them",
+      "body": "You can also estimate with irrational numbers. About how much is π²? π is about 3.1, and 3.1 × 3.1 = 9.61. With 3.2, it is 10.24. So π² lies between them, close to 10."
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Is 0.101001000100001… rational? There is a pattern. But does a part of it *repeat*?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The longest side”. You will see what roots are good for."
+    }
+  ]
+}

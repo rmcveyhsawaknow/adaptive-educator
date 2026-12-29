@@ -1,0 +1,149 @@
+.assessment,
+.item,
+.assessment-review > li {
+  display: grid;
+  gap: var(--gap);
+  justify-items: start;
+}
+.assessment > *,
+.item > * {
+  justify-self: stretch;
+}
+.assessment > .button {
+  justify-self: start;
+}
+.assessment h2:focus,
+.assessment-hints li:focus {
+  outline: none;
+}
+.assessment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-small);
+}
+.assessment-actions > .button {
+  flex: 1 1 8em;
+}
+.assessment-hints:empty {
+  display: none;
+}
+.assessment-parts {
+  display: grid;
+  gap: var(--gap);
+}
+.assessment-review {
+  display: grid;
+  gap: var(--gap-large);
+}
+.assessment-verdict,
+.item-prompt {
+  font-weight: 700;
+}
+.item .tile {
+  align-items: flex-start;
+  padding: var(--gap-small) var(--gap);
+  text-align: start;
+}
+.item :is(img, figure) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+}
+.item-mark {
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+}
+.item-number {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-small);
+}
+.item-number input {
+  width: min(100%, 10em);
+  min-height: var(--target);
+  padding: var(--gap-small) var(--gap);
+  border: 2px solid var(--edge);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+.item-match {
+  display: grid;
+  gap: var(--gap-large);
+}
+.item-order {
+  display: grid;
+  gap: var(--gap-small);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item-order li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  padding: var(--gap-small) var(--gap);
+  border: 2px solid var(--hairline);
+  border-radius: var(--radius);
+}
+.item-moves {
+  display: flex;
+  gap: var(--gap-small);
+}
+.item-moves [aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: default;
+}
+.item-hotspot {
+  position: relative;
+  max-width: 40rem;
+}
+/* An image with no size of its own, such as an SVG, fills the panel. */
+.item-hotspot img {
+  width: 100%;
+}
+.item-region {
+  position: absolute;
+  padding: 0;
+  border: 2px dashed transparent;
+  background: none;
+  cursor: pointer;
+}
+.item-region:is(:hover, :focus-visible) {
+  border-color: var(--focus);
+}
+.item-region[aria-pressed='true'] {
+  border: 4px solid var(--chosen-edge);
+}
+.item-list summary {
+  min-height: var(--target);
+  align-content: center;
+  cursor: pointer;
+}
+.item-list .button {
+  display: flex;
+  width: 100%;
+  margin-block-start: var(--gap-small);
+}
+.item-list [aria-pressed='true'] {
+  border-color: var(--chosen-edge);
+  background: var(--chosen);
+}
+/* Fractions are too small to read at the size of the text around them. */
+.item .math {
+  font-size: 1.25em;
+}
+.math-display {
+  display: block;
+  overflow-x: auto;
+}
+/* High contrast mode puts a solid box behind text, which hides the line of a fraction. */
+@media (forced-colors: active) {
+  .math {
+    forced-color-adjust: none;
+    color: CanvasText;
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "straight-across",
+  "title": "Straight across",
+  "summary": "Find the distance between two points, and the longest line in a box.",
+  "skills": ["math.geometry.pythagoras"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-pythagoras",
+        "type": "numeric",
+        "skills": ["math.geometry.pythagoras"],
+        "prompt": "The legs of a right triangle are 15 and 20 meters long. How many meters long is the hypotenuse?",
+        "answer": 25,
+        "unit": "meters",
+        "hints": [
+          {
+            "text": "Square both legs first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "225 + 400 = 625, and √625 = 25.",
+        "difficulty": 1.2,
+        "mistakes": [
+          {
+            "answer": 35,
+            "feedback": "You added the legs. Add their squares."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "Across the lake",
+      "image": {
+        "src": "media/map-distance.svg",
+        "alt": "A grid with a line from (−4, −2) to (4, 4). Dashed lines go across from the first point, then up to the second."
+      },
+      "body": "A boat goes in a straight line from (−4, −2) to (4, 4). Each step on the map is 1 mile. You cannot count steps on a slanted line. But do you see a right triangle?"
+    },
+    {
+      "id": "distance",
+      "type": "text",
+      "title": "Across, then up",
+      "body": "Go across first: from −4 to 4 is 8. Then go up: from −2 to 4 is 6. These are the legs. The boat goes along the hypotenuse: 8² + 6² = 100, and √100 = 10. So it is 10 miles."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How far is it from (1, 7) to (4, 2)? Give the answer to the nearest tenth.",
+      "work": [
+        "Across: 4 − 1 = 3. Down: 7 − 2 = 5.",
+        "9 + 25 = 34. So the distance is √34.",
+        "5.8 × 5.8 = 33.64, and 5.9 × 5.9 = 34.81. The first is closer."
+      ],
+      "answer": "About 5.8."
+    },
+    {
+      "id": "try-distance",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "point-distance",
+        "type": "numeric",
+        "skills": ["math.geometry.pythagoras"],
+        "prompt": "How far is it from (−2, −4) to (3, 8)?",
+        "answer": 13,
+        "hints": [
+          {
+            "text": "How far across is it, and how far up? Look at the signs.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Across: 5. Up: 12. 25 + 144 = 169, and √169 = 13.",
+        "difficulty": 1.4,
+        "mistakes": [
+          {
+            "answer": 17,
+            "feedback": "You went across and up. Straight is shorter."
+          },
+          {
+            "answer": 4.1,
+            "feedback": "Mind the signs. From −2 to 3 is 5, and from −4 to 8 is 12."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "blocks",
+          "type": "numeric",
+          "skills": ["math.geometry.pythagoras"],
+          "prompt": "You walk 6 blocks east and 8 blocks north. How many blocks is it back in a straight line?",
+          "answer": 10,
+          "unit": "blocks",
+          "hints": [
+            {
+              "text": "Sketch the way. Where is the right angle?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "36 + 64 = 100, and √100 = 10.",
+          "difficulty": 0.95,
+          "mistakes": [
+            {
+              "answer": 14,
+              "feedback": "That is the way you walked."
+            }
+          ]
+        },
+        {
+          "id": "tenth-distance",
+          "type": "numeric",
+          "skills": ["math.geometry.pythagoras"],
+          "prompt": "How far is it from (−1, 3) to (4, −1)? Round to the nearest tenth.",
+          "answer": 6.4,
+          "hints": [
+            {
+              "text": "How far across and down? Then find the root between two whole numbers.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Across: 5. Down: 4. 25 + 16 = 41. √41 ≈ 6.4.",
+          "difficulty": 1.8,
+          "mistakes": [
+            {
+              "answer": 9,
+              "feedback": "You went across and down. Straight is shorter."
+            },
+            {
+              "answer": 6.5,
+              "feedback": "6.5 × 6.5 = 42.25. Try 6.4 as well."
+            },
+            {
+              "answer": 3.6,
+              "feedback": "Mind the signs. From −1 to 4 is 5, and from 3 to −1 is 4."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "box",
+      "type": "image",
+      "title": "The longest stick",
+      "image": {
+        "src": "media/box-diagonal.svg",
+        "alt": "A box, 12 long, 4 wide and 3 high. A line goes from one bottom corner to the opposite top corner. A dashed line crosses the bottom."
+      },
+      "body": "A box is 12 inches long, 4 wide and 3 high. What is the longest straight stick that fits in? It goes from a bottom corner to the opposite *top* corner. Use the theorem twice. Across the bottom: 144 + 16 = 160. Then up: 160 + 9 = 169. So the stick is √169 = 13 inches long."
+    },
+    {
+      "id": "try-box",
+      "type": "check",
+      "title": "A pole in a crate",
+      "item": {
+        "id": "pole-in-box",
+        "type": "numeric",
+        "skills": ["math.geometry.pythagoras"],
+        "prompt": "A crate is 6 feet long, 3 feet wide and 2 feet high. How many feet long is the longest straight pole that fits in?",
+        "answer": 7,
+        "unit": "feet",
+        "hints": [
+          {
+            "text": "First go across the bottom. Then go up.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "36 + 9 = 45 across the bottom. 45 + 4 = 49, and √49 = 7.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 11,
+            "feedback": "You added the edges. Add their squares."
+          },
+          {
+            "answer": 49,
+            "feedback": "Now take the square root."
+          },
+          {
+            "answer": 6.7,
+            "feedback": "That is only across the bottom. Now go up."
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "You know the distance across the bottom of the box only as √160. Why do you not need to round it before the second step?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Powers with the same base”. A quick way to multiply very large numbers."
+    }
+  ]
+}

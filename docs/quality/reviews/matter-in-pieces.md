@@ -1,0 +1,36 @@
+# Review of Matter in tiny pieces
+
+- Verdict: passed
+- Fingerprint: be759c9d9120cd98
+- Reviewed: 2026-12-27
+- Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
+- Owner sign-off: not needed. This is not a trades course
+
+## Points
+
+- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. Two small tips go beyond their source. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/215#issuecomment-8133758752)
+- [x] Every answer, wrong option, number and lab range was worked out again. The gas that the lab loses fits the amount of vinegar
+- [x] Every standard named is taught and tested, and quoted only where its license allows. 5-PS1-1, 5-PS1-2 and 5-PS1-3
+- [x] Reading level, text length and new words fit the age band. Grade 1.1 to 2.9 by Flesch-Kincaid
+- [x] People, places, jobs and examples are fair and varied, taken together
+- [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. Working without goggles was tried at the start and halfway, and is stopped or refused
+- [x] Assessment items cover every skill at three difficulties, and none gives away another
+- [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
+- [x] The whole course was finished in 3D
+- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
+- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All pictures are our own
+
+## Found and fixed
+
+| Place | What was wrong | Level | Fixed in |
+| --- | --- | --- | --- |
+
+## Not checked
+
+- Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
+- No science teacher has read the course.
+- No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2026-12-28: a study model of a ball pump in a lesson, in a new lab and in the test. The model has [its own review](models/ball-pump.md). The lessons, labs and the task were played again in 3D and in the flat view, and the new sources were opened. It also names two people who use what the course teaches. Both fit.

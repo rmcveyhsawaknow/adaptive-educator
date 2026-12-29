@@ -1,0 +1,650 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "advanced-functions-check",
+  "minutes": 38,
+  "title": "Show what you can do",
+  "summary": "Twenty-one questions about moved graphs, waves, logarithms and rational expressions.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-graph",
+      "type": "choice",
+      "skills": ["math.functions.transform-functions"],
+      "prompt": "Which rule belongs to g?",
+      "image": {
+        "src": "media/t-shift.svg",
+        "alt": "Two V-shaped graphs. f has its corner at (0, 0). g has the same shape, and its corner is at (−2, −3)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "g(x) = f(x − 2) − 3",
+          "feedback": "x − 2 would move it to the right."
+        },
+        {
+          "id": "b",
+          "text": "g(x) = f(x + 3) − 2",
+          "feedback": "Look again: how far down, and how far across?"
+        },
+        {
+          "id": "c",
+          "text": "g(x) = f(x + 2) − 3"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where is the corner of f, and where is that of g?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The corner moves from (0, 0) to (−2, −3): 2 to the left and 3 down.",
+      "difficulty": 1.85
+    },
+    {
+      "id": "check-point",
+      "type": "numeric",
+      "skills": ["math.functions.transform-functions"],
+      "prompt": "(6, 10) lies on the graph of f. The point (p, 10) lies on the graph of g(x) = f(2x − 4). What is p?",
+      "answer": 5,
+      "hints": [
+        {
+          "text": "What must 2p − 4 be?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2p − 4 must be 6. So 2p = 10, and p = 5.",
+      "difficulty": 2.3,
+      "mistakes": [
+        {
+          "answer": 8,
+          "feedback": "You used 12 − 4. Solve 2p − 4 = 6."
+        },
+        {
+          "answer": 1,
+          "feedback": "Add 4 to 6, and do not subtract."
+        }
+      ]
+    },
+    {
+      "id": "check-factor",
+      "type": "numeric",
+      "skills": ["math.functions.transform-functions"],
+      "prompt": "g(x) = k × f(x). f(5) = −6 and g(5) = 15. What is k? Type a decimal.",
+      "answer": -2.5,
+      "hints": [
+        {
+          "text": "What do you multiply −6 by to get 15?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "15 ÷ (−6) = −2.5.",
+      "difficulty": 2.35,
+      "mistakes": [
+        {
+          "answer": 2.5,
+          "feedback": "The sign has changed. So k is negative."
+        },
+        {
+          "answer": 21,
+          "feedback": "Multiply. Do not add."
+        }
+      ]
+    },
+    {
+      "id": "check-odd",
+      "type": "choice",
+      "skills": ["math.functions.transform-functions"],
+      "prompt": "Which function is *odd*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "f(x) = x⁴ − 3x²",
+          "feedback": "Only even powers: this one is even."
+        },
+        {
+          "id": "b",
+          "text": "f(x) = x³ + 1",
+          "feedback": "The 1 counts as an even power. So it is neither."
+        },
+        {
+          "id": "c",
+          "text": "f(x) = x⁵ − 2x"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Put −x in. Does every sign change?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "f(−x) = −x⁵ + 2x = −f(x).",
+      "difficulty": 2.8
+    },
+    {
+      "id": "check-symmetry",
+      "type": "choice",
+      "skills": ["math.functions.transform-functions"],
+      "prompt": "What kind of function is this?",
+      "image": {
+        "src": "media/t-even.svg",
+        "alt": "A graph shaped like a W. Its lowest points are at (−2, −3) and (2, −3), and its middle peak is at (0, 1)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "even"
+        },
+        {
+          "id": "b",
+          "text": "odd",
+          "feedback": "Half a turn around (0, 0) would put the valleys above the axis."
+        },
+        {
+          "id": "c",
+          "text": "neither",
+          "feedback": "Compare the left half with the right half."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Fold the picture along the vertical axis. What happens?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The left half is a mirror image of the right half. So f(−x) = f(x).",
+      "difficulty": 2.3
+    },
+    {
+      "id": "check-compare",
+      "type": "choice",
+      "skills": ["math.functions.transform-functions"],
+      "prompt": "Which change makes the graph of f three times as *high*, and keeps its zeros?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3f(x)"
+        },
+        {
+          "id": "b",
+          "text": "f(3x)",
+          "feedback": "This makes it narrower."
+        },
+        {
+          "id": "c",
+          "text": "f(x) + 3",
+          "feedback": "This moves it up, and the zeros change."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Is it inside or outside? Is it multiplied or added?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each height is multiplied by 3. A height of 0 stays 0.",
+      "difficulty": 1.9
+    },
+    {
+      "id": "check-amplitude",
+      "type": "numeric",
+      "skills": ["math.functions.trig-functions"],
+      "prompt": "What is the amplitude of this wave, in centimeters?",
+      "image": {
+        "src": "media/t-wave.svg",
+        "alt": "A wave over 20 seconds. The height starts at 30 cm, rises to 45 at second 2, falls to 15 at second 6, and is back at 30 at second 8."
+      },
+      "answer": 15,
+      "unit": "cm",
+      "hints": [
+        {
+          "text": "How far is it from the middle to the top?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It goes from 15 to 45. The midline is 30, and 45 − 30 = 15.",
+      "difficulty": 1.85,
+      "mistakes": [
+        {
+          "answer": 30,
+          "feedback": "This is the midline, and also the distance from the lowest to the highest point."
+        },
+        {
+          "answer": 45,
+          "feedback": "This is the highest point."
+        },
+        {
+          "answer": 8,
+          "feedback": "This is the period."
+        }
+      ]
+    },
+    {
+      "id": "check-model",
+      "type": "choice",
+      "skills": ["math.functions.trig-functions"],
+      "prompt": "The arm of a machine moves up and down between 3 and 11 inches. At t = 0, it is at the top. One full wave takes 9 seconds. Which rule fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$y = 7 + 4 \\times \\sin(40t°)$",
+          "feedback": "At t = 0, this gives 7. But the arm is at the top."
+        },
+        {
+          "id": "b",
+          "text": "$y = 7 + 4 \\times \\cos(40t°)$"
+        },
+        {
+          "id": "c",
+          "text": "$y = 3 + 11 \\times \\cos(9t°)$",
+          "feedback": "Find the midline, the amplitude and 360 ÷ period."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does each rule give for t = 0?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Midline 7, amplitude 4, and 360 ÷ 9 = 40. It starts at the top: cosine.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "check-frequency",
+      "type": "numeric",
+      "skills": ["math.functions.trig-functions"],
+      "prompt": "A tone has a frequency of 250 waves per second. How long is one wave, in seconds? Type a decimal.",
+      "answer": 0.004,
+      "unit": "s",
+      "hints": [
+        {
+          "text": "How long does one of 250 equal parts of a second last?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1 ÷ 250 = 0.004.",
+      "difficulty": 2.35,
+      "mistakes": [
+        {
+          "answer": 250,
+          "feedback": "This is the frequency."
+        },
+        {
+          "answer": 0.4,
+          "feedback": "1 ÷ 250 is 0.004."
+        }
+      ]
+    },
+    {
+      "id": "check-sine",
+      "type": "numeric",
+      "skills": ["math.functions.trig-functions"],
+      "prompt": "A seat on a wheel follows $h(t) = 25 + 20 \\times \\sin(18t°)$, with t in seconds. When is it at the *lowest* point for the first time?",
+      "answer": 15,
+      "unit": "s",
+      "hints": [
+        {
+          "text": "At which angle is the sine −1?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The sine is lowest at 270°. 270 ÷ 18 = 15.",
+      "difficulty": 2.8,
+      "mistakes": [
+        {
+          "answer": 5,
+          "feedback": "This is the highest point, at 90°."
+        },
+        {
+          "answer": 10,
+          "feedback": "At 180°, the seat is level with the center."
+        },
+        {
+          "answer": 20,
+          "feedback": "This is one full turn."
+        }
+      ]
+    },
+    {
+      "id": "check-periodic",
+      "type": "choice",
+      "skills": ["math.functions.trig-functions"],
+      "prompt": "For which one is a sine wave the *best* model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the height of a point on a turning wheel"
+        },
+        {
+          "id": "b",
+          "text": "the money in a savings account",
+          "feedback": "It grows, and it does not repeat."
+        },
+        {
+          "id": "c",
+          "text": "the height of a ball that you drop",
+          "feedback": "A single fall does not repeat."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one repeats in a smooth way?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It goes up and down evenly, again and again.",
+      "difficulty": 2.25
+    },
+    {
+      "id": "check-log",
+      "type": "numeric",
+      "skills": ["math.functions.logarithms"],
+      "prompt": "What is $\\log_4 64$?",
+      "answer": 3,
+      "hints": [
+        {
+          "text": "4 to which power is 64?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 × 4 × 4 = 64.",
+      "difficulty": 1.85,
+      "mistakes": [
+        {
+          "answer": 16,
+          "feedback": "You divided by 4. Ask for the power."
+        },
+        {
+          "answer": 8,
+          "feedback": "This is the square root of 64."
+        }
+      ]
+    },
+    {
+      "id": "check-time",
+      "type": "numeric",
+      "skills": ["math.functions.logarithms"],
+      "prompt": "A colony of bacteria follows $20 \\times 2^{3t} = 10{,}240$, with t in hours. What is t?",
+      "answer": 3,
+      "unit": "h",
+      "hints": [
+        {
+          "text": "Divide by 20 first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "10,240 ÷ 20 = 512, and $2^9 = 512$. So 3t = 9.",
+      "difficulty": 2.3,
+      "mistakes": [
+        {
+          "answer": 512,
+          "feedback": "This is 10,240 ÷ 20. Which power of 2 is it?"
+        },
+        {
+          "answer": 9,
+          "feedback": "This is 3t. Divide by 3."
+        },
+        {
+          "answer": 256,
+          "feedback": "You divided 512 by 2. Ask for the power."
+        }
+      ]
+    },
+    {
+      "id": "check-exact",
+      "type": "choice",
+      "skills": ["math.functions.logarithms"],
+      "prompt": "Which one is the exact solution of $6 \\times 10^{2t} = 90$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$t = \\frac{\\log 90}{12}$",
+          "feedback": "Divide by 6 before you take the logarithm."
+        },
+        {
+          "id": "b",
+          "text": "$t = 2 \\times \\log 15$",
+          "feedback": "Divide by 2 in the last step."
+        },
+        {
+          "id": "c",
+          "text": "$t = \\frac{\\log 15}{2}$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "First let the power stand alone.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$10^{2t} = 15$, so 2t = log 15.",
+      "difficulty": 2.35
+    },
+    {
+      "id": "check-ln",
+      "type": "numeric",
+      "skills": ["math.functions.logarithms"],
+      "prompt": "A culture follows $200 \\times e^{0.5t} = 1400$, with t in days. What is t? Use the ln key of a calculator. Round to one decimal place.",
+      "answer": 3.9,
+      "tolerance": 0.06,
+      "unit": "days",
+      "hints": [
+        {
+          "text": "First let the power stand alone.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$e^{0.5t} = 7$, so 0.5t = 1.946, and t ≈ 3.89.",
+      "difficulty": 2.8,
+      "mistakes": [
+        {
+          "answer": 1,
+          "feedback": "You multiplied by 0.5. Divide instead."
+        },
+        {
+          "answer": 1.9,
+          "feedback": "The last step is left: divide by 0.5."
+        },
+        {
+          "answer": 14,
+          "feedback": "Take the logarithm of 7 first."
+        }
+      ]
+    },
+    {
+      "id": "check-base",
+      "type": "numeric",
+      "skills": ["math.functions.logarithms"],
+      "prompt": "A car loses value. Each year, it keeps 80% of the value it had the year before. After how many years is a quarter of the first value left? Use log 0.25 ≈ −0.602 and log 0.8 ≈ −0.0969. Round to one decimal place.",
+      "answer": 6.2,
+      "tolerance": 0.06,
+      "unit": "years",
+      "hints": [
+        {
+          "text": "0.8 to which power is 0.25?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$0.8^t = 0.25$. −0.602 ÷ (−0.0969) ≈ 6.21.",
+      "difficulty": 2.75,
+      "mistakes": [
+        {
+          "answer": 3.8,
+          "feedback": "It does not lose 20% of the *first* value each year."
+        },
+        {
+          "answer": 0.3,
+          "feedback": "0.25 ÷ 0.8 is not the power."
+        },
+        {
+          "answer": 0.2,
+          "feedback": "You divided the wrong way around."
+        }
+      ]
+    },
+    {
+      "id": "check-simplify",
+      "type": "choice",
+      "skills": ["math.algebra.rational-expressions"],
+      "prompt": "Simplify $\\frac{5x + 20}{x^2 + 4x}$.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{5 + 20}{x + 4}$",
+          "feedback": "Factor first. You can’t cancel a part of a sum."
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{5}{x}$"
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{25}{4x}$",
+          "feedback": "You can’t add 5x and 20."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which factor do the top and the bottom share?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5(x + 4) over x(x + 4).",
+      "difficulty": 1.85
+    },
+    {
+      "id": "check-divide",
+      "type": "choice",
+      "skills": ["math.algebra.rational-expressions"],
+      "prompt": "Calculate $\\frac{x^2 - 49}{3x} \\div \\frac{x - 7}{6}$.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{x + 7}{18x}$",
+          "feedback": "6 goes to the top when you turn the second fraction around."
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{2(x - 7)}{x}$",
+          "feedback": "x − 7 cancels. What is left?"
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{2(x + 7)}{x}$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Turn around, factor and cancel.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$\\frac{(x - 7)(x + 7)}{3x} \\times \\frac{6}{x - 7}$. Cancel x − 7 and 3.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "check-add",
+      "type": "choice",
+      "skills": ["math.algebra.rational-expressions"],
+      "prompt": "Calculate $\\frac{6}{x} - \\frac{2}{x - 1}$.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{4x - 6}{x(x - 1)}$"
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{4}{x(x - 1)}$",
+          "feedback": "The tops must change as well."
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{8x - 6}{x(x - 1)}$",
+          "feedback": "Subtract 2x. Do not add it."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which common denominator do x and x − 1 have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6(x − 1) − 2x = 6x − 6 − 2x = 4x − 6.",
+      "difficulty": 2.35
+    },
+    {
+      "id": "check-division",
+      "type": "choice",
+      "skills": ["math.algebra.rational-expressions"],
+      "prompt": "Rewrite $\\frac{x^2 + 9x + 25}{x + 4}$ as a polynomial and a leftover fraction.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$x + 9 + \\frac{25}{x + 4}$",
+          "feedback": "After the first step, subtract 4x from 9x."
+        },
+        {
+          "id": "b",
+          "text": "$x + 5 + \\frac{5}{x + 4}$"
+        },
+        {
+          "id": "c",
+          "text": "$x + 5 + \\frac{45}{x + 4}$",
+          "feedback": "Subtract 20 from 25. Do not add."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many times does x fit into x²?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "(x + 4)(x + 5) = x² + 9x + 20. 25 − 20 = 5 is left.",
+      "difficulty": 2.8
+    },
+    {
+      "id": "check-closed",
+      "type": "choice",
+      "skills": ["math.algebra.rational-expressions"],
+      "prompt": "You multiply two rational expressions. What do you *always* get?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a polynomial without a bottom",
+          "feedback": "Only if the whole bottom cancels. Try $\\frac{1}{x} \\times \\frac{1}{x}$."
+        },
+        {
+          "id": "b",
+          "text": "a rational expression"
+        },
+        {
+          "id": "c",
+          "text": "a whole number",
+          "feedback": "The letters do not always cancel."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What are top times top, and bottom times bottom?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Top times top and bottom times bottom are polynomials again.",
+      "difficulty": 1.9
+    }
+  ]
+}

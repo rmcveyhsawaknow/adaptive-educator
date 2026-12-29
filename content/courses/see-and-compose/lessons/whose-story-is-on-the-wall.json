@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "whose-story-is-on-the-wall",
+  "title": "Whose story is on the wall?",
+  "summary": "Find out who is shown in public art, who made it and why it changes.",
+  "skills": ["arts.responding.art-culture"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "variant": "art-gallery",
+    "bay": "belonging"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-reinforce",
+        "type": "choice",
+        "skills": ["arts.responding.art-culture"],
+        "prompt": "Every year, a choir sings the same old song for the whole town. What does this do for the town?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It makes the feeling of “we” stronger."
+          },
+          {
+            "id": "b",
+            "text": "It starts a new group.",
+            "feedback": "The town has been there for a long time."
+          },
+          {
+            "id": "c",
+            "text": "It shows who sings best.",
+            "feedback": "It is not a contest."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What happens to a feeling that you share again and again?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "To do something together again and again *reinforces* a group identity.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Ten statues",
+      "body": "You walk through a town. There are ten statues. All of them show generals on horses. What do they tell you about this town? And who is missing?"
+    },
+    {
+      "id": "wall-scene",
+      "type": "scene",
+      "title": "A river of stories",
+      "cue": "focus",
+      "target": "great-wall-la",
+      "body": "In 1976, the artist **Judy Baca** and a big team began a mural in Los Angeles. They painted it on the wall of a river channel. The mural shows the history of California. You see Native, Mexican American, Asian American, African American and Jewish people, women and workers. Their stories are often left out.",
+      "sources": ["npr-greatwall"]
+    },
+    {
+      "id": "who-made",
+      "type": "text",
+      "title": "Made by many hands",
+      "body": "*Who* made it matters as much as what it shows. More than 400 people worked on the mural, and dozens of them were young. They did not only look at their history. They helped to tell it. When a group shows itself, the picture is often different from one that others make of it.",
+      "sources": ["npr-greatwall"]
+    },
+    {
+      "id": "changes",
+      "type": "text",
+      "title": "A wall that grows",
+      "body": "Such art can also *change* how a group is seen, by itself and by others. A young person looks at the wall and thinks: “People like me belong to this city.” And the work goes on. The team adds new parts about later years, until the mural is a mile long. Not everyone will agree on what to show. This is a good reason to talk about it.",
+      "sources": ["npr-greatwall"]
+    },
+    {
+      "id": "questions",
+      "type": "text",
+      "title": "Four questions",
+      "body": "So ask four questions about art in public:\n\n1. Who is shown, and how? As a hero, as a helper, as a joke?\n2. Who made it, and who paid for it?\n3. What does it say is important?\n4. Who is missing?"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A town hall in a made-up country has an old painting. Rich men in fine coats sit at a table. Behind them, a woman without a name carries plates. The rich men paid for the painting. What does the painting say about the group, and what would a new painting beside it add?",
+      "work": [
+        "The men are large and in the light. So the painting says: they are the town.",
+        "The woman is small and has no name. She is shown as a helper.",
+        "The rich men paid for it. So they could decide how they were shown.",
+        "A new painting could show the cooks, the farmers and the women of that time, with names."
+      ],
+      "answer": "The old painting reflects what powerful people valued. It does not show the whole town. Both paintings together tell more than one alone."
+    },
+    {
+      "id": "try-missing",
+      "type": "check",
+      "title": "Who is missing?",
+      "item": {
+        "id": "missing-who",
+        "type": "choice",
+        "skills": ["arts.responding.art-culture"],
+        "prompt": "A mural about the history of a harbor shows six captains. The harbor was built by hundreds of workers from many countries. What does the mural leave out?",
+        "options": [
+          {
+            "id": "a",
+            "text": "that ships need water",
+            "feedback": "Everyone knows this."
+          },
+          {
+            "id": "b",
+            "text": "that captains wore hats",
+            "feedback": "This says nothing about the group."
+          },
+          {
+            "id": "c",
+            "text": "those who did the hard work"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who else belongs to the harbor?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says that captains were important. The workers do not see themselves in it.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "mural-word",
+          "type": "choice",
+          "skills": ["arts.responding.art-culture"],
+          "prompt": "Who painted the Great Wall of Los Angeles?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one artist, without any help",
+              "feedback": "Think of its length."
+            },
+            {
+              "id": "b",
+              "text": "an artist and many helpers"
+            },
+            {
+              "id": "c",
+              "text": "a machine",
+              "feedback": "It was painted by hand."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Think about how long the wall is.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Judy Baca led more than 400 people.",
+          "difficulty": 0.9,
+          "sources": ["npr-greatwall"]
+        },
+        {
+          "id": "who-paid",
+          "type": "choice",
+          "skills": ["arts.responding.art-culture"],
+          "prompt": "A king pays for a painting. It shows him on a white horse, high above a cheering crowd. What does the painting show *for sure*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "how he wanted to be seen"
+            },
+            {
+              "id": "b",
+              "text": "that all people loved him",
+              "feedback": "Who paid for the picture?"
+            },
+            {
+              "id": "c",
+              "text": "that he was a good rider",
+              "feedback": "A painter can paint what is asked for."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who decided what the picture shows?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The one who pays can often decide what is shown.",
+          "difficulty": 1.85
+        }
+      ]
+    },
+    {
+      "id": "try-effects",
+      "type": "check",
+      "title": "Three questions",
+      "item": {
+        "id": "mural-effects",
+        "type": "match",
+        "skills": ["arts.responding.art-culture"],
+        "prompt": "A made-up city paints a mural about its bus drivers. Match each question with an answer.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Which value does it reflect?",
+            "right": "Everyday work deserves respect."
+          },
+          {
+            "id": "p2",
+            "left": "Whom does it represent?",
+            "right": "the drivers of the city"
+          },
+          {
+            "id": "p3",
+            "left": "What would reinforce the idea?",
+            "right": "a party at the wall each year"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which answer names people? Which one names an idea?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What it says, whom it stands for, and what keeps it alive are three different things.",
+        "difficulty": 1.4
+      },
+      "others": [
+        {
+          "id": "ask-first",
+          "type": "choice",
+          "skills": ["arts.responding.art-culture"],
+          "prompt": "An artist from another town will paint a mural about your street. What should happen *first*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "She paints what looks good.",
+              "feedback": "Whose story is it?"
+            },
+            {
+              "id": "b",
+              "text": "She copies a mural from her own town.",
+              "feedback": "That tells another story."
+            },
+            {
+              "id": "c",
+              "text": "She talks with the neighbors."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who knows the street?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They know their own stories best.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "old-statue",
+          "type": "choice",
+          "skills": ["arts.responding.art-culture"],
+          "prompt": "A town talks about an old statue of a man who got rich by enslaving and selling people. One side says it honors a crime. The other side says it is part of history. Which plan answers *both*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Leave it in its place, and say nothing.",
+              "feedback": "What about the first side?"
+            },
+            {
+              "id": "b",
+              "text": "Show it in a museum, with its story."
+            },
+            {
+              "id": "c",
+              "text": "Break it and forget it.",
+              "feedback": "What about the second side?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which plan stops the honor, but keeps the story?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It no longer honors him in public, but the history can still be told. Other plans are possible, too, such as a new sign or a new statue beside it. Towns decide in different ways.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "In your town",
+      "body": "Look for a statue, a mural or a street name near you. Who is shown? Who is missing? What would you add?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Is it any good?”, you learn to judge art with reasons."
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "tune-a-wave",
+  "minutes": 24,
+  "title": "Tune a wave until it fits",
+  "summary": "Fit a wave to a buoy, move a curve, and solve for a time and an average.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "math.functions.trig-functions",
+    "math.functions.transform-functions",
+    "math.functions.logarithms",
+    "math.algebra.rational-expressions"
+  ],
+  "difficulty": 2.3,
+  "goal": "You help a team that builds buoys for the sea. A buoy floats and moves with the waves. Do parts 1 to 4 in order.\n\n1. The dots on the graph “Buoy” show its height in feet over 16 seconds. Tune the wave until it goes through all dots: set the middle, the height of the wave from the middle to the top (its amplitude), and the length of one wave (its period).\n2. The dashed curve on the graph “Lamp cover” is f(x) = x². The team needs the curve g(x) = −2f(x − 3) + 8. Set how far across and how high its turning point is, and then the stretch.\n3. Algae grow on the buoy. After t days, they cover 5 × 2ᵗ square centimeters. When do they cover 640? Show the number of days on the number line.\n4. A mold costs \\$60, and each buoy costs \\$4 more. For n buoys, one costs (4n + 60) over n dollars on average. For how many buoys is the average \\$16? Show it on the number line. Then put four cards on “Always right” or “Mistake”.",
+  "materials": [
+    {
+      "id": "buoy",
+      "name": "Buoy",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 16,
+        "y-from": 0,
+        "y-to": 12,
+        "curve": 3,
+        "start-middle": 3,
+        "start-height": 1,
+        "start-period": 12,
+        "dot-1-x": 0,
+        "dot-1-y": 6,
+        "dot-2-x": 2,
+        "dot-2-y": 10,
+        "dot-3-x": 4,
+        "dot-3-y": 6,
+        "dot-4-x": 6,
+        "dot-4-y": 2,
+        "dot-5-x": 8,
+        "dot-5-y": 6,
+        "dot-6-x": 10,
+        "dot-6-y": 10,
+        "dot-7-x": 12,
+        "dot-7-y": 6,
+        "dot-8-x": 14,
+        "dot-8-y": 2,
+        "dot-9-x": 16,
+        "dot-9-y": 6
+      }
+    },
+    {
+      "id": "cover",
+      "name": "Lamp cover",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": -4,
+        "x-to": 8,
+        "y-from": -10,
+        "y-to": 10,
+        "curve": 1,
+        "given-stretch": 1,
+        "given-vertex-x": 0,
+        "given-vertex-y": 0
+      }
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 10,
+        "step": 1,
+        "start": 0,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "right",
+      "name": "Chart “Always right”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "wrong",
+      "name": "Chart “Mistake”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "factor-out",
+      "name": "Card “(x + 3)(x − 2) over (x + 3) becomes x − 2”",
+      "equipment": "card"
+    },
+    {
+      "id": "lost-term",
+      "name": "Card “(x + 5) over 5 becomes x”",
+      "equipment": "card"
+    },
+    {
+      "id": "split-ok",
+      "name": "Card “(2x + 7) over x becomes 2 + (7 over x)”",
+      "equipment": "card"
+    },
+    {
+      "id": "half-square",
+      "name": "Card “(x² + 4) over x becomes x + 4”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "wave-stage",
+      "title": "The buoy",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "wave-middle",
+          "instruction": "On the graph “Buoy”, seconds go across, and feet go up. Set the middle of the wave.",
+          "action": "set",
+          "target": "buoy",
+          "check": {
+            "type": "equals",
+            "property": "middle",
+            "value": 6
+          },
+          "hint": "Look at the highest and the lowest dots. What lies halfway?",
+          "feedback": "Take the highest and the lowest dot. The middle lies halfway between them."
+        },
+        {
+          "id": "wave-height",
+          "instruction": "Set the height of the wave. It is counted from the middle.",
+          "action": "set",
+          "target": "buoy",
+          "check": {
+            "type": "equals",
+            "property": "height",
+            "value": 4
+          },
+          "hint": "How far is it from the middle up to the highest dots?",
+          "feedback": "Count from the middle, and not from the lowest dot."
+        },
+        {
+          "id": "wave-period",
+          "instruction": "Set the length of one wave.",
+          "action": "set",
+          "target": "buoy",
+          "check": {
+            "type": "equals",
+            "property": "period",
+            "value": 8
+          },
+          "hint": "How many seconds is it from one top to the next?",
+          "feedback": "Look for two dots at the top. How many seconds lie between them?"
+        }
+      ]
+    },
+    {
+      "id": "move-stage",
+      "title": "The lamp cover",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "turn-x",
+          "instruction": "On the graph “Lamp cover”, make g(x) = −2f(x − 3) + 8. Set how far across the turning point is.",
+          "action": "set",
+          "target": "cover",
+          "check": {
+            "type": "equals",
+            "property": "vertex-x",
+            "value": 3
+          },
+          "hint": "Inside the parentheses is x − 3. Which way does it move?",
+          "feedback": "Inside is backward. For which x is x − 3 equal to 0?"
+        },
+        {
+          "id": "turn-y",
+          "instruction": "Set how high the turning point is.",
+          "action": "set",
+          "target": "cover",
+          "check": {
+            "type": "equals",
+            "property": "vertex-y",
+            "value": 8
+          },
+          "hint": "Which number stands outside and is added?",
+          "feedback": "At the turning point, f is 0. What is left of the rule?"
+        },
+        {
+          "id": "turn-stretch",
+          "instruction": "Set the stretch of g.",
+          "action": "set",
+          "target": "cover",
+          "check": {
+            "type": "equals",
+            "property": "stretch",
+            "value": -2
+          },
+          "hint": "By which number is f multiplied?",
+          "feedback": "Mind the sign. Does g open up or down?"
+        }
+      ]
+    },
+    {
+      "id": "time-stage",
+      "title": "The algae",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "algae-days",
+          "instruction": "The algae cover 5 × 2ᵗ square centimeters after t days. When do they cover 640? Show the days on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 7
+          },
+          "hint": "Divide by 5 first. Then ask: 2 to which power?",
+          "feedback": "640 ÷ 5 = 128. Which power of 2 is it?"
+        }
+      ]
+    },
+    {
+      "id": "cost-stage",
+      "title": "The cost",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "average-buoys",
+          "instruction": "For n buoys, one costs (4n + 60) over n dollars on average. For how many buoys is this \\$16? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 5
+          },
+          "hint": "Split the fraction into two parts.",
+          "feedback": "The average is 4 + (60 over n). So 60 over n must be 12."
+        }
+      ]
+    },
+    {
+      "id": "card-stage",
+      "title": "Right or not",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-factor-out",
+          "instruction": "Put the card “(x + 3)(x − 2) over (x + 3) becomes x − 2” on “Always right” or “Mistake”. Values that make the bottom 0 are left out.",
+          "action": "place",
+          "target": "factor-out",
+          "to": "right",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Test it with two numbers, such as x = 2 and x = 3.",
+          "feedback": "Put x = 2 into both sides. Are they equal?"
+        },
+        {
+          "id": "put-lost-term",
+          "instruction": "Put the card “(x + 5) over 5 becomes x” on “Always right” or “Mistake”. Values that make the bottom 0 are left out.",
+          "action": "place",
+          "target": "lost-term",
+          "to": "wrong",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Test it with two numbers, such as x = 2 and x = 3.",
+          "feedback": "Put x = 2 into both sides. Are they equal?"
+        },
+        {
+          "id": "put-split-ok",
+          "instruction": "Put the card “(2x + 7) over x becomes 2 + (7 over x)” on “Always right” or “Mistake”. Values that make the bottom 0 are left out.",
+          "action": "place",
+          "target": "split-ok",
+          "to": "right",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Test it with two numbers, such as x = 2 and x = 3.",
+          "feedback": "Put x = 2 into both sides. Are they equal?"
+        },
+        {
+          "id": "put-half-square",
+          "instruction": "Put the card “(x² + 4) over x becomes x + 4” on “Always right” or “Mistake”. Values that make the bottom 0 are left out.",
+          "action": "place",
+          "target": "half-square",
+          "to": "wrong",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Test it with two numbers, such as x = 2 and x = 3.",
+          "feedback": "Put x = 2 into both sides. Are they equal?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 24,
+    "passScore": 0.7
+  }
+}

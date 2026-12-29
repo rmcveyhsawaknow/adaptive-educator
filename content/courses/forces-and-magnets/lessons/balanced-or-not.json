@@ -1,0 +1,220 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "balanced-or-not",
+  "title": "Balanced or not?",
+  "summary": "Compare two pushes, and tell what a box will do.",
+  "skills": ["science.forces.balanced-forces"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Hard work, and nothing moves",
+      "body": "Two people push on the same heavy box, as hard as they can. The box does not move at all. Are they too weak? Or could there be another reason?"
+    },
+    {
+      "id": "force",
+      "type": "text",
+      "title": "How strong, and which way?",
+      "body": "A **force** is a push or a pull. Each force has a *strength* and a *direction*. We measure strength in *newtons*. More newtons mean a stronger push or pull."
+    },
+    {
+      "id": "balanced",
+      "type": "image",
+      "title": "Balanced",
+      "image": {
+        "src": "media/same-pushes.svg",
+        "alt": "A box on the ground. An arrow with 5 pushes it from the left, and an arrow with 5 pushes it from the right."
+      },
+      "body": "Each arrow is a push. Both are 5 newtons, but they point in opposite directions. They cancel out. We call such forces **balanced**. A box that stands still stays still.",
+      "sources": ["nasa-newton"]
+    },
+    {
+      "id": "needle-balanced",
+      "type": "scene",
+      "title": "Up and down can cancel, too",
+      "cue": "focus",
+      "target": "compass",
+      "model": "compass",
+      "view": "cutaway",
+      "step": "balance",
+      "body": "This is the inside of a compass, a tool that shows where north is. Its needle rests on the tip of a pin. Gravity pulls the needle down (purple). The pin pushes it up just as hard (green). So the needle does not fall. It stays where it is.",
+      "sources": ["nasa-newton"]
+    },
+    {
+      "id": "unbalanced",
+      "type": "image",
+      "title": "Not balanced",
+      "image": {
+        "src": "media/other-pushes.svg",
+        "alt": "A box on the ground. An arrow with 6 pushes it from the left, and an arrow with 3 pushes it from the right."
+      },
+      "body": "Now one push is stronger. The forces are *not* balanced. The box starts to move the way the stronger push goes. Think of smooth ice under the box, so that nothing holds it back.",
+      "sources": ["nasa-newton"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A box on ice stands still. Lena pushes it to the right with 8 newtons. Tariq pushes it to the left with 5 newtons. What will the box do?",
+      "work": [
+        "Which directions? They push in opposite directions.",
+        "Which push is stronger? 8 is more than 5. So Lena’s push wins.",
+        "The box starts to move the way Lena pushes."
+      ],
+      "answer": "It starts to move to the right."
+    },
+    {
+      "id": "try-crate",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "crate-moves",
+        "type": "choice",
+        "skills": ["science.forces.balanced-forces"],
+        "prompt": "A crate stands on smooth ice. Look at the two pushes. What will it do?",
+        "image": {
+          "src": "media/crate.svg",
+          "alt": "A crate on the ground. An arrow with 4 pushes it from the left, and an arrow with 7 pushes it from the right."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "It moves to the right.",
+            "feedback": "Compare the numbers. Which push is stronger?"
+          },
+          {
+            "id": "b",
+            "text": "It moves to the left."
+          },
+          {
+            "id": "c",
+            "text": "It stays still.",
+            "feedback": "It stays still only if both pushes are just as strong."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which arrow has the larger number? Which way does it point?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The push from the right is stronger: 7 is more than 4. It pushes the crate to the left.",
+        "difficulty": -1.3
+      },
+      "others": [
+        {
+          "id": "what-is-force",
+          "type": "choice",
+          "skills": ["science.forces.balanced-forces"],
+          "prompt": "Which of these is a force?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a pull on a door"
+            },
+            {
+              "id": "b",
+              "text": "a red door",
+              "feedback": "That is how the door looks. Does it push or pull?"
+            },
+            {
+              "id": "c",
+              "text": "an open door",
+              "feedback": "That tells you where the door is. Does it push or pull?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the word “force” mean?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A force is a push or a pull.",
+          "difficulty": -1.8
+        },
+        {
+          "id": "third-friend",
+          "type": "choice",
+          "skills": ["science.forces.balanced-forces"],
+          "prompt": "Two friends pull a sled to the left with 4 newtons each. You pull it to the right. The sled stands still on smooth ice. How hard must you pull so that it stays still?",
+          "options": [
+            {
+              "id": "a",
+              "text": "4 newtons",
+              "feedback": "That balances only one of your friends."
+            },
+            {
+              "id": "b",
+              "text": "6 newtons",
+              "feedback": "Add up the two pulls of your friends first."
+            },
+            {
+              "id": "c",
+              "text": "8 newtons"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How strong are both friends together?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Your friends pull with 4 + 4 = 8 newtons. So you need 8 newtons the other way.",
+          "difficulty": -0.8
+        }
+      ]
+    },
+    {
+      "id": "try-hang",
+      "type": "check",
+      "title": "A lamp that hangs still",
+      "item": {
+        "id": "hanging-lamp",
+        "type": "choice",
+        "skills": ["science.forces.balanced-forces"],
+        "prompt": "A lamp hangs from a cord and does not move. Gravity pulls it down. What else must be true?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The cord pulls it up just as hard."
+          },
+          {
+            "id": "b",
+            "text": "No other force acts on it.",
+            "feedback": "Then the lamp would fall."
+          },
+          {
+            "id": "c",
+            "text": "The cord pulls it up harder.",
+            "feedback": "Then the lamp would start to move up."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What would the lamp do if you cut the cord?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The lamp stays still. So the pull up and the pull down are balanced.",
+        "difficulty": -1.1
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Look around you for something that stands still. Which forces act on it? How do they cancel out?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you look at things that already move. What does a force do to them?"
+    }
+  ]
+}

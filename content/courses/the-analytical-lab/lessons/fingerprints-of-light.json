@@ -1,0 +1,220 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "fingerprints-of-light",
+  "title": "Fingerprints of light",
+  "summary": "Use a spectrum to find out what a substance is.",
+  "skills": ["science.chemistry.instrument-analysis"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-back",
+        "type": "numeric",
+        "skills": ["science.chemistry.calibration"],
+        "prompt": "A sample was diluted 20 times. In the cuvette, you find 1.5 ± 0.1 mg/L. How large is the uncertainty of the *sample*, in mg/L?",
+        "answer": 2,
+        "unit": "mg/L",
+        "hints": [
+          {
+            "text": "What else is multiplied, besides the result?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "20 × 0.1 = 2. The sample has 30 ± 2 mg/L.",
+        "difficulty": 2.4,
+        "sources": ["uncertainty"],
+        "mistakes": [
+          {
+            "answer": 0.1,
+            "feedback": "This is the uncertainty in the cuvette."
+          },
+          {
+            "answer": 30,
+            "feedback": "This is the result. How large is its ±?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The bottle without a label",
+      "body": "A clear liquid stands in a bottle without a label. It is not water. Tasting or smelling it is out of the question. How do you find out what it is, with one drop?"
+    },
+    {
+      "id": "spectrum",
+      "type": "text",
+      "title": "Where, and how much",
+      "body": "Measure the absorbance at *many* wavelengths, and plot it. This is a **spectrum**. It answers two questions. *Where* a substance takes in light tells you what it may be. *How much* light it takes in tells you how much there is.",
+      "sources": ["low-cost"]
+    },
+    {
+      "id": "infrared",
+      "type": "text",
+      "title": "Bonds that swing",
+      "body": "Visible light shows only things with color, and its bands are broad. **Infrared** light tells more. The bonds in a molecule act like springs: they stretch and bend. Each kind of bond swings at its own pace, and takes in the infrared light that fits this pace. So groups of atoms give themselves away, even in a clear liquid.",
+      "sources": ["infrared"]
+    },
+    {
+      "id": "wavenumber",
+      "type": "math",
+      "title": "Waves in a centimeter",
+      "tex": "\\tilde{\\nu} = \\frac{1}{\\lambda}",
+      "spoken": "The wavenumber is one divided by the wavelength.",
+      "body": "Infrared spectra use the **wavenumber**: how many waves fit into one centimeter. A higher number means a shorter wave and more energy. For example, 2,000 waves in a centimeter means that each wave is 1 ÷ 2,000 cm long, or 5 µm."
+    },
+    {
+      "id": "acetone",
+      "type": "image",
+      "title": "Three places to know",
+      "image": {
+        "src": "media/acetone-spectrum.svg",
+        "alt": "Infrared spectrum of acetone. A deep, narrow dip marked A at about 1,700, a small dip marked B just below 3,000, and several dips under 1,500."
+      },
+      "body": "The scale runs from right to left, and the line dips *down* where light is taken in. Learn three places. **O–H**, as in alcohols: broad, 3,200 to 3,600. **C–H**: 2,850 to 2,960. **C=O**: strong, 1,680 to 1,750. This is acetone, drawn after these rules. Dip A is its C=O, and dip B is its C–H.",
+      "sources": ["infrared", "infrared-shapes"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The liquid in the bottle has a strong, narrow dip at 1,715 and a small one at 2,960. Between 3,200 and 3,600 there is nothing. Is it ethanol (CH₃CH₂OH), acetone (CH₃COCH₃) or hexane (only C and H)?",
+      "work": [
+        "1,715 is in the range of C=O. Ethanol and hexane have no C=O.",
+        "No broad dip above 3,200: there is no O–H. This also speaks against ethanol.",
+        "2,960 fits C–H, which all three have. So it does not help."
+      ],
+      "answer": "Acetone is the only one of the three that fits. *Among these three* is an important part of the answer.",
+      "sources": ["infrared"]
+    },
+    {
+      "id": "fingerprint",
+      "type": "text",
+      "title": "The fingerprint region",
+      "body": "Many molecules have the same groups. Then look below 1,500, at the **fingerprint region**. There the whole molecule swings, and each substance has its own pattern. A computer compares it with a *library* of known spectra and gives a score. But a library can only offer what is in it. The best match in the list may still be the wrong substance.",
+      "sources": ["infrared", "gas-infrared"]
+    },
+    {
+      "id": "try-spectrum",
+      "type": "check",
+      "title": "Read a spectrum",
+      "item": {
+        "id": "which-liquid",
+        "type": "choice",
+        "skills": ["science.chemistry.instrument-analysis"],
+        "prompt": "Which of these liquids has this spectrum?",
+        "image": {
+          "src": "media/mystery-spectrum.svg",
+          "alt": "Infrared spectrum. A broad, deep dip around 3,350, a dip just below 3,000, no dip around 1,700, and a deep dip near 1,050."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "acetone, with one C=O",
+            "feedback": "Look at 1,700. Is there a strong dip?"
+          },
+          {
+            "id": "b",
+            "text": "propanol, with one O–H"
+          },
+          {
+            "id": "c",
+            "text": "hexane, with only C and H",
+            "feedback": "What does the broad dip on the left come from?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Go through the three places one by one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The broad dip at about 3,350 is an O–H, and there is no dip near 1,700. So there is no C=O.",
+        "difficulty": 2.9,
+        "sources": ["infrared"]
+      },
+      "others": [
+        {
+          "id": "where-what",
+          "type": "choice",
+          "skills": ["science.chemistry.instrument-analysis"],
+          "prompt": "Two samples of the same dye have a peak at the same wavelength. In sample 2, the peak is twice as high. What does this tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sample 2 has twice as much of the dye."
+            },
+            {
+              "id": "b",
+              "text": "Sample 2 has a different dye.",
+              "feedback": "The place of the peak is the same."
+            },
+            {
+              "id": "c",
+              "text": "Sample 2 was measured with twice as much light.",
+              "feedback": "The absorbance compares the light before and after. A brighter lamp does not change it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the place tell you, and what does the height tell you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The place says what it is, and the height says how much. This holds with the same cuvette.",
+          "difficulty": 2.4,
+          "sources": ["low-cost"]
+        },
+        {
+          "id": "two-alcohols",
+          "type": "choice",
+          "skills": ["science.chemistry.instrument-analysis"],
+          "prompt": "Propanol and butanol both have O–H and C–H, and no C=O. You have one of them. How can its infrared spectrum still decide?",
+          "options": [
+            {
+              "id": "a",
+              "text": "by the exact depth of the O–H dip",
+              "feedback": "The depth depends on how much liquid is in the light."
+            },
+            {
+              "id": "b",
+              "text": "It cannot, because the same bonds give the same spectrum.",
+              "feedback": "The *groups* are the same. Is the whole molecule the same, too?"
+            },
+            {
+              "id": "c",
+              "text": "by the pattern below 1,500, next to known spectra"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which part of the spectrum belongs to the whole molecule?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In the fingerprint region, the whole molecule swings. Compare the pattern with spectra of the pure liquids.",
+          "difficulty": 3.4,
+          "sources": ["infrared", "gas-infrared"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A mixture of two liquids shows the dips of both, one on top of the other. Why does this make a library search difficult?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A race through a column”. How do we take a mixture apart before we measure it?"
+    }
+  ]
+}

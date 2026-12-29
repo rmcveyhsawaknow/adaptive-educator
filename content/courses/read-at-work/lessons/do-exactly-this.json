@@ -1,0 +1,269 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "do-exactly-this",
+  "title": "Do exactly this",
+  "summary": "Read a manual so that you can do what it says.",
+  "skills": ["ela.informational.technical-manual"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "First day, no boss",
+      "body": "You start a summer job in a large greenhouse. The boss is out. On the pump, there is a note: “New here? Read the manual before you touch anything.” Forty rows of tomatoes need water by noon. Where do you begin?"
+    },
+    {
+      "id": "pump",
+      "type": "image",
+      "title": "Know the machine",
+      "image": {
+        "src": "media/pump.svg",
+        "alt": "A tank with an upper mark. The red drain valve is under it. A pipe leads to the pump with its gauge and light. The blue valve is on the pipe after the pump."
+      },
+      "body": "This is the pump. A valve opens and closes a pipe. A gauge shows a measurement: here, the pressure of the water, in *bar*. 1 bar is about 14.5 psi, the unit on a bicycle pump. The pump, Model P-40, and its manual are made up for this course. But real manuals work in the same way."
+    },
+    {
+      "id": "manual",
+      "type": "text",
+      "title": "The manual, page 4",
+      "body": "Here is one page of the manual:\n\n*Daily start*\n\n1. Close the red valve.\n2. Fill the tank up to the upper mark.\n3. Open the blue valve a quarter turn.\n4. Hold START until the green light stays on, but for 5 seconds at most.\n5. Wait until the gauge shows 2 to 3 bar. Then open the blue valve fully."
+    },
+    {
+      "id": "how",
+      "type": "text",
+      "title": "Four habits",
+      "body": "Four habits help you to follow it:\n\n1. Read all of it before you start. Step 4 has a limit that you must know before you press the button.\n2. Do one step at a time, in order. Check the result before you go on.\n3. Find the small words: *until*, *before*, *at most*, *fully*. They tell you when to stop.\n4. Compare the words with the picture. Find each part first."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You are at step 5. The gauge shows 1.5 bar. What do you do?",
+      "work": [
+        "Find the condition: “Wait *until* the gauge shows 2 to 3 bar.”",
+        "Compare: 1.5 is less than 2. So the condition is not met yet.",
+        "The words “then open” come after it. So the blue valve stays as it is."
+      ],
+      "answer": "You wait, and leave the blue valve a quarter turn open."
+    },
+    {
+      "id": "try-until",
+      "type": "check",
+      "title": "When do you stop?",
+      "item": {
+        "id": "at-most",
+        "type": "choice",
+        "skills": ["ela.informational.technical-manual"],
+        "prompt": "“Hold START until the green light stays on, but for 5 seconds at most.” You have held it for 5 seconds. The light still blinks. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Hold it longer, until the light stays on.",
+            "feedback": "“At most” sets a limit. What is it?"
+          },
+          {
+            "id": "b",
+            "text": "Let go, and look for the cause."
+          },
+          {
+            "id": "c",
+            "text": "Press it again and again, quickly.",
+            "feedback": "The manual does not say this."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which words set a limit?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two conditions end this step: the light, or the 5 seconds. The time is up, so you let go.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "what-first",
+          "type": "choice",
+          "skills": ["ela.informational.technical-manual"],
+          "prompt": "“Before you fill the tank, close the red valve.” What do you do first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Close the red valve."
+            },
+            {
+              "id": "b",
+              "text": "Fill the tank.",
+              "feedback": "Look at the word “before”."
+            },
+            {
+              "id": "c",
+              "text": "Do both at the same time.",
+              "feedback": "One of them must come first."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What must be done before the tank is filled?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Before” tells you that the second part of the sentence is done first.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "filter-order",
+          "type": "order",
+          "skills": ["ela.informational.technical-manual"],
+          "prompt": "Read this text, and put the actions in the right order. “Fit the new filter with the arrow pointing down. Before that, rinse the empty case. Take the old filter out only when the gauge shows 0. To get there, open the red valve.”",
+          "entries": [
+            {
+              "id": "drain",
+              "text": "Open the red valve."
+            },
+            {
+              "id": "take-out",
+              "text": "Take the old filter out."
+            },
+            {
+              "id": "rinse",
+              "text": "Rinse the case."
+            },
+            {
+              "id": "fit",
+              "text": "Fit the new filter."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Start at the end of the text. What brings the gauge to 0?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The valve brings the gauge to 0. Only then may the old filter come out. The case is rinsed before the new filter goes in.",
+          "difficulty": 2.15
+        }
+      ]
+    },
+    {
+      "id": "parts",
+      "type": "text",
+      "title": "The parts of a manual",
+      "body": "Most manuals have the same parts. *Safety* tells you what could hurt you. *Daily start* gives the steps. *Care* tells you what to clean, and when. A *fault table* lists signs and their likely causes. *Technical data* gives size and power. A *parts list* names all that belongs to the machine."
+    },
+    {
+      "id": "try-part",
+      "type": "check",
+      "title": "Find the right part",
+      "item": {
+        "id": "where-to-look",
+        "type": "choice",
+        "skills": ["ela.informational.technical-manual"],
+        "prompt": "A manual has these parts: Safety, Daily start, Fault table, Technical data. The pump hums, but no water comes. Where do you look first for the cause?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Technical data",
+            "feedback": "It tells you size, weight and power."
+          },
+          {
+            "id": "b",
+            "text": "Daily start",
+            "feedback": "It tells you how to start, and not why something fails."
+          },
+          {
+            "id": "c",
+            "text": "Fault table"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which part links a sign with a cause?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A fault table lists signs and their likely causes.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "part-and-question",
+          "type": "match",
+          "skills": ["ela.informational.technical-manual"],
+          "prompt": "Match each part of a manual with the question that it answers.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "Safety",
+              "right": "What could hurt me?"
+            },
+            {
+              "id": "p2",
+              "left": "Parts list",
+              "right": "What is in the box?"
+            },
+            {
+              "id": "p3",
+              "left": "Care",
+              "right": "What must I clean each month?"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which part would tell you about hot surfaces?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If you know the parts, you find an answer fast.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "two-gauges",
+          "type": "choice",
+          "skills": ["ela.informational.technical-manual"],
+          "prompt": "“Open the blue valve fully when the gauge has shown 2 to 3 bar for one minute.” At 9:00, it reaches 2 bar. At 9:00 and 40 seconds, it drops to 1.8. At 9:01, it is back at 2 and stays there. When may you open the valve?",
+          "options": [
+            {
+              "id": "a",
+              "text": "at 9:01",
+              "feedback": "It was below 2 for a moment. So the minute starts again."
+            },
+            {
+              "id": "b",
+              "text": "at 9:02"
+            },
+            {
+              "id": "c",
+              "text": "at 9:00",
+              "feedback": "Then it has just reached 2 bar."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "When does the minute start that counts?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It must stay between 2 and 3 for a whole minute. The minute that counts starts at 9:01.",
+          "difficulty": 2.15
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your own story",
+      "body": "Think of a time when you built or cooked something with instructions. Which small word would have saved you trouble?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Unless, except, only if”. Some rules do not always hold."
+    }
+  ]
+}

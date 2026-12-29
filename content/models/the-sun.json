@@ -1,0 +1,267 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "the-sun",
+  "name": "The Sun",
+  "kind": "other",
+  "summary": "The star that gives Earth its light and heat, cut open. In its core, hydrogen becomes helium. The energy then takes a very long way out.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half"
+  },
+  "groups": [
+    {
+      "id": "zones",
+      "name": "The zones"
+    },
+    {
+      "id": "particles",
+      "name": "Particles in the core"
+    },
+    {
+      "id": "energy",
+      "name": "The way of the energy"
+    }
+  ],
+  "parts": [
+    {
+      "id": "surface",
+      "name": "Surface",
+      "about": "The part that we see. It is about 5,500 °C (10,000 °F) hot. The dark spots are a little cooler than the rest.",
+      "layer": "shell",
+      "group": "zones",
+      "sources": ["nasa-sun"]
+    },
+    {
+      "id": "loop",
+      "name": "Loop of gas",
+      "about": "Hot gas above the surface, called a prominence. A strong magnetic field holds it up.",
+      "layer": "outside",
+      "group": "zones",
+      "sources": ["nasa-sun"]
+    },
+    {
+      "id": "convective",
+      "name": "Convective zone",
+      "about": "The outer zone. Hot gas rises here, cools at the top, and sinks again, as in a pot of soup.",
+      "layer": "inside",
+      "group": "zones",
+      "sources": ["nasa-interior"]
+    },
+    {
+      "id": "radiative",
+      "name": "Radiative zone",
+      "about": "The zone in the middle. Energy passes through it only as light, which is thrown from particle to particle.",
+      "layer": "inside",
+      "group": "zones",
+      "sources": ["nasa-interior"]
+    },
+    {
+      "id": "core",
+      "name": "Core",
+      "about": "The innermost quarter of the way to the surface. It is about 15 million °C (27 million °F) hot. Only here does fusion happen.",
+      "layer": "inside",
+      "group": "zones",
+      "sources": ["nasa-sun", "nasa-interior"]
+    },
+    {
+      "id": "protons",
+      "name": "Protons",
+      "about": "Red. The nucleus of common hydrogen is a single proton.",
+      "layer": "inside",
+      "group": "particles",
+      "sources": ["os-sun"]
+    },
+    {
+      "id": "neutrons",
+      "name": "Neutrons",
+      "about": "Gray. A proton becomes a neutron when two protons join.",
+      "layer": "inside",
+      "group": "particles",
+      "sources": ["os-sun"]
+    },
+    {
+      "id": "positrons",
+      "name": "Positrons",
+      "about": "Pink. A positron carries the positive charge away when a proton becomes a neutron.",
+      "layer": "inside",
+      "group": "particles",
+      "sources": ["os-sun"]
+    },
+    {
+      "id": "neutrinos",
+      "name": "Neutrinos",
+      "about": "Green. They fly straight out of the Sun, because hardly anything stops them.",
+      "layer": "inside",
+      "group": "particles",
+      "sources": ["os-sun"]
+    },
+    {
+      "id": "gammas",
+      "name": "Gamma rays",
+      "about": "Yellow. This is light with very much energy.",
+      "layer": "inside",
+      "group": "particles",
+      "sources": ["os-sun", "nasa-interior"]
+    },
+    {
+      "id": "energy",
+      "name": "Energy on its way",
+      "about": "White, with dark rays. It shows the way of the energy from the core to space.",
+      "layer": "inside",
+      "group": "energy",
+      "sources": ["nasa-interior"]
+    },
+    {
+      "id": "way",
+      "name": "Zigzag path",
+      "about": "The light is caught and sent on again and again, each time in a new direction.",
+      "layer": "inside",
+      "group": "energy",
+      "sources": ["nasa-interior"]
+    },
+    {
+      "id": "rolls",
+      "name": "Rolling gas",
+      "about": "The arrows show how the gas turns over.",
+      "layer": "inside",
+      "group": "energy",
+      "sources": ["nasa-interior"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "pairs",
+      "name": "Two protons join",
+      "body": "In each pair, one proton becomes a neutron. A positron and a neutrino fly away.",
+      "parts": ["protons", "neutrons", "positrons", "neutrinos", "core", "radiative", "convective"],
+      "at": 0.12,
+      "closeUp": "protons",
+      "sources": ["os-sun", "nasa-interior"]
+    },
+    {
+      "id": "helium-3",
+      "name": "A third proton joins",
+      "body": "Each group now has two protons and one neutron. This is helium-3. A gamma ray flies off.",
+      "parts": ["protons", "neutrons", "gammas", "core", "radiative", "convective"],
+      "at": 0.24,
+      "closeUp": "protons",
+      "sources": ["os-sun", "nasa-interior"]
+    },
+    {
+      "id": "helium-4",
+      "name": "Helium is made",
+      "body": "Two helium-3 nuclei meet. They make one helium-4 nucleus with two protons and two neutrons. Two protons fly off and can start again.",
+      "parts": ["protons", "neutrons", "core", "radiative", "convective"],
+      "at": 0.38,
+      "closeUp": "protons",
+      "sources": ["os-sun", "nasa-interior"]
+    },
+    {
+      "id": "zigzag",
+      "name": "The long zigzag",
+      "body": "The energy sets out from the core. It takes more than 100,000 years to get through the zone in the middle.",
+      "parts": ["energy", "way", "radiative", "core", "convective"],
+      "at": 0.62,
+      "sources": ["nasa-sun", "nasa-interior"]
+    },
+    {
+      "id": "rising",
+      "name": "Carried up by gas",
+      "body": "In the outer zone, the hot gas itself moves. It carries the energy up to the surface.",
+      "parts": ["energy", "rolls", "convective", "core", "radiative"],
+      "at": 0.82,
+      "sources": ["nasa-interior"]
+    },
+    {
+      "id": "light",
+      "name": "Out as light",
+      "body": "At the surface, the energy leaves as light. After this long way, it needs only about 8 minutes to reach Earth.",
+      "parts": ["energy", "surface", "core", "radiative", "convective"],
+      "at": 0.95,
+      "sources": ["nasa-sun"]
+    }
+  ],
+  "settings": [
+    {
+      "property": "seconds",
+      "name": "seconds to count",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "value": 1,
+      "unit": "seconds"
+    }
+  ],
+  "readings": [
+    {
+      "property": "hydrogen",
+      "name": "hydrogen that fuses",
+      "setting": "seconds",
+      "from": 600,
+      "to": 6000,
+      "unit": "million tons"
+    },
+    {
+      "property": "mass-lost",
+      "name": "mass that becomes energy",
+      "setting": "seconds",
+      "from": 4,
+      "to": 40,
+      "unit": "million tons"
+    }
+  ],
+  "facts": [
+    {
+      "text": "In each second, the Sun turns about 600 million tons of hydrogen into helium. About 4 million tons of it become energy.",
+      "sources": ["os-sun"]
+    },
+    {
+      "text": "The Sun is about 4.5 billion years old. It is made mostly of hydrogen and helium.",
+      "sources": ["nasa-sun"]
+    }
+  ],
+  "simplifies": [
+    "The particles are drawn far too large. In truth, they are much too small to see, and there are huge numbers of them.",
+    "The core is dense and full of particles. Here, only six protons are shown.",
+    "Fusion, the zigzag and the rolling gas all go on at the same time, all over the Sun. The model shows them one after another.",
+    "The energy does not travel as one piece of light. It is passed on in many small steps.",
+    "The zones have no colors of their own, and no sharp edges. The real gas in the core glows mostly in X-rays.",
+    "The particles float in front of all zones here, so that you can see them. In truth, fusion happens only inside the core.",
+    "Each positron soon meets an electron. Both vanish, and more gamma rays are made. The model does not show this."
+  ],
+  "sources": [
+    {
+      "id": "nasa-sun",
+      "title": "Sun: Facts",
+      "publisher": "NASA",
+      "url": "https://science.nasa.gov/sun/facts",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["about 170,000 years to get from the core to the top of the convection zone"]
+    },
+    {
+      "id": "nasa-interior",
+      "title": "The Solar Interior",
+      "publisher": "NASA Marshall Space Flight Center",
+      "url": "https://solarscience.msfc.nasa.gov/interior.shtml",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["about a million years to finally reach the interface layer"]
+    },
+    {
+      "id": "os-sun",
+      "title": "Astronomy 2e, section 16.2: Mass, Energy, and the Theory of Relativity",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/astronomy-2e/pages/16-2-mass-energy-and-the-theory-of-relativity",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["proton-proton chain"]
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  }
+}

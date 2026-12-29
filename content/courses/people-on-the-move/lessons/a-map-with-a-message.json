@@ -1,0 +1,269 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-map-with-a-message",
+  "title": "A map with a message",
+  "summary": "Turn a table into a map that shows a pattern, and explain the pattern.",
+  "skills": ["geography.maps.make-maps"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A list or a map?",
+      "body": "You have a list of 300 towns and how many people live in each one. You could read it for an hour. Or you could look at one good map for ten seconds. What must that map show?"
+    },
+    {
+      "id": "two-kinds",
+      "type": "text",
+      "title": "Two kinds of maps",
+      "body": "Some maps help you find places. Others tell one story, such as where it rains most. A map with one story is called a **thematic map**. Its title says what the story is.",
+      "sources": ["psu-thematic"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Make the numbers fair",
+      "image": {
+        "src": "media/regions.svg",
+        "alt": "A table of six regions, A to F. Each row has the people, the land in square kilometers and the people per square kilometer. Region D has a question mark."
+      },
+      "body": "These six regions are on an island. (The island is made up.) Region A has more people than B. But A is also four times as large. So the map maker divides: people ÷ land. That is the **population density**. It tells how crowded a region is.",
+      "sources": ["axis-maps"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How crowded is region D? It has 20,000 people on 250 square kilometers.",
+      "work": ["Divide the people by the land.", "20,000 ÷ 250 = 80."],
+      "answer": "80 people live on each square kilometer. D is much more crowded than A, with 30."
+    },
+    {
+      "id": "try-density",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "density-new",
+        "type": "numeric",
+        "skills": ["geography.maps.make-maps"],
+        "prompt": "A region has 6,000 people on 150 square kilometers. How many people live on each square kilometer?",
+        "answer": 40,
+        "hints": [
+          {
+            "text": "Divide the people by the land.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6,000 ÷ 150 = 40.",
+        "difficulty": 0.9,
+        "mistakes": [
+          {
+            "answer": 0.025,
+            "feedback": "You divided the land by the people."
+          },
+          {
+            "answer": 5850,
+            "feedback": "You subtracted. Share the people out over the land instead."
+          },
+          {
+            "answer": 900000,
+            "feedback": "You multiplied. Share the people out over the land instead."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "why-divide",
+          "type": "choice",
+          "skills": ["geography.maps.make-maps"],
+          "prompt": "Why does the map maker divide the people by the land?",
+          "options": [
+            {
+              "id": "a",
+              "text": "so that large and small regions can be compared"
+            },
+            {
+              "id": "b",
+              "text": "so that every region gets the same color",
+              "feedback": "Then the map would show no pattern."
+            },
+            {
+              "id": "c",
+              "text": "so that the numbers of the largest regions disappear",
+              "feedback": "They stay in the table. What is different about the regions?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Region A has more people than B. Is it more crowded?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A large region can have many people and still be nearly empty.",
+          "difficulty": 0.4
+        },
+        {
+          "id": "density-back",
+          "type": "numeric",
+          "skills": ["geography.maps.make-maps"],
+          "prompt": "A region has 25 people on each square kilometer. It covers 320 square kilometers. How many people live there?",
+          "answer": 8000,
+          "hints": [
+            {
+              "text": "How many people live on 1 square kilometer? And on 320?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "25 people live on each of the 320 square kilometers. 25 × 320 = 8,000.",
+          "difficulty": 1.4,
+          "mistakes": [
+            {
+              "answer": 12.8,
+              "feedback": "You divided. There are 25 people on *each* square kilometer."
+            },
+            {
+              "answer": 345,
+              "feedback": "You added. There are 25 people on *each* square kilometer."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "type": "image",
+      "title": "Shade the map",
+      "image": {
+        "src": "media/density.svg",
+        "alt": "The island with six shaded regions and a river. Light: C and E. Middle: A and F. Dark: B and D, where the river flows."
+      },
+      "body": "Now sort the densities into a few groups, and give each group a shade. More people per square kilometer get a darker shade. The box that explains the shades is the **legend**.",
+      "sources": ["axis-maps"]
+    },
+    {
+      "id": "try-shade",
+      "type": "check",
+      "title": "Choose the shade",
+      "item": {
+        "id": "shade-new",
+        "type": "choice",
+        "skills": ["geography.maps.make-maps"],
+        "prompt": "On this map, light means 0 to 25 people per square kilometer, middle means 26 to 75, and dark means more than 75. Two regions join. Together they have 6,000 people on 100 square kilometers. Which shade do they get?",
+        "options": [
+          {
+            "id": "a",
+            "text": "light",
+            "feedback": "6,000 ÷ 100 is more than 25."
+          },
+          {
+            "id": "b",
+            "text": "middle"
+          },
+          {
+            "id": "c",
+            "text": "dark",
+            "feedback": "Did you look at the 6,000 people only? Divide by the land first."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "First find the people per square kilometer.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6,000 ÷ 100 = 60, and 60 lies between 26 and 75.",
+        "difficulty": 0.8
+      },
+      "others": [
+        {
+          "id": "legend-job",
+          "type": "choice",
+          "skills": ["geography.maps.make-maps"],
+          "prompt": "A friend hands you a map with four shades of green, and no legend. What can you *not* tell?",
+          "options": [
+            {
+              "id": "a",
+              "text": "where the darkest region is",
+              "feedback": "You can see that."
+            },
+            {
+              "id": "b",
+              "text": "which regions have the same shade",
+              "feedback": "You can see that."
+            },
+            {
+              "id": "c",
+              "text": "what the darkest green stands for"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which question needs an explanation of the colors?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The shades show a pattern. Only the legend says what they mean.",
+          "difficulty": 0.4
+        },
+        {
+          "id": "shade-it",
+          "type": "match",
+          "skills": ["geography.maps.make-maps"],
+          "prompt": "Shade this map. Light means that 0 to 20 of every 100 people speak a second language at home. Middle means 21 to 50, and dark means more than 50. Match each region with its shade.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "North: 300 of 2,000 people",
+              "right": "light"
+            },
+            {
+              "id": "p2",
+              "left": "Center: 400 of 1,000 people",
+              "right": "middle"
+            },
+            {
+              "id": "p3",
+              "left": "South: 300 of 500 people",
+              "right": "dark"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Find how many of every 100 first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "North has 15 of every 100, Center 40 and South 60. The largest number of speakers is in the Center, but the largest *share* is in the South.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "make",
+      "type": "text",
+      "title": "Make it on paper",
+      "body": "Now you try. On paper, draw six regions like these. Copy the table, work out the numbers, and choose three shades. Add a title and a legend. Then your map can tell its story to someone who has never seen the table."
+    },
+    {
+      "id": "explain",
+      "type": "text",
+      "title": "Explain the pattern",
+      "body": "A pattern is only the start. Ask: *why there?* The dark regions B and D lie along the river. A river can give water, fish and a way to move goods. So the river may explain the pattern. To be sure, you would look at more facts."
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Think of your own town. What would you like to show on a map? Which numbers would you need, and what would you divide them by?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Layers and satellites”, you put maps on top of each other and look down from space."
+    }
+  ]
+}

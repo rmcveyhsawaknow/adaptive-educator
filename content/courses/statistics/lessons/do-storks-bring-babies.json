@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "do-storks-bring-babies",
+  "title": "Do storks bring babies?",
+  "summary": "Tell “they go together” from “one causes the other”.",
+  "skills": ["math.data.correlation"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-shape",
+        "type": "choice",
+        "skills": ["math.data.compare-distributions"],
+        "prompt": "Data are skewed right. Which two numbers describe them best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the mean and the standard deviation",
+            "feedback": "The long tail pulls on both."
+          },
+          {
+            "id": "b",
+            "text": "the median and the IQR"
+          },
+          {
+            "id": "c",
+            "text": "the median and the mean",
+            "feedback": "You need a middle *and* a spread."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which ones hardly change because of a few very large values?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A long tail hardly changes the median and the IQR.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "Seventeen countries",
+      "image": {
+        "src": "media/storks.svg",
+        "alt": "A scatter plot of 17 countries. Across: pairs of storks, 0 to 30 thousand. Up: births a year, 0 to 1,600 thousand. The dots tend to rise."
+      },
+      "body": "In an old European story, storks bring the babies. A scientist checked. He took figures on storks and births for 17 countries in Europe. It turned out that countries with more storks tend to have more births. So is the story true?",
+      "sources": ["matthews-storks"]
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Two different claims",
+      "body": "When two number variables tend to change together, they have a **correlation**. Both may rise, or one may rise while the other falls. That is all it says: they go together. **Causation** says more: a change in one *makes* the other one change.\n\nA scatter plot can show you a correlation. It can’t show you *why* it is there."
+    },
+    {
+      "id": "lurking",
+      "type": "image",
+      "title": "What hides behind it?",
+      "image": {
+        "src": "media/lurking.svg",
+        "alt": "Three boxes. Arrows go from “size of country” to “storks” and to “births”. Between storks and births, there is a question mark."
+      },
+      "body": "What else could it be? A large country has more room for storks. It also has more people, and so more births. The size of the country drives both. Such a third variable, which hides behind the other two, is a **lurking variable**.",
+      "sources": ["matthews-storks"]
+    },
+    {
+      "id": "four",
+      "type": "text",
+      "title": "Four explanations",
+      "body": "So if A and B go together, check four explanations:\n\n1. A causes B.\n2. B causes A.\n3. A lurking variable causes both.\n4. It is chance. If you compare hundreds of things, some will match by luck.\n\nSometimes, more than one is at work."
+    },
+    {
+      "id": "check",
+      "type": "text",
+      "title": "Like with like",
+      "body": "How can you test for a lurking variable? Compare like with like. Take only countries of about the same size. Do those with more storks still have more births? If the correlation goes away, the size was behind it. The best test of all is an experiment. You will meet it soon."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The numbers are made up. In a town in Norway, on days when more gloves are sold, there are more car accidents. Should the town ban gloves?",
+      "work": [
+        "A causes B? Gloves in a store do not make cars slide.",
+        "B causes A? Hardly anyone buys gloves because of an accident.",
+        "A lurking variable? Cold weather. It brings ice to the roads, and people want warm hands.",
+        "Like with like: compare only days with the same temperature."
+      ],
+      "answer": "No. The cold is probably behind both. Fewer gloves would not make the roads safer."
+    },
+    {
+      "id": "try-lurking",
+      "type": "check",
+      "title": "What is behind it?",
+      "item": {
+        "id": "mailboxes",
+        "type": "choice",
+        "skills": ["math.data.correlation"],
+        "prompt": "The data are made up. Apartment buildings with more mailboxes use more water. What is the best explanation?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Mailboxes need a lot of water.",
+            "feedback": "How would they do that?"
+          },
+          {
+            "id": "b",
+            "text": "Using more water brings more mail.",
+            "feedback": "How would it do that?"
+          },
+          {
+            "id": "c",
+            "text": "Larger buildings have more of both."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What changes both the mailboxes and the water?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The number of homes is the lurking variable. It is behind both.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "fire-trucks",
+          "type": "choice",
+          "skills": ["math.data.correlation"],
+          "prompt": "The more fire trucks come to a fire, the greater the damage. What is probably behind both?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the size of the fire"
+            },
+            {
+              "id": "b",
+              "text": "the color of the trucks",
+              "feedback": "It does not change the damage."
+            },
+            {
+              "id": "c",
+              "text": "the water",
+              "feedback": "It does not bring more trucks."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What makes people send more trucks?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A large fire needs more trucks, and it does more damage.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "reverse",
+          "type": "choice",
+          "skills": ["math.data.correlation"],
+          "prompt": "People who use a cane fall more often than people who don’t. A blogger writes: “Canes make you fall.” Which explanation should you check first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is only chance.",
+              "feedback": "With many people, this is not likely."
+            },
+            {
+              "id": "b",
+              "text": "People who fall easily get a cane."
+            },
+            {
+              "id": "c",
+              "text": "Falls make canes longer.",
+              "feedback": "This explains nothing."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which came first, the cane or the problem?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The cause may go the other way: weak balance comes first, and then the cane.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "try-claims",
+      "type": "check",
+      "title": "What does it claim?",
+      "item": {
+        "id": "claim-kind",
+        "type": "match",
+        "skills": ["math.data.correlation"],
+        "prompt": "Match each headline with what it claims.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "“Teens who sleep more have better grades”",
+            "right": "They go together."
+          },
+          {
+            "id": "p2",
+            "left": "“More sleep raises your grades”",
+            "right": "One causes the other."
+          },
+          {
+            "id": "p3",
+            "left": "“No link between sleep and grades”",
+            "right": "There is no correlation."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Look at the verb in each headline.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Watch the verbs. “Raises” is a claim about a cause. “Have” is not.",
+        "difficulty": 1.75
+      },
+      "others": [
+        {
+          "id": "causal-verb",
+          "type": "choice",
+          "skills": ["math.data.correlation"],
+          "prompt": "Which sentence claims a *cause*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tall people tend to weigh more.",
+              "feedback": "This only says that the two go together."
+            },
+            {
+              "id": "b",
+              "text": "Rain made the river rise."
+            },
+            {
+              "id": "c",
+              "text": "Hot days and full pools go together.",
+              "feedback": "It says so itself: they go together."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which verb says that one thing does something to the other?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Made” says that one thing brought about the other.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "like-with-like",
+          "type": "choice",
+          "skills": ["math.data.correlation"],
+          "prompt": "Towns with more doctors have more sick people. You think that the number of people in the town is behind it. How do you check?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ask the doctors for their opinion.",
+              "feedback": "You need data from many towns."
+            },
+            {
+              "id": "b",
+              "text": "Count more towns of all sizes.",
+              "feedback": "Then the size is still behind it."
+            },
+            {
+              "id": "c",
+              "text": "Compare towns of one size."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How do you compare like with like?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If the size is the same, it can’t be behind a difference.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "In today’s news",
+      "body": "Find a headline with “linked to” or “leads to”. Which of the four explanations could be true? What would you like to know?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Ask, watch or try?” There are three ways to find an answer. Only one of them can show a cause well."
+    }
+  ]
+}

@@ -1,0 +1,824 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "shapes-check",
+  "minutes": 40,
+  "title": "Show what you can do",
+  "summary": "Twenty-six questions and tasks about areas, nets, circles and volumes.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-parallelogram",
+      "type": "numeric",
+      "skills": ["math.geometry.area-polygons"],
+      "prompt": "A parallelogram has a base of 11 meters and a height of 6 meters. Its slanted side is 7 meters long. What is its area in square meters?",
+      "answer": 66,
+      "unit": "square meters",
+      "hints": [
+        {
+          "text": "Which number is the height?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "11 × 6 = 66.",
+      "difficulty": 0,
+      "mistakes": [
+        {
+          "answer": 77,
+          "feedback": "You used the slanted side."
+        },
+        {
+          "answer": 33,
+          "feedback": "That would be a triangle."
+        }
+      ]
+    },
+    {
+      "id": "check-half",
+      "type": "choice",
+      "skills": ["math.geometry.area-polygons"],
+      "prompt": "Two equal triangles make a parallelogram with an area of 48 square inches. What is the area of one triangle?",
+      "options": [
+        {
+          "id": "a",
+          "text": "48 square inches",
+          "feedback": "That is both together."
+        },
+        {
+          "id": "b",
+          "text": "96 square inches",
+          "feedback": "One triangle cannot be larger than both together."
+        },
+        {
+          "id": "c",
+          "text": "24 square inches"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What part of the whole is one triangle?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each triangle is half of the parallelogram.",
+      "difficulty": 0.3
+    },
+    {
+      "id": "check-trapezoid",
+      "type": "numeric",
+      "skills": ["math.geometry.area-polygons"],
+      "prompt": "A trapezoid has parallel sides of 10 and 6 centimeters. They are 4 centimeters apart. What is its area in square centimeters?",
+      "answer": 32,
+      "unit": "square centimeters",
+      "hints": [
+        {
+          "text": "Cut it into two triangles.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$\\frac{1}{2}$ × 10 × 4 = 20, and $\\frac{1}{2}$ × 6 × 4 = 12. Together 32.",
+      "difficulty": 0.7,
+      "mistakes": [
+        {
+          "answer": 64,
+          "feedback": "You added two whole parallelograms. Each triangle is only half of one."
+        },
+        {
+          "answer": 40,
+          "feedback": "That is a rectangle of 10 by 4."
+        },
+        {
+          "answer": 24,
+          "feedback": "That is a rectangle of 6 by 4."
+        }
+      ]
+    },
+    {
+      "id": "check-grid",
+      "type": "numeric",
+      "skills": ["math.geometry.area-polygons"],
+      "prompt": "The corners of a rectangle are (1, −2), (6, −2), (6, 2) and (1, 2). How many units is it all the way around?",
+      "answer": 18,
+      "unit": "units",
+      "hints": [
+        {
+          "text": "How long is each side? Look at which side of zero the numbers are.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From 1 to 6, it is 5. From −2 to 2, it is 4. 2 × (5 + 4) = 18.",
+      "difficulty": 0.6,
+      "mistakes": [
+        {
+          "answer": 22,
+          "feedback": "You added 1 and 6. Both are to the right of zero, so subtract."
+        },
+        {
+          "answer": 20,
+          "feedback": "That is the area."
+        },
+        {
+          "answer": 9,
+          "feedback": "That is only two of the four sides."
+        },
+        {
+          "answer": 10,
+          "feedback": "From −2 to 2, it is 4, not 0."
+        }
+      ]
+    },
+    {
+      "id": "check-wall",
+      "type": "numeric",
+      "skills": ["math.geometry.area-polygons"],
+      "prompt": "A wall is a rectangle, 8 meters wide and 3 meters high, with a triangle on top. The triangle is as wide as the wall and 2 meters high. The wall has a window of 1 by 1.5 meters that is not painted. How many square meters do you paint?",
+      "answer": 30.5,
+      "unit": "square meters",
+      "hints": [
+        {
+          "text": "Which shapes can you cut the wall into? What is not painted?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "24 + 8 − 1.5 = 30.5.",
+      "difficulty": 0.95,
+      "mistakes": [
+        {
+          "answer": 38.5,
+          "feedback": "You took 8 × 2 for the triangle. It is half of that."
+        },
+        {
+          "answer": 32,
+          "feedback": "You forgot the window."
+        },
+        {
+          "answer": 33.5,
+          "feedback": "The window is not painted. Take it away."
+        }
+      ]
+    },
+    {
+      "id": "check-net",
+      "type": "choice",
+      "skills": ["math.geometry.nets"],
+      "prompt": "Which solid does this net make?",
+      "image": {
+        "src": "media/test-net-box.svg",
+        "alt": "Six rectangles in one flat piece: four in a row, one above and one below."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "a pyramid",
+          "feedback": "A pyramid has triangles that meet at a point."
+        },
+        {
+          "id": "b",
+          "text": "a box"
+        },
+        {
+          "id": "c",
+          "text": "a triangular prism",
+          "feedback": "That has two triangles."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many faces are there? What shapes are they?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Six rectangles in pairs of the same size: a box.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-box-surface",
+      "type": "numeric",
+      "skills": ["math.geometry.nets"],
+      "prompt": "A box is 6 inches long, 4 inches wide and 3 inches high. What is its surface area in square inches?",
+      "answer": 108,
+      "unit": "square inches",
+      "hints": [
+        {
+          "text": "Which faces does the box have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "24, 18 and 12, each twice: 2 × 54 = 108.",
+      "difficulty": 0.5,
+      "mistakes": [
+        {
+          "answer": 54,
+          "feedback": "Each kind of face is there twice."
+        },
+        {
+          "answer": 72,
+          "feedback": "That is the volume."
+        }
+      ]
+    },
+    {
+      "id": "check-prism-surface",
+      "type": "numeric",
+      "skills": ["math.geometry.nets"],
+      "prompt": "A prism has two triangles with sides of 6, 8 and 10 centimeters. There is a right angle between 6 and 8. The prism is 5 centimeters long. What is its surface area in square centimeters?",
+      "answer": 168,
+      "unit": "square centimeters",
+      "hints": [
+        {
+          "text": "Sketch the net. It has five faces.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two triangles: 2 × 24 = 48. Rectangles: 30 + 40 + 50 = 120. Together 168.",
+      "difficulty": 0.95,
+      "mistakes": [
+        {
+          "answer": 144,
+          "feedback": "You counted only one triangle."
+        },
+        {
+          "answer": 120,
+          "feedback": "That is only the rectangles."
+        },
+        {
+          "answer": 216,
+          "feedback": "You took 6 × 8 for each triangle. A triangle is half of that."
+        }
+      ]
+    },
+    {
+      "id": "check-half-inch",
+      "type": "numeric",
+      "skills": ["math.geometry.solids"],
+      "prompt": "How many cubes with edges of $\\frac{1}{2}$ inch fill a box that is 2 inches long, 1 inch wide and 1 inch high?",
+      "answer": 16,
+      "unit": "cubes",
+      "hints": [
+        {
+          "text": "How many fit along each edge?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 along the length, 2 along the width, 2 high: 4 × 2 × 2 = 16.",
+      "difficulty": 0.45,
+      "mistakes": [
+        {
+          "answer": 2,
+          "feedback": "That is the number of cubes with edges of 1 inch."
+        },
+        {
+          "answer": 4,
+          "feedback": "That is one row. Or did you double 2? A cube of 1 inch holds 8 of the small cubes."
+        },
+        {
+          "answer": 8,
+          "feedback": "That is only one layer."
+        }
+      ]
+    },
+    {
+      "id": "check-fraction-volume",
+      "type": "numeric",
+      "skills": ["math.geometry.solids"],
+      "prompt": "A box is 3$\\frac{1}{2}$ feet long, 3 feet wide and 1$\\frac{1}{2}$ feet high. What is its volume in cubic feet? Type a decimal.",
+      "answer": 15.75,
+      "unit": "cubic feet",
+      "hints": [
+        {
+          "text": "How much is in a layer of 1 foot? How high is the box?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3.5 × 3 × 1.5 = 15.75.",
+      "difficulty": 0.7,
+      "mistakes": [
+        {
+          "answer": 8,
+          "feedback": "You added the edges."
+        },
+        {
+          "answer": 10.5,
+          "feedback": "You left out the height."
+        }
+      ]
+    },
+    {
+      "id": "check-prism-volume",
+      "type": "numeric",
+      "skills": ["math.geometry.solids"],
+      "prompt": "A roof is a prism. Its triangle is 8 meters wide and 3 meters high. The roof is 10 meters long. How many cubic meters are inside?",
+      "answer": 120,
+      "unit": "cubic meters",
+      "hints": [
+        {
+          "text": "First find the area of the triangle.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$\\frac{1}{2}$ × 8 × 3 = 12, and 12 × 10 = 120.",
+      "difficulty": 0.8,
+      "mistakes": [
+        {
+          "answer": 240,
+          "feedback": "You took 8 × 3 for the triangle. It is half of that."
+        },
+        {
+          "answer": 12,
+          "feedback": "That is only the triangle."
+        }
+      ]
+    },
+    {
+      "id": "check-paint-room",
+      "type": "numeric",
+      "skills": ["math.geometry.solids"],
+      "prompt": "A room is 5 meters long, 4 meters wide and 2.5 meters high. You paint only the four walls. How many square meters is that? Do not subtract anything for doors and windows.",
+      "answer": 45,
+      "unit": "square meters",
+      "hints": [
+        {
+          "text": "Which faces of the box do you paint?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two walls of 5 × 2.5 and two of 4 × 2.5: 25 + 20 = 45.",
+      "difficulty": 1.1,
+      "mistakes": [
+        {
+          "answer": 50,
+          "feedback": "That is the volume."
+        },
+        {
+          "answer": 85,
+          "feedback": "You painted the floor and the ceiling, too."
+        },
+        {
+          "answer": 22.5,
+          "feedback": "You painted only two walls."
+        }
+      ]
+    },
+    {
+      "id": "check-glued",
+      "type": "numeric",
+      "skills": ["math.geometry.solids"],
+      "prompt": "A cube with edges of 1 foot is glued on top of a box. The box is 4 by 3 by 2 feet. What is the surface area of the new solid in square feet?",
+      "answer": 56,
+      "unit": "square feet",
+      "hints": [
+        {
+          "text": "Which faces can you still touch?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The box alone: 2 × (12 + 8 + 6) = 52. The top of the cube makes up for what it hides. Its four sides add 4.",
+      "difficulty": 1.2,
+      "mistakes": [
+        {
+          "answer": 58,
+          "feedback": "You added all 6 faces of the cube. One is glued, and it hides a part of the box."
+        },
+        {
+          "answer": 52,
+          "feedback": "That is only the box."
+        },
+        {
+          "answer": 57,
+          "feedback": "You forgot that the cube hides a part of the box."
+        }
+      ]
+    },
+    {
+      "id": "check-steps",
+      "type": "numeric",
+      "skills": ["math.geometry.solids"],
+      "prompt": "Two steps are made of concrete. Each step is 20 centimeters high and 30 centimeters deep, and both are 100 centimeters wide. The lower one goes back under the upper one. How many cubic centimeters of concrete is that?",
+      "image": {
+        "src": "media/steps.svg",
+        "alt": "Two steps from the side. The lower layer is 60 deep, the upper layer is 30 deep. Each layer is 20 high."
+      },
+      "answer": 180000,
+      "unit": "cubic centimeters",
+      "hints": [
+        {
+          "text": "Draw the steps from the side. How many rectangles of 30 by 20 are there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From the side, there are three rectangles of 30 by 20: one in the upper step and two in the lower layer. 3 × 600 × 100 = 180,000.",
+      "difficulty": 1.4,
+      "mistakes": [
+        {
+          "answer": 120000,
+          "feedback": "The lower layer is 60 centimeters deep, not 30."
+        },
+        {
+          "answer": 240000,
+          "feedback": "That is a full block. The front of the upper layer is empty."
+        }
+      ]
+    },
+    {
+      "id": "check-slice",
+      "type": "choice",
+      "skills": ["math.geometry.solids"],
+      "prompt": "You cut one corner off a box with a single slanted cut. What shape is the cut?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a triangle"
+        },
+        {
+          "id": "b",
+          "text": "a rectangle",
+          "feedback": "You get that when you cut level, or parallel to a side."
+        },
+        {
+          "id": "c",
+          "text": "a square",
+          "feedback": "The cut goes through three faces, so it has three sides."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How many faces does the cut go through?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The cut crosses the three faces that meet at the corner. Each face gives one side.",
+      "difficulty": 1
+    },
+    {
+      "id": "check-around",
+      "type": "choice",
+      "skills": ["math.geometry.circles"],
+      "prompt": "A round mirror is 20 inches across. You put tape around its edge. Which one gives the length of the tape?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3.14 × 20"
+        },
+        {
+          "id": "b",
+          "text": "3.14 × 10 × 10",
+          "feedback": "That is the area of the mirror."
+        },
+        {
+          "id": "c",
+          "text": "3.14 × 10",
+          "feedback": "That is only half of the way around. Multiply π by the diameter, 20."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Do you need the way around, or the area?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "20 inches is the diameter. The way around is π times the diameter.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-circle-area",
+      "type": "numeric",
+      "skills": ["math.geometry.circles"],
+      "prompt": "A lamp lights a circle on the floor. It is 14 feet across. What is its area in square feet? Use 3.14 for π.",
+      "answer": 153.86,
+      "unit": "square feet",
+      "hints": [
+        {
+          "text": "What is the radius?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The radius is 7. 3.14 × 7 × 7 = 153.86.",
+      "difficulty": 0.8,
+      "mistakes": [
+        {
+          "answer": 615.44,
+          "feedback": "You used 14 as the radius."
+        },
+        {
+          "answer": 43.96,
+          "feedback": "That is the way around."
+        },
+        {
+          "answer": 21.98,
+          "feedback": "You did not square the radius."
+        }
+      ]
+    },
+    {
+      "id": "check-turns",
+      "type": "numeric",
+      "skills": ["math.geometry.circles"],
+      "prompt": "A wheel is 50 centimeters across. How many times does it turn on a path of 314 meters? Use 3.14 for π.",
+      "answer": 200,
+      "unit": "turns",
+      "hints": [
+        {
+          "text": "How far does it roll in one turn? Change it to meters.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One turn is 3.14 × 50 = 157 centimeters, or 1.57 meters. 314 ÷ 1.57 = 200.",
+      "difficulty": 1.1,
+      "mistakes": [
+        {
+          "answer": 400,
+          "feedback": "You used the radius for one turn."
+        },
+        {
+          "answer": 100,
+          "feedback": "You doubled 50. But it is already the diameter."
+        },
+        {
+          "answer": 2,
+          "feedback": "You divided meters by centimeters. Use the same unit for both."
+        }
+      ]
+    },
+    {
+      "id": "check-window",
+      "type": "numeric",
+      "skills": ["math.geometry.circles"],
+      "prompt": "A window is a rectangle with half of a circle on top. It is 6 feet wide, and the straight sides are 5 feet high. What is its area in square feet? Use 3.14 for π.",
+      "image": {
+        "src": "media/arch.svg",
+        "alt": "A window: a rectangle, 6 feet wide with straight sides of 5 feet, and half of a circle on top."
+      },
+      "answer": 44.13,
+      "unit": "square feet",
+      "hints": [
+        {
+          "text": "What is the radius of the half circle?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Rectangle: 6 × 5 = 30. Half of the circle: 3.14 × 3 × 3 ÷ 2 = 14.13. Together 44.13.",
+      "difficulty": 1.4,
+      "mistakes": [
+        {
+          "answer": 58.26,
+          "feedback": "You added a whole circle."
+        },
+        {
+          "answer": 86.52,
+          "feedback": "You used 6 as the radius."
+        },
+        {
+          "answer": 34.71,
+          "feedback": "You did not square the radius."
+        }
+      ]
+    },
+    {
+      "id": "check-slices",
+      "type": "choice",
+      "skills": ["math.geometry.circles"],
+      "prompt": "A circle with the radius r is cut into thin slices. They are laid side by side, points up and down in turn. They almost make a rectangle. How wide is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "as wide as the way around",
+          "feedback": "Half of the curved edges are at the top, and half are at the bottom."
+        },
+        {
+          "id": "b",
+          "text": "as wide as the diameter",
+          "feedback": "The curved edges lie along the top and the bottom."
+        },
+        {
+          "id": "c",
+          "text": "half of the way around"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where do the curved edges of the slices lie?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rectangle is half of the way around wide, πr, and r high. So its area is πr².",
+      "difficulty": 1
+    },
+    {
+      "id": "check-cylinder",
+      "type": "numeric",
+      "skills": ["math.geometry.round-solids"],
+      "prompt": "A can has a radius of 5 inches and a height of 3 inches. What is its volume in cubic inches? Use 3.14 for π.",
+      "answer": 235.5,
+      "unit": "cubic inches",
+      "hints": [
+        {
+          "text": "First find the area of the base.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3.14 × 5 × 5 × 3 = 235.5.",
+      "difficulty": 0.88,
+      "mistakes": [
+        {
+          "answer": 942,
+          "feedback": "You used the diameter."
+        },
+        {
+          "answer": 47.1,
+          "feedback": "You did not square the radius."
+        },
+        {
+          "answer": 94.2,
+          "feedback": "You doubled the radius. Square it: 5 × 5."
+        },
+        {
+          "answer": 75,
+          "feedback": "You left out π."
+        }
+      ]
+    },
+    {
+      "id": "check-cone",
+      "type": "numeric",
+      "skills": ["math.geometry.round-solids"],
+      "prompt": "A paper cone is 6 centimeters across and 7 centimeters deep. What is its volume in cubic centimeters? Use 3.14 for π.",
+      "answer": 65.94,
+      "unit": "cubic centimeters",
+      "hints": [
+        {
+          "text": "What would a can of the same size hold?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The radius is 3. 3.14 × 9 × 7 = 197.82. One third of it is 65.94.",
+      "difficulty": 1.3,
+      "mistakes": [
+        {
+          "answer": 197.82,
+          "feedback": "That is the can. The cone holds one third."
+        },
+        {
+          "answer": 98.91,
+          "feedback": "You took half. A cone is one third."
+        },
+        {
+          "answer": 263.76,
+          "feedback": "You used 6 as the radius."
+        },
+        {
+          "answer": 21.98,
+          "feedback": "You did not square the radius."
+        }
+      ]
+    },
+    {
+      "id": "check-sphere",
+      "type": "numeric",
+      "skills": ["math.geometry.round-solids"],
+      "prompt": "A ball is 24 centimeters across. What is its volume in cubic centimeters? Use 3.14 for π.",
+      "answer": 7234.56,
+      "unit": "cubic centimeters",
+      "hints": [
+        {
+          "text": "What is the radius? Cube it first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The radius is 12. 12 × 12 × 12 = 1,728. $\\frac{4}{3}$ × 3.14 × 1,728 = 7,234.56.",
+      "difficulty": 1.5,
+      "mistakes": [
+        {
+          "answer": 57876.48,
+          "feedback": "You used 24 as the radius."
+        },
+        {
+          "answer": 5425.92,
+          "feedback": "You left out $\\frac{4}{3}$."
+        },
+        {
+          "answer": 602.88,
+          "feedback": "You squared the radius. For a volume, cube it."
+        },
+        {
+          "answer": 150.72,
+          "feedback": "You took 3 × 12. But r³ is 12 × 12 × 12."
+        }
+      ]
+    },
+    {
+      "id": "check-double",
+      "type": "choice",
+      "skills": ["math.geometry.round-solids"],
+      "prompt": "Two cans have the same height. One is twice as wide as the other. How many times as much does it hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2 times",
+          "feedback": "The base gets wider in two directions."
+        },
+        {
+          "id": "b",
+          "text": "4 times"
+        },
+        {
+          "id": "c",
+          "text": "8 times",
+          "feedback": "That would be true if it were twice as high, too."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Try it with a radius of 1 and a radius of 2.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The radius is squared, and 2 × 2 = 4.",
+      "difficulty": 1.3
+    },
+    {
+      "id": "check-vessels",
+      "type": "task",
+      "skills": ["math.geometry.round-solids"],
+      "prompt": "Compare two vessels that are equally wide and equally high, with no hints.",
+      "explanation": "A cone that is as wide and as high as a can holds one third of it. The ball takes up two thirds of the can, so one third of the water is left. That is just enough to fill the cone.",
+      "difficulty": 1.4,
+      "points": 2,
+      "sources": ["wiki-cone", "wiki-sphere"],
+      "goal": "The model shows several vessels. Find the one that holds exactly one third as much as the can, and look closely at it. Then set the step in which it is full.",
+      "materials": [
+        {
+          "id": "vessels",
+          "name": "Ball in a can",
+          "equipment": "study-model",
+          "model": "ball-in-can"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-third",
+              "instruction": "Which vessel holds exactly one third as much as the can? Look closely at it.",
+              "action": "inspect",
+              "target": "vessels-cone",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Compare the width and the height of each vessel with the can. Then think of its shape."
+            },
+            {
+              "id": "t-full",
+              "instruction": "Set the step in which this vessel is full.",
+              "action": "set",
+              "target": "vessels",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "Look for water in this vessel."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-empty",
+      "type": "numeric",
+      "skills": ["math.geometry.round-solids"],
+      "prompt": "A ball with a radius of 15 centimeters fits exactly into a can. How many cubic centimeters of the can stay empty? Use 3.14 for π.",
+      "answer": 7065,
+      "unit": "cubic centimeters",
+      "hints": [
+        {
+          "text": "How high is the can? Which part does the ball fill?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The can: 3.14 × 225 × 30 = 21,195. The ball fills two thirds of it. One third stays empty: 7,065.",
+      "difficulty": 1.85,
+      "mistakes": [
+        {
+          "answer": 14130,
+          "feedback": "That is the ball."
+        },
+        {
+          "answer": 3532.5,
+          "feedback": "The can is 30 centimeters high, not 15."
+        }
+      ]
+    }
+  ]
+}

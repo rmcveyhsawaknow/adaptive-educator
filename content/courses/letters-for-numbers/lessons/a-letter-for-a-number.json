@@ -1,0 +1,238 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-letter-for-a-number",
+  "title": "A letter for a number",
+  "summary": "Write, read and work out expressions with letters.",
+  "skills": ["math.algebra.expressions"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-power",
+        "type": "numeric",
+        "skills": ["math.numbers.exponents"],
+        "prompt": "What is $10 - 2^3$?",
+        "answer": 2,
+        "hints": [
+          {
+            "text": "What comes first: minus or the power?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$2^3$ = 8, and 10 − 8 = 2.",
+        "difficulty": 0.4,
+        "mistakes": [
+          {
+            "answer": 512,
+            "feedback": "You subtracted first. The power comes before minus."
+          },
+          {
+            "answer": 4,
+            "feedback": "You worked out 2 × 3. The exponent says how many twos you multiply."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "On the ferry",
+      "body": "A ferry takes a car over a river for \\$12. On top of that, each person in the car pays \\$3. What is the price for a car with 2 people? With 5 people? Can you tell the price for *any* number of people in one line?"
+    },
+    {
+      "id": "parts",
+      "type": "image",
+      "title": "A letter for the people",
+      "image": {
+        "src": "media/parts.svg",
+        "alt": "3p plus 12. Labels: 3 is the coefficient, p is the variable, 3p is one term, 12 is the constant."
+      },
+      "body": "Use a letter for the number of people, such as p. A letter that stands for a number is a **variable**. The price is $3p + 12$. This is an **expression**. $3p$ means 3 × p. The parts that are added are the **terms**. The number in front of the letter is the **coefficient**. A term without a letter is a **constant**.",
+      "sources": ["os-language"]
+    },
+    {
+      "id": "say",
+      "type": "text",
+      "title": "What does p mean?",
+      "body": "Say what the letter stands for: p is the *number* of people, not “people”. A letter can stand for one number that you do not know yet, or for any number of a whole group."
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "From words to signs",
+      "body": "Words turn into signs. “4 more than n” is $n + 4$. “n divided by 4” is $\\frac{n}{4}$. Watch the order: “4 less than n” is $n - 4$, not $4 - n$. And “4 times the sum of n and 1” needs parentheses: $4(n + 1)$. Here, all that is in the parentheses counts as one number, the sum."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A cube has edges of length s. Its volume is $s^3$, and all its faces together have an area of $6s^2$. Work out both for a cube with edges of $\\frac{1}{2}$ foot.",
+      "work": [
+        "Put $\\frac{1}{2}$ in place of s, both times.",
+        "Volume: $\\frac{1}{2}$ × $\\frac{1}{2}$ × $\\frac{1}{2}$ = $\\frac{1}{8}$.",
+        "Area: the power first, $(\\frac{1}{2})^2$ = $\\frac{1}{4}$. Then 6 × $\\frac{1}{4}$ = 1$\\frac{1}{2}$."
+      ],
+      "answer": "The volume is $\\frac{1}{8}$ cubic foot. The area is 1$\\frac{1}{2}$ square feet."
+    },
+    {
+      "id": "try-evaluate",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "put-in",
+        "type": "numeric",
+        "skills": ["math.algebra.expressions"],
+        "prompt": "What is $2a^2 + 5$ when a = 3?",
+        "answer": 23,
+        "hints": [
+          {
+            "text": "Put 3 in place of a. Does the exponent belong to the 2 as well?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$3^2$ = 9. Then 2 × 9 = 18, and 18 + 5 = 23.",
+        "difficulty": 0.6,
+        "mistakes": [
+          {
+            "answer": 41,
+            "feedback": "You multiplied by 2 before you squared. The exponent belongs only to a."
+          },
+          {
+            "answer": 17,
+            "feedback": "You worked out 3 × 2. But $3^2$ is 3 × 3."
+          },
+          {
+            "answer": 28,
+            "feedback": "You added 5 before you multiplied by 2."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "less-than-n",
+          "type": "choice",
+          "skills": ["math.algebra.expressions"],
+          "prompt": "How do you write “7 less than n”?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$7 - n$",
+              "feedback": "That is n less than 7. Try it with n = 10."
+            },
+            {
+              "id": "b",
+              "text": "$7n$",
+              "feedback": "That is 7 times n."
+            },
+            {
+              "id": "c",
+              "text": "$n - 7$"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Try it with a number. What is 7 less than 10?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Start with n, and take 7 away.",
+          "difficulty": 0.1
+        },
+        {
+          "id": "twice-the-sum",
+          "type": "choice",
+          "skills": ["math.algebra.expressions"],
+          "prompt": "How do you write “twice the sum of a number and 9”?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2n + 9$",
+              "feedback": "Here, only the number is doubled, not the sum."
+            },
+            {
+              "id": "b",
+              "text": "$2(n + 9)$"
+            },
+            {
+              "id": "c",
+              "text": "$n^2 + 9$",
+              "feedback": "“Twice” means times 2."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is taken twice: the number, or the whole sum?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "First comes the sum, $n + 9$. All of it is taken twice, so it needs parentheses.",
+          "difficulty": 0.95
+        }
+      ]
+    },
+    {
+      "id": "answers",
+      "type": "text",
+      "title": "Sum, product, quotient",
+      "body": "Here are three words that you may know. The answer to plus is a *sum*. The answer to times is a *product*. The answer to divided by is a *quotient*. In $4(n + 1)$, the last thing you do is times, so the whole expression is a product. One of its factors is a sum."
+    },
+    {
+      "id": "try-names",
+      "type": "check",
+      "title": "Name the parts",
+      "item": {
+        "id": "name-it",
+        "type": "match",
+        "skills": ["math.algebra.expressions"],
+        "prompt": "Which words fit which expression? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "$n + 4$",
+            "right": "a sum of two terms"
+          },
+          {
+            "id": "p2",
+            "left": "$4n$",
+            "right": "a product of 4 and a variable"
+          },
+          {
+            "id": "p3",
+            "left": "$\\frac{n}{4}$",
+            "right": "a quotient"
+          },
+          {
+            "id": "p4",
+            "left": "$4(n + 1)$",
+            "right": "a product of 4 and a sum"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What is the *last* thing you do when you work each one out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A sum is the answer to plus, a product to times, and a quotient to divided by. In the last one, the sum in the parentheses is one factor.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Try it",
+      "body": "Think of something that you pay for, where one part is always the same and one part grows. Write an expression for it. Say what your letter means."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “One number follows another”. You will see how two letters belong together."
+    }
+  ]
+}

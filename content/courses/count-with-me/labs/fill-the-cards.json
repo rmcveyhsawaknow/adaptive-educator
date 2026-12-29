@@ -1,0 +1,158 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "fill-the-cards",
+  "minutes": 8,
+  "title": "Fill the number cards",
+  "summary": "Read each card. Then count out the right number.",
+  "skills": [
+    "math.counting.count-objects",
+    "math.counting.write-numbers",
+    "math.counting.count-to-100",
+    "math.counting.compare-groups"
+  ],
+  "goal": "Fill each card with as many counters as its number says. Put one more on the card with the fewest. Last, put the marker on 60.",
+  "difficulty": -4.3,
+  "materials": [
+    {
+      "id": "card-a",
+      "name": "Card with 3",
+      "equipment": "number-card",
+      "values": {
+        "number": 3
+      }
+    },
+    {
+      "id": "card-b",
+      "name": "Card with 6",
+      "equipment": "number-card",
+      "values": {
+        "number": 6
+      }
+    },
+    {
+      "id": "card-c",
+      "name": "Card with 11",
+      "equipment": "number-card",
+      "values": {
+        "number": 11
+      }
+    },
+    {
+      "id": "counter",
+      "name": "Counter",
+      "equipment": "counter",
+      "quantity": 22
+    },
+    {
+      "id": "line",
+      "name": "Number line by tens",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 100,
+        "step": 10
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "fill",
+      "title": "Count out counters",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "fill-three",
+          "instruction": "Put 3 counters on the card with 3.",
+          "action": "set",
+          "target": "card-a",
+          "check": {
+            "type": "equals",
+            "property": "matches",
+            "value": true
+          },
+          "hint": "Say one number for each counter.",
+          "feedback": "Count the counters on this card again. There should be 3."
+        },
+        {
+          "id": "fill-six",
+          "instruction": "Put 6 counters on the card with 6.",
+          "action": "set",
+          "target": "card-b",
+          "check": {
+            "type": "equals",
+            "property": "matches",
+            "value": true
+          },
+          "hint": "Stop when you say six.",
+          "feedback": "Count the counters on this card again. There should be 6."
+        },
+        {
+          "id": "fill-eleven",
+          "instruction": "Put 11 counters on the card with 11.",
+          "action": "set",
+          "target": "card-c",
+          "check": {
+            "type": "equals",
+            "property": "matches",
+            "value": true
+          },
+          "hint": "Count to ten. Then put on one more.",
+          "feedback": "Count the counters on this card again. There should be 11."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "More and fewer",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "one-more",
+          "instruction": "Which card has the fewest counters? Put one more on it.",
+          "action": "set",
+          "target": "card-a",
+          "check": {
+            "type": "equals",
+            "property": "pieces",
+            "value": 4
+          },
+          "hint": "Which number do you say first when you count: 3, 6 or 11?",
+          "feedback": "Look for the card with 3. Put just one more on it. After 3 comes 4."
+        }
+      ]
+    },
+    {
+      "id": "tens",
+      "title": "Jump by tens",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "six-tens",
+          "instruction": "Count by tens on the line. Make six jumps from 0.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 60
+          },
+          "hint": "Say it: ten, twenty, thirty …",
+          "feedback": "Start at 0. Say one ten for each jump, six times."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["ccss-kcc"]
+}

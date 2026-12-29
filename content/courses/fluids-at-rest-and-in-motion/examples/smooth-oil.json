@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "smooth-oil",
+  "title": "How much more pressure does the oil line need?",
+  "industry": "oil-gas",
+  "skills": ["engineering.fluids.flow-regimes"],
+  "scenario": "A pipeline carries a thick oil with ν = 0.0002 m²/s. The pipe is 0.2 m wide, and the oil runs at 1 m/s. The operator wants to pump faster. In smooth flow, the pressure loss grows in step with the speed. In rough flow, it grows almost with its square.",
+  "input": {
+    "ask": "How fast shall the oil run?",
+    "options": [
+      {
+        "label": "1 m/s",
+        "result": 1,
+        "familiar": 1,
+        "says": "The Reynolds number is 1,000. This is the flow of today."
+      },
+      {
+        "label": "1.5 m/s",
+        "result": 1.5,
+        "familiar": 2.3,
+        "says": "Still smooth. Faster costs only in step with the speed."
+      },
+      {
+        "label": "1.9 m/s",
+        "result": 1.9,
+        "familiar": 3.6,
+        "says": "Close to the limit, but still smooth. The square rule would order pumps that are far too large."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Pressure loss, compared with today",
+    "unit": "times"
+  },
+  "method": {
+    "name": "Check the Reynolds number first",
+    "about": "It stays below 2,000 here. So the loss grows in step with the speed."
+  },
+  "familiar": {
+    "name": "Use the rule for water pipes",
+    "about": "Square the speed, as for the rough flow in most water pipes."
+  },
+  "leavesOut": [
+    "Above about 2 m/s, the flow could turn rough, and the loss would jump.",
+    "Oil gets thicker when it is cold.",
+    "Pumping also needs more power because more oil moves each second."
+  ],
+  "numbers": "made-up"
+}

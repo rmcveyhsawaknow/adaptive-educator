@@ -1,0 +1,205 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "mend-the-report",
+  "minutes": 12,
+  "title": "Mend the report",
+  "summary": "A report has fallen apart. Choose the good sentences and put each one in its part.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "ela.writing.paragraph",
+    "ela.language.sentence-building",
+    "ela.writing.revise",
+    "ela.writing.explain-topic"
+  ],
+  "difficulty": -0.4,
+  "goal": "A class has written about how their school saves water. The sentences are on cards. Some of them are weak, broken or about something else. There are four charts, one for each part of the report. Put one card on “Start” that says what the report is about. Put two cards on “Catch the rain”, and two on “Stop the leaks”. Put one card on “End” that says what it all means. Use only whole sentences. Four cards are left over.",
+  "materials": [
+    {
+      "id": "chart-start",
+      "name": "Chart “Start”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "chart-rain",
+      "name": "Chart “Catch the rain”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "chart-leaks",
+      "name": "Chart “Stop the leaks”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "chart-end",
+      "name": "Chart “End”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "bike",
+      "name": "Card 1: The caretaker rides a red bicycle.",
+      "equipment": "card"
+    },
+    {
+      "id": "ending",
+      "name": "Card 2: So less clean water is wasted, and the garden stays green.",
+      "equipment": "card"
+    },
+    {
+      "id": "barrels",
+      "name": "Card 3: Big barrels stand under the roof and fill up when it rains.",
+      "equipment": "card"
+    },
+    {
+      "id": "because",
+      "name": "Card 4: Because the tap in the hall.",
+      "equipment": "card"
+    },
+    {
+      "id": "topic",
+      "name": "Card 5: Our school saves water in two ways.",
+      "equipment": "card"
+    },
+    {
+      "id": "ring",
+      "name": "Card 6: Then the caretaker puts in a new washer, a small rubber ring.",
+      "equipment": "card"
+    },
+    {
+      "id": "the-end",
+      "name": "Card 7: The end.",
+      "equipment": "card"
+    },
+    {
+      "id": "storm",
+      "name": "Card 8: For example, one storm gave us enough water for the garden for a week.",
+      "equipment": "card"
+    },
+    {
+      "id": "hello",
+      "name": "Card 9: Hi, this is my report.",
+      "equipment": "card"
+    },
+    {
+      "id": "taps",
+      "name": "Card 10: Every Friday, two students look for taps that drip.",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "mend",
+      "title": "Four parts",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-topic",
+          "instruction": "Which card tells the reader what the whole report is about? Put it on the chart “Start”.",
+          "action": "place",
+          "target": "topic",
+          "to": "chart-start",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "There are two parts in the middle. Which card gets the reader ready for both?",
+          "feedback": "Start gets the reader ready for the whole report. Which card tells about both parts? Take this card off, and try another.",
+          "find": true
+        },
+        {
+          "id": "put-barrels",
+          "instruction": "Which card tells how the school catches rain? Put it on the chart “Catch the rain”.",
+          "action": "place",
+          "target": "barrels",
+          "to": "chart-rain",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Where does the rain from the roof go?",
+          "feedback": "This part tells how the school catches rain. Take this card off if it is about something else, and try another.",
+          "find": true
+        },
+        {
+          "id": "put-storm",
+          "instruction": "Find one more card for the chart “Catch the rain”. It gives an example.",
+          "action": "place",
+          "target": "storm",
+          "to": "chart-rain",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which two words often begin an example?",
+          "feedback": "This part tells how the school catches rain. Take this card off if it is about something else, and try another.",
+          "find": true
+        },
+        {
+          "id": "put-taps",
+          "instruction": "Which card tells who looks for leaks? Put it on the chart “Stop the leaks”.",
+          "action": "place",
+          "target": "taps",
+          "to": "chart-leaks",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look for something they do every week.",
+          "feedback": "This part tells how the school stops leaks. Each card has to be a whole sentence about that. Take this card off, and try another.",
+          "find": true
+        },
+        {
+          "id": "put-ring",
+          "instruction": "What happens when they have found a leak? Put this card on the same chart.",
+          "action": "place",
+          "target": "ring",
+          "to": "chart-leaks",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who repairs it, and with what?",
+          "feedback": "This part tells how the school stops leaks. Each card has to be a whole sentence about that. Take this card off, and try another.",
+          "find": true
+        },
+        {
+          "id": "put-ending",
+          "instruction": "Which card brings both parts together? Put it on the chart “End”.",
+          "action": "place",
+          "target": "ending",
+          "to": "chart-end",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which card says why it was worth it?",
+          "feedback": "The end says what the whole report means. Take this card off, and try another.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 12,
+    "passScore": 0.7
+  }
+}

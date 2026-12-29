@@ -1,0 +1,261 @@
+import type { Consequence, Reading, World } from '../interaction/world'
+import { inches } from './inches'
+
+// What work in the workshop leads to: boards get shorter, and a weld looks the way it was made. The same work
+// always gives the same result. No three.js here. docs/environments/workshop.md explains the numbers.
+
+/** In inches, for a lab that gives no `values`. */
+const BOARD_LENGTH = 24
+const PLATE_THICKNESS = 0.125
+const BOX_SIDES = 4
+
+const numberOf = (world: World, id: string, property: string, usual: number) =>
+  Number(world.value(id, property) ?? usual)
+export const boardLength = (world: World, id: string) => numberOf(world, id, 'length', BOARD_LENGTH)
+
+/** The boards on a box base, the longest first. */
+export function sidesOf(world: World, base: string): string[] {
+  return world.things
+    .filter(({ id }) => {
+      const place = world.placeOf(id)
+      return place.at === 'on' && place.id === base
+    })
+    .map(({ id }) => id)
+    .sort((a, b) => boardLength(world, b) - boardLength(world, a))
+}
+
+/** What the corners of a box measure. Opposite sides must be the same length, or they lean. */
+function cornerAngle(lengths: number[]): number {
+  const [a, b, c, d] = lengths
+  const skew = Math.atan2(Math.max(a - b, c - d), d)
+  return Number((90 - (skew * 180) / Math.PI).toFixed(1))
+}
+
+export interface Weld {
+  /** Of both plates, in inches. */
+  thickness: number
+  amperage: number
+  /** In inches per minute. */
+  speed: number
+  /** How far the gun leans in the direction of travel, in degrees. */
+  angle: number
+  /** How far the wire reaches out of the copper tip, in inches. */
+  stickOut: number
+  clean: boolean
+}
+
+export interface Bead {
+  /** From 0 to 1. A weld is as good as its weakest part. */
+  score: number
+  /** In inches. */
+  width: number
+  message: string
+}
+
+/** 1 from `low` to `high`, and less with the distance, down to 0 at `zeroLow` and `zeroHigh`. */
+function rate(value: number, [zeroLow, low, high, zeroHigh]: [number, number, number, number]): number {
+  const part = value < low ? (value - zeroLow) / (low - zeroLow) : (zeroHigh - value) / (zeroHigh - high)
+  return Math.min(1, Math.max(0, part))
+}
+
+export function judge({ thickness, amperage, speed, angle, stickOut, clean }: Weld): Bead {
+  // Rule of thumb for steel: 1 amp for each thousandth of an inch.
+  const share = amperage / (thickness * 1000)
+  const parts = [
+    {
+      tip: share < 1 ? 'more current' : 'less current',
+      score: rate(share, [0.5, 0.85, 1.15, 1.5]),
+      fault:
+        share < 1
+          ? 'It sits on top of the plates and has not melted in. The current is too low for steel this thick.'
+          : 'It sank deep and almost burned through. The current is too high for steel this thick.',
+    },
+    {
+      tip: speed > 16 ? 'less speed' : 'more speed',
+      score: rate(speed, [4, 10, 16, 24]),
+      fault:
+        speed > 16
+          ? 'It is thin and tall. The gun moved too fast to melt both edges.'
+          : 'It is wide and heaped up. The gun moved too slowly.',
+    },
+    {
+      tip: angle > 20 ? 'less lean' : 'more lean',
+      score: rate(angle, [-20, 10, 20, 45]),
+      fault:
+        angle > 20
+          ? 'It is shallow, with drops of metal around it. The gun leaned too far, and air reached the melted steel.'
+          : 'It is a little rough. Lean the gun slightly, so the gas covers the melted steel and you can see it.',
+    },
+    {
+      tip: stickOut > 0.5 ? 'less wire' : 'more wire',
+      score: rate(stickOut, [0, 0.375, 0.5, 1]),
+      fault:
+        stickOut > 0.5
+          ? 'It is lumpy, with drops of metal around it. The wire stuck out too far.'
+          : 'The wire was so short that the tip almost touched the melted steel. Leave a little more.',
+    },
+    {
+      tip: 'brushing',
+      score: clean ? 1 : 0.5,
+      fault: 'It has small holes. Rust turns to gas in the melted steel, so brush the plates first.',
+    },
+  ]
+  const weakest = parts.reduce((worst, part) => (part.score < worst.score ? part : worst))
+  return {
+    score: Number(weakest.score.toFixed(2)),
+    // More heat for each inch makes a wider bead.
+    width: Number((0.25 * Math.sqrt((share * 12) / speed)).toFixed(2)),
+    message:
+      weakest.score === 1
+        ? 'The bead is even, and melted into both plates.'
+        : weakest.score >= 0.8
+          ? `The bead is almost even. A little ${weakest.tip} would make it better.`
+          : `Look at the bead. ${weakest.fault}`,
+  }
+}
+
+/** Boards, boxes and beads. Machines and safety gear have their rules in the catalog. */
+export function simulateWork(world: World): void {
+  /** Undefined for stations, which can also be the target of a deed. */
+  const kindOf = (id?: string) => world.things.find((thing) => thing.id === id)?.equipment
+
+  world.addGuard(({ action, target, with: tool }) => {
+    const kind = kindOf(target)
+    if (kind === 'pine-board' && tool && ['hammer', 'combination-square'].includes(kindOf(tool)!)) {
+      const place = world.placeOf(target)
+      if (place.at === 'on' && kindOf(place.id) === 'box-base')
+        return `It is a side of the box now. Use the ${world.thing(tool).name} on the ${world.thing(place.id).name}.`
+    }
+    if (kind === 'pine-board' && action === 'mark') {
+      const [at, length] = [Number(world.value(target, 'mark-at')), boardLength(world, target)]
+      if (at >= length)
+        return `The ${world.thing(target).name} is only ${inches(length)} long. Set the pencil line nearer to its left end.`
+    }
+    if (action !== 'use') return null
+    if (kind === 'pine-board' && kindOf(tool) === 'hand-saw') {
+      const place = world.placeOf(target)
+      if (place.at !== 'on' || kindOf(place.id) !== 'vise')
+        return {
+          message: `Put the ${world.thing(target).name} in the vise first. A loose board slips, and the saw jumps toward your hand.`,
+          unsafe: true,
+        }
+      if (world.value(target, 'marked') !== true) return 'Mark a cut line first, so you know where to saw.'
+    }
+    if (kind === 'box-base' && sidesOf(world, target).length < BOX_SIDES)
+      return `Put ${BOX_SIDES} boards on the ${world.thing(target).name} first.`
+    return null
+  })
+
+  world.addEffect(({ action, target, with: tool }): Consequence | undefined => {
+    if (action === 'travel') return undefined
+    const { name } = world.thing(target)
+    const [kind, using] = [kindOf(target), kindOf(tool)]
+    const reading = (property: string, value: number, text: string): Reading => ({
+      property,
+      of: target,
+      name,
+      value,
+      text,
+    })
+
+    // A board that is taken off a box is not nailed any more.
+    for (const { id, equipment } of world.things)
+      if (equipment === 'box-base' && sidesOf(world, id).length < BOX_SIDES)
+        world.setValue(id, 'nailed', false)
+
+    if (kind === 'pine-board') {
+      const length = boardLength(world, target)
+      if (action === 'mark') {
+        const at = Number(world.value(target, 'mark-at'))
+        world.setValue(target, 'marked', true)
+        world.setValue(target, 'marked-at', at)
+        return { message: `The line is ${inches(at)} from the left end.` }
+      }
+      if (using === 'hand-saw') {
+        const cut = Number(world.value(target, 'marked-at'))
+        world.setValue(target, 'length', cut)
+        world.setValue(target, 'marked', false)
+        world.setValue(target, 'measured', true)
+        return { message: `It is now ${inches(cut)} long. The other piece goes on the scrap pile.` }
+      }
+      if (using === 'tape-measure') {
+        world.setValue(target, 'measured', true)
+        return {
+          message: `It is ${inches(length)} long.`,
+          readings: [reading('length', length, inches(length))],
+        }
+      }
+      if (using === 'combination-square')
+        return { message: 'The corner is square, at 90°.', readings: [reading('angle', 90, '90°')] }
+    }
+
+    if (kind === 'box-base') {
+      const sides = sidesOf(world, target)
+      if (using === 'hammer') {
+        world.setValue(target, 'nailed', true)
+        return { message: `All ${BOX_SIDES} sides are nailed on.` }
+      }
+      if (using === 'combination-square') {
+        if (sides.length < BOX_SIDES)
+          return { message: `There is no corner to check until all ${BOX_SIDES} sides are on.` }
+        const angle = cornerAngle(sides.map((id) => boardLength(world, id)))
+        const result =
+          angle === 90
+            ? 'The corners are square, at 90°.'
+            : `The corners are ${angle}°, not 90°. Sides across from each other must be the same length.`
+        return { message: result, readings: [reading('angle', angle, `${angle}°`)] }
+      }
+    }
+
+    if (kind === 'steel-plate') {
+      if (using === 'wire-brush') {
+        world.setValue(target, 'clean', true)
+        return { message: 'The rust is gone, and the edges shine.' }
+      }
+      if (using === 'tape-measure') {
+        const thickness = numberOf(world, target, 'thickness', PLATE_THICKNESS)
+        const text = inches(thickness)
+        return {
+          message: `Each plate is ${text} thick.`,
+          readings: [reading('thickness', thickness, text)],
+        }
+      }
+      if (using === 'welding-gun') {
+        const machine = world.things.find(({ id }) => kindOf(id) === 'welder')
+        const bead = judge({
+          thickness: numberOf(world, target, 'thickness', PLATE_THICKNESS),
+          amperage: machine ? Number(world.value(machine.id, 'amperage')) : 0,
+          speed: Number(world.value(tool!, 'travel-speed')),
+          angle: Number(world.value(tool!, 'travel-angle')),
+          stickOut: Number(world.value(tool!, 'stick-out')),
+          clean: world.value(target, 'clean') === true,
+        })
+        world.setValue(target, 'welded', true)
+        world.setValue(target, 'bead-score', bead.score)
+        world.setValue(target, 'bead-width', bead.width)
+        return { message: `${bead.message} It scores ${Math.round(bead.score * 100)} out of 100.` }
+      }
+    }
+    return undefined
+  })
+
+  /** For learners who cannot see what the work has changed. A length is said once it was measured or sawn. */
+  const note = () => {
+    for (const { id, equipment } of world.things) {
+      const is = (property: string) => world.value(id, property) === true
+      const parts: string[] = []
+      if (equipment === 'pine-board') {
+        if (is('measured')) parts.push(`${inches(boardLength(world, id))} long`)
+        if (is('marked')) parts.push(`a pencil line at ${inches(Number(world.value(id, 'marked-at')))}`)
+      } else if (equipment === 'steel-plate') {
+        parts.push(is('clean') ? 'brushed clean' : 'rusty along the edges')
+        if (is('welded'))
+          parts.push(`a bead that scores ${Math.round(Number(world.value(id, 'bead-score')) * 100)}`)
+      } else if (equipment === 'box-base' && is('nailed')) parts.push('nailed together')
+      else continue
+      world.setNote(id, parts.join(', '))
+    }
+  }
+  note()
+  world.addEffect(() => void note())
+}

@@ -1,0 +1,230 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "text-to-diagram",
+  "title": "From text to diagram, and back",
+  "summary": "Draw what a technical text says, and say what a diagram shows.",
+  "skills": ["ela.informational.technical-diagrams"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-until",
+        "type": "choice",
+        "skills": ["ela.informational.follow-procedures"],
+        "prompt": "“Add water one spoon at a time until the dough stops being dry.” After 3 spoons, the dough is soft and holds together. What now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Stop adding water"
+          },
+          {
+            "id": "b",
+            "text": "Add one more, to be safe",
+            "feedback": "The step gives the point where you stop. It has been reached."
+          },
+          {
+            "id": "c",
+            "text": "Add water until it is thin",
+            "feedback": "The step says nothing about thin dough."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does “until” tell you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Until” gives the point where to stop. The dough is not dry any more.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Four sentences, three boxes",
+      "body": "You read four sentences about a machine, and you are lost. Someone draws three boxes and two arrows, and you get it. What did the drawing do for you?"
+    },
+    {
+      "id": "filter",
+      "type": "text",
+      "title": "Read: a sand filter",
+      "body": "“Water flows in at the top of the tank and stands above the sand. On the surface of the sand there is a thin living layer of tiny organisms. The water sinks through this layer and then through the sand. At the bottom, pipes collect the filtered water. When the top gets clogged, the flow slows down. Then workers scrape off the top.”",
+      "sources": ["epa-sand"]
+    },
+    {
+      "id": "drawn",
+      "type": "image",
+      "title": "See: the same filter",
+      "image": {
+        "src": "media/sand-filter.svg",
+        "alt": "A tank cut open. Water enters at the top and stands above the sand. A thin living layer lies on the sand. Pipes are below. Water leaves at the bottom."
+      },
+      "body": "This is the same filter as a **cutaway**, a drawing that shows the inside. You see at once what is above and what is below. But the drawing does not say **why** the flow slows down. For that you need the text.",
+      "sources": ["epa-sand"]
+    },
+    {
+      "id": "filter-moves",
+      "type": "scene",
+      "title": "A cutaway that moves",
+      "cue": "focus",
+      "target": "sand-filter",
+      "model": "sand-filter",
+      "view": "cutaway",
+      "step": "stop",
+      "body": "A drawing shows one moment. This model of a sand filter can show many. Here, specks of dirt sink with the water and get stuck on the living layer. Let the model run, and watch the top. Now you see what the text means by “When the top gets clogged, the flow slows down.” The outlet pipe goes up again on the right. The drawing left that out.",
+      "sources": ["nesc-sand", "epa-sand"]
+    },
+    {
+      "id": "choose",
+      "type": "text",
+      "title": "Which kind?",
+      "body": "Choose the kind of diagram by what the text tells.\n\n- **Where things are:** a cutaway or a labeled drawing.\n\n- **What follows what:** a **flowchart**, with boxes and arrows.\n\n- **A choice:** a diamond with a question. One arrow leaves it for **yes**, another for **no**.\n\n- **What is different:** a table."
+    },
+    {
+      "id": "loop",
+      "type": "image",
+      "title": "A loop",
+      "image": {
+        "src": "media/glue-loop.svg",
+        "alt": "A flowchart. Heat the glue. Then a diamond asks: soft? Yes leads down to: press parts. No leads back up to: heat the glue."
+      },
+      "body": "Read it aloud: “Heat the glue. Is it soft? If not, go on heating. If it is, press the parts together.” The arrow that goes back is a **loop**. In a text, the word “until” often makes a loop."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Turn this into boxes and arrows: “The pump sends water to the heater. From there it goes to the radiators, and then back to the pump.”",
+      "work": [
+        "Things: pump, heater, radiators. Each one gets a box.",
+        "“Sends to”, “from there” and “then” are arrows: pump → heater → radiators.",
+        "“Back to the pump” is one more arrow, from the radiators to the pump."
+      ],
+      "answer": "Three boxes in a ring: pump → heater → radiators → pump."
+    },
+    {
+      "id": "try-mixer",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "mixer-door",
+        "type": "choice",
+        "skills": ["ela.informational.technical-diagrams"],
+        "prompt": "Which text fits the flowchart?",
+        "image": {
+          "src": "media/mixer-chart.svg",
+          "alt": "A flowchart. Press start. A diamond asks: door shut? Yes leads to: motor runs. No leads to: red light."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Press start. The motor runs until the door is shut.",
+            "feedback": "The motor does not run while the door is open."
+          },
+          {
+            "id": "b",
+            "text": "Shut the door. The red light shows that the motor runs.",
+            "feedback": "Follow the arrow to the red light. It is marked “no”."
+          },
+          {
+            "id": "c",
+            "text": "Press start. If the door is open, a red light comes on."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Follow each arrow from the diamond.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From “door shut?”, the arrow marked “no” leads to the red light. Only “yes” leads to the motor.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "dryer-text",
+          "type": "choice",
+          "skills": ["ela.informational.technical-diagrams"],
+          "prompt": "Look at the diagram of a clothes dryer. What happens to the air right after the heater?",
+          "image": {
+            "src": "media/dryer-chain.svg",
+            "alt": "Four boxes joined by arrows, in this order: fan, heater, drum, vent."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "It goes into the drum"
+            },
+            {
+              "id": "b",
+              "text": "It goes out of the vent",
+              "feedback": "That comes last. Look one box further, not two."
+            },
+            {
+              "id": "c",
+              "text": "It goes to the fan",
+              "feedback": "The fan is before the heater. Follow the arrow."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Follow the arrow that leaves the heater.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The arrow leads from the heater to the drum.",
+          "difficulty": 0.85
+        },
+        {
+          "id": "text-has-more",
+          "type": "choice",
+          "skills": ["ela.informational.technical-diagrams"],
+          "prompt": "A pressure can be given in bar. “The valve opens when the pressure passes 3 bar. It closes again only below 2 bar.” You draw a flowchart with one question: “Over 3 bar?” Yes: open. No: closed. What is wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing, as it shows when the valve opens",
+              "feedback": "It shows that. But what happens at 2.5 bar, after the valve has opened?"
+            },
+            {
+              "id": "b",
+              "text": "At 2.5 bar, an open valve should stay open"
+            },
+            {
+              "id": "c",
+              "text": "The question should be: is it over 2 bar?",
+              "feedback": "Then a closed valve would already open at 2.5 bar."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Try 2.5 bar, once on the way up and once on the way down.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At 2.5 bar, the text lets an open valve stay open. The chart would close it. It needs a second question: “Under 2 bar?”",
+          "difficulty": 1.85
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A furniture kit often comes with pictures and no words at all. What is good about that? What can go wrong?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In a short lab, you will get sentences from a manual and find each one in the sand filter. After that come words that mean the same thing, and still say something else."
+    }
+  ]
+}

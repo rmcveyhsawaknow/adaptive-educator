@@ -1,0 +1,251 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "fast-or-slow",
+  "title": "Fast or slow?",
+  "summary": "Use a fair test to find out what holds soil in place.",
+  "skills": ["science.earth.erosion"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-river",
+        "type": "choice",
+        "skills": ["science.earth.erosion"],
+        "prompt": "A river carries sand down to the sea. What is that called?",
+        "options": [
+          {
+            "id": "a",
+            "text": "erosion"
+          },
+          {
+            "id": "b",
+            "text": "weathering",
+            "feedback": "That is the breaking. Here the sand is carried away."
+          },
+          {
+            "id": "c",
+            "text": "freezing",
+            "feedback": "The water does not turn to ice here."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Does the sand break, or does it move?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Erosion carries rock, sand and soil to another place.",
+        "difficulty": -0.8
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two hills, one rain",
+      "body": "After heavy rain, one hill has a deep cut in it. The hill next to it looks as before. The same rain fell on both. What could be different?"
+    },
+    {
+      "id": "fair",
+      "type": "text",
+      "title": "Change one thing",
+      "body": "To find out, make a **fair test**. Change only *one* thing, and keep everything else the same. If you change two things at once, you cannot tell which one did it."
+    },
+    {
+      "id": "grass",
+      "type": "image",
+      "title": "Three trays",
+      "image": {
+        "src": "media/sand-lost.svg",
+        "alt": "Bars for spoons of soil that were washed away: bare ground 30, some grass 12, thick grass 3."
+      },
+      "body": "Here are three trays with the same soil, the same slope and the same water. Only the grass is different. The numbers are made up. What do you see?"
+    },
+    {
+      "id": "two-sides",
+      "type": "scene",
+      "title": "Look below the grass",
+      "cue": "focus",
+      "target": "hillside",
+      "model": "hillside",
+      "view": "cutaway",
+      "step": "after",
+      "body": "Here is the hill after many rains. The same rain fell on both sides. The right side lost a lot of soil. The water left some of it at the bottom. The left side looks almost as before. What is different below the ground?",
+      "sources": ["ontario-soil", "nps-roots"]
+    },
+    {
+      "id": "roots",
+      "type": "text",
+      "title": "What holds the soil?",
+      "body": "Plant roots hold on to the soil. So less of it is carried away. Where people take the plants away, more soil is lost. More water and a steeper hill make erosion faster, too.",
+      "sources": ["nps-roots", "ontario-soil"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Noor tests if a steep slope loses more sand. Tray 1 is steep and has bare sand. Tray 2 is flat and has grass. Tray 1 loses more. Can she say that the slope did it?",
+      "work": [
+        "What is different? The slope. And also the grass.",
+        "Two things changed. So the grass could be the reason, too.",
+        "For a fair test, both trays need bare sand, and only the slope may be different."
+      ],
+      "answer": "No. She has to change only the slope."
+    },
+    {
+      "id": "try-fair",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "fair-water",
+        "type": "choice",
+        "skills": ["science.earth.erosion"],
+        "prompt": "Luis wants to know if *more water* carries away more sand. Tray 1 gets 1 liter. What should Tray 2 be like?",
+        "options": [
+          {
+            "id": "a",
+            "text": "3 liters, and a steeper slope",
+            "feedback": "Then two things are different."
+          },
+          {
+            "id": "b",
+            "text": "1 liter, and a steeper slope",
+            "feedback": "That tests the slope. What does Luis want to know?"
+          },
+          {
+            "id": "c",
+            "text": "3 liters, and all else the same"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is the one thing that he wants to test?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only the water is different. So if Tray 2 loses more sand, the water did it.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "spoons-less",
+          "type": "choice",
+          "skills": ["science.earth.erosion"],
+          "prompt": "Look at the three trays again. What does this test show?",
+          "image": {
+            "src": "media/sand-lost.svg",
+            "alt": "Bars for spoons of soil that were washed away: bare ground 30, some grass 12, thick grass 3."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "With more grass, more soil is lost.",
+              "feedback": "Look at the shortest bar. Which tray is it?"
+            },
+            {
+              "id": "b",
+              "text": "With more grass, less soil is lost."
+            },
+            {
+              "id": "c",
+              "text": "Grass makes no difference.",
+              "feedback": "Compare the longest bar and the shortest bar."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Go from the bare tray to the thick grass. What do the bars do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The bare tray loses 30 spoons, and the one with thick grass loses only 3.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "two-valleys",
+          "type": "choice",
+          "skills": ["science.earth.erosion"],
+          "prompt": "Two valleys have the same kind of rock and are just as old. In the first one, a large, fast river flows. In the second one, there is only a tiny stream. What will you most likely see?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The first valley is deeper."
+            },
+            {
+              "id": "b",
+              "text": "The second valley is deeper.",
+              "feedback": "A tiny stream carries away less rock."
+            },
+            {
+              "id": "c",
+              "text": "Both are just as deep.",
+              "feedback": "The rock and the age are the same. But is the water?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is different between the two valleys? What does that do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "More and faster water carries away more rock in the same time.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "try-hill",
+      "type": "check",
+      "title": "Save the hill",
+      "item": {
+        "id": "save-the-hill",
+        "type": "choice",
+        "skills": ["science.earth.erosion"],
+        "prompt": "All the trees on a steep hill were cut down. Now each rain washes soil into the village. Which idea fits what you know?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pour more water on the hill.",
+            "feedback": "More water carries away more soil."
+          },
+          {
+            "id": "b",
+            "text": "Plant trees and grass on the hill."
+          },
+          {
+            "id": "c",
+            "text": "Make the hill steeper.",
+            "feedback": "A steeper hill loses more soil."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What held the soil before the trees were cut?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Their roots hold on to the soil. It takes some years until they are large.",
+        "difficulty": -0.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A river can cut a deep valley into hard rock. But you cannot see it happen in a day. What else does it take, besides water?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you open the hill yourself. After that, you look up: why does the Sun rise and set?"
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "drill-with-care",
+  "title": "Drill with care",
+  "summary": "Get yourself, the drill and the wood ready, and drill a hole of the right depth.",
+  "skills": ["practical.tools.saw-drill"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-order",
+        "type": "choice",
+        "skills": ["practical.tools.saw-drill"],
+        "prompt": "You make all three holes for one screw. Which one do you drill first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the pilot hole"
+          },
+          {
+            "id": "b",
+            "text": "the countersink",
+            "feedback": "It is the seat for the head, and comes last."
+          },
+          {
+            "id": "c",
+            "text": "the clearance hole",
+            "feedback": "It follows the narrow hole, so that it is in the right place."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which hole guides the other bits?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The narrow hole goes through the upper board and into the lower one. The other bits follow it.",
+        "difficulty": 0.95,
+        "sources": ["fine"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Only one small hole",
+      "body": "“It’s only one small hole,” says Bruno. He holds the board with one hand and drills with the other. The bit catches, and the board spins like a propeller. What would have stopped it?"
+    },
+    {
+      "id": "you",
+      "type": "text",
+      "title": "You first",
+      "body": "Drill only when a trained adult is with you. A drill turns fast, and it does not feel what it catches.\n\n- **Safety glasses on.** Chips fly.\n- **Gloves off.** A turning bit can catch a glove and pull your hand in.\n- **Nothing loose.** Tie long hair back. Take off rings, and push up long sleeves.\n\nGloves are right for other jobs, such as carrying rough wood. Near a turning bit, they are not.",
+      "sources": ["ccohs-drills", "sh-gloves", "clover"]
+    },
+    {
+      "id": "tool",
+      "type": "text",
+      "title": "The drill and the wood",
+      "body": "Now the drill and the wood:\n\n- **Take the battery out** before you change the bit. (Has it got a cord? Pull the plug.)\n- Push the bit in straight, and tighten it. Does your drill have a key for this? Take the key out.\n- Put the battery back, and run the drill for a moment. Does the bit wobble? Battery out, and set it again.\n- **Clamp the wood.** Then the wood can’t spin, and both hands are free.\n- Put scrap wood below, so that the back of the hole stays clean. Keep your hands out from under the board.",
+      "sources": ["ccohs-drills", "osha-3080", "make-drill"]
+    },
+    {
+      "id": "depth",
+      "type": "image",
+      "title": "A flag for the depth",
+      "image": {
+        "src": "media/depth-tape.svg",
+        "alt": "A bit in two boards. It goes 3/4 inch through the upper board and 3/4 inch into the lower one. Blue tape is around the bit at the top of the wood."
+      },
+      "body": "How do you know when to stop? Measure from the tip of the bit, and wrap a piece of tape around it. When the tape reaches the wood, the hole is deep enough.",
+      "sources": ["make-drill"]
+    },
+    {
+      "id": "go",
+      "type": "text",
+      "title": "Slow, straight, gentle",
+      "body": "- Set the tip on your mark. Hold the drill upright, and start slowly.\n- Push gently. Let the bit cut.\n- **Before the bit breaks through, push less.** Here it can catch.\n- Is the bit stuck? Stop. Take the battery out. Then free it. Do not switch on and off to shake it loose.\n- Wait until the bit stands still before you put the drill down.",
+      "sources": ["ccohs-drills", "une-drill"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A side of $\\frac{3}{4}$ inch is screwed onto a thick rail. The screw is 2 inches long. How far into the rail does it go? Where does the tape go for the pilot hole?",
+      "work": [
+        "The screw is 2 inches long.",
+        "The first $\\frac{3}{4}$ inch is in the side.",
+        "2 − $\\frac{3}{4}$ = $1\\frac{1}{4}$ inches go into the rail."
+      ],
+      "answer": "It goes $1\\frac{1}{4}$ inches into the rail. The tape goes 2 inches from the tip, because the bit starts at the top of the side."
+    },
+    {
+      "id": "try-ready",
+      "type": "check",
+      "title": "Ready or not?",
+      "item": {
+        "id": "who-ready",
+        "type": "choice",
+        "skills": ["practical.tools.saw-drill"],
+        "prompt": "Who is ready to drill?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ben: glasses, thick gloves, board in a clamp",
+            "feedback": "The bit can catch a glove."
+          },
+          {
+            "id": "b",
+            "text": "Cleo: glasses, sleeves up, board held by a friend",
+            "feedback": "A hand is not a clamp. The friend can get hurt, too."
+          },
+          {
+            "id": "c",
+            "text": "Dina: glasses, hair tied back, no gloves, board in a clamp"
+          },
+          {
+            "id": "d",
+            "text": "Eli: hair tied back, no gloves, no rings, sleeves up, board in a clamp",
+            "feedback": "What protects his eyes?"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Check three things: eyes, loose things, and what holds the board.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Eyes are covered, nothing is loose, and the clamp holds the board.",
+        "difficulty": 0.95,
+        "sources": ["ccohs-drills", "sh-gloves"]
+      },
+      "others": [
+        {
+          "id": "change-bit",
+          "type": "choice",
+          "skills": ["practical.tools.saw-drill"],
+          "prompt": "You want to change the bit of a cordless drill. What comes first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Hold the bit tight with your hand.",
+              "feedback": "If the drill starts now, the bit turns in your hand."
+            },
+            {
+              "id": "b",
+              "text": "Take the battery out."
+            },
+            {
+              "id": "c",
+              "text": "Put on gloves.",
+              "feedback": "Gloves do not stop a drill that starts by accident."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How do you make sure that it can’t start?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Without power, the drill can’t start while your fingers are on the bit.",
+          "difficulty": 0.49,
+          "sources": ["osha-3080", "ccohs-drills"]
+        },
+        {
+          "id": "stuck-bit",
+          "type": "choice",
+          "skills": ["practical.tools.saw-drill"],
+          "prompt": "The bit sticks in the wood, and the drill twists in your hand. What is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Let go of the switch, take the battery out, and turn the bit back by hand."
+            },
+            {
+              "id": "b",
+              "text": "Hold tight, and push harder to get through.",
+              "feedback": "More force makes it catch even more."
+            },
+            {
+              "id": "c",
+              "text": "Keep the drill in your hands, and switch on and off quickly until it comes free.",
+              "feedback": "It can twist the drill out of your hand."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What must happen before your hands go near the bit?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "First the power goes off. Then nothing can move while you free the bit.",
+          "difficulty": 1.4,
+          "sources": ["ccohs-drills"]
+        }
+      ]
+    },
+    {
+      "id": "try-depth",
+      "type": "check",
+      "title": "How deep?",
+      "item": {
+        "id": "tape-depth",
+        "type": "numeric",
+        "skills": ["practical.tools.saw-drill"],
+        "prompt": "You drill through a board of 3/4 inch and then 1 inch deep into the next board. How many inches from the tip of the bit do you put the tape?",
+        "answer": 1.75,
+        "unit": "inches",
+        "hints": [
+          {
+            "text": "The bit goes through the first board, too. Add both.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3/4 + 1 = 1 3/4 inches, or 1.75.",
+        "difficulty": 0.95,
+        "mistakes": [
+          {
+            "answer": 1,
+            "feedback": "This is only the part in the second board."
+          },
+          {
+            "answer": 0.25,
+            "feedback": "Add the two lengths. Do not take one away."
+          },
+          {
+            "answer": 0.75,
+            "feedback": "This is only the first board."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "see-tape",
+          "type": "choice",
+          "skills": ["practical.tools.saw-drill"],
+          "prompt": "You drill, and the tape on the bit touches the wood. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Push harder.",
+              "feedback": "Then the hole gets too deep."
+            },
+            {
+              "id": "b",
+              "text": "Take the tape off, and go on drilling.",
+              "feedback": "The tape tells you something. What?"
+            },
+            {
+              "id": "c",
+              "text": "Stop. The hole is deep enough."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What did you measure before you put the tape on?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The tape is a flag for the depth.",
+          "difficulty": 0.49
+        },
+        {
+          "id": "screw-into",
+          "type": "numeric",
+          "skills": ["practical.tools.saw-drill"],
+          "prompt": "A screw is 1 1/4 inches long. It goes through a board of 1/2 inch. How many inches of it are in the second board?",
+          "answer": 0.75,
+          "unit": "inches",
+          "hints": [
+            {
+              "text": "Take away the part that is in the first board.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1 1/4 − 1/2 = 3/4 inch, or 0.75.",
+          "difficulty": 1.4,
+          "mistakes": [
+            {
+              "answer": 1.75,
+              "feedback": "You added. The first board uses up a part of the screw."
+            },
+            {
+              "answer": 1.25,
+              "feedback": "This is the whole screw."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Make a depth flag",
+      "body": "Wrap a strip of tape around a pencil, 2 inches from the tip. Push the pencil into a pot of soil or sand until the tape touches. How deep is the hole?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “When the plan meets the wood”. You find out what to do when something does not fit."
+    }
+  ]
+}

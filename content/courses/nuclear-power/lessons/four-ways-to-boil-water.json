@@ -1,0 +1,315 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "four-ways-to-boil-water",
+  "title": "Four ways to boil water",
+  "summary": "Compare types of reactors by what slows the neutrons and where the steam is made.",
+  "skills": ["science.energy-systems.reactor-control"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-feedback",
+        "type": "choice",
+        "skills": ["science.energy-systems.chain-reaction"],
+        "prompt": "The water in a pressurized reactor suddenly gets colder. The rods do not move. What happens to the power?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It goes up a little."
+          },
+          {
+            "id": "b",
+            "text": "It goes down a little.",
+            "feedback": "Colder water is denser. What does this do to the neutrons?"
+          },
+          {
+            "id": "c",
+            "text": "Nothing, because only rods can change it.",
+            "feedback": "The water has a say, too."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Is cold water more dense or less dense?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Denser water slows more neutrons, so there are more splits. Feedback works in both directions.",
+        "difficulty": 2.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A kind of kettle",
+      "body": "Every nuclear power plant is, in the end, a kettle. Nuclei split, water boils, and steam turns a turbine. What differs is what slows the neutrons, what carries the heat, and where the water boils."
+    },
+    {
+      "id": "types",
+      "type": "image",
+      "title": "Water in both, but not the same",
+      "image": {
+        "src": "media/types.svg",
+        "alt": "Table. Pressurized: moderator water, steam made in a second loop. Boiling: water, the vessel. Heavy water: a second loop. RBMK: graphite, pressure tubes."
+      },
+      "body": "In a **pressurized water reactor**, the pressure is so high that the water in the vessel does not boil. It heats a second loop, and there the steam is made. In a **boiling water reactor**, the water boils in the vessel itself, and this steam goes straight to the turbine. In the US, somewhat more than 65% of the reactors are of the first kind, and about a third are of the second.",
+      "sources": ["doe-101", "wna-types", "nrc-bwr"]
+    },
+    {
+      "id": "candu",
+      "type": "text",
+      "title": "Heavy water from Canada",
+      "body": "Canada went a different way. **Heavy water** has a heavier kind of hydrogen. It slows neutrons but hardly ever catches them. So these reactors run on *natural* uranium, with no enrichment. New fuel can be put in while they are running. The price: heavy water is expensive to make.",
+      "sources": ["wna-types", "canada"]
+    },
+    {
+      "id": "rbmk",
+      "type": "text",
+      "title": "When the brake is an accelerator",
+      "body": "The Soviet **RBMK** uses graphite to slow the neutrons, and ordinary water only to cool. Think about what happens when this water turns into steam. The graphite goes on slowing neutrons. But now there is less water to *catch* them. So the power goes up, more water boils, and the power goes up again. This is *positive* feedback. It played a large part in the accident at Chernobyl. Changes were made to the reactors that still run.",
+      "sources": ["wna-rbmk"]
+    },
+    {
+      "id": "rods",
+      "type": "text",
+      "title": "From above or from below",
+      "body": "The rods differ, too. In a pressurized reactor, they hang above the fuel. If the power for their magnets fails, they fall in. In a boiling water reactor, there is equipment for the steam at the top. So the control blades come in from *below*, and high pressure must be ready to push them in.",
+      "sources": ["wna-types", "nrc-rods", "nrc-crd"]
+    },
+    {
+      "id": "medicine",
+      "type": "text",
+      "title": "A reactor for pictures of the heart",
+      "body": "Not every reactor makes electricity. Some small **research reactors** make molybdenum-99. It turns into technetium, which doctors use to take pictures of the heart, the bones and other organs. Half of the molybdenum decays in about 66 hours. So nobody can keep it in stock, and it must be made again every week.",
+      "sources": ["mo99"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "An island has no plant to enrich uranium and does not want to depend on others for it. But it has uranium in its own ground. Which of the types in this lesson fits, and what does it cost the island?",
+      "work": [
+        "Without enrichment, only natural uranium is left.",
+        "With it, ordinary water catches too many neutrons.",
+        "Heavy water hardly catches any."
+      ],
+      "answer": "A heavy water reactor. The island saves the enrichment, but it has to make or buy heavy water."
+    },
+    {
+      "id": "try-type",
+      "type": "check",
+      "title": "Which kettle is it?",
+      "item": {
+        "id": "steam-where",
+        "type": "choice",
+        "skills": ["science.energy-systems.reactor-control"],
+        "prompt": "In which type does steam from the reactor vessel itself turn the turbine?",
+        "options": [
+          {
+            "id": "a",
+            "text": "pressurized water reactor",
+            "feedback": "Its water does not boil. It heats a second loop."
+          },
+          {
+            "id": "b",
+            "text": "heavy water reactor",
+            "feedback": "It heats a second loop, too."
+          },
+          {
+            "id": "c",
+            "text": "boiling water reactor"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where does the water boil?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It saves a loop. But the turbine then has to be shielded, because this steam is slightly radioactive.",
+        "difficulty": 2.9,
+        "sources": ["doe-101", "nrc-course"]
+      },
+      "others": [
+        {
+          "id": "no-boil",
+          "type": "choice",
+          "skills": ["science.energy-systems.reactor-control"],
+          "prompt": "Water in a pressurized reactor is at more than 300 °C. Why does it not boil?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The pressure is very high."
+            },
+            {
+              "id": "b",
+              "text": "It has salt in it.",
+              "feedback": "A little salt would not be enough."
+            },
+            {
+              "id": "c",
+              "text": "It flows too fast to turn into bubbles.",
+              "feedback": "Speed does not keep water from boiling."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the name of the reactor say?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At about 150 times the pressure of the air, water stays liquid at this heat.",
+          "difficulty": 2.4,
+          "sources": ["wna-types"]
+        },
+        {
+          "id": "rod-below",
+          "type": "choice",
+          "skills": ["science.energy-systems.reactor-control"],
+          "prompt": "All power fails in both types. Why is it easier to get the rods into a pressurized reactor?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Its rods are much lighter than the control blades.",
+              "feedback": "It is not about the weight."
+            },
+            {
+              "id": "b",
+              "text": "They hang above the fuel and can simply fall."
+            },
+            {
+              "id": "c",
+              "text": "It needs no rods to stop.",
+              "feedback": "It does need them."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where are the rods before they go in?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Falling needs no pump and no power. Rods that come from below need stored pressure.",
+          "difficulty": 3.4,
+          "sources": ["nrc-rods", "nrc-crd"]
+        }
+      ]
+    },
+    {
+      "id": "try-void",
+      "type": "check",
+      "title": "What stays, and what goes?",
+      "item": {
+        "id": "void-sign",
+        "type": "choice",
+        "skills": ["science.energy-systems.reactor-control"],
+        "prompt": "In a new design, graphite slows the neutrons, and water cools the fuel. What should an engineer check first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "whether the power rises when the water boils away"
+          },
+          {
+            "id": "b",
+            "text": "whether the graphite blocks can carry their own weight",
+            "feedback": "This matters less for safety."
+          },
+          {
+            "id": "c",
+            "text": "whether the water looks clear",
+            "feedback": "This says nothing about the chain."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What stays, and what goes, when it gets too hot?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If the moderator stays when the coolant goes, the feedback can be positive.",
+        "difficulty": 2.9,
+        "sources": ["wna-rbmk"]
+      },
+      "others": [
+        {
+          "id": "match-types",
+          "type": "match",
+          "skills": ["science.energy-systems.reactor-control"],
+          "prompt": "Match each type with what is special about it.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "pressurized water",
+              "right": "two loops, and no boiling in the vessel"
+            },
+            {
+              "id": "p2",
+              "left": "boiling water",
+              "right": "control blades from below"
+            },
+            {
+              "id": "p3",
+              "left": "heavy water",
+              "right": "fuel without enrichment"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Think of the loops, the rods and the fuel.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each one solves the same task in its own way.",
+          "difficulty": 2.4,
+          "sources": ["wna-types"]
+        },
+        {
+          "id": "natural-light",
+          "type": "choice",
+          "skills": ["science.energy-systems.reactor-control"],
+          "prompt": "Why can’t a reactor with ordinary water run on natural uranium?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Natural uranium has no uranium-235 in it at all.",
+              "feedback": "It has 0.7%."
+            },
+            {
+              "id": "b",
+              "text": "Ordinary water does not slow neutrons.",
+              "feedback": "It slows them very well."
+            },
+            {
+              "id": "c",
+              "text": "Ordinary water catches too many neutrons."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does ordinary water do, apart from slowing them?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With so little uranium-235, each neutron counts. Enriched fuel makes up for the loss.",
+          "difficulty": 3.4,
+          "sources": ["wna-physics"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Hold it steady”. Now you sit at the controls."
+    }
+  ]
+}

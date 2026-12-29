@@ -1,0 +1,314 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "from-the-first-note-to-the-last",
+  "title": "From the first note to the last",
+  "summary": "Add an introduction, transitions and an end, and plan who plays when.",
+  "skills": ["arts.music.arrange"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-form",
+        "type": "choice",
+        "skills": ["arts.music.arrange"],
+        "prompt": "You hear a part, then a new part, then the first one again. What is the form?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A A B",
+            "feedback": "The new part is in the middle."
+          },
+          {
+            "id": "b",
+            "text": "A B A"
+          },
+          {
+            "id": "c",
+            "text": "A B C",
+            "feedback": "The last part is one that you know."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which letter does the last part get?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first part comes back at the end.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "It starts very small",
+      "body": "In 1824, people in Vienna heard Beethoven’s Ninth Symphony for the first time. In the last movement, the tune that you know first comes in all alone. Only the low strings play it, with nothing else. Then other melodies join in. In the end, the whole orchestra plays it. It is the same tune, but each time it is larger.",
+      "sources": ["cleveland-ninth", "esm-ninth"]
+    },
+    {
+      "id": "parts",
+      "type": "text",
+      "title": "Door, link, end",
+      "body": "A longer piece needs more than A and B.\n\n- An **introduction**, or intro, opens the door. It can be the drone alone, or the beat.\n- A **transition** is a short link from one part to the next. A drum roll or a climbing line can do this.\n- A **coda** is a short ending after the last part. It tells the listener that it is over now.\n\nAll three are short. If they are too long, they take over.",
+      "sources": ["de-create"]
+    },
+    {
+      "id": "layers",
+      "type": "text",
+      "title": "Less can be more",
+      "body": "To add or take away parts is one of the best tools that you have. More parts often mean more tension. Music is *thick* when many play at once, and *thin* when only one or two play. Take all away but one, and people lean in to listen. A common mistake is that everyone plays all the time. A rest is a gift for the player and for the listener."
+    },
+    {
+      "id": "plan",
+      "type": "image",
+      "title": "Who plays when?",
+      "image": {
+        "src": "media/plan.svg",
+        "alt": "A chart with six parts: intro, A, A, B, A, coda. Guitar plays in all. Flute plays in both A, B and the last A. Drum plays only in the second and the last A."
+      },
+      "body": "Here is a plan for three players. Read it from left to right. A colored box means: this one plays. Where is it thinnest? Where is it thickest? The second A is the same tune as the first, but with a drum. So it has unity *and* variety."
+    },
+    {
+      "id": "balance",
+      "type": "text",
+      "title": "Look at the whole",
+      "body": "First, decide what people should feel. This is your **expressive intent**. Does each part help with it? Then look at the whole plan. Does it have **balance**? Is no part far too long? Does each player have something good to do? And is there one highest point, and not five? Often it lies after the middle of the piece.",
+      "sources": ["de-create"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Amina and Bo have a song in the form A B A. Amina plays the violin, and Bo plays the piano. Make a full plan for them.",
+      "work": [
+        "Intro: Bo alone, two measures of the bass line, soft.",
+        "A: violin melody, and piano below it.",
+        "Transition: the piano climbs up by steps and gets louder.",
+        "B: Bo plays the melody, and Amina holds long, high notes. This is the highest point.",
+        "A: as before, but softer.",
+        "Coda: both play the last three notes once more, very slowly."
+      ],
+      "answer": "Both players get to lead, and both support. The piece starts and ends softly, with its peak in B."
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Name the parts",
+      "item": {
+        "id": "part-names",
+        "type": "match",
+        "skills": ["arts.music.arrange"],
+        "prompt": "Match each part of a piece with its name.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "a soft beat before the tune starts",
+            "right": "introduction"
+          },
+          {
+            "id": "p2",
+            "left": "a drum roll that leads from A into B",
+            "right": "transition"
+          },
+          {
+            "id": "p3",
+            "left": "two last, slow chords after the final A",
+            "right": "coda"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Where in the piece does each one stand?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They open, connect and close.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "coda-word",
+          "type": "choice",
+          "skills": ["arts.music.arrange"],
+          "prompt": "Where do you find a *coda*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "at the beginning",
+              "feedback": "This is the introduction."
+            },
+            {
+              "id": "b",
+              "text": "between two parts",
+              "feedback": "This is a transition."
+            },
+            {
+              "id": "c",
+              "text": "at the end"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which part closes the door?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It makes clear that the piece is over.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "intro-long",
+          "type": "choice",
+          "skills": ["arts.music.arrange"],
+          "prompt": "A song lasts 2 minutes. Its intro lasts 50 seconds and does not change. What would you say to the group?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cut most of the intro."
+            },
+            {
+              "id": "b",
+              "text": "Make the coda just as long, for balance.",
+              "feedback": "Then there would be even less room for the song."
+            },
+            {
+              "id": "c",
+              "text": "Add a second intro after it.",
+              "feedback": "People would wait even longer."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How much time is left for the tune?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "An intro opens the door. Almost half of the piece would be too much.",
+          "difficulty": 1.85
+        }
+      ]
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "Read the plan",
+      "item": {
+        "id": "read-plan",
+        "type": "choice",
+        "skills": ["arts.music.arrange"],
+        "prompt": "Look at the plan again. How do the players make the B part stand out?",
+        "image": {
+          "src": "media/plan.svg",
+          "alt": "A chart with six parts: intro, A, A, B, A, coda. Guitar plays in all. Flute plays in both A, B and the last A. Drum plays only in the second and the last A."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "The guitar stops in B.",
+            "feedback": "Look at the row of the guitar."
+          },
+          {
+            "id": "b",
+            "text": "The drum rests in B."
+          },
+          {
+            "id": "c",
+            "text": "The flute plays only there.",
+            "feedback": "The flute plays in A, too."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Compare B with the part before it and the part after it. Which row changes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After the second A with its drum, B is thinner. When the drum returns, the last A sounds large.",
+        "difficulty": 1.4
+      },
+      "others": [
+        {
+          "id": "thin-part",
+          "type": "choice",
+          "skills": ["arts.music.arrange"],
+          "prompt": "Which part of a piece is the *thinnest*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "all four play",
+              "feedback": "That is the thickest."
+            },
+            {
+              "id": "b",
+              "text": "two play, and two rest",
+              "feedback": "There is a thinner one."
+            },
+            {
+              "id": "c",
+              "text": "one plays alone"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many parts sound at the same time?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One layer is as thin as it gets, and everyone listens.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "five-peaks",
+          "type": "choice",
+          "skills": ["arts.music.arrange"],
+          "prompt": "A student’s piece has a loud drum and all players in each of its six parts. Which *single* change helps most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Make the drum louder in all parts.",
+              "feedback": "Then it is still the same all the time."
+            },
+            {
+              "id": "b",
+              "text": "Let some players rest at the start."
+            },
+            {
+              "id": "c",
+              "text": "Add a seventh part like the others.",
+              "feedback": "It would only be longer."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What would give the piece a small beginning?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Now the piece can grow from few players to all of them.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Draw a plan",
+      "body": "Listen to a song that you like, and draw its plan: one row for each instrument that you hear. Where do they rest?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Write it down, try it out”, you turn your plan into something that others can play."
+    }
+  ]
+}

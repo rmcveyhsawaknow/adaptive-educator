@@ -1,0 +1,329 @@
+// One sitting of a lesson: which step is open, and how the quick checks went. No page code.
+import { COACH, type Coach, type Help, type Run } from '../../engine/coach.ts'
+import type { Adaptation } from '../../engine/events.ts'
+import type { Item, Lesson, LessonStep, Modality } from '../../schema/content.ts'
+import { fits, isEmpty, scoreItem, type Response } from '../assessment/score.ts'
+import { answerEvent } from '../assessment/session.ts'
+import type { NewEvent } from '../storage/event-log.ts'
+
+export interface Check {
+  /** Id of the item shown, once the learner has seen it. It stays the same from then on. */
+  item?: string
+  response?: Response
+  misses: number
+  /** Hints on the page. */
+  hints: number
+  /** How many of them the app opened unasked. */
+  given?: number
+  /** Time on the open try, also from an earlier sitting. */
+  seconds: number
+  /** Right, or explained after the last try. It can be read again but not answered again. */
+  settled: boolean
+  /** Help that stays on offer after a miss. */
+  help?: 'example' | 'review'
+  /** The skill whose lesson was offered to go back to. */
+  review?: string
+}
+
+export interface LessonState {
+  kind: 'lesson'
+  step: string
+  checks: Record<string, Check>
+  /** The last answers, for the coach. */
+  run?: Run
+}
+
+/** After this many misses the answer is explained, and other ways into the idea are offered. */
+export const TRIES = 2
+
+export interface LessonOptions {
+  lesson: Lesson
+  course: string
+  state?: LessonState
+  /** Fits the questions and the help to the learner. Without it every check shows the item the author planned. */
+  coach?: Coach<Item>
+  record?: (...events: NewEvent[]) => void
+  /** Milliseconds. Replaced in tests. */
+  now?: () => number
+}
+
+/** Steps that show an idea in another form, and the form each one uses. */
+const WAYS: Partial<Record<LessonStep['type'], Modality>> = {
+  example: 'read',
+  widget: 'interact',
+  narrated: 'listen',
+  image: 'watch',
+}
+
+const newCheck = (): Check => ({ misses: 0, hints: 0, seconds: 0, settled: false })
+
+export class LessonSession {
+  readonly lesson: Lesson
+  readonly resumed: boolean
+  readonly #options: LessonOptions
+  readonly #now: () => number
+  readonly #checks: Map<string, Check>
+  #position: number
+  #sitting = 0
+  #since: number | undefined
+  #begun = false
+  #over = false
+  /** Checks that were passed over in this sitting, which is recorded once. */
+  readonly #passed = new Set<string>()
+  /** Changes made before the clock started. A lesson that never opens records nothing. */
+  #early: NewEvent[] = []
+
+  constructor(options: LessonOptions) {
+    const { lesson, state, now = () => performance.now() } = options
+    this.lesson = lesson
+    this.#options = options
+    this.#now = now
+    const position = lesson.steps.findIndex(({ id }) => id === state?.step)
+    // A step that is gone starts the lesson again, but answers that still fit are kept.
+    this.resumed = position >= 0
+    this.#position = Math.max(0, position)
+    this.#checks = new Map()
+    for (const step of lesson.steps) {
+      const saved = state?.checks[step.id]
+      if (step.type !== 'check' || !saved) continue
+      const { response, ...rest } = structuredClone(saved)
+      const item = itemsOf(step).find(({ id }) => id === (rest.item ?? step.item.id))
+      // A question that is gone is replaced by another one, which starts afresh.
+      if (item && (!response || fits(item, response))) this.#checks.set(step.id, { ...rest, response })
+    }
+    this.#prepare()
+  }
+
+  /** The learner is in it now. */
+  get open(): boolean {
+    return this.#begun && !this.#over
+  }
+
+  get position(): number {
+    return this.#position
+  }
+
+  get step(): LessonStep {
+    return this.lesson.steps[this.#position]
+  }
+
+  get isLast(): boolean {
+    return this.#position === this.lesson.steps.length - 1
+  }
+
+  /** The question on the open step, which must be a check. */
+  get item(): Item {
+    const { step } = this
+    if (step.type !== 'check') throw new Error(`${step.id} is not a check`)
+    return itemsOf(step).find(({ id }) => id === this.check.item) ?? step.item
+  }
+
+  /** Skills to go back to, the most useful first, once enough misses in a row ask for it. */
+  get reviewSkills(): string[] {
+    const { help, review } = this.check
+    if (this.step.type !== 'check' || help !== 'review') return []
+    if (review) return [review]
+    return this.#options.coach?.prerequisites(this.step.item.skills, Date.now()) ?? []
+  }
+
+  /** Positions of the steps that show the idea in another form, the most useful first. */
+  get ways(): number[] {
+    const { steps } = this.lesson
+    const form = this.#options.coach?.form
+    const rank = ({ type }: LessonStep) =>
+      type === 'example' && this.check.help
+        ? 0
+        : form && WAYS[type] === (form === 'hands-on' ? 'interact' : form)
+          ? 1
+          : 2
+    return steps
+      .flatMap((step, position) => (WAYS[step.type] ? [position] : []))
+      .sort((a, b) => rank(steps[a]) - rank(steps[b]) || a - b)
+  }
+
+  /** How the check on the open step stands. */
+  get check(): Readonly<Check> {
+    return this.#checks.get(this.step.id) ?? newCheck()
+  }
+
+  /** Starts, or carries on. The clock runs from here. */
+  begin(): void {
+    if (this.#begun) return
+    this.#begun = true
+    if (!this.resumed) this.#record({ verb: 'started', ...this.#place })
+    for (const event of this.#early) this.#record(event)
+    this.#early = []
+    this.resume()
+  }
+
+  pause(): void {
+    this.#tick()
+    this.#since = undefined
+  }
+
+  resume(): void {
+    if (this.#begun && !this.#over) this.#since ??= this.#now()
+  }
+
+  goTo(position: number): void {
+    if (!this.lesson.steps[position] || this.#over) return
+    this.#tick()
+    this.#position = position
+    this.#prepare()
+  }
+
+  /** Goes on. Passing a check without trying it is recorded, and never counts against the learner. */
+  next(): void {
+    const { step } = this
+    this.#tick()
+    if (step.type === 'check' && !this.check.settled && this.check.misses === 0) {
+      if (!this.#passed.has(step.id))
+        this.#record({
+          verb: 'skipped',
+          ...this.#place,
+          object: this.item.id,
+          skills: this.item.skills,
+          seconds: round(this.check.seconds),
+        })
+      this.#passed.add(step.id)
+    }
+    if (this.isLast) this.#finish()
+    else this.goTo(this.#position + 1)
+  }
+
+  /** Keeps an answer that was not checked yet, for when the learner comes back. */
+  respond(response: Response | undefined): void {
+    if (!this.check.settled) this.#change({ response })
+  }
+
+  takeHint(): void {
+    this.#change({ hints: Math.min(this.check.hints + 1, this.item.hints?.length ?? 0) })
+  }
+
+  /** Checks the answer. Undefined when there is nothing to check. */
+  tryAnswer({ readAloud = false } = {}): { score: number; settled: boolean; hint?: string } | undefined {
+    this.#tick()
+    const { response, misses, hints, given = 0, seconds, settled } = this.check
+    const { item } = this
+    if (settled || isEmpty(response)) return undefined
+    // A hint the learner did not ask for makes the question easier. It is not a sign that they needed help.
+    const asked = { ...item, difficulty: item.difficulty - (given ? COACH.givenHint : 0) }
+    const answer = { response, hints: hints - given, seconds, readAloud }
+    const event = answerEvent(asked, answer, this.#place, misses + 1)
+    this.#record(event)
+    const score = scoreItem(item, response)
+    const right = score >= 1 - 1e-9
+    const missed = misses + (right ? 0 : 1)
+    this.#change({ misses: missed, seconds: 0, settled: right || missed >= TRIES })
+    if (event.verb === 'answered' && this.#options.coach)
+      this.#help(this.#options.coach.observe({ ...event, time: Date.now() }))
+    const { check } = this
+    const opened = check.hints > hints ? item.hints?.[hints]?.text : undefined
+    return { score, settled: check.settled, ...(opened && { hint: opened }) }
+  }
+
+  /** The way back to a prerequisite is on the page. Recorded once for each check. */
+  offeredReview(skill: string): void {
+    if (this.check.review) return
+    this.#change({ review: skill })
+    this.#adapted('prerequisite', skill)
+  }
+
+  /** The learner leaves before the end. */
+  leave(): void {
+    if (this.#over || !this.#begun) return
+    this.pause()
+    this.#begun = false
+    this.#record({ verb: 'left', ...this.#place, seconds: round(this.#sitting) })
+    this.#sitting = 0
+  }
+
+  /** What to save. Undefined once the lesson is done, so it starts at the beginning next time. */
+  snapshot(): LessonState | undefined {
+    if (this.#over) return undefined
+    this.#tick()
+    return structuredClone({
+      kind: 'lesson',
+      step: this.step.id,
+      checks: Object.fromEntries(this.#checks),
+      ...(this.#options.coach && { run: this.#options.coach.run }),
+    })
+  }
+
+  get #place() {
+    return { course: this.#options.course, type: 'lesson' as const, activity: this.lesson.id }
+  }
+
+  /** Settles which question the open check asks. */
+  #prepare() {
+    const { step } = this
+    const { coach } = this.#options
+    if (step.type !== 'check' || !coach || step.item.type === 'task' || this.#checks.has(step.id)) return
+    const { item, change, hint } = coach.choose(step.item, step.others ?? [])
+    this.#change({ item: item.id, ...(hint && { hints: 1, given: 1 }) })
+    if (change) this.#adapted(change, item.id)
+    if (hint) this.#adapted('hint', item.id)
+  }
+
+  /** Puts help within reach after a miss. Where one kind is missing, the kind before it is used. */
+  #help(help: Help | undefined) {
+    if (!help) return
+    const { check, item } = this
+    if (help !== 'hint') {
+      this.#change({ help })
+      const first = this.lesson.steps[this.ways[0]]
+      if (first?.type === 'example') {
+        if (!check.help) this.#adapted('example', first.id)
+        return
+      }
+    }
+    if (check.settled) {
+      const { ways } = this
+      if (ways.length && ways[0] !== Math.min(...ways)) this.#adapted('form', this.lesson.steps[ways[0]].id)
+    }
+    if (check.settled || check.hints >= (item.hints?.length ?? 0)) return
+    this.takeHint()
+    this.#change({ given: (check.given ?? 0) + 1 })
+    this.#adapted('hint', item.id)
+  }
+
+  #adapted(change: Adaptation, object: string) {
+    const event: NewEvent = {
+      verb: 'adapted',
+      ...this.#place,
+      change,
+      object,
+      skills: this.item.skills,
+    }
+    if (this.#begun) this.#record(event)
+    else this.#early.push(event)
+  }
+
+  #record(event: NewEvent) {
+    this.#options.record?.(event)
+  }
+
+  #change(changes: Partial<Check>) {
+    this.#checks.set(this.step.id, { ...this.check, ...changes })
+  }
+
+  #tick() {
+    if (this.#since === undefined) return
+    const now = this.#now()
+    const seconds = (now - this.#since) / 1000
+    this.#sitting += seconds
+    if (this.step.type === 'check' && !this.check.settled)
+      this.#change({ seconds: this.check.seconds + seconds })
+    this.#since = now
+  }
+
+  #finish() {
+    this.#over = true
+    this.#since = undefined
+    this.#record({ verb: 'completed', ...this.#place, seconds: round(this.#sitting) })
+  }
+}
+
+const itemsOf = (step: Extract<LessonStep, { type: 'check' }>) => [step.item, ...(step.others ?? [])]
+
+const round = (seconds: number) => Math.round(seconds * 10) / 10

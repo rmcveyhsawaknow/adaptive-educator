@@ -1,0 +1,354 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-heart-and-a-jar",
+  "minutes": 22,
+  "title": "A heart and a jar",
+  "summary": "Test how a body model responds to exercise, sort the parts of a loop, and track carbon in a closed jar.",
+  "place": {
+    "bay": "discovery-table"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.life.homeostasis", "science.life.carbon-cycle"],
+  "difficulty": 1.7,
+  "sources": ["sp-homeostasis", "sp-heat", "nasa-carbon", "osu-growth"],
+  "goal": "Do parts 1 to 3 in order. All numbers are from simple models. They are not measured. Real people differ with age, fitness and health. The number line goes from 0 to 100.\n\n1. Look closely at the body model. It is at rest. How fast does its heart beat, and how warm is it? Set the effort to 4, and look closely again. On the number line, show how many *more* beats a minute it has than at rest. Then set the effort to 8. Show how many *tenths* of a degree warmer it is now than at rest. Last, bring it back to rest: effort 0, and look closely once more.\n2. A cold wind blows. Put each of the four cards on “Sensor”, “Control center” or “Effector”.\n3. A closed jar has a plant and soil. At the start, there are 30 mg of carbon in the air, 40 in the plant and 60 in the soil. In one week, the plant takes 55 from the air and breathes out 25. Dead leaves bring 12 into the soil, and the soil breathes out 17. Set the three bars to the carbon *after* the week: bar 1 is the air, bar 2 the plant, bar 3 the soil. Then the jar stands in the dark for some days. Put the cards “Carbon dioxide in the jar” and “Oxygen in the jar” on “Goes up” or “Goes down”.",
+  "materials": [
+    {
+      "id": "body",
+      "name": "Body model",
+      "equipment": "body-model"
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 100,
+        "step": 1,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "sensor",
+      "name": "Chart “Sensor”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "control",
+      "name": "Chart “Control center”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "effector",
+      "name": "Chart “Effector”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "skin",
+      "name": "Nerve endings in the skin notice a cold wind.",
+      "equipment": "card"
+    },
+    {
+      "id": "brain",
+      "name": "A part of the brain finds that 36.4 °C is below 37 °C.",
+      "equipment": "card"
+    },
+    {
+      "id": "muscle",
+      "name": "Muscles shiver and make heat.",
+      "equipment": "card"
+    },
+    {
+      "id": "vessel",
+      "name": "Small vessels in the skin get narrow.",
+      "equipment": "card"
+    },
+    {
+      "id": "bars",
+      "name": "Carbon in the jar",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 80,
+        "step": 1
+      }
+    },
+    {
+      "id": "up",
+      "name": "Chart “Goes up”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "down",
+      "name": "Chart “Goes down”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "gas",
+      "name": "Carbon dioxide in the jar",
+      "equipment": "card"
+    },
+    {
+      "id": "oxygen",
+      "name": "Oxygen in the jar",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "heart-stage",
+      "title": "Test the body",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "look-rest",
+          "instruction": "Look closely at the body model at rest. Remember its heartbeats a minute and its temperature.",
+          "action": "inspect",
+          "target": "body",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It tells you the numbers when you look closely.",
+          "feedback": "Look closely at the body model first."
+        },
+        {
+          "id": "effort-4",
+          "instruction": "Set the effort to 4.",
+          "action": "set",
+          "target": "body",
+          "check": {
+            "type": "equals",
+            "property": "effort",
+            "value": 4
+          },
+          "hint": "The effort goes from 0 to 10.",
+          "feedback": "Set the effort of the body model to 4."
+        },
+        {
+          "id": "more-beats",
+          "instruction": "How many more beats a minute does it have now than at rest? Set the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 48
+          },
+          "hint": "Take the beats at rest away from the beats now.",
+          "feedback": "Look closely at the model again. Then find the difference, not the new number."
+        },
+        {
+          "id": "effort-8",
+          "instruction": "Now set the effort to 8.",
+          "action": "set",
+          "target": "body",
+          "check": {
+            "type": "equals",
+            "property": "effort",
+            "value": 8
+          },
+          "hint": "The effort goes from 0 to 10.",
+          "feedback": "Set the effort of the body model to 8."
+        },
+        {
+          "id": "tenths",
+          "instruction": "How many tenths of a degree warmer is it now than at rest? Set the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 8
+          },
+          "hint": "Compare the two temperatures. One degree is ten tenths.",
+          "feedback": "Find the difference in degrees first. How many tenths is that?"
+        },
+        {
+          "id": "back",
+          "instruction": "Bring the body back to rest: set the effort to 0.",
+          "action": "set",
+          "target": "body",
+          "check": {
+            "type": "equals",
+            "property": "effort",
+            "value": 0
+          },
+          "hint": "At rest, the effort is 0.",
+          "feedback": "Set the effort to 0."
+        },
+        {
+          "id": "look-back",
+          "instruction": "Look closely once more. Are the numbers the same as at the start?",
+          "action": "inspect",
+          "target": "body",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Compare with what you saw first.",
+          "feedback": "Look closely at the body model."
+        }
+      ]
+    },
+    {
+      "id": "loop-stage",
+      "title": "Sort the parts of the loop",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-skin",
+          "instruction": "Nerve endings in the skin notice a cold wind. Is this the work of a sensor, a control center or an effector? Put the card on its chart.",
+          "action": "place",
+          "target": "skin",
+          "to": "sensor",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does this part notice something, compare something, or change something?",
+          "feedback": "Ask what this part does: notice, compare or change.",
+          "find": true
+        },
+        {
+          "id": "put-brain",
+          "instruction": "A part of the brain finds that 36.4 °C is below 37 °C. Is this the work of a sensor, a control center or an effector? Put the card on its chart.",
+          "action": "place",
+          "target": "brain",
+          "to": "control",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does this part notice something, compare something, or change something?",
+          "feedback": "Ask what this part does: notice, compare or change.",
+          "find": true
+        },
+        {
+          "id": "put-muscle",
+          "instruction": "Muscles shiver and make heat. Is this the work of a sensor, a control center or an effector? Put the card on its chart.",
+          "action": "place",
+          "target": "muscle",
+          "to": "effector",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does this part notice something, compare something, or change something?",
+          "feedback": "Ask what this part does: notice, compare or change.",
+          "find": true
+        },
+        {
+          "id": "put-vessel",
+          "instruction": "Small vessels in the skin get narrow. Is this the work of a sensor, a control center or an effector? Put the card on its chart.",
+          "action": "place",
+          "target": "vessel",
+          "to": "effector",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does this part notice something, compare something, or change something?",
+          "feedback": "Ask what this part does: notice, compare or change.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "jar-stage",
+      "title": "Track the carbon",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "bar-air",
+          "instruction": "Bar 1 is the air. It starts with 30 mg. Set it to the carbon after the week.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 17
+          },
+          "hint": "What leaves the air? What comes in from the plant and from the soil?",
+          "feedback": "Three flows touch the air: one out, two in."
+        },
+        {
+          "id": "bar-plant",
+          "instruction": "Bar 2 is the plant. It starts with 40 mg. Set it.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 58
+          },
+          "hint": "What does the plant take in? What does it breathe out, and what does it drop?",
+          "feedback": "Three flows touch the plant: one in, two out."
+        },
+        {
+          "id": "bar-soil",
+          "instruction": "Bar 3 is the soil. It starts with 60 mg. Set it.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 55
+          },
+          "hint": "What comes in with dead leaves? What does the soil breathe out?",
+          "feedback": "Two flows touch the soil. Check that all three bars add up to the total from the start."
+        },
+        {
+          "id": "put-gas",
+          "instruction": "Now the jar stands in the dark for some days. Does the carbon dioxide in its air go up or down? Put the card on its chart.",
+          "action": "place",
+          "target": "gas",
+          "to": "up",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which of the two reactions needs light?",
+          "feedback": "Which reaction stops in the dark, and which one goes on?",
+          "find": true
+        },
+        {
+          "id": "put-oxygen",
+          "instruction": "And the oxygen in the air of the dark jar: does it go up or down? Put the card on its chart.",
+          "action": "place",
+          "target": "oxygen",
+          "to": "down",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which reaction makes oxygen, and which one uses it up?",
+          "feedback": "Which reaction stops in the dark, and which one goes on?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 22,
+    "passScore": 0.7
+  }
+}

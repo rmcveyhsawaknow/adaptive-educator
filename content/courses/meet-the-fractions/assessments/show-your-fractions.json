@@ -1,0 +1,422 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "show-your-fractions",
+  "minutes": 14,
+  "title": "Show your fractions",
+  "summary": "Thirteen questions on parts, number lines, equal amounts and rulers.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "name-five-sixths",
+      "type": "numeric",
+      "skills": ["math.fractions.unit-fractions"],
+      "prompt": "What fraction of the strip is colored?",
+      "image": {
+        "src": "media/five-sixths.svg",
+        "alt": "A strip in equal parts. The first 5 are colored and the last one is plain."
+      },
+      "answer": "5/6",
+      "hints": [
+        {
+          "text": "Count all the parts. Then count the colored ones.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are 6 equal parts, and 5 are colored.",
+      "difficulty": -1.8,
+      "mistakes": [
+        {
+          "answer": "1/6",
+          "feedback": "That is the part with no color."
+        },
+        {
+          "answer": "5/1",
+          "feedback": "The bottom number counts all the equal parts."
+        }
+      ]
+    },
+    {
+      "id": "build-from-fourths",
+      "type": "choice",
+      "skills": ["math.fractions.unit-fractions"],
+      "prompt": "You have pieces that are $\\frac{1}{8}$ of a strip. How do you make $\\frac{3}{8}$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take 8 pieces",
+          "feedback": "8 pieces of $\\frac{1}{8}$ make the whole strip."
+        },
+        {
+          "id": "b",
+          "text": "Take 3 pieces"
+        },
+        {
+          "id": "c",
+          "text": "Cut one piece into 3",
+          "feedback": "Then each part is even smaller than $\\frac{1}{8}$."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the top number tell you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$\\frac{3}{8}$ is 3 pieces of $\\frac{1}{8}$.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "fold-again",
+      "type": "choice",
+      "skills": ["math.fractions.unit-fractions"],
+      "prompt": "You fold a strip into 3 equal parts. Then you fold it in half too. You open it. What fraction of the strip is one part now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{1}{5}$",
+          "feedback": "Folding in half does not add 2 parts. It cuts each part in two."
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{1}{3}$",
+          "feedback": "That was so before the last fold."
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{1}{6}$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Try it with real paper. How many parts do you count?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The last fold cuts each of the 3 parts into 2. Now there are 6 equal parts.",
+      "difficulty": -0.8
+    },
+    {
+      "id": "read-eighths",
+      "type": "numeric",
+      "skills": ["math.fractions.number-line"],
+      "prompt": "What fraction is at the dot?",
+      "image": {
+        "src": "media/line-five-eighths.svg",
+        "alt": "A number line from 0 to 1. There are 7 marks between 0 and 1, evenly spaced. The dot is on the fifth one."
+      },
+      "answer": "5/8",
+      "hints": [
+        {
+          "text": "How many equal spaces are there from 0 to 1?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are 8 equal spaces from 0 to 1. The dot is 5 steps from 0.",
+      "difficulty": -1.8,
+      "mistakes": [
+        {
+          "answer": "3/8",
+          "feedback": "You counted from 1. Start at 0."
+        },
+        {
+          "answer": "6/8",
+          "feedback": "You counted the mark at 0. Count the steps."
+        },
+        {
+          "answer": "5/9",
+          "feedback": "You counted the marks. Count the spaces."
+        }
+      ]
+    },
+    {
+      "id": "where-is-half",
+      "type": "choice",
+      "skills": ["math.fractions.number-line"],
+      "prompt": "Which letter is at $\\frac{1}{2}$?",
+      "image": {
+        "src": "media/line-abc-eighths.svg",
+        "alt": "A number line from 0 to 1 in 8 equal parts. A is at the third mark after 0, B at the fourth and C at the sixth."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "B"
+        },
+        {
+          "id": "b",
+          "text": "A",
+          "feedback": "A is 3 steps from 0. It is a little before the middle."
+        },
+        {
+          "id": "c",
+          "text": "C",
+          "feedback": "C is 6 steps from 0. It is past the middle."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where is the middle, from 0 to 1?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are 8 spaces. Half of them is 4. B is 4 steps from 0.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "between-which",
+      "type": "choice",
+      "skills": ["math.fractions.number-line"],
+      "prompt": "Between which two numbers is $\\frac{5}{3}$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0 and 1",
+          "feedback": "3 thirds make 1. Here you have 5 thirds."
+        },
+        {
+          "id": "b",
+          "text": "1 and 2"
+        },
+        {
+          "id": "c",
+          "text": "5 and 6",
+          "feedback": "The 5 counts thirds, not wholes."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many thirds make 1?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$\\frac{3}{3}$ is 1, and $\\frac{6}{3}$ is 2. So $\\frac{5}{3}$ lies between 1 and 2.",
+      "difficulty": -0.8
+    },
+    {
+      "id": "thirds-to-sixths",
+      "type": "numeric",
+      "skills": ["math.fractions.equivalence"],
+      "prompt": "How many sixths are the same as $\\frac{1}{3}$?",
+      "image": {
+        "src": "media/strip-wall.svg",
+        "alt": "Five strips of the same length: one whole, halves, thirds, fourths and sixths. The first part of each is colored."
+      },
+      "answer": 2,
+      "hints": [
+        {
+          "text": "Look at the wall. How many sixths fit under one third?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each third is 2 sixths.",
+      "difficulty": -1.8,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "3 sixths are one half."
+        },
+        {
+          "answer": 1,
+          "feedback": "One sixth is smaller than one third."
+        }
+      ]
+    },
+    {
+      "id": "same-value",
+      "type": "match",
+      "skills": ["math.fractions.equivalence"],
+      "prompt": "Match the fractions that are the same amount.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$\\frac{1}{2}$",
+          "right": "$\\frac{4}{8}$"
+        },
+        {
+          "id": "p2",
+          "left": "$\\frac{1}{4}$",
+          "right": "$\\frac{2}{8}$"
+        },
+        {
+          "id": "p3",
+          "left": "$\\frac{3}{4}$",
+          "right": "$\\frac{6}{8}$"
+        },
+        {
+          "id": "p4",
+          "left": "$\\frac{3}{1}$",
+          "right": "3"
+        }
+      ],
+      "hints": [
+        {
+          "text": "How many eighths make one fourth?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each half is 4 eighths. Each fourth is 2 eighths. And $\\frac{3}{1}$ is 3 wholes.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "sort-three",
+      "type": "choice",
+      "skills": ["math.fractions.equivalence"],
+      "prompt": "Which list goes from the smallest to the largest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{3}{4}$, $\\frac{3}{6}$, $\\frac{3}{8}$",
+          "feedback": "This goes from the largest to the smallest. Fourths are the biggest parts here."
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{3}{6}$, $\\frac{3}{4}$, $\\frac{3}{8}$",
+          "feedback": "Eighths are the smallest parts. So $\\frac{3}{8}$ comes first."
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{3}{8}$, $\\frac{3}{6}$, $\\frac{3}{4}$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which parts are the smallest?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All have 3 parts. Eighths are smallest, then sixths, then fourths.",
+      "difficulty": -0.8
+    },
+    {
+      "id": "ribbon-three-and-half",
+      "type": "numeric",
+      "skills": ["math.measurement.fraction-ruler"],
+      "prompt": "How long is the ribbon, in inches?",
+      "image": {
+        "src": "media/ribbon-three-half.svg",
+        "alt": "A ribbon above a ruler that shows fourths of an inch. It starts at 0 and ends at the second small mark after 3."
+      },
+      "answer": "7/2",
+      "unit": "in",
+      "hints": [
+        {
+          "text": "Which whole inch does it pass?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It passes 3 and ends at the middle mark. That is $3\\frac{1}{2}$ inches.",
+      "difficulty": -1.8,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "It passes 3. Count the spaces after it too."
+        },
+        {
+          "answer": "9/2",
+          "feedback": "The last whole inch it passes is 3, not 4."
+        }
+      ]
+    },
+    {
+      "id": "ribbon-two-and-three-fourths",
+      "type": "numeric",
+      "skills": ["math.measurement.fraction-ruler"],
+      "prompt": "How long is the ribbon, in inches?",
+      "image": {
+        "src": "media/ribbon-two-three-fourths.svg",
+        "alt": "A ribbon above a ruler that shows fourths of an inch. It starts at 0 and ends at the third small mark after 2."
+      },
+      "answer": "11/4",
+      "unit": "in",
+      "hints": [
+        {
+          "text": "Read the last whole inch. Then count the fourths.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It passes 2 and ends 3 spaces after it. That is $2\\frac{3}{4}$ inches.",
+      "difficulty": -1.3,
+      "mistakes": [
+        {
+          "answer": "5/2",
+          "feedback": "The middle mark is one half. This end is one space after it."
+        },
+        {
+          "answer": "15/4",
+          "feedback": "The last whole inch it passes is 2, not 3."
+        }
+      ]
+    },
+    {
+      "id": "read-the-plot",
+      "type": "numeric",
+      "skills": ["math.measurement.fraction-ruler"],
+      "prompt": "Each dot is one shell. How many shells are **longer** than $1\\frac{1}{2}$ inches?",
+      "image": {
+        "src": "media/shell-plot.svg",
+        "alt": "A line plot. There are 3 dots at 1, 4 at 1 1/4, 1 at 1 1/2, 2 at 1 3/4 and 1 at 2."
+      },
+      "answer": 3,
+      "hints": [
+        {
+          "text": "Find $1\\frac{1}{2}$ on the line. Which dots are to the right of it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2 shells are $1\\frac{3}{4}$ inches long, and 1 is 2 inches. That makes 3.",
+      "difficulty": -0.8,
+      "mistakes": [
+        {
+          "answer": 4,
+          "feedback": "You counted the shell of $1\\frac{1}{2}$ inches too. It is not longer."
+        },
+        {
+          "answer": 7,
+          "feedback": "These are the shorter shells. Look to the right."
+        },
+        {
+          "answer": 2,
+          "feedback": "You found the shells of $1\\frac{3}{4}$ inches. There is one more to the right."
+        }
+      ]
+    },
+    {
+      "id": "nearest-fourth",
+      "type": "numeric",
+      "skills": ["math.measurement.fraction-ruler"],
+      "prompt": "How long is the ribbon, to the nearest fourth of an inch?",
+      "image": {
+        "src": "media/ribbon-between-two.svg",
+        "alt": "A ribbon above a ruler that shows fourths of an inch. It starts at 0 and ends just past the first small mark after 3."
+      },
+      "answer": "13/4",
+      "unit": "in",
+      "hints": [
+        {
+          "text": "Between which two marks does it end? Which one is closer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The end is a little past $3\\frac{1}{4}$. The next mark, $3\\frac{1}{2}$, is farther away. So it is $3\\frac{1}{4}$ inches.",
+      "difficulty": -0.8,
+      "mistakes": [
+        {
+          "answer": "7/2",
+          "feedback": "That mark is farther away from the end."
+        },
+        {
+          "answer": 3,
+          "feedback": "That is the last whole inch. Count the fourths after it."
+        }
+      ]
+    }
+  ]
+}

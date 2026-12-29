@@ -1,0 +1,169 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "add-and-take-away",
+  "title": "Add and take away",
+  "summary": "Work with numbers up to 1,000, in a way that fits.",
+  "skills": ["math.place-value.add-sub-1000"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-round",
+        "type": "numeric",
+        "skills": ["math.place-value.rounding"],
+        "prompt": "A bridge is 274 meters long. What is that to the nearest **hundred**?",
+        "answer": 300,
+        "hints": [
+          {
+            "text": "Which two hundreds is it between?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "274 is between 200 and 300. It is past the middle, 250.",
+        "difficulty": -1.3,
+        "mistakes": [
+          {
+            "answer": 270,
+            "feedback": "That is the nearest ten. Look for hundreds."
+          },
+          {
+            "answer": 200,
+            "feedback": "Is 274 past the middle, 250?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Comics on loan",
+      "body": "The library has 304 comics. 128 are out on loan. How many are still on the shelf? Try it in your head first."
+    },
+    {
+      "id": "count-up",
+      "type": "image",
+      "title": "Count up",
+      "image": {
+        "src": "media/count-up.svg",
+        "alt": "Jumps on a line. From 128, plus 2 to 130, plus 170 to 300, plus 4 to 304."
+      },
+      "body": "You can count *up* from 128 to 304. Jump to a friendly number each time. Then add the jumps: 2 + 170 + 4 = 176. So 176 comics are on the shelf."
+    },
+    {
+      "id": "places",
+      "type": "text",
+      "title": "Place by place",
+      "body": "Here is another way, for adding. Work place by place: 256 + 178.\n\n- Hundreds: 200 + 100 = 300\n\n- Tens: 50 + 70 = 120\n\n- Ones: 6 + 8 = 14\n\nNow put them together: 300 + 120 + 14 = 434."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What is 523 − 187? Take away in columns.",
+      "work": [
+        "Ones: 3 − 7 does not work. Trade 1 ten for 10 ones. Now you have 13 ones. 13 − 7 = 6.",
+        "Tens: You traded one ten, so 1 ten is left. 1 − 8 does not work. Trade 1 hundred for 10 tens. 11 − 8 = 3.",
+        "Hundreds: 4 are left. 4 − 1 = 3.",
+        "Check: 336 + 187 = 523. It fits."
+      ],
+      "answer": "523 − 187 = 336."
+    },
+    {
+      "id": "try-sub",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "puzzle-pieces",
+        "type": "numeric",
+        "skills": ["math.place-value.add-sub-1000"],
+        "prompt": "A puzzle has 425 pieces. Bao has laid 168 of them. How many are left?",
+        "answer": 257,
+        "hints": [
+          {
+            "text": "Count up from 168, or take away in columns.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From 168, 2 more is 170. 230 more is 400. 25 more is 425. 2 + 230 + 25 = 257.",
+        "difficulty": -1.3,
+        "mistakes": [
+          {
+            "answer": 343,
+            "feedback": "It looks as if you took the smaller digit from the larger one in each place. Try to count up from 168."
+          },
+          {
+            "answer": 593,
+            "feedback": "You added. How many are left?"
+          },
+          {
+            "answer": 357,
+            "feedback": "Look at the hundreds. Did you trade one of them?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "two-schools",
+          "type": "numeric",
+          "skills": ["math.place-value.add-sub-1000"],
+          "prompt": "One school has 214 children. Another has 352. How many is that in all?",
+          "answer": 566,
+          "hints": [
+            {
+              "text": "Add the hundreds, then the tens, then the ones.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "200 + 300 = 500. 10 + 50 = 60. 4 + 2 = 6.",
+          "difficulty": -1.8,
+          "mistakes": [
+            {
+              "answer": 138,
+              "feedback": "You took away. “In all” asks for both together."
+            }
+          ]
+        },
+        {
+          "id": "missing-stamps",
+          "type": "numeric",
+          "skills": ["math.place-value.add-sub-1000"],
+          "prompt": "Ines had some stamps. She gave away 145. Now she has 380. How many stamps did she have at the start?",
+          "answer": 525,
+          "hints": [
+            {
+              "text": "Did she have more at the start, or fewer?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "She had the 380 and the 145 that she gave away. 380 + 145 = 525.",
+          "difficulty": -0.8,
+          "mistakes": [
+            {
+              "answer": 235,
+              "feedback": "You took away. But she had *more* at the start than now."
+            },
+            {
+              "answer": 425,
+              "feedback": "Look at the tens: 8 tens and 4 tens are 12 tens. That makes a new hundred."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Someone says that 612 − 398 is 386. How can rounding show you, very fast, that this cannot be right?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: numbers that are much larger than 1,000."
+    }
+  ]
+}

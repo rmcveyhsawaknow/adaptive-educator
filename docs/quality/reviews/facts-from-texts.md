@@ -1,0 +1,41 @@
+# Review of Facts from texts
+
+- Verdict: passed
+- Fingerprint: e8f6ce03f8de0316
+- Reviewed: 2026-12-28
+- Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
+- Owner sign-off: not needed. This is not a trades course
+
+## Points
+
+- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/217#issuecomment-8134088728)
+- [x] Every answer, wrong option, number and lab range was worked out again
+- [x] Every standard named is taught and tested, and quoted only where its license allows. RI.4.7, RI.5.6 and SL.4.4. The app cannot hear a talk, so for SL.4.4 it tests the plan of a talk
+- [x] Reading level, text length and new words fit the age band. Grade 0.5 to 1.4 by Flesch-Kincaid
+- [x] People, places, jobs and examples are fair and varied, taken together
+- [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. Three questions for each skill
+- [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
+- [x] The whole course was finished in 3D
+- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
+- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All pictures and passages are our own
+
+## Found and fixed
+
+| Place | What was wrong | Level | Fixed in |
+| --- | --- | --- | --- |
+| Lab, the key fact of the talk | A card with the right reason was turned down with the words that it gives no reason | Fix first | [#381](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/381) |
+| Lab, the two numbers | Marking the guess got no answer. It is now a card on a chart. The cause is [#380](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/380) | Fix first | [#381](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/381) |
+| Lab, names of cards and charts | They read badly in the messages of the room, such as "Pick up the mina" | Fix first | [#381](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/381) |
+| Lesson "Two people tell it" | "can not" for "cannot" | Can wait | [#381](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/381) |
+
+## Not checked
+
+- Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
+- No teacher has read the course.
+- No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- None. Verdict after the recheck in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/217#issuecomment-8134361148).
+- 2026-12-28: `course.json` now gives the reason why the course has no study model, which is right, and names two people who use what the course teaches. Both fit the course.

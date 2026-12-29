@@ -1,0 +1,240 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "fill-a-box",
+  "title": "Fill a box",
+  "summary": "Count the cubes in a box, one layer at a time.",
+  "skills": ["math.measurement.volume"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ten",
+        "type": "numeric",
+        "skills": ["math.measurement.perimeter"],
+        "prompt": "You have 10 meters of fence for a rectangle. Each side is a whole number of meters. What is the largest area in square meters?",
+        "answer": 6,
+        "hints": [
+          {
+            "text": "One long and one short side make 5 meters. Try them all.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two sides make 5 meters. 4 × 1 = 4 and 3 × 2 = 6.",
+        "difficulty": -1,
+        "mistakes": [
+          {
+            "answer": 4,
+            "feedback": "That is 4 by 1. Can you find one with more room?"
+          },
+          {
+            "answer": 25,
+            "feedback": "5 by 5 needs 20 meters of fence."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Which one holds more?",
+      "body": "One box is wide and flat. Another one is narrow and tall. Which one holds more? You cannot tell from the bottom alone."
+    },
+    {
+      "id": "layer",
+      "type": "image",
+      "title": "From squares to cubes",
+      "image": {
+        "src": "media/one-cube-one-box.svg",
+        "alt": "Left: one cube. Right: one layer of cubes, 4 cubes long and 3 cubes wide."
+      },
+      "body": "Fill the box with cubes of one size, and leave no gaps. The number of cubes is the **volume**. A cube with sides of 1 centimeter is one **cubic centimeter**. There are cubic inches, feet and meters, too."
+    },
+    {
+      "id": "one-layer",
+      "type": "scene",
+      "title": "One layer first",
+      "cue": "focus",
+      "target": "packed-box",
+      "model": "packed-box",
+      "view": "cutaway",
+      "step": "layer",
+      "body": "This box is 5 inches long, 4 inches wide and 3 inches high inside. Each cube is 1 cubic inch. A row has 5 cubes. The box is 4 inches wide, so 4 rows fit side by side. One layer is 4 × 5 = 20 cubes.",
+      "sources": ["ck12-volume"]
+    },
+    {
+      "id": "all-layers",
+      "type": "scene",
+      "title": "Layer on layer",
+      "cue": "focus",
+      "target": "packed-box",
+      "model": "packed-box",
+      "view": "cutaway",
+      "step": "full",
+      "body": "The box is 3 inches high, so 3 layers fit. That is 3 × 20 = 60 cubes. From outside, you cannot see most of them. You also get 60 when you multiply the three sides: 5 × 4 × 3. This works for every box.",
+      "sources": ["ck12-volume"]
+    },
+    {
+      "id": "rule",
+      "type": "math",
+      "title": "The rule for boxes",
+      "tex": "V = l \\times w \\times h",
+      "spoken": "V equals l times w times h",
+      "body": "V is the volume, l is the length, w is the width and h is the height. The length times the width is the area of the bottom. So you can also multiply the *area of the bottom* by the height."
+    },
+    {
+      "id": "which-more",
+      "type": "text",
+      "title": "The flat one or the tall one?",
+      "body": "Back to the two boxes. The flat one is 8 by 8 by 1. The tall one is 3 by 3 by 8. The flat one holds 64 cubes, and the tall one holds 72. So the tall one holds more."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A box is 6 centimeters long, 5 centimeters wide and 3 centimeters high. What is its volume?",
+      "work": ["The bottom layer has 6 × 5 = 30 cubes.", "There are 3 layers: 3 × 30 = 90."],
+      "answer": "The volume is 90 cubic centimeters."
+    },
+    {
+      "id": "try-box",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "lunch-box",
+        "type": "numeric",
+        "skills": ["math.measurement.volume"],
+        "prompt": "A lunch box is 8 inches long, 6 inches wide and 3 inches high inside. What is its volume in cubic inches?",
+        "answer": 144,
+        "hints": [
+          {
+            "text": "How many cubes cover the bottom? How many layers are there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8 × 6 = 48 cubes in a layer. 3 × 48 = 144.",
+        "difficulty": 0,
+        "mistakes": [
+          {
+            "answer": 17,
+            "feedback": "You added the sides. Think of layers of cubes."
+          },
+          {
+            "answer": 48,
+            "feedback": "That is one layer. How many layers fit in the box?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "count-cubes",
+          "type": "numeric",
+          "skills": ["math.measurement.volume"],
+          "prompt": "How many cubes are in this block? Think of the ones that you cannot see, too.",
+          "image": {
+            "src": "media/box-523.svg",
+            "alt": "A block of cubes, 5 cubes long, 2 cubes wide and 3 cubes high."
+          },
+          "answer": 30,
+          "hints": [
+            {
+              "text": "How many cubes are in the top layer?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One layer has 2 rows of 5, so 10 cubes. There are 3 layers: 3 × 10 = 30.",
+          "difficulty": -0.5,
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "That is one layer. How many layers are there?"
+            },
+            {
+              "answer": 15,
+              "feedback": "That is only the front. How many cubes are behind it?"
+            },
+            {
+              "answer": 31,
+              "feedback": "It looks as if you counted the squares that you see. Count the cubes in a layer."
+            }
+          ]
+        },
+        {
+          "id": "sandbox",
+          "type": "numeric",
+          "skills": ["math.measurement.volume"],
+          "prompt": "The bottom of a sandbox has an area of 35 square feet. The sand in it is 2 feet deep. How many cubic feet of sand is that?",
+          "answer": 70,
+          "hints": [
+            {
+              "text": "How many cubes cover the bottom? How many layers are there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The area of the bottom times the height is the volume. 35 × 2 = 70.",
+          "difficulty": 0.4,
+          "mistakes": [
+            {
+              "answer": 37,
+              "feedback": "You added. Each foot of sand is a layer of 35 cubes."
+            },
+            {
+              "answer": 35,
+              "feedback": "That is one layer. How many layers are there?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-turn",
+      "type": "check",
+      "title": "Turn it",
+      "item": {
+        "id": "turned-box",
+        "type": "choice",
+        "skills": ["math.measurement.volume"],
+        "prompt": "A box is 6 inches long, 4 inches wide and 2 inches high. You stand it up. Now it is 2 inches long, 4 inches wide and 6 inches high. What happens to its volume?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It stays the same."
+          },
+          {
+            "id": "b",
+            "text": "It gets larger, since the box is taller.",
+            "feedback": "It is taller, but its bottom is smaller now."
+          },
+          {
+            "id": "c",
+            "text": "It gets smaller, since the bottom is smaller.",
+            "feedback": "The bottom is smaller, but there are more layers now."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Find the volume both times.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 × 4 × 2 = 48, and 2 × 4 × 6 = 48. You can multiply the sides in any order.",
+        "difficulty": 0
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why do you need three numbers for a box, and only two for a floor?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you open this box and count its cubes in layers. Then you put boxes together."
+    }
+  ]
+}

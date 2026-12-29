@@ -1,0 +1,322 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "find-a-fault-with-a-manual",
+  "minutes": 22,
+  "title": "Find a fault with a manual",
+  "summary": "A cooler shows a fault. Use its manual, plan the repair, and write the report.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["ela.informational.technical-manual", "ela.writing.technical-report", "ela.language.style"],
+  "difficulty": 1.7,
+  "goal": "You help at a food bank. A trained worker will repair the cooler. You read the manual, plan the steps and write the report. The cooler is too warm. Its display shows F1. The door is closed. On the coil, a cold pipe inside, there is ice, 8 millimeters thick. The cooler and its manual are made up. Do parts 1 to 5 in order.\n\n1. The manual says: “F1: The door is open. Close it. If it is closed already, ice blocks the fan: melt the ice. F2: The room is too warm. Open a window. F3: There is no power. Check the plug.” Three cards show what the worker could do. Put the right one on the chart “Do this”.\n2. “Melt the ice for 5 minutes for each millimeter. Never do this for more than 25 minutes at a time.” Show the minutes of the first round on the number line.\n3. “Clean the drain once the ice is gone. Lock the switch before you melt the ice. Turn the cooler off before you lock the switch. Start it again at the very end.” Lay the five cards on the rack in the right order.\n4. Your report has three charts: “Findings”, “Recommendation” and “Leave out”. Put four notes on them.\n5. Two of the four sentences are correct and parallel. Put them on the chart “Good sentences”.",
+  "materials": [
+    {
+      "id": "do",
+      "name": "Chart “Do this”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 50,
+        "step": 1,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "rack",
+      "name": "Rack",
+      "equipment": "row"
+    },
+    {
+      "id": "facts",
+      "name": "Chart “Findings”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "next",
+      "name": "Chart “Recommendation”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "out",
+      "name": "Chart “Leave out”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "good",
+      "name": "Chart “Good sentences”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "window-card",
+      "name": "Card “Open a window”",
+      "equipment": "card"
+    },
+    {
+      "id": "ice-card",
+      "name": "Card “Melt the ice”",
+      "equipment": "card"
+    },
+    {
+      "id": "plug-card",
+      "name": "Card “Check the plug”",
+      "equipment": "card"
+    },
+    {
+      "id": "clean",
+      "name": "“Clean the drain”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "start",
+      "name": "“Start”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "melt",
+      "name": "“Melt”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "lock",
+      "name": "“Lock the switch”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "off",
+      "name": "“Turn it off”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "note-time",
+      "name": "Note: At 8:10 a.m., the display showed F1.",
+      "equipment": "card"
+    },
+    {
+      "id": "note-lazy",
+      "name": "Note: The night team never cares about anything.",
+      "equipment": "card"
+    },
+    {
+      "id": "note-monday",
+      "name": "Note: The staff should check the coil each Monday.",
+      "equipment": "card"
+    },
+    {
+      "id": "note-ice",
+      "name": "Note: The ice on the coil was 8 millimeters thick.",
+      "equipment": "card"
+    },
+    {
+      "id": "sentence-one",
+      "name": "Sentence: The worker turned off the cooler, melted the ice and cleaned the drain.",
+      "equipment": "card"
+    },
+    {
+      "id": "sentence-two",
+      "name": "Sentence: The worker turned off the cooler, melting the ice, and the drain was cleaned.",
+      "equipment": "card"
+    },
+    {
+      "id": "sentence-three",
+      "name": "Sentence: The door was closed, however, the display showed F1.",
+      "equipment": "card"
+    },
+    {
+      "id": "sentence-four",
+      "name": "Sentence: The door was closed; however, the display showed F1.",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "manual-stage",
+      "title": "What the code means",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "use-the-code",
+          "instruction": "The display shows F1, and the door is closed. The manual says: “F1: The door is open. Close it. If it is closed already, ice blocks the fan: melt the ice. F2: The room is too warm. Open a window. F3: There is no power. Check the plug.” Put the right card on the chart “Do this”.",
+          "action": "place",
+          "target": "ice-card",
+          "to": "do",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Read the line for F1 up to its end.",
+          "feedback": "Find F1. Is the door open? What does the manual say if it is not?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "time-stage",
+      "title": "How long",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "melting-time",
+          "instruction": "The ice is 8 millimeters thick. “Melt the ice for 5 minutes for each millimeter. Never do this for more than 25 minutes at a time.” Show the minutes of the first round.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 25
+          },
+          "hint": "First use the rule. Then look for a limit.",
+          "feedback": "8 × 5 is 40. What does “never more than” change?"
+        }
+      ]
+    },
+    {
+      "id": "order-stage",
+      "title": "The order",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "order-the-repair",
+          "instruction": "“Clean the drain once the ice is gone. Lock the switch before you melt the ice. Turn the cooler off before you lock the switch. Start it again at the very end.” Lay the five cards on the rack in the right order. Then press Check.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "off-lock-melt-clean-start"
+          },
+          "hint": "Look for “before”, “once” and “at the very end”.",
+          "feedback": "Read one sentence at a time. Which action must come before the other?"
+        }
+      ]
+    },
+    {
+      "id": "report-stage",
+      "title": "The report",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-note-time",
+          "instruction": "Where does this note belong? “At 8:10 a.m., the display showed F1.” Put it on “Findings”, “Recommendation” or “Leave out”.",
+          "action": "place",
+          "target": "note-time",
+          "to": "facts",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can you check it, does it say what should happen, or is it only a feeling?",
+          "feedback": "Ask: could anybody check this? Does it say what should happen next? Or does it only judge?",
+          "find": true
+        },
+        {
+          "id": "put-note-lazy",
+          "instruction": "Where does this note belong? “The night team never cares about anything.” Put it on “Findings”, “Recommendation” or “Leave out”.",
+          "action": "place",
+          "target": "note-lazy",
+          "to": "out",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can you check it, does it say what should happen, or is it only a feeling?",
+          "feedback": "Ask: could anybody check this? Does it say what should happen next? Or does it only judge?",
+          "find": true
+        },
+        {
+          "id": "put-note-monday",
+          "instruction": "Where does this note belong? “The staff should check the coil each Monday.” Put it on “Findings”, “Recommendation” or “Leave out”.",
+          "action": "place",
+          "target": "note-monday",
+          "to": "next",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can you check it, does it say what should happen, or is it only a feeling?",
+          "feedback": "Ask: could anybody check this? Does it say what should happen next? Or does it only judge?",
+          "find": true
+        },
+        {
+          "id": "put-note-ice",
+          "instruction": "Where does this note belong? “The ice on the coil was 8 millimeters thick.” Put it on “Findings”, “Recommendation” or “Leave out”.",
+          "action": "place",
+          "target": "note-ice",
+          "to": "facts",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can you check it, does it say what should happen, or is it only a feeling?",
+          "feedback": "Ask: could anybody check this? Does it say what should happen next? Or does it only judge?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "sentence-stage",
+      "title": "Good sentences",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-parallel",
+          "instruction": "Two sentences tell what the worker did. Put the one with a parallel structure on the chart “Good sentences”.",
+          "action": "place",
+          "target": "sentence-one",
+          "to": "good",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look at the marks, and at the form of each part.",
+          "feedback": "Look at the three actions. Do all three have the same form?",
+          "find": true
+        },
+        {
+          "id": "put-semicolon",
+          "instruction": "Two sentences are about the door and the display. Put the one with the right marks on the chart “Good sentences”.",
+          "action": "place",
+          "target": "sentence-four",
+          "to": "good",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look at the marks, and at the form of each part.",
+          "feedback": "Both sides can stand alone. Which mark is strong enough?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 22,
+    "passScore": 0.7
+  }
+}

@@ -1,0 +1,364 @@
+{
+  "title": "Adaptive Educator lab",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "Path to the JSON Schema, for editor help",
+      "allOf": [{ "$ref": "#/definitions/__schema0" }]
+    },
+    "id": { "$ref": "#/definitions/__schema1" },
+    "title": { "$ref": "#/definitions/__schema2" },
+    "summary": { "$ref": "#/definitions/__schema3" },
+    "skills": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema4" } },
+    "standards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "framework": {
+            "description": "Standards framework, for example \"ccss-math\" or \"ngss\"",
+            "allOf": [{ "$ref": "#/definitions/__schema1" }]
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 60,
+            "allOf": [
+              { "type": "string", "pattern": "^[^\\r\\n]*$" },
+              { "type": "string", "pattern": "^\\S(.*\\S)?$" }
+            ],
+            "description": "The published code only. Do not copy the text of the standard (docs/licensing.md)"
+          }
+        },
+        "required": ["framework", "code"],
+        "additionalProperties": false
+      }
+    },
+    "sources": { "$ref": "#/definitions/__schema5" },
+    "minutes": { "$ref": "#/definitions/__schema7" },
+    "difficulty": {
+      "type": "number",
+      "minimum": -6,
+      "maximum": 6,
+      "description": "In logits, from the grade table in docs/adaptive/model.md, where grade 5 is 0"
+    },
+    "place": {
+      "type": "object",
+      "properties": {
+        "room": {
+          "description": "A room by name, when the kind of the course does not lead there, such as \"field-station\"",
+          "allOf": [{ "$ref": "#/definitions/__schema8" }]
+        },
+        "variant": {
+          "description": "Themed variant. In a history course, the id of a museum wing in wings/",
+          "allOf": [{ "$ref": "#/definitions/__schema1" }]
+        },
+        "bay": {
+          "description": "Station inside the environment, for example \"welding-booth\", a room of the wing or a location",
+          "allOf": [{ "$ref": "#/definitions/__schema1" }]
+        },
+        "journey": {
+          "description": "Id of a file in journeys/. The activity then happens at the globe and the places in it",
+          "allOf": [{ "$ref": "#/definitions/__schema1" }]
+        }
+      },
+      "additionalProperties": false
+    },
+    "goal": { "$ref": "#/definitions/__schema3" },
+    "materials": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema9" } },
+    "stages": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema13" } },
+    "hazards": { "type": "array", "items": { "$ref": "#/definitions/__schema28" } },
+    "guidance": {
+      "minItems": 1,
+      "type": "array",
+      "items": { "$ref": "#/definitions/__schema33" },
+      "description": "Levels the learner can work through, easiest first"
+    },
+    "rubric": {
+      "type": "object",
+      "properties": {
+        "weights": {
+          "type": "object",
+          "properties": {
+            "accuracy": { "$ref": "#/definitions/__schema34" },
+            "order": { "$ref": "#/definitions/__schema34" },
+            "safety": { "$ref": "#/definitions/__schema34" },
+            "time": { "$ref": "#/definitions/__schema34" }
+          },
+          "required": ["accuracy", "order", "safety", "time"],
+          "additionalProperties": false
+        },
+        "targetMinutes": {
+          "description": "Time a careful learner needs. Slower work only loses the time share",
+          "allOf": [{ "$ref": "#/definitions/__schema7" }]
+        },
+        "passScore": { "$ref": "#/definitions/__schema34" }
+      },
+      "required": ["weights", "targetMinutes", "passScore"],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "summary",
+    "skills",
+    "minutes",
+    "difficulty",
+    "goal",
+    "materials",
+    "stages",
+    "hazards",
+    "guidance",
+    "rubric"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "__schema0": { "type": "string" },
+    "__schema1": { "type": "string", "maxLength": 64, "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "__schema2": { "type": "string", "maxLength": 160, "pattern": "^[^\\r\\n]*$" },
+    "__schema3": { "type": "string", "maxLength": 6000 },
+    "__schema4": {
+      "type": "string",
+      "maxLength": 120,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)+$"
+    },
+    "__schema5": {
+      "description": "Ids of the sources that back this",
+      "allOf": [{ "$ref": "#/definitions/__schema6" }]
+    },
+    "__schema6": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema1" } },
+    "__schema7": { "type": "integer", "minimum": 1, "maximum": 240 },
+    "__schema8": {
+      "type": "string",
+      "enum": [
+        "workshop",
+        "science-lab",
+        "field-station",
+        "test-hall",
+        "research-lab",
+        "grid-control",
+        "cleanroom"
+      ]
+    },
+    "__schema9": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/__schema1" },
+        "name": { "$ref": "#/definitions/__schema2" },
+        "equipment": {
+          "description": "Equipment id from the environment registry",
+          "allOf": [{ "$ref": "#/definitions/__schema1" }]
+        },
+        "quantity": { "description": "1 unless set", "allOf": [{ "$ref": "#/definitions/__schema10" }] },
+        "values": {
+          "description": "What each piece measures, such as its length. docs/environments/ says which values each kind has",
+          "allOf": [{ "$ref": "#/definitions/__schema11" }]
+        },
+        "only": {
+          "description": "At the end nothing may lie on it but what the steps put there, such as a chart for sorting",
+          "allOf": [{ "$ref": "#/definitions/__schema12" }]
+        },
+        "model": {
+          "description": "Id of a file in models/. Only for the equipment \"study-model\", which needs it",
+          "allOf": [{ "$ref": "#/definitions/__schema1" }]
+        }
+      },
+      "required": ["id", "name", "equipment"],
+      "additionalProperties": false
+    },
+    "__schema10": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+    "__schema11": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/definitions/__schema1" },
+      "additionalProperties": { "type": "number" }
+    },
+    "__schema12": { "type": "boolean" },
+    "__schema13": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/__schema1" },
+        "title": { "$ref": "#/definitions/__schema2" },
+        "ordered": {
+          "type": "boolean",
+          "description": "Whether the steps must be done in the order listed"
+        },
+        "steps": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema14" } }
+      },
+      "required": ["id", "title", "ordered", "steps"],
+      "additionalProperties": false
+    },
+    "__schema14": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/__schema1" },
+        "instruction": { "$ref": "#/definitions/__schema3" },
+        "action": { "$ref": "#/definitions/__schema15" },
+        "target": {
+          "description": "Material id the action is done to",
+          "allOf": [{ "$ref": "#/definitions/__schema1" }]
+        },
+        "with": {
+          "description": "Material id of the tool used",
+          "allOf": [{ "$ref": "#/definitions/__schema1" }]
+        },
+        "to": {
+          "description": "Material id it is placed on or connected to",
+          "allOf": [{ "$ref": "#/definitions/__schema1" }]
+        },
+        "check": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": { "type": { "$ref": "#/definitions/__schema16" } },
+              "required": ["type"],
+              "additionalProperties": false,
+              "description": "Doing the action is enough"
+            },
+            { "$ref": "#/definitions/__schema17" },
+            { "$ref": "#/definitions/__schema20" }
+          ]
+        },
+        "given": {
+          "description": "What must be true of other things for the step to count, such as a breaker that is on. For use, mark, measure and inspect",
+          "allOf": [{ "$ref": "#/definitions/__schema25" }]
+        },
+        "hint": { "allOf": [{ "$ref": "#/definitions/__schema3" }] },
+        "feedback": {
+          "description": "Shown when the check fails. Explain, do not only say wrong",
+          "allOf": [{ "$ref": "#/definitions/__schema3" }]
+        },
+        "find": {
+          "description": "Finding the right thing is the task, so the room never points at the target",
+          "allOf": [{ "$ref": "#/definitions/__schema27" }]
+        }
+      },
+      "required": ["id", "instruction", "action", "target", "check"],
+      "additionalProperties": false
+    },
+    "__schema15": {
+      "type": "string",
+      "enum": [
+        "inspect",
+        "wear",
+        "pick-up",
+        "place",
+        "use",
+        "connect",
+        "disconnect",
+        "set",
+        "switch-on",
+        "switch-off",
+        "measure",
+        "mark"
+      ]
+    },
+    "__schema16": { "type": "string", "const": "done" },
+    "__schema17": {
+      "type": "object",
+      "properties": {
+        "type": { "$ref": "#/definitions/__schema18" },
+        "property": { "$ref": "#/definitions/__schema1" },
+        "value": { "$ref": "#/definitions/__schema19" }
+      },
+      "required": ["type", "property", "value"],
+      "additionalProperties": false,
+      "description": "A property of the target must have this value"
+    },
+    "__schema18": { "type": "string", "const": "equals" },
+    "__schema19": { "type": ["string", "number", "boolean"] },
+    "__schema20": {
+      "type": "object",
+      "properties": {
+        "type": { "$ref": "#/definitions/__schema21" },
+        "property": { "$ref": "#/definitions/__schema1" },
+        "min": { "$ref": "#/definitions/__schema22" },
+        "max": { "$ref": "#/definitions/__schema23" },
+        "unit": { "$ref": "#/definitions/__schema24" }
+      },
+      "required": ["type", "property", "min", "max"],
+      "additionalProperties": false,
+      "description": "A property of the target must be inside this range"
+    },
+    "__schema21": { "type": "string", "const": "range" },
+    "__schema22": { "type": "number" },
+    "__schema23": { "type": "number" },
+    "__schema24": { "allOf": [{ "$ref": "#/definitions/__schema2" }] },
+    "__schema25": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema26" } },
+    "__schema26": {
+      "type": "object",
+      "properties": {
+        "target": { "description": "Material id", "allOf": [{ "$ref": "#/definitions/__schema1" }] },
+        "check": {
+          "oneOf": [{ "$ref": "#/definitions/__schema17" }, { "$ref": "#/definitions/__schema20" }]
+        },
+        "feedback": {
+          "description": "Shown when it is not so. Say what is missing and why it matters",
+          "allOf": [{ "$ref": "#/definitions/__schema3" }]
+        }
+      },
+      "required": ["target", "check", "feedback"],
+      "additionalProperties": false
+    },
+    "__schema27": { "type": "boolean" },
+    "__schema28": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/__schema1" },
+        "name": { "$ref": "#/definitions/__schema2" },
+        "severity": { "type": "string", "enum": ["caution", "danger"] },
+        "teaching": {
+          "description": "Why it is dangerous and what to do instead",
+          "allOf": [{ "$ref": "#/definitions/__schema3" }]
+        },
+        "sources": { "$ref": "#/definitions/__schema5" },
+        "rule": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "type": { "$ref": "#/definitions/__schema29" },
+                "step": { "$ref": "#/definitions/__schema1" },
+                "before": { "$ref": "#/definitions/__schema1" }
+              },
+              "required": ["type", "step", "before"],
+              "additionalProperties": false,
+              "description": "One step must be done before another"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": { "$ref": "#/definitions/__schema30" },
+                "action": { "$ref": "#/definitions/__schema15" },
+                "target": { "$ref": "#/definitions/__schema1" }
+              },
+              "required": ["type", "action", "target"],
+              "additionalProperties": false,
+              "description": "This action on this material is never safe here"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": { "$ref": "#/definitions/__schema31" },
+                "target": { "$ref": "#/definitions/__schema1" },
+                "property": { "$ref": "#/definitions/__schema1" },
+                "max": { "$ref": "#/definitions/__schema32" }
+              },
+              "required": ["type", "target", "property", "max"],
+              "additionalProperties": false,
+              "description": "A property of a material must stay at or below a limit"
+            }
+          ]
+        }
+      },
+      "required": ["id", "name", "severity", "teaching", "rule"],
+      "additionalProperties": false
+    },
+    "__schema29": { "type": "string", "const": "require-before" },
+    "__schema30": { "type": "string", "const": "forbid" },
+    "__schema31": { "type": "string", "const": "limit" },
+    "__schema32": { "type": "number" },
+    "__schema33": { "type": "string", "enum": ["guided", "hinted", "independent"] },
+    "__schema34": { "type": "number", "minimum": 0, "maximum": 1 }
+  }
+}

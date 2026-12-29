@@ -1,0 +1,660 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "draw-it-check",
+  "minutes": 38,
+  "title": "Show what you can do",
+  "summary": "Sixteen questions about shapes, views, slices and sketches, and two tasks with your hands.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-mirror",
+      "type": "choice",
+      "skills": ["practical.drawings.picture-shapes"],
+      "prompt": "Which pair is a shape and its *mirror image*, so that no turn makes one into the other?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a p and a d",
+          "feedback": "Turn the p upside down. It becomes a d."
+        },
+        {
+          "id": "b",
+          "text": "a p and a q"
+        },
+        {
+          "id": "c",
+          "text": "a 6 and a 9",
+          "feedback": "Turn the 6 upside down. It becomes a 9."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Write each pair on paper, and turn the first sign.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You can’t turn a p into a q on the paper. The round part changes its side.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-cubes",
+      "type": "numeric",
+      "skills": ["practical.drawings.picture-shapes"],
+      "prompt": "How many cubes are in this block? No cube hangs in the air.",
+      "image": {
+        "src": "media/t-count.svg",
+        "alt": "A block of cubes. Bottom layer: 4 wide and 2 deep. Second layer: 2 cubes in the middle of the back row. Third layer: 1 cube on the left one of them."
+      },
+      "answer": 11,
+      "hints": [
+        {
+          "text": "Count layer by layer.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Bottom layer: 4 × 2 = 8. Second layer: 2. Top: 1. That makes 11.",
+      "difficulty": -0.85,
+      "mistakes": [
+        {
+          "answer": 10,
+          "feedback": "Did you count the top cube?"
+        },
+        {
+          "answer": 8,
+          "feedback": "This is only the bottom layer."
+        },
+        {
+          "answer": 9,
+          "feedback": "Some cubes in the lower layers are hidden."
+        }
+      ]
+    },
+    {
+      "id": "check-suitcase",
+      "type": "choice",
+      "skills": ["practical.drawings.picture-shapes"],
+      "prompt": "A suitcase lies flat. A sticker is on its *top* side, and the handle points to you. You stand it up, so that the handle points to the ceiling. Where is the sticker now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "on the side that faces you while you hold it",
+          "feedback": "Turn a book in the same way. Its near edge goes up. Where does its cover go?"
+        },
+        {
+          "id": "b",
+          "text": "on the bottom",
+          "feedback": "The bottom is the side across from the handle."
+        },
+        {
+          "id": "c",
+          "text": "on the side that faces away from you"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Try it with a book. Hold its near edge, and lift it to the ceiling.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The near edge goes up. So the side that was on top turns away from you.",
+      "difficulty": -0.4
+    },
+    {
+      "id": "check-views",
+      "type": "match",
+      "skills": ["practical.drawings.views"],
+      "prompt": "A tent is 4 m long and 2 m wide. From the front, it is a triangle. Match each view with what you see.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "front view",
+          "right": "a triangle"
+        },
+        {
+          "id": "p2",
+          "left": "top view",
+          "right": "a rectangle with a line down the middle"
+        },
+        {
+          "id": "p3",
+          "left": "right side view",
+          "right": "a rectangle with no line inside"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Where is the highest edge of the tent in each view?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From above, the line is the ridge, the highest edge. From the side, the ridge is the upper edge of the rectangle.",
+      "difficulty": 0.05
+    },
+    {
+      "id": "check-tower",
+      "type": "choice",
+      "skills": ["practical.drawings.views"],
+      "prompt": "Which one is the front view of this block?",
+      "image": {
+        "src": "media/t-tower.svg",
+        "alt": "A block, 3 cubes wide, with a high part on its right end. An arrow marks the front. Three views follow. A: high part in the middle. B: right. C: left."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A",
+          "feedback": "Here, the high part is in the middle."
+        },
+        {
+          "id": "b",
+          "text": "B"
+        },
+        {
+          "id": "c",
+          "text": "C",
+          "feedback": "Here, the high part is on the left."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "At which end is the high part?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The high part stands at the right end. So it is on the right in the front view.",
+      "difficulty": -0.4
+    },
+    {
+      "id": "check-share",
+      "type": "numeric",
+      "skills": ["practical.drawings.views"],
+      "prompt": "In a drawing, the top view is 14 cm wide and 6 cm deep. The front view is 9 cm high. How wide is the right side view?",
+      "answer": 6,
+      "unit": "cm",
+      "hints": [
+        {
+          "text": "Which size runs from left to right in a side view?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The right side view shows the depth from left to right. The top view says that it is 6 cm.",
+      "difficulty": 0.05,
+      "sources": ["mcgill"],
+      "mistakes": [
+        {
+          "answer": 14,
+          "feedback": "This is the width of the front view."
+        },
+        {
+          "answer": 9,
+          "feedback": "This is how high the side view is."
+        }
+      ]
+    },
+    {
+      "id": "check-habit",
+      "type": "choice",
+      "skills": ["practical.drawings.views"],
+      "prompt": "A factory in Mexico gets two drawings of the same part. In one, the top view is above the front view. In the other, it is below. The sizes are the same. What is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One of them must be wrong.",
+          "feedback": "Different countries use different habits."
+        },
+        {
+          "id": "b",
+          "text": "The two parts are upside down to each other, so only one of them fits.",
+          "feedback": "The part is the same. Only the places on the paper are different."
+        },
+        {
+          "id": "c",
+          "text": "Both can be right, if each one shows the sign for its habit."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did you learn about drawings from different countries?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The place of the views depends on the habit. The small sign tells the reader which one it is.",
+      "difficulty": 0.6,
+      "sources": ["mcgill", "libre"]
+    },
+    {
+      "id": "check-dashed",
+      "type": "choice",
+      "skills": ["practical.drawings.views"],
+      "prompt": "The front view of a box shows two dashed lines from the *left* edge to the *right* edge. The right side view shows a circle. Where is the hole?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It runs through the box from left to right."
+        },
+        {
+          "id": "b",
+          "text": "It runs through the box from the top to the bottom.",
+          "feedback": "Then the circle would be in the top view."
+        },
+        {
+          "id": "c",
+          "text": "It runs from the front to the back.",
+          "feedback": "Then the circle would be in the front view."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "From which side do you look into the hole?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You see the circle when you look into the hole. Here you look into it from the right.",
+      "difficulty": 0.05
+    },
+    {
+      "id": "check-box-cut",
+      "type": "choice",
+      "skills": ["math.geometry.cross-sections"],
+      "prompt": "A box is 30 cm long, 20 cm wide and 10 cm high. Which cut gives a rectangle of 20 cm by 10 cm?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a level cut",
+          "feedback": "It gives 30 cm by 20 cm."
+        },
+        {
+          "id": "b",
+          "text": "straight down, along the length",
+          "feedback": "It gives 30 cm by 10 cm."
+        },
+        {
+          "id": "c",
+          "text": "straight down, across the length"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which two sizes are 20 cm and 10 cm?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It runs across the width and down the height.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-pyramid-cut",
+      "type": "choice",
+      "skills": ["math.geometry.cross-sections"],
+      "prompt": "A pyramid has a *rectangle* as its bottom. You cut it level, one third of the way up. Which shape appears?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a smaller rectangle"
+        },
+        {
+          "id": "b",
+          "text": "a triangle",
+          "feedback": "A cut straight down through the top gives this."
+        },
+        {
+          "id": "c",
+          "text": "a rectangle as large as the bottom",
+          "feedback": "A pyramid gets thinner toward the top."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which side of the pyramid is level, like the cut?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A level cut has the shape of the bottom. But the pyramid is thinner there.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-slant-cut",
+      "type": "choice",
+      "skills": ["math.geometry.cross-sections"],
+      "prompt": "A straight cut goes down through a pyramid with a square bottom, along one side. The new face has a long bottom edge, a short top edge and two slanted sides. Where did the cut go?",
+      "options": [
+        {
+          "id": "a",
+          "text": "through the top point",
+          "feedback": "Then the face would end in a point."
+        },
+        {
+          "id": "b",
+          "text": "beside the top point"
+        },
+        {
+          "id": "c",
+          "text": "level, through the middle",
+          "feedback": "Then the face would be a square."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look at the short top edge. What does it tell you about the cut?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The cut misses the top point. So the face has a flat upper edge. It is a trapezoid.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-light",
+      "type": "choice",
+      "skills": ["practical.drawings.sketch-object"],
+      "prompt": "You sketch a chair. What do you draw first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the screws in the legs",
+          "feedback": "Small things come last."
+        },
+        {
+          "id": "b",
+          "text": "a light box that the whole chair fits into"
+        },
+        {
+          "id": "c",
+          "text": "the dark outline of the seat, with a ruler",
+          "feedback": "Where will the back and the legs go?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What did the sketch of the block start with?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The box gives you the size of the whole. Then every part finds its place.",
+      "difficulty": 0.05
+    },
+    {
+      "id": "check-squares",
+      "type": "numeric",
+      "skills": ["practical.drawings.sketch-object"],
+      "prompt": "A dog house is 90 cm wide and 75 cm high. One square in your sketch stands for 15 cm. How many squares high is the front view?",
+      "answer": 5,
+      "unit": "squares",
+      "hints": [
+        {
+          "text": "How many times does 15 cm fit into the height?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "75 ÷ 15 = 5 squares.",
+      "difficulty": 0.5,
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "This is the width."
+        },
+        {
+          "answer": 30,
+          "feedback": "This is how many squares the front covers."
+        }
+      ]
+    },
+    {
+      "id": "check-dim",
+      "type": "numeric",
+      "skills": ["practical.drawings.sketch-object"],
+      "prompt": "Look at the front view. One size is a question mark. How large is it?",
+      "image": {
+        "src": "media/t-dims.svg",
+        "alt": "Front view of a block with a high part on the left. Whole width 125 mm, whole height 75 mm. Low part 25 mm high. From there to the top: a question mark."
+      },
+      "answer": 50,
+      "unit": "mm",
+      "hints": [
+        {
+          "text": "What is the whole height? Which part of it do you know?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The whole height is 75 mm. The low part is 25 mm high. 75 − 25 = 50.",
+      "difficulty": 1,
+      "mistakes": [
+        {
+          "answer": 100,
+          "feedback": "Take the low part away from the whole height."
+        },
+        {
+          "answer": 25,
+          "feedback": "This is the low part. How much is left above it?"
+        }
+      ]
+    },
+    {
+      "id": "check-enough",
+      "type": "choice",
+      "skills": ["practical.drawings.sketch-object"],
+      "prompt": "Jun draws a plain wooden box with a front view and a top view. He gives the width in both views, and he gives the height. What should he change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Give the width only once, and add the depth."
+        },
+        {
+          "id": "b",
+          "text": "Add the height to the top view, too, so it is there twice.",
+          "feedback": "The top view does not show the height."
+        },
+        {
+          "id": "c",
+          "text": "Nothing. All sizes are there.",
+          "feedback": "How deep is the box?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "A box has three sizes. Which ones are in his drawing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each size is given once, and all three sizes must be there.",
+      "difficulty": 0.5,
+      "sources": ["mit"]
+    },
+    {
+      "id": "check-stranger",
+      "type": "choice",
+      "skills": ["practical.drawings.sketch-object"],
+      "prompt": "Three students test their sketches. Which test tells the most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ana asks her teacher if the sketch looks good.",
+          "feedback": "Good looks do not help a builder."
+        },
+        {
+          "id": "b",
+          "text": "Ben explains his sketch while a friend builds.",
+          "feedback": "Then his words fill the gaps in the sketch."
+        },
+        {
+          "id": "c",
+          "text": "Cho gives her sketch to a stranger, says nothing and watches."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "In which test does the sketch have to work alone?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The sketch must work without help. Then you see each gap.",
+      "difficulty": 1
+    },
+    {
+      "id": "check-the-glass-box",
+      "type": "task",
+      "skills": ["practical.drawings.views"],
+      "prompt": "Show what you know about views, with no hints.",
+      "explanation": "The top view shows the hole as a circle, because you look straight into it. From the front and from the right, the wood hides it. So dashed lines are drawn.",
+      "difficulty": 0.05,
+      "points": 3,
+      "goal": "Look closely at the view that shows the hole as a *circle*. Next, set the step in which the hidden edges are drawn. Last, cut the block open.",
+      "materials": [
+        {
+          "id": "test-glass",
+          "name": "Block in a glass box",
+          "equipment": "study-model",
+          "model": "glass-box"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-circle",
+              "instruction": "Look closely at the view that shows the hole as a circle.",
+              "action": "inspect",
+              "target": "test-glass-top-view",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "From where do you look straight into the hole?"
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which the hidden edges are drawn.",
+              "action": "set",
+              "target": "test-glass",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "Which lines stand for edges that something hides?"
+            },
+            {
+              "id": "t-cut",
+              "instruction": "Set the view to cut open.",
+              "action": "set",
+              "target": "test-glass",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-draw",
+      "type": "task",
+      "skills": ["practical.drawings.sketch-object"],
+      "prompt": "Draw a view that someone else can use, with no hints.",
+      "explanation": "The front view shows the length, 9 cm, and the height. The ramp is 2 cm high at its low end on the left and 5 cm at its high end on the right.",
+      "difficulty": 0.5,
+      "points": 3,
+      "goal": "A ramp for a toy car is 9 cm long and 4 cm wide. Its left end is 2 cm high. Its right end is 5 cm high. The top is one straight slope. One square is 1 cm. Corners A and B at the bottom are right. Finish the *front view*: put C on top of the right end, and put D on top of the left end.",
+      "materials": [
+        {
+          "id": "ramp-board",
+          "name": "Front view of the ramp",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": 0,
+            "x-to": 10,
+            "y-from": 0,
+            "y-to": 6,
+            "points": 4,
+            "join": 2,
+            "start-x1": 0,
+            "start-y1": 0,
+            "start-x2": 9,
+            "start-y2": 0,
+            "start-x3": 7,
+            "start-y3": 4,
+            "start-x4": 1,
+            "start-y4": 4
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "draw-stage",
+          "title": "Draw it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "r-cx",
+              "instruction": "Set how far across C is.",
+              "action": "set",
+              "target": "ramp-board",
+              "check": {
+                "type": "equals",
+                "property": "x3",
+                "value": 9
+              },
+              "feedback": "C belongs right above B."
+            },
+            {
+              "id": "r-cy",
+              "instruction": "Set how high C is.",
+              "action": "set",
+              "target": "ramp-board",
+              "check": {
+                "type": "equals",
+                "property": "y3",
+                "value": 5
+              },
+              "feedback": "C is on top of the right end. How high is it?"
+            },
+            {
+              "id": "r-dx",
+              "instruction": "Set how far across D is.",
+              "action": "set",
+              "target": "ramp-board",
+              "check": {
+                "type": "equals",
+                "property": "x4",
+                "value": 0
+              },
+              "feedback": "D belongs right above A."
+            },
+            {
+              "id": "r-dy",
+              "instruction": "Set how high D is.",
+              "action": "set",
+              "target": "ramp-board",
+              "check": {
+                "type": "equals",
+                "property": "y4",
+                "value": 2
+              },
+              "feedback": "D is on top of the left end. How high is it?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

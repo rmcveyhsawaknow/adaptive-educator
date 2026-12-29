@@ -1,0 +1,218 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-middle",
+  "title": "The middle of the data",
+  "summary": "Find the mean and the median, and choose the better one.",
+  "skills": ["math.data.summarize-data"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-statistical",
+        "type": "choice",
+        "skills": ["math.data.summarize-data"],
+        "prompt": "Which one is a statistical question?",
+        "options": [
+          {
+            "id": "a",
+            "text": "What is the height of this door?",
+            "feedback": "One measurement gives the answer."
+          },
+          {
+            "id": "b",
+            "text": "How long do people brush their teeth?"
+          },
+          {
+            "id": "c",
+            "text": "How many teeth did I lose in the last year?",
+            "feedback": "It has one answer."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which answers vary?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "People brush for different times.",
+        "difficulty": 0.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Share the berries",
+      "body": "Five friends pick berries. They get 3, 5, 4, 8 and 5 boxes. They want to share so that everyone has the same. How many boxes does each one get?"
+    },
+    {
+      "id": "mean",
+      "type": "text",
+      "title": "The mean: equal shares",
+      "body": "Put all boxes together: 3 + 5 + 4 + 8 + 5 = 25. Divide by the 5 friends: 25 ÷ 5 = 5. This is the **mean**. It tells what each one would have if all had the same.",
+      "sources": ["im-data"]
+    },
+    {
+      "id": "median",
+      "type": "text",
+      "title": "The median: the middle one",
+      "body": "The **median** is the number in the middle, when all data stand *in order*: 3, 4, **5**, 5, 8. Two numbers are before it, and two are after it. If there is an even number of values, two are in the middle. Then take the point halfway between them.",
+      "sources": ["im-data"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Find the mean and the median of 9, 4, 13 and 6.",
+      "work": [
+        "Mean: 9 + 4 + 13 + 6 = 32, and 32 ÷ 4 = 8.",
+        "Median: in order, they are 4, 6, 9, 13. The two in the middle are 6 and 9. Halfway between them is 7.5."
+      ],
+      "answer": "The mean is 8, and the median is 7.5."
+    },
+    {
+      "id": "try-median",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "median-seven",
+        "type": "numeric",
+        "skills": ["math.data.summarize-data"],
+        "prompt": "What is the median of 12, 3, 8, 29, 6, 10 and 9?",
+        "answer": 9,
+        "hints": [
+          {
+            "text": "Put them in order first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In order: 3, 6, 8, 9, 10, 12, 29. The fourth number is in the middle.",
+        "difficulty": 0.5,
+        "mistakes": [
+          {
+            "answer": 29,
+            "feedback": "You took the middle of the list as it stands. Put the numbers in order first."
+          },
+          {
+            "answer": 11,
+            "feedback": "That is the mean."
+          },
+          {
+            "answer": 10,
+            "feedback": "Check the order: 3, 6, 8, 9, 10, 12, 29."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "mean-four",
+          "type": "numeric",
+          "skills": ["math.data.summarize-data"],
+          "prompt": "What is the mean of 7, 2, 9 and 6?",
+          "answer": 6,
+          "hints": [
+            {
+              "text": "Add them. How many numbers are there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "7 + 2 + 9 + 6 = 24, and 24 ÷ 4 = 6.",
+          "difficulty": 0.15,
+          "mistakes": [
+            {
+              "answer": 24,
+              "feedback": "That is the sum. Now divide by how many there are."
+            },
+            {
+              "answer": 6.5,
+              "feedback": "That is the median."
+            }
+          ]
+        },
+        {
+          "id": "missing-value",
+          "type": "numeric",
+          "skills": ["math.data.summarize-data"],
+          "prompt": "The mean of four numbers is 10. Three of them are 7, 12 and 8. What is the fourth?",
+          "answer": 13,
+          "hints": [
+            {
+              "text": "What must the sum of all four be?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The sum must be 4 × 10 = 40. And 40 − 27 = 13.",
+          "difficulty": 0.9,
+          "mistakes": [
+            {
+              "answer": 9,
+              "feedback": "That is the mean of the three numbers."
+            },
+            {
+              "answer": 10,
+              "feedback": "Then the sum would be 37. It must be 40."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outlier",
+      "type": "text",
+      "title": "One number far away",
+      "body": "Five children read 2, 3, 3, 4 and 28 books in a summer. The mean is 40 ÷ 5 = 8. But nobody read about 8 books! The one child with 28 pulls the mean up. A number far away from the others is an **outlier**. The median is 3. An outlier hardly changes the median.",
+      "sources": ["im-mean-median"]
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "Which one fits?",
+      "item": {
+        "id": "mean-or-median",
+        "type": "choice",
+        "skills": ["math.data.summarize-data"],
+        "prompt": "Six houses in a street cost 200, 210, 220, 230, 240 and 1,900 thousand dollars. Which number describes a usual house there best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the median, 225 thousand dollars"
+          },
+          {
+            "id": "b",
+            "text": "the mean, 500 thousand dollars",
+            "feedback": "Only one house costs more than 240 thousand. It pulls the mean up."
+          },
+          {
+            "id": "c",
+            "text": "the highest price, 1,900 thousand dollars",
+            "feedback": "That is just one house."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Is there an outlier? What does it do to the mean?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Five of the six houses cost between 200 and 240 thousand dollars.",
+        "difficulty": 0.7
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Try it",
+      "body": "Add a sixth child who read 3 books. What happens to the median? What happens to the mean? Work it out."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “How far apart?” Two groups can have the same middle and still be very different."
+    }
+  ]
+}

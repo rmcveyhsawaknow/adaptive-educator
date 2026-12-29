@@ -1,0 +1,701 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "body-of-work-check",
+  "minutes": 42,
+  "title": "Show what you can do",
+  "summary": "Nineteen questions about sets of works, shows and concerts, and one task at the painting.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "variant": "one-idea-many-works",
+    "bay": "again"
+  },
+  "items": [
+    {
+      "id": "check-set",
+      "type": "choice",
+      "skills": ["arts.visual.body-of-work"],
+      "prompt": "Which group of works is a *body of work*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "nine good drawings that one person made in the same year",
+          "feedback": "One person and one year are not yet an idea."
+        },
+        {
+          "id": "b",
+          "text": "nine drawings of one kitchen table, each after a different meal"
+        },
+        {
+          "id": "c",
+          "text": "nine works that won a prize",
+          "feedback": "A prize does not join them."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "In which group does each work add to the same idea?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The table is fixed, the traces of the meal change, and one idea runs through all.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-vary",
+      "type": "match",
+      "skills": ["arts.visual.body-of-work"],
+      "prompt": "Match each set with what is *fixed* in it.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Portraits of twelve neighbors, each in the same red chair",
+          "right": "the chair"
+        },
+        {
+          "id": "p2",
+          "left": "One mountain, drawn in charcoal, ink, chalk and paint",
+          "right": "the subject"
+        },
+        {
+          "id": "p3",
+          "left": "Tunes about a fox, a train, a storm and a wedding, all for one flute",
+          "right": "the instrument"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is the same in every work of the set?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What is fixed holds the set together. What changes tells the story.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-examine",
+      "type": "choice",
+      "skills": ["arts.visual.body-of-work"],
+      "prompt": "(This example is made up.) A carver works on a wooden bird. The old masters of her village ask: “Could it fly away at any moment?” Which note uses this criterion?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“The wood is from a cherry tree.”",
+          "feedback": "This is true, but it does not answer the question."
+        },
+        {
+          "id": "b",
+          "text": "“It took me three weeks so far, and I am not done.”",
+          "feedback": "The time does not show in the bird."
+        },
+        {
+          "id": "c",
+          "text": "“Both wings lie flat, so it looks asleep.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which note is about life and movement?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It names what can be seen, and it answers the question of the masters.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-revise",
+      "type": "choice",
+      "skills": ["arts.visual.body-of-work"],
+      "prompt": "(This example is made up.) A poster for a museum in Japan is in progress. An old rule says: leave empty space, so that the eye can rest. A new rule says: people with low vision must be able to read it. The title is tiny, and half of the sheet is empty. Which revision serves *both* rules?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Make the title larger, and leave the rest of the sheet empty."
+        },
+        {
+          "id": "b",
+          "text": "Fill the empty half of the sheet with more pictures from the museum.",
+          "feedback": "This breaks the first rule and does not help to read."
+        },
+        {
+          "id": "c",
+          "text": "Leave it as it is, because empty space is beautiful.",
+          "feedback": "Then the second rule is not met."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Check each plan with the first rule, and then with the second one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The title can grow, and there is still a lot of rest for the eye.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-late",
+      "type": "choice",
+      "skills": ["arts.visual.body-of-work"],
+      "prompt": "A show hangs in a sunny hallway. Three works fit the theme. Which one do you leave out, so that it stays safe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a large bowl of fired clay without any paint on it",
+          "feedback": "Light does not fade it. Which work can fade?"
+        },
+        {
+          "id": "b",
+          "text": "an old watercolor that is already pale"
+        },
+        {
+          "id": "c",
+          "text": "a figure of bare steel",
+          "feedback": "Light does not fade steel. Which work can fade?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which work has colors that light can fade?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Light fades colors, and nothing brings them back. The watercolor needs a dim room.",
+      "difficulty": 1.55,
+      "sources": ["cci-light"]
+    },
+    {
+      "id": "check-dose",
+      "type": "numeric",
+      "skills": ["arts.visual.body-of-work"],
+      "prompt": "A museum may show a print for a dose of 36,000 lux hours. The light is 50 lux, and the room is open 8 hours a day. How many days can it hang?",
+      "answer": 90,
+      "unit": "days",
+      "hints": [
+        {
+          "text": "How many hours may it hang? How many days is this?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "36,000 ÷ 50 = 720 hours, and 720 ÷ 8 = 90 days.",
+      "difficulty": 2.0,
+      "sources": ["cci-light"],
+      "mistakes": [
+        {
+          "answer": 720,
+          "feedback": "These are the hours. How many days is this?"
+        },
+        {
+          "answer": 4500,
+          "feedback": "Do not forget the 50 lux."
+        },
+        {
+          "answer": 5760,
+          "feedback": "Divide by the hours of a day. Do not multiply."
+        }
+      ]
+    },
+    {
+      "id": "check-select",
+      "type": "choice",
+      "skills": ["arts.visual.body-of-work"],
+      "prompt": "“Work that nobody sees” is a show about jobs at night. Which photo do you leave out, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A cleaner in an empty office at 3 a.m., because the room is dark and hardly lit.",
+          "feedback": "Dark fits the theme. It is a job at night."
+        },
+        {
+          "id": "b",
+          "text": "A famous singer on a bright stage, because everyone sees this work."
+        },
+        {
+          "id": "c",
+          "text": "A nurse in a hallway, because she is alone.",
+          "feedback": "This fits the theme very well."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Test each photo with the title.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It may be a great photo, but it says the opposite of the title.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-gap",
+      "type": "choice",
+      "skills": ["arts.visual.body-of-work"],
+      "prompt": "A town makes a show about its 100 years. A curator finds 40 good photos of the mayor and the main square. Which question is most important now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Which frames look best with old photos?",
+          "feedback": "First, look at what the set tells."
+        },
+        {
+          "id": "b",
+          "text": "How can all 40 photos of the town fit on this one long wall?",
+          "feedback": "More of the same does not tell more."
+        },
+        {
+          "id": "c",
+          "text": "Whose life in the town is not in any of these photos?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the title promise?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each photo is good, but the set tells only a small part of the story.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-nail",
+      "type": "numeric",
+      "skills": ["arts.visual.body-of-work"],
+      "prompt": "Look at the drawing. How high above the floor is the nail?",
+      "image": {
+        "src": "media/t-nail.svg",
+        "alt": "A framed picture, 70 cm high. Its center is 147 cm above the floor. The wire hangs 10 cm below the top edge, at the nail."
+      },
+      "answer": 172,
+      "unit": "cm",
+      "hints": [
+        {
+          "text": "Start at the center. Which two steps lead to the nail?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "147 + 35 − 10 = 172.",
+      "difficulty": 2.0,
+      "sources": ["purdue-hang"],
+      "mistakes": [
+        {
+          "answer": 207,
+          "feedback": "Go up only half the height."
+        },
+        {
+          "answer": 182,
+          "feedback": "Do not forget the wire."
+        },
+        {
+          "answer": 192,
+          "feedback": "The nail is below the top edge. Take the 10 cm away."
+        },
+        {
+          "answer": 137,
+          "feedback": "Do not forget half of the height."
+        }
+      ]
+    },
+    {
+      "id": "check-present",
+      "type": "choice",
+      "skills": ["arts.visual.body-of-work"],
+      "prompt": "A show about a flood hangs its photos in a narrow, dark hallway. Visitors must walk close to the wall. Some say: “It felt as if the water was all around me.” But people in wheelchairs could not pass. How do you judge this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The hallway is good, because it made a strong feeling.",
+          "feedback": "What about the people who could not get in?"
+        },
+        {
+          "id": "b",
+          "text": "The hallway is bad, because shows need white, bright rooms.",
+          "feedback": "For this theme, a dark room can fit."
+        },
+        {
+          "id": "c",
+          "text": "The idea fits the theme, but the way must be wide enough for everyone."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What works well here, and for whom does it not work?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A fair judgment looks at the idea *and* at all visitors.",
+      "difficulty": 2.45,
+      "sources": ["si-access"]
+    },
+    {
+      "id": "check-label",
+      "type": "choice",
+      "skills": ["arts.visual.body-of-work"],
+      "prompt": "Which sentence would you cut from a label for a clay pot?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“The hermeneutics of clay resist closure.”"
+        },
+        {
+          "id": "b",
+          "text": "“See the prints of two thumbs near the rim.”",
+          "feedback": "This makes people look closely."
+        },
+        {
+          "id": "c",
+          "text": "“It kept water cool in summer.”",
+          "feedback": "This tells what the pot was for."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one would a neighbor not understand?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Hardly any visitor can use it. The others help people to look and to understand.",
+      "difficulty": 1.55,
+      "sources": ["va-text"]
+    },
+    {
+      "id": "check-statement",
+      "type": "choice",
+      "skills": ["arts.visual.body-of-work"],
+      "prompt": "Mateo shows a set of drawings. What is missing in his statement? “I made 14 drawings of my father’s hands at work. I used blue ink. I always sat on the same stool.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "what people see, and how many works there are",
+          "feedback": "It is in the first sentence."
+        },
+        {
+          "id": "b",
+          "text": "how he worked",
+          "feedback": "The ink and the stool tell this."
+        },
+        {
+          "id": "c",
+          "text": "the question that he followed"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which of the four parts of a statement is not there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "We learn what he did, but not what he wanted to find out.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-thread",
+      "type": "choice",
+      "skills": ["arts.music.program"],
+      "prompt": "What can hold a program with very different pieces together?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the same length for all pieces",
+          "feedback": "Nobody hears this as a thread."
+        },
+        {
+          "id": "b",
+          "text": "a theme, such as songs about rivers"
+        },
+        {
+          "id": "c",
+          "text": "the same key for all pieces",
+          "feedback": "This often makes a program dull."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What did the walk in Mussorgsky’s piece do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A thread gives the listeners a reason why these pieces stand together.",
+      "difficulty": 1.55,
+      "sources": ["bso-pictures"]
+    },
+    {
+      "id": "check-time",
+      "type": "numeric",
+      "skills": ["arts.music.program"],
+      "prompt": "A choir sings five songs of 3 minutes each. It needs 2 minutes to walk on and greet, and 1 minute between two songs. (The numbers are made up.) How long does it take?",
+      "answer": 21,
+      "unit": "minutes",
+      "hints": [
+        {
+          "text": "How many gaps are there between five songs?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 × 3 = 15. The greeting takes 2, and four gaps take 4. 15 + 2 + 4 = 21.",
+      "difficulty": 2.0,
+      "mistakes": [
+        {
+          "answer": 15,
+          "feedback": "This is only the singing."
+        },
+        {
+          "answer": 22,
+          "feedback": "Five songs have only four gaps."
+        },
+        {
+          "answer": 17,
+          "feedback": "Do not forget the gaps."
+        },
+        {
+          "answer": 19,
+          "feedback": "Do not forget to walk on and greet."
+        }
+      ]
+    },
+    {
+      "id": "check-energy",
+      "type": "choice",
+      "skills": ["arts.music.program"],
+      "prompt": "Which program is better for a concert with friends, and why?",
+      "image": {
+        "src": "media/t-energy.svg",
+        "alt": "Two graphs of energy over five pieces. P goes up, dips at piece 3, and ends at the top. Q is a flat line."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "P, because it has contrast and ends at the top"
+        },
+        {
+          "id": "b",
+          "text": "Q, because all pieces have the same energy",
+          "feedback": "Without contrast, ears get tired."
+        },
+        {
+          "id": "c",
+          "text": "Both are the same, because both have five pieces",
+          "feedback": "Compare the lines."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Follow both lines from piece 1 to piece 5.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "P rises, rests at piece 3, and ends with its strongest piece.",
+      "difficulty": 2.0,
+      "sources": ["mway", "leeds"]
+    },
+    {
+      "id": "check-audience",
+      "type": "choice",
+      "skills": ["arts.music.program"],
+      "prompt": "A guitar group prepared 30 minutes of difficult new music for a festival of modern music. Now a home for older people invites them for the same week. What should they do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Play the same program as at the festival, because it is ready and they know it well.",
+          "feedback": "Is it made for these listeners?"
+        },
+        {
+          "id": "b",
+          "text": "Say no, because older people do not like music.",
+          "feedback": "This is a prejudice."
+        },
+        {
+          "id": "c",
+          "text": "Ask what the people there know and love, and mix this with one new piece."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who will listen, and what do they bring with them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A program is made for listeners. One new piece among known ones can be a nice surprise.",
+      "difficulty": 2.45,
+      "sources": ["mway"]
+    },
+    {
+      "id": "check-weeks",
+      "type": "order",
+      "skills": ["arts.music.program"],
+      "prompt": "Put the work for a concert in a sensible order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Repair the hard places slowly."
+        },
+        {
+          "id": "b",
+          "text": "Play each piece through without a stop."
+        },
+        {
+          "id": "c",
+          "text": "Play the whole program for one friend."
+        },
+        {
+          "id": "d",
+          "text": "Play the whole program in the real hall, on the day before the concert."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What must work before a friend listens?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From repair to performance, and from no listener to the real room.",
+      "difficulty": 2.0,
+      "sources": ["strad"]
+    },
+    {
+      "id": "check-lost",
+      "type": "choice",
+      "skills": ["arts.music.program"],
+      "prompt": "Two flutes play together. One gets lost in the middle. What helps, if they have practiced it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both stop, and argue about who was wrong.",
+          "feedback": "Now everyone knows."
+        },
+        {
+          "id": "b",
+          "text": "Both meet again at the next safe spot."
+        },
+        {
+          "id": "c",
+          "text": "The other one plays louder until the end.",
+          "feedback": "Then the lost one never gets back in."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What are safe spots for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They have fixed places where both can come in again.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-back",
+      "type": "choice",
+      "skills": ["arts.music.program"],
+      "prompt": "After a concert, Aisha notes: “Piece 3: tempo too fast, I got lost. Piece 4: silence at the end, then long applause. Talking: nobody heard me.” Which plan for the next time uses *all* of her notes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Start piece 3 slower, keep piece 4 for the end, and speak to the last row."
+        },
+        {
+          "id": "b",
+          "text": "Leave out all pieces that went wrong, play only new ones, and do not talk any more.",
+          "feedback": "Piece 4 worked very well."
+        },
+        {
+          "id": "c",
+          "text": "Practice more, and hope that it goes better.",
+          "feedback": "What exactly should she practice?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does each of the three notes ask for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each note leads to one clear change, and what worked stays.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-the-painting",
+      "type": "task",
+      "skills": ["arts.visual.body-of-work"],
+      "prompt": "Show what you know about a painting, with no hints.",
+      "explanation": "The ground is the pale layer that carries the paint. The board on the back guards the canvas from bumps. It comes on in the last step, together with the frame.",
+      "difficulty": 2.0,
+      "points": 3,
+      "goal": "Make the outer parts transparent. Look closely at the pale layer that gives the paint a good surface. Then look closely at the part that guards the canvas from bumps from behind. Last, set the step in which this part is put on.",
+      "materials": [
+        {
+          "id": "test-painting",
+          "name": "Framed painting",
+          "equipment": "study-model",
+          "model": "framed-painting"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the outer parts transparent.",
+              "action": "set",
+              "target": "test-painting",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-ground",
+              "instruction": "Look closely at the pale layer that gives the paint a good surface.",
+              "action": "inspect",
+              "target": "test-painting-ground",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It lies over the glue and below the sketch."
+            },
+            {
+              "id": "t-board",
+              "instruction": "Look closely at the part that guards the canvas from bumps from behind.",
+              "action": "inspect",
+              "target": "test-painting-board",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It is on the back of the painting."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which this part is put on.",
+              "action": "set",
+              "target": "test-painting",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 6
+              },
+              "feedback": "It is one of the last things to be done."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

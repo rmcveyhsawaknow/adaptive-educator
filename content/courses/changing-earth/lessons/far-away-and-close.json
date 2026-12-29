@@ -1,0 +1,245 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "far-away-and-close",
+  "title": "Far away, and still close",
+  "summary": "Trace how a disaster in one place reaches people in another.",
+  "skills": ["geography.environment.disasters"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-orbit",
+        "type": "choice",
+        "skills": ["science.earth.earth-orbit"],
+        "prompt": "What brings Orion back to the evening sky each winter?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Earth’s trip around the Sun"
+          },
+          {
+            "id": "b",
+            "text": "the spin of Earth",
+            "feedback": "That makes day and night."
+          },
+          {
+            "id": "c",
+            "text": "the cold air",
+            "feedback": "Cold air does not move stars."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Is it a pattern of a day or of a year?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After a year, Earth is back at the same place in its orbit.",
+        "difficulty": -0.2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A volcano, far away",
+      "body": "In April 2010, flower farms in Kenya sent thousands of workers home. The reason was a volcano in Iceland, on another continent. How can that be?",
+      "sources": ["npr-kenya", "pbs-kenya"]
+    },
+    {
+      "id": "chain",
+      "type": "image",
+      "title": "From ash to roses",
+      "image": {
+        "src": "media/ash-to-roses.svg",
+        "alt": "Five boxes with arrows: volcano in Iceland, ash in the air over Europe, planes cannot fly, roses in Kenya cannot be sold, farm workers sent home."
+      },
+      "body": "Follow the arrows. Ash from the volcano drifted over Europe. Planes could not fly. Kenya sends its roses to Europe by plane. And cut roses do not stay fresh for long.",
+      "sources": ["npr-kenya", "pbs-kenya"]
+    },
+    {
+      "id": "trade",
+      "type": "text",
+      "title": "Tied together",
+      "body": "Places are tied together. They sell things to each other, and people travel and move. So a **disaster** in one place can change prices, work or travel in another place."
+    },
+    {
+      "id": "thailand",
+      "type": "text",
+      "title": "A flood and a computer",
+      "body": "Here is another case. In 2011, a flood covered factories in Thailand for more than a month. A *hard drive* is a part that stores things in a computer. About 40 of every 100 in the world were put together there. After the flood, hard drives cost more.",
+      "sources": ["ieee-thailand"]
+    },
+    {
+      "id": "people-made",
+      "type": "text",
+      "title": "When people cause it",
+      "body": "People cause disasters, too. In 1986, there was an accident in a power plant at Chernobyl, in Ukraine. Wind carried harmful dust far away, and rain brought it down on hills in Wales. Sheep from there had to be tested before they could be moved. The last of these rules ended in 2012.",
+      "sources": ["wales-sheep", "history-sheep"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A storm destroys most of the banana farms on an island. How could that reach a child in a city far away?",
+      "work": [
+        "What does the island send to other places? Bananas.",
+        "What changes there? There are far fewer bananas to send.",
+        "What does that mean in the city? The store has fewer bananas, and they cost more."
+      ],
+      "answer": "The child finds few bananas in the store, or they cost more than before."
+    },
+    {
+      "id": "try-port",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "closed-port",
+        "type": "choice",
+        "skills": ["geography.environment.disasters"],
+        "prompt": "An earthquake breaks a large harbor. Ships from there carry most of the toy cars for a country across the sea. What will most likely happen in that country?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Its houses will fall down.",
+            "feedback": "The ground did not shake there. What came to it by ship?"
+          },
+          {
+            "id": "b",
+            "text": "Its stores will run low on toy cars."
+          },
+          {
+            "id": "c",
+            "text": "It will have more toy cars than before.",
+            "feedback": "Fewer ships can leave the broken harbor."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What came from that harbor? What happens when it cannot be sent?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The toys cannot leave the harbor. So fewer of them get to the stores across the sea.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "who-is-far",
+          "type": "choice",
+          "skills": ["geography.environment.disasters"],
+          "prompt": "A flood hits a town. Who feels it although they live *far away*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a family whose house is in the town",
+              "feedback": "They live right there."
+            },
+            {
+              "id": "b",
+              "text": "the firefighters of the town",
+              "feedback": "They work right there."
+            },
+            {
+              "id": "c",
+              "text": "a factory that waits for parts made in the town"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who does not live there, but needs something from there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The factory is not wet. But it cannot go on working without the parts.",
+          "difficulty": -0.5
+        },
+        {
+          "id": "two-factories",
+          "type": "choice",
+          "skills": ["geography.environment.disasters"],
+          "prompt": "Company A buys all its screws from one town. Company B buys them from three towns in three countries. A flood closes the factory in one of these towns. Which company is in less trouble, and why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Company B, since it can still get screws from the other towns."
+            },
+            {
+              "id": "b",
+              "text": "Company A, since it has only one town to think about.",
+              "feedback": "What if that one town is the flooded one?"
+            },
+            {
+              "id": "c",
+              "text": "Both are in the same trouble.",
+              "feedback": "How many places are left for each of them?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How many places are left for each company?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With only one source, one disaster can stop everything. With three, two are left.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "try-chain",
+      "type": "check",
+      "title": "Build a chain",
+      "item": {
+        "id": "drought-chain",
+        "type": "order",
+        "skills": ["geography.environment.disasters"],
+        "prompt": "Put this chain in order. It starts with the weather.",
+        "entries": [
+          {
+            "id": "d1",
+            "text": "For months, no rain falls on the wheat fields of a country."
+          },
+          {
+            "id": "d2",
+            "text": "The farmers there harvest little wheat."
+          },
+          {
+            "id": "d3",
+            "text": "The country sells less wheat to others."
+          },
+          {
+            "id": "d4",
+            "text": "Bread costs more in a country across the sea."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does rain have to do with wheat? What is bread made of?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each step leads to the next one. That is how a dry summer in one country reaches a bakery in another.",
+        "difficulty": 0.2
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Choose one thing in your room. Where was it made? What could happen there that you would notice here?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next comes the lab. You make rain, wash sand away and move Earth around the Sun."
+    }
+  ]
+}

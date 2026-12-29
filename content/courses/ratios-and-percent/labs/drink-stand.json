@@ -1,0 +1,356 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "drink-stand",
+  "minutes": 15,
+  "title": "The drink stand",
+  "summary": "Mix 14 cups of a drink, compare prices, and share the money.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["math.ratios.ratio-language", "math.ratios.unit-rates", "math.ratios.percent"],
+  "difficulty": 0.5,
+  "goal": "You run a stand with ginger drink at a school fair. The recipe is 3 cups of syrup for every 4 cups of water.\n\nDo the tasks in order.\n\n1. Make a first jug of 14 cups. Show on the number line how many batches that is. Then mix it: each square stands for a cup of syrup, and each circle for a cup of water. Put the right number of each on the mixing mat.\n2. Show the recipe on the graph. Syrup goes across, and water goes up. Point A shows the mix on your mat. Point B shows a bigger mix with the same taste. It has 9 cups of syrup. Find how much water it needs.\n3. You need paper cups. Put the pack with the lowest price for one cup on the chart “Best price”.\n4. Later, you have sold 36 of 45 drinks. Show on the number line what percent that is.\n5. The drinks and a cake table earned \\$60. 45% of it goes to an animal shelter. Show on the number line how many dollars that is. Then put exactly that much on the money mat.",
+  "materials": [
+    {
+      "id": "mix",
+      "name": "Mixing mat",
+      "equipment": "mat",
+      "only": true
+    },
+    {
+      "id": "syrup",
+      "name": "Cup of syrup (square)",
+      "equipment": "shape-piece",
+      "values": {
+        "sides": 4
+      },
+      "quantity": 7
+    },
+    {
+      "id": "water",
+      "name": "Cup of water (circle)",
+      "equipment": "shape-piece",
+      "values": {
+        "sides": 0
+      },
+      "quantity": 9
+    },
+    {
+      "id": "graph",
+      "name": "Graph of the mix",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 12,
+        "y-from": 0,
+        "y-to": 16,
+        "points": 2,
+        "join": 1
+      }
+    },
+    {
+      "id": "best",
+      "name": "Chart “Best price”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "pack-25",
+      "name": "25 cups for $3.50",
+      "equipment": "card"
+    },
+    {
+      "id": "pack-40",
+      "name": "40 cups for $4.80",
+      "equipment": "card"
+    },
+    {
+      "id": "pack-60",
+      "name": "60 cups for $7.80",
+      "equipment": "card"
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 100,
+        "step": 1,
+        "label-every": 20
+      }
+    },
+    {
+      "id": "money-mat",
+      "name": "Money mat",
+      "equipment": "mat",
+      "only": true
+    },
+    {
+      "id": "ten",
+      "name": "Ten-dollar bill",
+      "equipment": "bill",
+      "values": {
+        "cents": 1000
+      },
+      "quantity": 3
+    },
+    {
+      "id": "five",
+      "name": "Five-dollar bill",
+      "equipment": "bill",
+      "values": {
+        "cents": 500
+      },
+      "quantity": 1
+    },
+    {
+      "id": "one",
+      "name": "One-dollar bill",
+      "equipment": "bill",
+      "values": {
+        "cents": 100
+      },
+      "quantity": 3
+    }
+  ],
+  "stages": [
+    {
+      "id": "plan-it",
+      "title": "Plan the mix",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-batches",
+          "instruction": "One batch is 3 cups of syrup and 4 cups of water. How many batches make 14 cups? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 2
+          },
+          "hint": "How many cups are in one batch, syrup and water together?",
+          "feedback": "Count all cups of one batch, syrup *and* water. How many times does that fit into 14?"
+        }
+      ]
+    },
+    {
+      "id": "mix-it",
+      "title": "Mix the drink",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "add-syrup",
+          "instruction": "Make 14 cups of ginger drink: 3 cups of syrup for every 4 cups of water. Put the cups of syrup on the mixing mat. They are the squares.",
+          "action": "place",
+          "target": "syrup",
+          "to": "mix",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 6
+          },
+          "hint": "Each batch needs 3 cups of syrup.",
+          "feedback": "The drink needs 3 cups of syrup for every 4 cups of water, and 14 cups in all. Count both kinds again."
+        },
+        {
+          "id": "add-water",
+          "instruction": "Put the cups of water on the mixing mat. They are the circles.",
+          "action": "place",
+          "target": "water",
+          "to": "mix",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 8
+          },
+          "hint": "You need 4 cups of water in each batch.",
+          "feedback": "The drink needs 3 cups of syrup for every 4 cups of water, and 14 cups in all. Count both kinds again."
+        }
+      ]
+    },
+    {
+      "id": "graph-it",
+      "title": "Show it on the graph",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "a-across",
+          "instruction": "Point A is the mix on your mat. Syrup goes across. Move point A across.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 6
+          },
+          "hint": "Count the cups of syrup on your mat.",
+          "feedback": "Go across for the syrup and up for the water. The ratio is 3 to 4."
+        },
+        {
+          "id": "a-up",
+          "instruction": "Water goes up. Now move point A up.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 8
+          },
+          "hint": "Count the cups of water on your mat.",
+          "feedback": "Go across for the syrup and up for the water. The ratio is 3 to 4."
+        },
+        {
+          "id": "b-across",
+          "instruction": "Point B is a bigger mix with the same taste. It has 9 cups of syrup. Move point B across.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 9
+          },
+          "hint": "Syrup is the number across.",
+          "feedback": "Go across for the syrup and up for the water. The ratio is 3 to 4."
+        },
+        {
+          "id": "b-up",
+          "instruction": "How much water goes with 9 cups of syrup? Move point B up. If both mixes taste the same, the line through A and B also goes through 0.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": 12
+          },
+          "hint": "How many batches have 9 cups of syrup?",
+          "feedback": "Go across for the syrup and up for the water. The ratio is 3 to 4."
+        }
+      ]
+    },
+    {
+      "id": "buy-cups",
+      "title": "Buy paper cups",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "choose-pack",
+          "instruction": "Three packs of paper cups are on the table. Which one has the lowest price for one cup? Put it on the chart “Best price”.",
+          "action": "place",
+          "target": "pack-40",
+          "to": "best",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What does one cup cost in each pack?",
+          "feedback": "Look for the price of *one* cup. For each pack, divide the dollars by the number of cups.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "sold",
+      "title": "How much is sold?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "mark-percent",
+          "instruction": "Later, you have sold 36 of 45 drinks. What percent is that? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 80
+          },
+          "hint": "By which number can you divide both 36 and 45?",
+          "feedback": "The whole is 45 drinks, and that is 100%. What fraction of 45 is 36?"
+        }
+      ]
+    },
+    {
+      "id": "plan-share",
+      "title": "Plan the gift",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-dollars",
+          "instruction": "The drinks and a cake table earned \\$60. 45% of it goes to an animal shelter. How many dollars is that? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 27
+          },
+          "hint": "Find 10% of \\$60 first. Then find 40% and 5%.",
+          "feedback": "The whole is \\$60, and that is 100%. How much is 10% of it?"
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "title": "Share the money",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "give-tens",
+          "instruction": "Put the money for the shelter on the money mat, with as few bills as you can. Start with the ten-dollar bills.",
+          "action": "place",
+          "target": "ten",
+          "to": "money-mat",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 2
+          },
+          "hint": "How many tens fit into the amount on the number line?",
+          "feedback": "45% of \\$60 goes to the shelter. Count the money on the mat again."
+        },
+        {
+          "id": "give-five",
+          "instruction": "Now the five-dollar bill, if you need one.",
+          "action": "place",
+          "target": "five",
+          "to": "money-mat",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How much is still missing after the tens?",
+          "feedback": "45% of \\$60 goes to the shelter. Count the money on the mat again."
+        },
+        {
+          "id": "give-ones",
+          "instruction": "Put the rest on the mat in one-dollar bills.",
+          "action": "place",
+          "target": "one",
+          "to": "money-mat",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 2
+          },
+          "hint": "How much is still missing?",
+          "feedback": "45% of \\$60 goes to the shelter. Count the money on the mat again."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 15,
+    "passScore": 0.7
+  }
+}

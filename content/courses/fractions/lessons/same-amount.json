@@ -1,0 +1,222 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "same-amount",
+  "title": "Same amount, new name",
+  "summary": "Cut each part into smaller equal parts, and a fraction gets a new name.",
+  "skills": ["math.fractions.make-equivalent"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 9,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "How much is as much?",
+      "body": "Mei and Kofi each have a flatbread of the same size. Mei cuts hers into 4 equal parts and eats 3. Kofi cuts his into 8 equal parts. He wants to eat **just as much** as Mei. How many parts should he eat?"
+    },
+    {
+      "id": "two-strips",
+      "type": "image",
+      "title": "Look at the shading",
+      "image": {
+        "src": "media/three-fourths-six-eighths.svg",
+        "alt": "Two strips of the same length. The top one has 4 equal parts with 3 shaded. The bottom one has 8 equal parts with 6 shaded. The shading ends at the same place."
+      },
+      "body": "The **bottom number** says what size the parts are. The **top number** counts them. Each fourth is cut into 2 eighths, so 3 fourths cover the same length as 6 eighths."
+    },
+    {
+      "id": "rule",
+      "type": "math",
+      "title": "Multiply both numbers",
+      "tex": "\\frac{3 \\times 2}{4 \\times 2} = \\frac{6}{8}",
+      "spoken": "three times two, over four times two, equals six eighths",
+      "body": "There are 2 times as many parts, so we take 2 times as many. Fractions that name the same amount are **equivalent**.",
+      "sources": ["openstax-4-5"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Name $\\frac{2}{3}$ with twelfths.",
+      "work": [
+        "12 is 4 times 3, so each third is cut into 4 parts.",
+        "We have 2 thirds. That is $2 \\times 4 = 8$ parts."
+      ],
+      "answer": "$\\frac{2}{3}$ = $\\frac{8}{12}$"
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-fourths-to-twelfths",
+        "type": "numeric",
+        "skills": ["math.fractions.make-equivalent"],
+        "prompt": "Fill in the top number. $\\frac{3}{4}$ = $\\frac{?}{12}$",
+        "answer": 9,
+        "hints": [
+          {
+            "text": "How many twelfths are in one fourth?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each fourth is cut into 3 twelfths, so 3 fourths make $3 \\times 3 = 9$ twelfths.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": 11,
+            "feedback": "You added the same number to the top and the bottom. That changes the amount. Multiply both by the same number."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "try-half-to-sixths",
+          "type": "numeric",
+          "skills": ["math.fractions.make-equivalent"],
+          "prompt": "Fill in the top number. $\\frac{1}{2}$ = $\\frac{?}{6}$",
+          "answer": 3,
+          "hints": [
+            {
+              "text": "How many sixths fit in one half?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each half is cut into 3 sixths, so $\\frac{1}{2}$ = $\\frac{3}{6}$.",
+          "difficulty": -1.4,
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "You added the same number to the top and the bottom. That changes the amount. Multiply both by the same number."
+            }
+          ]
+        },
+        {
+          "id": "try-hundredths",
+          "type": "numeric",
+          "skills": ["math.fractions.make-equivalent"],
+          "prompt": "Fill in the bottom number. $\\frac{7}{20}$ = $\\frac{35}{?}$",
+          "answer": 100,
+          "hints": [
+            {
+              "text": "What was 7 multiplied by to make 35?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "35 is 5 times 7, so the bottom is multiplied by 5 too: $20 \\times 5 = 100$.",
+          "difficulty": 0.2,
+          "mistakes": [
+            {
+              "answer": 48,
+              "feedback": "You added the same number to the top and the bottom. That changes the amount. Multiply both by the same number."
+            }
+          ]
+        },
+        {
+          "id": "try-same-length",
+          "type": "choice",
+          "skills": ["math.fractions.equivalence"],
+          "prompt": "A strip is cut into 4 equal parts and 2 are shaded. How much of the strip is shaded?",
+          "options": [
+            {
+              "id": "a",
+              "text": "One fourth",
+              "feedback": "One part is one fourth. Here 2 parts are shaded."
+            },
+            {
+              "id": "b",
+              "text": "One half"
+            },
+            {
+              "id": "c",
+              "text": "Two halves",
+              "feedback": "Two halves would be the whole strip."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Draw the strip. Where does the shading end?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 of 4 equal parts reach the middle of the strip. $\\frac{2}{4}$ = $\\frac{1}{2}$.",
+          "difficulty": -1.8
+        }
+      ]
+    },
+    {
+      "id": "play-task",
+      "type": "text",
+      "title": "Try it with a bar",
+      "body": "Use the bar in the next step. First shade 2 of 3 parts, and see where the shading ends. Then make 6 parts. Shade more until it ends at the same place. How many parts did you shade?"
+    },
+    {
+      "id": "play",
+      "type": "widget",
+      "title": "Your bar",
+      "widget": "fraction-bar",
+      "settings": {
+        "parts": 3,
+        "max-parts": 6
+      },
+      "fallback": "Draw a bar and shade 2 of 3 equal parts. Cut each part in half. Now 4 of 6 parts are shaded, and the shaded length did not change."
+    },
+    {
+      "id": "fewer",
+      "type": "example",
+      "title": "Fewer, bigger parts",
+      "problem": "A strip has $\\frac{6}{8}$ shaded. Name it with fourths.",
+      "work": [
+        "Go the other way, and join parts. 2 eighths make 1 fourth.",
+        "6 eighths make $6 \\div 2 = 3$ fourths."
+      ],
+      "answer": "$\\frac{6}{8}$ = $\\frac{3}{4}$. Dividing both numbers by 2 gives the same answer."
+    },
+    {
+      "id": "add-or-multiply",
+      "type": "check",
+      "item": {
+        "id": "same-number-added",
+        "type": "choice",
+        "skills": ["math.fractions.make-equivalent"],
+        "prompt": "Lena adds 2 to both numbers in $\\frac{1}{2}$ and gets $\\frac{3}{4}$. Did she find an equivalent fraction?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, because she did the same to both.",
+            "feedback": "Doing the same is right for multiplying. Adding changes the amount: compare one half with three fourths."
+          },
+          {
+            "id": "b",
+            "text": "No, because $\\frac{3}{4}$ is more than $\\frac{1}{2}$."
+          },
+          {
+            "id": "c",
+            "text": "No, because the bottom number may never change.",
+            "feedback": "The bottom number can change, as long as the amount stays the same."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Draw both. Do they cover the same length?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Equivalent fractions name the same amount. $\\frac{3}{4}$ covers more than $\\frac{1}{2}$. Multiplying both numbers by 2 gives $\\frac{2}{4}$, which is the same as $\\frac{1}{2}$.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Kofi should eat 6 eighths. His plate has more pieces than Mei's. Why did he not eat more bread?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What this is for",
+      "body": "You can now give a fraction a new name. Next you will use new names to see which of two fractions is greater."
+    }
+  ]
+}

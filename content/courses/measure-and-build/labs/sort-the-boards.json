@@ -1,0 +1,233 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "sort-the-boards",
+  "minutes": 14,
+  "place": {
+    "bay": "woodworking-bench"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "title": "Sort the boards",
+  "summary": "Measure five boards, compare them with the plan and find the one that does not fit.",
+  "skills": [
+    "practical.measuring.tape-sixteenth",
+    "practical.measuring.add-measurements",
+    "practical.safety.protective-gear"
+  ],
+  "difficulty": 0,
+  "goal": "Find the length of each board to the nearest sixteenth. Set aside the one that does not match the plan. The plan needs two sides of 9 inches and two ends of $4\\frac{3}{4}$ inches.",
+  "materials": [
+    {
+      "id": "tape",
+      "name": "Tape measure",
+      "equipment": "tape-measure"
+    },
+    {
+      "id": "board-a",
+      "name": "Board A",
+      "equipment": "pine-board",
+      "values": {
+        "length": 9
+      }
+    },
+    {
+      "id": "board-b",
+      "name": "Board B",
+      "equipment": "pine-board",
+      "values": {
+        "length": 4.75
+      }
+    },
+    {
+      "id": "board-c",
+      "name": "Board C",
+      "equipment": "pine-board",
+      "values": {
+        "length": 9
+      }
+    },
+    {
+      "id": "board-d",
+      "name": "Board D",
+      "equipment": "pine-board",
+      "values": {
+        "length": 4.9375
+      }
+    },
+    {
+      "id": "board-e",
+      "name": "Board E",
+      "equipment": "pine-board",
+      "values": {
+        "length": 4.75
+      }
+    },
+    {
+      "id": "bench-vise",
+      "name": "Vise",
+      "equipment": "vise"
+    },
+    {
+      "id": "glasses",
+      "name": "Safety glasses",
+      "equipment": "safety-glasses"
+    }
+  ],
+  "stages": [
+    {
+      "id": "prepare",
+      "title": "Get ready",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "glasses-on",
+          "instruction": "Put on the safety glasses.",
+          "action": "wear",
+          "target": "glasses",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They hang at the gear wall."
+        },
+        {
+          "id": "check-tape",
+          "instruction": "Look at the tape measure. The hook should move a little, and the tape should not be bent.",
+          "action": "inspect",
+          "target": "tape",
+          "check": {
+            "type": "done"
+          }
+        }
+      ]
+    },
+    {
+      "id": "measure-boards",
+      "title": "Measure the boards",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "measure-a",
+          "instruction": "Measure board A.",
+          "action": "measure",
+          "target": "board-a",
+          "with": "tape",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 8.94,
+            "max": 9.06,
+            "unit": "in"
+          },
+          "hint": "Hook the tape on one end. Read the last whole inch, then count the sixteenths.",
+          "feedback": "Check that the hook sits tight on the end and the tape lies straight. Then count the small spaces again."
+        },
+        {
+          "id": "measure-b",
+          "instruction": "Measure board B.",
+          "action": "measure",
+          "target": "board-b",
+          "with": "tape",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 4.69,
+            "max": 4.81,
+            "unit": "in"
+          },
+          "hint": "Hook the tape on one end. Read the last whole inch, then count the sixteenths.",
+          "feedback": "Check that the hook sits tight on the end and the tape lies straight. Then count the small spaces again."
+        },
+        {
+          "id": "measure-c",
+          "instruction": "Measure board C.",
+          "action": "measure",
+          "target": "board-c",
+          "with": "tape",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 8.94,
+            "max": 9.06,
+            "unit": "in"
+          },
+          "hint": "Hook the tape on one end. Read the last whole inch, then count the sixteenths.",
+          "feedback": "Check that the hook sits tight on the end and the tape lies straight. Then count the small spaces again."
+        },
+        {
+          "id": "measure-d",
+          "instruction": "Measure board D.",
+          "action": "measure",
+          "target": "board-d",
+          "with": "tape",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 4.8775,
+            "max": 4.9975,
+            "unit": "in"
+          },
+          "hint": "Hook the tape on one end. Read the last whole inch, then count the sixteenths.",
+          "feedback": "Check that the hook sits tight on the end and the tape lies straight. Then count the small spaces again."
+        },
+        {
+          "id": "measure-e",
+          "instruction": "Measure board E.",
+          "action": "measure",
+          "target": "board-e",
+          "with": "tape",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 4.69,
+            "max": 4.81,
+            "unit": "in"
+          },
+          "hint": "Hook the tape on one end. Read the last whole inch, then count the sixteenths.",
+          "feedback": "Check that the hook sits tight on the end and the tape lies straight. Then count the small spaces again."
+        }
+      ]
+    },
+    {
+      "id": "decide",
+      "title": "Find the odd one",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-aside",
+          "instruction": "Put the board that does not match the plan into the vise. It will be cut later.",
+          "action": "place",
+          "target": "board-d",
+          "to": "bench-vise",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Keep your fingers out from between the jaws as you close them. The ends must be $4\\frac{3}{4}$ inches. That is $4\\frac{12}{16}$.",
+          "feedback": "Compare the three short boards in sixteenths. Two of them are the same."
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "bare-eyes",
+      "name": "Working in a shop without safety glasses",
+      "severity": "caution",
+      "teaching": "You are only measuring, but others in the shop may be sawing or hammering. Chips fly farther than you think. Put the glasses on when you come in.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "measure-a"
+      },
+      "sources": ["osha-3080"]
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.6,
+      "order": 0.1,
+      "safety": 0.3,
+      "time": 0
+    },
+    "targetMinutes": 14,
+    "passScore": 0.75
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-island-of-reindeer",
+  "title": "The island of reindeer",
+  "summary": "Read data about a herd, and explain what limits it.",
+  "skills": ["science.life.ecosystem-change"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "29 reindeer",
+      "body": "In 1944, 29 reindeer were set free on a lonely island near Alaska. It had thick mats of lichen to eat. Lichen is a plant-like living thing that grows very slowly. There were no **predators**, animals that hunt other animals. What do you think happened to the herd?",
+      "sources": ["gi-reindeer"]
+    },
+    {
+      "id": "graph",
+      "type": "image",
+      "title": "Up and down",
+      "image": {
+        "src": "media/reindeer.svg",
+        "alt": "A line graph. 1944: 29 reindeer. 1957: 1,350. 1963: 6,000. Then a steep fall to 42 in 1966."
+      },
+      "body": "All reindeer on the island together are a **population**: living things of one kind in one place. Read the graph. For 19 years, the population grew faster and faster. Then, within three years, it fell to 42. (The dots are real counts. The lines only join them. Most of the animals died in a single winter.)",
+      "sources": ["gi-reindeer"]
+    },
+    {
+      "id": "why-up",
+      "type": "text",
+      "title": "Why it rose",
+      "body": "Why did it grow? In 1957, a scientist found the animals fat and healthy. Food was plentiful, and nobody hunted them. With enough food, most calves live and grow up. They soon have calves of their own.",
+      "sources": ["gi-reindeer"]
+    },
+    {
+      "id": "why-down",
+      "type": "text",
+      "title": "Why it fell",
+      "body": "Why did it fall? The herd ate and trampled the lichen much faster than it could grow back. Then came a winter with extreme cold and deep snow. Thousands of hungry animals starved. The food had run short, and the winter made it worse.",
+      "sources": ["gi-reindeer"]
+    },
+    {
+      "id": "resource",
+      "type": "text",
+      "title": "What limits life",
+      "body": "Food, water, light and space are **resources**: things that living beings need and can use up. If there is plenty, a population can grow. If a resource runs short, animals **compete** for it. Each one gets less. Fewer young grow up, and the population stops growing or falls."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A pond has 60 snails and plenty of algae. Algae are tiny plant-like living things in water, and snails eat them. In a cloudy summer, only a few algae grow. What happens to the snails?",
+      "work": [
+        "Algae need light. Less light means fewer algae.",
+        "The snails compete for the algae. Each one gets less."
+      ],
+      "answer": "Probably, fewer snails grow up, and the population falls."
+    },
+    {
+      "id": "try-limit",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "deer-winter",
+        "type": "choice",
+        "skills": ["science.life.ecosystem-change"],
+        "prompt": "A forest has 80 deer and food for about 80. In spring, half of the young plants freeze. What will most likely happen?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The deer need less food from now on.",
+            "feedback": "A deer needs as much as before."
+          },
+          {
+            "id": "b",
+            "text": "Some deer starve or leave."
+          },
+          {
+            "id": "c",
+            "text": "Nothing, because the number of deer has not changed yet.",
+            "feedback": "Think of the next months. Is there enough food for all?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many deer can the forest feed now?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The food is now too little for 80. The population falls until the food is enough again.",
+        "difficulty": 0.9
+      },
+      "others": [
+        {
+          "id": "which-resource",
+          "type": "choice",
+          "skills": ["science.life.ecosystem-change"],
+          "prompt": "Many small trees stand in the shade of a few tall ones. Which resource do they lack most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "light"
+            },
+            {
+              "id": "b",
+              "text": "air",
+              "feedback": "There is enough air for all."
+            },
+            {
+              "id": "c",
+              "text": "soil",
+              "feedback": "They stand in the same soil as the tall ones."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does a tall tree take away from the ones below?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The tall trees catch most of the light. The small ones compete for the rest.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "herd-density",
+          "type": "numeric",
+          "skills": ["science.life.ecosystem-change"],
+          "prompt": "In 1963, there were 6,000 reindeer on the island. That was about 47 on each square mile. About how many square miles is the island? Round to the nearest whole number.",
+          "answer": 128,
+          "unit": "square miles",
+          "hints": [
+            {
+              "text": "How many groups of 47 are in 6,000?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6,000 ÷ 47 is about 127.7, so about 128.",
+          "difficulty": 1.35,
+          "sources": ["gi-reindeer"],
+          "mistakes": [
+            {
+              "answer": 282000,
+              "feedback": "You multiplied. Each square mile has 47 of the 6,000."
+            },
+            {
+              "answer": 127,
+              "feedback": "The decimals are .66, so round up."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "Read the graph",
+      "item": {
+        "id": "read-graph",
+        "type": "choice",
+        "skills": ["science.life.ecosystem-change"],
+        "prompt": "Look at the graph again. In which time did the herd grow by the most animals *per year*?",
+        "image": {
+          "src": "media/reindeer.svg",
+          "alt": "A line graph. 1944: 29 reindeer. 1957: 1,350. 1963: 6,000. Then a steep fall to 42 in 1966."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "1944 to 1957",
+            "feedback": "That is about 100 a year."
+          },
+          {
+            "id": "b",
+            "text": "1957 to 1963"
+          },
+          {
+            "id": "c",
+            "text": "1963 to 1966",
+            "feedback": "The herd got smaller."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where does the line rise most steeply?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It grew by 4,650 in 6 years, or 775 a year. Before, it grew by about 100 a year.",
+        "difficulty": 0.7,
+        "sources": ["gi-reindeer"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Would the herd have crashed if wolves had lived on the island? What could have been different? There is no sure answer."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A change that spreads”. The wolves are coming back."
+    }
+  ]
+}

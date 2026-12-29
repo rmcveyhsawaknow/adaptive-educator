@@ -1,0 +1,236 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "where-lines-cross",
+  "title": "Where lines cross",
+  "summary": "Solve two equations at the same time with a graph.",
+  "skills": ["math.algebra.systems"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-linear",
+        "type": "choice",
+        "skills": ["math.functions.define-functions"],
+        "prompt": "The x values are 0, 1, 2 and 3. Which y values come from a linear function?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1, 2, 4, 8",
+            "feedback": "It grows by 1, then 2, then 4."
+          },
+          {
+            "id": "b",
+            "text": "10, 7, 4, 1"
+          },
+          {
+            "id": "c",
+            "text": "0, 1, 4, 9",
+            "feedback": "These are squares. They grow by 1, then 3, then 5."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where is the change the same each time?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They go down by 3 each time.",
+        "difficulty": 1.2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Which pool is cheaper?",
+      "body": "Pool A costs \\$8 for a card and \\$2 for each visit. Pool B has no card, and each visit costs \\$4. Which one is cheaper? Your friend says “A”, and you say “B”. Can you both be right?"
+    },
+    {
+      "id": "cross",
+      "type": "image",
+      "title": "The crossing point",
+      "image": {
+        "src": "media/cross.svg",
+        "alt": "Two lines. A starts at 8 and is less steep. B starts at 0. They cross at 4 and 16."
+      },
+      "body": "Let x be the visits and y the dollars. Then $y = 2x + 8$ and $y = 4x$. The lines cross at (4, 16): 4 visits cost \\$16 at both pools. For fewer visits, B is cheaper. For more, A is."
+    },
+    {
+      "id": "system",
+      "type": "text",
+      "title": "True for both",
+      "body": "Two equations with the same two variables are a **system of equations**. A solution is a pair that makes *both* of them true. (4, 16) lies on both lines: 2 × 4 + 8 = 16, and 4 × 4 = 16. (1, 4) lies only on line B, so it is not a solution.",
+      "sources": ["os-systems"]
+    },
+    {
+      "id": "none",
+      "type": "image",
+      "title": "None or infinitely many",
+      "image": {
+        "src": "media/parallel.svg",
+        "alt": "Two lines side by side with the same slope. They never meet."
+      },
+      "body": "These two lines have the same slope and different starts. They never meet, so there is no solution. If both equations describe the *same* line, every point on it is a solution. In all other cases, there is exactly one."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How many solutions does this system have? $y = 3x - 2$ and $2y = 6x + 8$.",
+      "work": [
+        "Write the second one in the same form. Divide by 2: $y = 3x + 4$.",
+        "Both slopes are 3. The starts are −2 and 4."
+      ],
+      "answer": "None. The lines are parallel."
+    },
+    {
+      "id": "try-count",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "count-solutions",
+        "type": "choice",
+        "skills": ["math.algebra.systems"],
+        "prompt": "How many solutions does this system have? $y = 4x + 1$ and $y = 1 - 4x$.",
+        "options": [
+          {
+            "id": "a",
+            "text": "none",
+            "feedback": "The slopes are 4 and −4. Are these the same?"
+          },
+          {
+            "id": "b",
+            "text": "exactly one"
+          },
+          {
+            "id": "c",
+            "text": "infinitely many",
+            "feedback": "They have the same start, but not the same slope."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Compare the slopes first, then the starts.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both lines go through (0, 1). Then one goes up and the other goes down.",
+        "difficulty": 1.5
+      },
+      "others": [
+        {
+          "id": "is-solution",
+          "type": "choice",
+          "skills": ["math.algebra.systems"],
+          "prompt": "Which pair is a solution of $y = x + 4$ and $y = 3x$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "(1, 5)",
+              "feedback": "It fits the first one. But 3 × 1 is not 5."
+            },
+            {
+              "id": "b",
+              "text": "(3, 9)",
+              "feedback": "It fits the second one. But 3 + 4 is not 9."
+            },
+            {
+              "id": "c",
+              "text": "(2, 6)"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Put x and y into *both* equations.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 + 4 = 6, and 3 × 2 = 6. It makes both true.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "make-parallel",
+          "type": "numeric",
+          "skills": ["math.algebra.systems"],
+          "prompt": "The system $y = mx + 5$ and $3y = 6x - 9$ has no solution. What is m?",
+          "answer": 2,
+          "hints": [
+            {
+              "text": "Divide the second equation by 3.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The second one is $y = 2x - 3$. Parallel lines have the same slope.",
+          "difficulty": 1.8,
+          "mistakes": [
+            {
+              "answer": 6,
+              "feedback": "First divide by 3, so that y stands alone."
+            },
+            {
+              "answer": -3,
+              "feedback": "That is where the second line starts."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "Read the solution",
+      "item": {
+        "id": "read-cross",
+        "type": "choice",
+        "skills": ["math.algebra.systems"],
+        "prompt": "What is the solution of the system in the picture?",
+        "image": {
+          "src": "media/test-cross.svg",
+          "alt": "Two lines on a grid. One goes up to the right, one goes down. They cross on the x-axis, one step to the left of zero."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "(−1, 0)"
+          },
+          {
+            "id": "b",
+            "text": "(0, −1)",
+            "feedback": "You mixed up the two numbers. Across comes first."
+          },
+          {
+            "id": "c",
+            "text": "(0, 1)",
+            "feedback": "There, one of the lines meets the y-axis. Look for the crossing."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Where do the lines cross? Read across first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The lines cross 1 to the left of zero, on the x-axis.",
+        "difficulty": 1.2
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "You read a crossing point from a drawing: “about (2.3, 7)”. How can you test if it is exactly right?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Swap it in”. You will find the crossing point without a drawing."
+    }
+  ]
+}

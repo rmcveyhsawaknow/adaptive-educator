@@ -1,0 +1,201 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "slide-flip-turn",
+  "title": "Slide, flip, turn",
+  "summary": "Move figures on a grid, and say where their corners land.",
+  "skills": ["math.geometry.transformations"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Your name in the mirror",
+      "body": "Write your name on paper, and hold it up to a mirror. The letters look strange! What does a mirror do to a shape? And what does it leave as it is?"
+    },
+    {
+      "id": "moves",
+      "type": "image",
+      "title": "Three moves",
+      "image": {
+        "src": "media/moves.svg",
+        "alt": "Four equal triangles on a grid, one in each quarter: start, flip, half turn and slide."
+      },
+      "body": "Look at the triangle “start”. There are three ways to move it. A slide is a **translation**. A flip over a line is a **reflection**. A turn around a point is a **rotation**. The figure that you get is called the **image**."
+    },
+    {
+      "id": "same",
+      "type": "text",
+      "title": "What stays the same",
+      "body": "Measure the sides and the angles before and after. Nothing changes! Each side keeps its length, and each angle keeps its size. Parallel sides stay parallel. Only the place or the direction is new."
+    },
+    {
+      "id": "numbers",
+      "type": "text",
+      "title": "What the numbers do",
+      "body": "Look at the corner (4, 1) of “start”. Slide it 5 down: (4, −4). Only the second number changes. Flip it over the y-axis: (−4, 1). The first number changes its sign. Give it a half turn around (0, 0): (−4, −1). Both signs change. A quarter turn to the left (**counterclockwise**) makes (−1, 4): the numbers trade places, and the new first one changes its sign."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A corner of a triangle is at (2, 5). Slide the triangle 3 to the left and 4 down. Then flip it over the x-axis. Where does the corner land?",
+      "work": [
+        "3 to the left: 2 − 3 = −1. 4 down: 5 − 4 = 1. Now it is at (−1, 1).",
+        "The x-axis goes left and right. So up and down trade places: (−1, −1)."
+      ],
+      "answer": "(−1, −1)"
+    },
+    {
+      "id": "try-slide",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "slide-point",
+        "type": "choice",
+        "skills": ["math.geometry.transformations"],
+        "prompt": "A corner is at (−3, 4). The figure slides 5 to the right and 6 down. Then it is flipped over the y-axis. Where does the corner land?",
+        "options": [
+          {
+            "id": "a",
+            "text": "(2, −2)",
+            "feedback": "That is after the slide. Now flip it."
+          },
+          {
+            "id": "b",
+            "text": "(−2, −2)"
+          },
+          {
+            "id": "c",
+            "text": "(2, 2)",
+            "feedback": "That is a flip over the x-axis."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Do one move at a time.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After the slide, it is at (2, −2). A flip over the y-axis changes the sign of the first number.",
+        "difficulty": 1.2
+      },
+      "others": [
+        {
+          "id": "what-changes",
+          "type": "choice",
+          "skills": ["math.geometry.transformations"],
+          "prompt": "You turn a figure around a point. What changes?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the size of its angles",
+              "feedback": "A turn does not bend anything."
+            },
+            {
+              "id": "b",
+              "text": "the length of its sides",
+              "feedback": "A turn does not stretch anything."
+            },
+            {
+              "id": "c",
+              "text": "the direction it points"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Turn a book on your table. What is different?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Lengths and angles stay the same in every slide, flip and turn.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "quarter-turn",
+          "type": "choice",
+          "skills": ["math.geometry.transformations"],
+          "prompt": "The point (3, 2) makes a quarter turn to the left, counterclockwise, around (0, 0). Where does it land?",
+          "options": [
+            {
+              "id": "a",
+              "text": "(−2, 3)"
+            },
+            {
+              "id": "b",
+              "text": "(2, −3)",
+              "feedback": "That is a quarter turn to the right."
+            },
+            {
+              "id": "c",
+              "text": "(−3, −2)",
+              "feedback": "That is a half turn."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Sketch it. In which quarter of the grid does it land?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The numbers trade places, and the new first one changes its sign.",
+          "difficulty": 1.6
+        }
+      ]
+    },
+    {
+      "id": "try-which",
+      "type": "check",
+      "title": "Which move?",
+      "item": {
+        "id": "which-move",
+        "type": "choice",
+        "skills": ["math.geometry.transformations"],
+        "prompt": "Which move takes triangle A to triangle B?",
+        "image": {
+          "src": "media/which-move.svg",
+          "alt": "Two triangles. A has corners at 1 and 1, 5 and 1, 5 and 3. B has corners at 1 and −1, 5 and −1, 5 and −3."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "a half turn around (0, 0)",
+            "feedback": "Then B would be on the left side."
+          },
+          {
+            "id": "b",
+            "text": "a slide down",
+            "feedback": "Then B would not be upside down."
+          },
+          {
+            "id": "c",
+            "text": "a flip over the x-axis"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Compare the corner (5, 3) with its image.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each corner of A is above the x-axis. Its image is just as far below.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Try it",
+      "body": "Flip a figure over the y-axis, and then flip the image over the x-axis. Which single move does the same?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Same shape, new size”. What happens when you make a figure larger?"
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "build-the-argument",
+  "title": "Build the argument",
+  "summary": "State a claim, support it, and be fair to the other side.",
+  "skills": ["ela.writing.argument"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-source-named",
+        "type": "choice",
+        "skills": ["ela.writing.research"],
+        "prompt": "Amina writes: “Coral reefs are home to a very large part of all sea life. I read this somewhere and put it in my own words.” What does the text still need?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The name of the source"
+          },
+          {
+            "id": "b",
+            "text": "Quotation marks around the sentence",
+            "feedback": "These are for the exact words of a writer. Whose words are these?"
+          },
+          {
+            "id": "c",
+            "text": "Nothing, since the words are new",
+            "feedback": "The words are new. Is the idea the student’s own?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How could a reader check this fact?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "New words are not enough. The idea comes from a source, so the reader should know which one.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Yes! No! Yes!",
+      "body": "“We need trees at the bus stops!” “No, we do not!” “Yes, we do!” Nobody will change their mind this way. What would *you* have to hear before you agreed?"
+    },
+    {
+      "id": "plan",
+      "type": "image",
+      "title": "The plan",
+      "image": {
+        "src": "media/argument-plan.svg",
+        "alt": "A plan with five boxes. Claim. Reason 1 with evidence. Reason 2 with evidence. The other side with your answer. Ending."
+      },
+      "body": "An argument is not a fight. It is a text that wants to convince with reasons. Most of them have these parts."
+    },
+    {
+      "id": "claim",
+      "type": "text",
+      "title": "The claim",
+      "body": "Start with a claim: what should your reader accept or do? “Trees grow in many cities” is a fact, and nobody will disagree. “Our city should plant trees at its bus stops” is a claim. It is clear, and someone could say no.",
+      "sources": ["unc-argument"]
+    },
+    {
+      "id": "support",
+      "type": "text",
+      "title": "Reasons and evidence",
+      "body": "Then give **reasons**, one at a time. Put the evidence right after the reason that it supports. Name the source as you go: “According to the EPA ...”. Evidence without a reason leaves the reader asking: so what?",
+      "sources": ["unc-argument"]
+    },
+    {
+      "id": "other-side",
+      "type": "text",
+      "title": "Be fair to the other side",
+      "body": "Someone will disagree. Say so, and be fair. What they say against you is called a **counterclaim**. Say it in a way they would agree with: “Trees cost money, and their roots can break sidewalks.” Then answer it. You can show that the problem is small, or that it can be solved. You can also agree in part: “That is true, so the city should choose the places with care.”",
+      "sources": ["unc-argument", "epa-ch2"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "An argument in five parts",
+      "problem": "Write a short argument for trees at bus stops.",
+      "work": [
+        "*Claim:* Our city should plant trees at its bus stops.",
+        "*Reason 1 and evidence:* Trees make a hot day easier to bear. In Melbourne, people in the shade of street trees took up much less heat, a researcher there reports.",
+        "*Reason 2 and evidence:* They can be worth their price. In a study of five US cities, the estimated gain was higher than the cost in each city.",
+        "*Other side and answer:* Roots can break sidewalks. That is true, so the city should plan enough room for them.",
+        "*Ending:* A few trees will not cool a whole city. But they can give shade to people who have to wait."
+      ],
+      "answer": "Each part has its job. Why not use the 3 °F of the EPA for reason 1? That number is about forests, not about a few trees at a bus stop.",
+      "sources": ["rahman", "mcpherson", "epa-ch2"]
+    },
+    {
+      "id": "try-answer",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "match-evidence",
+        "type": "choice",
+        "skills": ["ela.writing.argument"],
+        "prompt": "Reason: “A later start would help students to arrive on time.” Which evidence belongs right after this reason?",
+        "options": [
+          {
+            "id": "a",
+            "text": "In a survey, most students said that they like to sleep longer on school days.",
+            "feedback": "That is about what they like. What is the reason about?"
+          },
+          {
+            "id": "b",
+            "text": "The school has 620 students and 41 teachers.",
+            "feedback": "That describes the school. What is the reason about?"
+          },
+          {
+            "id": "c",
+            "text": "After Hill School did this, late arrivals fell from 50 to 20 a week."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What would you have to count to support this reason?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The reason is about arriving on time, and the evidence counts exactly that.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "find-claim",
+          "type": "choice",
+          "skills": ["ela.writing.argument"],
+          "prompt": "Which sentence is a **claim** that you could argue for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The signs in our town should have been renewed in 2020, says the mayor’s office.",
+              "feedback": "That reports what an office says. Can you look it up?"
+            },
+            {
+              "id": "b",
+              "text": "Our town needs signs in more than one language."
+            },
+            {
+              "id": "c",
+              "text": "Many towns have signs in more than one language.",
+              "feedback": "You can count them. Would anyone disagree?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which sentence could someone say no to, with good reasons?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It says what should be done, and people can have different views on it.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "instrument-answer",
+          "type": "choice",
+          "skills": ["ela.writing.argument"],
+          "prompt": "Claim: “Our school should lend out musical instruments.” Counterclaim: “Students will damage them.” Which answer is fair **and** strong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“People who say this just do not like music.”",
+              "feedback": "That is about the people. What about the damage?"
+            },
+            {
+              "id": "b",
+              "text": "“That will never happen, since our students are careful.”",
+              "feedback": "Can you promise that? Would someone who worries believe it?"
+            },
+            {
+              "id": "c",
+              "text": "“The instruments are made of wood and brass.”",
+              "feedback": "That is true. Does it answer the worry?"
+            },
+            {
+              "id": "d",
+              "text": "“That can happen. A small fee could pay for repairs.”"
+            }
+          ],
+          "answer": "d",
+          "hints": [
+            {
+              "text": "Which answer would help someone who has this worry?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It takes the worry seriously and shows how to solve the problem.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "You know a good point against your own claim. Why is it better to write about it than to hide it?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The parts are ready. Next, you join them so that a reader can follow."
+    }
+  ]
+}

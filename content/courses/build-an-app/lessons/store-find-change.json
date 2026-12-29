@@ -1,0 +1,321 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "store-find-change",
+  "title": "Store, find, change",
+  "summary": "Go through a table, change one fact, and pick the structure that suits the questions.",
+  "skills": ["computing.programming.data-structures"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-structure",
+        "type": "choice",
+        "skills": ["computing.programming.data-structures"],
+        "prompt": "An app should turn a postal code into the name of a town. Which structure is the natural choice?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a list of town names in the order of the alphabet",
+            "feedback": "How would you get from a postal code to a position?"
+          },
+          {
+            "id": "b",
+            "text": "a dictionary"
+          },
+          {
+            "id": "c",
+            "text": "one variable for each town",
+            "feedback": "There are thousands of towns."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do you have, and what do you want?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The postal code is the key, and the town is the value.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A trip for nothing",
+      "body": "The backpack M2 was picked up yesterday. But the app still says that it is here. Its owner’s brother makes a trip of two hours for nothing. Storing data is easy. Keeping it *true* is the hard part."
+    },
+    {
+      "id": "find",
+      "type": "image",
+      "title": "Ask a question",
+      "image": {
+        "src": "media/still-here.svg",
+        "alt": "Code. 1: for t in things: 2 (indented): if not t[\"gone\"]: 3 (indented twice): print(t[\"tag\"])."
+      },
+      "body": "Here is the table from the last lesson again: K7 and P9 are still here, and M2 is gone. This loop goes through all records. It shows the tag of each thing that is *not* gone: K7 and P9. You can ask about any fact in this way."
+    },
+    {
+      "id": "change",
+      "type": "image",
+      "title": "Change one fact",
+      "image": {
+        "src": "media/change.svg",
+        "alt": "Code. 1: for t in things: 2 (indented): if t[\"tag\"] == \"K7\": 3 (indented twice): t[\"gone\"] = True."
+      },
+      "body": "To change a fact, find its record first. Then store a new value. The other facts of K7 stay as they were, and so do the other records."
+    },
+    {
+      "id": "missing",
+      "type": "text",
+      "title": "What if it is not there?",
+      "body": "What if the tag is not there? `found[\"X1\"]` stops the program with a *KeyError*. So ask first: `if tag in found:`. Or use `found.get(tag)`, which gives back `None` when there is nothing. People make typing mistakes all the time. A good app expects them.",
+      "sources": ["py-data"]
+    },
+    {
+      "id": "trade",
+      "type": "text",
+      "title": "No structure wins every time",
+      "body": "Every choice has a price.\n\n- A *list of records* can answer any question. But the program must look at record after record.\n- A *dictionary of records*, with the tag as the key, finds one tag at once. For all other questions, it must still go through everything.\n\nSo choose for the question that comes up most often.",
+      "sources": ["py-time"]
+    },
+    {
+      "id": "once",
+      "type": "text",
+      "title": "One fact, one place",
+      "body": "Keep each fact in *one* place. If the app stores “gone” in two lists, someone will change one of them and forget the other. Then nobody knows which one is right."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A library in Ghana lends 6,000 books. At the desk, staff scan a book number 400 times a day. Once a month, they list all books that are late. Which structure? (This example is made up.)",
+      "work": [
+        "What comes up most often? Finding one book by its number, 400 times a day.",
+        "So: a dictionary with the book number as the key. The value is a record with title, borrower and due day.",
+        "And the late list? A loop through all 6,000 records. That is slower, but it runs once a month."
+      ],
+      "answer": "A dictionary of records. The frequent question is fast, and the rare one still works."
+    },
+    {
+      "id": "try-loop",
+      "type": "check",
+      "title": "Follow the loop",
+      "item": {
+        "id": "count-gone",
+        "type": "numeric",
+        "skills": ["computing.programming.data-structures"],
+        "prompt": "The table has three records. K7 came on day 3, M2 on day 3, and P9 on day 5. What does the program show?",
+        "image": {
+          "src": "media/count-day.svg",
+          "alt": "Code. 1: n = 0. 2: for t in things: 3 (indented): if t[\"day\"] == 3: 4 (indented twice): n = n + 1. 5: print(n)."
+        },
+        "answer": 2,
+        "hints": [
+          {
+            "text": "For each record, is the day 3?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The program counts the records with day 3. These are K7 and M2.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "The loop runs three times, but when does n grow?"
+          },
+          {
+            "answer": 6,
+            "feedback": "The program adds 1 each time, and not the day."
+          },
+          {
+            "answer": 1,
+            "feedback": "More than one thing came on day 3."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "one-fact",
+          "type": "choice",
+          "skills": ["computing.programming.data-structures"],
+          "prompt": "`t` is the record of a lost phone. How do you read the day on which it was found?",
+          "options": [
+            {
+              "id": "a",
+              "text": "`t[0]`",
+              "feedback": "A record has names for its facts, and not positions."
+            },
+            {
+              "id": "b",
+              "text": "`day[\"t\"]`",
+              "feedback": "What is the name of the record, and what is the fact?"
+            },
+            {
+              "id": "c",
+              "text": "`t[\"day\"]`"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one is the record?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "First the record, then the name of the fact in brackets.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "safe-ask",
+          "type": "choice",
+          "skills": ["computing.programming.data-structures"],
+          "prompt": "A user types a tag. `found[tag]` works in all tests, but the app stops for some users. What is the best fix?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tell users to type better.",
+              "feedback": "Mistakes will still happen, and the app will still stop."
+            },
+            {
+              "id": "b",
+              "text": "Check `if tag in found:` first."
+            },
+            {
+              "id": "c",
+              "text": "Store the data in a list.",
+              "feedback": "Then the app still has to deal with a tag that is not there."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "For which tags does it stop?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Then the app can say “We do not have this tag”, and it goes on.",
+          "difficulty": 2.2,
+          "sources": ["py-data"]
+        }
+      ]
+    },
+    {
+      "id": "try-often",
+      "type": "check",
+      "title": "Choose for the question",
+      "item": {
+        "id": "most-often",
+        "type": "choice",
+        "skills": ["computing.programming.data-structures"],
+        "prompt": "A bus app stores 3,000 stops. Almost every question is “What is the name of stop 4471?” What fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a dictionary with the stop number as the key"
+          },
+          {
+            "id": "b",
+            "text": "a list of records in the order in which stops were built",
+            "feedback": "The app would look at stop after stop."
+          },
+          {
+            "id": "c",
+            "text": "a dictionary with the name as the key",
+            "feedback": "You have the number, and not the name."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What do you have when you ask?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The number is what you have, and it is different for each stop.",
+        "difficulty": 1.7,
+        "sources": ["py-time"]
+      },
+      "others": [
+        {
+          "id": "three-actions",
+          "type": "match",
+          "skills": ["computing.programming.data-structures"],
+          "prompt": "`d` is a dictionary. Match each line with what it does.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "`d[\"K7\"] = 3`",
+              "right": "stores a value"
+            },
+            {
+              "id": "p2",
+              "left": "`print(d[\"K7\"])`",
+              "right": "reads a value"
+            },
+            {
+              "id": "p3",
+              "left": "`del d[\"K7\"]`",
+              "right": "takes the key and its value out"
+            }
+          ],
+          "hints": [
+            {
+              "text": "In which line does something go in?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "An equals sign stores. `del` is short for *delete*.",
+          "difficulty": 1.25,
+          "sources": ["py-data"]
+        },
+        {
+          "id": "two-copies",
+          "type": "choice",
+          "skills": ["computing.programming.data-structures"],
+          "prompt": "An app keeps phone numbers in the list “students” and again in the list “team”. Ivo gets a new number. What is the best plan?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Change it in both lists each time.",
+              "feedback": "One day, someone forgets one of them."
+            },
+            {
+              "id": "b",
+              "text": "Delete the older list every week.",
+              "feedback": "The other data in it would be lost."
+            },
+            {
+              "id": "c",
+              "text": "Keep it once, and store only his ID in the team."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What goes wrong when a fact is stored twice?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With his ID, the app finds the number in the one place where it is stored.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "When data gets old",
+      "body": "Where have you seen data that was no longer true: an old address, a wrong opening time? What did it cost someone?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “How many looks?” Two ways to search, and one is far ahead."
+    }
+  ]
+}

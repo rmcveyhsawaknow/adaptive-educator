@@ -1,0 +1,279 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "hard-to-stop",
+  "title": "Hard to stop",
+  "summary": "Calculate momentum, and link its change to force and time.",
+  "skills": ["science.forces.momentum"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-net",
+        "type": "numeric",
+        "skills": ["science.forces.newtons-second"],
+        "prompt": "A boat of 200 kg is pushed by its motor with 500 N. The water holds back 380 N. What is its acceleration?",
+        "answer": 0.6,
+        "unit": "m/s²",
+        "hints": [
+          {
+            "text": "Net force first. Then divide by the mass.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "500 − 380 = 120 N, and 120 ÷ 200 = 0.6.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 2.5,
+            "feedback": "You left out the water."
+          },
+          {
+            "answer": 4.4,
+            "feedback": "The water works against the motor. Subtract."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Which one would you catch?",
+      "body": "A bowling ball rolls toward you at walking speed. A tennis ball flies at the same speed. Which one would you rather stop? And what if the tennis ball were a hundred times as fast?"
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Mass times velocity",
+      "image": {
+        "src": "media/momentum-table.svg",
+        "alt": "Table. Cyclist and bike: 80 kg, 5 m/s. Baseball: 0.15 kg, 40 m/s. Truck: 8,000 kg, 0.5 m/s."
+      },
+      "body": "How hard it is to stop something depends on two things: its mass and its velocity. Multiply them, and you get the **momentum**:\n\n**momentum = mass × velocity**, or p = m × v\n\nThe unit is kg·m/s. The cyclist with the bike has 80 × 5 = 400 kg·m/s. Momentum also has a direction. We count one direction as plus and the other one as minus.",
+      "sources": ["os-impulse"]
+    },
+    {
+      "id": "try-momentum",
+      "type": "check",
+      "title": "Compare them",
+      "item": {
+        "id": "most-momentum",
+        "type": "choice",
+        "skills": ["science.forces.momentum"],
+        "prompt": "Which one in the table has the most momentum?",
+        "image": {
+          "src": "media/momentum-table.svg",
+          "alt": "Table. Cyclist and bike: 80 kg, 5 m/s. Baseball: 0.15 kg, 40 m/s. Truck: 8,000 kg, 0.5 m/s."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "the baseball, because it is by far the fastest",
+            "feedback": "Multiply: 0.15 × 40."
+          },
+          {
+            "id": "b",
+            "text": "the truck, although it only crawls"
+          },
+          {
+            "id": "c",
+            "text": "the cyclist, because 5 m/s with a person is a lot",
+            "feedback": "80 × 5 is 400. What about the truck?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Multiply mass and speed for each one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Truck: 4,000. Cyclist: 400. Baseball: 6 kg·m/s.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "dog-momentum",
+          "type": "numeric",
+          "skills": ["science.forces.momentum"],
+          "prompt": "A 25 kg dog runs at 8 m/s. What is its momentum?",
+          "answer": 200,
+          "unit": "kg·m/s",
+          "hints": [
+            {
+              "text": "Multiply mass and speed.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "25 × 8 = 200.",
+          "difficulty": 1.85,
+          "mistakes": [
+            {
+              "answer": 3.125,
+              "feedback": "Multiply, and do not divide."
+            },
+            {
+              "answer": 33,
+              "feedback": "Multiply, and do not add."
+            }
+          ]
+        },
+        {
+          "id": "bounce-change",
+          "type": "numeric",
+          "skills": ["science.forces.momentum"],
+          "prompt": "A 0.5 kg ball hits a wall at 6 m/s. It bounces straight back at 4 m/s. By how much did its momentum change?",
+          "answer": 5,
+          "unit": "kg·m/s",
+          "hints": [
+            {
+              "text": "Count one direction as plus, and the other one as minus.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It was +3 and is now −2. From +3 to −2 is a change of 5.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 1,
+              "feedback": "You subtracted the sizes. But the direction has turned around."
+            },
+            {
+              "answer": 3,
+              "feedback": "This is the momentum before. It would be the change if the ball just stopped."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "impulse",
+      "type": "text",
+      "title": "Force times time",
+      "body": "How do you change a momentum? With a net force that acts for some time. Net force times time is called **impulse**:\n\n**net force × time = change in momentum**\n\nThis is Newton’s second law in other clothes. A small force for a long time can do the same as a large force for a short time.",
+      "sources": ["os-impulse"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A tennis player hits a ball of 0.06 kg that was standing still in the air. It leaves at 50 m/s. The racket touches it for 0.005 seconds. What is the *mean force*, which is the average force during the hit?",
+      "work": [
+        "Change in momentum: 0.06 × 50 = 3 kg·m/s.",
+        "Force × 0.005 = 3.",
+        "Force = 3 ÷ 0.005 = 600."
+      ],
+      "answer": "600 N. That is about the weight of a 60 kg person, for a tiny moment.",
+      "sources": ["os-impulse"]
+    },
+    {
+      "id": "try-impulse",
+      "type": "check",
+      "title": "Stop the bike",
+      "item": {
+        "id": "bike-brake",
+        "type": "numeric",
+        "skills": ["science.forces.momentum"],
+        "prompt": "A cyclist and bike have a mass of 80 kg and ride at 6 m/s. The brakes stop them in 4 seconds. What is the mean force of the brakes?",
+        "answer": 120,
+        "unit": "N",
+        "hints": [
+          {
+            "text": "How much momentum must go? Then divide by the time.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "80 × 6 = 480, and 480 ÷ 4 = 120.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 480,
+            "feedback": "This is the momentum. How long does it take to lose it?"
+          },
+          {
+            "answer": 1920,
+            "feedback": "Divide by the time, and do not multiply."
+          },
+          {
+            "answer": 20,
+            "feedback": "You divided the *mass* by the time. What about the speed?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "easy-impulse",
+          "type": "numeric",
+          "skills": ["science.forces.momentum"],
+          "prompt": "A net force of 30 N pushes a sled for 5 seconds. By how much does its momentum change?",
+          "answer": 150,
+          "unit": "kg·m/s",
+          "hints": [
+            {
+              "text": "Force times time.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "30 × 5 = 150.",
+          "difficulty": 1.85,
+          "mistakes": [
+            {
+              "answer": 6,
+              "feedback": "Multiply, and do not divide."
+            },
+            {
+              "answer": 35,
+              "feedback": "Multiply, and do not add."
+            }
+          ]
+        },
+        {
+          "id": "half-time",
+          "type": "choice",
+          "skills": ["science.forces.momentum"],
+          "prompt": "Two identical cars stop from the same speed. Car A takes 5 seconds, and car B takes 0.1 seconds. How do the *momentum changes* and the mean *forces* compare?",
+          "options": [
+            {
+              "id": "a",
+              "text": "B has 50 times the change and 50 times the force.",
+              "feedback": "Both had the same momentum, and both end at zero."
+            },
+            {
+              "id": "b",
+              "text": "Both have the same change and the same force.",
+              "feedback": "The time is very different."
+            },
+            {
+              "id": "c",
+              "text": "Both have the same change, but B has 50 times the force."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do both cars lose? In what time?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The same momentum is lost in a time that is 50 times shorter.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Bend your knees",
+      "body": "A long-jumper lands in sand, and bends both knees. Someone who jumps off a wall does the same. Say it with “momentum”, “time” and “force”.",
+      "sources": ["os-impulse"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Nothing lost in a crash”. When two things hit each other, where does the momentum go?"
+    }
+  ]
+}

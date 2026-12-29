@@ -1,0 +1,281 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "market-stall",
+  "minutes": 15,
+  "title": "The market stall",
+  "summary": "Find the heaviest and the lightest bag, build a weight from blocks, and pay the exact price.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["math.place-value.decimals-read", "math.place-value.decimals-operate"],
+  "difficulty": -0.1,
+  "goal": "You help at a market stall. First, put the card of the heaviest bag of nuts on the chart “Heaviest”. Put the card of the lightest bag on “Lightest”. Next, someone buys 0.8 kilograms of rice and 0.65 kilograms of beans. Show with blocks on the scale mat how much that is in all. The large square is 1 kilogram, a rod is 0.1, and a small cube is 0.01. Use as few blocks as you can. Last, buy 4 pears for $0.70 each. Put the exact price on the money mat, with as few bills and coins as you can.",
+  "materials": [
+    {
+      "id": "heaviest",
+      "name": "Chart “Heaviest”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "lightest",
+      "name": "Chart “Lightest”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "bag-605",
+      "name": "Bag: 0.605 kg",
+      "equipment": "card"
+    },
+    {
+      "id": "bag-7",
+      "name": "Bag: 0.7 kg",
+      "equipment": "card"
+    },
+    {
+      "id": "bag-08",
+      "name": "Bag: 0.08 kg",
+      "equipment": "card"
+    },
+    {
+      "id": "bag-64",
+      "name": "Bag: 0.64 kg",
+      "equipment": "card"
+    },
+    {
+      "id": "scale-mat",
+      "name": "Scale mat",
+      "equipment": "mat",
+      "only": true
+    },
+    {
+      "id": "one",
+      "name": "Large square, 1 kg",
+      "equipment": "base-ten",
+      "values": {
+        "cubes": 100,
+        "value": 1
+      },
+      "quantity": 2
+    },
+    {
+      "id": "tenth",
+      "name": "Rod, 0.1 kg",
+      "equipment": "base-ten",
+      "values": {
+        "cubes": 10,
+        "value": 0.1
+      },
+      "quantity": 6
+    },
+    {
+      "id": "hundredth",
+      "name": "Small cube, 0.01 kg",
+      "equipment": "base-ten",
+      "values": {
+        "cubes": 1,
+        "value": 0.01
+      },
+      "quantity": 7
+    },
+    {
+      "id": "money-mat",
+      "name": "Money mat",
+      "equipment": "mat",
+      "only": true
+    },
+    {
+      "id": "dollar",
+      "name": "Dollar bill",
+      "equipment": "bill",
+      "values": {
+        "cents": 100
+      },
+      "quantity": 3
+    },
+    {
+      "id": "quarter",
+      "name": "Quarter, $0.25",
+      "equipment": "coin",
+      "values": {
+        "cents": 25
+      },
+      "quantity": 4
+    },
+    {
+      "id": "dime",
+      "name": "Dime, $0.10",
+      "equipment": "coin",
+      "values": {
+        "cents": 10
+      },
+      "quantity": 2
+    },
+    {
+      "id": "nickel",
+      "name": "Nickel, $0.05",
+      "equipment": "coin",
+      "values": {
+        "cents": 5
+      },
+      "quantity": 2
+    }
+  ],
+  "stages": [
+    {
+      "id": "compare",
+      "title": "Compare the bags",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-heaviest",
+          "instruction": "Which bag of nuts is the heaviest? Put its card on the chart “Heaviest”.",
+          "action": "place",
+          "target": "bag-7",
+          "to": "heaviest",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare the tenths first.",
+          "feedback": "Compare the four bags again, place by place from the left. Take this card off, and try another one.",
+          "find": true
+        },
+        {
+          "id": "put-lightest",
+          "instruction": "Which bag of nuts is the lightest? Put its card on the chart “Lightest”.",
+          "action": "place",
+          "target": "bag-08",
+          "to": "lightest",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which bag has no tenths?",
+          "feedback": "Compare the four bags again, place by place from the left. Take this card off, and try another one.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "weigh",
+      "title": "Add the weights",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "lay-one",
+          "instruction": "0.8 kg of rice and 0.65 kg of beans: how much is that in all? Put the whole kilograms on the scale mat.",
+          "action": "place",
+          "target": "one",
+          "to": "scale-mat",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "8 tenths and 6 tenths are 14 tenths. How many wholes are in there?",
+          "feedback": "Add 0.80 and 0.65 again. Then count the large squares, the rods and the small cubes on the mat. Take off what is too much."
+        },
+        {
+          "id": "lay-tenths",
+          "instruction": "Now the tenths. Lay the rods that you need.",
+          "action": "place",
+          "target": "tenth",
+          "to": "scale-mat",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 4,
+            "max": 4
+          },
+          "hint": "You have 14 tenths. Ten of them are the large square.",
+          "feedback": "Add 0.80 and 0.65 again. Then count the large squares, the rods and the small cubes on the mat. Take off what is too much."
+        },
+        {
+          "id": "lay-hundredths",
+          "instruction": "Now the hundredths. Lay the small cubes that you need.",
+          "action": "place",
+          "target": "hundredth",
+          "to": "scale-mat",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 5,
+            "max": 5
+          },
+          "hint": "Only the beans have hundredths.",
+          "feedback": "Add 0.80 and 0.65 again. Then count the large squares, the rods and the small cubes on the mat. Take off what is too much."
+        }
+      ]
+    },
+    {
+      "id": "pay",
+      "title": "Pay the price",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "pay-bills",
+          "instruction": "4 pears cost $0.70 each. How much is that? Put the bills on the money mat.",
+          "action": "place",
+          "target": "dollar",
+          "to": "money-mat",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 2,
+            "max": 2
+          },
+          "hint": "4 × 7 = 28 tenths. How many whole dollars are in there?",
+          "feedback": "Work out 4 × 0.70 again. Then count the money on the mat. Take off what is too much, and use as few bills and coins as you can."
+        },
+        {
+          "id": "pay-quarters",
+          "instruction": "Now the rest of the price. How many quarters fit into it?",
+          "action": "place",
+          "target": "quarter",
+          "to": "money-mat",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 3,
+            "max": 3
+          },
+          "hint": "$0.80 is left after the bills. Count by 25 cents.",
+          "feedback": "Work out 4 × 0.70 again. Then count the money on the mat. Take off what is too much, and use as few bills and coins as you can."
+        },
+        {
+          "id": "pay-nickel",
+          "instruction": "One coin is still missing. Which one makes the price exact? Put it on the money mat.",
+          "action": "place",
+          "target": "nickel",
+          "to": "money-mat",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Count the money on the mat. How much is missing?",
+          "feedback": "Work out 4 × 0.70 again. Then count the money on the mat. Take off what is too much, and use as few bills and coins as you can.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 15,
+    "passScore": 0.7
+  }
+}

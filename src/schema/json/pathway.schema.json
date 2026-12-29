@@ -1,0 +1,250 @@
+{
+  "title": "Adaptive Educator pathway",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "$schema": { "$ref": "#/definitions/__schema0" },
+    "id": { "$ref": "#/definitions/__schema2" },
+    "title": { "$ref": "#/definitions/__schema3" },
+    "summary": { "$ref": "#/definitions/__schema4" },
+    "family": { "$ref": "#/definitions/__schema5" },
+    "aptitudes": { "$ref": "#/definitions/__schema6" },
+    "interests": { "$ref": "#/definitions/__schema16" },
+    "stages": { "$ref": "#/definitions/__schema23" },
+    "taster": { "$ref": "#/definitions/__schema27" },
+    "project": { "$ref": "#/definitions/__schema33" },
+    "careers": { "$ref": "#/definitions/__schema37" },
+    "nextSteps": { "$ref": "#/definitions/__schema39" },
+    "sources": { "$ref": "#/definitions/__schema46" }
+  },
+  "required": [
+    "id",
+    "title",
+    "summary",
+    "family",
+    "aptitudes",
+    "interests",
+    "stages",
+    "taster",
+    "careers",
+    "nextSteps",
+    "sources"
+  ],
+  "additionalProperties": false,
+  "description": "A route toward a trade, a technical field or advanced study",
+  "definitions": {
+    "__schema0": {
+      "description": "Path to the JSON Schema, for editor help",
+      "allOf": [{ "$ref": "#/definitions/__schema1" }]
+    },
+    "__schema1": { "type": "string" },
+    "__schema2": { "type": "string", "maxLength": 64, "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "__schema3": { "type": "string", "maxLength": 160, "pattern": "^[^\\r\\n]*$" },
+    "__schema4": { "type": "string", "maxLength": 6000 },
+    "__schema5": { "type": "string", "enum": ["trade", "technical", "advanced"] },
+    "__schema6": {
+      "type": "object",
+      "properties": {
+        "verbal": { "$ref": "#/definitions/__schema7" },
+        "quantitative": { "$ref": "#/definitions/__schema9" },
+        "spatial": { "$ref": "#/definitions/__schema10" },
+        "mechanical": { "$ref": "#/definitions/__schema11" },
+        "procedural": { "$ref": "#/definitions/__schema12" },
+        "scientific": { "$ref": "#/definitions/__schema13" },
+        "creative": { "$ref": "#/definitions/__schema14" },
+        "social": { "$ref": "#/definitions/__schema15" }
+      },
+      "additionalProperties": false,
+      "description": "How much each kind of strength matters here. Adds up to 1. See docs/adaptive/skill-graph.md"
+    },
+    "__schema7": { "allOf": [{ "$ref": "#/definitions/__schema8" }] },
+    "__schema8": { "type": "number", "minimum": 0, "maximum": 1 },
+    "__schema9": { "allOf": [{ "$ref": "#/definitions/__schema8" }] },
+    "__schema10": { "allOf": [{ "$ref": "#/definitions/__schema8" }] },
+    "__schema11": { "allOf": [{ "$ref": "#/definitions/__schema8" }] },
+    "__schema12": { "allOf": [{ "$ref": "#/definitions/__schema8" }] },
+    "__schema13": { "allOf": [{ "$ref": "#/definitions/__schema8" }] },
+    "__schema14": { "allOf": [{ "$ref": "#/definitions/__schema8" }] },
+    "__schema15": { "allOf": [{ "$ref": "#/definitions/__schema8" }] },
+    "__schema16": {
+      "type": "object",
+      "properties": {
+        "realistic": { "$ref": "#/definitions/__schema17" },
+        "investigative": { "$ref": "#/definitions/__schema18" },
+        "artistic": { "$ref": "#/definitions/__schema19" },
+        "social": { "$ref": "#/definitions/__schema20" },
+        "enterprising": { "$ref": "#/definitions/__schema21" },
+        "conventional": { "$ref": "#/definitions/__schema22" }
+      },
+      "additionalProperties": false,
+      "description": "How much the work appeals to each interest type. See docs/adaptive/interests.md"
+    },
+    "__schema17": { "allOf": [{ "$ref": "#/definitions/__schema8" }] },
+    "__schema18": { "allOf": [{ "$ref": "#/definitions/__schema8" }] },
+    "__schema19": { "allOf": [{ "$ref": "#/definitions/__schema8" }] },
+    "__schema20": { "allOf": [{ "$ref": "#/definitions/__schema8" }] },
+    "__schema21": { "allOf": [{ "$ref": "#/definitions/__schema8" }] },
+    "__schema22": { "allOf": [{ "$ref": "#/definitions/__schema8" }] },
+    "__schema23": {
+      "minItems": 1,
+      "type": "array",
+      "items": { "$ref": "#/definitions/__schema24" },
+      "description": "In learning order"
+    },
+    "__schema24": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/__schema2" },
+        "title": { "$ref": "#/definitions/__schema3" },
+        "summary": { "$ref": "#/definitions/__schema4" },
+        "skills": {
+          "description": "Skills from the graph, learned in this stage",
+          "allOf": [{ "$ref": "#/definitions/__schema26" }]
+        }
+      },
+      "required": ["id", "title", "summary", "skills"],
+      "additionalProperties": false
+    },
+    "__schema25": {
+      "type": "string",
+      "maxLength": 120,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)+$"
+    },
+    "__schema26": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema25" } },
+    "__schema27": {
+      "type": "object",
+      "properties": {
+        "title": { "$ref": "#/definitions/__schema3" },
+        "minutes": { "$ref": "#/definitions/__schema28" },
+        "body": { "$ref": "#/definitions/__schema29" },
+        "skills": { "$ref": "#/definitions/__schema26" },
+        "course": { "$ref": "#/definitions/__schema30" },
+        "activity": { "$ref": "#/definitions/__schema31" }
+      },
+      "required": ["title", "minutes", "body", "skills"],
+      "additionalProperties": false
+    },
+    "__schema28": { "type": "integer", "minimum": 1, "maximum": 10 },
+    "__schema29": {
+      "description": "The whole activity in text, so it works without a scene",
+      "allOf": [{ "$ref": "#/definitions/__schema4" }]
+    },
+    "__schema30": {
+      "description": "Course that holds a fuller version. Left out of the app until published",
+      "allOf": [{ "$ref": "#/definitions/__schema2" }]
+    },
+    "__schema31": {
+      "description": "The activity in that course",
+      "allOf": [{ "$ref": "#/definitions/__schema32" }]
+    },
+    "__schema32": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["lesson", "lab", "assessment"] },
+        "id": { "$ref": "#/definitions/__schema2" }
+      },
+      "required": ["type", "id"],
+      "additionalProperties": false
+    },
+    "__schema33": {
+      "type": "object",
+      "properties": {
+        "title": { "$ref": "#/definitions/__schema34" },
+        "summary": { "$ref": "#/definitions/__schema4" },
+        "parts": { "$ref": "#/definitions/__schema35" }
+      },
+      "required": ["title", "summary", "parts"],
+      "additionalProperties": false,
+      "description": "A capstone in several labs. Left out of the app until every course in it is published"
+    },
+    "__schema34": {
+      "description": "What gets made, for example \"Build a box from a plan\"",
+      "allOf": [{ "$ref": "#/definitions/__schema3" }]
+    },
+    "__schema35": {
+      "minItems": 2,
+      "maxItems": 8,
+      "type": "array",
+      "items": { "$ref": "#/definitions/__schema36" },
+      "description": "Labs in working order, one for each sitting"
+    },
+    "__schema36": {
+      "type": "object",
+      "properties": {
+        "course": { "$ref": "#/definitions/__schema2" },
+        "lab": { "$ref": "#/definitions/__schema2" }
+      },
+      "required": ["course", "lab"],
+      "additionalProperties": false
+    },
+    "__schema37": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema38" } },
+    "__schema38": {
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "pattern": "^\\d{2}-\\d{4}\\.\\d{2}$" },
+        "title": { "$ref": "#/definitions/__schema3" }
+      },
+      "required": ["code", "title"],
+      "additionalProperties": false
+    },
+    "__schema39": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema40" } },
+    "__schema40": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/__schema2" },
+        "kind": { "$ref": "#/definitions/__schema41" },
+        "title": { "$ref": "#/definitions/__schema3" },
+        "body": { "$ref": "#/definitions/__schema4" },
+        "region": { "$ref": "#/definitions/__schema42" },
+        "sources": { "$ref": "#/definitions/__schema44" }
+      },
+      "required": ["id", "kind", "title", "body"],
+      "additionalProperties": false
+    },
+    "__schema41": {
+      "type": "string",
+      "enum": ["school-course", "training", "apprenticeship", "certification", "license", "college", "job"]
+    },
+    "__schema42": {
+      "description": "Country it applies to. Left out when it holds anywhere",
+      "allOf": [{ "$ref": "#/definitions/__schema43" }]
+    },
+    "__schema43": { "type": "string" },
+    "__schema44": {
+      "description": "Ids of the sources that back this. The app links to them. Needed for every fact",
+      "allOf": [{ "$ref": "#/definitions/__schema45" }]
+    },
+    "__schema45": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema2" } },
+    "__schema46": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema47" } },
+    "__schema47": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/__schema2" },
+        "title": { "$ref": "#/definitions/__schema3" },
+        "publisher": { "$ref": "#/definitions/__schema3" },
+        "url": { "$ref": "#/definitions/__schema48" },
+        "accessed": { "$ref": "#/definitions/__schema49" },
+        "use": { "$ref": "#/definitions/__schema50" },
+        "license": { "$ref": "#/definitions/__schema51" }
+      },
+      "required": ["id", "title", "publisher", "url", "accessed", "use"],
+      "additionalProperties": false
+    },
+    "__schema48": { "type": "string", "format": "uri" },
+    "__schema49": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
+    "__schema50": {
+      "type": "string",
+      "enum": ["reference", "adapted"],
+      "description": "\"reference\" for facts checked against it, \"adapted\" when its text or media is reused"
+    },
+    "__schema51": {
+      "description": "Required when use is \"adapted\". Only these licenses are accepted",
+      "allOf": [{ "$ref": "#/definitions/__schema52" }]
+    },
+    "__schema52": { "type": "string", "enum": ["public-domain", "cc0", "cc-by"] }
+  }
+}

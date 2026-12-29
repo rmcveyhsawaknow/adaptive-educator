@@ -1,0 +1,218 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "inside-the-circle",
+  "title": "Inside the circle",
+  "summary": "Find the area of a circle, and see why the rule works.",
+  "skills": ["math.geometry.circles"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-around",
+        "type": "numeric",
+        "skills": ["math.geometry.circles"],
+        "prompt": "A clock has a radius of 15 centimeters. How many centimeters is it around the edge? Use 3.14 for π.",
+        "answer": 94.2,
+        "unit": "centimeters",
+        "hints": [
+          {
+            "text": "First find the diameter.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The diameter is 30. 3.14 × 30 = 94.2.",
+        "difficulty": 0.7,
+        "mistakes": [
+          {
+            "answer": 47.1,
+            "feedback": "You used the radius. Double it first."
+          },
+          {
+            "answer": 706.5,
+            "feedback": "You worked out 3.14 × 15 × 15. That is not the way around."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two pizzas",
+      "body": "One pizza is 8 inches across, and another one is 16 inches across. Is the big one twice as much pizza? Guess first."
+    },
+    {
+      "id": "slices",
+      "type": "image",
+      "title": "Lay the slices side by side",
+      "image": {
+        "src": "media/slices.svg",
+        "alt": "A circle in 16 slices. Next to it, the slices lie side by side, points up and down in turn. The shape is almost a rectangle."
+      },
+      "body": "Cut a circle into thin slices and lay them side by side. You get almost a rectangle. It is as high as the radius. Its width is *half* of the way around: half of 2πr is πr. So the area is πr × r."
+    },
+    {
+      "id": "rule",
+      "type": "math",
+      "title": "The rule",
+      "tex": "A = \\pi r^2",
+      "spoken": "A equals pi times r squared",
+      "body": "Square the radius first: r × r. Then multiply by π. The area of a circle is also half of the way around, times the radius.",
+      "sources": ["im-circles"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What is the area of each pizza?",
+      "work": [
+        "The small one is 8 inches across. So r = 4, and the area is 3.14 × 4 × 4 = 50.24.",
+        "The large one is 16 inches across. So r = 8, and the area is 3.14 × 8 × 8 = 200.96."
+      ],
+      "answer": "About 50 and 201 square inches. The large one is *four* times as much. It is twice as wide and also twice as long."
+    },
+    {
+      "id": "try-area",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "sprinkler",
+        "type": "numeric",
+        "skills": ["math.geometry.circles"],
+        "prompt": "A sprinkler turns around and waters the grass up to 6 meters away. How many square meters does it water? Use 3.14 for π.",
+        "answer": 113.04,
+        "unit": "square meters",
+        "hints": [
+          {
+            "text": "Is 6 meters the radius or the diameter? Square it first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3.14 × 6 × 6 = 113.04.",
+        "difficulty": 0.9,
+        "mistakes": [
+          {
+            "answer": 37.68,
+            "feedback": "That is the way around: 2 × 3.14 × 6."
+          },
+          {
+            "answer": 452.16,
+            "feedback": "You used 12, the diameter."
+          },
+          {
+            "answer": 18.84,
+            "feedback": "You did not square the radius."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "small-table",
+          "type": "numeric",
+          "skills": ["math.geometry.circles"],
+          "prompt": "A circle has a radius of 5 inches. What is its area in square inches? Use 3.14 for π.",
+          "answer": 78.5,
+          "unit": "square inches",
+          "hints": [
+            {
+              "text": "Square the radius first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3.14 × 5 × 5 = 78.5.",
+          "difficulty": 0.5,
+          "mistakes": [
+            {
+              "answer": 31.4,
+              "feedback": "That is the way around."
+            },
+            {
+              "answer": 314,
+              "feedback": "You used the diameter, 10."
+            },
+            {
+              "answer": 15.7,
+              "feedback": "You did not square the radius."
+            }
+          ]
+        },
+        {
+          "id": "ring",
+          "type": "numeric",
+          "skills": ["math.geometry.circles"],
+          "prompt": "A round pond has a radius of 4 meters. A path 2 meters wide goes around it. What is the area of the path in square meters? Use 3.14 for π.",
+          "answer": 62.8,
+          "unit": "square meters",
+          "hints": [
+            {
+              "text": "How far is it from the middle to the outer edge of the path?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The outer circle has a radius of 6: 113.04. The pond has 50.24. 113.04 − 50.24 = 62.8.",
+          "difficulty": 1.4,
+          "mistakes": [
+            {
+              "answer": 12.56,
+              "feedback": "That is a circle with a radius of 2. The path is a ring."
+            },
+            {
+              "answer": 113.04,
+              "feedback": "That is the pond and the path together."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-pizza",
+      "type": "check",
+      "title": "Which deal?",
+      "item": {
+        "id": "pizza-deal",
+        "type": "choice",
+        "skills": ["math.geometry.circles"],
+        "prompt": "For the same price, you get one pizza that is 12 inches across, or two that are 8 inches across. Which is more pizza?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the two small ones",
+            "feedback": "8 + 8 is more than 12, but those are widths. Compare the areas."
+          },
+          {
+            "id": "b",
+            "text": "the one large pizza"
+          },
+          {
+            "id": "c",
+            "text": "They are equal.",
+            "feedback": "Work out both areas. The radius is half of the width."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Find the area of each circle. What is the radius?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Large: 3.14 × 6 × 6 = 113.04. Two small ones: 2 × 3.14 × 4 × 4 = 100.48.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "What happens to the area when the radius gets three times as long? Say it before you calculate."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “One layer at a time”. You will find the volume of a tent."
+    }
+  ]
+}

@@ -1,0 +1,403 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "software-check",
+  "minutes": 26,
+  "title": "Show what you can do",
+  "summary": "Twelve questions about parts and contracts, tests and proof, failures and attacks.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-one-job",
+      "type": "choice",
+      "skills": ["engineering.computer.software-design"],
+      "prompt": "Which split gives each part one clear job?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Part 1 has the first 500 lines of the program, part 2 the rest.",
+          "feedback": "Lines are not a job."
+        },
+        {
+          "id": "b",
+          "text": "Part 1 reads the meter, part 2 works out the bill."
+        },
+        {
+          "id": "c",
+          "text": "Part 1 has the easy things, part 2 the hard ones.",
+          "feedback": "What is “hard” says nothing about the job."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Can you say in a few words what each part does?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each part can be named by what it does, and can be changed for a reason of its own.",
+      "difficulty": 2.4,
+      "sources": ["nasa-design"]
+    },
+    {
+      "id": "check-uses",
+      "type": "choice",
+      "skills": ["engineering.computer.software-design"],
+      "prompt": "An arrow means “uses”. Which tie in this shop program looks *wrong* and should be cut first?",
+      "image": {
+        "src": "media/t-parts.svg",
+        "alt": "Four parts with arrows that mean “uses”: Orders uses Prices, Orders uses Stock, Prices uses Mail."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Orders uses Prices",
+          "feedback": "An order needs its price."
+        },
+        {
+          "id": "b",
+          "text": "Orders uses Stock",
+          "feedback": "An order needs to know if the thing is there."
+        },
+        {
+          "id": "c",
+          "text": "Prices uses Mail"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which part has no need of the other for its one job?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "To work out a price, nobody has to send mail. This tie makes a price fail when the mail is down.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-contract",
+      "type": "choice",
+      "skills": ["engineering.computer.software-design"],
+      "prompt": "A part for a crane says: “Give me the load. You get back yes or no.” One team sends kilograms, and the other one expects tons. What would have prevented this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a contract with the unit and the range of the load"
+        },
+        {
+          "id": "b",
+          "text": "a much faster computer in the cabin of the crane",
+          "feedback": "It would give the wrong answer sooner."
+        },
+        {
+          "id": "c",
+          "text": "a second copy of the same part as a backup",
+          "feedback": "Both copies would make the same mistake."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What did nobody write down?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A number without a unit is a trap. A range such as “0 to 40 tons” would also have caught 12,000 at once.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-fit",
+      "type": "choice",
+      "skills": ["engineering.computer.software-design"],
+      "prompt": "A sensor part was written for a car. It stores the speed in whole steps of 0.01 km/h, and in 16 bits, up to 32,767. Now it should go into a train that runs at 350 km/h. What do you find?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It fits, because 350 is far below 32,767.",
+          "feedback": "How many steps of 0.01 km/h are in 350 km/h?"
+        },
+        {
+          "id": "b",
+          "text": "It does not fit, because 350 km/h needs 35,000 steps."
+        },
+        {
+          "id": "c",
+          "text": "It can’t be known without a long test ride of the new train.",
+          "feedback": "The contract and one division are enough."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Turn the speed into steps first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$350 \\div 0.01 = 35000$, and that is more than 32,767. The limit is about 327 km/h.",
+      "difficulty": 3.4,
+      "sources": ["ariane"]
+    },
+    {
+      "id": "check-groups",
+      "type": "choice",
+      "skills": ["engineering.computer.testing-review"],
+      "prompt": "A machine takes bottles from 0.5 to 2.0 liters. Which set of tests has one value from *each* group?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.6, 1.0 and 1.9 liters",
+          "feedback": "All three are inside the range."
+        },
+        {
+          "id": "b",
+          "text": "0.3, 1.0 and 3.0 liters"
+        },
+        {
+          "id": "c",
+          "text": "2.5, 3.0 and 4.0 liters",
+          "feedback": "All three are too large."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which groups are there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Too small, good, too large. After that, you add tests at 0.5 and 2.0.",
+      "difficulty": 2.4,
+      "sources": ["nasa-unit"]
+    },
+    {
+      "id": "check-review",
+      "type": "choice",
+      "skills": ["engineering.computer.testing-review"],
+      "prompt": "A change adds a speed limit of 80 to the program of a delivery robot. All tests pass. What can a reviewer find that these tests did not?",
+      "options": [
+        {
+          "id": "a",
+          "text": "that the new program runs without stopping",
+          "feedback": "The tests have shown this already."
+        },
+        {
+          "id": "b",
+          "text": "that 80 is a larger number than 70",
+          "feedback": "This is true, and it helps nobody."
+        },
+        {
+          "id": "c",
+          "text": "that nobody wrote if it is km/h or mph"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What should a reviewer look for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Tests check only what somebody thought of. A reader can ask what is *missing*, such as a unit.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-bisect",
+      "type": "numeric",
+      "skills": ["engineering.computer.testing-review"],
+      "prompt": "A fault came in with one of 256 versions. You halve what is left with each test. How many tests find the version?",
+      "answer": 8,
+      "unit": "tests",
+      "hints": [
+        {
+          "text": "How often can you halve 256 until 1 is left?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$2^8 = 256$, so 8 halvings are enough.",
+      "difficulty": 2.9,
+      "sources": ["git-bisect"],
+      "mistakes": [
+        {
+          "answer": 128,
+          "feedback": "This is what is left after one test."
+        },
+        {
+          "answer": 16,
+          "feedback": "16 × 16 is 256. But count the halvings."
+        },
+        {
+          "answer": 256,
+          "feedback": "You would try them all."
+        }
+      ]
+    },
+    {
+      "id": "check-table",
+      "type": "choice",
+      "skills": ["engineering.computer.testing-review"],
+      "prompt": "The requirement for a shop’s awning says: “It is normally out, for shade. It goes in when it is windy. It goes out in rain, so that people stay dry.” A tester filled in this table. What should the tester do *before* the program is written?",
+      "image": {
+        "src": "media/t-table.svg",
+        "alt": "Table. Rain no, windy no: awning out. No, yes: in. Yes, no: out. Yes, yes: in."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask what counts more when it is windy *and* it rains."
+        },
+        {
+          "id": "b",
+          "text": "Delete the last row, because both can’t happen at once.",
+          "feedback": "Wind and rain often come together."
+        },
+        {
+          "id": "c",
+          "text": "Write the program first, and copy its answer into the table.",
+          "feedback": "Then a mistake in the program becomes the rule."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Read the requirement for the last row.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The requirement says both “in” and “out” for this case. The tester has guessed “in”. A table shows such a gap while it is still cheap.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "check-prove",
+      "type": "choice",
+      "skills": ["engineering.computer.testing-review"],
+      "prompt": "A repaired program is ready for a hospital. Which report proves the repair best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“I looked at it for a long time, and it seems fine to me.”",
+          "feedback": "Nobody else can repeat this."
+        },
+        {
+          "id": "b",
+          "text": "“The new test passes. The others were too slow to run.”",
+          "feedback": "The repair may have broken something that worked."
+        },
+        {
+          "id": "c",
+          "text": "“The new test failed before and passes now. All 85 older tests pass.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What could still be wrong after each report?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The test has shown that it can fail. And nothing else broke.",
+      "difficulty": 2.9,
+      "sources": ["nasa-test"]
+    },
+    {
+      "id": "check-safe",
+      "type": "choice",
+      "skills": ["engineering.computer.reliability-security"],
+      "prompt": "The remote control of a large crane loses its radio link while a load hangs in the air. What is the safe state?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The crane holds the load still, with the brake on."
+        },
+        {
+          "id": "b",
+          "text": "The crane goes on with the last command that it got.",
+          "feedback": "The last command may have been “forward”."
+        },
+        {
+          "id": "c",
+          "text": "The crane switches off, so that the load comes down.",
+          "feedback": "Someone may stand below."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What could happen to the people below?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Holding still harms nobody. “Off” would only be safe if the brake holds without power, and good cranes are built that way.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-vote",
+      "type": "choice",
+      "skills": ["engineering.computer.reliability-security"],
+      "prompt": "A tunnel closes when at least two of three smoke sensors say “smoke”. All three were bought together, and all have the same faulty chip. Why does the vote not protect the tunnel?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because a vote needs an even number of sensors.",
+          "feedback": "With an even number, there could be a tie."
+        },
+        {
+          "id": "b",
+          "text": "Because one shared fault can silence all three."
+        },
+        {
+          "id": "c",
+          "text": "Because smoke rises, and sensors are on the ceiling.",
+          "feedback": "That is a good place for them."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do all three have in common?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A vote helps when sensors fail one by one. Here, one cause sits in all of them.",
+      "difficulty": 2.9,
+      "sources": ["nrc-ccf"]
+    },
+    {
+      "id": "check-attack",
+      "type": "multi",
+      "skills": ["engineering.computer.reliability-security"],
+      "prompt": "A town puts the control of its street lights on the internet, so that the repair team can see which lamps are broken. Choose *two* steps that reduce the harm an attacker could do.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Let the web page read the state of the lamps, but not switch them."
+        },
+        {
+          "id": "b",
+          "text": "Keep the web address secret, and do nothing else about it.",
+          "feedback": "Attackers search the whole internet. A secret address is no lock."
+        },
+        {
+          "id": "c",
+          "text": "Accept only lamp numbers that exist, and refuse everything else."
+        },
+        {
+          "id": "d",
+          "text": "Give each worker the same password, so that nobody is locked out.",
+          "feedback": "If one person loses it, all are open. And nobody can say who did what."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Think of the fewest rights, and of the check at the border.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The page gets only the rights that its job needs. And the border lets in only what is allowed.",
+      "difficulty": 3.4,
+      "sources": ["nist-ssdf"]
+    }
+  ]
+}

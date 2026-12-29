@@ -1,0 +1,93 @@
+import type { Course, Pathway, Source, Subject } from './content.ts'
+import type { Coverage } from './coverage.ts'
+import type { Example, Field, Industry, NeedDriver, NeedRecord } from './fields.ts'
+import type { StateCode, StateSubject } from './state-names.ts'
+import type { StateFacts } from './states.ts'
+
+/** What the app knows about every course before it opens one. */
+export interface CourseCard extends Pick<
+  Course,
+  | 'id'
+  | 'status'
+  | 'subject'
+  | 'title'
+  | 'summary'
+  | 'gradeBand'
+  | 'environment'
+  | 'skills'
+  | 'interests'
+  | 'minutes'
+> {
+  activities: {
+    type: 'lesson' | 'lab' | 'assessment'
+    id: string
+    title: string
+    minutes: number
+    /** The main one first. */
+    skills: string[]
+    /** From 0 to 1. A lesson has none. */
+    passScore?: number
+  }[]
+  /** Fields of study that list it. */
+  fields?: string[]
+  /** People who use what it teaches, each with an industry. */
+  people?: Course['people']
+  /** Questions from an industry. */
+  examples?: Pick<Example, 'id' | 'title' | 'industry'>[]
+}
+
+/** What the app knows about every pathway before it opens one. */
+export interface PathwayCard extends Pick<
+  Pathway,
+  'id' | 'title' | 'summary' | 'family' | 'aptitudes' | 'interests'
+> {
+  /** Fields of study that list it. */
+  fields?: string[]
+  /** Skills of all stages, in learning order. */
+  skills: string[]
+  /** The parts are labs, each as "course.lab". */
+  project?: { title: string; parts: string[] }
+}
+
+export interface ContentIndex {
+  subjects: Subject[]
+  /** Subjects with a placement check, and the item banks it is made of, from the lowest grades up. */
+  placements: { subject: string; banks: string[] }[]
+  /** Subjects that have a file of skills. */
+  skills: string[]
+  /** Museum wings that the courses use. */
+  wings: string[]
+  /** Journeys on the globe that the courses use. */
+  journeys: string[]
+  /** Study models that the courses show. */
+  models: string[]
+  courses: CourseCard[]
+  /** Everything needed to rank pathways without opening their files. */
+  pathways: PathwayCard[]
+}
+
+type CoverageEntry = NonNullable<Coverage['subjects'][StateSubject]>[number]
+/** The page counts what is covered and names what is missing. */
+export type CoverageCount = Omit<CoverageEntry, 'covered' | 'part' | 'courses'> & {
+  covered: number
+  part: number
+  courses: { id: string; title: string }[]
+}
+export interface StateCoverage {
+  compared: string
+  subjects: Partial<Record<StateSubject, CoverageCount[]>>
+}
+
+/** The facts about each state, by postal code, with the shared standards by name. */
+export type StateList = Partial<Record<StateCode, StateFacts & { coverage?: StateCoverage }>>
+
+/** All fields, industries and numbers in one file, which the page about them and the engine read. */
+export interface FieldList {
+  /** Their courses and pathways are in the index, where each card names its fields. */
+  fields: Omit<Field, '$schema' | 'courses' | 'pathways'>[]
+  industries: Omit<Industry, '$schema'>[]
+  /** The sources of a number or a driver are keys of `sources`. */
+  need: NeedRecord[]
+  drivers: NeedDriver[]
+  sources: Record<string, Source>
+}

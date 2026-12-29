@@ -1,0 +1,306 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "square-it",
+  "title": "Square before you weld",
+  "summary": "Clamp the frame, measure its diagonals, and hold it with tacks.",
+  "skills": ["practical.measuring.square-level"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-throat",
+        "type": "numeric",
+        "skills": ["practical.welding.joints"],
+        "prompt": "A fillet weld has two legs of 0.6 inch. How long is its throat, in inches?",
+        "answer": 0.42,
+        "unit": "in",
+        "hints": [
+          {
+            "text": "Multiply by 0.7.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.7 × 0.6 = 0.42 inch.",
+        "difficulty": 1.7,
+        "sources": ["hii"],
+        "mistakes": [
+          {
+            "answer": 0.86,
+            "feedback": "You divided. The throat is shorter than the leg."
+          },
+          {
+            "answer": 1.2,
+            "feedback": "You added both legs."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One good corner",
+      "body": "All four bars are cut to the right length. Naomi lays them on the table and holds a square into one corner. It fits. She welds everything. In the evening, the drawer of the cart does not close. The frame leans. How could one good corner fool her?"
+    },
+    {
+      "id": "diagonal-step",
+      "type": "image",
+      "title": "Measure from corner to corner",
+      "image": {
+        "src": "media/diagonals.svg",
+        "alt": "A frame that leans to the right, with corners A, B, C and D. From A to C it is 29 3/4 inches. From B to D it is 30 1/4 inches."
+      },
+      "body": "All sides of this frame have the right length, and still it leans. The **diagonals** show it: from A to C and from B to D. In a square frame, both are the same.\n\nWhich way to push? The *longer* diagonal has to get shorter. So push its two corners toward each other. Here you press on B and D. If one gets 1/4 inch shorter, the other gets about 1/4 inch longer.",
+      "sources": ["hackaday"]
+    },
+    {
+      "id": "triangle",
+      "type": "text",
+      "title": "The 3-4-5 triangle again",
+      "body": "How long should they be? Our frame is 24 by 18 inches. Think of the triangle with sides 3, 4 and 5. If each side is 6 times as long, you get 18, 24 and **30**. So both diagonals should be 30 inches.\n\nThis works for every frame whose sides are 3 and 4 times the same number. For other frames, just compare the two.",
+      "sources": ["maine"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A frame has sides of 24 and 18 inches. One diagonal is 30 1/8 inches, and the other 29 7/8. What do you do?",
+      "work": [
+        "They differ by 1/4 inch. So the frame leans.",
+        "Push the corners of the longer one together, until it has lost 1/8 inch.",
+        "Measure both again: 30 and 30."
+      ],
+      "answer": "Now it is square. Tighten the clamps, and measure once more. Clamps like to move things."
+    },
+    {
+      "id": "try-diagonal",
+      "type": "check",
+      "title": "Which way to push?",
+      "item": {
+        "id": "push-where",
+        "type": "choice",
+        "skills": ["practical.measuring.square-level"],
+        "prompt": "Look at the picture. Which corners do you push toward each other?",
+        "image": {
+          "src": "media/diagonals.svg",
+          "alt": "A frame that leans to the right, with corners A, B, C and D. From A to C it is 29 3/4 inches. From B to D it is 30 1/4 inches."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "A and C",
+            "feedback": "This diagonal is the shorter one already."
+          },
+          {
+            "id": "b",
+            "text": "B and D"
+          },
+          {
+            "id": "c",
+            "text": "A and B",
+            "feedback": "This is a side, and its length is right."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which diagonal is too long?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From B to D it is longer. It has to get shorter.",
+        "difficulty": 0.5
+      },
+      "others": [
+        {
+          "id": "same-same",
+          "type": "choice",
+          "skills": ["practical.measuring.square-level"],
+          "prompt": "The sides across from each other are the same length. Both diagonals are 44 inches. What do you know?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The frame is square."
+            },
+            {
+              "id": "b",
+              "text": "The frame leans to the right.",
+              "feedback": "Then one diagonal would be longer."
+            },
+            {
+              "id": "c",
+              "text": "Nothing yet. All four corners have to be checked first.",
+              "feedback": "The two diagonals have done that."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do equal diagonals tell you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Equal sides across, and equal diagonals: then all corners have 90 degrees.",
+          "difficulty": 0,
+          "sources": ["hackaday"]
+        },
+        {
+          "id": "forty",
+          "type": "numeric",
+          "skills": ["practical.measuring.square-level"],
+          "prompt": "A frame is 32 by 24 inches. How long is each diagonal when it is square, in inches?",
+          "answer": 40,
+          "unit": "in",
+          "hints": [
+            {
+              "text": "Divide both sides by 8.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "32 is 4 × 8, and 24 is 3 × 8. So the diagonal is 5 × 8 = 40 inches.",
+          "difficulty": 1,
+          "sources": ["maine"],
+          "mistakes": [
+            {
+              "answer": 56,
+              "feedback": "You added the sides. The way across is shorter."
+            },
+            {
+              "answer": 30,
+              "feedback": "That was the smaller frame."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tacks",
+      "type": "text",
+      "title": "Tack, then measure again",
+      "body": "Now nothing may move any more. A **tack weld** is a very short weld that holds parts in place. Put one at each corner of the frame first. They hold the gap and the shape while the long welds are made. How many there are, how long they are and how far apart are worth some thought, too.\n\nThen measure the diagonals *again*. A tack can pull as well. If the frame has moved, it is much easier to open one small tack than a full weld. Your teacher shows you how.",
+      "sources": ["twi-036"]
+    },
+    {
+      "id": "clamps",
+      "type": "text",
+      "title": "Hold it tight",
+      "body": "Clamps and a **jig** hold the bars while you weld. A jig is a set of blocks around the frame that lets it fit in only one way. It pays off when you make many. But steel that is held tight wants to move all the same. So a frame may move a little when you open the clamps. Let it cool first, and keep your hands out of the way.\n\nA tack is a real weld. It has the same bright arc and hot metal. So you need the same gear, the same clean air and the same fire check.",
+      "sources": ["twi-035"]
+    },
+    {
+      "id": "try-tack",
+      "type": "check",
+      "title": "Tack it",
+      "item": {
+        "id": "tack-order",
+        "type": "order",
+        "skills": ["practical.measuring.square-level"],
+        "prompt": "Put the work in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Clamp the four bars."
+          },
+          {
+            "id": "b",
+            "text": "Measure both diagonals, and push until they are the same."
+          },
+          {
+            "id": "c",
+            "text": "Tack all four corners."
+          },
+          {
+            "id": "d",
+            "text": "Measure the diagonals again."
+          },
+          {
+            "id": "e",
+            "text": "Weld the corners fully."
+          }
+        ],
+        "hints": [
+          {
+            "text": "When is it still easy to move a bar?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each step can still be put right before the next one. After the full welds, it is hard.",
+        "difficulty": 0.5,
+        "sources": ["twi-036"]
+      },
+      "others": [
+        {
+          "id": "why-tack",
+          "type": "choice",
+          "skills": ["practical.measuring.square-level"],
+          "prompt": "What is a tack weld for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It makes the joint look nice.",
+              "feedback": "Most tacks vanish under the real weld."
+            },
+            {
+              "id": "b",
+              "text": "It holds the parts in place."
+            },
+            {
+              "id": "c",
+              "text": "It takes the place of the full weld.",
+              "feedback": "It is much too short for that."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What could happen without it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It keeps the gap and the shape while the real welds are made.",
+          "difficulty": 0,
+          "sources": ["twi-036"]
+        },
+        {
+          "id": "after-tack",
+          "type": "choice",
+          "skills": ["practical.measuring.square-level"],
+          "prompt": "After the tacks, one diagonal is 1/4 inch longer than the other. The drawing asks for a square frame. What now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Open a tack and push the frame square."
+            },
+            {
+              "id": "b",
+              "text": "Weld it fully. The heat will pull it straight.",
+              "feedback": "You can’t count on that. It may get worse."
+            },
+            {
+              "id": "c",
+              "text": "Grind the longer corner off.",
+              "feedback": "Then the sides have the wrong length."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "When is it easiest to put this right?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Four small tacks are quick to change. Four full welds are not.",
+          "difficulty": 1
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Heat pulls”, you see what the frame does when you are not looking."
+    }
+  ]
+}

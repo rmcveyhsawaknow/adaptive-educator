@@ -1,0 +1,315 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "test-and-improve",
+  "title": "Test and improve",
+  "summary": "Let people try a simple model, and use what you learn.",
+  "skills": ["computing.design.user-needs"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-color",
+        "type": "choice",
+        "skills": ["computing.design.user-needs"],
+        "prompt": "A game marks your team in red and the other team in green. What should be added?",
+        "options": [
+          {
+            "id": "a",
+            "text": "more red",
+            "feedback": "Some people can’t tell red from green."
+          },
+          {
+            "id": "b",
+            "text": "a symbol for each team"
+          },
+          {
+            "id": "c",
+            "text": "louder music",
+            "feedback": "It does not help to tell the teams apart."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What helps a person who can’t tell red from green?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Never use color alone.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One year too late",
+      "body": "A team works on a new machine for a year. It is ready, and it cost a lot of money. On the first day, no one finds the button to pay. How could they have found this out in the first week?"
+    },
+    {
+      "id": "loop",
+      "type": "image",
+      "title": "Around and around",
+      "image": {
+        "src": "media/loop.svg",
+        "alt": "Four boxes in a circle with arrows: ask, build, test, improve, and back to ask."
+      },
+      "body": "Do not wait for the finished thing. Make a **prototype**, a simple model to try out. A screen can be drawn on paper: the user taps with a finger, and you swap the sheets. Then go around the circle, again and again. Each time, the model gets better."
+    },
+    {
+      "id": "test",
+      "type": "text",
+      "title": "A task, and stay quiet",
+      "body": "For a test, give a person a real *task*: “Buy a ticket to the zoo.” Then be quiet, even if it is hard. Do not show the way, because later you won’t be there either. If someone is stuck, ask only: “What are you looking for?” Five people of one group are often enough to find the most common problems.",
+      "sources": ["nn-testing"]
+    },
+    {
+      "id": "sort",
+      "type": "text",
+      "title": "What first?",
+      "body": "After the test, you have a long list. You can’t fix everything at once. First come the problems that *stop* people. Then come those that slow many of them down. Last comes taste. And no one has to feel bad about a problem. It is good that you found it now."
+    },
+    {
+      "id": "worked-table",
+      "type": "image",
+      "title": "Your decision",
+      "image": {
+        "src": "media/testers.svg",
+        "alt": "A table. Did not find “Pay”: 4 of 5 people, stopped. Found it slow: 5 of 5, not stopped. Disliked the color: 1 of 5, not stopped."
+      },
+      "body": "Here are the results of a made-up test. What would you fix first? Decide before you go on."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Which of the three problems comes first, and what does the team do then?",
+      "work": [
+        "“Pay” was not found by 4 of 5. They could not go on. This comes first.",
+        "All five found the machine slow. But the slowness stopped no one. This comes second.",
+        "One person disliked the color. This is taste, and it can wait."
+      ],
+      "answer": "The team makes the “Pay” button larger and puts it at the bottom right. Then they test again with other people."
+    },
+    {
+      "id": "try-loop",
+      "type": "check",
+      "title": "Step by step",
+      "item": {
+        "id": "design-steps",
+        "type": "order",
+        "skills": ["computing.design.user-needs"],
+        "prompt": "Put the steps of a design in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Ask and watch users."
+          },
+          {
+            "id": "b",
+            "text": "Draw a prototype on paper."
+          },
+          {
+            "id": "c",
+            "text": "Let five people try it."
+          },
+          {
+            "id": "d",
+            "text": "Fix what stopped them."
+          },
+          {
+            "id": "e",
+            "text": "Test it again."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do you need before people can try it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Then it goes around once more, until it works well.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "prototype-word",
+          "type": "choice",
+          "skills": ["computing.design.user-needs"],
+          "prompt": "What is a *prototype*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the last version, ready for sale",
+              "feedback": "It comes much earlier."
+            },
+            {
+              "id": "b",
+              "text": "a list of all users",
+              "feedback": "It is something to try out."
+            },
+            {
+              "id": "c",
+              "text": "a simple model to try out"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Is it the first or the last step?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It can be made of paper or cardboard.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "two-wishes",
+          "type": "choice",
+          "skills": ["computing.design.user-needs"],
+          "prompt": "One user wants the machine to speak aloud. Another one does not want others to hear it. What is a good solution?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a plug for headphones"
+            },
+            {
+              "id": "b",
+              "text": "sound for all, always",
+              "feedback": "What about the second person?"
+            },
+            {
+              "id": "c",
+              "text": "no sound at all",
+              "feedback": "What about someone who can’t see?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is there a way that fits both?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Often you can let each person choose.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "try-quiet",
+      "type": "check",
+      "title": "Stay quiet",
+      "item": {
+        "id": "stuck",
+        "type": "choice",
+        "skills": ["computing.design.user-needs"],
+        "prompt": "In a test, Jo is stuck and looks at you. What do you say?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Press the blue one.”",
+            "feedback": "Then you will not learn where people get lost."
+          },
+          {
+            "id": "b",
+            "text": "“What are you looking for?”"
+          },
+          {
+            "id": "c",
+            "text": "“That was wrong.”",
+            "feedback": "Jo is not being tested. The design is."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which sentence helps you to understand Jo?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You learn what Jo expected to find.",
+        "difficulty": 1.4,
+        "sources": ["nn-testing"]
+      },
+      "others": [
+        {
+          "id": "why-paper",
+          "type": "choice",
+          "skills": ["computing.design.user-needs"],
+          "prompt": "Why do teams start with paper?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is quick to change."
+            },
+            {
+              "id": "b",
+              "text": "It lasts for many years.",
+              "feedback": "It does not have to last."
+            },
+            {
+              "id": "c",
+              "text": "People like paper more than screens.",
+              "feedback": "It is about the team’s work."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What happens when a test shows a problem?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You can draw a new version in minutes.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "new-people",
+          "type": "choice",
+          "skills": ["computing.design.user-needs"],
+          "prompt": "After the fix, you test again with the same five people. All goes well. Why should you also ask new ones?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The five are tired of you.",
+              "feedback": "What did the five learn the first time?"
+            },
+            {
+              "id": "b",
+              "text": "Five is too few for any test.",
+              "feedback": "Five people can find most common problems."
+            },
+            {
+              "id": "c",
+              "text": "The five know the machine now."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is different about the five the second time?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only new people see it as if for the first time.",
+          "difficulty": 1.85
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Test on paper",
+      "body": "Draw one screen of an app on paper. Ask someone to do a task with it, and say nothing. Where does their finger go first?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Solids on a screen”, you build things that do not exist yet."
+    }
+  ]
+}

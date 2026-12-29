@@ -1,0 +1,319 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "caravel-nina",
+  "name": "Caravel Niña",
+  "kind": "other",
+  "summary": "One of the three ships that Columbus led across the Atlantic in 1492. This one is 60 times smaller. Look into its hold, and follow it to the Caribbean and back.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half"
+  },
+  "groups": [
+    {
+      "id": "body",
+      "name": "Body of the ship"
+    },
+    {
+      "id": "sailing",
+      "name": "Sails and steering"
+    },
+    {
+      "id": "load",
+      "name": "What it carries"
+    },
+    {
+      "id": "rest",
+      "name": "Stand"
+    }
+  ],
+  "parts": [
+    {
+      "id": "hull",
+      "name": "Hull",
+      "about": "A skin of wooden planks, edge to edge. The ship was probably about 18 meters (60 feet) long.",
+      "layer": "shell",
+      "group": "body",
+      "sources": ["hist-ships", "castro"]
+    },
+    {
+      "id": "deck",
+      "name": "Decks",
+      "about": "The men worked here, and most of them slept here, too. Only the back has a second, small deck.",
+      "layer": "shell",
+      "group": "body",
+      "sources": ["hist-ships"]
+    },
+    {
+      "id": "frames",
+      "name": "Ribs and floor",
+      "about": "Strong curved timbers. The planks are nailed to them.",
+      "layer": "inside",
+      "group": "body",
+      "cut": true,
+      "sources": ["castro"]
+    },
+    {
+      "id": "ballast",
+      "name": "Heavy stones",
+      "about": "They lie at the very bottom. They keep the ship from rolling over in high waves.",
+      "layer": "inside",
+      "group": "load",
+      "cut": true,
+      "sources": ["nps-ships"]
+    },
+    {
+      "id": "barrels",
+      "name": "Barrels",
+      "about": "Food and drinks for the whole trip are in them. The crew had to bring it all along.",
+      "layer": "inside",
+      "group": "load",
+      "cut": true,
+      "sources": ["imlach", "hist-ships"]
+    },
+    {
+      "id": "report-barrel",
+      "name": "Barrel with the report",
+      "about": "Red. In a storm, Columbus put a report of the trip into it. If the ship sank, the news could still float to land.",
+      "layer": "outside",
+      "group": "load",
+      "sources": ["imlach"]
+    },
+    {
+      "id": "masts",
+      "name": "Masts",
+      "about": "Tall poles that carry the sails. The slanted pole at the front is there for the ropes.",
+      "layer": "outside",
+      "group": "sailing",
+      "sources": ["whe-caravel"]
+    },
+    {
+      "id": "square-sails",
+      "name": "Square sails",
+      "about": "They are good on the open ocean, when the wind comes from behind.",
+      "layer": "outside",
+      "group": "sailing",
+      "sources": ["mm-caravel", "cc-journal"]
+    },
+    {
+      "id": "lateen-sails",
+      "name": "Lateen sails",
+      "about": "Sails with three corners. They are good near the shore, where a ship often has to turn.",
+      "layer": "outside",
+      "group": "sailing",
+      "sources": ["mm-caravel", "cc-journal"]
+    },
+    {
+      "id": "ropes",
+      "name": "Ropes",
+      "about": "They hold the masts in place.",
+      "layer": "outside",
+      "group": "sailing",
+      "cut": true
+    },
+    {
+      "id": "rudder",
+      "name": "Rudder",
+      "about": "It hangs at the back. The crew moves it with a long bar to steer.",
+      "layer": "outside",
+      "group": "sailing",
+      "sources": ["whe-caravel"]
+    },
+    {
+      "id": "anchor",
+      "name": "Anchor",
+      "about": "A heavy iron hook on a rope. It holds the ship in place.",
+      "layer": "outside",
+      "group": "sailing"
+    },
+    {
+      "id": "boat",
+      "name": "Rowing boat",
+      "about": "It takes people and goods from the ship to the shore and back.",
+      "layer": "outside",
+      "group": "load",
+      "sources": ["cc-journal"]
+    },
+    {
+      "id": "stand",
+      "name": "Stand",
+      "about": "It holds the model.",
+      "layer": "outside",
+      "group": "rest"
+    }
+  ],
+  "steps": [
+    {
+      "id": "fill",
+      "name": "Fill the hold",
+      "body": "In August 1492, the ship is in a port in Spain. Food and drinks for many weeks go into barrels. Heavy stones lie below the floor.",
+      "parts": ["barrels", "ballast", "frames"],
+      "at": 0.17,
+      "sources": ["imlach", "nps-ships"]
+    },
+    {
+      "id": "sails",
+      "name": "Change the sails",
+      "body": "The ships stop at the Canary Islands. There, the Niña gets new sails for the open ocean. Two square sails now catch the wind from behind.",
+      "parts": ["square-sails", "lateen-sails", "masts"],
+      "at": 0.4,
+      "sources": ["uky-journal", "mm-caravel"]
+    },
+    {
+      "id": "island",
+      "name": "Stop at an island",
+      "body": "In October 1492, the ships reach islands in the Caribbean, where the Taíno live. The crew rows to the shore. They give glass beads and small bells, and get parrots and cotton thread. Columbus also takes some Taíno by force.",
+      "parts": ["anchor", "boat"],
+      "at": 0.56,
+      "sources": ["cc-journal", "nmai-taino"]
+    },
+    {
+      "id": "storm",
+      "name": "Ride out a storm",
+      "body": "February 1493, on the way home. The barrels are empty, so the ship is too light. It rolls in high waves. The crew fills the barrels with seawater. Columbus puts a report into a small barrel.",
+      "parts": ["barrels", "report-barrel"],
+      "at": 0.79,
+      "sources": ["imlach"]
+    },
+    {
+      "id": "news",
+      "name": "Bring the news",
+      "body": "In March 1493, the ship is back in Spain. Now the news travels on. Later that year, 17 ships leave for the Caribbean. They carry about 1,500 men, horses, pigs and seeds. Spain wants to rule the islands.",
+      "parts": ["hull", "square-sails"],
+      "at": 0.95,
+      "sources": ["fm-isabela", "ah-navidad"]
+    }
+  ],
+  "speed": {
+    "from": 0.045,
+    "to": 0.045
+  },
+  "facts": [
+    {
+      "text": "Columbus also took Taíno people by force and brought them to Spain. At first there were about ten. Disease killed some of them, and six were shown to the king and queen.",
+      "sources": ["nmai-taino"]
+    },
+    {
+      "text": "Each of the two smaller ships, Niña and Pinta, had fewer than 30 men on board.",
+      "sources": ["hist-ships"]
+    }
+  ],
+  "simplifies": [
+    "Nobody knows the exact length. Sources say 15 to 21 meters (50 to 70 feet). This model takes 18 meters and is 60 times smaller.",
+    "Sources differ on which ship got new sails in the Canary Islands. Some name the Pinta, and others the Niña.",
+    "Nobody knows exactly what the Niña looked like. No wreck of a caravel has ever been found. The model follows old pictures, texts and copies of such ships.",
+    "Nobody knows how the hold was packed. There were more barrels, and also sacks, wood, sails and tools. The ship lacked stones on the way home, but here you always see the same ones.",
+    "The three masts stay where they are. On the real ship, some may have been moved when the sails were changed. There may also have been a fourth mast.",
+    "The barrels in the middle are cut open. So you can see what is in them. Light blue stands for drinks, yellow for food and dark green for seawater.",
+    "The barrel with the report is red and larger than in real life. Columbus wrote two reports, and threw one barrel into the sea.",
+    "The ship does not roll here. Water, land, wind and people are left out.",
+    "The trip took more than seven months. You see it in a few seconds."
+  ],
+  "sources": [
+    {
+      "id": "hist-ships",
+      "title": "The Ships of Christopher Columbus Were Sleek, Fast—and Cramped",
+      "publisher": "History.com",
+      "url": "https://www.history.com/articles/christopher-columbus-ships-caravels",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "had a single small deck at the rear of the ship",
+        "Hammocks weren't yet in use on ships in the 15th century."
+      ]
+    },
+    {
+      "id": "whe-caravel",
+      "title": "Caravel",
+      "publisher": "World History Encyclopedia",
+      "url": "https://www.worldhistory.org/Caravel/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["The caravel had a stern rudder and a raised forecastle and sterncastle."]
+    },
+    {
+      "id": "mm-caravel",
+      "title": "Caravel",
+      "publisher": "The Mariners’ Museum and Park",
+      "url": "https://exploration.marinersmuseum.org/watercraft/caravel/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Square sails are better used for open water, like oceans, where lateen sails are more useful near shorelines."
+      ]
+    },
+    {
+      "id": "cc-journal",
+      "title": "The Journals of Christopher Columbus (During his First Voyage, 1492-1493)",
+      "publisher": "Northern Virginia Community College, translated by Clements R. Markham",
+      "url": "https://pressbooks.nvcc.edu/eng255/chapter/the-journals-of-christopher-columbus-during-his-first-voyage-1492-1493/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["such as glass beads and small bells"]
+    },
+    {
+      "id": "imlach",
+      "title": "The Story of Columbus: The return",
+      "publisher": "Heritage History, by G. M. Imlach",
+      "url": "https://heritage-history.com/index.php?author=imlach&book=columbus&c=read&story=return",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["he had the empty provision-casks filled with sea-water", "top-heavy for want of ballast"]
+    },
+    {
+      "id": "castro",
+      "title": "European Ships of Discovery",
+      "publisher": "Filipe Castro, Texas A&M University",
+      "url": "https://www.themua.org/collections/files/original/08a829ea71a8007519e0d87875af8587.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["no ship identified as a caravel has been archaeologically excavated"]
+    },
+    {
+      "id": "fm-isabela",
+      "title": "La Isabela",
+      "publisher": "Florida Museum of Natural History",
+      "url": "https://www.floridamuseum.ufl.edu/histarch/research/dominican-republic/la-isabela/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["Columbus brought seventeen ships carrying some 1,500 men"]
+    },
+    {
+      "id": "uky-journal",
+      "title": "Journal of the First Voyage of Columbus",
+      "publisher": "Hakluyt Society, 1893, edited by Clements R. Markham; copy of the University of Kentucky",
+      "url": "https://web.as.uky.edu/history/faculty/myrup/his206/Columbus%20-%20Journal%20of%20the%20First%20Voyage.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["the rig of the Nina was altered from lateen to square sails, at this time"]
+    },
+    {
+      "id": "ah-navidad",
+      "title": "Columbus’ La Navidad",
+      "publisher": "American Heritage, by Edward T. Stone",
+      "url": "https://www.americanheritage.com/columbus-la-navidad",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["on the same day, March 15, 1493", "the fleet left Cádiz, on September 25, 1493"]
+    },
+    {
+      "id": "nmai-taino",
+      "title": "From the Shadows of History: Taino at the Vatican",
+      "publisher": "American Indian, National Museum of the American Indian, Smithsonian",
+      "url": "https://www.americanindianmagazine.org/story/shadows-history-taino-vatican",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["took some of the natives by force"]
+    },
+    {
+      "id": "nps-ships",
+      "title": "Padre Island Junior Ranger Shipwreck Explorer",
+      "publisher": "National Park Service",
+      "url": "https://www.nps.gov/pais/learn/kidsyouth/upload/PAIS_Shipwreck-Explorer_508.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["put in the bottom of the ship to stabilize it"]
+    }
+  ]
+}

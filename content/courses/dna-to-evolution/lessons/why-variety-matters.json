@@ -1,0 +1,312 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "why-variety-matters",
+  "title": "Why variety matters",
+  "summary": "Tell what biodiversity is, why we need it, and what harms it.",
+  "skills": ["science.life.biodiversity"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-three-lines",
+        "type": "choice",
+        "skills": ["science.life.evolution-evidence"],
+        "prompt": "Why does it matter that fossils, DNA and the bodies of living whales give the *same* answer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "With three answers, the book about whales gets more pages.",
+            "feedback": "It is not about the number of pages."
+          },
+          {
+            "id": "b",
+            "text": "A mistake in one of them is not likely to show up in all three."
+          },
+          {
+            "id": "c",
+            "text": "DNA alone is always wrong, so it needs the help of bones.",
+            "feedback": "It was right here, in fact."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Can three different methods make the same mistake?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each one could be wrong in its own way. That all are wrong in the same way is very unlikely.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One kind of potato",
+      "body": "In the 1840s, a disease hit the potatoes of Ireland. Almost all farmers grew the same kind, and it could not resist the disease. The harvest was lost, and about one in eight people died. In the Andes, where potatoes come from, there are *thousands* of kinds.",
+      "sources": ["ucmp-potato", "usda-potato"]
+    },
+    {
+      "id": "levels",
+      "type": "text",
+      "title": "Three levels",
+      "body": "**Biodiversity** is the variety of life. You can look at it on three levels:\n\n1. *Genes*: differences within one species, such as many kinds of potatoes\n2. *Species*: all the different kinds of living things\n3. *Ecosystems*: forests, reefs, grasslands and so on",
+      "sources": ["nps-biodiversity"]
+    },
+    {
+      "id": "why-need",
+      "type": "text",
+      "title": "What it gives us",
+      "body": "What do we get from it? Over 150 crops in the United States need animals that carry pollen, such as bees. Aspirin goes back to a plant, many antibiotics come from bacteria, and penicillin comes from a mold. Some people add: other living things have a right to be here, with or without a use. What do you think?",
+      "sources": ["usfs-pollination", "nigms-nature"]
+    },
+    {
+      "id": "causes",
+      "type": "image",
+      "title": "Five causes",
+      "image": {
+        "src": "media/five-causes.svg",
+        "alt": "Five causes: land and sea use, direct use such as fishing and hunting, climate change, pollution, and invasive species."
+      },
+      "body": "People change nature in five main ways. On land, the largest one is how we use the land. In the sea, it is *direct use*: taking out too much, above all by fishing. An *invasive species* is brought to a new place, spreads there and does harm.",
+      "sources": ["unep-drivers", "jaureguiberry"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A new road cuts a forest into two parts. No tree is cut down outside of the road. Can this harm the animals?",
+      "work": [
+        "Fewer meet: the group on each side is small, and has few mates to choose from.",
+        "So there is less variety in the genes.",
+        "A disease or a dry year can then wipe out one side. Nobody comes over from the other side to fill the gap."
+      ],
+      "answer": "Yes. A road can harm a species even if hardly any forest is lost. Small groups that are cut off are in danger."
+    },
+    {
+      "id": "try-cause",
+      "type": "check",
+      "title": "Find the cause",
+      "item": {
+        "id": "main-cause",
+        "type": "choice",
+        "skills": ["science.life.biodiversity"],
+        "prompt": "A bay had 40 kinds of fish. Boats with ever larger nets came, and now there are 22. The water is as clean and as cool as before. Which cause fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "direct use"
+          },
+          {
+            "id": "b",
+            "text": "pollution",
+            "feedback": "The water is as clean as before."
+          },
+          {
+            "id": "c",
+            "text": "climate change",
+            "feedback": "The water is as cool as before."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What has changed? What has not?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The fish were taken out. The text rules out the other two.",
+        "difficulty": 2.0,
+        "sources": ["unep-drivers"]
+      },
+      "others": [
+        {
+          "id": "which-level",
+          "type": "choice",
+          "skills": ["science.life.biodiversity"],
+          "prompt": "A farmer plants eight varieties of the same species of bean, and not only one. Which level of biodiversity does this raise most directly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the number of ecosystems",
+              "feedback": "It is still one field."
+            },
+            {
+              "id": "b",
+              "text": "the number of species",
+              "feedback": "All eight belong to one species."
+            },
+            {
+              "id": "c",
+              "text": "the variety of genes in one crop"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What differs between varieties of one species?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All are the same species, but their genes differ.",
+          "difficulty": 1.55,
+          "sources": ["nps-biodiversity"]
+        },
+        {
+          "id": "even-spread",
+          "type": "choice",
+          "skills": ["science.life.biodiversity"],
+          "prompt": "Both forests have 100 trees of 5 species. Forest 1: 96, 1, 1, 1, 1. Forest 2: 20, 20, 20, 20, 20. Why is forest 2 safer if a beetle kills one species?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It has more trees than forest 1.",
+              "feedback": "Both have 100."
+            },
+            {
+              "id": "b",
+              "text": "It can lose at most 20 trees, and forest 1 up to 96."
+            },
+            {
+              "id": "c",
+              "text": "Its trees are taller, so beetles can’t reach them.",
+              "feedback": "Nothing is said about how tall they are."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How many trees can each forest lose in the worst case?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Forest 1 hangs on one species.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "chains",
+      "type": "text",
+      "title": "Causes add up",
+      "body": "Causes often work together. A warmer lake holds less oxygen. If waste also flows in, the fish are in double trouble. So a plan that helps against only one cause may not be enough.",
+      "sources": ["usgs-oxygen"]
+    },
+    {
+      "id": "try-effect",
+      "type": "check",
+      "title": "What is the danger?",
+      "item": {
+        "id": "cut-off-group",
+        "type": "choice",
+        "skills": ["science.life.biodiversity"],
+        "prompt": "Twelve lizards live in a small park between highways. What is the greatest danger for this group?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They will become too many for the park.",
+            "feedback": "There are only twelve."
+          },
+          {
+            "id": "b",
+            "text": "They will forget how to walk far and stay small for good.",
+            "feedback": "This is not passed on."
+          },
+          {
+            "id": "c",
+            "text": "One bad event could wipe them out for good."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What happens after a fire? Who could come back?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The group is small, and no other lizards can come in.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "invasive-which",
+          "type": "choice",
+          "skills": ["science.life.biodiversity"],
+          "prompt": "Which one is an invasive species?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a snail from far away that eats up all the pond plants"
+            },
+            {
+              "id": "b",
+              "text": "a bird that has always lived in the marsh",
+              "feedback": "It belongs there."
+            },
+            {
+              "id": "c",
+              "text": "a tree from far away that was planted here and never spreads",
+              "feedback": "It does no harm."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one is new *and* does harm?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It came from somewhere else, it spreads, and it does harm.",
+          "difficulty": 1.55,
+          "sources": ["unep-drivers"]
+        },
+        {
+          "id": "two-causes",
+          "type": "choice",
+          "skills": ["science.life.biodiversity"],
+          "prompt": "The number of frogs in a valley is falling. The pond gets warmer each year, *and* a new road lies between the forest and the pond. A town plants trees that shade the pond. The number of frogs still falls. What is the most likely reason?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Shade is bad for all kinds of frogs everywhere in the world.",
+              "feedback": "Then why did they live in a forest?"
+            },
+            {
+              "id": "b",
+              "text": "The road still kills frogs on their way to the pond."
+            },
+            {
+              "id": "c",
+              "text": "The town should have used taller trees.",
+              "feedback": "Would this help the frogs on the road?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which cause did the trees not touch?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The plan helps against one cause, and the other one stays.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "What would you miss?",
+      "body": "Which living thing in your area would you miss most if it were gone? Who else would miss it?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A bridge for bears”. A road was cutting a forest in two. What did people build?"
+    }
+  ]
+}

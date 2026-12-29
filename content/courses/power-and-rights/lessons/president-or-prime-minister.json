@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "president-or-prime-minister",
+  "title": "A president or a prime minister?",
+  "summary": "Compare two ways to build a democracy.",
+  "skills": ["social-studies.civics.compare-governments"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-compare",
+        "type": "choice",
+        "skills": ["social-studies.civics.win-rights"],
+        "prompt": "You compare two movements. Which question helps you *most*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Which one had the better songs?",
+            "feedback": "Songs can help. But what did each one want and reach?"
+          },
+          {
+            "id": "b",
+            "text": "Which one was closer to your town?",
+            "feedback": "That tells nothing about how it worked."
+          },
+          {
+            "id": "c",
+            "text": "What did each one want, and what changed?"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which of the four questions did you use?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Aim and result belong in every comparison.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "No such list?",
+      "body": "In the United States, voters choose a president. In Canada and India, no voter ever finds the name of a future prime minister on a list for the whole country. Still, both are democracies. How do they find their leader?",
+      "sources": ["ifg-pm", "india-gov"]
+    },
+    {
+      "id": "systems",
+      "type": "image",
+      "title": "Two ways to a leader",
+      "image": {
+        "src": "media/systems.svg",
+        "alt": "Two diagrams. United States: voters choose the president and Congress. Canada, India: voters choose parliament, and parliament leads to the prime minister."
+      },
+      "body": "In a **presidential system**, voters choose the president and the lawmakers separately. (In the United States, people vote for the president state by state, through *electors*.) In a **parliamentary system**, voters choose only the lawmakers, the **parliament**. The leader of the party with the most support there becomes **prime minister**.",
+      "sources": ["annenberg-parliament", "kellogg-presidents", "india-gov", "senate-const"]
+    },
+    {
+      "id": "trust",
+      "type": "text",
+      "title": "What if they lose support?",
+      "body": "A prime minister needs the support of parliament every day. If most members turn away, they can hold a **vote of no confidence**. Then the prime minister has to step down, or there are new elections. A US president usually stays until the end of the term, even if Congress is against every plan. Congress can remove a president only by impeachment and a trial.",
+      "sources": ["annenberg-parliament", "ifg-pm", "kellogg-presidents", "senate-const"]
+    },
+    {
+      "id": "head",
+      "type": "text",
+      "title": "Two jobs",
+      "body": "There is one more difference. A US president has two jobs: *head of government*, who leads the work, and *head of state*, who stands for the whole country. In a parliamentary system, these are usually two people. In the United Kingdom, the king is head of state. In India, it is a president with few powers of their own.",
+      "sources": ["ifg-pm", "india-gov"]
+    },
+    {
+      "id": "proscons",
+      "type": "text",
+      "title": "For and against",
+      "body": "Which is better? People do not agree. In a parliamentary system, laws pass more easily, because the leader has a majority. But the leader can also fall quickly. In a presidential system, power is split more strongly. But if two parties block each other, nothing moves. This is called **gridlock**.",
+      "sources": ["kellogg-presidents", "annenberg-parliament"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "In a country, voters choose 200 lawmakers. The leader of the largest group forms a government with a second party. After a year, the second party leaves. Now 120 of 200 members vote against the leader. What kind of system is it, and what happens now?",
+      "work": [
+        "The voters chose only lawmakers. The leader came from among them. So it is a parliamentary system.",
+        "120 of 200 is more than half. The leader has lost the support.",
+        "The leader has to step down, or there are new elections."
+      ],
+      "answer": "It is a parliamentary system, and the government falls."
+    },
+    {
+      "id": "try-system",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "which-system",
+        "type": "choice",
+        "skills": ["social-studies.civics.compare-governments"],
+        "prompt": "In a made-up country, voters fill out two ballots on the same day: one for the leader, one for the lawmakers. Which system is this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a presidential system"
+          },
+          {
+            "id": "b",
+            "text": "a parliamentary system",
+            "feedback": "There, voters choose only the lawmakers."
+          },
+          {
+            "id": "c",
+            "text": "you can’t tell from this",
+            "feedback": "The two ballots are the most important sign."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How does the leader get the job?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The leader does not come out of parliament, but is chosen separately.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "pm-from",
+          "type": "choice",
+          "skills": ["social-studies.civics.compare-governments"],
+          "prompt": "How does someone become prime minister in India or Canada?",
+          "options": [
+            {
+              "id": "a",
+              "text": "All voters choose the person on a ballot for the whole country.",
+              "feedback": "They choose members of parliament."
+            },
+            {
+              "id": "b",
+              "text": "by having the support of most members of parliament"
+            },
+            {
+              "id": "c",
+              "text": "The last prime minister picks a son or a daughter.",
+              "feedback": "That would be a kingdom. What do they need in parliament?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Whom do the voters choose? Whom do these people support?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "That is why elections for parliament decide who will lead.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "gridlock-why",
+          "type": "choice",
+          "skills": ["social-studies.civics.compare-governments"],
+          "prompt": "Why is gridlock more common in a presidential system than in a parliamentary one with a clear majority?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A president has no time to talk with lawmakers.",
+              "feedback": "Time is not the point. Who chose whom?"
+            },
+            {
+              "id": "b",
+              "text": "Voters choose only one party for everything.",
+              "feedback": "They vote separately, so what can happen?"
+            },
+            {
+              "id": "c",
+              "text": "The president and Congress can be from different parties."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where does a prime minister come from? Where does a president come from?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In a parliamentary system, the leader comes from the majority, so the two sides mostly agree.",
+          "difficulty": 1.85,
+          "sources": ["kellogg-presidents"]
+        }
+      ]
+    },
+    {
+      "id": "try-lose",
+      "type": "check",
+      "title": "Losing support",
+      "item": {
+        "id": "lost-support",
+        "type": "choice",
+        "skills": ["social-studies.civics.compare-governments"],
+        "prompt": "A leader has just lost the support of most lawmakers. The leader has broken no law. Who is most likely to lose the job?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the president of the United States",
+            "feedback": "A president can stay without the support of Congress."
+          },
+          {
+            "id": "b",
+            "text": "the king of the United Kingdom",
+            "feedback": "He is not chosen by parliament."
+          },
+          {
+            "id": "c",
+            "text": "the prime minister of India"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Whose job depends on support every day?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A prime minister needs the support of parliament. A US president can be removed only for serious wrongs.",
+        "difficulty": 1.4
+      },
+      "others": [
+        {
+          "id": "head-match",
+          "type": "match",
+          "skills": ["social-studies.civics.compare-governments"],
+          "prompt": "Who is it? Match each one.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "head of state of the United Kingdom",
+              "right": "the king"
+            },
+            {
+              "id": "p2",
+              "left": "head of government of India",
+              "right": "the prime minister"
+            },
+            {
+              "id": "p3",
+              "left": "both jobs in the United States",
+              "right": "the president"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Who stands for the country? Who leads the daily work?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In a parliamentary system, two people usually share what a US president does alone.",
+          "difficulty": 0.95,
+          "sources": ["ifg-pm", "india-gov"]
+        },
+        {
+          "id": "trade-off",
+          "type": "choice",
+          "skills": ["social-studies.civics.compare-governments"],
+          "prompt": "A country often has seven small parties in parliament, and none has a majority. What is the largest risk?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Governments may fall often."
+            },
+            {
+              "id": "b",
+              "text": "There may be no elections any more.",
+              "feedback": "There may be even more elections."
+            },
+            {
+              "id": "c",
+              "text": "One party may decide everything alone.",
+              "feedback": "No party has a majority. Can one decide alone?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does a prime minister need every day?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The parties have to work together. If one of them leaves, the majority is gone.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Would you like to choose the leader directly, or through the lawmakers? Give one reason for each side."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Crowns, parties and states”, you look at who can stop a ruler."
+    }
+  ]
+}

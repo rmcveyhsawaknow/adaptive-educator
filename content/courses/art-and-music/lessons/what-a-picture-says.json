@@ -1,0 +1,262 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-a-picture-says",
+  "title": "What a picture says",
+  "summary": "Describe a picture, and find out how it gives you a feeling.",
+  "skills": ["arts.responding.describe-art"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-shade",
+        "type": "choice",
+        "skills": ["arts.visual.observe-draw"],
+        "prompt": "You want a drawing of a plum to look round. What helps most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a dark side and a bright side"
+          },
+          {
+            "id": "b",
+            "text": "a thicker line around it",
+            "feedback": "Then it still looks flat."
+          },
+          {
+            "id": "c",
+            "text": "a bigger sheet of paper",
+            "feedback": "That does not change how it looks."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What was different about the ball that looked round?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Light and dark make it look round.",
+        "difficulty": -0.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "Two boats",
+      "image": {
+        "src": "media/two-seas.svg",
+        "alt": "Two pictures of a boat. A: a calm, flat sea, sun, light colors. B: high waves, a dark sky, a small boat that leans over."
+      },
+      "body": "Two pictures, and both show a boat on the sea. In which boat would you like to sit? How did you decide so fast?"
+    },
+    {
+      "id": "describe",
+      "type": "text",
+      "title": "First: what do I see?",
+      "body": "Start with what is there. Name the things. Then name the lines, shapes and colors, and the sizes. Do not say yet if you like it. Say only what others can see, too. This is how you **describe** a picture."
+    },
+    {
+      "id": "mood",
+      "type": "text",
+      "title": "Then: how does it feel?",
+      "body": "Then ask how it feels. The feeling in a picture is its **mood**. In A, the lines are flat and the colors are light. It feels calm. In B, the lines lean and bend. The sky is dark, and the boat is small. It feels dangerous.",
+      "sources": ["getty"]
+    },
+    {
+      "id": "because",
+      "type": "text",
+      "title": "The magic word: because",
+      "body": "Now join the two: “It feels dangerous *because* the waves are higher than the boat.” The part after *because* must be something that you can see. It is your proof."
+    },
+    {
+      "id": "hokusai",
+      "type": "image",
+      "title": "A famous wave",
+      "image": {
+        "src": "media/wave-sketch.svg",
+        "alt": "Our sketch after a print by Hokusai. A huge wave with claws of foam bends over three long, low boats. Far behind stands a small white mountain."
+      },
+      "body": "About 1830, Katsushika Hokusai in Japan made a famous picture. This is our own sketch of it. A giant wave is about to fall on three fishing boats. Far away stands Mount Fuji, the highest mountain in Japan. Here it looks tiny!",
+      "sources": ["lumen-hokusai"]
+    },
+    {
+      "id": "context",
+      "type": "text",
+      "title": "Who made it, and with what?",
+      "body": "Ask who made a picture, when, and for whom. Hokusai’s picture was a print. Thousands were made and sold cheaply, so not only rich people could buy one. Then look at what it is made with. Rough, thick lines can feel wild. Smooth, thin ones can feel quiet.",
+      "sources": ["lumen-hokusai", "getty"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What does this picture say about people and the sea? Give a proof.",
+      "work": [
+        "What do I see? A huge wave, and three small boats below it.",
+        "How does it feel? Dangerous. The wave leans over and has claws.",
+        "What could it mean? The sea is much stronger than the people."
+      ],
+      "answer": "“The sea is stronger than the people, because the wave is far higher than their boats.” Someone else may see brave fishers. That is fine, too, if they have a proof.",
+      "sources": ["lumen-hokusai"]
+    },
+    {
+      "id": "try-house",
+      "type": "check",
+      "title": "Find the proof",
+      "item": {
+        "id": "house-because",
+        "type": "choice",
+        "skills": ["arts.responding.describe-art"],
+        "prompt": "Which sentence tells the mood and gives a proof?",
+        "image": {
+          "src": "media/small-house.svg",
+          "alt": "A very small house alone on a meadow. Behind it stand two huge gray mountains."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "It is a good picture because I like it.",
+            "feedback": "That tells about you. What can others see?"
+          },
+          {
+            "id": "b",
+            "text": "There are mountains, a meadow and a house.",
+            "feedback": "That describes it. But how does it feel?"
+          },
+          {
+            "id": "c",
+            "text": "It feels lonely because the house is tiny and alone."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look for a feeling *and* for something that you can see.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Lonely” is the mood. The proof is in the picture: one tiny house, and nobody near it.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "only-describe",
+          "type": "choice",
+          "skills": ["arts.responding.describe-art"],
+          "prompt": "Which sentence only *describes* the picture?",
+          "image": {
+            "src": "media/dance.svg",
+            "alt": "Three people side by side on a warm yellow ground. Their arms are up, and their bodies and legs bend."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Three people have their arms up."
+            },
+            {
+              "id": "b",
+              "text": "The people are happy.",
+              "feedback": "You cannot see happy. What do you see that makes you think so?"
+            },
+            {
+              "id": "c",
+              "text": "It is the best picture of all.",
+              "feedback": "That is what someone thinks of it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one could you point at?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Everyone can see the arms. The other two are a feeling and an opinion.",
+          "difficulty": -0.7
+        },
+        {
+          "id": "change-mood",
+          "type": "choice",
+          "skills": ["arts.responding.describe-art"],
+          "prompt": "A picture shows one boat on a calm, flat sea. The artist wants the boat to look lonely. Which change helps most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "add four more boats close by",
+              "feedback": "Then it has company."
+            },
+            {
+              "id": "b",
+              "text": "make the boat tiny"
+            },
+            {
+              "id": "c",
+              "text": "draw a fish on the sail",
+              "feedback": "That does not change how alone it is."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How could the sea around the boat seem bigger?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A small thing in a big empty space looks lonely.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "try-lines",
+      "type": "check",
+      "title": "Lines and moods",
+      "item": {
+        "id": "mood-lines",
+        "type": "match",
+        "skills": ["arts.responding.describe-art"],
+        "prompt": "Which mood fits best? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "flat lines, light blue, much empty space",
+            "right": "calm"
+          },
+          {
+            "id": "p2",
+            "left": "sharp corners, dark colors, leaning walls",
+            "right": "scary"
+          },
+          {
+            "id": "p3",
+            "left": "bouncing curves, bright colors, many dancers",
+            "right": "joyful"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Imagine that you stand inside each picture.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Lines, colors and space work together to make a mood.",
+        "difficulty": 0.1
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Find a picture near you: on a wall, in a book or on a box. Say one sentence with *because*. Then ask someone else what they see."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next come your ears. You find the beat."
+    }
+  ]
+}

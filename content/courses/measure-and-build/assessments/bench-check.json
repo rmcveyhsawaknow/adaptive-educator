@@ -1,0 +1,282 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "bench-check",
+  "minutes": 12,
+  "title": "Bench check",
+  "summary": "Nine questions on safety, tools and reading a tape.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "bay": "woodworking-bench"
+  },
+  "items": [
+    {
+      "id": "hammer-crack",
+      "type": "choice",
+      "skills": ["practical.safety.protective-gear"],
+      "prompt": "You pick up a hammer and see a crack in the wooden handle. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hold it below the crack and work gently",
+          "feedback": "The handle can still break, and the head can fly off."
+        },
+        {
+          "id": "b",
+          "text": "Put it aside, tell the teacher and take another"
+        },
+        {
+          "id": "c",
+          "text": "Wrap tape around the handle",
+          "feedback": "Tape hides the crack. It does not make the wood strong again."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What could the head of the hammer do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A cracked handle can break, and the head of the hammer can fly off. Damaged tools are taken out of use.",
+      "difficulty": -0.5,
+      "sources": ["osha-3080"]
+    },
+    {
+      "id": "who-needs-glasses",
+      "type": "choice",
+      "skills": ["practical.safety.protective-gear"],
+      "prompt": "Femi is driving nails. Noor stands beside the bench and holds the plan. Who needs safety glasses?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only Femi",
+          "feedback": "A nail or a chip can fly toward Noor too."
+        },
+        {
+          "id": "b",
+          "text": "Nobody, because nails are small",
+          "feedback": "Small parts can fly fast enough to hurt an eye."
+        },
+        {
+          "id": "c",
+          "text": "Both of them"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where can a chip or a nail fly?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Flying parts do not only reach the person with the hammer. Anyone near the work protects their eyes.",
+      "difficulty": 0,
+      "sources": ["osha-3080"]
+    },
+    {
+      "id": "first-job",
+      "type": "choice",
+      "skills": ["practical.safety.protective-gear"],
+      "prompt": "You will stack rough boards while others saw. Then you will drive nails. Which plan fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Safety glasses for both, and gloves for the boards"
+        },
+        {
+          "id": "b",
+          "text": "Safety glasses only while you hammer",
+          "feedback": "Others are sawing while you stack, so chips can already fly. The rough boards also call for gloves."
+        },
+        {
+          "id": "c",
+          "text": "Gloves in place of glasses for both",
+          "feedback": "Gloves protect your hands, not your eyes."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can hurt you in each job?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Ask what could hurt you in each job. Rough boards can leave splinters in your hands. Flying nails and chips can reach your eyes at any time in a shop.",
+      "difficulty": 0.5,
+      "sources": ["osha-3080"]
+    },
+    {
+      "id": "tool-and-job",
+      "type": "match",
+      "skills": ["practical.tools.name-tools"],
+      "prompt": "Match each tool to its job.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Tape measure",
+          "right": "Find how long a board is"
+        },
+        {
+          "id": "p2",
+          "left": "Combination square",
+          "right": "Draw a line straight across a board"
+        },
+        {
+          "id": "p3",
+          "left": "Clamp",
+          "right": "Hold two boards still"
+        },
+        {
+          "id": "p4",
+          "left": "Hammer",
+          "right": "Drive a nail"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one do you already know for sure? Start there.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each tool is made for one kind of job. Using the right one is safer and gives a better result.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "hold-it-still",
+      "type": "choice",
+      "skills": ["practical.tools.name-tools"],
+      "prompt": "A board slides around while you try to mark it. Which tool helps?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A clamp"
+        },
+        {
+          "id": "b",
+          "text": "A hammer",
+          "feedback": "A hammer drives nails. It does not hold the board."
+        },
+        {
+          "id": "c",
+          "text": "A tape measure",
+          "feedback": "It measures the board, but the board still slides."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which tool grips?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A clamp holds work still. Then both hands are free for the square and the pencil.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "screwdriver-as-chisel",
+      "type": "choice",
+      "skills": ["practical.tools.name-tools"],
+      "prompt": "Lukas uses a screwdriver and a hammer to chip out wood, because he cannot find a chisel. What is the main problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The screwdriver is too short.",
+          "feedback": "Length is not the danger here."
+        },
+        {
+          "id": "b",
+          "text": "The screwdriver is not made for hits and can break or slip."
+        },
+        {
+          "id": "c",
+          "text": "The hammer will wear out.",
+          "feedback": "The hammer is made for hits. The screwdriver is not."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is a screwdriver made to do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Use the right tool for the job. A tool that is used for something else can break, slip and hurt you.",
+      "difficulty": -0.1,
+      "sources": ["osha-3080"]
+    },
+    {
+      "id": "read-easy",
+      "type": "numeric",
+      "skills": ["practical.measuring.tape-sixteenth"],
+      "prompt": "How long is the board, in inches? The zigzag shows where a part of the tape is left out.",
+      "image": {
+        "src": "media/tape-check-easy.svg",
+        "alt": "A board above a tape with 16 spaces in each inch. A part near 0 is left out. The board starts at 0 and ends 6 spaces after 1."
+      },
+      "answer": "13/8",
+      "unit": "in",
+      "hints": [
+        {
+          "text": "Which whole number does it pass? How many small spaces come after it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The board passes 1. After that it covers 6 of the 16 spaces: $\\frac{6}{16}$ = $\\frac{3}{8}$. So it is $1\\frac{3}{8}$ inches.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "read-middle",
+      "type": "numeric",
+      "skills": ["practical.measuring.tape-sixteenth"],
+      "prompt": "How long is the board, in inches? The zigzag shows where a part of the tape is left out.",
+      "image": {
+        "src": "media/tape-two-three-sixteenths.svg",
+        "alt": "A board above a tape with 16 spaces in each inch. A part after 0 is left out. The board starts at 0 and ends 3 spaces after 2."
+      },
+      "answer": "35/16",
+      "unit": "in",
+      "hints": [
+        {
+          "text": "Count the smallest spaces after the last whole inch.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The board passes 2 and then covers 3 of the 16 spaces. It is $2\\frac{3}{16}$ inches.",
+      "difficulty": 0
+    },
+    {
+      "id": "closest-mark",
+      "type": "choice",
+      "skills": ["practical.measuring.tape-sixteenth"],
+      "prompt": "A board must be at least $5\\frac{5}{8}$ inches long. Which board is long enough and leaves the least waste?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$5\\frac{9}{16}$ inches",
+          "feedback": "$\\frac{9}{16}$ is less than $\\frac{10}{16}$, which is $\\frac{5}{8}$. It is too short."
+        },
+        {
+          "id": "b",
+          "text": "$5\\frac{3}{4}$ inches",
+          "feedback": "It is long enough, but another one leaves less waste."
+        },
+        {
+          "id": "c",
+          "text": "$5\\frac{11}{16}$ inches"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Change them all to sixteenths.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In sixteenths, $\\frac{5}{8}$ is $\\frac{10}{16}$. The boards end at 9, 12 and 11 sixteenths. 11 is the smallest that is not below 10.",
+      "difficulty": 0.5
+    }
+  ]
+}

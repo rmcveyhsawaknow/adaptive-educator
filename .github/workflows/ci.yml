@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check, test and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      # A link named node_modules once came in this way. It broke every copy that merged it, but not these checks.
+      - name: Refuse files that .gitignore leaves out
+        run: |
+          files=$(git ls-files --cached --ignored --exclude-standard)
+          if [ -n "$files" ]; then
+            echo "::error::These files are in the repository but .gitignore leaves them out. Remove each with git rm --cached: ${files//$'\n'/, }"
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm run check
+      - run: npm run content:check
+      - run: npm run content:lint
+      - run: npm test
+      - run: npm run build
+      - run: npm run check:hosts
+      - run: npm run check:assets
+      - run: npm run check:size
+
+  # Each part has a machine of its own. The room budgets measure time, so nothing else runs beside them.
+  browser-part:
+    name: Browser tests, ${{ matrix.part.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part:
+          - { name: part 1 of 4, args: --grep-invert room-budgets --shard=1/4 }
+          - { name: part 2 of 4, args: --grep-invert room-budgets --shard=2/4 }
+          - { name: part 3 of 4, args: --grep-invert room-budgets --shard=3/4 }
+          - { name: part 4 of 4, args: --grep-invert room-budgets --shard=4/4 }
+          - { name: room budgets on a desktop, args: room-budgets --workers=1 --project=desktop }
+          - { name: room budgets on a phone, args: room-budgets --workers=1 --project=phone }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run e2e -- ${{ matrix.part.args }}
+      - name: Show the page of each failed test
+        if: failure()
+        run: find test-results -name error-context.md -exec sed -n '/^# Page snapshot/,/^# Test source/p' {} +
+
+  # One check for all parts, for branch rules and for people.
+  browser:
+    name: Browser tests
+    needs: browser-part
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: test "${{ needs.browser-part.result }}" = success

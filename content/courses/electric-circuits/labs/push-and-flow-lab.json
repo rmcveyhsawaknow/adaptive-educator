@@ -1,0 +1,250 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "push-and-flow-lab",
+  "minutes": 15,
+  "place": {
+    "bay": "circuit-bench"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.6,
+      "order": 0.2,
+      "safety": 0.2,
+      "time": 0
+    },
+    "targetMinutes": 15,
+    "passScore": 0.7
+  },
+  "title": "What changes the current?",
+  "summary": "Change the voltage, then the resistance, and measure the current each time.",
+  "skills": ["science.electricity.current-voltage"],
+  "difficulty": 0.5,
+  "goal": "Find out what happens to the current when you change the voltage, and when you change the resistance.",
+  "materials": [
+    {
+      "id": "supply",
+      "name": "Power supply",
+      "equipment": "power-supply"
+    },
+    {
+      "id": "board",
+      "name": "Circuit board",
+      "equipment": "circuit-board"
+    },
+    {
+      "id": "small-resistor",
+      "name": "100 ohm resistor",
+      "equipment": "resistor-100"
+    },
+    {
+      "id": "large-resistor",
+      "name": "200 ohm resistor",
+      "equipment": "resistor-200"
+    },
+    {
+      "id": "amp-meter",
+      "name": "Ammeter",
+      "equipment": "ammeter"
+    }
+  ],
+  "stages": [
+    {
+      "id": "set-up",
+      "title": "Set up",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "connect-small",
+          "instruction": "Connect the 100 ohm resistor to the board.",
+          "action": "connect",
+          "target": "small-resistor",
+          "to": "board",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The supply is off. This is the time to connect parts."
+        },
+        {
+          "id": "set-two",
+          "instruction": "Set the supply to 2 V.",
+          "action": "set",
+          "target": "supply",
+          "check": {
+            "type": "equals",
+            "property": "voltage",
+            "value": 2
+          },
+          "hint": "Turn the dial down to 2."
+        },
+        {
+          "id": "first-on",
+          "instruction": "Switch on the supply.",
+          "action": "switch-on",
+          "target": "supply",
+          "check": {
+            "type": "equals",
+            "property": "on",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "change-voltage",
+      "title": "Change the voltage",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "current-at-two",
+          "instruction": "Measure the current through the resistor.",
+          "action": "measure",
+          "target": "small-resistor",
+          "with": "amp-meter",
+          "check": {
+            "type": "range",
+            "property": "current",
+            "min": 19,
+            "max": 21,
+            "unit": "mA"
+          },
+          "hint": "Use the ammeter on the resistor.",
+          "feedback": "Check that the supply is on and set to 2 V."
+        },
+        {
+          "id": "set-four",
+          "instruction": "Set the supply to 4 V.",
+          "action": "set",
+          "target": "supply",
+          "check": {
+            "type": "equals",
+            "property": "voltage",
+            "value": 4
+          }
+        },
+        {
+          "id": "current-at-four",
+          "instruction": "Guess the new current. Then measure it.",
+          "action": "measure",
+          "target": "small-resistor",
+          "with": "amp-meter",
+          "check": {
+            "type": "range",
+            "property": "current",
+            "min": 39,
+            "max": 41,
+            "unit": "mA"
+          },
+          "hint": "The push is twice as strong.",
+          "feedback": "Check that the supply is set to 4 V."
+        },
+        {
+          "id": "set-six",
+          "instruction": "Set the supply to 6 V.",
+          "action": "set",
+          "target": "supply",
+          "check": {
+            "type": "equals",
+            "property": "voltage",
+            "value": 6
+          }
+        },
+        {
+          "id": "current-at-six",
+          "instruction": "Guess again, then measure.",
+          "action": "measure",
+          "target": "small-resistor",
+          "with": "amp-meter",
+          "check": {
+            "type": "range",
+            "property": "current",
+            "min": 59,
+            "max": 61,
+            "unit": "mA"
+          },
+          "hint": "The push is 3 times as strong as at first.",
+          "feedback": "Check that the supply is set to 6 V."
+        }
+      ]
+    },
+    {
+      "id": "change-resistance",
+      "title": "Change the resistance",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "power-off",
+          "instruction": "Switch off the supply.",
+          "action": "switch-off",
+          "target": "supply",
+          "check": {
+            "type": "equals",
+            "property": "on",
+            "value": false
+          },
+          "hint": "Always switch off before you change a circuit."
+        },
+        {
+          "id": "remove-small",
+          "instruction": "Take the 100 ohm resistor off the board.",
+          "action": "disconnect",
+          "target": "small-resistor",
+          "check": {
+            "type": "done"
+          }
+        },
+        {
+          "id": "connect-large",
+          "instruction": "Connect the 200 ohm resistor to the board.",
+          "action": "connect",
+          "target": "large-resistor",
+          "to": "board",
+          "check": {
+            "type": "done"
+          }
+        },
+        {
+          "id": "second-on",
+          "instruction": "Switch on the supply.",
+          "action": "switch-on",
+          "target": "supply",
+          "check": {
+            "type": "equals",
+            "property": "on",
+            "value": true
+          }
+        },
+        {
+          "id": "current-through-large",
+          "instruction": "Guess first. Then measure the current through the 200 ohm resistor.",
+          "action": "measure",
+          "target": "large-resistor",
+          "with": "amp-meter",
+          "check": {
+            "type": "range",
+            "property": "current",
+            "min": 29,
+            "max": 31,
+            "unit": "mA"
+          },
+          "hint": "The voltage is still 6 V. The resistance is twice as large.",
+          "feedback": "Check that only the 200 ohm resistor is on the board, and that the supply is at 6 V."
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "live-wiring",
+      "name": "Changing a circuit with the power on",
+      "severity": "caution",
+      "teaching": "Low voltage does not mean no danger. A wrong connection can damage parts, or make them hot enough to burn you. A person who touches two points can become part of the loop. So people who work on circuits switch the power off first, every time.",
+      "rule": {
+        "type": "require-before",
+        "step": "power-off",
+        "before": "remove-small"
+      },
+      "sources": ["osha-3075"]
+    }
+  ]
+}

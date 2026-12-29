@@ -1,0 +1,340 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "petrol-engine",
+  "name": "Petrol engine",
+  "summary": "One cylinder of a small four-stroke engine that burns petrol, which is also called gasoline. With its valve cover it is a little under half a meter high.",
+  "kind": "machine",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half"
+  },
+  "groups": [
+    {
+      "id": "turns",
+      "name": "Turns the wheel"
+    },
+    {
+      "id": "valves",
+      "name": "Opens the valves"
+    },
+    {
+      "id": "gas",
+      "name": "Fuel and gas"
+    },
+    {
+      "id": "spark",
+      "name": "Makes the spark"
+    }
+  ],
+  "parts": [
+    {
+      "id": "barrel",
+      "name": "Cylinder",
+      "about": "A thick metal tube with thin fins around it. The piston slides inside it, and the fins give heat to the air.",
+      "layer": "shell",
+      "sources": ["block"]
+    },
+    {
+      "id": "head",
+      "name": "Cylinder head",
+      "about": "The lid on top of the cylinder. It holds both valves and the spark plug, and has a small space where the fuel burns.",
+      "layer": "shell"
+    },
+    {
+      "id": "cover",
+      "name": "Valve cover",
+      "about": "A painted cap on top of the head. It covers the cams and the valve springs and keeps their oil in.",
+      "layer": "shell"
+    },
+    {
+      "id": "crankcase",
+      "name": "Crankcase",
+      "about": "A round metal case below the cylinder. The crankshaft turns inside it, above a pool of oil.",
+      "layer": "shell"
+    },
+    {
+      "id": "piston",
+      "name": "Piston",
+      "about": "A short metal plug that fits the cylinder closely and slides up and down in it. Thin rings around it seal the gap.",
+      "layer": "inside",
+      "group": "turns",
+      "sources": ["rings"]
+    },
+    {
+      "id": "rod",
+      "name": "Connecting rod",
+      "about": "A bar with a ring at each end. The small ring holds the piston and the large one holds the crank, so it turns a push into a swing.",
+      "layer": "inside",
+      "group": "turns",
+      "sources": ["operation"]
+    },
+    {
+      "id": "crankshaft",
+      "name": "Crankshaft",
+      "about": "A shaft with an arm on it. The rod pushes the arm round, as a foot pushes the pedal of a bicycle. A heavy lobe opposite the arm balances it.",
+      "layer": "inside",
+      "group": "turns",
+      "sources": ["crankshaft"]
+    },
+    {
+      "id": "flywheel",
+      "name": "Flywheel",
+      "about": "A heavy wheel on the end of the crankshaft, behind the engine. It keeps turning between pushes.",
+      "layer": "outside",
+      "group": "turns",
+      "sources": ["flywheel"]
+    },
+    {
+      "id": "inlet-valve",
+      "name": "Inlet valve",
+      "about": "A metal stem with a flat round end, like a nail with a wide head, held shut by a spring. It opens downward to let fuel and air in.",
+      "layer": "inside",
+      "group": "valves",
+      "sources": ["operation"]
+    },
+    {
+      "id": "exhaust-valve",
+      "name": "Exhaust valve",
+      "about": "The same shape as the inlet valve, on the other side. It opens to let the burnt gas out.",
+      "layer": "inside",
+      "group": "valves",
+      "sources": ["operation"]
+    },
+    {
+      "id": "cams",
+      "name": "Cams",
+      "about": "Two short shafts above the valves, each with an egg-shaped bump. As a shaft turns, its bump pushes one valve open.",
+      "layer": "inside",
+      "group": "valves",
+      "sources": ["operation"]
+    },
+    {
+      "id": "chain",
+      "name": "Timing chain",
+      "about": "A loop of chain at the back, from a small wheel on the crankshaft up to two wheels twice its size on the cams.",
+      "layer": "outside",
+      "group": "valves",
+      "sources": ["operation"]
+    },
+    {
+      "id": "spark-plug",
+      "name": "Spark plug",
+      "about": "A white rod through the middle of the head, with a metal tip that reaches into the space above the piston.",
+      "layer": "inside",
+      "group": "spark",
+      "sources": ["operation"]
+    },
+    {
+      "id": "carburettor",
+      "name": "Carburetor",
+      "about": "A small metal body on a pipe on the left side of the head, with an air filter on its end. It mixes a fine spray of fuel into the air.",
+      "layer": "outside",
+      "group": "gas",
+      "sources": ["terms"]
+    },
+    {
+      "id": "exhaust-pipe",
+      "name": "Exhaust pipe",
+      "about": "A pipe that curves down from the right side of the head and carries the burnt gas away.",
+      "layer": "outside",
+      "group": "gas"
+    },
+    {
+      "id": "mixture",
+      "name": "Fuel and air",
+      "about": "The gas in the space above the piston. It is drawn as a pale blue mist when it is fresh, orange while it burns and grey when it is burnt. Real gas in an engine cannot be seen.",
+      "layer": "inside",
+      "group": "gas",
+      "sources": ["operation"]
+    },
+    {
+      "id": "oil",
+      "name": "Oil",
+      "about": "A pool of amber oil in the bottom of the crankcase.",
+      "layer": "inside",
+      "cut": true,
+      "sources": ["terms"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "suck",
+      "name": "Suck",
+      "body": "The inlet valve is open. The piston goes down and pulls fuel and air in through the carburetor.",
+      "parts": ["piston", "inlet-valve", "carburettor", "mixture"],
+      "at": 0.125,
+      "closeUp": "inlet-valve",
+      "sources": ["operation", "terms"]
+    },
+    {
+      "id": "squeeze",
+      "name": "Squeeze",
+      "body": "Both valves are shut. The rising piston squeezes the fuel and air into a small space.",
+      "parts": ["piston", "inlet-valve", "exhaust-valve", "mixture"],
+      "at": 0.46,
+      "sources": ["operation"]
+    },
+    {
+      "id": "bang",
+      "name": "Bang",
+      "body": "A spark sets fire to the fuel and air. The hot gas pushes the piston down hard, and the rod turns the crankshaft.",
+      "parts": ["spark-plug", "mixture", "piston", "rod", "crankshaft"],
+      "at": 0.53,
+      "closeUp": "spark-plug",
+      "sources": ["operation", "crankshaft"]
+    },
+    {
+      "id": "blow",
+      "name": "Blow",
+      "body": "The exhaust valve is open. The piston comes up again and pushes the burnt gas out.",
+      "parts": ["piston", "exhaust-valve", "exhaust-pipe", "mixture"],
+      "at": 0.875,
+      "closeUp": "exhaust-valve",
+      "sources": ["operation"]
+    },
+    {
+      "id": "time",
+      "name": "Time",
+      "body": "The crankshaft pulls the chain round, and the chain turns the cams. Each cam turns once while the crankshaft turns twice, so each valve opens once in four strokes. The chain is at the back: look at it from behind, or choose the transparent view.",
+      "parts": ["chain", "cams", "crankshaft", "inlet-valve", "exhaust-valve"],
+      "at": 0.16,
+      "closeUp": "cams",
+      "sources": ["operation"]
+    },
+    {
+      "id": "oil",
+      "name": "Oil",
+      "body": "The large end of the rod dips into the oil on every turn and splashes it over the parts around it, so metal slides on oil and not on metal.",
+      "parts": ["oil", "crankshaft", "rod"],
+      "at": 0.75,
+      "sources": ["terms"]
+    }
+  ],
+  "settings": [
+    {
+      "property": "throttle",
+      "name": "throttle",
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "value": 30,
+      "unit": "%"
+    }
+  ],
+  "speed": {
+    "setting": "throttle",
+    "from": 0.14,
+    "to": 0.5
+  },
+  "readings": [
+    {
+      "property": "engine-speed",
+      "name": "engine speed",
+      "setting": "throttle",
+      "from": 1400,
+      "to": 6000,
+      "unit": "turns a minute"
+    }
+  ],
+  "facts": [
+    {
+      "text": "The crankshaft turns twice for each turn of the cams, so each valve opens once in every two turns.",
+      "sources": ["operation"]
+    },
+    {
+      "text": "Only one stroke in four pushes. The heavy flywheel carries the engine through the other three.",
+      "sources": ["flywheel"]
+    },
+    {
+      "text": "Thin fins give the cylinder more surface, so the passing air takes more heat away.",
+      "sources": ["block"]
+    }
+  ],
+  "simplifies": [
+    "A real engine turns far faster. This one is slowed down so that each stroke can be watched.",
+    "The gas is colored. Real fuel, air and exhaust in a cylinder cannot be seen.",
+    "The timing chain is open at the back. On a real engine a cover keeps the oil in and fingers out.",
+    "The crank has one arm, with the rod on the end of it. Most engines hold the rod between two arms.",
+    "The cylinder has fewer and thicker fins than a real one.",
+    "The space above the piston is a flat round one. In most engines it is domed, and the fuel and air are squeezed harder.",
+    "The gas burns here for the whole way down, and each valve opens and shuts exactly at the end of a stroke. In a real engine the gas burns for only a part of the way, and the inlet valve shuts a little later.",
+    "Each cam presses straight on its valve. Many engines have a small lever between them.",
+    "Wires, the fuel tank, gaskets, the muffler of the exhaust and the way of the oil up to the cams are left out.",
+    "The speeds are examples, and they follow the throttle in a straight line. In a real engine they also depend on how hard the engine has to work."
+  ],
+  "sources": [
+    {
+      "id": "operation",
+      "title": "Engine mechanical operation",
+      "publisher": "NASA Glenn Research Center",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/engine-mechanical-operation/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "The intake valve is open, and fuel and air are drawn past the valve and into the combustion chamber and cylinder",
+        "With both valves closed, the combination of the cylinder and combustion chamber form a completely closed vessel",
+        "The force on the piston is transmitted by the piston rod to the crankshaft",
+        "Because the exhaust valve is open, the exhaust gas is pushed past the valve and exits the engine.",
+        "Notice that the crankshaft makes two revolutions for every one revolution of the cams.",
+        "Modern internal combustion engines do not use this method, but instead use a spark plug to produce the ignition spark."
+      ]
+    },
+    {
+      "id": "crankshaft",
+      "title": "Crankshaft",
+      "publisher": "University of Windsor",
+      "url": "https://courses.washington.edu/engr100/Section_Wei/engine/UofWindsorManual/Crankshaft.htm",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["converts the linear (reciprocating) motion of the piston into rotary motion."]
+    },
+    {
+      "id": "flywheel",
+      "title": "Flywheel",
+      "publisher": "University of Windsor",
+      "url": "https://courses.washington.edu/engr100/Section_Wei/engine/UofWindsorManual/Flywheel.htm",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "prevent loss of engine speed and possible stoppage of crankshaft rotation between combustion intervals."
+      ]
+    },
+    {
+      "id": "rings",
+      "title": "Piston and piston rings",
+      "publisher": "University of Windsor",
+      "url": "https://courses.washington.edu/engr100/Section_Wei/engine/UofWindsorManual/Piston%20and%20Piston%20Rings.htm",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Piston rings seal the combustion chamber, conduct heat from the piston to the cylinder wall, and return oil to the crankcase."
+      ]
+    },
+    {
+      "id": "block",
+      "title": "Engine block",
+      "publisher": "University of Windsor",
+      "url": "https://courses.washington.edu/engr100/Section_Wei/engine/UofWindsorManual/Engine%20Block.htm",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Fins or vanes increase the surface area of the cylinder block contacting ambient air for cooling efficiency."
+      ]
+    },
+    {
+      "id": "terms",
+      "title": "Glossary of engine terms",
+      "publisher": "Briggs & Stratton",
+      "url": "https://www.briggsandstratton.com/en-gb/support/glossary",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Device that mixes air and fuel in the proper amount according to the engine speed",
+        "a gear-driven dipper or slinger in the crankcase distributes oil to components",
+        "the dipper is attached to the connecting rod"
+      ]
+    }
+  ]
+}

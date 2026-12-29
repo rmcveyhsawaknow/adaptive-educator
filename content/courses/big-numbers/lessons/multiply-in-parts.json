@@ -1,0 +1,184 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "multiply-in-parts",
+  "title": "Multiply in parts",
+  "summary": "Break big numbers into parts that you can multiply.",
+  "skills": ["math.place-value.multi-digit-multiply"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-sign",
+        "type": "choice",
+        "skills": ["math.place-value.large-numbers"],
+        "prompt": "Which one is true?",
+        "options": [
+          {
+            "id": "a",
+            "text": "28,350 > 28,530",
+            "feedback": "Both have 28 thousands. Compare the hundreds."
+          },
+          {
+            "id": "b",
+            "text": "208,000 > 28,900"
+          },
+          {
+            "id": "c",
+            "text": "28,350 = 28,000 + 35",
+            "feedback": "35 is 3 tens and 5 ones. What is the 3 worth in 28,350?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Start at the left. Watch how many digits there are.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "208,000 has 2 hundred thousands. 28,900 has none.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Enough chairs?",
+      "body": "A hall has 26 rows with 34 chairs in each. 900 people want to come. Are there enough chairs?"
+    },
+    {
+      "id": "area",
+      "type": "image",
+      "title": "Cut it into parts",
+      "image": {
+        "src": "media/area-34-26.svg",
+        "alt": "A box cut in four. On top: 30 and 4. At the side: 20 and 6. The parts: 600, 80, 180 and 24."
+      },
+      "body": "Think of the chairs as a big rectangle, 34 wide and 26 deep. Cut it into four easy parts. 34 is 30 + 4, and 26 is 20 + 6. Each part is a small times problem."
+    },
+    {
+      "id": "tens",
+      "type": "text",
+      "title": "Tens times tens",
+      "body": "How do you do 30 × 20? It is 3 tens times 2 tens. 3 × 2 = 6. Ten times ten is a hundred. So it is 6 hundreds, or 600."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What is 34 × 26?",
+      "work": ["20 × 30 = 600 and 20 × 4 = 80", "6 × 30 = 180 and 6 × 4 = 24", "600 + 80 + 180 + 24 = 884"],
+      "answer": "34 × 26 = 884. So 884 chairs are not enough for 900 people."
+    },
+    {
+      "id": "one-digit",
+      "type": "text",
+      "title": "Long numbers",
+      "body": "It works for a long number, too. 1,206 × 3 is 3,000 + 600 + 18 = 3,618. Check it by rounding: 1,200 × 3 = 3,600. That is close."
+    },
+    {
+      "id": "try-parts",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "missing-part",
+        "type": "numeric",
+        "skills": ["math.place-value.multi-digit-multiply"],
+        "prompt": "The picture shows 45 × 23. One part is missing. What number goes in place of the question mark?",
+        "image": {
+          "src": "media/area-23-45.svg",
+          "alt": "A box cut in four. On top: 40 and 5. At the side: 20 and 3. The parts: a question mark, 100, 120 and 15."
+        },
+        "answer": 800,
+        "hints": [
+          {
+            "text": "What is written above this part? What is written next to it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The part is 40 wide and 20 deep. 4 tens × 2 tens = 8 hundreds.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": 80,
+            "feedback": "4 × 2 = 8. But these are tens times tens."
+          },
+          {
+            "answer": 8000,
+            "feedback": "Ten times ten is a hundred, not a thousand."
+          },
+          {
+            "answer": 60,
+            "feedback": "You added 40 and 20. Here you multiply."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "six-buses",
+          "type": "numeric",
+          "skills": ["math.place-value.multi-digit-multiply"],
+          "prompt": "A bus has 52 seats. How many seats do 6 of these buses have?",
+          "answer": 312,
+          "hints": [
+            {
+              "text": "Break 52 into 50 and 2.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6 × 50 = 300 and 6 × 2 = 12. 300 + 12 = 312.",
+          "difficulty": -1.1,
+          "mistakes": [
+            {
+              "answer": 302,
+              "feedback": "6 × 2 = 12, not 2. Add all of it."
+            },
+            {
+              "answer": 58,
+              "feedback": "You added. There are 6 buses with 52 seats each."
+            }
+          ]
+        },
+        {
+          "id": "mosaic",
+          "type": "numeric",
+          "skills": ["math.place-value.multi-digit-multiply"],
+          "prompt": "A wall picture has 47 rows of 63 small tiles. How many tiles is that?",
+          "answer": 2961,
+          "hints": [
+            {
+              "text": "You need four parts. What are they?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "40 × 60 = 2,400. 40 × 3 = 120. 7 × 60 = 420. 7 × 3 = 21. In all: 2,961.",
+          "difficulty": -0.1,
+          "mistakes": [
+            {
+              "answer": 2421,
+              "feedback": "You have 40 × 60 and 7 × 3. Two parts are missing."
+            },
+            {
+              "answer": 110,
+              "feedback": "You added. There are 47 rows, and each has 63 tiles."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Kofi says: “34 × 26 is 30 × 20 and 4 × 6, so it is 624.” Look at the picture again. Which chairs did Kofi forget?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you go the other way and share big numbers."
+    }
+  ]
+}

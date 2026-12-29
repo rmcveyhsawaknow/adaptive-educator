@@ -1,0 +1,179 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "music-desk",
+  "minutes": 15,
+  "title": "The music desk",
+  "summary": "Lay rhythms with cards and tunes with letters, and make a tune of your own.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["arts.music.read-rhythm", "arts.music.melody"],
+  "difficulty": 0,
+  "goal": "You write music with cards and letters. The rhythm row takes word cards. *Ta* is one beat. *Ti-ti* is two quick sounds in one beat. *Too* is two beats, and *shh* is one beat of silence. The tune row takes letters.\n\nDo the tasks in order. After each one, press **Check my work**. Then go on.\n\n1. Lay this rhythm on the rhythm row: first a sound of two beats, then two quick sounds, then a sound of one beat.\n2. Change it. The new measure has four beats. It starts with one beat of silence and ends with a sound of two beats. One beat is left in the middle. Fill it with two sounds of the same length.\n3. Lay this tune on the tune row. It starts on E and goes down by steps to C. Then it climbs back to E by steps. At the end, E comes two more times.\n4. Make your own tune with exactly five letters. End at home, on C. The lab only counts the letters. So look yourself: is the last letter C? Then sing your tune.",
+  "materials": [
+    {
+      "id": "rhythm-row",
+      "name": "Rhythm row",
+      "equipment": "row"
+    },
+    {
+      "id": "ta",
+      "name": "Word “ta”",
+      "equipment": "word-card",
+      "quantity": 2
+    },
+    {
+      "id": "titi",
+      "name": "Word “ti-ti”",
+      "equipment": "word-card",
+      "quantity": 2
+    },
+    {
+      "id": "too",
+      "name": "Word “too”",
+      "equipment": "word-card",
+      "quantity": 1
+    },
+    {
+      "id": "shh",
+      "name": "Word “shh”",
+      "equipment": "word-card",
+      "quantity": 1
+    },
+    {
+      "id": "tune-row",
+      "name": "Tune row",
+      "equipment": "row"
+    },
+    {
+      "id": "c",
+      "name": "Letter C",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 3,
+        "capital": 1
+      },
+      "quantity": 2
+    },
+    {
+      "id": "d",
+      "name": "Letter D",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 4,
+        "capital": 1
+      },
+      "quantity": 2
+    },
+    {
+      "id": "e",
+      "name": "Letter E",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 5,
+        "capital": 1
+      },
+      "quantity": 4
+    },
+    {
+      "id": "f",
+      "name": "Letter F",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 6,
+        "capital": 1
+      },
+      "quantity": 1
+    },
+    {
+      "id": "g",
+      "name": "Letter G",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 7,
+        "capital": 1
+      },
+      "quantity": 2
+    }
+  ],
+  "stages": [
+    {
+      "id": "rhythm",
+      "title": "Lay a rhythm",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "first-rhythm",
+          "instruction": "Lay this rhythm on the rhythm row: a sound of two beats, then two quick sounds, then a sound of one beat.",
+          "action": "set",
+          "target": "rhythm-row",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "too-titi-ta"
+          },
+          "hint": "Which word do you say for two beats? It comes first.",
+          "feedback": "Read your row out loud and count the beats. Is each sound as long as it should be?"
+        },
+        {
+          "id": "second-rhythm",
+          "instruction": "Now make a new measure of four beats. It starts with one beat of silence and ends with a sound of two beats. In the middle are two quick sounds.",
+          "action": "set",
+          "target": "rhythm-row",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "shh-titi-too"
+          },
+          "hint": "Take the cards off, or move them. Which card is silent?",
+          "feedback": "Count your row: one beat of silence, two quick sounds, a sound of two beats. Is something left over?"
+        }
+      ]
+    },
+    {
+      "id": "tune",
+      "title": "Lay a tune",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "write-tune",
+          "instruction": "Lay this tune on the tune row. It starts on E and goes down by steps to C. Then it climbs back to E by steps. At the end, E comes two more times.",
+          "action": "set",
+          "target": "tune-row",
+          "check": {
+            "type": "equals",
+            "property": "spells",
+            "value": "edcdeee"
+          },
+          "hint": "From E, one step down is D. One more step is C.",
+          "feedback": "Read your letters from the left. Does each one go only one step, until E repeats?"
+        },
+        {
+          "id": "own-tune",
+          "instruction": "Make your own tune with exactly five letters. End on C, so that it comes home. The lab only counts the letters. Before you press Check, look: is the last letter C? Then sing your tune.",
+          "action": "set",
+          "target": "tune-row",
+          "check": {
+            "type": "equals",
+            "property": "pieces",
+            "value": 5
+          },
+          "hint": "Take letters off until five are left. Change their order. Put C last.",
+          "feedback": "Count the letters on the row. There should be five."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 15,
+    "passScore": 0.7
+  }
+}

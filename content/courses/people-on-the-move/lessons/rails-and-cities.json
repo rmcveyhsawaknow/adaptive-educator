@@ -1,0 +1,316 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "rails-and-cities",
+  "title": "Rails and cities",
+  "summary": "Find out how trains, streetcars and cars change where people live.",
+  "skills": ["geography.movement.urban-growth"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-canal",
+        "type": "choice",
+        "skills": ["geography.regions.global-links"],
+        "prompt": "A new tunnel through a mountain replaces a long road around it. How is the tunnel like the Suez Canal?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Both make the way shorter."
+          },
+          {
+            "id": "b",
+            "text": "Both are filled with water.",
+            "feedback": "A road tunnel is not."
+          },
+          {
+            "id": "c",
+            "text": "Both join two countries that did not trade.",
+            "feedback": "People traded before, on the long way."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does each of them save?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "People change the land to bring places closer together.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "From small town to big city",
+      "body": "In 1840, Chicago was a small town of 4,470 people. No railroad went there. Fifty years later, more than a million people lived there. What had happened in between?",
+      "sources": ["census-pop"]
+    },
+    {
+      "id": "chicago",
+      "type": "image",
+      "title": "A city on rails",
+      "image": {
+        "src": "media/chicago.svg",
+        "alt": "A graph of the people in Chicago, in thousands. 1840: 4. 1850: 30. 1860: 112. 1870: 299. 1880: 503. 1890: 1,100."
+      },
+      "body": "The first railroad came to Chicago in 1848. Within ten years, the city was the center of the country’s rail lines. Grain, wood and animals came in by train. Tools, clothes and people went out. Each new line brought more work, and work brought more people.",
+      "sources": ["chicago-1848", "census-pop"]
+    },
+    {
+      "id": "closer",
+      "type": "text",
+      "title": "Closer in time",
+      "body": "A train does not move a city. But it makes the trip shorter in *time*. A farm that was a week away is now a day away. So it can sell fresh food to the city. Places with a station grow. Places without one often stay small.",
+      "sources": ["chicago-transport"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "In 1850, about 30,000 people lived in Chicago. In 1860, there were about 112,000. How many times as many is that?",
+      "work": [
+        "Divide the later number by the earlier number.",
+        "112,000 ÷ 30,000 is a little less than 4."
+      ],
+      "answer": "In ten years, the city grew to almost 4 times its size.",
+      "sources": ["census-pop"]
+    },
+    {
+      "id": "try-growth",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "growth-factor",
+        "type": "numeric",
+        "skills": ["geography.movement.urban-growth"],
+        "prompt": "A port gets a railroad. In ten years, it grows from 20,000 people to 70,000. How many times as many people is that?",
+        "answer": 3.5,
+        "hints": [
+          {
+            "text": "Divide the later number by the earlier number.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "70,000 ÷ 20,000 = 3.5.",
+        "difficulty": 1.3,
+        "mistakes": [
+          {
+            "answer": 50000,
+            "feedback": "That is how many people came. How many *times* as many are there now?"
+          },
+          {
+            "answer": 0.29,
+            "feedback": "You divided the wrong way around."
+          },
+          {
+            "answer": 2.5,
+            "feedback": "That compares only the *new* people with the old number. Divide all 70,000 by 20,000."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "station-place",
+          "type": "choice",
+          "skills": ["geography.movement.urban-growth"],
+          "prompt": "A railroad is built from a harbor to a mine. Where will a new town most likely grow?",
+          "options": [
+            {
+              "id": "a",
+              "text": "on a hill far from the line",
+              "feedback": "How would people and goods get there?"
+            },
+            {
+              "id": "b",
+              "text": "where trains stop for coal"
+            },
+            {
+              "id": "c",
+              "text": "in the middle of a long bridge",
+              "feedback": "Trains don’t stop there."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where do people get on and off?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Trains stop there, so people can trade, sleep and work there.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "cause-both",
+          "type": "choice",
+          "skills": ["geography.movement.urban-growth"],
+          "prompt": "“The railroad made Chicago grow.” “No, trains came to Chicago because it was growing.” What fits the facts best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Both are partly right: each one led to more of the other."
+            },
+            {
+              "id": "b",
+              "text": "Only the first one, since cities never bring trains.",
+              "feedback": "People build lines to places where there is trade."
+            },
+            {
+              "id": "c",
+              "text": "Only the second one, since trains never change a city.",
+              "feedback": "Look at the graph after 1850."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Can one thing be a cause *and* an effect?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "More trains brought more trade, and more trade paid for more trains. A circle like this is called *feedback*.",
+          "difficulty": 1.8,
+          "sources": ["chicago-transport"]
+        }
+      ]
+    },
+    {
+      "id": "shapes",
+      "type": "image",
+      "title": "The shape of a city",
+      "image": {
+        "src": "media/city-shapes.svg",
+        "alt": "Two city shapes. Left: a small circle, most people walk. Right: a star with arms along five streetcar lines."
+      },
+      "body": "Transport also shapes the city itself. When most people walk, a city stays small and round. From about 1887, electric **streetcars** ran on rails in the streets. People could now live farther out, within a short walk of a line. So cities grew long arms. Later, cars filled in the land between the arms.",
+      "sources": ["planetizen"]
+    },
+    {
+      "id": "try-shape",
+      "type": "check",
+      "title": "Cars come",
+      "item": {
+        "id": "car-shape",
+        "type": "choice",
+        "skills": ["geography.movement.urban-growth"],
+        "prompt": "After 1950, many families bought a car. How did this change the shape of cities?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They got smaller and rounder.",
+            "feedback": "With a car, can people live closer or farther away?"
+          },
+          {
+            "id": "b",
+            "text": "The arms along the streetcar lines got longer, and nothing else.",
+            "feedback": "A car can go where there are no rails."
+          },
+          {
+            "id": "c",
+            "text": "They spread out between the old lines."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where can a car go that a streetcar can’t?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With a car, a home no longer needs to be near a line.",
+        "difficulty": 1.2
+      },
+      "others": [
+        {
+          "id": "walk-city",
+          "type": "choice",
+          "skills": ["geography.movement.urban-growth"],
+          "prompt": "Long ago, most people in a city lived less than an hour’s walk from the center. Why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They had to walk to work and to the market."
+            },
+            {
+              "id": "b",
+              "text": "There were no houses outside.",
+              "feedback": "People could have built some. Why did they not want to?"
+            },
+            {
+              "id": "c",
+              "text": "Walls kept all cities at the same size.",
+              "feedback": "Cities had many sizes."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How did they get to work?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The way people travel sets how far a city can spread.",
+          "difficulty": 0.8
+        },
+        {
+          "id": "new-line",
+          "type": "choice",
+          "skills": ["geography.movement.urban-growth"],
+          "prompt": "A city plans a train line to a quiet village 40 km away. Today the trip takes 80 minutes by bus. The train will take 25. What will most likely happen in the village?",
+          "options": [
+            {
+              "id": "a",
+              "text": "People will leave, since the city is now closer.",
+              "feedback": "Some may. But who might want to live there now?"
+            },
+            {
+              "id": "b",
+              "text": "Homes get built, and prices rise."
+            },
+            {
+              "id": "c",
+              "text": "Nothing, since the village does not move.",
+              "feedback": "It is closer in time. For whom does that matter?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who can live there now who couldn’t before?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "People can now work in the city and live in the village. More people want homes there.",
+          "difficulty": 1.9
+        }
+      ]
+    },
+    {
+      "id": "today",
+      "type": "image",
+      "title": "Cities today",
+      "image": {
+        "src": "media/share-cities.svg",
+        "alt": "Two bars. In 1950, 20 of every 100 people in the world lived in cities. In 2025, it is 45."
+      },
+      "body": "All over the world, cities have grown. The largest one today is Jakarta in Indonesia, with nearly 42 million people. But most cities are not giants: 96 of every 100 have fewer than a million people.",
+      "sources": ["un-cities"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "How do people in your town get to work? How would it look if there were no cars, or if a new train line came?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Ideas travel, too”, you follow news, time and money."
+    }
+  ]
+}

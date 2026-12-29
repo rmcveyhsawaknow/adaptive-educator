@@ -1,0 +1,386 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "beam-engine",
+  "name": "Steam engine of James Watt",
+  "kind": "machine",
+  "summary": "A steam engine that pumps water out of a mine. It turns its steam back into water in a separate vessel, and so it needs far less coal than older engines.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half"
+  },
+  "groups": [
+    {
+      "id": "heat",
+      "name": "Where steam is made"
+    },
+    {
+      "id": "work",
+      "name": "What moves"
+    },
+    {
+      "id": "cold",
+      "name": "Where steam becomes water"
+    },
+    {
+      "id": "rest",
+      "name": "Water, wall and base"
+    }
+  ],
+  "parts": [
+    {
+      "id": "cylinder",
+      "name": "Cylinder",
+      "about": "A thick iron pipe with a lid. The piston moves up and down in it. It stays hot all the time.",
+      "layer": "shell",
+      "group": "work",
+      "sources": ["science-museum"]
+    },
+    {
+      "id": "piston",
+      "name": "Piston and rod",
+      "about": "A round plate that fits tightly in the cylinder. Its rod pulls one end of the beam down.",
+      "layer": "inside",
+      "group": "work",
+      "sources": ["msu"]
+    },
+    {
+      "id": "beam",
+      "name": "Beam and chains",
+      "about": "A strong wooden beam that rocks on the wall like a seesaw. A chain at each end carries a rod.",
+      "layer": "outside",
+      "group": "work"
+    },
+    {
+      "id": "pump-rod",
+      "name": "Pump rod and weight",
+      "about": "It hangs from the other end of the beam. Its weight pulls the piston up again.",
+      "layer": "outside",
+      "group": "work",
+      "sources": ["msu"]
+    },
+    {
+      "id": "pump",
+      "name": "Mine pump",
+      "about": "A wooden pipe that goes down into the mine. This model shows only the top of it.",
+      "layer": "shell",
+      "group": "work"
+    },
+    {
+      "id": "mine-water",
+      "name": "Water from the mine",
+      "about": "Blue. It is lifted when the piston goes down.",
+      "layer": "inside",
+      "group": "rest"
+    },
+    {
+      "id": "boiler",
+      "name": "Boiler",
+      "about": "A copper kettle in which water boils. The steam gathers at the top.",
+      "layer": "shell",
+      "group": "heat"
+    },
+    {
+      "id": "boiler-water",
+      "name": "Water in the boiler",
+      "about": "Water that is heated until it turns into steam.",
+      "layer": "inside",
+      "group": "heat"
+    },
+    {
+      "id": "oven",
+      "name": "Brick oven",
+      "about": "It holds the fire under the boiler.",
+      "layer": "shell",
+      "group": "heat"
+    },
+    {
+      "id": "fire",
+      "name": "Coal fire",
+      "about": "It heats the boiler. The coal was the main cost of an engine.",
+      "layer": "inside",
+      "group": "heat"
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "about": "White balls. They show where the steam is.",
+      "layer": "inside",
+      "group": "heat"
+    },
+    {
+      "id": "pipes",
+      "name": "Pipes",
+      "about": "Copper pipes that carry steam from the boiler to the cylinder, and on to the condenser.",
+      "layer": "shell",
+      "group": "heat"
+    },
+    {
+      "id": "steam-valve",
+      "name": "Steam valve",
+      "about": "When it is open, fresh steam flows in above the piston.",
+      "layer": "inside",
+      "group": "work",
+      "sources": ["msu"]
+    },
+    {
+      "id": "balance-valve",
+      "name": "Balance valve",
+      "about": "When it is open, steam flows from above the piston to below it.",
+      "layer": "inside",
+      "group": "work",
+      "sources": ["msu"]
+    },
+    {
+      "id": "exhaust-valve",
+      "name": "Valve to the condenser",
+      "about": "When it is open, the steam below the piston rushes into the condenser.",
+      "layer": "inside",
+      "group": "work",
+      "sources": ["msu"]
+    },
+    {
+      "id": "condenser",
+      "name": "Condenser",
+      "about": "Watt’s idea: a separate vessel that is always cold. Steam turns into water in it, and an almost empty space is left.",
+      "layer": "shell",
+      "group": "cold",
+      "sources": ["msu", "science-museum"]
+    },
+    {
+      "id": "drops",
+      "name": "Drops",
+      "about": "Steam that has become water again.",
+      "layer": "inside",
+      "group": "cold",
+      "sources": ["msu"]
+    },
+    {
+      "id": "air-pump",
+      "name": "Air pump",
+      "about": "It takes the water and the air out of the condenser.",
+      "layer": "shell",
+      "group": "cold",
+      "sources": ["msu"]
+    },
+    {
+      "id": "air-rod",
+      "name": "Rod of the air pump",
+      "about": "It hangs from the beam and moves the air pump.",
+      "layer": "inside",
+      "group": "cold",
+      "sources": ["msu"]
+    },
+    {
+      "id": "cold-water",
+      "name": "Cold water",
+      "about": "It keeps the condenser cool.",
+      "layer": "inside",
+      "group": "cold",
+      "sources": ["msu"]
+    },
+    {
+      "id": "tank",
+      "name": "Tank",
+      "about": "A wooden box with cold water.",
+      "layer": "shell",
+      "group": "cold"
+    },
+    {
+      "id": "wall",
+      "name": "Wall",
+      "about": "A strong stone wall that carries the beam.",
+      "layer": "outside",
+      "group": "rest"
+    },
+    {
+      "id": "base",
+      "name": "Floor and legs",
+      "about": "They hold the model together.",
+      "layer": "outside",
+      "group": "rest"
+    }
+  ],
+  "steps": [
+    {
+      "id": "vacuum",
+      "name": "The steam leaves",
+      "body": "The valve to the condenser opens. The steam below the piston rushes into the cold vessel and turns into water. Almost nothing is left below the piston.",
+      "parts": [
+        "exhaust-valve",
+        "steam",
+        "condenser",
+        "drops",
+        "piston",
+        "cylinder",
+        "cold-water",
+        "air-rod",
+        "mine-water",
+        "boiler-water",
+        "boiler",
+        "fire"
+      ],
+      "at": 0.09,
+      "sources": ["msu"]
+    },
+    {
+      "id": "down",
+      "name": "The piston goes down",
+      "body": "The steam valve is open, too. Steam from the boiler presses on the piston from above, and almost nothing holds it up from below. The piston pulls the beam down, and the pump lifts water.",
+      "parts": [
+        "steam-valve",
+        "exhaust-valve",
+        "steam",
+        "piston",
+        "beam",
+        "pump-rod",
+        "mine-water",
+        "pump",
+        "cylinder",
+        "drops",
+        "condenser",
+        "cold-water",
+        "air-rod",
+        "boiler-water",
+        "boiler",
+        "fire"
+      ],
+      "at": 0.28,
+      "sources": ["msu"]
+    },
+    {
+      "id": "balance",
+      "name": "The valves change",
+      "body": "The piston is at the bottom. The two open valves close, and the balance valve opens. Now the steam can get to both sides of the piston.",
+      "parts": [
+        "balance-valve",
+        "steam-valve",
+        "exhaust-valve",
+        "steam",
+        "piston",
+        "cylinder",
+        "beam",
+        "cold-water",
+        "air-rod",
+        "mine-water",
+        "boiler-water",
+        "boiler",
+        "fire"
+      ],
+      "at": 0.53,
+      "sources": ["msu"]
+    },
+    {
+      "id": "up",
+      "name": "The weight pulls it up",
+      "body": "The steam presses on both sides equally. So the weight on the pump rod sinks and pulls the piston up. The steam moves from above the piston to below it.",
+      "parts": [
+        "pump-rod",
+        "beam",
+        "piston",
+        "steam",
+        "balance-valve",
+        "cylinder",
+        "cold-water",
+        "air-rod",
+        "mine-water",
+        "boiler-water",
+        "boiler",
+        "fire"
+      ],
+      "at": 0.75,
+      "sources": ["msu"]
+    }
+  ],
+  "settings": [
+    {
+      "property": "hours",
+      "name": "hours of pumping",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "value": 1,
+      "unit": "hours"
+    }
+  ],
+  "speed": {
+    "from": 0.12,
+    "to": 0.12
+  },
+  "readings": [
+    {
+      "property": "coal",
+      "name": "coal burned by this engine",
+      "setting": "hours",
+      "from": 100,
+      "to": 1000,
+      "unit": "kg"
+    },
+    {
+      "property": "old-coal",
+      "name": "coal for the same work, older engine",
+      "setting": "hours",
+      "from": 300,
+      "to": 3000,
+      "unit": "kg"
+    }
+  ],
+  "facts": [
+    {
+      "text": "In 1712, Thomas Newcomen’s engine first pumped water from a coal mine near Dudley in England. Its cylinder was cooled with cold water at every stroke, and then it had to be heated again.",
+      "sources": ["whe"]
+    },
+    {
+      "text": "Watt’s patent of 1769 promised “lessening the consumption of steam and fuel in fire-engines”.",
+      "sources": ["science-museum"]
+    },
+    {
+      "text": "By 1800, Britain had more than 2,500 steam engines.",
+      "sources": ["whe"]
+    }
+  ],
+  "simplifies": [
+    "Real engines were as high as a house. This one would fit on a table.",
+    "The amounts of coal are made up. The model counts one third for the new engine, as the Science Museum does. Another source says one quarter.",
+    "Real steam can’t be seen. The balls only show where it is.",
+    "Small rods on the engine opened and closed the valves. Here, the valves turn by themselves.",
+    "The pump of a real mine went down very far, and it had more valves.",
+    "The shape of the boiler, the pipes and the valves is our own design, after the way Watt’s pumping engines worked."
+  ],
+  "sources": [
+    {
+      "id": "msu",
+      "title": "Watt Engine",
+      "publisher": "Michigan State University, College of Engineering",
+      "url": "https://www.egr.msu.edu/~lira/supp/steam/wattengine.htm",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["rushes into the condenser"]
+    },
+    {
+      "id": "science-museum",
+      "title": "James Watt and the separate condenser",
+      "publisher": "Science Museum, London",
+      "url": "https://blog.sciencemuseum.org.uk/james-watt-and-the-separate-condenser",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "the steam cylinder had to stay as hot as possible",
+        "A new method of lessening the consumption of steam and fuel in fire-engines"
+      ]
+    },
+    {
+      "id": "whe",
+      "title": "The Steam Engine in the British Industrial Revolution",
+      "publisher": "World History Encyclopedia",
+      "url": "https://www.worldhistory.org/article/2166/the-steam-engine-in-the-british-industrial-revolution/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "first used in a coal mine in Dudley in the Midlands in 1712",
+        "By 1800, Britain boasted over 2,500 steam engines"
+      ]
+    }
+  ]
+}

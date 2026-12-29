@@ -1,0 +1,295 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "mystery-powder",
+  "minutes": 14,
+  "title": "The mystery powder",
+  "summary": "Test a white powder three ways and find out what it is.",
+  "skills": ["science.matter.identify-materials"],
+  "difficulty": 0,
+  "place": {
+    "bay": "chemistry-bench"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "goal": "Put on the goggles. In beaker 1, pour in water once and add one spoon of the powder. Look at it. In beaker 2, find out if the powder foams: pour in the right liquid once and add one spoon. In beaker 3, pour in only water, once. Put drops of cabbage juice into beaker 3, and then into the other beaker with water. Compare the colors. Then decide: is it salt, baking soda or cornstarch? Look closely at beaker 1 once more to finish.",
+  "materials": [
+    {
+      "id": "goggles",
+      "name": "Safety goggles",
+      "equipment": "safety-goggles"
+    },
+    {
+      "id": "beaker-1",
+      "name": "Beaker 1",
+      "equipment": "beaker"
+    },
+    {
+      "id": "beaker-2",
+      "name": "Beaker 2",
+      "equipment": "beaker"
+    },
+    {
+      "id": "beaker-3",
+      "name": "Beaker 3",
+      "equipment": "beaker"
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "equipment": "water"
+    },
+    {
+      "id": "vinegar",
+      "name": "Vinegar",
+      "equipment": "vinegar"
+    },
+    {
+      "id": "powder",
+      "name": "Mystery powder",
+      "equipment": "baking-soda"
+    },
+    {
+      "id": "juice",
+      "name": "Red cabbage juice",
+      "equipment": "cabbage-juice"
+    }
+  ],
+  "stages": [
+    {
+      "id": "get-ready",
+      "title": "Get ready",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "goggles-on",
+          "instruction": "Put on the safety goggles.",
+          "action": "wear",
+          "target": "goggles",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They are at the safety station."
+        }
+      ]
+    },
+    {
+      "id": "water-test",
+      "title": "Test 1: Does it dissolve?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "water-one",
+          "instruction": "Pour water into beaker 1, one time.",
+          "action": "use",
+          "target": "beaker-1",
+          "with": "water",
+          "check": {
+            "type": "range",
+            "property": "volume",
+            "min": 50,
+            "max": 50,
+            "unit": "mL"
+          },
+          "hint": "Pick up the water. Then use it on beaker 1.",
+          "feedback": "Beaker 1 needs only water, one time. If something else is in it, empty it into the sink first."
+        },
+        {
+          "id": "take-powder",
+          "instruction": "Pick up the mystery powder. Look at it, but do not sniff it.",
+          "action": "pick-up",
+          "target": "powder",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is the box with the spoon."
+        },
+        {
+          "id": "powder-one",
+          "instruction": "Add one spoon of the powder to beaker 1.",
+          "action": "use",
+          "target": "beaker-1",
+          "with": "powder",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Pick up the powder. Then use it on beaker 1."
+        },
+        {
+          "id": "look-one",
+          "instruction": "Look closely at beaker 1. Is the water clear or cloudy? Which powder can you cross off?",
+          "action": "inspect",
+          "target": "beaker-1",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Cornstarch makes water cloudy.",
+          "given": [
+            {
+              "target": "beaker-1",
+              "check": {
+                "type": "range",
+                "property": "ph",
+                "min": 7.5,
+                "max": 9
+              },
+              "feedback": "Add the powder first. Then look."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "foam-test",
+      "title": "Test 2: Does it foam?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "liquid-two",
+          "instruction": "Baking soda foams in one of your liquids. Which one? Pour it into beaker 2, one time.",
+          "action": "use",
+          "target": "beaker-2",
+          "with": "vinegar",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Think of the table with the three powders.",
+          "feedback": "None of the three powders foams in water. Choose the other liquid from the table. If water is in beaker 2, empty it into the sink first."
+        },
+        {
+          "id": "powder-two",
+          "instruction": "Add one spoon of the powder to beaker 2. Watch it.",
+          "action": "use",
+          "target": "beaker-2",
+          "with": "powder",
+          "check": {
+            "type": "equals",
+            "property": "fizz",
+            "value": 1
+          },
+          "hint": "Pick up the powder. Then use it on beaker 2.",
+          "feedback": "Use the powder on beaker 2, after the vinegar."
+        }
+      ]
+    },
+    {
+      "id": "color-test",
+      "title": "Test 3: What color?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "water-three",
+          "instruction": "You need something to compare with. Pour only water into beaker 3, one time.",
+          "action": "use",
+          "target": "beaker-3",
+          "with": "water",
+          "check": {
+            "type": "range",
+            "property": "volume",
+            "min": 50,
+            "max": 50,
+            "unit": "mL"
+          },
+          "hint": "Pick up the water. Then use it on beaker 3.",
+          "feedback": "Beaker 3 needs only water. If something else is in it, empty it into the sink."
+        },
+        {
+          "id": "juice-three",
+          "instruction": "Put drops of cabbage juice into beaker 3. This is the color with no powder.",
+          "action": "use",
+          "target": "beaker-3",
+          "with": "juice",
+          "check": {
+            "type": "equals",
+            "property": "color",
+            "value": "purple"
+          },
+          "hint": "Pick up the cabbage juice.",
+          "feedback": "In plain water the juice stays purple. If beaker 3 has something else in it, empty it into the sink and start it again."
+        },
+        {
+          "id": "juice-one",
+          "instruction": "Now put drops into the beaker that holds water **and** powder. Which one is it? Compare the color with beaker 3.",
+          "action": "use",
+          "target": "beaker-1",
+          "with": "juice",
+          "check": {
+            "type": "equals",
+            "property": "color",
+            "value": "blue"
+          },
+          "hint": "You filled it in test 1.",
+          "feedback": "Look for the beaker with water and powder, and no vinegar. If vinegar got in, empty it into the sink. Then add water, one spoon of powder and the juice."
+        },
+        {
+          "id": "decide",
+          "instruction": "Decide now: is it salt, baking soda or cornstarch? Say it out loud. Then look closely at beaker 1 once more, and open the hint to check.",
+          "action": "inspect",
+          "target": "beaker-1",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It dissolves, it foams with vinegar, and it turns the juice blue. Only baking soda does all three.",
+          "given": [
+            {
+              "target": "beaker-1",
+              "check": {
+                "type": "equals",
+                "property": "color",
+                "value": "blue"
+              },
+              "feedback": "Do the color test in beaker 1 first."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "no-goggles-take-powder",
+      "name": "Working without goggles",
+      "severity": "caution",
+      "teaching": "Powder and drops can get into your eyes. Put your goggles on first, and keep them on until you are done.",
+      "sources": ["acs-safety"],
+      "rule": {
+        "type": "require-before",
+        "step": "goggles-on",
+        "before": "take-powder"
+      }
+    },
+    {
+      "id": "no-goggles-liquid-two",
+      "name": "Working without goggles",
+      "severity": "caution",
+      "teaching": "Vinegar stings in the eyes. Put your goggles on first, and keep them on until you are done.",
+      "sources": ["acs-safety"],
+      "rule": {
+        "type": "require-before",
+        "step": "goggles-on",
+        "before": "liquid-two"
+      }
+    },
+    {
+      "id": "no-goggles-juice-three",
+      "name": "Working without goggles",
+      "severity": "caution",
+      "teaching": "Drops can splash into your eyes. Put your goggles on first, and keep them on until you are done.",
+      "sources": ["acs-safety"],
+      "rule": {
+        "type": "require-before",
+        "step": "goggles-on",
+        "before": "juice-three"
+      }
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.7,
+      "order": 0.1,
+      "safety": 0.2,
+      "time": 0
+    },
+    "targetMinutes": 14,
+    "passScore": 0.7
+  },
+  "sources": ["acs-safety", "serc-powders", "ut-cabbage"]
+}

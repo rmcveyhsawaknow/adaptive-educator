@@ -1,0 +1,309 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "could-someone-build-it",
+  "title": "Could someone else build it?",
+  "summary": "Add the right sizes to a sketch, and test it with someone who has never seen the object.",
+  "skills": ["practical.drawings.sketch-object"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-sketch",
+        "type": "choice",
+        "skills": ["practical.drawings.sketch-object"],
+        "prompt": "Leo sketches a phone that is twice as high as it is wide. His sketch is 4 squares wide and 6 squares high. What is wrong?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It should be 4 squares high.",
+            "feedback": "Then it is a square."
+          },
+          {
+            "id": "b",
+            "text": "It should be 8 squares high."
+          },
+          {
+            "id": "c",
+            "text": "Nothing is wrong. It is only a sketch.",
+            "feedback": "A sketch has no ruler, but it needs good proportions."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is two times 4?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Twice as high as 4 squares is 8 squares.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A very small shelf",
+      "body": "Amira sends a sketch of a shelf to her uncle. A week later, he brings a lovely shelf. It is as small as a book. What did she forget?"
+    },
+    {
+      "id": "bracket",
+      "type": "image",
+      "title": "Numbers with arrows",
+      "image": {
+        "src": "media/bracket-full.svg",
+        "alt": "Front view of a block, high on the left. Whole width 120, whole height 60, width of the high part 40, height of the low part 20. A note: sizes in mm."
+      },
+      "body": "The sizes on a drawing are called **dimensions**. Each has a thin line with an arrowhead at both ends, and a number. The note tells the unit. Without it, 120 could be millimeters, centimeters or inches.",
+      "sources": ["mcgill-dim"]
+    },
+    {
+      "id": "rules",
+      "type": "text",
+      "title": "Enough, once, and clear",
+      "body": "Good rules for dimensions:\n\n- Give *enough* sizes to make the object, and no more.\n- Give each size only *once*. Two numbers for one thing can disagree.\n- Put a size where its shape is clearest. The width of a round hole belongs where you see the circle.\n- Write the sizes beside the view, not across it.",
+      "sources": ["mit", "mcgill-dim"]
+    },
+    {
+      "id": "hole",
+      "type": "text",
+      "title": "What a hole needs",
+      "body": "A round hole needs two things. How wide is it? This is its **diameter**, with the sign Ø in front. And where is its *center*? Measure to the center from two edges. Then a drill can find the spot. Does the hole not go all the way through? Then say how *deep* it is, too.",
+      "sources": ["mcgill-dim", "mit"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Look at the block again. It is 120 mm wide in all, and its high part is 40 mm wide. It is 60 mm high in all, and its low part is 20 mm high. Do you have to add how wide the low part is?",
+      "work": [
+        "The whole width is 120 mm. The high part takes 40 mm.",
+        "So the low part is 120 − 40 = 80 mm wide.",
+        "Anyone can work this out. A third number would say the same thing twice."
+      ],
+      "answer": "No. The front view has enough. The low part is 80 mm wide. How deep the block is belongs in the top view."
+    },
+    {
+      "id": "test",
+      "type": "text",
+      "title": "The best test",
+      "body": "Now the real test. Give your sketch to someone who has *never seen* the object. Ask them to explain it to you, or to build it from clay or cardboard. Do not help. Each question that they ask shows a gap in your drawing. Fix it, and try again."
+    },
+    {
+      "id": "try-missing",
+      "type": "check",
+      "title": "What is missing?",
+      "item": {
+        "id": "missing-dim",
+        "type": "choice",
+        "skills": ["practical.drawings.sketch-object"],
+        "prompt": "This is the front view of a block. One size that belongs in *this* view is missing. Which one?",
+        "image": {
+          "src": "media/bracket.svg",
+          "alt": "Front view of a block with a high part on the left. Whole width 120 mm, whole height 60 mm, width of the high part 40 mm. There are no other sizes."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "the width of the whole block",
+            "feedback": "It is there: 120 mm."
+          },
+          {
+            "id": "b",
+            "text": "the width of the high part",
+            "feedback": "It is there: 40 mm."
+          },
+          {
+            "id": "c",
+            "text": "the height of the low part"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Follow the outline with your finger. Do you know each length?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The view says how high the block is in all. But nobody knows how high the low part is. (The depth goes in another view.)",
+        "difficulty": 0.5
+      },
+      "others": [
+        {
+          "id": "unit",
+          "type": "choice",
+          "skills": ["practical.drawings.sketch-object"],
+          "prompt": "A sketch says that a box is “30 wide”. What is missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the unit"
+            },
+            {
+              "id": "b",
+              "text": "the color",
+              "feedback": "The color does not change how large it is."
+            },
+            {
+              "id": "c",
+              "text": "the weight",
+              "feedback": "The weight does not tell how wide it is."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "30 *what*?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "30 inches is about 76 cm. That is a very different box from one of 30 mm.",
+          "difficulty": 0.05,
+          "sources": ["mcgill-dim"]
+        },
+        {
+          "id": "step-high",
+          "type": "numeric",
+          "skills": ["practical.drawings.sketch-object"],
+          "prompt": "A block is 90 mm high in all. It has two steps. The first one goes up by 35 mm, and the second one by 30 mm. The rest is the third step. How high is it?",
+          "answer": 25,
+          "unit": "mm",
+          "hints": [
+            {
+              "text": "What is left when you take both steps away from the whole height?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "90 − 35 − 30 = 25 mm.",
+          "difficulty": 1,
+          "mistakes": [
+            {
+              "answer": 65,
+              "feedback": "This is both steps together. What is left up to 90?"
+            },
+            {
+              "answer": 55,
+              "feedback": "Take away the second step, too."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-hole",
+      "type": "check",
+      "title": "What a drill needs",
+      "item": {
+        "id": "hole-dims",
+        "type": "choice",
+        "skills": ["practical.drawings.sketch-object"],
+        "prompt": "You want someone to drill a round hole through a flat board. What must your sketch say about the hole?",
+        "options": [
+          {
+            "id": "a",
+            "text": "its diameter",
+            "feedback": "Where should the drill go?"
+          },
+          {
+            "id": "b",
+            "text": "its diameter, and how far its center is from two edges"
+          },
+          {
+            "id": "c",
+            "text": "how far its left edge is from the board’s left edge",
+            "feedback": "A drill starts in the center. And how wide is the hole?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do you need to know before you can drill?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The drill needs a size and a place. The place is the center of the hole.",
+        "difficulty": 0.5,
+        "sources": ["mcgill-dim", "mit"]
+      },
+      "others": [
+        {
+          "id": "twice-given",
+          "type": "choice",
+          "skills": ["practical.drawings.sketch-object"],
+          "prompt": "A drawing gives the same width twice: 45 mm in one view and 54 mm in another. What went wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The object has two widths.",
+              "feedback": "It is the same width in both views."
+            },
+            {
+              "id": "b",
+              "text": "Nothing, because more numbers are better.",
+              "feedback": "Which one should the builder use?"
+            },
+            {
+              "id": "c",
+              "text": "A size should be given only once."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which rule helps here?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two numbers for one thing can disagree. Then nobody knows which one is right.",
+          "difficulty": 0.05,
+          "sources": ["mit"]
+        },
+        {
+          "id": "friend-test",
+          "type": "choice",
+          "skills": ["practical.drawings.sketch-object"],
+          "prompt": "You test your sketch. Your friend asks: “Is this the front or the back?” What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Add a word or a view that makes it clear."
+            },
+            {
+              "id": "b",
+              "text": "Tell your friend, and leave the sketch as it is.",
+              "feedback": "The next reader will ask the same question."
+            },
+            {
+              "id": "c",
+              "text": "Look for a friend who can read drawings better.",
+              "feedback": "The question shows a gap in the sketch."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Will you be there when a stranger builds it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The sketch has to answer without you. So put the answer on the paper.",
+          "difficulty": 1
+        }
+      ]
+    },
+    {
+      "id": "do",
+      "type": "text",
+      "title": "Test your own sketch",
+      "body": "Take your sketch of the box from the last lesson. Add the sizes and the unit. Then give it to someone, and ask: “What is this, and how large is it?” Say nothing else."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next is the lab “Draw a door wedge”. You look into the glass box and draw three views."
+    }
+  ]
+}

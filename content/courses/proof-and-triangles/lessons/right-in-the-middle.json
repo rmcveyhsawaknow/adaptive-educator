@@ -1,0 +1,287 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "right-in-the-middle",
+  "title": "Right in the middle",
+  "summary": "Prove theorems about the middles of the sides, with similar triangles.",
+  "skills": ["math.geometry.proofs", "math.geometry.similarity"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-similar",
+        "type": "numeric",
+        "skills": ["math.geometry.similarity"],
+        "prompt": "Two triangles are similar. Sides of 6 and 10 in the first one match sides of 9 and x in the second one. What is x?",
+        "answer": 15,
+        "hints": [
+          {
+            "text": "What is the factor?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "9 ÷ 6 = 1.5, and 10 × 1.5 = 15.",
+        "difficulty": 2,
+        "mistakes": [
+          {
+            "answer": 13,
+            "feedback": "You added 3. Multiply by the factor."
+          },
+          {
+            "answer": 6.7,
+            "feedback": "The second triangle is larger."
+          },
+          {
+            "answer": 6.67,
+            "feedback": "The second triangle is larger."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "On the tip of a pencil",
+      "body": "Cut any triangle out of cardboard. At one single point, it balances on the tip of a pencil. Can you find this point without trying?"
+    },
+    {
+      "id": "midsegment",
+      "type": "image",
+      "title": "Half as long, and parallel",
+      "image": {
+        "src": "media/midsegment.svg",
+        "alt": "A triangle ABC with C at the top. D is the middle of BC, and E is the middle of AC. A thick line joins D and E. It is parallel to AB."
+      },
+      "body": "First, join the middles of two sides. This is a **midsegment**. We prove that it is parallel to the third side, and half as long.\n\n1. CE is half of CA, and CD is half of CB. So both pairs of sides have the ratio 1 to 2.\n2. The angle at C is in both triangles.\n3. So CED and CAB are similar, by SAS similarity.\n4. So ED is half of AB. And the angles at E and A are equal.\n5. These are corresponding angles. They are equal, so the lines ED and AB are parallel."
+    },
+    {
+      "id": "step5",
+      "type": "text",
+      "title": "A converse at work",
+      "body": "Look at step 5 again. It uses the converse of the theorem about corresponding angles: *if* they are equal, *then* the lines are parallel. This converse is true, and builders use it. Two boards that meet a third one at the same angle are parallel."
+    },
+    {
+      "id": "medians",
+      "type": "image",
+      "title": "Two to one",
+      "image": {
+        "src": "media/medians.svg",
+        "alt": "The same triangle ABC. AD and BE are drawn as well. They cross at G, inside the triangle."
+      },
+      "body": "A line from a corner to the middle of the opposite side is a **median**. Here are two, AD and BE. They cross at G.\n\n1. ED is parallel to AB. So the angles at D and A are equal, and those at E and B. They are alternate interior angles.\n2. So the triangles GDE and GAB are similar, by AA.\n3. ED is half of AB. So GD is half of GA.\n\nSo G cuts the median AD into two parts. The part at the corner is *twice* as long as the other one."
+    },
+    {
+      "id": "third",
+      "type": "text",
+      "title": "All three meet",
+      "body": "Now take the third median, from C, and AD. The same proof works. So this median also cuts AD in the ratio 2 to 1. But there is only *one* such point on AD, and it is G. So all three medians meet at one point. This is the **centroid**. It is the point where the cardboard balances.",
+      "sources": ["ctk-medians"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The median from A to the middle of BC is 21 centimeters long. How far is the centroid from A?",
+      "work": [
+        "The two parts are in the ratio 2 to 1. So there are 3 equal parts.",
+        "One part is 21 ÷ 3 = 7.",
+        "From A, there are two of them: 14."
+      ],
+      "answer": "14 centimeters from A, and 7 from the middle of BC."
+    },
+    {
+      "id": "try-mid",
+      "type": "check",
+      "title": "Halves and thirds",
+      "item": {
+        "id": "midsegment-length",
+        "type": "numeric",
+        "skills": ["math.geometry.proofs"],
+        "prompt": "The sides of a triangle are 14, 18 and 22. You join the middles of all three sides. What is the perimeter of the small triangle in the middle?",
+        "answer": 27,
+        "hints": [
+          {
+            "text": "How long is each midsegment?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each side is half of a side of the large one: 7 + 9 + 11 = 27.",
+        "difficulty": 2,
+        "mistakes": [
+          {
+            "answer": 54,
+            "feedback": "This is the perimeter of the large triangle."
+          },
+          {
+            "answer": 13.5,
+            "feedback": "Each side is half as long, and not a quarter."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "midsegment-easy",
+          "type": "numeric",
+          "skills": ["math.geometry.proofs"],
+          "prompt": "A midsegment of a triangle is parallel to a side of 34 centimeters. How long is the midsegment, in centimeters?",
+          "answer": 17,
+          "unit": "cm",
+          "hints": [
+            {
+              "text": "What did we prove about its length?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is half as long: 34 ÷ 2 = 17.",
+          "difficulty": 1.55,
+          "mistakes": [
+            {
+              "answer": 68,
+              "feedback": "It is shorter than the side."
+            }
+          ]
+        },
+        {
+          "id": "centroid-whole",
+          "type": "numeric",
+          "skills": ["math.geometry.proofs"],
+          "prompt": "The centroid is 5 centimeters from the middle of a side. How long is the whole median to that side, in centimeters?",
+          "answer": 15,
+          "unit": "cm",
+          "hints": [
+            {
+              "text": "Which part of the median is the shorter one?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The part at the corner is twice as long: 10. Together, 15.",
+          "difficulty": 2.5,
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "This is only the longer part."
+            },
+            {
+              "answer": 7.5,
+              "feedback": "The ratio is 2 to 1. The longer part is twice as long."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-why",
+      "type": "check",
+      "title": "Why is it so?",
+      "item": {
+        "id": "why-parallel",
+        "type": "choice",
+        "skills": ["math.geometry.proofs"],
+        "prompt": "In the proof for the midsegment, why are the lines ED and AB parallel?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ED is half as long as AB.",
+            "feedback": "Short lines can point in any direction."
+          },
+          {
+            "id": "b",
+            "text": "The corresponding angles at E and A are equal."
+          },
+          {
+            "id": "c",
+            "text": "They are both level in the drawing.",
+            "feedback": "A drawing is not a reason."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which step of the proof is about directions?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If corresponding angles are equal, the lines are parallel.",
+        "difficulty": 2.05
+      },
+      "others": [
+        {
+          "id": "why-similar",
+          "type": "choice",
+          "skills": ["math.geometry.proofs"],
+          "prompt": "Why are the triangles CED and CAB similar?",
+          "options": [
+            {
+              "id": "a",
+              "text": "by SAS similarity, with the ratio 1 to 2"
+            },
+            {
+              "id": "b",
+              "text": "by SSS, because all sides are equal",
+              "feedback": "The sides of the small one are shorter."
+            },
+            {
+              "id": "c",
+              "text": "because both are isosceles",
+              "feedback": "This was not given."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do you know about the two sides at C?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two pairs of sides have the same ratio, and the angle between them is shared.",
+          "difficulty": 1.6
+        },
+        {
+          "id": "why-one-point",
+          "type": "choice",
+          "skills": ["math.geometry.proofs"],
+          "prompt": "Two medians always cross at one point. Why does the *third* one go through the same point?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It must, because there is no room for more points.",
+              "feedback": "Three lines often cross at three points."
+            },
+            {
+              "id": "b",
+              "text": "It looks like it in each drawing.",
+              "feedback": "This is not a reason."
+            },
+            {
+              "id": "c",
+              "text": "It cuts AD in the ratio 2 to 1 as well."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do we know about where each median cuts AD?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There is only one point on AD that cuts it in this ratio from A.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "A surprise with four sides",
+      "body": "Join the middles of the sides of *any* shape with four sides. What kind of shape do you get? Draw a diagonal, and use midsegments to prove it."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “One angle, three ratios”. You will need only one angle to know the shape of a right triangle."
+    }
+  ]
+}

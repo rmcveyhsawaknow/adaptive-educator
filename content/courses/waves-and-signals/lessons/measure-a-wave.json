@@ -1,0 +1,208 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "measure-a-wave",
+  "title": "Measure a wave",
+  "summary": "Read wavelength, amplitude and frequency from a picture or a story.",
+  "skills": ["science.waves.wave-model"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A buoy that counts",
+      "body": "A buoy far out in the ocean goes up and down, day and night. It sends numbers to the shore: how high the waves are, how far apart, and how often they come. With these numbers, a captain knows what to expect. Which numbers describe a wave?"
+    },
+    {
+      "id": "parts",
+      "type": "image",
+      "title": "The parts of a wave",
+      "image": {
+        "src": "media/parts.svg",
+        "alt": "A wave with a dashed line through the middle. A: the distance from one crest to the next. B: the height from the middle line to a crest. A trough is marked."
+      },
+      "body": "Look at the picture. The high points are **crests**, and the low points are **troughs**. Distance A, from one crest to the next, is the **wavelength**. Height B, from the *middle line* to a crest, is the **amplitude**. It is not measured from the trough!",
+      "sources": ["noaa-sine", "nasa-anatomy", "pc-energy"]
+    },
+    {
+      "id": "repeat",
+      "type": "text",
+      "title": "A pattern",
+      "body": "A simple wave is a pattern that repeats. So you can measure a wavelength anywhere: from crest to crest, or from trough to trough. The answer is the same."
+    },
+    {
+      "id": "frequency",
+      "type": "text",
+      "title": "How often?",
+      "body": "The third number is about time. The **frequency** tells how many waves pass each second. Its unit is **hertz** (Hz). 5 Hz means that 5 waves pass in each second. A slow ocean wave may take 10 seconds. Then its frequency is only 0.1 Hz.",
+      "sources": ["nasa-anatomy"]
+    },
+    {
+      "id": "energy",
+      "type": "text",
+      "title": "What travels?",
+      "body": "What moves along with a wave? Not the water, the rope or the air. They only move back and forth around one spot. *Energy* moves from one place to another.",
+      "sources": ["nasa-anatomy"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "From the lowest point to the highest point, a wave measures 30 cm. In 4 seconds, 12 waves pass. Find the amplitude and the frequency.",
+      "work": [
+        "The middle line is halfway: 30 ÷ 2 = 15.",
+        "12 waves in 4 seconds: 12 ÷ 4 = 3 each second."
+      ],
+      "answer": "The amplitude is 15 cm, and the frequency is 3 Hz."
+    },
+    {
+      "id": "try-numbers",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "frequency-buoy",
+        "type": "numeric",
+        "skills": ["science.waves.wave-model"],
+        "prompt": "A cork on a pond goes up and down 10 times in 4 seconds. What is the frequency in hertz?",
+        "answer": 2.5,
+        "unit": "hertz",
+        "hints": [
+          {
+            "text": "How many times does it go up and down in *one* second?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "10 ÷ 4 = 2.5. So it is 2.5 each second.",
+        "difficulty": 0.5,
+        "mistakes": [
+          {
+            "answer": 0.4,
+            "feedback": "You divided 4 by 10. That is the time for one wave, in seconds."
+          },
+          {
+            "answer": 40,
+            "feedback": "You multiplied. Divide the number of waves by the seconds."
+          },
+          {
+            "answer": 6,
+            "feedback": "You subtracted. Divide the number of waves by the seconds."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "match-parts",
+          "type": "match",
+          "skills": ["science.waves.wave-model"],
+          "prompt": "Match each word with what it tells you.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "wavelength",
+              "right": "how far it is from crest to crest"
+            },
+            {
+              "id": "p2",
+              "left": "amplitude",
+              "right": "how high a crest is above the middle"
+            },
+            {
+              "id": "p3",
+              "left": "frequency",
+              "right": "how many waves pass each second"
+            }
+          ],
+          "hints": [
+            {
+              "text": "“Frequent” means often.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two of them are lengths. The third one is about time.",
+          "difficulty": 0.1
+        },
+        {
+          "id": "amplitude-rope",
+          "type": "numeric",
+          "skills": ["science.waves.wave-model"],
+          "prompt": "The crest of a wave on a rope is 90 cm above the floor. The trough is 50 cm above the floor. What is the amplitude in cm?",
+          "answer": 20,
+          "unit": "cm",
+          "hints": [
+            {
+              "text": "Where is the middle line?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "From trough to crest it is 90 − 50 = 40 cm. The middle is halfway, so the amplitude is 20 cm.",
+          "difficulty": 0.9,
+          "mistakes": [
+            {
+              "answer": 40,
+              "feedback": "That is from the trough to the crest. The amplitude starts at the middle line."
+            },
+            {
+              "answer": 70,
+              "feedback": "That is the height of the middle line above the floor."
+            },
+            {
+              "answer": 90,
+              "feedback": "That is the height above the floor, not above the middle line."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-compare",
+      "type": "check",
+      "title": "Compare the waves",
+      "item": {
+        "id": "compare-waves",
+        "type": "choice",
+        "skills": ["science.waves.wave-model"],
+        "prompt": "All three waves took the same time to draw. How is B different from A?",
+        "image": {
+          "src": "media/compare.svg",
+          "alt": "Three waves. A: 3 crests, each 1 step above the middle. B: 3 crests, each 2 steps. C: 6 crests, each 1 step."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Its wavelength is twice as long.",
+            "feedback": "Look at the crests: they are just as far apart."
+          },
+          {
+            "id": "b",
+            "text": "Its amplitude is twice as large."
+          },
+          {
+            "id": "c",
+            "text": "Its frequency is twice as high.",
+            "feedback": "Count the crests: there are just as many."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Compare the height first. Then count the crests.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "B is higher, but it has the same number of crests at the same distance.",
+        "difficulty": 0.4
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Draw and measure",
+      "body": "Draw two waves of your own on graph paper. Write the wavelength and the amplitude of each next to it. Then let someone check your numbers."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Higher waves, more energy”. How much more energy does a high wave carry?"
+    }
+  ]
+}

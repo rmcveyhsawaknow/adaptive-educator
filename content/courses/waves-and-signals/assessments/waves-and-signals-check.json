@@ -1,0 +1,836 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "waves-and-signals-check",
+  "minutes": 31,
+  "title": "Show what you can do",
+  "summary": "Twenty-five questions about waves, materials and signals.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-highest",
+      "type": "choice",
+      "skills": ["science.waves.wave-model"],
+      "prompt": "The three waves were drawn in the same time, on the same rope. Which one has the highest *frequency*?",
+      "image": {
+        "src": "media/test-waves.svg",
+        "alt": "Three waves drawn in the same time. P is high with two crests. Q is half as high with two crests. R is as high as P with five crests."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "P",
+          "feedback": "It has only two crests."
+        },
+        {
+          "id": "b",
+          "text": "Q",
+          "feedback": "It has only two crests."
+        },
+        {
+          "id": "c",
+          "text": "R"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Count the crests.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "R has the most crests in the same time.",
+      "difficulty": 0.1
+    },
+    {
+      "id": "check-least",
+      "type": "choice",
+      "skills": ["science.waves.wave-model"],
+      "prompt": "Compare waves P and Q. They are on the same rope. Which one carries *less* energy?",
+      "image": {
+        "src": "media/test-waves.svg",
+        "alt": "Three waves drawn in the same time. P is high with two crests. Q is half as high with two crests. R is as high as P with five crests."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "P",
+          "feedback": "It has the larger amplitude."
+        },
+        {
+          "id": "b",
+          "text": "Q"
+        },
+        {
+          "id": "c",
+          "text": "Both carry the same.",
+          "feedback": "Their amplitudes are different."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which of the two is lower?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "P and Q have the same frequency, but Q has a smaller amplitude.",
+      "difficulty": 0.35
+    },
+    {
+      "id": "check-energy",
+      "type": "numeric",
+      "skills": ["science.waves.wave-model"],
+      "prompt": "A wave has an amplitude of 3 cm and carries 4 units of energy. Only the amplitude changes, to 12 cm. How many units does it carry now?",
+      "answer": 64,
+      "unit": "units",
+      "hints": [
+        {
+          "text": "How many times as large is the amplitude? Multiply that number by itself.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "12 ÷ 3 = 4. 4 × 4 = 16. 16 × 4 = 64.",
+      "difficulty": 0.8,
+      "mistakes": [
+        {
+          "answer": 16,
+          "feedback": "You found how many times as much energy, or you only multiplied by 4. Now use both steps."
+        },
+        {
+          "answer": 36,
+          "feedback": "You added 9. How many *times* as large is 12 as 3?"
+        },
+        {
+          "answer": 576,
+          "feedback": "You used 12 × 12. Compare 12 with 3 first."
+        }
+      ]
+    },
+    {
+      "id": "check-crests",
+      "type": "numeric",
+      "skills": ["science.waves.wave-model"],
+      "prompt": "On a lake, you count 18 crests that pass a post in 12 seconds. What is the frequency in hertz?",
+      "answer": 1.5,
+      "unit": "hertz",
+      "hints": [
+        {
+          "text": "How many crests pass in one second?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "18 ÷ 12 = 1.5.",
+      "difficulty": 0.6,
+      "mistakes": [
+        {
+          "answer": 0.67,
+          "feedback": "You divided 12 by 18. That is the time for one wave."
+        },
+        {
+          "answer": 216,
+          "feedback": "You multiplied. Divide the crests by the seconds."
+        },
+        {
+          "answer": 6,
+          "feedback": "You subtracted. Divide the crests by the seconds."
+        }
+      ]
+    },
+    {
+      "id": "check-spring",
+      "type": "numeric",
+      "skills": ["science.waves.wave-model"],
+      "prompt": "The table is about one spring. The waves always travel at the same speed. What is the missing wavelength in meters?",
+      "image": {
+        "src": "media/test-spring.svg",
+        "alt": "A table for a spring. 1 shake each second: wavelength 6 m. 2 shakes: 3 m. 3 shakes: a question mark."
+      },
+      "answer": 2,
+      "unit": "meters",
+      "hints": [
+        {
+          "text": "How far do the waves travel in one second?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The waves travel 6 meters each second. 6 ÷ 3 = 2.",
+      "difficulty": 0.9,
+      "mistakes": [
+        {
+          "answer": 1.5,
+          "feedback": "You halved again. But 3 is not twice 2."
+        },
+        {
+          "answer": 0,
+          "feedback": "You subtracted 3. How many waves must fit into 6 meters?"
+        },
+        {
+          "answer": 18,
+          "feedback": "You multiplied. 3 waves share the 6 meters."
+        }
+      ]
+    },
+    {
+      "id": "check-cork",
+      "type": "numeric",
+      "skills": ["science.waves.wave-model"],
+      "prompt": "A cork floats on a pond. At a crest, it is 34 cm above the bottom. At a trough, it is 26 cm above the bottom. What is the amplitude in cm?",
+      "answer": 4,
+      "unit": "cm",
+      "hints": [
+        {
+          "text": "How far is it from trough to crest? Where is the middle line?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From trough to crest it is 34 − 26 = 8 cm. Half of this is 4 cm.",
+      "difficulty": 0.45,
+      "mistakes": [
+        {
+          "answer": 8,
+          "feedback": "That is from trough to crest. Take half."
+        },
+        {
+          "answer": 30,
+          "feedback": "That is the height of the middle line."
+        },
+        {
+          "answer": 34,
+          "feedback": "That is the height above the bottom."
+        }
+      ]
+    },
+    {
+      "id": "check-nine",
+      "type": "choice",
+      "skills": ["science.waves.wave-model"],
+      "prompt": "Two waves on the same rope have the same frequency. Wave 2 carries 9 times as much energy as wave 1. Ann says: “So its amplitude is 9 times as large.” What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She is right, because more energy needs more amplitude.",
+          "feedback": "Then the energy would be 81 times as large."
+        },
+        {
+          "id": "b",
+          "text": "She is wrong. The amplitude of both waves is the same.",
+          "feedback": "Then the energy would be the same, too."
+        },
+        {
+          "id": "c",
+          "text": "She is wrong. It is 3 times as large."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which number times itself is 9?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3 × 3 = 9.",
+      "difficulty": 1
+    },
+    {
+      "id": "check-tile",
+      "type": "numeric",
+      "skills": ["science.waves.wave-materials"],
+      "prompt": "A stone floor reflects 35% of the light that hits it. Nothing goes through. A lamp sends 200 units of light onto the floor. How many units are absorbed?",
+      "answer": 130,
+      "unit": "units",
+      "hints": [
+        {
+          "text": "What percent is absorbed? Then find that percent of 200.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "100 − 35 = 65. 65% of 200 = 130.",
+      "difficulty": 0.95,
+      "mistakes": [
+        {
+          "answer": 65,
+          "feedback": "That is the percent. How many units are 65% of 200?"
+        },
+        {
+          "answer": 70,
+          "feedback": "That is what is reflected."
+        },
+        {
+          "answer": 165,
+          "feedback": "You took 35 units away. But 35 is a percent."
+        }
+      ]
+    },
+    {
+      "id": "check-ways",
+      "type": "match",
+      "skills": ["science.waves.wave-materials"],
+      "prompt": "What happens to most of the wave? Match.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "light on a new mirror",
+          "right": "reflected"
+        },
+        {
+          "id": "p2",
+          "left": "light on a glass of clean water",
+          "right": "transmitted"
+        },
+        {
+          "id": "p3",
+          "left": "sound in a box full of cotton",
+          "right": "absorbed"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Does the wave come back, go through, or end inside?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A mirror sends light back, clear water lets it through, and cotton takes up sound.",
+      "difficulty": 0.4
+    },
+    {
+      "id": "check-foam",
+      "type": "choice",
+      "skills": ["science.waves.wave-materials"],
+      "prompt": "You draw a model of sound that hits a thick foam panel. Most of the sound is absorbed, a little bounces back, and a little gets through. Which arrows fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a large one back, a small one that ends inside, a small one through",
+          "feedback": "Then most of the sound would be reflected."
+        },
+        {
+          "id": "b",
+          "text": "a small one back, a large one that ends inside, a small one through"
+        },
+        {
+          "id": "c",
+          "text": "a small one back, a small one that ends inside, a large one through",
+          "feedback": "Then most of the sound would be transmitted."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens to most of the sound? Where does its arrow end?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The largest arrow stands for the largest part, and here this part is absorbed.",
+      "difficulty": 0.7
+    },
+    {
+      "id": "check-filter",
+      "type": "choice",
+      "skills": ["science.waves.wave-materials"],
+      "prompt": "In a dark room, white light goes through filter X. The light that comes out shines on a flag with a red, a green and a white stripe. Which stripes look almost black?",
+      "image": {
+        "src": "media/test-filter.svg",
+        "alt": "Red, green and blue light hit filter X. Only the green light comes out on the other side."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "only the red one"
+        },
+        {
+          "id": "b",
+          "text": "the red and the green one",
+          "feedback": "The green stripe reflects green light."
+        },
+        {
+          "id": "c",
+          "text": "the red and the white one",
+          "feedback": "White reflects every color, so it reflects the green light."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which light gets through? Which stripe does not reflect it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only green light comes out of the filter. The red stripe absorbs it.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "check-pool",
+      "type": "choice",
+      "skills": ["science.waves.wave-materials"],
+      "prompt": "A ray of light goes from air into water at a slant. Which sentence describes its path?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It bends toward the line that stands straight up from the surface."
+        },
+        {
+          "id": "b",
+          "text": "The ray goes on in the same direction, and it only gets darker.",
+          "feedback": "At a slant, it changes direction."
+        },
+        {
+          "id": "c",
+          "text": "The ray turns back into the air, and nothing goes into the water.",
+          "feedback": "Water transmits most of the light."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where is light slower: in air or in water?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Light is slower in water. So it bends toward this line.",
+      "difficulty": 1.05
+    },
+    {
+      "id": "check-explosion",
+      "type": "choice",
+      "skills": ["science.waves.wave-materials"],
+      "prompt": "In a movie, a spaceship blows up in empty space, and people in another ship hear it at once. What is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Light from it could not get to the other ship.",
+          "feedback": "Light needs no medium."
+        },
+        {
+          "id": "b",
+          "text": "Sound is slower in space than in air.",
+          "feedback": "It does not travel there at all."
+        },
+        {
+          "id": "c",
+          "text": "Sound cannot travel through empty space."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does sound need to travel?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Sound needs a medium, such as air or water.",
+      "difficulty": 0.8
+    },
+    {
+      "id": "check-curtain",
+      "type": "choice",
+      "skills": ["science.waves.wave-materials"],
+      "prompt": "You build a model for a quiet box around a loud pump. Very little sound must get out. Which wall is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "hard metal inside and out, with nothing in between",
+          "feedback": "Metal reflects the sound, but the box itself would shake and ring."
+        },
+        {
+          "id": "b",
+          "text": "soft foam inside, and a heavy wall outside"
+        },
+        {
+          "id": "c",
+          "text": "one thin sheet of plastic that is easy to see through",
+          "feedback": "Thin sheets let a lot of sound through."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which wall absorbs? Which one lets little through?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The foam absorbs sound, and the heavy wall lets little through. Both help.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "check-rainbow",
+      "type": "choice",
+      "skills": ["science.waves.wave-materials"],
+      "prompt": "Why does a prism spread white light into colors?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each color bends by a different angle."
+        },
+        {
+          "id": "b",
+          "text": "The glass paints the light as it goes through.",
+          "feedback": "The colors were in the white light before."
+        },
+        {
+          "id": "c",
+          "text": "The glass absorbs all colors but one.",
+          "feedback": "Then only one color would come out."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happens to light where air and glass meet?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Violet bends the most, and red bends the least.",
+      "difficulty": 1.3
+    },
+    {
+      "id": "check-fiber",
+      "type": "task",
+      "skills": ["science.waves.wave-materials"],
+      "prompt": "Show how light gets out of the core of a fiber, with no hints.",
+      "explanation": "This ray hits the edge closer to straight on, so its slant is too small. Light gets into the cladding and is lost.",
+      "difficulty": 1.25,
+      "points": 3,
+      "goal": "Cut the cable open. Set the step in which a ray is not trapped in the core. It leaves the core. Look closely at the part that it gets into first.",
+      "materials": [
+        {
+          "id": "test-cable",
+          "name": "Fiber optic cable",
+          "equipment": "study-model",
+          "model": "fiber-cable"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the cable open.",
+              "action": "set",
+              "target": "test-cable",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-lost",
+              "instruction": "Set the step in which a ray is not trapped in the core.",
+              "action": "set",
+              "target": "test-cable",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "In which step does a ray not get to the other end?"
+            },
+            {
+              "id": "t-cladding",
+              "instruction": "The ray leaves the core. Look closely at the part that it gets into first.",
+              "action": "inspect",
+              "target": "test-cable-cladding",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "What lies right around the core?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-analog",
+      "type": "choice",
+      "skills": ["science.waves.digital-signals"],
+      "prompt": "Which of these is an *analog* signal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a file with 0s and 1s",
+          "feedback": "It has only two levels."
+        },
+        {
+          "id": "b",
+          "text": "a line that follows a voice smoothly"
+        },
+        {
+          "id": "c",
+          "text": "a lamp that flashes on and off in a code",
+          "feedback": "It has only two levels."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one can have any value in between?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It can have any height, like the wave itself.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "check-both",
+      "type": "choice",
+      "skills": ["science.waves.digital-signals"],
+      "prompt": "An article says: “A digital receiver only has to tell a 1 from a 0.” In a made-up test, 100 words were sent through the same noise. Analog: 21 words were wrong. Digital: 1 word was wrong. Which sentence uses *both* the article and the test?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Digital had fewer errors, because 1 and 0 are easy to tell apart."
+        },
+        {
+          "id": "b",
+          "text": "Digital had only 1 wrong word in this test, and analog had 21 wrong words.",
+          "feedback": "That uses only the test. Why did digital do better?"
+        },
+        {
+          "id": "c",
+          "text": "A digital receiver only has to tell a 1 from a 0, so it is a simple machine.",
+          "feedback": "That uses only the article. What did the test show?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one has a result *and* a reason?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The test shows *that* digital is more reliable, and the article tells *why*. Together, they make a strong argument.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "check-read",
+      "type": "choice",
+      "skills": ["science.waves.digital-signals"],
+      "prompt": "The picture shows a noisy digital signal. All that is above the dashed line is a 1, and all below it is a 0. What does it say?",
+      "image": {
+        "src": "media/test-noise.svg",
+        "alt": "A shaky signal in four parts, with a dashed line in the middle. It is below the line, below, above, below."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1101",
+          "feedback": "You turned it around."
+        },
+        {
+          "id": "b",
+          "text": "0110",
+          "feedback": "Look at the second part again."
+        },
+        {
+          "id": "c",
+          "text": "0010"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Go through the four parts from left to right.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Below, below, above, below. That is 0, 0, 1, 0.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "check-tape",
+      "type": "choice",
+      "skills": ["science.waves.digital-signals"],
+      "prompt": "A song is copied from tape to tape, 20 times, as an analog signal. The last copy hisses. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each copy adds noise that stays."
+        },
+        {
+          "id": "b",
+          "text": "The tape has too few bits.",
+          "feedback": "An analog tape has no bits."
+        },
+        {
+          "id": "c",
+          "text": "Each copy makes the song shorter.",
+          "feedback": "The length does not change."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the machine do with the noise?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In an analog signal, the machine cannot tell noise from music. So it copies both.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-space",
+      "type": "choice",
+      "skills": ["science.waves.digital-signals"],
+      "prompt": "A rover on Mars sends its pictures as 0s and 1s. How does this help over such a long distance?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Digital signals travel faster than light does.",
+          "feedback": "Nothing is faster than light."
+        },
+        {
+          "id": "b",
+          "text": "Radio waves can only carry numbers, not pictures.",
+          "feedback": "They can carry analog signals, too."
+        },
+        {
+          "id": "c",
+          "text": "Each 1 and 0 can be read in spite of noise."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What happens to a signal over a long distance?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "After such a long way, the signal is weak and noisy. The receiver can still read the bits and leave the noise out.",
+      "difficulty": 1.1,
+      "sources": ["stanford-digital"]
+    },
+    {
+      "id": "check-limit",
+      "type": "choice",
+      "skills": ["science.waves.digital-signals"],
+      "prompt": "A digital radio plays clearly as you drive away from the station. Then, all at once, it goes silent. An analog radio only hisses more and more. What explains this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Digital signals travel only a certain number of miles.",
+          "feedback": "They go just as far. But something happens to the bits."
+        },
+        {
+          "id": "b",
+          "text": "At some point, too many bits are read wrong."
+        },
+        {
+          "id": "c",
+          "text": "The digital radio is broken, or its battery is empty.",
+          "feedback": "This happens with all digital radios."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens when noise makes a 1 look like a 0?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "As long as 1 and 0 can be told apart, all is clear. When the noise gets too strong, the message breaks down at once.",
+      "difficulty": 1.85
+    },
+    {
+      "id": "check-source",
+      "type": "choice",
+      "skills": ["science.waves.digital-signals"],
+      "prompt": "You want to support this claim: “Digital signals are more reliable than analog ones.” Which source helps most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "an ad by a store that sells digital radios",
+          "feedback": "The store wants to sell something. And where is the test?"
+        },
+        {
+          "id": "b",
+          "text": "a friend who says that digital is cooler",
+          "feedback": "That is taste, not evidence."
+        },
+        {
+          "id": "c",
+          "text": "a test that sent both through the same noise"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one compares both fairly?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It compares both in the same way, and you can check the result.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-samples",
+      "type": "choice",
+      "skills": ["science.waves.digital-signals"],
+      "prompt": "Two phones record the same bird. Phone 1 takes 8,000 samples a second, and phone 2 takes 40,000. Which recording follows the wave more closely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "phone 2, because less is lost between samples"
+        },
+        {
+          "id": "b",
+          "text": "phone 1, because fewer numbers mean fewer errors",
+          "feedback": "What happens between two samples is lost."
+        },
+        {
+          "id": "c",
+          "text": "both, because the bird is the same",
+          "feedback": "The phones do not measure equally often."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happens between two samples?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With more samples, the steps in time are smaller.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-chain",
+      "type": "order",
+      "skills": ["science.waves.digital-signals"],
+      "prompt": "A voice is sent as a digital signal. Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "The voice makes a wave in the air."
+        },
+        {
+          "id": "b",
+          "text": "The phone measures the height of the wave many times."
+        },
+        {
+          "id": "c",
+          "text": "The numbers are written as 0s and 1s and sent."
+        },
+        {
+          "id": "d",
+          "text": "The other phone turns them back into sound."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What do you need before you can write numbers?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Wave, samples, bits, wave.",
+      "difficulty": 1
+    }
+  ]
+}

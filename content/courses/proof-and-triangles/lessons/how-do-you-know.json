@@ -1,0 +1,279 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-do-you-know",
+  "title": "How do you know?",
+  "summary": "Prove statements about crossing and parallel lines.",
+  "skills": ["math.geometry.proofs"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A hundred examples",
+      "body": "Someone measures the angles of a hundred pairs of crossing lines. Each time, the angles across from each other are equal. Is it true for *every* pair of lines in the world? A hundred examples can’t tell you. The next pair could be different."
+    },
+    {
+      "id": "proof",
+      "type": "text",
+      "title": "A chain of reasons",
+      "body": "A **proof** can. It is a chain of steps. Each step follows from what you already know, for a clear reason. The last step is the statement itself. It then holds for all cases at once.\n\nFor each step, ask: *why?* Good reasons are what is given, a definition, or a statement that has been proved before. “It looks like it” is not a reason."
+    },
+    {
+      "id": "crossing",
+      "type": "image",
+      "title": "Across from each other",
+      "image": {
+        "src": "media/crossing.svg",
+        "alt": "Two lines cross. The four angles are numbered 1 at the top, 2 on the right, 3 at the bottom and 4 on the left."
+      },
+      "body": "Let’s prove that the angles 1 and 3 are equal.\n\n1. Angle 1 + angle 2 = 180°, because together they make a straight line.\n2. Angle 2 + angle 3 = 180°, for the same reason.\n3. So angle 1 + angle 2 = angle 2 + angle 3.\n4. Take angle 2 away on both sides: angle 1 = angle 3.\n\nWe never used a number of degrees. So it works for *every* pair of lines. A statement that has been proved is a **theorem**. This one is about **vertical angles**."
+    },
+    {
+      "id": "parallels",
+      "type": "image",
+      "title": "One step leads to the next",
+      "image": {
+        "src": "media/parallels.svg",
+        "alt": "A slanted line cuts two parallel lines, k above m. Angle 1 is right of it, above k. Angle 3 is left of it, below k. Angle 2 is right of it, above m."
+      },
+      "body": "The lines k and m are parallel. The third line is a *transversal*. Slide the upper crossing down along it, and it lands exactly on the lower one. So **corresponding angles**, such as 1 and 2, are equal. We take this as known.\n\nNow you can prove more. Angle 3 = angle 1, because they are vertical angles. Angle 1 = angle 2, because they are corresponding. So angle 3 = angle 2. These two are called **alternate interior angles**: between the parallel lines, on opposite sides.",
+      "sources": ["os-angles"]
+    },
+    {
+      "id": "earth",
+      "type": "text",
+      "title": "As large as the Earth",
+      "body": "More than 2,000 years ago, Eratosthenes in Alexandria, Egypt, used just this. The sun’s rays are nearly parallel. On one day each year, at noon, the sun stood straight above the city of Syene. At that time, in Alexandria, a pole and the ray at its tip made an angle of 7.2°. The rays are parallel, and the pole points to the center of the Earth. So the angle between the two cities at the center is 7.2° as well. This is $\\frac{1}{50}$ of a full turn. So the distance around the Earth is 50 times the distance between the cities.",
+      "sources": ["bucknell-earth"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Two parallel lines are cut by a transversal. Prove that the two interior angles on the *same* side make 180° together.",
+      "work": [
+        "Call them p, at the upper line, and q, at the lower line.",
+        "Let r be the angle beside p on the upper line. p + r = 180°, because they make a straight line.",
+        "r = q, because they are alternate interior angles.",
+        "Put q in the place of r: p + q = 180°."
+      ],
+      "answer": "p + q = 180°. Each step had a reason, and no angle was measured."
+    },
+    {
+      "id": "try-reason",
+      "type": "check",
+      "title": "Give the reason",
+      "item": {
+        "id": "match-reasons",
+        "type": "match",
+        "skills": ["math.geometry.proofs"],
+        "prompt": "Lines a and b are parallel. A transversal cuts them. Match each statement with its reason.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Two angles side by side on a line make 180°.",
+            "right": "a straight angle"
+          },
+          {
+            "id": "p2",
+            "left": "Two angles across from each other at one crossing are equal.",
+            "right": "vertical angles"
+          },
+          {
+            "id": "p3",
+            "left": "Two angles at the same place at both crossings are equal.",
+            "right": "corresponding angles"
+          },
+          {
+            "id": "p4",
+            "left": "Two angles between the lines, on opposite sides, are equal.",
+            "right": "alternate interior angles"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which statements are about one crossing? Which are about two?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Corresponding” means the same place at each crossing.",
+        "difficulty": 2
+      },
+      "others": [
+        {
+          "id": "what-counts",
+          "type": "choice",
+          "skills": ["math.geometry.proofs"],
+          "prompt": "Which one is a good reason in a proof?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It looks equal in the drawing.",
+              "feedback": "A drawing is never exact."
+            },
+            {
+              "id": "b",
+              "text": "I measured it five times.",
+              "feedback": "This shows it for one drawing only."
+            },
+            {
+              "id": "c",
+              "text": "They are vertical angles."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one holds for *all* cases?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is a theorem that has been proved for all crossing lines.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "three-parallels",
+          "type": "numeric",
+          "skills": ["math.geometry.proofs"],
+          "prompt": "Two parallel lines are cut by a transversal. Two interior angles on the same side measure 3x + 10 and 2x + 20 degrees. How large is x?",
+          "answer": 30,
+          "hints": [
+            {
+              "text": "Are these two angles equal, or do they make 180° together?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They make 180° together: 5x + 30 = 180, so x = 30.",
+          "difficulty": 2.5,
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "You set them equal. This is true for alternate interior angles."
+            },
+            {
+              "answer": 100,
+              "feedback": "This is one of the angles."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "Step by step",
+      "item": {
+        "id": "proof-order",
+        "type": "order",
+        "skills": ["math.geometry.proofs"],
+        "prompt": "Prove: if angle A = angle B, and both make 180° together, then both are right angles. Put the steps in order.",
+        "entries": [
+          {
+            "id": "given",
+            "text": "Angle A + angle B = 180°, and angle A = angle B. Both are given."
+          },
+          {
+            "id": "replace",
+            "text": "So angle A + angle A = 180°. We put A in the place of B."
+          },
+          {
+            "id": "double",
+            "text": "So 2 × angle A = 180°."
+          },
+          {
+            "id": "half",
+            "text": "So angle A = 90°."
+          },
+          {
+            "id": "last",
+            "text": "Angle B is equal to angle A. So angle B = 90° as well."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do you know at the start?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First what is given, then one small step after the other.",
+        "difficulty": 2.05
+      },
+      "others": [
+        {
+          "id": "counterexample",
+          "type": "choice",
+          "skills": ["math.geometry.proofs"],
+          "prompt": "Tim says: “If two angles are equal, they are vertical angles.” Is he right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, because vertical angles are equal.",
+              "feedback": "This is the other direction."
+            },
+            {
+              "id": "b",
+              "text": "No, any two right angles are equal."
+            },
+            {
+              "id": "c",
+              "text": "No, because vertical angles are never equal.",
+              "feedback": "They always are."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Can you find two equal angles that are not across from each other?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One example against a statement is enough to show that it is false. It is called a *counterexample*.",
+          "difficulty": 1.6
+        },
+        {
+          "id": "missing-step",
+          "type": "choice",
+          "skills": ["math.geometry.proofs"],
+          "prompt": "k and m are parallel. Someone writes: “Angle 5 = angle 6, because they are alternate interior angles. Angle 6 = angle 7, because they are vertical angles.” What follows?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Angle 5 = angle 7"
+            },
+            {
+              "id": "b",
+              "text": "Angle 5 + angle 7 = 180°",
+              "feedback": "Both are equal to angle 6."
+            },
+            {
+              "id": "c",
+              "text": "Nothing, because 5 and 7 are at different crossings.",
+              "feedback": "They are linked by angle 6."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do 5 and 7 have in common?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both are equal to the same angle.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "The other way around",
+      "body": "“If it rains, the street gets wet.” The street is wet. Did it rain? What does this have to do with proofs?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The same triangle”. How little do you have to know to be sure that two triangles are exactly the same?"
+    }
+  ]
+}

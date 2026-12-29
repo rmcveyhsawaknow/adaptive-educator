@@ -1,0 +1,219 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "small-number-up-high",
+  "title": "A small number up high",
+  "summary": "Write repeated multiplication in a short way, and work it out.",
+  "skills": ["math.numbers.exponents"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Fold the paper",
+      "body": "Take a sheet of paper and fold it in half. Now it has 2 layers. Fold it again: 4 layers. How many layers does it have after 6 folds? Guess first."
+    },
+    {
+      "id": "folds",
+      "type": "image",
+      "title": "Twice as many each time",
+      "image": {
+        "src": "media/folds.svg",
+        "alt": "A table. 1 fold gives 2 layers, 2 folds 4, 3 folds 8 and 4 folds 16. The last column shows 2 times 2 and so on."
+      },
+      "body": "Each fold doubles the layers. So for 6 folds, you multiply six twos: 2 × 2 × 2 × 2 × 2 × 2 = 64. That is long to write, and it is easy to lose count."
+    },
+    {
+      "id": "power",
+      "type": "text",
+      "title": "The short way",
+      "body": "There is a short way: $2^6$. The big number is the **base**. It says what you multiply. The small number up high is the **exponent**. A **factor** is a number that you multiply. The exponent says how many times the base is there as a factor. We read it as “2 to the power of 6”. Take care: $2^6$ is not 2 × 6. One is 64, and the other is only 12.",
+      "sources": ["os-language"]
+    },
+    {
+      "id": "names",
+      "type": "image",
+      "title": "Squared and cubed",
+      "image": {
+        "src": "media/square-cube.svg",
+        "alt": "A square of 4 rows with 4 tiles, 4 squared is 16. A cube with 3 small cubes along each edge, 3 cubed is 27."
+      },
+      "body": "Two powers have names of their own. $4^2$ is “4 squared”: the tiles in a square with 4 on each side. $3^3$ is “3 cubed”: the small cubes in a cube with 3 along each edge."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A yeast cell splits into 2 cells. Each of these splits again, and so on. All cells split every 2 hours. One cell is in a warm bowl. How many cells are there after 14 hours?",
+      "work": [
+        "14 hours ÷ 2 hours = 7. So the cells split 7 times.",
+        "Each time, the number doubles. That is $2^7$.",
+        "2, 4, 8, 16, 32, 64, 128."
+      ],
+      "answer": "128 cells."
+    },
+    {
+      "id": "try-power",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "phone-chain",
+        "type": "numeric",
+        "skills": ["math.numbers.exponents"],
+        "prompt": "The school closes because of snow. One teacher calls 3 families. Each of these calls 3 new families, and so on. How many families get a call in the 4th round?",
+        "answer": 81,
+        "unit": "families",
+        "hints": [
+          {
+            "text": "How many calls are in round 1, and in round 2?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Round 1 has 3 calls, and each round has 3 times as many. $3^4$ = 3 × 3 × 3 × 3 = 81.",
+        "difficulty": 0.6,
+        "mistakes": [
+          {
+            "answer": 12,
+            "feedback": "You multiplied 3 by 4. But each round has 3 *times* as many calls as the one before."
+          },
+          {
+            "answer": 64,
+            "feedback": "You worked out $4^3$. Which number is multiplied again and again?"
+          },
+          {
+            "answer": 27,
+            "feedback": "That is round 3."
+          },
+          {
+            "answer": 120,
+            "feedback": "You added all four rounds. The question is about round 4 only."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "seven-squared",
+          "type": "numeric",
+          "skills": ["math.numbers.exponents"],
+          "prompt": "What is $7^2$?",
+          "answer": 49,
+          "hints": [
+            {
+              "text": "Which number do you multiply, and how many times is it there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "7 × 7 = 49.",
+          "difficulty": 0.1,
+          "mistakes": [
+            {
+              "answer": 14,
+              "feedback": "You worked out 7 × 2. The exponent says how many sevens you multiply."
+            },
+            {
+              "answer": 9,
+              "feedback": "You added 7 and 2."
+            },
+            {
+              "answer": 72,
+              "feedback": "The small number is not a digit. It says how many sevens you multiply."
+            }
+          ]
+        },
+        {
+          "id": "half-cubed",
+          "type": "choice",
+          "skills": ["math.numbers.exponents"],
+          "prompt": "What is $(\\frac{1}{2})^3$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\frac{1}{6}$",
+              "feedback": "You multiplied 2 by 3. Multiply the fraction by itself."
+            },
+            {
+              "id": "b",
+              "text": "$\\frac{1}{8}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\frac{3}{2}$",
+              "feedback": "You worked out $\\frac{1}{2}$ × 3."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Write it as a product of three fractions.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$\\frac{1}{2}$ × $\\frac{1}{2}$ × $\\frac{1}{2}$ = $\\frac{1}{8}$. Half of a half of a half is small.",
+          "difficulty": 0.95
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "type": "text",
+      "title": "Powers come early",
+      "body": "What comes first in $5 \\times  2^3$? The exponent belongs only to the 2. So work out the power first: 5 × 8 = 40. With parentheses, it is different: $(5 \\times  2)^3$ is 10 × 10 × 10 = 1,000. The order is: parentheses, powers, then times and divided by, then plus and minus. Times and divided by have the same rank, so go from left to right. The same is true for plus and minus."
+    },
+    {
+      "id": "worked-order",
+      "type": "example",
+      "problem": "What is $20 - 2 \\times  3^2$?",
+      "work": [
+        "There are no parentheses. So the power comes first: $3^2$ = 9.",
+        "Then multiply: 2 × 9 = 18.",
+        "Then subtract: 20 − 18 = 2."
+      ],
+      "answer": "2"
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "In the right order",
+      "item": {
+        "id": "order-power",
+        "type": "numeric",
+        "skills": ["math.numbers.exponents"],
+        "prompt": "What is $5 + 2 \\times  4^2$?",
+        "answer": 37,
+        "hints": [
+          {
+            "text": "What comes first: plus, times or the power?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$4^2$ = 16. Then 2 × 16 = 32, and 5 + 32 = 37.",
+        "difficulty": 0.7,
+        "mistakes": [
+          {
+            "answer": 112,
+            "feedback": "You added 5 and 2 first. Power first, then times, then plus."
+          },
+          {
+            "answer": 69,
+            "feedback": "You worked out $(2 \\times  4)^2$. The exponent belongs only to the 4."
+          },
+          {
+            "answer": 21,
+            "feedback": "You worked out 4 × 2. But $4^2$ is 4 × 4."
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Someone says: “$2^3$ and $3^2$ are the same, because 2 × 3 and 3 × 2 are the same.” What would you answer?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A letter for a number”. You will write down a calculation before you know all its numbers."
+    }
+  ]
+}

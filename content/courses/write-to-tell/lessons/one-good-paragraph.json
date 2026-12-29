@@ -1,0 +1,216 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-good-paragraph",
+  "title": "One good paragraph",
+  "summary": "Explain one thing in a few sentences.",
+  "skills": ["ela.writing.paragraph"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-run-on",
+        "type": "choice",
+        "skills": ["ela.language.sentence-building"],
+        "prompt": "Which one is a **run-on**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Jo waved, and the train left.",
+            "feedback": "A comma and *and* join the two parts. That is right."
+          },
+          {
+            "id": "b",
+            "text": "When the train left, Jo waved.",
+            "feedback": "The first part makes you wait, and then the rest comes. That is right."
+          },
+          {
+            "id": "c",
+            "text": "The train left Jo waved from the bridge."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where do two whole sentences run into each other?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“The train left” is whole, and “Jo waved from the bridge” is whole. Nothing stands between them.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A light in the night",
+      "body": "On a dark coast, a captain sees a light. Which lighthouse is it? Could you explain in a few sentences how a captain could know?"
+    },
+    {
+      "id": "plan",
+      "type": "image",
+      "title": "The plan",
+      "image": {
+        "src": "media/paragraph-plan.svg",
+        "alt": "A plan with five boxes, one below the other. Topic: what it is about. Three facts. Ending: what it means."
+      },
+      "body": "A **paragraph** is a group of sentences about one thing. The first sentence names the topic. The next ones give facts. The last one says what it all means."
+    },
+    {
+      "id": "model",
+      "type": "text",
+      "title": "Read one",
+      "body": "In the 1800s, a captain could tell many lighthouses apart by their light. For example, the light at Point Reyes in California flashed every five seconds. Another one, at Pigeon Point, flashed every ten seconds. But the light at Point Bonita did not flash at all. So a captain who counted the seconds could tell which light it was.",
+      "sources": ["ca-parks-lights"]
+    },
+    {
+      "id": "links",
+      "type": "text",
+      "title": "Linking words",
+      "body": "Small words lead your reader from one sentence to the next: *also, another, for example, but, because, so*. Look for four of them in the lighthouse text."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Plan a paragraph about how to pack a school bag.",
+      "work": [
+        "Topic: “A well-packed bag is easy to carry.”",
+        "Facts: Heavy books go close to your back. Small things go in the front pocket. A bottle stands upright.",
+        "What does not belong? “My bag is green.” Leave it out.",
+        "Ending: “So a few minutes of packing make the bag easier to carry all day.”"
+      ],
+      "answer": "Topic, facts, ending. Now write it on paper, with linking words."
+    },
+    {
+      "id": "write",
+      "type": "text",
+      "title": "Write your own",
+      "body": "Now you. Choose something you know well, such as a game, a pet or a meal. Write four or five sentences on paper. Take all the time you need, now or later. This app cannot read them. So read them to someone, and ask: What was it about?"
+    },
+    {
+      "id": "try-topic",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "topic-kite",
+        "type": "choice",
+        "skills": ["ela.writing.paragraph"],
+        "prompt": "These facts are in a paragraph: The frame holds the kite open. The sail catches the wind. The line keeps it from flying away. Which sentence goes **first**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "I had a blue kite last summer.",
+            "feedback": "Is the paragraph about one blue kite?"
+          },
+          {
+            "id": "b",
+            "text": "Kites are a lot of fun on a windy day.",
+            "feedback": "Do the facts tell why it is fun?"
+          },
+          {
+            "id": "c",
+            "text": "Each part of a kite has its own job."
+          },
+          {
+            "id": "d",
+            "text": "The tail is made of ribbon.",
+            "feedback": "That is one more fact, not the topic."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do all three facts tell about?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Every fact names a part and what it does. So the topic is that each part has a job.",
+        "difficulty": -1.3
+      },
+      "others": [
+        {
+          "id": "which-link",
+          "type": "choice",
+          "skills": ["ela.writing.paragraph"],
+          "prompt": "“The dough rises for an hour. ___ it goes into the oven.” Which word leads to the next sentence best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Then"
+            },
+            {
+              "id": "b",
+              "text": "Or",
+              "feedback": "Is there a choice?"
+            },
+            {
+              "id": "c",
+              "text": "But",
+              "feedback": "*But* shows that two things do not fit. Do these two fit?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What comes first, and what comes after?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Then” shows what comes after the hour.",
+          "difficulty": -1.8
+        },
+        {
+          "id": "ending-tap",
+          "type": "choice",
+          "skills": ["ela.writing.paragraph"],
+          "prompt": "“A tap that drips wastes water. One drop each second adds up over a day. A new washer, a small rubber ring, often stops it.” Which sentence is the best **ending**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Water is also found in rivers and lakes.",
+              "feedback": "That is a new topic."
+            },
+            {
+              "id": "b",
+              "text": "So a small repair can save a lot of water."
+            },
+            {
+              "id": "c",
+              "text": "The washer is black and made of rubber.",
+              "feedback": "That is a small detail. What does it all mean?"
+            },
+            {
+              "id": "d",
+              "text": "Our own tap is the one in the kitchen, next to the window.",
+              "feedback": "That is about one tap only."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do the three sentences mean together?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The ending brings the facts together: the drip wastes water, and the repair is small.",
+          "difficulty": -0.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why do you leave out a fact that is true and interesting, but about something else?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "A paragraph can explain. It can also try to change what someone thinks. That comes next."
+    }
+  ]
+}

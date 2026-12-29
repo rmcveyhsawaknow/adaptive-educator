@@ -1,0 +1,465 @@
+# Labs
+
+A lab runs from its content file in the room of its course. The [content schema](../content/schema.md#lab) has the fields. This page says what they do to the learner, and what can be put on a table. The code is in `src/env/procedure/session.ts`, and the screen is `src/app/screens/lab.ts`.
+
+## Where the materials are
+
+| Room                                                                        | Materials                                                                                                                                                                                                |
+| --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Workshop](workshop.md)                                                     | On the bench of the `bay` the lab names. A material that is a machine or safety gear of the room stands for that one, with the lab's name                                                                |
+| [Science lab](science-lab.md)                                               | The equipment of the lab as in the workshop. Everything under [Things for the work table](#things-for-the-work-table) is on a work table in the same bay, one step away. The learner starts at the bench |
+| Study nook, classroom, [museum](museum.md) and [historic places](places.md) | On a work table that only a lab has. The learner starts there and can still walk around. A lab can also use the [globe](#turning-the-globe)                                                              |
+
+With a `quantity`, each piece is a thing of its own, called for example "one-fourth strips 2". Steps name the material and accept any piece. `values` say how large each piece is, and the check compares with them.
+
+An `equipment` id that a room does not know appears as a small box with the name of the material. A test of the courses fails then, and names the lab and the id. A material must not have the id of something that belongs to the room, such as `lamp`, `book` or `board`, or `globe` unless it is one, or of a station such as `desk`. A test sets out every lab to catch that.
+
+## Turning the globe
+
+In the room with the [globe](places.md), a material with `"equipment": "globe"` stands for the globe of the room. A lab with nothing else happens in the room itself, and starts at the globe unless its `bay` names a site. Other materials are on the work table.
+
+```json
+"materials": [{ "id": "globe", "name": "Globe", "equipment": "globe" }]
+```
+
+```json
+{
+  "id": "find-latitude",
+  "instruction": "Turn the globe to 34° south.",
+  "action": "set",
+  "target": "globe",
+  "check": { "type": "range", "property": "latitude", "min": -39, "max": -29 }
+}
+```
+
+- A second step sets `longitude`, for 151° east from 146 to 156. South and west are below zero.
+- The globe turns in steps of 5 degrees, so it shows 35° S for 34° S. Say in the instruction that close is good enough, and give a range of 5 degrees to each side.
+- Avoid places near 180° longitude. The globe ends there, and −180 and 180 are the same line.
+- After each turn the learner reads where the middle of the globe is. They press Check when they think it is right.
+- The lab needs the room with the globe. A geography course opens there, and another course gets there with a `journey` in the lab's `place`. The content check refuses a globe anywhere else, and more than one.
+- A place of the journey is named when it is near the middle, and looking closely at its marker turns the globe to it. When finding a place is the task, use a journey without it.
+- The globe must not have the id of a place in the journey.
+
+### Layers, pins and routes
+
+```json
+"materials": [
+  { "id": "globe", "name": "Globe", "equipment": "globe", "values": { "layers": 1 } },
+  { "id": "rome", "name": "Rome", "equipment": "map-pin", "values": { "latitude": 41.9, "longitude": 12.5 } },
+  { "id": "xian", "name": "Xi'an", "equipment": "map-pin", "values": { "latitude": 34.3, "longitude": 108.9 } },
+  { "id": "road", "name": "Silk road", "equipment": "route" }
+]
+```
+
+**Layers.** With `"layers": 1` the learner chooses what the globe and both flat maps show, with the setting `layer`. After each turn they read what the layer shows in the middle. These values are there with any layer, so a check does not depend on the choice.
+
+| `layer`      | What it shows                                                     | Value of the globe for checks                                                                                                  |
+| ------------ | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `map`        | Land and sea                                                      | `latitude`, `longitude`                                                                                                        |
+| `climate`    | Five main climates                                                | `climate`: `tropical`, `dry`, `mild`, `cold-winters`, `polar`, `sea`, or `unknown` on a small island                           |
+| `population` | Cities with a million people or more, larger dots for more people | `cities`: how many are within 1,000 kilometers of the middle                                                                   |
+| `plates`     | 15 plates and their edges                                         | `plate`, such as `pacific`, `north-american` or `juan-de-fuca`. `near-edge`: true within about 500 kilometers of another plate |
+
+- The climates are those of 1986 to 2010, in cells of 2 degrees, so a mountain range or a narrow coast can have the climate beside it. The globe turns to a pin in whole degrees. Tasks work best in the middle of a large area, and not close to the edge of a climate or a plate.
+- The cities show where many people live close together. People in villages and smaller towns are not on it, so say "large cities" and not "population" in the text.
+- Small plates are part of the large plate beside them, as on the map of the US Geological Survey.
+
+**Pins.** A `map-pin` marks a place for this lab, without a journey. Each has an entry of its own and needs `latitude` and `longitude`. A pin works like a marker of the journey: it is named when it is near the middle, and looking closely at it turns the globe to it. A pin must not have the id of a place in the journey, or the lab can't open.
+
+**Routes.** A `route` is a colored thread. The learner sets its start `from`, a stop on the way `via` and its end `to`. Each is the id of a pin, or of a place in the journey when the lab has no pins. `none` stands for no place. Two to six places are enough, because each is an action of its own. Up to three routes have their own colors.
+
+- It follows the shortest way over the ground, which looks curved on the flat map. A real road or sea route is longer. Say so.
+- `kilometers` is its length, rounded to 10, or 0 without a start and an end. `direction` is the way it sets off, one of eight from `north` to `northwest`.
+- Check each of the settings in a `set` step with `target` the route, such as `{ "type": "equals", "property": "from", "value": "rome" }`.
+
+## Study models
+
+A [study model](study-models.md) is the thing the course teaches, such as an engine or a heart. It stands on a stand of its own in the open floor, in every room. A lab with nothing else to work with starts there. With other materials, the learner starts at those and the stand is one step away.
+
+```json
+"materials": [{ "id": "engine", "name": "Petrol engine", "equipment": "study-model", "model": "petrol-engine" }]
+```
+
+| Property of `study-model`                          | Values                                                            |
+| -------------------------------------------------- | ----------------------------------------------------------------- |
+| `view`                                             | `complete`, `transparent`, `cutaway`, and the layers of the model |
+| `step`                                             | 0 for none, or the number of the step                             |
+| `running`                                          | true or false, with `switch-on` and `switch-off`                  |
+| `part`                                             | The id of the part that was looked at last, or `none`             |
+| the settings and readings in the file of the model | such as `throttle` and `engine-speed`                             |
+
+| What a step asks for                                 | `action`                       | `target`            | `check`                                           |
+| ---------------------------------------------------- | ------------------------------ | ------------------- | ------------------------------------------------- |
+| Look at the whole model                              | `inspect`                      | the material        | `done`                                            |
+| Change the view                                      | `set`                          | the material        | `equals` on `view`                                |
+| Stop at a step of the process                        | `set`                          | the material        | `equals` on `step`, with its number               |
+| Find a part                                          | `inspect`, with `"find": true` | `<material>-<part>` | `done`                                            |
+| Start or stop the motion                             | `switch-on`, `switch-off`      | the material        | `done`, or `equals` on `running`                  |
+| Change a setting, also to bring a reading to a value | `set`                          | the material        | `equals` or `range` on the setting or the reading |
+
+- Its parts are `<material>-<part>`, such as `engine-piston`. A part can only be inspected.
+- A part inside a complete model cannot be looked at, and the learner reads why. Ask for a view first.
+- After a change of view the learner reads what can be seen now, and after a step they read its text. Do not repeat it in the instruction.
+- Turning and zooming are free and not part of a lab. No step can ask for them.
+- The explanations below the picture are hidden in an assessment.
+- Choosing a step stops the motion, and switching the motion on leaves the step.
+
+- The readings are in the description of the model at any time.
+- A part that was looked at stays solid and the others go pale, until the learner turns to nothing, to the whole model or to another view.
+
+A lesson shows a model with a `scene` step that names it, with a `view` and a `step` if it needs them. [Content schema](../content/schema.md#study-model) has the rules.
+
+## Things for the work table
+
+They work in every room but the workshop. The science lab has no strips and no `paper-card`, because they are measured in inches and its ruler is in centimeters. Of its own things, a tray there takes a `pebble`, a `slide` and a `material-sample`.
+
+| `equipment`             | What it is, and what checks can use                                                                                                                                                                                                                                                                                  |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fraction-strip`        | `values`: `share`, the part of the whole it is, such as `0.25`. It is the whole strip unless set. Other strips go on it end to end, and no more than fit. `covered` is the part that is covered, from 0 to 1. Compared with another strip it gives `twelfths-longer`, and with the whole strip also `share-of-whole` |
+| `paper-strip`           | `values`: `length` in inches, 3 unless set. Measured with the ruler it gives `length`                                                                                                                                                                                                                                |
+| `paper-card`            | `values`: `length` of its edge in inches, 5 unless set. Paper strips go along the edge, also past the end. Measured with the ruler it gives `length`, and `covered` for the strips on it, both in inches                                                                                                             |
+| `ruler`                 | Marked in eighths of an inch                                                                                                                                                                                                                                                                                         |
+| `counter`, `tray`       | Counters to sort into trays                                                                                                                                                                                                                                                                                          |
+| `card`, `chart`         | Up to 12 cards go on a chart                                                                                                                                                                                                                                                                                         |
+| `pencil`, `highlighter` | Mark a card. `marked` is then true. Marking it again takes the mark off                                                                                                                                                                                                                                              |
+
+### For counting, measuring and algebra
+
+Each of these has a value that a check can read. The learner reads what a setting does in words too, such as "3 rows of 4", so a task also works without the picture.
+
+| `equipment`                                  | What it is, and what checks can use                                                                                                                                                                                                                                                                                                                                     |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `base-ten`                                   | `values`: `cubes`, which is 1, 10, 100 or 1000, for a small cube, a rod, a flat or a large cube. Add `value` when a block stands for something else, such as 0.1 for a rod when the flat is one whole                                                                                                                                                                   |
+| `coin`, `bill`                               | `values`: `cents`, such as 25 or 500. Coins of 1, 5, 10, 25 and 50 cents have their true sizes next to each other. Name each one, such as "Dime". Nothing is written on them                                                                                                                                                                                            |
+| `mat`                                        | Up to 24 pieces go on it. `total` is what its blocks are worth together, and `cents` is the money on it. A `tray` has both too                                                                                                                                                                                                                                          |
+| `shape-piece`                                | `values`: `sides`, from 3 to 12, or 0 for a circle, and 4 unless set. All sides are equal. With 4 sides, `width` makes it longer than it is high, such as 2                                                                                                                                                                                                             |
+| `tile-grid`                                  | The learner sets `rows` and `columns`, from 1 to 12. It gives `area` and `perimeter`. With `layers` in its `values`, from 2 to 6, it has cubes in place of tiles, the learner also sets `high`, and it gives `volume`                                                                                                                                                   |
+| `number-line`                                | `values`: `from`, `to` and `step`, which are 0, 10 and 1 unless set. For thirds or sixths use `parts` in place of `step`, such as 3, and the numbers are written as fractions. `start` for where the marker is first, and `label-every` for which numbers are written. At most 11 are. The learner sets `at`. For a fraction, check a small range, such as 0.33 to 0.34 |
+| `clock`                                      | The learner sets `hour`, from 1 to 12, and `minute`, in fives. `values`: `minute-step` 1 for single minutes, and `start-hour`                                                                                                                                                                                                                                           |
+| `pan-balance`                                | The learner sets `left-bags`, `left-ones`, `right-bags` and `right-ones`, from 0 to 12. `values`: `bag`, the weight of each bag, 3 unless set, and `start-left-bags` and so on for what is in the pans first, also at most 12. `balanced` is true when both sides weigh the same                                                                                        |
+| `cube`, `square-pyramid`, `triangular-prism` | The learner sets `fold`, from 0 for flat to 100 for closed, in steps of 25. The learner reads how the faces lie when it is flat and how the edges run when it is closed                                                                                                                                                                                                 |
+| `cylinder`, `cone`, `sphere`                 | To look at, pick up and sort                                                                                                                                                                                                                                                                                                                                            |
+
+- **Make a number**: a `place` step with the blocks as `target`, the mat as `to` and a range on `total`. Give a step for each kind of block, with a range that goes up: 200, then 230, then 234. The stage must be `"ordered": true`, because 200 cannot be read any more once the rods are on. For a stage in any order, check `placed` for each kind of block. Set out more blocks than are needed.
+- **Set a time**: two steps, one for `hour` and one for `minute`. The hour hand moves on with the minutes, as on a real clock.
+- **Solve an equation**: for 2 bags and 3 = 9, take 3 from each side in two steps, and then set each side to one bag and what it weighs. One bag is not named anywhere, so ask for the answer in the reflection or on a number line.
+- A balance that is level at the start says so. Ask for a change on both sides, not only for `balanced`.
+- The numbers of faces, edges and corners are never told, so a question about them can follow the lab. A step cannot ask for them.
+- Other starting values are not read. A tile grid always starts with 1 row of 1.
+
+### Graphs
+
+A `graph-board` is a sheet with two axes. What the learner can move on it comes from its `values`. It has one point unless they name something.
+
+| `values`                                            | What the learner sets, and what checks can use                                                                                                                                                                              |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `x-from`, `x-to`, `x-step`, and the same for `y`    | The axes, from -10 to 10 in steps of 1 unless set. Everything on the graph moves by these steps                                                                                                                             |
+| `points`: 0 to 4                                    | Points A to D. `x1` and `y1`, `x2` and `y2`, and so on                                                                                                                                                                      |
+| `join`: 1                                           | With 2 points, a line through both. It gives `join-slope`, `join-start`, which is its height at 0, and `length`, the distance from A to B                                                                                   |
+| `join`: 2                                           | With 3 or 4 points, a shape. It gives `area` and `perimeter`. When two sides cross, `area` is `none` and no check on it passes                                                                                              |
+| `lines`: 1 or 2                                     | `slope` and `start`, and `slope-2` and `start-2`. Two lines give `cross-x` and `cross-y`. `slope-step` is 0.5 unless set. Slopes go from -10 to 10, and further when the axes need it, such as 0 to 600 miles over 10 hours |
+| `curve`: 1                                          | A parabola: `vertex-x`, `vertex-y` and `stretch`, from -5 to 5. `stretch-step` is 0.25 unless set                                                                                                                           |
+| `curve`: 2                                          | Growth or decay: `first`, the height at 0, and `factor`, which it is multiplied by for each 1 across, up to 4. `factor-step` is 0.1 unless set. Growth of 5% needs 0.05. Count years from 0, not from 1900                  |
+| `curve`: 3                                          | A wave: `height`, `period` and `middle`, with angles in full turns, not degrees                                                                                                                                             |
+| `tangent`: 1                                        | With a curve, a line that touches it. The learner sets `at`, and `steepness` is the slope there                                                                                                                             |
+| `dot-1-x`, `dot-1-y`, up to 20                      | Dots that are drawn already. They have to be on the grid. With a line or a curve, `miss` is how far they are above or below it on average. With two lines, it is about the first                                            |
+| `given-slope`, `given-start`                        | A dashed line that is drawn already. With a point, `on-line` is true when point A is on it. The page also says whether the point is above or below                                                                          |
+| `given-stretch`, `given-vertex-x`, `given-vertex-y` | A dashed parabola that is drawn already, also with `on-line`                                                                                                                                                                |
+
+Any setting can start somewhere else with `start-` and its name, such as `start-x1` or `start-slope`.
+
+```json
+{
+  "id": "graph",
+  "name": "Graph of the taxi fare",
+  "equipment": "graph-board",
+  "values": { "x-from": 0, "x-to": 10, "y-from": 0, "y-to": 30, "lines": 1, "slope-step": 1 }
+}
+```
+
+- Each setting is a step of its own. To place a point, ask for how far across first and then how far up.
+- To read a line, give it with `given-slope` and `given-start`, and ask for `on-line`, or for the height at 0. Someone who cannot see the graph is told up to five places it goes through, with the height at 0 and the turning point among them. Use lines that go through whole steps.
+- To fit a line to data, check a range on `slope`, then on `start`. The page says how many dots are above and below.
+- The learner reads where two lines cross, as others see it. Ask for the lines, or for what the crossing means.
+- Name the graph after what it shows. The axes have no names of their own, so say in the instruction what goes across and what goes up.
+
+A `bar-chart` has `bars` in its `values`, from 1 to 8 and 4 unless set, `most` for the highest number and `step`. The learner sets `bar-1`, `bar-2` and so on. It gives `total` and `mean`. The bars have numbers, so say in the instruction what each one is.
+
+### Pictures, letters and words
+
+For learners who cannot read yet. The screen of a lab reads its goal, steps, hints and feedback aloud for them (grades K to 2, or when it is switched on in the settings).
+
+| `equipment`   |                                                                                                                          |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `picture-…`   | A card with a drawing, from the list below                                                                               |
+| `letter-tile` | A wooden tile. `"values": { "letter": 2 }` is a b, up to 26 for z. `"capital": 1` makes it a capital                     |
+| `word-card`   | A card that shows the part of its name in quotation marks, or else its whole name: `"name": "Word “dog”"` shows dog      |
+| `row`         | A long rack for up to 10 of these. A new one goes to the right end, and the learner moves it with its setting `position` |
+| `number-card` | A card with a `number` from 0 to 20, and a field for up to 20 pieces of `counter`                                        |
+| `tray`        | For sorting. Give each tray a name such as "Begins with b"                                                               |
+
+Pictures: `picture-apple`, `picture-ball`, `picture-banana`, `picture-bed`, `picture-bee`, `picture-bell`, `picture-bird`, `picture-boat`, `picture-book`, `picture-box`, `picture-bread`, `picture-bus`, `picture-car`, `picture-carrot`, `picture-cat`, `picture-cloud`, `picture-cup`, `picture-dog`, `picture-drum`, `picture-duck`, `picture-egg`, `picture-fish`, `picture-flower`, `picture-frog`, `picture-hat`, `picture-house`, `picture-key`, `picture-kite`, `picture-leaf`, `picture-moon`, `picture-nest`, `picture-pig`, `picture-rain`, `picture-rainbow`, `picture-rock`, `picture-seed`, `picture-snake`, `picture-snow`, `picture-sock`, `picture-sprout`, `picture-star`, `picture-sun`, `picture-tree`, `picture-umbrella`.
+
+A check can read these:
+
+| Property                               |                                                                                               |
+| -------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `order` of a `row`                     | The ids of the materials from left to right, such as `"seed-sprout-tree"`, or `"none"`        |
+| `spells` of a `row`                    | What its letters and words say, in small letters: `"cat"`, or `"the-dog-runs"` for word cards |
+| `pieces` of a `row` or a `number-card` | How many lie on it                                                                            |
+| `matches` of a `number-card`           | True when there are as many counters as its number says                                       |
+| `placed`                               | How many pieces of one material lie on a tray                                                 |
+
+- Name a picture by what it shows, such as "cat". The learner hears "Pick up the cat". When naming it is the task, call it "mystery picture" and set `"values": { "unnamed": 1 }`, because names and descriptions are read aloud. Then a learner who can't see the picture needs another way to do the task.
+- **Use a `set` step for anything that takes several cards or counters**: `"action": "set"`, `"target"` the row or the number card, and a check on `order`, `spells`, `pieces` or `matches`. The learner lays and moves things freely, and it counts when they press Check. A `place` step with such a check counts the cards before the last as wrong tries, or ends by itself when the last counter lands.
+- A tray that a later step uses should not be needed as a parking place in the step before.
+- Don't check the `position` of a card. Check the `order` of the row.
+- About 6 pictures lie side by side on a tray. More are laid on top.
+- A drawing that is missing can be asked for in an issue. The drawings are code, so they need no license entry.
+
+### Timelines and exhibitions
+
+| `equipment`    |                                                                                                                                                                                     |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `timeline`     | A long board for 8 things, from the earliest on the left to the latest. With `"values": { "dates": 1 }` the learner can show the dates below the things                             |
+| `gallery-wall` | A wall with 2 rows of 4 places. The learner moves a picture with its settings `column`, 1 to 4, and `level`, 1 for the upper row and 2 for the lower. On a taken place the two swap |
+| `event-card`   | A card that shows the part of its name in quotation marks, or else its whole name                                                                                                   |
+| `museum-…`     | A small copy of an [exhibit](museum.md#shapes), from the list below. Only for the timeline                                                                                          |
+| `art-…`        | A framed picture, from the list below, in cool colors, or in warm ones with `"values": { "warm": 1 }`                                                                               |
+
+- Objects: `museum-jar`, `museum-bowl`, `museum-tablet`, `museum-scroll`, `museum-book`, `museum-statue`, `museum-mask`, `museum-necklace`, `museum-tool`, `museum-boat`, `museum-pyramid`, `museum-temple`, `museum-house`, `museum-coin`, `museum-lamp`, `museum-globe`, `museum-helmet`, `museum-textile`, `museum-figurine`, `museum-machine`.
+- Pictures: `art-landscape`, `art-still-life`, `art-city`, `art-waves`, `art-shapes`, `art-pattern`.
+- [Picture cards](#pictures-letters-and-words) fit on both.
+- `"values": { "year": -3100 }` dates a thing. Years BCE are negative. The learner hears a year only when the dates are shown, so write it into the name when it should be known.
+- `"values": { "weight": 3 }` says how strongly a picture draws the eye. It is 1 unless set. Say in the lab what makes a picture strong, such as size, contrast or color, because the learner sees only which half of the wall draws the eye more.
+
+| Property                                 |                                                                                                                                                                                         |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `in-order` of a `timeline`               | True when all things with a year are on it and no year is earlier than the one before. When some belong elsewhere, `"values": { "pieces": 3 }` of the timeline says how many are enough |
+| `balanced` of a `gallery-wall`           | True when everything that can hang there does, or as many as its value `pieces` says, and both halves weigh the same                                                                    |
+| `order` of either                        | The ids of the materials from left to right, on the wall row by row, or `"none"`                                                                                                        |
+| `pieces` of either                       | How many are there                                                                                                                                                                      |
+| `left-weight`, `right-weight`, `balance` | What each half of the wall weighs, and the left minus the right                                                                                                                         |
+
+Use one `set` step on the timeline or the wall, as for a row: the learner arranges freely, and it counts when they press Check. Don't split it into two steps, because a step that is done is not looked at again.
+
+To compare things, use a `tray` for each side with a name such as "Only in 1900" and "Then and now". Four to six objects or cards lie side by side on a tray, or two framed pictures.
+
+### A town map
+
+The learner lays out a town on a map with 6 columns, A to F, and 4 rows, 1 at the top. North is at the top. A new piece takes the first free square, and its settings `across`, 1 to 6, and `down`, 1 to 4, move it. On a taken square the two swap. After each move the learner reads where the piece is, what is beside it and how far it is from a home.
+
+| `equipment`                                                                                      | What it is                                                                                                                                                             |
+| ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `town-map`                                                                                       | `values`: `river`, a column from 2 to 5 that a river fills. Nothing can go there, and a piece moves on to the other side. Bridges cross it, so distances do not change |
+| `town-house`, `town-apartments`                                                                  | Homes                                                                                                                                                                  |
+| `town-school`, `town-shop`, `town-library`, `town-hospital`, `town-fire-station`, `town-station` | Services. The last one is a train station                                                                                                                              |
+| `town-park`, `town-forest`, `town-farm`, `town-factory`                                          | Other uses of land                                                                                                                                                     |
+
+| Value of the map                                  | What it is                                                                                                                                                                                                       |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pieces`                                          | How many pieces are on it                                                                                                                                                                                        |
+| `farthest-<kind>`, such as `farthest-park`        | Blocks from the home that is farthest from one to its nearest one, or 99 while there is no home or none of this kind. For "every home is at most 2 blocks from a park", use a `range` with `"min": 1, "max": 2`  |
+| `nearest-<kind>`, such as `nearest-factory`       | Blocks from a factory to the nearest home, or 0 while one is missing. For "no home is closer than 3 blocks to the factory", use a `range` with `"min": 3, "max": 90`. Never let 0 pass, or an empty map does too |
+| `<kind>-from-<other>`, such as `school-from-park` | The way from the park to the school: `north`, `northeast` and so on, or `none` while there is not exactly one of each. North is straight up, and northeast is anywhere up and to the right                       |
+
+`<kind>` is the id without `town-`, such as `fire-station`. Distances count along the streets. A step checks one value, so give a plan with two rules two steps, and add a last step on `pieces` that says to look at the whole map again. A step that is done is not looked at again.
+
+### Programs
+
+A `program-board` has a grid with a robot and a row of places for blocks. The learner puts blocks on it and switches the robot on.
+
+| `values` of the board                    |                                                                                                                    |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `columns`, `rows`                        | From 2 to 8, and 5 unless set. Squares have names such as C2: the third column, and the second row from the bottom |
+| `start-column`, `start-row`, `start-way` | Where the robot starts, A1 unless set. `start-way`: 0 is up, 1 right, 2 down and 3 left                            |
+| `goal-column`, `goal-row`                | The goal. There is none unless set                                                                                 |
+| `wall-1-column`, `wall-1-row`, up to 20  | Squares the robot can't go to                                                                                      |
+| `gem-1-column`, `gem-1-row`, up to 20    | Gems to pick up                                                                                                    |
+
+| Blocks                                       | What the robot does                                                                    |
+| -------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `block-forward`, `block-left`, `block-right` | Goes one square ahead, or turns on its square                                          |
+| `block-pick-up`                              | Picks up the gem on its square                                                         |
+| `block-repeat`                               | Does the blocks up to the end as often as the learner sets with `amount`, 2 to 9       |
+| `block-repeat-until-goal`                    | Does them again and again. It looks for the goal before each round, and not inside one |
+| `block-if-wall`, `block-if-gem`              | Does them only when it can't go ahead, or when there is a gem on its square            |
+| `block-else`                                 | Between an if block and its end: what to do when the answer is no                      |
+| `block-end`                                  | Closes the last repeat or if block. Give one for each                                  |
+| `block-set-number`, `block-add-number`       | Its memory for one number. The learner sets `amount`                                   |
+| `block-repeat-number`                        | Does the blocks up to the end as often as that number says                             |
+
+A check on the board can read these after a `switch-on` step:
+
+| Property         |                                                                                                             |
+| ---------------- | ----------------------------------------------------------------------------------------------------------- |
+| `at-goal`        | True when the program ended on the goal                                                                     |
+| `program`        | The blocks in order, without `block-`, such as `"repeat-4-forward-end"`, or `"none"`. Also before it starts |
+| `goal-blocks`    | How many blocks a program that reached the goal has, else `none`. Use a range to ask for a short program    |
+| `square`, `path` | Where the robot is, such as `"c2"`, and all squares in order, such as `"a1-a2-b2"`                          |
+| `gems`, `number` | Gems picked up, and the number in its memory                                                                |
+| `crashed`        | True when it bumped into a wall or the edge                                                                 |
+| `blocks`         | How many blocks are on the board, also before it starts                                                     |
+
+- Give a `quantity` of each block, and a few more than are needed. The board has 16 places, and about 15 blocks fit beside it.
+- A new block goes to the end. The learner moves it with its setting `position`. Any change sends the robot back to the start.
+- To find a mistake in a program, let the learner build the one with the mistake first, in a stage of `place` steps with `"ordered": true`. Check `program` in each: `"forward"`, then `"forward-right"`, and so on. A `done` check is not enough, because it is true already when an earlier step has used the same block.
+- A program with an open part does not start, and the learner hears which block it is. That is not a try, so the step stays open. One that does not end is stopped after 5000 steps.
+- A wall on the square of the start, the goal or a gem is left out.
+- With `block-if-wall`, both the edge and a wall count.
+
+### Networks
+
+A `network-board` has a phone, a laptop, four routers and two servers. A message takes the quickest way.
+
+| The learner sets                                                      |                                                                                                            |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `from`, `to`                                                          | `phone` or `laptop`, and `library` or `shop`                                                               |
+| `lock`                                                                | The message is `open` or `locked`                                                                          |
+| `hop`                                                                 | How many cables the message has passed, 0 to 5. It goes back to 0 when the message has to take another way |
+| `home-north`, `home-south`, `north-south`, `north-east`, `south-east` | Each cable is `whole` or `cut`                                                                             |
+
+A check can read `at`, the device the message is on: `phone`, `laptop`, `home`, `north`, `south`, `east`, `library` or `shop`. `path` is the whole way, such as `"phone-home-north-east-library"`. `cables` and `time` are how many cables that has and how many milliseconds it takes. `arrives` is true when the message has come to the receiver, and `can-read` is how many routers it has passed that could read what it says.
+
+- `values` such as `"time-home-north": 40` change the time of one of those five cables.
+- The total time is not told, so it can be asked for.
+- What the model leaves out: a real message is cut into packets, which can take different ways, and routers know only part of the network. A lock hides what a message says, and not who it is for.
+
+### Quantum circuits
+
+A `quantum-board` has a line for each of 1 to 5 qubits. Every qubit starts as 0. The learner puts gate tiles on the board, which work from left to right, and switches the machine on to measure many times. The simulator is exact and runs on the device. Counts are drawn by chance from a fixed `seed`, so each learner gets the same ones. Every further run draws new ones.
+
+Qubit 1 is the first digit of a result. `10` means that qubit 1 gave 1 and qubit 2 gave 0. Some software, such as Qiskit, writes the digits the other way round, so say so in a course that mentions it.
+
+| `values` of the board              |                                                                                                                                           |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `qubits`                           | From 1 to 5, and 2 unless set                                                                                                             |
+| `shots`                            | How many measurements the learner starts with: 1, 10, 100, 1000 or 4000. 1000 unless set                                                  |
+| `seed`                             | A whole number. Another one gives other counts                                                                                            |
+| `target-00`, `target-11` and so on | The state that `match` compares with, by the amount of each result. They need not add up to anything, so `1` and `1` are equal parts      |
+| `target-11-phase` and so on        | The phase of that part in degrees, 0 unless set                                                                                           |
+| `read-controls`                    | With 1 the learner can measure each qubit in the Z, X or Y direction, with the settings `read-1` to `read-5`: `z`, `x` or `y`             |
+| `flip-noise`, `phase-noise`        | The chance in percent, up to 50, that a step flips a qubit, or turns its phase by 180 degrees. It strikes each qubit that a tile works on |
+| `noise-controls`                   | With 1 the learner can change both                                                                                                        |
+| `quiet-gates`                      | With 1 only wait tiles are noisy, and gates are perfect                                                                                   |
+| `hide-chances`                     | With 1 the chances and the spheres are covered until the machine runs, so the learner can say first what will happen                      |
+
+| Tiles                                            | What the learner sets, beside `position`                                                               |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `gate-x`, `gate-z`, `gate-h`, `gate-s`, `gate-t` | `qubit`                                                                                                |
+| `gate-ry`, `gate-phase`                          | `qubit`, and `angle` from -180 to 180 degrees. `gate-phase` turns the phase of 1. It does what RZ does |
+| `gate-cnot`, `gate-cz`                           | `control` and `qubit`, the target. They start as 1 and 2                                               |
+| `gate-toffoli`                                   | `control`, `second-control` and `qubit`. They start as 1, 2 and 3                                      |
+| `gate-wait`                                      | `qubit`. It does nothing for one step, and noise can strike                                            |
+| `gate-mark`                                      | `result`, from 0 to 31, which it marks for a search by turning its phase by 180 degrees. 5 marks `101` |
+| `gate-spread`                                    | Nothing. It is the second half of a search and mirrors all amounts at their average                    |
+
+`values` of a tile with the same names say what it starts with. `angle-step` is how far one step turns, 15 degrees unless set. With `result` the learner can't change which result a mark tile marks, and with `"hidden": 1` as well, no text says which one it is.
+
+A check on the board can read these. All but the counts are there before the machine runs.
+
+| Property                               |                                                                                                                                                                                                                 |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `chance-00`, `chance-01` and so on     | The exact chance of each result, from 0 to 1                                                                                                                                                                    |
+| `count-00`, `count-01` and so on       | How often it came up, 0 before the machine runs                                                                                                                                                                 |
+| `taken`                                | How many measurements were made, 0 before the machine runs                                                                                                                                                      |
+| `match`                                | How close the state is to the target, from 0 to 1, or `none` without a target. Measuring in another direction does not change it                                                                                |
+| `gates`, `depth`                       | How many gates there are without wait tiles, and how many steps all tiles take, wait tiles too, when those on different qubits work at the same time                                                            |
+| `circuit`                              | All tiles in order, such as `"h-1-cnot-1-2"`, with the angle before the qubits, as in `"ry-60-1"` or `"ry--60-1"`. A mark tile is only `mark`                                                                   |
+| `theta-1`, `phi-1` and so on           | Where the arrow of a qubit points, in degrees. `theta` is 0 for 0 and 180 for 1. `phi` is the phase, above -180 and up to 180, and 0 when the arrow is upright. Both are `none` when the qubit has no direction |
+| `length-1` and so on                   | How long the arrow is. It is 1 for a qubit with a state of its own, and 0 for one half of a Bell pair                                                                                                           |
+| `entangled-1-2` and so on, lower first | True when these two qubits alone are entangled. In a GHZ state of three qubits no two of them are, so check `match` there                                                                                       |
+
+- For a circuit that the learner designs, use one `switch-on` step on the board and check `match`, a chance or a count. In the content tests, add a circuit under the id of the step to `CIRCUITS` in `tests/content/play.ts`.
+- Give a range for a count, wide enough for chance: with 1000 shots, a chance of one half gives 450 to 550 nearly always.
+- A gate with the same qubit twice is left out until the learner puts it right, and they hear so. The machine does not start and `match` is `none`, but the chances of the other gates can be read. So check a circuit with `switch-on` first.
+- The board has 16 places. With 5 qubits it draws 16 of the 32 results, the likeliest ones. The spheres and the text beside them show the state at the end of the circuit.
+- What the model leaves out: errors when reading a qubit, qubits that fall back to 0 by themselves, and measuring in the middle of a circuit. Gates on real machines also differ from each other in how good they are.
+
+`placed` works everywhere. It is how many pieces of the `target` are on the material in `to`.
+
+## How steps are checked
+
+- A step is done when its action was done and its check passes. A step whose result is already true when its turn comes is ticked off. When the room was like that from the start, it does not count as the learner's work.
+- **Settings** (`set` with a value or range) count when the learner presses Check or goes on to the next thing. Passing through the right value is not enough.
+- **Several goes**: a step such as covering a strip or filling a beaker can take many actions. Getting closer is progress, and only going past the check is a wrong try.
+- A check reads the `target`. For `place` with a `to`, it reads what the target was laid on first, such as how much of a card is covered.
+- **Measuring** needs a new reading. Set things up first, then measure.
+- Do not write `travel` steps. The learner can always walk around, and Show me where takes them there.
+- **Order**: placing on, connecting, using, marking and switching on are refused when their step comes later. The learner hears what is first. Looking, picking up, walking, putting on gear, measuring, setting and switching off are always free, and so is doing a finished step again.
+- **Looking** at something with a check counts at its turn, when the check is true while the learner looks. An earlier look does not count.
+- **Finding** something is the task when a step has `"find": true`, such as "Only one rod weighs more than 100 g. Put it on the scale". The room then never points at the `target`. It points at the tool in `with` and, once the learner holds something, at the place in `to`. Show me where leads only to the station. In an `inspect` step, a look at a wrong one tells the learner so and is no miss, since looking is how one finds. It does not show the step's `feedback`. Name the wrong ones in no hint, and give each thing an `about` or a reading that tells it apart. Use it only for steps where the instruction does not name the thing.
+- **Marks** on cards can be taken off again. In a practical task the marks at the end are the answer, so a mark on another card costs the step.
+- **A wrong try** is one with the wrong tool, the wrong place, a mark on the wrong card or a value outside the check. The learner reads the `feedback` and tries again.
+
+## Only the right things
+
+A `place` step looks at its own card, so a wrong card on the same chart does not stop the lab. Say `"only": true` on the chart, tray or board when sorting is the task:
+
+```json
+{ "id": "animals", "name": "Animals chart", "equipment": "chart", "only": true }
+```
+
+- What belongs there is what the steps put there with `to`. With something that a later step moves on or picks up, the later step counts.
+- A wrong card on a chart whose steps are done gets feedback at once, and counts as a wrong try of the last of those steps. While steps of the chart are open, the learner reads the `feedback` of the open step, as before.
+- The lab ends only when nothing else lies there. The learner is told on which chart to look, and not which card. A right card that was moved away opens its step again.
+- In a practical task, each thing that does not belong there costs one of the steps of that chart.
+- One piece of each material is enough. When the number matters, check `placed` in the step. It is looked at again at the end, and other checks are not. The learner is told whether something is gone or there is too much.
+- Leave it out where things may stay, such as spare parts on a bench.
+
+## What must be true first
+
+A check looks at one thing. When a step only means something while another thing is in a certain state, say so in `given`. Here, 0 volts shows that the switch cuts the right wire only while the breaker is on:
+
+```json
+{
+  "id": "holder-dead",
+  "instruction": "Show that the lamp holder is dead while the light is off.",
+  "action": "measure",
+  "target": "board",
+  "with": "meter",
+  "check": { "type": "range", "property": "voltage-to-ground", "min": 0, "max": 1, "unit": "V" },
+  "given": [
+    {
+      "target": "panel",
+      "check": { "type": "equals", "property": "on", "value": true },
+      "feedback": "The breaker is off, so 0 volts says nothing about the switch. Bring the power back first."
+    }
+  ]
+}
+```
+
+In a lab, a try without it is a wrong try, and the learner reads the `feedback` of the first thing that is missing. In a practical task the step does not pass.
+
+Use a property that the thing keeps, such as `on`, and not one that only a meter shows. With a `quantity`, one piece in that state is enough, unless the step works on that piece itself. `placed` needs a step of its own. To ask for a loaded cart, use the `load` of the `ramp`: `{ "target": "ramp", "check": { "type": "range", "property": "load", "min": 1, "max": 1 } }`.
+
+## Hazards
+
+A dangerous action is stopped before it happens. The learner reads the `teaching` and goes on when they are ready. Write what would happen in real life and what to do instead.
+
+- `require-before` looks at the present. Gear that was put on and taken off again does not count.
+- `require-before` never stops a deed that does the `step` itself. When `step` and `before` have the same `action`, `target` and `with`, such as two measurements of one board, it therefore stops nothing. Give them different targets. It also stops an earlier step that looks the same as `before`.
+- `limit` also notices a value that rises later, such as a temperature. A machine that starts above the limit sets off nothing until it is turned up.
+- The workshop and the science lab have safety rules of their own, such as gloves for hot glass. A hazard in the lab file is told first. Add one when the lab teaches that point.
+
+## Levels of help
+
+| Level         | What the learner sees                               |
+| ------------- | --------------------------------------------------- |
+| `guided`      | Each step. What it needs is highlighted             |
+| `hinted`      | Each step. The learner can ask where things are     |
+| `independent` | The goal only. The learner can bring the steps back |
+
+After a pass, the lab offers the next level.
+
+## The score
+
+| Part       | From 1 down                                                                               |
+| ---------- | ----------------------------------------------------------------------------------------- |
+| `accuracy` | The mean of all steps. The first try counts 1, the second a half, later ones a quarter    |
+| `order`    | Less the share of steps that were tried too early                                         |
+| `safety`   | Less a half for each `danger` and a quarter for each `caution` or safety rule of the room |
+
+The weights of the rubric put them together. **Time is shown and recorded, but never scored**, because hurry is a danger of its own ([decision 8](../design/flows.md#8-time-in-lab-scores)). The weight for `time` is spread over the other parts.
+
+Each try is evidence for the `skills` of the lab, a finished lab ticks off its plan item, and a hazard is recorded by its id. A lab that is left starts again next time, because the room does too.

@@ -1,0 +1,304 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "mark-the-plates",
+  "title": "Mark the plates",
+  "summary": "Work out the sizes of the boards, and mark where each stud goes.",
+  "skills": ["practical.measuring.add-measurements", "practical.drawings.read-plan"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ro",
+        "type": "choice",
+        "skills": ["practical.drawings.read-plan"],
+        "prompt": "A door is 30 inches wide. You add 2 inches for the rough opening. What does the drawing say?",
+        "options": [
+          {
+            "id": "a",
+            "text": "RO 28",
+            "feedback": "The hole must be larger than the door."
+          },
+          {
+            "id": "b",
+            "text": "RO 32"
+          },
+          {
+            "id": "c",
+            "text": "RO 30",
+            "feedback": "Then there is no room for its frame."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is the hole larger or smaller than the door?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "30 + 2 = 32 inches.",
+        "difficulty": 1.35,
+        "sources": ["bc-h3"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Right numbers, wrong wall",
+      "body": "Kwame marks his studs with care: 16, 32, 48. He nails them to the *right* of each line. When the panels come, every edge just touches the side of a stud. There is no wood behind it to nail to. All his numbers were right. What went wrong?"
+    },
+    {
+      "id": "nominal",
+      "type": "text",
+      "title": "A 2 by 4 is not 2 by 4",
+      "body": "First, know your wood. A “2 by 4” is called so, but it is not. Its real size is 1$\\frac{1}{2}$ by 3$\\frac{1}{2}$ inches. The name comes from the rough board, before it was dried and planed. When you add up sizes, always use the real ones.",
+      "sources": ["spib"]
+    },
+    {
+      "id": "layout-step",
+      "type": "image",
+      "title": "Mark the edge, not the middle",
+      "image": {
+        "src": "media/layout.svg",
+        "alt": "A plate with stud marks. Their middles are at 16, 32 and 48 inches. The near edge of the second stud is at 15 1/4 inches. A cross marks each stud."
+      },
+      "body": "Studs often stand 16 inches apart **on center**, short *o.c.* This means from the middle of one to the middle of the next. Once the stud stands there, you can’t see its middle. So mark its *edge*. Half a stud is 3/4 inch: 16 − 3/4 = 15 1/4. Then go on: 31 1/4, 47 1/4. Put a cross on the side where the stud goes.",
+      "sources": ["jlc-basic", "fhb-anatomy"]
+    },
+    {
+      "id": "why16",
+      "type": "text",
+      "title": "Why 16 inches?",
+      "body": "Why 16? Panels are 48 inches wide, and 3 × 16 = 48. So each panel ends on the *middle* of a stud. Two panels can be nailed to it. 24 inches work as well: 2 × 24 = 48. Kwame’s studs stand 3/4 inch too far to the right.\n\nIn Canada, plans often give the spacing in millimeters: 400 mm instead of 16 inches, and 600 mm instead of 24.",
+      "sources": ["jlc-basic", "bc-h3"]
+    },
+    {
+      "id": "height",
+      "type": "math",
+      "title": "Add up the height",
+      "tex": "92\\tfrac{5}{8}+3\\times1\\tfrac{1}{2}=92\\tfrac{5}{8}+4\\tfrac{1}{2}=97\\tfrac{1}{8}",
+      "spoken": "92 and 5 eighths plus 3 times 1 and a half is 92 and 5 eighths plus 4 and a half, which is 97 and 1 eighth",
+      "body": "How high is the wall? Many shops sell studs that are 92 5/8 inches long. One plate lies below and two lie on top. Each is 1 1/2 inches thick.",
+      "sources": ["fhb-precut", "bc-h3", "spib"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The rough opening is 38 inches wide and 82 1/2 inches high, from the floor. How long is each trimmer? How long is the header?",
+      "work": [
+        "The trimmer stands on the bottom plate: 82 1/2 − 1 1/2 = 81 inches.",
+        "The header lies on both trimmers, so it covers the hole and one trimmer on each side.",
+        "38 + 1 1/2 + 1 1/2 = 41 inches."
+      ],
+      "answer": "Each trimmer is 81 inches long, and the header 41 inches."
+    },
+    {
+      "id": "try-mark",
+      "type": "check",
+      "title": "Mark it",
+      "item": {
+        "id": "fifth-mark",
+        "type": "numeric",
+        "skills": ["practical.measuring.add-measurements"],
+        "prompt": "Studs stand 16 inches apart on center. The middle of one stud is at 80 inches. At how many inches is its near edge? Write a decimal.",
+        "answer": 79.25,
+        "unit": "in",
+        "hints": [
+          {
+            "text": "Half of 1 1/2 inches is 3/4 inch.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "80 − 3/4 = 79 1/4 = 79.25 inches.",
+        "difficulty": 0,
+        "sources": ["jlc-basic"],
+        "mistakes": [
+          {
+            "answer": 80,
+            "feedback": "This is the middle. Where is the edge?"
+          },
+          {
+            "answer": 78.5,
+            "feedback": "You took away the whole stud. Take half of it."
+          },
+          {
+            "answer": 80.75,
+            "feedback": "This is the far edge."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "half-stud",
+          "type": "numeric",
+          "skills": ["practical.measuring.add-measurements"],
+          "prompt": "The first mark for the edge is at 15 1/4 inches. The next stud stands 16 inches farther. Where is its mark? Write a decimal.",
+          "answer": 31.25,
+          "unit": "in",
+          "hints": [
+            {
+              "text": "Add 16.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "15 1/4 + 16 = 31 1/4 = 31.25 inches.",
+          "difficulty": -0.5,
+          "sources": ["jlc-basic"],
+          "mistakes": [
+            {
+              "answer": 32,
+              "feedback": "This is the middle of the stud."
+            },
+            {
+              "answer": 30.5,
+              "feedback": "You added 15 1/4 twice."
+            }
+          ]
+        },
+        {
+          "id": "height-two",
+          "type": "numeric",
+          "skills": ["practical.measuring.add-measurements"],
+          "prompt": "An inside wall has studs of 92 5/8 inches, one plate below and only one on top. How high is it? Write a decimal.",
+          "answer": 95.625,
+          "unit": "in",
+          "hints": [
+            {
+              "text": "How thick are the two plates together?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two plates are 3 inches. 92 5/8 + 3 = 95 5/8 = 95.625 inches.",
+          "difficulty": 0.5,
+          "sources": ["spib"],
+          "mistakes": [
+            {
+              "answer": 97.125,
+              "feedback": "You added three plates. This wall has two."
+            },
+            {
+              "answer": 96.625,
+              "feedback": "You added 4 inches. Are the plates 2 inches thick?"
+            },
+            {
+              "answer": 94.125,
+              "feedback": "You added only one plate."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-trimmer",
+      "type": "check",
+      "title": "Cut it",
+      "item": {
+        "id": "header-length",
+        "type": "numeric",
+        "skills": ["practical.measuring.add-measurements"],
+        "prompt": "A rough opening is 50 inches wide. One trimmer of 1 1/2 inches stands on each side. How long is the header, in inches?",
+        "answer": 53,
+        "unit": "in",
+        "hints": [
+          {
+            "text": "The header must lie on both trimmers.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "50 + 1 1/2 + 1 1/2 = 53 inches.",
+        "difficulty": 0,
+        "sources": ["fhb-anatomy"],
+        "mistakes": [
+          {
+            "answer": 50,
+            "feedback": "Then it falls through the hole. It has to lie on something."
+          },
+          {
+            "answer": 51.5,
+            "feedback": "Count the trimmer on the other side, too."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "kwame",
+          "type": "choice",
+          "skills": ["practical.measuring.add-measurements"],
+          "prompt": "What does the cross beside a pencil line tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "on which side of the line the stud goes"
+            },
+            {
+              "id": "b",
+              "text": "that the line is wrong",
+              "feedback": "A wrong line gets crossed out, but this is something else."
+            },
+            {
+              "id": "c",
+              "text": "that a nail goes there",
+              "feedback": "It is for the whole stud."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Think of Kwame.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Without the cross, the stud can end up on the wrong side of the line.",
+          "difficulty": -0.5,
+          "sources": ["jlc-basic"]
+        },
+        {
+          "id": "trimmer-length",
+          "type": "numeric",
+          "skills": ["practical.measuring.add-measurements"],
+          "prompt": "A rough opening is 80 3/4 inches high, from the floor. The trimmer stands on the bottom plate. How long is the trimmer? Write a decimal.",
+          "answer": 79.25,
+          "unit": "in",
+          "hints": [
+            {
+              "text": "Take the thickness of the plate away.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "80 3/4 − 1 1/2 = 79 1/4 = 79.25 inches.",
+          "difficulty": 0.5,
+          "sources": ["spib"],
+          "mistakes": [
+            {
+              "answer": 80.75,
+              "feedback": "The trimmer does not start at the floor."
+            },
+            {
+              "answer": 82.25,
+              "feedback": "You added the plate. The trimmer stands on it."
+            },
+            {
+              "answer": 78.75,
+              "feedback": "You took 2 inches away. How thick is the plate really?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "do",
+      "type": "text",
+      "title": "Try it for real",
+      "body": "Knock softly along a wall at home, or slide a small magnet over it. It sticks where a screw or nail is. Mark the spots with sticky notes, and measure from one to the next. Do you find 16 or 24 inches, or 40 or 60 cm? Your house may be built in quite another way."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Count the wood”, you write the list for the store."
+    }
+  ]
+}

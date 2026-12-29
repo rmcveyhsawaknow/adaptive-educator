@@ -1,0 +1,205 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "less-than-zero",
+  "title": "Less than zero",
+  "summary": "Use numbers below zero for heights, temperatures and money.",
+  "skills": ["math.numbers.negative-numbers"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two more buttons",
+      "body": "The elevator in a tall building has buttons from 9 down to 1, and then 0. That is the street. But the building goes on below the street: there are two floors for cars. What should be written on their buttons?"
+    },
+    {
+      "id": "line",
+      "type": "image",
+      "title": "Below and above",
+      "image": {
+        "src": "media/zero-line.svg",
+        "alt": "A number line from −5 to 5. One point is at −3, 3 below zero. One is at 3, 3 above zero."
+      },
+      "body": "The buttons say −1 and −2. These are **negative numbers**: numbers below zero. We read −2 as “negative 2”. Numbers above zero are **positive**. Zero is neither."
+    },
+    {
+      "id": "zero-means",
+      "type": "text",
+      "title": "What is zero here?",
+      "body": "Before you use them, say what *zero* means. For heights, zero is the level of the sea. Badwater Basin in California is 86 meters below it. So its height is −86 meters. For temperature in Celsius, water freezes at 0 °C. The coldest air ever measured near the ground had −89.2 °C, in Antarctica.",
+      "sources": ["nps-badwater", "wmo-cold"]
+    },
+    {
+      "id": "opposite",
+      "type": "text",
+      "title": "Opposites",
+      "body": "3 and −3 are equally far from zero, but on different sides. They are **opposites**. A minus sign in front of a number means “the opposite of”. So −(−3) is the opposite of −3, and that is 3. The opposite of 0 is 0."
+    },
+    {
+      "id": "history",
+      "type": "text",
+      "title": "Red rods and black rods",
+      "body": "People have used such numbers for a very long time. In China, more than 2,000 years ago, people counted with red rods for positive numbers and black rods for negative ones. In India, about 1,400 years ago, Brahmagupta wrote rules for “fortunes” and “debts”.",
+      "sources": ["nrich-history"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Kofi has \\$20 on his card. He pays \\$35 with it, and the bank lets him. What number shows his money now? What does it mean?",
+      "work": [
+        "Zero means: he has nothing, and he owes nothing.",
+        "He pays \\$20 of the \\$35 with his own money. The other \\$15 comes from the bank.",
+        "He owes \\$15. That is 15 *below* zero."
+      ],
+      "answer": "−15. He has to pay in \\$15 to get back to zero."
+    },
+    {
+      "id": "try-context",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "what-number",
+        "type": "match",
+        "skills": ["math.numbers.negative-numbers"],
+        "prompt": "Which number fits? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "A diver is 12 meters under the sea.",
+            "right": "−12"
+          },
+          {
+            "id": "p2",
+            "left": "A hill is 12 meters above the sea.",
+            "right": "12"
+          },
+          {
+            "id": "p3",
+            "left": "A boat floats on the sea.",
+            "right": "0"
+          },
+          {
+            "id": "p4",
+            "left": "A diver goes 2 meters under the sea.",
+            "right": "−2"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does zero mean here?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Zero is the level of the sea. Under it, the numbers are negative.",
+        "difficulty": 0.3
+      },
+      "others": [
+        {
+          "id": "freezer",
+          "type": "choice",
+          "skills": ["math.numbers.negative-numbers"],
+          "prompt": "It is 4 degrees below zero in a freezer. How do you write that?",
+          "options": [
+            {
+              "id": "a",
+              "text": "4 °C",
+              "feedback": "That is above zero."
+            },
+            {
+              "id": "b",
+              "text": "−4 °C"
+            },
+            {
+              "id": "c",
+              "text": "0.4 °C",
+              "feedback": "That is just above zero."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "On which side of zero is it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Below zero, the number gets a minus sign.",
+          "difficulty": 0
+        },
+        {
+          "id": "double-opposite",
+          "type": "numeric",
+          "skills": ["math.numbers.negative-numbers"],
+          "prompt": "What is −(−(−6))?",
+          "answer": -6,
+          "hints": [
+            {
+              "text": "Start with the number inside. Take one step at a time.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "−(−6) is 6. The opposite of 6 is −6.",
+          "difficulty": 0.8,
+          "mistakes": [
+            {
+              "answer": 6,
+              "feedback": "You took the opposite of −6 once. There is one more minus sign in front."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-line",
+      "type": "check",
+      "title": "Between the numbers",
+      "item": {
+        "id": "read-half",
+        "type": "choice",
+        "skills": ["math.numbers.negative-numbers"],
+        "prompt": "Which point is at −0.5?",
+        "image": {
+          "src": "media/half-line.svg",
+          "alt": "A number line from −3 to 3 with marks at every half. A is left of −2, B is between −1 and 0, C is right of 1."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "A",
+            "feedback": "A is five marks to the left of zero, at −2.5."
+          },
+          {
+            "id": "b",
+            "text": "B"
+          },
+          {
+            "id": "c",
+            "text": "C",
+            "feedback": "C is on the right side of zero."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Start at zero. Which way do you go for a negative number?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The marks are 0.5 apart. B is one mark to the left of zero.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Find three things where people count from a zero that they chose themselves. Think of floors, years or a game."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Which one is lower?” It is easy to get this wrong with negative numbers."
+    }
+  ]
+}

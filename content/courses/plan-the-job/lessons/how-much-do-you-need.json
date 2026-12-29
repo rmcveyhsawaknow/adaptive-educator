@@ -1,0 +1,291 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-much-do-you-need",
+  "title": "How much do you need?",
+  "summary": "Turn a plan into a materials list with numbers and units.",
+  "skills": ["practical.estimating.materials-list"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-scale",
+        "type": "numeric",
+        "skills": ["practical.drawings.read-scale"],
+        "prompt": "The scale is 1 : 100. A fence is 6.5 cm long on paper. How long is it really, in meters?",
+        "answer": 6.5,
+        "unit": "m",
+        "hints": [
+          {
+            "text": "What does 1 cm stand for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6.5 × 100 = 650 cm, and this is 6.5 m.",
+        "difficulty": 0.95,
+        "mistakes": [
+          {
+            "answer": 650,
+            "feedback": "This is the length in centimeters."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One board short",
+      "body": "It is Saturday, 4:55 p.m. The store closes at five. You need just one more board. A good **materials list** saves you from this. It says what you need, in which size, and how many."
+    },
+    {
+      "id": "units",
+      "type": "text",
+      "title": "Count, length or area?",
+      "body": "Look at each material and ask: how is it *sold*?\n\n- By the piece: doors, handles, lamps. Count them.\n- By length: boards, pipes, wire and trim. **Trim** is a thin strip that covers an edge. Add up the lengths.\n- By area: tiles, paint, turf. Work out square feet or square meters.\n- By volume or weight: soil, sand, concrete.\n\nIf you mix up length and area, you order far too much or far too little."
+    },
+    {
+      "id": "l-floor",
+      "type": "image",
+      "title": "Cut it into parts",
+      "image": {
+        "src": "media/l-floor.svg",
+        "alt": "A floor in the shape of an L. The lower edge is 10 m, the left edge 6 m, the upper edge 7 m. The short right edge is 3 m."
+      },
+      "body": "Many floors are not simple rectangles. Cut them into parts. Cut this one into two rectangles. The large one on the left is 7 m by 6 m. The small one is 10 − 7 = 3 m wide and 3 m long. 42 + 9 = 51 square meters."
+    },
+    {
+      "id": "gable",
+      "type": "image",
+      "title": "A wall with a point",
+      "image": {
+        "src": "media/gable.svg",
+        "alt": "The end wall of a barn. Below: a rectangle, 8 m wide and 3 m high, with a door and a window. On top: a triangle, 2 m high."
+      },
+      "body": "Someone wants to paint this wall. Below is a rectangle: 8 × 3 = 24 square meters. On top is a triangle. A triangle is half of a rectangle: 8 × 2 ÷ 2 = 8. Together, this makes 32 square meters. The door and the window are not painted. If they are 4 square meters together, 28 are left."
+    },
+    {
+      "id": "coverage",
+      "type": "text",
+      "title": "How far does it go?",
+      "body": "On a can or a box, look for the **coverage**. This is the area that it is enough for. A gallon of paint covers about 350 to 400 square feet, once. For two coats, count the area two times. For rough walls, you need more.",
+      "sources": ["toh-paint"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A room is 15 ft by 10 ft and 8 ft high. It has one door (20 square feet) and two windows (15 square feet each). The walls get two coats. One gallon covers 350 square feet. How much paint do you need?",
+      "work": [
+        "Around the room: 15 + 10 + 15 + 10 = 50 feet.",
+        "All walls: 50 × 8 = 400 square feet.",
+        "Without door and windows: 400 − 20 − 15 − 15 = 350.",
+        "Two coats: 2 × 350 = 700. And 700 ÷ 350 = 2."
+      ],
+      "answer": "2 gallons. The list says: “wall paint, white, 2 gallons (two coats)”. Another person could go shopping with this."
+    },
+    {
+      "id": "try-area",
+      "type": "check",
+      "title": "How many tiles?",
+      "item": {
+        "id": "tile-floor",
+        "type": "numeric",
+        "skills": ["practical.estimating.materials-list"],
+        "prompt": "A floor is 9 ft by 12 ft. A closet of 3 ft by 4 ft stands in it and stays. How many square feet of tiles do you need?",
+        "answer": 96,
+        "unit": "sq ft",
+        "hints": [
+          {
+            "text": "Work out the whole floor first. Then take away what gets no tiles.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "9 × 12 = 108, and 3 × 4 = 12. 108 − 12 = 96.",
+        "difficulty": 0.5,
+        "mistakes": [
+          {
+            "answer": 108,
+            "feedback": "The closet gets no tiles."
+          },
+          {
+            "answer": 120,
+            "feedback": "Take the closet away. Do not add it."
+          },
+          {
+            "answer": 42,
+            "feedback": "This is the way around the floor. Tiles cover an area."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "sold-how",
+          "type": "choice",
+          "skills": ["practical.estimating.materials-list"],
+          "prompt": "You put a wooden strip around a floor. What do you work out?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the area of the floor",
+              "feedback": "The strip only goes along the edge."
+            },
+            {
+              "id": "b",
+              "text": "the length around the floor"
+            },
+            {
+              "id": "c",
+              "text": "the weight of the floor",
+              "feedback": "The strip is sold by length."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where does the strip go?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The strip is sold by length. Do not count the gap for the door.",
+          "difficulty": 0.05
+        },
+        {
+          "id": "gable-paint",
+          "type": "numeric",
+          "skills": ["practical.estimating.materials-list"],
+          "prompt": "The end wall of a shed is 6 m wide. The lower part is a rectangle, 2.5 m high. On top is a triangle, 1 m high. There is no door. How many square meters is the wall?",
+          "answer": 18,
+          "unit": "square meters",
+          "hints": [
+            {
+              "text": "Which two shapes do you see? A triangle is half of a rectangle.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6 × 2.5 = 15. The triangle is 6 × 1 ÷ 2 = 3. Together, 18.",
+          "difficulty": 1,
+          "mistakes": [
+            {
+              "answer": 21,
+              "feedback": "You took a rectangle on top. The triangle is only half of it."
+            },
+            {
+              "answer": 15,
+              "feedback": "What about the triangle on top?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-list",
+      "type": "check",
+      "title": "What do you work out?",
+      "item": {
+        "id": "unit-of-sale",
+        "type": "match",
+        "skills": ["practical.estimating.materials-list"],
+        "prompt": "Match each job with what you have to work out.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "new handles for all doors",
+            "right": "the number of doors"
+          },
+          {
+            "id": "p2",
+            "left": "a fence around a field",
+            "right": "the length of the edge"
+          },
+          {
+            "id": "p3",
+            "left": "turf for a soccer field",
+            "right": "the area"
+          },
+          {
+            "id": "p4",
+            "left": "sand for a deep pit",
+            "right": "the volume"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Does it go along a line, does it cover something, or does it fill something?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Ask how the material is sold: by the piece, by length, by area or by volume.",
+        "difficulty": 0.55
+      },
+      "others": [
+        {
+          "id": "best-entry",
+          "type": "choice",
+          "skills": ["practical.estimating.materials-list"],
+          "prompt": "Which line on a list helps the shopper most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“some boards”",
+              "feedback": "How many? How long?"
+            },
+            {
+              "id": "b",
+              "text": "“6 pieces of wood”",
+              "feedback": "What kind of wood? Which size?"
+            },
+            {
+              "id": "c",
+              "text": "“6 pine boards, 1 × 4, 8 ft long”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "With which line could a stranger go shopping?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It says how many, what kind, and which size.",
+          "difficulty": 0.1
+        },
+        {
+          "id": "two-coats",
+          "type": "numeric",
+          "skills": ["practical.estimating.materials-list"],
+          "prompt": "A fence is 40 ft long and 5 ft high. Both sides get one coat of stain. One gallon covers 200 square feet. How many gallons do you need?",
+          "answer": 2,
+          "unit": "gallons",
+          "hints": [
+            {
+              "text": "How many sides does a fence have?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One side: 40 × 5 = 200. Both sides: 400. 400 ÷ 200 = 2.",
+          "difficulty": 1.05,
+          "mistakes": [
+            {
+              "answer": 1,
+              "feedback": "What about the back of the fence?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "A list for your shelf",
+      "body": "Take a thing in your room, such as a shelf or a bed. Write its materials list: item, size, number. What did you nearly forget? Many people forget the screws."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Cuts, waste and whole boxes”, you find out why you always need a little more."
+    }
+  ]
+}

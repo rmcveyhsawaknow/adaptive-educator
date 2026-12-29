@@ -1,0 +1,316 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "always-about-37",
+  "title": "Always about 37",
+  "summary": "Explain how a feedback loop keeps the temperature of the body steady.",
+  "skills": ["science.life.homeostasis"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "From the sofa into the snow",
+      "body": "You walk out of a warm house into the snow. The air is 60 degrees Fahrenheit colder. Your body stays almost the same: about 37 °C (98.6 °F). Who is taking care of that?",
+      "sources": ["sp-heat"]
+    },
+    {
+      "id": "word",
+      "type": "text",
+      "title": "Steady, but never still",
+      "body": "Your cells work well only if things around them stay steady: the heat, the water, the sugar, the salt. The body checks and corrects all of them, day and night. This is called **homeostasis**. It does not mean that nothing moves. The values go up and down a little around a **set point**, the value that the body aims for.",
+      "sources": ["sp-homeostasis"]
+    },
+    {
+      "id": "loop",
+      "type": "image",
+      "title": "A loop with three parts",
+      "image": {
+        "src": "media/loop.svg",
+        "alt": "A loop of four boxes: body heat, sensor, control center, effector, and back to body heat. In the middle: compare with 37 °C."
+      },
+      "body": "The body does this with a loop. A **sensor** measures. A *control center* compares the value with the set point. An **effector** does the work that changes it. Then the sensor measures again. For your body heat, many sensors sit in the skin. The control center is a part of the brain. Sweat glands, muscles and blood vessels are effectors.",
+      "sources": ["sp-homeostasis", "sp-heat"]
+    },
+    {
+      "id": "too-hot",
+      "type": "scene",
+      "title": "Too hot?",
+      "cue": "show",
+      "target": "human-skin",
+      "model": "human-skin",
+      "view": "cutaway",
+      "step": "open",
+      "body": "Here is a small block of skin, cut open and much larger than it is. Nerve endings here and cells in the brain have noticed that you are too warm. Now the small arteries get wide. So more warm blood flows through the fine vessels just below the outer layer, and more heat leaves the skin.",
+      "sources": ["sp-heat", "sp-skin"]
+    },
+    {
+      "id": "sweat",
+      "type": "scene",
+      "title": "A cooler that needs no ice",
+      "cue": "show",
+      "target": "human-skin",
+      "model": "human-skin",
+      "view": "cutaway",
+      "step": "sweat",
+      "body": "Vessels are not enough on a hot day. Deep in the skin, sweat glands make sweat and send it up to the surface. When it dries, it takes heat with it.",
+      "sources": ["sp-skin"]
+    },
+    {
+      "id": "too-cold",
+      "type": "scene",
+      "title": "Too cold?",
+      "cue": "show",
+      "target": "human-skin",
+      "model": "human-skin",
+      "view": "cutaway",
+      "step": "narrow",
+      "body": "In a cold wind, the vessels in the skin get narrow, so the heat stays inside. Your muscles shiver, and this makes heat.",
+      "sources": ["sp-heat", "sp-skin"]
+    },
+    {
+      "id": "goose",
+      "type": "scene",
+      "title": "Goose bumps",
+      "cue": "show",
+      "target": "human-skin",
+      "model": "human-skin",
+      "view": "cutaway",
+      "step": "upright",
+      "body": "The cold also makes tiny muscles pull the hairs upright. The skin rises around each hair, and you see goose bumps. In animals with thick fur, this helps to keep them warm.",
+      "sources": ["nih-goose"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A heating system in a house is set to 20 °C (68 °F). What are its sensor, its control center and its effector?",
+      "work": [
+        "The sensor measures: the thermometer in the thermostat.",
+        "The control center compares: the switch that knows the set point, 20 °C.",
+        "The effector does the work: the furnace."
+      ],
+      "answer": "Thermometer, switch, furnace. When it is warm enough, the furnace goes off."
+    },
+    {
+      "id": "try-parts",
+      "type": "check",
+      "title": "Name the part",
+      "item": {
+        "id": "sweat-gland",
+        "type": "choice",
+        "skills": ["science.life.homeostasis"],
+        "prompt": "You run up a hill, and you begin to sweat. What are the sweat glands in this loop?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the sensor, because they feel the heat",
+            "feedback": "Who does the measuring?"
+          },
+          {
+            "id": "b",
+            "text": "the effector, because they change the heat"
+          },
+          {
+            "id": "c",
+            "text": "the set point, because they aim for 37 °C",
+            "feedback": "The set point is a value, not a part of the body."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Do they measure, compare or change something?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They do the work that cools the body.",
+        "difficulty": 1.7,
+        "sources": ["sp-homeostasis", "sp-heat"]
+      },
+      "others": [
+        {
+          "id": "which-measures",
+          "type": "choice",
+          "skills": ["science.life.homeostasis"],
+          "prompt": "Which part of a loop measures?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the effector",
+              "feedback": "It does the work."
+            },
+            {
+              "id": "b",
+              "text": "the set point",
+              "feedback": "This is the value that the body aims for."
+            },
+            {
+              "id": "c",
+              "text": "the sensor"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Think of the thermometer in the house.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The sensor finds out how things are now.",
+          "difficulty": 1.25,
+          "sources": ["sp-homeostasis"]
+        },
+        {
+          "id": "fever-shiver",
+          "type": "choice",
+          "skills": ["science.life.homeostasis"],
+          "prompt": "At the start of a fever, the set point goes up to 39 °C (102 °F). Your body is still at 37 °C. Why do you shiver, though the room is warm?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Compared with the new set point, your body is too cold."
+            },
+            {
+              "id": "b",
+              "text": "The fever has turned off all of the sensors in your skin.",
+              "feedback": "The sensors still work. What do they get compared with?"
+            },
+            {
+              "id": "c",
+              "text": "Shivering cools the body down when it is too hot.",
+              "feedback": "What do muscles make when they work?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Compare the body with the *new* set point.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The control center compares 37 with 39. So it asks the muscles to make heat.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "Follow the loop",
+      "item": {
+        "id": "order-cold",
+        "type": "order",
+        "skills": ["science.life.homeostasis"],
+        "prompt": "You wait outside on a cold morning. Put the steps of the loop in order.",
+        "entries": [
+          {
+            "id": "cools",
+            "text": "Your skin gets cold."
+          },
+          {
+            "id": "senses",
+            "text": "Sensors in the skin send signals."
+          },
+          {
+            "id": "compares",
+            "text": "The brain compares the signals with the set point."
+          },
+          {
+            "id": "shivers",
+            "text": "Muscles begin to shiver."
+          },
+          {
+            "id": "warms",
+            "text": "Your body gets warmer."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What must happen before the brain can compare?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First the change, then sensor, control center, effector, and the way back.",
+        "difficulty": 1.75,
+        "sources": ["sp-homeostasis", "sp-heat"]
+      },
+      "others": [
+        {
+          "id": "narrow-vessels",
+          "type": "choice",
+          "skills": ["science.life.homeostasis"],
+          "prompt": "In the cold, your fingers get cold sooner than your chest. Why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Less warm blood flows through the skin of the fingers."
+            },
+            {
+              "id": "b",
+              "text": "The fingers make cold in order to protect the chest.",
+              "feedback": "The body does not make cold. What brings heat to the fingers?"
+            },
+            {
+              "id": "c",
+              "text": "The blood is used up by the shivering muscles.",
+              "feedback": "Blood goes around. It is not used up."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What happens to the vessels in the skin?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The vessels in the skin get narrow. This keeps the heat inside.",
+          "difficulty": 1.25,
+          "sources": ["sp-heat"]
+        },
+        {
+          "id": "dry-air",
+          "type": "choice",
+          "skills": ["science.life.homeostasis"],
+          "prompt": "Two people run at 35 °C (95 °F). One is in a dry desert. The other is in a wet rain forest, where sweat hardly dries. Who gets too hot sooner?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the one in the desert, because the sun there is so much stronger",
+              "feedback": "Both have the same temperature. What does sweat do?"
+            },
+            {
+              "id": "b",
+              "text": "the one in the rain forest, because sweat must dry to cool"
+            },
+            {
+              "id": "c",
+              "text": "nobody, because both of them sweat the same amount",
+              "feedback": "Does sweat cool you while it is still wet and just runs down?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What must sweat do to take heat with it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Sweat takes heat away when it dries. In wet air, this effector works badly.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "After the bath",
+      "body": "You leave a bath, and you feel cold, though the room is warm. Which part of the loop is at work? What takes the heat away?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: the lab “Inside the skin”. You find the sensor and the effectors by yourself."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "change-of-shift",
+  "title": "What does the next shift need to know?",
+  "industry": "energy-utilities",
+  "skills": ["health.records.hand-over"],
+  "scenario": "In the control room of a power station, one team goes home and the next one comes. Some things are still open, such as a pump under repair or a closed valve. A tired person who tells them from memory forgets some.",
+  "input": {
+    "ask": "How many things are open?",
+    "options": [
+      {
+        "label": "2 things",
+        "result": 2,
+        "familiar": 2,
+        "says": "Two things are easy to keep in mind."
+      },
+      {
+        "label": "4 things",
+        "result": 4,
+        "familiar": 3,
+        "says": "One of them got lost. Was it the valve?"
+      },
+      {
+        "label": "7 things",
+        "result": 7,
+        "familiar": 4,
+        "says": "The longer the list, the more a tired person leaves out."
+      },
+      {
+        "label": "11 things",
+        "result": 11,
+        "familiar": 5,
+        "says": "More than half is missing, and nobody knows it."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Things that the next team knows",
+    "better": "more"
+  },
+  "method": {
+    "name": "Use a fixed list",
+    "about": "Go through the same points each time. The next team says them back."
+  },
+  "familiar": {
+    "name": "Tell it from memory",
+    "about": "Say what comes to mind on the way out."
+  },
+  "leavesOut": [
+    "The next team can also look into the records.",
+    "With a list, a point can still be written down wrong."
+  ],
+  "numbers": "made-up"
+}

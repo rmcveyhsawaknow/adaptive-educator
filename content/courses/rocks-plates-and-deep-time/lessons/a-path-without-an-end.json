@@ -1,0 +1,248 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-path-without-an-end",
+  "title": "A path without an end",
+  "summary": "Use the rock cycle to show that any rock can become any other.",
+  "skills": ["science.earth.rock-cycle"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-groups",
+        "type": "choice",
+        "skills": ["science.earth.rock-cycle"],
+        "prompt": "Slate is made from shale by heat and pressure. It never melted. What kind of rock is slate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "igneous",
+            "feedback": "Igneous rock comes from melted rock."
+          },
+          {
+            "id": "b",
+            "text": "sedimentary",
+            "feedback": "Shale is sedimentary. But it was changed."
+          },
+          {
+            "id": "c",
+            "text": "metamorphic"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Did it melt? Was it made from loose pieces?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A solid rock was changed by heat and pressure.",
+        "difficulty": 0.55
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "What was it before?",
+      "body": "Many rocks were once something else. Much of the sand on beaches was once part of a mountain. What could it be next?"
+    },
+    {
+      "id": "cycle",
+      "type": "image",
+      "title": "Around and around",
+      "image": {
+        "src": "media/cycle.svg",
+        "alt": "Boxes with arrows. Magma cools to igneous. Igneous wears down to sedimentary or turns metamorphic. Sedimentary turns metamorphic. It melts or wears down."
+      },
+      "body": "This is the **rock cycle**. Follow the arrows. Igneous rock wears down, and the pieces pile up and become sedimentary rock. Heat and pressure make it metamorphic. If it gets even hotter, it melts. Then the magma can cool again.",
+      "sources": ["ugc-cycle"]
+    },
+    {
+      "id": "shortcuts",
+      "type": "text",
+      "title": "No fixed order",
+      "body": "But there is no fixed order. There are shortcuts. Heat can change igneous rock directly. Metamorphic rock can rise to the surface and wear down. Sedimentary rock can wear down and become *new* sedimentary rock. Any rock can become any kind of rock.",
+      "sources": ["ugc-cycle"]
+    },
+    {
+      "id": "matter",
+      "type": "text",
+      "title": "The same matter",
+      "body": "Nothing gets lost on the way. The same matter is used again and again. Only its form changes. It is a bit like clay: you can press it, break it and bake it. It is still the same stuff."
+    },
+    {
+      "id": "time",
+      "type": "text",
+      "title": "Slow and fast",
+      "body": "Most of this is very slow. It can take millions of years for sand to be buried and to turn into rock, or for a mountain to wear down. But some steps are fast. The outside of a lava flow soon gets hard. But the inside of a thick flow can take years.",
+      "sources": ["usgs-lava"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Tell a story: how can a piece of granite become part of a sandstone?",
+      "work": [
+        "Granite rises to the surface. Rain and ice break it into sand.",
+        "A river carries the sand to the sea. Layers pile up.",
+        "Deep below, they are pressed together and glued."
+      ],
+      "answer": "The granite wore down to sand, and the sand became sandstone."
+    },
+    {
+      "id": "try-path",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "path-marble",
+        "type": "order",
+        "skills": ["science.earth.rock-cycle"],
+        "prompt": "Shells become a statue of marble. Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Shells pile up on the floor of the sea."
+          },
+          {
+            "id": "b",
+            "text": "They are pressed together into limestone."
+          },
+          {
+            "id": "c",
+            "text": "Heat and pressure change the limestone into marble."
+          },
+          {
+            "id": "d",
+            "text": "Mountains rise, and the marble comes to the surface."
+          },
+          {
+            "id": "e",
+            "text": "People cut a statue from it."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which rock is marble made from?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Shells, then limestone, then marble. The rock must come up before people can cut it.",
+        "difficulty": 1
+      },
+      "others": [
+        {
+          "id": "what-next",
+          "type": "choice",
+          "skills": ["science.earth.rock-cycle"],
+          "prompt": "Magma cools and gets hard. What is it now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "igneous rock"
+            },
+            {
+              "id": "b",
+              "text": "sedimentary rock",
+              "feedback": "That is made of pieces."
+            },
+            {
+              "id": "c",
+              "text": "sand",
+              "feedback": "Sand is made when rock wears down."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which arrow starts at magma?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Rock from magma or lava is always igneous.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "any-order",
+          "type": "choice",
+          "skills": ["science.earth.rock-cycle"],
+          "prompt": "“Metamorphic rock must melt before it can become sedimentary rock.” Is this right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, the cycle goes in one direction only.",
+              "feedback": "There are shortcuts in the rock cycle."
+            },
+            {
+              "id": "b",
+              "text": "Yes, only magma can become sand.",
+              "feedback": "Any rock at the surface can wear down."
+            },
+            {
+              "id": "c",
+              "text": "No, it can rise and wear down."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What happens to any rock at the surface?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At the surface, water, wind and ice break any rock. The pieces can become sedimentary rock.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "try-evidence",
+      "type": "check",
+      "title": "A rock in a rock",
+      "item": {
+        "id": "pebbles-inside",
+        "type": "choice",
+        "skills": ["science.earth.rock-cycle"],
+        "prompt": "A sandstone holds round pebbles of granite. What does this tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The granite is older than the sandstone."
+          },
+          {
+            "id": "b",
+            "text": "The sandstone is older than the granite.",
+            "feedback": "How could pebbles get into a rock that is already hard?"
+          },
+          {
+            "id": "c",
+            "text": "Both were made at the same time.",
+            "feedback": "The granite first had to break and become round."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What had to be there first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First there was granite. It wore down to pebbles, and these were buried in the sand.",
+        "difficulty": 1.1
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Draw a model",
+      "body": "Draw your own rock cycle. Use boxes for the rocks and arrows for the changes. Next to each arrow, write what happens. Keep your model. You will need it again soon."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Two engines”. Who does all the work?"
+    }
+  ]
+}

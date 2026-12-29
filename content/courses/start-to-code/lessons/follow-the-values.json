@@ -1,0 +1,290 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "follow-the-values",
+  "title": "Follow the values",
+  "summary": "Go through a program line by line and write down each value.",
+  "skills": ["computing.programming.variables"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-type",
+        "type": "choice",
+        "skills": ["computing.programming.variables"],
+        "prompt": "Which line keeps a *string*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "`team = \"Lions\"`"
+          },
+          {
+            "id": "b",
+            "text": "`team = 11`",
+            "feedback": "There are no quotation marks."
+          },
+          {
+            "id": "c",
+            "text": "`team = True`",
+            "feedback": "This is true or false."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Look for quotation marks.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A string is a text. It stands in quotation marks.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "An impossible line?",
+      "body": "`score = score + 5`. In math class this makes no sense. No number is 5 more than itself! But in a program it is one of the most useful lines of all. Why?"
+    },
+    {
+      "id": "update",
+      "type": "text",
+      "title": "First the right side",
+      "body": "Read it from right to left. First, the computer works out the right side: it takes the *old* score and adds 5. Then it puts the result into `score`. The old value is gone. A variable holds only one value at a time.",
+      "sources": ["py-intro"]
+    },
+    {
+      "id": "code",
+      "type": "image",
+      "title": "Be the computer",
+      "image": {
+        "src": "media/trace-code.svg",
+        "alt": "Code (in = indented). 1: score = 10. 2: score = score + 5. 3: score = score * 2. 4: print(score)."
+      },
+      "body": "What does this show? In code, `*` means *times*. Do not guess. Go through it line by line."
+    },
+    {
+      "id": "trace",
+      "type": "image",
+      "title": "A trace table",
+      "image": {
+        "src": "media/trace.svg",
+        "alt": "A table with the columns line, score and what happened. Line 1: 10. Line 2: 15, from 10 + 5. Line 3: 30, from 15 times 2."
+      },
+      "body": "Write down the value after each line. Such a table is called a **trace table**. To *trace* means to follow. So the program shows 30."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A bus in Nairobi starts with 12 people. At each stop, some get off and some get on. What does `print(people)` show after these lines? `people = 12`, then `people = people - 4`, then `people = people + 7`.",
+      "work": ["After line 1: 12.", "After line 2: 12 − 4 = 8.", "After line 3: 8 + 7 = 15."],
+      "answer": "It shows 15."
+    },
+    {
+      "id": "try-trace",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "trace-points",
+        "type": "numeric",
+        "skills": ["computing.programming.variables"],
+        "prompt": "Follow the program. What does it show?",
+        "image": {
+          "src": "media/trace-try.svg",
+          "alt": "Code (in = indented). 1: lives = 3. 2: lives = lives - 1. 3: points = lives * 100. 4: lives = lives - 1. 5: print(points)."
+        },
+        "answer": 200,
+        "hints": [
+          {
+            "text": "What is the value of lives when line 3 runs?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "lives: 3, then 2. So points is 2 × 100 = 200. Later, lives becomes 1, but this does not change points.",
+        "difficulty": 0.5,
+        "mistakes": [
+          {
+            "answer": 300,
+            "feedback": "Line 2 has already changed lives."
+          },
+          {
+            "answer": 100,
+            "feedback": "Line 4 comes after line 3. It does not change points any more."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "one-update",
+          "type": "numeric",
+          "skills": ["computing.programming.variables"],
+          "prompt": "`coins = 8`. Then `coins = coins + 4`. What is in coins now?",
+          "answer": 12,
+          "hints": [
+            {
+              "text": "Take the old value and add 4.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "8 + 4 = 12.",
+          "difficulty": 0.05,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "The 4 is added to the old value."
+            },
+            {
+              "answer": 84,
+              "feedback": "These are numbers, not text."
+            }
+          ]
+        },
+        {
+          "id": "swap-fail",
+          "type": "choice",
+          "skills": ["computing.programming.variables"],
+          "prompt": "Mia wants to swap `a` and `b`. What does her program show? (`print(a, b)` shows both values.)",
+          "image": {
+            "src": "media/swap.svg",
+            "alt": "Code (in = indented). 1: a = 5. 2: b = 8. 3: a = b. 4: b = a. 5: print(a, b)."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "`8 5`",
+              "feedback": "Follow line 4. What is in `a` by then?"
+            },
+            {
+              "id": "b",
+              "text": "`8 8`"
+            },
+            {
+              "id": "c",
+              "text": "`5 8`",
+              "feedback": "Line 3 changes `a`."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Make a trace table with a column for a and a column for b.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Line 3 puts 8 into a. The 5 is lost. So line 4 puts 8 into b again. She needs a third variable that keeps the 5.",
+          "difficulty": 1
+        }
+      ]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "In the right order",
+      "item": {
+        "id": "right-order",
+        "type": "order",
+        "skills": ["computing.programming.variables"],
+        "prompt": "A shop app should show the price of 3 pens with a discount of 2 dollars. Put the lines in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "`price = 4`"
+          },
+          {
+            "id": "b",
+            "text": "`total = price * 3`"
+          },
+          {
+            "id": "c",
+            "text": "`total = total - 2`"
+          },
+          {
+            "id": "d",
+            "text": "`print(total)`"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which value must be there before you can work out the total?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each line needs values that are there already. The program shows 10.",
+        "difficulty": 0.45
+      },
+      "others": [
+        {
+          "id": "old-value",
+          "type": "choice",
+          "skills": ["computing.programming.variables"],
+          "prompt": "`level = 1`. Then `level = 2`. What happened to the 1?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is still there, in front of the 2.",
+              "feedback": "A variable holds one value at a time."
+            },
+            {
+              "id": "b",
+              "text": "It is gone."
+            },
+            {
+              "id": "c",
+              "text": "It was added to the 2.",
+              "feedback": "There is no plus sign."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How many values can a variable hold at a time?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The new value takes the place of the old one.",
+          "difficulty": 0
+        },
+        {
+          "id": "two-vars",
+          "type": "numeric",
+          "skills": ["computing.programming.variables"],
+          "prompt": "`a = 2`, then `b = a * 5`, then `a = b - 3`, then `b = a + b`. What is in b at the end?",
+          "answer": 17,
+          "hints": [
+            {
+              "text": "Write down a and b after each line.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "a: 2, then 7. b: 10, then 7 + 10 = 17.",
+          "difficulty": 0.95,
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "By the last line, a is not 2 any more."
+            },
+            {
+              "answer": 7,
+              "feedback": "That is a. What is b?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Why write it down?",
+      "body": "People who write programs for a living still use trace tables when a program does something strange. The computer does not do what you *mean*. It does what the lines *say*."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Draw the plan”, you plan a program before you write one line."
+    }
+  ]
+}

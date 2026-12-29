@@ -1,0 +1,117 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #1d2330;
+  color: #f4efe6;
+  line-height: 1.5;
+}
+body {
+  margin: 0;
+  padding: 1rem;
+}
+#filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1rem;
+}
+select,
+button {
+  font: inherit;
+}
+select {
+  padding: 0.35rem;
+}
+#problems:not(:empty) {
+  border: 2px solid #ff9b8a;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+#layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: 1rem;
+  align-items: start;
+}
+#map {
+  position: relative;
+  overflow: auto;
+  max-height: 80vh;
+  border: 1px solid #6b7488;
+  border-radius: 6px;
+}
+#links {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+#links path {
+  fill: none;
+  stroke: #6b7488;
+  stroke-width: 1.5;
+}
+#links path.on {
+  stroke: #ffb454;
+  stroke-width: 3;
+}
+#grades {
+  position: relative;
+  display: flex;
+  gap: 3.5rem;
+  width: max-content;
+  padding: 1rem;
+}
+.grade {
+  width: 12rem;
+}
+.grade h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+}
+.grade button {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-bottom: 0.75rem;
+  padding: 0.4rem 0.6rem;
+  border: 2px solid #6b7488;
+  border-radius: 6px;
+  background: #2a3244;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.grade button.baseline {
+  border-left: 8px solid #8fd3c0;
+}
+.grade button.related {
+  border-color: #ffb454;
+}
+.grade button.baseline {
+  border-left-color: #8fd3c0;
+}
+.grade button[aria-pressed='true'] {
+  background: #ffb454;
+  color: #1d2330;
+}
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+#detail {
+  overflow-wrap: anywhere;
+}
+#detail h2 {
+  margin-top: 0;
+}
+@media (max-width: 48rem) {
+  #layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #map {
+    max-height: 60vh;
+  }
+}

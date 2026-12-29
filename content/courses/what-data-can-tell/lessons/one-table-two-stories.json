@@ -1,0 +1,315 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-table-two-stories",
+  "title": "One table, two stories",
+  "summary": "See how the design of a chart changes what people think.",
+  "skills": ["computing.data.chart-data"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-chart",
+        "type": "choice",
+        "skills": ["computing.data.chart-data"],
+        "prompt": "A nurse wants to see how a baby’s mass changed from week to week. Which chart fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a line"
+          },
+          {
+            "id": "b",
+            "text": "a pie",
+            "feedback": "A pie shows parts of a whole."
+          },
+          {
+            "id": "c",
+            "text": "a scatter plot of babies",
+            "feedback": "It is about one baby over time."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does the nurse want to see: groups, or change?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is change over time.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A tie or a big win?",
+      "body": "A school votes on the lunch menu. 48 students like the old one, and 52 like the new one. Two students draw posters. One says: “It is almost a tie!” The other says: “The new menu wins by far!” Both use the same numbers. How?"
+    },
+    {
+      "id": "posters",
+      "type": "image",
+      "title": "Where does the axis start?",
+      "image": {
+        "src": "media/posters.svg",
+        "alt": "Two bar charts of the same votes: old 48, new 52. On poster 1, the side starts at 46, and new looks three times as tall. On poster 2, it starts at 0."
+      },
+      "body": "Look at the numbers at the side. Poster 1 does not start at 0. It starts at 46. So the bar for *new* is three times as tall, although only 4 more students like it. We compare bars by their *length*. So for bars, the axis should start at zero.",
+      "sources": ["ons-zero"]
+    },
+    {
+      "id": "line-zero",
+      "type": "text",
+      "title": "Lines may start higher",
+      "body": "Lines are different. We look at where they go, and not at their length. Zero is a good first choice for them, too. But sometimes zero has no meaning. The temperature of your body never gets near 0. On an axis from 0, a fever would look like nothing. So a line may start higher up, if the reader can see it. The higher it starts, the larger each change looks.",
+      "sources": ["eu-lines"]
+    },
+    {
+      "id": "window",
+      "type": "image",
+      "title": "Which part do you show?",
+      "image": {
+        "src": "media/window.svg",
+        "alt": "A line chart of boats rented in months 1 to 12. It falls from 52 in month 1 to 20 in month 10. Then it rises to 24 and 29."
+      },
+      "body": "Which *part of the time* do you show? A boat rental had a bad year. Here is all of it. In the ad of the owner, the chart shows only the last three months: 20, 24, 29. The title says “Up and up!” Each number is true. The story is not."
+    },
+    {
+      "id": "groups",
+      "type": "text",
+      "title": "Groups and words",
+      "body": "*How wide are the groups?* In a histogram of ages, bars for 0 to 49 and 50 to 99 hide almost everything. Bars of ten years show if there are many children or many people in their thirties.\n\n*Which words?* “Twice as many accidents” and “2 accidents, up from 1” can be the same thing. A title such as “Accidents per year” lets the readers judge for themselves."
+    },
+    {
+      "id": "fair",
+      "type": "text",
+      "title": "Four checks",
+      "body": "Here is a check for each chart, also for your own.\n\n1. Do the bars start at 0?\n2. Is some time or some group left out?\n3. Does the title say what was counted, and not what to think?\n4. What do others see in it? Ask someone."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A city had 10 bike accidents last year and 9 this year. The mayor writes: “10% fewer accidents!” A cyclist writes: “Only one accident fewer.” Who is right?",
+      "work": [
+        "1 of 10 is 10%. So the mayor’s number is right.",
+        "10 − 9 = 1. So the cyclist’s number is right, too.",
+        "With such small numbers, one accident more or less can be chance."
+      ],
+      "answer": "Both are right, and both picked the words that fit their story. A fair text gives both numbers."
+    },
+    {
+      "id": "try-look",
+      "type": "check",
+      "title": "How it looks",
+      "item": {
+        "id": "looks-tall",
+        "type": "numeric",
+        "skills": ["computing.data.chart-data"],
+        "prompt": "Look at the chart. The axis starts at 90. How many times as tall as bar A does bar B *look*?",
+        "image": {
+          "src": "media/t-towns.svg",
+          "alt": "A bar chart, clean buses in percent. The axis goes from 90 to 100. A is 92, and B is 98."
+        },
+        "answer": 4,
+        "hints": [
+          {
+            "text": "How far is the top of each bar from 90?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A is 2 above the start, and B is 8 above it. 8 ÷ 2 = 4. But 98% is only a little more than 92%.",
+        "difficulty": 1.35,
+        "mistakes": [
+          {
+            "answer": 6,
+            "feedback": "This is the difference. Compare the lengths of the bars."
+          },
+          {
+            "answer": 1.07,
+            "feedback": "This is how the real numbers compare. How long are the *drawn* bars?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "bars-zero",
+          "type": "choice",
+          "skills": ["computing.data.chart-data"],
+          "prompt": "Why should bars start at zero?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Zero is easier to draw.",
+              "feedback": "It is about what readers compare."
+            },
+            {
+              "id": "b",
+              "text": "All numbers are close to zero.",
+              "feedback": "They can be very large."
+            },
+            {
+              "id": "c",
+              "text": "We compare their lengths."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do our eyes do with two bars?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If a part is cut off, the lengths no longer fit the numbers.",
+          "difficulty": 0.9,
+          "sources": ["ons-zero"]
+        },
+        {
+          "id": "two-spans",
+          "type": "choice",
+          "skills": ["computing.data.chart-data"],
+          "prompt": "One party says: “Rents fell!” It shows 2023 to 2024. The other party says: “Rents rose!” It shows 2014 to 2024. Both use the same table. What is true?",
+          "options": [
+            {
+              "id": "a",
+              "text": "One of them must be lying.",
+              "feedback": "Can rents rise for years and then fall a bit?"
+            },
+            {
+              "id": "b",
+              "text": "Both, for their own years."
+            },
+            {
+              "id": "c",
+              "text": "Neither, because rents never change.",
+              "feedback": "The table shows changes."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Can both things be in one table?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A longer time and a shorter time can tell different stories. A fair chart shows both.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "try-effect",
+      "type": "check",
+      "title": "What does it do?",
+      "item": {
+        "id": "choice-effect",
+        "type": "match",
+        "skills": ["computing.data.chart-data"],
+        "prompt": "Match each choice with what it does to the reader.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Bars start at 90 and not at 0.",
+            "right": "Small differences look large."
+          },
+          {
+            "id": "p2",
+            "left": "Values near 50 are drawn on an axis up to 1,000.",
+            "right": "Large differences look small."
+          },
+          {
+            "id": "p3",
+            "left": "Only the best three months are shown.",
+            "right": "A long fall is hidden."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What would you see at first glance?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "None of them changes a number. They change what we see.",
+        "difficulty": 1.4
+      },
+      "others": [
+        {
+          "id": "only-july",
+          "type": "choice",
+          "skills": ["computing.data.chart-data"],
+          "prompt": "A chart shows the ice cream sales of July and nothing else. What can’t you see?",
+          "options": [
+            {
+              "id": "a",
+              "text": "if July is special"
+            },
+            {
+              "id": "b",
+              "text": "how much was sold in July",
+              "feedback": "This is what it shows."
+            },
+            {
+              "id": "c",
+              "text": "if any ice cream was sold",
+              "feedback": "You can see that some was sold."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Compared with what?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You need the other months to compare.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "wide-bins",
+          "type": "choice",
+          "skills": ["computing.data.chart-data"],
+          "prompt": "Two histograms show the ages at a concert. One has bars of 40 years, and one has bars of 5 years. What can only the second one show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "how many people came",
+              "feedback": "Both show all people."
+            },
+            {
+              "id": "b",
+              "text": "that most were 15 to 19"
+            },
+            {
+              "id": "c",
+              "text": "who the oldest person was",
+              "feedback": "Neither shows single people."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who is in the bar from 0 to 39?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With bars of 40 years, people of 16 and of 38 are in the same bar.",
+          "difficulty": 1.85
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Draw both stories",
+      "body": "Take a sheet of paper. Draw the votes 48 and 52 twice: once so that it looks like a tie, and once so that it looks like a big win. Show both to someone. What do they say?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Learning from examples”, a computer finds the pattern by itself."
+    }
+  ]
+}

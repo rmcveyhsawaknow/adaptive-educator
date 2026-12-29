@@ -1,0 +1,217 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-much-for-one",
+  "title": "How much for one?",
+  "summary": "Use unit rates to compare prices and to find any amount.",
+  "skills": ["math.ratios.unit-rates"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-table",
+        "type": "numeric",
+        "skills": ["math.ratios.ratio-language"],
+        "prompt": "A fruit salad has 4 plums for every 6 apricots. There are 18 apricots. How many plums?",
+        "answer": 12,
+        "unit": "plums",
+        "hints": [
+          {
+            "text": "How many times 6 is 18?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 × 3 = 18, so 4 × 3 = 12.",
+        "difficulty": 0.2,
+        "mistakes": [
+          {
+            "answer": 16,
+            "feedback": "You added 12 to both. Multiply both by the same number."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two mango stands",
+      "body": "You are at a market. One stand sells 5 mangoes for \\$4. The stand next to it sells 8 mangoes for \\$6. The mangoes are the same. Which stand is cheaper?"
+    },
+    {
+      "id": "rate",
+      "type": "text",
+      "title": "What one costs",
+      "body": "“\\$4 for 5 mangoes” compares money with fruit. A ratio of two different units is often called a **rate**. A **unit rate** tells how much there is for *one*. A price for one thing is a **unit price**.",
+      "sources": ["os-rate"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Which stand is cheaper?",
+      "work": [
+        "First stand: \\$4 ÷ 5 = \\$0.80 for one mango.",
+        "Second stand: \\$6 ÷ 8 = \\$0.75 for one mango.",
+        "\\$0.75 is less than \\$0.80."
+      ],
+      "answer": "The second stand is cheaper. You save 5 cents on each mango."
+    },
+    {
+      "id": "line",
+      "type": "image",
+      "title": "See it on two lines",
+      "image": {
+        "src": "media/mango-line.svg",
+        "alt": "Two number lines. Above: 0, 4 and 8 mangoes. Below: 0, 3 and 6 dollars."
+      },
+      "body": "Two number lines help. Mangoes are above, and dollars are below. 8 mangoes cost \\$6, so 4 cost \\$3. For one mango, divide \\$3 by 4. That is \\$0.75 again. For 7 mangoes, take 7 × \\$0.75 = \\$5.25.",
+      "sources": ["im-family"]
+    },
+    {
+      "id": "two-ways",
+      "type": "text",
+      "title": "Two unit rates",
+      "body": "There are always *two* unit rates. A printer makes 12 pages in 3 minutes. Per minute: 12 ÷ 3 = 4 pages. Per page: 3 ÷ 12 = $\\frac{1}{4}$ minute. Both are true. Say the unit, so that nobody mixes them up."
+    },
+    {
+      "id": "try-price",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "rice-bags",
+        "type": "choice",
+        "skills": ["math.ratios.unit-rates"],
+        "prompt": "The same kind of tea is sold in three boxes. Which box has the lowest unit price?",
+        "options": [
+          {
+            "id": "a",
+            "text": "20 bags for \\$3",
+            "feedback": "That is \\$0.15 for one bag."
+          },
+          {
+            "id": "b",
+            "text": "50 bags for \\$7",
+            "feedback": "That is \\$0.14 for one bag."
+          },
+          {
+            "id": "c",
+            "text": "40 bags for \\$5"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Divide the price by the number of bags.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "\\$5 ÷ 40 = \\$0.125 for one bag. \\$7 ÷ 50 = \\$0.14, and \\$3 ÷ 20 = \\$0.15. The biggest box is not always the cheapest for one bag.",
+        "difficulty": 0.4
+      },
+      "others": [
+        {
+          "id": "stickers",
+          "type": "numeric",
+          "skills": ["math.ratios.unit-rates"],
+          "prompt": "A shop sells 6 notebooks for \\$15. What does one notebook cost, in dollars?",
+          "answer": 2.5,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "Share \\$15 equally among 6 notebooks.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "15 ÷ 6 = 2.5. One notebook costs \\$2.50.",
+          "difficulty": 0,
+          "mistakes": [
+            {
+              "answer": 0.4,
+              "feedback": "You divided 6 by 15. That tells how many notebooks you get for \\$1."
+            },
+            {
+              "answer": 9,
+              "feedback": "You subtracted. Share the \\$15 among the 6 notebooks."
+            }
+          ]
+        },
+        {
+          "id": "honey",
+          "type": "numeric",
+          "skills": ["math.ratios.unit-rates"],
+          "prompt": "At a market in Spain, 3 jars of honey cost €13.50. At the same price for each jar, how many euros do 5 jars cost?",
+          "answer": 22.5,
+          "unit": "euros",
+          "hints": [
+            {
+              "text": "What does one jar cost?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One jar: 13.50 ÷ 3 = 4.50. Five jars: 5 × 4.50 = 22.50.",
+          "difficulty": 0.9,
+          "mistakes": [
+            {
+              "answer": 4.5,
+              "feedback": "That is one jar. You need 5."
+            },
+            {
+              "answer": 15.5,
+              "feedback": "You added 2. The 2 more jars cost more than €2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-both",
+      "type": "check",
+      "title": "What does it tell?",
+      "item": {
+        "id": "which-rate",
+        "type": "choice",
+        "skills": ["math.ratios.unit-rates"],
+        "prompt": "A tap fills 20 liters in 8 minutes. Ana works out 20 ÷ 8 = 2.5. What does 2.5 tell her?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the liters in one minute"
+          },
+          {
+            "id": "b",
+            "text": "the minutes for one liter",
+            "feedback": "That is 8 ÷ 20 = 0.4."
+          },
+          {
+            "id": "c",
+            "text": "the minutes for 20 liters",
+            "feedback": "That is 8, and it is given."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is shared here: liters or minutes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "She shared 20 liters among 8 minutes. So 2.5 liters flow in each minute.",
+        "difficulty": 0.6
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A bigger pack often has a lower unit price. When is it still not the better choice?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Speed and units”. You use unit rates for travel and for changing units."
+    }
+  ]
+}

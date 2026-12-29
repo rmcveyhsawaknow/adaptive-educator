@@ -1,0 +1,306 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "heat-that-does-not-stop",
+  "title": "Heat that does not stop",
+  "summary": "Explain three accidents by the heat that is left, and judge how risks are compared.",
+  "skills": ["science.energy-systems.nuclear-safety"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-scram",
+        "type": "choice",
+        "skills": ["science.energy-systems.reactor-control"],
+        "prompt": "After a scram, all rods are in. What is k now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "exactly 1, as before",
+            "feedback": "Then the chain would go on."
+          },
+          {
+            "id": "b",
+            "text": "exactly 0",
+            "feedback": "A few splits still happen for a while."
+          },
+          {
+            "id": "c",
+            "text": "well below 1"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Does the chain grow, stay or die out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The chain dies out within a short time.",
+        "difficulty": 2.9
+      }
+    },
+    {
+      "id": "decay",
+      "type": "image",
+      "title": "The rods can’t stop this",
+      "image": {
+        "src": "media/decay.svg",
+        "alt": "Bars of the heat after a shutdown, in percent of full power: about 7% at once, about 2% after an hour, about 1% after a day."
+      },
+      "body": "The pieces of the split nuclei are radioactive. They go on decaying, and that makes heat, even when no nucleus splits any more. This is **decay heat**. Right after a shutdown, it is about 7% of full power. Within the first hour, it falls to about 2%, and within the first day, to about 1% or less. (These numbers are rounded up, to be on the safe side.) That sounds like little. In a large reactor with 3,000 megawatts of heat, 1% is still 30 megawatts. So water must go on flowing for a long time.",
+      "sources": ["doe-decay"]
+    },
+    {
+      "id": "tmi",
+      "type": "text",
+      "title": "A valve that stuck",
+      "body": "**Three Mile Island, Pennsylvania, 1979.** A valve stuck open, and water escaped. The instruments misled the operators, and they *reduced* the cooling. The core got too hot, and part of it melted. The thick concrete building around the reactor did its job. Mostly noble gases got out, and almost no iodine. People nearby got about 1 millirem on average. This is a small part of what nature gives us each year.",
+      "sources": ["nrc-tmi", "wna-tmi"]
+    },
+    {
+      "id": "chernobyl",
+      "type": "text",
+      "title": "Seconds",
+      "body": "**Chernobyl, Ukraine, 1986.** During a test, the power shot up within seconds. The feedback was positive, as you have seen, and there was no strong building around it like those in the West. 28 workers died of radiation in the first four months. About 6,000 children and young people got thyroid cancer, many from milk. By 2005, 15 of them had died. How many more people will die of cancer is disputed: estimates run from a few hundred to about 4,000. About 115,000 people had to leave their homes in 1986.",
+      "sources": ["nrc-chernobyl", "wna-rbmk", "owid"]
+    },
+    {
+      "id": "fukushima",
+      "type": "text",
+      "title": "A wave",
+      "body": "**Fukushima, Japan, 2011.** An earthquake struck, and the reactors shut down, just as planned. About 40 minutes later, a wave 15 meters (49 feet) high flooded the generators that ran the pumps. The chain had long been broken, but the decay heat was still there. Three cores melted. No one died of radiation sickness. Japan later linked one worker’s death from lung cancer to radiation. A United Nations group expects no increase in cancer that could be measured. But more than 2,300 people, most of them old, died as a result of the evacuation and life away from home.",
+      "sources": ["wna-fuku", "un-fuku"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What failed in each of the three accidents: control, cooling or containment?",
+      "work": [
+        "Three Mile Island: the chain was stopped. The *cooling* failed. The containment held.",
+        "Chernobyl: the *control* failed, and there was no strong *containment*.",
+        "Fukushima: the chain was stopped. The *cooling* failed, and later the containment leaked."
+      ],
+      "answer": "Three tasks must always be done: control the chain, cool the fuel, and contain what is radioactive. Whoever judges a new design should ask about each of them."
+    },
+    {
+      "id": "try-three",
+      "type": "check",
+      "title": "What must go on?",
+      "item": {
+        "id": "which-task",
+        "type": "choice",
+        "skills": ["science.energy-systems.nuclear-safety"],
+        "prompt": "A storm cuts all power lines to a plant. The rods have dropped in. What must the plant be able to do now, for days?",
+        "options": [
+          {
+            "id": "a",
+            "text": "stop the chain reaction once more",
+            "feedback": "It has already been stopped."
+          },
+          {
+            "id": "b",
+            "text": "cool the fuel without power from outside"
+          },
+          {
+            "id": "c",
+            "text": "go on making electricity for the town nearby",
+            "feedback": "It has been shut down."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What goes on when the rods are in?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "This was the lesson of Fukushima. Some newer designs let water flow by gravity, with no pumps at all.",
+        "difficulty": 2.9,
+        "sources": ["wna-fuku", "doe-decay"]
+      },
+      "others": [
+        {
+          "id": "decay-hour",
+          "type": "numeric",
+          "skills": ["science.energy-systems.nuclear-safety"],
+          "prompt": "A reactor makes 2,000 megawatts of heat. An hour after shutdown, the decay heat is 2% of this. How many megawatts is that?",
+          "answer": 40,
+          "unit": "MW",
+          "hints": [
+            {
+              "text": "2% of 2,000.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2,000 × 0.02 = 40.",
+          "difficulty": 2.4,
+          "sources": ["doe-decay"],
+          "mistakes": [
+            {
+              "answer": 400,
+              "feedback": "2% is 0.02, and not 0.2."
+            },
+            {
+              "answer": 1960,
+              "feedback": "This is what has gone."
+            },
+            {
+              "answer": 4,
+              "feedback": "2% is 0.02."
+            }
+          ]
+        },
+        {
+          "id": "barriers",
+          "type": "choice",
+          "skills": ["science.energy-systems.nuclear-safety"],
+          "prompt": "In which accident did the containment building make the largest difference for the people nearby?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Three Mile Island"
+            },
+            {
+              "id": "b",
+              "text": "Chernobyl",
+              "feedback": "There was no strong building of this kind."
+            },
+            {
+              "id": "c",
+              "text": "Fukushima",
+              "feedback": "It leaked in the end, and people had to leave."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where did much go wrong inside, and little outside?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Part of the core melted, and yet little harmful material got out.",
+          "difficulty": 3.4,
+          "sources": ["nrc-tmi", "wna-tmi"]
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "type": "text",
+      "title": "Deaths for each unit",
+      "body": "How dangerous is it compared with other sources? One group of researchers counts deaths for each unit of electricity, from accidents *and* dirty air. By this count, nuclear power causes about 99.8% fewer deaths than coal, and 97.6% fewer than gas. Its estimates of the deaths from Chernobyl (433) and Fukushima (about 2,300) are in this count. Wind and solar power come out about as low as nuclear power. But such a number leaves out lost homes, fear, and land that nobody can use.",
+      "sources": ["owid", "owid-safe"]
+    },
+    {
+      "id": "try-compare",
+      "type": "check",
+      "title": "Compare fairly",
+      "item": {
+        "id": "fair-compare",
+        "type": "choice",
+        "skills": ["science.energy-systems.nuclear-safety"],
+        "prompt": "Someone says: “Nuclear power is more dangerous than coal. Just look at Chernobyl.” What is the best reply?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“You are right, because no coal plant ever exploded like that.”",
+            "feedback": "Are explosions the only harm?"
+          },
+          {
+            "id": "b",
+            "text": "“Nuclear power has no risk at all.”",
+            "feedback": "Chernobyl shows that it has."
+          },
+          {
+            "id": "c",
+            "text": "“Compare all the harm, for the same amount of electricity.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does each kind harm, and how much electricity did it give?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One large accident is easy to remember. The daily smoke of many plants is not.",
+        "difficulty": 2.9,
+        "sources": ["owid"]
+      },
+      "others": [
+        {
+          "id": "per-unit",
+          "type": "numeric",
+          "skills": ["science.energy-systems.nuclear-safety"],
+          "prompt": "A source has caused 60 deaths and made 20 terawatt-hours of electricity. How many deaths is that for each terawatt-hour? (The numbers are made up.)",
+          "answer": 3,
+          "unit": "deaths",
+          "hints": [
+            {
+              "text": "Divide the deaths by the electricity.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "60 ÷ 20 = 3.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 1200,
+              "feedback": "Divide, and do not multiply."
+            },
+            {
+              "answer": 0.33,
+              "feedback": "It is the other way around: 60 ÷ 20."
+            },
+            {
+              "answer": 40,
+              "feedback": "Divide, and do not subtract."
+            }
+          ]
+        },
+        {
+          "id": "left-out",
+          "type": "choice",
+          "skills": ["science.energy-systems.nuclear-safety"],
+          "prompt": "“97.6% fewer deaths than gas.” Which question does this number *not* answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Which of the two kills fewer people for each unit?",
+              "feedback": "This is exactly what it says."
+            },
+            {
+              "id": "b",
+              "text": "How long will people have to stay away after an accident?"
+            },
+            {
+              "id": "c",
+              "text": "Does the count include deaths from dirty air as well as from accidents?",
+              "feedback": "Yes, it counts both, so this is answered."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What was counted?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A number answers the question that was asked. Lost homes need a count of their own.",
+          "difficulty": 3.4,
+          "sources": ["owid"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Waste, size and cost”. What about the used fuel? And would smaller reactors be better?"
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "so-much-in-a-liter",
+  "title": "So much in a liter",
+  "summary": "Calculate with concentrations, and make a solution weaker on purpose.",
+  "skills": ["science.chemistry.solution-amounts"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The same acid?",
+      "body": "You can buy “the same” acid as a cleaner, as a battery liquid and in a school lab. One of them eats holes in cloth. Another is so thin that a school class can work with it. The acid is the same. What differs is how much of it is in each liter."
+    },
+    {
+      "id": "concentration",
+      "type": "math",
+      "title": "Moles in each liter",
+      "tex": "c = \\frac{n}{V}",
+      "spoken": "Concentration is the amount in moles, divided by the volume in liters.",
+      "body": "The **concentration** *c* says how many moles are in one liter of the solution. The unit is mol/L. Many labs still write M and say “molar”. Take care: V is the volume of the *finished solution*, and not of the water that you pour in.",
+      "sources": ["si-guide"]
+    },
+    {
+      "id": "small-units",
+      "type": "text",
+      "title": "A handy trick",
+      "body": "Lab work is often done in milliliters. Then use *millimoles* (mmol). One mole has 1,000 mmol, and one liter has 1,000 mL. So 0.5 mol/L is the same as 0.5 mmol in each *milliliter*. With mL and mmol, the zeros disappear."
+    },
+    {
+      "id": "careful",
+      "type": "text",
+      "title": "Careful with bases",
+      "body": "The next example uses sodium hydroxide. It burns skin and eyes badly, and it gets very hot when it dissolves. Wear goggles and gloves. Always add the *base to the water*, a little at a time. Never pour water onto it. This is work for a lab, with a trained person beside you.",
+      "sources": ["bases-safety", "lye"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How many grams of sodium hydroxide do you need for 250 mL of a solution with 0.20 mol/L? One mole weighs 40 g.",
+      "work": [
+        "n = c × V = 0.20 mol/L × 0.250 L = 0.050 mol.",
+        "Mass: 0.050 mol × 40 g/mol = 2.0 g.",
+        "Add it slowly to *less* than 250 mL of water, and stir. Let it cool. Then fill up to the 250 mL mark."
+      ],
+      "answer": "2.0 g, filled up to 250 mL.",
+      "sources": ["si-guide", "bases-safety"]
+    },
+    {
+      "id": "dilute",
+      "type": "image",
+      "title": "More water, the same amount",
+      "image": {
+        "src": "media/same-moles.svg",
+        "alt": "One liter with eight dots. After more water is added there are two liters, still with eight dots, farther apart."
+      },
+      "body": "Add water, and the particles are farther apart. But *none is lost*. The amount n stays the same, and so c × V stays the same, too: c₁V₁ = c₂V₂. This is a **dilution**. With a strong acid, always pour the *acid slowly into the water*, and never the other way around. It could boil and splash.",
+      "sources": ["acids-safety"]
+    },
+    {
+      "id": "try-dilute",
+      "type": "check",
+      "title": "Make it weaker",
+      "item": {
+        "id": "vinegar-dilute",
+        "type": "numeric",
+        "skills": ["science.chemistry.solution-amounts"],
+        "prompt": "You have 40 mL of a solution with 1.5 mol/L. You fill it up with water to 300 mL. What is the new concentration, in mol/L?",
+        "answer": 0.2,
+        "unit": "mol/L",
+        "hints": [
+          {
+            "text": "How many mmol are in the 40 mL? They are now in 300 mL.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "n = 40 mL × 1.5 mmol/mL = 60 mmol. 60 mmol ÷ 300 mL = 0.20 mol/L.",
+        "difficulty": 2.4,
+        "sources": ["si-guide"],
+        "mistakes": [
+          {
+            "answer": 0.176,
+            "feedback": "You filled up *to* 300 mL. The 40 mL are already in it."
+          },
+          {
+            "answer": 0.18,
+            "feedback": "You filled up *to* 300 mL. The 40 mL are already in it."
+          },
+          {
+            "answer": 11.25,
+            "feedback": "With more water, the concentration gets smaller."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "count-moles",
+          "type": "numeric",
+          "skills": ["science.chemistry.solution-amounts"],
+          "prompt": "How many millimoles of salt are in 25 mL of a solution with 0.40 mol/L?",
+          "answer": 10,
+          "unit": "mmol",
+          "hints": [
+            {
+              "text": "0.40 mol/L is the same as 0.40 mmol/mL.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.40 mmol/mL × 25 mL = 10 mmol.",
+          "difficulty": 1.9,
+          "sources": ["si-guide"],
+          "mistakes": [
+            {
+              "answer": 62.5,
+              "feedback": "Multiply the concentration by the volume."
+            },
+            {
+              "answer": 0.01,
+              "feedback": "This is in moles. How many millimoles is it?"
+            }
+          ]
+        },
+        {
+          "id": "mix-two",
+          "type": "numeric",
+          "skills": ["science.chemistry.solution-amounts"],
+          "prompt": "You mix 100 mL of salt water with 0.60 mol/L and 200 mL of salt water with 0.30 mol/L. The volumes add up to 300 mL. What is the concentration of the mixture, in mol/L?",
+          "answer": 0.4,
+          "unit": "mol/L",
+          "hints": [
+            {
+              "text": "Add the *amounts* first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "60 mmol + 60 mmol = 120 mmol. 120 ÷ 300 = 0.40.",
+          "difficulty": 2.9,
+          "sources": ["si-guide"],
+          "mistakes": [
+            {
+              "answer": 0.45,
+              "feedback": "This is the plain mean. But there is twice as much of the weaker one."
+            },
+            {
+              "answer": 0.9,
+              "feedback": "Concentrations do not add up. Amounts do."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why do you fill up to the mark *after* the solid has dissolved, and not before?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What you really get”. Two solutions meet. Which one runs out first?"
+    }
+  ]
+}

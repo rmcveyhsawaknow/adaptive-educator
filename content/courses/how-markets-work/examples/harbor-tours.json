@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "harbor-tours",
+  "title": "How many boat tours should we run today?",
+  "industry": "hospitality-travel",
+  "skills": ["social-studies.economics.costs-and-competition"],
+  "scenario": "A small harbor company has to pay \\$200 a day for its berth and crew. The first tour of the day brings \\$300, and each later one brings \\$60 less. The price of fuel changes.",
+  "input": {
+    "ask": "What does one more tour cost?",
+    "options": [
+      {
+        "label": "$40",
+        "result": 700,
+        "familiar": 700,
+        "says": "Even the fifth tour brings more than it costs. Running all five is right."
+      },
+      {
+        "label": "$90",
+        "result": 480,
+        "familiar": 450,
+        "says": "The fifth tour brings $60 and costs $90. Four tours are best."
+      },
+      {
+        "label": "$130",
+        "result": 330,
+        "familiar": 250,
+        "says": "Three tours are best. The last two would each cost more than they bring."
+      },
+      {
+        "label": "$170",
+        "result": 210,
+        "familiar": 50,
+        "says": "Three tours still leave enough for the berth and the crew. All five would not."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Left after the cost of the tours",
+    "unit": "$",
+    "better": "more"
+  },
+  "method": {
+    "name": "Compare one more with its cost",
+    "about": "Run another tour as long as it brings in at least what it costs."
+  },
+  "familiar": {
+    "name": "Always run all five",
+    "about": "The boat is there, so use it."
+  },
+  "leavesOut": [
+    "Bad weather can cancel a tour.",
+    "Guests who are turned away may not come back.",
+    "The company also has to earn enough to stay open over the year."
+  ],
+  "numbers": "made-up"
+}

@@ -1,0 +1,652 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "make-music-check",
+  "minutes": 25,
+  "title": "Show what you can do",
+  "summary": "Twenty questions about arranging, form, practice and judging your own playing.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-jobs",
+      "type": "match",
+      "skills": ["arts.music.arrange"],
+      "prompt": "A band plays at a street party. Match each player with a job.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "The singer has the tune.",
+          "right": "melody"
+        },
+        {
+          "id": "p2",
+          "left": "A deep horn plays low notes that change.",
+          "right": "bass line"
+        },
+        {
+          "id": "p3",
+          "left": "A keyboard player holds the same low note all the time.",
+          "right": "drone"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which note moves? Which one stays?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Melody, bass line and drone are three jobs.",
+      "difficulty": 0.9,
+      "sources": ["darling-drone"]
+    },
+    {
+      "id": "check-lullaby",
+      "type": "choice",
+      "skills": ["arts.music.arrange"],
+      "prompt": "A group arranges a lullaby. Their criterion is: “The style is calm.” The recording has a soft flute, slow, long notes and a loud, fast drum. What should they change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the drum"
+        },
+        {
+          "id": "b",
+          "text": "the flute",
+          "feedback": "It is soft. Does that fit the criterion?"
+        },
+        {
+          "id": "c",
+          "text": "the long notes",
+          "feedback": "Slow, long notes are calm."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Check each sound against the criterion.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A loud, fast drum is not calm. The other two fit the style.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "check-sound",
+      "type": "choice",
+      "skills": ["arts.music.arrange"],
+      "prompt": "Which one builds *tension*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A tune comes back to its home note.",
+          "feedback": "This is release."
+        },
+        {
+          "id": "b",
+          "text": "The music gets softer and slower.",
+          "feedback": "This is release."
+        },
+        {
+          "id": "c",
+          "text": "The notes climb and get louder."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one makes you sit up?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Higher and louder makes us wait for what comes next.",
+      "difficulty": 0.95,
+      "sources": ["soc-tension"]
+    },
+    {
+      "id": "check-balance",
+      "type": "choice",
+      "skills": ["arts.music.arrange"],
+      "prompt": "A piece has four parts: an intro of 4 measures, A with 8, B with 40, and A with 8. Listeners say that it has no balance. What helps most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Make B much shorter."
+        },
+        {
+          "id": "b",
+          "text": "Make the intro 40 measures, too.",
+          "feedback": "Then two parts would be far too long."
+        },
+        {
+          "id": "c",
+          "text": "Take out the last A.",
+          "feedback": "Then B would be an even larger share."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Compare the numbers of measures.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "B has 40 of 60 measures. When it is shorter, the A parts have their share again.",
+      "difficulty": 1.4,
+      "sources": ["de-create"]
+    },
+    {
+      "id": "check-rough",
+      "type": "choice",
+      "skills": ["arts.music.arrange"],
+      "prompt": "A student crosses out every dissonant sound in her scary piece, “because rough notes are mistakes”. What would you tell her?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She is right, a good piece has none.",
+          "feedback": "What makes a scary piece scary?"
+        },
+        {
+          "id": "b",
+          "text": "She should use only dissonant sounds.",
+          "feedback": "Then there would never be a release."
+        },
+        {
+          "id": "c",
+          "text": "Keep some, then make it smooth."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What would the piece lose without any rough sound?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Rough sounds build tension. When they move to consonant ones, the listener can rest.",
+      "difficulty": 1.85,
+      "sources": ["soc-tension"]
+    },
+    {
+      "id": "check-form",
+      "type": "choice",
+      "skills": ["arts.music.arrange"],
+      "prompt": "A folk dance goes like this: a jumping part twice, a gliding part twice, then the jumping part once. What is the form?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A B A",
+          "feedback": "The first two parts are played twice."
+        },
+        {
+          "id": "b",
+          "text": "A A B A",
+          "feedback": "How many times do they glide?"
+        },
+        {
+          "id": "c",
+          "text": "A A B B A"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Write one letter for each part, one after the other.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Jumping is A, and gliding is B.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "check-unity",
+      "type": "choice",
+      "skills": ["arts.music.arrange"],
+      "prompt": "Each of the six parts of a piece has a new tune, a new beat and new instruments. Which criterion does it fail?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The parts belong together."
+        },
+        {
+          "id": "b",
+          "text": "There should be something new.",
+          "feedback": "There is a lot that is new."
+        },
+        {
+          "id": "c",
+          "text": "There should be a contrast.",
+          "feedback": "They are very different."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does a listener recognize in this piece?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has variety, but no unity. If one tune came back, it would help.",
+      "difficulty": 1.8,
+      "sources": ["de-create"]
+    },
+    {
+      "id": "check-plan",
+      "type": "choice",
+      "skills": ["arts.music.arrange"],
+      "prompt": "Look at the plan. Where is the highest point most likely?",
+      "image": {
+        "src": "media/t-plan.svg",
+        "alt": "A chart with parts 1 to 5. Violin plays in 1, 2, 4 and 5. Cello plays in 2, 4 and 5. Drum plays only in 4. In part 3, no one plays."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "part 1",
+          "feedback": "There, the violin plays alone."
+        },
+        {
+          "id": "b",
+          "text": "part 4"
+        },
+        {
+          "id": "c",
+          "text": "part 3",
+          "feedback": "Look at the boxes of part 3."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where are the most layers?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In part 4, all three play, right after a silence.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "check-whole",
+      "type": "order",
+      "skills": ["arts.music.arrange"],
+      "prompt": "Put the parts of a piece in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "introduction"
+        },
+        {
+          "id": "b",
+          "text": "part A"
+        },
+        {
+          "id": "c",
+          "text": "transition"
+        },
+        {
+          "id": "d",
+          "text": "part B"
+        },
+        {
+          "id": "e",
+          "text": "coda"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one opens, which one connects, and which one closes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The transition connects A and B. The coda closes the piece.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "check-grid",
+      "type": "choice",
+      "skills": ["arts.music.arrange"],
+      "prompt": "In this grid, an x is a drum hit. A dash means that a note is held or that the drum rests. What happens in the second measure?",
+      "image": {
+        "src": "media/t-grid.svg",
+        "alt": "A grid with two measures of four beats. Piano: C, D, E, C, then D and three dashes. Drum: x, dash, x, dash, then x, x, x, x."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The piano holds D. The drum is busy."
+        },
+        {
+          "id": "b",
+          "text": "The piano rests, and the drum rests, too.",
+          "feedback": "The D is held. And look at the row of the drum."
+        },
+        {
+          "id": "c",
+          "text": "Both play four new notes.",
+          "feedback": "How many new letters does the piano have?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Read the row of the piano, and then the row of the drum.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One part has long notes, and the other one is busy. So you can hear both.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "check-because",
+      "type": "choice",
+      "skills": ["arts.music.arrange"],
+      "prompt": "A group moves the melody from the low cello to the violin. Their criterion is: “The tune is easy to hear.” Which reason fits it best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“because the violin part is easier to read”",
+          "feedback": "This helps the player. Does it help the listener?"
+        },
+        {
+          "id": "b",
+          "text": "“because high notes stand out here”"
+        },
+        {
+          "id": "c",
+          "text": "“because the cello has played it before”",
+          "feedback": "Does this make the tune easier to hear?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which reason speaks about hearing the tune?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The reason names what the listener hears, and it fits the criterion.",
+      "difficulty": 1.85,
+      "sources": ["de-create"]
+    },
+    {
+      "id": "check-player",
+      "type": "choice",
+      "skills": ["arts.music.arrange"],
+      "prompt": "You write for a beginner on the trumpet. Which part is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "long, high notes without a rest",
+          "feedback": "This is hard, and there is no time to breathe."
+        },
+        {
+          "id": "b",
+          "text": "the fastest notes in the piece",
+          "feedback": "A beginner would stumble."
+        },
+        {
+          "id": "c",
+          "text": "easy notes, with rests"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What can a beginner do? What does each trumpet player need?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A simple part that is played well sounds better than a hard one that breaks.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "check-spot",
+      "type": "choice",
+      "skills": ["arts.music.rehearse"],
+      "prompt": "Two notes in your piece always go wrong. What do you practice first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "these two notes"
+        },
+        {
+          "id": "b",
+          "text": "the end of the piece",
+          "feedback": "Is it the problem?"
+        },
+        {
+          "id": "c",
+          "text": "the whole piece",
+          "feedback": "Then you play the two notes only once each time."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where is the hard spot?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Make it small. Then put it back into the piece.",
+      "difficulty": 0.9,
+      "sources": ["umbc-practice"]
+    },
+    {
+      "id": "check-tempo",
+      "type": "numeric",
+      "skills": ["arts.music.rehearse"],
+      "prompt": "A piece goes at 120 beats per minute. Today you start at half speed. Each day after today, you add 15. How many days after today do you reach 120?",
+      "answer": 4,
+      "hints": [
+        {
+          "text": "What is your first tempo? How much is missing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Half of 120 is 60. From 60 to 120 are 60 more, and 60 ÷ 15 = 4.",
+      "difficulty": 1.35,
+      "mistakes": [
+        {
+          "answer": 8,
+          "feedback": "You do not start at 0, but at half speed."
+        },
+        {
+          "answer": 60,
+          "feedback": "This is your first tempo. How many steps of 15 are missing?"
+        },
+        {
+          "answer": 5,
+          "feedback": "You counted today, too."
+        }
+      ]
+    },
+    {
+      "id": "check-log",
+      "type": "choice",
+      "skills": ["arts.music.rehearse"],
+      "prompt": "A practice log says: “Saturday: 70 minutes, always from the start. The end still breaks.” What is the best plan for the next week?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Again 70 minutes on Saturday.",
+          "feedback": "It did not work the first time. Why should it now?"
+        },
+        {
+          "id": "b",
+          "text": "10 minutes a day, the end first."
+        },
+        {
+          "id": "c",
+          "text": "No practice, since it does not help.",
+          "feedback": "The way of practicing did not help. What can change?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which part never got enough time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Short times on many days, and the hard spot first.",
+      "difficulty": 1.4,
+      "sources": ["ies-spacing"]
+    },
+    {
+      "id": "check-goal",
+      "type": "choice",
+      "skills": ["arts.music.rehearse"],
+      "prompt": "Which one is a goal that you can check?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“I will be a star.”",
+          "feedback": "When would this be?"
+        },
+        {
+          "id": "b",
+          "text": "“I will play nicely.”",
+          "feedback": "What does “nicely” mean?"
+        },
+        {
+          "id": "c",
+          "text": "“Four measures without a stop.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one can someone else check, too?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At the end you can say whether you did it.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-criteria",
+      "type": "match",
+      "skills": ["arts.music.rehearse"],
+      "prompt": "Match each sentence about a recording with its criterion.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "“You slow down when it gets hard.”",
+          "right": "beat"
+        },
+        {
+          "id": "p2",
+          "left": "“In measure 3 it should be F, and not G.”",
+          "right": "notes"
+        },
+        {
+          "id": "p3",
+          "left": "“It is all equally loud, so it does not move me.”",
+          "right": "expression"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is it about speed, about pitch, or about feeling?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With a criterion, you know what to listen for.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "check-feedback",
+      "type": "choice",
+      "skills": ["arts.music.rehearse"],
+      "prompt": "Which comment helps a friend the most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“You wait too long in measure 8.”"
+        },
+        {
+          "id": "b",
+          "text": "“That was not so good, but never mind.”",
+          "feedback": "What should your friend do now?"
+        },
+        {
+          "id": "c",
+          "text": "“You are the best musician in the world!”",
+          "feedback": "It is kind. But what can your friend learn from it?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one says where and what?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says where and what. And it speaks about the music, not about the person.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "check-group",
+      "type": "choice",
+      "skills": ["arts.music.rehearse"],
+      "prompt": "At a rehearsal, all notes are right, but it sounds like four people in four rooms. What should they try first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each one plays louder.",
+          "feedback": "Then they hear each other even less."
+        },
+        {
+          "id": "b",
+          "text": "They go home and practice alone.",
+          "feedback": "The notes are right already. What is missing?"
+        },
+        {
+          "id": "c",
+          "text": "They sit in a circle and listen."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What can they only do together?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What is missing is something that they can only do together: listen to each other.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "check-ready",
+      "type": "choice",
+      "skills": ["arts.music.rehearse"],
+      "prompt": "Before a contest, Noor wrote down: “I am ready when I can play it at 96, twice without a stop, for a listener.” Today she played it for her class twice, without a stop, at 80. Is she ready by her own criteria?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, because someone listened.",
+          "feedback": "That is one part. Check the others."
+        },
+        {
+          "id": "b",
+          "text": "Yes, because she did not stop.",
+          "feedback": "That is one part. Check the others."
+        },
+        {
+          "id": "c",
+          "text": "Not yet, it is too slow."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Go through her sentence. Which part is not met?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two parts are met, and one is not. So she knows what to work on: from 80 up to 96.",
+      "difficulty": 1.85
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "lines-and-corners",
+  "title": "Lines that meet, and lines that do not",
+  "summary": "Name lines, and find parallel and perpendicular ones.",
+  "skills": ["math.geometry.classify-shapes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-kind",
+        "type": "choice",
+        "skills": ["math.measurement.angles"],
+        "prompt": "An angle has 100 degrees. What kind of angle is it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "acute",
+            "feedback": "An acute angle has less than 90 degrees."
+          },
+          {
+            "id": "b",
+            "text": "right",
+            "feedback": "A right angle has exactly 90 degrees."
+          },
+          {
+            "id": "c",
+            "text": "obtuse"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Compare it with a right angle.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "100 is between 90 and 180.",
+        "difficulty": -1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two rails",
+      "body": "Train tracks run side by side for many miles. The two rails never meet. What would happen to the train if they did?"
+    },
+    {
+      "id": "kinds",
+      "type": "image",
+      "title": "Look at the ends",
+      "image": {
+        "src": "media/line-kinds.svg",
+        "alt": "A point. A line segment with a dot at both ends. A ray with one dot and one arrow. A line with an arrow at both ends."
+      },
+      "body": "Look at the ends. A **line segment** has two ends. A *ray* has one end and goes on in one direction. A *line* has no ends. It goes on in both directions."
+    },
+    {
+      "id": "pairs",
+      "type": "image",
+      "title": "Do they meet?",
+      "image": {
+        "src": "media/parallel-or-not.svg",
+        "alt": "Three pairs of lines: two that stay side by side, two that cross, and two that cross with a square corner."
+      },
+      "body": "**Parallel** lines are always the same distance apart. They never meet. Other lines cross. When they make a right angle, they are **perpendicular**. The small square is the sign for a right angle."
+    },
+    {
+      "id": "draw",
+      "type": "text",
+      "title": "Now you",
+      "body": "Draw a line segment on paper. Then draw a line that is parallel to it. Last, draw one that is perpendicular to it. The corner of a sheet of paper can help you."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Look at the capital letter H. Which parts are parallel? Which are perpendicular?",
+      "work": [
+        "The two long strokes stay the same distance apart. So they are parallel.",
+        "The short stroke meets each long one with a square corner. So it is perpendicular to both."
+      ],
+      "answer": "The long strokes are parallel. The short one is perpendicular to them."
+    },
+    {
+      "id": "try-letters",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "letter-e",
+        "type": "choice",
+        "skills": ["math.geometry.classify-shapes"],
+        "prompt": "Look at the capital letter E. Which one is true?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The long stroke is parallel to the short ones.",
+            "feedback": "The long stroke *meets* the short ones. Parallel lines never meet."
+          },
+          {
+            "id": "b",
+            "text": "The three short strokes are parallel to each other."
+          },
+          {
+            "id": "c",
+            "text": "No two strokes are perpendicular.",
+            "feedback": "Look at the corners. The long stroke meets the short ones at right angles."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which strokes would never meet, even if they were longer?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The three short strokes stay the same distance apart. The long stroke is perpendicular to them.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "ruler-edges",
+          "type": "choice",
+          "skills": ["math.geometry.classify-shapes"],
+          "prompt": "Which of these are parallel?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the two long edges of a ruler"
+            },
+            {
+              "id": "b",
+              "text": "two edges that meet at the corner of a book",
+              "feedback": "They meet at the corner. So they are not parallel."
+            },
+            {
+              "id": "c",
+              "text": "the two strokes of the letter X",
+              "feedback": "They cross in the middle."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which two never meet?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The long edges of a ruler are always the same distance apart.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "two-to-one",
+          "type": "choice",
+          "skills": ["math.geometry.classify-shapes"],
+          "prompt": "Draw a line on a flat sheet. Now draw two more lines, and make each one perpendicular to the first. What do you know about the two new lines?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They cross with a right angle.",
+              "feedback": "Try it on paper. Do they ever meet?"
+            },
+            {
+              "id": "b",
+              "text": "They make an acute angle.",
+              "feedback": "Then one of them would not be perpendicular to the first line."
+            },
+            {
+              "id": "c",
+              "text": "They are parallel."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Draw it. The letter H can help you.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both turn off the first line by the same angle. So they stay the same distance apart.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "try-ends",
+      "type": "check",
+      "title": "Count the ends",
+      "item": {
+        "id": "match-ends",
+        "type": "match",
+        "skills": ["math.geometry.classify-shapes"],
+        "prompt": "How many ends does each one have?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "a line segment",
+            "right": "two ends"
+          },
+          {
+            "id": "p2",
+            "left": "a ray",
+            "right": "one end"
+          },
+          {
+            "id": "p3",
+            "left": "a line",
+            "right": "no ends"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Where does it stop, and where does it go on?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A line segment stops at both sides. A ray goes on at one side, and a line at both.",
+        "difficulty": -0.8
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Two lines on a page do not cross. Does that mean they are parallel? What could you check?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you use lines and angles to sort shapes."
+    }
+  ]
+}

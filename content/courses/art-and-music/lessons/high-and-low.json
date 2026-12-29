@@ -1,0 +1,256 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "high-and-low",
+  "title": "High and low",
+  "summary": "See how notes climb up and down on five lines.",
+  "skills": ["arts.music.melody"],
+  "modalities": ["read", "watch", "listen", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-beats",
+        "type": "numeric",
+        "skills": ["arts.music.read-rhythm"],
+        "prompt": "How many beats is this: *ta, shh, too*?",
+        "answer": 4,
+        "hints": [
+          {
+            "text": "How many beats does each word have?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Ta is 1, shh is 1, and too is 2. 1 + 1 + 2 = 4.",
+        "difficulty": -0.4,
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "Did you count the words? *Too* has two beats. *Shh* has one beat, too."
+          },
+          {
+            "answer": 2,
+            "feedback": "That is only *too*. Add the others."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Bear and bird",
+      "transcript": "You hear two sounds. The first one is low, like a big bear. The next one is higher, like a small bird. They last the same time. So what is different?",
+      "audio": {
+        "src": "media/high-low.mp3"
+      }
+    },
+    {
+      "id": "pitch",
+      "type": "text",
+      "title": "Pitch and melody",
+      "body": "**Pitch** tells how high or low a sound is. A **melody** is a row of pitches, one after the other. Most people call it a tune.",
+      "sources": ["cuny-elements", "cuny-melody"]
+    },
+    {
+      "id": "staff",
+      "type": "image",
+      "title": "Five lines",
+      "image": {
+        "src": "media/five-notes.svg",
+        "alt": "Five lines with a curly sign at the left. Five notes climb from low to high: C, D, E, F, G. C has a short line of its own, below."
+      },
+      "body": "Notes sit on a **staff**. It has five lines. The higher a note sits, the higher it sounds. A note can sit on a line or in the space between two lines. The curly sign at the left tells which note is where. This is one way to keep a tune. In many Arab countries, players often learn by listening and copying.",
+      "sources": ["clefs", "lumen-music", "cuny-arab"]
+    },
+    {
+      "id": "hear-five",
+      "type": "narrated",
+      "title": "Climb with me",
+      "transcript": "Listen to the five notes. Each one is a bit higher than the one before: C, D, E, F, G. Sing along: la, la, la, la, la.",
+      "audio": {
+        "src": "media/five-notes.mp3"
+      }
+    },
+    {
+      "id": "steps",
+      "type": "text",
+      "title": "Steps and jumps",
+      "body": "From C to D is a **step**: you go to the very next note. From C to E is a *jump*: you leave out D. Melodies often move by steps. A jump stands out more.",
+      "sources": ["cuny-melody", "oak-melody"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How do you find the name of a note on the staff?",
+      "work": [
+        "Start with a note that you know. E sits on the lowest line.",
+        "Go up one place at a time: line, space, line. The names go like the alphabet: E, F, G.",
+        "So the note on the second line is G."
+      ],
+      "answer": "Count up from E, line and space by turns.",
+      "sources": ["clefs", "lumen-music"]
+    },
+    {
+      "id": "try-name",
+      "type": "check",
+      "title": "Which way?",
+      "item": {
+        "id": "up-or-down",
+        "type": "choice",
+        "skills": ["arts.music.melody"],
+        "prompt": "Look at the four notes. What does this melody do?",
+        "image": {
+          "src": "media/check-staff.svg",
+          "alt": "A staff with four notes, from left to right: on the second line, in the lowest space, on the lowest line, and just below it."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "It goes up, one step at a time.",
+            "feedback": "Read from left to right. Do the notes climb?"
+          },
+          {
+            "id": "b",
+            "text": "It stays on one note.",
+            "feedback": "Do all notes sit in the same place?"
+          },
+          {
+            "id": "c",
+            "text": "It goes down, step by step."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Start at the left. Is the next note higher or lower?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each note sits one place lower than the one before.",
+        "difficulty": -0.2
+      },
+      "others": [
+        {
+          "id": "higher-sound",
+          "type": "choice",
+          "skills": ["arts.music.melody"],
+          "prompt": "Two notes sit on a staff. Which one sounds higher?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the one that sits higher"
+            },
+            {
+              "id": "b",
+              "text": "the one that comes first",
+              "feedback": "First tells when you play it."
+            },
+            {
+              "id": "c",
+              "text": "the one that is bigger",
+              "feedback": "Notes on a staff are all the same size."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Think of stairs.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "High on the staff means a high pitch.",
+          "difficulty": -0.7
+        },
+        {
+          "id": "find-skip",
+          "type": "choice",
+          "skills": ["arts.music.melody"],
+          "prompt": "A tune goes C, D, E, C, E, G. After which note does the *first* jump come?",
+          "image": {
+            "src": "media/step-skip.svg",
+            "alt": "A staff with six notes, from left to right: C, D, E, C, E, G."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "after C, at the start",
+              "feedback": "From C to D is one step."
+            },
+            {
+              "id": "b",
+              "text": "after D",
+              "feedback": "From D to E is one step."
+            },
+            {
+              "id": "c",
+              "text": "after the first E"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Say the letters in order: C, D, E, F, G. Where do you jump over one?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "From E to C leaves out D. So this is a jump.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "try-note",
+      "type": "check",
+      "title": "Name it",
+      "item": {
+        "id": "name-the-note",
+        "type": "choice",
+        "skills": ["arts.music.melody"],
+        "prompt": "What is the name of this note?",
+        "image": {
+          "src": "media/one-note.svg",
+          "alt": "A staff with one note. It sits in the lowest space, between the two lowest lines."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "E",
+            "feedback": "E sits on the lowest line. This note sits above it."
+          },
+          {
+            "id": "b",
+            "text": "F"
+          },
+          {
+            "id": "c",
+            "text": "G",
+            "feedback": "G sits on the second line. This note sits below it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which note sits on the lowest line? Go up from there.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It sits in the lowest space, right above the line of E. So it is F.",
+        "difficulty": 0.2
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Draw your voice",
+      "body": "Sing “la” on a low sound and slide up like a rocket. Draw a line for how your voice moves. How is your line like the notes on a staff?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you make up a tune of your own."
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-is-it-looking-at",
+  "title": "What is it looking at?",
+  "summary": "Guess how a model decides, and test your guess.",
+  "skills": ["computing.data.machine-learning"],
+  "modalities": ["read", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-rule",
+        "type": "choice",
+        "skills": ["computing.data.machine-learning"],
+        "prompt": "A model has learned one rule: “Heavier than 4 kg is a cat, all others are rabbits.” What does it say about a rabbit of 5 kg?",
+        "options": [
+          {
+            "id": "a",
+            "text": "cat"
+          },
+          {
+            "id": "b",
+            "text": "rabbit",
+            "feedback": "The model does not see a rabbit. It sees a number."
+          },
+          {
+            "id": "c",
+            "text": "I don’t know",
+            "feedback": "This model always gives an answer."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which number does the model compare?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 is more than 4. The model follows its rule, also when the rule is wrong.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A horse that counts",
+      "body": "More than 100 years ago, a horse in Berlin was famous. People asked Hans: “How much is 2 and 3?” He tapped five times with his hoof. Could he really count? How would you find out?"
+    },
+    {
+      "id": "hans",
+      "type": "text",
+      "title": "He looked at something else",
+      "body": "The scientist Oskar Pfungst tested Hans. When no one near him knew the answer, Hans was almost always wrong. The same was true when he could not see the person who asked. So he did not count. He watched people. They moved their heads a tiny bit when he had tapped enough, and they did not know it.",
+      "sources": ["hans-book"]
+    },
+    {
+      "id": "guess",
+      "type": "text",
+      "title": "Guess and test",
+      "body": "A model can fool us in the same way. It gives right answers, but for another reason than we think. So form a **hypothesis**, which is a guess that you can test.\n\n1. Collect its mistakes. What do they have in common?\n2. Guess what it looks at.\n3. Change this *one* thing, and nothing else. Does the answer change?"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A model names fruit in photos. It calls a lemon a banana. It gets apples and plums right. What may it be looking at? How can you test it?",
+      "work": [
+        "Lemons and bananas have the same color, but not the same shape.",
+        "Hypothesis: the model looks mostly at the color.",
+        "Test: show it a green banana. Only the color is different."
+      ],
+      "answer": "If it no longer says “banana”, this supports the hypothesis. One test is not enough, so try more photos."
+    },
+    {
+      "id": "try-guess",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "snow-wolf",
+        "type": "choice",
+        "skills": ["computing.data.machine-learning"],
+        "prompt": "A model tells wolves from dogs in photos. In training, all wolves stood in snow. Now it calls a dog in the snow a wolf. What is the best hypothesis?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It looks at the ears.",
+            "feedback": "Then the snow would not matter."
+          },
+          {
+            "id": "b",
+            "text": "It looks at the snow."
+          },
+          {
+            "id": "c",
+            "text": "It looks at the size of the photo.",
+            "feedback": "Is this what the wolf photos had in common?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did all wolf photos have in common?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Snow was in all wolf photos, so it is a pattern that fits the examples.",
+        "difficulty": 1.4
+      },
+      "others": [
+        {
+          "id": "hypothesis-word",
+          "type": "choice",
+          "skills": ["computing.data.machine-learning"],
+          "prompt": "What is a *hypothesis*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a proven fact",
+              "feedback": "It still has to be tested."
+            },
+            {
+              "id": "b",
+              "text": "a kind of computer",
+              "feedback": "It is something that you think."
+            },
+            {
+              "id": "c",
+              "text": "a guess that you can test"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What did you do before the test with the green banana?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A test can support it or speak against it.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "test-snow",
+          "type": "choice",
+          "skills": ["computing.data.machine-learning"],
+          "prompt": "You think that a model looks at the background and not at the animal. Which test shows it best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "same animal, new background"
+            },
+            {
+              "id": "b",
+              "text": "new animal, new background",
+              "feedback": "Then you can’t tell which one mattered."
+            },
+            {
+              "id": "c",
+              "text": "the same photo again",
+              "feedback": "Nothing changes, so you learn nothing."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How many things should you change at a time?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Change only one thing. If the answer changes, that thing matters.",
+          "difficulty": 1.85
+        }
+      ]
+    },
+    {
+      "id": "try-clue",
+      "type": "check",
+      "title": "Read the mistakes",
+      "item": {
+        "id": "mistake-clue",
+        "type": "match",
+        "skills": ["computing.data.machine-learning"],
+        "prompt": "Match each mistake with the best hypothesis.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "It calls each yellow truck a school bus.",
+            "right": "It looks at the color."
+          },
+          {
+            "id": "p2",
+            "left": "It calls each round thing a ball.",
+            "right": "It looks at the shape."
+          },
+          {
+            "id": "p3",
+            "left": "It says “night” to each dark room.",
+            "right": "It looks at how bright it is."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do a school bus and the yellow truck have in common?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The mistakes tell you what the model may be looking at.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "orange-ball",
+          "type": "choice",
+          "skills": ["computing.data.machine-learning"],
+          "prompt": "A model calls an orange a basketball. Which guess fits this mistake?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It looks at the taste.",
+              "feedback": "A photo has no taste."
+            },
+            {
+              "id": "b",
+              "text": "It looks at color and shape."
+            },
+            {
+              "id": "c",
+              "text": "It looks at the price.",
+              "feedback": "The photo does not show it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do both have in common in a photo?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both are round and orange.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "support-only",
+          "type": "choice",
+          "skills": ["computing.data.machine-learning"],
+          "prompt": "You think that a model looks at the snow. You show it one wolf on grass, and it says “dog”. What does this tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It proves your hypothesis.",
+              "feedback": "Could one photo be an odd one?"
+            },
+            {
+              "id": "b",
+              "text": "It says nothing at all.",
+              "feedback": "Did the answer fit your guess?"
+            },
+            {
+              "id": "c",
+              "text": "It supports your hypothesis."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many photos did you test?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The result fits your guess. But try more wolves on grass, and dogs in the snow, before you are sure.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Right for the wrong reason",
+      "body": "Has a person or an animal ever given you the right answer for the wrong reason? How did you notice?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “How good is it?”, the model has to take a test."
+    }
+  ]
+}

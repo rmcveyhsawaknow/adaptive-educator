@@ -1,0 +1,281 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "unfold-the-box",
+  "title": "Unfold the box",
+  "summary": "Find the surface area of a solid from its net.",
+  "skills": ["math.geometry.nets"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-trapezoid",
+        "type": "numeric",
+        "skills": ["math.geometry.area-polygons"],
+        "prompt": "A trapezoid has parallel sides of 7 and 3 meters. They are 4 meters apart. What is its area in square meters?",
+        "answer": 20,
+        "unit": "square meters",
+        "hints": [
+          {
+            "text": "Cut it into two triangles.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\frac{1}{2}$ × 7 × 4 = 14, and $\\frac{1}{2}$ × 3 × 4 = 6. Together 20.",
+        "difficulty": 0.6,
+        "mistakes": [
+          {
+            "answer": 40,
+            "feedback": "You added two whole parallelograms. Each triangle is only half of one."
+          },
+          {
+            "answer": 28,
+            "feedback": "That is a rectangle of 7 by 4."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One sheet of cardboard",
+      "body": "You want to make a gift box out of one sheet of cardboard. How much do you need? Take a cereal box, cut some edges, and lay it flat. What do you see?"
+    },
+    {
+      "id": "net",
+      "type": "image",
+      "title": "Six faces, laid flat",
+      "image": {
+        "src": "media/box-net.svg",
+        "alt": "Six rectangles in one flat piece: two are 4 by 3, two are 2 by 3, and two are 4 by 2."
+      },
+      "body": "This is the **net** of a box that is 4 long, 2 wide and 3 high. Each flat side of a solid is a **face**. A box has 6 faces, and they come in pairs. Add them all: 12 + 12 + 6 + 6 + 8 + 8 = 52. This is the **surface area**: what covers the outside.",
+      "sources": ["im-area"]
+    },
+    {
+      "id": "pyramid",
+      "type": "image",
+      "title": "A pyramid",
+      "image": {
+        "src": "media/pyramid-net.svg",
+        "alt": "A square, 6 by 6, with a triangle on each side. A dashed line shows that each triangle is 5 high."
+      },
+      "body": "This net folds up into a **pyramid**. A pyramid has one flat base. All its other faces are triangles that meet at one point. Take care: the 5 is the height of a *triangle*, measured along the outside. It is not how high the pyramid is."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How much cardboard does this pyramid need?",
+      "work": [
+        "Square: 6 × 6 = 36.",
+        "One triangle: $\\frac{1}{2}$ × 6 × 5 = 15. Four of them: 60.",
+        "Together: 36 + 60 = 96."
+      ],
+      "answer": "96 square units."
+    },
+    {
+      "id": "try-pyramid",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "pyramid-surface",
+        "type": "numeric",
+        "skills": ["math.geometry.nets"],
+        "prompt": "A pyramid has a square base with sides of 4 inches. Each triangle is 7 inches high. What is its surface area in square inches?",
+        "answer": 72,
+        "unit": "square inches",
+        "hints": [
+          {
+            "text": "Draw the net. How many triangles are there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 × 4 = 16. One triangle is $\\frac{1}{2}$ × 4 × 7 = 14. 16 + 4 × 14 = 72.",
+        "difficulty": 0.6,
+        "mistakes": [
+          {
+            "answer": 128,
+            "feedback": "You took 4 × 7 for each triangle. A triangle is half of that."
+          },
+          {
+            "answer": 30,
+            "feedback": "You counted only one triangle."
+          },
+          {
+            "answer": 56,
+            "feedback": "That is without the square."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "flat-box",
+          "type": "numeric",
+          "skills": ["math.geometry.nets"],
+          "prompt": "A box is 5 inches long, 2 inches wide and 1 inch high. What is its surface area in square inches?",
+          "answer": 34,
+          "unit": "square inches",
+          "hints": [
+            {
+              "text": "Which faces are there? How many of each are there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5 × 2 = 10, 5 × 1 = 5 and 2 × 1 = 2. Each one is there twice: 2 × 17 = 34.",
+          "difficulty": 0.1,
+          "mistakes": [
+            {
+              "answer": 17,
+              "feedback": "You counted each kind of face only once. They come in pairs."
+            },
+            {
+              "answer": 10,
+              "feedback": "That is only one face, or the volume."
+            }
+          ]
+        },
+        {
+          "id": "no-lid",
+          "type": "numeric",
+          "skills": ["math.geometry.nets"],
+          "prompt": "An open cardboard tray is 30 centimeters long, 20 wide and 10 high. It has no lid. How many square centimeters of cardboard does it need?",
+          "answer": 1600,
+          "unit": "square centimeters",
+          "hints": [
+            {
+              "text": "Which face is missing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Bottom: 600. Long sides: 2 × 300. Short sides: 2 × 200. Together 1,600.",
+          "difficulty": 0.95,
+          "mistakes": [
+            {
+              "answer": 2200,
+              "feedback": "That is with a lid."
+            },
+            {
+              "answer": 1000,
+              "feedback": "You forgot the bottom."
+            },
+            {
+              "answer": 6000,
+              "feedback": "That is the volume."
+            },
+            {
+              "answer": 1100,
+              "feedback": "You counted each side only once."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prism",
+      "type": "text",
+      "title": "Prisms",
+      "body": "A **prism** has two equal ends, and flat rectangles join them. A box is a prism, and so is a tent."
+    },
+    {
+      "id": "try-which",
+      "type": "check",
+      "title": "Fold it in your mind",
+      "item": {
+        "id": "which-solid",
+        "type": "choice",
+        "skills": ["math.geometry.nets"],
+        "prompt": "Which solid does this net make?",
+        "image": {
+          "src": "media/prism-net.svg",
+          "alt": "Three rectangles side by side. The middle one has a triangle above it and one below it."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "a square pyramid",
+            "feedback": "A pyramid has one base, and all its other faces are triangles."
+          },
+          {
+            "id": "b",
+            "text": "a box",
+            "feedback": "A box has six rectangles."
+          },
+          {
+            "id": "c",
+            "text": "a triangular prism"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do the two triangles do when you fold it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Three rectangles go around, and the two triangles close the ends. Think of a tent.",
+        "difficulty": 0.4
+      }
+    },
+    {
+      "id": "worked-prism",
+      "type": "example",
+      "problem": "The triangles in such a net have sides of 3, 4 and 5 inches, with a right angle between 3 and 4. The prism is 10 inches long. What is its surface area?",
+      "work": [
+        "Two triangles: 2 × $\\frac{1}{2}$ × 3 × 4 = 12.",
+        "Three rectangles: 3 × 10, 4 × 10 and 5 × 10. That is 30 + 40 + 50 = 120.",
+        "Together: 132."
+      ],
+      "answer": "132 square inches."
+    },
+    {
+      "id": "try-prism",
+      "type": "check",
+      "title": "A doorstop",
+      "item": {
+        "id": "wedge-surface",
+        "type": "numeric",
+        "skills": ["math.geometry.nets"],
+        "prompt": "A doorstop is a prism. Its triangles have sides of 5, 12 and 13 centimeters, with a right angle between 5 and 12. It is 4 centimeters wide. What is its surface area in square centimeters?",
+        "answer": 180,
+        "unit": "square centimeters",
+        "hints": [
+          {
+            "text": "Sketch the net: two triangles and three rectangles.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two triangles: 2 × 30 = 60. Rectangles: 20 + 48 + 52 = 120. Together 180.",
+        "difficulty": 0.9,
+        "mistakes": [
+          {
+            "answer": 150,
+            "feedback": "You counted only one triangle."
+          },
+          {
+            "answer": 120,
+            "feedback": "That is only the rectangles."
+          },
+          {
+            "answer": 240,
+            "feedback": "You took 5 × 12 for each triangle. A triangle is half of that."
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Try it",
+      "body": "A cube has more than one net. How many different ones can you find? Cut them out and test them."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Boxes with fractions”. What if the edges are not whole numbers?"
+    }
+  ]
+}

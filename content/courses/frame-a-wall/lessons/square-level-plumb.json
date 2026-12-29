@@ -1,0 +1,320 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "square-level-plumb",
+  "title": "Square, level, plumb",
+  "summary": "Check a wall with a tape and a level, and put it right.",
+  "skills": ["practical.measuring.square-level"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-hole",
+        "type": "choice",
+        "skills": ["practical.working.building-codes"],
+        "prompt": "You need a hole in a stud of a load-bearing wall. Where do you drill it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "in the middle of its width"
+          },
+          {
+            "id": "b",
+            "text": "close to the edge, where it is easy to reach",
+            "feedback": "A nail can hit the pipe or cable there."
+          },
+          {
+            "id": "c",
+            "text": "half in the edge, as a notch",
+            "feedback": "A notch has to stay smaller than a hole."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What do the rules say about the edge?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There the hole is far from both edges.",
+        "difficulty": 1.7,
+        "sources": ["minneapolis", "mbp"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The gap",
+      "body": "Tariq’s wall frame lies on the floor. Every board has the right length, and every nail sits well. He nails the panels on. At one end, the panel fits. At the other end, a gap opens as wide as a finger. What did he not check?"
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Three words",
+      "body": "Three words, and three different checks:\n\n- **Square:** the corners are 90 degrees.\n- **Level:** it lies flat, like still water.\n- **Plumb:** it stands straight up, like a hanging weight on a string.\n\nA wall can be square and still not plumb. Then the whole wall leans.",
+      "sources": ["toh-level"]
+    },
+    {
+      "id": "diagonals",
+      "type": "image",
+      "title": "Square: two diagonals",
+      "image": {
+        "src": "media/lean.svg",
+        "alt": "A frame that leans to the right. The long diagonal ends at the upper right corner. An arrow there pushes the corner back to the left."
+      },
+      "body": "While the frame lies flat, measure from corner to corner, both ways. Are the two **diagonals** the same? Then it is square. If not, the frame leans toward the *longer* one. Push at a corner of the long diagonal, and measure again. Do this *before* the panels go on. After that, nothing moves.",
+      "sources": ["bc-h3", "jlc-basic", "carpentry-lay"]
+    },
+    {
+      "id": "triangle",
+      "type": "image",
+      "title": "Square: one corner",
+      "image": {
+        "src": "media/three-four-five.svg",
+        "alt": "A corner of two lines. A mark at 3 feet on one, a mark at 4 feet on the other, and a slanted line of 5 feet between them."
+      },
+      "body": "A single corner has no diagonals. Then use **3-4-5**. Mark 3 feet on one side, and 4 feet on the other. If it is exactly 5 feet between the marks, the corner is square. For a large room, double all three: 6, 8 and 10 feet.",
+      "sources": ["maine"]
+    },
+    {
+      "id": "level",
+      "type": "text",
+      "title": "Plumb: trust, but test",
+      "body": "When the wall stands, take a **level**. The bubble always goes to the higher end. In the middle, it says level or plumb. But is the level itself right? Test it: look where the bubble stands. Turn the level around, end for end, on the same spot. The bubble must stand in the *same* place again.",
+      "sources": ["toh-level", "jlc-level"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A frame measures 134 1/4 inches from the lower left to the upper right corner. The other way across it is 133 3/4 inches. What do you do?",
+      "work": [
+        "The diagonals differ by 1/2 inch, so the frame is not square.",
+        "The longer one ends at the upper right. So the top leans to the right.",
+        "Push the upper right corner to the left, a little.",
+        "Measure both again. They meet in the middle, at about 134."
+      ],
+      "answer": "Push the top to the left until both diagonals are the same."
+    },
+    {
+      "id": "try-diagonal",
+      "type": "check",
+      "title": "Is it square?",
+      "item": {
+        "id": "which-way",
+        "type": "choice",
+        "skills": ["practical.measuring.square-level"],
+        "prompt": "From the lower left to the upper right corner it is 101 inches. The other way across it is 102 inches. Where do you push?",
+        "options": [
+          {
+            "id": "a",
+            "text": "at the upper left corner, to the right"
+          },
+          {
+            "id": "b",
+            "text": "at the upper right corner, to the left",
+            "feedback": "This is the end of the *short* diagonal. It would get even shorter."
+          },
+          {
+            "id": "c",
+            "text": "nowhere, because 1 inch does not matter",
+            "feedback": "Then the panels will not fit."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which diagonal is longer? Where does it end?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The long diagonal ends at the upper left. So the top leans to the left. Push it to the right.",
+        "difficulty": 0.5,
+        "sources": ["bc-h3", "carpentry-lay"]
+      },
+      "others": [
+        {
+          "id": "is-square",
+          "type": "choice",
+          "skills": ["practical.measuring.square-level"],
+          "prompt": "Opposite sides of a frame are the same. Which diagonals show that it is square?",
+          "options": [
+            {
+              "id": "a",
+              "text": "96 and 97 inches",
+              "feedback": "They differ, so the frame leans."
+            },
+            {
+              "id": "b",
+              "text": "90 and 100 inches",
+              "feedback": "They differ a lot."
+            },
+            {
+              "id": "c",
+              "text": "103 and 103 inches"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What must be true for the two?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The same diagonals mean 90 degrees at each corner.",
+          "difficulty": 0,
+          "sources": ["bc-h3"]
+        },
+        {
+          "id": "three-four",
+          "type": "choice",
+          "skills": ["practical.measuring.square-level"],
+          "prompt": "You mark 6 feet on one wall and 8 feet on the other. Between the marks it is 10 feet 2 inches. What about the corner?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is square.",
+              "feedback": "For 6 and 8, it has to be exactly 10 feet."
+            },
+            {
+              "id": "b",
+              "text": "It is wider than 90 degrees."
+            },
+            {
+              "id": "c",
+              "text": "It is narrower than 90 degrees.",
+              "feedback": "Then the marks would be closer together."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Open a book wider. What happens to the distance between its edges?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With 90 degrees, it would be 10 feet. The marks are farther apart, so the corner is open too wide.",
+          "difficulty": 1,
+          "sources": ["maine"]
+        }
+      ]
+    },
+    {
+      "id": "try-level",
+      "type": "check",
+      "title": "Can you trust it?",
+      "item": {
+        "id": "test-level",
+        "type": "choice",
+        "skills": ["practical.measuring.square-level"],
+        "prompt": "The bubble stands a little to the left. You turn the level around on the same spot, end for end. Now it stands a little to the right. What is wrong?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the shelf below it",
+            "feedback": "Then the bubble would go to the same side again, the higher one."
+          },
+          {
+            "id": "b",
+            "text": "the level"
+          },
+          {
+            "id": "c",
+            "text": "nothing",
+            "feedback": "It showed two different answers for the same spot."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Did the shelf change between the two looks?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The same spot must give the same answer. This level can’t be trusted.",
+        "difficulty": 0.5,
+        "sources": ["toh-level", "jlc-level"]
+      },
+      "others": [
+        {
+          "id": "bubble-high",
+          "type": "choice",
+          "skills": ["practical.measuring.square-level"],
+          "prompt": "You put a level on a board. The bubble goes to the right. What does it tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The right end is higher."
+            },
+            {
+              "id": "b",
+              "text": "The left end is higher.",
+              "feedback": "The bubble is lighter than the liquid. Where does it go?"
+            },
+            {
+              "id": "c",
+              "text": "The board is plumb.",
+              "feedback": "Plumb is for things that stand up."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which way do bubbles in water go?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The bubble goes up, as in a bottle.",
+          "difficulty": 0,
+          "sources": ["toh-level"]
+        },
+        {
+          "id": "plumb-not",
+          "type": "choice",
+          "skills": ["practical.measuring.square-level"],
+          "prompt": "A wall frame has the same diagonals. After it is raised, its top leans 1 inch into the room. What is true?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is plumb, but not square.",
+              "feedback": "It leans, so it is not plumb."
+            },
+            {
+              "id": "b",
+              "text": "It is neither square nor plumb.",
+              "feedback": "What do the same diagonals tell you?"
+            },
+            {
+              "id": "c",
+              "text": "It is square, but not plumb."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which check belongs to which word?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Square is about the corners of the frame. Plumb is about how it stands.",
+          "difficulty": 1,
+          "sources": ["toh-level"]
+        }
+      ]
+    },
+    {
+      "id": "do",
+      "type": "text",
+      "title": "Try it for real",
+      "body": "Test a level at home, or an app that works as one. Lay it on a table, and look at the bubble. Turn it around on the same spot. Do you get the same answer? No level? Hang a key on a string beside a door frame. Is the frame plumb?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Before you raise it”: a wall is heavy, and it wants to fall."
+    }
+  ]
+}

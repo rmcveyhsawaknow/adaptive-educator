@@ -1,0 +1,304 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "one-scene-two-versions",
+  "minutes": 20,
+  "title": "One scene, two versions",
+  "summary": "Read a famous speech, compare two ways to stage it, and judge them with the words of the text.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["ela.literature.interpret-drama"],
+  "difficulty": 2.3,
+  "sources": ["folger-macbeth"],
+  "goal": "Macbeth is a soldier in a play by Shakespeare. Tonight, he plans to kill the king in his sleep. He is alone in the dark. Suddenly he sees a dagger in the air. (The two theaters in this lab are made up.) Do parts 1 to 3 in order.\n\n1. Put the three lines of his speech on the charts “First”, “Then” and “Last”.\n2. Four cards tell what two theaters do on the stage. Put each card on “We see it, too” or “Only he sees it”.\n3. River Theater hangs a glass dagger in the air. Hill Theater leaves the air empty. Find a line that supports each version. Put one on “For River Theater” and one on “For Hill Theater”. Then put the verdict that uses the text on “Verdict”. One card is left over.",
+  "materials": [
+    {
+      "id": "first",
+      "name": "Chart “First”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "then",
+      "name": "Chart “Then”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "last",
+      "name": "Chart “Last”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "there",
+      "name": "Chart “We see it, too”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "mind",
+      "name": "Chart “Only he sees it”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "for-river",
+      "name": "Chart “For River Theater”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "for-hill",
+      "name": "Chart “For Hill Theater”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "verdict",
+      "name": "Chart “Verdict”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "sees",
+      "name": "“Is this a dagger which I see before me, the handle toward my hand?”",
+      "equipment": "card"
+    },
+    {
+      "id": "grasps",
+      "name": "“I have thee not, and yet I see thee still.”",
+      "equipment": "card"
+    },
+    {
+      "id": "denies",
+      "name": "“There’s no such thing.”",
+      "equipment": "card"
+    },
+    {
+      "id": "wire",
+      "name": "A dagger of glass hangs in the air, and a beam of light follows it.",
+      "equipment": "card"
+    },
+    {
+      "id": "blood-drops",
+      "name": "Red drops begin to run down the dagger of glass.",
+      "equipment": "card"
+    },
+    {
+      "id": "empty-air",
+      "name": "The actor stares into empty air, and his hand closes on nothing.",
+      "equipment": "card"
+    },
+    {
+      "id": "heartbeat",
+      "name": "Macbeth points at the air. We see nothing there. We hear only a heartbeat that gets faster.",
+      "equipment": "card"
+    },
+    {
+      "id": "palpable",
+      "name": "“I see thee yet, in form as palpable as this which now I draw.” (Palpable: so real that you could touch it.)",
+      "equipment": "card"
+    },
+    {
+      "id": "of-mind",
+      "name": "“… a dagger of the mind, a false creation …”",
+      "equipment": "card"
+    },
+    {
+      "id": "fair",
+      "name": "Both fit the text. River Theater stresses how real the dagger looks. Hill Theater stresses that it may be in his mind.",
+      "equipment": "card"
+    },
+    {
+      "id": "taste",
+      "name": "Hill Theater is better, because glass daggers look silly.",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "text-stage",
+      "title": "Read the speech",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-sees",
+          "instruction": "He sees something, and asks what it is. Which line comes first? Put it on “First”.",
+          "action": "place",
+          "target": "sees",
+          "to": "first",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which line is a question about something new?",
+          "feedback": "At first, he does not yet know what he sees.",
+          "find": true
+        },
+        {
+          "id": "put-grasps",
+          "instruction": "He tries to take it. Which line fits? Put it on “Then”.",
+          "action": "place",
+          "target": "grasps",
+          "to": "then",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "“Thee” means “you”. Which line tells that his hand stays empty?",
+          "feedback": "He reaches for it. What does his hand get?",
+          "find": true
+        },
+        {
+          "id": "put-denies",
+          "instruction": "He tries to pull himself together. Which line fits? Put it on “Last”.",
+          "action": "place",
+          "target": "denies",
+          "to": "last",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which line says that nothing is there?",
+          "feedback": "At the end of this part, he tells himself that it is not real.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "version-stage",
+      "title": "Compare the versions",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-wire",
+          "instruction": "Whose eyes do we get here? A dagger of glass hangs in the air, and a beam of light follows it. Put the card on “We see it, too” or “Only he sees it”.",
+          "action": "place",
+          "target": "wire",
+          "to": "there",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Ask: do we see the dagger, or only the man?",
+          "feedback": "Look again. What can the audience see in this version?",
+          "find": true
+        },
+        {
+          "id": "put-blood-drops",
+          "instruction": "Whose eyes do we get here? Red drops begin to run down the dagger of glass. Put the card on “We see it, too” or “Only he sees it”.",
+          "action": "place",
+          "target": "blood-drops",
+          "to": "there",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Ask: do we see the dagger, or only the man?",
+          "feedback": "Look again. What can the audience see in this version?",
+          "find": true
+        },
+        {
+          "id": "put-empty-air",
+          "instruction": "Whose eyes do we get here? The actor stares into empty air, and his hand closes on nothing. Put the card on “We see it, too” or “Only he sees it”.",
+          "action": "place",
+          "target": "empty-air",
+          "to": "mind",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Ask: do we see the dagger, or only the man?",
+          "feedback": "Look again. What can the audience see in this version?",
+          "find": true
+        },
+        {
+          "id": "put-heartbeat",
+          "instruction": "Whose eyes do we get here? Macbeth points at the air. We see nothing there. We hear only a heartbeat that gets faster. Put the card on “We see it, too” or “Only he sees it”.",
+          "action": "place",
+          "target": "heartbeat",
+          "to": "mind",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Ask: do we see the dagger, or only the man?",
+          "feedback": "Look again. What can the audience see in this version?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "judge-stage",
+      "title": "Judge with the text",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-palpable",
+          "instruction": "River Theater shows the dagger. Which line supports this choice? Put it on “For River Theater”.",
+          "action": "place",
+          "target": "palpable",
+          "to": "for-river",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which line says how real it looks?",
+          "feedback": "Look for words that make the dagger real, and not a dream.",
+          "find": true
+        },
+        {
+          "id": "put-of-mind",
+          "instruction": "Hill Theater shows only the man. Which line supports this choice? Put it on “For Hill Theater”.",
+          "action": "place",
+          "target": "of-mind",
+          "to": "for-hill",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which line says where the dagger comes from?",
+          "feedback": "Look for words that place the dagger inside his head.",
+          "find": true
+        },
+        {
+          "id": "put-fair",
+          "instruction": "Which verdict judges with the text, and not with taste? Put it on “Verdict”.",
+          "action": "place",
+          "target": "fair",
+          "to": "verdict",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which one says what each version stresses?",
+          "feedback": "A fair verdict says what a choice does. “Silly” only tells what someone likes.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 20,
+    "passScore": 0.7
+  }
+}
