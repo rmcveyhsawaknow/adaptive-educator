@@ -1,0 +1,840 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-plate-with-two-threads",
+  "minutes": 30,
+  "title": "A plate with two threads",
+  "summary": "Mill a steel plate, lay out two holes, drill them, cut threads, and take off all sharp edges.",
+  "sources": [
+    "layout",
+    "feeds",
+    "or-speed",
+    "tapping",
+    "tap-sizes",
+    "grinder",
+    "files",
+    "cmu-press",
+    "mill-safe"
+  ],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "practical.machining.lay-out",
+    "practical.machining.drill-tap",
+    "practical.machining.edges",
+    "practical.machining.mill"
+  ],
+  "difficulty": 1.8,
+  "goal": "You make a steel plate that is screwed to a machine. It is 4 inches wide and 3 inches high, and a little too thick. The large model on its own stand is there to be looked at.\n\n1. *Mill.* Take 0.050 inch off, in one cut. The cutter is 1/2 inch wide and has 4 edges. Each edge should bite off about 0.002 inch.\n2. *Lay out.* Both holes are 1 1/2 inches from the lower edge. The left one is 3/4 inch from the left edge, the right one 3 1/4 inches.\n3. *Drill and tap.* Both holes get a thread for a 1/4-20 screw.\n4. *Smooth.* No sharp edge and no burr is left. Set up the grinder before you switch it on.\n\nIf a hole goes wrong, you can take a new plate: it is one of the settings of the plate.\n\nThis shop leaves some things out. Here, one move of the table does the whole face. A real cutter this narrow goes over it many times, side by side. In a real shop, you also use cutting oil and brush off the chips. You hold the plate in a vise while you tap and file. And a trained person stands beside you.",
+  "materials": [
+    {
+      "id": "model",
+      "name": "Large model",
+      "equipment": "study-model",
+      "model": "knee-mill"
+    },
+    {
+      "id": "glasses",
+      "name": "Safety glasses",
+      "equipment": "safety-glasses"
+    },
+    {
+      "id": "gloves",
+      "name": "Work gloves",
+      "equipment": "work-gloves"
+    },
+    {
+      "id": "plate",
+      "name": "Steel plate",
+      "equipment": "metal-plate"
+    },
+    {
+      "id": "mill",
+      "name": "Milling machine",
+      "equipment": "mill"
+    },
+    {
+      "id": "caliper",
+      "name": "Caliper",
+      "equipment": "caliper"
+    },
+    {
+      "id": "scriber",
+      "name": "Scriber",
+      "equipment": "scriber"
+    },
+    {
+      "id": "punch",
+      "name": "Center punch",
+      "equipment": "center-punch"
+    },
+    {
+      "id": "press",
+      "name": "Drill press",
+      "equipment": "drill-press"
+    },
+    {
+      "id": "tap",
+      "name": "Tap for 1/4-20",
+      "equipment": "hand-tap"
+    },
+    {
+      "id": "grinder",
+      "name": "Bench grinder",
+      "equipment": "bench-grinder"
+    },
+    {
+      "id": "file",
+      "name": "File",
+      "equipment": "metal-file"
+    }
+  ],
+  "stages": [
+    {
+      "id": "look",
+      "title": "The large model",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "see-inside",
+          "instruction": "Set the view of the large model to cutaway.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Choose the view in which the front half is gone."
+        },
+        {
+          "id": "find-screw",
+          "instruction": "Look closely at the screw that lifts the table.",
+          "action": "inspect",
+          "target": "model-knee-screw",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It stands upright.",
+          "feedback": "Which of the three screws goes up and down?",
+          "find": true
+        },
+        {
+          "id": "model-speed",
+          "instruction": "Set the spindle to 800 turns a minute. How fast may the table go?",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "range",
+            "property": "spindle",
+            "min": 800,
+            "max": 800,
+            "unit": "turns/min"
+          },
+          "hint": "The model works out the feed for you. Remember it.",
+          "feedback": "Set it to 800."
+        }
+      ]
+    },
+    {
+      "id": "milling",
+      "title": "Mill the plate",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "glasses-on",
+          "instruction": "Protect your eyes.",
+          "action": "wear",
+          "target": "glasses",
+          "check": {
+            "type": "done"
+          },
+          "hint": "All these machines throw chips.",
+          "stays": true
+        },
+        {
+          "id": "on-mill",
+          "instruction": "Put the plate on the milling machine.",
+          "action": "place",
+          "target": "plate",
+          "to": "mill",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Pick up the plate, and put it on the machine."
+        },
+        {
+          "id": "clamp",
+          "instruction": "Make the plate safe for the cut.",
+          "action": "set",
+          "target": "mill",
+          "check": {
+            "type": "equals",
+            "property": "clamped",
+            "value": "yes"
+          },
+          "hint": "What would the cutter do to a loose plate?",
+          "feedback": "The plate still lies loose."
+        },
+        {
+          "id": "mill-speed",
+          "instruction": "Set how fast the cutter turns.",
+          "action": "set",
+          "target": "mill",
+          "check": {
+            "type": "range",
+            "property": "speed",
+            "min": 600,
+            "max": 900,
+            "unit": "turns/min"
+          },
+          "hint": "4 × 100 ÷ the width of the cutter.",
+          "feedback": "4 × 100 ÷ 0.5 is 800."
+        },
+        {
+          "id": "mill-feed",
+          "instruction": "Set how fast the table moves.",
+          "action": "set",
+          "target": "mill",
+          "check": {
+            "type": "range",
+            "property": "feed",
+            "min": 4.5,
+            "max": 7,
+            "unit": "in/min"
+          },
+          "hint": "Turns × edges × bite.",
+          "feedback": "800 × 4 × 0.002 is 6.4. Take a number close to it."
+        },
+        {
+          "id": "mill-depth",
+          "instruction": "Set the depth of the cut.",
+          "action": "set",
+          "target": "mill",
+          "check": {
+            "type": "range",
+            "property": "depth",
+            "min": 0.05,
+            "max": 0.05,
+            "unit": "in"
+          },
+          "hint": "The goal says how much has to come off.",
+          "feedback": "It has to be 0.05 inch."
+        },
+        {
+          "id": "mill-on",
+          "instruction": "Switch on the mill.",
+          "action": "switch-on",
+          "target": "mill",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The switch is on the machine."
+        },
+        {
+          "id": "pass",
+          "instruction": "Move the table past the cutter.",
+          "action": "set",
+          "target": "mill",
+          "check": {
+            "type": "equals",
+            "property": "table",
+            "value": "past-the-cutter"
+          },
+          "hint": "The table is one of its settings.",
+          "feedback": "The plate has not gone past the cutter yet."
+        },
+        {
+          "id": "mill-off",
+          "instruction": "Switch off the mill.",
+          "action": "switch-off",
+          "target": "mill",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What comes before measuring?",
+          "stays": true
+        },
+        {
+          "id": "thin",
+          "instruction": "Measure how thick the plate is.",
+          "action": "measure",
+          "target": "plate",
+          "with": "caliper",
+          "check": {
+            "type": "range",
+            "property": "thickness",
+            "min": 0.2,
+            "max": 0.2,
+            "unit": "in"
+          },
+          "hint": "Use the caliper on the plate.",
+          "feedback": "It should be 0.200 inch. If too much is gone, take a new plate."
+        }
+      ]
+    },
+    {
+      "id": "laying-out",
+      "title": "Lay out two holes",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "height",
+          "instruction": "Set the height of the holes on the plate.",
+          "action": "set",
+          "target": "plate",
+          "check": {
+            "type": "range",
+            "property": "mark-y",
+            "min": 1.5,
+            "max": 1.5,
+            "unit": "in"
+          },
+          "hint": "The goal gives it, from the lower edge.",
+          "feedback": "It is 1 1/2 inches from the lower edge."
+        },
+        {
+          "id": "left-place",
+          "instruction": "Set the place of the left hole.",
+          "action": "set",
+          "target": "plate",
+          "check": {
+            "type": "range",
+            "property": "mark-x",
+            "min": 0.75,
+            "max": 0.75,
+            "unit": "in"
+          },
+          "hint": "Measure from the left edge.",
+          "feedback": "It is 3/4 inch from the left edge."
+        },
+        {
+          "id": "left-lines",
+          "instruction": "Scratch two lines that cross there.",
+          "action": "use",
+          "target": "plate",
+          "with": "scriber",
+          "check": {
+            "type": "equals",
+            "property": "marked",
+            "value": true
+          },
+          "hint": "Use the scriber on the plate.",
+          "feedback": "No lines cross at this place yet."
+        },
+        {
+          "id": "left-dent",
+          "instruction": "Make a dent where they cross.",
+          "action": "use",
+          "target": "plate",
+          "with": "punch",
+          "check": {
+            "type": "equals",
+            "property": "punched",
+            "value": true
+          },
+          "hint": "Use the center punch on the plate.",
+          "feedback": "There is no dent at this place yet."
+        },
+        {
+          "id": "right-place",
+          "instruction": "Set the place of the right hole.",
+          "action": "set",
+          "target": "plate",
+          "check": {
+            "type": "range",
+            "property": "mark-x",
+            "min": 3.25,
+            "max": 3.25,
+            "unit": "in"
+          },
+          "hint": "Measure from the same edge.",
+          "feedback": "It is 3 1/4 inches from the left edge."
+        },
+        {
+          "id": "right-lines",
+          "instruction": "Scratch the lines for this one.",
+          "action": "use",
+          "target": "plate",
+          "with": "scriber",
+          "check": {
+            "type": "equals",
+            "property": "marked",
+            "value": true
+          },
+          "hint": "Use the scriber again.",
+          "feedback": "No lines cross at this place yet."
+        },
+        {
+          "id": "right-dent",
+          "instruction": "Make a dent here, too.",
+          "action": "use",
+          "target": "plate",
+          "with": "punch",
+          "check": {
+            "type": "equals",
+            "property": "punched",
+            "value": true
+          },
+          "hint": "Without it, the bit walks away.",
+          "feedback": "There is no dent at this place yet."
+        }
+      ]
+    },
+    {
+      "id": "drilling-job",
+      "title": "Drill",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "on-press",
+          "instruction": "Put the plate on the drill press.",
+          "action": "place",
+          "target": "plate",
+          "to": "press",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Pick it up first."
+        },
+        {
+          "id": "hold",
+          "instruction": "Make sure that the bit can’t spin the plate.",
+          "action": "set",
+          "target": "press",
+          "check": {
+            "type": "equals",
+            "property": "held",
+            "value": "in-vise"
+          },
+          "hint": "Never hold it by hand.",
+          "feedback": "The bit can grab it and spin it."
+        },
+        {
+          "id": "guard",
+          "instruction": "Set the guard.",
+          "action": "set",
+          "target": "press",
+          "check": {
+            "type": "equals",
+            "property": "guard",
+            "value": "down"
+          },
+          "hint": "It keeps hair and hands away from the bit.",
+          "feedback": "It has to be down."
+        },
+        {
+          "id": "bit",
+          "instruction": "Choose the bit for a hole that gets a 1/4-20 thread.",
+          "action": "set",
+          "target": "press",
+          "check": {
+            "type": "equals",
+            "property": "bit",
+            "value": "for-thread"
+          },
+          "hint": "The hole is narrower than the screw.",
+          "feedback": "The tap needs metal to cut into."
+        },
+        {
+          "id": "press-speed",
+          "instruction": "Set how fast the bit turns.",
+          "action": "set",
+          "target": "press",
+          "check": {
+            "type": "range",
+            "property": "speed",
+            "min": 1400,
+            "max": 2400,
+            "unit": "turns/min"
+          },
+          "hint": "4 × 100 ÷ the width of the bit.",
+          "feedback": "4 × 100 ÷ 0.2 is 2,000."
+        },
+        {
+          "id": "press-on",
+          "instruction": "Switch on the drill press.",
+          "action": "switch-on",
+          "target": "press",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The switch is on the machine."
+        },
+        {
+          "id": "right-hole",
+          "instruction": "Drill the right hole.",
+          "action": "set",
+          "target": "press",
+          "check": {
+            "type": "equals",
+            "property": "lever",
+            "value": "down"
+          },
+          "hint": "Bring the lever down.",
+          "feedback": "The bit is still up."
+        },
+        {
+          "id": "bit-up",
+          "instruction": "Bring the bit up again.",
+          "action": "set",
+          "target": "press",
+          "check": {
+            "type": "equals",
+            "property": "lever",
+            "value": "up"
+          },
+          "hint": "Use the same lever.",
+          "feedback": "The bit is still in the hole."
+        },
+        {
+          "id": "press-off",
+          "instruction": "Switch off the drill press.",
+          "action": "switch-off",
+          "target": "press",
+          "check": {
+            "type": "done"
+          },
+          "hint": "You are going to move the plate."
+        },
+        {
+          "id": "back-left",
+          "instruction": "Set the plate back to the place of the left hole.",
+          "action": "set",
+          "target": "plate",
+          "check": {
+            "type": "range",
+            "property": "mark-x",
+            "min": 0.75,
+            "max": 0.75,
+            "unit": "in"
+          },
+          "hint": "Look at the goal again.",
+          "feedback": "It is 3/4 inch from the left edge."
+        },
+        {
+          "id": "press-again",
+          "instruction": "Switch on the drill press again.",
+          "action": "switch-on",
+          "target": "press",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The plate is still in the vise."
+        },
+        {
+          "id": "left-hole",
+          "instruction": "Drill the left hole.",
+          "action": "set",
+          "target": "press",
+          "check": {
+            "type": "equals",
+            "property": "lever",
+            "value": "down"
+          },
+          "hint": "Bring the lever down.",
+          "feedback": "The bit is still up."
+        },
+        {
+          "id": "bit-up-again",
+          "instruction": "Bring the bit up.",
+          "action": "set",
+          "target": "press",
+          "check": {
+            "type": "equals",
+            "property": "lever",
+            "value": "up"
+          },
+          "hint": "Use the same lever.",
+          "feedback": "The bit is still in the hole."
+        },
+        {
+          "id": "press-end",
+          "instruction": "Switch off the drill press.",
+          "action": "switch-off",
+          "target": "press",
+          "check": {
+            "type": "done"
+          },
+          "hint": "You are done with it.",
+          "stays": true
+        },
+        {
+          "id": "see-holes",
+          "instruction": "Look closely at the plate.",
+          "action": "inspect",
+          "target": "plate",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Are both holes in the right place, and smooth?",
+          "given": [
+            {
+              "target": "plate",
+              "check": {
+                "type": "range",
+                "property": "holes",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "There have to be two holes."
+            },
+            {
+              "target": "plate",
+              "check": {
+                "type": "range",
+                "property": "hole-1-x",
+                "min": 0.75,
+                "max": 0.75
+              },
+              "feedback": "The left hole is not in its place. Take a new plate, and make a dent first."
+            },
+            {
+              "target": "plate",
+              "check": {
+                "type": "range",
+                "property": "hole-2-x",
+                "min": 3.25,
+                "max": 3.25
+              },
+              "feedback": "The right hole is not in its place. Take a new plate, and make a dent first."
+            },
+            {
+              "target": "plate",
+              "check": {
+                "type": "equals",
+                "property": "finish",
+                "value": "smooth"
+              },
+              "feedback": "The wall of the last hole is not smooth. Look at the speed again."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "threading",
+      "title": "Cut the threads",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "turn-back",
+          "instruction": "Set how you turn the tap.",
+          "action": "set",
+          "target": "tap",
+          "check": {
+            "type": "equals",
+            "property": "turn-back",
+            "value": "yes"
+          },
+          "hint": "What happens to long chips?",
+          "feedback": "The chips have to break.",
+          "stays": true
+        },
+        {
+          "id": "thread-one",
+          "instruction": "Cut the thread into the left hole.",
+          "action": "use",
+          "target": "plate",
+          "with": "tap",
+          "check": {
+            "type": "range",
+            "property": "tapped",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Use the tap on the plate.",
+          "feedback": "There is no thread yet."
+        },
+        {
+          "id": "go-right",
+          "instruction": "Set the plate to the right hole.",
+          "action": "set",
+          "target": "plate",
+          "check": {
+            "type": "range",
+            "property": "mark-x",
+            "min": 3.25,
+            "max": 3.25,
+            "unit": "in"
+          },
+          "hint": "It is one of the settings of the plate.",
+          "feedback": "It is 3 1/4 inches from the left edge."
+        },
+        {
+          "id": "thread-two",
+          "instruction": "Cut the thread into the right hole.",
+          "action": "use",
+          "target": "plate",
+          "with": "tap",
+          "check": {
+            "type": "range",
+            "property": "tapped",
+            "min": 2,
+            "max": 2
+          },
+          "hint": "Use the tap once more.",
+          "feedback": "There is only one thread yet."
+        }
+      ]
+    },
+    {
+      "id": "smoothing",
+      "title": "No sharp edges",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "rest",
+          "instruction": "Set the rest of the grinder.",
+          "action": "set",
+          "target": "grinder",
+          "check": {
+            "type": "range",
+            "property": "rest-gap",
+            "min": 0.0625,
+            "max": 0.125,
+            "unit": "in"
+          },
+          "hint": "How wide may this gap be at most?",
+          "feedback": "It may be 1/8 inch at most."
+        },
+        {
+          "id": "tongue",
+          "instruction": "Set the tongue of the grinder.",
+          "action": "set",
+          "target": "grinder",
+          "check": {
+            "type": "range",
+            "property": "tongue-gap",
+            "min": 0.0625,
+            "max": 0.25,
+            "unit": "in"
+          },
+          "hint": "How wide may this gap be at most?",
+          "feedback": "It may be 1/4 inch at most."
+        },
+        {
+          "id": "grinder-on",
+          "instruction": "Switch on the grinder.",
+          "action": "switch-on",
+          "target": "grinder",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Now it is safe to start."
+        },
+        {
+          "id": "outer",
+          "instruction": "Grind the outer edges of the plate.",
+          "action": "use",
+          "target": "grinder",
+          "with": "plate",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Take the plate, and use it on the grinder."
+        },
+        {
+          "id": "grinder-off",
+          "instruction": "Do what comes before you leave the grinder.",
+          "action": "switch-off",
+          "target": "grinder",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The wheel still turns.",
+          "stays": true
+        },
+        {
+          "id": "smooth",
+          "instruction": "Take the burrs off the holes.",
+          "action": "use",
+          "target": "plate",
+          "with": "file",
+          "check": {
+            "type": "equals",
+            "property": "burrs",
+            "value": false
+          },
+          "hint": "The wheel does not reach them.",
+          "feedback": "There are still burrs around the holes."
+        },
+        {
+          "id": "last-look",
+          "instruction": "Look closely at the finished plate.",
+          "action": "inspect",
+          "target": "plate",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Two threads, and nothing sharp.",
+          "given": [
+            {
+              "target": "plate",
+              "check": {
+                "type": "range",
+                "property": "tapped",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "Both holes need a thread."
+            },
+            {
+              "target": "plate",
+              "check": {
+                "type": "equals",
+                "property": "sharp-edges",
+                "value": false
+              },
+              "feedback": "The outer edges are still sharp."
+            },
+            {
+              "target": "plate",
+              "check": {
+                "type": "equals",
+                "property": "burrs",
+                "value": false
+              },
+              "feedback": "There are still burrs."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "left-running",
+      "name": "Going on while the grinder still runs",
+      "severity": "danger",
+      "teaching": "The wheel still turns, and nobody watches it. Switch it off before you go on.",
+      "rule": {
+        "type": "require-before",
+        "step": "grinder-off",
+        "before": "smooth"
+      },
+      "sources": ["mill-safe", "grinder"]
+    },
+    {
+      "id": "forward-only",
+      "name": "Cutting a thread without turning back",
+      "severity": "caution",
+      "teaching": "The chips jam, and the tap can break. Turn it back again and again.",
+      "rule": {
+        "type": "require-before",
+        "step": "turn-back",
+        "before": "thread-one"
+      },
+      "sources": ["tapping"]
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.5,
+      "order": 0.2,
+      "safety": 0.3,
+      "time": 0
+    },
+    "targetMinutes": 28,
+    "passScore": 0.75
+  }
+}

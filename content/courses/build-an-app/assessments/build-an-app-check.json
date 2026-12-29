@@ -703,7 +703,7 @@
       "explanation": "One way: repeat until goal, forward, if gem, pick up, end, end. The robot walks up to A5 and looks for a tool on each square.",
       "difficulty": 2.45,
       "points": 1,
-      "goal": "The robot starts on A1 and looks up. The desk is on A5. Two gems on the board stand for two tools. Write a program that meets all three criteria: it uses at most 8 blocks, it picks up both tools, and it ends on the desk. Switch the robot on. Then look closely at the board.",
+      "goal": "The robot starts on A1 and looks up. The desk is on A5. Two gems on the board stand for two tools. Write a program that meets all three criteria: it uses at most 8 blocks, it picks up both tools, and it ends on the desk. Switch the robot on. Then look closely at the board. Your last program counts, so look again after each new run.",
       "materials": [
         {
           "id": "test-board",
@@ -783,7 +783,7 @@
                 "property": "gems",
                 "value": 2
               },
-              "feedback": "A tool is still on the board. Where does the robot have to pick something up? Change the program, and run it again.",
+              "feedback": "Run your program, and then look closely at the board. Are both tools gone? If one is still there, where does the robot have to pick something up?",
               "given": [
                 {
                   "target": "test-board",
@@ -795,7 +795,9 @@
                   },
                   "feedback": "The last program must meet all three criteria. It must end on A5, with at most 8 blocks."
                 }
-              ]
+              ],
+              "until": ["test-board"],
+              "stays": true
             }
           ]
         }

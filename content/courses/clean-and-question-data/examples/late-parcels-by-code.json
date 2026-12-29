@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "late-parcels-by-code",
+  "title": "How late are the parcels really?",
+  "industry": "logistics",
+  "skills": ["computing.data-work.profile-table"],
+  "scenario": "A delivery company measures how many minutes each of 1,000 parcels is late. When the scanner has no signal, it writes 999. All other parcels are 10 minutes late on average. The office wants one number for the week.",
+  "input": {
+    "ask": "How many of the 1,000 parcels have the code 999?",
+    "options": [
+      {
+        "label": "None",
+        "result": 10,
+        "familiar": 10,
+        "says": "Without codes, both ways agree."
+      },
+      {
+        "label": "10 parcels",
+        "result": 10,
+        "familiar": 19.89,
+        "says": "One parcel in a hundred is enough to double the number."
+      },
+      {
+        "label": "50 parcels",
+        "result": 10,
+        "familiar": 59.45,
+        "says": "Now the office thinks that the parcels are an hour late."
+      },
+      {
+        "label": "100 parcels",
+        "result": 10,
+        "familiar": 108.9,
+        "says": "The more often the signal fails, the later the parcels seem."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Average delay that the office sees",
+    "unit": "minutes"
+  },
+  "method": {
+    "name": "Take the codes out first",
+    "about": "Add up the true delays, and divide by the number of parcels that have one."
+  },
+  "familiar": {
+    "name": "Average the whole column",
+    "about": "Add up everything in the column, and divide by 1,000."
+  },
+  "leavesOut": [
+    "Parcels without a signal may be later or earlier than the others.",
+    "An average hides the few that are very late.",
+    "A scanner can also be wrong without writing a code."
+  ],
+  "numbers": "made-up"
+}

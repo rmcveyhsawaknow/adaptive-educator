@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "patients-who-do-not-answer",
+  "title": "How many patients are surely happy?",
+  "industry": "healthcare",
+  "skills": ["computing.data-work.question-data"],
+  "scenario": "A clinic asks 1,000 patients if they were treated well. Of those who answer, 80% say yes. The clinic wants to put a number on its door that nobody can call wrong. How sure it can be depends on how many answer.",
+  "input": {
+    "ask": "How many of the 1,000 patients answer?",
+    "options": [
+      {
+        "label": "All 1,000",
+        "result": 80,
+        "familiar": 80,
+        "says": "Nobody is silent, so both ways agree."
+      },
+      {
+        "label": "800",
+        "result": 64,
+        "familiar": 80,
+        "says": "200 are silent. Perhaps they are happy, too, but nobody knows."
+      },
+      {
+        "label": "500",
+        "result": 40,
+        "familiar": 80,
+        "says": "For sure, it is less than half."
+      },
+      {
+        "label": "200",
+        "result": 16,
+        "familiar": 80,
+        "says": "The table looks as good as before, but it speaks for very few."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Share of all patients who surely say yes",
+    "unit": "%"
+  },
+  "method": {
+    "name": "Assume that the silent ones say no",
+    "about": "Yes answers ÷ all patients who were asked."
+  },
+  "familiar": {
+    "name": "Look only at the answers",
+    "about": "Yes answers ÷ all answers."
+  },
+  "leavesOut": [
+    "The true number lies above the lowest one. How far, nobody can say.",
+    "Some people say yes to be polite.",
+    "What “treated well” means differs from one person to another."
+  ],
+  "numbers": "made-up"
+}

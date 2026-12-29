@@ -1,4 +1,4 @@
-// How each tool in the workshop looks. The words and rules for it are in workshop.world.ts.
+// How each tool in the workshop looks. The words and rules for it are in workshop-room.ts.
 import { gloves, ModelSet, type Model } from '../equipment/models'
 import { COLOR, SAFETY } from '../look'
 import { SERVICE_MODELS } from './workshop-service'

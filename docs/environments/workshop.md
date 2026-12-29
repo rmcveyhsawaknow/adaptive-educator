@@ -29,6 +29,10 @@ A course names its bay, and a lesson or lab can name another one:
 | `house-frame` | Small bench, `stair-frame`, `roof-frame`, `floor-frame` |
 | `slab-and-window` | Bench, `slab-form`, `window-unit`, `waterproof-gloves` |
 | `trench-site` | Small bench, up to two of `trench` |
+| `axle-bay` | Bench, `front-axle` |
+| `conduit-bench` | Long bench |
+| `bath-corner` | Bench, `wash-basin`, `toilet` |
+| `utility-room` | Small bench, `front-door`, `water-heater`, `furnace`, `furnace-filter`, `duct`, `co-alarm` |
 
 A lab's `materials` are its tool set. They replace the tools that usually lie there:
 
@@ -105,7 +109,7 @@ Screws are only loose when the lab has a `screwdriver`. The model uses exactly 1
 
 ## Wood
 
-A small box takes a `box-base` and four boards. The base is only there when a lab brings it. A board that is cut too short stays short, so give a material that is to be cut a `quantity` with one or two spare pieces. A spare that is a material of its own does not count for the step.
+A small box takes a `box-base` and four boards. The base is only there when a lab brings it. A board that is cut too short stays short. The learner can `set` `piece` of a board to `new-one` at any time before it is nailed or put on a `box-base`, and starts with a board as long as the first one was. `piece` goes back to `this-one` at once, so no step can ask for it.
 
 The bench has room for about six boards of 24 inches. With several longer ones, some things end up on the floor.
 
@@ -116,7 +120,8 @@ The bench has room for about six boards of 24 inches. With several longer ones, 
 | Cut | `use` the `hand-saw`. The board must be in the `vise` and have a line | `length` of the board, which is now where the line was |
 | Assemble | `place` four boards on the `box-base`. The two longest become the front and the back | `placed` |
 | Check | `measure` a board or the `box-base` with the `combination-square` | `angle` in degrees. A board is at 90 unless its `values` say another `angle`, such as 88 for one to sort out. A box is at 90 when sides across from each other are the same length |
-| Nail | `use` the `hammer` on the `box-base` | `nailed` |
+| Nail | `use` the `hammer` on the `box-base`. Boards that are joined without a base: `use` it on one of them, while the `vise` holds one | `nailed`, for the board that was hit and the one in the vise. With only two boards in the lab, always for both |
+| Put a crooked joint right | Give a board a `joint-angle` in `values`, such as 87. The corner has that angle after the first nail, and is square after the `hammer` was used on it once more | `angle`. Before it is nailed, the square checks only the end of the board, and the message says so |
 
 ## Welds
 
@@ -261,7 +266,7 @@ Both coils stand in one cabinet, behind a window, so that the way of the refrige
 
 ## A wall frame
 
-The `wall-frame` is a model at a fifth of the real size. Its numbers are those of a real wall, 4 feet high.
+The `wall-frame` is a model at a fifth of the real size. Its numbers are those of a real wall, 4 feet high. Its panels start at the middle of the first stud, as if the wall went on to the left. At the end of a real wall, the panel starts at the outer edge of the stud.
 
 | Work | How | What a step can check |
 | --- | --- | --- |
@@ -423,6 +428,106 @@ Where the limits come from:
 
 The model leaves out the thickness of the ridge, the notch where a rafter sits on the wall, the overhang of the roof, the boards on the steps, headroom and handrails, nails, how far a joist can reach (the drawing gives `joist-span` for the course to use), the caps on bars that stand up, the pan under the window, how long concrete takes to get hard, and what to do before anyone digs. The course has to say what matters of these. Nobody who builds houses has checked it yet.
 
+## Under the car
+
+Give the `car-wheel` a `pressure` in `values`, in psi. The learner reads it from the `tire-gauge` and can compare it with the job card, and a step can check `pressure`. Without it, the gauge shows no number.
+
+| Equipment | Settings, with the start in bold | Values it takes | Results |
+| --- | --- | --- | --- |
+| `code-reader` | `use` it on the `car`, in the `automotive-bay`. `clear` **`no`** or `yes` | On the `car`: `code`, 301 unless set. 0 is a car without a fault | `code`, a number. The learner sees P0301 and what it means |
+| `sensor-plug` | In the `automotive-bay`. `state` **`loose`** or `plugged-in`, only with the ignition off | | `inspect` tells whether it hangs loose |
+| `brake-disc` | `measure` it with the `micrometer`, or `place` it on the `front-axle`. `verdict` **`none`**, `keep` or `replace` | `thickness` 23.4 and `limit` 23, in millimeters | `thickness`. The limit stands on the edge, and `inspect` tells it |
+| `front-axle` | `rock` **`not-yet`**, `top-and-bottom` or `side-to-side`. `verdict` **`none`**, `nothing`, `ball-joint`, `tie-rod-end` or `shock-absorber` | `worn`: 0 nothing, 1 the ball joint, 2 the end of the tie rod, 3 the shock absorber | `play`: `untested`, `none` or `some`, for the place that is rocked now. `disc`: `none`, `good` or `too-thin` |
+
+- With `clear` the code goes away for good only when the `sensor-plug` is `plugged-in`, and only for code 118. Every other code comes back. After each reading, `clear` is `no` again.
+- Codes with a meaning: 118, 128, 171, 300 to 308, 420, 455 and 500. For others the screen says that the book of the car has it.
+- A worn ball joint shows only at the top and the bottom, and a worn tie rod only at the sides. `inspect` tells about oil on the shock absorber. No message names the `verdict` or says whether it is right.
+- A car gives one code. A lab about finding a fault can use the `multimeter` and others for the test that has to follow.
+- Both sizes are rounded to hundredths of a millimeter, and a disc of exactly the limit is `good`. No message compares it with the limit, not even when the disc is on the hub.
+
+## The conduit bench
+
+| Equipment | Settings, with the start in bold | Results |
+| --- | --- | --- |
+| `conduit` | `mark-1` 0 to 108 in (**0**) and `mark-2` 0 to 114 in (**0**), in steps of 1/4, from the left end. `roll` before the second bend: **`none`**, `nearly-half` or `half`. `size` **`half-inch`**, `three-quarter-inch` or `one-inch`. `wires` 0 to 40 (**0**). `piece` **`this-one`** or `new-one` | `bends` 0 to 2, `angle-1` and `angle-2` in degrees, `offset` in inches, `parallel`, `flat`. `matches` is true within 1/4 in of the value `needed-offset`. `wires-fit` |
+| `conduit-bender` | `angle` **`ten`**, `twenty-two` (22 1/2), `thirty`, `forty-five` or `sixty`. `use` it on the conduit once for each mark | |
+| `code-pages` | `page` 1 to 6 (**1**): contents, bends and supports, wires in a conduit, space in a box, grounding, long runs | The learner reads the open page |
+
+- `offset` is the distance between the marks times the sine of the angle. At 30 degrees that is half of it. Electricians divide by 6, 2.6, 2, 1.4 and 1.2 instead, which is as good for all but long offsets at 10 degrees. It is 0 until both bends are made with the same angle and `roll` at `half`.
+- `measure` the conduit with the `tape-measure` for the `offset`, in sixteenths.
+- A bend cannot be undone. `set` `piece` to `new-one` for a new conduit. The marks stay where they were. `piece` goes back to `this-one` at once, so no step can ask for `new-one`. Ask for `bends` 0 instead.
+- `wires-fit` is true when there are wires and no more than the code allows. No message says so, because the answer is on page 3. `gauge` in `values` of the conduit can be 14, 12 (the usual one) or 10.
+- The pages are written for this workshop. Their text is in `src/env/equipment/repair.ts`.
+
+Where the limits come from:
+
+| Limit | Source |
+| --- | --- |
+| Where to rock a wheel, and what a wet shock absorber means | [How to check a front end](https://www.yourmechanic.com/article/how-to-check-a-front-end-assembly) |
+| A least thickness on the disc, measured with a micrometer at six places or more | [Tire Review](https://www.tirereview.com/brake-rotors-measure-cut/). 23.4 and 23 are made up |
+| How a code is built | [Haynes](https://us.haynes.com/blogs/tips-tutorials/what-are-diagnostic-trouble-codes) |
+| Marks for an offset, and half a turn before the second bend | [Hand bending conduit](https://www.mikeholt.com/documents/freestuff/Hand_bending_conduit_and_tubing_by_Bill_Bamford.pdf) |
+| Wires in a steel tube, with the thin cover called THHN | [Conduit fill table](https://www.elliottelectric.com/StaticPages/ElectricalReferences/ElectricalTables/Conduit_Fill_Table.html) |
+| Space for each wire in a box | [EC&M](https://www.ecmweb.com/code-basics/nec-requirements-sizing-outlet-boxes), and for ground wires, which changed in 2020, [EC&M](https://www.ecmweb.com/national-electrical-code/quizzes/article/21130725/code-quiz-box-volume-calculations-and-egcs) |
+| 360 degrees of bends, supports at 3 and 10 feet | [A study guide for electricians](https://open-exam-prep.com/study-guides/wa-electrician/wiring-methods-raceways-boxes/raceways-conduit-fill) |
+
+The model leaves out how a car is lifted and made safe, the wheel that comes off first, the wheel bearing (a worn one gives play too), how a spring is squeezed to take it out, how tight each nut has to be, the length that a conduit loses in a bend, the curve of the bend itself, how much less current each wire may carry when there are more than three, and pulling the wires. A mechanic and an electrician have not checked it yet.
+
+## The bathroom corner
+
+| Equipment | Settings, with the start in bold | Results |
+| --- | --- | --- |
+| `plumbing-drawing` | `sheet` **`floor-plan`**, `riser` or `sink-detail`. `values`: `drain-height` 18, `supply-height` 21 and `slope` 0.25, in inches | The learner reads the sizes, on the sheet and in words |
+| `plastic-pipe` | `cut-end` **`rough`** or `smooth`. `use` the `pipe-primer` and then the `pipe-cement` on it, with safety glasses on. `turn` **`none`** or `quarter-turn`. `held` **`no`** or `yes`. `piece` **`this-one`** or `new-one` | `joint`: `none` until the cement is on, then `weak`, and `sound` when nothing was left out |
+| `wash-basin` | `trap` **`none`**, `flat` or `right`. `slip-nuts` **`loose`** or `hand-tight`. `stopper` **`open`** or `closed`. `supply` **`off`** or `on` | `leak`: `untested`, `pours`, `drips` or `none`. `drains`: `untested`, `onto-the-floor`, `smells` or `well`. `water` is true while the sink is full |
+| `toilet` | `ring` **`old`** or `new`. `bolts` **`one-side`** or `evenly` | `rocks`. `leak` |
+
+- To test the sink, close the stopper, open the supply valves and open the stopper again. A thin stream alone shows no leak, and the message says so.
+- The trap and its nuts can be changed only while the sink is empty and the supply valves are closed. After a change, `leak` and `drains` are `untested` again.
+- A new `trap` always comes with loose nuts. With `trap` `none`, the water runs onto the floor at once.
+- `turn` and `held` wait for the cement, and `held` comes last, because the cement sets then. `cut-end` comes before the primer: work on the end takes the primer off again.
+- A new `ring` means lifting the toilet, so `bolts` is `one-side` again.
+- `piece` goes back to `this-one` at once, so no step can ask for `new-one`. Ask for `joint` `none` instead.
+- A `set` step can ask only for a setting. To ask for a result such as `leak` or `joint`, use an `inspect` step after it.
+
+## The utility room
+
+| Equipment | Settings, with the start in bold | Results |
+| --- | --- | --- |
+| `water-heater` | `power` **`on`** or `off`. `temperature` 100 to 150 °F (**150**) and `relief-pipe` **`capped`** or `open-end`, both only with the power off | `safe`: 120 °F or less, and an open end |
+| `furnace` | `power` **`on`** or `off`. `call-for-heat` **`off`** or `on`. `watch` 1 to 6 (**1**): the call, the fan in the vent, the igniter, gas and flame, the flame sensor, the big fan. `door` **`closed`** or `open`, only with the power off. `values`: `fault` 0 none, 1 vent blocked, 2 sensor dirty, 3 filter full | `runs`. `stops-at`: 2, 5 or 6 for the three faults. It is 0 when nothing stops it, and also as long as nobody asks for heat |
+| `furnace-filter` | `state` **`full`** or `new`, only with the door of the furnace open | A new filter puts fault 3 right |
+| `service-card` | `who` **`nobody`**, `myself` or `licensed-person` | |
+| `co-alarm` | `test` **`not-yet`** or `pressed`. `values`: `level` 0, in ppm | `alarm`: `sounding` from 70 ppm on, or `silent`. `level` |
+| `front-door` | `place` **`inside`** or `outside` | `outside` |
+| `duct` | `seam` **`open`**, `cloth-tape`, `foil-tape` or `sealant`. `hangers` **`none`** or `spaced` | `air-lost` in percent: 25, 15, 3 and 3 |
+
+- `inspect` says what a person would see and hear at the step that is watched. No message names the fault or says who may repair it. The gas side never opens.
+- For fault 1, a close look at the furnace tells about a nest in the end of the vent.
+- While the alarm sounds, everything waits until the learner is `outside`. Looking and walking stay possible. Then helpers come, `level` falls to 0, and the `power` of the furnace is `off`. The learner sets `place` to `inside` to go on, and nothing else works before that. A blocked vent stays blocked.
+- The filter shows itself only with the door open.
+- One furnace for each lab. A second one shares the filter of the first.
+- Pressing the test button does not change `alarm`.
+- Nobody opens the relief valve by hand, because the water behind it is hot. There is no setting for it.
+- For `air-filter`, which belongs to the indoor unit of the air conditioner, see the climate bench. The filter of the furnace is a thing of its own.
+
+Where the limits come from:
+
+| Limit | Source |
+| --- | --- |
+| Smooth end, primer, cement while it is wet, a quarter turn, 30 seconds, fresh air | [Oatey, solvent cement joints](https://www.oatey.com/faqs-blog-videos-case-studies/blog/how-complete-perfect-solvent-cement-joint) |
+| Why a trap needs a vent, and how it is sucked empty | [Journal of Light Construction](https://www.jlconline.com/how-to/plumbing/s-traps-vs-p-traps_o) |
+| A new wax ring each time, and bolts in turn | [Oatey, wax rings](https://oatey.com/faqs-blog-videos-case-studies/blog/how-replace-toilet-wax-ring) |
+| 120 °F, and how soon water burns | [CPSC, tap water scalds](https://www.cpsc.gov/s3fs-public/5098-Tap-Water-Scalds.pdf) |
+| No cap on the relief pipe, and its end close to the floor | [International Code Council](https://www.iccsafe.org/building-safety-journal/bsj-technical/codenotes-water-heater-safety-in-the-i-codes/) |
+| What a relief valve does | [Washington State Department of Health](https://doh.wa.gov/sites/default/files/2025-08/water_heater.pdf) |
+| The six steps, and where each fault stops them | [Sequence of operation](https://www.technicalhotandcoldparts.com/content/Sequence-of-Operation-on-a-Gas-Furnace.pdf) and [PICKHVAC](https://www.pickhvac.com/gas-furnace-sequence-operations-step-step-safety-timing/) |
+| 70 ppm, and what to do when the alarm sounds | [CPSC, carbon monoxide](https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers) |
+| 20 to 30 percent of the air lost, and metal tape or sealant in place of cloth tape | [ENERGY STAR](https://www.energystar.gov/saveathome/heating-cooling/duct-sealing). 15 and 3 percent are made up |
+| 18 and 21 inches | Usual heights, made up for the lab. A course gives its own |
+
+The model leaves out how long cement cures before water may run, the gloves for it, closing the valve and emptying the tank before a toilet is lifted, shims under it, the germs that can grow in a tank that is only lukewarm, the heights that a state asks for, the retries and waiting times of a furnace, that a real alarm waits longer the less gas there is, and everything about gas pipes. A plumber and a heating technician have not checked it yet.
+
 ## Starting and gears
 
 Faults come from `values`: `charge` in percent (100 unless set) and `"corroded": 1` on the `car-battery`, and `"worn": 1` on the `starter`.
@@ -452,6 +557,7 @@ The shop refuses an unsafe action, says why, and says what to do instead. Nothin
 | `band-saw` | Needs `safety-glasses` and `ear-defenders`. Any gloves (`work-gloves` or `welding-gloves`) must be off |
 | `wire-brush`, `hand-saw`, `hammer`, `lug-wrench`, `torque-wrench` | Needs `safety-glasses` |
 | `hand-saw` on a `pine-board` | The board must be in the `vise`. Trying to saw a loose one counts against the safety score |
+| `hammer` on a `pine-board` | A board must be in the `vise`, this one or the one it is nailed to. A blow on a loose one is refused, and does not count against the safety score |
 | `pipe-cutter`, `turning-tool`, `battery-charger` | Needs `safety-glasses` |
 | `lathe` | Needs `safety-glasses`, and gloves must be off. The guard must be down to start it, and stays down while it runs. The bar can only be touched or measured when it stands still |
 | `drill` | Needs `safety-glasses`, and gloves must be off |
@@ -472,6 +578,6 @@ The rules follow the US workplace rules in 29 CFR 1910: 133 (eyes and face), 138
 
 ## Adding equipment
 
-1. Describe it in `src/env/rooms/workshop.world.ts`, in `src/env/equipment/trades.ts` for the later trades, in `src/env/equipment/building.ts` or `metal.ts` for the building site and the metal shop, or in `src/env/rigs/service.ts` for the machines that are locked out: name, what a person would see, what it works with, and its safety rules.
+1. Describe it in `src/env/rooms/workshop-room.ts`, in `src/env/equipment/trades.ts` for the later trades, in `src/env/equipment/building.ts` or `metal.ts` for the building site and the metal shop, or in `src/env/rigs/service.ts` for the machines that are locked out: name, what a person would see, what it works with, and its safety rules.
 2. Draw it in `src/env/rooms/workshop-tools.ts`, or in `workshop-trades.ts`, `workshop-building.ts`, `workshop-metal.ts` or `workshop-service.ts` beside it. A fixture is drawn in its bay in `src/env/rooms/workshop.ts`.
 3. Add its id to this page. A test checks that all three agree.

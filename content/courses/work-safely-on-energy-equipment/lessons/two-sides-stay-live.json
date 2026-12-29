@@ -1,0 +1,310 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-sides-stay-live",
+  "title": "Two sides stay live",
+  "summary": "Find out what is still live in a solar system after both switches are off.",
+  "skills": ["practical.energy-work.prove-dead"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "All the lights are out",
+      "body": "It is a bright morning. Marisol has to swap an old inverter at a school. She opens the main switch of the building, and all the lights go out. Is it safe to unplug the cables from the roof now? A new coworker says yes. Marisol shakes her head."
+    },
+    {
+      "id": "simulation",
+      "type": "text",
+      "title": "Before you start",
+      "body": "This course prepares you for a training program or a first job in the trade. This simulation teaches ideas, steps and safety. It does not replace hands-on training with a qualified teacher. **Never open or switch solar, wind or electrical equipment on your own because of what you learned here.**",
+      "sources": ["cfr-333"]
+    },
+    {
+      "id": "run",
+      "type": "scene",
+      "title": "From the roof to the grid",
+      "cue": "show",
+      "target": "solar-array",
+      "model": "solar-array",
+      "view": "cutaway",
+      "step": "run",
+      "body": "Solar panels make **DC**: current that flows one way. The **inverter** switches its direction back and forth very fast, and so turns it into **AC**, the kind the grid uses. Between the panels and the grid there are two switches: one on the DC side, and one on the AC side.",
+      "sources": ["doe-inverter"]
+    },
+    {
+      "id": "string",
+      "type": "text",
+      "title": "A row of panels",
+      "body": "Panels in a row are a **string**, and their voltages add up. OSHA, the US agency for safety at work, uses this case in its training: 13 panels of 42.5 volts each. Together they make 552.5 volts, more than four times the 120 volts of a US wall outlet. Some roofs have a device that lowers this voltage. Do not count on it. Test.",
+      "sources": ["osha-quiz", "nrel-dc"]
+    },
+    {
+      "id": "ac-off",
+      "type": "scene",
+      "title": "First, open the AC switch",
+      "cue": "show",
+      "target": "solar-array",
+      "model": "solar-array",
+      "view": "cutaway",
+      "step": "ac-off",
+      "body": "What happens when the grid is gone? A usual inverter stops. No current flows any more. But look at the lamps: there is still a *voltage* on the DC side. No current does not mean no danger.",
+      "sources": ["doe-inverter", "sma-order"]
+    },
+    {
+      "id": "dc-off",
+      "type": "scene",
+      "title": "Then, open the DC switch",
+      "cue": "show",
+      "target": "solar-array",
+      "model": "solar-array",
+      "view": "cutaway",
+      "step": "dc-off",
+      "body": "Now the DC switch is open, too. The panels can no longer feed the inverter. But the inverter still holds charge in its **capacitors**, parts that store charge like a small tank.",
+      "sources": ["sma-order", "fluke-loto"]
+    },
+    {
+      "id": "dead",
+      "type": "scene",
+      "title": "Dead in the middle",
+      "cue": "show",
+      "target": "solar-array",
+      "model": "solar-array",
+      "view": "cutaway",
+      "step": "dead",
+      "body": "Only the middle is dead, and only after the capacitors are empty. The wires from the roof are live as long as light falls on the panels. The wires from the grid are live, too. **This system has two sources, so two sides stay live. A battery, a generator or a second string is one more source. Find and lock every one.**",
+      "sources": ["sma-safety", "osha-quiz", "fluke-loto"]
+    },
+    {
+      "id": "chain",
+      "type": "image",
+      "title": "Go along the row",
+      "image": {
+        "src": "media/chain.svg",
+        "alt": "In a row: panels, DC switch, inverter, AC switch, grid. The panels and the grid are live. The inverter in the middle is dead, once it is empty."
+      },
+      "body": "So before you ask “Is it off?”, ask “*Which part* is off?” Go along the row and stop at each open switch. What is on its other side?",
+      "sources": ["osha-quiz", "sma-safety"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A string has 9 panels with 41 volts each. The DC switch and the AC switch are open and locked. It is noon, and the capacitors are empty. How much voltage is there on each side of the DC switch?",
+      "work": [
+        "Side of the panels: the voltages add up. 9 × 41 = 369 volts.",
+        "Side of the inverter: nothing feeds it, and the capacitors are empty. 0 volts."
+      ],
+      "answer": "369 volts above the switch, and 0 volts below it. The two ends are only some inches apart.",
+      "sources": ["osha-quiz"]
+    },
+    {
+      "id": "try-string",
+      "type": "check",
+      "title": "Volts in a string",
+      "item": {
+        "id": "string-volts",
+        "type": "numeric",
+        "skills": ["practical.energy-work.prove-dead"],
+        "prompt": "A string has 12 panels with 38 volts each. The DC switch is open, and the sun shines. How many volts are there on its roof side?",
+        "answer": 456,
+        "unit": "V",
+        "hints": [
+          {
+            "text": "Panels in a row add up.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "12 × 38 = 456 volts. The switch does not change this.",
+        "difficulty": 2.9,
+        "sources": ["osha-quiz"],
+        "mistakes": [
+          {
+            "answer": 0,
+            "feedback": "The switch cuts off the inverter, not the panels."
+          },
+          {
+            "answer": 38,
+            "feedback": "This is one panel."
+          },
+          {
+            "answer": 50,
+            "feedback": "Multiply, do not add."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "what-string",
+          "type": "choice",
+          "skills": ["practical.energy-work.prove-dead"],
+          "prompt": "What happens to the voltage when you add one more panel to a string?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It goes up by the voltage of that panel."
+            },
+            {
+              "id": "b",
+              "text": "It stays the same, and only the current goes up.",
+              "feedback": "This is so for panels side by side, not in a row."
+            },
+            {
+              "id": "c",
+              "text": "It drops, because the panels share it.",
+              "feedback": "Nothing is shared here."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Think of batteries in a flashlight, one behind the other.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Panels in a row add their voltages.",
+          "difficulty": 2.4,
+          "sources": ["osha-quiz"]
+        },
+        {
+          "id": "string-limit",
+          "type": "numeric",
+          "skills": ["practical.energy-work.prove-dead"],
+          "prompt": "An inverter can take at most 600 volts. On the coldest morning, each panel gives up to 47 volts. How many panels may a string have at most?",
+          "answer": 12,
+          "unit": "panels",
+          "hints": [
+            {
+              "text": "Which whole number stays below the limit?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "600 ÷ 47 = 12.8. So 12 panels: 564 volts. With 13, it would be 611.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 13,
+              "feedback": "13 × 47 = 611. That is above the limit."
+            },
+            {
+              "answer": 12.8,
+              "feedback": "You can only have whole panels."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-live",
+      "type": "check",
+      "title": "What is still live?",
+      "item": {
+        "id": "which-live",
+        "type": "choice",
+        "skills": ["practical.energy-work.prove-dead"],
+        "prompt": "Both switches of a solar system without a battery are open and locked. The capacitors are empty, and the sun shines. Where can you still get a shock?",
+        "image": {
+          "src": "media/chain.svg",
+          "alt": "In a row: panels, DC switch, inverter, AC switch, grid. The panels and the grid are live. The inverter in the middle is dead, once it is empty."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "only at the AC wires that come from the grid, behind the switch",
+            "feedback": "What about the roof?"
+          },
+          {
+            "id": "b",
+            "text": "nowhere, because both switches are locked",
+            "feedback": "The locks keep the switches open. They do not stop the sun."
+          },
+          {
+            "id": "c",
+            "text": "at the wires from the roof and at the wires from the grid"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How many sources does the system have?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each source is still there behind its switch. Only the middle is dead.",
+        "difficulty": 2.9,
+        "sources": ["osha-quiz", "sma-safety"]
+      },
+      "others": [
+        {
+          "id": "main-only",
+          "type": "choice",
+          "skills": ["practical.energy-work.prove-dead"],
+          "prompt": "Somebody switches off only the main switch of the building. What do the panels on the roof do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They stop making a voltage.",
+              "feedback": "They need light, not the grid."
+            },
+            {
+              "id": "b",
+              "text": "They go on making a voltage."
+            },
+            {
+              "id": "c",
+              "text": "They give their power to the ground.",
+              "feedback": "No, the voltage stays."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do panels need to make a voltage?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Panels make a voltage whenever light falls on them.",
+          "difficulty": 2.4,
+          "sources": ["sma-safety"]
+        },
+        {
+          "id": "evening-plan",
+          "type": "choice",
+          "skills": ["practical.energy-work.prove-dead"],
+          "prompt": "A crew wants to unplug the string at night, “because then it is dead”. A bright work lamp will stand beside the panels. What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The lamp can make them live. Test the string."
+            },
+            {
+              "id": "b",
+              "text": "Good plan. Panels only work with sunlight.",
+              "feedback": "They work with any strong light."
+            },
+            {
+              "id": "c",
+              "text": "Good plan, as long as the lamp runs on a battery.",
+              "feedback": "It is the light that counts."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What makes the voltage: the sun, or light?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Panels turn any strong light into a voltage. Only a test tells what is there.",
+          "difficulty": 3.4,
+          "sources": ["sma-safety"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You know where the danger stays. Next, in “A zero you can trust”, you learn how to show that the middle is really dead."
+    }
+  ]
+}

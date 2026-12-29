@@ -1,7 +1,7 @@
 # Review of Build an app
 
 - Verdict: passed
-- Fingerprint: 1a49a0575b8bdbb4
+- Fingerprint: 99fe9b1dfdec4bce
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -36,3 +36,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-28: three industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.
 - 2026-12-29: corrections after the state evaluation (#1064, #1065). Every change was read again, every new source was opened, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/309#issuecomment-8183028532).
 - 2026-12-29: the points of #1148. Every change was read again, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/309#issuecomment-8186136113).
+- 2026-12-29: the point of #1226. The change was read, wrong moves were tried in code, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/309#issuecomment-8190357774).

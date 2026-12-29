@@ -1,0 +1,212 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-from-above",
+  "title": "Read from above",
+  "summary": "Use photos from space to find out what a place is like.",
+  "skills": ["geography.maps.read-from-above"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-key",
+        "type": "choice",
+        "skills": ["geography.maps.make-a-map"],
+        "prompt": "Ama’s map of the market has red dots and green dots, and no key. What is the **problem**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No one but Ama knows what the dots mean."
+          },
+          {
+            "id": "b",
+            "text": "Maps must not have dots.",
+            "feedback": "Can a sign be a dot?"
+          },
+          {
+            "id": "c",
+            "text": "Red is a color that is not allowed on maps.",
+            "feedback": "Is there such a rule?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Could you find the fruit with this map?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A key would say, for example, that red is fruit and green is cloth.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A detective in space",
+      "body": "Satellites fly around Earth and take photos. No one has drawn signs on them. So you have to be a detective: which color is what?"
+    },
+    {
+      "id": "vegas",
+      "type": "text",
+      "title": "Colors and shapes",
+      "body": "Look at Las Vegas, a city in a desert. In photos from space, the dry land is tan. Streets and roofs are gray or light brown. Parks and golf courses are green-brown. Many straight lines often mean that people have built something.",
+      "sources": ["nasa-vegas"]
+    },
+    {
+      "id": "night",
+      "type": "text",
+      "title": "Lights in the dark",
+      "body": "At night, you see the lights. A photo of Egypt at night looks like a flower with a long stem. The stem is the Nile, a river. The flower is the land where it meets the sea. Around it, it is dark.",
+      "sources": ["nasa-nile"]
+    },
+    {
+      "id": "dry",
+      "type": "image",
+      "title": "From where to why",
+      "image": {
+        "src": "media/dry-land.svg",
+        "alt": "Seen from above: tan desert with a green strip and a blue river in it."
+      },
+      "body": "Now put it together. The land is dry. Along the river, it is green. People can grow food there. So the lights follow the river. The photo shows *where*. You find out *why*.",
+      "sources": ["nasa-nile", "c3"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A photo shows many green circles in tan land, all of the same size. What could it be?",
+      "work": [
+        "Is it made by people? Yes: nature does not make many circles of the same size.",
+        "Green means plants. Tan means dry land."
+      ],
+      "answer": "They could be fields that get their water from a long pipe that turns in a circle."
+    },
+    {
+      "id": "try-photo",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "photo-night",
+        "type": "choice",
+        "skills": ["geography.maps.read-from-above"],
+        "prompt": "A photo at night shows a bright line of lights, and dark land on both sides. What does it tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The sun shines on the line.",
+            "feedback": "The photo was taken at night."
+          },
+          {
+            "id": "b",
+            "text": "There is a forest fire everywhere on the dark land.",
+            "feedback": "Is it everywhere?"
+          },
+          {
+            "id": "c",
+            "text": "Many people live along the line, and few beside it."
+          },
+          {
+            "id": "d",
+            "text": "Nobody lives there.",
+            "feedback": "Who turns on the lights?"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What makes light at night?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Lights show where people live and work. Here they follow a river, a road, or a coast.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "photo-straight",
+          "type": "choice",
+          "skills": ["geography.maps.read-from-above"],
+          "prompt": "A photo from above shows gray lines that cross at even distances. What are they most likely?",
+          "options": [
+            {
+              "id": "a",
+              "text": "streets"
+            },
+            {
+              "id": "b",
+              "text": "rivers",
+              "feedback": "Do rivers run straight and cross?"
+            },
+            {
+              "id": "c",
+              "text": "clouds",
+              "feedback": "Do clouds make straight lines?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who makes straight lines?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "People build straight lines. Rivers and clouds bend.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "photo-why",
+          "type": "choice",
+          "skills": ["geography.maps.read-from-above"],
+          "prompt": "A photo shows green fields next to a lake. Far from the lake, the land is brown. Which reason fits **best**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Brown land is always a city.",
+              "feedback": "What do cities look like from above?"
+            },
+            {
+              "id": "b",
+              "text": "The lake is painted green.",
+              "feedback": "Is the lake green, or are the fields?"
+            },
+            {
+              "id": "c",
+              "text": "Farmers use water from the lake."
+            },
+            {
+              "id": "d",
+              "text": "It is always night far from the lake.",
+              "feedback": "Is a photo taken at one time?"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do plants need?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Plants need water, and near the lake there is water for the fields.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Your place from space",
+      "problem": "Think of your own place. What would a photo from space show by day? What would it show at night?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which colors would you see?", "Where would the lights be?"],
+      "answer": "“By day, you would see gray roofs and a green park. At night, the main street would be bright, and the park would be dark.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you compare a place with itself, long ago and now."
+    }
+  ]
+}

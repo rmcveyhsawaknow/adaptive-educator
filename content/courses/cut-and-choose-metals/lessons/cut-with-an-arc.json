@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "cut-with-an-arc",
+  "title": "Cut with an arc",
+  "summary": "Set up a plasma cutter, and read the sparks.",
+  "skills": ["practical.welding.plasma"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-red",
+        "type": "choice",
+        "skills": ["practical.welding.gas-cut"],
+        "prompt": "What do you wait for before you press the lever of a gas torch?",
+        "options": [
+          {
+            "id": "a",
+            "text": "until the steel drips",
+            "feedback": "It must not melt."
+          },
+          {
+            "id": "b",
+            "text": "until the edge glows bright red"
+          },
+          {
+            "id": "c",
+            "text": "until the flame turns yellow and long",
+            "feedback": "A yellow flame has too little oxygen."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "At which color does iron burn in oxygen?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Then the iron is hot enough to burn in oxygen.",
+        "difficulty": 1.5,
+        "sources": ["twi"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Air that cuts",
+      "body": "A thin blue line slides through a steel door in half a minute. No flame, no heating first, and you can cut stainless steel the same way. It works with *air*. What has to happen to air, so that it cuts steel?"
+    },
+    {
+      "id": "plasma",
+      "type": "text",
+      "title": "Hotter than any flame",
+      "body": "Push a strong current through a thin jet of air. The air gets so hot that it carries the current itself. This is called **plasma**. It can be hotter than 20,000 °C. It melts the metal, and the jet blows the drops away.\n\nNothing has to burn here. So it cuts each metal *that carries current*: mild steel, stainless steel, aluminum, copper.",
+      "sources": ["esab"]
+    },
+    {
+      "id": "circuit",
+      "type": "text",
+      "title": "The way back",
+      "body": "The current needs a way back. So the **work clamp** sits on the metal, on a clean, bright place. Rust and paint stop the current.\n\nThe voltage at the torch can kill. Stay dry, and keep your gloves dry. Do not cut in the rain or in a wet place. Switch the machine off before you change the tip.",
+      "sources": ["plasma-tips", "plasma-wa", "shock", "hyper-book"]
+    },
+    {
+      "id": "set",
+      "type": "text",
+      "title": "What you set",
+      "body": "Four things are set before the cut:\n\n- **Current**: thick metal needs more.\n- **Air**: it has to be dry. The book of the machine gives its pressure.\n- **Speed**: how fast you move the torch.\n- The **tip**: a worn one gives a crooked cut.\n\nFor 1/4 inch steel, one maker gives 45 amps and about 48 inches a minute. Its book asks for 80 to 100 psi of air. Your own machine has its own chart.",
+      "sources": ["hyper-chart", "hyper-book", "plasma-tips"]
+    },
+    {
+      "id": "sparks",
+      "type": "image",
+      "title": "Read the sparks",
+      "image": {
+        "src": "media/sparks.svg",
+        "alt": "Three torches move left over a plate. A: sparks leave below, slanting a little back. B: they fall straight down. C: they spray up from the top."
+      },
+      "body": "Now the best trick of the trade: *watch the sparks*.\n\n- *A:* they leave the bottom, slanting back a little, by 15 to 20 degrees. The speed is right.\n- *B:* they fall straight down. You are too slow. Metal hangs below the cut.\n- *C:* they spray up at you. You are too fast, or the current is too low. The cut does not go through.",
+      "sources": ["hyper-tips", "plasma-wa"]
+    },
+    {
+      "id": "safe",
+      "type": "text",
+      "title": "Four dangers",
+      "body": "The danger is different from gas:\n\n- *Light.* The arc burns eyes and skin, also with rays that you cannot see. Goggles for a gas flame are too light. For less than 300 amps, the US rule asks for *shade 8* at least, when the arc can be seen.\n- *Fumes.* Stainless steel holds chromium. When it gets very hot, a form of it goes into the air that can cause *lung cancer*. So a fan or a hood has to pull the smoke away. Best is right at the cut.\n- *Noise.* Wear ear protection.\n- *Fire.* The rules about 35 feet and the fire watch are the same.",
+      "sources": ["eye-rules", "chromium", "plasma-safe", "hot-rules"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A strip of steel is 24 inches long. Gas cuts it at 16 inches a minute, after 45 seconds of heating in this example. Plasma cuts it at 48 inches a minute, and needs no heating. How much time does plasma save?",
+      "work": [
+        "Gas: 24 ÷ 16 = 1.5 minutes, or 90 seconds. With heating: 135 seconds.",
+        "Plasma: 24 ÷ 48 = 0.5 minutes, or 30 seconds.",
+        "135 − 30 = 105."
+      ],
+      "answer": "105 seconds.",
+      "sources": ["ced", "hyper-chart"]
+    },
+    {
+      "id": "try-sparks",
+      "type": "check",
+      "title": "Sparks",
+      "item": {
+        "id": "straight-down",
+        "type": "choice",
+        "skills": ["practical.welding.plasma"],
+        "prompt": "The sparks fall straight down, and drops of metal hang below the cut. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Move faster."
+          },
+          {
+            "id": "b",
+            "text": "Move more slowly.",
+            "feedback": "Then more metal melts and hangs there."
+          },
+          {
+            "id": "c",
+            "text": "Turn up the current.",
+            "feedback": "This melts even more."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which picture is this, A, B or C?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The torch stays too long in one place. Move faster until the sparks slant back a little.",
+        "difficulty": 2.0,
+        "sources": ["hyper-tips"]
+      },
+      "others": [
+        {
+          "id": "spray-up",
+          "type": "choice",
+          "skills": ["practical.welding.plasma"],
+          "prompt": "Sparks spray up toward your helmet. What does this tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The speed and the current are right.",
+              "feedback": "Then they would leave below."
+            },
+            {
+              "id": "b",
+              "text": "The air is too dry.",
+              "feedback": "Air can’t be too dry for this."
+            },
+            {
+              "id": "c",
+              "text": "The cut does not go through."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where should the sparks leave?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The jet can’t get out below, so it comes back up. Stop, and slow down.",
+          "difficulty": 1.5,
+          "sources": ["hyper-tips"]
+        },
+        {
+          "id": "plasma-time",
+          "type": "numeric",
+          "skills": ["practical.welding.plasma"],
+          "prompt": "A shop cuts 12 strips of stainless steel, each 20 inches long, at 40 inches a minute. Between two cuts, it takes 15 seconds to move the torch. How many minutes does the whole job take?",
+          "answer": 8.75,
+          "unit": "min",
+          "hints": [
+            {
+              "text": "How many pauses lie between 12 cuts?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "12 × 20 ÷ 40 = 6 minutes. There are 11 pauses of 15 seconds, or 2.75 minutes.",
+          "difficulty": 2.5,
+          "sources": ["hyper-chart"],
+          "mistakes": [
+            {
+              "answer": 9,
+              "feedback": "There are only 11 pauses between 12 cuts."
+            },
+            {
+              "answer": 6,
+              "feedback": "You left out the pauses."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "Which tool?",
+      "item": {
+        "id": "which-tool",
+        "type": "choice",
+        "skills": ["practical.welding.plasma"],
+        "prompt": "A shop in Kenya has a gas set and a plasma cutter. It gets a job to cut stainless steel. What does it take?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the gas set, with more oxygen",
+            "feedback": "Oxygen does not get through the skin of the metal."
+          },
+          {
+            "id": "b",
+            "text": "either one",
+            "feedback": "One of them does not cut this metal."
+          },
+          {
+            "id": "c",
+            "text": "the plasma cutter"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which tool has to burn the metal?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Plasma melts the metal, so the oxide does not stop it.",
+        "difficulty": 2.0,
+        "sources": ["esab", "why-not"]
+      },
+      "others": [
+        {
+          "id": "wood",
+          "type": "choice",
+          "skills": ["practical.welding.plasma"],
+          "prompt": "Which of these can a plasma cutter **not** cut?",
+          "options": [
+            {
+              "id": "a",
+              "text": "copper",
+              "feedback": "It carries current very well."
+            },
+            {
+              "id": "b",
+              "text": "aluminum",
+              "feedback": "It carries current."
+            },
+            {
+              "id": "c",
+              "text": "glass"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the current need?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The current has to go through the work and back. Glass does not carry it.",
+          "difficulty": 1.5,
+          "sources": ["esab"]
+        },
+        {
+          "id": "goggles",
+          "type": "choice",
+          "skills": ["practical.welding.plasma"],
+          "prompt": "You have cut with gas all morning, in goggles of shade 5. Now you change to the plasma cutter. Which sentence is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You need a darker filter, and your whole face covered."
+            },
+            {
+              "id": "b",
+              "text": "Shade 5 is enough for a short cut.",
+              "feedback": "A few seconds can burn your eyes."
+            },
+            {
+              "id": "c",
+              "text": "You need no filter here, because plasma has no flame.",
+              "feedback": "The arc is much brighter than a flame."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does an arc do that a flame does not?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The arc is brighter, and its rays burn skin, too. The US rule asks for shade 8 at least.",
+          "difficulty": 2.5,
+          "sources": ["eye-rules", "plasma-safe"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The pieces are cut. What joins them again? In “Filler and position”, you choose a rod and learn to weld against gravity."
+    }
+  ]
+}

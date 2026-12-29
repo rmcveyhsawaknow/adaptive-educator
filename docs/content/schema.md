@@ -26,6 +26,7 @@ content/
   models/media/<model>/           its shapes and pictures, made by `npm run assets`
   pathways/<pathway>.json         a route toward a trade, technical field or advanced study
   fields/<field>.json             fields of study (docs/content/fields.md)
+  fields/courses/<course>.json    the fields of one course
   industries/<industry>.json      industries that fields lead to
   need/<id>.json                  numbers about the need for people, with sources
   standards/                      reference lists of standards codes, with their own format (#44)
@@ -206,7 +207,7 @@ A pathway leads from the baseline to a kind of work or study. The [recommender](
 | `project` | Optional capstone: `title`, `summary` and 2 to 8 `parts` in working order, each `{ "course": "...", "lab": "..." }`. Each part is a lab for one sitting, and it is done when the learner reaches its `passScore` once. What one part makes should be used in the next. Left out of the app until every course in it is published |
 | `careers` | `{ "code": "51-4121.00", "title": "..." }` with the code and title from O*NET. List O*NET in the sources. Its license also asks for the credit line in `public/licenses/onet.txt`, which the pathway screen has to show or link to |
 | `nextSteps` | Real steps such as an apprenticeship: `id`, `kind`, `title`, `body`, and `sources` for every fact. `region` is a two-letter country code, left out when the step holds anywhere |
-| `sources` | As in a course. The app links to them, so add each new host to `links` in `scripts/outbound-hosts.json` |
+| `sources` | As in a course. The app links to them, so add each new host to a file in `scripts/outbound-hosts/` |
 
 `kind` is `school-course`, `training`, `apprenticeship`, `certification`, `license`, `college` or `job`. Give every pathway at least one step without a `region`, so a learner outside the US has somewhere to start.
 
