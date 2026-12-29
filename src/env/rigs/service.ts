@@ -498,6 +498,8 @@ export function simulateService(world: World): void {
       const words = 'You press start. Nothing moves and nothing hums. The button is back at stop.'
       if (kindOf(id) === 'conveyor-motor' && is(id, 'relay', 'tripped'))
         return `${words} But this shows nothing yet: the overload relay has tripped, so the motor would not start anyway. Set it to ready and try again.`
+      if (!locksOn(id).length)
+        return `${words} But this proves nothing for later: with no lock on it, somebody can switch the power on again. Put your lock on and press start again.`
       world.setValue(id, 'tried', true)
       return words
     }
@@ -561,8 +563,8 @@ export function simulateService(world: World): void {
       if (is(id, 'disconnect', 'on') || !locksOn(id).length) {
         deadWires.delete(id)
         deadParts.delete(id)
+        world.setValue(id, 'tried', false)
       }
-      if (is(id, 'disconnect', 'on')) world.setValue(id, 'tried', false)
     }
     return messages.length ? { message: messages.join(' '), isInstead } : undefined
   })
