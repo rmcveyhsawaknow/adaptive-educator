@@ -825,6 +825,38 @@ describe('what the second look at the courses found (#1165)', () => {
   })
 })
 
+describe('a machine that stores energy', () => {
+  it.each([
+    ['the-charge-that-stays', 'try', 'new-part'],
+    ['check-pump-task', 't-try', 't-seal'],
+  ])('is not opened up in %s before the start button was tried', async (work, trial, part) => {
+    const { session, task, steps, to, attempt } = await start('work-safely-on-energy-equipment', work)
+    to(trial)
+    const from = steps.findIndex(({ id }) => id === trial) + 2
+    const until = steps.findIndex(({ id }) => id === part)
+    // The room itself lets this pass, so the danger has to notice it.
+    for (const { id } of steps.slice(from, until + 1)) attempt(id)
+    expect((task ?? session).alarm?.name).toBe('Reaching in without trying the start button')
+  })
+
+  it('keeps its charge until the tool and the meter were used', async () => {
+    const { session, world, to, act } = await start(
+      'work-safely-on-energy-equipment',
+      'the-charge-that-stays',
+    )
+    to('see-charge')
+    world.pointAt('new-can')
+    world.perform('pick-up:new-can')
+    world.pointAt('cooler')
+    const put = world.actionsFor('cooler').find(({ deed }) => deed.action === 'place')
+    if (put) world.perform(put.id)
+    expect(world.placeOf('new-can').at).not.toBe('on')
+    expect(session.isDone('new-part')).toBe(false)
+    act('cooler', 'set', 'cover', 'closed')
+    expect(world.value('cooler', 'safe-to-work')).toBe(false)
+  })
+})
+
 describe('the building site', () => {
   it.each([
     ['noors-first-morning', 'ladder-a', 'tag-a'],

@@ -1,0 +1,276 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-string-and-an-inverter",
+  "title": "Put up a string, swap an inverter",
+  "summary": "Put the steps for solar work in a safe order, and say what goes wrong in any other.",
+  "skills": ["practical.energy-work.solar-and-turbine-service", "practical.energy-work.prove-dead"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The same seven things",
+      "body": "Two crews swap the same inverter. Both do the same seven things. One crew is done in an hour. In the other, a plug burns through in someone’s hand. How can the *order* make such a difference?"
+    },
+    {
+      "id": "plugs",
+      "type": "scene",
+      "title": "Plugs are not switches",
+      "cue": "show",
+      "target": "solar-array",
+      "model": "solar-array",
+      "view": "complete",
+      "step": "run",
+      "body": "The panels are joined by **plugs**. A plug has no spring that snaps it open, as a switch has. If somebody pulls it while current flows, the current jumps the gap. With DC, this arc does not go out by itself as easily as with AC, because DC never stops for a moment. So plugs are for joining, and *switches* are for breaking.",
+      "sources": ["fluke-load", "sma-240"]
+    },
+    {
+      "id": "swap",
+      "type": "image",
+      "title": "Swap an inverter",
+      "image": {
+        "src": "media/swap.svg",
+        "alt": "1 AC switch off, locked. 2 DC switch off, locked. 3 wait. 4 no current in the DC wires. 5 open, test DC and AC. 6 swap the inverter. 7 DC on, then AC on."
+      },
+      "body": "This is the order for one common kind of inverter:\n\n- **AC first.** Then the inverter stops, and the current in the DC wires stops with it. So the DC switch does not have to break the full current.\n- **Test both sides.** On the DC side: plus to minus, and each wire to the ground. Then the AC side. The lights on the case are only a hint. Gloves and meter are made for the voltage, as in “A zero you can trust”.\n- **Back on: DC first, then AC.** This is what the maker of this inverter says. Others can differ, even in what comes first, so follow the manual of yours.",
+      "sources": ["sma-order", "sma-clamp", "sma-on"]
+    },
+    {
+      "id": "fault",
+      "type": "text",
+      "title": "When something is broken",
+      "body": "This order is for an inverter that still works. **If it shows a fault, smells burned or is damaged, stop.** Keep people away, and do not touch it or the switches on its case. In rare cases there is an explosive gas inside, and a switch can set it off. Its manual says how to cut it off from outside.\n\nAnd take care with metal. After a fault, even the frame of the array can be live. When the old inverter is out, the cables from the roof still are.",
+      "sources": ["sma-safety"]
+    },
+    {
+      "id": "install",
+      "type": "text",
+      "title": "Put up a string",
+      "body": "A new array goes the other way: nothing is live at the start, and each step brings more danger. So the dangerous joins come *last*:\n\n1. Plan the falls: covers, anchors, ladder.\n2. Fix the rails to the beams of the roof.\n3. Hang and wire both switches and the inverter. Leave both switches off and locked.\n4. Lay the panels. From here on, each panel is live in the light.\n5. Join the plugs of the string, with the DC switch still off.\n6. Test the string at the DC switch: is the voltage what you worked out?\n7. After the inspection, switch on by the manual.",
+      "sources": ["bls-solar", "cfr-28", "sma-safety", "sma-on"]
+    },
+    {
+      "id": "check",
+      "type": "text",
+      "title": "A number that you know before",
+      "body": "The test in step 6 finds mistakes before they do harm. If a string of 10 panels shows only 9 times the voltage of one, something is wrong with one panel or plug. If the sign is minus, plus and minus are swapped."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A string has 11 panels. Each gives 40 volts in this light. The meter at the open DC switch shows 360 volts. What do you do?",
+      "work": [
+        "It should be 11 × 40 = 440 volts.",
+        "80 volts are missing. This is as much as 2 panels.",
+        "So look for two panels that are left out of the string."
+      ],
+      "answer": "Do not switch on. Leave the DC switch locked, and find the two missing panels first."
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "What comes first?",
+      "item": {
+        "id": "ac-first",
+        "type": "choice",
+        "skills": ["practical.energy-work.solar-and-turbine-service"],
+        "prompt": "An inverter is running without a fault. Its manual gives the usual order from this lesson. What do you open first, and why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the plugs at the roof, because that is where all the power of the system comes from",
+            "feedback": "Then you would break the full current with a plug."
+          },
+          {
+            "id": "b",
+            "text": "the AC switch, because then the current in the DC wires stops, too"
+          },
+          {
+            "id": "c",
+            "text": "the case of the inverter, to see if something burned",
+            "feedback": "It is live and full of charge."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which step stops the current everywhere?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without the grid, this inverter stops, and the DC current with it. Then the DC switch opens without a load.",
+        "difficulty": 3.2,
+        "sources": ["sma-order", "doe-inverter"]
+      },
+      "others": [
+        {
+          "id": "plug-pull",
+          "type": "choice",
+          "skills": ["practical.energy-work.solar-and-turbine-service"],
+          "prompt": "Why does nobody pull the plugs of a string that is running?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The current would jump the gap as an arc."
+            },
+            {
+              "id": "b",
+              "text": "The panels would lose the charge that they store.",
+              "feedback": "Panels store nothing."
+            },
+            {
+              "id": "c",
+              "text": "The plug would lock itself for good.",
+              "feedback": "No, it would burn."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the current do at the gap?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A plug cannot break a current safely. Stop the current first.",
+          "difficulty": 2.7,
+          "sources": ["fluke-load", "sma-240"]
+        },
+        {
+          "id": "skip-test",
+          "type": "choice",
+          "skills": ["practical.energy-work.solar-and-turbine-service"],
+          "prompt": "A crew has locked both switches and waited five minutes. All lights on the inverter are off. They test only the DC terminals: 0 volts, and the meter is good. Then they reach for the AC wires. What did they miss?",
+          "options": [
+            {
+              "id": "a",
+              "text": "nothing, because the lights are off",
+              "feedback": "Lights can fail."
+            },
+            {
+              "id": "b",
+              "text": "the wait on the AC side, which takes longer than on the DC side",
+              "feedback": "The wait is over for the whole inverter."
+            },
+            {
+              "id": "c",
+              "text": "the test on the AC side, which has a source of its own"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many sources can feed this case?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The AC switch might not have opened both wires. Two sources mean two tests.",
+          "difficulty": 3.7,
+          "sources": ["sma-order"]
+        }
+      ]
+    },
+    {
+      "id": "try-string-test",
+      "type": "check",
+      "title": "Read the string",
+      "item": {
+        "id": "missing-panels",
+        "type": "numeric",
+        "skills": ["practical.energy-work.solar-and-turbine-service"],
+        "prompt": "A new string has 14 panels with 39 volts each. The meter at the open DC switch shows 429 volts. How many panels are missing from the string?",
+        "answer": 3,
+        "unit": "panels",
+        "hints": [
+          {
+            "text": "How many volts are missing?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "14 × 39 = 546. 546 − 429 = 117, and 117 ÷ 39 = 3.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 11,
+            "feedback": "This is how many panels work."
+          },
+          {
+            "answer": 117,
+            "feedback": "This is in volts. How many panels is it?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "last-join",
+          "type": "choice",
+          "skills": ["practical.energy-work.solar-and-turbine-service"],
+          "prompt": "You put up a new string. When do you join the plugs between the panels?",
+          "options": [
+            {
+              "id": "a",
+              "text": "before both of the switches are hung on the wall",
+              "feedback": "Then the live ends of the string would lie there loose."
+            },
+            {
+              "id": "b",
+              "text": "when the DC switch is in place, off and locked"
+            },
+            {
+              "id": "c",
+              "text": "when the inverter already runs",
+              "feedback": "Then it would break or make a live current."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where should the live ends be?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The string is live as soon as it is joined. So its end has to be in a switch that is off.",
+          "difficulty": 2.7,
+          "sources": ["sma-safety"]
+        },
+        {
+          "id": "minus-sign",
+          "type": "choice",
+          "skills": ["practical.energy-work.solar-and-turbine-service"],
+          "prompt": "The meter at the open DC switch shows −480 volts where you worked out +480. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Leave the switch off and locked, and look for swapped wires."
+            },
+            {
+              "id": "b",
+              "text": "Switch on, because 480 is the right size.",
+              "feedback": "The sign tells that plus and minus are swapped."
+            },
+            {
+              "id": "c",
+              "text": "Turn the meter round, write down +480, and go on with the work.",
+              "feedback": "This hides the fault."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the sign tell you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Plus and minus are swapped somewhere. Many inverters would break when you switch on.",
+          "difficulty": 3.7
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The sun cannot be switched off. Can the wind? Next is “Stop the wind”."
+    }
+  ]
+}
