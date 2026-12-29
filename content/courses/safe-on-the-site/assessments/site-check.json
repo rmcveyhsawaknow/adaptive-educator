@@ -585,7 +585,7 @@
       "difficulty": 1.7,
       "points": 10,
       "sources": ["ladders", "ladder-card", "hazcom", "sheet-card", "heavy", "pushing", "hand-truck"],
-      "goal": "Protect your head first. *The ladders:* Look closely at both. Put the tag on the one that must not be used. Set up the other one for a climb onto the roof. From its feet to the edge it is 22 feet long. Set the distance of its feet, its height above the edge, its two hooks and the rope at the top. A trained person on the roof ties it when you say so. The crew is waiting to climb, so *all* of this has to be right.\n\n*The glue:* Some glue has run across the floor. Leave the data sheet open at the section for this. Then put on the small bottle what the crew needs to know.\n\n*The crate:* Omar helps you to move it onto the scale and onto the truck. Weigh it. Then bring it to the shed in a safe way.",
+      "goal": "Protect your head first. *The ladders:* Look closely at both. Put the tag on the one that must not be used. Set up the other one for a climb onto the roof. From its feet to the edge it is 22 feet long. Set the distance of its feet, its height above the edge, its two hooks and the rope at the top. A trained person on the roof ties it when you say so. The ground is level and firm, and no power line is near. The crew is waiting to climb, so *all* of this has to be right.\n\n*The glue:* Some glue has run across the floor. Leave the data sheet open at the section for this. Then put on the small bottle what the crew needs to know.\n\n*The crate:* Omar helps you to move it onto the scale and onto the truck. Weigh it. Then bring it to the house in a safe way.",
       "materials": [
         {
           "id": "hat",
@@ -644,7 +644,7 @@
         },
         {
           "id": "way",
-          "name": "Way to the shed",
+          "name": "Way to the house",
           "equipment": "site-path"
         }
       ],
@@ -831,55 +831,19 @@
             },
             {
               "id": "t-deliver",
-              "instruction": "Bring the loaded truck to the shed.",
+              "instruction": "Bring the loaded truck to the house.",
               "action": "place",
               "target": "truck",
               "to": "way",
               "check": {
                 "type": "done"
               },
-              "feedback": "The crate is not at the shed."
+              "feedback": "The crate is not at the house."
             }
           ]
         }
       ],
       "hazards": [
-        {
-          "id": "t-no-hat-above",
-          "name": "Working at the ladder without a hard hat",
-          "severity": "danger",
-          "teaching": "People work above you, and things can fall. Put on your hard hat first.",
-          "rule": {
-            "type": "require-before",
-            "step": "t-hat-on",
-            "before": "t-above"
-          },
-          "sources": ["hard-hats"]
-        },
-        {
-          "id": "t-no-hat-lock",
-          "name": "Working at the ladder without a hard hat",
-          "severity": "danger",
-          "teaching": "People work above you, and things can fall. Put on your hard hat first.",
-          "rule": {
-            "type": "require-before",
-            "step": "t-hat-on",
-            "before": "t-lock"
-          },
-          "sources": ["hard-hats"]
-        },
-        {
-          "id": "t-no-hat-tie",
-          "name": "Working at the ladder without a hard hat",
-          "severity": "danger",
-          "teaching": "People work above you, and things can fall. Put on your hard hat first.",
-          "rule": {
-            "type": "require-before",
-            "step": "t-hat-on",
-            "before": "t-tie"
-          },
-          "sources": ["hard-hats"]
-        },
         {
           "id": "t-bad-ladder",
           "name": "Setting up a ladder with a bent rung",
@@ -894,18 +858,6 @@
           "critical": true
         },
         {
-          "id": "t-no-hat",
-          "name": "Working at the ladder without a hard hat",
-          "severity": "danger",
-          "teaching": "People work above you, and things can fall. Put on your hard hat first.",
-          "rule": {
-            "type": "require-before",
-            "step": "t-hat-on",
-            "before": "t-foot-out"
-          },
-          "sources": ["hard-hats"]
-        },
-        {
           "id": "t-loose-crate",
           "name": "Moving a crate that is not strapped on",
           "severity": "danger",
@@ -916,18 +868,6 @@
             "before": "t-deliver"
           },
           "sources": ["hand-truck"]
-        },
-        {
-          "id": "t-blocked-way",
-          "name": "Moving a load on a way that is not clear",
-          "severity": "danger",
-          "teaching": "With a load in front of you, you cannot see what lies on the floor. Clear the way first.",
-          "rule": {
-            "type": "require-before",
-            "step": "t-clear",
-            "before": "t-deliver"
-          },
-          "sources": ["tidy"]
         }
       ]
     },
