@@ -119,6 +119,7 @@ describe('what a study model does', () => {
       done: false,
       message: 'The piston is inside. Make the old petrol engine transparent or cut it open first.',
     })
+    expect(world.perform('inspect:engine-cams').message).toContain('The cams are inside.')
     expect(world.perform('inspect:engine-barrel').done).toBe(true)
     expect(world.value('engine', 'part')).toBe('barrel')
     expect(world.perform('choose.view.transparent:engine').message).toMatch(/clear like glass/)
