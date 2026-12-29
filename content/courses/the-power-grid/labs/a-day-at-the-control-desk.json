@@ -16,7 +16,7 @@
     "room": "grid-control",
     "bay": "control-room"
   },
-  "goal": "All numbers on the boards are made up. Do parts 1 to 4 in order. The model of the transformer stands on its own stand, the grid board is on the wall of the control room, and the relay panel is in the relay room.\n\n1. *Look inside.* Cut the transformer open. Look closely at the part that moves the connection to another turn of the high voltage coil. Then set the step whose text tells how the heat leaves the tank.\n2. *The evening peak.* Go to the grid board and set the hour to 18. The river is high, so run the hydro plant at 300 megawatts. Set the other plants so that the frequency is between 59.95 and 60.05 hertz. Then set them so that no line would be over its limit if any one line failed, and keep the frequency where it is. Read the board with the data logger.\n3. *A line out.* Set the hour to 20 and take the north line out of service. First bring every line to its limit or below. Then bring the frequency back between 59.95 and 60.05 hertz.\n4. *Two relays.* Go to the relay room and put the fault far down the line. Set relay B to start at 300 amperes. Then set the dial of relay A so that A waits more than 0.35 seconds longer than B. Read the panel with the data logger.",
+  "goal": "All numbers on the boards are made up. Do parts 1 to 4 in order. The model of the transformer stands on its own stand, the grid board is on the wall of the control room, and the relay panel is in the relay room.\n\n1. *Look inside.* Cut the transformer open. Look closely at the part that moves the connection to another turn of the high voltage coil. Then set the step whose text tells how the heat leaves the tank.\n2. *The evening peak.* Go to the grid board and set the hour to 18. The river is high, so run the hydro plant at 300 megawatts. Set the other plants so that the frequency is between 59.95 and 60.05 hertz. Then set the plants so that no line would be over its limit if any one line failed, and keep the frequency where it is. The hydro plant may come down now. The lines on this board carry less than the one in the lesson, so a plan from the lesson need not hold here. Read the board with the data logger.\n3. *A line out.* Set the hour to 20 and take the north line out of service. First bring every line to its limit or below. Then bring the frequency back between 59.95 and 60.05 hertz.\n4. *Two relays.* Go to the relay room and put the fault far down the line. Set relay B to start at 300 amperes. Then set the dial of relay A so that A waits more than 0.35 seconds longer than B. Read the panel with the data logger.",
   "materials": [
     {
       "id": "transformer",
@@ -137,7 +137,7 @@
         },
         {
           "id": "hold-n1",
-          "instruction": "Now set them so that no line would be over its limit if any one line failed, and keep the frequency where it is.",
+          "instruction": "Now set the plants, the hydro plant included, so that no line would be over its limit if any one line failed, and keep the frequency where it is.",
           "action": "set",
           "target": "board",
           "check": {
@@ -153,15 +153,32 @@
         },
         {
           "id": "log-peak",
-          "instruction": "Read the board with the data logger.",
+          "instruction": "Read the board with the data logger, with the frequency still between 59.95 and 60.05 hertz.",
           "action": "measure",
           "target": "board",
           "with": "logger",
           "check": {
-            "type": "done"
+            "type": "range",
+            "property": "frequency",
+            "min": 59.95,
+            "max": 60.05,
+            "unit": "Hz"
           },
           "hint": "Take the logger with you to the board.",
-          "feedback": "Hold the logger to the board to write its readings down."
+          "feedback": "Hold the logger to the board to write its readings down. The frequency has to be between 59.95 and 60.05 hertz when you do.",
+          "given": [
+            {
+              "target": "board",
+              "check": {
+                "type": "range",
+                "property": "if-one-fails",
+                "min": 0,
+                "max": 100,
+                "unit": "%"
+              },
+              "feedback": "In the worst case a line would be over its limit. Set the plants again, then read the board."
+            }
+          ]
         }
       ]
     },
@@ -248,7 +265,8 @@
             "value": "far"
           },
           "hint": "The fault is one of the settings of the panel.",
-          "feedback": "A far fault lies behind relay B."
+          "feedback": "A far fault lies behind relay B.",
+          "stays": true
         },
         {
           "id": "b-start",
@@ -261,7 +279,8 @@
             "value": 300
           },
           "hint": "The start current of each relay is a setting of its own.",
-          "feedback": "300 amperes is above what the customers draw there, and far below the fault."
+          "feedback": "300 amperes is above what the customers draw there, and far below the fault.",
+          "stays": true
         },
         {
           "id": "a-margin",
