@@ -1,10 +1,10 @@
 # Review of Line work and substations
 
 - Verdict: passed
-- Fingerprint: 6b9992bfbc158aac
+- Fingerprint: a374dd290e377575
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/715#issuecomment-8193454943
+- Owner sign-off: missing for the changes of #1294
 
 ## Points
 
@@ -28,9 +28,9 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No line worker has read the course.
-- `content:lint` says that a learner can pass with no right answer about poles and cables. It can wait.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 
 ## Later changes
 
 - 2026-12-29: points of [#1221](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1221) were fixed. In the lab `a-line-to-make-safe` and the task `check-line-task`, taking off the ground, the locks or the tags before all are clear is a new danger, and the line has to be back in service at the end. In the task, both decide that the test is not passed, and so do missing gear, a line without a ground and a wrong card about the crew. The goal says so. It also says that a real detector is tried again after the test, and why that is not possible here. Each wrong move was played. A wrong card that is taken off again costs nothing in the task. The order of clear, ground and tags was compared with the text of 29 CFR 1926.961. The questions `brief-missing` and `check-better` are new, and the home-hours were worked out again. The check has a floor for each of its three skills. The task was played in order, without each of its steps, and with each pair of neighboring steps swapped. The right way costs nothing. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. Safety content changed, so the owner has to sign it.
+- 2026-12-29: points of [#1294](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1294) were fixed. In the task `check-line-task`, opening the breaker before the detector was tried on the live line is a new alarm. It costs one step and does not decide. Played: never tried, tried after the alarm, tried twice, the storm cards first, and the breaker opened again at the end. It fires only when the detector was not tried. The part on poles, cables and transformers now has a floor of 0.4, so the small task alone does not reach it. The task and one question do. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code at the level independent, not again in a browser. The cited pages were not opened again. Safety content changed, so the owner has to sign it again.

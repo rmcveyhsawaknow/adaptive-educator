@@ -1,10 +1,10 @@
 # Review of Measurement and hand tools
 
 - Verdict: passed
-- Fingerprint: f2b61d1fe4224c12
+- Fingerprint: b96b7eecdad97d63
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/53#issuecomment-8193456176
+- Owner sign-off: missing for the changes of #1294
 
 ## Points
 
@@ -34,7 +34,6 @@
 
 - No tradesperson has read the course. Their view on gloves, the jaws of the vise and pilot holes would help most.
 - A learner can miss two of the three questions on protective gear in the first assessment and still pass, with 7 of 9. A floor now asks for one of them. The second check has no floor for protective gear.
-- In the joint to nail in the assessment, a blow on the side board joins the boards in the room, but it does not count. The goal names the end board.
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 
@@ -47,3 +46,4 @@
 - 2026-12-29: points of [#1165](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1165) were fixed. In the lab `build-a-box` and the task `nail-a-joint`, the hammer goes on the end board that the vise holds. In the lab, a blow on a loose end 1 or end 2 is stopped, and the lab still ends. A blow on side 1 no longer sets off an alarm, and it does not count as nailing. In the task, hammering before the vise holds the board decides that the test is not passed, and so do missing nails. The goal says so. Each was played. The summary of the check gives the right number of questions. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. Safety content changed, so the owner has to sign it.
 - 2026-12-29: points of [#1226](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226) were fixed. The goal of the lab `build-a-box` now says which end comes first, which board the vise holds, and on which board the hammer is used. Someone who only follows the goal finishes without a stop, which was played. A blow on a loose side 2 is still stopped. The points about a loose side 1 and the check for square need a change in the room and are in [#1178](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1178). Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. Safety content changed, so the owner has to sign it.
 - 2026-12-29: the rooms of the workshop changed for [#1178](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1178). In `build-a-box`, the last joint now comes out a little crooked, and the goal and the feedback of `check-square` tell the learner to tap side 2 and check again. Played from the goal only: one tap after the measurement, two or three blows before it, a measurement before nailing, and no tap at all. A square box always ends the lab, and a crooked one never does. The room now refuses the hammer when nothing is in the vise. This closes the points about the loose side 1 and the check for square. The labs and tasks were played in order. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. Safety content changed under #1226, so the owner has to sign it. This edit changed no safety sentence.
+- 2026-12-29: points of [#1294](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1294) were fixed. In the task `nail-a-joint`, the hammer on the side board is now stopped with an alarm that says where it belongs. It does not decide. Played with the end board, the side board or nothing in the vise, with an unchecked hammer, and after the nails. No blow on the side board nails the joint any more, and the learner can go on and pass. When everything before the nails is done, the alarm costs nothing. Before that, it costs the next open step, also when it is done later. This can wait. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code at the level independent, not again in a browser. The cited pages were not opened again. Safety content changed, so the owner has to sign it again.

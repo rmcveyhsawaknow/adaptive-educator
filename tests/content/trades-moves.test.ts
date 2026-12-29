@@ -1760,7 +1760,7 @@ describe('what was still untrue or unnoticed (#1294)', () => {
     world.pointAt('test-side')
     const hit = world.actionsFor('test-side').find(({ deed }) => deed.action === 'use')!
     world.perform(hit.id)
-    expect(task!.alarm?.name).toBe('Using the hammer on the wrong board')
+    expect(task!.alarm?.name).toBe('Using the hammer on the side board')
     task!.goOn()
     attempt('drive-nails')
     expect(task!.dangers).toEqual([])

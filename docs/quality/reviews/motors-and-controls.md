@@ -1,10 +1,10 @@
 # Review of Motors and controls
 
-- Verdict: passed
-- Fingerprint: 3a97888f2d2cc52d
+- Verdict: changes needed
+- Fingerprint: 00f61e63be9b9889
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/711#issuecomment-8193454511
+- Owner sign-off: missing for the changes of #1294
 
 ## Points
 
@@ -28,9 +28,9 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No electrician or mechanic has read the course.
-- `content:lint` says that a learner can pass with no right answer about how motors turn. It can wait.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 
 ## Later changes
 
 - 2026-12-29: points of [#1221](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1221) were fixed. In the lab `it-does-not-hold`, the overload dial has to be right at the end, and touching the dial before the start button was tried is a new danger. In the task `check-contact-task`, reaching in without the lock, the try or the test now decides that the test is not passed, and so does the bad part. The goal says so. The room keeps the lock on while the panel is open. The dial may be set before or after the repair. The check has a floor for each of its three skills. The task was played in order, without each of its steps, and with each pair of neighboring steps swapped. The right way costs nothing. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. Safety content changed, so the owner has to sign it.
+- 2026-12-29: points of [#1294](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1294) were looked at. The step “Look closely: did anything move?” is gone from the lab `it-does-not-hold` and the task `check-contact-task`. The alarm “Reaching in without trying the start button” now looks at the press itself. It stays silent when start was pressed after the power was off, also when the press comes after the meter or with the panel open. It fires when nobody pressed start, or when the power was on again after the press. This needs the change of [#1298](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1298) in the engine. **One point is open, so the verdict is “changes needed”:** the goal of the lab names neither the look if it is safe to work nor the look into the open panel. Someone who works in the order of the goal repairs the conveyor, and nothing after the test counts. The lab does not say why. The goal of the task names both looks. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code at the level independent, not again in a browser. The cited pages were not opened again. Safety content changed, so the owner has to sign it again.
