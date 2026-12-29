@@ -31,6 +31,7 @@ import {
 import { coverageSchema, type Coverage } from './coverage.ts'
 import {
   exampleSchema,
+  courseFieldsSchema,
   fieldSchema,
   industrySchema,
   needSchema,
@@ -93,7 +94,7 @@ type Path = readonly PropertyKey[]
 type Report = (file: string, path: Path, message: string) => void
 
 const layout =
-  'Files belong in subjects/<id>.json, skills/<subject>.json, banks/<id>.json, wings/<id>.json, journeys/<id>.json, pathways/<id>.json, models/<id>.json, fields/<id>.json, industries/<id>.json, need/<id>.json, courses/<id>/course.json, courses/<id>/{lessons,labs,assessments,examples}/<id>.json or a media/ folder beside them'
+  'Files belong in subjects/<id>.json, skills/<subject>.json, banks/<id>.json, wings/<id>.json, journeys/<id>.json, pathways/<id>.json, models/<id>.json, fields/<id>.json, fields/courses/<course>.json, industries/<id>.json, need/<id>.json, courses/<id>/course.json, courses/<id>/{lessons,labs,assessments,examples}/<id>.json or a media/ folder beside them'
 
 const mediaFile = /^(banks|wings|journeys|models|courses\/[^/]+)\/media\/.+$/
 
@@ -178,6 +179,8 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     return entry
   }
   const courses = new Map<string, Course>()
+  /** The fields that a course names in a file of its own. */
+  const courseFields = new Map<string, string[]>()
 
   for (const file of [...files.keys()].sort()) {
     const state = /^standards\/states\/([^/]+)\.json$/.exec(file)
@@ -190,6 +193,12 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     if (coverage) {
       const counts = read(file, coverageSchema, coverage[1])
       if (counts) library.coverage.set(coverage[1], counts)
+      continue
+    }
+    const linked = /^fields\/courses\/([^/]+)\.json$/.exec(file)
+    if (linked) {
+      const links = read(file, courseFieldsSchema, linked[1])
+      if (links) courseFields.set(linked[1], links.fields)
       continue
     }
     // Reference lists of standards codes. They have their own format and owner (#44).
@@ -348,8 +357,28 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
   }
 
   checkFields(library, files, report)
+  linkCourses(library, courseFields, files, report)
   checkCoverage(library, report)
   return { library, problems }
+}
+
+/** Adds each course to the fields it names, so that both ways of writing the link read the same. */
+function linkCourses(
+  { fields }: ContentLibrary,
+  links: ReadonlyMap<string, readonly string[]>,
+  files: ReadonlyMap<string, string>,
+  report: Report,
+) {
+  for (const [course, named] of links) {
+    const file = `fields/courses/${course}.json`
+    if (!files.has(`courses/${course}/course.json`)) report(file, ['id'], `There is no course "${course}"`)
+    named.forEach((id, i) => {
+      if (!files.has(`fields/${id}.json`)) report(file, ['fields', i], `There is no fields/${id}.json`)
+      const field = fields.get(id)
+      if (field && !field.courses?.includes(course))
+        fields.set(id, { ...field, courses: [...(field.courses ?? []), course] })
+    })
+  }
 }
 
 /** Fields, industries, need and examples name each other by id. A file that did not parse still counts as there. */
@@ -371,7 +400,7 @@ function checkFields(library: ContentLibrary, files: ReadonlyMap<string, string>
     })
   }
   const allRead =
-    [...files.keys()].filter((file) => file.startsWith('fields/')).length === library.fields.size
+    [...files.keys()].filter((file) => /^fields\/[^/]+$/.test(file)).length === library.fields.size
   for (const id of library.industries.keys()) {
     const from = [...library.fields.values()].filter(({ industries }) => industries.includes(id))
     if (from.length < 2 && allRead)

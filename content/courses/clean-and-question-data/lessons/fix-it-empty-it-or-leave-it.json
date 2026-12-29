@@ -1,0 +1,293 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "fix-it-empty-it-or-leave-it",
+  "title": "Fix it, empty it or leave it",
+  "summary": "Decide what to do with a strange value, and on what evidence.",
+  "skills": ["computing.data-work.repair-record"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-code",
+        "type": "choice",
+        "skills": ["computing.data-work.profile-table"],
+        "prompt": "What is wrong with 999 as a sign for “no value”?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It takes up more room than other numbers.",
+            "feedback": "That is not the problem."
+          },
+          {
+            "id": "b",
+            "text": "The computer adds it up like a true value."
+          },
+          {
+            "id": "c",
+            "text": "It is not a valid number.",
+            "feedback": "It is. That is the problem."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does a spreadsheet do with a number?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A number that is a code changes every sum and every average.",
+        "difficulty": 2.4,
+        "sources": ["sheets-paper"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "95 minutes",
+      "body": "Row 58 of the table says: 95 minutes late. All other trips that week were at most 12 minutes late. A coworker says: “An outlier. I will delete it.” Would you?"
+    },
+    {
+      "id": "causes",
+      "type": "text",
+      "title": "Strange is not wrong",
+      "body": "A strange value can have different reasons. A guide in a medical journal names four:\n\n- **an error:** somebody typed it wrong, or a device failed\n- **a true extreme:** it was really like this\n- **a true normal value:** your expectation was wrong\n- **no idea:** nobody can find out\n\nOnly the first one is a reason to change something. In row 58, it had snowed all day. Three other buses on that road were just as late.",
+      "sources": ["cleaning"]
+    },
+    {
+      "id": "decide",
+      "type": "image",
+      "title": "Three things to do",
+      "image": {
+        "src": "media/decide.svg",
+        "alt": "Is the value possible? No: correct it if the true value is known, or else empty the cell. Yes: leave it if the source agrees, or else correct it."
+      },
+      "body": "So there are three things that you can do: *correct* it, *delete* it, or *leave* it.\n\n- An **impossible** value never stays. Correct it if you know the true one. If not, empty the cell.\n- A **possible** value stays, unless you have evidence against it.\n- Often only one cell is bad, and not the whole row. Then keep the row.",
+      "sources": ["cleaning"]
+    },
+    {
+      "id": "evidence",
+      "type": "text",
+      "title": "What counts as evidence",
+      "body": "What counts as **evidence**? The driver’s sheet, a second table, a photo, the person who typed it in. “It looks too high” is a reason to check, and not a reason to change.\n\nAnd what about filling an empty cell with the average? The column looks complete then, but it has too little spread. Whoever reads it thinks that you know more than you do. An empty cell is honest.",
+      "sources": ["missing", "cleaning"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Three findings in the table. The largest bus holds 80 people. (a) 412 riders, and the driver’s sheet says 42. (b) 84 riders, and the driver’s note says “very full, some children on laps”. (c) −45 riders, and the sheet is lost.",
+      "work": [
+        "(a) is impossible, and the true value is known: correct it to 42.",
+        "(b) is above 80, but the note explains it: leave it.",
+        "(c) is impossible, and nobody knows the true value: empty the cell."
+      ],
+      "answer": "Correct, leave, empty. Each decision has its evidence.",
+      "sources": ["cleaning"]
+    },
+    {
+      "id": "try-decide",
+      "type": "check",
+      "title": "What do you do with it?",
+      "item": {
+        "id": "snow-day",
+        "type": "choice",
+        "skills": ["computing.data-work.repair-record"],
+        "prompt": "A trip is 70 minutes late. The next largest delay on this day is 15. The police report names an accident on that road at that hour. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Leave the value, and note why."
+          },
+          {
+            "id": "b",
+            "text": "Delete the row, because it spoils the average.",
+            "feedback": "It is true, and it belongs to the average."
+          },
+          {
+            "id": "c",
+            "text": "Change it to 15, the largest normal value.",
+            "feedback": "Then you make up a value."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Is there evidence against it, or for it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The value is strange and true. If it changes the average a lot, show the result with and without it.",
+        "difficulty": 2.9,
+        "sources": ["cleaning"]
+      },
+      "others": [
+        {
+          "id": "empty-cell",
+          "type": "choice",
+          "skills": ["computing.data-work.repair-record"],
+          "prompt": "A bus has a filling of 130 liters. Its tank holds 90, and nobody kept the bill. What do you do with the value?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Change it to 90, the most that is possible.",
+              "feedback": "You do not know that it was full."
+            },
+            {
+              "id": "b",
+              "text": "Leave it as it is, because nobody can prove it wrong.",
+              "feedback": "The size of the tank proves it."
+            },
+            {
+              "id": "c",
+              "text": "Empty the cell, and keep the rest of the row."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Is it possible? Is the true value known?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is impossible, and the true value is unknown. The date and the bus in that row are still good.",
+          "difficulty": 2.4,
+          "sources": ["cleaning"]
+        },
+        {
+          "id": "twin-rows",
+          "type": "choice",
+          "skills": ["computing.data-work.repair-record"],
+          "prompt": "Two rows agree in bus, line, day and delay. But they have different trip numbers. The plan shows that this bus made this trip twice that day. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Delete one of them, because they are doubles.",
+              "feedback": "The plan shows two trips."
+            },
+            {
+              "id": "b",
+              "text": "Leave both, because they are two trips."
+            },
+            {
+              "id": "c",
+              "text": "Put them together, with twice the delay.",
+              "feedback": "That would make up a trip."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is one row, and how many trips were there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Rows that look alike are not always doubles. What decides is what one row stands for.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "try-spread",
+      "type": "check",
+      "title": "What it does to the numbers",
+      "item": {
+        "id": "fill-mean",
+        "type": "choice",
+        "skills": ["computing.data-work.repair-record"],
+        "prompt": "Of 100 delays, 30 are missing. A coworker fills them with the average of the other 70. What happens to the column?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The average changes, and the spread stays the same.",
+            "feedback": "It is the other way round."
+          },
+          {
+            "id": "b",
+            "text": "The average stays the same, and the spread gets smaller."
+          },
+          {
+            "id": "c",
+            "text": "Nothing, because the average is the best guess.",
+            "feedback": "Thirty equal values change something."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do 30 equal values in the middle do to the spread?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Thirty values sit exactly in the middle. So the column looks more even than the trips really were.",
+        "difficulty": 2.9,
+        "sources": ["missing"]
+      },
+      "others": [
+        {
+          "id": "with-without",
+          "type": "numeric",
+          "skills": ["computing.data-work.repair-record"],
+          "prompt": "Five delays: 4, 6, 5, 5 and 80 minutes. The 80 is true. What is the average with it?",
+          "answer": 20,
+          "unit": "min",
+          "hints": [
+            {
+              "text": "Add all five.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4 + 6 + 5 + 5 + 80 = 100, and 100 ÷ 5 = 20. Without it, it is 5. Report both.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "This is without the 80."
+            },
+            {
+              "answer": 25,
+              "feedback": "Divide by 5, not by 4."
+            }
+          ]
+        },
+        {
+          "id": "mean-moves",
+          "type": "numeric",
+          "skills": ["computing.data-work.repair-record"],
+          "prompt": "Nine trips have an average delay of 6 minutes. One more trip was typed in as 60 minutes, and the sheet says 6. By how many minutes does the average of all ten fall when you correct it?",
+          "answer": 5.4,
+          "unit": "min",
+          "hints": [
+            {
+              "text": "The sum falls by 54. By how much does the average fall?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With the mistake: (54 + 60) ÷ 10 = 11.4. Corrected: (54 + 6) ÷ 10 = 6. The difference is 5.4.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 54,
+              "feedback": "This is by how much the sum falls."
+            },
+            {
+              "answer": 6,
+              "feedback": "This is the new average."
+            },
+            {
+              "answer": 11.4,
+              "feedback": "This is the average with the mistake."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You have changed some cells. In a month, somebody asks: “Why does the table say 42?” Will you still know? Next is “Leave a trail”."
+    }
+  ]
+}

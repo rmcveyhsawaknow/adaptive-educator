@@ -1,0 +1,291 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-gets-in-and-how-far",
+  "title": "Who gets in, and how far?",
+  "summary": "Choose logins that a stolen password can’t open, and walls that keep an intruder in one room.",
+  "skills": ["computing.security.layers"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-layer",
+        "type": "choice",
+        "skills": ["computing.security.layers"],
+        "prompt": "Why do you put several layers one behind the other?",
+        "options": [
+          {
+            "id": "a",
+            "text": "because one layer alone is always useless",
+            "feedback": "One is better than none."
+          },
+          {
+            "id": "b",
+            "text": "because each one fails at some time"
+          },
+          {
+            "id": "c",
+            "text": "because the law asks for five of them",
+            "feedback": "The number is not what counts."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happens when the first one fails?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If one fails, the next one is still there.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "P@ssw0rd2!",
+      "body": "“P@ssw0rd1!” has a capital letter, digits and special characters. In March, everybody has to change it. Then it is called “P@ssw0rd2!”. The rules are kept, and the account is no safer at all. What do experts say today?"
+    },
+    {
+      "id": "pass",
+      "type": "text",
+      "title": "Long, single, and not on a list",
+      "body": "NIST turned the old advice around:\n\n- **Length** counts. A password that stands alone should have at least 15 characters. A few words in a row are easy to remember.\n- *No* forced mix of characters, and *no* change by the calendar. Change it when there is a sign that it has been stolen.\n- Refuse passwords that are on lists of common or stolen ones.\n- Allow **password managers**, so that each account can have a password of its own.",
+      "sources": ["nist-pass"]
+    },
+    {
+      "id": "mfa",
+      "type": "text",
+      "title": "The second factor",
+      "body": "A **second factor** is something that a thief of passwords doesn’t have: a code from an app, or a key that you plug in or that sits in your phone.\n\nBut they are not equally strong. If you *type* a code, you can also type it into a false page. NIST says that such codes don’t resist phishing. A security key or a **passkey** checks for itself whether the page is the right one. On a false page, it stays silent.",
+      "sources": ["nist-pass"]
+    },
+    {
+      "id": "zones",
+      "type": "text",
+      "title": "Walls inside",
+      "body": "And if someone gets in after all? In a flat network, each device sees each other one: the visitor’s phone sees the server. So divide it into **zones**: guests, office, server. Between the zones stands a **firewall** with short rules. The best last rule is: *what is not allowed is forbidden.*\n\nThen a problem on a laptop stays a problem on a laptop."
+    },
+    {
+      "id": "update",
+      "type": "text",
+      "title": "Updates",
+      "body": "Updates belong here as well. As soon as a company publishes an update, everyone can learn that there was a hole. From then on, those who haven’t installed it are in more danger than the day before. So let them come by themselves where nothing can break, and test them quickly where something can.",
+      "sources": ["csf-small", "cisa-four"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Brook & Lane wants to make the remote login safer. Three offers: (a) a new password each month, (b) a code by text message, (c) a security key for each of the 12 people at 30 dollars. What do you choose?",
+      "work": [
+        "(a) People make small changes, and a stolen password still works for weeks. NIST advises against it.",
+        "(b) Better than a password alone. But a code can be typed into a false page.",
+        "(c) 12 × 30 = 360 dollars. The key does not work on a false page."
+      ],
+      "answer": "(c). If the money is not there yet, take (b) today. Any second factor is better than none.",
+      "sources": ["nist-pass"]
+    },
+    {
+      "id": "try-login",
+      "type": "check",
+      "title": "A login that holds",
+      "item": {
+        "id": "best-login",
+        "type": "choice",
+        "skills": ["computing.security.layers"],
+        "prompt": "Which login resists a false page best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a security key"
+          },
+          {
+            "id": "b",
+            "text": "a password with 20 characters",
+            "feedback": "You can type it into the false page."
+          },
+          {
+            "id": "c",
+            "text": "a password and a code that you type in",
+            "feedback": "You can type both into the false page."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one can’t a person type into the wrong page?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It checks the address of the page itself. So a person who is fooled can’t give anything away.",
+        "difficulty": 2.9,
+        "sources": ["nist-pass"]
+      },
+      "others": [
+        {
+          "id": "which-password",
+          "type": "choice",
+          "skills": ["computing.security.layers"],
+          "prompt": "Which rule for passwords fits the advice of NIST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Change it every 60 days.",
+              "feedback": "People then only change the last digit."
+            },
+            {
+              "id": "b",
+              "text": "At least 15 characters if it stands alone."
+            },
+            {
+              "id": "c",
+              "text": "Use a capital letter, a digit and a sign.",
+              "feedback": "This mix is no longer asked for."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What makes a password hard to guess and easy to remember?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Length helps more than strange signs.",
+          "difficulty": 2.4,
+          "sources": ["nist-pass"]
+        },
+        {
+          "id": "reuse",
+          "type": "choice",
+          "skills": ["computing.security.layers"],
+          "prompt": "Someone uses the same long password for the office and for a forum. The forum is robbed. What does the length help now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It protects the office, because nobody can guess a long one.",
+              "feedback": "The thief has it, however long it is."
+            },
+            {
+              "id": "b",
+              "text": "It protects the forum.",
+              "feedback": "The forum has been robbed already."
+            },
+            {
+              "id": "c",
+              "text": "Nothing, because the thief may have the whole password."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Does a thief have to guess it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A stolen password works at each door where it fits. So use another one for each account, and a second factor.",
+          "difficulty": 3.4,
+          "sources": ["nist-pass"]
+        }
+      ]
+    },
+    {
+      "id": "try-zones",
+      "type": "check",
+      "title": "Walls inside",
+      "item": {
+        "id": "firewall-rule",
+        "type": "choice",
+        "skills": ["computing.security.layers"],
+        "prompt": "A firewall has two rules. 1: The office may reach the server. 2: All else is forbidden. The front-door camera is in the zone “guests”. Who can reach the server?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the office and the camera",
+            "feedback": "The camera is not in the office zone."
+          },
+          {
+            "id": "b",
+            "text": "nobody",
+            "feedback": "Rule 1 lets the office in."
+          },
+          {
+            "id": "c",
+            "text": "only the office"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "In which zone is the camera? Does a rule name it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Whatever isn’t named falls under the last rule.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "paths-flat",
+          "type": "numeric",
+          "skills": ["computing.security.layers"],
+          "prompt": "In a flat network, a stranger on one laptop can reach all other 24 devices. After dividing it into zones, a laptop reaches 3 devices. How many fewer devices are in danger from this laptop?",
+          "answer": 21,
+          "unit": "devices",
+          "hints": [
+            {
+              "text": "Subtract.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "24 − 3 = 21.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 3,
+              "feedback": "These are still in danger."
+            }
+          ]
+        },
+        {
+          "id": "printer-zone",
+          "type": "choice",
+          "skills": ["computing.security.layers"],
+          "prompt": "Guests and office people should use the same printer, but guests should see nothing else. What is the best way?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Put the guests into the office zone, and trust them not to look.",
+              "feedback": "Then they would see all of it."
+            },
+            {
+              "id": "b",
+              "text": "Allow the guests only the printer, by a rule of its own."
+            },
+            {
+              "id": "c",
+              "text": "Put the printer on the internet.",
+              "feedback": "Then the whole world would reach it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How large does the door for the guests have to be?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One narrow rule for one purpose. All else stays forbidden.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The walls are good. Still, on Sunday night, something strange happens. Would anyone notice? Next is “Something is not right”."
+    }
+  ]
+}

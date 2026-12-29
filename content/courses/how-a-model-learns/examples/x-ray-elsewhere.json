@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "x-ray-elsewhere",
+  "title": "Does it work in the next hospital?",
+  "industry": "healthcare",
+  "skills": ["computing.models.train-test"],
+  "scenario": "A model for X-rays is right in 90% of the cases in the hospital where it was built. Half of its hints come from the lungs, and work everywhere. The other half come from the machines of this hospital. In other places, these are no better than a coin.",
+  "input": {
+    "ask": "How many of 1,000 patients come from other hospitals?",
+    "options": [
+      {
+        "label": "None",
+        "result": 900,
+        "familiar": 900,
+        "says": "At home, the test told the truth."
+      },
+      {
+        "label": "200",
+        "result": 860,
+        "familiar": 900,
+        "says": "The first errors that nobody expected."
+      },
+      {
+        "label": "500",
+        "result": 800,
+        "familiar": 900,
+        "says": "Twice as many errors as the test promised."
+      },
+      {
+        "label": "All 1,000",
+        "result": 700,
+        "familiar": 900,
+        "says": "Three times as many errors, and the program is just as sure of itself."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Patients judged rightly",
+    "unit": "patients"
+  },
+  "method": {
+    "name": "Test in each place",
+    "about": "90% at home. 70% elsewhere, where half of the hints are only a guess."
+  },
+  "familiar": {
+    "name": "Trust the test at home",
+    "about": "90% everywhere."
+  },
+  "leavesOut": [
+    "The 70% are made up. In a real study, the loss was different from hospital to hospital.",
+    "New machines change the pictures as well.",
+    "Doctors look at the X-rays, too."
+  ],
+  "numbers": "made-up"
+}

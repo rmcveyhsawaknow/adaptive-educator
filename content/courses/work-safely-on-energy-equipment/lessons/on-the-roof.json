@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "on-the-roof",
+  "title": "On the roof and up the tower",
+  "summary": "Choose protection against falls, set up a ladder, and work out if a harness has enough room below it.",
+  "skills": ["practical.energy-work.height-and-weather"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A short job on a roof",
+      "body": "On December 29, 2017, the owner of a solar company in California stood on the roof of a warehouse. He wanted to take a photo of the work. He was 59 and knew roofs well. But he was alone, and near him was a skylight without a cover. He fell about 40 feet through it and died.",
+      "sources": ["face"]
+    },
+    {
+      "id": "first",
+      "type": "text",
+      "title": "What comes first",
+      "body": "His company had rules: nobody alone on the roof, and 10 feet away from skylights. The job was short, so it did not seem to count. The rules count most on short jobs.\n\nThe safest fall is one that cannot happen. This is a good order to ask:\n\n1. Can the work be done on the ground?\n2. Can a rail or a strong cover be put up? It protects everyone and needs no skill.\n3. If not, who wears which harness, and where is it tied?",
+      "sources": ["face", "cfr-28"]
+    },
+    {
+      "id": "heights",
+      "type": "text",
+      "title": "4, 6 and 24",
+      "body": "From which height is protection a duty in the US? In most service work, from 4 feet. In construction, from 6 feet. A skylight counts as a hole. And new fixed ladders of more than 24 feet, as in a turbine, need a system that catches a fall.",
+      "sources": ["cfr-28", "osha-solar"]
+    },
+    {
+      "id": "ladder",
+      "type": "image",
+      "title": "A quarter out, three feet up",
+      "image": {
+        "src": "media/ladder.svg",
+        "alt": "A ladder on a house. Its foot is 4 feet from the wall. It is 16 feet from the foot to the roof edge, and the rails go 3 feet higher."
+      },
+      "body": "To get on the roof, you need a ladder that cannot slip:\n\n- Its foot stands out from the wall by about **a quarter** of its length up to the edge. Here: 16 ÷ 4 = 4 feet.\n- Its rails go up at least **3 feet above** the edge, so that you can hold on when you step off.\n- Its locks are closed, and its top is tied.\n- It stands on firm, level ground, far from power lines. Near live parts, its rails must not conduct.\n- Climb with your face to it and with both hands free. Tools and panels come up another way.",
+      "sources": ["cfr-ladder", "osha-solar"]
+    },
+    {
+      "id": "clearance",
+      "type": "image",
+      "title": "Is there enough room?",
+      "image": {
+        "src": "media/clearance.svg",
+        "alt": "Below the ring on the back: free fall 4 feet, lanyard stretches 3.5, harness shifts 1, ring to soles 5, safety 2. Here the anchor is level with the ring."
+      },
+      "body": "A **harness** with a **lanyard**, a short line, does not stop you at once. First you fall freely. US rules allow 6 feet at most. Then the lanyard stretches and slows you down, over 3.5 feet at most. The harness shifts on your body. And your feet hang about 5 feet below the ring on your back. Add 2 feet to be safe.\n\nThis sum is the **clearance**. Measure it down from the *ring on your back*, as you stand at the edge. If the anchor is higher than the ring, do not measure from the anchor, because you would count room that you do not have. With less room than the sum, you can hit the ground before the lanyard has stopped you.\n\nThe free fall is not always the length of the lanyard. If the anchor is level with the ring on your back, it is. If the anchor is at your *feet*, about 5 feet come on top. Then a 4-foot lanyard gives 9 feet, more than the rules allow.",
+      "sources": ["otm", "cfr-140"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "An anchor is level with the ring on the worker’s back, 14 feet above the ground. The lanyard is 4 feet long. Is there enough room?",
+      "work": [
+        "With the anchor level with the ring, the free fall is as long as the lanyard: 4 feet.",
+        "4 + 3.5 + 1 + 5 + 2 = 15.5 feet are needed.",
+        "There are only 14 feet.",
+        "With a 2-foot lanyard: 2 + 3.5 + 1 + 5 + 2 = 13.5 feet."
+      ],
+      "answer": "No, not with the 4-foot lanyard. With a 2-foot one, it is just enough. Better still is a line that is too short to reach the edge.",
+      "sources": ["otm"]
+    },
+    {
+      "id": "try-clear",
+      "type": "check",
+      "title": "Room to stop",
+      "item": {
+        "id": "clear-sum",
+        "type": "numeric",
+        "skills": ["practical.energy-work.height-and-weather"],
+        "prompt": "The free fall is 5 feet. How many feet of clearance does this worker need below the ring? Use the other four lengths from the picture.",
+        "image": {
+          "src": "media/clearance.svg",
+          "alt": "Below the ring on the back: free fall 4 feet, lanyard stretches 3.5, harness shifts 1, ring to soles 5, safety 2. Here the anchor is level with the ring."
+        },
+        "answer": 16.5,
+        "unit": "ft",
+        "hints": [
+          {
+            "text": "Change only the first length.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 + 3.5 + 1 + 5 + 2 = 16.5 feet.",
+        "difficulty": 2.9,
+        "sources": ["otm"],
+        "mistakes": [
+          {
+            "answer": 15.5,
+            "feedback": "This is with 4 feet of free fall."
+          },
+          {
+            "answer": 14.5,
+            "feedback": "Did you leave out the 2 feet to be safe?"
+          },
+          {
+            "answer": 11.5,
+            "feedback": "Did you leave out the 5 feet from the ring to the soles?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "ladder-foot",
+          "type": "numeric",
+          "skills": ["practical.energy-work.height-and-weather"],
+          "prompt": "A ladder is 20 feet long from its foot to the edge of the roof. How many feet from the wall does its foot stand?",
+          "answer": 5,
+          "unit": "ft",
+          "hints": [
+            {
+              "text": "Which part of the length is it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A quarter of 20 is 5 feet.",
+          "difficulty": 2.4,
+          "sources": ["cfr-ladder"],
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "This is for 16 feet."
+            },
+            {
+              "answer": 3,
+              "feedback": "This is how far the rails go above the edge."
+            },
+            {
+              "answer": 80,
+              "feedback": "Divide by 4."
+            }
+          ]
+        },
+        {
+          "id": "max-free",
+          "type": "numeric",
+          "skills": ["practical.energy-work.height-and-weather"],
+          "prompt": "The anchor is level with the ring, 13 feet above the ground. How many feet of free fall can a worker have there at most? Use the other four lengths from the picture.",
+          "image": {
+            "src": "media/clearance.svg",
+            "alt": "Below the ring on the back: free fall 4 feet, lanyard stretches 3.5, harness shifts 1, ring to soles 5, safety 2. Here the anchor is level with the ring."
+          },
+          "answer": 1.5,
+          "unit": "ft",
+          "hints": [
+            {
+              "text": "What is left for the free fall?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3.5 + 1 + 5 + 2 = 11.5. And 13 − 11.5 = 1.5 feet.",
+          "difficulty": 3.4,
+          "sources": ["otm"],
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "With 4 feet, 15.5 feet would be needed."
+            },
+            {
+              "answer": 6,
+              "feedback": "This is the most that the rules allow anywhere. Is there room for it here?"
+            },
+            {
+              "answer": 3.5,
+              "feedback": "Did you leave out the 2 feet to be safe?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anchor",
+      "type": "text",
+      "title": "What holds you",
+      "body": "A harness is only as good as what holds it. The **anchor** has to bear 5,000 pounds for each person, or be planned by a qualified person. A gutter or the rail of a solar panel is not an anchor. Tie in above you if you can. If the anchor is off to the side, you **swing** like a pendulum and can hit a wall.\n\nLook at the harness before each shift. If it has caught a fall, take it out of use at once.",
+      "sources": ["cfr-140", "otm"]
+    },
+    {
+      "id": "rescue",
+      "type": "text",
+      "title": "After the fall",
+      "body": "A person who hangs in a harness can lose consciousness within minutes, because blood collects in the legs. So the crew needs a **rescue plan** before anyone goes up: who gets the person down, with what, and how fast. Waiting for the fire department is often too slow. This is also why nobody works up there alone.",
+      "sources": ["otm", "cfr-140", "ttu"]
+    },
+    {
+      "id": "try-protect",
+      "type": "check",
+      "title": "Choose the protection",
+      "item": {
+        "id": "skylight",
+        "type": "choice",
+        "skills": ["practical.energy-work.height-and-weather"],
+        "prompt": "Two people will clean panels for 20 minutes on a flat roof, 12 feet up. The panels are 5 feet from an open skylight. What is the best plan?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Let one watch the skylight and call out a warning.",
+            "feedback": "A call does not stop a fall."
+          },
+          {
+            "id": "b",
+            "text": "Tied to a roof anchor, fix a strong cover over the skylight first."
+          },
+          {
+            "id": "c",
+            "text": "Tie both harnesses to the frame of the panels.",
+            "feedback": "A panel frame is not an anchor."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What works even if both forget about it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A cover protects everyone, and nobody has to remember it. It is fixed, marked, and bears at least twice the load that can come on it. The edge of the roof needs its own protection.",
+        "difficulty": 2.9,
+        "sources": ["face", "cfr-28", "otm"]
+      },
+      "others": [
+        {
+          "id": "which-anchor",
+          "type": "choice",
+          "skills": ["practical.energy-work.height-and-weather"],
+          "prompt": "To which of these may a worker tie a harness?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the gutter at the edge",
+              "feedback": "It bends under a hand."
+            },
+            {
+              "id": "b",
+              "text": "the long metal rail that carries the panels",
+              "feedback": "It is made for panels, not for a fall."
+            },
+            {
+              "id": "c",
+              "text": "a roof anchor made for 5,000 pounds"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one is made to catch a person?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "An anchor has to hold a falling person, and that takes far more than their weight.",
+          "difficulty": 2.4,
+          "sources": ["cfr-140"]
+        },
+        {
+          "id": "no-plan",
+          "type": "choice",
+          "skills": ["practical.energy-work.height-and-weather"],
+          "prompt": "A crew has harnesses, good anchors and enough clearance. “If someone falls, we call 911. They come in about 25 minutes.” What is missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A way to get the person down fast"
+            },
+            {
+              "id": "b",
+              "text": "A second harness for each person",
+              "feedback": "One good harness is enough."
+            },
+            {
+              "id": "c",
+              "text": "Nothing, because the harness holds",
+              "feedback": "It holds, but hanging in it is dangerous."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What happens while the person hangs there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A person can lose consciousness within minutes in a harness. So call 911, and use your own rescue plan at once.",
+          "difficulty": 3.4,
+          "sources": ["otm", "cfr-140"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You are safely on the roof. Then clouds come up in the west. Next is “Read the sky”."
+    }
+  ]
+}

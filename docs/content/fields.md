@@ -12,7 +12,19 @@ course, pathway  <--courses, pathways--  field  --industries-->  industry  <--in
                                            +------ need numbers find both by these codes ------+
 ```
 
-Write a link in one place only. The app finds the way back: a course card in `index.json` names its fields. The links to courses are in the field, because a change to a course file would ask for a new review of the course. Whoever writes a course or a pathway adds its id to the fields it belongs to.
+Write a link in one place only. The app finds the way back: a course card in `index.json` names its fields. The links to courses are outside the course folder, because a change there would ask for a new review of the course.
+
+Whoever writes a course names its fields in a file of its own, `content/fields/courses/<course-id>.json`. Two teams then never change the same file:
+
+```json
+{
+  "$schema": "../../../src/schema/json/course-fields.schema.json",
+  "id": "the-power-grid",
+  "fields": ["energy", "electrical-engineering"]
+}
+```
+
+Older courses are listed under `courses` in the fields. Both ways read the same, and one is enough. Do not add to those lists. Whoever writes a pathway adds its id to `pathways` of the fields it belongs to.
 
 The app reads all fields, industries and numbers from one file, `content/fields.json`, which the build makes.
 
@@ -28,7 +40,7 @@ The app reads all fields, industries and numbers from one file, `content/fields.
 | `jobs` | `{ "code": "17-2051", "title": "Civil Engineers", "level": "professional" }`. `level` is `technician`, `professional` or `researcher`. The code is the six-digit SOC code, without the `.00` of O*NET |
 | `days` | One typical working day for each level that has a job, and for no other |
 | `industries` | Fields only. Industries it leads to, the main one first |
-| `courses`, `pathways` | Fields only. Ids of the courses and pathways that belong to it |
+| `courses`, `pathways` | Fields only. Ids of the pathways and older courses that belong to it. A new course has [a file of its own](#how-they-are-joined) |
 | `naics` | Industries only. NAICS codes such as `"3254"`, or a range such as `"31-33"` |
 
 At least two fields have to lead to every industry.
