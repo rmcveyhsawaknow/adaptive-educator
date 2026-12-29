@@ -17,7 +17,9 @@ Every third-party file or package shipped with the app is listed here with its l
 | File or folder | Author | License | Source | Changes made |
 | --- | --- | --- | --- | --- |
 | `src/env/places/land.ts` | Natural Earth | Public domain | https://www.naturalearthdata.com/ (1:110m land, version 4.1.0), through the package world-atlas 2.0.2 | Simplified, rounded and turned into an SVG path |
+| `content/models/media/address-globe/` | Natural Earth | Public domain | https://www.naturalearthdata.com/, through `src/env/places/land.ts` | Bent around a ball and simplified again for slow devices |
 | `content/courses/cities-and-planet/media/mercator.svg`, `equal-earth.svg` | Natural Earth | Public domain | https://www.naturalearthdata.com/, through `src/env/places/land.ts` | Drawn in two map projections, with labels |
+| `content/courses/places-and-people/media/`: `continents.svg`, `countries.svg`, `letters-countries.svg`, `letters-land.svg`, `letters-sea.svg`, `oceans.svg`, `three-scales.svg` | Natural Earth | Public domain | https://www.naturalearthdata.com/, through `src/env/places/land.ts` | World map with names, letters or numbers |
 | `src/env/places/layer-data.ts`, cities | Natural Earth | Public domain | https://www.naturalearthdata.com/ (1:10m populated places) | Kept cities with a million people or more, with rounded coordinates and numbers and without names |
 | `src/env/places/layer-data.ts`, plates | Peter Bird (2003), as GeoJSON by Hugo Ahlenius, Nordpil | ODC-By 1.0 | https://github.com/fraxen/tectonicplates, from https://doi.org/10.1029/2001GC000252 | Joined small plates to large ones, simplified and turned into SVG paths |
 | `src/env/places/layer-data.ts`, climates | F. Rubel, K. Brugger, K. Haslinger and I. Auer (2017), in the package kgcpy 1.1.8 by CWRU SDLE Lab | BSD-3-Clause, notice below | https://github.com/cwru-sdle/kgcpy, from https://doi.org/10.1127/metz/2016/0816 | Reduced to five main climates in cells of 2 degrees |

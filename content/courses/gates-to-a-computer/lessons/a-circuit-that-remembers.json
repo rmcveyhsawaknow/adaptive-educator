@@ -1,0 +1,312 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-circuit-that-remembers",
+  "title": "A circuit that remembers",
+  "summary": "Explain how gates in a loop keep a bit, and how a clock keeps order.",
+  "skills": ["engineering.computer.memory-state"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-sum",
+        "type": "numeric",
+        "skills": ["engineering.computer.logic-numbers"],
+        "prompt": "A register has 4 bits, for numbers from 0 to 15. You add 9 and 9. Which number does it show?",
+        "answer": 2,
+        "hints": [
+          {
+            "text": "18 does not fit into 4 bits.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$18 - 16 = 2$.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 18,
+            "feedback": "Four bits end at 15."
+          },
+          {
+            "answer": 3,
+            "feedback": "After 15 comes 0. So take 16 away."
+          },
+          {
+            "answer": 15,
+            "feedback": "It does not stop at its end."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "And then?",
+      "body": "The sensors shout “too fast”, and the circuit closes the gates. The machine gets slower. Now the sensors say “all is well”. Should the gates open again, all alone, while nobody knows what went wrong? They must stay closed until a person has looked. So the circuit must *remember*."
+    },
+    {
+      "id": "loop-pic",
+      "type": "image",
+      "title": "Bite your own tail",
+      "image": {
+        "src": "media/loop.svg",
+        "alt": "An OR gate. One input is the signal too fast. The output trip also leads back to the second input."
+      },
+      "body": "Gates have no memory. But lead the output back to the input, and something new happens. As long as nothing was too fast, both inputs are 0, and “trip” is 0. Then “too fast” becomes 1 for a moment. Now “trip” is 1, and it feeds itself. It stays 1, even when “too fast” goes back to 0. The bit is caught."
+    },
+    {
+      "id": "latch-pic",
+      "type": "image",
+      "title": "Set and reset",
+      "image": {
+        "src": "media/nor-latch.svg",
+        "alt": "Two NOR gates. Reset and set lead into one gate each. The output of each gate leads back to an input of the other. Q is the output of the gate with reset."
+      },
+      "body": "But this loop never lets go. A better circuit has two NOR gates that hold each other. It is called a **set-reset latch**.\n\n- A 1 at *set* makes Q = 1.\n- A 1 at *reset* makes Q = 0.\n- With both at 0, Q keeps its last value. It *remembers*, as long as it has power.\n\nNever give both a 1 at the same time. Then the two outputs no longer say opposite things. And if both let go at once, nobody can say which one wins.",
+      "sources": ["latch", "seq"]
+    },
+    {
+      "id": "kinds",
+      "type": "text",
+      "title": "Now, or also before?",
+      "body": "So there are two kinds of circuits. In a **combinational** circuit, the output depends only on the inputs *now*. An adder is one. In a **sequential** circuit, it also depends on what happened *before*. What such a circuit remembers is called its **state**.",
+      "sources": ["seq"]
+    },
+    {
+      "id": "try-latch",
+      "type": "check",
+      "title": "Does it remember?",
+      "item": {
+        "id": "latch-hold",
+        "type": "choice",
+        "skills": ["engineering.computer.memory-state"],
+        "prompt": "A set-reset latch gets these inputs, one after the other: set, nothing, reset, nothing. What does Q show at the four moments?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1, 1, 0, 0"
+          },
+          {
+            "id": "b",
+            "text": "1, 0, 0, 0",
+            "feedback": "With no input, the latch keeps its value."
+          },
+          {
+            "id": "c",
+            "text": "1, 1, 0, 1",
+            "feedback": "After a reset, the 0 is kept."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "“Nothing” means: keep the last value.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Set makes 1, and it stays. Reset makes 0, and it stays.",
+        "difficulty": 2.9,
+        "sources": ["latch"]
+      },
+      "others": [
+        {
+          "id": "comb-seq",
+          "type": "choice",
+          "skills": ["engineering.computer.memory-state"],
+          "prompt": "Which of these needs a circuit with *memory*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a lamp that is on when two switches differ",
+              "feedback": "The switches alone decide. An XOR gate is enough."
+            },
+            {
+              "id": "b",
+              "text": "a button that turns a lamp on, and off again at the next push"
+            },
+            {
+              "id": "c",
+              "text": "an adder for two numbers",
+              "feedback": "The sum depends only on the two numbers."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "When does the same input lead to different outputs?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The same push does different things. So the circuit must know whether the lamp is on.",
+          "difficulty": 2.4,
+          "sources": ["seq"]
+        },
+        {
+          "id": "no-memory-row",
+          "type": "choice",
+          "skills": ["engineering.computer.memory-state"],
+          "prompt": "You write the truth table of the first loop: OR with its output led back. For the row “too fast = 0”, what must you write for “trip”?",
+          "options": [
+            {
+              "id": "a",
+              "text": "0",
+              "feedback": "This is only true if there was no trip before."
+            },
+            {
+              "id": "b",
+              "text": "1",
+              "feedback": "This is only true if there was a trip before."
+            },
+            {
+              "id": "c",
+              "text": "It depends on what was before."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Go through both cases: “trip” was 0, or it was 1.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With 0 at the input, the loop keeps its old value. So a plain truth table can’t describe it. This is how you know that a circuit has memory.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "type": "text",
+      "title": "One clock for all",
+      "body": "In a large circuit, signals arrive at different times. Some have a longer way through more gates. If each part stored its value whenever it liked, there would be chaos. So one **clock** beats time for all: 0, 1, 0, 1.\n\nA **flip-flop** listens only at one moment, when the clock goes from 0 to 1. At this moment its output Q takes the value of its input D. For the rest of the time it is deaf.",
+      "sources": ["latch", "seq"]
+    },
+    {
+      "id": "wave",
+      "type": "image",
+      "title": "Look only at the beat",
+      "image": {
+        "src": "media/flip-flop.svg",
+        "alt": "Clock, D and Q over time. At each rise of the clock, Q takes the value of D. Between two rises, D changes several times, but Q stays."
+      },
+      "body": "The dashed lines mark the moments when the clock rises. Follow D and Q. Between the lines, D may do what it wants. Only its value *at the line* counts.\n\nFour flip-flops side by side, with one clock, hold a number of four bits. This is a **register**. You will meet it again in the processor.",
+      "sources": ["latch"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The output of a flip-flop leads through a NOT gate back to its input D. At the start Q is 0. What do you see at Q?",
+      "work": [
+        "Q is 0, so D is 1.",
+        "The clock rises: Q becomes 1. Now D is 0.",
+        "The clock rises again: Q becomes 0. Now D is 1.",
+        "And so on."
+      ],
+      "answer": "Q changes at each beat: 0, 1, 0, 1. It needs two beats for one round, so it is half as fast as the clock. You have made a counter with one bit."
+    },
+    {
+      "id": "try-flip",
+      "type": "check",
+      "title": "Watch the clock",
+      "item": {
+        "id": "divide-clock",
+        "type": "numeric",
+        "skills": ["engineering.computer.memory-state"],
+        "prompt": "A clock beats 32,768 times a second. A flip-flop with a NOT gate halves this number. How many such stages in a row bring it down to one beat a second?",
+        "answer": 15,
+        "unit": "stages",
+        "hints": [
+          {
+            "text": "Halve again and again, and count. Or which power of 2 is it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$2^{15} = 32{,}768$. Such a crystal ticks in many quartz watches.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 16384,
+            "feedback": "This is after one stage."
+          },
+          {
+            "answer": 14,
+            "feedback": "$2^{14} = 16{,}384$. One more is needed."
+          },
+          {
+            "answer": 16,
+            "feedback": "$2^{16} = 65{,}536$. That is one too many."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "edge-only",
+          "type": "choice",
+          "skills": ["engineering.computer.memory-state"],
+          "prompt": "Q of a flip-flop is 0, and D is 0. Between two rises of the clock, D goes to 1 and back to 0. What does Q do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It goes to 1 and stays there.",
+              "feedback": "The flip-flop was deaf at that moment."
+            },
+            {
+              "id": "b",
+              "text": "It goes to 1 and back to 0.",
+              "feedback": "Then it would follow D all the time."
+            },
+            {
+              "id": "c",
+              "text": "It stays 0."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "When does a flip-flop listen?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only the value at the rise of the clock counts. There, D was 0.",
+          "difficulty": 2.4,
+          "sources": ["seq"]
+        },
+        {
+          "id": "slow-path",
+          "type": "numeric",
+          "skills": ["engineering.computer.memory-state"],
+          "prompt": "Between two registers, a signal runs through 8 gates in a row. Each needs 0.5 billionths of a second. Leave out all else. How many *billion* times a second can the clock beat at most?",
+          "answer": 0.25,
+          "unit": "billion",
+          "hints": [
+            {
+              "text": "The next beat may only come when the signal has arrived.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$8 \\times 0.5 = 4$ billionths of a second for one beat. $1 \\div 4 = 0.25$ billion beats a second.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "This is the time for one beat. Turn it into beats a second."
+            },
+            {
+              "answer": 2,
+              "feedback": "This would be for one gate only."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “One state at a time”. How a machine knows what it is doing."
+    }
+  ]
+}

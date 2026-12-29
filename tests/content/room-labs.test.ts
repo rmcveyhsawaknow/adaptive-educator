@@ -377,6 +377,134 @@ Object.assign(LABS, {
   },
 } satisfies typeof LABS)
 
+const grid = (bay: string) => ({
+  environment: { kind: 'science' as const, room: 'grid-control' as const, bay },
+})
+Object.assign(LABS, {
+  'a small grid through a day': {
+    ...grid('control-room'),
+    lab: lab(
+      [logger, material('map', 'grid-board')],
+      [
+        step('night-steam', 'set', 'map', { check: equals('steam', 310) }),
+        step('night-hydro', 'set', 'map', { check: equals('hydro', 100) }),
+        read('night', 'map', { check: range('frequency', 59.95, 60.05) }),
+        step('evening', 'set', 'map', { check: equals('hour', 18) }),
+        step('evening-hydro', 'set', 'map', { check: equals('hydro', 240) }),
+        step('evening-steam', 'set', 'map', { check: equals('steam', 300) }),
+        step('evening-gas', 'set', 'map', { check: equals('gas', 400) }),
+        read('peak', 'map', {
+          check: range('frequency', 59.95, 60.05),
+          given: [
+            { target: 'map', feedback: 'A line would be too full.', check: range('if-one-fails', 0, 100) },
+          ],
+        }),
+        step('lost', 'set', 'map', { check: equals('line-out', 'north-city') }),
+        step('holds', 'inspect', 'map', { check: equals('is-overloaded', false) }),
+      ],
+    ),
+  },
+  'two policies for one region': {
+    ...grid('planning-desk'),
+    lab: lab(
+      [logger, material('region', 'region-planner', { values: { 'harm-per-ton': 100 } })],
+      [
+        read('before', 'region', { check: range('emissions', 5000, 5200) }),
+        step('price', 'set', 'region', { check: equals('policy', 'carbon-price') }),
+        step('level', 'set', 'region', { check: equals('carbon-price', 20) }),
+        read('priced', 'region', { check: range('emissions', 2400, 2600) }),
+        step('limit', 'set', 'region', { check: equals('policy', 'emission-limit') }),
+        step('most', 'set', 'region', { check: equals('limit', 2500) }),
+        read('limited', 'region', { check: range('bill', 35, 36) }),
+        step('kept', 'inspect', 'region', { check: equals('limit-met', true) }),
+      ],
+    ),
+  },
+  'relays that let the right breaker open': {
+    ...grid('relay-room'),
+    lab: lab(
+      [logger, material('relays', 'relay-panel')],
+      [
+        step('b-setting', 'set', 'relays', { check: equals('setting-b', 300) }),
+        step('a-dial', 'set', 'relays', { check: equals('dial-a', 0.15) }),
+        step('far', 'set', 'relays', { check: equals('fault', 'far') }),
+        read('times', 'relays', { check: range('margin', 0.3, 0.6) }),
+        step('only-b', 'inspect', 'relays', { check: equals('is-selective', true) }),
+        step('near', 'set', 'relays', { check: equals('fault', 'near') }),
+        step('fast', 'inspect', 'relays', { check: range('cleared', 0, 0.7) }),
+      ],
+    ),
+  },
+  'a line made safe to work on': {
+    ...grid('substation-yard'),
+    lab: lab(
+      [
+        ...['hard-hat', 'face-shield', 'insulating-gloves'].map((id) => material(id)),
+        material('detector', 'voltage-detector'),
+        material('line', 'line-bay'),
+      ],
+      [
+        ...['hard-hat', 'face-shield', 'insulating-gloves'].map((id) => step(id, 'wear', id)),
+        step('live', 'measure', 'line', { with: 'detector', check: equals('line-voltage', 138) }),
+        step('breaker', 'set', 'line', { check: equals('breaker', 'open') }),
+        step('isolators', 'set', 'line', { check: equals('isolators', 'open') }),
+        step('tags', 'set', 'line', { check: equals('tags', 'on') }),
+        step('dead', 'measure', 'line', { with: 'detector', check: equals('line-voltage', 0) }),
+        step('ground', 'set', 'line', { check: equals('ground', 'closed') }),
+        step('safe', 'inspect', 'line', { check: equals('safe-to-work', true) }),
+      ],
+    ),
+  },
+} satisfies typeof LABS)
+
+const GARMENTS = [
+  'shoe-covers',
+  'hair-net',
+  'face-mask',
+  'coverall',
+  'clean-boots',
+  'goggles',
+  'clean-gloves',
+]
+Object.assign(LABS, {
+  'a batch of tablets, from dressing to the decision': {
+    environment: { kind: 'science', room: 'cleanroom', bay: 'gowning-room' },
+    lab: lab(
+      [
+        ...GARMENTS.map((id) => material(id)),
+        material('sink', 'hand-sink'),
+        material('press', 'tablet-press', { values: { 'powder-density': 48 } }),
+        material('tray', 'sample-tray'),
+        material('scale', 'tablet-scale'),
+        material('jaws', 'hardness-tester'),
+        material('bath', 'dissolution-tester'),
+        material('record', 'batch-record'),
+      ],
+      [
+        ...GARMENTS.slice(0, 2).map((id) => step(id, 'wear', id)),
+        step('wash', 'set', 'sink', { check: range('seconds', 20, 60) }),
+        ...GARMENTS.slice(2).map((id) => step(id, 'wear', id)),
+        step('depth', 'set', 'press', { check: range('fill', 10.2, 10.6) }),
+        step('force', 'set', 'press', { check: range('force', 7, 12) }),
+        step('speed', 'set', 'press', { check: range('speed', 20, 50) }),
+        step('run', 'switch-on', 'press'),
+        step('sample', 'use', 'press', { with: 'tray' }),
+        step('weigh', 'measure', 'scale', {
+          with: 'tray',
+          check: range('average', 475, 525),
+          given: [
+            { target: 'scale', feedback: 'The weights differ too much.', check: range('outside', 0, 2) },
+          ],
+        }),
+        step('break', 'measure', 'jaws', { with: 'tray', check: range('hardness', 70, 120) }),
+        step('time', 'set', 'bath', { check: equals('minutes', 30) }),
+        step('dissolve', 'measure', 'bath', { with: 'tray', check: range('dissolved', 80, 100) }),
+        step('sign', 'set', 'record', { check: equals('decision', 'release') }),
+      ],
+    ),
+  },
+} satisfies typeof LABS)
+
 const research = (bay: string) => ({
   environment: { kind: 'science' as const, room: 'research-lab' as const, bay },
 })
@@ -430,6 +558,41 @@ Object.assign(LABS, {
         read('dark', 'box', { check: range('absorbance', 0.46, 0.48) }),
         step('light', 'place', 'lamp', { to: 'bench' }),
         read('red', 'bench', { check: range('line-4', 20, 20.2) }),
+      ],
+    ),
+  },
+  'finding and correcting a drift': {
+    ...research('entrance'),
+    lab: lab(
+      [
+        material('filter', 'laser-goggles'),
+        logger,
+        material('bench', 'photon-bench', { values: { drift: 100 } }),
+      ],
+      [
+        step('eyes', 'wear', 'filter'),
+        step('source', 'switch-on', 'bench'),
+        read('zero', 'bench', { check: range('detector-2', 100, 200) }),
+        step('quarter', 'set', 'bench', { check: equals('phase', 90) }),
+        read('side', 'bench', { check: range('detector-2', 800, 900) }),
+        step('screw', 'set', 'bench', { check: range('trim', -120, -80) }),
+        step('back', 'set', 'bench', { check: equals('phase', 0) }),
+        step('many', 'set', 'bench', { check: equals('rate', 'ten-thousand') }),
+        read('dark', 'bench', {
+          check: range('detector-2', 0, 100),
+          given: [{ target: 'bench', check: range('path-error', -20, 20), feedback: 'Turn the screw.' }],
+        }),
+      ],
+    ),
+  },
+  'a key and a listener': {
+    ...research('photons'),
+    lab: lab(
+      [logger, material('link', 'key-bench', { values: { listener: 1 } })],
+      [
+        step('link', 'switch-on', 'link'),
+        read('errors', 'link', { check: range('error-rate', 18, 32) }),
+        step('decide', 'set', 'link', { check: equals('decision', 'throw-it-away') }),
       ],
     ),
   },

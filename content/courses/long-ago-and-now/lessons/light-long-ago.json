@@ -1,0 +1,235 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "light-long-ago",
+  "title": "Light long ago",
+  "summary": "See how an oil lamp made light.",
+  "skills": ["social-studies.history.past-present"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "place": {
+    "variant": "long-ago-and-now",
+    "bay": "light-room"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-year",
+        "type": "choice",
+        "skills": ["social-studies.history.timeline"],
+        "prompt": "One toy is from 1960. One is from 1990. Which one came first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the toy from 1960"
+          },
+          {
+            "id": "b",
+            "text": "the toy from 1990",
+            "feedback": "1990 is a bigger number. It came later."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which number is smaller?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1960 is less than 1990.",
+        "difficulty": -2.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "It is dark",
+      "transcript": "It is dark. You push a switch, and there is light. How did a child in Rome get light 2,000 years ago?"
+    },
+    {
+      "id": "whole",
+      "type": "scene",
+      "title": "An old lamp",
+      "cue": "show",
+      "target": "oil-lamp",
+      "model": "oil-lamp",
+      "view": "complete",
+      "step": "empty",
+      "body": "This is a lamp from long ago. It is made of clay. It has two holes. Can you find them?",
+      "sources": ["rumble-lamp", "asm-lamp"]
+    },
+    {
+      "id": "fill",
+      "type": "scene",
+      "title": "Put in oil",
+      "cue": "show",
+      "target": "oil-lamp",
+      "model": "oil-lamp",
+      "view": "cutaway",
+      "step": "fill",
+      "body": "Someone pours oil into the hole on top. The oil lies in the lamp.",
+      "sources": ["asm-lamp", "rumble-lamp"]
+    },
+    {
+      "id": "soak",
+      "type": "scene",
+      "title": "Up the wick",
+      "cue": "show",
+      "target": "oil-lamp",
+      "model": "oil-lamp",
+      "view": "cutaway",
+      "step": "soak",
+      "body": "A string lies in the oil. It is called a wick. The oil goes up the wick. It is like a paper towel in water.",
+      "sources": ["usgs-climb"]
+    },
+    {
+      "id": "light",
+      "type": "scene",
+      "title": "A small light",
+      "cue": "show",
+      "target": "oil-lamp",
+      "model": "oil-lamp",
+      "view": "cutaway",
+      "step": "light",
+      "body": "A small flame burns at the end. It uses up the oil. A flame is hot. Only a grown-up lights a lamp.",
+      "sources": ["rumble-lamp"]
+    },
+    {
+      "id": "both",
+      "type": "image",
+      "title": "Then and now",
+      "image": {
+        "src": "media/then-now-light.svg",
+        "alt": "Two pictures. Long ago: an oil lamp with a flame. Now: a light bulb."
+      },
+      "body": "What is **different**? Long ago, people used oil and a flame. Now we use a bulb. What is the **same**? We still want light in the dark.",
+      "sources": ["rumble-lamp", "si-bulb"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What is the same about the old lamp and your lamp at home?",
+      "work": ["The old lamp has oil. My lamp has a plug.", "Both are for the dark."],
+      "answer": "Both give light."
+    },
+    {
+      "id": "try-lamp",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "what-burned",
+        "type": "choice",
+        "skills": ["social-studies.history.past-present"],
+        "prompt": "What did people put into this lamp so that it could burn?",
+        "options": [
+          {
+            "id": "a",
+            "text": "milk",
+            "feedback": "Milk does not burn like that."
+          },
+          {
+            "id": "b",
+            "text": "oil"
+          },
+          {
+            "id": "c",
+            "text": "a battery",
+            "feedback": "No one had batteries 2,000 years ago."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "They poured it into the hole on top.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The lamp burned oil.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "which-old-light",
+          "type": "choice",
+          "skills": ["social-studies.history.past-present"],
+          "prompt": "Which one did people use in Rome 2,000 years ago?",
+          "image": {
+            "src": "media/then-now-light-n.svg",
+            "alt": "1: an oil lamp of clay with a flame. 2: a glass light bulb."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "2",
+              "feedback": "A light bulb needs power from a wire."
+            },
+            {
+              "id": "b",
+              "text": "1"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one burns oil?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Number 1 is an oil lamp. It has a flame.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "same-light",
+          "type": "choice",
+          "skills": ["social-studies.history.past-present"],
+          "prompt": "What is the *same* for a child in Rome long ago and for you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It gets dark at night."
+            },
+            {
+              "id": "b",
+              "text": "You both turn on a switch.",
+              "feedback": "There were no switches in Rome."
+            },
+            {
+              "id": "c",
+              "text": "You both fill a lamp with oil.",
+              "feedback": "Do you do that at home?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Look for a thing that did not change.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It got dark then, and it gets dark now. How we make light is what changed.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Would you like to read a book by the light of one small flame?"
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Count the lamps in your home. What would you do with no power for one night?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you make an old lamp work."
+    }
+  ]
+}

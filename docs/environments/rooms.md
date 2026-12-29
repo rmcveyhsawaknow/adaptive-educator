@@ -12,13 +12,15 @@ A lesson, lab or assessment can go somewhere else than its course, with the same
 "place": { "room": "field-station", "bay": "stream-bank" }
 ```
 
-| `room`          | What it is                                                       | Guide                                     |
-| --------------- | ---------------------------------------------------------------- | ----------------------------------------- |
-| `workshop`      | The shop of the trades                                           | [The workshop](workshop.md)               |
-| `science-lab`   | Benches for chemistry, circuits, motion and more                 | [The science lab](science-lab.md)         |
-| `field-station` | Outdoors: a meadow, a stream, soil, a rock face and a survey     | [The field station](field-station.md)     |
-| `test-hall`     | Rigs for materials, structures, water, air, machines and control | [The engineering test hall](test-hall.md) |
-| `research-lab`  | Instruments for chemistry, light, motion, DNA and microbes       | [The research lab](research-lab.md)       |
+| `room`          | What it is                                                       | Guide                                      |
+| --------------- | ---------------------------------------------------------------- | ------------------------------------------ |
+| `workshop`      | The shop of the trades                                           | [The workshop](workshop.md)                |
+| `science-lab`   | Benches for chemistry, circuits, motion and more                 | [The science lab](science-lab.md)          |
+| `field-station` | Outdoors: a meadow, a stream, soil, a rock face and a survey     | [The field station](field-station.md)      |
+| `test-hall`     | Rigs for materials, structures, water, air, machines and control | [The engineering test hall](test-hall.md)  |
+| `research-lab`  | Instruments for chemistry, light, motion, DNA and microbes       | [The research lab](research-lab.md)        |
+| `grid-control`  | A power grid to balance, a region to plan, relays and a yard     | [The grid control center](grid-control.md) |
+| `cleanroom`     | Dressing in order, a tablet press and a bench that tests tablets | [The cleanroom](cleanroom.md)              |
 
 Keep the `kind` that fits the work. It still decides which rules and reviews a course needs, such as the safety sign-off of a trade course.
 

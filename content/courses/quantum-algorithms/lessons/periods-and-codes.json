@@ -1,0 +1,308 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "periods-and-codes",
+  "title": "Periods and codes",
+  "summary": "Explain how finding a period can split a number, and what this means for codes.",
+  "skills": ["science.quantum.find-periods"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 19,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-gain",
+        "type": "choice",
+        "skills": ["science.quantum.quantum-search"],
+        "prompt": "A list becomes 100 times as long. How many more rounds does Grover’s search need?",
+        "options": [
+          {
+            "id": "a",
+            "text": "100 times as many",
+            "feedback": "The rounds grow with the root of the length."
+          },
+          {
+            "id": "b",
+            "text": "10 times as many"
+          },
+          {
+            "id": "c",
+            "text": "just as many",
+            "feedback": "It does grow, but slowly."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Take the root.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The root of 100 is 10.",
+        "difficulty": 2.7,
+        "sources": ["grover"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One way is easy",
+      "body": "Multiply 53 by 61 with pencil and paper. It takes a minute. Now go backward: which two numbers give 3,233? Why is this so much harder?"
+    },
+    {
+      "id": "codes",
+      "type": "text",
+      "title": "A lock made of primes",
+      "body": "Many codes on the internet use exactly this. In one common kind, your browser gets a public number, which is the product of two huge primes. Whoever can split it can break the code. For the numbers in use today, no known way finishes in any useful time on an ordinary computer.",
+      "sources": ["post-quantum"]
+    },
+    {
+      "id": "clock",
+      "type": "image",
+      "title": "Numbers in a circle",
+      "image": {
+        "src": "media/clock.svg",
+        "alt": "A circle of four numbers with arrows: 1, 7, 4, 13, and back to 1. In the middle: times 7, less 15s."
+      },
+      "body": "Now for something that seems to have nothing to do with it. Start with 1, and multiply by 7 again and again. Whenever you pass 15, keep only the *remainder* after dividing by 15. You get 1, 7, 4, 13, 1, 7, 4, 13, and so on. The numbers go around in a circle. The length of the circle is the **period**. Here, it is 4.",
+      "sources": ["shor"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How does the period 4 split the number 15?",
+      "work": [
+        "Take half of the period: 2 steps. After 2 steps, the number was 4.",
+        "Go one down and one up: 3 and 5.",
+        "See which factor each of them shares with 15: 3 and 5. Here, these are the numbers themselves. With larger numbers, they are not."
+      ],
+      "answer": "15 = 3 · 5. The last step, the largest common factor of two numbers, is easy for any computer.",
+      "sources": ["shor"]
+    },
+    {
+      "id": "conditions",
+      "type": "text",
+      "title": "If it fails, try again",
+      "body": "It does not always work at the first try. If the period is odd, you can’t halve it. If the number after half of the period is one less than the number to split, you only get trivial factors. Then start again with another number than 7. And if the new start number already shares a factor with the number to split, you are done: you have found a factor.",
+      "sources": ["shor"]
+    },
+    {
+      "id": "quantum",
+      "type": "text",
+      "title": "The quantum step",
+      "body": "For a small number, you can write down the circle. For the numbers in real codes, the circle is far too long for any ordinary computer. This is the *only* step for the quantum computer. It makes a mix of all steps at once. Then it lets the parts meet, so that only results that fit the period add up. All others cancel. This is **Shor’s algorithm**.",
+      "sources": ["shor", "hope-hype"]
+    },
+    {
+      "id": "today",
+      "type": "text",
+      "title": "What it means for codes",
+      "body": "Is the internet broken, then? Not today. It would take a very large machine that corrects its own errors, and nobody has one yet. Experts expect it in a few years, or in a few decades. But some people may store secret data now and read them later. So NIST published three new standards for codes in 2024. They rest on other problems, for which no fast quantum method is known. NIST asks companies to change over now.",
+      "sources": ["post-quantum", "shor"]
+    },
+    {
+      "id": "try-period",
+      "type": "check",
+      "title": "Find the period",
+      "item": {
+        "id": "period-21",
+        "type": "numeric",
+        "skills": ["science.quantum.find-periods"],
+        "prompt": "Start with 1, and multiply by 2 again and again. Keep the remainder after dividing by 21. How long is the period?",
+        "answer": 6,
+        "unit": "steps",
+        "hints": [
+          {
+            "text": "After 16 comes 32, and 32 − 21 = 11. Go on until you are back at 1.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1, 2, 4, 8, 16, 11, and then 1 again. These are 6 steps.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 5,
+            "feedback": "Count the step back to 1, too."
+          },
+          {
+            "answer": 7,
+            "feedback": "The 1 at the end belongs to the next round."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "period-easy",
+          "type": "numeric",
+          "skills": ["science.quantum.find-periods"],
+          "prompt": "A row of remainders goes 1, 3, 9, 7, 1, 3, 9, 7, 1, and so on. How long is the period?",
+          "answer": 4,
+          "unit": "steps",
+          "hints": [
+            {
+              "text": "How many steps are there from one 1 to the next?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "After 4 steps, the row is back at 1.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "Count the steps, and not the numbers with both ones."
+            },
+            {
+              "answer": 9,
+              "feedback": "This is the largest number in the row."
+            }
+          ]
+        },
+        {
+          "id": "period-hard",
+          "type": "numeric",
+          "skills": ["science.quantum.find-periods"],
+          "prompt": "You want to split 247. With 7 as the start, the period is 12. After 6 steps, the remainder is 77. What is the larger of the two factors?",
+          "answer": 19,
+          "hints": [
+            {
+              "text": "Go one down and one up from 77. Which factor does each share with 247?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One down and one up: 76 and 78. With 247, 76 shares the factor 19, and 78 shares the factor 13.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 13,
+              "feedback": "This is the smaller one."
+            },
+            {
+              "answer": 78,
+              "feedback": "Which factor does 78 share with 247?"
+            },
+            {
+              "answer": 76,
+              "feedback": "Which factor does 76 share with 247?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-codes",
+      "type": "check",
+      "title": "Codes",
+      "item": {
+        "id": "codes-odd",
+        "type": "choice",
+        "skills": ["science.quantum.find-periods"],
+        "prompt": "With a certain start number, the period is 5. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Start again with another number."
+          },
+          {
+            "id": "b",
+            "text": "Take 2.5 steps.",
+            "feedback": "There are only whole steps."
+          },
+          {
+            "id": "c",
+            "text": "Give up: this number can’t be split.",
+            "feedback": "Another start number may have an even period."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What do you need the period for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You need half of the period, and 5 has no whole half. Another start number may work.",
+        "difficulty": 3.2,
+        "sources": ["shor"]
+      },
+      "others": [
+        {
+          "id": "codes-easy",
+          "type": "choice",
+          "skills": ["science.quantum.find-periods"],
+          "prompt": "Which step of splitting a number does the quantum computer do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "multiplying the two factors",
+              "feedback": "Any computer can do this."
+            },
+            {
+              "id": "b",
+              "text": "finding the largest common factor",
+              "feedback": "This is easy for an ordinary computer."
+            },
+            {
+              "id": "c",
+              "text": "finding the period"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which step is too long to write down?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "For large numbers, only this step is too hard for an ordinary computer.",
+          "difficulty": 2.7,
+          "sources": ["shor"]
+        },
+        {
+          "id": "codes-hard",
+          "type": "choice",
+          "skills": ["science.quantum.find-periods"],
+          "prompt": "A headline says: “Quantum computer splits 21. Bank codes are broken!” What is the best reply?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“This is wrong, because codes do not use products.”",
+              "feedback": "Many codes do use a product of two primes."
+            },
+            {
+              "id": "b",
+              "text": "“Codes use far larger numbers, and these need far better machines.”"
+            },
+            {
+              "id": "c",
+              "text": "“This is right, because the method works for any size.”",
+              "feedback": "The method does, but the machines do not."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How large are the numbers in real codes?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You can split 21 in your head. The numbers in real codes need a large machine that corrects its errors.",
+          "difficulty": 3.7,
+          "sources": ["shor", "post-quantum"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "What must stay secret?",
+      "body": "Which of your data should still be secret in 20 years? Which may be read next week? What does this mean for the change to new codes?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now show what you can do in the test. It also has a search for you to run."
+    }
+  ]
+}

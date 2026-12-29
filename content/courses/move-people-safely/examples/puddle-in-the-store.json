@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "puddle-in-the-store",
+  "title": "Who takes care of the puddle?",
+  "industry": "retail",
+  "skills": ["health.moving.prevent-falls"],
+  "scenario": "A bottle breaks in a store. Two shoppers a minute walk through this aisle. The worker who sees it is on the way to the storage room.",
+  "input": {
+    "ask": "How long until someone comes to clean it up?",
+    "options": [
+      {
+        "label": "1 minute",
+        "result": 2,
+        "familiar": 2,
+        "says": "Someone with a mop was close by. This was luck."
+      },
+      {
+        "label": "5 minutes",
+        "result": 2,
+        "familiar": 10,
+        "says": "Many shoppers look at the shelves, and not at the floor."
+      },
+      {
+        "label": "10 minutes",
+        "result": 2,
+        "familiar": 20,
+        "says": "Someone runs through with a cart in this time."
+      },
+      {
+        "label": "30 minutes",
+        "result": 2,
+        "familiar": 60,
+        "says": "It was forgotten. One fall can mean a broken hip."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Shoppers who walk past the puddle",
+    "better": "less"
+  },
+  "method": {
+    "name": "Block the aisle first",
+    "about": "Stay there, put a cart across the aisle, and call for a mop. Blocking the aisle takes a minute."
+  },
+  "familiar": {
+    "name": "Tell someone later",
+    "about": "Go on, and mention it to a coworker."
+  },
+  "leavesOut": [
+    "There is broken glass in the puddle. Never pick it up with bare hands.",
+    "On some days, the aisle is empty. On others, it is full.",
+    "Some shoppers see the puddle and walk around it."
+  ],
+  "numbers": "made-up"
+}

@@ -1,0 +1,267 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "build-an-index",
+  "title": "Build an index",
+  "summary": "Turn a row of prices into an index, and change its base year.",
+  "skills": ["social-studies.economics.index-numbers"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Bread or rent?",
+      "body": "Bread went from \\$2 to \\$3. Rent went from \\$900 to \\$1,080. Which one rose more? In dollars, it is the rent. But for each dollar that you used to pay, it is the bread. To compare such different things, put them on the same scale."
+    },
+    {
+      "id": "index",
+      "type": "image",
+      "title": "One scale for all",
+      "image": {
+        "src": "media/basket.svg",
+        "alt": "Table of the price of a basket. 2020: $40, index 100. 2022: $46, index 115. 2025: $52, index 130."
+      },
+      "body": "An **index** does this. Choose a *base year* and call its value 100. Then divide each value by the value of the base year, and multiply by 100:\n\n*index = value ÷ value in the base year × 100*\n\nAn index of 130 means 30% more than in the base year. The index has no dollars in it, so you can compare it with any other index. (The numbers are made up.)"
+    },
+    {
+      "id": "steps",
+      "type": "text",
+      "title": "Points are not percent",
+      "body": "Take care between two years that are not the base year. From 115 to 130 is 15 *points*, but not 15%. The change is 15 ÷ 115 = 13%. Only from the base year do points and percent agree.",
+      "sources": ["bls-cpi"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "An index has 2020 as its base: 2020 is 100, 2022 is 125 and 2025 is 150. A colleague needs 2022 as the base. What are the new numbers? (The numbers are made up.)",
+      "work": [
+        "Divide each number by the one for 2022, and multiply by 100.",
+        "2020: 100 ÷ 125 × 100 = 80.",
+        "2022: 125 ÷ 125 × 100 = 100.",
+        "2025: 150 ÷ 125 × 100 = 120."
+      ],
+      "answer": "80, 100 and 120. The story is the same: from 2020 to 2025, 120 ÷ 80 = 1.5, so prices rose by 50%, as before."
+    },
+    {
+      "id": "try-build",
+      "type": "check",
+      "title": "Make your own",
+      "item": {
+        "id": "index-build",
+        "type": "numeric",
+        "skills": ["social-studies.economics.index-numbers"],
+        "prompt": "A bus pass cost \\$60 in the base year and costs \\$81 now. What is the index now?",
+        "answer": 135,
+        "hints": [
+          {
+            "text": "Divide by the value of the base year.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "81 ÷ 60 × 100 = 135.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 21,
+            "feedback": "This is the change in dollars."
+          },
+          {
+            "answer": 35,
+            "feedback": "This is the rise in percent. The base year counts as 100."
+          },
+          {
+            "answer": 121,
+            "feedback": "You added dollars to 100. Divide first."
+          },
+          {
+            "answer": 74,
+            "feedback": "Turn the division around."
+          },
+          {
+            "answer": 74.1,
+            "feedback": "Turn the division around."
+          },
+          {
+            "answer": 1.35,
+            "feedback": "Multiply by 100."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "index-read",
+          "type": "numeric",
+          "skills": ["social-studies.economics.index-numbers"],
+          "prompt": "An index of house prices is 100 in 2015 and 164 today. By how many percent have prices risen since 2015?",
+          "answer": 64,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "2015 is the base year.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "164 is 64 more than 100.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 164,
+              "feedback": "This is the index. How far above 100 is it?"
+            },
+            {
+              "answer": 1.64,
+              "feedback": "This is how many times as high prices are."
+            }
+          ]
+        },
+        {
+          "id": "index-rebase",
+          "type": "numeric",
+          "skills": ["social-studies.economics.index-numbers"],
+          "prompt": "An index is 120 in 2018 and 150 in 2024. You make 2018 the new base year. What is the new index for 2024?",
+          "answer": 125,
+          "hints": [
+            {
+              "text": "Divide by the number of the new base year.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "150 ÷ 120 × 100 = 125.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 130,
+              "feedback": "You added the 30 points. Divide."
+            },
+            {
+              "answer": 80,
+              "feedback": "Turn the division around."
+            },
+            {
+              "answer": 150,
+              "feedback": "With a new base, this number changes, too."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk",
+      "type": "text",
+      "title": "Points and percent in the United Kingdom",
+      "body": "Here is a real index, from the United Kingdom, with 2015 as its base year. In 2021, it stood at 111.6, and in 2022 at 121.7. That is 10.1 points more. But 10.1 ÷ 111.6 is 9%. A news report that says “prices rose by 10.1%” has mixed up points and percent.",
+      "sources": ["ons-cpi"]
+    },
+    {
+      "id": "try-points",
+      "type": "check",
+      "title": "Points or percent?",
+      "item": {
+        "id": "points-percent",
+        "type": "numeric",
+        "skills": ["social-studies.economics.index-numbers"],
+        "prompt": "An index of food prices goes from 250 to 280. By how many percent do prices rise?",
+        "answer": 12,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Divide the change by the old value.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "30 ÷ 250 = 12%.",
+        "difficulty": 2.9,
+        "sources": ["bls-cpi"],
+        "mistakes": [
+          {
+            "answer": 30,
+            "feedback": "These are points."
+          },
+          {
+            "answer": 10.7,
+            "feedback": "Divide by the old value, and not by the new one."
+          },
+          {
+            "answer": 10.71,
+            "feedback": "Divide by the old value, and not by the new one."
+          },
+          {
+            "answer": 112,
+            "feedback": "By how much more than 100% is this?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "which-rose",
+          "type": "choice",
+          "skills": ["social-studies.economics.index-numbers"],
+          "prompt": "Steel has an index of 140, and copper one of 125. Both have 2020 as the base year. What do you know for sure?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Steel costs more than copper.",
+              "feedback": "The index says nothing about dollars."
+            },
+            {
+              "id": "b",
+              "text": "Steel has risen more since 2020."
+            },
+            {
+              "id": "c",
+              "text": "Steel rose more in the last year.",
+              "feedback": "You only know the change since 2020."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does an index compare?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "An index compares each thing with itself in the base year.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "two-steps",
+          "type": "numeric",
+          "skills": ["social-studies.economics.index-numbers"],
+          "prompt": "Prices rise by 10% in one year and by 20% in the next. The index starts at 100. Where does it end?",
+          "answer": 132,
+          "hints": [
+            {
+              "text": "The second rise starts from a higher number.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "100 × 1.10 = 110, and 110 × 1.20 = 132.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 130,
+              "feedback": "The 20% is taken from 110, and not from 100."
+            },
+            {
+              "answer": 120,
+              "feedback": "Do not forget the first year."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weights",
+      "type": "text",
+      "title": "Not all prices are equal",
+      "body": "One index can hold many prices. Then each price needs a **weight**: how much of people’s money goes to it. If rent takes 40% of the money and salt almost nothing, a rise in rent must count far more. The weights are an average. Someone who owns a home or drives a lot may see quite different inflation.",
+      "sources": ["bls-cpi"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What is it worth today?” You use an index to compare pay over almost thirty years."
+    }
+  ]
+}

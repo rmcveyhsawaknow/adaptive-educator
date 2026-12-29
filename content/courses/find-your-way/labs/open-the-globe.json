@@ -1,0 +1,136 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "open-the-globe",
+  "minutes": 8,
+  "title": "Open the globe",
+  "summary": "Count the slices in a globe, and find the coordinates of a city.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["geography.maps.lat-long"],
+  "sources": ["noaa-latitude", "wiki-longitude", "wiki-baku"],
+  "difficulty": 0.3,
+  "goal": "A globe that opens is on its own stand. On the table is a number line for degrees. You want to know the coordinates of Baku, a city by the Caspian Sea. The ring and the new line both go through it.\n\n1. Cut the globe open.\n2. Go to the step in which a ring marks one latitude.\n3. Count the upright slices. Each one is 10 degrees wide. How many degrees north is the ring? Show it on the number line.\n4. Go to the step in which a new line marks one longitude, but no place is marked yet.\n5. Count the flat slices. How many degrees east is the line? Show it on the number line.\n6. Find the line on which every place has the same longitude as Baku.",
+  "materials": [
+    {
+      "id": "open-globe",
+      "name": "Globe that opens",
+      "equipment": "study-model",
+      "model": "address-globe"
+    },
+    {
+      "id": "degrees",
+      "name": "Number line for degrees",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 90,
+        "step": 5,
+        "start": 0,
+        "label-every": 10
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "north-stage",
+      "title": "How far north?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Set the view to cut open.",
+          "action": "set",
+          "target": "open-globe",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the globe.",
+          "feedback": "The globe is still closed. Set the view to cut open."
+        },
+        {
+          "id": "go-ring",
+          "instruction": "Go to the step in which a ring marks one latitude, and nothing counts to the east yet.",
+          "action": "set",
+          "target": "open-globe",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "You need a ring that is parallel to the equator, but no flat slices.",
+          "feedback": "Not this step. Look for a new ring in the north, with only the upright slices in the globe."
+        },
+        {
+          "id": "north-degrees",
+          "instruction": "Count the upright slices. Each one is 10 degrees wide. How many degrees north is the ring? Show it on the number line.",
+          "action": "set",
+          "target": "degrees",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 40
+          },
+          "hint": "Start at the equator. Count only the slices that stand upright.",
+          "feedback": "Count again from the equator up to the last upright slice. Then multiply by 10."
+        }
+      ]
+    },
+    {
+      "id": "east-stage",
+      "title": "How far east?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "go-line",
+          "instruction": "Go to the step in which a new line marks one longitude, but no place is marked yet.",
+          "action": "set",
+          "target": "open-globe",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "Flat slices and a new half circle have to be there, but no pin.",
+          "feedback": "Not this step. There should be flat slices in the globe and a new line, but no pin."
+        },
+        {
+          "id": "east-degrees",
+          "instruction": "Count the flat slices. Each one is 10 degrees wide. How many degrees east is the new line? Show it on the number line.",
+          "action": "set",
+          "target": "degrees",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 50
+          },
+          "hint": "Start at the prime meridian. Dark and light slices take turns, so you can tell them apart.",
+          "feedback": "Count again from the prime meridian to the last flat slice. Then multiply by 10."
+        },
+        {
+          "id": "find-line",
+          "instruction": "On which line does every place have the same longitude as Baku? Look closely at it.",
+          "action": "inspect",
+          "target": "open-globe-line",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It runs from pole to pole, and it is not the line where counting starts.",
+          "feedback": "That is something else. Look for the half circle where the flat slices end.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.7
+  }
+}

@@ -880,17 +880,47 @@ describe('the lab of The changing Earth', () => {
     const settle = (step: string) => {
       attempt(step)
       session.check()
-      expect(session.isDone(step)).toBe(true)
+      expect(session.isDone(step), step).toBe(true)
+    }
+    const refuses = (step: string, text: RegExp) => {
+      attempt(step)
+      expect(session.isDone(step), step).toBe(false)
+      expect(session.feedback).toMatchObject({ kind: 'miss', text: expect.stringMatching(text) })
+    }
+    const choose = (thing: string, value: string) => {
+      const next = world.actionsFor(thing).find(({ id }) => id.includes(`.${value}:`))
+      expect(next, value).toBeDefined()
+      world.perform(next!.id)
     }
     upTo('wet-air')
     expect(world.value('air', 'sky')).toBe('clear')
     settle('wet-air')
+    world.set('air', 'temperature', 40)
+    refuses('see-rain', /28 °C/)
+    world.set('air', 'temperature', 28)
+    settle('see-rain')
     expect(world.value('air', 'fallen')).toBeGreaterThan(0)
+    // Another ground or slope loses other grams, so it does not count as the run over bare sand.
+    choose('stream', 'plants')
+    world.set('stream', 'slope', 10)
     settle('bare-run')
+    refuses('read-bare', /not bare sand/)
+    choose('stream', 'bare-sand')
+    refuses('read-bare', /slope should be 4/)
+    world.set('stream', 'slope', 4)
+    settle('read-bare')
     const bare = world.value('stream', 'eroded') as number
     settle('hold-sand')
+    world.set('stream', 'minutes', 5)
+    refuses('read-plants', /10 minutes/)
+    world.set('stream', 'minutes', 10)
+    settle('read-plants')
     expect(world.value('stream', 'eroded')).toBeLessThan(bare / 2)
     settle('storm')
+    choose('stream', 'bare-sand')
+    refuses('read-storm', /holds the sand better/)
+    choose('stream', 'plants')
+    settle('read-storm')
     expect(world.value('stream', 'eroded')).toBeLessThan(bare)
     expect(world.value('sky', 'season')).toBe('winter')
     settle('half-year')
@@ -907,16 +937,50 @@ describe('the lab of Forces and magnets', () => {
     const settle = (step: string) => {
       attempt(step)
       session.check()
-      expect(session.isDone(step)).toBe(true)
+      expect(session.isDone(step), step).toBe(true)
     }
+    const refuses = (step: string, text: RegExp) => {
+      attempt(step)
+      expect(session.isDone(step), step).toBe(false)
+      expect(session.feedback).toMatchObject({ kind: 'miss', text: expect.stringMatching(text) })
+    }
+    const ground = (value: string) => {
+      const next = world.actionsFor('box').find(({ id }) => id.includes(`.${value}:`))
+      expect(next, value).toBeDefined()
+      world.perform(next!.id)
+    }
+    world.set('box', 'from-left', 10)
     settle('push-right')
+    refuses('see-left', /no push from the left/)
+    world.set('box', 'from-left', 0)
+    settle('see-left')
     expect(world.value('box', 'moves')).toBe('left')
     world.set('box', 'from-left', 4)
     session.check()
     expect(session.isDone('balance')).toBe(false)
     settle('balance')
+    world.set('box', 'from-right', 8)
+    refuses('see-still', /should be 6 newtons/)
+    world.set('box', 'from-right', 6)
+    // Rough ground holds the box still although one push is stronger.
+    ground('rough-wood')
+    world.set('box', 'from-left', 3)
     expect(world.value('box', 'moves')).toBe('no')
-    settle('to-the-right')
+    refuses('see-still', /back to ice/)
+    ground('ice')
+    refuses('see-still', /equally strong/)
+    world.set('box', 'from-left', 6)
+    settle('see-still')
+    expect(world.value('box', 'moves')).toBe('no')
+    // The push from the left is in range, but the box goes to the left.
+    world.set('box', 'from-right', 10)
+    world.set('box', 'from-left', 7)
+    session.check()
+    expect(session.isDone('to-the-right')).toBe(true)
+    expect(world.value('box', 'moves')).toBe('left')
+    refuses('see-right', /should be 6 newtons/)
+    world.set('box', 'from-right', 6)
+    settle('see-right')
     expect(world.value('box', 'moves')).toBe('right')
     act('tester', 'place', 'plastic')
     expect(session.isDone('not-pulled')).toBe(false)
@@ -929,9 +993,18 @@ describe('the lab of Forces and magnets', () => {
     settle('apart')
     expect(world.value('magnets', 'pulls')).toBe(false)
     settle('closer')
+    world.set('carts', 'mass-1', 2)
     settle('slow-cart')
+    refuses('see-slow', /red cart should have a mass of 1 kg/)
+    world.set('carts', 'mass-1', 1)
+    settle('see-slow')
     expect(world.value('carts', 'after-2')).toBe(0.5)
+    world.set('carts', 'mass-1', 2)
     settle('fast-cart')
+    expect(world.value('carts', 'after-2')).not.toBe(2)
+    refuses('see-fast', /red cart should have a mass of 1 kg/)
+    world.set('carts', 'mass-1', 1)
+    settle('see-fast')
     expect(world.value('carts', 'after-2')).toBe(2)
     settle('clay')
     expect(world.value('carts', 'after-2')).toBe(1)
@@ -1397,6 +1470,34 @@ describe('the shed of Frame a wall', () => {
   })
 })
 
+describe('the workshop of Cut, drill and join', () => {
+  it.each(
+    ['build-a-planter-box', 'frame-for-a-playhouse'].flatMap((lab) => [
+      [lab, 'big-saw', 'Switching on the band saw'],
+      [lab, 'power', 'Switching the breaker'],
+      [lab, 'welder', 'Switching on the welder'],
+    ]),
+  )('stops a hand in %s on the switch of: %s', async (lab, target, name) => {
+    const { session, act } = await startLab('cut-drill-join', lab)
+    for (const gear of ['glasses', 'welding-helmet', 'welding-jacket', 'welding-gloves']) act(gear, 'wear')
+    act(target, 'switch-on')
+    expect(session.alarm?.name).toBe(name)
+  })
+
+  it('does not take screws in a frame that leans again', async () => {
+    const { session, world, upTo, attempt } = await startLab('cut-drill-join', 'frame-for-a-playhouse')
+    upTo('drive-screws')
+    world.set('frame', 'lean', 2)
+    attempt('drive-screws')
+    expect(session.isDone('drive-screws')).toBe(false)
+    // The drill takes the screws out again. Then the frame can be made square
+    attempt('drive-screws')
+    world.set('frame', 'lean', 0)
+    attempt('drive-screws')
+    expect(session.isDone('drive-screws')).toBe(true)
+  })
+})
+
 describe('the room of Plan and wire a room', () => {
   const lab = () => startLab('plan-and-wire-a-room', 'power-for-a-room')
 
@@ -1421,5 +1522,100 @@ describe('the room of Plan and wire a room', () => {
     expect(session.isDone('choose-wire')).toBe(false)
     attempt('choose-wire')
     expect(session.isDone('choose-wire')).toBe(true)
+  })
+})
+
+describe('the room of Weld a square frame', () => {
+  const lab = () => startLab('weld-a-square-frame', 'four-corners')
+
+  it('stops the welder without a helmet, clean air or a fire check', async () => {
+    const { session, upTo, attempt } = await lab()
+    upTo('wear-glasses')
+    attempt('machine-on')
+    expect(session.alarm).toBeDefined()
+    const ready = await lab()
+    ready.upTo('hood-on')
+    ready.attempt('machine-on')
+    expect(ready.session.alarm?.name).toBe('Welding without fume extraction')
+  })
+
+  it('asks for the corner across after the first one', async () => {
+    const { session, upTo, attempt } = await lab()
+    upTo('bead-second')
+    attempt('bead-third')
+    expect(session.isDone('bead-second')).toBe(false)
+    attempt('bead-second')
+    expect(session.isDone('bead-second')).toBe(true)
+  })
+})
+
+describe('the room of Look after a car', () => {
+  const lab = () => startLab('look-after-a-car', 'by-the-card')
+
+  it.each([
+    ['Working on a wheel without safety glasses', 'glasses-on', 'loosen'],
+    ['Working on a lifted car that nobody looked at', 'look-car', 'loosen'],
+    ['Tightening without the right number', 'set-torque', 'tighten'],
+  ])('stops the learner: %s', async (name, missing, tried) => {
+    const { session, upTo, attempt } = await lab()
+    upTo(missing)
+    attempt(tried)
+    // The room has a rule of its own for the glasses, which comes first when the wrench is picked up.
+    if (session.alarm) expect(session.alarm.name).toBe(name)
+    expect(session.isDone(tried)).toBe(false)
+  })
+})
+
+describe('the room of Pipes that hold', () => {
+  const lab = () => startLab('pipes-that-hold', 'a-line-that-holds')
+
+  it.each([
+    ['Cutting a pipe without safety glasses', 'glasses-on', 'cut-pipe'],
+    ['Joining a pipe with a sharp edge', 'smooth-pipe', 'join-long'],
+    ['Water on before the pipe is in all the way', 'push-long', 'open-valve'],
+    ['Water on before the short pipe is in all the way', 'push-short', 'open-valve'],
+  ])('stops the learner: %s', async (name, missing, tried) => {
+    const { session, upTo, attempt } = await lab()
+    upTo(missing)
+    attempt(tried)
+    // The room has rules of its own for the glasses and for an open end, which can come first.
+    if (session.alarm) expect(session.alarm.name).toBe(name)
+    expect(session.isDone(tried)).toBe(false)
+  })
+})
+
+describe('the room of Heat and cool a room', () => {
+  const lab = () => startLab('heat-and-cool-a-room', 'the-room-that-stays-warm')
+
+  it.each([
+    ['Working at the outdoor unit without safety glasses', 'glasses-on', 'gauges-first'],
+    ['Working at the outdoor unit without gloves', 'gloves-on', 'gauges-first'],
+    ['Cleaning the outdoor unit with the power on', 'cut-power', 'brush-fins'],
+    ['Cleaning before you know that it stands still', 'see-still', 'brush-fins'],
+    ['Opening the filter slot while the fan runs', 'stop-fan', 'change-filter'],
+  ])('stops the learner: %s', async (name, missing, tried) => {
+    const { session, upTo, attempt } = await lab()
+    upTo(missing)
+    attempt(tried)
+    // The room has rules of its own for the gear and the power, which can come first.
+    if (session.alarm) expect(session.alarm.name).toBe(name)
+    expect(session.isDone(tried)).toBe(false)
+  })
+})
+
+describe('the room of Heating and cooling systems', () => {
+  const lab = () => startLab('heating-and-cooling-systems', 'the-air-feels-right')
+
+  it.each([
+    ['Connecting gauges without safety glasses', 'glasses-on', 'gauges-first'],
+    ['Connecting gauges without gloves', 'gloves-on', 'gauges-first'],
+    ['Opening the filter slot while the fan runs', 'stop-fan', 'change-filter'],
+  ])('stops the learner: %s', async (name, missing, tried) => {
+    const { session, upTo, attempt } = await lab()
+    upTo(missing)
+    attempt(tried)
+    // The room has rules of its own for the gear, which can come first.
+    if (session.alarm) expect(session.alarm.name).toBe(name)
+    expect(session.isDone(tried)).toBe(false)
   })
 })

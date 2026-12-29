@@ -334,6 +334,8 @@ export class ProcedureSession {
         )
     const later = matching.find(({ id }) => !this.#done.has(id)) ?? hidden
     if (!later) return null
+    // Looking at each thing is how one finds something, also at one that a later step asks for.
+    if (attempt && this.#isLooking(deed)) return null
     // The wrong one now, although a later step asks for it.
     if (attempt && (attempt.action === 'mark' || attempt.find)) {
       this.#miss(attempt)
@@ -403,6 +405,14 @@ export class ProcedureSession {
       } else if (passes(step)) this.#complete(step)
       else if (this.#checks!.missing(step, deed.target) || !this.#isCloser(step, deed))
         this.#miss(step, deed.target)
+    } else if (this.#isLooking(deed)) {
+      // A wrong one is told but is no miss, and it does not count early for a later step. Someone who works alone
+      // has not been told what to find.
+      if (this.#guidance !== 'independent')
+        this.#feedback = {
+          kind: 'find',
+          text: `That is the ${this.#world!.thing(deed.target).name}, not what you have to find. Keep looking.`,
+        }
     } else {
       const others = this.#steps.filter((other) => this.#checks!.matches(other, deed))
       // A look at something with a check counts only while the check is true, so it has to come at its turn.
@@ -436,6 +446,12 @@ export class ProcedureSession {
     }
     this.#settle()
     this.#changed()
+  }
+
+  /** The learner looks for what the open step is about, and this could be it. */
+  #isLooking(deed: Deed): boolean {
+    const { step } = this
+    return Boolean(step?.find && deed.action === 'inspect' && this.#checks!.isAttempt(step, deed))
   }
 
   /** Only settings are left before this step can be done. */

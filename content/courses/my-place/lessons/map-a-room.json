@@ -1,0 +1,200 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "map-a-room",
+  "title": "Make a map of a room",
+  "summary": "Put each thing in the right place on a map.",
+  "skills": ["geography.maps.map-familiar"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-map",
+        "type": "choice",
+        "skills": ["geography.maps.map-familiar"],
+        "prompt": "What does a map show?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a place from the side",
+            "feedback": "Think of the bird."
+          },
+          {
+            "id": "b",
+            "text": "a place from above"
+          },
+          {
+            "id": "c",
+            "text": "a tale",
+            "feedback": "A book can tell a tale. A map shows a place."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where is the bird when it looks down?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A map shows a place from above.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "room",
+      "type": "image",
+      "title": "Zuri’s map",
+      "image": {
+        "src": "media/room-map.svg",
+        "alt": "A map of a room. The bed is at the top left. The desk is at the top right. A round rug is in the middle. The door is at the bottom right."
+      },
+      "body": "This is a map of Zuri’s room. She drew the walls first. Then she drew the bed, the desk and the rug. A gap in the wall is the door.",
+      "sources": ["nps-maps"]
+    },
+    {
+      "id": "where",
+      "type": "text",
+      "title": "Near and far",
+      "body": "Zuri asks: What is next to the bed? What is far from the bed? Then she puts each thing in the right place."
+    },
+    {
+      "id": "size",
+      "type": "text",
+      "title": "Big and small",
+      "body": "A big thing is big on the map. A small thing is small. The bed is bigger than the desk, so Zuri draws it bigger."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The rug lies between the bed and the door. Where does it go on the map?",
+      "work": ["Find the bed on the map.", "Find the door on the map."],
+      "answer": "It goes between them."
+    },
+    {
+      "id": "try-room",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "bed-near",
+        "type": "choice",
+        "skills": ["geography.maps.map-familiar"],
+        "prompt": "You stand at the door of Zuri’s room. Which thing is far away, in the other corner?",
+        "image": {
+          "src": "media/room-map.svg",
+          "alt": "A map of a room. Bed: top left. Desk: top right. Rug: in the middle. Door: bottom right."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "the bed"
+          },
+          {
+            "id": "b",
+            "text": "the rug",
+            "feedback": "The rug is in the middle."
+          },
+          {
+            "id": "c",
+            "text": "the desk",
+            "feedback": "The desk is on the same side as the door."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Find the door first. Then look at the other corner.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The bed is at the top left. The door is at the bottom right.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "middle-thing",
+          "type": "choice",
+          "skills": ["geography.maps.map-familiar"],
+          "prompt": "What is in the middle of the room?",
+          "image": {
+            "src": "media/room-map.svg",
+            "alt": "A map of a room. Bed: top left. Desk: top right. Rug: in the middle. Door: bottom right."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "the bed",
+              "feedback": "The bed is in a corner."
+            },
+            {
+              "id": "b",
+              "text": "the door",
+              "feedback": "The door is in a wall."
+            },
+            {
+              "id": "c",
+              "text": "the rug"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Put your finger in the middle of the map.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The round rug is in the middle.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "draw-steps",
+          "type": "order",
+          "skills": ["geography.maps.map-familiar"],
+          "prompt": "You make a map of your class. What do you do first, next and last?",
+          "entries": [
+            {
+              "id": "walls",
+              "text": "I draw the four walls."
+            },
+            {
+              "id": "big",
+              "text": "I draw the big things in the right place."
+            },
+            {
+              "id": "small",
+              "text": "I add the small things next to them."
+            }
+          ],
+          "hints": [
+            {
+              "text": "What holds all the other things?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The walls show where the room ends. The big things help you find the place of the small things.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Zuri moves her desk. What must she do with her map?"
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Make a map of the room where you sleep. Can someone find your bed on it?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you learn what the small pictures on a map mean."
+    }
+  ]
+}

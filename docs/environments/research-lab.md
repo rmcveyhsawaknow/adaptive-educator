@@ -2,15 +2,16 @@
 
 The lab for courses after grade 12, with instruments that give readings. Ask for it with `"room": "research-lab"`, in a course or in the `place` of one lab. See [Rooms that a course names](rooms.md). The [science lab](science-lab.md) stays the place for beakers, a hot plate, a balance, circuits, a microscope and simple models.
 
-| `bay`       | Has                                                                                                              |
-| ----------- | ---------------------------------------------------------------------------------------------------------------- |
-| `entrance`  | `safety-goggles`, `lab-gloves`, `first-aid-kit` and the `data-logger`. The room starts here when no bay is named |
-| `chemistry` | `titrator`, `calorimeter` and `half-cells`, with a `salt-jar` and a `metal-block`                                |
-| `light`     | `spectrophotometer` and `optical-bench`, with a `cuvette` and a `light-source`                                   |
-| `motion`    | `air-track` and `oscilloscope`, with a `sensor`                                                                  |
-| `fields`    | `pendulum-timer` and `magnet-coil`                                                                               |
-| `dna`       | `thermal-cycler` and `gel-box`, with a `sample-tube` and a `dna-ladder`                                          |
-| `microbes`  | `incubator` and `gas-burner`, with a `wire-loop`, a `pipette`, a `culture-bottle` and a `culture-plate`          |
+| `bay`       | Has                                                                                                                               |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `entrance`  | `safety-goggles`, `lab-gloves`, `laser-goggles`, `first-aid-kit` and the `data-logger`. The room starts here when no bay is named |
+| `chemistry` | `titrator`, `calorimeter` and `half-cells`, with a `salt-jar` and a `metal-block`                                                 |
+| `light`     | `spectrophotometer` and `optical-bench`, with a `cuvette` and a `light-source`                                                    |
+| `photons`   | `photon-bench` and `key-bench`                                                                                                    |
+| `motion`    | `air-track` and `oscilloscope`, with a `sensor`                                                                                   |
+| `fields`    | `pendulum-timer` and `magnet-coil`                                                                                                |
+| `dna`       | `thermal-cycler` and `gel-box`, with a `sample-tube` and a `dna-ladder`                                                           |
+| `microbes`  | `incubator` and `gas-burner`, with a `wire-loop`, a `pipette`, a `culture-bottle` and a `culture-plate`                           |
 
 **One tool reads every instrument.** `measure` with the `data-logger`, and all numbers in the "Readings" below go into the notebook. In a lab that names materials, add it to them. An instrument also shows its numbers on its own screen and in flat view. A reading that is not there, such as the time of a cart that stands still, is `none`.
 
@@ -75,6 +76,46 @@ The cup loses 1.2 % of the difference each minute. So the highest reading is a l
 
 Readings with a grating: `line-1` to `line-5`, the places of the lines in the order of the table, in cm from the middle. For the white lamp they are the two ends of the band. Reading with two slits, only for the laser: `fringe` in mm, from one stripe to the next. The screen then shows its middle 6 cm enlarged, with a scale in mm. The page also tells the color of each line.
 
+## Single photons
+
+**An interferometer.** The `photon-bench` sends light of 800 nm to a splitter, along two paths with a mirror in each, and to a second splitter with a detector on each side. The light is invisible, so switching the source on needs the `laser-goggles` from the entrance. Start the lab at `entrance`, and add them to the materials. The learner sets:
+
+| Property          | Values                                       | Unless set       | Does                                                                                |
+| ----------------- | -------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------- |
+| `on`              | switch                                       | off              | The source                                                                          |
+| `source`          | `single-photons`, `dim-laser`                | `single-photons` | Single photons never click at both detectors at once. Laser pulses sometimes do     |
+| `rate`            | `ten`, `hundred`, `thousand`, `ten-thousand` | `thousand`       | Photons or pulses in the second that is counted                                     |
+| `first-splitter`  | `in`, `out`                                  | `in`             | Out, all light takes the lower path                                                 |
+| `second-splitter` | `in`, `out`                                  | `in`             | Out, the upper path ends at detector 1 and the lower one at detector 2              |
+| `phase`           | 0 to 360° in steps of 15                     | 0                | A glass plate in the upper path                                                     |
+| `trim`            | -400 to 400 nm in steps of 10                | 0                | Makes the upper path longer. 800 nm are one full turn of the phase, 10 nm are 4.5°  |
+| `block`           | `none`, `upper`, `lower`                     | `none`           | A card in one path                                                                  |
+| `half-wave`       | 0 to 90° in steps of 7.5                     | 0                | Turns the polarization of all photons by twice its angle. They start at 0°          |
+| `marker`          | `in`, `out`                                  | `out`            | A half-wave plate at 45° in the upper path. It turns 0° into 90° and marks the path |
+| `polarizer`       | `none`, `at-0`, `at-45`, `at-90`, `at-135`   | `none`           | One in front of each detector                                                       |
+
+Readings: `detector-1`, `detector-2` and `both`, clicks in one second. In a perfect bench with both splitters in, all photons go to detector 1 at a phase of 0°, half to each at 90°, and all to detector 2 at 180°. Each `measure` counts a new second, so the numbers scatter as chance does. With 1,000 photons and half to each side, expect 450 to 550. A pulse of the dim laser has no photon in 37% of cases, and a detector clicks at most once for each pulse. So 1,000 pulses give about 632 clicks where 1,000 single photons give 1,000.
+
+| `values`  | Means                                                                            | Unless set |
+| --------- | -------------------------------------------------------------------------------- | ---------- |
+| `drift`   | how many nm the upper path has become longer, -390 to 390 in steps of 10         | 0          |
+| `overlap` | how well the two paths lie on each other, 50 to 100 %. Less gives weaker stripes | 100        |
+| `seed`    | another number gives other chance results                                        | 1          |
+
+**A bench that has drifted.** Give it a `drift`. The page never tells it. At a phase of 0° detector 2 then clicks, though it should stay dark. One count leaves two answers, since a path that is too long and one that is too short look the same. A second count at 90° tells which. The learner sets `trim` to the opposite of the drift. Check `trim` in the `set` step. A later `measure` or `inspect` step can also ask for `path-error` in its `given`. It is what is left in nm, and 0 is right. Ask for the counts at 0° with `rate` at `ten-thousand`: near the right place 10 nm move only about 15 of 10,000 photons, so accept a `path-error` from -20 to 20. Setting `phase` to 90° shows the same 10 nm as about 390 photons.
+
+**Which way it went.** Put the `marker` in, and the counts no longer follow the phase, since each photon carries the mark of its path. Set the `polarizer` to `at-45`, and half of the photons pass and follow the phase again. At `at-135` they follow it the other way round. With the `half-wave` plate at 22.5° the polarization is at 45° in both paths, and the marker marks nothing.
+
+**A key from photons.** The `key-bench` plays the method of Bennett and Brassard from 1984, known as BB84. The learner sets `photons`, 100 to 4,000, `sender-basis` and `receiver-basis` (`random`, `upright` or `diagonal`), `compare`, the percent of the kept bits that are compared, 10 to 90, and the `listener` (`none`, `random` or `upright`). Then they switch it `on`, and set the `decision` to `use-it` or `throw-it-away`. A new run or a new setting puts it back to `not-made-yet`. A key without any bits cannot be used. The notebook names a listener only when the learner set it. Readings: `kept`, `compared`, `errors`, `error-rate` in % and `key-length`.
+
+| `values`   | Means                                                                                                           | Unless set          |
+| ---------- | --------------------------------------------------------------------------------------------------------------- | ------------------- |
+| `listener` | 0 nobody, 1 reads in a direction by chance, 2 always reads upright. The page then never tells that there is one | The learner sets it |
+| `noise`    | percent of the bits that flip on the way, 0 to 25                                                               | 0                   |
+| `seed`     | another number gives other chance results                                                                       | 1                   |
+
+When sender and receiver choose by chance, a listener who reads every photon brings the error rate to about 25 %. Above 11 % no key can be made safe in the way that [Shor and Preskill proved](https://arxiv.org/abs/quant-ph/0003004), so that is a good limit for the decision. Compare enough bits: with 20 compared bits, a rate of 25 % can show as 10 %. If sender, receiver and listener all use `upright`, nobody sees an error, which is why the directions have to be chosen by chance.
+
 ## Motion and signals
 
 **The air track.** Switch on the `air-track`. The learner sets `mass-1` and `mass-2`, 0.1 to 0.6 kg, `push-1` and `push-2`, 0 to 10, and `bumpers`: `springs` or `clay`. A spring gives the same energy at the same push, so a heavier cart leaves more slowly. A push of 5 gives 0.5 m/s to a cart of 0.2 kg. The red cart goes to the right and the blue one to the left. Readings in ms, the time in which a flag of 10 cm passes a light gate: `before-1`, `before-2`, `after-1` and `after-2`. A check can also read `way-1` and `way-2` afterwards: `left`, `right` or `still`. A cart loses 1.5 % of its speed on each side, and springs give back 96 % of the speed at which the carts meet. So momentum is about 3 % smaller afterwards, which gives an error to talk about.
@@ -129,8 +170,10 @@ The burner needs the goggles, and the learner has to take off the gloves, becaus
 - Constants are typical textbook values, and samples are made up. Do not cite them as data. Heats of solution, heat capacities and potentials are rounded values as in common tables, and the lines are the strong ones in the NIST Atomic Spectra Database.
 - The titration leaves out how charges in the water act on each other, so a real pH differs by up to about 0.1.
 - The dyes have one simple peak each. Real ones have a shoulder or two.
-- Instruments repeat exactly. Real ones scatter, so have learners give an uncertainty from the smallest step they can read.
+- Apart from the photon bench, instruments repeat exactly. Real ones scatter, so have learners give an uncertainty from the smallest step they can read.
 - Bacteria are not named, and no plate is opened again after it has grown. Real work with bacteria follows the rules of its lab for safety and waste.
 - PCR runs in one step here. Real work also has a hot start, controls and a clean room for mixing.
+- The photon bench loses no photon in its mirrors and catches every one that arrives. Real detectors miss some and click at times without any light. Its drift stands still, while a real bench keeps drifting. The laser pulses all have the same strength, and a detector cannot tell one photon from several, as is true of most real ones.
+- The key bench stops at the comparison. Real links also mend the last errors and shorten the key, so that a listener's part of it is worth nothing, and they check that the sender is who they say.
 
 No chemist, physicist or biologist has checked these models yet.
