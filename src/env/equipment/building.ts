@@ -60,7 +60,7 @@ export const BUILDING = {
       (values?.['bent-rung'] ? ' One rung in the lower part is bent, and there is a crack beside it.' : ''),
     holds: { action: 'place', only: ['do-not-use-tag'], capacity: 1 },
     controls: [
-      number('foot-out', 'distance of the foot from the wall', {
+      number('foot-out', 'distance of the foot from below the roof edge', {
         min: 1,
         max: 8,
         step: 0.5,
