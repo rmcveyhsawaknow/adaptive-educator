@@ -246,7 +246,7 @@ const procedureStepSchema = z.strictObject({
     .boolean()
     .optional()
     .describe(
-      'What the step put in place or set has to be so at the end, too, such as the number of counters in a box. For place, connect and set. What is set on a bar chart, a graph board, a tile grid or a grid board stays by itself, unless a later step changes it or this is false',
+      'What the step put in place or set has to be so at the end, too, such as the number of counters in a box. For place, connect and set. What is set on a bar chart, a graph board, a tile grid, a grid board, a row, a timeline or a gallery wall stays by itself, unless a later step changes it or this is false',
     ),
 })
 

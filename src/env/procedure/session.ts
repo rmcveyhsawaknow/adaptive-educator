@@ -335,6 +335,7 @@ export class ProcedureSession {
     const right = isAgain ? open.filter(passes) : open.filter(passes).slice(0, 1)
     if (right.length) {
       for (const one of right) this.#complete(one)
+      if (isAgain) this.#changedLast = undefined
       // What comes next can be so already, such as a switch that is on.
       this.#settle()
     } else if (isAgain && !this.#changedLast) {
@@ -639,7 +640,10 @@ export class ProcedureSession {
       const { label, name, controls = [] } = this.#world!.thing(this.#checks!.units(step.target)[0]!)
       const { check } = step
       const setting = controls.find((one) => check.type !== 'done' && one.property === check.property)
-      return `Look at “${label ?? name}” again. ${setting ? `The setting “${setting.name}”` : 'Something there'} is not right any more.`
+      // A name with a quote of its own, such as Chart “Output”, needs no other.
+      const title = label ?? name
+      const quoted = title.includes('“') ? title : `“${title}”`
+      return `Look at ${quoted} again. ${setting ? `The setting “${setting.name}”` : 'Something there'} is not right any more.`
     }
     const surface = this.#nameOf(step.to ?? step.target)
     const isCounted = step.check.type !== 'done' && step.check.property === 'placed'

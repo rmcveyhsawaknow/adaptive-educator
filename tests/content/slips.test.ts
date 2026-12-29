@@ -2,7 +2,7 @@
 import { expect, it } from 'vitest'
 import { library, play } from './play'
 
-const DRAWINGS = ['bar-chart', 'graph-board', 'tile-grid', 'grid-board']
+const DRAWINGS = ['bar-chart', 'graph-board', 'tile-grid', 'grid-board', 'row', 'timeline', 'gallery-wall']
 
 it(
   'no lab ends, and no task counts a step, while a drawing was changed after its step',

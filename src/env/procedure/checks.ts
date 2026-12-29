@@ -10,8 +10,11 @@ export type Hazard = Procedure['hazards'][number]
 /** Deeds that leave something the way it should stay. */
 const LASTING: ReadonlySet<LabAction> = new Set(['wear', 'switch-on', 'switch-off', 'place', 'connect'])
 
-/** What is set on these is a drawing, which has to be right as a whole at the end. */
-const DRAWN: ReadonlySet<string> = new Set(['bar-chart', 'graph-board', 'tile-grid', 'grid-board'])
+/** A row of cards is one whole, so a later step on it always starts a new one. */
+const ROWS: ReadonlySet<string> = new Set(['row', 'timeline', 'gallery-wall'])
+
+/** What is set on these is a drawing or a row, which has to be right as a whole at the end. */
+const DRAWN: ReadonlySet<string> = new Set(['bar-chart', 'graph-board', 'tile-grid', 'grid-board', ...ROWS])
 
 /** Deeds that take something from where it lies. */
 const MOVES: ReadonlySet<LabAction> = new Set(['pick-up', 'disconnect', 'place', 'connect', 'wear'])
@@ -228,7 +231,7 @@ export class StepChecks {
     return step.stays ?? this.#staysDrawn(step)
   }
 
-  /** The step sets something on a drawing, such as a bar of a chart. */
+  /** The step sets something on a drawing or a row, such as a bar of a chart or the order of cards. */
   isDrawn(step: Step): boolean {
     const [unit] = this.units(step.target)
     return isSetting(step) && unit !== undefined && DRAWN.has(this.#world.thing(unit).equipment ?? '')
@@ -246,7 +249,9 @@ export class StepChecks {
         (later) =>
           later.target === step.target &&
           later.action === 'set' &&
-          (propertyOf(later) === propertyOf(step) || isWorkedOut(later) !== isWorkedOut(step)),
+          (ROWS.has(this.#world.thing(unit).equipment!) ||
+            propertyOf(later) === propertyOf(step) ||
+            isWorkedOut(later) !== isWorkedOut(step)),
       )
   }
 

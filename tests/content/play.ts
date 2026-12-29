@@ -127,7 +127,8 @@ function layRow(world: World, row: string, check: ProcedureStep['check']) {
     const place = world.placeOf(id)
     return place.at === 'on' && place.id === row
   }
-  for (const { id } of world.things.filter(({ id }) => onRow(id))) {
+  const lay = world.things.filter(({ id }) => onRow(id))
+  for (const { id } of lay) {
     take(id)
     world.perform(`put-back:${id}`)
   }
@@ -141,7 +142,10 @@ function layRow(world: World, row: string, check: ProcedureStep['check']) {
       ? Array<string>(Number(value)).fill('')
       : `${value}`.split(property === 'spells' ? '' : '-')
   for (const part of wanted) {
-    const next = fits.find(
+    // The kind that lay here comes first, and what lies on another row stays there.
+    const free = fits.filter(({ id }) => world.placeOf(id).at !== 'on')
+    const alike = free.filter(({ equipment }) => lay.some((piece) => piece.equipment === equipment))
+    const next = [...alike, ...free, ...fits].find(
       ({ id, equipment, values, material }) =>
         !onRow(id) &&
         (part === '' ||
@@ -406,7 +410,23 @@ export function studyIn(materials: Lab['materials']): StudyRequest | undefined {
 
 /** Sets what a step has set to something wrong. Returns how to put it right again. */
 function slip(world: World, { target, check }: ProcedureStep): () => void {
-  const { controls = [] } = world.thing(target)
+  const { controls = [], equipment } = world.thing(target)
+  if (['row', 'timeline', 'gallery-wall'].includes(equipment ?? '')) {
+    const card = world.things.find(({ id }) => {
+      const place = world.placeOf(id)
+      return place.at === 'on' && place.id === target
+    })!.id
+    world.pointAt(target)
+    if (world.held) world.perform(`put-back:${world.held}`)
+    world.perform(`pick-up:${card}`)
+    world.perform(`put-back:${card}`)
+    return () => {
+      world.pointAt(target)
+      if (equipment !== 'gallery-wall' || ('property' in check && check.property === 'order'))
+        layRow(world, target, check)
+      else hangBalanced(world, target)
+    }
+  }
   const property = 'property' in check ? check.property : ''
   const numbers = controls.filter((control) => control.type === 'number')
   const own = numbers.filter((control) => control.property === property)

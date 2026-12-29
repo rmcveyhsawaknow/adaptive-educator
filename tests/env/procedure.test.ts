@@ -962,6 +962,34 @@ describe('steps', () => {
       expect(session.result).toMatchObject({ passed: true, accuracy: 1 })
     })
 
+    it('counts no press of Check without a change when two bars are wrong', () => {
+      const chart = {
+        id: 'bars',
+        name: 'Chart “Output”',
+        equipment: 'bar-chart',
+        values: { bars: 2, to: 10 },
+      }
+      const bar = (id: string, property: string, value: number) =>
+        step(id, 'set', 'bars', { check: equals(property, value), stays: undefined })
+      const { session, world, run } = play([chart], [bar('one', 'bar-1', 4), bar('two', 'bar-2', 6)])
+      const go = (property: string, value: number) => {
+        world.set('bars', property, value)
+        session.check()
+      }
+      go('bar-1', 4)
+      go('bar-2', 6)
+      world.set('bars', 'bar-1', 0)
+      world.set('bars', 'bar-2', 0)
+      expect(run('inspect:end')).toBe(
+        'Look at Chart “Output” again. The setting “bar 1” is not right any more.',
+      )
+      go('bar-1', 4)
+      session.check()
+      expect(session.feedback?.text).toMatch(/“bar 2” is not right any more/)
+      go('bar-2', 6)
+      expect(session.result).toMatchObject({ passed: true, accuracy: 1 })
+    })
+
     it('does not end while a box has too many or too few', () => {
       const boxes = ['box-1', 'box-2', 'box-3']
       const { session, move, run } = play(
