@@ -1,0 +1,300 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-place-to-build",
+  "title": "A place to build",
+  "summary": "Judge a place for landslides, faults and rare floods.",
+  "skills": ["science.geology.resources-hazards"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-ore",
+        "type": "numeric",
+        "skills": ["science.geology.resources-hazards"],
+        "prompt": "A sandstone holds 30 million m³ of rock, and a tenth of it is gaps full of water. How many million m³ of water is this?",
+        "answer": 3,
+        "unit": "million m³",
+        "hints": [
+          {
+            "text": "What share is gaps?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "30 × 0.1 = 3.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 300,
+            "feedback": "A tenth is × 0.1."
+          },
+          {
+            "answer": 27,
+            "feedback": "This is the rock without the gaps."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-ore-easy",
+          "type": "choice",
+          "skills": ["science.geology.resources-hazards"],
+          "prompt": "What is the grade of an ore?",
+          "options": [
+            {
+              "id": "a",
+              "text": "its share of metal"
+            },
+            {
+              "id": "b",
+              "text": "its depth below the ground",
+              "feedback": "This matters too, but it is not the grade."
+            },
+            {
+              "id": "c",
+              "text": "its hardness",
+              "feedback": "This matters only for the mill."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which number tells how rich it is?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A grade of 1 % means 1 t of metal in 100 t of ore.",
+          "difficulty": 1.9,
+          "sources": ["copper"]
+        },
+        {
+          "id": "recall-ore-hard",
+          "type": "choice",
+          "skills": ["science.geology.resources-hazards"],
+          "prompt": "Clay is up to half gaps, sandstone often only a fifth. Still, wells are drilled into sandstone. Why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Clay is too hard to drill.",
+              "feedback": "It is soft."
+            },
+            {
+              "id": "b",
+              "text": "The water in clay is always salty.",
+              "feedback": "It is not."
+            },
+            {
+              "id": "c",
+              "text": "The gaps in clay are too tiny to let water flow."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which of the two words is this about?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Many gaps alone do not help.",
+          "difficulty": 2.9,
+          "sources": ["water"]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Why is it so cheap?",
+      "body": "The view is great, the price is low, and the ground is for sale. Why is nobody living here? Sometimes the rocks know the answer. You can ask them before you buy."
+    },
+    {
+      "id": "slides",
+      "type": "text",
+      "title": "What makes a slope slide",
+      "body": "A slope stays up as long as the rock holds more than its weight pulls. Weak or broken rock on a steep slope is likely to slide. Rain, earthquakes, and rivers that cut into its foot can set it off. People help it along: with roads and houses that cut into the slope, and with water led to the wrong place.",
+      "sources": ["slides", "people"]
+    },
+    {
+      "id": "dip-slope",
+      "type": "text",
+      "title": "Books on a tilted table",
+      "body": "Look at the dip as well. If layers slope the *same way* as the hill, they are like a pile of books on a tilted table. The upper ones can slide off, mostly on wet clay. If they dip *into* the hill, this is much less likely."
+    },
+    {
+      "id": "signs",
+      "type": "text",
+      "title": "Signs to take seriously",
+      "body": "Signs that a slope is moving: *new* cracks or bulges in the ground. Trees, poles or walls that lean. Doors that suddenly stick. Water that comes out in new places. If you hear rumbling, or trees that crack, leave at once if it is safe, and warn others. More slides can follow the first one. Then tell the authorities. Later, an expert should look at the slope.",
+      "sources": ["signs"]
+    },
+    {
+      "id": "fault-zone",
+      "type": "text",
+      "title": "Off the fault, on firm rock",
+      "body": "Never build right on an active fault. No house holds when the ground below it splits. In California, houses must stay back from it, generally by about 15 m (50 feet), and a geologist has to look first. But shaking reaches much farther. Soft ground, such as mud or loose fill, shakes harder than solid rock.",
+      "sources": ["zones", "shaking"]
+    },
+    {
+      "id": "chance",
+      "type": "text",
+      "title": "A chance each year",
+      "body": "How likely is a rare event? A “100-year flood” does not come every 100 years. It has a chance of 1 % in *each* year, also in the year after the last one. For many years, work with the chance that it does *not* come: $P=1-(1-p)^n$. Here, *p* is the chance in one year, and *n* is the number of years.",
+      "sources": ["flood"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A house stands for 30 years where the chance of a flood is 1 % in each year. How likely is at least one flood?",
+      "work": [
+        "*One year without:* 0.99.",
+        "*30 years without:* 0.99³⁰ = 0.74.",
+        "*At least one:* 1 − 0.74."
+      ],
+      "answer": "26 %, about one in four. That is far more than most people think.",
+      "sources": ["flood"]
+    },
+    {
+      "id": "risk-check",
+      "type": "check",
+      "item": {
+        "id": "risk-now",
+        "type": "numeric",
+        "skills": ["science.geology.resources-hazards"],
+        "prompt": "The chance is 2 % in each year. How likely is at least one event in 50 years, in %? Round to a whole number.",
+        "answer": 64,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Start with the chance that it does not come in one year.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.98⁵⁰ = 0.364. 1 − 0.364 = 0.636.",
+        "difficulty": 2.4,
+        "sources": ["flood"],
+        "mistakes": [
+          {
+            "answer": 100,
+            "feedback": "Do not multiply 2 % by 50."
+          },
+          {
+            "answer": 36,
+            "feedback": "This is the chance that it never comes."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "risk-easy",
+          "type": "choice",
+          "skills": ["science.geology.resources-hazards"],
+          "prompt": "A 100-year flood came last year. What is the chance of one like it this year?",
+          "options": [
+            {
+              "id": "a",
+              "text": "nearly 0 %, as it has just been here",
+              "feedback": "The river does not remember."
+            },
+            {
+              "id": "b",
+              "text": "1 %, the same as every year"
+            },
+            {
+              "id": "c",
+              "text": "99 %, as more will follow",
+              "feedback": "Nothing tells this."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Does the river know what was last year?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each year starts anew.",
+          "difficulty": 1.9,
+          "sources": ["flood"]
+        },
+        {
+          "id": "risk-hard",
+          "type": "choice",
+          "skills": ["science.geology.resources-hazards"],
+          "prompt": "Which place is the safest for a school?",
+          "options": [
+            {
+              "id": "a",
+              "text": "flat rock, 300 m from an active fault"
+            },
+            {
+              "id": "b",
+              "text": "loose fill, 2 km from the same fault",
+              "feedback": "Soft ground shakes much harder."
+            },
+            {
+              "id": "c",
+              "text": "a slope whose layers dip the same way",
+              "feedback": "The layers can slide off."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Go through all three dangers for each place.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is off the fault, on firm rock, and not on a slope. It must still be built to stand shaking.",
+          "difficulty": 2.9,
+          "sources": ["zones", "shaking", "slides"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-toe",
+        "type": "choice",
+        "skills": ["science.geology.resources-hazards"],
+        "prompt": "*Why* is it a bad idea to cut into the *foot* of a slope for a road?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The road gets wet there.",
+            "feedback": "This is not the main danger."
+          },
+          {
+            "id": "b",
+            "text": "The rock is always harder there.",
+            "feedback": "Then it would even help."
+          },
+          {
+            "id": "c",
+            "text": "The foot holds up what lies above."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What happens to a pile of sand if you dig at its foot?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Whoever takes away the foot takes away what holds the slope.",
+        "difficulty": 2.4,
+        "sources": ["people"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Weak rock, steep slope, water: think of a slide. Layers that dip with the slope are worse.\n- New cracks and leaning trees: get out, and tell someone.\n- Not on an active fault, and not on soft ground.\n- Chance over many years: 1 − (1 − *p*)ⁿ."
+    }
+  ]
+}

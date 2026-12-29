@@ -1,0 +1,603 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-road-cut",
+  "minutes": 45,
+  "title": "The road cut",
+  "summary": "Name four rocks at a road cut, put their story in order, find the depth of the water, and choose a place for a school.",
+  "place": {
+    "bay": "outcrop"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "science.geology.rocks-outcrop",
+    "science.geology.layers-maps",
+    "science.geology.resources-hazards"
+  ],
+  "difficulty": 2.4,
+  "goal": "A village in Portugal needs a well and a place for a school. A road was cut through the hill, so you can see the rock. All numbers are made up. This is a simulation. *Safety:* at a real rock face, stones can fall at any time. Wear a hard hat, do not climb, keep off the road, and do not go alone. Weak acid still harms the eyes.\n\n1. *Get ready.* Put on the hard hat and the goggles.\n2. *Name the rocks.* The layers have numbers, from the lowest one up. Number 4 is the dark band. For each number, look through the hand lens, and put a drop of acid on it. Then put its card on the chart with the right name.\n3. *The story.* Put the card “Oldest” and the card “Youngest” on the charts of the right layers.\n4. *The well.* Set the rock face to the sandstone, and measure it with the compass. The well is to stand on flat ground, 80 m from where the top of the sandstone comes up, in the direction in which it goes down. Set the line “Depth” to the depth at which the well meets the sandstone, in whole meters.\n5. *The model.* Cut the model open. Set the step that shows the water of today. Look closely at the layer that keeps the water from sinking deeper. In the model, the layers dip by 25°. A drill reaches 42 m. Set the line “Farthest well” to the largest distance at which it still meets the sandstone, in steps of 10 m. The ground is flat.\n6. *The school.* Put the card “School” on the chart with the best place.",
+  "materials": [
+    {
+      "id": "hat",
+      "name": "Hard hat",
+      "equipment": "hard-hat"
+    },
+    {
+      "id": "goggles",
+      "name": "Goggles",
+      "equipment": "safety-goggles"
+    },
+    {
+      "id": "face",
+      "name": "Rock face",
+      "equipment": "rock-face",
+      "values": {
+        "face": 2
+      }
+    },
+    {
+      "id": "lens",
+      "name": "Hand lens",
+      "equipment": "hand-lens"
+    },
+    {
+      "id": "acid",
+      "name": "Acid",
+      "equipment": "acid-dropper"
+    },
+    {
+      "id": "compass",
+      "name": "Compass with slope needle",
+      "equipment": "compass-clinometer"
+    },
+    {
+      "id": "is-lime",
+      "name": "Chart “Limestone”",
+      "equipment": "chart"
+    },
+    {
+      "id": "is-shale",
+      "name": "Chart “Shale”",
+      "equipment": "chart"
+    },
+    {
+      "id": "is-sand",
+      "name": "Chart “Sandstone”",
+      "equipment": "chart"
+    },
+    {
+      "id": "is-basalt",
+      "name": "Chart “Basalt”",
+      "equipment": "chart"
+    },
+    {
+      "id": "card-1",
+      "name": "Card “Layer 1”",
+      "equipment": "card"
+    },
+    {
+      "id": "card-2",
+      "name": "Card “Layer 2”",
+      "equipment": "card"
+    },
+    {
+      "id": "card-3",
+      "name": "Card “Layer 3”",
+      "equipment": "card"
+    },
+    {
+      "id": "card-4",
+      "name": "Card “Layer 4”",
+      "equipment": "card"
+    },
+    {
+      "id": "first-1",
+      "name": "Chart “Layer 1”",
+      "equipment": "chart"
+    },
+    {
+      "id": "first-3",
+      "name": "Chart “Layer 3”",
+      "equipment": "chart"
+    },
+    {
+      "id": "first-4",
+      "name": "Chart “Layer 4”",
+      "equipment": "chart"
+    },
+    {
+      "id": "old-card",
+      "name": "Card “Oldest”",
+      "equipment": "card"
+    },
+    {
+      "id": "young-card",
+      "name": "Card “Youngest”",
+      "equipment": "card"
+    },
+    {
+      "id": "depth-line",
+      "name": "Line “Depth”",
+      "equipment": "number-line",
+      "values": {
+        "to": 100,
+        "step": 1,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "model",
+      "name": "Block of tilted layers",
+      "equipment": "study-model",
+      "model": "tilted-layers"
+    },
+    {
+      "id": "far-line",
+      "name": "Line “Farthest well”",
+      "equipment": "number-line",
+      "values": {
+        "to": 200,
+        "step": 10,
+        "label-every": 50
+      }
+    },
+    {
+      "id": "below-face",
+      "name": "Chart “Right below the road cut”",
+      "equipment": "chart"
+    },
+    {
+      "id": "on-slope",
+      "name": "Chart “On a slope with new cracks”",
+      "equipment": "chart"
+    },
+    {
+      "id": "on-rock",
+      "name": "Chart “On flat rock, far from both”",
+      "equipment": "chart"
+    },
+    {
+      "id": "school-card",
+      "name": "Card “School”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "ready-stage",
+      "title": "Get ready",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "hat-on",
+          "instruction": "Put on the hard hat.",
+          "action": "wear",
+          "target": "hat",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is with the tools."
+        },
+        {
+          "id": "goggles-on",
+          "instruction": "Put on the goggles.",
+          "action": "wear",
+          "target": "goggles",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They are with the tools."
+        }
+      ]
+    },
+    {
+      "id": "name-stage",
+      "title": "Name the rocks",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "to-1",
+          "instruction": "Set the rock face to layer 1.",
+          "action": "set",
+          "target": "face",
+          "check": {
+            "type": "equals",
+            "property": "layer",
+            "value": 1
+          },
+          "hint": "The layer is one of its settings.",
+          "feedback": "Set the layer to 1."
+        },
+        {
+          "id": "look-1",
+          "instruction": "Look at it through the hand lens.",
+          "action": "measure",
+          "target": "face",
+          "with": "lens",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Use the hand lens on the rock face.",
+          "feedback": "Use the hand lens."
+        },
+        {
+          "id": "acid-1",
+          "instruction": "Put a drop of acid on it.",
+          "action": "use",
+          "target": "face",
+          "with": "acid",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Use the acid on the rock face.",
+          "feedback": "Use the acid on this layer."
+        },
+        {
+          "id": "name-1",
+          "instruction": "Put the card “Layer 1” on the chart with its name.",
+          "action": "place",
+          "target": "card-1",
+          "to": "is-lime",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of the grains, and of the acid.",
+          "feedback": "Think of the grains, and of the acid."
+        },
+        {
+          "id": "to-2",
+          "instruction": "Set the rock face to layer 2.",
+          "action": "set",
+          "target": "face",
+          "check": {
+            "type": "equals",
+            "property": "layer",
+            "value": 2
+          },
+          "hint": "The layer is one of its settings.",
+          "feedback": "Set the layer to 2."
+        },
+        {
+          "id": "look-2",
+          "instruction": "Look at it through the hand lens.",
+          "action": "measure",
+          "target": "face",
+          "with": "lens",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Use the hand lens on the rock face.",
+          "feedback": "Use the hand lens."
+        },
+        {
+          "id": "acid-2",
+          "instruction": "Put a drop of acid on it.",
+          "action": "use",
+          "target": "face",
+          "with": "acid",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Use the acid on the rock face.",
+          "feedback": "Use the acid on this layer."
+        },
+        {
+          "id": "name-2",
+          "instruction": "Put the card “Layer 2” on the chart with its name.",
+          "action": "place",
+          "target": "card-2",
+          "to": "is-shale",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of the grains, and of the acid.",
+          "feedback": "Think of the grains, and of the acid."
+        },
+        {
+          "id": "to-3",
+          "instruction": "Set the rock face to layer 3.",
+          "action": "set",
+          "target": "face",
+          "check": {
+            "type": "equals",
+            "property": "layer",
+            "value": 3
+          },
+          "hint": "The layer is one of its settings.",
+          "feedback": "Set the layer to 3."
+        },
+        {
+          "id": "look-3",
+          "instruction": "Look at it through the hand lens.",
+          "action": "measure",
+          "target": "face",
+          "with": "lens",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Use the hand lens on the rock face.",
+          "feedback": "Use the hand lens."
+        },
+        {
+          "id": "acid-3",
+          "instruction": "Put a drop of acid on it.",
+          "action": "use",
+          "target": "face",
+          "with": "acid",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Use the acid on the rock face.",
+          "feedback": "Use the acid on this layer."
+        },
+        {
+          "id": "name-3",
+          "instruction": "Put the card “Layer 3” on the chart with its name.",
+          "action": "place",
+          "target": "card-3",
+          "to": "is-sand",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of the grains, and of the acid.",
+          "feedback": "Think of the grains, and of the acid."
+        },
+        {
+          "id": "to-4",
+          "instruction": "Set the rock face to layer 4.",
+          "action": "set",
+          "target": "face",
+          "check": {
+            "type": "equals",
+            "property": "layer",
+            "value": 4
+          },
+          "hint": "The layer is one of its settings.",
+          "feedback": "Set the layer to 4."
+        },
+        {
+          "id": "look-4",
+          "instruction": "Look at it through the hand lens.",
+          "action": "measure",
+          "target": "face",
+          "with": "lens",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Use the hand lens on the rock face.",
+          "feedback": "Use the hand lens."
+        },
+        {
+          "id": "acid-4",
+          "instruction": "Put a drop of acid on it.",
+          "action": "use",
+          "target": "face",
+          "with": "acid",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Use the acid on the rock face.",
+          "feedback": "Use the acid on this layer."
+        },
+        {
+          "id": "name-4",
+          "instruction": "Put the card “Layer 4” on the chart with its name.",
+          "action": "place",
+          "target": "card-4",
+          "to": "is-basalt",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of the grains, and of the acid.",
+          "feedback": "Think of the grains, and of the acid."
+        }
+      ]
+    },
+    {
+      "id": "story-stage",
+      "title": "The story",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "judge-old",
+          "instruction": "Put the card “Oldest” on the chart of the right layer.",
+          "action": "place",
+          "target": "old-card",
+          "to": "first-1",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which one had to be there first?",
+          "feedback": "What must be there before a layer can settle on it?"
+        },
+        {
+          "id": "judge-young",
+          "instruction": "Put the card “Youngest” on the chart of the right layer.",
+          "action": "place",
+          "target": "young-card",
+          "to": "first-4",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which one cuts the others?",
+          "feedback": "What cuts is younger than what it cuts."
+        }
+      ]
+    },
+    {
+      "id": "well-stage",
+      "title": "The well",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "to-sand",
+          "instruction": "Set the rock face to the sandstone.",
+          "action": "set",
+          "target": "face",
+          "check": {
+            "type": "equals",
+            "property": "layer",
+            "value": 3
+          },
+          "hint": "Which number was it?",
+          "feedback": "Look at your cards."
+        },
+        {
+          "id": "read-dip",
+          "instruction": "Measure it with the compass.",
+          "action": "measure",
+          "target": "face",
+          "with": "compass",
+          "check": {
+            "type": "range",
+            "property": "dip",
+            "min": 34,
+            "max": 36
+          },
+          "hint": "Use the compass on the rock face.",
+          "feedback": "The rock face must stand at the sandstone."
+        },
+        {
+          "id": "set-depth",
+          "instruction": "Set the line “Depth” to the depth at the well.",
+          "action": "set",
+          "target": "depth-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 55,
+            "max": 57
+          },
+          "hint": "You know the way along the ground, and the dip.",
+          "feedback": "Depth = distance × tangent of the dip."
+        }
+      ]
+    },
+    {
+      "id": "model-stage",
+      "title": "The model",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Cut the model open.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cutaway."
+        },
+        {
+          "id": "to-today",
+          "instruction": "Set the step that shows the water of today.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 6
+          },
+          "hint": "Read the names of the steps.",
+          "feedback": "In this step, blue drops move in the sandstone."
+        },
+        {
+          "id": "see-shale",
+          "instruction": "Look closely at the layer that keeps the water from sinking deeper.",
+          "action": "inspect",
+          "target": "model-shale",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It lies right under the sandstone.",
+          "feedback": "It lies right under the sandstone."
+        },
+        {
+          "id": "set-far",
+          "instruction": "Set the line “Farthest well” to the largest distance.",
+          "action": "set",
+          "target": "far-line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 90
+          },
+          "hint": "Turn the formula for the depth around.",
+          "feedback": "Distance = depth ÷ tangent of the dip."
+        }
+      ]
+    },
+    {
+      "id": "school-stage",
+      "title": "The school",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "judge-school",
+          "instruction": "Put the card “School” on the chart with the best place.",
+          "action": "place",
+          "target": "school-card",
+          "to": "on-rock",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Go through the dangers of each place.",
+          "feedback": "Stones fall, and slopes with new cracks may slide."
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "no-hat",
+      "name": "At the rock face without a hard hat",
+      "severity": "danger",
+      "teaching": "Put on the hard hat before you go to the rock face. Stones can fall at any time.",
+      "sources": ["field-care"],
+      "rule": {
+        "type": "require-before",
+        "step": "hat-on",
+        "before": "look-1"
+      }
+    },
+    {
+      "id": "no-goggles",
+      "name": "Acid without goggles",
+      "severity": "caution",
+      "teaching": "Put on the goggles before you use the acid. A drop can splash into your eyes.",
+      "sources": ["field-care"],
+      "rule": {
+        "type": "require-before",
+        "step": "goggles-on",
+        "before": "acid-1"
+      }
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.7,
+      "order": 0,
+      "safety": 0.3,
+      "time": 0
+    },
+    "targetMinutes": 45,
+    "passScore": 0.7
+  },
+  "sources": ["key", "time", "formulas", "water", "field-care", "signs"]
+}

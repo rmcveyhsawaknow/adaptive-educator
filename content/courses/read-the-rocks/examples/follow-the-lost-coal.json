@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "follow-the-lost-coal",
+  "title": "Where did the ore go?",
+  "industry": "mining-metals",
+  "skills": ["science.geology.layers-maps"],
+  "scenario": "A small mine in Zambia follows a layer of copper ore. It stops at a fault. The crew can first map the fault and work out which way the rock moved, or drill straight ahead and see.",
+  "input": {
+    "ask": "What kind of fault is it?",
+    "options": [
+      {
+        "label": "A tiny one that moved half a meter",
+        "result": 9,
+        "familiar": 2,
+        "says": "Drilling ahead hits the layer nearly at once. Here, a day of mapping is wasted."
+      },
+      {
+        "label": "A normal fault that moved 20 m",
+        "result": 11,
+        "familiar": 64,
+        "says": "Scratches on the fault show that the rock went down. Now they know where to drill."
+      },
+      {
+        "label": "A reverse fault that moved 20 m",
+        "result": 12,
+        "familiar": 71,
+        "says": "The layer lies above them. Whoever drills ahead or down never finds it."
+      },
+      {
+        "label": "Two faults close together",
+        "result": 23,
+        "familiar": 95,
+        "says": "It takes longer to map them, but guessing takes far longer."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Days until the ore is found again",
+    "unit": "days",
+    "better": "less"
+  },
+  "method": {
+    "name": "Read the fault first",
+    "about": "Measure how the fault leans, look for scratches, and draw a section."
+  },
+  "familiar": {
+    "name": "Drill ahead",
+    "about": "Drill on in the same direction, then try up and down."
+  },
+  "leavesOut": [
+    "How much each day of drilling costs.",
+    "Water that comes in through the broken rock.",
+    "If the ore is still worth it on the other side."
+  ],
+  "numbers": "made-up"
+}

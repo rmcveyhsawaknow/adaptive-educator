@@ -1,0 +1,287 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "water-and-ore",
+  "title": "Water, stone and ore",
+  "summary": "Judge what a rock can give, and if it is worth it.",
+  "skills": ["science.geology.resources-hazards"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-depth",
+        "type": "numeric",
+        "skills": ["science.geology.layers-maps"],
+        "prompt": "A layer dips by 45°. At the surface, its band is 50 m wide. How thick is the layer, in m? Round to a whole number.",
+        "answer": 35,
+        "unit": "m",
+        "hints": [
+          {
+            "text": "You know the width at the surface.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "50 × sin 45° = 50 × 0.707 = 35.",
+        "difficulty": 2.4,
+        "sources": ["formulas"],
+        "mistakes": [
+          {
+            "answer": 50,
+            "feedback": "This is with the tangent. It gives a depth."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-depth-easy",
+          "type": "choice",
+          "skills": ["science.geology.layers-maps"],
+          "prompt": "What does the *short* line of the sign on a map show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the direction of north",
+              "feedback": "There is a separate arrow for this."
+            },
+            {
+              "id": "b",
+              "text": "where the layer goes down"
+            },
+            {
+              "id": "c",
+              "text": "the age of the layer",
+              "feedback": "The letters show this."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Think of a roof.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The number beside it tells how steeply.",
+          "difficulty": 1.9,
+          "sources": ["map"]
+        },
+        {
+          "id": "recall-depth-hard",
+          "type": "numeric",
+          "skills": ["science.geology.layers-maps"],
+          "prompt": "A drill can reach 60 m. The layer dips by 30°. How far from where its top comes up can you still reach it, in m? Round to a whole number.",
+          "answer": 104,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "Turn the formula for the depth around.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "60 ÷ tan 30° = 60 ÷ 0.577 = 104.",
+          "difficulty": 2.9,
+          "sources": ["formulas"],
+          "mistakes": [
+            {
+              "answer": 35,
+              "feedback": "Divide by the tangent."
+            },
+            {
+              "answer": 120,
+              "feedback": "This is with the sine."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "If it cannot be grown",
+      "body": "You drink from it, you live in it, and the wires in your phone are made of it. If it cannot be grown, it comes out of the ground. But where do you dig, and when do you leave it?"
+    },
+    {
+      "id": "see-water",
+      "type": "scene",
+      "title": "A sponge of stone",
+      "cue": "show",
+      "target": "tilted-layers",
+      "model": "tilted-layers",
+      "view": "cutaway",
+      "step": "today",
+      "body": "Water sits in the gaps between grains, not in lakes below the ground. A rock that lets it through easily is an **aquifer**. Here, this is the sandstone. Shale and clay let hardly any water through. So the water stays between the shale and the mudstone, until a well opens the way.",
+      "sources": ["water"]
+    },
+    {
+      "id": "porosity",
+      "type": "text",
+      "title": "Gaps, and ways between them",
+      "body": "Two words belong together. **Porosity** is how much of a rock is gaps. **Permeability** is how easily water gets from one gap to the next. Clay has many gaps, but they are so tiny that water hardly moves. A good aquifer needs both. And whoever pumps faster than rain fills it up will see the water sink, also in the wells next door.",
+      "sources": ["water"]
+    },
+    {
+      "id": "worked-water",
+      "type": "example",
+      "problem": "A sandstone is 10 m thick, and lies under 2 km². A fifth of it is gaps, filled with water. How much water is this?",
+      "work": ["*Rock:* 2,000,000 m² × 10 m = 20 million m³.", "*Gaps:* 20 million × 0.2 = 4 million."],
+      "answer": "4 million cubic meters. A well gets only a part of it, because some water sticks to the grains."
+    },
+    {
+      "id": "grade",
+      "type": "text",
+      "title": "Less than one part in a hundred",
+      "body": "Metal hardly ever lies around in lumps. In copper ore, the **grade** is the share of metal. In a list of 380 large copper deposits of one kind, half have less than 0.44 %. So the rest is waste rock: more than 99 % of all that is dug out and ground up.",
+      "sources": ["copper"]
+    },
+    {
+      "id": "worked-ore",
+      "type": "example",
+      "problem": "A deposit holds 50 million tons of ore with 0.6 % copper. The mill gets 90 % of it out. How much copper is this?",
+      "work": ["*In the ground:* 50 million × 0.006 = 300,000 t.", "*Out of the mill:* 300,000 × 0.9."],
+      "answer": "270,000 tons. If it is worth digging depends on the price, the depth, the energy and the water. And on what the dig does to the place and the people there."
+    },
+    {
+      "id": "ore-check",
+      "type": "check",
+      "item": {
+        "id": "ore-now",
+        "type": "numeric",
+        "skills": ["science.geology.resources-hazards"],
+        "prompt": "A deposit has 20 million tons of ore with 0.5 % copper. The mill gets 80 % of it. How many *thousand* tons of copper is this?",
+        "answer": 80,
+        "unit": "thousand tons",
+        "hints": [
+          {
+            "text": "First all copper in the ground, then the share that comes out.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "20 million × 0.005 = 100,000 t. Of this, 80 % are 80,000 t.",
+        "difficulty": 2.4,
+        "sources": ["copper"],
+        "mistakes": [
+          {
+            "answer": 100,
+            "feedback": "The mill gets only 80 % of it."
+          },
+          {
+            "answer": 8000,
+            "feedback": "0.5 % is 0.005, not 0.5."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "ore-easy",
+          "type": "choice",
+          "skills": ["science.geology.resources-hazards"],
+          "prompt": "Which rock is the best place for a well?",
+          "options": [
+            {
+              "id": "a",
+              "text": "shale",
+              "feedback": "Water hardly gets through."
+            },
+            {
+              "id": "b",
+              "text": "solid granite without cracks",
+              "feedback": "It has hardly any gaps."
+            },
+            {
+              "id": "c",
+              "text": "sandstone"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where can water move?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Its gaps are large, and connected.",
+          "difficulty": 1.9,
+          "sources": ["water"]
+        },
+        {
+          "id": "ore-hard",
+          "type": "numeric",
+          "skills": ["science.geology.resources-hazards"],
+          "prompt": "A mine gets 5 g of gold from each ton of ore. How many tons of ore does it take for 1 kg of gold?",
+          "answer": 200,
+          "unit": "tons",
+          "hints": [
+            {
+              "text": "How many grams are 1 kg?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1,000 g ÷ 5 g = 200.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 5000,
+              "feedback": "Divide the grams. Do not multiply."
+            },
+            {
+              "answer": 20,
+              "feedback": "1 kg is 1,000 g."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-shale",
+        "type": "choice",
+        "skills": ["science.geology.resources-hazards"],
+        "prompt": "*Why* is a layer of shale above an aquifer good for the water in it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It adds water to the aquifer.",
+            "feedback": "It holds very little back, and lets little through."
+          },
+          {
+            "id": "b",
+            "text": "It keeps dirt from the surface out."
+          },
+          {
+            "id": "c",
+            "text": "It makes the water warmer.",
+            "feedback": "This would not help."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does shale do to anything that seeps?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What seeps down hardly gets through. But it also keeps rain out, so the aquifer fills up only where it is not covered.",
+        "difficulty": 2.4,
+        "sources": ["water"]
+      }
+    },
+    {
+      "id": "job",
+      "type": "text",
+      "title": "Who does this work",
+      "body": "**Geological technicians** collect samples of rock and water, test them, and draw maps and reports. They work outdoors, in labs and in offices. Many have two years of training after school.",
+      "sources": ["job"]
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Aquifer: gaps *and* ways between them.\n- Pumping faster than it fills up lowers the water for all.\n- Metal = tons of ore × grade × the share that the mill gets.\n- Worth digging is a question of price, energy, water and people."
+    }
+  ]
+}

@@ -1,0 +1,546 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "rock-check",
+  "minutes": 40,
+  "title": "Show what you can do",
+  "summary": "Thirteen questions about rocks, layers, maps, resources and dangers, and one task at the model.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "rocks",
+      "title": "Rocks and minerals",
+      "domains": ["science.geology.rocks-outcrop"],
+      "floor": 0.15
+    },
+    {
+      "id": "layers",
+      "title": "Layers, faults and maps",
+      "domains": ["science.geology.layers-maps"],
+      "floor": 0.15
+    },
+    {
+      "id": "sites",
+      "title": "Resources and dangers",
+      "domains": ["science.geology.resources-hazards"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "check-scratch",
+      "type": "choice",
+      "skills": ["science.geology.rocks-outcrop"],
+      "prompt": "A yellow mineral scratches a knife blade, and also window glass. Which one can it be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "calcite, with 3",
+          "feedback": "A knife scratches it."
+        },
+        {
+          "id": "b",
+          "text": "fluorite, with 4",
+          "feedback": "A knife scratches it."
+        },
+        {
+          "id": "c",
+          "text": "quartz, with 7"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which numbers do knife and glass have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It must be harder than 5.5.",
+      "difficulty": 1.4,
+      "sources": ["hardness"]
+    },
+    {
+      "id": "check-lens",
+      "type": "choice",
+      "skills": ["science.geology.rocks-outcrop"],
+      "prompt": "Under the lens, you see white, pink and black crystals of 5 mm that lock together. Which rock is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "granite"
+        },
+        {
+          "id": "b",
+          "text": "conglomerate",
+          "feedback": "It has round pebbles, stuck together with sand."
+        },
+        {
+          "id": "c",
+          "text": "basalt",
+          "feedback": "Its crystals are tiny."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Do the pieces lock, or are they stuck together?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It cooled slowly, deep down.",
+      "difficulty": 1.9,
+      "sources": ["classes", "key"]
+    },
+    {
+      "id": "check-delta",
+      "type": "choice",
+      "skills": ["science.geology.rocks-outcrop"],
+      "prompt": "From the bottom to the top: shale, sandstone, conglomerate. What happened to the water here?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It got deeper and calmer.",
+          "feedback": "Then the shale would lie on top."
+        },
+        {
+          "id": "b",
+          "text": "It got faster and faster."
+        },
+        {
+          "id": "c",
+          "text": "It dried up at once.",
+          "feedback": "The grains got larger step by step."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which grains need the fastest water?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It takes faster and faster water to bring larger grains.",
+      "difficulty": 2.4,
+      "sources": ["sediment"]
+    },
+    {
+      "id": "check-slab",
+      "type": "choice",
+      "skills": ["science.geology.rocks-outcrop"],
+      "prompt": "A shop sells “marble” that does not fizz with acid, and scratches glass. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is marble of the best kind.",
+          "feedback": "All marble is calcite."
+        },
+        {
+          "id": "b",
+          "text": "It is limestone.",
+          "feedback": "It would fizz, too."
+        },
+        {
+          "id": "c",
+          "text": "It is no marble, but perhaps quartzite."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is marble made of?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Marble has a hardness of 3, and fizzes.",
+      "difficulty": 1.9,
+      "sources": ["key", "hardness"]
+    },
+    {
+      "id": "check-quarry",
+      "type": "choice",
+      "skills": ["science.geology.layers-maps"],
+      "prompt": "A quarry shows tilted slate. A flat lava flow lies on it. A fault cuts both. What came *second to last*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the slate",
+          "feedback": "It is the oldest."
+        },
+        {
+          "id": "b",
+          "text": "the lava"
+        },
+        {
+          "id": "c",
+          "text": "the fault",
+          "feedback": "It cuts everything, so it came last."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Find the last one first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Slate, tilting, wearing down, lava, fault.",
+      "difficulty": 2.4,
+      "sources": ["time"]
+    },
+    {
+      "id": "check-years",
+      "type": "numeric",
+      "skills": ["science.geology.layers-maps"],
+      "prompt": "Ash of 66 million years lies *below* a fossil. A dike of 58 million years cuts the layer with the fossil. How many million years old is the fossil *at least*?",
+      "answer": 58,
+      "unit": "million years",
+      "hints": [
+        {
+          "text": "Which of the two gives the lower end?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The dike cuts the layer, so the layer is older than 58. It is younger than 66.",
+      "difficulty": 2.9,
+      "sources": ["time"],
+      "mistakes": [
+        {
+          "answer": 66,
+          "feedback": "This is the most it can be."
+        },
+        {
+          "answer": 8,
+          "feedback": "This is the span between them."
+        }
+      ]
+    },
+    {
+      "id": "check-road",
+      "type": "choice",
+      "skills": ["science.geology.layers-maps"],
+      "prompt": "A fault leans to the east. Its *east* side was pushed up. Which fault is it, and what did the crust do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "reverse, and it was squeezed"
+        },
+        {
+          "id": "b",
+          "text": "normal, and it was pulled apart",
+          "feedback": "Then the east side would have gone down."
+        },
+        {
+          "id": "c",
+          "text": "strike-slip, and it slid past",
+          "feedback": "Then nothing would have gone up."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which side is the hanging wall?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The east side lies above the fault. It is the hanging wall, and it went up.",
+      "difficulty": 2.4,
+      "sources": ["walls", "faults"]
+    },
+    {
+      "id": "check-coal",
+      "type": "numeric",
+      "skills": ["science.geology.layers-maps"],
+      "prompt": "A coal layer dips by 15° on flat ground. A shaft stands 400 m from where its top comes up. How deep must it go, in m? Round to a whole number.",
+      "answer": 107,
+      "unit": "m",
+      "hints": [
+        {
+          "text": "Draw the triangle: along the ground, then down.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "400 × tan 15° = 400 × 0.268 = 107.",
+      "difficulty": 2.4,
+      "sources": ["formulas"],
+      "mistakes": [
+        {
+          "answer": 104,
+          "feedback": "This is with the sine."
+        },
+        {
+          "answer": 386,
+          "feedback": "This is with the cosine."
+        }
+      ]
+    },
+    {
+      "id": "check-symbol",
+      "type": "choice",
+      "skills": ["science.geology.layers-maps"],
+      "prompt": "On a map, a border is a dashed line. What does this mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "There is a path along it.",
+          "feedback": "This is no hiking map."
+        },
+        {
+          "id": "b",
+          "text": "The rock there is broken.",
+          "feedback": "Faults have a sign of their own."
+        },
+        {
+          "id": "c",
+          "text": "Nobody is sure where exactly it runs."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How would you draw something that you did not see?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Often soil or plants hide it.",
+      "difficulty": 1.9,
+      "sources": ["map"]
+    },
+    {
+      "id": "check-gold",
+      "type": "numeric",
+      "skills": ["science.geology.resources-hazards"],
+      "prompt": "An ore has 1.2 % zinc. The mill gets 75 % of it. How many tons of zinc come out of 10,000 tons of ore?",
+      "answer": 90,
+      "unit": "tons",
+      "hints": [
+        {
+          "text": "First all zinc in the ore, then what the mill gets.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "10,000 × 0.012 = 120. 120 × 0.75 = 90.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 120,
+          "feedback": "The mill does not get all of it."
+        },
+        {
+          "answer": 9000,
+          "feedback": "1.2 % is 0.012."
+        }
+      ]
+    },
+    {
+      "id": "check-pump",
+      "type": "choice",
+      "skills": ["science.geology.resources-hazards"],
+      "prompt": "Three farms pump from the same aquifer. One buys a pump that is five times as strong. What do you expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The water sinks in all three wells."
+        },
+        {
+          "id": "b",
+          "text": "It sinks only in this farm’s well.",
+          "feedback": "The aquifer is connected."
+        },
+        {
+          "id": "c",
+          "text": "Nothing, as rain fills it up at once.",
+          "feedback": "It fills up slowly."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Are the wells connected below?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All three draw on the same gaps in the rock.",
+      "difficulty": 1.9,
+      "sources": ["water"]
+    },
+    {
+      "id": "check-dam",
+      "type": "numeric",
+      "skills": ["science.geology.resources-hazards"],
+      "prompt": "A flood with a chance of 5 % in each year would close a bridge. How likely is it to happen at least once in 10 years, in %? Round to a whole number.",
+      "answer": 40,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "First: ten years in a row without it.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.95¹⁰ = 0.599. 1 − 0.599 = 0.401.",
+      "difficulty": 2.9,
+      "sources": ["flood"],
+      "mistakes": [
+        {
+          "answer": 50,
+          "feedback": "Do not multiply 5 % by 10."
+        },
+        {
+          "answer": 60,
+          "feedback": "This is the chance that it does not happen."
+        }
+      ]
+    },
+    {
+      "id": "check-slope",
+      "type": "choice",
+      "skills": ["science.geology.resources-hazards"],
+      "prompt": "A house stands on a slope of clay. After a wet winter, a door sticks, and a new crack runs through the lawn. What do the owners do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fill the crack, and plane the door.",
+          "feedback": "Then they hide the signs of a slide."
+        },
+        {
+          "id": "b",
+          "text": "Tell the authorities, and have the slope checked."
+        },
+        {
+          "id": "c",
+          "text": "Wait for summer, when the clay is dry.",
+          "feedback": "It may slide before that."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What could both signs have in common?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both are signs that the ground is moving. If they hear it rumble, they must leave at once.",
+      "difficulty": 2.4,
+      "sources": ["signs"]
+    },
+    {
+      "id": "check-model",
+      "type": "task",
+      "skills": ["science.geology.layers-maps", "science.geology.resources-hazards"],
+      "prompt": "Show that you can read a block of ground, with no hints.",
+      "explanation": "The dike cuts the fault, so it came after it. The young layers run over both without a break. So neither has moved since. At 25°, a depth of 70 m is reached at 70 ÷ 0.466 = 150 m.",
+      "difficulty": 2.4,
+      "points": 3,
+      "goal": "Cut the model open. Set the step in which melted rock pushes up. Then look closely at the youngest of all the things that you see cutting through the layers. The layers dip by 25°, and the ground is flat. Set the line “Distance” to the place where the top of the sandstone lies 70 m deep, in steps of 10 m. Last, put the card “This fault” on the chart that fits what the young layers on top tell about it.",
+      "materials": [
+        {
+          "id": "test-model",
+          "name": "Block of tilted layers",
+          "equipment": "study-model",
+          "model": "tilted-layers"
+        },
+        {
+          "id": "far",
+          "name": "Line “Distance”",
+          "equipment": "number-line",
+          "values": {
+            "to": 200,
+            "step": 10,
+            "label-every": 50
+          }
+        },
+        {
+          "id": "is-active",
+          "name": "Chart “Moved after the young layers came”",
+          "equipment": "chart"
+        },
+        {
+          "id": "is-still",
+          "name": "Chart “Still since the young layers came”",
+          "equipment": "chart"
+        },
+        {
+          "id": "no-word",
+          "name": "Chart “Nobody can say”",
+          "equipment": "chart"
+        },
+        {
+          "id": "fault-card",
+          "name": "Card “This fault”",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the model open.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which melted rock pushes up.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "In this step, the black band is there, but the young layers are not."
+            },
+            {
+              "id": "t-part",
+              "instruction": "Look closely at the youngest thing that cuts the layers.",
+              "action": "inspect",
+              "target": "test-model-dike",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which of the two runs on without a break?",
+              "find": true
+            },
+            {
+              "id": "t-far",
+              "instruction": "Set the line “Distance” to the right place.",
+              "action": "set",
+              "target": "far",
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 150
+              },
+              "feedback": "Distance = depth ÷ tangent of the dip."
+            },
+            {
+              "id": "t-card",
+              "instruction": "Put the card “This fault” on the right chart.",
+              "action": "place",
+              "target": "fault-card",
+              "to": "is-still",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Does the fault cut the young layers?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}
