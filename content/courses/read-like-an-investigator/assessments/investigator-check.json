@@ -1,0 +1,1009 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "investigator-check",
+  "minutes": 35,
+  "title": "Show what you can do",
+  "summary": "Thirty questions about new cases: a pond, some bees, a ship in the ice, and more.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "questions",
+      "title": "Questions",
+      "domains": ["social-studies.inquiry.questions-to-ask"],
+      "floor": 0.25
+    },
+    {
+      "id": "ideas",
+      "title": "Central ideas",
+      "domains": ["ela.informational.central-ideas"],
+      "floor": 0.25
+    },
+    {
+      "id": "proofs",
+      "title": "Proofs",
+      "domains": ["ela.informational.several-proofs"],
+      "floor": 0.25
+    },
+    {
+      "id": "words",
+      "title": "Words",
+      "domains": ["ela.informational.words-in-sources"],
+      "floor": 0.25
+    },
+    {
+      "id": "hands",
+      "title": "First and second hand",
+      "domains": ["ela.informational.first-and-second-hand"],
+      "floor": 0.25
+    },
+    {
+      "id": "facts",
+      "title": "Facts and judgments",
+      "domains": ["ela.informational.fact-or-judgment"],
+      "floor": 0.25
+    },
+    {
+      "id": "purpose",
+      "title": "Structure and purpose",
+      "domains": ["ela.informational.structure-and-purpose"],
+      "floor": 0.25
+    },
+    {
+      "id": "links",
+      "title": "Connections",
+      "domains": ["ela.informational.how-ideas-connect"],
+      "floor": 0.25
+    },
+    {
+      "id": "pictures",
+      "title": "Words, maps and numbers",
+      "domains": ["ela.informational.words-and-pictures"],
+      "floor": 0.25
+    },
+    {
+      "id": "claims",
+      "title": "Claims and limits",
+      "domains": ["social-studies.inquiry.claims-and-limits"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "check-compelling",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.questions-to-ask"],
+      "prompt": "Your town wants to close its small library. Which one is the best **compelling** question?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How many books does the library have on its shelves right now?",
+          "feedback": "You count them, and you are done."
+        },
+        {
+          "id": "b",
+          "text": "What does a town lose when its library closes?"
+        },
+        {
+          "id": "c",
+          "text": "Who is the head of the library?",
+          "feedback": "One name answers that."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one needs more than one source?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It matters to people, they can argue about it, and you need several sources.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-supporting",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.questions-to-ask"],
+      "prompt": "The big question is: “What does a town lose when its library closes?” Which one is a good **supporting** question?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How many people visit the library in a week?"
+        },
+        {
+          "id": "b",
+          "text": "Is it good or bad to close things?",
+          "feedback": "That is even bigger. Can a source answer it?"
+        },
+        {
+          "id": "c",
+          "text": "What is the best book that anybody has ever written about towns?",
+          "feedback": "That is about taste. Does it help with the big one?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one can be answered with a count?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A count can answer it, and it helps with the big question.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-new-answer",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.questions-to-ask"],
+      "prompt": "You ask: “Why do so few children visit the library?” Then you find out that on Saturdays, it is full of children. What is the best next step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leave out the Saturdays, because they do not fit.",
+          "feedback": "They are a fact. What could they tell you?"
+        },
+        {
+          "id": "b",
+          "text": "Stop, because your big question has been answered now.",
+          "feedback": "Do you know now why few come on the other days?"
+        },
+        {
+          "id": "c",
+          "text": "Ask: “What is different on Saturdays?”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the surprise make you want to know?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An answer that surprises you makes the question sharper.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-pond-idea",
+      "type": "choice",
+      "skills": ["ela.informational.central-ideas"],
+      "prompt": "The case and the texts are made up. “In May, the fish in Mill Pond began to die. We measured the oxygen in the water for ten days. On warm nights, it fell to very low values. On cool nights, it did not. Fish died only after warm nights. We found no poison in the water. The low oxygen is most likely the cause.”\n\nWhat is the **central idea** of this text?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mill Pond had a lot of fish in May.",
+          "feedback": "Is that what the text wants to show?"
+        },
+        {
+          "id": "b",
+          "text": "Oxygen can be measured in water for ten days and more, by day and by night.",
+          "feedback": "That tells how they did it. What did they find?"
+        },
+        {
+          "id": "c",
+          "text": "Too little oxygen most likely killed the fish."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "To which sentence do all the others lead?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All the facts lead to the last sentence.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-pond-summary",
+      "type": "choice",
+      "skills": ["ela.informational.central-ideas"],
+      "prompt": "The case and the texts are made up. “In May, the fish in Mill Pond began to die. We measured the oxygen in the water for ten days. On warm nights, it fell to very low values. On cool nights, it did not. Fish died only after warm nights. We found no poison in the water. The low oxygen is most likely the cause.”\n\nWhich one is the best **summary**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fish died after warm nights, when there was little oxygen. The writers think that this was the cause."
+        },
+        {
+          "id": "b",
+          "text": "Fish died in May. It is sad that nobody looked after the pond, since fish are living things, too.",
+          "feedback": "The second part is an opinion."
+        },
+        {
+          "id": "c",
+          "text": "They measured for ten days, on warm and on cool nights.",
+          "feedback": "What did they find out?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one tells the result, and nothing that is not in the text?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has the main result and its support, and it adds nothing.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-poison-line",
+      "type": "choice",
+      "skills": ["ela.informational.central-ideas"],
+      "prompt": "The case and the texts are made up. “In May, the fish in Mill Pond began to die. We measured the oxygen in the water for ten days. On warm nights, it fell to very low values. On cool nights, it did not. Fish died only after warm nights. We found no poison in the water. The low oxygen is most likely the cause.”\n\nWhat is the job of the sentence “We found no poison in the water”?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is a second central idea of the text.",
+          "feedback": "Is the text about poison?"
+        },
+        {
+          "id": "b",
+          "text": "It rules out another cause, and so it backs up the central idea."
+        },
+        {
+          "id": "c",
+          "text": "It shows that the writers did not look closely enough at what was in the water.",
+          "feedback": "They did look. What did they learn from it?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which other cause might a reader think of?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If it was not poison, the low oxygen is more likely. So this detail holds up the main idea.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-strong-pond",
+      "type": "choice",
+      "skills": ["ela.informational.several-proofs"],
+      "prompt": "The case and the texts are made up. “In May, the fish in Mill Pond began to die. We measured the oxygen in the water for ten days. On warm nights, it fell to very low values. On cool nights, it did not. Fish died only after warm nights. We found no poison in the water. The low oxygen is most likely the cause.”\n\nWhich proof speaks most strongly for **oxygen** as the cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The fish began to die in May.",
+          "feedback": "Many things happen in May. Does it point to oxygen?"
+        },
+        {
+          "id": "b",
+          "text": "The writers measured for ten days in a row, and not only once.",
+          "feedback": "That makes the numbers better. But what did they find?"
+        },
+        {
+          "id": "c",
+          "text": "Fish died only after nights when the oxygen was low."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one links the oxygen with the deaths?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Low oxygen: fish die. Enough oxygen: they do not. That is hard to explain in any other way.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-two-proofs",
+      "type": "multi",
+      "skills": ["ela.informational.several-proofs"],
+      "prompt": "The claim is: “The new lamp makes the plants grow faster.” Which proofs hold it up? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Plants under the old lamp grew more slowly in the same room."
+        },
+        {
+          "id": "b",
+          "text": "The new lamp cost twice as much as the old one.",
+          "feedback": "Does a price make plants grow?"
+        },
+        {
+          "id": "c",
+          "text": "When the lamps were swapped, the other plants grew faster."
+        },
+        {
+          "id": "d",
+          "text": "The plants under the new lamp also got more water.",
+          "feedback": "That speaks against it. The water could be the cause."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "In which cases is the lamp the only thing that is different?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In both cases, only the lamp is different. So the lamp is the most likely cause.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-cite",
+      "type": "choice",
+      "skills": ["ela.informational.several-proofs"],
+      "prompt": "“Bees fly up to 3 miles for food.” How do you cite this so that others can check it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Bees fly up to 3 miles for food (Ruiz, *Bees at Work*, page 12).”"
+        },
+        {
+          "id": "b",
+          "text": "“Bees fly up to 3 miles for food, and I am quite sure about that.”",
+          "feedback": "How could others check it?"
+        },
+        {
+          "id": "c",
+          "text": "“Scientists say that bees fly far.”",
+          "feedback": "Which scientists? How far?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one could you look up?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It gives the author, the book and the page.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-vessel",
+      "type": "choice",
+      "skills": ["ela.informational.words-in-sources"],
+      "prompt": "“The heart pumps blood through every *vessel* of the body.” What does “vessel” mean here?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a large ship",
+          "feedback": "Is there a ship in your body?"
+        },
+        {
+          "id": "b",
+          "text": "a tube that carries blood"
+        },
+        {
+          "id": "c",
+          "text": "a cup or a bowl that you can drink from",
+          "feedback": "That is another meaning. Does it fit here?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does blood flow through?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The word has several meanings. “Pumps blood through” shows which one fits.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-claims-word",
+      "type": "choice",
+      "skills": ["ela.informational.words-in-sources"],
+      "prompt": "“The company *claims* that its bottles are safe.” What does the word “claims” do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It shows that the writer does not say that it is true."
+        },
+        {
+          "id": "b",
+          "text": "It shows that the bottles have been tested by the writer.",
+          "feedback": "Does the sentence tell about a test?"
+        },
+        {
+          "id": "c",
+          "text": "It shows that the company is lying.",
+          "feedback": "That would be “lies.” How sure is the writer?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Would it sound different with “has shown”?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Claims” keeps a distance. The writer reports it but does not back it up.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-want",
+      "type": "choice",
+      "skills": ["ela.informational.words-in-sources"],
+      "prompt": "In a letter of 1860, a mother writes: “The children do not *want* for anything.” What does she mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The children have no wishes.",
+          "feedback": "Would she say “for anything” then?"
+        },
+        {
+          "id": "b",
+          "text": "The children do not want to have anything that comes from her.",
+          "feedback": "Does that fit a mother who writes home?"
+        },
+        {
+          "id": "c",
+          "text": "The children have all that they need."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Try it with “lack.”",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“To want for something” is an older way to say that you lack it. Today, we use “want” for a wish.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-ship-kind",
+      "type": "choice",
+      "skills": ["ela.informational.first-and-second-hand"],
+      "prompt": "The case and the texts are made up. **From the log of a ship, January 12, 1899:** “Ice on the ropes. Two men on deck cannot feel their hands. We turn south.”\n\n**From a book on sailing, 1998:** “The captain turned south too late, and it cost him the race.”\n\nWhich one is the **primary** source for what happened on that day?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the log, since it was written on board on that day"
+        },
+        {
+          "id": "b",
+          "text": "the book, since it tells how the race ended",
+          "feedback": "When was it written?"
+        },
+        {
+          "id": "c",
+          "text": "neither, since both were written by people",
+          "feedback": "All sources come from people. Who was there?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who was on the ship?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The log was written there, on that day.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-ship-differ",
+      "type": "choice",
+      "skills": ["ela.informational.first-and-second-hand"],
+      "prompt": "The case and the texts are made up. **From the log of a ship, January 12, 1899:** “Ice on the ropes. Two men on deck cannot feel their hands. We turn south.”\n\n**From a book on sailing, 1998:** “The captain turned south too late, and it cost him the race.”\n\nHow do the two authors look at the same turn in different ways?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The log says that they turned north, and the book says south.",
+          "feedback": "Both say south."
+        },
+        {
+          "id": "b",
+          "text": "For the log, it is about the men. For the book, it is about the race."
+        },
+        {
+          "id": "c",
+          "text": "The log says that the turn was a mistake, and the book praises it.",
+          "feedback": "Which one says “too late”?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What comes just before the turn in each text?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The log names the hands of two men. The book names what it cost. Each picks other facts.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-later-good",
+      "type": "choice",
+      "skills": ["ela.informational.first-and-second-hand"],
+      "prompt": "The case and the texts are made up. **From the log of a ship, January 12, 1899:** “Ice on the ropes. Two men on deck cannot feel their hands. We turn south.”\n\n**From a book on sailing, 1998:** “The captain turned south too late, and it cost him the race.”\n\nWhat can the author of the **book** know that the writer of the log could not?",
+      "options": [
+        {
+          "id": "a",
+          "text": "how cold it was on deck that day",
+          "feedback": "Who stood on deck?"
+        },
+        {
+          "id": "b",
+          "text": "what the captain saw when he looked out over the ice that morning",
+          "feedback": "Who was there with him?"
+        },
+        {
+          "id": "c",
+          "text": "how all the other ships in the race did"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What can you only know when the race is over?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A later author can put many sources together. The writer of the log saw only his own ship.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-fact",
+      "type": "choice",
+      "skills": ["ela.informational.fact-or-judgment"],
+      "prompt": "The case and the texts are made up. **Text 1, by a beekeeper:** “Since the town let the grass by the roads grow, my bees bring home twice as much honey. Flowers feed bees. It is that simple. Let every town do the same!”\n\n**Text 2, by a road engineer:** “Tall grass gives bees food. We counted 14 kinds of bees where there had been 6. But at crossings, drivers must see who is coming. So we mow there, and let the rest grow.”\n\nWhich sentence is a **fact** that you can check?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“It is that simple.”",
+          "feedback": "How would you check “simple”?"
+        },
+        {
+          "id": "b",
+          "text": "“Let every town do the same!”",
+          "feedback": "That is a call to act."
+        },
+        {
+          "id": "c",
+          "text": "“We counted 14 kinds of bees where there had been 6.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one has numbers that you can check?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You could count them again.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-bee-reason",
+      "type": "choice",
+      "skills": ["ela.informational.fact-or-judgment"],
+      "prompt": "The case and the texts are made up. **Text 1, by a beekeeper:** “Since the town let the grass by the roads grow, my bees bring home twice as much honey. Flowers feed bees. It is that simple. Let every town do the same!”\n\n**Text 2, by a road engineer:** “Tall grass gives bees food. We counted 14 kinds of bees where there had been 6. But at crossings, drivers must see who is coming. So we mow there, and let the rest grow.”\n\nThe beekeeper says: “My bees bring home twice as much honey.” Is that enough to prove that it is because of the **grass**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No. It may have been a warm year with many flowers."
+        },
+        {
+          "id": "b",
+          "text": "Yes. A beekeeper knows more about bees than anybody else in town.",
+          "feedback": "That may be. But could there be another reason?"
+        },
+        {
+          "id": "c",
+          "text": "No. Honey has nothing to do with flowers.",
+          "feedback": "Bees make honey from what they find in flowers."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Could something else have changed, too?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two things changed at the same time. For proof, you would compare with a town that mows.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-unfair-step",
+      "type": "choice",
+      "skills": ["ela.informational.fact-or-judgment"],
+      "prompt": "“Our team won both games in the new shirts. So the shirts help us win.” Which question tests this best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "What color are the new shirts?",
+          "feedback": "Would the color settle it?"
+        },
+        {
+          "id": "b",
+          "text": "How often did the team win in the old shirts?"
+        },
+        {
+          "id": "c",
+          "text": "Do the players like the new shirts better than the old ones they had?",
+          "feedback": "They may like them. Does that show that shirts win games?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you have to compare?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If they won just as often before, the shirts did nothing. Two games are also very few.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-purpose",
+      "type": "choice",
+      "skills": ["ela.informational.structure-and-purpose"],
+      "prompt": "The case and the texts are made up. **Text 1, by a beekeeper:** “Since the town let the grass by the roads grow, my bees bring home twice as much honey. Flowers feed bees. It is that simple. Let every town do the same!”\n\n**Text 2, by a road engineer:** “Tall grass gives bees food. We counted 14 kinds of bees where there had been 6. But at crossings, drivers must see who is coming. So we mow there, and let the rest grow.”\n\nWhat does the **beekeeper** want?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to get other towns to let their grass grow"
+        },
+        {
+          "id": "b",
+          "text": "to explain how you can keep bees at home",
+          "feedback": "Does the text give any steps?"
+        },
+        {
+          "id": "c",
+          "text": "to warn drivers about tall grass at crossings",
+          "feedback": "That is in the other text."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Look at the last sentence of Text 1.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Let every town do the same!” is a call to act.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-other-side",
+      "type": "choice",
+      "skills": ["ela.informational.structure-and-purpose"],
+      "prompt": "The case and the texts are made up. **Text 1, by a beekeeper:** “Since the town let the grass by the roads grow, my bees bring home twice as much honey. Flowers feed bees. It is that simple. Let every town do the same!”\n\n**Text 2, by a road engineer:** “Tall grass gives bees food. We counted 14 kinds of bees where there had been 6. But at crossings, drivers must see who is coming. So we mow there, and let the rest grow.”\n\nHow do the two authors deal with **other views**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both of them name what speaks against tall grass.",
+          "feedback": "Look for it in Text 1."
+        },
+        {
+          "id": "b",
+          "text": "Only the beekeeper names what speaks against tall grass by the road.",
+          "feedback": "“It is that simple.” Does that name another view?"
+        },
+        {
+          "id": "c",
+          "text": "Only the engineer names a problem, and looks for a way to solve it."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look for the word “but.”",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The engineer names the crossings and says what they do there. The beekeeper says, “It is that simple.”",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-structure",
+      "type": "choice",
+      "skills": ["ela.informational.structure-and-purpose"],
+      "prompt": "The case and the texts are made up. “In May, the fish in Mill Pond began to die. We measured the oxygen in the water for ten days. On warm nights, it fell to very low values. On cool nights, it did not. Fish died only after warm nights. We found no poison in the water. The low oxygen is most likely the cause.”\n\nHow is this text built, and why does that suit its purpose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It starts with the cause, so that readers need not read on.",
+          "feedback": "Where is the cause named?"
+        },
+        {
+          "id": "b",
+          "text": "Question, test, result, conclusion: so readers can check each step."
+        },
+        {
+          "id": "c",
+          "text": "It compares two ponds, so that readers can choose the better one for fishing.",
+          "feedback": "How many ponds are there?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What comes first, and what comes last?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It wants to convince with facts. So the conclusion comes only after the proof.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-cause-word",
+      "type": "choice",
+      "skills": ["ela.informational.how-ideas-connect"],
+      "prompt": "The case and the texts are made up. “In May, the fish in Mill Pond began to die. We measured the oxygen in the water for ten days. On warm nights, it fell to very low values. On cool nights, it did not. Fish died only after warm nights. We found no poison in the water. The low oxygen is most likely the cause.”\n\nWhat is the connection between warm nights and dead fish in this text?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fish like warm nights better than cool ones.",
+          "feedback": "Does the text say what fish like?"
+        },
+        {
+          "id": "b",
+          "text": "On warm nights the oxygen fell, and then fish died."
+        },
+        {
+          "id": "c",
+          "text": "The dead fish made the nights warm.",
+          "feedback": "Which one came first?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens in the water on a warm night?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Warm night, less oxygen, dead fish: each leads to the next.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-person-idea",
+      "type": "choice",
+      "skills": ["ela.informational.how-ideas-connect"],
+      "prompt": "“Mary Okoro read about a school that grew its own food. She showed the article to her class. By fall, the class had six beds of beans, and the lunch menu changed.” How did an **idea** lead to an event here?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The lunch menu gave Mary the idea to read an article.",
+          "feedback": "What came first?"
+        },
+        {
+          "id": "b",
+          "text": "The class had six beds, and so the article was written about them.",
+          "feedback": "The article was about another school."
+        },
+        {
+          "id": "c",
+          "text": "An article gave Mary an idea, and her class turned it into a garden."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Start with what Mary read.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Text, person, class, garden, menu: the idea moves on from one to the next.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-order-only",
+      "type": "choice",
+      "skills": ["ela.informational.how-ideas-connect"],
+      "prompt": "“In 1920, the bridge was opened. In 1921, the ferry stopped.” A student writes: “The bridge ended the ferry.” What is the best comment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It may be so, but the text gives only the order. Look for a source that names the reason."
+        },
+        {
+          "id": "b",
+          "text": "It is right, because the bridge came first and the ferry came second.",
+          "feedback": "Is what comes first always the cause?"
+        },
+        {
+          "id": "c",
+          "text": "It is wrong, because a bridge and a ferry have nothing to do with each other.",
+          "feedback": "Both bring you across. So could there be a link?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Does the text name a cause, or only two years?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is a good guess. But the text does not say “because.”",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-map-text",
+      "type": "choice",
+      "skills": ["ela.informational.words-and-pictures"],
+      "prompt": "A text says: “Most of the wells are in the north of the town.” The map next to it shows nine wells in the south and two in the north. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trust the text, because words are more exact than pictures.",
+          "feedback": "Could the text be wrong?"
+        },
+        {
+          "id": "b",
+          "text": "Note that they do not agree, and look for a third source."
+        },
+        {
+          "id": "c",
+          "text": "Trust the map, because a map can never be wrong.",
+          "feedback": "People draw maps, too."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Do they agree? What could settle it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One of the two is wrong, and you cannot tell which one. So you look further.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-best-form",
+      "type": "choice",
+      "skills": ["ela.informational.words-and-pictures"],
+      "prompt": "You want to show how the number of storks has changed from 1990 to 2020. What is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a line on a chart with the years below it"
+        },
+        {
+          "id": "b",
+          "text": "a map that shows where the storks live now",
+          "feedback": "That shows where. What about the years?"
+        },
+        {
+          "id": "c",
+          "text": "a photo of a very large group of storks from the year 2020",
+          "feedback": "That is one moment. What about the other years?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one shows change over time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A line shows at one look if the number goes up or down.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-audio",
+      "type": "choice",
+      "skills": ["ela.informational.words-and-pictures"],
+      "prompt": "You read a speech: “I am tired of waiting.” Then you hear a recording. The speaker says it very quietly, with a long pause before “waiting.” What does the recording add?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It adds new facts about how long the speaker has waited.",
+          "feedback": "Are there any new words?"
+        },
+        {
+          "id": "b",
+          "text": "It adds nothing, since the words are the same.",
+          "feedback": "The words are. But what do you *feel* now?"
+        },
+        {
+          "id": "c",
+          "text": "It adds a feeling that you cannot see in the words alone."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How could you read the line in another way?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "On paper, the line could be angry. The voice makes it sad and serious.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-note",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.claims-and-limits"],
+      "prompt": "You collect facts from four sources. What must be on each note?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a drawing, so that you remember it better",
+          "feedback": "Nice, but does it help others to check it?"
+        },
+        {
+          "id": "b",
+          "text": "who says it, and where you found it"
+        },
+        {
+          "id": "c",
+          "text": "how much you like what it says, from one to ten",
+          "feedback": "That tells about you. What about the source?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you need in order to find it again?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without that, you cannot check it later, and nobody else can.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-fair-claim",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.claims-and-limits"],
+      "prompt": "In a test, 18 of 20 bean plants grew better with rainwater than with tap water. Which claim is **fair**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rainwater is better for all plants.",
+          "feedback": "Were all plants in the test?"
+        },
+        {
+          "id": "b",
+          "text": "The test shows nothing, since two plants did not grow better.",
+          "feedback": "18 of 20 is a lot. What can you say?"
+        },
+        {
+          "id": "c",
+          "text": "These bean plants mostly grew better with rainwater."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which plants were tested?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says which plants, and “mostly.” It goes as far as the test does, and no further.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-weigh-counter",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.claims-and-limits"],
+      "prompt": "Claim: “Our street needs a tree at every house.” Counterclaim: “Roots can break the pipes.” What is the best way to go on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“That can happen. So we should pick trees whose roots stay small.”"
+        },
+        {
+          "id": "b",
+          "text": "“That is wrong, because trees are good and everyone likes them.”",
+          "feedback": "Does that answer the point about the pipes?"
+        },
+        {
+          "id": "c",
+          "text": "Leave the counterclaim out, so that no one hears of it.",
+          "feedback": "What if somebody asks?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one gives an answer to the problem with the pipes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It takes the point seriously, and changes the plan so that it still works.",
+      "difficulty": 1.45
+    }
+  ]
+}

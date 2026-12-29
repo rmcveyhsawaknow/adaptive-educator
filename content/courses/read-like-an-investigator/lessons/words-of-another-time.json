@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "words-of-another-time",
+  "title": "Words of another time",
+  "summary": "Work out what words mean in an old or a technical text, and what they do.",
+  "skills": ["ela.informational.words-in-sources"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 8,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-proof",
+        "type": "choice",
+        "skills": ["ela.informational.several-proofs"],
+        "prompt": "When is a proof strong?",
+        "options": [
+          {
+            "id": "a",
+            "text": "when it comes from someone who is famous",
+            "feedback": "Famous people can be wrong. What about the proof itself?"
+          },
+          {
+            "id": "b",
+            "text": "when it is hard to explain in any other way"
+          },
+          {
+            "id": "c",
+            "text": "when it is the longest one",
+            "feedback": "Length does not make it true. What does?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did the widow’s case have that the others did not?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Ask: could this be true even if the idea is wrong?",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One word",
+      "body": "“The *mortality* was much diminished.” Did more people die, or fewer? If you get one word wrong, you get the whole report wrong."
+    },
+    {
+      "id": "ways",
+      "type": "text",
+      "title": "Three ways in",
+      "body": "There are three ways to crack a hard word. **Look around it**: the sentence often explains it. **Look inside it**: *mort* also hides in “mortal,” someone who can die. **Look it up**, and pick the meaning that fits this text. *Mortality* means how many people die. So “much diminished” is good news here."
+    },
+    {
+      "id": "shift",
+      "type": "text",
+      "title": "Old words, other meanings",
+      "body": "Some words look easy, but they had another meaning. In Snow’s book, a “fatal attack” has nothing to do with a fight. An *attack* is the moment when the illness begins. And today, “communication” makes you think of talking. In his title, *On the Mode of Communication of Cholera*, it means how the illness is passed on.",
+      "sources": ["snow-1855"]
+    },
+    {
+      "id": "effect",
+      "type": "text",
+      "title": "What a word gives away",
+      "body": "Words also show what a writer thinks. Look at “the *supposed* influence of the well water.” That is how the report of the parish, the town district, names Snow’s idea at first. “Supposed” means: some people believe it, and we do not say that it is true. One word keeps a distance.",
+      "sources": ["parish-1855"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The report of the parish says that foul “vapours” came out of the drains. What are “vapours,” and how do you know?",
+      "work": [
+        "Look around it: they come *out of drains*, and they are foul.",
+        "Look inside it: “evaporate” has the same part. Water that evaporates goes into the air.",
+        "Test it: “Foul gases came out of the drains.” That fits."
+      ],
+      "answer": "“Vapours” are gases or mist in the air. The “u” is the British way to spell it.",
+      "sources": ["parish-1855"]
+    },
+    {
+      "id": "try-word",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "flocculent",
+        "type": "choice",
+        "skills": ["ela.informational.words-in-sources"],
+        "prompt": "Snow looked at the water in a glass. Later he saw “small white, *flocculent* particles” in it. Which meaning fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "like tiny bits of wool or snowflakes"
+          },
+          {
+            "id": "b",
+            "text": "like a hard crystal that cuts your finger",
+            "feedback": "Do small, white bits that float sound hard?"
+          },
+          {
+            "id": "c",
+            "text": "like a liquid that has no color",
+            "feedback": "Particles are bits. And they are white."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Look at the words around it: small, white, particles.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Small white particles” helps. And you may hear “flock” in it, an old word for a bit of wool.",
+        "difficulty": 0.95,
+        "sources": ["snow-1855"]
+      },
+      "others": [
+        {
+          "id": "mode-of",
+          "type": "choice",
+          "skills": ["ela.informational.words-in-sources"],
+          "prompt": "“The *mode* of communication of cholera.” What does “mode” mean here?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the kind of clothes that are in style",
+              "feedback": "That is one meaning. Does it fit an illness?"
+            },
+            {
+              "id": "b",
+              "text": "the number that comes up most often",
+              "feedback": "That is the meaning in math. Does it fit here?"
+            },
+            {
+              "id": "c",
+              "text": "the way in which something happens"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Put each meaning into the title.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "How is it passed on? That is what the book is about.",
+          "difficulty": 0.45,
+          "sources": ["snow-1855"]
+        },
+        {
+          "id": "inmates",
+          "type": "choice",
+          "skills": ["ela.informational.words-in-sources"],
+          "prompt": "The workhouse was a place where people without money got food and had to work. Snow calls them “inmates.” Today, we use the word for people in prison. What should a reader do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Take it as proof that all of them had broken the law.",
+              "feedback": "Did you read that they had? What was a workhouse?"
+            },
+            {
+              "id": "b",
+              "text": "Ask what the word meant in 1855, and then judge."
+            },
+            {
+              "id": "c",
+              "text": "Replace it with “guests,” because that sounds kinder.",
+              "feedback": "Then the text would no longer say what he wrote."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Has the word always meant the same thing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Then it meant the people who live in such a house. If you read it with today’s meaning, you make a mistake.",
+          "difficulty": 1.45,
+          "sources": ["snow-1855"]
+        }
+      ]
+    },
+    {
+      "id": "try-effect",
+      "type": "check",
+      "title": "What it gives away",
+      "item": {
+        "id": "hesitated",
+        "type": "choice",
+        "skills": ["ela.informational.words-in-sources"],
+        "prompt": "After his first look at the water, Snow writes: “I *hesitated* to come to a conclusion.” What does the word “hesitated” tell the reader?",
+        "options": [
+          {
+            "id": "a",
+            "text": "He was sure about the water from the start.",
+            "feedback": "Do you hesitate when you are sure?"
+          },
+          {
+            "id": "b",
+            "text": "He had no time to look at the water for long.",
+            "feedback": "Does “hesitate” mean that you are in a hurry?"
+          },
+          {
+            "id": "c",
+            "text": "He did not want to claim more than he could see."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How do you feel when you hesitate?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "He saw “so little impurity” that he went on searching. The word makes him sound careful, and so we trust him more.",
+        "difficulty": 0.95,
+        "sources": ["ucla-outbreak"]
+      },
+      "others": [
+        {
+          "id": "in-some-manner",
+          "type": "choice",
+          "skills": ["ela.informational.words-in-sources"],
+          "prompt": "The parish writes that the deaths were “*in some manner*” due to the water of the well. What does this phrase do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It says that they do not know exactly how."
+            },
+            {
+              "id": "b",
+              "text": "It says that they do not believe it at all.",
+              "feedback": "They say that the water is to blame. What do they leave open?"
+            },
+            {
+              "id": "c",
+              "text": "It says that there were many different wells to blame.",
+              "feedback": "There is only one well in the sentence."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do they know, and what do they leave open?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They are sure that it was the water, but not about how it worked.",
+          "difficulty": 0.45,
+          "sources": ["parish-1855"]
+        },
+        {
+          "id": "swap-supposed",
+          "type": "choice",
+          "skills": ["ela.informational.words-in-sources"],
+          "prompt": "“The supposed influence of the water.” “The deadly influence of the water.” Both are about the same thing. What changes?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only the first one talks about the water of the well.",
+              "feedback": "Both do. Compare the two words."
+            },
+            {
+              "id": "b",
+              "text": "The second one takes for granted what the first one leaves open."
+            },
+            {
+              "id": "c",
+              "text": "The first one is wrong, and the second one is right.",
+              "feedback": "You cannot tell that from one word. What does the *writer* seem to think?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which writer has made up their mind?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Deadly” has already decided the case. “Supposed” waits. So watch such little words.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A headline says: “Mayor *admits* that the bridge is old.” Another says: “Mayor *says* that the bridge is old.” What is the difference?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Both report the same words of the mayor.",
+        "You “admit” something that you would like to hide.",
+        "So the first headline makes the mayor look guilty."
+      ],
+      "answer": "“Says” only reports. “Admits” also judges. When you find such a word, ask what the writer wants you to feel."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you find out who was there, and who only heard about it."
+    }
+  ]
+}

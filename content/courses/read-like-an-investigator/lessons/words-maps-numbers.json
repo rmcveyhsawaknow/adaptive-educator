@@ -1,0 +1,336 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "words-maps-numbers",
+  "title": "Words, maps and numbers",
+  "summary": "Use a map, a chart and a text together, and judge what each can show.",
+  "skills": ["ela.informational.words-and-pictures"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-cause",
+        "type": "choice",
+        "skills": ["ela.informational.how-ideas-connect"],
+        "prompt": "“The bell rang, and then the lights went out.” What do you know for certain?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The bell made the lights go out.",
+            "feedback": "Does “and then” name a cause?"
+          },
+          {
+            "id": "b",
+            "text": "The lights went out because somebody rang the bell too often.",
+            "feedback": "Is that in the sentence?"
+          },
+          {
+            "id": "c",
+            "text": "The bell rang before the lights went out."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Is it an order, or a cause?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“And then” tells the order. To find a cause, you need more than that.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One picture",
+      "body": "Snow wrote many pages. But what most people remember is his map. Why?"
+    },
+    {
+      "id": "map",
+      "type": "image",
+      "title": "A map in the style of Snow",
+      "image": {
+        "src": "media/dot-map.svg",
+        "alt": "A simple map. Many black marks crowd around Pump A. Pump B has almost none. The workhouse and the brewery have none."
+      },
+      "body": "On his map, Snow put a black mark at each house for each person who died there. This is a simple drawing in the same style, and not his real map. Each mark is a death.",
+      "sources": ["snow-1855"]
+    },
+    {
+      "id": "map-reads",
+      "type": "text",
+      "title": "What a map can and cannot do",
+      "body": "A map shows at one look *where* things are close together. The text cannot do that so fast. But the map does not say *why*. It does not show that the children went to school near the pump, or that the widow got her bottle. For that, you need the words."
+    },
+    {
+      "id": "chart",
+      "type": "image",
+      "title": "What the numbers say",
+      "image": {
+        "src": "media/daily-attacks.svg",
+        "alt": "Bars for each day: August 31: 56, then 143, 116, 54, 46, 36, 20, 28, 12, 11, and 5 on September 10. The bar for September 8 is red."
+      },
+      "body": "This chart shows how many people fell ill on each day. All of them died later. The handle was removed on **September 8**. Look at what the bars do before that day.",
+      "sources": ["snow-1855"]
+    },
+    {
+      "id": "hear",
+      "type": "text",
+      "title": "When you hear or watch it",
+      "body": "A text can also be *heard*. Someone reads the angry letter aloud, or an actor plays Snow in a film. A voice can make “Take it off today!” sound brave, or rude. That is a choice of the speaker, and it is not in the text. A film wins your heart fast. But it cannot show 600 cases, and it may invent what people say."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A book says: “As soon as the handle was gone, the illness stopped.” Check it with the chart.",
+      "work": [
+        "The handle came off on September 8. Look at the bars before it.",
+        "The highest bar is September 1, with 143. By September 7, it is down to 28.",
+        "After September 8, there are still 11 and 5."
+      ],
+      "answer": "The chart does not back up the book. Most people had fallen ill long before September 8, and it did not stop at once.",
+      "sources": ["snow-1855"]
+    },
+    {
+      "id": "try-map",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "map-alone",
+        "type": "choice",
+        "skills": ["ela.informational.words-and-pictures"],
+        "prompt": "Which question can you answer with the **map alone**?",
+        "image": {
+          "src": "media/dot-map.svg",
+          "alt": "A simple map. Many black marks crowd around Pump A. Pump B has almost none. The workhouse and the brewery have none."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Around which pump did most of the deaths happen?"
+          },
+          {
+            "id": "b",
+            "text": "Why did the people in the workhouse stay well?",
+            "feedback": "The map shows that they did. Does it say why?"
+          },
+          {
+            "id": "c",
+            "text": "On which day did the most people in these streets fall ill?",
+            "feedback": "A map shows places. Does it show days?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "A map is good for “where.”",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The marks crowd around Pump A. For “why” and “when,” you need the text or the chart.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "which-day",
+          "type": "choice",
+          "skills": ["ela.informational.words-and-pictures"],
+          "prompt": "On which day did the most people fall ill?",
+          "image": {
+            "src": "media/daily-attacks.svg",
+            "alt": "Bars for each day: August 31: 56, then 143, 116, 54, 46, 36, 20, 28, 12, 11, and 5 on September 10. The bar for September 8 is red."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "August 31",
+              "feedback": "That bar is 56. Is there a higher one?"
+            },
+            {
+              "id": "b",
+              "text": "September 1"
+            },
+            {
+              "id": "c",
+              "text": "September 8",
+              "feedback": "That is the day of the handle. How high is its bar?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look for the highest bar.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The bar for September 1 is the highest one, with 143 people.",
+          "difficulty": 0.45,
+          "sources": ["snow-1855"]
+        },
+        {
+          "id": "map-can-mislead",
+          "type": "choice",
+          "skills": ["ela.informational.words-and-pictures"],
+          "prompt": "Many marks around a pump may also have a harmless reason. Which one?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The person who drew the map may have liked black ink.",
+              "feedback": "That does not explain why they are close to the pump."
+            },
+            {
+              "id": "b",
+              "text": "Pumps are always in the middle of a street.",
+              "feedback": "Would that make people ill, or put more marks there?"
+            },
+            {
+              "id": "c",
+              "text": "More people may live there than in the other streets."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What must you know about each street besides the marks?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Where more people live, more people die, whatever the cause is. So ask how many live in each street, too.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-chart",
+      "type": "check",
+      "title": "And the chart?",
+      "item": {
+        "id": "before-handle",
+        "type": "choice",
+        "skills": ["ela.informational.words-and-pictures"],
+        "prompt": "What does the chart show about the days **before** September 8?",
+        "image": {
+          "src": "media/daily-attacks.svg",
+          "alt": "Bars for each day: August 31: 56, then 143, 116, 54, 46, 36, 20, 28, 12, 11, and 5 on September 10. The bar for September 8 is red."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "The number rose from day to day, until the handle was gone.",
+            "feedback": "Look at the bars from September 1 to September 7."
+          },
+          {
+            "id": "b",
+            "text": "The number had been falling for most of a week."
+          },
+          {
+            "id": "c",
+            "text": "The number stayed about the same.",
+            "feedback": "Compare 143 with 28."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Follow the tops of the bars from left to right.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From 143 on September 1, it fell to 28 on September 7. So the handle cannot have caused this fall.",
+        "difficulty": 0.95,
+        "sources": ["snow-1855"]
+      },
+      "others": [
+        {
+          "id": "best-medium",
+          "type": "choice",
+          "skills": ["ela.informational.words-and-pictures"],
+          "prompt": "You want to show your class **where** the deaths happened. What is the best way?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a talk in which you read out all the names of the streets",
+              "feedback": "Could they follow you? What would they see?"
+            },
+            {
+              "id": "b",
+              "text": "a chart with a bar for each day",
+              "feedback": "That shows when."
+            },
+            {
+              "id": "c",
+              "text": "a map with a mark for each death"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one shows places?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Everybody sees at once where the marks crowd together.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "film-adds",
+          "type": "choice",
+          "skills": ["ela.informational.words-and-pictures"],
+          "prompt": "In a film, Snow rips off the handle himself while the crowd shouts. The parish had it removed. What is the best thing to say about this scene?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is strong to watch, but as a source for this day it is wrong."
+            },
+            {
+              "id": "b",
+              "text": "It is a better source than the report, because you can see it.",
+              "feedback": "Actors play it. Who decided what they do?"
+            },
+            {
+              "id": "c",
+              "text": "It is useless, since a film must never change what happened in history.",
+              "feedback": "A film may do so. But what can you use it for?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who had the handle removed, and who invented the scene?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A film picks what moves people. Enjoy it, and check the facts in the report.",
+          "difficulty": 1.45,
+          "sources": ["ucla-outbreak"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A website says “Snow’s map solved the case.” What did the map do, and what could it not do?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "It shows that the deaths crowd around one pump.",
+        "It does not show who drank what. He found that out by asking.",
+        "It does not show how the illness got into the well."
+      ],
+      "answer": "The map made the pattern clear for others. But the case rests on many talks with families, on places where people stayed well, and on the leaking pit.",
+      "sources": ["snow-1855", "ucla-whitehead"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you make a claim of your own, and you say how far it goes."
+    }
+  ]
+}
