@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "living-check",
-  "minutes": 24,
+  "minutes": 26,
   "title": "Show what you can do",
-  "summary": "Eighteen questions about life cycles, habitats, body parts and food webs.",
+  "summary": "Twenty questions about life cycles, habitats, body parts and food webs.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -410,6 +410,73 @@
         }
       ],
       "explanation": "Roots take in water. With few roots, too little water gets to the leaves.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-message",
+      "type": "order",
+      "skills": ["science.life.body-structures"],
+      "prompt": "A frog catches a fly with its tongue. Put the steps in order.",
+      "entries": [
+        {
+          "id": "m1",
+          "text": "The fly moves, and light from it gets to the eyes."
+        },
+        {
+          "id": "m2",
+          "text": "The eyes send a message to the brain."
+        },
+        {
+          "id": "m3",
+          "text": "The brain sends a message to the muscles of the tongue."
+        },
+        {
+          "id": "m4",
+          "text": "The tongue shoots out."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which part takes in the news? Which part does the action?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The eyes take in light. The brain gets the message and sends one to the muscles. Then the tongue moves.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-senses-model",
+      "type": "choice",
+      "skills": ["science.life.body-structures"],
+      "prompt": "Look at the model. A dog’s ears are blocked for a day. What does the model tell you?",
+      "image": {
+        "src": "media/senses-model.svg",
+        "alt": "A chart from left to right. Eyes, ears, nose, tongue and skin each have an arrow to the brain. An arrow goes from the brain to the muscles."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Its muscles get no message at all.",
+          "feedback": "The brain still gets news from the other senses."
+        },
+        {
+          "id": "b",
+          "text": "Its brain gets no news from the eyes.",
+          "feedback": "Look at the arrows. The eyes have their own."
+        },
+        {
+          "id": "c",
+          "text": "Its brain gets no news about sounds, so it may not come when you call."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which arrow does not work now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The arrow from the ears brings nothing. The dog can still see, smell, taste and feel.",
       "difficulty": -0.1
     },
     {

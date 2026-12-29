@@ -1,8 +1,8 @@
 # Review of Electric circuits
 
 - Verdict: passed
-- Fingerprint: 72acb78a5a258b02
-- Reviewed: 2026-12-27
+- Fingerprint: cccb232fb5493c4a
+- Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -38,3 +38,4 @@
 ## Later changes
 
 - 2026-12-28: two industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.
+- 2026-12-29: an electric bell as a study model, with a new lab, a new task in the test and a step in the lesson on magnets. Pages from open sources replaced the OpenStax pages. The new parts were read, all numbers were worked out again, all sources were opened, and the whole course was played again in 3D and in the flat view. The bell has passed its own review. Ten sources are Wikipedia pages, which can wait. The findings are in a [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/50#issuecomment-8177210861).

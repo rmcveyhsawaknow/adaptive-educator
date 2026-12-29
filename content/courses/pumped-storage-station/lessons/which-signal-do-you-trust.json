@@ -1,0 +1,361 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "which-signal-do-you-trust",
+  "title": "Which signal do you trust?",
+  "summary": "Let sensors vote, and choose what the station does when one of them lies.",
+  "skills": ["engineering.capstone.control-protect"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One sensor cries wolf",
+      "body": "A single sensor says: “The pressure is far too high!” If it is right, you have seconds. If it is wrong, you throw a town into the dark for nothing. You cannot go and look. What do you do?"
+    },
+    {
+      "id": "vote-pic",
+      "type": "image",
+      "title": "Let them vote",
+      "image": {
+        "src": "media/two-of-three.svg",
+        "alt": "Three sensors vote. Only A says high: keep running. A and B, or B and C, or all three say high: shut down."
+      },
+      "body": "You ask three. The station shuts down only when at least two of them agree. This is called **two out of three**. One broken sensor can no longer stop the station for nothing. And one that is stuck on “ok” can no longer hide a danger."
+    },
+    {
+      "id": "series-text",
+      "type": "text",
+      "title": "A guard that was asleep",
+      "body": "At Taum Sauk, two probes hung near the rim of the lake as the last guard. At first, each one alone could stop the pump. Then the computer was changed, so that *both* had to be wet. This was meant to avoid false alarms. It also meant that one dead probe was enough to switch the guard off. The report calls this a flaw.",
+      "sources": ["taum2"]
+    },
+    {
+      "id": "vote-math",
+      "type": "math",
+      "title": "How much the vote helps",
+      "tex": "p_{fail} = 3p^2(1-p) + p^3",
+      "spoken": "p fail equals 3 p squared times 1 minus p, plus p cubed",
+      "body": "$p$ is the chance that one sensor misses a danger. The vote misses it only when two or all three do. For this, each sensor must fail for a reason of its own.",
+      "sources": ["faa"]
+    },
+    {
+      "id": "vote-ex",
+      "type": "example",
+      "problem": "Each sensor misses a danger in 2 of 100 cases. How often does the vote miss it?",
+      "work": [
+        "Exactly two miss it: $3 \\times 0.02^2 \\times 0.98 = 0.001176$.",
+        "All three miss it: $0.02^3 = 0.000008$.",
+        "Together: 0.0012."
+      ],
+      "answer": "In about 1.2 of 1,000 cases"
+    },
+    {
+      "id": "try-vote",
+      "type": "check",
+      "item": {
+        "id": "vote-miss",
+        "type": "numeric",
+        "skills": ["engineering.capstone.control-protect"],
+        "prompt": "Each of three sensors misses a danger with a chance of 0.1. Two of three must agree to shut down. How large is the chance that the danger is missed? Give three decimal places.",
+        "answer": 0.028,
+        "hints": [
+          {
+            "text": "In which cases do fewer than two sensors speak up?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$3 \\times 0.01 \\times 0.9 = 0.027$. Add $0.001$, and you get 0.028.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 0.027,
+            "feedback": "All three can miss it, too."
+          },
+          {
+            "answer": 0.001,
+            "feedback": "Two that miss it are enough."
+          },
+          {
+            "answer": 0.03,
+            "feedback": "Take only exactly two first. The third one works, with a chance of 0.9."
+          },
+          {
+            "answer": 0.3,
+            "feedback": "One that misses it does no harm."
+          }
+        ],
+        "tolerance": 0.0004
+      },
+      "others": [
+        {
+          "id": "vote-all",
+          "type": "numeric",
+          "skills": ["engineering.capstone.control-protect"],
+          "prompt": "Three sensors each miss a danger with a chance of 0.2. How large is the chance that *all three* miss it? Give three decimal places.",
+          "answer": 0.008,
+          "hints": [
+            {
+              "text": "All three must miss it at once.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.2 \\times 0.2 \\times 0.2 = 0.008$.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 0.6,
+              "feedback": "Multiply the chances, do not add them."
+            },
+            {
+              "answer": 0.04,
+              "feedback": "There are three of them."
+            }
+          ],
+          "tolerance": 0.0004
+        },
+        {
+          "id": "vote-series",
+          "type": "numeric",
+          "skills": ["engineering.capstone.control-protect"],
+          "prompt": "A pump stops only when *both* of two probes are wet. Each probe is dead with a chance of 0.1. How large is the chance that the pump does not stop in time? Give two decimal places.",
+          "answer": 0.19,
+          "hints": [
+            {
+              "text": "When does it work?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both work with a chance of $0.9 \\times 0.9 = 0.81$. So it fails with a chance of 0.19.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 0.01,
+              "feedback": "One dead probe is enough to fail."
+            },
+            {
+              "answer": 0.2,
+              "feedback": "Both can be dead at once. You counted this case twice."
+            },
+            {
+              "answer": 0.81,
+              "feedback": "This is the chance that it works."
+            }
+          ],
+          "tolerance": 0.004
+        }
+      ]
+    },
+    {
+      "id": "try-stuck",
+      "type": "check",
+      "item": {
+        "id": "stuck-high",
+        "type": "choice",
+        "skills": ["engineering.capstone.control-protect"],
+        "prompt": "One of three pressure sensors is stuck at its highest value. The other two read 230 m. Two out of three decide. What should the station do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Shut down at once.",
+            "feedback": "Two of three say that all is well."
+          },
+          {
+            "id": "b",
+            "text": "Use the average of the three.",
+            "feedback": "The broken one would pull the average up."
+          },
+          {
+            "id": "c",
+            "text": "Keep running, and report the broken one."
+          },
+          {
+            "id": "d",
+            "text": "Keep running, and say nothing.",
+            "feedback": "With one sensor gone, one false alarm is enough to stop the station."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does the vote say? And what is different from yesterday?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The vote does its job. But now only two are left. One false alarm from one of them would now stop the station. Had the broken one been stuck at “ok”, a second fault could even hide a danger.",
+        "difficulty": 3.5
+      },
+      "others": [
+        {
+          "id": "stuck-single",
+          "type": "choice",
+          "skills": ["engineering.capstone.control-protect"],
+          "prompt": "A station has only one pressure sensor. It gets stuck at its highest value. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing, because the pressure is fine.",
+              "feedback": "The station does not know this."
+            },
+            {
+              "id": "b",
+              "text": "The station shuts down for nothing."
+            },
+            {
+              "id": "c",
+              "text": "The pressure in the pipe rises.",
+              "feedback": "The sensor only measures it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the station know?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The station believes the one sensor that it has.",
+          "difficulty": 3.0
+        },
+        {
+          "id": "stuck-same",
+          "type": "choice",
+          "skills": ["engineering.capstone.control-protect"],
+          "prompt": "Three sensors vote on the level of a lake. All three hang on one loose rail. Why is the vote worth little?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Three sensors are too many for one computer.",
+              "feedback": "It can read many more."
+            },
+            {
+              "id": "b",
+              "text": "Two of three can never agree.",
+              "feedback": "Here they agree, and are wrong together."
+            },
+            {
+              "id": "c",
+              "text": "One loose rail moves all three."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do all three have in common?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The vote helps only against faults that come one at a time. A shared rail is one fault for all.",
+          "difficulty": 4.0,
+          "sources": ["taum2"]
+        }
+      ]
+    },
+    {
+      "id": "safe-text",
+      "type": "text",
+      "title": "When nothing is said at all",
+      "body": "A cable can break, too. Then the signal is gone, and not wrong. Choose the signals so that a dead cable is not taken for a good reading. With 4 to 20 milliamperes, 0 mA can only mean: something is broken. And choose what the gates do without power. In our station, a weight closes them. This is called **fail safe**."
+    },
+    {
+      "id": "try-safe",
+      "type": "check",
+      "item": {
+        "id": "safe-cable",
+        "type": "choice",
+        "skills": ["engineering.capstone.control-protect"],
+        "prompt": "A signal of 4 to 20 mA stands for a level of 0 to 10 m. The computer reads 0 mA. What does it do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It takes the lake to be empty, and pumps.",
+            "feedback": "An empty lake would give 4 mA."
+          },
+          {
+            "id": "b",
+            "text": "It takes the lake to be full, and stops for good.",
+            "feedback": "A full lake would give 20 mA."
+          },
+          {
+            "id": "c",
+            "text": "It reports a broken signal, and stops the pump."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which level would give 0 mA?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "No level gives 0 mA. So the cable or the sensor is dead. Without a level, pumping would be blind.",
+        "difficulty": 3.5
+      },
+      "others": [
+        {
+          "id": "safe-gates",
+          "type": "choice",
+          "skills": ["engineering.capstone.control-protect"],
+          "prompt": "The station loses all of its own power. Which way should the gates go?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They close by themselves."
+            },
+            {
+              "id": "b",
+              "text": "They open by themselves.",
+              "feedback": "Then the machine would run away."
+            },
+            {
+              "id": "c",
+              "text": "They stay as they are.",
+              "feedback": "Then nobody could stop the water."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which position is safe when nobody can act?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Closed gates stop the machine. So this must happen without any help.",
+          "difficulty": 3.0
+        },
+        {
+          "id": "safe-reading",
+          "type": "numeric",
+          "skills": ["engineering.capstone.control-protect"],
+          "prompt": "A signal of 4 to 20 mA stands for 0 to 10 m. The computer reads 13.6 mA. How high is the level, in meters?",
+          "answer": 6,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "The scale starts at 4 mA, not at 0.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$13.6 - 4 = 9.6$ mA of 16 mA. $9.6 \\div 16 \\times 10 = 6$ m.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 6.8,
+              "feedback": "The scale starts at 4 mA, not at 0."
+            },
+            {
+              "answer": 8.5,
+              "feedback": "Take away the 4 mA first."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "so",
+      "type": "text",
+      "title": "What to remember",
+      "body": "- Two out of three: one broken sensor neither stops the station nor hides a danger.\n- “Both must agree” makes a guard weaker.\n- The vote helps only when the faults have different causes.\n- A dead cable must not look like a good reading.\n\nNext, you put the plan to the test."
+    }
+  ]
+}

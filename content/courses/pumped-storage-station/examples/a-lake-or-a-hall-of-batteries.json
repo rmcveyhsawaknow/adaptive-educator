@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "a-lake-or-a-hall-of-batteries",
+  "title": "A lake or a hall of batteries",
+  "industry": "energy-utilities",
+  "skills": ["engineering.capstone.machine-grid"],
+  "scenario": "A grid needs a store for the evening peak, for the next 40 years. A pumped-storage station costs 900 million dollars and lasts all 40 years. Batteries cost 500 million dollars, and must be bought again every 13 years. A small station on another hill costs 700 million dollars, but its tunnel must be rebuilt once, for 500 million.",
+  "input": {
+    "ask": "Which store do you propose?",
+    "options": [
+      {
+        "label": "The large station",
+        "result": 900,
+        "familiar": 900,
+        "says": "It is the dearest one on the first day, and the cheapest one in the end."
+      },
+      {
+        "label": "The hall of batteries",
+        "result": 2000,
+        "familiar": 500,
+        "says": "It is quick to build. But it must be bought four times to last the whole time."
+      },
+      {
+        "label": "The small station",
+        "result": 1200,
+        "familiar": 700,
+        "says": "The rebuilt tunnel takes away what looked like a bargain."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "What you pay",
+    "unit": "million dollars",
+    "better": "less"
+  },
+  "method": {
+    "name": "Count the whole life",
+    "about": "Add up all that must be bought or rebuilt until the last year."
+  },
+  "familiar": {
+    "name": "Look at the first bill",
+    "about": "Compare only what you pay on the first day."
+  },
+  "leavesOut": [
+    "If the store is needed for ten years only, batteries win.",
+    "Batteries may get cheaper before you buy them again.",
+    "The sum leaves out interest, running costs and the energy that is lost on each round.",
+    "A station needs a hill, a lake and many years of permits."
+  ],
+  "numbers": "made-up"
+}

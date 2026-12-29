@@ -1,0 +1,255 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-station-five-trades",
+  "title": "One station, five trades",
+  "summary": "See the whole station in one look, and follow the energy through it.",
+  "skills": ["engineering.capstone.machine-grid"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Six in the evening",
+      "body": "It is six in the evening. In a town of 25,000 homes, people come home and turn on lights, ovens and heaters. Nobody asks where the power comes from. Up on a hill, a lake begins to sink, by the height of a hand every few minutes. You will now plan the station between this lake and this town."
+    },
+    {
+      "id": "licence",
+      "type": "text",
+      "title": "What this course is",
+      "body": "You have met parts of this **pumped-storage station** in many courses. Here you put it together. The station is made up, and it is no design to build from.\n\nThis course prepares you for study and for exams. It does not make anyone a licensed engineer. For real work that people depend on, a qualified engineer checks and signs."
+    },
+    {
+      "id": "look-whole",
+      "type": "scene",
+      "title": "From the lake to the town",
+      "cue": "show",
+      "target": "pumped-storage",
+      "model": "pumped-storage",
+      "view": "cutaway",
+      "step": "evening",
+      "body": "Look at the station, cut open from the upper lake to the town. In the evening, water falls through the pipe and turns the machine. At night, the same machine pumps the water back up. So the lake works like a battery. In the United States, such stations are 88% of the large stores of electric energy.",
+      "sources": ["doe"]
+    },
+    {
+      "id": "chain-pic",
+      "type": "image",
+      "title": "Who does what",
+      "image": {
+        "src": "media/chain-of-five.svg",
+        "alt": "Five boxes in a row: lake, civil; pipe, fluids; wheel and shaft, mechanical; generator, electrical; line, electrical. Below, the controller: computer."
+      },
+      "body": "Every box belongs to another trade, and each hands something to the next one. Civil engineers hold the water. Fluids engineers bring it down. Mechanical engineers turn its push into a turning shaft. Electrical engineers turn this into power for the grid. Computer engineers watch it all and stop it in time."
+    },
+    {
+      "id": "power-math",
+      "type": "math",
+      "title": "Power from falling water",
+      "tex": "P = 9.81 \\cdot Q \\cdot H \\cdot \\eta",
+      "spoken": "P equals 9.81 times Q times H times eta",
+      "body": "$P$ is the power in kilowatts. $Q$ is the flow in m³/s. $H$ is the height that is left after the pipe has taken its part, in meters. It is called the **head**. $\\eta$ is the share that the machines do not lose."
+    },
+    {
+      "id": "power-ex",
+      "type": "example",
+      "problem": "A station lets 20 m³/s fall by 150 m. Its machines hand on 88% of the power. How much is this?",
+      "work": [
+        "Without losses: $9.81 \\times 20 \\times 150 = 29{,}430$ kW.",
+        "With them: $29{,}430 \\times 0.88 = 25{,}900$ kW."
+      ],
+      "answer": "About 25.9 MW"
+    },
+    {
+      "id": "try-power",
+      "type": "check",
+      "item": {
+        "id": "power-of-fall",
+        "type": "numeric",
+        "skills": ["engineering.capstone.machine-grid"],
+        "prompt": "Water falls by 250 m, with 40 m³/s. The machines hand on 85% of the power. How many megawatts reach the grid? Give one decimal place.",
+        "answer": 83.4,
+        "unit": "MW",
+        "hints": [
+          {
+            "text": "First find the power without losses.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$9.81 \\times 40 \\times 250 = 98{,}100$ kW. $98{,}100 \\times 0.85 = 83{,}400$ kW, or 83.4 MW.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 98.1,
+            "feedback": "The machines lose some of it."
+          },
+          {
+            "answer": 83385,
+            "feedback": "This is in kilowatts."
+          },
+          {
+            "answer": 8.5,
+            "feedback": "Each kilogram gives 9.81 joules for each meter that it falls."
+          }
+        ],
+        "tolerance": 0.1
+      },
+      "others": [
+        {
+          "id": "power-of-fall-plain",
+          "type": "numeric",
+          "skills": ["engineering.capstone.machine-grid"],
+          "prompt": "Water falls by 100 m, with 10 m³/s. Leave out all losses. How many megawatts does it give? Give two decimal places.",
+          "answer": 9.81,
+          "unit": "MW",
+          "hints": [
+            {
+              "text": "The formula gives kilowatts.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$9.81 \\times 10 \\times 100 = 9{,}810$ kW, or 9.81 MW.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 9810,
+              "feedback": "This is in kilowatts."
+            },
+            {
+              "answer": 1,
+              "feedback": "Do not leave out the 9.81."
+            }
+          ],
+          "tolerance": 0.02
+        },
+        {
+          "id": "flow-for-power",
+          "type": "numeric",
+          "skills": ["engineering.capstone.machine-grid"],
+          "prompt": "A town needs 60 MW. The head is 300 m, and the machines hand on 90%. How much flow do you need, in m³/s? Give one decimal place.",
+          "answer": 22.7,
+          "unit": "m³/s",
+          "hints": [
+            {
+              "text": "Solve the formula for $Q$.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$60{,}000 \\div (9.81 \\times 300 \\times 0.90) = 22.7$ m³/s.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 20.4,
+              "feedback": "With losses, you need more water, not just enough."
+            },
+            {
+              "answer": 18.3,
+              "feedback": "Divide by the 90%, do not multiply by it."
+            }
+          ],
+          "tolerance": 0.1
+        }
+      ]
+    },
+    {
+      "id": "trip-text",
+      "type": "text",
+      "title": "What the battery costs",
+      "body": "Pumping costs more than the evening gives back. The pipe and the machines take their part on the way up *and* on the way down. The share that comes back is the **round trip**: energy out, divided by energy in. Why build it then? Because at night, power is left over, and in the evening, it is short.",
+      "sources": ["eia"]
+    },
+    {
+      "id": "try-trip",
+      "type": "check",
+      "item": {
+        "id": "trip-share",
+        "type": "numeric",
+        "skills": ["engineering.capstone.machine-grid"],
+        "prompt": "In one night, a station takes 500 MWh from the grid. In the evening, it gives 390 MWh back. How large is its round trip, in percent?",
+        "answer": 78,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Which one is larger, in or out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$390 \\div 500 = 0.78$, or 78%.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 22,
+            "feedback": "This is what gets lost."
+          },
+          {
+            "answer": 128,
+            "feedback": "More than 100% cannot come back."
+          },
+          {
+            "answer": 110,
+            "feedback": "This is a difference in MWh, not a share."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "trip-out",
+          "type": "numeric",
+          "skills": ["engineering.capstone.machine-grid"],
+          "prompt": "A station takes in 200 MWh. Its round trip is 80%. How many MWh does it give back?",
+          "answer": 160,
+          "unit": "MWh",
+          "hints": [
+            {
+              "text": "What share comes back?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$200 \\times 0.80 = 160$ MWh.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 250,
+              "feedback": "It cannot give back more than it took."
+            },
+            {
+              "answer": 40,
+              "feedback": "This is what gets lost."
+            }
+          ]
+        },
+        {
+          "id": "trip-hours",
+          "type": "numeric",
+          "skills": ["engineering.capstone.machine-grid"],
+          "prompt": "A town needs 240 MWh in the evening. The round trip is 80%, and the pump takes 60 MW from the grid. For how many hours must it pump?",
+          "answer": 5,
+          "unit": "hours",
+          "hints": [
+            {
+              "text": "First find the energy that must go in.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$240 \\div 0.80 = 300$ MWh. $300 \\div 60 = 5$ hours.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "The pump must also make up for the losses."
+            },
+            {
+              "answer": 3.2,
+              "feedback": "You need more energy than 240 MWh, not less."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "so",
+      "type": "text",
+      "title": "What to remember",
+      "body": "- $P = 9.81 \\cdot Q \\cdot H \\cdot \\eta$, in kilowatts.\n- The round trip is energy out, divided by energy in.\n- Each trade hands something to the next one.\n\nNext, you start at the top: how large must the lake be, and what holds it?"
+    }
+  ]
+}

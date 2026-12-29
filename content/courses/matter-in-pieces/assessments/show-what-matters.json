@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-what-matters",
-  "minutes": 17,
+  "minutes": 18,
   "title": "Show what you can do",
-  "summary": "Eleven questions and a task on particles, weight and finding out what something is.",
+  "summary": "Twelve questions and a task on particles, weight and finding out what something is.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -25,7 +25,7 @@
       "id": "identify-materials",
       "title": "What is it?",
       "domains": ["science.matter.identify-materials"],
-      "floor": 0.25
+      "floor": 0.15
     }
   ],
   "items": [
@@ -426,6 +426,37 @@
       ],
       "explanation": "It dissolves, so it is not cornstarch. It does not foam, so it is not baking soda. Salt fits all three tests.",
       "difficulty": 0.5
+    },
+    {
+      "id": "check-new-substance",
+      "type": "choice",
+      "skills": ["science.matter.identify-materials"],
+      "prompt": "Lena tests two white powders that are not from your lab. Powder 1 foams with vinegar. Powder 2 makes water cloudy. She puts both into water. They foam as soon as they get wet. When all is dry, a white powder is left. It does not foam with vinegar, and it does not make water cloudy. What does that show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The two powders are only mixed.",
+          "feedback": "Then it would still foam with vinegar."
+        },
+        {
+          "id": "b",
+          "text": "A new substance was most likely made."
+        },
+        {
+          "id": "c",
+          "text": "You cannot say anything, since all three are white.",
+          "feedback": "Color does not help here. But the other two tests do."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Does the powder at the end act like powder 1 or like powder 2?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It acts like neither of the two. Its properties are different, so it is most likely a new substance.",
+      "difficulty": -0.1
     }
   ]
 }
