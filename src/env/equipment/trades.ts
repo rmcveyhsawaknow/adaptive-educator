@@ -310,7 +310,7 @@ export const lengthOfPipe = (values: Values | undefined) => values?.length ?? PI
 export const MAIN = 60
 /** A pipe has to go this deep, in inches. */
 export const SOCKET = 1
-/** Inches of fall on each foot that carry both the water and what is in it. */
+/** Inches of fall on each foot. Less leaves scraps behind. More carries them too, and takes height that a house may not have. */
 export const FALL = { least: 0.25, most: 0.5 }
 export const flowAt = (fall: number) =>
   fall < FALL.least ? 'too-slow' : fall > FALL.most ? 'too-fast' : 'clears'
@@ -670,7 +670,7 @@ export function simulateTrades(world: World): void {
         {
           'too-slow': 'the water stands in the pipe, and scraps settle at the bottom',
           clears: 'the water runs through and takes the scraps along',
-          'too-fast': 'the water runs ahead and leaves the scraps behind',
+          'too-fast': 'the water takes the scraps along, but the pipe falls more than it needs to',
         }[flow],
       )
     }
