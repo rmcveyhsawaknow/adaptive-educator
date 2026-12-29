@@ -1,0 +1,260 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-fact-one-place",
+  "title": "One fact, one place",
+  "summary": "See what goes wrong when one big table holds everything, and split it.",
+  "skills": ["computing.data-work.table-design"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Which number is right?",
+      "body": "The tool library Shed 12 lends drills, ladders and tents to its neighbors. All loans are in one long spreadsheet. Ada gets a new phone number. The volunteer changes it in one row. Next week, Ada’s ladder is overdue. Which number does the next volunteer call?"
+    },
+    {
+      "id": "about",
+      "type": "text",
+      "title": "What this course is about",
+      "body": "In this course, you turn that spreadsheet into a **database**: tables that fit together. Then you ask it questions in the language **SQL**, and change it without losing anything. Shed 12 is made up."
+    },
+    {
+      "id": "one",
+      "type": "image",
+      "title": "Three things in one row",
+      "image": {
+        "src": "media/one.svg",
+        "alt": "One table with five loans. Ada’s phone number is in it three times. That the drill is a power tool is in it three times, too."
+      },
+      "body": "Look at the table. Each row is a loan. But each row also repeats facts about a *person* and facts about a *tool*. Three things go wrong with this:\n\n- **Changing:** a new phone number has to be changed in every row. Miss one, and the table contradicts itself.\n- **Adding:** a new tool that nobody has borrowed yet has no row to stand in.\n- **Deleting:** if you delete the only loan of the ladder, you forget that there is a ladder.",
+      "sources": ["normal"]
+    },
+    {
+      "id": "split",
+      "type": "text",
+      "title": "One table for each kind of thing",
+      "body": "The cure is short: **one table for each kind of thing.** Members in one, tools in another, loans in a third. Then each fact has just one place. If Ada’s number changes, you change one cell.\n\nThis is called *normalization*. A good test for each column is: “Is this a fact about *this* thing?” The phone number is a fact about a member, and not about a loan.",
+      "sources": ["normal"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A bike shop has one table of repairs. Its columns are: customer name, customer email, bike brand, repair day, price of the repair. Which tables would you make?",
+      "work": [
+        "Facts about a person: name, email. This is the table *customers*.",
+        "Facts about a bike: its brand, and whose bike it is. This is the table *bikes*.",
+        "Facts about a repair: day, price, and which bike it was. This is the table *repairs*."
+      ],
+      "answer": "Three tables. The email is now stored once, however often the customer comes.",
+      "sources": ["normal"]
+    },
+    {
+      "id": "many",
+      "type": "text",
+      "title": "No lists in a cell",
+      "body": "What if one cell should hold *several* values, such as “drill, saw, tent”? Don’t write a list into a cell, and don’t make columns called tool1, tool2 and tool3. How would you find everyone who has a tent? Give each value a row of its own.",
+      "sources": ["normal"]
+    },
+    {
+      "id": "try-place",
+      "type": "check",
+      "title": "Where does it belong?",
+      "item": {
+        "id": "where-price",
+        "type": "choice",
+        "skills": ["computing.data-work.table-design"],
+        "prompt": "An online shop has the tables *customers*, *products* and *orders*. A customer pays the price of the day on which they order. Later, the price goes up. Where does the price that was *paid* belong?",
+        "options": [
+          {
+            "id": "a",
+            "text": "only in products, because each fact may have just one place",
+            "feedback": "Then an old order would show the new price."
+          },
+          {
+            "id": "b",
+            "text": "with the order, because it is a fact about that order"
+          },
+          {
+            "id": "c",
+            "text": "with the customer, because the customer pays it",
+            "feedback": "A customer has many orders with different prices."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Does the price that was paid change when the price list changes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Today’s price is a fact about the product. The price that was paid is a fact about the order. They are two facts, so nothing is stored twice.",
+        "difficulty": 2.9,
+        "sources": ["normal"]
+      },
+      "others": [
+        {
+          "id": "which-table",
+          "type": "choice",
+          "skills": ["computing.data-work.table-design"],
+          "prompt": "A school has the tables *students*, *teachers* and *classes*. Where does the room of a class belong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "students",
+              "feedback": "A student goes to many rooms."
+            },
+            {
+              "id": "b",
+              "text": "teachers",
+              "feedback": "A teacher may teach in several rooms."
+            },
+            {
+              "id": "c",
+              "text": "classes"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which thing has this room?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The room is a fact about the class.",
+          "difficulty": 2.4,
+          "sources": ["normal"]
+        },
+        {
+          "id": "hidden-fact",
+          "type": "choice",
+          "skills": ["computing.data-work.table-design"],
+          "prompt": "The table *members* has the columns member_id, name, zip_code and city. The city always follows from the zip code here. What can go wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Two members with one zip code can have different cities."
+            },
+            {
+              "id": "b",
+              "text": "Two members can’t have the same zip code.",
+              "feedback": "Nothing prevents that."
+            },
+            {
+              "id": "c",
+              "text": "The city of a member can’t be changed any more.",
+              "feedback": "It can, and that is the problem."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which column decides what the city is?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The city is a fact about the zip code, and not about the member. It is repeated in each row, so the rows can disagree.",
+          "difficulty": 3.4,
+          "sources": ["normal"]
+        }
+      ]
+    },
+    {
+      "id": "try-count",
+      "type": "check",
+      "title": "What does it cost?",
+      "item": {
+        "id": "cells-to-change",
+        "type": "numeric",
+        "skills": ["computing.data-work.table-design"],
+        "prompt": "In the one big table, a member has 14 loans. His phone number and his street are in each row. Both change. How many cells must you change?",
+        "answer": 28,
+        "unit": "cells",
+        "hints": [
+          {
+            "text": "How many rows? How many cells in each?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "14 rows with 2 cells each. With a table *members*, it would be 2 cells.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 14,
+            "feedback": "Two facts change in each row."
+          },
+          {
+            "answer": 2,
+            "feedback": "This would be enough with a table of its own."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "repeat-count",
+          "type": "numeric",
+          "skills": ["computing.data-work.table-design"],
+          "prompt": "A table of 600 orders repeats the address of the customer in each row. There are 150 customers. How many addresses would a table *customers* hold?",
+          "answer": 150,
+          "unit": "addresses",
+          "hints": [
+            {
+              "text": "How many things of this kind are there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One for each customer.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 600,
+              "feedback": "This is one for each order."
+            },
+            {
+              "answer": 4,
+              "feedback": "This is how many orders a customer has on average."
+            }
+          ]
+        },
+        {
+          "id": "lost-fact",
+          "type": "choice",
+          "skills": ["computing.data-work.table-design"],
+          "prompt": "All facts are in one table of loans. The tent was borrowed only once, and that row is deleted. What is lost?",
+          "options": [
+            {
+              "id": "a",
+              "text": "nothing, because the loan was over",
+              "feedback": "What else was in that row?"
+            },
+            {
+              "id": "b",
+              "text": "only the day of the loan",
+              "feedback": "More than one kind of fact was in that row."
+            },
+            {
+              "id": "c",
+              "text": "the loan, and that Shed 12 owns a tent"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which facts stood in this row alone?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The only row with the word “tent” is gone. With a table *tools*, the tent would still be there.",
+          "difficulty": 3.4,
+          "sources": ["normal"]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now there are three tables. But how does a loan know who borrowed what? Next is “Keys that connect”."
+    }
+  ]
+}
