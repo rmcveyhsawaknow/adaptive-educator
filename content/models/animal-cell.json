@@ -1,0 +1,328 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "animal-cell",
+  "name": "Animal cell",
+  "kind": "living",
+  "summary": "A cell that makes a protein for the outside. Follow it from the copy of its gene, through the sacs of the cell, to the edge.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the cell and of its sacs"
+  },
+  "groups": [
+    {
+      "id": "edge",
+      "name": "Keeps things in and out"
+    },
+    {
+      "id": "recipe",
+      "name": "Keeps the recipe"
+    },
+    {
+      "id": "line",
+      "name": "Builds and ships"
+    },
+    {
+      "id": "care",
+      "name": "Power and waste"
+    },
+    {
+      "id": "cargo",
+      "name": "Travels"
+    }
+  ],
+  "parts": [
+    {
+      "id": "cell-membrane",
+      "name": "Cell membrane",
+      "about": "The thin, pale skin around the cell. It decides what gets in and out.",
+      "layer": "shell",
+      "group": "edge",
+      "sources": ["nigms"]
+    },
+    {
+      "id": "pumps",
+      "name": "Sodium-potassium pumps",
+      "about": "Blue pairs of lumps in the cell membrane. They use energy to push sodium out and pull potassium in.",
+      "layer": "inside",
+      "group": "edge",
+      "sources": ["membrane"]
+    },
+    {
+      "id": "nuclear-envelope",
+      "name": "Nuclear envelope",
+      "about": "The purple wall around the nucleus. The dark rings are pores, through which copies of genes get out.",
+      "layer": "shell",
+      "group": "recipe",
+      "sources": ["nigms"]
+    },
+    {
+      "id": "dna",
+      "name": "DNA",
+      "about": "A long gray-blue thread. It holds the recipes for all proteins, and it stays in the nucleus.",
+      "layer": "inside",
+      "group": "recipe",
+      "sources": ["nigms"]
+    },
+    {
+      "id": "nucleolus",
+      "name": "Nucleolus",
+      "about": "A dark purple ball in the nucleus. The parts of the ribosomes are made here.",
+      "layer": "inside",
+      "group": "recipe",
+      "sources": ["nucleolus"]
+    },
+    {
+      "id": "rough-er",
+      "name": "Rough ER",
+      "about": "Blue, flat, hollow sacs around the nucleus. ER is short for endoplasmic reticulum. Proteins for the outside are built into this space.",
+      "layer": "inside",
+      "group": "line",
+      "sources": ["nigms", "rough"],
+      "cut": true
+    },
+    {
+      "id": "ribosomes",
+      "name": "Ribosomes",
+      "about": "Green grains on the sacs of the rough ER. Each one builds proteins. The large one belongs to this story.",
+      "layer": "inside",
+      "group": "line",
+      "sources": ["nigms", "rough"]
+    },
+    {
+      "id": "golgi",
+      "name": "Golgi",
+      "about": "A stack of yellow, flat sacs. It finishes proteins, sorts them and packs them.",
+      "layer": "inside",
+      "group": "line",
+      "sources": ["nigms", "golgi"],
+      "cut": true
+    },
+    {
+      "id": "tracks",
+      "name": "Tracks",
+      "about": "Gray, stiff fibers. Vesicles are pulled along such fibers.",
+      "layer": "inside",
+      "group": "line",
+      "sources": ["nigms"]
+    },
+    {
+      "id": "smooth-er",
+      "name": "Smooth ER",
+      "about": "Light blue tubes at the end of the rough ER. They make fats for the membranes.",
+      "layer": "inside",
+      "group": "care",
+      "sources": ["nigms"]
+    },
+    {
+      "id": "mitochondria",
+      "name": "Mitochondria",
+      "about": "Red capsules with a folded inner skin. They turn energy from food into ATP.",
+      "layer": "inside",
+      "group": "care",
+      "sources": ["nigms", "tour"],
+      "cut": true
+    },
+    {
+      "id": "lysosomes",
+      "name": "Lysosomes",
+      "about": "Green bubbles with enzymes in them. They break down what is worn out.",
+      "layer": "inside",
+      "group": "care",
+      "sources": ["nigms", "tour"],
+      "cut": true
+    },
+    {
+      "id": "copy",
+      "name": "Copy of the gene",
+      "about": "A short orange strand of RNA. It leaves the nucleus, while the DNA stays.",
+      "layer": "inside",
+      "group": "cargo",
+      "sources": ["nigms"]
+    },
+    {
+      "id": "protein",
+      "name": "Protein",
+      "about": "Pink balls. Each one is a finished chain that has folded up. The green dots are what the Golgi adds.",
+      "layer": "inside",
+      "group": "cargo",
+      "sources": ["rough", "golgi"]
+    },
+    {
+      "id": "vesicles",
+      "name": "Vesicles",
+      "about": "Pale yellow bubbles of membrane. They carry the protein from one place to the next.",
+      "layer": "inside",
+      "group": "cargo",
+      "sources": ["nigms"],
+      "cut": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "copy-leaves",
+      "name": "The copy leaves the nucleus",
+      "body": "The cell has copied one gene into RNA. The copy goes out through a pore. The DNA itself stays inside.",
+      "parts": ["copy", "nuclear-envelope", "dna"],
+      "at": 0.075,
+      "sources": ["nigms"]
+    },
+    {
+      "id": "build",
+      "name": "A ribosome builds the protein",
+      "body": "A ribosome on the rough ER reads the copy. The new protein grows into the hollow space of the sac, and folds there.",
+      "parts": ["ribosomes", "copy", "rough-er", "protein"],
+      "at": 0.3,
+      "sources": ["rough", "nigms"]
+    },
+    {
+      "id": "to-golgi",
+      "name": "A vesicle takes it along",
+      "body": "A piece of the sac pinches off around the protein. This bubble, a vesicle, travels to the Golgi.",
+      "parts": ["vesicles", "protein", "rough-er", "golgi", "tracks"],
+      "at": 0.52,
+      "sources": ["nigms"]
+    },
+    {
+      "id": "finish",
+      "name": "The Golgi finishes and sorts",
+      "body": "The protein passes through the stack. The Golgi changes it, for example by adding sugar, and sorts it by where it has to go.",
+      "parts": ["golgi", "protein"],
+      "at": 0.68,
+      "sources": ["golgi", "nigms"]
+    },
+    {
+      "id": "to-edge",
+      "name": "On the way to the edge",
+      "body": "A new vesicle leaves the Golgi. It is pulled along a track to the cell membrane.",
+      "parts": ["vesicles", "protein", "tracks", "golgi"],
+      "at": 0.81,
+      "sources": ["nigms"]
+    },
+    {
+      "id": "release",
+      "name": "Out of the cell",
+      "body": "The vesicle melts into the cell membrane, and the protein is outside. The skin of the vesicle becomes a part of the cell membrane.",
+      "parts": ["vesicles", "protein", "cell-membrane"],
+      "at": 0.915,
+      "sources": ["nigms"]
+    }
+  ],
+  "settings": [
+    {
+      "property": "atp",
+      "name": "ATP that one pump uses",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "value": 0
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  },
+  "readings": [
+    {
+      "property": "sodium",
+      "name": "sodium ions pushed out",
+      "setting": "atp",
+      "unit": "ions",
+      "from": 0,
+      "to": 30
+    },
+    {
+      "property": "potassium",
+      "name": "potassium ions pulled in",
+      "setting": "atp",
+      "unit": "ions",
+      "from": 0,
+      "to": 20
+    }
+  ],
+  "facts": [
+    {
+      "text": "For one ATP, the pump moves three sodium ions out and two potassium ions in.",
+      "sources": ["membrane"]
+    }
+  ],
+  "simplifies": [
+    "The parts do not have their true sizes. Ribosomes, the copy, the protein and the pumps are far too large here.",
+    "A real cell is packed full, with billions of proteins and often hundreds of mitochondria. Only a few are drawn, so that you can see through.",
+    "Colors are chosen to tell the parts apart. Most parts of a cell have no color.",
+    "Only one copy, one ribosome and three proteins move. In truth, many are on their way at the same time.",
+    "The rough ER is one connected space, and it is joined to the wall of the nucleus. Here it is drawn as six separate sacs.",
+    "The nucleus has a double wall. Here it is drawn as one.",
+    "How a protein gets through the stack of the Golgi is still being studied. Here it simply moves straight through the sacs.",
+    "The cell membrane does not open in the picture when the vesicle melts into it.",
+    "The story takes some seconds here. In a cell, it takes much longer.",
+    "The setting is not shown in the picture. The ions of the pump are too small to see."
+  ],
+  "sources": [
+    {
+      "id": "nigms",
+      "title": "Inside the Cell",
+      "publisher": "National Institute of General Medical Sciences, copy of the Apache Tika project",
+      "url": "https://corpora.tika.apache.org/base/docs/govdocs1/333/333460.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "These nuclear pores allow chemical messages to exit and enter the nucleus",
+        "Rough ER is covered with ribosomes and prepares newly made proteins",
+        "the Golgi receives newly made proteins and lipids from the ER",
+        "Every cell is contained within a membrane punctuated with special gates, channels, and pumps"
+      ]
+    },
+    {
+      "id": "tour",
+      "title": "Take a Tour of Your Cells’ Organelles!",
+      "publisher": "National Institute of General Medical Sciences",
+      "url": "https://www.nigms.nih.gov/node/145551",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["mitochondria convert energy from your food into ATP"]
+    },
+    {
+      "id": "rough",
+      "title": "Rough Endoplasmic Reticulum",
+      "publisher": "National Human Genome Research Institute",
+      "url": "https://www.genome.gov/genetics-glossary/Endoplasmic-Reticulum-rough",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["the ribosomes assembling them attach to the endoplasmic reticulum"]
+    },
+    {
+      "id": "golgi",
+      "title": "Golgi Body",
+      "publisher": "National Human Genome Research Institute",
+      "url": "https://www.genome.gov/genetics-glossary/golgi-body",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "helps process and package proteins and lipid molecules",
+        "carbohydrates are put on some of the proteins"
+      ]
+    },
+    {
+      "id": "nucleolus",
+      "title": "Nucleolus",
+      "publisher": "National Human Genome Research Institute",
+      "url": "https://www.genome.gov/genetics-glossary/Nucleolus",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["primary function is to produce and assemble the cell"]
+    },
+    {
+      "id": "membrane",
+      "title": "Physiology, Membrane",
+      "publisher": "StatPearls, National Library of Medicine",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK538211/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "using one ATP to pump three sodium (Na) ions extracellularly and two potassium (K) ions intracellularly"
+      ]
+    }
+  ]
+}
