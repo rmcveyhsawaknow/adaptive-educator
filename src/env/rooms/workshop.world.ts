@@ -1,3 +1,4 @@
+import { BUILDING, simulateBuilding } from '../equipment/building'
 import { inches } from '../equipment/inches'
 import { outfit, type Catalog } from '../equipment/outfit'
 import { simulateWork } from '../equipment/shop-work'
@@ -399,6 +400,7 @@ export const WORKSHOP_EQUIPMENT = {
   },
   ...TRADES,
   ...SERVICE,
+  ...BUILDING,
 } satisfies Catalog
 
 export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', materials }) => {
@@ -417,6 +419,7 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', mat
       { id: 'motor-bay', name: 'motor bay' },
       { id: 'pump-bay', name: 'pump bay' },
       { id: 'heat-pump-bay', name: 'heat pump bay' },
+      { id: 'site-corner', name: 'building site' },
     ],
     fixed: {
       'gear-wall': [
@@ -438,6 +441,7 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', mat
       'motor-bay': ['conveyor-motor'],
       'pump-bay': ['water-pump'],
       'heat-pump-bay': ['heat-pump'],
+      'site-corner': ['hard-hat', 'extension-ladder', 'scaffold', 'site-path'],
     },
     tools: {
       'welding-booth': ['steel-plate', 'wire-brush', 'welding-gun'],
@@ -498,7 +502,10 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', mat
       ],
       'pump-bay': ['pump-seal', 'pump-strainer'],
       'heat-pump-bay': ['run-capacitor', 'bleed-resistor'],
+      'site-corner': ['do-not-use-tag', 'data-sheet', 'spray-bottle', 'crate', 'floor-scale', 'hand-truck'],
     },
+    // Another ladder leans on the same house, wherever the lab starts.
+    materialsAt: (equipment) => (equipment === 'extension-ladder' ? 'site-corner' : undefined),
     start: bay,
     materials,
   })
@@ -506,5 +513,6 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', mat
   simulateWiring(world)
   simulateTrades(world)
   simulateService(world)
+  simulateBuilding(world)
   return world
 }
