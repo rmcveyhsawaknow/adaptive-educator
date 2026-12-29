@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "the-tank-that-floats",
+  "title": "How thick is the floor of the tank?",
+  "industry": "water-sanitation",
+  "skills": ["engineering.civil.foundations-dams"],
+  "scenario": "A town builds a tank for drinking water in the ground. Outside, it has 100 m², and it stands 3 m deep in ground water. Its walls and its roof weigh 1,500 kN. The floor adds 24 kN for each cubic meter. Once a year the tank is emptied and cleaned.",
+  "input": {
+    "ask": "Which floor do you choose?",
+    "options": [
+      {
+        "label": "0.4 m",
+        "result": 0.8,
+        "familiar": 1.5,
+        "says": "On the first cleaning day, the empty tank floats up and its pipes break."
+      },
+      {
+        "label": "0.6 m",
+        "result": 1,
+        "familiar": 1.7,
+        "says": "It hangs in the balance. A bit more ground water, and it floats."
+      },
+      {
+        "label": "0.8 m",
+        "result": 1.2,
+        "familiar": 1.8,
+        "says": "It stays down, but takes twice as much concrete as the thin floor."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Safety against floating",
+    "unit": "times"
+  },
+  "method": {
+    "name": "Check the empty tank",
+    "about": "Compare the weight of the concrete with the lift of the ground water."
+  },
+  "familiar": {
+    "name": "Check the tank in daily use",
+    "about": "Count about 2,000 kN of water in the tank as well, because it is nearly always there."
+  },
+  "leavesOut": [
+    "Soil on the roof would hold the tank down, too.",
+    "Pumps could lower the ground water on the cleaning day.",
+    "After wet winters, the ground water may stand higher."
+  ],
+  "numbers": "made-up"
+}
