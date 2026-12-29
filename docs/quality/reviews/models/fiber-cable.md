@@ -5,7 +5,7 @@
 - Reviewed: 2026-12-29
 - Reviewer: a second agent, not the maker, in three rounds, for issue #275
 
-The owner made the comparison with a photo on 2026-12-29, because the agents could not open one.
+The owner made the comparison with a photo on 2026-12-29, because the agents could not open one. Asked whether the layers match, the owner answered at 11:10 UTC: “reviewed and approved”.
 
 ## Points
 
