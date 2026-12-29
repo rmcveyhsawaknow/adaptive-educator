@@ -1,0 +1,384 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "heat-on-the-move",
+  "title": "Heat on the move",
+  "summary": "Balance the heat between two streams, and see why they should run against each other.",
+  "skills": ["engineering.mechanical.heat-exchangers"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 25,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-both",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.heat-cycles"],
+        "prompt": "A gas turbine has an efficiency of 36%, and the steam loop behind it has 25%. How large is the efficiency of both together, in percent?",
+        "answer": 52,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "What does the steam loop get?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$0.36 + 0.64 \\times 0.25 = 0.52$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 61,
+            "feedback": "The steam loop gets only 64 of the 100 parts."
+          },
+          {
+            "answer": 30.5,
+            "feedback": "This is the average of the two."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Close, but never touching",
+      "body": "You want to cool hot, oily water with clean river water. But not a drop of oil may get into the river. So the two must come very close, and never touch."
+    },
+    {
+      "id": "hot-scene",
+      "type": "scene",
+      "title": "Hot inside",
+      "cue": "show",
+      "target": "tube-cooler",
+      "model": "tube-cooler",
+      "view": "cutaway",
+      "step": "hot-side",
+      "body": "This is a **heat exchanger**, cut open. The hot water comes in on the left, and runs through 20 thin tubes. Follow the drops in the open tube. They change from red to yellow as they cool.",
+      "sources": ["doe"]
+    },
+    {
+      "id": "cold-scene",
+      "type": "scene",
+      "title": "Cold around",
+      "cue": "show",
+      "target": "tube-cooler",
+      "model": "tube-cooler",
+      "view": "cutaway",
+      "step": "cold-side",
+      "body": "The cold water is in the shell, around the tubes. Yellow plates, the **baffles**, stand in its way. So it zigzags across the tubes, and touches them everywhere. Heat goes only through the walls of the tubes.",
+      "sources": ["shell"]
+    },
+    {
+      "id": "balance",
+      "type": "math",
+      "title": "Give and get",
+      "tex": "\\dot Q = \\dot m_h c_h \\Delta T_h = \\dot m_c c_c \\Delta T_c",
+      "spoken": "Q dot equals m dot h times c h times delta T h. This equals m dot c times c c times delta T c.",
+      "body": "What the hot side gives, the cold side gets. $\\dot m$ is the flow in kilograms a second. $c$ is the heat that 1 kg takes for 1 K: about 4.2 kJ for water. So of two streams of water, the one with half the flow changes its temperature twice as much.",
+      "sources": ["doe"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A small motor gives off 84 kW. The cooling water may warm up by 8 K. How much water does it need?",
+      "work": ["Each kilogram carries away $4.2 \\times 8 = 33.6$ kJ.", "$84 \\div 33.6 = 2.5$."],
+      "answer": "2.5 kg each second."
+    },
+    {
+      "id": "try-balance",
+      "type": "check",
+      "title": "Give and get",
+      "item": {
+        "id": "balance-rise",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.heat-exchangers"],
+        "prompt": "2 kg/s of hot water cool down from 80 °C to 60 °C. They warm up 4 kg/s of cold water. By how many kelvin does the cold water get warmer?",
+        "answer": 10,
+        "unit": "K",
+        "hints": [
+          {
+            "text": "Which stream is larger?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both sides pass on the same heat. Twice the flow means half the change: $20 \\div 2 = 10$ K.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 20,
+            "feedback": "The cold stream is twice as large."
+          },
+          {
+            "answer": 40,
+            "feedback": "The larger stream changes *less*."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "balance-kw",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.heat-exchangers"],
+          "prompt": "3 kg/s of water cool down by 10 K. Each kilogram gives 4.2 kJ for each kelvin. How many kilowatts does the water give?",
+          "answer": 126,
+          "unit": "kW",
+          "hints": [
+            {
+              "text": "Flow times 4.2 times the change.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$3 \\times 4.2 \\times 10 = 126$ kW.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 12.6,
+              "feedback": "You left out the 10 K."
+            },
+            {
+              "answer": 42,
+              "feedback": "You left out the 3 kg."
+            }
+          ]
+        },
+        {
+          "id": "balance-oil",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.heat-exchangers"],
+          "prompt": "5 kg/s of oil must cool from 90 °C to 50 °C. Oil gives 2.1 kJ for each kilogram and kelvin, and water takes 4.2 kJ. The water comes in at 15 °C, and may leave at 35 °C. How many kilograms of water does it take each second?",
+          "answer": 5,
+          "unit": "kg",
+          "hints": [
+            {
+              "text": "First find the heat of the oil.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The oil gives $5 \\times 2.1 \\times 40 = 420$ kW. Each kilogram of water takes $4.2 \\times 20 = 84$ kJ. $420 \\div 84 = 5$.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "Oil gives only half as much for each kelvin as water takes."
+            },
+            {
+              "answer": 2.5,
+              "feedback": "The water warms up by only 20 K, and the oil cools by 40 K."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-station",
+      "type": "check",
+      "title": "The heat of the motor",
+      "item": {
+        "id": "station-flow",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.heat-exchangers"],
+        "prompt": "Now to our made-up power station. “Motors, generators and power” hands you the heat of its motor: 1.08 MW. The cooling water may warm up by 10 K. Take $c = 4{,}186$ J for each kilogram and kelvin. How many kilograms of water does it need each second? Round to one decimal place.",
+        "answer": 25.8,
+        "unit": "kg",
+        "hints": [
+          {
+            "text": "What does one kilogram carry away?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each kilogram carries away $4{,}186 \\times 10 = 41{,}860$ J. $1{,}080{,}000 \\div 41{,}860 = 25.8$ kg. Keep this number: another course will pump this water.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 258,
+            "feedback": "You left out the 10 K."
+          },
+          {
+            "answer": 0.0258,
+            "feedback": "1.08 MW are 1,080,000 W."
+          },
+          {
+            "answer": 0.026,
+            "feedback": "1.08 MW are 1,080,000 W."
+          }
+        ],
+        "tolerance": 0.06
+      },
+      "others": [
+        {
+          "id": "station-small",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.heat-exchangers"],
+          "prompt": "A pump motor gives off 42 kW. Its cooling water warms up by 5 K, and each kilogram takes 4.2 kJ for each kelvin. How many kilograms does it need each second?",
+          "answer": 2,
+          "unit": "kg",
+          "hints": [
+            {
+              "text": "What does one kilogram carry away?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each kilogram takes $4.2 \\times 5 = 21$ kJ. $42 \\div 21 = 2$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "You left out the 5 K."
+            }
+          ]
+        },
+        {
+          "id": "station-half",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.heat-exchangers"],
+          "prompt": "In a warm summer, the cooling water of a plant may warm up by only 6 K, instead of 10 K. The heat stays the same. By how many percent must the flow rise? Round to a whole number.",
+          "answer": 67,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "How many times as much water does it take?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$10 \\div 6 = 1.67$ times as much water.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 40,
+              "feedback": "The change falls by 40%, but the flow must make up for it."
+            },
+            {
+              "answer": 167,
+              "feedback": "This is the new flow in percent of the old one."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ways-pic",
+      "type": "image",
+      "title": "The same way, or against each other?",
+      "image": {
+        "src": "media/two-ways.svg",
+        "alt": "Two graphs along the tubes. The same way: 90 and 10 °C meet at 50. Against each other: hot falls from 90 to 30, cold rises from 10 to 70, always 20 apart."
+      },
+      "body": "Which way should the cold water run? *The same way*, the two meet at one temperature. Then nothing flows any more, however long the tubes are. *Against each other*, there is a difference everywhere. Here the cold water even leaves with 70 °C, and the hot water leaves with only 30 °C. This is **counterflow**, and it needs less area for the same heat.",
+      "sources": ["doe"]
+    },
+    {
+      "id": "try-ways",
+      "type": "check",
+      "title": "Which way?",
+      "item": {
+        "id": "ways-which",
+        "type": "choice",
+        "skills": ["engineering.mechanical.heat-exchangers"],
+        "prompt": "Hot water should cool from 90 °C to 45 °C. The cold water comes in at 15 °C, and must leave with 55 °C. How must the two run?",
+        "options": [
+          {
+            "id": "a",
+            "text": "against each other"
+          },
+          {
+            "id": "b",
+            "text": "the same way",
+            "feedback": "At the common end, the cold water would be hotter than the hot water. This cannot be."
+          },
+          {
+            "id": "c",
+            "text": "either way, if the tubes are long enough",
+            "feedback": "Look at the end where both leave."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which temperatures would meet at the common end?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "55 °C is more than 45 °C. Only in counterflow can the cold water leave hotter than the hot water leaves.",
+        "difficulty": 3.2,
+        "sources": ["doe"]
+      },
+      "others": [
+        {
+          "id": "ways-end",
+          "type": "choice",
+          "skills": ["engineering.mechanical.heat-exchangers"],
+          "prompt": "Two streams run the same way through very long tubes. What happens at the far end?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The cold one is hotter than the hot one.",
+              "feedback": "Heat never flows from cold to hot by itself."
+            },
+            {
+              "id": "b",
+              "text": "Both have almost the same temperature."
+            },
+            {
+              "id": "c",
+              "text": "Both have the temperature that they came in with.",
+              "feedback": "They pass on heat all along the way."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "When does heat stop flowing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Heat flows until there is no difference left.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "ways-mix",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.heat-exchangers"],
+          "prompt": "Hot water of 90 °C and cold water of 15 °C run the same way, through endlessly long tubes. The hot flow is twice as large as the cold flow. Which temperature do both reach, in °C?",
+          "answer": 65,
+          "unit": "°C",
+          "hints": [
+            {
+              "text": "The hot one counts twice.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is the same as mixing: $(2 \\times 90 + 15) \\div 3 = 65$ °C.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 52.5,
+              "feedback": "This is for equal flows."
+            },
+            {
+              "answer": 40,
+              "feedback": "You counted the cold one twice."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "against-scene",
+      "type": "scene",
+      "title": "Against each other",
+      "cue": "show",
+      "target": "tube-cooler",
+      "model": "tube-cooler",
+      "view": "cutaway",
+      "step": "against-each-other",
+      "body": "See it once more in the model. The red drops run to the right, and the blue ones come from the right. At both ends, there is a difference, and so heat flows along the whole tube.",
+      "sources": ["doe"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Size it”. How many tubes does it take?"
+    }
+  ]
+}

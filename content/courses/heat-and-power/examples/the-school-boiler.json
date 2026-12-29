@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "the-school-boiler",
+  "title": "How should the school heat?",
+  "industry": "construction",
+  "skills": ["engineering.mechanical.refrigeration"],
+  "scenario": "A school needs 90 kW of heat on a cold day. It has a connection for 40 kW of electric power. It wants a heat pump that takes heat from the ground.",
+  "input": {
+    "ask": "How hot does the water for the rooms get?",
+    "options": [
+      {
+        "label": "35 °C, in the floor",
+        "result": 20,
+        "familiar": 90,
+        "says": "It needs little power, but all floors must be opened to lay pipes."
+      },
+      {
+        "label": "50 °C, in large radiators",
+        "result": 30,
+        "familiar": 90,
+        "says": "It fits the connection, and only the radiators must be changed."
+      },
+      {
+        "label": "65 °C, in the old radiators",
+        "result": 45,
+        "familiar": 90,
+        "says": "Nothing has to be rebuilt, but the connection is too weak."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Electric power to plan for",
+    "unit": "kW"
+  },
+  "method": {
+    "name": "Look at the height of the hill",
+    "about": "The hotter the water, the more work each unit of heat needs."
+  },
+  "familiar": {
+    "name": "Heat in, heat out",
+    "about": "As much electric power as heat, like in an electric heater."
+  },
+  "leavesOut": [
+    "Better windows would lower the 90 kW.",
+    "In summer, the same machine can cool the rooms.",
+    "The ground must have time to warm up again."
+  ],
+  "numbers": "made-up"
+}
