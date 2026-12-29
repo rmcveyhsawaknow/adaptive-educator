@@ -2715,10 +2715,15 @@ describe('the labs that were left after the state evaluation (#1148)', () => {
   /** What a learner sets wrong by mistake after its step, just before the last step. */
   const SLIPS: [string, string, string, string, string | number][] = [
     ['angles-and-grids', 'plan-a-garden', 'clock-1', 'hour', 5],
+    ['angles-and-grids', 'plan-a-garden', 'clock-2', 'minute', 30],
+    ['angles-and-grids', 'plan-a-garden', 'garden', 'y1', 7],
+    ['complex-vectors-matrices', 'move-a-figure-with-a-matrix', 'sail', 'x3', 5],
+    ['my-place', 'map-a-town', 'house', 'across', 4],
     ['big-numbers', 'school-store', 'tens-grid', 'rows', 3],
     ['patterns-and-order', 'tiles-and-towers', 'tray-a', 'rows', 2],
     ['weather-water-and-climate', 'air-sand-and-evidence', 'bank', 'slope', 8],
     ['weather-water-and-climate', 'air-sand-and-evidence', 'bank', 'cover', 'bare-sand'],
+    ['weather-water-and-climate', 'air-sand-and-evidence', 'bank', 'flow', 2],
     ['how-long-what-time', 'measure-and-pay', 'clock', 'minute', 40],
     ['how-long-what-time', 'measure-and-pay', 'line', 'at', 7],
     ['rocks-maps-and-energy', 'test-the-pattern', 'model', 'view', 'complete'],
@@ -2742,9 +2747,57 @@ describe('the labs that were left after the state evaluation (#1148)', () => {
     expect(session.result).toBeFalsy()
     choose(right)
     session.check()
+    // A look that counts only until something is changed has to be taken again.
+    for (const { steps } of library.courses.get(course)!.labs.get(lab)!.stages)
+      for (const { id, until, stays } of steps) if (until && stays && !session.isDone(id)) attempt(id)
     // A part that was out of sight could not be looked at.
     if (!session.isDone(last)) attempt(last)
     expect(session.result).toBeTruthy()
+  })
+
+  it('does not end when the lamp circuit is changed back after its test', async () => {
+    const { session, world, upTo, act, attempt } = await startLab('physics-energy', 'from-volts-to-light')
+    upTo('iron-core')
+    act('small-resistor', 'disconnect')
+    act('board', 'connect', 'resistor')
+    for (const id of ['iron-core', 'eighty-turns', 'no-current', 'six-clips', 'cut-open', 'find-magnet'])
+      attempt(id)
+    for (const id of ['bright-step', 'five-volts', 'work-out-efficiency']) attempt(id)
+    expect(world.value('supply', 'on')).toBe(false)
+    expect(session.result).toBeFalsy()
+    expect(session.isDone('put-in')).toBe(false)
+  })
+
+  it('takes the systems of the body and the food web without a press of Check', async () => {
+    const { session, world, upTo, act } = await startLab('living-things-work', 'leaf-and-meadow')
+    upTo('show-lungs')
+    const choose = (thing: string, property: string, value: string) => {
+      world.pointAt(thing)
+      const next = world
+        .actionsFor(thing)
+        .find(({ deed }) => deed.property === property && deed.value === value)
+      world.perform(next!.id)
+    }
+    choose('body', 'system', 'breathing')
+    world.set('body', 'effort', 8)
+    choose('body', 'system', 'heart-and-blood')
+    choose('meadow', 'grasshoppers', 'gone')
+    act('meadow', 'inspect')
+    choose('meadow', 'grasshoppers', 'there')
+    choose('meadow', 'snakes', 'gone')
+    act('meadow', 'inspect')
+    expect(session.result).toMatchObject({ passed: true, accuracy: 1 })
+  })
+
+  it('takes the ship before the cities, and the slope before the plants', async () => {
+    const world = await startLab('find-your-way', 'four-quarters')
+    world.attempt('place-ship')
+    expect(world.session.isDone('place-ship')).toBe(true)
+    const bank = await startLab('weather-water-and-climate', 'air-sand-and-evidence')
+    bank.upTo('hold-bank')
+    for (const id of ['flatter', 'hold-bank', 'same-storm']) bank.attempt(id)
+    expect(bank.session.isDone('same-storm')).toBe(true)
+    expect(bank.session.feedback?.kind).toBe('good')
   })
 
   it('does not end while the wrong strip lies on the three fourths', async () => {
