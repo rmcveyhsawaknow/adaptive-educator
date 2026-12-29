@@ -1,0 +1,303 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "inside-a-gas-turbine",
+  "title": "Inside a gas turbine",
+  "summary": "Cut a gas turbine open, and find out where half of its power goes.",
+  "skills": ["science.energy-systems.gas-turbines"],
+  "modalities": ["read", "watch"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One moving part",
+      "body": "The engine under the wing of a plane and the heart of many power stations are the same kind of machine. It has one main moving part: a shaft with rows of blades. Air goes in at one end, and hot gas comes out at the other. No pistons, no valves. How does it keep itself turning?"
+    },
+    {
+      "id": "squeeze",
+      "type": "scene",
+      "title": "Squeeze",
+      "cue": "show",
+      "target": "compressor-blades",
+      "model": "gas-turbine",
+      "view": "cutaway",
+      "step": "squeeze",
+      "body": "This is the **compressor**. Rows of blades turn with the shaft and push the air on. Between them stand blue blades that do not move. They straighten the flow. After eight rows, the air is under high pressure, and it is hot from being squeezed. Real machines often have 15 rows or more.",
+      "sources": ["doe-gt", "netl-gt"]
+    },
+    {
+      "id": "burn",
+      "type": "scene",
+      "title": "Burn",
+      "cue": "show",
+      "target": "flame",
+      "model": "gas-turbine",
+      "view": "cutaway",
+      "step": "burn",
+      "body": "In the **cans**, natural gas burns in the squeezed air, at more than 2,000 degrees Fahrenheit (1,100 degrees Celsius). The pressure hardly changes here. But the hot gas needs far more room, so it rushes on faster.",
+      "sources": ["doe-gt"]
+    },
+    {
+      "id": "push",
+      "type": "scene",
+      "title": "Push",
+      "cue": "show",
+      "target": "turbine-blades",
+      "model": "gas-turbine",
+      "view": "cutaway",
+      "step": "push",
+      "body": "Now the gas hits the **turbine**. Fixed blades aim it, and the turning blades get pushed around. The gas spreads out and cools as it gives up energy. In new machines, it is so hot that the blades would get too weak. So cooler air flows through small ways inside them.",
+      "sources": ["doe-gt", "netl-gt", "mit-gt"]
+    },
+    {
+      "id": "share",
+      "type": "scene",
+      "title": "Share",
+      "cue": "show",
+      "target": "shaft",
+      "model": "gas-turbine",
+      "view": "cutaway",
+      "step": "share",
+      "body": "The turbine and the compressor sit on the same shaft. So the turbine has to drive the compressor, too. This takes about *half* of its power! Only the rest turns the generator. The machine must give a lot to get more back.",
+      "sources": ["netl-gt", "doe-gt"]
+    },
+    {
+      "id": "why-hot",
+      "type": "text",
+      "title": "Cold in, hot out",
+      "body": "Why does this work at all? Squeezing takes work, and spreading out gives work back. For the same rise in pressure, *hot* gas gives back more work than *cold* air took. The fuel pays for the difference. So makers of turbines have one great wish: hotter gas. And they have one great worry: blades that can stand it."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The model shows a made-up turbine. Its fuel gives 600 megawatts of heat. The turbine gives 420 megawatts, and the compressor needs 210. How efficient is it?",
+      "work": [
+        "For the generator, 420 − 210 = 210 megawatts are left.",
+        "Efficiency: 210 ÷ 600 = 0.35.",
+        "The other 390 megawatts leave as heat in the exhaust."
+      ],
+      "answer": "35%. Simple gas turbines turn about 20 to 35% of the heat into power. The newest do better.",
+      "sources": ["doe-gt", "mit-gt"]
+    },
+    {
+      "id": "try-share",
+      "type": "check",
+      "title": "What is left for the generator?",
+      "item": {
+        "id": "net-power",
+        "type": "numeric",
+        "skills": ["science.energy-systems.gas-turbines"],
+        "prompt": "With less fuel, a turbine gives 340 megawatts. The compressor still takes 210. The fuel gives 440 megawatts of heat. What is the efficiency in percent? Round to a whole number.",
+        "answer": 30,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "What is left for the generator?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "340 − 210 = 130, and 130 ÷ 440 = 0.295.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 77,
+            "feedback": "The compressor takes a part of this."
+          },
+          {
+            "answer": 130,
+            "feedback": "These are megawatts. Divide by the heat."
+          },
+          {
+            "answer": 48,
+            "feedback": "This is the compressor’s power, divided by the heat. Use what is left for the generator."
+          },
+          {
+            "answer": 38,
+            "feedback": "Divide by the heat of the fuel, and not by the power of the turbine."
+          },
+          {
+            "answer": 29.5,
+            "feedback": "Round to a whole number."
+          },
+          {
+            "answer": 0.3,
+            "feedback": "Write it in percent."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "what-first",
+          "type": "choice",
+          "skills": ["science.energy-systems.gas-turbines"],
+          "prompt": "What does the compressor do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It squeezes the air before the fuel burns."
+            },
+            {
+              "id": "b",
+              "text": "It presses the fuel into small drops.",
+              "feedback": "It works on the air."
+            },
+            {
+              "id": "c",
+              "text": "It pulls the hot gas out at the end.",
+              "feedback": "The gas leaves by itself."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which end of the machine is it at?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Fuel burns in the squeezed air.",
+          "difficulty": 2.4,
+          "sources": ["doe-gt"]
+        },
+        {
+          "id": "part-load",
+          "type": "choice",
+          "skills": ["science.energy-systems.gas-turbines"],
+          "prompt": "With 600 megawatts of heat, this turbine is 35% efficient. With 440, it is 30%. Why does it get worse?",
+          "options": [
+            {
+              "id": "a",
+              "text": "With less fuel, the flame does not burn all of the gas.",
+              "feedback": "Nearly all of the gas still burns. Look at the number that did not change."
+            },
+            {
+              "id": "b",
+              "text": "The compressor takes almost as much as before."
+            },
+            {
+              "id": "c",
+              "text": "The generator needs more power when it is less busy.",
+              "feedback": "It does not."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which number did not change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It takes a larger share of a smaller power. So these machines like to run at full power.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "try-parts",
+      "type": "check",
+      "title": "Squeeze, burn, push",
+      "item": {
+        "id": "match-parts",
+        "type": "match",
+        "skills": ["science.energy-systems.gas-turbines"],
+        "prompt": "Match each part with what the air or gas does there.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "compressor",
+            "right": "it is squeezed into less room"
+          },
+          {
+            "id": "p2",
+            "left": "cans",
+            "right": "it gets hot"
+          },
+          {
+            "id": "p3",
+            "left": "turbine",
+            "right": "it spreads out and pushes"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Follow the arrows from the inlet on.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Squeeze, burn, push.",
+        "difficulty": 2.4,
+        "sources": ["doe-gt"]
+      },
+      "others": [
+        {
+          "id": "start-up",
+          "type": "choice",
+          "skills": ["science.energy-systems.gas-turbines"],
+          "prompt": "A gas turbine that stands still can’t start by itself. Why not?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Because cold fuel does not burn.",
+              "feedback": "Gas burns when it is lit."
+            },
+            {
+              "id": "b",
+              "text": "Because the exhaust is still closed.",
+              "feedback": "It is open."
+            },
+            {
+              "id": "c",
+              "text": "Because nobody squeezes the air yet."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What has to happen before the gas can push?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A motor has to turn the shaft first. When the turbine gives more than the compressor takes, the motor can stop.",
+          "difficulty": 2.9
+        },
+        {
+          "id": "blade-shape",
+          "type": "choice",
+          "skills": ["science.energy-systems.gas-turbines"],
+          "prompt": "In the turbine, the ring for the gas gets wider toward the exhaust. Why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The pressure falls, so the gas needs more room."
+            },
+            {
+              "id": "b",
+              "text": "The gas gets hotter from row to row.",
+              "feedback": "It cools, because it gives up energy."
+            },
+            {
+              "id": "c",
+              "text": "Wider rings are lighter and turn more easily.",
+              "feedback": "They are not lighter."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What happens to the pressure of the gas?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In the compressor, it is the other way around.",
+          "difficulty": 3.4,
+          "sources": ["doe-gt"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Use the heat twice”. 390 of 600 megawatts fly out of the chimney. Someone had an idea."
+    }
+  ]
+}
