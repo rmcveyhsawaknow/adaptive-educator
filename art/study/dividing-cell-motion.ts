@@ -9,7 +9,10 @@ type Flat = readonly [number, number]
 export const MIDDLE = 0.112
 export const RADIUS = { one: 0.096, two: 0.071, four: 0.05 }
 /** Where the two cells and the four cells end up */
-export const APART = { two: 0.083, across: 0.112, up: 0.055 }
+export const APART = { two: 0.083, across: 0.1, up: 0.055 }
+
+/** From the middle of a cell with a waist to the middle of each half */
+export const LOBE = { bean: 0.062, beans: 0.044 }
 
 /** The two arms of a strand, from the waist. The tip is the end of the lower arm. */
 export const STRANDS = {
@@ -59,12 +62,11 @@ export const TIMES = {
   copy: [0.09, 0.17],
   meet: [0.2, 0.28],
   trade: [0.3, 0.37],
-  line: [0.4, 0.45],
-  part: [0.47, 0.57],
+  part: [0.46, 0.57],
   turn: [0.58, 0.66],
-  split: [0.72, 0.82],
-  rest: [0.82, 0.88],
-  end: [0.97, 1],
+  split: [0.71, 0.8],
+  rest: [0.73, 0.82],
+  drift: [0.86, 0.9],
 } as const
 const during = (phase: number, name: keyof typeof TIMES) => ramp(phase, TIMES[name][0], TIMES[name][1])
 const mix = (a: Flat, b: Flat, t: number): Flat => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
@@ -92,7 +94,7 @@ export const PAIR = {
   short: TWIN + sin(LEAN) * (STRANDS.short.lower + STRANDS.short.tip) + STRANDS.short.thick * 0.7,
 }
 /** In the two cells, the long chromosome lies on the left. In the four cells, it lies above the short one. */
-const BESIDE = { long: -0.026, short: 0.034 }
+const BESIDE = { long: -0.022, short: 0.029 }
 const ABOVE: Record<Size, Flat> = { long: [-0.002, 0.014], short: [0.001, -0.017] }
 
 export function place(one: Strand, phase: number): Place {
@@ -109,9 +111,13 @@ export function place(one: Strand, phase: number): Place {
   const gap = side * TWIN * during(phase, 'copy')
   let waist: Flat = [at[0] + gap * cos(turn), at[1] + gap * sin(turn)]
   // Second parting: the twins go up and down, waist first, so their arms trail behind.
-  waist = mix(waist, [half * APART.across + BESIDE[size] * 0.8, side * APART.up], split)
+  // On the way, the long one gets above the short one.
+  const drift = during(phase, 'drift')
+  const across = half * (APART.two + (APART.across - APART.two) * drift)
+  const up = side * (LOBE.beans + (APART.up - LOBE.beans) * drift)
   const [x, y] = ABOVE[size]
-  waist = mix(waist, [half * APART.across + x, side * APART.up + y], during(phase, 'rest'))
+  const rest = during(phase, 'rest')
+  waist = [waist[0] + (across + x - waist[0]) * rest, waist[1] + (up - waist[1]) * split + y * rest]
   return {
     at: waist,
     turn,
@@ -169,3 +175,59 @@ export const holds = (cell: string) =>
     const tipFrom = ALL.find((other) => other.tipGoesTo === one.id)!
     return { size: one.size, from: one.from, tip: tipFrom.from }
   })
+
+/** The skins that can be seen: how far each is from the middle, and how it is stretched */
+export interface Skin {
+  name: string
+  at: Flat
+  stretch: Spot
+}
+/** When one kind of skin takes the place of another */
+export const SWAPS = { bean: 0.52, two: 0.56, beans: 0.82, four: 0.86 }
+const SIDES = [
+  ['left', -1],
+  ['right', 1],
+] as const
+export function skins(phase: number): Skin[] {
+  if (phase < SWAPS.bean) {
+    const pull = ramp(phase, 0.45, SWAPS.bean)
+    return [{ name: 'one', at: [0, 0], stretch: [1 + 0.32 * pull, 1 - 0.22 * pull, 1 - 0.2 * pull] }]
+  }
+  if (phase < SWAPS.two)
+    return [{ name: 'bean', at: [0, 0], stretch: [0.95 + 0.13 * ramp(phase, SWAPS.bean, SWAPS.two), 1, 1] }]
+  return SIDES.flatMap(([side, half]): Skin[] => {
+    if (phase < SWAPS.beans) {
+      const x = 0.074 + (APART.two - 0.074) * ramp(phase, SWAPS.two, 0.575)
+      const long = ramp(phase, 0.7, SWAPS.beans)
+      return [
+        {
+          name: `two-${side}`,
+          at: [half * x, 0],
+          stretch: [1 - 0.24 * long, 1 + 0.32 * long, 1 - 0.18 * long],
+        },
+      ]
+    }
+    const drift = during(phase, 'drift')
+    const across = half * (APART.two + (APART.across - APART.two) * drift)
+    if (phase < SWAPS.four) return [{ name: `bean-${side}`, at: [across, 0], stretch: [1, 1, 1] }]
+    return (['top', 'bottom'] as const).map((end) => ({
+      name: `four-${side}-${end}`,
+      at: [across, (end === 'top' ? 1 : -1) * (LOBE.beans + (APART.up - LOBE.beans) * drift)],
+      stretch: [1, 1, 1],
+    }))
+  })
+}
+
+/** The thread that pulls at the waist of a strand: where it starts, and how much of it is there */
+export function pull(one: Strand, phase: number): { from: Flat; size: number } {
+  const half = halfOf(one)
+  if (phase < 0.6)
+    return {
+      from: [half * (0.08 + 0.05 * during(phase, 'part')), 0],
+      size: ramp(phase, 0.43, 0.46) * (1 - ramp(phase, 0.555, 0.575)),
+    }
+  return {
+    from: [half * APART.two, one.side * (0.06 + 0.018 * during(phase, 'split'))],
+    size: ramp(phase, 0.66, 0.69) * (1 - ramp(phase, 0.78, 0.81)),
+  }
+}
