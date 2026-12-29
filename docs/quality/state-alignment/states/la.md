@@ -6,26 +6,26 @@ Department of education: [Louisiana Department of Education](https://doe.louisia
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 44 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today          | With all courses |
-| -------------- | ------ | -------------- | ---------------- |
-| Math           | K-2    | 0 + 4 of 87    | 21 + 46 of 87    |
-| Math           | 3-5    | 12 + 23 of 129 | 57 + 60 of 129   |
-| Math           | 6-8    | 4 + 11 of 126  | 70 + 56 of 126   |
-| Math           | 9-12   | 1 + 7 of 159   | 18 + 67 of 159   |
-| English        | K-2    | 0 + 0 of 225   | 29 + 60 of 225   |
-| English        | 3-5    | 1 + 11 of 262  | 43 + 117 of 262  |
-| English        | 6-8    | 4 + 4 of 272   | 80 + 88 of 272   |
-| English        | 9-12   | 2 + 4 of 228   | 10 + 45 of 228   |
-| Science        | K-2    | 0 + 1 of 33    | 0 + 9 of 33      |
-| Science        | 3-5    | 2 + 13 of 44   | 19 + 24 of 44    |
-| Science        | 6-8    | 4 + 25 of 58   | 19 + 35 of 58    |
-| Science        | 9-12   | 9 + 21 of 73   | 9 + 36 of 73     |
-| Social studies | K-2    | 0 + 0 of 85    | 4 + 14 of 85     |
-| Social studies | 3-5    | 0 + 0 of 64    | 4 + 21 of 64     |
-| Social studies | 6-8    | 0 + 0 of 46    | 3 + 17 of 46     |
-| Social studies | 9-12   | 0 + 18 of 73   | 2 + 22 of 73     |
+| Subject        | Grades | Today           | With all courses |
+| -------------- | ------ | --------------- | ---------------- |
+| Math           | K-2    | 21 + 46 of 87   | 21 + 46 of 87    |
+| Math           | 3-5    | 57 + 60 of 129  | 57 + 60 of 129   |
+| Math           | 6-8    | 70 + 56 of 126  | 70 + 56 of 126   |
+| Math           | 9-12   | 18 + 65 of 159  | 18 + 67 of 159   |
+| English        | K-2    | 29 + 60 of 225  | 29 + 60 of 225   |
+| English        | 3-5    | 43 + 117 of 262 | 43 + 117 of 262  |
+| English        | 6-8    | 80 + 88 of 272  | 80 + 88 of 272   |
+| English        | 9-12   | 10 + 45 of 228  | 10 + 45 of 228   |
+| Science        | K-2    | 0 + 9 of 33     | 0 + 9 of 33      |
+| Science        | 3-5    | 19 + 24 of 44   | 19 + 24 of 44    |
+| Science        | 6-8    | 17 + 37 of 58   | 19 + 35 of 58    |
+| Science        | 9-12   | 9 + 35 of 73    | 9 + 36 of 73     |
+| Social studies | K-2    | 4 + 14 of 85    | 4 + 14 of 85     |
+| Social studies | 3-5    | 4 + 21 of 64    | 4 + 21 of 64     |
+| Social studies | 6-8    | 3 + 17 of 46    | 3 + 17 of 46     |
+| Social studies | 9-12   | 2 + 22 of 73    | 2 + 22 of 73     |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 56 of our courses with tests or program standards of Louisiana. What they found stands in the result of each course.
 

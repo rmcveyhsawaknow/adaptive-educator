@@ -6,26 +6,26 @@ Department of education: [Maryland State Department of Education](https://msde.m
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 44 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today          | With all courses |
-| -------------- | ------ | -------------- | ---------------- |
-| Math           | K-2    | 0 + 3 of 112   | 14 + 35 of 112   |
-| Math           | 3-5    | 10 + 32 of 198 | 31 + 99 of 198   |
-| Math           | 6-8    | 4 + 13 of 192  | 57 + 89 of 192   |
-| Math           | 9-12   | 0 + 3 of 159   | 9 + 40 of 159    |
-| English        | K-2    | 0 + 0 of 1035  | 29 + 64 of 1035  |
-| English        | 3-5    | 1 + 11 of 1287 | 59 + 120 of 1287 |
-| English        | 6-8    | 2 + 7 of 993   | 74 + 98 of 993   |
-| English        | 9-12   | 0 + 2 of 597   | 17 + 41 of 597   |
-| Science        | K-2    | 0 + 1 of 118   | 0 + 9 of 118     |
-| Science        | 3-5    | 4 + 13 of 162  | 24 + 21 of 162   |
-| Science        | 6-8    | 6 + 23 of 225  | 24 + 31 of 225   |
-| Science        | 9-12   | 9 + 22 of 250  | 10 + 38 of 250   |
-| Social studies | K-2    | 0 + 1 of 161   | 12 + 21 of 161   |
-| Social studies | 3-5    | 0 + 0 of 114   | 1 + 32 of 114    |
-| Social studies | 6-8    | 0 + 0 of 183   | 0 + 27 of 183    |
-| Social studies | 9-12   | 0 + 13 of 279  | 0 + 15 of 279    |
+| Subject        | Grades | Today            | With all courses |
+| -------------- | ------ | ---------------- | ---------------- |
+| Math           | K-2    | 14 + 35 of 112   | 14 + 35 of 112   |
+| Math           | 3-5    | 31 + 99 of 198   | 31 + 99 of 198   |
+| Math           | 6-8    | 57 + 89 of 192   | 57 + 89 of 192   |
+| Math           | 9-12   | 9 + 40 of 159    | 9 + 40 of 159    |
+| English        | K-2    | 29 + 64 of 1035  | 29 + 64 of 1035  |
+| English        | 3-5    | 59 + 120 of 1287 | 59 + 120 of 1287 |
+| English        | 6-8    | 74 + 98 of 993   | 74 + 98 of 993   |
+| English        | 9-12   | 17 + 41 of 597   | 17 + 41 of 597   |
+| Science        | K-2    | 0 + 9 of 118     | 0 + 9 of 118     |
+| Science        | 3-5    | 24 + 21 of 162   | 24 + 21 of 162   |
+| Science        | 6-8    | 21 + 34 of 225   | 24 + 31 of 225   |
+| Science        | 9-12   | 10 + 37 of 250   | 10 + 38 of 250   |
+| Social studies | K-2    | 12 + 21 of 161   | 12 + 21 of 161   |
+| Social studies | 3-5    | 1 + 32 of 114    | 1 + 32 of 114    |
+| Social studies | 6-8    | 0 + 27 of 183    | 0 + 27 of 183    |
+| Social studies | 9-12   | 0 + 15 of 279    | 0 + 15 of 279    |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 8 of our courses with tests or program standards of Maryland. What they found stands in the result of each course.
 

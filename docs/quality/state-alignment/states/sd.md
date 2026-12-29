@@ -6,26 +6,26 @@ Department of education: [South Dakota Department of Education](https://doe.sd.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 44 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today          | With all courses |
-| -------------- | ------ | -------------- | ---------------- |
-| Math           | K-2    | 0 + 4 of 92    | 19 + 48 of 92    |
-| Math           | 3-5    | 11 + 24 of 132 | 60 + 54 of 132   |
-| Math           | 6-8    | 5 + 12 of 129  | 73 + 55 of 129   |
-| Math           | 9-12   | 1 + 6 of 227   | 21 + 75 of 227   |
-| English        | K-2    | 0 + 0 of 305   | 6 + 47 of 305    |
-| English        | 3-5    | 0 + 12 of 309  | 24 + 124 of 309  |
-| English        | 6-8    | 1 + 9 of 369   | 66 + 108 of 369  |
-| English        | 9-12   | 1 + 5 of 280   | 3 + 61 of 280    |
-| Science        | K-2    | 0 + 1 of 33    | 0 + 9 of 33      |
-| Science        | 3-5    | 2 + 15 of 45   | 15 + 30 of 45    |
-| Science        | 6-8    | 3 + 26 of 57   | 16 + 37 of 57    |
-| Science        | 9-12   | 6 + 23 of 69   | 7 + 38 of 69     |
-| Social studies | K-2    | 0 + 0 of 183   | 1 + 15 of 183    |
-| Social studies | 3-5    | 0 + 0 of 229   | 0 + 31 of 229    |
-| Social studies | 6-8    | 0 + 0 of 304   | 0 + 38 of 304    |
-| Social studies | 9-12   | 2 + 15 of 653  | 2 + 21 of 653    |
+| Subject        | Grades | Today           | With all courses |
+| -------------- | ------ | --------------- | ---------------- |
+| Math           | K-2    | 19 + 48 of 92   | 19 + 48 of 92    |
+| Math           | 3-5    | 60 + 54 of 132  | 60 + 54 of 132   |
+| Math           | 6-8    | 73 + 55 of 129  | 73 + 55 of 129   |
+| Math           | 9-12   | 21 + 74 of 227  | 21 + 75 of 227   |
+| English        | K-2    | 6 + 47 of 305   | 6 + 47 of 305    |
+| English        | 3-5    | 24 + 124 of 309 | 24 + 124 of 309  |
+| English        | 6-8    | 66 + 108 of 369 | 66 + 108 of 369  |
+| English        | 9-12   | 3 + 61 of 280   | 3 + 61 of 280    |
+| Science        | K-2    | 0 + 9 of 33     | 0 + 9 of 33      |
+| Science        | 3-5    | 15 + 30 of 45   | 15 + 30 of 45    |
+| Science        | 6-8    | 15 + 38 of 57   | 16 + 37 of 57    |
+| Science        | 9-12   | 7 + 37 of 69    | 7 + 38 of 69     |
+| Social studies | K-2    | 1 + 15 of 183   | 1 + 15 of 183    |
+| Social studies | 3-5    | 0 + 31 of 229   | 0 + 31 of 229    |
+| Social studies | 6-8    | 0 + 38 of 304   | 0 + 38 of 304    |
+| Social studies | 9-12   | 2 + 21 of 653   | 2 + 21 of 653    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of South Dakota itself.
 

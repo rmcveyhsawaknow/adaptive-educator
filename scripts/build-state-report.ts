@@ -324,6 +324,18 @@ export function summary(report: Report, facts: readonly StateFacts[]): string {
   days.sort()
   const total = (key: 'courses' | 'published' | 'wrong' | 'stops' | 'gap' | 'full' | 'codes') =>
     report.groups.reduce((all, group) => all + group[key], 0)
+  /** The share of codes in the state in the middle, so that no state's way of cutting its standards decides. */
+  const middle = (subject: StateSubject) => {
+    const shares = (index: 0 | 1) => {
+      const sorted = facts
+        .map(({ id }) => within(sum(report.states[id].today[subject]), sum(report.states[id].all[subject])))
+        .filter((one) => one !== undefined)
+        .map((one) => (100 * one[index]) / one[2])
+        .sort((a, b) => a - b)
+      return Math.round(sorted[Math.floor(sorted.length / 2)] ?? 0)
+    }
+    return `${shares(0)} percent of the codes for ${AREA_NAMES[subject]} in full and ${shares(1)} percent in part`
+  }
   const rows = (kind: 'today' | 'all') =>
     facts.map(({ id, name }) => [
       `[${name}](states/${id}.md)`,
@@ -341,7 +353,7 @@ Written on ${report.written} for the 50 states and Washington, D.C. (${issue(356
 - **Mistakes:** ${total('stops') === 0 ? 'No course has a mistake that stops a release.' : `${total('stops') === 1 ? 'One course has' : `${total('stops')} courses have`} a mistake that stops a release, and must not be published before it is fixed.`} In ${total('wrong')} at least one statement, answer or lab is still wrong. Most of these are labs that do not notice a late change.
 - **Checks:** In ${total('courses') - total('gap')} courses nobody can pass the final check with every question on one skill wrong. In ${total('gap')} it is still possible.
 - **Standards:** Of ${total('codes')} standards and parts that the courses name, ${total('full')} are taught, practiced and tested in full. Most others lack one of the three, mostly the practice or the test of making something, such as a text, a drawing or a graph.
-- **States:** Published courses cover only a small part of what any state asks for. With all evaluated courses the coverage grows in every state and is strongest in math of grades 3 to 8.
+- **States:** In the middle state the published courses cover ${main.map((subject) => middle(subject)).join(', ')}. A code that is covered in part still needs other teaching.
 - **No course teaches everything.** A school or a family should use the app next to a full curriculum and not in place of it.
 
 ## What states ask for

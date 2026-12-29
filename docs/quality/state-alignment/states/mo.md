@@ -6,26 +6,26 @@ Department of education: [Missouri Department of Elementary and Secondary Educat
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 44 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today         | With all courses |
-| -------------- | ------ | ------------- | ---------------- |
-| Math           | K-2    | 0 + 5 of 96   | 9 + 54 of 96     |
-| Math           | 3-5    | 5 + 30 of 136 | 17 + 90 of 136   |
-| Math           | 6-8    | 2 + 17 of 193 | 22 + 126 of 193  |
-| Math           | 9-12   | 1 + 9 of 142  | 8 + 74 of 142    |
-| English        | K-2    | 0 + 0 of 404  | 6 + 31 of 404    |
-| English        | 3-5    | 0 + 16 of 430 | 16 + 122 of 430  |
-| English        | 6-8    | 1 + 8 of 123  | 19 + 66 of 123   |
-| English        | 9-12   | 0 + 0 of 76   | 0 + 25 of 76     |
-| Science        | K-2    | 0 + 1 of 38   | 0 + 8 of 38      |
-| Science        | 3-5    | 3 + 15 of 51  | 14 + 30 of 51    |
-| Science        | 6-8    | 5 + 23 of 54  | 17 + 31 of 54    |
-| Science        | 9-12   | 3 + 26 of 71  | 4 + 39 of 71     |
-| Social studies | K-2    | 0 + 0 of 98   | 6 + 14 of 98     |
-| Social studies | 3-5    | 0 + 0 of 158  | 4 + 26 of 158    |
-| Social studies | 6-8    | 0 + 2 of 176  | 5 + 33 of 176    |
-| Social studies | 9-12   | 2 + 19 of 213 | 2 + 25 of 213    |
+| Subject        | Grades | Today           | With all courses |
+| -------------- | ------ | --------------- | ---------------- |
+| Math           | K-2    | 9 + 54 of 96    | 9 + 54 of 96     |
+| Math           | 3-5    | 17 + 90 of 136  | 17 + 90 of 136   |
+| Math           | 6-8    | 22 + 126 of 193 | 22 + 126 of 193  |
+| Math           | 9-12   | 8 + 73 of 142   | 8 + 74 of 142    |
+| English        | K-2    | 6 + 31 of 404   | 6 + 31 of 404    |
+| English        | 3-5    | 16 + 122 of 430 | 16 + 122 of 430  |
+| English        | 6-8    | 19 + 66 of 123  | 19 + 66 of 123   |
+| English        | 9-12   | 0 + 25 of 76    | 0 + 25 of 76     |
+| Science        | K-2    | 0 + 8 of 38     | 0 + 8 of 38      |
+| Science        | 3-5    | 14 + 30 of 51   | 14 + 30 of 51    |
+| Science        | 6-8    | 14 + 34 of 54   | 17 + 31 of 54    |
+| Science        | 9-12   | 4 + 38 of 71    | 4 + 39 of 71     |
+| Social studies | K-2    | 6 + 14 of 98    | 6 + 14 of 98     |
+| Social studies | 3-5    | 4 + 26 of 158   | 4 + 26 of 158    |
+| Social studies | 6-8    | 5 + 33 of 176   | 5 + 33 of 176    |
+| Social studies | 9-12   | 2 + 25 of 213   | 2 + 25 of 213    |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 3 of our courses with tests or program standards of Missouri. What they found stands in the result of each course.
 
