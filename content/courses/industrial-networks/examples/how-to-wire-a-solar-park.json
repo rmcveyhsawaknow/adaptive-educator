@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "how-to-wire-a-solar-park",
+  "title": "How should we wire the solar park?",
+  "industry": "energy-utilities",
+  "skills": ["engineering.computer.machine-networks"],
+  "scenario": "A solar park has 60 inverters. Each takes 0.05 s to answer. The grid operator wants every number to be less than 2 s old. All inverters on one line must wait for their turn.",
+  "input": {
+    "ask": "How many lines do you lay?",
+    "options": [
+      {
+        "label": "One line for all",
+        "result": 3,
+        "familiar": 0.05,
+        "says": "It is the cheapest, but too slow for the grid operator."
+      },
+      {
+        "label": "Two lines, half on each",
+        "result": 1.5,
+        "familiar": 0.05,
+        "says": "It is fast enough, for the price of a second cable."
+      },
+      {
+        "label": "Three lines, a third on each",
+        "result": 1,
+        "familiar": 0.05,
+        "says": "It is the fastest, but it costs more than you need."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Age of the oldest number",
+    "unit": "s"
+  },
+  "method": {
+    "name": "Count the round",
+    "about": "Each device waits until all others on its line have answered."
+  },
+  "familiar": {
+    "name": "Look at one answer",
+    "about": "One inverter answers in 0.05 s, so take this for all."
+  },
+  "leavesOut": [
+    "A broken inverter makes the whole line wait.",
+    "Modern networks can ask many devices at once.",
+    "If the park grows, a spare line can pay."
+  ],
+  "numbers": "made-up"
+}
