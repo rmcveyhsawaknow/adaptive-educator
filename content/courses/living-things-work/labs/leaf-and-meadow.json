@@ -10,7 +10,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["science.life.body-structures", "science.life.habitats", "science.life.food-webs"],
   "difficulty": -0.5,
-  "goal": "First, put the slide with the leaf on the microscope. Set the magnification to 400 and the focus wheel to 70. Look for the tiny openings that let air in. Next, find out where a bean plant does well. Give it no light, as in a cave, and let 28 days pass. Then give it 12 hours of light a day, and compare. After that, use the body model. Show the system that takes in oxygen, and set the effort to 8. Then show the system that pumps the oxygen to the muscles. Last, use the food web. Take out one animal, so that the frogs have nothing to eat. Put it back. Then take out the one animal that eats frogs.",
+  "goal": "First, put the slide with the leaf on the microscope. Set the magnification to 400 and the focus wheel to 70. Look for the tiny openings that let air in. Next, find out where a bean plant does well. Give it no light, as in a cave, and let 28 days pass. Then give it 12 hours of light a day, and compare. After that, use the body model. Show the system that takes in oxygen, and set the effort to 8. Then show the system that pumps the oxygen to the muscles. Last, use the food web. Take out one animal, so that the frogs have nothing to eat. Put it back. Then take out only the one animal that eats frogs, and look closely at the food web.",
   "materials": [
     {
       "id": "scope",
@@ -318,7 +318,7 @@
         },
         {
           "id": "no-hunter",
-          "instruction": "Now take out the one animal that eats frogs. What happens to the frogs this time?",
+          "instruction": "Now take out the one animal that eats frogs.",
           "action": "set",
           "target": "meadow",
           "check": {
@@ -329,6 +329,57 @@
           "hint": "Read what the food web says about each animal.",
           "feedback": "First, make sure that all the animals are there. Then take out the one that eats frogs.",
           "find": true
+        },
+        {
+          "id": "look-meadow",
+          "instruction": "Look closely at the food web. What happens to the frogs this time?",
+          "action": "inspect",
+          "target": "meadow",
+          "check": {
+            "type": "equals",
+            "property": "snakes",
+            "value": "gone"
+          },
+          "hint": "The snakes should be out, and all the others should be there.",
+          "feedback": "Take out the one animal that eats frogs. Then look again.",
+          "given": [
+            {
+              "target": "meadow",
+              "check": {
+                "type": "equals",
+                "property": "hawks",
+                "value": "there"
+              },
+              "feedback": "Only the animal that eats frogs should be missing. Put the others back, and look again."
+            },
+            {
+              "target": "meadow",
+              "check": {
+                "type": "equals",
+                "property": "mice",
+                "value": "there"
+              },
+              "feedback": "Only the animal that eats frogs should be missing. Put the others back, and look again."
+            },
+            {
+              "target": "meadow",
+              "check": {
+                "type": "equals",
+                "property": "grasshoppers",
+                "value": "there"
+              },
+              "feedback": "Only the animal that eats frogs should be missing. Put the others back, and look again."
+            },
+            {
+              "target": "meadow",
+              "check": {
+                "type": "equals",
+                "property": "frogs",
+                "value": "there"
+              },
+              "feedback": "Only the animal that eats frogs should be missing. Put the others back, and look again."
+            }
+          ]
         }
       ]
     }
