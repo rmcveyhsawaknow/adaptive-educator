@@ -1,0 +1,566 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "climate-check",
+  "minutes": 45,
+  "title": "Show what you can do",
+  "summary": "Fourteen questions about the energy balance, air and sea, records and models, and one task at the model.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "balance",
+      "title": "The energy balance",
+      "domains": ["science.climate.energy-balance"],
+      "floor": 0.15
+    },
+    {
+      "id": "flows",
+      "title": "Air and sea",
+      "domains": ["science.climate.circulation"],
+      "floor": 0.15
+    },
+    {
+      "id": "evidence",
+      "title": "Records and models",
+      "domains": ["science.climate.records-models"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "check-venus",
+      "type": "numeric",
+      "skills": ["science.climate.energy-balance"],
+      "prompt": "A planet with thick clouds gets 650 watts per square meter, as a mean, and sends 76 % straight back. How many watts per square meter does it take up?",
+      "answer": 156,
+      "unit": "watts",
+      "hints": [
+        {
+          "text": "What share stays?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "650 × 0.24 = 156.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 494,
+          "feedback": "This is what it sends back."
+        }
+      ]
+    },
+    {
+      "id": "check-kelvin",
+      "type": "numeric",
+      "skills": ["science.climate.energy-balance"],
+      "prompt": "A planet without air takes up 110 watts per square meter. At which temperature is it in balance, in K? Round to a whole number.",
+      "answer": 210,
+      "unit": "K",
+      "hints": [
+        {
+          "text": "Which law links watts and temperature?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "110 ÷ 0.0000000567 = 1,940,000,000. The fourth root is 210.",
+      "difficulty": 2.4,
+      "sources": ["simple-model"],
+      "mistakes": [
+        {
+          "answer": 44046,
+          "feedback": "Take the square root once more."
+        }
+      ]
+    },
+    {
+      "id": "check-roof",
+      "type": "choice",
+      "skills": ["science.climate.energy-balance"],
+      "prompt": "A hot city paints its black roofs white. What changes in its energy balance?",
+      "options": [
+        {
+          "id": "a",
+          "text": "More sunlight goes straight back."
+        },
+        {
+          "id": "b",
+          "text": "More infrared comes down from the air.",
+          "feedback": "The paint does not change the air."
+        },
+        {
+          "id": "c",
+          "text": "The Sun sends less light.",
+          "feedback": "The Sun does not know about the paint."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which number does color change?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "White has a high albedo, so the roofs take up less.",
+      "difficulty": 1.9,
+      "sources": ["albedo"]
+    },
+    {
+      "id": "check-push",
+      "type": "numeric",
+      "skills": ["science.climate.energy-balance"],
+      "prompt": "CO₂ falls from 400 to 200 parts per million. How strong is the push, in watts per square meter? Mind the sign.",
+      "answer": -3.9,
+      "unit": "watts per m²",
+      "hints": [
+        {
+          "text": "How many doublings is it, and in which direction?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is one halving, so −3.9.",
+      "difficulty": 2.9,
+      "sources": ["push"],
+      "mistakes": [
+        {
+          "answer": 3.9,
+          "feedback": "Less CO₂ is a push toward cold."
+        },
+        {
+          "answer": -7.8,
+          "feedback": "400 to 200 is one halving."
+        }
+      ]
+    },
+    {
+      "id": "check-trace",
+      "type": "choice",
+      "skills": ["science.climate.energy-balance"],
+      "prompt": "Suppose people took CO₂ out of the air for 30 years, while the Sun stayed the same. What would happen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ground and stratosphere would both cool.",
+          "feedback": "A weaker Sun would do this."
+        },
+        {
+          "id": "b",
+          "text": "Ground and stratosphere would both warm.",
+          "feedback": "A stronger Sun would do this."
+        },
+        {
+          "id": "c",
+          "text": "The ground would cool, and the stratosphere warm."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does more CO₂ do in each layer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is the mark of greenhouse gases, the other way round.",
+      "difficulty": 2.9,
+      "sources": ["sun", "radiator"]
+    },
+    {
+      "id": "check-forest",
+      "type": "choice",
+      "skills": ["science.climate.circulation"],
+      "prompt": "Moist wind from the sea blows against a high mountain, and must climb. What do you expect on this side?",
+      "options": [
+        {
+          "id": "a",
+          "text": "dry weather, as the air sinks and warms",
+          "feedback": "It climbs. It sinks only on the far side."
+        },
+        {
+          "id": "b",
+          "text": "rain, as the air rises and cools"
+        },
+        {
+          "id": "c",
+          "text": "no change, as mountains do not touch the air",
+          "feedback": "The wind has to go over them."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does air do when it goes up?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It does not matter what lifts the air. Rising air spreads out, cools, and loses water.",
+      "difficulty": 1.9
+    },
+    {
+      "id": "check-plane",
+      "type": "choice",
+      "skills": ["science.climate.circulation"],
+      "prompt": "In the *south*, between 35 and 60 degrees, a plane flies the same way out and back. Flying *east* takes less time. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Winds there blow from the west."
+        },
+        {
+          "id": "b",
+          "text": "Winds there blow from the east.",
+          "feedback": "Then flying west would be faster."
+        },
+        {
+          "id": "c",
+          "text": "The Earth turns toward the plane.",
+          "feedback": "The air turns with the Earth."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which belt of wind is this?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The westerlies push from behind. They blow in both halves of the Earth.",
+      "difficulty": 2.4,
+      "sources": ["cells"]
+    },
+    {
+      "id": "check-coast",
+      "type": "choice",
+      "skills": ["science.climate.circulation"],
+      "prompt": "Two towns lie equally far north. One is on the coast, the other 800 km inland. In winter, the coast is 9 °C warmer. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The coast lies closer to the Sun.",
+          "feedback": "This makes no difference."
+        },
+        {
+          "id": "b",
+          "text": "Snow falls only on land.",
+          "feedback": "Snow falls on the sea as well, and melts there."
+        },
+        {
+          "id": "c",
+          "text": "The sea gives back the heat of the summer."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one keeps heat for longer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Water has a high heat capacity, and cools slowly.",
+      "difficulty": 1.9,
+      "sources": ["breeze"]
+    },
+    {
+      "id": "check-fisher",
+      "type": "choice",
+      "skills": ["science.climate.circulation"],
+      "prompt": "The trade winds over the Pacific are *stronger* than usual. What do you expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "warm water off Peru, and few fish",
+          "feedback": "This is what weak winds bring."
+        },
+        {
+          "id": "b",
+          "text": "cold water off Peru, and many fish"
+        },
+        {
+          "id": "c",
+          "text": "no change, as wind does not move water",
+          "feedback": "It pushes the surface along."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do these winds do in a normal year?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "More warm water goes to Asia, and more cold water rises in the east. This is La Niña.",
+      "difficulty": 2.9,
+      "sources": ["nino"]
+    },
+    {
+      "id": "check-pipe",
+      "type": "numeric",
+      "skills": ["science.climate.circulation"],
+      "prompt": "The push is 3.4 watts per square meter, and it has warmed by 1.9 °C so far, at 0.77 °C for each watt. How many watts per square meter still flow into the sea? Round to one decimal place.",
+      "answer": 0.9,
+      "unit": "watts per m²",
+      "hints": [
+        {
+          "text": "How many watts has the warming answered?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1.9 ÷ 0.77 = 2.47 watts are answered. 3.4 − 2.47 = 0.93.",
+      "difficulty": 2.9,
+      "sources": ["push"],
+      "mistakes": [
+        {
+          "answer": 2.5,
+          "feedback": "This is the part that is already answered."
+        },
+        {
+          "answer": 1.5,
+          "feedback": "You took degrees off watts. First turn the degrees into watts."
+        }
+      ]
+    },
+    {
+      "id": "check-anomaly",
+      "type": "numeric",
+      "skills": ["science.climate.records-models"],
+      "prompt": "Three stations have anomalies of +0.4, −0.1 and +1.2 °C. What is their mean anomaly, in °C?",
+      "answer": 0.5,
+      "unit": "°C",
+      "hints": [
+        {
+          "text": "Mind the minus sign.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.4 − 0.1 + 1.2 = 1.5. 1.5 ÷ 3 = 0.5.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 1.5,
+          "feedback": "Divide by the number of stations."
+        },
+        {
+          "answer": 0.6,
+          "feedback": "The second one lies *below* its mean, so take it off."
+        }
+      ]
+    },
+    {
+      "id": "check-buoy",
+      "type": "choice",
+      "skills": ["science.climate.records-models"],
+      "prompt": "From one year to the next, a sea seems to cool by 0.1 °C, just as buoys take over from ships. What do you check first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "if the Sun became weaker",
+          "feedback": "It would show everywhere, and not only here."
+        },
+        {
+          "id": "b",
+          "text": "if the fish have moved away",
+          "feedback": "They do not change the thermometer."
+        },
+        {
+          "id": "c",
+          "text": "if buoys read lower than ships in the same place"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What else changed in that year?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A step at the moment of a change often comes from the change itself.",
+      "difficulty": 2.9,
+      "sources": ["adjust"]
+    },
+    {
+      "id": "check-one-cold",
+      "type": "choice",
+      "skills": ["science.climate.records-models"],
+      "prompt": "“Last winter was the coldest for 20 years here. So the models are wrong.” What is the best answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One place and one winter say little on a mean of decades."
+        },
+        {
+          "id": "b",
+          "text": "Then the models must be made again.",
+          "feedback": "They never said that cold winters end."
+        },
+        {
+          "id": "c",
+          "text": "The thermometers must be broken.",
+          "feedback": "A cold winter is possible."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Is this weather or climate?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A loaded die still shows a one now and then.",
+      "difficulty": 2.9,
+      "sources": ["models"]
+    },
+    {
+      "id": "check-forecast",
+      "type": "choice",
+      "skills": ["science.climate.records-models"],
+      "prompt": "A model from 1980 said +0.9 °C by 2020. Measured were +0.7. With the *true* pushes put in, the model gives +0.7. What was wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "its physics",
+          "feedback": "With the true pushes, it fits."
+        },
+        {
+          "id": "b",
+          "text": "its guess of what would get into the air"
+        },
+        {
+          "id": "c",
+          "text": "the thermometers",
+          "feedback": "Nothing hints at this."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which part was put right to make it fit?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It answered well, but to a push that was guessed too large.",
+      "difficulty": 3.4,
+      "sources": ["model-test"]
+    },
+    {
+      "id": "check-model",
+      "type": "task",
+      "skills": ["science.climate.energy-balance", "science.climate.circulation"],
+      "prompt": "Show that you can read the Earth and its air, with no hints.",
+      "explanation": "The orange loops rise near the equator and sink near 30 degrees, over the deserts. With 48 % sent back, 340 × 0.52 = 177 watts stay. More light goes back, so the ground cools until the balance is there again.",
+      "difficulty": 2.4,
+      "points": 3,
+      "goal": "Cut the model open. Set the step in which the air turns over. Then look closely at the loops whose sinking air makes the great deserts. On another Earth, 48 % of the sunlight go straight back. Set the line “Stays” to the watts per square meter that it takes up, rounded to whole watts. Last, think of what its ground will do, if it now sends back 48 % and before 40 %. Put the card “The ground” on the right chart.",
+      "materials": [
+        {
+          "id": "test-model",
+          "name": "Earth and its air",
+          "equipment": "study-model",
+          "model": "earth-and-air"
+        },
+        {
+          "id": "stays-line",
+          "name": "Line “Stays”",
+          "equipment": "number-line",
+          "values": {
+            "from": 100,
+            "to": 300,
+            "step": 1,
+            "start": 100,
+            "label-every": 20
+          }
+        },
+        {
+          "id": "gets-colder",
+          "name": "Chart “Gets colder, until the balance is back”",
+          "equipment": "chart"
+        },
+        {
+          "id": "gets-ever-colder",
+          "name": "Chart “Gets colder and colder without end”",
+          "equipment": "chart"
+        },
+        {
+          "id": "stays-same",
+          "name": "Chart “Stays as warm as before”",
+          "equipment": "chart"
+        },
+        {
+          "id": "ground-card",
+          "name": "Card “The ground”",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the model open.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which the air turns over.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "In this step, you see the loops of air."
+            },
+            {
+              "id": "t-part",
+              "instruction": "Look closely at the loops whose sinking air makes the great deserts.",
+              "action": "inspect",
+              "target": "test-model-tropical-cells",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which loops come down near 30 degrees and start at the equator?",
+              "find": true
+            },
+            {
+              "id": "t-line",
+              "instruction": "Set the line “Stays” to the right number of watts.",
+              "action": "set",
+              "target": "stays-line",
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 176,
+                "max": 178
+              },
+              "feedback": "340 × the share that stays."
+            },
+            {
+              "id": "t-card",
+              "instruction": "Put the card “The ground” on the right chart.",
+              "action": "place",
+              "target": "ground-card",
+              "to": "gets-colder",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "A colder ground also sends out less."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

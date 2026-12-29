@@ -1,0 +1,57 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "when-to-sow",
+  "title": "When to sow?",
+  "industry": "agriculture-forestry",
+  "skills": ["science.climate.circulation", "science.climate.records-models"],
+  "scenario": "A farm union in Kenya advises 4,000 farms on what to sow. It can look at the state of El Niño in the Pacific, or go by the usual date of the first rain in October.",
+  "input": {
+    "ask": "What does the Pacific do this year?",
+    "options": [
+      {
+        "label": "Neither El Niño nor La Niña",
+        "result": 2.4,
+        "familiar": 2.4,
+        "says": "The Pacific gives no hint. The usual date works just as well."
+      },
+      {
+        "label": "El Niño: more rain than usual",
+        "result": 2.9,
+        "familiar": 2.3,
+        "says": "They sow maize that needs more water, and clear the drains."
+      },
+      {
+        "label": "La Niña: the rain comes late and weak",
+        "result": 1.6,
+        "familiar": 0.8,
+        "says": "They sow millet, which needs less water."
+      },
+      {
+        "label": "El Niño, but the rain stays away",
+        "result": 1.5,
+        "familiar": 1.9,
+        "says": "The hint was wrong this time. It changes the odds, and is no promise."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Harvest",
+    "unit": "tons per hectare",
+    "better": "more"
+  },
+  "method": {
+    "name": "Look at the Pacific first",
+    "about": "Read the seasonal outlook, and choose seed that fits the odds."
+  },
+  "familiar": {
+    "name": "The usual date",
+    "about": "Sow the usual seed when the calendar says so."
+  },
+  "leavesOut": [
+    "What the seed costs, and who can buy it in time.",
+    "The soil and the slope of each farm.",
+    "Other seas, such as the Indian Ocean, which matter too."
+  ],
+  "numbers": "made-up",
+  "sources": ["kenya"]
+}
