@@ -1,0 +1,251 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "facts-that-fit",
+  "title": "Facts that fit",
+  "summary": "Stay with your topic, and end your page.",
+  "skills": ["ela.writing.tell-facts"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-fact-shoe",
+        "type": "choice",
+        "skills": ["ela.writing.tell-facts"],
+        "prompt": "Which sentence is a fact?",
+        "options": [
+          {
+            "id": "a",
+            "text": "These shoes are so very ugly.",
+            "feedback": "That is what someone thinks."
+          },
+          {
+            "id": "b",
+            "text": "These shoes have laces."
+          },
+          {
+            "id": "c",
+            "text": "I want new shoes.",
+            "feedback": "That is what someone wants."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one can you check?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You can look at the shoes and check it.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Wait, what?",
+      "transcript": "You read a page about the Moon. All at once, it talks about cheese. What went wrong?"
+    },
+    {
+      "id": "page",
+      "type": "image",
+      "title": "One line does not fit",
+      "image": {
+        "src": "media/facts-fit.svg",
+        "alt": "A page with a drawing of the Moon. Our Moon. It has no wind. I like cheese. People have walked there. The line “I like cheese” is red."
+      },
+      "body": "“I like cheese” does not fit. It is not about the Moon. Take it out!",
+      "sources": ["ccss-w1", "nasa-moon"]
+    },
+    {
+      "id": "explain",
+      "type": "text",
+      "title": "Tell what a word means",
+      "body": "A hard word? Tell what it means. “The Moon has craters. A crater is a big round hole.”",
+      "sources": ["ccss-w2", "nasa-moon"]
+    },
+    {
+      "id": "end",
+      "type": "text",
+      "title": "An end",
+      "body": "At the end, say the topic one more time. “Now you know more about our Moon.”",
+      "sources": ["ccss-w1"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "“Bikes. A bike has two wheels. You push with your feet. My mom can cook.” What do you take out?",
+      "work": ["The topic is bikes.", "Two sentences are about bikes. One is not."],
+      "answer": "Take out “My mom can cook.”"
+    },
+    {
+      "id": "try-fit",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "does-not-fit-frogs",
+        "type": "choice",
+        "skills": ["ela.writing.tell-facts"],
+        "prompt": "“Frogs. They can jump far. They lay eggs in water. My boots are green.” Which one does not fit?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They can jump far.",
+            "feedback": "That is about frogs."
+          },
+          {
+            "id": "b",
+            "text": "They lay eggs in water.",
+            "feedback": "That is about frogs."
+          },
+          {
+            "id": "c",
+            "text": "My boots are green."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is the topic?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Boots are not frogs. The page is about frogs.",
+        "difficulty": -2.6
+      },
+      "others": [
+        {
+          "id": "fits-topic-trains",
+          "type": "choice",
+          "skills": ["ela.writing.tell-facts"],
+          "prompt": "The topic is trains. Which sentence fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A train runs on rails."
+            },
+            {
+              "id": "b",
+              "text": "A cake is sweet and soft.",
+              "feedback": "That is about cake."
+            },
+            {
+              "id": "c",
+              "text": "My sister is six.",
+              "feedback": "That is about your sister."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Look for the word “train”.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is about a train.",
+          "difficulty": -3.1
+        },
+        {
+          "id": "explain-hard-word",
+          "type": "choice",
+          "skills": ["ela.writing.tell-facts"],
+          "prompt": "“A beaver builds a lodge.” Your reader does not know the word “lodge”. What do you write next?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A beaver has very big front teeth.",
+              "feedback": "That is a fact. But what is a lodge?"
+            },
+            {
+              "id": "b",
+              "text": "It is a home made of sticks."
+            },
+            {
+              "id": "c",
+              "text": "Lodge is a hard word.",
+              "feedback": "That is so. But what does it mean?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one tells what a lodge is?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Now the reader knows what the word means.",
+          "difficulty": -2.1,
+          "sources": ["nps-lodge"]
+        }
+      ]
+    },
+    {
+      "id": "try-end",
+      "type": "check",
+      "title": "Pick an end",
+      "item": {
+        "id": "end-for-facts",
+        "type": "choice",
+        "skills": ["ela.writing.tell-facts"],
+        "prompt": "You wrote three facts about ants. Which one is a good end?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Now you know what ants can do."
+          },
+          {
+            "id": "b",
+            "text": "Ants have six legs, not eight.",
+            "feedback": "That is one more fact."
+          },
+          {
+            "id": "c",
+            "text": "Then I ate my lunch.",
+            "feedback": "That is not about ants."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one sounds like the end?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says the topic one more time and ends the page.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "write",
+      "type": "text",
+      "title": "Now you write",
+      "body": "Go back to your page of facts. Add one more fact. Then write an end."
+    },
+    {
+      "id": "check-page",
+      "type": "text",
+      "title": "Check your page",
+      "body": "Read your page out loud to someone. Then check:\n\n- Do all facts fit the topic?\n- Did I tell what hard words mean?\n- Is there an end?"
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "“I like cheese” is a fine sentence. Why did we take it out? Say your own answer first. Then read on.",
+      "work": [
+        "The reader wants to know about the Moon.",
+        "Cheese makes the reader think of something else."
+      ],
+      "answer": "It is good, but not on this page."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you tell a story."
+    }
+  ]
+}

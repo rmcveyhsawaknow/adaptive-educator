@@ -10,7 +10,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | --- | --- | --- | --- | --- | --- | --- |
 | Arts | 0 of 2 | 0 of 6 | 0 of 8 | 0 of 2 | 0 of 0 | 0 of 18 |
 | Computing | 0 of 0 | 0 of 8 | 0 of 15 | 0 of 6 | 0 of 0 | 0 of 29 |
-| English | 15 of 15 | 42 of 42 | 39 of 39 | 12 of 14 | 0 of 0 | 108 of 110 |
+| English | 19 of 19 | 42 of 42 | 39 of 39 | 12 of 14 | 0 of 0 | 112 of 114 |
 | Engineering | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 75 | 0 of 75 |
 | Geography | 4 of 4 | 7 of 7 | 7 of 7 | 4 of 5 | 0 of 0 | 22 of 23 |
 | Health and care | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 21 | 0 of 21 |
@@ -35,7 +35,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | English | vocabulary | 7 of 7 | K to 9 |
 | English | literature | 25 of 26 | K to 11 |
 | English | informational | 30 of 30 | 1 to 11 |
-| English | writing | 20 of 21 | 1 to 11 |
+| English | writing | 24 of 25 | 1 to 11 |
 | English | language | 12 of 12 | 2 to 9 |
 | English | speaking | 5 of 5 | 1 to 9 |
 | Engineering | core | 0 of 12 | 13 to 14 |
