@@ -10,6 +10,9 @@ export type Hazard = Procedure['hazards'][number]
 /** Deeds that leave something the way it should stay. */
 const LASTING: ReadonlySet<LabAction> = new Set(['wear', 'switch-on', 'switch-off', 'place', 'connect'])
 
+/** What is set on these is a drawing, which has to be right as a whole at the end. */
+const DRAWN: ReadonlySet<string> = new Set(['bar-chart', 'graph-board', 'tile-grid', 'grid-board'])
+
 /** Deeds that take something from where it lies. */
 const MOVES: ReadonlySet<LabAction> = new Set(['pick-up', 'disconnect', 'place', 'connect', 'wear'])
 
@@ -220,10 +223,32 @@ export class StepChecks {
     return this.#world.things.flatMap(({ id }) => this.strayOn(id) ?? [])
   }
 
+  /** The result of the step has to be so at the end, too. A drawing says so by itself. */
+  stays(step: Step): boolean {
+    return step.stays ?? this.#staysDrawn(step)
+  }
+
+  #staysDrawn(step: Step): boolean {
+    const [unit] = this.units(step.target)
+    if (!isSetting(step) || unit === undefined || !DRAWN.has(this.#world.thing(unit).equipment ?? ''))
+      return false
+    const propertyOf = ({ check }: Step) => (check.type === 'done' ? '' : check.property)
+    // The area of a shape, for example, changes with each of its corners.
+    const isWorkedOut = (one: Step) => !this.#hasControl(unit, propertyOf(one))
+    return !this.#steps
+      .slice(this.#steps.indexOf(step) + 1)
+      .some(
+        (later) =>
+          later.target === step.target &&
+          later.action === 'set' &&
+          (propertyOf(later) === propertyOf(step) || isWorkedOut(later) || isWorkedOut(step)),
+      )
+  }
+
   /** What a step put in place is there now. Other things may have changed what its check looks at. */
   isBack(step: Step): boolean {
-    const { check, stays } = step
-    if (stays) return this.isAsLeft(step)
+    const { check } = step
+    if (this.stays(step)) return this.isAsLeft(step)
     return check.type !== 'done' && check.property === 'placed' ? this.holds(step) : this.placed(step) > 0
   }
 
@@ -242,7 +267,7 @@ export class StepChecks {
   /** Steps whose result has to be there at the end and is not: something is gone, or too much. */
   undone(): Step[] {
     const gone = this.#goneFromSurfaces()
-    return this.#steps.filter((step) => (step.stays ? !this.isAsLeft(step) : gone.includes(step)))
+    return this.#steps.filter((step) => (this.stays(step) ? !this.isAsLeft(step) : gone.includes(step)))
   }
 
   /** The same for the steps that put something where only the right things may lie. */

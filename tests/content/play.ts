@@ -1,6 +1,7 @@
 import { readContentFolder } from '../../scripts/content-files'
 import { letterOf } from '../../src/env/equipment/arranging'
 import type { World } from '../../src/env/interaction/world'
+import { StepChecks } from '../../src/env/procedure/checks'
 import { ProcedureSession } from '../../src/env/procedure/session'
 import { TaskSession } from '../../src/env/procedure/task'
 import { openWorld, placeFor, roomFor } from '../../src/env/registry'
@@ -403,12 +404,31 @@ export function studyIn(materials: Lab['materials']): StudyRequest | undefined {
   return shown && model && { id: shown.id, name: shown.name, model, media: (file) => file }
 }
 
-/** Plays a lab or a practical task from start to end, by its steps. Returns everything that went wrong. */
+/** Sets what a step has set to something wrong. Returns how to put it right again. */
+function slip(world: World, { target, check }: ProcedureStep): () => void {
+  const { controls = [] } = world.thing(target)
+  const numbers = controls.filter((control) => control.type === 'number')
+  const property = 'property' in check ? check.property : ''
+  const control = numbers.find((one) => one.property === property) ?? numbers[0]!
+  const right = world.value(target, control.property) as number
+  world.pointAt(target)
+  world.set(target, control.property, right === control.min ? control.max : control.min)
+  return () => {
+    world.pointAt(target)
+    world.set(target, control.property, right)
+  }
+}
+
+/**
+ * Plays a lab or a practical task from start to end, by its steps. Returns everything that went wrong. After the step
+ * `slipAfter`, the learner changes what it has set by mistake.
+ */
 export async function play(
   course: Pick<Course, 'id' | 'environment'>,
   lab: Pick<Lab, 'goal' | 'materials' | 'stages' | 'hazards'>,
   place: Lab['place'],
   space: 'shared' | 'private',
+  slipAfter?: string,
 ) {
   const journey = library.journeys.get(place?.journey ?? course.environment.journey ?? '')
   const { environment, ...request } = placeFor(
@@ -440,6 +460,11 @@ export async function play(
   const task = new TaskSession(world, { procedure: { ...lab, stages } })
   session.begin()
   const asked = lab.stages.flatMap(({ steps }) => steps)
+  // What is drawn has to be right at the end, although no step says so.
+  const checks = new StepChecks(world, asked)
+  const drawn = asked.filter((step) => step.stays === undefined && checks.stays(step)).map(({ id }) => id)
+  let putRight = () => {}
+  let isOver = false
   for (const [index, step] of stages.flatMap(({ steps }) => steps).entries()) {
     const problem = doStep(world, session, step, piecesOf(lab.materials, step.target))
     const { check } = asked[index]!
@@ -448,9 +473,24 @@ export async function play(
     else if (problem || !session.isDone(step.id))
       problems.push(`${step.id}: ${problem ?? session.feedback?.text ?? 'not done'}`)
     if (problems.length) break
+    if (step.id !== slipAfter) continue
+    // The Check of the last step ends a lab. A task goes on until the learner hands it in.
+    isOver = session.result !== undefined
+    putRight = slip(world, step)
+  }
+  if (slipAfter) {
+    const passed = () => session.result?.passed === true
+    // Either it was noticed on the way, or it has to be before the end.
+    const noticed = problems.length > 0 || ((isOver || !passed()) && !task.passed.includes(slipAfter))
+    if (!problems.length && !isOver) {
+      putRight()
+      session.check()
+      if (!passed()) problems.push('does not end after it was put right')
+    }
+    return { problems, missing, passed: task.passed, drawn, noticed }
   }
   if (!problems.length && !(session.result?.accuracy === 1 && session.result.safety === 1))
     problems.push(`ends with ${JSON.stringify(session.result)}`)
   // What an assessment would count, which gives no hints and takes a setting only once the learner goes on.
-  return { problems, missing, passed: task.passed }
+  return { problems, missing, passed: task.passed, drawn, noticed: false }
 }

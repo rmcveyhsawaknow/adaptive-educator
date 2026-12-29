@@ -918,6 +918,46 @@ describe('steps', () => {
       return { session, world, run, move, of }
     }
 
+    it('looks at a drawing again at the end without being asked to', () => {
+      const materials: Procedure['materials'] = [
+        { id: 'bars', name: 'Bar chart', equipment: 'bar-chart', values: { bars: 2, to: 10 } },
+        { id: 'tiles', name: 'Tiles', equipment: 'tile-grid' },
+        { id: 'line', name: 'Number line', equipment: 'number-line', values: { from: 0, to: 10, step: 1 } },
+      ]
+      const set = (id: string, target: string, property: string, value: number, stays?: boolean) =>
+        step(id, 'set', target, { check: equals(property, value), stays })
+      const { session, world, run } = play(materials, [
+        set('one', 'bars', 'bar-1', 4),
+        set('trial', 'bars', 'bar-2', 6, false),
+        set('few', 'tiles', 'rows', 2),
+        set('many', 'tiles', 'rows', 5),
+        // Worked out from the rows, so the rows of the step before cannot stay.
+        set('area', 'tiles', 'area', 12),
+        set('at', 'line', 'at', 3),
+      ])
+      const go = (target: string, property: string, value: number) => {
+        world.set(target, property, value)
+        session.check()
+      }
+      go('bars', 'bar-1', 4)
+      go('bars', 'bar-2', 6)
+      go('tiles', 'rows', 2)
+      go('tiles', 'rows', 5)
+      world.set('tiles', 'columns', 6)
+      go('tiles', 'rows', 2)
+      go('line', 'at', 3)
+      // The trial and the marker may move on. The first bar may not.
+      world.set('bars', 'bar-1', 5)
+      world.set('bars', 'bar-2', 1)
+      world.set('line', 'at', 9)
+      expect(run('inspect:end')).toBe('The bar chart is not right any more. Look at it again.')
+      expect(session.step?.id).toBe('one')
+      world.set('bars', 'bar-1', 4)
+      expect(session.result).toBeUndefined()
+      session.check()
+      expect(session.result).toMatchObject({ passed: true })
+    })
+
     it('does not end while a box has too many or too few', () => {
       const boxes = ['box-1', 'box-2', 'box-3']
       const { session, move, run } = play(

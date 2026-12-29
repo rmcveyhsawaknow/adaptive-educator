@@ -360,7 +360,7 @@ export class ProcedureSession {
     const place = this.#world!.placeOf(deed.target)
     this.#liesOn = place.at === 'on' ? place.id : undefined
     this.#stayed = this.#steps.filter(
-      (step) => step.stays && this.#done.has(step.id) && this.#checks!.isAsLeft(step),
+      (step) => this.#checks!.stays(step) && this.#done.has(step.id) && this.#checks!.isAsLeft(step),
     )
     const wasDone = (id: string) => this.#done.has(id) || this.#early.has(id)
     const hazard = this.procedure.hazards.find((one) => this.#checks!.isUnsafe(one, deed, wasDone))
@@ -629,7 +629,7 @@ export class ProcedureSession {
   #whatIsWrong(step: Step): string {
     const surface = this.#nameOf(step.to ?? step.target)
     const isCounted = step.check.type !== 'done' && step.check.property === 'placed'
-    if (step.stays && !isCounted && (!step.to || this.#checks!.placed(step) > 0))
+    if (this.#checks!.stays(step) && !isCounted && (!step.to || this.#checks!.placed(step) > 0))
       return `The ${surface} ${isOrAre(surface)} not right any more. Look at ${isPlural(surface) ? 'them' : 'it'} again.`
     return this.#checks!.hasTooMany(step)
       ? `There is too much on the ${surface}. Count again.`
