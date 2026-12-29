@@ -95,7 +95,7 @@
       "answer": 10,
       "hints": [
         {
-          "text": "First the standard error. Then take twice of it.",
+          "text": "First the standard error. Then double it.",
           "cost": 0.25
         }
       ],
@@ -146,34 +146,34 @@
       "sources": ["sampling"]
     },
     {
-      "id": "check-tide",
+      "id": "check-noon",
       "type": "choice",
       "skills": ["science.fieldwork.fair-sample"],
-      "prompt": "You measure the water level at a harbor every 12 hours, for a month. The level hardly changes. A fisher laughs. Why?",
+      "prompt": "You measure the air temperature each day at noon, for a week. You report: “It hardly changes here between day and night.” What went wrong?",
       "options": [
         {
           "id": "a",
-          "text": "A month is too short to see a change.",
-          "feedback": "High and low water come each day."
+          "text": "A week is too short to see a change.",
+          "feedback": "Day and night change every day."
         },
         {
           "id": "b",
-          "text": "Water levels cannot be measured in a harbor, only out on the open sea.",
-          "feedback": "They can."
+          "text": "Air temperature needs a more exact tool.",
+          "feedback": "The best tool at noon still tells nothing about the night."
         },
         {
           "id": "c",
-          "text": "High water comes about every 12 hours, so you always met the same point."
+          "text": "Your steps always met the same point of the day."
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "What else repeats about every 12 hours?",
+          "text": "What did your steps never meet?",
           "cost": 0.25
         }
       ],
-      "explanation": "Your steps fit the pattern of the tide. Measure each hour.",
+      "explanation": "The steps fit the pattern of the day. Measure each hour instead.",
       "difficulty": 2.9
     },
     {
@@ -184,7 +184,7 @@
       "answer": 200,
       "hints": [
         {
-          "text": "Marked × second catch ÷ marked again.",
+          "text": "What share of the second catch has a dot?",
           "cost": 0.25
         }
       ],
@@ -264,7 +264,7 @@
       "id": "check-map",
       "type": "numeric",
       "skills": ["science.fieldwork.transects-maps"],
-      "prompt": "On a map at 1 : 50,000, a trail is 7 cm long. How long is it in truth, in km?",
+      "prompt": "On a map at 1 : 50,000, a trail is 7 cm long. How long is it in reality, in km?",
       "answer": 3.5,
       "unit": "km",
       "hints": [
@@ -337,7 +337,7 @@
       "answer": "b",
       "hints": [
         {
-          "text": "Which one has date, place and number?",
+          "text": "What would you need to compare it with next year?",
           "cost": 0.25
         }
       ],
@@ -414,10 +414,10 @@
       "type": "task",
       "skills": ["science.fieldwork.fair-sample", "science.fieldwork.notebook-safety"],
       "prompt": "Show that you can estimate animals that hide, with no hints.",
-      "explanation": "76 marked beetles, 99 in the second catch, and 25 of them with a dot: 76 × 99 ÷ 25 is about 300. If marks wash off, too few are found again, and the result gets too high. “25 of 99 have a dot” is what you saw. The rest is an idea.",
+      "explanation": "76 beetles got a dot, the second catch was 99, and 25 of these had one: 76 × 99 ÷ 25 is about 300. If marked beetles avoid the traps, too few are found again, and the result gets too high. “Some beetles have a dot” is what you saw. Why they came back is an idea.",
       "difficulty": 2.4,
       "points": 3,
-      "goal": "Beetles live in the edge of a meadow. Go on to the second night at the traps, and look closely at them. They tell how many beetles got a dot on the first morning, how many were caught on the second one, and how many of these had a dot. Set the line “Beetles in all” to your estimate. Then put the card “Marks wash off” on the chart that tells what it does to the result. Last, put the card “25 of 99 have a dot” on the chart where it belongs in a notebook. The numbers are made up.",
+      "goal": "Beetles live in the edge of a meadow. Go on to the second night at the traps, and look closely at them. They tell how many beetles got a dot on the first morning, how many were caught on the second one, and how many of these had a dot. Set the line “Beetles in all” to your estimate. Then put the card “Marked ones avoid traps” on the chart that tells what it does to the result. Last, put the card “Some beetles have a dot” on the chart where it belongs in a notebook. The numbers are made up.",
       "materials": [
         {
           "id": "traps",
@@ -450,7 +450,7 @@
         },
         {
           "id": "wash-card",
-          "name": "Card “Marks wash off”",
+          "name": "Card “Marked ones avoid traps”",
           "equipment": "card"
         },
         {
@@ -465,7 +465,7 @@
         },
         {
           "id": "dot-card",
-          "name": "Card “25 of 99 have a dot”",
+          "name": "Card “Some beetles have a dot”",
           "equipment": "card"
         }
       ],
@@ -515,7 +515,7 @@
             },
             {
               "id": "t-wash",
-              "instruction": "Put the card “Marks wash off” on the right chart.",
+              "instruction": "Put the card “Marked ones avoid traps” on the right chart.",
               "action": "place",
               "target": "wash-card",
               "to": "too-high",
@@ -528,7 +528,7 @@
             },
             {
               "id": "t-dot",
-              "instruction": "Put the card “25 of 99 have a dot” on the right chart.",
+              "instruction": "Put the card “Some beetles have a dot” on the right chart.",
               "action": "place",
               "target": "dot-card",
               "to": "saw-it",
