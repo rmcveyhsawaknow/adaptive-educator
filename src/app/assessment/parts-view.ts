@@ -39,7 +39,9 @@ export function partsResultInWords(
   passScore: number,
 ): ResultScreen {
   const known = ({ score }: PartResult) => score === undefined || score >= passScore - 1e-9
-  const weak = parts.filter((part) => !known(part)).sort((a, b) => a.score! - b.score!)
+  const weak = parts
+    .filter((part) => !known(part))
+    .sort((a, b) => +a.reached - +b.reached || a.score! - b.score!)
   const title = passed ? 'You can do this' : 'Not there yet'
   const practice =
     weak.length > 0

@@ -41,7 +41,7 @@ A check with several skills can be passed with every question on one of them wro
 ```
 
 - **3 points are enough** when the floor asks for one of them at most, so 0.33 or less. Above that, a part needs 4.
-- **Use 0.25.** Then one right answer of three is enough, also with a hint that costs a quarter. A higher floor fails too many children by chance: with six skills of 3 questions each, a child who gets 8 of 10 right misses a floor of two right answers on some skill in about half of all tries, and a floor of one in about 1 of 20.
+- **Use 0.25 for three questions of one point.** Then one right answer is enough, also with a hint that costs a quarter. With 4 or 5 points, use 0.15 for the same. A higher floor fails too many children by chance: with six skills of 3 questions each, a child who gets 8 of 10 right misses a floor of two right answers on some skill in about half of all tries, and a floor of one in about 1 of 20.
 - One right answer can be a guess, so a floor is a safety net and no proof of the skill. The estimates of the plan look at each skill by itself.
 - Write each `title` as words for the learner's age. The result says "Practice more: Tens and ones. Then try again."
 - `npm run content:lint` names the skills that a learner can get all wrong and still pass.
