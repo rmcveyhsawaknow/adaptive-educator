@@ -1,0 +1,323 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "two-plants-one-fuel",
+  "minutes": 35,
+  "title": "Two plants, one fuel",
+  "summary": "Run a gas turbine, add a steam turbine and a capture unit, and compare output and CO₂.",
+  "place": {
+    "bay": "measuring-bench"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "science.energy-systems.gas-turbines",
+    "science.energy-systems.geothermal-and-capture",
+    "science.energy-systems.fossil-fuels"
+  ],
+  "difficulty": 2.9,
+  "sources": ["netl-gt", "ge-cc", "epa-model"],
+  "goal": "The numbers are made up. Do parts 1 to 4 in order. The gas turbine is on its own stand. The charts and the cards are on the work table.\n\n1. *The turbine.* Cut it open. Look closely at the fire inside the cans, and not at the cans themselves. Then set the heat from the fuel so that the generator gets 180 megawatts. Leave this setting.\n2. *Output.* Plant A is this turbine alone. Plant B adds a steam turbine that turns one third of the heat in the exhaust into power. On the chart “Output”, set bar 1 to the megawatts of plant A and bar 2 to all the megawatts of plant B.\n3. *CO₂.* Each plant gives off 108,000 kilograms each hour. On the chart “CO₂”, set bar 1 to the kilograms for each megawatt-hour of plant A, and bar 2 to those of plant B. Plant C is plant B with capture: it catches 90% of the CO₂ and sells 10% less power. Set bar 3 to its kilograms for each megawatt-hour.\n4. *Six jobs.* Put each card on the chart that fits: “Combined cycle”, “Geothermal” or “Carbon capture”.",
+  "materials": [
+    {
+      "id": "gt",
+      "name": "Gas turbine",
+      "equipment": "study-model",
+      "model": "gas-turbine"
+    },
+    {
+      "id": "output",
+      "name": "Chart “Output”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 2,
+        "most": 400,
+        "step": 20
+      }
+    },
+    {
+      "id": "carbon",
+      "name": "Chart “CO₂”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 800,
+        "step": 20
+      }
+    },
+    {
+      "id": "comb",
+      "name": "Chart “Combined cycle”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "geo",
+      "name": "Chart “Geothermal”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "cap",
+      "name": "Chart “Carbon capture”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "w-steady",
+      "name": "Card “Make power day and night from pipeline gas, with as little fuel as possible”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-second",
+      "name": "Card “Turn the heat in the exhaust of a gas turbine into more power”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-homes",
+      "name": "Card “Heat homes with hot water from below the town, and burn nothing”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-rock",
+      "name": "Card “Send water through hot rock, two miles down”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-lime",
+      "name": "Card “Deal with the CO₂ that limestone gives off in a cement plant”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-store",
+      "name": "Card “Press CO₂ into rock with pores, under a dense layer”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "turbine-stage",
+      "title": "The turbine",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Go to the stand, and cut the gas turbine open.",
+          "action": "set",
+          "target": "gt",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open."
+        },
+        {
+          "id": "find-flame",
+          "instruction": "What burns inside the cans? Look closely at the fire itself, and not at the walls around it.",
+          "action": "inspect",
+          "target": "gt-flame",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It lies between the gray blades and the orange blades.",
+          "feedback": "The cans are the walls. Pick what burns inside them.",
+          "find": true
+        },
+        {
+          "id": "set-fuel",
+          "instruction": "Set the heat from the fuel so that the generator gets 180 megawatts. Leave this setting.",
+          "action": "set",
+          "target": "gt",
+          "check": {
+            "type": "equals",
+            "property": "fuel",
+            "value": 540
+          },
+          "hint": "Change the heat, and read the power for the generator.",
+          "feedback": "Read the line “power for the generator”."
+        }
+      ]
+    },
+    {
+      "id": "output-stage",
+      "title": "Output",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "o-a",
+          "instruction": "Plant A is this turbine alone, with 180 megawatts for the generator. On the chart “Output”, set bar 1 to the megawatts of plant A.",
+          "action": "set",
+          "target": "output",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 180
+          },
+          "hint": "What does the generator get?",
+          "feedback": "Only the power for the generator counts."
+        },
+        {
+          "id": "o-b",
+          "instruction": "Plant B adds a steam turbine. It turns one third of the heat in the exhaust into power. Read the heat in the exhaust on the model. Set bar 2 to all the megawatts of plant B.",
+          "action": "set",
+          "target": "output",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 300
+          },
+          "hint": "First find a third of the heat in the exhaust. Then remember the gas turbine.",
+          "feedback": "Add the power of both turbines."
+        }
+      ]
+    },
+    {
+      "id": "carbon-stage",
+      "title": "CO₂",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "c-a",
+          "instruction": "Each plant gives off 108,000 kilograms of CO₂ each hour. On the chart “CO₂”, set bar 1 to the kilograms for each megawatt-hour of plant A.",
+          "action": "set",
+          "target": "carbon",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 600
+          },
+          "hint": "Kilograms ÷ megawatts.",
+          "feedback": "Divide by the output of plant A."
+        },
+        {
+          "id": "c-b",
+          "instruction": "Plant B also gives off 108,000 kilograms each hour. Set bar 2 to its kilograms for each megawatt-hour.",
+          "action": "set",
+          "target": "carbon",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 360
+          },
+          "hint": "The same CO₂ is shared by more megawatt-hours.",
+          "feedback": "Divide by the output of plant B."
+        },
+        {
+          "id": "c-c",
+          "instruction": "Plant C is plant B with capture. It catches 90% of the CO₂ and sells 10% less power. Set bar 3 to its kilograms for each megawatt-hour.",
+          "action": "set",
+          "target": "carbon",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 40
+          },
+          "hint": "Find the CO₂ that is left and the power that is left.",
+          "feedback": "Both numbers change: the CO₂ and the power."
+        }
+      ]
+    },
+    {
+      "id": "jobs",
+      "title": "Six jobs",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-w-steady",
+          "instruction": "“Make power day and night from pipeline gas, with as little fuel as possible” Which of the three fits this job? Put the card on its chart.",
+          "action": "place",
+          "target": "w-steady",
+          "to": "comb",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about fuel, about ground heat or about CO₂?",
+          "feedback": "A combined cycle uses the heat of the same fuel twice."
+        },
+        {
+          "id": "put-w-second",
+          "instruction": "“Turn the heat in the exhaust of a gas turbine into more power” Which of the three fits this job? Put the card on its chart.",
+          "action": "place",
+          "target": "w-second",
+          "to": "comb",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about fuel, about ground heat or about CO₂?",
+          "feedback": "A combined cycle uses the heat of the same fuel twice."
+        },
+        {
+          "id": "put-w-homes",
+          "instruction": "“Heat homes with hot water from below the town, and burn nothing” Which of the three fits this job? Put the card on its chart.",
+          "action": "place",
+          "target": "w-homes",
+          "to": "geo",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about fuel, about ground heat or about CO₂?",
+          "feedback": "Geothermal uses the heat of the ground."
+        },
+        {
+          "id": "put-w-rock",
+          "instruction": "“Send water through hot rock, two miles down” Which of the three fits this job? Put the card on its chart.",
+          "action": "place",
+          "target": "w-rock",
+          "to": "geo",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about fuel, about ground heat or about CO₂?",
+          "feedback": "Geothermal uses the heat of the ground."
+        },
+        {
+          "id": "put-w-lime",
+          "instruction": "“Deal with the CO₂ that limestone gives off in a cement plant” Which of the three fits this job? Put the card on its chart.",
+          "action": "place",
+          "target": "w-lime",
+          "to": "cap",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about fuel, about ground heat or about CO₂?",
+          "feedback": "Carbon capture deals with CO₂ and stores it."
+        },
+        {
+          "id": "put-w-store",
+          "instruction": "“Press CO₂ into rock with pores, under a dense layer” Which of the three fits this job? Put the card on its chart.",
+          "action": "place",
+          "target": "w-store",
+          "to": "cap",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about fuel, about ground heat or about CO₂?",
+          "feedback": "Carbon capture deals with CO₂ and stores it."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 35,
+    "passScore": 0.7
+  }
+}

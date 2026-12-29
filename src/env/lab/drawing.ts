@@ -11,7 +11,13 @@ export type Read = (property: string) => string | number | boolean | undefined
 export type Draw = (context: CanvasRenderingContext2D, scale: number) => void
 export type Bring = (
   object: Object3D,
-  look: { read: Read; on: () => Values | undefined; values?: Values },
+  look: {
+    read: Read
+    on: () => Values | undefined
+    values?: Values
+    /** For what moves by itself. `still` is set when the learner wants less motion. */
+    everyFrame(move: (delta: number, still: boolean) => void): void
+  },
 ) => () => void
 
 export const standing = (draw: Model['draw']): Model => ({ pose: 'standing', draw })

@@ -221,8 +221,8 @@
             "goal": { "$ref": "#/definitions/__schema19" },
             "materials": { "$ref": "#/definitions/__schema51" },
             "stages": { "$ref": "#/definitions/__schema56" },
-            "hazards": { "$ref": "#/definitions/__schema72" },
-            "type": { "$ref": "#/definitions/__schema78" }
+            "hazards": { "$ref": "#/definitions/__schema73" },
+            "type": { "$ref": "#/definitions/__schema79" }
           },
           "required": [
             "id",
@@ -540,6 +540,10 @@
         "find": {
           "description": "Finding the right thing is the task, so the room never points at the target",
           "allOf": [{ "$ref": "#/definitions/__schema71" }]
+        },
+        "also": {
+          "description": "Other things that are right as well when a look finds the target, such as the trees in a park",
+          "allOf": [{ "$ref": "#/definitions/__schema72" }]
         }
       },
       "required": ["id", "instruction", "action", "target", "check"],
@@ -610,8 +614,9 @@
       "additionalProperties": false
     },
     "__schema71": { "type": "boolean" },
-    "__schema72": { "type": "array", "items": { "$ref": "#/definitions/__schema73" } },
-    "__schema73": {
+    "__schema72": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema2" } },
+    "__schema73": { "type": "array", "items": { "$ref": "#/definitions/__schema74" } },
+    "__schema74": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema2" },
@@ -627,7 +632,7 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema74" },
+                "type": { "$ref": "#/definitions/__schema75" },
                 "step": { "$ref": "#/definitions/__schema2" },
                 "before": { "$ref": "#/definitions/__schema2" }
               },
@@ -638,7 +643,7 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema75" },
+                "type": { "$ref": "#/definitions/__schema76" },
                 "action": { "$ref": "#/definitions/__schema59" },
                 "target": { "$ref": "#/definitions/__schema2" }
               },
@@ -649,10 +654,10 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema76" },
+                "type": { "$ref": "#/definitions/__schema77" },
                 "target": { "$ref": "#/definitions/__schema2" },
                 "property": { "$ref": "#/definitions/__schema2" },
-                "max": { "$ref": "#/definitions/__schema77" }
+                "max": { "$ref": "#/definitions/__schema78" }
               },
               "required": ["type", "target", "property", "max"],
               "additionalProperties": false,
@@ -664,10 +669,10 @@
       "required": ["id", "name", "severity", "teaching", "rule"],
       "additionalProperties": false
     },
-    "__schema74": { "type": "string", "const": "require-before" },
-    "__schema75": { "type": "string", "const": "forbid" },
-    "__schema76": { "type": "string", "const": "limit" },
-    "__schema77": { "type": "number" },
-    "__schema78": { "type": "string", "const": "task" }
+    "__schema75": { "type": "string", "const": "require-before" },
+    "__schema76": { "type": "string", "const": "forbid" },
+    "__schema77": { "type": "string", "const": "limit" },
+    "__schema78": { "type": "number" },
+    "__schema79": { "type": "string", "const": "task" }
   }
 }

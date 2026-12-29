@@ -517,7 +517,7 @@ export const create: SceneModule['create'] = async (_context, { bay = '' }, worl
         slots[id] = [seat]
       }
       const { controls = [], values } = world.thing(id)
-      const draw = bring(object, { read, on, values })
+      const draw = bring(object, { read, on, values, everyFrame: (move) => follow.push(move) })
       let seen = ''
       follow.push(() => {
         const now = [...controls.map(({ property }) => read(property)), JSON.stringify(on())].join()

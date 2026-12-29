@@ -1,13 +1,33 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "room-check",
-  "minutes": 22,
+  "minutes": 23,
   "title": "Show what you can do",
-  "summary": "Seventeen questions and a task about area, perimeter and volume.",
+  "summary": "Eighteen questions and a task about area, perimeter and volume.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "area",
+      "title": "Area",
+      "domains": ["math.measurement.area"],
+      "floor": 0.15
+    },
+    {
+      "id": "perimeter",
+      "title": "Perimeter",
+      "domains": ["math.measurement.perimeter"],
+      "floor": 0.15
+    },
+    {
+      "id": "volume",
+      "title": "Volume",
+      "domains": ["math.measurement.volume"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "check-count",
@@ -393,19 +413,19 @@
       "id": "check-box",
       "type": "numeric",
       "skills": ["math.measurement.volume"],
-      "prompt": "A box is 9 inches long, 5 inches wide and 4 inches high. What is its volume in cubic inches?",
-      "answer": 180,
+      "prompt": "A box is 9 inches long, 5 inches wide and 2 inches high. What is its volume in cubic inches?",
+      "answer": 90,
       "hints": [
         {
           "text": "How many cubes cover the bottom?",
           "cost": 0.25
         }
       ],
-      "explanation": "9 × 5 = 45 cubes in a layer. 4 × 45 = 180.",
+      "explanation": "9 × 5 = 45 cubes in a layer. 2 layers: 45 + 45 = 90.",
       "difficulty": 0,
       "mistakes": [
         {
-          "answer": 18,
+          "answer": 16,
           "feedback": "You added the sides. Think of layers of cubes."
         },
         {
@@ -413,6 +433,41 @@
           "feedback": "That is one layer. How many layers are there?"
         }
       ]
+    },
+    {
+      "id": "check-same-volume",
+      "type": "multi",
+      "skills": ["math.measurement.volume"],
+      "prompt": "Which boxes have a volume of 24 cubic inches? The sides are in inches. Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "2 by 3 by 4"
+        },
+        {
+          "id": "b",
+          "text": "8 by 8 by 8",
+          "feedback": "8 + 8 + 8 is 24. But here you multiply, and that is much more."
+        },
+        {
+          "id": "c",
+          "text": "6 by 4 by 1"
+        },
+        {
+          "id": "d",
+          "text": "10 by 10 by 4",
+          "feedback": "10 + 10 + 4 is 24. But here you multiply."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Multiply the three sides.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2 × 3 × 4 = 24 and 6 × 4 × 1 = 24.",
+      "difficulty": 0.1
     },
     {
       "id": "check-open-box",
@@ -539,28 +594,28 @@
       "id": "check-high",
       "type": "numeric",
       "skills": ["math.measurement.volume"],
-      "prompt": "A box has a volume of 108 cubic centimeters. It is 9 centimeters long and 4 centimeters wide. How many centimeters high is it?",
-      "answer": 3,
+      "prompt": "A box has a volume of 56 cubic centimeters. It is 4 centimeters long and 2 centimeters wide. How many centimeters high is it?",
+      "answer": 7,
       "hints": [
         {
           "text": "How many cubes are in one layer?",
           "cost": 0.25
         }
       ],
-      "explanation": "One layer has 9 × 4 = 36 cubes. 108 ÷ 36 = 3.",
+      "explanation": "One layer has 4 × 2 = 8 cubes. 56 ÷ 8 = 7.",
       "difficulty": 0.5,
       "mistakes": [
         {
-          "answer": 95,
-          "feedback": "You took the sides away from 108. Ask how many layers make 108."
+          "answer": 50,
+          "feedback": "You took the sides away from 56. Ask how many layers make 56."
         },
         {
-          "answer": 36,
-          "feedback": "That is one layer. How many layers make 108?"
+          "answer": 8,
+          "feedback": "That is one layer. How many layers make 56?"
         },
         {
-          "answer": 12,
-          "feedback": "You divided by 9 only. The box is also 4 wide."
+          "answer": 14,
+          "feedback": "You divided by 4 only. The box is also 2 wide."
         }
       ]
     }

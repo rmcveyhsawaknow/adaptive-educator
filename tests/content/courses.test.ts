@@ -640,7 +640,7 @@ describe('the lab of Multiply and share fractions', () => {
   it('speaks about the job the strip was laid on, and lets the learner go on', async () => {
     const { session, act } = await startLab('multiply-fractions', 'change-the-recipe')
     act('milk', 'place', 'halves')
-    expect(session.feedback?.text).toMatch(/half of the milk/)
+    expect(session.feedback?.text).toMatch(/not the right strip yet.*fill the milk strip/)
     act('honey', 'place', 'sixths')
     expect(session.feedback?.text).toMatch(/honey strip/)
     act('sixths', 'pick-up')
@@ -650,20 +650,104 @@ describe('the lab of Multiply and share fractions', () => {
 })
 
 describe('the lab of Read with ease', () => {
-  it('lets the learner build the words in any order, and says why a part does not fit', async () => {
-    const { session, act, attempt } = await startLab('read-with-ease', 'build-the-word')
-    attempt('graph-card')
-    expect(session.isDone('graph-card')).toBe(true)
-    act('chart-heat', 'place', 're')
-    expect(session.feedback?.kind).toBe('miss')
-    // A card that belongs to another chart gets the same true answer as a card that is left over.
-    act('chart-fear', 'place', 'read')
-    expect(session.feedback?.kind).toBe('miss')
-    expect(session.feedback?.text).toMatch(/not part of the word for this chart/)
-    attempt('read-card')
-    expect(session.isDone('read-card')).toBe(true)
-    attempt('pre-card')
-    expect(session.isDone('pre-card')).toBe(true)
+  it('takes the parts of a word only in the right order, and builds the words in any order', async () => {
+    const { session, act } = await startLab('read-with-ease', 'build-the-word')
+    act('row-light', 'place', 'photo')
+    act('row-light', 'place', 'graph')
+    session.check()
+    expect(session.isDone('build-light')).toBe(true)
+    for (const card of ['able', 'read', 'un']) act('row-read', 'place', card)
+    session.check()
+    expect(session.isDone('build-read')).toBe(false)
+    expect(session.feedback).toMatchObject({ kind: 'miss', text: expect.stringMatching(/left to right/) })
+    for (const card of ['able', 'read', 'un']) act(card, 'pick-up')
+    for (const card of ['un', 'read', 'able']) act('row-read', 'place', card)
+    session.check()
+    expect(session.isDone('build-read')).toBe(true)
+  })
+})
+
+describe('labs of grades 3 to 5 that let a wrong thing pass', () => {
+  it('Big numbers: the rooms can be filled one block at a time, in turn', async () => {
+    const { session, act, upTo } = await startLab('big-numbers', 'school-store')
+    upTo('flat-a')
+    act('room-b', 'place', 'flat')
+    act('room-c', 'place', 'flat-2')
+    act('room-a', 'place', 'flat-3')
+    act('bank', 'place', 'flat-4')
+    expect(session.isDone('trade')).toBe(true)
+    const rooms = ['room-a', 'room-b', 'room-c']
+    for (let i = 0; i < 12; i++) act(rooms[i % 3]!, 'place', i ? `rod-${i + 1}` : 'rod')
+    for (const id of ['rods-a', 'rods-b', 'rods-c']) expect(session.isDone(id), id).toBe(true)
+  })
+
+  it('Multiply and divide: the groups must stay whole to the end', async () => {
+    const { session, act } = await startLab('multiply-and-divide', 'fill-the-trays')
+    const piece = (n: number) => (n > 1 ? `counters-${n}` : 'counters')
+    for (let n = 1; n <= 12; n++) act(`tray-${Math.ceil(n / 4)}`, 'place', piece(n))
+    for (const n of [1, 2, 3]) act('tray-4', 'place', piece(n))
+    for (const n of [13, 14, 15]) act('tray-5', 'place', piece(n))
+    act('tray-5', 'inspect')
+    expect(session.result).toBeFalsy()
+    expect(session.feedback).toMatchObject({ kind: 'miss', text: expect.stringMatching(/Tray 1/) })
+    for (const n of [16, 17, 18]) act('tray-1', 'place', piece(n))
+    act('tray-5', 'inspect')
+    expect(session.result).toBeTruthy()
+  })
+
+  it.each([
+    ['multiply-and-divide', 'times-as-long', 'lay-two', 'card-2', 'strip-a', 'strip-d'],
+    ['meet-the-fractions', 'measure-and-fit', 'place-long', 'card', 'strip-a', 'strip-c'],
+    [
+      'facts-from-texts',
+      'one-balloon-two-reports',
+      'put-count',
+      'chart-number',
+      'mina-crowd',
+      'paper-crowd',
+    ],
+    ['facts-from-texts', 'one-balloon-two-reports', 'talk-first', 'chart-talk', 'talk-extra', 'talk-start'],
+    ['matter-in-pieces', 'mystery-powder', 'decide', 'answer', 'is-salt', 'is-soda'],
+  ])(
+    '%s, %s: does not end while a wrong thing lies there (%s)',
+    async (course, lab, step, place, wrong, right) => {
+      const { session, act, upTo, attempt } = await startLab(course, lab)
+      const steps = library.courses
+        .get(course)!
+        .labs.get(lab)!
+        .stages.flatMap(({ steps }) => steps)
+      upTo(step)
+      act(place, 'place', wrong)
+      expect(session.feedback?.kind).toBe('miss')
+      act(place, 'place', right)
+      for (const { id } of steps) if (!session.isDone(id)) attempt(id)
+      expect(session.result).toBeFalsy()
+      act(wrong, 'pick-up')
+      for (const { id } of steps) if (!session.isDone(id)) attempt(id)
+      expect(session.result, JSON.stringify(session.feedback)).toBeTruthy()
+    },
+  )
+
+  it('does not point at the answer when finding it is the task', () => {
+    for (const [course, lab] of [
+      ['multiply-and-divide', 'times-as-long'],
+      ['meet-the-fractions', 'measure-and-fit'],
+      ['facts-from-texts', 'one-balloon-two-reports'],
+    ])
+      for (const step of library.courses
+        .get(course!)!
+        .labs.get(lab!)!
+        .stages.flatMap(({ steps }) => steps))
+        if (step.action === 'place') expect(step.find, step.id).toBe(true)
+  })
+
+  it('First circuits: two bulbs in one loop shine less than one bulb alone', async () => {
+    const { world, session, upTo } = await startLab('first-circuits', 'light-the-bulb')
+    upTo('off-again')
+    expect(session.isDone('measure-two')).toBe(true)
+    expect(world.value('bulb-two', 'current')).toBeLessThan(80)
+    const { goal } = library.courses.get('first-circuits')!.labs.get('light-the-bulb')!
+    expect(goal).toMatch(/dimmer than one bulb alone/)
   })
 })
 

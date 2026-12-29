@@ -1,13 +1,33 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-what-matters",
-  "minutes": 16,
+  "minutes": 17,
   "title": "Show what you can do",
-  "summary": "Ten questions and a task on particles, weight and finding out what something is.",
+  "summary": "Eleven questions and a task on particles, weight and finding out what something is.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "particles",
+      "title": "Tiny pieces",
+      "domains": ["science.matter.particles"],
+      "floor": 0.15
+    },
+    {
+      "id": "conserve-weight",
+      "title": "Nothing gets lost",
+      "domains": ["science.matter.conserve-weight"],
+      "floor": 0.15
+    },
+    {
+      "id": "identify-materials",
+      "title": "What is it?",
+      "domains": ["science.matter.identify-materials"],
+      "floor": 0.25
+    }
+  ],
   "items": [
     {
       "id": "wet-shirts",
@@ -340,6 +360,41 @@
       ],
       "explanation": "The candle turns into gases, and they stay in the closed box. So the weight of everything stays the same.",
       "difficulty": 0.5
+    },
+    {
+      "id": "check-both-tests",
+      "type": "multi",
+      "skills": ["science.matter.conserve-weight"],
+      "prompt": "Kai melts 80 grams of ice in a closed jar. Then Kai stirs 5 grams of salt into 100 grams of water. Which sentences are true? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The water in the jar has a mass of 80 grams."
+        },
+        {
+          "id": "b",
+          "text": "The salt water has a mass of 100 grams.",
+          "feedback": "The salt is still there. Add its mass."
+        },
+        {
+          "id": "c",
+          "text": "Melting makes the ice lighter.",
+          "feedback": "The jar is closed. Nothing got out."
+        },
+        {
+          "id": "d",
+          "text": "The salt water has a mass of 105 grams."
+        }
+      ],
+      "answers": ["a", "d"],
+      "hints": [
+        {
+          "text": "Did anything get in or out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Nothing got out in either test. 80 grams of ice make 80 grams of water, and 100 + 5 = 105.",
+      "difficulty": -0.1
     },
     {
       "id": "jar-of-white",

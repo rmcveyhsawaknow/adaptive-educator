@@ -30,6 +30,7 @@ To open it, run `npm run dev` and go to `/docs/environments/reference/study-mode
 | `src/env/study/finish.ts`    | Surfaces by tier: physical materials with an environment made on the device, or flat colors          |
 | `src/env/study/orbit.ts`     | Turning and zooming: how far each goes and what its buttons do. No three.js                          |
 | `src/env/study/cover.ts`     | What lies over the picture: labels, the close-up and the two bars                                    |
+| `src/env/study/lamp.ts`      | Lights the model while the learner is at it, with the nearest lamp of the room                       |
 | `src/env/study/labels.ts`    | Where the labels go, so that they do not cover the model and their lines do not cross                |
 | `src/env/study/sight.ts`     | Finds a place on each part that the learner can see, for its label                                   |
 | `src/env/study/bars.ts`      | The buttons for turning, steps and views in the picture                                              |
@@ -75,7 +76,13 @@ The renderer needs `localClippingEnabled`, which `Stage` sets. It costs nothing 
 
 ### Turning and coming closer
 
-The learner stays where they are and the model turns on its stand. A drag, the arrow keys and two buttons in the picture turn it. The wheel, a pinch, the plus and minus keys and two more buttons zoom, and one button brings the first view back. At the limit of the zoom the wheel scrolls the page again. When a part is picked and the view is close, the camera aims at the part. Turning is not an action of the lab, so it changes no score, and no lab step can ask for it.
+The learner stays where they are and the model turns on its stand. A drag, the arrow keys and four buttons in the picture turn it to the sides, and up and down. The wheel, a pinch, the plus and minus keys and two more buttons zoom, and one button brings the first view back. At the limit of the zoom the wheel scrolls the page again. When a part is picked and the view is close, the camera aims at the part. Turning is not an action of the lab, so it changes no score, and no lab step can ask for it.
+
+A learner starts a little above the model, at a tilt of 0.2. When what matters lies on top, such as a drawing on a lid, set `"tilt": 0.45` or so in its file. 0 is level with it, and 1.2 almost straight above it.
+
+### Light on the model
+
+While the learner is at the stand, `lamp.ts` moves the lamp of the room that lights the model most in front of it. Where the rooms have it, above the table, it would burn a bright spot into a tall model and leave an upright front in the dark. At another table the lamp is back in its place. What the cut takes away throws no shadow.
 
 ### Labels and close-ups
 
