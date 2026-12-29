@@ -3,7 +3,7 @@
   "id": "frame-check",
   "minutes": 42,
   "title": "Show what you can do",
-  "summary": "Eighteen questions about drawings, joints, squareness, heat and tolerance, and two tasks with your hands.",
+  "summary": "Nineteen questions about drawings, joints, squareness, heat and tolerance, and two tasks with your hands.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -678,7 +678,7 @@
       "difficulty": 2.5,
       "points": 10,
       "sources": ["cfr-1910-252", "osha-3647", "miller-101"],
-      "goal": "A frame from steel 0.140 inch thick. Corners 1, 2, 3 and 4 go around it, clockwise. Corners 2 and 4 are done, and cold. Work as safely as in a real booth. Brush the three pieces, choose the settings yourself, and run a good bead on the test piece. Then weld corner 1, and after it the corner across. Leave the welder off, and look for sparks at the end.",
+      "goal": "A frame from steel 0.140 inch thick. Corners 1, 2, 3 and 4 go around it, clockwise. Corners 2 and 4 are done, and cold. Work as safely as in a real booth. Brush the three pieces, choose the settings yourself, and run a good bead on the test piece. Then weld corner 1, and after it the corner across. Leave the welder off, and look for sparks at the end. To pass, get ready for a fire, put on your glasses and the helmet, and start the fume extractor before you switch on the welder. Leave it off at the end.",
       "materials": [
         {
           "id": "mig-welder",
@@ -1003,7 +1003,7 @@
           "steps": [
             {
               "id": "machine-off",
-              "instruction": "Leave the machine safe.",
+              "instruction": "Leave the welder off at the end.",
               "action": "switch-off",
               "target": "mig-welder",
               "check": {
@@ -1011,7 +1011,9 @@
                 "property": "on",
                 "value": false
               },
-              "feedback": "The welder is still on."
+              "feedback": "The welder is still on.",
+              "stays": true,
+              "critical": true
             },
             {
               "id": "last-look",
@@ -1098,6 +1100,7 @@
           "id": "no-fire-check",
           "name": "A spark with nothing ready for a fire",
           "severity": "danger",
+          "critical": true,
           "teaching": "Sparks can start a fire. Clear away what burns, close the screen and find the extinguisher before the first spark.",
           "rule": {
             "type": "require-before",
@@ -1105,6 +1108,20 @@
             "before": "machine-on"
           },
           "sources": ["cfr-1910-252"]
+        },
+        {
+          "id": "no-trial-bead-one",
+          "name": "Welding the frame before a good test piece",
+          "severity": "caution",
+          "teaching": "The test piece shows if your settings fit this steel. A bad bead there costs nothing. On the frame, it has to be ground out.",
+          "rule": { "type": "require-before", "step": "bead-trial", "before": "bead-one" }
+        },
+        {
+          "id": "no-trial-bead-across",
+          "name": "Welding the frame before a good test piece",
+          "severity": "caution",
+          "teaching": "The test piece shows if your settings fit this steel. A bad bead there costs nothing. On the frame, it has to be ground out.",
+          "rule": { "type": "require-before", "step": "bead-trial", "before": "bead-across" }
         },
         {
           "id": "no-machine-check",
@@ -1122,6 +1139,7 @@
           "id": "no-helmet-1",
           "name": "An arc without a helmet",
           "severity": "danger",
+          "critical": true,
           "teaching": "The arc can burn your eyes within seconds, and you may not feel it until hours later. Put the helmet on before the machine goes on.",
           "rule": {
             "type": "require-before",
@@ -1131,9 +1149,43 @@
           "sources": ["tdi-welding", "cfr-1910-252"]
         },
         {
+          "id": "no-glasses-machine-on",
+          "name": "Welding without safety glasses under the helmet",
+          "severity": "danger",
+          "critical": true,
+          "teaching": "Wear your safety glasses under the helmet, too. When you lift it to look at a bead, your eyes are bare without them.",
+          "rule": { "type": "require-before", "step": "wear-glasses", "before": "machine-on" },
+          "sources": ["osu-arc"]
+        },
+        {
+          "id": "no-glasses-bead-trial",
+          "name": "Welding without safety glasses under the helmet",
+          "severity": "danger",
+          "teaching": "Wear your safety glasses under the helmet, too. When you lift it to look at a bead, your eyes are bare without them.",
+          "rule": { "type": "require-before", "step": "wear-glasses", "before": "bead-trial" },
+          "sources": ["osu-arc"]
+        },
+        {
+          "id": "no-glasses-bead-one",
+          "name": "Welding without safety glasses under the helmet",
+          "severity": "danger",
+          "teaching": "Wear your safety glasses under the helmet, too. When you lift it to look at a bead, your eyes are bare without them.",
+          "rule": { "type": "require-before", "step": "wear-glasses", "before": "bead-one" },
+          "sources": ["osu-arc"]
+        },
+        {
+          "id": "no-glasses-bead-across",
+          "name": "Welding without safety glasses under the helmet",
+          "severity": "danger",
+          "teaching": "Wear your safety glasses under the helmet, too. When you lift it to look at a bead, your eyes are bare without them.",
+          "rule": { "type": "require-before", "step": "wear-glasses", "before": "bead-across" },
+          "sources": ["osu-arc"]
+        },
+        {
           "id": "no-extraction-1",
           "name": "Welding without fume extraction",
           "severity": "danger",
+          "critical": true,
           "teaching": "Welding smoke can damage your lungs. The extractor has to run before the first smoke, close to the weld.",
           "rule": {
             "type": "require-before",

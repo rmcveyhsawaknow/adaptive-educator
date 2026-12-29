@@ -1,0 +1,251 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "look-again",
+  "title": "Look again",
+  "summary": "Read your page again, and make it better.",
+  "skills": ["ela.writing.look-again"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-felt",
+        "type": "choice",
+        "skills": ["ela.writing.tell-in-order"],
+        "prompt": "“I won the race.” Which sentence tells what the child felt?",
+        "options": [
+          {
+            "id": "a",
+            "text": "I was so proud."
+          },
+          {
+            "id": "b",
+            "text": "I have fast shoes.",
+            "feedback": "That tells about the shoes."
+          },
+          {
+            "id": "c",
+            "text": "It was at noon.",
+            "feedback": "That tells when."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one tells about a feeling?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Proud” is a feeling.",
+        "difficulty": -2.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Not done yet",
+      "transcript": "Is your page done? Not yet! People who write books read their page again and again."
+    },
+    {
+      "id": "more",
+      "type": "image",
+      "title": "Tell more",
+      "image": {
+        "src": "media/better-dog.svg",
+        "alt": "The dog ran. Below it: The wet dog ran into the kitchen."
+      },
+      "body": "Ask: Can I tell more? What was the dog like? Where did it run?",
+      "sources": ["ccss-w1"]
+    },
+    {
+      "id": "fix",
+      "type": "text",
+      "title": "Fix it",
+      "body": "Then look at each sentence. Does it start with a big letter? Does it stop with an end mark? Is a word missing?",
+      "sources": ["ccss-w2"]
+    },
+    {
+      "id": "friend",
+      "type": "text",
+      "title": "Ask a friend",
+      "body": "Read it to a friend. Ask: “What do you want to know?” Then add it.",
+      "sources": ["ccss-wk"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Make this better: “we saw bird.”",
+      "work": [
+        "It needs a big letter: We.",
+        "A word is missing: a.",
+        "I can tell more: a red bird, in the tree."
+      ],
+      "answer": "“We saw a red bird in the tree.”"
+    },
+    {
+      "id": "try-better",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "friend-asks",
+        "type": "choice",
+        "skills": ["ela.writing.look-again"],
+        "prompt": "You wrote: “We went to a place.” Your friend asks: “What place?” What do you write now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "We went to a place!",
+            "feedback": "You just changed the end mark."
+          },
+          {
+            "id": "b",
+            "text": "Go to a place.",
+            "feedback": "Your friend still does not know the place."
+          },
+          {
+            "id": "c",
+            "text": "We went to the zoo."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one tells the place?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Now your friend knows the place.",
+        "difficulty": -2.6
+      },
+      "others": [
+        {
+          "id": "fix-the-start",
+          "type": "choice",
+          "skills": ["ela.writing.look-again"],
+          "prompt": "Look at this sentence: “my hat is red.” What is wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The end mark at the end is missing.",
+              "feedback": "Look at the end. It is there."
+            },
+            {
+              "id": "b",
+              "text": "The big letter is missing."
+            },
+            {
+              "id": "c",
+              "text": "A word is missing.",
+              "feedback": "Read it out loud. All the words are there."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Check the start, the middle and the end.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A sentence starts with a big letter: “My hat is red.”",
+          "difficulty": -3.1
+        },
+        {
+          "id": "best-detail",
+          "type": "choice",
+          "skills": ["ela.writing.look-again"],
+          "prompt": "Your story is about a storm. You wrote: “The wind was loud.” Which one helps the reader the most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The wind was so loud that the windows shook."
+            },
+            {
+              "id": "b",
+              "text": "The wind was loud, and I like to eat toast for lunch.",
+              "feedback": "Toast is not about the storm."
+            },
+            {
+              "id": "c",
+              "text": "The wind was loud loud loud.",
+              "feedback": "Did you tell something new?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one tells something new about the wind?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It tells something new, and you can see it in your head.",
+          "difficulty": -2.1
+        }
+      ]
+    },
+    {
+      "id": "try-missing",
+      "type": "check",
+      "title": "Read it out loud",
+      "item": {
+        "id": "word-missing",
+        "type": "choice",
+        "skills": ["ela.writing.look-again"],
+        "prompt": "“Mia put the cup on table.” What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Take out “cup”.",
+            "feedback": "Then we do not know what she put there."
+          },
+          {
+            "id": "b",
+            "text": "Put “the” before “table”."
+          },
+          {
+            "id": "c",
+            "text": "Put a big letter in “table”.",
+            "feedback": "A table is not a name."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Read it out loud. Where do you stop?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Read it out loud: “on the table”. A small word was missing.",
+        "difficulty": -2.6
+      }
+    },
+    {
+      "id": "write",
+      "type": "text",
+      "title": "Now you write",
+      "body": "Pick your best page. Make two things better. Then show it to someone."
+    },
+    {
+      "id": "check-page",
+      "type": "text",
+      "title": "Check your page",
+      "body": "Read your page out loud to someone. Then check:\n\n- Did I tell more?\n- Big letters and end marks?\n- Are all the words there?"
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "You read your page out loud. Why does that help? Say your own answer first. Then read on.",
+      "work": ["Your eyes jump over a missing word.", "Your ears hear that something is wrong."],
+      "answer": "You hear what you do not see."
+    },
+    {
+      "id": "lab",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you help to make a class book. The cards are mixed up!"
+    }
+  ]
+}
