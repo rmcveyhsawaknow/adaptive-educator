@@ -1,7 +1,7 @@
 # Review of Meet the fractions
 
 - Verdict: passed
-- Fingerprint: 7969a10251286075
+- Fingerprint: 0f57abeb6aabb7ee
 - Reviewed: 2026-12-27
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -23,7 +23,7 @@
 ## Found and fixed
 
 | Place | What was wrong | Level | Fixed in |
-| --- | --- | --- | --- |
+| ----- | -------------- | ----- | -------- |
 
 ## Not checked
 
@@ -35,3 +35,4 @@
 ## Later changes
 
 - 2026-12-28: `course.json` now gives the reason why the course has no study model, which is right, and names two people who use what the course teaches. Both fit the course.
+- 2026-12-29: Rechecked by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person: a new lesson, “Dots on a line”, teaches line plots, with three practice questions, and the test has two more. So 3.MD.B.4 is now practiced and tested. All five line plots were compared with their text and `alt`. In the lab “Measure and fit” a wrong strip must come off the card, the lab no longer points at the right one, and it says plainly that the ruler gives the length. New: a floor for each skill, a question with two right answers, one on the signs < and >, and two model answers. Every number was worked out again, and the wrong moves were tried. Each lesson, lab and task was played to the end in 3D and in flat view with the keyboard.
