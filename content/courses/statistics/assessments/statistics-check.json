@@ -1,13 +1,39 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "statistics-check",
-  "minutes": 36,
+  "minutes": 38,
   "title": "Show what you can do",
-  "summary": "Twenty-one questions about comparing data, causes, studies and conditional probability.",
+  "summary": "Twenty-two questions about comparing data, causes, studies and conditional probability.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "compare-distributions",
+      "title": "Comparing data",
+      "domains": ["math.data.compare-distributions"],
+      "floor": 0.12
+    },
+    {
+      "id": "correlation",
+      "title": "Causes",
+      "domains": ["math.data.correlation"],
+      "floor": 0.25
+    },
+    {
+      "id": "study-design",
+      "title": "Studies",
+      "domains": ["math.data.study-design"],
+      "floor": 0.12
+    },
+    {
+      "id": "conditional-probability",
+      "title": "Chances",
+      "domains": ["math.data.conditional-probability"],
+      "floor": 0.12
+    }
+  ],
   "items": [
     {
       "id": "check-sd",
@@ -463,6 +489,41 @@
           "feedback": "25% is of the 12, and not of the 10,000."
         }
       ]
+    },
+    {
+      "id": "check-weak-points",
+      "type": "multi",
+      "skills": ["math.data.study-design"],
+      "prompt": "A survey about sport asks 400 people at the door of a gym. The first question is: “How much healthier do you feel since you began to move more?” (This example is made up.) What are weak points of this survey? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "It asks only people who come to a gym."
+        },
+        {
+          "id": "b",
+          "text": "The question pushes people toward one answer."
+        },
+        {
+          "id": "c",
+          "text": "Four hundred people are too few for any survey.",
+          "feedback": "A random sample of 400 can say a lot. What matters more is who is asked."
+        },
+        {
+          "id": "d",
+          "text": "It asks people about sport.",
+          "feedback": "That is its subject."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "Who is asked? How are they asked?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People at a gym do more sport than most. And the question takes for granted that everyone feels healthier.",
+      "difficulty": 2.33
     },
     {
       "id": "check-given",
