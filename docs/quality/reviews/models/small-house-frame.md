@@ -1,6 +1,6 @@
 # Review of the study model Frame of a small house
 
-- Verdict: passed
+- Verdict: changes needed
 - Fingerprint: 5c6e3733edc58c85
 - Reviewed: 2026-12-29
 - Reviewer: a separate agent, #1224. Not the maker
@@ -13,7 +13,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - [x] The text of every step matches its source, and the picture shows what the text says. In the transparent view, the floor panels are faded at step 6, as in every step
 - [x] Every fact, number, setting and reading was checked
 - [x] Every quote is on its page, word for word. Through a reader that works from copies of the pages, except the federal rule, which was opened directly
-- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. Compared with the written descriptions in the sources and by the numbers in the script, not with a drawing side by side
+- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. Opened again on 2026-12-29: a written description is not a picture, so the owner still has to compare it with one. Until now: Compared with the written descriptions in the sources and by the numbers in the script, not with a drawing side by side
 - [x] Each part moves the right way, and in the right order. From the numbers and still pictures, not by watching it run
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see
@@ -52,3 +52,4 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 ## Later changes
 
 - 2026-12-29: the model was renamed from `house-frame`, because a room has that name. Its fingerprint was 5fc1d50038f0c111 at the review. Shapes, words and pictures are the same.
+- 2026-12-29: the point about a named picture was opened again on the word of the quality team. The model did not change.

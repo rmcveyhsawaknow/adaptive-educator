@@ -1,6 +1,6 @@
 # Review of the study model Milling machine
 
-- Verdict: passed
+- Verdict: changes needed
 - Fingerprint: 60f8f1a9cdbf2b5a
 - Reviewed: 2026-12-29
 - Reviewer: a separate agent, #1224. Not the maker
@@ -13,7 +13,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - [x] The text of every step matches its source, and the picture shows what the text says. Chapter 9.3 names a screw for the knee, and only "a screw mechanism" for the table and the saddle. It does not say where the nuts of those two sit
 - [x] Every fact, number, setting and reading was checked. 600 and 900 turns with 4 edges and 0.002 inch give 4.8 and 7.2 inches a minute
 - [x] Every quote is on its page, word for word. Through a tool that answers from the pages, so the raw pages were not seen. The one from Toronto is broken by a line end there
-- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. With a written description of the parts, not with a picture side by side. The direction of the threads is under the next point
+- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. Opened again on 2026-12-29: a written description is not a picture, so the owner still has to compare it with one. Until now: With a written description of the parts, not with a picture side by side. The direction of the threads is under the next point
 - [x] Each part moves the right way, and in the right order. From still pictures, the code and its test, not by watching it run. The threads are right-handed now and follow their nuts
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see. The ring with fine lines is named as something that real wheels have, and `simplifies` says that it is left out
@@ -51,3 +51,5 @@ Both were compared as text. The figures themselves were not seen.
 - The lab and the task of the course were not played by the reviewer.
 
 ## Later changes
+
+- 2026-12-29: the point about a named picture was opened again on the word of the quality team. The model did not change.
