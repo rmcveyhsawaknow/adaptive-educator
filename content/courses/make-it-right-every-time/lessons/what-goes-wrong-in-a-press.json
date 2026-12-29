@@ -1,0 +1,174 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-goes-wrong-in-a-press",
+  "title": "What goes wrong in a press",
+  "summary": "Name the common faults of a press run, say what each one looks like, and say what dust does to the people in the room.",
+  "skills": ["practical.pharma-work.powder-to-tablet"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "speed",
+      "type": "image",
+      "title": "Speed spreads the weights",
+      "image": {
+        "src": "media/speed.svg",
+        "alt": "A line that rises from left to right. Speed runs from 20 to 80 turns a minute, and how far the weights spread grows, slowly at first and steeply at the end."
+      },
+      "body": "The first fault is the one you cannot see. Run the press faster and each die has less time under the feed frame, so some fill less than others. The weights then spread further apart. Up to about 50 turns a minute nearly all the tablets of our press stay within 5% of their average. At 80 turns many do not.",
+      "sources": ["die-filling"]
+    },
+    {
+      "id": "why-fill",
+      "type": "text",
+      "title": "Why a fast die fills less",
+      "body": "The reason is in the die itself. The powder has to fall into a bore that is passing underneath it. A study of die filling notes that the dosing depth “results from the fill depth, which is defined by the fill cam, minus the overfilling height”. It also found that the weight varies more as the turret turns faster. A powder that flows badly makes it worse.",
+      "sources": ["die-filling"]
+    },
+    {
+      "id": "too-hard",
+      "type": "text",
+      "title": "Too hard, too soft",
+      "body": "The second fault is pressing too hard. A harder tablet survives the packing line, but it can take far longer to break up in the stomach. The third is pressing too softly: the tablet crumbles in the bottle. Hardness alone cannot say which is right, which is why a batch is tested for breaking force and for dissolving."
+    },
+    {
+      "id": "in-process",
+      "type": "text",
+      "title": "Checking while it runs",
+      "body": "This is what in-process control is for. The rules name “tablet or capsule weight variation” and “disintegration time” among the things to be checked during a run, not only at its end. A technician who weighs ten tablets every half hour finds a drifting press while the batch can still be saved.",
+      "sources": ["cfr-211-110"]
+    },
+    {
+      "id": "dust",
+      "type": "text",
+      "title": "Dust in the room",
+      "body": "The fourth problem is not about the tablets. Powder gets into the air, and the people in the room breathe it. A health hazard evaluation at a tablet plant found that “during tablet pressing, hand-scooping powder generated the highest dust levels compared with other tasks we measured”. Scoop as little as you can, and use the extraction.",
+      "sources": ["niosh-tablets"]
+    },
+    {
+      "id": "air-line",
+      "type": "text",
+      "title": "Never blow it off with air",
+      "body": "The same report is blunt about one habit. It asks the plant to “stop using compressed air to blow dust and powder off clothing” and to “eliminate the use of compressed air in pharmaceutical manufacturing and packaging equipment”. An air line makes a cloud of what was lying still, and it is loud as well.",
+      "sources": ["niosh-tablets"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Twenty tablets are weighed. The average is 500 mg and the heaviest is 530 mg. The batch allows each tablet to be within 5% of the average. Is the heaviest one inside? (The numbers are made up.)",
+      "work": [
+        "5% of 500 mg is 25 mg.",
+        "The band runs from 475 mg to 525 mg.",
+        "530 mg is above 525 mg, so it is outside."
+      ],
+      "answer": "No, it is outside by 5 mg. One tablet outside is not by itself a failed batch, but it is a reason to look at the speed and the powder."
+    },
+    {
+      "id": "try-faults",
+      "type": "check",
+      "title": "Find the fault",
+      "item": {
+        "id": "band",
+        "type": "numeric",
+        "skills": ["practical.pharma-work.powder-to-tablet"],
+        "prompt": "The average weight of a sample is 480 mg. Each tablet must be within 5% of it. What is the heaviest tablet allowed?",
+        "answer": 504,
+        "unit": "mg",
+        "hints": [
+          {
+            "text": "First find 5% of 480.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5% of 480 is 24 mg, and 480 + 24 = 504 mg.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 456,
+            "feedback": "This is the lightest allowed."
+          },
+          {
+            "answer": 24,
+            "feedback": "This is the allowed difference itself."
+          },
+          {
+            "answer": 485,
+            "feedback": "Work out 5% of 480 exactly."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "speed-effect",
+          "type": "choice",
+          "skills": ["practical.pharma-work.powder-to-tablet"],
+          "prompt": "A press is run faster to finish a batch before the shift ends. What is most likely to happen?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The tablets come out harder, because the punches now move faster than before.",
+              "feedback": "The force sets the hardness, not the speed."
+            },
+            {
+              "id": "b",
+              "text": "The weights spread further apart, because each die has less time to fill."
+            },
+            {
+              "id": "c",
+              "text": "Nothing at all changes, because nobody has touched the fill depth of the press.",
+              "feedback": "The depth is the same, but the filling is not."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the die have less of at speed?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Less time under the feed frame means some dies take less powder than others.",
+          "difficulty": 2.4,
+          "sources": ["die-filling"]
+        },
+        {
+          "id": "air-hose",
+          "type": "choice",
+          "skills": ["practical.pharma-work.powder-to-tablet"],
+          "prompt": "A technician wants to blow powder off their coverall with the air line. What should they be told?",
+          "options": [
+            {
+              "id": "a",
+              "text": "to do it outside the production room instead, where the powder cannot reach the tablets",
+              "feedback": "The cloud is the problem, not the place."
+            },
+            {
+              "id": "b",
+              "text": "to do it only while wearing goggles and a face mask, and only at the end of a shift",
+              "feedback": "Goggles do not stop a cloud of powder."
+            },
+            {
+              "id": "c",
+              "text": "not at all, because it throws the powder into the air that everybody breathes"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where does the powder go when it is blown off?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The health hazard report asks plants to stop blowing dust off clothing with compressed air.",
+          "difficulty": 3.4,
+          "sources": ["niosh-tablets"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Testing a batch”. The three tests that decide what the tablets are worth."
+    }
+  ]
+}

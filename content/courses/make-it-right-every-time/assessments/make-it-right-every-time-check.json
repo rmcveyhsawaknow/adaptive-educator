@@ -1,0 +1,539 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "make-it-right-every-time-check",
+  "minutes": 34,
+  "title": "Show what you can do",
+  "summary": "Sixteen questions about the rules, the press and the decision on a batch, and one task at the model of the press.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "rules",
+      "title": "Good practice",
+      "domains": ["practical.pharma-work.good-practice"],
+      "floor": 0.25
+    },
+    {
+      "id": "press",
+      "title": "Powder to tablet",
+      "domains": ["practical.pharma-work.powder-to-tablet"],
+      "floor": 0.25
+    },
+    {
+      "id": "release",
+      "title": "Batch release",
+      "domains": ["practical.pharma-work.batch-release"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "check-why-written",
+      "type": "choice",
+      "skills": ["practical.pharma-work.good-practice"],
+      "prompt": "Why is each step of a batch written down and signed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "because the record is tested in the place of the tablets themselves",
+          "feedback": "The tablets are tested as well."
+        },
+        {
+          "id": "b",
+          "text": "because nothing about a finished tablet shows how it was made"
+        },
+        {
+          "id": "c",
+          "text": "because the plant has to send a copy of the record to each patient",
+          "feedback": "No rule asks for that."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What can you tell from a finished tablet?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The record is the only account of the run that a reviewer can check later.",
+      "difficulty": 2.4,
+      "sources": ["cfr-211-192"]
+    },
+    {
+      "id": "check-training",
+      "type": "choice",
+      "skills": ["practical.pharma-work.good-practice"],
+      "prompt": "What do the rules ask for when a technician moves to a new product?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a note in the personnel file saying that they have read the procedure for the new product",
+          "feedback": "Reading is not training."
+        },
+        {
+          "id": "b",
+          "text": "training in the particular operations they will do, and in good manufacturing practice"
+        },
+        {
+          "id": "c",
+          "text": "nothing at all, as long as they have already run a press of the same kind at another plant",
+          "feedback": "Training is tied to the operations."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Training is in the particular operations the employee performs.",
+      "difficulty": 2.9,
+      "sources": ["cfr-211-25"]
+    },
+    {
+      "id": "check-apparel",
+      "type": "choice",
+      "skills": ["practical.pharma-work.good-practice"],
+      "prompt": "What are head, face, hand and arm coverings worn for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to keep the technician warm in a room that is kept cold",
+          "feedback": "The rule is about the product."
+        },
+        {
+          "id": "b",
+          "text": "to make the staff of the clean area easy to tell apart",
+          "feedback": "The rule is about the product."
+        },
+        {
+          "id": "c",
+          "text": "to keep what comes off a person out of the medicine"
+        }
+      ],
+      "answer": "c",
+      "explanation": "The rule asks for apparel as necessary to protect drug products.",
+      "difficulty": 2.9,
+      "sources": ["cfr-211-28"]
+    },
+    {
+      "id": "check-health",
+      "type": "choice",
+      "skills": ["practical.pharma-work.good-practice"],
+      "prompt": "A technician has an open cut on a finger. What do the rules expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "that they tell a supervisor, who keeps them off the product until it is safe"
+        },
+        {
+          "id": "b",
+          "text": "that they cover the cut with a glove and say nothing about it to anybody at all",
+          "feedback": "The rule asks for the person to be kept away from the product."
+        },
+        {
+          "id": "c",
+          "text": "that they go on working to the end of the shift and then see a doctor about it",
+          "feedback": "The rule does not set a time."
+        }
+      ],
+      "answer": "a",
+      "explanation": "Anyone with an apparent illness or open lesions is kept from the product until a supervisor decides.",
+      "difficulty": 3.4,
+      "sources": ["cfr-211-28"]
+    },
+    {
+      "id": "check-gown",
+      "type": "order",
+      "skills": ["practical.pharma-work.good-practice"],
+      "prompt": "Put four of the garments in the order they go on.",
+      "entries": [
+        {
+          "id": "shoes",
+          "text": "shoe covers"
+        },
+        {
+          "id": "hair",
+          "text": "hair net"
+        },
+        {
+          "id": "mask",
+          "text": "face mask"
+        },
+        {
+          "id": "gloves",
+          "text": "gloves"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which ones are touched by dirty hands?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Shoe covers and hair net go on first, the hands are washed, and then the clean things follow. The gloves are last.",
+      "difficulty": 3.4,
+      "sources": ["cfr-211-28"]
+    },
+    {
+      "id": "check-fill",
+      "type": "numeric",
+      "skills": ["practical.pharma-work.powder-to-tablet"],
+      "prompt": "A powder holds 50 mg for each millimeter of fill depth. The batch asks for 450 mg. What fill depth is needed?",
+      "answer": 9,
+      "unit": "mm",
+      "hints": [
+        {
+          "text": "How many times does 50 go into 450?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "450 ÷ 50 = 9 millimeters.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 50,
+          "feedback": "This is the powder, not the depth."
+        },
+        {
+          "answer": 22500,
+          "feedback": "Divide, do not multiply."
+        }
+      ]
+    },
+    {
+      "id": "check-setting",
+      "type": "choice",
+      "skills": ["practical.pharma-work.powder-to-tablet"],
+      "prompt": "A batch comes out too light. Which setting is changed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the fill depth"
+        },
+        {
+          "id": "b",
+          "text": "the force on the punches",
+          "feedback": "That changes the breaking force."
+        },
+        {
+          "id": "c",
+          "text": "the speed of the turret",
+          "feedback": "That changes how far the weights spread."
+        }
+      ],
+      "answer": "a",
+      "explanation": "The depth of the bore under the feed frame decides how much powder goes in.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-order",
+      "type": "choice",
+      "skills": ["practical.pharma-work.powder-to-tablet"],
+      "prompt": "What happens to the dose between the feed frame and the rollers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The upper punch presses it lightly to hold it in place.",
+          "feedback": "The upper punch comes down only at the rollers."
+        },
+        {
+          "id": "b",
+          "text": "A scraper takes off what stands above the bore."
+        },
+        {
+          "id": "c",
+          "text": "The die is turned upside down to empty the loose powder.",
+          "feedback": "The die stays the right way up all the way round."
+        }
+      ],
+      "answer": "b",
+      "explanation": "The scraper runs on the table and leaves one level dose in each bore.",
+      "difficulty": 2.9,
+      "sources": ["ep-press"]
+    },
+    {
+      "id": "check-band",
+      "type": "numeric",
+      "skills": ["practical.pharma-work.powder-to-tablet"],
+      "prompt": "Twenty tablets have an average weight of 520 mg. Each one must be within 5% of the average. What is the lightest tablet allowed?",
+      "answer": 494,
+      "unit": "mg",
+      "hints": [
+        {
+          "text": "First find 5% of 520.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5% of 520 is 26 mg, and 520 − 26 = 494 mg.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 546,
+          "feedback": "This is the heaviest allowed."
+        },
+        {
+          "answer": 26,
+          "feedback": "This is the allowed difference itself."
+        },
+        {
+          "answer": 515,
+          "feedback": "Work out 5% of 520 exactly."
+        }
+      ]
+    },
+    {
+      "id": "check-speed",
+      "type": "choice",
+      "skills": ["practical.pharma-work.powder-to-tablet"],
+      "prompt": "A press that was running at 40 turns a minute is set to 80. Nothing else is changed. What follows?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The tablets come out harder, because the punches now come down twice as fast.",
+          "feedback": "The force sets the hardness."
+        },
+        {
+          "id": "b",
+          "text": "Every tablet comes out lighter by exactly the same amount as all of the others.",
+          "feedback": "They do not all change the same way."
+        },
+        {
+          "id": "c",
+          "text": "The weights spread further apart, because each die has less time to fill."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does a die get less of at speed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Less time under the feed frame means that some dies take less powder than others.",
+      "difficulty": 3.4,
+      "sources": ["die-filling"]
+    },
+    {
+      "id": "check-dust",
+      "type": "choice",
+      "skills": ["practical.pharma-work.powder-to-tablet"],
+      "prompt": "Which habit does the health hazard report ask a tablet plant to stop?",
+      "options": [
+        {
+          "id": "a",
+          "text": "weighing tablets by hand at set times all through a long run",
+          "feedback": "That is in-process control, which the rules ask for."
+        },
+        {
+          "id": "b",
+          "text": "wearing hearing protection while working anywhere near the press",
+          "feedback": "The report asks for it to continue."
+        },
+        {
+          "id": "c",
+          "text": "blowing dust off clothing and equipment with compressed air"
+        }
+      ],
+      "answer": "c",
+      "explanation": "The report asks plants to stop using compressed air to blow dust and powder off clothing.",
+      "difficulty": 3.4,
+      "sources": ["niosh-tablets"]
+    },
+    {
+      "id": "check-dissolve",
+      "type": "numeric",
+      "skills": ["practical.pharma-work.batch-release"],
+      "prompt": "A batch asks for 80% dissolved in 30 minutes. The slowest tablet reaches 73%. By how many points does it miss?",
+      "answer": 7,
+      "unit": "points",
+      "hints": [
+        {
+          "text": "Take the result from the limit.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "80 − 73 = 7 points.",
+      "difficulty": 2.4,
+      "sources": ["fda-dissolution"],
+      "mistakes": [
+        {
+          "answer": 73,
+          "feedback": "This is the result itself."
+        },
+        {
+          "answer": 153,
+          "feedback": "Subtract, do not add."
+        }
+      ]
+    },
+    {
+      "id": "check-spread",
+      "type": "choice",
+      "skills": ["practical.pharma-work.batch-release"],
+      "prompt": "A sample has the right average weight, but its tablets run from 430 to 570 mg. What does the quality unit do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "release the batch, because the average weight is exactly on its target",
+          "feedback": "The spread is part of the limits too."
+        },
+        {
+          "id": "b",
+          "text": "look into the run, because the spread is far outside the band"
+        },
+        {
+          "id": "c",
+          "text": "reject the batch at once, without any investigation into what happened",
+          "feedback": "An unexplained result is investigated first."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Does the average show the spread?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each tablet has to be within 5% of the average, and these are not.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-who",
+      "type": "choice",
+      "skills": ["practical.pharma-work.batch-release"],
+      "prompt": "Who reviews and approves the batch record?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the quality control unit"
+        },
+        {
+          "id": "b",
+          "text": "the technician who ran the press",
+          "feedback": "The maker does not approve their own batch."
+        },
+        {
+          "id": "c",
+          "text": "the shift supervisor of the packing line",
+          "feedback": "Packing is not the quality unit."
+        }
+      ],
+      "answer": "a",
+      "explanation": "The rules give the review and approval of production records to the quality control unit.",
+      "difficulty": 2.9,
+      "sources": ["cfr-211-192"]
+    },
+    {
+      "id": "check-distributed",
+      "type": "choice",
+      "skills": ["practical.pharma-work.batch-release"],
+      "prompt": "A failure is found in a batch that is already in pharmacies. What has to happen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a thorough investigation, which also covers other batches that may be affected"
+        },
+        {
+          "id": "b",
+          "text": "a recall of the batch from the pharmacies, which needs no investigation of its own",
+          "feedback": "The investigation comes with it, and the rule names it."
+        },
+        {
+          "id": "c",
+          "text": "nothing at all, because the batch left the plant some time ago and has been sold",
+          "feedback": "The rule says the investigation happens whether or not the batch was distributed."
+        }
+      ],
+      "answer": "a",
+      "explanation": "The investigation happens whether or not the batch was distributed, and extends to other batches that may be associated.",
+      "difficulty": 3.4,
+      "sources": ["cfr-211-192"]
+    },
+    {
+      "id": "check-hold",
+      "type": "choice",
+      "skills": ["practical.pharma-work.batch-release"],
+      "prompt": "Every result is inside its limits, but the record has a half hour with nothing written in it. What is the honest decision?",
+      "options": [
+        {
+          "id": "a",
+          "text": "release the batch, because every one of the tablets passed its test",
+          "feedback": "The gap in the record is unexplained."
+        },
+        {
+          "id": "b",
+          "text": "hold the batch and find out what happened in that half hour"
+        },
+        {
+          "id": "c",
+          "text": "reject the batch at once, because the record of the run is not complete",
+          "feedback": "Rejecting throws the batch away before anyone knows whether it is sound."
+        }
+      ],
+      "answer": "b",
+      "explanation": "An unexplained part of a run is investigated, and the written conclusion comes before any release.",
+      "difficulty": 3.4,
+      "sources": ["cfr-211-192"]
+    },
+    {
+      "id": "check-model",
+      "type": "task",
+      "skills": ["practical.pharma-work.powder-to-tablet"],
+      "prompt": "Show in the model of the press the two wheels that squeeze the punches together, and the step in which the powder first runs into the bore, with no hints.",
+      "explanation": "The rollers are the pairs of wheels on the fixed frame. Step 1, “The die fills”, is the one in which the powder runs into the bore.",
+      "difficulty": 2.9,
+      "points": 2,
+      "goal": "Make the press see-through. Look closely at the wheels that the punch heads roll between. Then set the step whose text tells how the powder first runs into the bore.",
+      "materials": [
+        {
+          "id": "test-press",
+          "name": "Tablet press",
+          "equipment": "study-model",
+          "model": "rotary-press"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the press see-through.",
+              "action": "set",
+              "target": "test-press",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-rollers",
+              "instruction": "Look closely at the wheels that the punch heads roll between.",
+              "action": "inspect",
+              "target": "test-press-rollers",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "They sit on a frame that does not turn with the table."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step whose text tells how the powder first runs into the bore.",
+              "action": "set",
+              "target": "test-press",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 1
+              },
+              "feedback": "It is the first thing that happens to an empty die."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

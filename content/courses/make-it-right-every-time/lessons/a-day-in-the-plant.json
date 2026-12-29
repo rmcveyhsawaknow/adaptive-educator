@@ -1,0 +1,156 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-day-in-the-plant",
+  "title": "A day in the plant",
+  "summary": "Put the three parts together: what the shift looks like, where the records fit, and what the job asks of a person.",
+  "skills": ["practical.pharma-work.good-practice", "practical.pharma-work.batch-release"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "shift",
+      "type": "text",
+      "title": "Before the press turns",
+      "body": "A shift starts before the press does. The line is checked as clean and empty, the papers for this product are at the machine, and the settings on the sheet are read out and set. Only then is powder tipped into the hopper. Every one of those steps is signed."
+    },
+    {
+      "id": "during",
+      "type": "text",
+      "title": "While it runs",
+      "body": "During the run a technician weighs tablets at set times, writes the numbers down, and watches the press for jams and dust. A number drifting towards a limit is a reason to stop and look, not a reason to finish the batch first. In-process control exists so that a run can be saved while it is still running.",
+      "sources": ["cfr-211-110"]
+    },
+    {
+      "id": "after",
+      "type": "text",
+      "title": "When it stops",
+      "body": "At the end the sample goes to the bench, the record goes to the quality unit, and the room and the machine are cleaned for the next product. Cleaning is written down too, because the next batch depends on it and nobody can see it afterwards."
+    },
+    {
+      "id": "people",
+      "type": "text",
+      "title": "What the job asks of you",
+      "body": "The job itself is a technician job. It asks for care with numbers, patience with paperwork and steadiness in a room where you cannot scratch your nose. Many people come to it from other manufacturing work. The step up from it is usually quality: reviewing what other people wrote."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A shift makes 240,000 tablets in 4 hours. The technician weighs 10 tablets every half hour. How many tablets are weighed in the shift, and what share of the batch is that? (The numbers are made up.)",
+      "work": [
+        "4 hours hold 8 half hours, so there are 8 checks.",
+        "8 × 10 = 80 tablets weighed.",
+        "80 ÷ 240,000 = 0.00033, which is about three hundredths of one percent."
+      ],
+      "answer": "80 tablets, about 0.03% of the batch. In-process control never sees most of a batch, which is why the settings and the record matter as much as the sample."
+    },
+    {
+      "id": "try-shift",
+      "type": "check",
+      "title": "The shift",
+      "item": {
+        "id": "shift-order",
+        "type": "order",
+        "skills": ["practical.pharma-work.good-practice"],
+        "prompt": "Put the steps of a batch in the order they happen.",
+        "entries": [
+          {
+            "id": "clean",
+            "text": "the line is checked clean and empty"
+          },
+          {
+            "id": "set",
+            "text": "the settings from the sheet are set on the press"
+          },
+          {
+            "id": "run",
+            "text": "tablets are weighed at set times during the run"
+          },
+          {
+            "id": "review",
+            "text": "the quality unit reviews the record"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who comes last, the maker or the reviewer?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The line is cleared first, then the press is set, then the run is watched, and the review comes last.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "drift",
+          "type": "choice",
+          "skills": ["practical.pharma-work.good-practice"],
+          "prompt": "A weight check part way through a run is drifting towards the lower limit. What is the best move?",
+          "options": [
+            {
+              "id": "a",
+              "text": "stop, look at the press and the powder, and write down what was found"
+            },
+            {
+              "id": "b",
+              "text": "finish the batch first, and tell the quality unit about the drift afterwards",
+              "feedback": "That throws away the chance to save the run."
+            },
+            {
+              "id": "c",
+              "text": "lower the limit on the sheet so that the run stays inside it after all",
+              "feedback": "Limits are not changed to fit a result."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Can a run still be saved while it is running?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In-process control is there so that a drifting run can be caught while it still can be fixed.",
+          "difficulty": 2.4,
+          "sources": ["cfr-211-110"]
+        },
+        {
+          "id": "clean-record",
+          "type": "choice",
+          "skills": ["practical.pharma-work.good-practice"],
+          "prompt": "Why is the cleaning between two products written down as carefully as the run itself?",
+          "options": [
+            {
+              "id": "a",
+              "text": "because the cleaning takes longer than the run",
+              "feedback": "Time is not what the record is for."
+            },
+            {
+              "id": "b",
+              "text": "because nothing in the next batch would show that the line still held the last product"
+            },
+            {
+              "id": "c",
+              "text": "because the law asks for the cleaning record to be sent with the tablets",
+              "feedback": "No rule asks for that."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What would a tablet of the next batch show?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "What is left of one product in a machine cannot be seen in the tablets of the next one.",
+          "difficulty": 3.4,
+          "sources": ["cfr-211-192"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: the lab in the cleanroom, and then the check."
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "release-reject-or-find-out-why",
+  "title": "Release, reject or find out why",
+  "summary": "Say who decides the fate of a batch, what an investigation has to cover, and when a batch may not simply be rejected and forgotten.",
+  "skills": ["practical.pharma-work.batch-release"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 19,
+  "steps": [
+    {
+      "id": "review",
+      "type": "image",
+      "title": "Somebody else decides",
+      "image": {
+        "src": "media/review.svg",
+        "alt": "Three boxes: the quality unit reviews the batch record, anything unexplained is investigated and written down, and only then comes release, reject or hold."
+      },
+      "body": "A batch is not released by the person who made it. The rules say that the records “shall be reviewed and approved by the quality control unit”. That unit is independent of production, and it reads the record against the limits before anything leaves the plant.",
+      "sources": ["cfr-211-192"]
+    },
+    {
+      "id": "discrepancy",
+      "type": "text",
+      "title": "Unexplained means investigated",
+      "body": "Then comes the hard sentence. “Any unexplained discrepancy” or the failure of a batch to meet its specifications “shall be thoroughly investigated, whether or not the batch has already been distributed”. A batch that is already in pharmacies is not out of reach. The investigation follows it.",
+      "sources": ["cfr-211-192"]
+    },
+    {
+      "id": "other-batches",
+      "type": "text",
+      "title": "It does not stop at one batch",
+      "body": "The same rule goes further: the investigation “shall extend to other batches of the same drug product and other drug products that may have been associated with the specific failure or discrepancy”. If the press was drifting, the batch before this one was made by the same press.",
+      "sources": ["cfr-211-192"]
+    },
+    {
+      "id": "written",
+      "type": "text",
+      "title": "The conclusion is written down",
+      "body": "Last, “a written record of the investigation shall be made and shall include the conclusions and followup”. The conclusion may be that the cause is unknown. That too is written down, because the next person to see the same number needs to know what was tried.",
+      "sources": ["cfr-211-192"]
+    },
+    {
+      "id": "in-process",
+      "type": "text",
+      "title": "Stopping a run part way",
+      "body": "During the run the quality unit can act sooner. The rules say that in-process material may be rejected by it, and that rejected material “shall be subjected to a reprocessing procedure or shall be rejected” after quarantine. Nothing is quietly put back in the drum.",
+      "sources": ["cfr-211-110"]
+    },
+    {
+      "id": "three-ways",
+      "type": "text",
+      "title": "Three answers",
+      "body": "So a technician at the bench has three honest answers, not two. Release, when everything is inside its limits and the record is complete. Reject, when the tablets cannot be used. Hold and find out why, when a number is odd and no one yet knows what it means. The third answer is not weakness. It is what the rule asks for."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A batch meets every limit. The record shows that the press stopped twice for a jam, with nothing written about what was done. What should the quality unit do? (The numbers are made up.)",
+      "work": [
+        "The results are inside the limits, so the tablets themselves look right.",
+        "The stops are an unexplained part of the run, and the rule calls for anything unexplained to be investigated.",
+        "The investigation also asks whether other batches on that press are affected."
+      ],
+      "answer": "Hold the batch and investigate. The tests may well stand afterwards, but the gap in the record has to be explained and written up first."
+    },
+    {
+      "id": "try-decide",
+      "type": "check",
+      "title": "Make the call",
+      "item": {
+        "id": "who-decides",
+        "type": "choice",
+        "skills": ["practical.pharma-work.batch-release"],
+        "prompt": "Who approves the batch record before a batch is released?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the technician who ran the press",
+            "feedback": "The maker does not approve their own batch."
+          },
+          {
+            "id": "b",
+            "text": "the quality control unit"
+          },
+          {
+            "id": "c",
+            "text": "the warehouse, when it has space for it",
+            "feedback": "The warehouse stores, it does not approve."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who is independent of production?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The rules give the review and approval of the records to the quality control unit.",
+        "difficulty": 2.9,
+        "sources": ["cfr-211-192"]
+      },
+      "others": [
+        {
+          "id": "already-out",
+          "type": "choice",
+          "skills": ["practical.pharma-work.batch-release"],
+          "prompt": "A failure is found in a batch that has already gone to pharmacies. What do the rules ask for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "nothing further, because the batch has left the plant and belongs to the pharmacy now",
+              "feedback": "The rule says the opposite."
+            },
+            {
+              "id": "b",
+              "text": "a note in the file, to be read again if a complaint about the batch comes in",
+              "feedback": "The rule asks for an investigation now."
+            },
+            {
+              "id": "c",
+              "text": "a thorough investigation, whether or not the batch was distributed"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Does the rule mention batches that have left?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The rule names distribution and says the investigation happens either way.",
+          "difficulty": 2.4,
+          "sources": ["cfr-211-192"]
+        },
+        {
+          "id": "extend",
+          "type": "choice",
+          "skills": ["practical.pharma-work.batch-release"],
+          "prompt": "An investigation finds that a worn part of the press caused heavy tablets. What else must it cover?",
+          "options": [
+            {
+              "id": "a",
+              "text": "other batches that the same press may have made with that part"
+            },
+            {
+              "id": "b",
+              "text": "nothing else, because only this one batch failed its test on the day",
+              "feedback": "The rule asks the investigation to extend."
+            },
+            {
+              "id": "c",
+              "text": "every product that the plant has ever made with any press at all",
+              "feedback": "The rule names those that may be associated with the failure."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What else did that worn part touch?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The investigation extends to other batches and products that may be associated with the failure.",
+          "difficulty": 3.4,
+          "sources": ["cfr-211-192"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: the lab. Gown, run a batch, test it and decide."
+    }
+  ]
+}
