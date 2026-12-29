@@ -1560,6 +1560,9 @@ describe('the lab of Angles, shapes and grids', () => {
     session.check()
     expect(session.result).toBeFalsy()
     attempt('look-garden')
+    // The clocks were set once more above, so they have to be looked at again.
+    expect(session.result).toBeFalsy()
+    for (const id of ['look-1', 'look-2']) attempt(id)
     expect(session.result).toBeTruthy()
   })
 })
