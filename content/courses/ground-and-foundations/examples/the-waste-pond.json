@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "the-waste-pond",
+  "title": "How thick must the clay be?",
+  "industry": "mining-metals",
+  "skills": ["engineering.civil.groundwater"],
+  "scenario": "A copper mine keeps muddy waste water in a pond of 20,000 m². The water is 3 m deep. Below it, a layer of pressed clay with k = 1 × 10⁻⁹ m/s must hold it back. Dry gravel lies below. The permit allows 7 m³ of seepage a day.",
+  "input": {
+    "ask": "Which layer do you build?",
+    "options": [
+      {
+        "label": "0.5 m of clay",
+        "result": 12.1,
+        "familiar": 12.1,
+        "says": "Far too much gets through."
+      },
+      {
+        "label": "1 m of clay",
+        "result": 6.9,
+        "familiar": 6,
+        "says": "It keeps to the permit, but only just."
+      },
+      {
+        "label": "1.5 m of clay",
+        "result": 5.2,
+        "familiar": 4,
+        "says": "It is well within the permit, but needs much more clay."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Seepage to expect",
+    "unit": "m³ a day"
+  },
+  "method": {
+    "name": "Count the whole drop in head",
+    "about": "The head falls from the top of the water to the bottom of the clay."
+  },
+  "familiar": {
+    "name": "Share it out by thickness",
+    "about": "Start from the thin layer. Twice the clay should let through half of the water."
+  },
+  "leavesOut": [
+    "One crack or one hole can let through more than the whole layer.",
+    "Many ponds get a plastic sheet on the clay as well.",
+    "The mud itself settles, and seals the pond a bit."
+  ],
+  "numbers": "made-up"
+}

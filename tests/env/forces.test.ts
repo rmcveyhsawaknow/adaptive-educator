@@ -1,4 +1,4 @@
-import { Box3, Group } from 'three'
+import { Box3, Group, Mesh } from 'three'
 import { describe, expect, it } from 'vitest'
 import { bend, coilStrength, collide, cooled, FORCES, image, pitch, push } from '../../src/env/lab/forces'
 import { BRING_FORCES } from '../../src/env/lab/forces-models'
@@ -118,7 +118,7 @@ describe('the physics table', () => {
   it('brings the magnet to the sample that it clings to', () => {
     const tester = new Group()
     const read = (property: string) => property === 'clings'
-    BRING_FORCES['sample-tester']!(tester, { read, on: () => ({}) })()
+    BRING_FORCES['sample-tester']!(tester, { read, on: () => ({}), everyFrame: () => {} })()
     tester.updateMatrixWorld(true)
     const magnet = tester.children.at(-1)!.children.at(-1)!
     const box = new Box3().setFromObject(magnet)
@@ -128,12 +128,45 @@ describe('the physics table', () => {
     expect(box.max.y).toBeGreaterThan(0.065)
   })
 
+  it('plucks the string after each change, and lets it rest without motion', () => {
+    const world = table(material('string-box'))
+    const object = new Group()
+    let move = (_delta: number, _still: boolean) => {}
+    const draw = BRING_FORCES['string-box']!(object, {
+      read: (property) => world.value('string-box', property),
+      on: () => undefined,
+      everyFrame: (step) => (move = step),
+    })
+    /** How often it goes from one side to the other in two seconds. */
+    const turns = (length: number, still = false) => {
+      world.set('string-box', 'length', length)
+      draw()
+      const bends = Array.from({ length: 200 }, () => {
+        move(0.01, still)
+        let bend = 0
+        object.traverse((part) => {
+          if (part instanceof Mesh && part.morphTargetInfluences) bend = part.morphTargetInfluences[0]!
+        })
+        return bend
+      })
+      return bends.filter((bend, i) => i > 0 && bend * bends[i - 1]! < 0).length
+    }
+    draw()
+    expect(turns(20)).toBeGreaterThan(2 * turns(60))
+    expect(turns(60)).toBeGreaterThan(4)
+    expect(turns(25, true)).toBe(0)
+  })
+
   it('never keeps a result under the name of a setting, and draws from end to end', () => {
     const world = table(...Object.keys(FORCES).map((equipment) => material(equipment)))
     for (const [equipment, bring] of Object.entries(BRING_FORCES)) {
       const { controls = [] } = world.thing(equipment)
       const object = new Group()
-      const draw = bring(object, { read: (property) => world.value(equipment, property), on: () => ({}) })
+      const draw = bring(object, {
+        read: (property) => world.value(equipment, property),
+        on: () => ({}),
+        everyFrame: () => {},
+      })
       for (const end of ['min', 'max'] as const) {
         for (const control of controls) {
           if (control.type !== 'number') continue

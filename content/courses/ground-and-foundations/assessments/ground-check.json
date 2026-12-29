@@ -1,0 +1,391 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "ground-check",
+  "minutes": 35,
+  "title": "Show what you can do",
+  "summary": "Nine questions about soil, water in the ground, walls and dams, and one task at the soil box.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-void",
+      "type": "numeric",
+      "skills": ["engineering.civil.soil"],
+      "prompt": "A sample of clay has grains of 250 cm³ and gaps of 300 cm³. How large is its void ratio?",
+      "answer": 1.2,
+      "hints": [
+        {
+          "text": "Gaps divided by grains.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$300 \\div 250 = 1.2$. It may be larger than 1.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 0.83,
+          "feedback": "Divide the other way around."
+        },
+        {
+          "answer": 0.833,
+          "feedback": "Divide the other way around."
+        },
+        {
+          "answer": 0.55,
+          "feedback": "This compares with the whole."
+        },
+        {
+          "answer": 0.545,
+          "feedback": "This compares with the whole."
+        }
+      ]
+    },
+    {
+      "id": "check-grains",
+      "type": "numeric",
+      "skills": ["engineering.civil.soil"],
+      "prompt": "The ground is full of water up to the top, and has 20 kN/m³. How large is the effective stress 7 m deep, in kPa? Round to one decimal place.",
+      "answer": 71.3,
+      "unit": "kPa",
+      "hints": [
+        {
+          "text": "Take the pressure of the water away.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$140 - 7 \\times 9.81 = 71.3$ kPa.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 140,
+          "feedback": "This is the whole stress."
+        },
+        {
+          "answer": 68.7,
+          "feedback": "This is the pressure of the water."
+        }
+      ],
+      "tolerance": 0.06
+    },
+    {
+      "id": "check-years",
+      "type": "numeric",
+      "skills": ["engineering.civil.soil"],
+      "prompt": "A layer of clay is 8 m thick, and water can leave it at the top and at the bottom. A thin sample of the same clay, 2 cm thick, also drains on both sides. It needs 1 hour. How many *days* does the layer need? Round to the nearest 100 days.",
+      "answer": 6700,
+      "unit": "days",
+      "hints": [
+        {
+          "text": "How many times as long is the way? The time goes with its square.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The way is 400 times as long, so it takes 160,000 hours. $160{,}000 \\div 24 = 6{,}667$ days. That is 18 years.",
+      "difficulty": 3.7,
+      "mistakes": [
+        {
+          "answer": 17,
+          "feedback": "The time grows with the *square* of the way."
+        },
+        {
+          "answer": 160000,
+          "feedback": "This is in hours."
+        }
+      ],
+      "tolerance": 40
+    },
+    {
+      "id": "check-gaps",
+      "type": "choice",
+      "skills": ["engineering.civil.groundwater"],
+      "prompt": "Clay has more gaps than sand. Why does it let less water through?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its gaps are full of air.",
+          "feedback": "They can be full of water, and it still hardly moves."
+        },
+        {
+          "id": "b",
+          "text": "Its gaps are tiny."
+        },
+        {
+          "id": "c",
+          "text": "Its grains drink the water.",
+          "feedback": "The water gets through, but very slowly."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is it like in a very thin straw?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In tiny gaps, water rubs along many walls.",
+      "difficulty": 2.7,
+      "sources": ["water"]
+    },
+    {
+      "id": "check-days",
+      "type": "numeric",
+      "skills": ["engineering.civil.groundwater"],
+      "prompt": "Rain washes fertilizer from a field into sand with $k = 25$ m a day. The fertilizer moves with the water. The water table falls by 3 m over 500 m, and 30% of the sand is gaps. How many days does the fertilizer need for 100 m?",
+      "answer": 200,
+      "unit": "days",
+      "hints": [
+        {
+          "text": "First find the speed in the gaps.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$i = 0.006$. $v = 25 \\times 0.006 \\div 0.3 = 0.5$ m a day.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 667,
+          "feedback": "The water goes only through the gaps."
+        },
+        {
+          "answer": 666.7,
+          "feedback": "The water goes only through the gaps."
+        },
+        {
+          "answer": 2222,
+          "feedback": "Divide by the 0.3 to get the speed."
+        }
+      ]
+    },
+    {
+      "id": "check-core",
+      "type": "numeric",
+      "skills": ["engineering.civil.groundwater"],
+      "prompt": "The core of a dam should let through only a quarter of the water. The lake stays as it is. How many times as thick must you make the core, if you also find clay with half the $k$?",
+      "answer": 2,
+      "hints": [
+        {
+          "text": "What does the better clay do on its own?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Half the $k$ gives half of the flow. The thickness must give the other half.",
+      "difficulty": 3.7,
+      "mistakes": [
+        {
+          "answer": 4,
+          "feedback": "The better clay does a part of the job."
+        },
+        {
+          "answer": 8,
+          "feedback": "The better clay makes the core thinner, not thicker."
+        }
+      ]
+    },
+    {
+      "id": "check-footing",
+      "type": "numeric",
+      "skills": ["engineering.civil.foundations-dams"],
+      "prompt": "A house presses 180 kN on each meter of its footing. The ground may carry 150 kPa. How many meters wide must the footing be at least?",
+      "answer": 1.2,
+      "unit": "m",
+      "hints": [
+        {
+          "text": "Pressure is force divided by area.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$180 \\div 150 = 1.2$ m.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 0.83,
+          "feedback": "Divide the other way around."
+        },
+        {
+          "answer": 0.833,
+          "feedback": "Divide the other way around."
+        }
+      ],
+      "tolerance": 0.001
+    },
+    {
+      "id": "check-slide",
+      "type": "numeric",
+      "skills": ["engineering.civil.foundations-dams"],
+      "prompt": "Dry gravel with 20 kN/m³ stands 5 m high behind a wall. $K_a$ is 0.25. The weight on the foot is 300 kN for each meter, and the friction below it is 0.5. How large is the safety against sliding?",
+      "answer": 2.4,
+      "hints": [
+        {
+          "text": "First find the push.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$P = \\frac{1}{2} \\times 0.25 \\times 20 \\times 25 = 62.5$ kN. $150 \\div 62.5 = 2.4$.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 4.8,
+          "feedback": "You left out the friction."
+        },
+        {
+          "answer": 1.2,
+          "feedback": "The push is a triangle, so take half."
+        },
+        {
+          "answer": 0.42,
+          "feedback": "Divide what holds by what pushes."
+        },
+        {
+          "answer": 12,
+          "feedback": "The height counts with its square."
+        }
+      ],
+      "tolerance": 0.01
+    },
+    {
+      "id": "check-levee",
+      "type": "numeric",
+      "skills": ["engineering.civil.foundations-dams"],
+      "prompt": "A levee must have a safety of 1.5 on its dry slope. You can get sand with 30°, or gravel with 38°. How many meters less does the slope of *gravel* go out, for each meter up? Round to two decimal places.",
+      "answer": 0.68,
+      "unit": "m",
+      "hints": [
+        {
+          "text": "Work out both slopes.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Sand: $1.5 \\div \\tan 30° = 2.60$. Gravel: $1.5 \\div \\tan 38° = 1.92$. The difference is 0.68 m.",
+      "difficulty": 3.7,
+      "mistakes": [
+        {
+          "answer": 1.92,
+          "feedback": "This is the slope of gravel. Take it away from that of sand."
+        },
+        {
+          "answer": 2.6,
+          "feedback": "This is the slope of sand."
+        },
+        {
+          "answer": 0.45,
+          "feedback": "Do not leave out the safety of 1.5."
+        }
+      ],
+      "tolerance": 0.011
+    },
+    {
+      "id": "check-fix",
+      "type": "task",
+      "skills": ["engineering.civil.groundwater", "engineering.civil.foundations-dams"],
+      "prompt": "Look into the dam and give a wall a foot, with no hints.",
+      "explanation": "In the model, all water that gets through the dam comes out in the measuring box. With 2.1 m, the safety against sliding is 1.55, and against tipping 2.36. With 2.0 m, sliding has only 1.48.",
+      "difficulty": 3.2,
+      "points": 3,
+      "goal": "Make the model transparent. Look closely at the part that shows how much water gets through the dam. Then go to the soil box. It holds back 4 m of sand, and its drain works. Paving will lie on top for good. Put its load of 10 kPa on the soil. Find the narrowest foot with a safety of at least 1.5 against sliding and 2 against tipping. Read the safety against sliding.",
+      "materials": [
+        {
+          "id": "test-dam",
+          "name": "Dam model",
+          "equipment": "study-model",
+          "model": "earth-dam"
+        },
+        {
+          "id": "test-logger",
+          "name": "Data logger",
+          "equipment": "data-logger"
+        },
+        {
+          "id": "test-wall",
+          "name": "Soil box",
+          "equipment": "soil-box",
+          "values": {
+            "soil": 1,
+            "height": 4
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the model transparent.",
+              "action": "set",
+              "target": "test-dam",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of the settings of the model."
+            },
+            {
+              "id": "t-box",
+              "instruction": "Look closely at the part that shows how much water gets through the dam.",
+              "action": "inspect",
+              "target": "test-dam-measuring-box",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It stands at the foot of the dam, on the side of the valley.",
+              "find": true
+            }
+          ]
+        },
+        {
+          "id": "size-stage",
+          "title": "Give it a foot",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-load",
+              "instruction": "Put a load of 10 kPa on top.",
+              "action": "set",
+              "target": "test-wall",
+              "check": {
+                "type": "range",
+                "property": "top-load",
+                "min": 10,
+                "max": 10
+              },
+              "feedback": "The load on top must be 10 kPa."
+            },
+            {
+              "id": "t-foot",
+              "instruction": "Find the narrowest foot with a safety of at least 1.5 against sliding and 2 against tipping.",
+              "action": "set",
+              "target": "test-wall",
+              "check": {
+                "type": "range",
+                "property": "base",
+                "min": 2.1,
+                "max": 2.1
+              },
+              "feedback": "Go up or down by 0.1 m, and watch both numbers."
+            },
+            {
+              "id": "t-read",
+              "instruction": "Read the safety against sliding with the data logger.",
+              "action": "measure",
+              "target": "test-wall",
+              "with": "test-logger",
+              "check": {
+                "type": "range",
+                "property": "sliding",
+                "min": 1.5,
+                "max": 1.6
+              },
+              "feedback": "The safety against sliding must be 1.5 or a bit more."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

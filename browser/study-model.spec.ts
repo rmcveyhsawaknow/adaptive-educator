@@ -195,6 +195,101 @@ test('a label picks its part, and a step has a close-up', async ({ page }) => {
   await expect(page.locator('.study-close-up')).toBeHidden()
 })
 
+test('the close-up goes away with the model, and comes back with it', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page, 'room=workshop')
+  const stage = page.locator('#stage')
+  const go = (to: string) => page.evaluate((to) => window.study.world.perform(`travel:${to}`), to)
+  const [stand, other] = await page.evaluate(() => {
+    const { station, stations } = window.study.world
+    return [station, stations.find(({ id }) => id !== station)!.id]
+  })
+  await go(other)
+  await expect(page.locator('.study-cover')).toBeHidden()
+  await page.evaluate(() => new Promise((done) => setTimeout(done, 300)))
+  const before = await stage.screenshot()
+  await go(stand)
+  await page.evaluate(() => {
+    window.study.world.perform('choose.view.cutaway:thing')
+    window.study.world.set('thing', 'step', 1)
+  })
+  const copy = page.locator('.study-close-up canvas:not([hidden])')
+  await expect(copy).toBeVisible()
+  // The learner leaves right after a change, while the close-up is still drawn in each frame.
+  await page.evaluate(async (to) => {
+    const frame = () => new Promise(requestAnimationFrame)
+    window.study.world.set('thing', 'step', 0)
+    await frame()
+    await frame()
+    window.study.world.set('thing', 'step', 1)
+    await frame()
+    await frame()
+    window.study.world.perform(`travel:${to}`)
+  }, other)
+  await expect(page.locator('.study-close-up')).toBeHidden()
+  // The square was in the picture of the room itself, not in the page over it.
+  await expect.poll(async () => (await stage.screenshot()).equals(before)).toBe(true)
+  await go(stand)
+  await expect(copy).toBeVisible()
+})
+
+test('the buttons look at the model from higher up and lower down', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page, 'room=workshop')
+  // A label may stay on the side where it was.
+  await page.addStyleTag({ content: '.study-labels { visibility: hidden }' })
+  const picture = () => page.locator('#stage').screenshot()
+  const press = async (name: string) => {
+    await page.getByRole('button', { name }).click()
+    // Without the outline of the button, which the picture would show.
+    await page.evaluate(() => (document.activeElement as HTMLElement).blur())
+    await page.mouse.move(5, 5)
+    await page.evaluate(() => new Promise((done) => setTimeout(done, 1000)))
+  }
+  await press('Turn the model back to the front')
+  const first = await picture()
+  await press('Look at the model from higher up')
+  expect((await picture()).equals(first)).toBe(false)
+  await press('Look at the model from lower down')
+  expect((await picture()).equals(first)).toBe(true)
+})
+
+test('a model can be seen from higher up at first', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const pictures: Buffer[] = []
+  for (const tilt of [0.2, 0.2 + Math.PI / 12]) {
+    await open(page, `room=workshop&tilt=${tilt}`)
+    await page.addStyleTag({ content: '.study-labels { visibility: hidden }' })
+    // One press down from the second place is the first.
+    if (pictures.length) {
+      await page.getByRole('button', { name: 'Look at the model from lower down' }).click()
+      await page.evaluate(() => (document.activeElement as HTMLElement).blur())
+    }
+    await page.mouse.move(5, 5)
+    await page.evaluate(() => new Promise((done) => setTimeout(done, 1000)))
+    pictures.push(await page.locator('#stage').screenshot())
+  }
+  expect(pictures[1].equals(pictures[0])).toBe(true)
+})
+
+test('the lamp in front of a model goes back to its room, and new lamps are taken too', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page, 'room=study-nook')
+  const stage = page.locator('#stage')
+  const go = async (to: string) => {
+    await page.evaluate((to) => window.study.world.perform(`travel:${to}`), to)
+    await page.evaluate(() => new Promise((done) => setTimeout(done, 1000)))
+    return stage.screenshot()
+  }
+  await page.addStyleTag({ content: '.study-labels { visibility: hidden }' })
+  const stand = await page.evaluate(() => window.study.world.station)
+  const [chair, model] = [await go('chair'), await go(stand)]
+  expect((await go('chair')).equals(chair)).toBe(true)
+  expect((await go(stand)).equals(model)).toBe(true)
+})
+
 test('the 2D mode has a picture for the view and the step', async ({ page }) => {
   await open(page, 'room=museum&flat')
   const picture = page.locator('.flat-study img')

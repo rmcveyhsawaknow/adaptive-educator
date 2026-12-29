@@ -234,6 +234,14 @@ const procedureStepSchema = z.strictObject({
     .boolean()
     .optional()
     .describe('Finding the right thing is the task, so the room never points at the target'),
+  also: z
+    .array(id)
+    .min(1)
+    .refine(uniqueValues, 'The same thing is listed twice')
+    .optional()
+    .describe(
+      'Other things that are right as well when a look finds the target, such as the trees in a park',
+    ),
 })
 
 const hazardSchema = z.strictObject({
@@ -949,6 +957,12 @@ export const modelSchema = z
         removes: label.max(60).describe('What is cut away, in words, such as "the front half"'),
       })
       .describe('The cut of the cutaway view'),
+    tilt: z
+      .number()
+      .min(0)
+      .max(1.2)
+      .optional()
+      .describe('From how far above the learner looks at it at first, in radians. 0.2 unless set'),
     layers: z
       .array(
         z.strictObject({

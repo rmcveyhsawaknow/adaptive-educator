@@ -25,4 +25,6 @@ Each room has a quiet background sound, and what a learner does has a sound of i
 - The room gets quieter while something is read aloud and during an assessment. Birds, pages and steps that come by themselves stay out then.
 - It stops when the page is hidden, on screens without a room, and where the room is only a picture, such as the home screen.
 
+The string of the string box is plucked shortly after a setting has changed, at its own pitch, and the caption names it.
+
 To give a tool a sound, add it to `TOOLS`. A new room needs an entry in `AMBIENCE`. `browser/sound.spec.ts` measures how loud every sound is.

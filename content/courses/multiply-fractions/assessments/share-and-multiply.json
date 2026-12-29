@@ -1,13 +1,45 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "share-and-multiply",
-  "minutes": 20,
+  "minutes": 22,
   "title": "Show what you can do",
-  "summary": "Fifteen questions on multiplying, sharing and dividing fractions, and on line plots.",
+  "summary": "Seventeen questions on multiplying, sharing and dividing fractions, and on line plots.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "multiply-whole",
+      "title": "Fractions many times",
+      "domains": ["math.fractions.multiply-whole"],
+      "floor": 0.15
+    },
+    {
+      "id": "line-plots",
+      "title": "Line plots",
+      "domains": ["math.data.line-plots"],
+      "floor": 0.25
+    },
+    {
+      "id": "as-division",
+      "title": "Fair shares",
+      "domains": ["math.fractions.as-division"],
+      "floor": 0.25
+    },
+    {
+      "id": "multiply",
+      "title": "A part of a part",
+      "domains": ["math.fractions.multiply"],
+      "floor": 0.15
+    },
+    {
+      "id": "divide-unit",
+      "title": "How many fit",
+      "domains": ["math.fractions.divide-unit"],
+      "floor": 0.25
+    }
+  ],
   "items": [
     {
       "id": "check-drums",
@@ -89,6 +121,41 @@
       ],
       "explanation": "4 times 3 fifths is 12 fifths. That is 12 pieces of one fifth.",
       "difficulty": -0.1
+    },
+    {
+      "id": "check-equal-products",
+      "type": "multi",
+      "skills": ["math.fractions.multiply-whole"],
+      "prompt": "Which ones are equal to 3 × $\\frac{4}{5}$? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{4}{5}$ + $\\frac{4}{5}$ + $\\frac{4}{5}$"
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{12}{15}$",
+          "feedback": "Only the top is multiplied by 3. The parts stay fifths."
+        },
+        {
+          "id": "c",
+          "text": "12 × $\\frac{1}{5}$"
+        },
+        {
+          "id": "d",
+          "text": "$\\frac{7}{5}$",
+          "feedback": "You added 3 and 4. Take 4 fifths three times."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "How many fifths are there in all?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3 × 4 fifths are 12 fifths. The sum and 12 × $\\frac{1}{5}$ both make 12 fifths.",
+      "difficulty": -0.4
     },
     {
       "id": "check-plot-count",
@@ -286,6 +353,31 @@
         {
           "answer": "3/8",
           "feedback": "You added the tops and the bottoms. “Of” means times here."
+        }
+      ]
+    },
+    {
+      "id": "check-of-a-number",
+      "type": "numeric",
+      "skills": ["math.fractions.multiply"],
+      "prompt": "A farm has 40 hens. $\\frac{3}{5}$ of them are brown. How many hens are brown?",
+      "answer": 24,
+      "hints": [
+        {
+          "text": "How many hens are in one fifth?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "40 hens in 5 equal groups are 8 in each group. 3 groups are 24.",
+      "difficulty": -0.4,
+      "mistakes": [
+        {
+          "answer": 8,
+          "feedback": "That is one fifth of the hens. Take 3 fifths."
+        },
+        {
+          "answer": 37,
+          "feedback": "You took 3 away. Take 3 fifths of 40."
         }
       ]
     },

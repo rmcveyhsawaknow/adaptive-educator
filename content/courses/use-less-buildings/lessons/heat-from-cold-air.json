@@ -1,0 +1,314 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "heat-from-cold-air",
+  "title": "Heat from cold air",
+  "summary": "Cut a heat pump open, and follow the heat from the cold outside into the warm room.",
+  "skills": ["science.energy-systems.heat-pumps"],
+  "modalities": ["read", "watch"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A refrigerator, turned around",
+      "body": "Heat flows from warm to cold, never the other way by itself. Still, there is a machine in your kitchen that carries heat out of a cold box into a warm room: the refrigerator. Now think of one that cools the *outdoors* and warms your house. This is a **heat pump**. How can it get heat out of air at 35 °F?"
+    },
+    {
+      "id": "take",
+      "type": "scene",
+      "title": "Take",
+      "cue": "show",
+      "target": "outdoor-coil",
+      "model": "heat-pump",
+      "view": "cutaway",
+      "step": "take",
+      "body": "The secret is a liquid that boils in the cold: the **refrigerant**. In the outdoor coil, it is even colder than the winter air. So heat flows from the air *into* it, all by itself. The refrigerant boils and takes this heat along as vapor.",
+      "sources": ["nrcan-hp"]
+    },
+    {
+      "id": "squeeze",
+      "type": "scene",
+      "title": "Squeeze",
+      "cue": "show",
+      "target": "scrolls",
+      "model": "heat-pump",
+      "view": "cutaway",
+      "step": "squeeze",
+      "body": "Now a **compressor** squeezes the vapor. In this one, a yellow spiral circles inside a blue one and pushes pockets of vapor toward the middle. The pressure rises, and so does the temperature. This is the step that needs electric power.",
+      "sources": ["doe-hp"]
+    },
+    {
+      "id": "give",
+      "type": "scene",
+      "title": "Give",
+      "cue": "show",
+      "target": "indoor-coil",
+      "model": "heat-pump",
+      "view": "cutaway",
+      "step": "give",
+      "body": "The vapor is now warmer than the room. So heat flows from *it* into the room, again by itself. As it loses heat, the vapor turns to liquid. The heat from outside comes out here, and the energy of the motor with it.",
+      "sources": ["nrcan-hp"]
+    },
+    {
+      "id": "let-go",
+      "type": "scene",
+      "title": "Let go",
+      "cue": "show",
+      "target": "expansion-valve",
+      "model": "heat-pump",
+      "view": "cutaway",
+      "step": "let-go",
+      "body": "Last, the liquid passes a tiny hole, the **expansion valve**. After it, the pressure is low, and the refrigerant turns very cold. It can take up heat again.",
+      "sources": ["nrcan-hp"]
+    },
+    {
+      "id": "turn",
+      "type": "scene",
+      "title": "Turn",
+      "cue": "show",
+      "target": "reversing-valve",
+      "model": "heat-pump",
+      "view": "cutaway",
+      "step": "turn",
+      "body": "In summer, the same machine cools the house. The **reversing valve** sends the hot vapor to the outdoor coil first. Then heat goes from the room to the garden. An air conditioner does the same, but it can’t turn around.",
+      "sources": ["doe-hp"]
+    },
+    {
+      "id": "flows",
+      "type": "image",
+      "title": "Where the 8 comes from",
+      "image": {
+        "src": "media/flows.svg",
+        "alt": "Two arrows enter a heat pump: 5 kilowatts of heat from outside and 3 kilowatts of power from the outlet. One arrow leaves it: 8 kilowatts of heat to the room."
+      },
+      "body": "At 35 °F, the model gives 8 kilowatts of heat for 3 kilowatts of power. A heat pump does not *make* 8 kilowatts out of 3. It *moves* 5 and adds the 3 from the outlet. No energy comes from nothing. An electric heater of 3 kilowatts gives 3 kilowatts of heat, and no more. (The numbers are made up.)",
+      "sources": ["doe-hp"]
+    },
+    {
+      "id": "cop",
+      "type": "text",
+      "title": "One number for the machine",
+      "body": "The **coefficient of performance**, or COP, tells how good the machine is at the moment:\n\n*COP = heat for the room ÷ electric power*\n\nHere it is 8 ÷ 3 = 2.7. Real heat pumps that take heat from the air reach about 2.0 to 5.4 at 46 °F (8 °C).",
+      "sources": ["nrcan-hp"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A heat pump gives 9 kilowatts of heat and uses 2.5 kilowatts of power. What is its COP, and how much heat comes from outside?",
+      "work": ["COP: 9 ÷ 2.5 = 3.6.", "From outside: 9 − 2.5 = 6.5 kilowatts."],
+      "answer": "The COP is 3.6. 6.5 of the 9 kilowatts come from the cold air, for free."
+    },
+    {
+      "id": "try-loop",
+      "type": "check",
+      "title": "Around the loop",
+      "item": {
+        "id": "order-loop",
+        "type": "order",
+        "skills": ["science.energy-systems.heat-pumps"],
+        "prompt": "Put the way of the refrigerant in order. Start in the outdoor coil.",
+        "entries": [
+          {
+            "id": "boil",
+            "text": "It boils and takes up heat from the air."
+          },
+          {
+            "id": "press",
+            "text": "It is squeezed and gets hot."
+          },
+          {
+            "id": "liquid",
+            "text": "It turns to liquid and gives heat to the room."
+          },
+          {
+            "id": "drop",
+            "text": "It passes a tiny hole and gets very cold."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Where does the vapor go before it can warm the room?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Then it is back in the outdoor coil.",
+        "difficulty": 2.9,
+        "sources": ["nrcan-hp"]
+      },
+      "others": [
+        {
+          "id": "cold-air",
+          "type": "choice",
+          "skills": ["science.energy-systems.heat-pumps"],
+          "prompt": "Why can heat flow from air at 20 °F into the refrigerant?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The fan pushes the heat into the pipe.",
+              "feedback": "The fan only brings more air."
+            },
+            {
+              "id": "b",
+              "text": "Air has no heat at 20 °F, so nothing has to flow.",
+              "feedback": "It still holds a lot of heat."
+            },
+            {
+              "id": "c",
+              "text": "The refrigerant is even colder than the air."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which of the two is colder?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Heat always goes from the warmer to the colder thing.",
+          "difficulty": 2.4,
+          "sources": ["nrcan-hp"]
+        },
+        {
+          "id": "no-valve",
+          "type": "choice",
+          "skills": ["science.energy-systems.heat-pumps"],
+          "prompt": "What would happen if the hole in the expansion valve were as wide as the pipe?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The pressure would hardly fall, so the refrigerant would stay warm."
+            },
+            {
+              "id": "b",
+              "text": "More heat would be picked up from the air, because more liquid could flow.",
+              "feedback": "It could not pick up heat if it is warmer than the air."
+            },
+            {
+              "id": "c",
+              "text": "Nothing, because the compressor does all the work.",
+              "feedback": "The compressor needs something to push against."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What makes the refrigerant cold?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The narrow hole keeps the high side and the low side apart.",
+          "difficulty": 3.4,
+          "sources": ["nrcan-hp"]
+        }
+      ]
+    },
+    {
+      "id": "try-cop",
+      "type": "check",
+      "title": "How good is it?",
+      "item": {
+        "id": "cop-one",
+        "type": "numeric",
+        "skills": ["science.energy-systems.heat-pumps"],
+        "prompt": "A heat pump gives 12 kilowatts of heat. 8 of them come from outside. What is its COP?",
+        "answer": 3,
+        "hints": [
+          {
+            "text": "How much power does it take from the outlet?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The power is 12 − 8 = 4 kilowatts, and 12 ÷ 4 = 3.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 1.5,
+            "feedback": "Divide by the power, and not by the heat from outside."
+          },
+          {
+            "answer": 2,
+            "feedback": "Divide all the heat for the room by the power."
+          },
+          {
+            "answer": 4,
+            "feedback": "This is the power. Now find the COP."
+          },
+          {
+            "answer": 0.33,
+            "feedback": "It is the other way around."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "three-hundred",
+          "type": "choice",
+          "skills": ["science.energy-systems.heat-pumps"],
+          "prompt": "An ad says: “This heat pump is 300% efficient.” What does it mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It makes three times as much energy as it takes from the outlet.",
+              "feedback": "It moves heat. It makes no energy."
+            },
+            {
+              "id": "b",
+              "text": "It gives three units of heat for each unit of electricity."
+            },
+            {
+              "id": "c",
+              "text": "It heats three rooms with the power for one.",
+              "feedback": "The number says nothing about rooms."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where does the rest of the heat come from?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two of the three units come from outside. People prefer to say “a COP of 3”.",
+          "difficulty": 2.4,
+          "sources": ["doe-hp"]
+        },
+        {
+          "id": "power-need",
+          "type": "numeric",
+          "skills": ["science.energy-systems.heat-pumps"],
+          "prompt": "A heat pump has a COP of 4. It takes 9 kilowatts of heat from outside. How many kilowatts of power does it use?",
+          "answer": 3,
+          "unit": "kW",
+          "hints": [
+            {
+              "text": "For each unit of power, how many units come from outside?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Of 4 units of heat, 3 come from outside and 1 from the outlet. 9 ÷ 3 = 3.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 2.25,
+              "feedback": "Only 3 of the 4 units come from outside."
+            },
+            {
+              "answer": 36,
+              "feedback": "Divide, and do not multiply."
+            },
+            {
+              "answer": 12,
+              "feedback": "This is the heat for the room."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “How much it gives”. What happens on the coldest night of the year? And is it cheaper than gas?"
+    }
+  ]
+}

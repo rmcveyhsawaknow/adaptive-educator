@@ -175,6 +175,7 @@ describe('the discovery table', () => {
       const draw = bring(object, {
         read: (property) => world.value(equipment, property),
         on: () => ({}),
+        everyFrame: () => {},
       })
       for (const end of ['min', 'max'] as const) {
         for (const control of world.thing(equipment).controls!)

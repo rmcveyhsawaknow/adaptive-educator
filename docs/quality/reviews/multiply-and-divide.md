@@ -1,7 +1,7 @@
 # Review of Multiply and divide
 
 - Verdict: passed
-- Fingerprint: 3ffb84bda737b436
+- Fingerprint: 9ac0acfd9aacfa44
 - Reviewed: 2026-12-27
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -23,12 +23,11 @@
 ## Found and fixed
 
 | Place | What was wrong | Level | Fixed in |
-| --- | --- | --- | --- |
+| ----- | -------------- | ----- | -------- |
 
 ## Not checked
 
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
-- In `times-as-long`, a card counts as done when a wrong strip still lies beside the right one. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/214#issuecomment-8133511260).
 - Knowing the tables from memory takes daily practice. The course suggests it and cannot check it.
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
@@ -36,3 +35,4 @@
 ## Later changes
 
 - 2026-12-28: `course.json` now gives the reason why the course has no study model, which is right, and names two people who use what the course teaches. Both fit the course.
+- 2026-12-29: Rechecked by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person: the lab “Fill the trays” ends with a look at all five trays, and sends the learner back when a group was broken up. In “How many times as long?” a wrong strip must come off the card, and the lab no longer points at the right one. New: a floor for each skill, a question with two right answers, a story problem with two steps, and two model answers. Every number was worked out again, and the wrong moves were tried. Each lesson, lab and task was played to the end in 3D and in flat view with the keyboard.

@@ -1,13 +1,39 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-your-times",
-  "minutes": 14,
+  "minutes": 15,
   "title": "Show what you can do",
-  "summary": "Thirteen questions on equal groups, times tables, stories and “times as many”.",
+  "summary": "Fourteen questions on equal groups, times tables, stories and “times as many”.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "multiply-meaning",
+      "title": "Equal groups",
+      "domains": ["math.operations.multiply-meaning"],
+      "floor": 0.15
+    },
+    {
+      "id": "times-tables",
+      "title": "Times tables",
+      "domains": ["math.operations.times-tables"],
+      "floor": 0.25
+    },
+    {
+      "id": "multiply-stories",
+      "title": "Stories",
+      "domains": ["math.operations.multiply-stories"],
+      "floor": 0.15
+    },
+    {
+      "id": "times-as-many",
+      "title": "Times as many",
+      "domains": ["math.operations.times-as-many"],
+      "floor": 0.25
+    }
+  ],
   "items": [
     {
       "id": "picture-to-times",
@@ -43,6 +69,41 @@
       ],
       "explanation": "There are 2 rows with 7 dots in each. That is 2 × 7 = 14.",
       "difficulty": -1.8
+    },
+    {
+      "id": "fits-four-by-six",
+      "type": "multi",
+      "skills": ["math.operations.multiply-meaning"],
+      "prompt": "4 plates have 6 grapes each. Which ones tell how many grapes there are? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "4 + 6",
+          "feedback": "That adds the plates to the grapes of one plate."
+        },
+        {
+          "id": "b",
+          "text": "6 + 6 + 6 + 6"
+        },
+        {
+          "id": "c",
+          "text": "6 + 4 + 6 + 4",
+          "feedback": "Each plate has 6 grapes. No plate has 4."
+        },
+        {
+          "id": "d",
+          "text": "4 × 6"
+        }
+      ],
+      "answers": ["b", "d"],
+      "hints": [
+        {
+          "text": "What is on each plate? How many plates are there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are 4 groups of 6. You can add 6 four times, or write 4 × 6.",
+      "difficulty": -1.3
     },
     {
       "id": "share-fifteen",

@@ -67,11 +67,11 @@
     "goal": { "$ref": "#/definitions/__schema3" },
     "materials": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema9" } },
     "stages": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema13" } },
-    "hazards": { "type": "array", "items": { "$ref": "#/definitions/__schema28" } },
+    "hazards": { "type": "array", "items": { "$ref": "#/definitions/__schema29" } },
     "guidance": {
       "minItems": 1,
       "type": "array",
-      "items": { "$ref": "#/definitions/__schema33" },
+      "items": { "$ref": "#/definitions/__schema34" },
       "description": "Levels the learner can work through, easiest first"
     },
     "rubric": {
@@ -80,10 +80,10 @@
         "weights": {
           "type": "object",
           "properties": {
-            "accuracy": { "$ref": "#/definitions/__schema34" },
-            "order": { "$ref": "#/definitions/__schema34" },
-            "safety": { "$ref": "#/definitions/__schema34" },
-            "time": { "$ref": "#/definitions/__schema34" }
+            "accuracy": { "$ref": "#/definitions/__schema35" },
+            "order": { "$ref": "#/definitions/__schema35" },
+            "safety": { "$ref": "#/definitions/__schema35" },
+            "time": { "$ref": "#/definitions/__schema35" }
           },
           "required": ["accuracy", "order", "safety", "time"],
           "additionalProperties": false
@@ -92,7 +92,7 @@
           "description": "Time a careful learner needs. Slower work only loses the time share",
           "allOf": [{ "$ref": "#/definitions/__schema7" }]
         },
-        "passScore": { "$ref": "#/definitions/__schema34" }
+        "passScore": { "$ref": "#/definitions/__schema35" }
       },
       "required": ["weights", "targetMinutes", "passScore"],
       "additionalProperties": false
@@ -233,6 +233,10 @@
         "find": {
           "description": "Finding the right thing is the task, so the room never points at the target",
           "allOf": [{ "$ref": "#/definitions/__schema27" }]
+        },
+        "also": {
+          "description": "Other things that are right as well when a look finds the target, such as the trees in a park",
+          "allOf": [{ "$ref": "#/definitions/__schema28" }]
         }
       },
       "required": ["id", "instruction", "action", "target", "check"],
@@ -303,7 +307,8 @@
       "additionalProperties": false
     },
     "__schema27": { "type": "boolean" },
-    "__schema28": {
+    "__schema28": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema1" } },
+    "__schema29": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema1" },
@@ -319,7 +324,7 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema29" },
+                "type": { "$ref": "#/definitions/__schema30" },
                 "step": { "$ref": "#/definitions/__schema1" },
                 "before": { "$ref": "#/definitions/__schema1" }
               },
@@ -330,7 +335,7 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema30" },
+                "type": { "$ref": "#/definitions/__schema31" },
                 "action": { "$ref": "#/definitions/__schema15" },
                 "target": { "$ref": "#/definitions/__schema1" }
               },
@@ -341,10 +346,10 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema31" },
+                "type": { "$ref": "#/definitions/__schema32" },
                 "target": { "$ref": "#/definitions/__schema1" },
                 "property": { "$ref": "#/definitions/__schema1" },
-                "max": { "$ref": "#/definitions/__schema32" }
+                "max": { "$ref": "#/definitions/__schema33" }
               },
               "required": ["type", "target", "property", "max"],
               "additionalProperties": false,
@@ -356,11 +361,11 @@
       "required": ["id", "name", "severity", "teaching", "rule"],
       "additionalProperties": false
     },
-    "__schema29": { "type": "string", "const": "require-before" },
-    "__schema30": { "type": "string", "const": "forbid" },
-    "__schema31": { "type": "string", "const": "limit" },
-    "__schema32": { "type": "number" },
-    "__schema33": { "type": "string", "enum": ["guided", "hinted", "independent"] },
-    "__schema34": { "type": "number", "minimum": 0, "maximum": 1 }
+    "__schema30": { "type": "string", "const": "require-before" },
+    "__schema31": { "type": "string", "const": "forbid" },
+    "__schema32": { "type": "string", "const": "limit" },
+    "__schema33": { "type": "number" },
+    "__schema34": { "type": "string", "enum": ["guided", "hinted", "independent"] },
+    "__schema35": { "type": "number", "minimum": 0, "maximum": 1 }
   }
 }

@@ -17,16 +17,37 @@ import {
 import type { LabAction } from '../../schema/content'
 import type { FrameInfo } from '../core/stage'
 import { GamepadReader, listen, type Command } from './input'
-import { shown as shownValue, type Action, type Outcome, type World } from './world'
+import { shown as shownValue, type Action, type Control, type Outcome, type World } from './world'
 
 /** Deeds that are done up close, and deeds that leave the learner where they are. */
 const WORK = new Set<LabAction>(['inspect', 'use', 'measure', 'mark'])
 const STILL = new Set<LabAction>(['set', 'switch-on', 'switch-off'])
 /** Meters from the eye to a small thing up close. */
 const NEAREST = 0.95
-/** How many settings fit in the bubble at once. */
-const MOST_SETTINGS = 1
-const settingsOf = (actions: Action[]) => [...new Set(actions.flatMap(({ adjusts }) => adjusts ?? []))]
+/** With more actions than this, the bubble shows one setting at a time. So it does with two settings of a number. */
+const MOST_ACTIONS = 6
+/** The setting that an action changes: a number, or a choice between options. */
+const settingOf = ({ id, adjusts, deed }: Action) =>
+  adjusts ?? (id.startsWith('choose.') ? deed.property : undefined)
+/** The settings of a thing, numbers first. */
+const settingsOf = (actions: Action[]) => [
+  ...new Set([
+    ...actions.flatMap(({ adjusts }) => adjusts ?? []),
+    ...actions.flatMap((a) => settingOf(a) ?? []),
+  ]),
+]
+/** Goes by the settings and not by what is on offer, which is one less at the end of a range. The menu would jump. */
+function isLong(actions: Action[], controls: readonly Control[] = []): boolean {
+  const settings = settingsOf(actions)
+  const own = controls.filter(({ property }) => settings.includes(property))
+  const count = own.map((control) => (control.type === 'choice' ? control.options.length - 1 : 2))
+  const others = actions.filter((action) => !settingOf(action)).length
+  return (
+    own.length > 1 &&
+    (own.filter(({ type }) => type === 'number').length > 1 ||
+      count.reduce((sum, n) => sum + n, others) > MOST_ACTIONS)
+  )
+}
 
 export interface StationView {
   /** Where the learner's eyes are, in world units (meters). */
@@ -276,7 +297,7 @@ export class InteractionView {
         const count = world.focus === null ? 0 : world.actionsFor(world.focus).length
         if (!count) return
         this.#choice = (this.#choice + 1) % count
-        this.#setting = world.actionsFor(world.focus!)[this.#choice].adjusts ?? this.#setting
+        this.#setting = settingOf(world.actionsFor(world.focus!)[this.#choice]) ?? this.#setting
         this.#fillBubble()
         this.#announce()
         return
@@ -355,9 +376,9 @@ export class InteractionView {
     // The setting that is shown. At the end of its range it stays there, and no other one moves in its place.
     const setting = subject === this.#world.focus ? this.#setting : settingsOf(actions)[0]
     const step = actions.find(({ id, adjusts }) => adjusts === setting && id.startsWith(`${direction}.`))
-    if (setting && !step) return
-    const options = actions.filter(({ id }) => id.startsWith('choose.'))
-    return step ?? options.at(direction === 'raise' ? 0 : -1)
+    if (step || setting === undefined) return step
+    const options = actions.filter((action) => !action.adjusts && settingOf(action) === setting)
+    return options.at(direction === 'raise' ? 0 : -1)
   }
 
   #announce() {
@@ -448,11 +469,21 @@ export class InteractionView {
     if (outcome || focus !== this.#outlined) {
       const actions = focus ? this.#world.actionsFor(focus) : []
       const settings = settingsOf(actions)
+      const { deed } = outcome ?? {}
+      // Also when it was changed in the list beside the picture.
+      if (deed?.action === 'set' && deed.target === focus) this.#setting = deed.property
       if (!settings.includes(this.#setting!)) this.#setting = settings[0]
       // Someone who turns a setting up usually wants to turn it up again.
-      const again = outcome?.deed.action === 'set' ? actions.findIndex(({ id }) => id === this.#kept) : -1
-      const first = actions.findIndex(({ adjusts }) => !adjusts || adjusts === this.#setting)
-      this.#choice = Math.max(0, again === -1 ? first : again)
+      const isPaged = settings.length > 0 && isLong(actions, this.#world.thing(focus!).controls)
+      const isShown = (action: Action) => !isPaged || [undefined, this.#setting].includes(settingOf(action))
+      const again =
+        deed?.action === 'set' ? actions.findIndex((a) => a.id === this.#kept && isShown(a)) : -1
+      // The option that was chosen is not on offer any more, but the learner stays at its setting.
+      const same = actions.findIndex((action) => settingOf(action) === this.#setting)
+      this.#choice = Math.max(
+        0,
+        again !== -1 ? again : deed?.action === 'set' ? same : actions.findIndex(isShown),
+      )
     }
     this.#fillBubble()
     this.#outline(this.#world.focus)
@@ -528,44 +559,50 @@ export class InteractionView {
       return button
     }
     // With many settings the list would cover the thing, so it shows one setting at a time.
-    const settings = settingsOf(actions)
-    const { controls = [] } = settings.length ? this.#world.thing(focus) : {}
-    const now =
-      settings.length > MOST_SETTINGS
-        ? controls.find((control) => control.type === 'number' && control.property === this.#setting)
-        : undefined
+    const { controls = [] } = settingsOf(actions).length ? this.#world.thing(focus) : {}
+    const pages = isLong(actions, controls) ? settingsOf(actions) : []
+    const now = controls.find(({ property }) => pages.includes(property) && property === this.#setting)
     this.#bubble.classList.toggle('is-short', now !== undefined)
-    if (now?.type === 'number')
-      title.textContent = `${this.#nameOf(focus)}: ${now.name} ${shownValue(now, Number(this.#world.value(focus, now.property)))}`
-    const buttons = actions.flatMap(({ id, label, adjusts, deed }, i) => {
-      if (now && adjusts && adjusts !== now.property) return []
-      const short =
-        now?.type === 'number' && adjusts
-          ? `${id.startsWith('raise.') ? 'Raise' : 'Lower'} to ${shownValue(now, Number(deed.value))}`
-          : label
+    if (now) title.textContent = `${this.#nameOf(focus)}: ${now.name} ${this.#shown(focus, now)}`
+    const buttons = actions.flatMap((action, i) => {
+      const { id, label, deed } = action
+      const setting = settingOf(action)
+      if (now && setting && setting !== now.property) return []
+      let short = label
+      if (setting && now?.type === 'number')
+        short = `${id.startsWith('raise.') ? 'Raise' : 'Lower'} to ${shownValue(now, Number(deed.value))}`
+      if (setting && now?.type === 'choice')
+        short = now.options.find(({ value }) => value === deed.value)!.label
       const button = make(short, () => {
         // The setting that was pressed is the one to go on with.
         this.#choice = i
         this.#kept = id
-        this.#setting = adjusts ?? this.#setting
+        this.#setting = setting ?? this.#setting
         this.#world.perform(id)
       })
       button.classList.toggle('is-chosen', i === this.#choice)
       return [button]
     })
     if (now) {
-      const next = settings[(settings.indexOf(now.property) + 1) % settings.length]
+      const next = pages[(pages.indexOf(now.property) + 1) % pages.length]
       const control = controls.find(({ property }) => property === next)
       buttons.push(
         make(`Next: ${control!.name}`, () => {
           this.#setting = next
-          this.#choice = actions.findIndex(({ adjusts }) => adjusts === next)
+          this.#choice = actions.findIndex((action) => settingOf(action) === next)
           this.#fillBubble()
           this.#announce()
         }),
       )
     }
     this.#bubble.replaceChildren(title, ...buttons)
+  }
+
+  /** The value of a setting in words, such as "20 °C" or "in both beakers". */
+  #shown(id: string, control: Control): string {
+    const value = this.#world.value(id, control.property)
+    if (control.type === 'number') return shownValue(control, Number(value))
+    return control.type === 'choice' ? control.options.find((option) => option.value === value)!.label : ''
   }
 
   // --- Per frame ---

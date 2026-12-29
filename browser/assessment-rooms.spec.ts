@@ -130,3 +130,20 @@ for (const [name, environment] of Object.entries(ROOMS))
     if (name === 'classroom') expect(seen.lesson).toBeGreaterThan(100)
     else expect(seen.lesson).toBe(0)
   })
+
+test('a task says which parts of a study model count as the answer', async ({ page }) => {
+  await page.goto(`${DEV_URL}/#course=places-and-people&assessment=places-check`)
+  await press(page, 'Start')
+  const task = page.locator('.item-task')
+  while (!(await task.isVisible())) {
+    const before = await heading(page).textContent()
+    await press(page, 'Next')
+    await expect(heading(page)).not.toHaveText(before!)
+  }
+  const status = task.getByRole('status')
+  await expect(status).toContainText('Work in the room.', { timeout: 15_000 })
+  await act(page, 'inspect:test-ger-wall')
+  await expect(status).toContainText('The last 2 parts you look at count as your answer. So far:')
+  await act(page, 'inspect:test-ger-felt')
+  await expect(status).toContainText('To change it, look at both again.')
+})

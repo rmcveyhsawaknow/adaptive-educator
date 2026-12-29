@@ -7,38 +7,46 @@
   "skills": ["math.operations.multiply-meaning"],
   "difficulty": -1.3,
   "guidance": ["guided", "hinted", "independent"],
-  "goal": "First show 3 × 4: put 4 counters in each of the trays 1, 2 and 3. Then 6 counters are left. Share them all between trays 4 and 5, so that both hold the same number. If a tray has too many, move a counter.",
+  "goal": "First show 3 × 4: put 4 counters in each of the trays 1, 2 and 3. Then 6 counters are left. Share them all between trays 4 and 5, so that both hold the same number. If a tray has too many, move a counter. At the end, check all the trays, and look closely at tray 5.",
   "materials": [
     {
       "id": "counters",
       "name": "Counter",
       "equipment": "counter",
-      "quantity": 18
+      "quantity": 18,
+      "values": {
+        "value": 1
+      }
     },
     {
       "id": "tray-1",
       "name": "Tray 1",
-      "equipment": "tray"
+      "equipment": "tray",
+      "only": true
     },
     {
       "id": "tray-2",
       "name": "Tray 2",
-      "equipment": "tray"
+      "equipment": "tray",
+      "only": true
     },
     {
       "id": "tray-3",
       "name": "Tray 3",
-      "equipment": "tray"
+      "equipment": "tray",
+      "only": true
     },
     {
       "id": "tray-4",
       "name": "Tray 4",
-      "equipment": "tray"
+      "equipment": "tray",
+      "only": true
     },
     {
       "id": "tray-5",
       "name": "Tray 5",
-      "equipment": "tray"
+      "equipment": "tray",
+      "only": true
     }
   ],
   "stages": [
@@ -123,6 +131,69 @@
           },
           "hint": "6 ÷ 2 = ? Put one in each tray, and go around again.",
           "feedback": "Both trays must get the same number, and no counter may be left over."
+        }
+      ]
+    },
+    {
+      "id": "look-stage",
+      "title": "Check it",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "look-at-all",
+          "instruction": "Do the first three trays still hold 4 counters each? Do trays 4 and 5 hold the same number? Check, and then look closely at tray 5.",
+          "action": "inspect",
+          "target": "tray-5",
+          "check": {
+            "type": "range",
+            "property": "total",
+            "min": 3,
+            "max": 3
+          },
+          "hint": "3 × 4 = 12, and 6 more make 18. All 18 counters lie in the trays.",
+          "feedback": "Trays 4 and 5 must hold the same number, and no counter may be left over.",
+          "given": [
+            {
+              "target": "tray-1",
+              "check": {
+                "type": "range",
+                "property": "total",
+                "min": 4,
+                "max": 4
+              },
+              "feedback": "Tray 1 does not hold 4 counters now. Put that right. Then look closely at tray 5 again."
+            },
+            {
+              "target": "tray-2",
+              "check": {
+                "type": "range",
+                "property": "total",
+                "min": 4,
+                "max": 4
+              },
+              "feedback": "Tray 2 does not hold 4 counters now. Put that right. Then look closely at tray 5 again."
+            },
+            {
+              "target": "tray-3",
+              "check": {
+                "type": "range",
+                "property": "total",
+                "min": 4,
+                "max": 4
+              },
+              "feedback": "Tray 3 does not hold 4 counters now. Put that right. Then look closely at tray 5 again."
+            },
+            {
+              "target": "tray-4",
+              "check": {
+                "type": "range",
+                "property": "total",
+                "min": 3,
+                "max": 3
+              },
+              "feedback": "Tray 4 does not hold its fair share now. Put that right. Then look closely at tray 5 again."
+            }
+          ]
         }
       ]
     }

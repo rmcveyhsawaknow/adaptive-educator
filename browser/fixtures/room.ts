@@ -17,6 +17,7 @@ import {
   MATERIALS,
   MATH,
   NETWORK,
+  PHOTONS,
   PICTURES,
   TOWN,
   WARMTH,
@@ -48,6 +49,7 @@ const request = {
       town: TOWN,
       warmth: WARMTH,
       findings: FINDINGS,
+      photons: PHOTONS,
     }[query.get('materials')!] ?? (query.has('materials') ? MATERIALS : undefined),
   gradeBand: (query.get('band') ?? undefined) as GradeBand | undefined,
 }

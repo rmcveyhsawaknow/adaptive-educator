@@ -1,7 +1,7 @@
 # Review of Facts from texts
 
 - Verdict: passed
-- Fingerprint: e8f6ce03f8de0316
+- Fingerprint: 886122f58b0ae3d3
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -22,12 +22,12 @@
 
 ## Found and fixed
 
-| Place | What was wrong | Level | Fixed in |
-| --- | --- | --- | --- |
-| Lab, the key fact of the talk | A card with the right reason was turned down with the words that it gives no reason | Fix first | [#381](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/381) |
-| Lab, the two numbers | Marking the guess got no answer. It is now a card on a chart. The cause is [#380](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/380) | Fix first | [#381](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/381) |
-| Lab, names of cards and charts | They read badly in the messages of the room, such as "Pick up the mina" | Fix first | [#381](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/381) |
-| Lesson "Two people tell it" | "can not" for "cannot" | Can wait | [#381](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/381) |
+| Place                          | What was wrong                                                                                                                                     | Level     | Fixed in                                                              |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | --------------------------------------------------------------------- |
+| Lab, the key fact of the talk  | A card with the right reason was turned down with the words that it gives no reason                                                                | Fix first | [#381](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/381) |
+| Lab, the two numbers           | Marking the guess got no answer. It is now a card on a chart. The cause is [#380](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/380) | Fix first | [#381](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/381) |
+| Lab, names of cards and charts | They read badly in the messages of the room, such as "Pick up the mina"                                                                            | Fix first | [#381](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/381) |
+| Lesson "Two people tell it"    | "can not" for "cannot"                                                                                                                             | Can wait  | [#381](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/381) |
 
 ## Not checked
 
@@ -39,3 +39,4 @@
 
 - None. Verdict after the recheck in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/217#issuecomment-8134361148).
 - 2026-12-28: `course.json` now gives the reason why the course has no study model, which is right, and names two people who use what the course teaches. Both fit the course.
+- 2026-12-29: Rechecked by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person: in the lab “One balloon, two reports” wrong cards must come off the charts, and the lab no longer points at the right card. New: a floor for each skill, a question with two right answers, and two model answers. The answers were checked against the texts, and the wrong moves were tried. Each lesson, lab and task was played to the end in 3D and in flat view with the keyboard.
