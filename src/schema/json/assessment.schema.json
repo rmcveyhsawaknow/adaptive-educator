@@ -277,7 +277,7 @@
             "materials": { "$ref": "#/definitions/__schema50" },
             "stages": { "$ref": "#/definitions/__schema55" },
             "hazards": { "$ref": "#/definitions/__schema75" },
-            "type": { "$ref": "#/definitions/__schema81" }
+            "type": { "$ref": "#/definitions/__schema82" }
           },
           "required": [
             "id",
@@ -694,13 +694,17 @@
           "description": "Why it is dangerous and what to do instead",
           "allOf": [{ "$ref": "#/definitions/__schema3" }]
         },
+        "critical": {
+          "description": "Only in a practical task of an assessment. Whom this danger stops does not pass the assessment, whatever the points",
+          "allOf": [{ "$ref": "#/definitions/__schema77" }]
+        },
         "sources": { "$ref": "#/definitions/__schema18" },
         "rule": {
           "oneOf": [
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema77" },
+                "type": { "$ref": "#/definitions/__schema78" },
                 "step": { "$ref": "#/definitions/__schema1" },
                 "before": { "$ref": "#/definitions/__schema1" }
               },
@@ -711,7 +715,7 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema78" },
+                "type": { "$ref": "#/definitions/__schema79" },
                 "action": { "$ref": "#/definitions/__schema58" },
                 "target": { "$ref": "#/definitions/__schema1" }
               },
@@ -722,10 +726,10 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema79" },
+                "type": { "$ref": "#/definitions/__schema80" },
                 "target": { "$ref": "#/definitions/__schema1" },
                 "property": { "$ref": "#/definitions/__schema1" },
-                "max": { "$ref": "#/definitions/__schema80" }
+                "max": { "$ref": "#/definitions/__schema81" }
               },
               "required": ["type", "target", "property", "max"],
               "additionalProperties": false,
@@ -737,10 +741,11 @@
       "required": ["id", "name", "severity", "teaching", "rule"],
       "additionalProperties": false
     },
-    "__schema77": { "type": "string", "const": "require-before" },
-    "__schema78": { "type": "string", "const": "forbid" },
-    "__schema79": { "type": "string", "const": "limit" },
-    "__schema80": { "type": "number" },
-    "__schema81": { "type": "string", "const": "task" }
+    "__schema77": { "type": "boolean" },
+    "__schema78": { "type": "string", "const": "require-before" },
+    "__schema79": { "type": "string", "const": "forbid" },
+    "__schema80": { "type": "string", "const": "limit" },
+    "__schema81": { "type": "number" },
+    "__schema82": { "type": "string", "const": "task" }
   }
 }
