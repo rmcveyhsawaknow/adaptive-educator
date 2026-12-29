@@ -1,0 +1,355 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-price-of-the-pipe",
+  "title": "The price of the pipe",
+  "summary": "Work out how much head the water loses on its way through a pipe.",
+  "skills": ["engineering.fluids.pipe-losses"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 24,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Five hoses",
+      "body": "You water the garden with a hose of 10 m, and the jet reaches the back fence. Then you join four more hoses to it. Now the water only dribbles out. The faucet is as far open as before. Where did the push go?"
+    },
+    {
+      "id": "licence",
+      "type": "text",
+      "title": "What this course can do",
+      "body": "This course prepares you for study and for exams. It does not make anyone a licensed engineer. For real work that people depend on, a qualified engineer checks and signs."
+    },
+    {
+      "id": "falling-pic",
+      "type": "image",
+      "title": "The level falls",
+      "image": {
+        "src": "media/falling.svg",
+        "alt": "A level pipe with three open tubes on top. The water stands high in the first, lower in the second, and lowest in the third. The levels fall in a straight line."
+      },
+      "body": "In a pipe, the water rubs. Layers drag on each other, and the outer one sticks to the wall. This turns pressure into a little heat. Open tubes along a level pipe show it: the level falls meter by meter. The fall is called the **head loss**, $h$. We measure it in meters of water. In cold water, 10 m of head are about 98 kPa."
+    },
+    {
+      "id": "darcy",
+      "type": "math",
+      "title": "What the pipe takes",
+      "tex": "h = f \\, \\frac{L}{d} \\, \\frac{v^2}{2g}",
+      "spoken": "The head loss h equals the friction number f, times L over d, times v squared over two g.",
+      "body": "$L$ is the length of the pipe, $d$ its inside width, and $v$ the speed of the water. $v^2 \\div 2g$ is the head that the speed itself is worth. $f$ is the **friction number**. In the chart further down, most values lie between 0.01 and 0.05.",
+      "sources": ["losses"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A pipe is 50 m long and 25 mm wide. The water runs at 2 m/s, and $f = 0.025$. How much head is lost?",
+      "work": [
+        "$L \\div d = 50 \\div 0.025 = 2000$.",
+        "$v^2 \\div 2g = 4 \\div 19.62 = 0.204$ m.",
+        "$h = 0.025 \\times 2000 \\times 0.204 = 10.2$ m."
+      ],
+      "answer": "10.2 m of head, or about 100 kPa. This is as much as lifting the water over a house of three floors."
+    },
+    {
+      "id": "try-loss",
+      "type": "check",
+      "title": "How much is lost?",
+      "item": {
+        "id": "loss-find",
+        "type": "numeric",
+        "skills": ["engineering.fluids.pipe-losses"],
+        "prompt": "A pipe is 60 m long and 50 mm wide. The water runs at 3 m/s, and $f = 0.02$. How many meters of head are lost? Use $g = 9.81$ m/s².",
+        "answer": 11,
+        "unit": "m",
+        "hints": [
+          {
+            "text": "First find $L \\div d$, with both in meters.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$0.02 \\times 1200 \\times 9 \\div 19.62 = 11.0$ m.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 3.7,
+            "feedback": "You forgot to square the speed."
+          },
+          {
+            "answer": 22,
+            "feedback": "You left out the 2 below the line."
+          },
+          {
+            "answer": 0.011,
+            "feedback": "You used the width in millimeters."
+          }
+        ],
+        "tolerance": 0.1
+      },
+      "others": [
+        {
+          "id": "loss-longer",
+          "type": "numeric",
+          "skills": ["engineering.fluids.pipe-losses"],
+          "prompt": "A hose loses 4 m of head. You join a second, equal hose to it, and the flow stays the same. How many meters are lost in both together?",
+          "answer": 8,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "Where does the length stand in the formula?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The loss grows in step with the length.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 16,
+              "feedback": "The length is not squared."
+            },
+            {
+              "answer": 4,
+              "feedback": "More pipe rubs more."
+            }
+          ]
+        },
+        {
+          "id": "loss-length",
+          "type": "numeric",
+          "skills": ["engineering.fluids.pipe-losses"],
+          "prompt": "A pipe of 100 mm carries water at 2 m/s, with $f = 0.02$. At most 8 m of head may be lost. How long may the pipe be, in meters?",
+          "answer": 196,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "Solve the formula for $L$.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$L = h \\, d \\times 2g \\div (f v^2) = 8 \\times 0.1 \\times 19.62 \\div (0.02 \\times 4) = 196$ m.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 392,
+              "feedback": "You forgot to square the speed."
+            },
+            {
+              "answer": 98,
+              "feedback": "You left out the 2 in $2g$."
+            }
+          ],
+          "tolerance": 1
+        }
+      ]
+    },
+    {
+      "id": "friction-pic",
+      "type": "image",
+      "title": "The friction number",
+      "image": {
+        "src": "media/friction.svg",
+        "alt": "Friction number f over the Reynolds number. Laminar: it falls steeply. Turbulent: about 0.04 falling to 0.006 if smooth, 0.02 if a bit rough, 0.038 if rough."
+      },
+      "body": "Where does $f$ come from? In laminar flow, it is simply $64 \\div Re$. In turbulent flow, it also depends on how rough the wall is. Then you read it from a chart like this one. The lines for rough pipes soon run level. So in a rough pipe with fast water, $f$ stays the same. Then twice the speed costs *four* times the head.",
+      "sources": ["fittings"]
+    },
+    {
+      "id": "try-f",
+      "type": "check",
+      "title": "Find f",
+      "item": {
+        "id": "f-laminar",
+        "type": "numeric",
+        "skills": ["engineering.fluids.pipe-losses"],
+        "prompt": "Oil runs through a tube with a Reynolds number of 1,600. How large is $f$?",
+        "answer": 0.04,
+        "hints": [
+          {
+            "text": "Is the flow laminar or turbulent?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1,600 is below 2,300, so the flow is laminar: $64 \\div 1600 = 0.04$.",
+        "difficulty": 3.2,
+        "sources": ["fittings"],
+        "mistakes": [
+          {
+            "answer": 25,
+            "feedback": "You divided the wrong way around."
+          },
+          {
+            "answer": 0.4,
+            "feedback": "Check the decimal point."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "f-rough",
+          "type": "choice",
+          "skills": ["engineering.fluids.pipe-losses"],
+          "prompt": "Look at the chart. The Reynolds number is 1 million. Which pipe has the largest $f$?",
+          "image": {
+            "src": "media/friction.svg",
+            "alt": "Friction number f over the Reynolds number. Laminar: it falls steeply. Turbulent: about 0.04 falling to 0.006 if smooth, 0.02 if a bit rough, 0.038 if rough."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "the rough one"
+            },
+            {
+              "id": "b",
+              "text": "the smooth one",
+              "feedback": "Its line runs the lowest."
+            },
+            {
+              "id": "c",
+              "text": "All have the same, because the flow is the same.",
+              "feedback": "In turbulent flow, the wall matters."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Go up from 1 million, and see which line you meet last.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At 1 million, the line for the rough pipe lies the highest, near 0.04.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "f-double",
+          "type": "choice",
+          "skills": ["engineering.fluids.pipe-losses"],
+          "prompt": "Thick oil flows through a tube in a *laminar* way. You double its speed, and the flow stays laminar. What happens to the head loss?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It grows four times.",
+              "feedback": "$v^2$ grows four times. But what does $f = 64 \\div Re$ do?"
+            },
+            {
+              "id": "b",
+              "text": "It stays the same.",
+              "feedback": "$f$ halves, but $v^2$ grows four times."
+            },
+            {
+              "id": "c",
+              "text": "It doubles."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Two things change: $v^2$ and $f$.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$Re$ doubles, so $f$ halves. $v^2$ grows four times. Together, the loss doubles.",
+          "difficulty": 3.7,
+          "sources": ["fittings"]
+        }
+      ]
+    },
+    {
+      "id": "width",
+      "type": "text",
+      "title": "Twice as wide",
+      "body": "The strongest effect hides in the width. Send the *same flow* through a pipe that is twice as wide. The cross section is 4 times as large, so the water runs at a quarter of the speed. $v^2$ falls to a sixteenth. And $L \\div d$ halves. Together, the loss falls to $1 \\div 32$, if $f$ stays the same. In short, for the same flow, the loss goes with $1 \\div d^5$.\n\nA wide pipe costs more to buy. A narrow one costs more to run, every day, for decades."
+    },
+    {
+      "id": "try-width",
+      "type": "check",
+      "title": "What does width do?",
+      "item": {
+        "id": "width-double",
+        "type": "numeric",
+        "skills": ["engineering.fluids.pipe-losses"],
+        "prompt": "A pipe loses 16 m of head. You replace it with one twice as wide. Flow, length and $f$ stay the same. How many meters are lost now?",
+        "answer": 0.5,
+        "unit": "m",
+        "hints": [
+          {
+            "text": "The loss goes with one over the width to the power of five.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$16 \\div 2^5 = 16 \\div 32 = 0.5$ m.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 8,
+            "feedback": "The speed also falls, and it is squared."
+          },
+          {
+            "answer": 4,
+            "feedback": "The speed falls to a quarter, and it is squared."
+          },
+          {
+            "answer": 1,
+            "feedback": "Do not forget $L \\div d$. It halves, too."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "width-speed",
+          "type": "numeric",
+          "skills": ["engineering.fluids.pipe-losses"],
+          "prompt": "The same flow now runs through a pipe three times as wide. How many times slower is the water?",
+          "answer": 9,
+          "hints": [
+            {
+              "text": "How does the cross section grow with the width?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The cross section is $3^2 = 9$ times as large.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 3,
+              "feedback": "The cross section grows with the square of the width."
+            },
+            {
+              "answer": 6,
+              "feedback": "Square the 3. Do not double it."
+            }
+          ]
+        },
+        {
+          "id": "width-two",
+          "type": "numeric",
+          "skills": ["engineering.fluids.pipe-losses"],
+          "prompt": "A pipe loses 8 m of head. Next to it, you lay a second, equal pipe. Now each carries half of the flow. $f$ stays the same. How many meters does the water lose in each?",
+          "answer": 2,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "What happens to the speed in each pipe?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Half the speed gives a quarter of the loss: 2 m. The losses of two pipes side by side do not add up, because each drop takes only one way.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "The speed halves, and it is squared."
+            },
+            {
+              "answer": 1,
+              "feedback": "Each drop of water takes only one of the two pipes. So do not divide by 2 again."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Every bend counts”. A single valve can cost more than the whole pipe."
+    }
+  ]
+}

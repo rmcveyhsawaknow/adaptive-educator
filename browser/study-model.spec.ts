@@ -20,6 +20,9 @@ for (const room of [
   'field-station',
   'test-hall',
   'research-lab',
+  'grid-control',
+  'cleanroom',
+  'hydro-station',
 ] satisfies EnvironmentId[])
   test(`a study model opens in the ${room}`, async ({ page }) => {
     const warnings: string[] = []

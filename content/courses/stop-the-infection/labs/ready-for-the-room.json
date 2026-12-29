@@ -1,0 +1,400 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "ready-for-the-room",
+  "minutes": 27,
+  "title": "In and out of a contact room",
+  "summary": "See what happens on a dirty glove, put on and take off your gear in the right order, and clear up the room.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "health.infection-control.break-the-chain",
+    "health.infection-control.hands-and-gear",
+    "health.infection-control.clean-and-sharps"
+  ],
+  "difficulty": 2.9,
+  "sources": ["ppe", "hands", "cleaning", "sharps", "precautions"],
+  "goal": "Everything here is made up, and nothing is infectious. Do parts 1 to 4 in order.\n\n1. *Look at the glove.* The model is on its own stand. Cut it open. Set the step in which half of the glove has turned over. Then set the step in which the hand is covered with hand rub.\n2. *Get dressed.* You are going to change the bed of a person who coughs and has diarrhea. You have cleaned your hands. Put the four “on” cards on the chart “Putting on”, in the right order.\n3. *Get undressed.* The work is done. Put the five “off” cards, with “Clean your hands”, on the chart “Taking off”, in the right order. Gown and gloves come off one after the other here. (After care for a person with C. diff or norovirus, cleaning your hands means soap and water.)\n4. *Clear up.* A trained person is with you and handles the sharps. Put each of the five cards on the chart of what has to happen: “Into the sharps container”, “Into the trash” or “Clean and disinfect”. You only sort the cards. Do not touch a real needle unless you have been trained.",
+  "materials": [
+    {
+      "id": "glove",
+      "name": "Hand in a dirty glove",
+      "equipment": "study-model",
+      "model": "gloved-hand"
+    },
+    {
+      "id": "dress",
+      "name": "Chart “Putting on”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "undress",
+      "name": "Chart “Taking off”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "box",
+      "name": "Chart “Into the sharps container”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "trash",
+      "name": "Chart “Into the trash”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "wipe",
+      "name": "Chart “Clean and disinfect”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "on-gown",
+      "name": "Card “Gown on”",
+      "equipment": "card"
+    },
+    {
+      "id": "on-mask",
+      "name": "Card “Mask on”",
+      "equipment": "card"
+    },
+    {
+      "id": "on-goggles",
+      "name": "Card “Goggles on”",
+      "equipment": "card"
+    },
+    {
+      "id": "on-gloves",
+      "name": "Card “Gloves on”",
+      "equipment": "card"
+    },
+    {
+      "id": "off-gloves",
+      "name": "Card “Gloves off”",
+      "equipment": "card"
+    },
+    {
+      "id": "off-goggles",
+      "name": "Card “Goggles off”",
+      "equipment": "card"
+    },
+    {
+      "id": "off-gown",
+      "name": "Card “Gown off”",
+      "equipment": "card"
+    },
+    {
+      "id": "off-mask",
+      "name": "Card “Mask off”",
+      "equipment": "card"
+    },
+    {
+      "id": "off-hands",
+      "name": "Card “Clean your hands”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-needle",
+      "name": "Card “Used needle on its syringe”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-gloves",
+      "name": "Card “Used gloves”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-cuff",
+      "name": "Card “Blood pressure cuff”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-rail",
+      "name": "Card “Bed rail”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-blade",
+      "name": "Card “Used blade”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "look",
+      "title": "Look at the glove",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Go to the stand, and cut the hand open.",
+          "action": "set",
+          "target": "glove",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open."
+        },
+        {
+          "id": "see-turn",
+          "instruction": "Set the step in which half of the glove has turned over.",
+          "action": "set",
+          "target": "glove",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 2
+          },
+          "hint": "Look for the step in which one part of the glove is still on the fingers.",
+          "feedback": "In which step is the dirty side folding inward?"
+        },
+        {
+          "id": "see-rub",
+          "instruction": "Set the step in which the hand is covered with hand rub.",
+          "action": "set",
+          "target": "glove",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "The glove is gone by then.",
+          "feedback": "First the glove comes off, and then the hand is rubbed."
+        }
+      ]
+    },
+    {
+      "id": "dress-stage",
+      "title": "Get dressed",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-on-gown",
+          "instruction": "What do you put on first? Put its card on “Putting on”.",
+          "action": "place",
+          "target": "on-gown",
+          "to": "dress",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The gown comes before the face, and the face before the hands.",
+          "feedback": "Think of the end: what has to lie over the cuffs of the gown? What comes just before it?"
+        },
+        {
+          "id": "put-on-mask",
+          "instruction": "What do you put on second? Put its card on “Putting on”.",
+          "action": "place",
+          "target": "on-mask",
+          "to": "dress",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The gown comes before the face, and the face before the hands.",
+          "feedback": "Think of the end: what has to lie over the cuffs of the gown? What comes just before it?"
+        },
+        {
+          "id": "put-on-goggles",
+          "instruction": "What do you put on third? Put its card on “Putting on”.",
+          "action": "place",
+          "target": "on-goggles",
+          "to": "dress",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The gown comes before the face, and the face before the hands.",
+          "feedback": "Think of the end: what has to lie over the cuffs of the gown? What comes just before it?"
+        },
+        {
+          "id": "put-on-gloves",
+          "instruction": "What do you put on fourth? Put its card on “Putting on”.",
+          "action": "place",
+          "target": "on-gloves",
+          "to": "dress",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The gown comes before the face, and the face before the hands.",
+          "feedback": "Think of the end: what has to lie over the cuffs of the gown? What comes just before it?"
+        }
+      ]
+    },
+    {
+      "id": "undress-stage",
+      "title": "Get undressed",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-off-gloves",
+          "instruction": "What comes first when you take it off? Put its card on “Taking off”.",
+          "action": "place",
+          "target": "off-gloves",
+          "to": "undress",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The dirtiest piece comes first. Mouth and nose stay covered for as long as possible.",
+          "feedback": "Which piece is the dirtiest of those left? And what protects your mouth and nose until the end?"
+        },
+        {
+          "id": "put-off-goggles",
+          "instruction": "What comes second when you take it off? Put its card on “Taking off”.",
+          "action": "place",
+          "target": "off-goggles",
+          "to": "undress",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The dirtiest piece comes first. Mouth and nose stay covered for as long as possible.",
+          "feedback": "Which piece is the dirtiest of those left? And what protects your mouth and nose until the end?"
+        },
+        {
+          "id": "put-off-gown",
+          "instruction": "What comes third when you take it off? Put its card on “Taking off”.",
+          "action": "place",
+          "target": "off-gown",
+          "to": "undress",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The dirtiest piece comes first. Mouth and nose stay covered for as long as possible.",
+          "feedback": "Which piece is the dirtiest of those left? And what protects your mouth and nose until the end?"
+        },
+        {
+          "id": "put-off-mask",
+          "instruction": "What comes fourth when you take it off? Put its card on “Taking off”.",
+          "action": "place",
+          "target": "off-mask",
+          "to": "undress",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The dirtiest piece comes first. Mouth and nose stay covered for as long as possible.",
+          "feedback": "Which piece is the dirtiest of those left? And what protects your mouth and nose until the end?"
+        },
+        {
+          "id": "put-off-hands",
+          "instruction": "All the gear is off. What do you do last? Put its card on “Taking off”.",
+          "action": "place",
+          "target": "off-hands",
+          "to": "undress",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What may have touched your bare hands on the way?",
+          "feedback": "All the gear is off. What is left to clean?"
+        }
+      ]
+    },
+    {
+      "id": "clear",
+      "title": "Clear up",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-w-needle",
+          "instruction": "Used needle on its syringe: where does it belong? Put the card on a chart.",
+          "action": "place",
+          "target": "w-needle",
+          "to": "box",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can it go through skin? Is it used once, or again and again?",
+          "feedback": "Ask two questions: can it go through skin? Will the next person use it, too?"
+        },
+        {
+          "id": "put-w-gloves",
+          "instruction": "Used gloves: where does it belong? Put the card on a chart.",
+          "action": "place",
+          "target": "w-gloves",
+          "to": "trash",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can it go through skin? Is it used once, or again and again?",
+          "feedback": "Ask two questions: can it go through skin? Will the next person use it, too?"
+        },
+        {
+          "id": "put-w-cuff",
+          "instruction": "Blood pressure cuff: where does it belong? Put the card on a chart.",
+          "action": "place",
+          "target": "w-cuff",
+          "to": "wipe",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can it go through skin? Is it used once, or again and again?",
+          "feedback": "Ask two questions: can it go through skin? Will the next person use it, too?"
+        },
+        {
+          "id": "put-w-rail",
+          "instruction": "Bed rail: where does it belong? Put the card on a chart.",
+          "action": "place",
+          "target": "w-rail",
+          "to": "wipe",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can it go through skin? Is it used once, or again and again?",
+          "feedback": "Ask two questions: can it go through skin? Will the next person use it, too?"
+        },
+        {
+          "id": "put-w-blade",
+          "instruction": "Used blade: where does it belong? Put the card on a chart.",
+          "action": "place",
+          "target": "w-blade",
+          "to": "box",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can it go through skin? Is it used once, or again and again?",
+          "feedback": "Ask two questions: can it go through skin? Will the next person use it, too?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 27,
+    "passScore": 0.75
+  }
+}

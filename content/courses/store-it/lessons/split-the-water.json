@@ -1,0 +1,314 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "split-the-water",
+  "title": "Split the water",
+  "summary": "See how hydrogen is made, and count what is left at the end.",
+  "skills": ["science.energy-systems.hydrogen"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-tap",
+        "type": "choice",
+        "skills": ["science.energy-systems.large-storage"],
+        "prompt": "Two batteries both have 20 megawatts. One has 20 megawatt-hours and the other 80. What is different?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The second one gives four times as much power.",
+            "feedback": "The power is the same."
+          },
+          {
+            "id": "b",
+            "text": "Nothing, because both have 20 megawatts.",
+            "feedback": "Look at the energy."
+          },
+          {
+            "id": "c",
+            "text": "The second one lasts four times as long."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which number is the tap, and which is the tank?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1 hour against 4 hours at full power.",
+        "difficulty": 2.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The perfect fuel?",
+      "body": "Hydrogen is the lightest gas there is. When it burns, it makes water and no carbon dioxide. A hot flame in air also makes some nitrogen oxides, which pollute the air. A fuel cell makes only water. One kilogram holds 33.3 kilowatt-hours, almost three times as much as a kilogram of gasoline. It sounds perfect. But there are no wells of it that we could simply tap on a large scale. Somebody has to *make* it, and this takes energy.",
+      "sources": ["um-h2", "doe-pem", "eia-h2"]
+    },
+    {
+      "id": "make",
+      "type": "text",
+      "title": "Two ways to make it",
+      "body": "Two ways matter most today:\n\n- **From natural gas.** Hot steam reacts with methane (CH₄). This gives hydrogen, but also carbon dioxide: 7 to 19 kilograms for each kilogram of hydrogen. About 70% of the hydrogen in the US is made in this way.\n- **From water, by electrolysis.** A current splits water into hydrogen and oxygen. If the current comes from wind, sun or nuclear power, hardly any carbon dioxide is made.",
+      "sources": ["um-h2"]
+    },
+    {
+      "id": "k",
+      "type": "text",
+      "title": "What it takes",
+      "body": "Split one water molecule, and you see what is in it:\n\n*2 H₂O → 2 H₂ + O₂*\n\n9 kilograms of water give 1 kilogram of hydrogen and 8 kilograms of oxygen. A modern plant uses about 55 kilowatt-hours for that kilogram. Of these, 33.3 can be used when the hydrogen is burned or goes into a fuel cell, or 61%. Most of the rest becomes heat.",
+      "sources": ["um-h2", "doe-pem"]
+    },
+    {
+      "id": "chain",
+      "type": "image",
+      "title": "There and back is long",
+      "image": {
+        "src": "media/chain.svg",
+        "alt": "Bars of energy. 100 units of electricity are put in. 61 are left as hydrogen, 55 after storing it, and 28 come back as electricity."
+      },
+      "body": "If you want electricity back, you lose twice. First comes the electrolysis. Then the gas must be pressed into tanks. Finally, a **fuel cell** or a turbine turns it back into electricity. In this example, 28 of 100 units come back. The 61 is a value of the Department of Energy, and the other two losses are made up. A battery would give back about 80. In 2020, one kind of system that does both jobs in one device reached about 37%. For a plant with a salt cavern, a study estimates about 35%.",
+      "sources": ["doe-pem", "doe-round", "pnnl-h2", "eia-round"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Why use it at all",
+      "body": "So why does anyone do it? Because a large cavern in salt rock is cheap for each kilowatt-hour that it holds, and it keeps the gas for months. A battery costs far more for each kilowatt-hour, so it must be used often to pay. And for some jobs, you need the *hydrogen itself*, not the electricity.",
+      "sources": ["um-h2", "pnnl-h2"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A wind park has 5,500 kilowatt-hours left over. An electrolysis plant needs 55 for each kilogram of hydrogen. A fuel cell later turns half of the energy in the hydrogen into electricity. How much comes back?",
+      "work": [
+        "Hydrogen: 5,500 ÷ 55 = 100 kilograms.",
+        "Energy in it: 100 × 33.3 = 3,330 kilowatt-hours.",
+        "Half of it: 1,665 kilowatt-hours."
+      ],
+      "answer": "1,665 of 5,500 kilowatt-hours, or about 30%."
+    },
+    {
+      "id": "try-make",
+      "type": "check",
+      "title": "Make it from water",
+      "item": {
+        "id": "make-h2",
+        "type": "numeric",
+        "skills": ["science.energy-systems.hydrogen"],
+        "prompt": "A solar park gives 11,000 kilowatt-hours to an electrolysis plant that needs 55 for each kilogram. How many kilograms of hydrogen does it make?",
+        "answer": 200,
+        "unit": "kg",
+        "hints": [
+          {
+            "text": "How many times does 55 fit into it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "11,000 ÷ 55 = 200.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 330.3,
+            "feedback": "33.3 is what is *in* one kilogram. Making it takes more."
+          },
+          {
+            "answer": 330,
+            "feedback": "33.3 is what is *in* one kilogram. Making it takes more."
+          },
+          {
+            "answer": 605000,
+            "feedback": "Divide, and do not multiply."
+          },
+          {
+            "answer": 6660,
+            "feedback": "This is the energy in the hydrogen."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "water-h2",
+          "type": "numeric",
+          "skills": ["science.energy-systems.hydrogen"],
+          "prompt": "9 kilograms of water give 1 kilogram of hydrogen. How many kilograms of water are needed for 40 kilograms of hydrogen?",
+          "answer": 360,
+          "unit": "kg",
+          "hints": [
+            {
+              "text": "Nine for each one.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "40 × 9 = 360.",
+          "difficulty": 2.4,
+          "sources": ["um-h2"],
+          "mistakes": [
+            {
+              "answer": 320,
+              "feedback": "This is the oxygen that is made."
+            },
+            {
+              "answer": 4.4,
+              "feedback": "Multiply, and do not divide."
+            },
+            {
+              "answer": 49,
+              "feedback": "Multiply, and do not add."
+            }
+          ]
+        },
+        {
+          "id": "chain-eff",
+          "type": "numeric",
+          "skills": ["science.energy-systems.hydrogen"],
+          "prompt": "An electrolysis plant keeps 70% of the energy. Pressing the gas leaves 90% of that. A turbine turns 50% of the rest into electricity. What percent of the electricity comes back? Give one decimal place.",
+          "answer": 31.5,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Multiply the parts that are left.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.7 × 0.9 × 0.5 = 0.315.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 70,
+              "feedback": "This is only the first step, or the average. Multiply all three parts."
+            },
+            {
+              "answer": 0.315,
+              "feedback": "Write it in percent."
+            },
+            {
+              "answer": 10,
+              "feedback": "Multiply the parts, and do not subtract the losses."
+            },
+            {
+              "answer": 63,
+              "feedback": "The turbine is still missing."
+            },
+            {
+              "answer": 32,
+              "feedback": "Give one decimal place."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-clean",
+      "type": "check",
+      "title": "Clean or not?",
+      "item": {
+        "id": "clean-h2",
+        "type": "choice",
+        "skills": ["science.energy-systems.hydrogen"],
+        "prompt": "A bus company says: “Our buses have hydrogen fuel cells, so they cause no carbon dioxide.” What should you ask?",
+        "options": [
+          {
+            "id": "a",
+            "text": "How is the hydrogen made?"
+          },
+          {
+            "id": "b",
+            "text": "How fast do the buses drive?",
+            "feedback": "This does not decide it."
+          },
+          {
+            "id": "c",
+            "text": "What color does the hydrogen gas have in the tank?",
+            "feedback": "It has no color. Such names only tell how it was made."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What happened before the hydrogen got into the tank?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only water comes out of the bus. But if the hydrogen comes from natural gas, the carbon dioxide has come out earlier.",
+        "difficulty": 2.9,
+        "sources": ["um-h2"]
+      },
+      "others": [
+        {
+          "id": "co2-h2",
+          "type": "numeric",
+          "skills": ["science.energy-systems.hydrogen"],
+          "prompt": "A plant makes 500 kilograms of hydrogen from natural gas. For each one, it gives off 10 kilograms of carbon dioxide. How many *tons* of carbon dioxide is that? One ton is 1,000 kilograms.",
+          "answer": 5,
+          "unit": "tons",
+          "hints": [
+            {
+              "text": "First find the kilograms.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "500 × 10 = 5,000 kilograms.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 5000,
+              "feedback": "These are kilograms."
+            },
+            {
+              "answer": 50,
+              "feedback": "Multiply 500 by 10, and then divide by 1,000."
+            },
+            {
+              "answer": 0.05,
+              "feedback": "Multiply, and do not divide."
+            }
+          ]
+        },
+        {
+          "id": "coal-electro",
+          "type": "choice",
+          "skills": ["science.energy-systems.hydrogen"],
+          "prompt": "An electrolysis plant takes its current from old coal plants. What can you say about its hydrogen?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is clean, because only water is split.",
+              "feedback": "Where does the current come from?"
+            },
+            {
+              "id": "b",
+              "text": "It is exactly as clean as hydrogen that is made from natural gas on a large scale.",
+              "feedback": "It depends on the numbers, and they are not the same."
+            },
+            {
+              "id": "c",
+              "text": "It may cause even more carbon dioxide than making it from natural gas."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many kilowatt-hours does one kilogram need?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A coal plant gives off about 1 kilogram for each kilowatt-hour. With 55 kilowatt-hours, this is about 55 kilograms, against 7 to 19.",
+          "difficulty": 3.4,
+          "sources": ["eia-coal", "um-h2"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Where hydrogen fits”. Steel, ships, cars, heating: where is it worth it?"
+    }
+  ]
+}

@@ -58,6 +58,7 @@ describe.each(Object.keys(ROOMS) as EnvironmentId[])('a study model in the %s', 
           steps: [
             step('open', 'set', 'engine', { type: 'equals', property: 'view', value: 'cutaway' }),
             step('find', 'inspect', 'engine-piston', { type: 'done' }, { find: true }),
+            step('second', 'inspect', 'engine-crankshaft', { type: 'done' }, { find: true }),
             step('burn', 'set', 'engine', { type: 'equals', property: 'step', value: 3 }),
             step('fast', 'set', 'engine', {
               type: 'range',
@@ -82,13 +83,24 @@ describe.each(Object.keys(ROOMS) as EnvironmentId[])('a study model in the %s', 
     session.attach(world)
     session.begin()
     world.perform('choose.view.cutaway:engine')
+    // Another part is no miss, also when a later step asks for it, but the learner hears that it is not the one.
+    for (const part of ['engine-barrel', 'engine-crankshaft']) {
+      expect(world.perform(`inspect:${part}`).done).toBe(true)
+      expect(session.feedback).toMatchObject({ kind: 'find' })
+      expect(session.feedback!.text).toMatch(/^That is the \S+, not what you have to find/)
+    }
     world.perform('inspect:engine-piston')
+    expect(session.isDone('find')).toBe(true)
+    expect(session.isDone('second')).toBe(false)
+    world.perform('inspect:engine-crankshaft')
+    expect(session.isDone('second')).toBe(true)
     world.set('engine', 'step', 3)
     expect(world.set('engine', 'throttle', 100).message).toBe(
       'Throttle: 100 %. Engine speed: 6,000 turns a minute.',
     )
     world.perform('switch.running:engine')
-    expect(lab.stages[0]!.steps.map(({ id }) => session.isDone(id))).toEqual(Array(5).fill(true))
+    expect(lab.stages[0]!.steps.map(({ id }) => session.isDone(id))).toEqual(Array(6).fill(true))
+    expect(session.result).toMatchObject({ accuracy: 1 })
   })
 })
 
@@ -107,6 +119,7 @@ describe('what a study model does', () => {
       done: false,
       message: 'The piston is inside. Make the old petrol engine transparent or cut it open first.',
     })
+    expect(world.perform('inspect:engine-cams').message).toContain('The cams are inside.')
     expect(world.perform('inspect:engine-barrel').done).toBe(true)
     expect(world.value('engine', 'part')).toBe('barrel')
     expect(world.perform('choose.view.transparent:engine').message).toMatch(/clear like glass/)

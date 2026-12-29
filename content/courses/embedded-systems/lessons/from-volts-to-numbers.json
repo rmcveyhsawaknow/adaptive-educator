@@ -1,0 +1,363 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "from-volts-to-numbers",
+  "title": "From volts to numbers",
+  "summary": "Turn the signal of a sensor into a number with a meaning, and notice when the sensor is gone.",
+  "skills": ["engineering.computer.sensors-loads"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 24,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-race",
+        "type": "numeric",
+        "skills": ["engineering.computer.pins-timers"],
+        "prompt": "A counter of two bytes holds 1,279: high byte 4, low byte 255. The program reads the *low* byte first. Then an interrupt adds 1, and it reads the high byte. Which number does it get?",
+        "answer": 1535,
+        "hints": [
+          {
+            "text": "What are the two bytes after the interrupt?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It read 255. Now the counter is 1,280: high byte 5, low byte 0. So it gets $5 \\times 256 + 255 = 1{,}535$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 1280,
+            "feedback": "The low byte was read before the interrupt."
+          },
+          {
+            "answer": 1024,
+            "feedback": "This comes from the high byte *before* and the low byte *after*."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Cold, or cut off?",
+      "body": "The pin of a freezer reads 0. So it is wonderfully cold? Or did a mouse bite through the wire? If your program cannot tell, a truckload of ice cream melts, and the display says that all is well."
+    },
+    {
+      "id": "adc-scene",
+      "type": "scene",
+      "title": "The converter",
+      "cue": "show",
+      "target": "controller-board",
+      "model": "controller-board",
+      "view": "cutaway",
+      "step": "convert",
+      "body": "A pin gets a voltage, but the program needs a number. The **converter**, or ADC, does this. It splits the range from 0 V to a **reference voltage** into equal steps. Then it finds the right step by halving again and again.",
+      "sources": ["uconn"]
+    },
+    {
+      "id": "steps",
+      "type": "math",
+      "title": "How many steps?",
+      "tex": "N = \\frac{V}{V_{\\text{ref}}} \\cdot 2^{b}",
+      "spoken": "The number N equals V over V ref, times two to the b.",
+      "body": "With $b$ bits, there are $2^b$ steps: 1,024 for 10 bits, 4,096 for 12 bits. The result is cut off to a whole number, and the largest one is $2^b - 1$. For a reference of 5 V and 10 bits, one step is $5 \\div 1{,}024 = 4.9$ mV. Finer than that, the program cannot see.",
+      "sources": ["uconn"]
+    },
+    {
+      "id": "try-adc",
+      "type": "check",
+      "title": "Read the converter",
+      "item": {
+        "id": "adc-volts",
+        "type": "numeric",
+        "skills": ["engineering.computer.sensors-loads"],
+        "prompt": "A converter has 10 bits and a reference of 5 V. It gives the number 768. Which voltage is at the pin?",
+        "answer": 3.75,
+        "unit": "V",
+        "hints": [
+          {
+            "text": "Which share of all steps is it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$768 \\div 1{,}024 \\times 5 = 3.75$ V.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 0.75,
+            "feedback": "This is the share. Multiply it by 5 V."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "adc-steps",
+          "type": "numeric",
+          "skills": ["engineering.computer.sensors-loads"],
+          "prompt": "How many steps does a converter with 8 bits have?",
+          "answer": 256,
+          "hints": [
+            {
+              "text": "Each bit doubles the number of steps.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$2^8 = 256$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 16,
+              "feedback": "Double it eight times, starting from 1."
+            },
+            {
+              "answer": 255,
+              "feedback": "This is the largest number. With 0, there are 256."
+            }
+          ]
+        },
+        {
+          "id": "adc-fine",
+          "type": "numeric",
+          "skills": ["engineering.computer.sensors-loads"],
+          "prompt": "A sensor gives 10 mV for each degree Celsius. The converter has 10 bits and a reference of 5 V. How large is the smallest change that the program can see, in degrees? Round to two decimal places.",
+          "answer": 0.49,
+          "unit": "°C",
+          "hints": [
+            {
+              "text": "How many millivolts is one step?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One step is $5{,}000 \\div 1{,}024 = 4.88$ mV. $4.88 \\div 10 = 0.49$ °C.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 4.88,
+              "feedback": "This is in millivolts."
+            },
+            {
+              "answer": 2.05,
+              "feedback": "Divide the other way around."
+            }
+          ],
+          "tolerance": 0.006
+        }
+      ]
+    },
+    {
+      "id": "live-pic",
+      "type": "image",
+      "title": "A zero that is alive",
+      "image": {
+        "src": "media/live-zero.svg",
+        "alt": "Three scales side by side: 4 to 20 mA is 1 to 5 V, or 819 to 4,095. This range stands for 0 to 50 °C. Everything below it means a fault."
+      },
+      "body": "In a plant, a sensor may stand 200 m away. There, a *current* is a better messenger than a voltage, because the long wire cannot make it smaller. The usual range is 4 to 20 mA. A resistor of 250 Ω turns it into 1 to 5 V. Why not start at 0? Because 0 mA now has a meaning of its own: the wire is broken. This is the **live zero**.",
+      "sources": ["loop", "ma"]
+    },
+    {
+      "id": "scale",
+      "type": "math",
+      "title": "Back to a real value",
+      "tex": "x = x_{\\text{max}} \\cdot \\frac{I - 4}{16}",
+      "spoken": "The value x equals x max times I minus 4, over 16.",
+      "body": "The sensor has 16 mA for its whole range, from 4 to 20. First take away the 4, then divide by 16. This holds for a sensor whose range starts at 0."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The pressure sensor of your station has a range of 0 to 400 m. It gives 13.2 mA, across 250 Ω. A converter with 12 bits covers 0 to 5 V. What does the program read, and what does it mean?",
+      "work": [
+        "$13.2 \\times 250 = 3{,}300$ mV, or 3.3 V.",
+        "$3.3 \\div 5 \\times 4{,}096 = 2{,}703$.",
+        "Back again: $400 \\times (13.2 - 4) \\div 16 = 230$ m."
+      ],
+      "answer": "It reads 2,703, and the pressure is that of 230 m of water. The 400 m cover 4 of the 5 V. So one step is $500 \\div 4{,}096 = 0.12$ m. A broken wire reads 0, and a sensor at 0 m reads 819."
+    },
+    {
+      "id": "try-scale",
+      "type": "check",
+      "title": "What does it mean?",
+      "item": {
+        "id": "scale-temp",
+        "type": "numeric",
+        "skills": ["engineering.computer.sensors-loads"],
+        "prompt": "A sensor gives 4 to 20 mA for 0 to 200 °C. Now it gives 10 mA. How hot is it?",
+        "answer": 75,
+        "unit": "°C",
+        "hints": [
+          {
+            "text": "Take away the 4 mA first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$200 \\times (10 - 4) \\div 16 = 75$ °C.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 100,
+            "feedback": "You forgot that the range starts at 4 mA."
+          },
+          {
+            "answer": 60,
+            "feedback": "The range is 16 mA wide, not 20."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "scale-half",
+          "type": "numeric",
+          "skills": ["engineering.computer.sensors-loads"],
+          "prompt": "A sensor gives 4 to 20 mA for 0 to 60 bar. Which current stands for 30 bar?",
+          "answer": 12,
+          "unit": "mA",
+          "hints": [
+            {
+              "text": "Go halfway from 4 to 20.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Half of 16 mA is 8. $4 + 8 = 12$ mA.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "Halfway between 4 and 20 is not half of 20."
+            },
+            {
+              "answer": 8,
+              "feedback": "Add the 4 mA at which it starts."
+            }
+          ]
+        },
+        {
+          "id": "scale-tank",
+          "type": "numeric",
+          "skills": ["engineering.computer.sensors-loads"],
+          "prompt": "A level sensor gives 4 to 20 mA for 0 to 8 m. Across 250 Ω, you measure 2.6 V. How high is the water, in meters?",
+          "answer": 3.2,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "First find the current in milliamperes.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$2{,}600 \\div 250 = 10.4$ mA. $8 \\times (10.4 - 4) \\div 16 = 3.2$ m.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 4.16,
+              "feedback": "You forgot that the range starts at 4 mA."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-broken",
+      "type": "check",
+      "title": "What now?",
+      "item": {
+        "id": "broken-read",
+        "type": "choice",
+        "skills": ["engineering.computer.sensors-loads"],
+        "prompt": "A sensor for the oil in a gearbox gives 4 to 20 mA. The program reads 0 mA. What should it do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Show “no oil”, and let a pump fill up the gearbox.",
+            "feedback": "No oil would be 4 mA. Now it might pour oil onto the floor."
+          },
+          {
+            "id": "b",
+            "text": "Report a broken sensor."
+          },
+          {
+            "id": "c",
+            "text": "Take it as a very low level, and wait for the next reading.",
+            "feedback": "Nothing below 4 mA is a level."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which current stands for an empty gearbox?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "No level gives 0 mA. So the wire or the sensor is broken.",
+        "difficulty": 3.2,
+        "sources": ["loop"]
+      },
+      "others": [
+        {
+          "id": "broken-zero",
+          "type": "choice",
+          "skills": ["engineering.computer.sensors-loads"],
+          "prompt": "Why do these sensors start at 4 mA, and not at 0?",
+          "options": [
+            {
+              "id": "a",
+              "text": "so that a broken wire can be noticed"
+            },
+            {
+              "id": "b",
+              "text": "so that the sensor uses less power",
+              "feedback": "It uses more power this way."
+            },
+            {
+              "id": "c",
+              "text": "so that the numbers are easier to work with",
+              "feedback": "Taking away 4 is one step more."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does a cut wire give?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With a range from 0 on, nobody could tell an empty tank from a cut wire.",
+          "difficulty": 2.7,
+          "sources": ["loop"]
+        },
+        {
+          "id": "broken-limit",
+          "type": "numeric",
+          "skills": ["engineering.computer.sensors-loads"],
+          "prompt": "A sensor gives 1 to 5 V. A converter with 8 bits covers 0 to 5 V. What is the lowest number that a *healthy* sensor can give? Cut off to a whole number.",
+          "answer": 51,
+          "hints": [
+            {
+              "text": "Which voltage is the lowest healthy one?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$1 \\div 5 \\times 256 = 51.2$. So the program can take anything clearly below 51 as a fault.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 0,
+              "feedback": "This comes from a broken wire."
+            },
+            {
+              "answer": 64,
+              "feedback": "The reference is 5 V, not 4 V."
+            }
+          ],
+          "tolerance": 1
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A weak pin and a strong motor”. Reading is done. Now the chip has to act."
+    }
+  ]
+}

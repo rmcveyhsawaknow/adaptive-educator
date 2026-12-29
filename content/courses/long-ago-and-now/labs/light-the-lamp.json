@@ -1,0 +1,107 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "light-the-lamp",
+  "minutes": 6,
+  "title": "Light an old lamp",
+  "summary": "See how a lamp from Rome worked.",
+  "skills": ["social-studies.history.past-present"],
+  "goal": "The lamp is cut open. You found what brings up the oil, and what the flame uses up. You stopped when the flame came on.",
+  "difficulty": -2.1,
+  "materials": [
+    {
+      "id": "rome-lamp",
+      "name": "Roman oil lamp",
+      "equipment": "study-model",
+      "model": "oil-lamp"
+    }
+  ],
+  "stages": [
+    {
+      "id": "work",
+      "title": "Make it work",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-it",
+          "instruction": "You want to see where the oil goes. Set the view to cut open.",
+          "action": "set",
+          "target": "rome-lamp",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the lamp.",
+          "feedback": "It is still closed. Set the view to cut open."
+        },
+        {
+          "id": "to-fill",
+          "instruction": "Go to the step where someone fills the lamp.",
+          "action": "set",
+          "target": "rome-lamp",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 2
+          },
+          "hint": "Look for a stream that comes from above.",
+          "feedback": "Is oil coming in? Look for a stream from above."
+        },
+        {
+          "id": "find-wick",
+          "instruction": "What brings the oil to the hole at the end? Look closely at it.",
+          "action": "inspect",
+          "target": "rome-lamp-wick",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is like a string.",
+          "feedback": "That is another part. Look for a string.",
+          "find": true
+        },
+        {
+          "id": "to-light",
+          "instruction": "Go on. Stop when the lamp first gives light.",
+          "action": "set",
+          "target": "rome-lamp",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "First the wick gets wet. Then it can burn.",
+          "feedback": "Do you see a flame for the first time? Go one step on or back."
+        },
+        {
+          "id": "find-oil",
+          "instruction": "What does the flame use up? Look closely at it in the round part of the lamp.",
+          "action": "inspect",
+          "target": "rome-lamp-oil",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It was poured in.",
+          "feedback": "Look in the round part of the lamp. What gets less and less there?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["rumble-lamp", "asm-lamp"],
+  "place": {
+    "variant": "long-ago-and-now",
+    "bay": "light-room"
+  }
+}

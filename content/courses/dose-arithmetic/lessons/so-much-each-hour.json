@@ -1,0 +1,287 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "so-much-each-hour",
+  "title": "So much each hour",
+  "summary": "Set the speed of an infusion in milliliters an hour or drops a minute.",
+  "skills": ["health.dosage.by-weight-and-time"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A bag and a clock",
+      "body": "A bag of fluid hangs beside a bed. An **infusion** is a liquid that runs slowly into a vein. It should be through at 4 in the afternoon. Too fast or too slow can both do harm. How fast does the pump have to run?"
+    },
+    {
+      "id": "pump",
+      "type": "image",
+      "title": "Volume by time",
+      "image": {
+        "src": "media/pump.svg",
+        "alt": "A bag of 600 mL runs through a pump. Beside it: 600 mL divided by 4 hours is 150 mL each hour."
+      },
+      "body": "A pump asks for one number: milliliters for each hour. Divide the volume by the time. 600 mL in 4 hours is 150 mL each hour.",
+      "sources": ["openrn"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "250 mL should run in over 30 minutes. What does the pump need in mL for each hour?",
+      "work": [
+        "The pump wants *hours*. 30 minutes are 0.5 hours.",
+        "250 ÷ 0.5 = 500.",
+        "Check: in half an hour, half of 500 mL runs in. That is 250 mL."
+      ],
+      "answer": "500 mL each hour.",
+      "sources": ["openrn"]
+    },
+    {
+      "id": "try-rate",
+      "type": "check",
+      "title": "Set the pump",
+      "item": {
+        "id": "pump-rate",
+        "type": "numeric",
+        "skills": ["health.dosage.by-weight-and-time"],
+        "prompt": "300 mL should run in over 90 minutes. How many milliliters each hour is that?",
+        "answer": 200,
+        "unit": "mL/h",
+        "hints": [
+          {
+            "text": "Turn the minutes into hours first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "90 minutes are 1.5 hours. 300 ÷ 1.5 = 200.",
+        "difficulty": 2.9,
+        "sources": ["openrn"],
+        "mistakes": [
+          {
+            "answer": 3.33,
+            "feedback": "This is for each minute. The pump asks for an hour."
+          },
+          {
+            "answer": 3.3,
+            "feedback": "This is for each minute. The pump asks for an hour."
+          },
+          {
+            "answer": 450,
+            "feedback": "You multiplied by 1.5. Divide."
+          },
+          {
+            "answer": 333,
+            "feedback": "90 minutes are 1.5 hours, and not 0.9."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "rate-easy",
+          "type": "numeric",
+          "skills": ["health.dosage.by-weight-and-time"],
+          "prompt": "400 mL should run in over 5 hours. How many milliliters each hour is that?",
+          "answer": 80,
+          "unit": "mL/h",
+          "hints": [
+            {
+              "text": "Share the volume among the hours.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "400 ÷ 5 = 80.",
+          "difficulty": 2.4,
+          "sources": ["openrn"],
+          "mistakes": [
+            {
+              "answer": 2000,
+              "feedback": "Divide, and do not multiply."
+            },
+            {
+              "answer": 395,
+              "feedback": "Divide, and do not subtract."
+            }
+          ]
+        },
+        {
+          "id": "end-time",
+          "type": "numeric",
+          "skills": ["health.dosage.by-weight-and-time"],
+          "prompt": "A bag holds 720 mL. The pump runs at 90 mL each hour and starts at 7:00. At what hour is the bag empty? Write the full hour.",
+          "answer": 15,
+          "unit": "o’clock (24-hour clock)",
+          "hints": [
+            {
+              "text": "How many hours does the bag last?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "720 ÷ 90 = 8 hours. 7 + 8 = 15, so at 15:00, or 3 in the afternoon.",
+          "difficulty": 3.4,
+          "sources": ["openrn"],
+          "mistakes": [
+            {
+              "answer": 8,
+              "feedback": "This is how long it lasts. When did it start?"
+            },
+            {
+              "answer": 3,
+              "feedback": "In the 24-hour clock, this is 15."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drops",
+      "type": "text",
+      "title": "Without a pump",
+      "body": "Without a pump, people count **drops**. The tubing says how many drops make one milliliter, such as 20 drops/mL. That is its **drop factor**. Then:\n\n*drops a minute = mL × drops for each mL ÷ minutes*\n\nNobody can count a part of a drop. So round to a whole number, but only at the very end.",
+      "sources": ["openrn"]
+    },
+    {
+      "id": "worked-drops",
+      "type": "example",
+      "problem": "500 mL should run in over 4 hours. The tubing gives 15 drops for each mL. How many drops a minute?",
+      "work": [
+        "Minutes: 4 × 60 = 240.",
+        "Drops in all: 500 × 15 = 7,500.",
+        "7,500 ÷ 240 = 31.25. Round to 31."
+      ],
+      "answer": "31 drops a minute, about one every two seconds.",
+      "sources": ["openrn"]
+    },
+    {
+      "id": "try-drops",
+      "type": "check",
+      "title": "Count the drops",
+      "item": {
+        "id": "drops-min",
+        "type": "numeric",
+        "skills": ["health.dosage.by-weight-and-time"],
+        "prompt": "240 mL should run in over 2 hours. The tubing gives 10 drops for each mL. How many drops a minute is that?",
+        "answer": 20,
+        "unit": "drops a minute",
+        "hints": [
+          {
+            "text": "How many drops are there in all, and how many minutes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "240 × 10 = 2,400 drops in 120 minutes. 2,400 ÷ 120 = 20.",
+        "difficulty": 2.9,
+        "sources": ["openrn"],
+        "mistakes": [
+          {
+            "answer": 1200,
+            "feedback": "You divided by hours. Drops are counted by the minute."
+          },
+          {
+            "answer": 2,
+            "feedback": "You left out the 10 drops for each mL."
+          },
+          {
+            "answer": 40,
+            "feedback": "2 hours are 120 minutes."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "drops-easy",
+          "type": "numeric",
+          "skills": ["health.dosage.by-weight-and-time"],
+          "prompt": "60 mL should run in over 60 minutes. The tubing gives 20 drops for each mL. How many drops a minute is that?",
+          "answer": 20,
+          "unit": "drops a minute",
+          "hints": [
+            {
+              "text": "How many mL run in each minute?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1 mL runs in each minute, and 1 mL is 20 drops.",
+          "difficulty": 2.4,
+          "sources": ["openrn"],
+          "mistakes": [
+            {
+              "answer": 1200,
+              "feedback": "These are all the drops. Divide by the minutes."
+            },
+            {
+              "answer": 1,
+              "feedback": "This is mL a minute. How many drops is that?"
+            }
+          ]
+        },
+        {
+          "id": "drops-hard",
+          "type": "numeric",
+          "skills": ["health.dosage.by-weight-and-time"],
+          "prompt": "1,000 mL should run in over 7 hours. The tubing gives 15 drops for each mL. How many drops a minute is that? Round to a whole drop.",
+          "answer": 36,
+          "unit": "drops a minute",
+          "hints": [
+            {
+              "text": "Round only at the end.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "15,000 drops ÷ 420 minutes = 35.7, so 36.",
+          "difficulty": 3.4,
+          "sources": ["openrn"],
+          "mistakes": [
+            {
+              "answer": 35,
+              "feedback": "35.7 is closer to 36."
+            },
+            {
+              "answer": 35.7,
+              "feedback": "Nobody can count a part of a drop. Round."
+            },
+            {
+              "answer": 2143,
+              "feedback": "You divided by hours. Drops are counted by the minute."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "type": "check",
+      "item": {
+        "id": "back-weight",
+        "type": "numeric",
+        "skills": ["health.dosage.by-weight-and-time"],
+        "prompt": "From the last lesson: an order says 4 mg/kg for one dose. The person weighs 25 kg. How many milligrams is one dose?",
+        "answer": 100,
+        "unit": "mg",
+        "hints": [
+          {
+            "text": "4 mg for each kilogram.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 × 25 = 100.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 29,
+            "feedback": "Multiply, and do not add."
+          },
+          {
+            "answer": 6.25,
+            "feedback": "Multiply, and do not divide."
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Suppose the tubing in the store room is replaced by one with 20 drops for each mL, and nobody notices. If you still count 31 drops a minute, does the bag run in faster or slower than planned?\n\nEach drop is smaller now, so it runs slower. Reading the package is part of the calculation."
+    }
+  ]
+}

@@ -20,6 +20,9 @@ A course names its bay, and a lesson or lab can name another one:
 | `plumbing-bench` | Bench, `test-rig`, `water-valve`, `drain-pipe` |
 | `machining-bench` | Bench, `lathe` |
 | `climate-bench` | Bench, `condenser`, `air-handler`, `thermostat`, `cut-off` |
+| `motor-bay` | Bench, `conveyor-motor` with its panel |
+| `pump-bay` | Bench, `water-pump` with its tank |
+| `heat-pump-bay` | Bench, `heat-pump` with a door that opens |
 
 A lab's `materials` are its tool set. They replace the tools that usually lie there:
 
@@ -49,6 +52,11 @@ A lab's `materials` are its tool set. They replace the tools that usually lie th
 | Plumbing | `water-pipe`, `pipe-fitting`, `pipe-cutter`, `reamer`, `pressure-gauge`, `spirit-level` |
 | Machining | `round-bar`, `gauge-part`, `turning-tool`, `caliper`, `micrometer` |
 | Heating and cooling | `gauge-set`, `air-thermometer`, `coil-brush`, `air-filter` |
+| Motor | `personal-lock`, `proving-unit`, `clamp-meter`, `infrared-thermometer`, `drive-belt`, `motor-bearing`, `motor-fuse`, `contactor` |
+| Pump | `pump-seal`, `pump-strainer` |
+| Heat pump | `run-capacitor`, `bleed-resistor` |
+
+The `multimeter`, the `personal-lock` and the meters work on all three machines. A lab lists the ones it needs.
 
 Settings a step can check: `amperage` on `welder` (30 to 200 A, in steps of 5), `torque` on `torque-wrench` (20 to 200 N·m, in steps of 5), and `on` for `welder`, `fume-hood`, `breaker` and `band-saw`.
 
@@ -165,6 +173,83 @@ The room is at 80 °F. The cooling runs when the `cut-off` is on and `cool-to` o
 - The learner sees dust on the fins and a gray filter. Nothing shows a low charge but the measurements.
 - The numbers stand for one machine on one hot day, and are not for real work. The way they change is what technicians look for: [low pressure on both sides when the charge is low](https://www.achrnews.com/articles/141744-tips-for-troubleshooting-air-conditioning-systems-part-2), and [a larger drop in temperature when too little air moves](https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/measure_guide_air_cond_diagnostics.pdf). Nobody who works in the trade has checked them yet.
 
+## Locking out a machine
+
+The `conveyor-motor`, the `water-pump` and the `heat-pump` each have a disconnect switch, and a cover that opens. One `personal-lock` works on all of them.
+
+| Work | How | What a step can check |
+| --- | --- | --- |
+| Stop | `switch-off` the machine | `on` |
+| Cut the power | `set` `disconnect` to `off`. The machine must stand still | `disconnect` |
+| Lock and tag | `place` the `personal-lock` on the machine | `locked`. The switch stays off until the lock is picked up |
+| Try to start | `switch-on` the machine | `tried`. The button goes back to stop, so don't check `on` in this step. While the overload relay is tripped the try shows nothing, and `tried` stays false |
+| Prove the meter | `measure` the `proving-unit` with the `multimeter` | `voltage`, always 240 |
+| Prove it dead | `measure` the machine with the `multimeter` | `voltage-ab`, `voltage-bc` and `voltage-ca` on the motor and the pump, `voltage` on the heat pump, and `voltage-to-ground` on all three |
+| Open and close | `set` `cover` to `open` or `closed` | `cover` |
+| Change a part | `place` the new part on the machine | `done` |
+
+- **`safe-to-work`** is true once the switch is off and locked, the wires were found dead after that, and nothing is stored inside: no water under pressure in the pump, and no charge in the capacitor of the heat pump.
+- The machine refuses what is out of order, and says why. What could hurt someone counts as unsafe. The cover opens only with the lock on and `safety-glasses` worn. The glasses stay on while it is open. Parts can be touched only after the test. The lock comes off only when the cover is closed.
+- A test counts only while the lock is on. Once the lock comes off, it has to be done again.
+- With a `proving-unit` among the materials, the test counts only after that same meter showed a voltage, there or on a live machine, since the power was last switched on. The message then asks to try the meter once more afterwards. Without a proving unit, the meter is trusted.
+- `"values": { "running": 1 }` starts a machine that runs. A motor with a fault that keeps it from running is found standing.
+- The order follows [29 CFR 1910.147, appendix A](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147AppA), which ends with the try of the start button. The test with a meter comes from [29 CFR 1910.333(b)(2)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333), for work on electric parts.
+- Some things are simpler than in life, and a lesson has to say so. The test sockets are in the door, and a loop of wire for the clamp meter is outside the case, so nobody works near live wires. Nobody has to be told before the machine stops, or checked to be clear before it starts again. One lock stands for all energy, although on a real pump the valves are locked too.
+
+## A conveyor motor
+
+A motor for 480 V, three phases, 7.6 A at full load. Faults come from `values`, and a new part ends each.
+
+| Fault | What the learner finds | What ends it |
+| --- | --- | --- |
+| None | 6.4 A, bearing 130 °F, conveyor at 100 feet a minute | |
+| `worn-belt` | Squeals, conveyor at 60 feet a minute | `drive-belt`, with `tension` at `slack` while it goes on |
+| `bad-bearing` | 7.6 A, bearing 210 °F, growls | `motor-bearing` |
+| `blown-fuse` | Hums and trips. 480 V from C to A, and 0 V on the other two pairs, before the start button is pressed | `motor-fuse` |
+| `worn-contact` | Turns only while the start button is held | `contactor` |
+| `loose-wires` | The same, with two loose wires in the open panel | `set` `hold` to `across-start` |
+
+- `hold` is where the holding contact is wired: `across-start`, `across-stop` or `loose`. Only `across-start` keeps the motor running.
+- `tension` is `slack`, `right` or `too-tight`. A slack belt slips, and one that is too tight heats the bearing.
+- `overload` is the setting of the overload relay, 5 to 12 A. It can be changed only inside the open panel. It should be near the 7.6 A of the plate. The model lets a learner set it far too high, and does not object, so a lab should check it. `values` can give another one at the start. The relay trips at once when the current is higher, though a real one takes from seconds to minutes. `relay` is `tripped` or `ready`, and the motor starts only when it is `ready`.
+- `measure` with the `clamp-meter` gives `current`, and with the `infrared-thermometer` `bearing`. `speed` and `belt-speed` can be checked too.
+- A motor that already runs often goes on when one phase is lost, and burns out ([Nidec](https://acim.nidec.com/motors/usmotors/TechDocs/ProFacts/5Cases-Run-1Phase)). This one is always found standing. Nobody who works in the trade has checked the numbers yet.
+
+## A water pump
+
+| Setting | What it does |
+| --- | --- |
+| `suction-valve` | `open` or `closed`. Closed while it runs, no water comes in and the seal runs dry |
+| `discharge-valve` | 0 to 100 percent open. At 0, the pump gives 50 psi and no flow, and gets hot |
+| `drain` | `open` or `closed`. With both valves closed, it empties the pump, which then stays empty until a valve opens |
+
+| Fault | What the learner finds | What ends it |
+| --- | --- | --- |
+| None | `flow` 59 gallons a minute, `suction-pressure` 0 psi, `discharge-pressure` 31 psi, `leak` 0 | |
+| `worn-seal` | `leak` of 90 drops a minute | `pump-seal` |
+| `clogged` | 51 gallons a minute, -10 psi before the pump, and a crackle like marbles | `pump-strainer` |
+
+- All results are on the machine, so a step can `inspect` it. `current` and `bearing` need their meters.
+- The crackle is cavitation. The [Department of Energy's sourcebook on pumps](https://www.energy.gov/sites/prod/files/2014/05/f16/pump.pdf) describes the sound, and says to replace a mechanical seal that leaks more than its maker allows. The numbers are ours, and nobody who works in the trade has checked them yet.
+- At rest both dials show 2 psi, from the water in the tank. A check valve holds back the water above.
+
+## A heat pump
+
+Both coils stand in one cabinet, behind a window, so that the way of the refrigerant can be seen. While it runs, hot pipes are red and cold ones blue. `mode` is `cool` or `heat`, and `outdoor` 0 to 110 °F. The room is at 75 °F in summer and at 70 °F in winter.
+
+| At 95 °F outdoors, cooling | `low-side`, psi | `high-side`, psi | `air-out`, °F |
+| --- | --- | --- | --- |
+| As it should | 118 | 365 | 54 |
+| `dirty-filter` | 97 | 365 | 44 |
+| `weak-capacitor` | 118 | 508 | 58 |
+| `low-charge` | 88 | 317 | 64 |
+
+- `measure` with the `gauge-set` gives the pressures, with the `air-thermometer` `air-in` and `air-out`, and with the `clamp-meter` `current`. The machine shows `heat-moved` in thousands of Btu an hour, `power` in kW and `cop`.
+- After the power is off, the capacitor still holds 340 V. With the door open, `measure` with the `multimeter` gives `capacitor-voltage`. `use` the `bleed-resistor`, then measure again. It then also gives `capacitance`, 5 µF for a good one and 2 µF for a weak one.
+- `air-filter` ends `dirty-filter`, and `run-capacitor` ends `weak-capacitor`. The learner can't fix `low-charge`. In the US that takes a certificate (40 CFR 82.161), so the right step is to report it.
+- The pressures follow the [table for R-410A](https://hudsontech.com/pdfs/pt-charts/R-410A-Pressure-Temperature-Chart.pdf), which most machines in use have. New ones use other refrigerants with other pressures. The temperatures at the coils, and what each fault does to them, are ours. The model leaves out frost and defrosting, superheat, and moist air. Nobody who works in the trade has checked it yet.
+- This machine differs from the `condenser` and `air-handler` of the climate bench, so don't mix their numbers in one lab.
+
 ## A wall frame
 
 The `wall-frame` is a model at a fifth of the real size. Its numbers are those of a real wall, 4 feet high.
@@ -212,14 +297,15 @@ The shop refuses an unsafe action, says why, and says what to do instead. Nothin
 | `drill` | Needs `safety-glasses`, and gloves must be off |
 | `gauge-set` | Needs `safety-glasses` and `work-gloves` |
 | `test-rig`, `condenser`, `car-battery` | Work on them only with the `water-valve`, the `cut-off` or the `ignition-key` off. Measuring is allowed at any time |
+| `conveyor-motor`, `water-pump`, `heat-pump` | Needs `safety-glasses` to start or open. Inside only when locked out and proven dead. See [Locking out a machine](#locking-out-a-machine) |
 | `practice-board` | Work on it, or on anything connected to it, only with the `breaker` off. Measuring is allowed at any time |
 
 Gear cannot come off while a tool that needs it is in hand or running. Switching off always works. The gear wall also has a `first-aid-kit`.
 
-The rules follow the US workplace rules in 29 CFR 1910: 133 (eyes and face), 138 (hands), 95 (hearing), 252 (welding), 212 and 213 (machine guards and woodworking machines) and 333 (work on circuits). The workshop is practice. It does not replace training with a qualified person.
+The rules follow the US workplace rules in 29 CFR 1910: 133 (eyes and face), 138 (hands), 95 (hearing), 147 (lockout), 252 (welding), 212 and 213 (machine guards and woodworking machines) and 333 (work on circuits). The workshop is practice. It does not replace training with a qualified person.
 
 ## Adding equipment
 
-1. Describe it in `src/env/rooms/workshop.world.ts`, or in `src/env/equipment/trades.ts` for the later trades: name, what a person would see, what it works with, and its safety rules.
-2. Draw it in `src/env/rooms/workshop-tools.ts`, or in `workshop-trades.ts` beside it. A fixture is drawn in its bay in `src/env/rooms/workshop.ts`.
+1. Describe it in `src/env/rooms/workshop.world.ts`, in `src/env/equipment/trades.ts` for the later trades, or in `src/env/rigs/service.ts` for the machines that are locked out: name, what a person would see, what it works with, and its safety rules.
+2. Draw it in `src/env/rooms/workshop-tools.ts`, or in `workshop-trades.ts` or `workshop-service.ts` beside it. A fixture is drawn in its bay in `src/env/rooms/workshop.ts`.
 3. Add its id to this page. A test checks that all three agree.

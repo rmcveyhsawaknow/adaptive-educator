@@ -1,0 +1,519 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "model-meets-island",
+  "minutes": 35,
+  "title": "A model meets an island",
+  "summary": "Fit a growth curve, find the largest catch that lasts, and test a model against real counts of moose.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "science.ecology.population-growth",
+    "science.ecology.species-interactions",
+    "science.ecology.succession"
+  ],
+  "difficulty": 2.9,
+  "sources": ["ir-2026", "ir-study", "fao-stock", "glacier"],
+  "goal": "The fish and the geese are made up. The moose are real. Do parts 1 to 3 in order.\n\n1. *New geese.* On the graph, the years go across, and the number of geese goes up. The dots are counts: 16, 24, 36 and 54. Set the first value of the curve, and check. Then set the factor of growth so that the curve goes through the dots.\n2. *Fish in a lake.* The lake supports 1,000 fish, and the growth rate in an empty lake is 0.4 a year. The fish added in a year are 0.4 × N × (1 − N ÷ 1,000). Set bar 1 for N = 200, bar 2 for N = 500 and bar 3 for N = 800. Check after each one. Then set the line “Largest catch” to the largest number of fish that can be caught year after year.\n3. *Moose.* About 2,000 moose lived on Isle Royale in 2019, and about 524 in 2026. Set the line “Percent” to the percentage by which they fell, rounded to a whole number, and check. In a year, 24% of the moose were killed by wolves. Suppose the herd grows by 10% first. Set the line to the percentage that is then left of the first herd, rounded.\n4. *Links.* Put each case on a chart: one eats the other, rivals, partners, or a disturbance such as weather or fire.\n5. *After the ice.* Put each plant cover on its chart: early, middle or late.",
+  "materials": [
+    {
+      "id": "graph",
+      "name": "Graph of the geese",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 5,
+        "x-step": 1,
+        "y-from": 0,
+        "y-to": 80,
+        "y-step": 2,
+        "curve": 2,
+        "points": 0,
+        "factor-step": 0.1,
+        "start-first": 10,
+        "start-factor": 1,
+        "dot-1-x": 0,
+        "dot-1-y": 16,
+        "dot-2-x": 1,
+        "dot-2-y": 24,
+        "dot-3-x": 2,
+        "dot-3-y": 36,
+        "dot-4-x": 3,
+        "dot-4-y": 54
+      }
+    },
+    {
+      "id": "bars",
+      "name": "Fish added in a year",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 120,
+        "step": 4
+      }
+    },
+    {
+      "id": "catch",
+      "name": "Line “Largest catch”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 200,
+        "step": 10,
+        "start": 0,
+        "label-every": 2
+      }
+    },
+    {
+      "id": "percent",
+      "name": "Line “Percent”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 100,
+        "step": 1,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "eat",
+      "name": "Chart “One eats the other”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "riv",
+      "name": "Chart “Rivals”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "par",
+      "name": "Chart “Partners”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "hit",
+      "name": "Chart “Disturbance”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "q1",
+      "name": "Chart “Early”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "q2",
+      "name": "Chart “Middle”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "q3",
+      "name": "Chart “Late”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "l-tick",
+      "name": "Card “A very hard winter kills many moose”",
+      "equipment": "card"
+    },
+    {
+      "id": "l-pup",
+      "name": "Card “Wolves catch old moose and calves”",
+      "equipment": "card"
+    },
+    {
+      "id": "l-fir",
+      "name": "Card “Moose bite off the young fir trees”",
+      "equipment": "card"
+    },
+    {
+      "id": "l-owl",
+      "name": "Card “Two owls hunt the same mice, and one drives the other away”",
+      "equipment": "card"
+    },
+    {
+      "id": "l-weed",
+      "name": "Card “Weeds take the light from young carrots”",
+      "equipment": "card"
+    },
+    {
+      "id": "l-root",
+      "name": "Card “A fungus gives a pine phosphorus and gets sugar”",
+      "equipment": "card"
+    },
+    {
+      "id": "l-bee",
+      "name": "Card “A bee feeds on a flower and carries its pollen”",
+      "equipment": "card"
+    },
+    {
+      "id": "l-ice",
+      "name": "Card “A storm flattens the old trees on a slope”",
+      "equipment": "card"
+    },
+    {
+      "id": "q-crust",
+      "name": "Card “A black crust of algae holds the silt together”",
+      "equipment": "card"
+    },
+    {
+      "id": "q-moss",
+      "name": "Card “Moss covers the wet rubble”",
+      "equipment": "card"
+    },
+    {
+      "id": "q-alder",
+      "name": "Card “Thick alder adds nitrogen to the soil”",
+      "equipment": "card"
+    },
+    {
+      "id": "q-spruce",
+      "name": "Card “Spruce shades out what was there before”",
+      "equipment": "card"
+    },
+    {
+      "id": "q-hemlock",
+      "name": "Card “Hemlock grows up under tall trees”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "geese",
+      "title": "New geese",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "g-first",
+          "instruction": "The dots are counts of geese: 16 in year 0, then 24, 36 and 54. Set the first value of the curve.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "first",
+            "value": 16
+          },
+          "hint": "How many geese are there in year 0?",
+          "feedback": "The curve must start at the first dot."
+        },
+        {
+          "id": "g-factor",
+          "instruction": "Set the factor of growth, so that the curve goes through all four dots: 16, 24, 36, 54.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "factor",
+            "value": 1.5
+          },
+          "hint": "Divide one count by the one before it.",
+          "feedback": "24 ÷ 16. Check it with 36 ÷ 24."
+        }
+      ]
+    },
+    {
+      "id": "fish",
+      "title": "Fish in a lake",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "f-200",
+          "instruction": "The lake supports 1,000 fish. Fish added in a year = 0.4 × N × (1 − N ÷ 1,000). Set bar 1 for N = 200.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 64
+          },
+          "hint": "First find the room that is left.",
+          "feedback": "0.4 × 200 × 0.8."
+        },
+        {
+          "id": "f-500",
+          "instruction": "Fish added in a year = 0.4 × N × (1 − N ÷ 1,000). Set bar 2 for N = 500.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 100
+          },
+          "hint": "First find the room that is left.",
+          "feedback": "0.4 × 500 × 0.5."
+        },
+        {
+          "id": "f-800",
+          "instruction": "Fish added in a year = 0.4 × N × (1 − N ÷ 1,000). Set bar 3 for N = 800.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 64
+          },
+          "hint": "First find the room that is left.",
+          "feedback": "0.4 × 800 × 0.2."
+        },
+        {
+          "id": "f-catch",
+          "instruction": "Your three bars show the fish added in a year at 200, 500 and 800 fish. Set the line “Largest catch” to the largest number that can be caught year after year.",
+          "action": "set",
+          "target": "catch",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 100
+          },
+          "hint": "At which size are most fish added?",
+          "feedback": "Look at half of 1,000 fish. How many are added there?"
+        }
+      ]
+    },
+    {
+      "id": "moose",
+      "title": "Moose",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "m-fall",
+          "instruction": "About 2,000 moose lived on Isle Royale in 2019, and about 524 in 2026. By how many percent did they fall? Set the line “Percent”, rounded to a whole number.",
+          "action": "set",
+          "target": "percent",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 74
+          },
+          "hint": "How many are gone? What part of 2,000 is that?",
+          "feedback": "1,476 ÷ 2,000. Then round to a whole percent. (The news rounded it to 75%.)"
+        },
+        {
+          "id": "m-left",
+          "instruction": "In a year, wolves killed 24% of the moose. Suppose the herd grows by 10% first. What percentage of the first herd is then left? Set the line “Percent”, rounded to a whole number.",
+          "action": "set",
+          "target": "percent",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 84
+          },
+          "hint": "Start with 100 moose. First the growth, and then the wolves.",
+          "feedback": "110 × 0.76. Then round."
+        }
+      ]
+    },
+    {
+      "id": "links",
+      "title": "Links",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-l-tick",
+          "instruction": "Which link is this? “A very hard winter kills many moose”. Put the card on its chart.",
+          "action": "place",
+          "target": "l-tick",
+          "to": "hit",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who gains, and who loses?",
+          "feedback": "Ask for each one: does it do better or worse because of the other? If the cause is weather, fire or a flood, and no other species, it is a disturbance."
+        },
+        {
+          "id": "put-l-pup",
+          "instruction": "Which link is this? “Wolves catch old moose and calves”. Put the card on its chart.",
+          "action": "place",
+          "target": "l-pup",
+          "to": "eat",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who gains, and who loses?",
+          "feedback": "Ask for each one: does it do better or worse because of the other? If the cause is weather, fire or a flood, and no other species, it is a disturbance."
+        },
+        {
+          "id": "put-l-fir",
+          "instruction": "Which link is this? “Moose bite off the young fir trees”. Put the card on its chart.",
+          "action": "place",
+          "target": "l-fir",
+          "to": "eat",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who gains, and who loses?",
+          "feedback": "Ask for each one: does it do better or worse because of the other? If the cause is weather, fire or a flood, and no other species, it is a disturbance."
+        },
+        {
+          "id": "put-l-owl",
+          "instruction": "Which link is this? “Two owls hunt the same mice, and one drives the other away”. Put the card on its chart.",
+          "action": "place",
+          "target": "l-owl",
+          "to": "riv",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who gains, and who loses?",
+          "feedback": "Ask for each one: does it do better or worse because of the other? If the cause is weather, fire or a flood, and no other species, it is a disturbance."
+        },
+        {
+          "id": "put-l-weed",
+          "instruction": "Which link is this? “Weeds take the light from young carrots”. Put the card on its chart.",
+          "action": "place",
+          "target": "l-weed",
+          "to": "riv",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who gains, and who loses?",
+          "feedback": "Ask for each one: does it do better or worse because of the other? If the cause is weather, fire or a flood, and no other species, it is a disturbance."
+        },
+        {
+          "id": "put-l-root",
+          "instruction": "Which link is this? “A fungus gives a pine phosphorus and gets sugar”. Put the card on its chart.",
+          "action": "place",
+          "target": "l-root",
+          "to": "par",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who gains, and who loses?",
+          "feedback": "Ask for each one: does it do better or worse because of the other? If the cause is weather, fire or a flood, and no other species, it is a disturbance."
+        },
+        {
+          "id": "put-l-bee",
+          "instruction": "Which link is this? “A bee feeds on a flower and carries its pollen”. Put the card on its chart.",
+          "action": "place",
+          "target": "l-bee",
+          "to": "par",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who gains, and who loses?",
+          "feedback": "Ask for each one: does it do better or worse because of the other? If the cause is weather, fire or a flood, and no other species, it is a disturbance."
+        },
+        {
+          "id": "put-l-ice",
+          "instruction": "Which link is this? “A storm flattens the old trees on a slope”. Put the card on its chart.",
+          "action": "place",
+          "target": "l-ice",
+          "to": "hit",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who gains, and who loses?",
+          "feedback": "Ask for each one: does it do better or worse because of the other? If the cause is weather, fire or a flood, and no other species, it is a disturbance."
+        }
+      ]
+    },
+    {
+      "id": "ice",
+      "title": "After the ice",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-q-crust",
+          "instruction": "When does this come, after a glacier has left? “A black crust of algae holds the silt together”. Put the card on its chart.",
+          "action": "place",
+          "target": "q-crust",
+          "to": "q1",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What must be there before it can grow?",
+          "feedback": "What does it need: bare ground, a start of soil, or good soil and shade?"
+        },
+        {
+          "id": "put-q-moss",
+          "instruction": "When does this come, after a glacier has left? “Moss covers the wet rubble”. Put the card on its chart.",
+          "action": "place",
+          "target": "q-moss",
+          "to": "q1",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What must be there before it can grow?",
+          "feedback": "What does it need: bare ground, a start of soil, or good soil and shade?"
+        },
+        {
+          "id": "put-q-alder",
+          "instruction": "When does this come, after a glacier has left? “Thick alder adds nitrogen to the soil”. Put the card on its chart.",
+          "action": "place",
+          "target": "q-alder",
+          "to": "q2",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What must be there before it can grow?",
+          "feedback": "What does it need: bare ground, a start of soil, or good soil and shade?"
+        },
+        {
+          "id": "put-q-spruce",
+          "instruction": "When does this come, after a glacier has left? “Spruce shades out what was there before”. Put the card on its chart.",
+          "action": "place",
+          "target": "q-spruce",
+          "to": "q3",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What must be there before it can grow?",
+          "feedback": "What does it need: bare ground, a start of soil, or good soil and shade?"
+        },
+        {
+          "id": "put-q-hemlock",
+          "instruction": "When does this come, after a glacier has left? “Hemlock grows up under tall trees”. Put the card on its chart.",
+          "action": "place",
+          "target": "q-hemlock",
+          "to": "q3",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What must be there before it can grow?",
+          "feedback": "What does it need: bare ground, a start of soil, or good soil and shade?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 35,
+    "passScore": 0.7
+  }
+}

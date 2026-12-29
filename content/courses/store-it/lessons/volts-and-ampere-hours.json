@@ -1,0 +1,313 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "volts-and-ampere-hours",
+  "title": "Volts and ampere-hours",
+  "summary": "Calculate the energy of cells and groups of cells, and see why they age.",
+  "skills": ["science.energy-systems.battery-cells"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ion",
+        "type": "choice",
+        "skills": ["science.energy-systems.battery-cells"],
+        "prompt": "A cell runs a lamp. What crosses the separator?",
+        "options": [
+          {
+            "id": "a",
+            "text": "electrons, one for each ion",
+            "feedback": "They go through the lamp."
+          },
+          {
+            "id": "b",
+            "text": "lithium ions"
+          },
+          {
+            "id": "c",
+            "text": "light and heat from the graphite",
+            "feedback": "These do not carry the charge."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which of the two can get through?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The electrons take the way outside.",
+        "difficulty": 2.9
+      }
+    },
+    {
+      "id": "k",
+      "type": "text",
+      "title": "Three numbers",
+      "body": "Three numbers tell you what a cell can do:\n\n- The **voltage** says how much energy each bit of charge gets. It depends on the *materials*. Many lithium-ion cells have about 3.6 volts.\n- The **capacity** in ampere-hours (Ah) says how much charge can flow. It depends on the *amount* of material.\n- The **energy** is\n\n*watt-hours = volts × ampere-hours*\n\nA cell with 3.6 volts and 5 ampere-hours holds 18 watt-hours."
+    },
+    {
+      "id": "groups",
+      "type": "image",
+      "title": "In a row or side by side",
+      "image": {
+        "src": "media/groups.svg",
+        "alt": "Two groups of two cells, each cell 3.6 volts and 5 ampere-hours. In a row: 7.2 volts, 5 ampere-hours. Side by side: 3.6 volts, 10 ampere-hours."
+      },
+      "body": "Cells are joined in groups. *In a row* (in series), the voltages add up. *Side by side* (in parallel), the ampere-hours add up. The energy is the same in both groups: 36 watt-hours. The battery of a car has hundreds or thousands of cells in both ways at once."
+    },
+    {
+      "id": "rate",
+      "type": "text",
+      "title": "Fast costs extra",
+      "body": "How fast can you empty a cell? A current of 5 amperes empties our cell in one hour. This is called a rate of **1C**. At 2C, it takes half an hour. A high rate costs something: the cell gets warm, its voltage drops, and less energy comes out."
+    },
+    {
+      "id": "age",
+      "type": "text",
+      "title": "Why cells get old",
+      "body": "A cell gets weaker over the years. A thin film grows on the graphite and binds lithium for good. The film grows quickly at first and then more slowly. If a cell is charged too fast, or in the cold, lithium may settle *on* the graphite as metal, and not between its layers. Sometimes the loss suddenly speeds up after years. Researchers call this the *knee*.",
+      "sources": ["aging"]
+    },
+    {
+      "id": "hot",
+      "type": "text",
+      "title": "When it gets too hot",
+      "body": "A cell that is damaged, badly made or charged too far can get so hot that it heats *itself* more and more. This is called **thermal runaway**. It can end in smoke and fire. So a battery pack has a computer that watches the voltage and the temperature of its cells. It stops the current when a value is out of range. This makes a fire less likely, but it can’t stop every fault inside a cell.\n\nStop using a battery that has an odd smell, a new color or shape, a leak or odd noises. If you can do so safely, move it away from things that can burn, and call the fire department.",
+      "sources": ["ul-runaway", "mass-bat"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "An electric bike needs 36 volts and 540 watt-hours. The cells have 3.6 volts and 5 ampere-hours each. How many are needed, and how are they joined?",
+      "work": [
+        "Volts: 36 ÷ 3.6 = 10 cells in a row.",
+        "Charge: 540 ÷ 36 = 15 ampere-hours.",
+        "15 ÷ 5 = 3 such rows side by side."
+      ],
+      "answer": "30 cells: 3 rows side by side, with 10 cells in each. Check: 30 × 18 = 540 watt-hours."
+    },
+    {
+      "id": "try-energy",
+      "type": "check",
+      "title": "How much is in it?",
+      "item": {
+        "id": "pack-energy",
+        "type": "numeric",
+        "skills": ["science.energy-systems.battery-cells"],
+        "prompt": "A drill has 5 cells in a row, each with 3.6 volts and 4 ampere-hours. How many watt-hours does its battery hold?",
+        "answer": 72,
+        "unit": "Wh",
+        "hints": [
+          {
+            "text": "What adds up in a row, and what stays the same?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 × 3.6 = 18 volts, and 18 × 4 = 72.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 14.4,
+            "feedback": "This is one cell."
+          },
+          {
+            "answer": 18,
+            "feedback": "These are the volts. Multiply by the ampere-hours."
+          },
+          {
+            "answer": 360,
+            "feedback": "In a row, the ampere-hours do not add up."
+          },
+          {
+            "answer": 20,
+            "feedback": "You need the volts as well."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "cell-energy",
+          "type": "numeric",
+          "skills": ["science.energy-systems.battery-cells"],
+          "prompt": "A cell has 3.2 volts and 100 ampere-hours. How many watt-hours does it hold?",
+          "answer": 320,
+          "unit": "Wh",
+          "hints": [
+            {
+              "text": "Volts × ampere-hours.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3.2 × 100 = 320.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 31.25,
+              "feedback": "Multiply, and do not divide."
+            },
+            {
+              "answer": 103.2,
+              "feedback": "Multiply, and do not add."
+            },
+            {
+              "answer": 32,
+              "feedback": "3.2 × 100 is ten times as much."
+            }
+          ]
+        },
+        {
+          "id": "cells-needed",
+          "type": "numeric",
+          "skills": ["science.energy-systems.battery-cells"],
+          "prompt": "A car battery needs 360 volts and 72 kilowatt-hours. The cells have 3.6 volts and 5 ampere-hours. How many cells are needed in all?",
+          "answer": 4000,
+          "unit": "cells",
+          "hints": [
+            {
+              "text": "How many watt-hours are in one cell?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One cell holds 18 watt-hours, and 72,000 ÷ 18 = 4,000.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 100,
+              "feedback": "This is the number in one row."
+            },
+            {
+              "answer": 4,
+              "feedback": "72 kilowatt-hours are 72,000 watt-hours."
+            },
+            {
+              "answer": 40,
+              "feedback": "This is the number of rows side by side."
+            },
+            {
+              "answer": 20000,
+              "feedback": "Divide by the 18 watt-hours of a cell, and not by 3.6."
+            },
+            {
+              "answer": 14400,
+              "feedback": "Divide by the 18 watt-hours of a cell, and not by 5."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-rate",
+      "type": "check",
+      "title": "Fast, slow, old and cold",
+      "item": {
+        "id": "run-time",
+        "type": "numeric",
+        "skills": ["science.energy-systems.battery-cells"],
+        "prompt": "A lantern takes 6 watts. Its battery holds 45 watt-hours, but the maker lets only 80% of it be used. For how many hours does it shine?",
+        "answer": 6,
+        "unit": "hours",
+        "hints": [
+          {
+            "text": "How many watt-hours may be used?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "45 × 0.8 = 36, and 36 ÷ 6 = 6.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 7.5,
+            "feedback": "This uses the whole battery."
+          },
+          {
+            "answer": 36,
+            "feedback": "These are the watt-hours. How long do they last?"
+          },
+          {
+            "answer": 1.5,
+            "feedback": "This is what is left over."
+          },
+          {
+            "answer": 216,
+            "feedback": "Divide by the 6 watts, and do not multiply."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "row-side",
+          "type": "choice",
+          "skills": ["science.energy-systems.battery-cells"],
+          "prompt": "You have 4 equal cells and need the highest *voltage*. How do you join them?",
+          "options": [
+            {
+              "id": "a",
+              "text": "all in a row"
+            },
+            {
+              "id": "b",
+              "text": "all side by side",
+              "feedback": "This adds the ampere-hours."
+            },
+            {
+              "id": "c",
+              "text": "two in a row, and two such rows side by side",
+              "feedback": "This gives only twice the voltage."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "In which way do the volts add up?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In a row, the volts add up.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "cold-charge",
+          "type": "choice",
+          "skills": ["science.energy-systems.battery-cells"],
+          "prompt": "Why does an electric car often warm its battery before it is charged fast in winter?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Warm cells can hold several times as many electrons.",
+              "feedback": "The number of electrons does not change."
+            },
+            {
+              "id": "b",
+              "text": "A cold cable cannot carry any current until it warms up.",
+              "feedback": "It can."
+            },
+            {
+              "id": "c",
+              "text": "In the cold, lithium may settle on the graphite as metal."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What can happen to lithium that arrives faster than it can move in?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Part of this lithium can be lost for good, so the cell holds less.",
+          "difficulty": 3.4,
+          "sources": ["aging"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Water uphill”. The largest stores in the world have been running for decades, and there is no lithium in them."
+    }
+  ]
+}

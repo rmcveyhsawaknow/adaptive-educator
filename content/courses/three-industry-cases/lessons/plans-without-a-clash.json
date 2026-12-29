@@ -1,0 +1,269 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "plans-without-a-clash",
+  "title": "Plans without a clash",
+  "summary": "Explain how a quantum method looks for a plan, and judge if it is needed.",
+  "skills": ["science.quantum.plan-schedules"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Too many plans",
+      "body": "Three patients need the same scanner, and two of them can’t come at the same hour as a third. A dispatcher solves this in a minute. With 200 patients, nobody can check all plans. What makes the difference?"
+    },
+    {
+      "id": "graph",
+      "type": "image",
+      "title": "A plan is a row of digits",
+      "image": {
+        "src": "media/clash.svg",
+        "alt": "Three circles A, B and C in a row. A line marked clash joins A and B, and another one joins B and C."
+      },
+      "body": "Write the plan as digits. Each job gets a 0 for the morning or a 1 for the afternoon. So 010 means: B in the afternoon, A and C in the morning. The lines show which jobs must not share a slot. For three jobs, there are 2 · 2 · 2 = 8 plans. Only 010 and 101 have no clash.",
+      "sources": ["qaoa"]
+    },
+    {
+      "id": "method",
+      "type": "text",
+      "title": "Cost and mix",
+      "body": "A quantum method for this is called **QAOA**, short for quantum approximate optimization algorithm. One round has two steps:\n\n1. **Cost:** each plan gets a phase that depends on its number of clashes.\n2. **Mix:** gates let the plans meet. With well-chosen angles, plans with many clashes mostly cancel, and good plans add up.\n\nAn ordinary computer chooses the angles, looks at the results, and tries better ones.",
+      "sources": ["qaoa"]
+    },
+    {
+      "id": "round",
+      "type": "image",
+      "title": "What one round does",
+      "image": {
+        "src": "media/one-round.svg",
+        "alt": "Share of the good plans 010 and 101 together. In an even mix 25%. After one round 62.5%."
+      },
+      "body": "For the three jobs above, one round with simple angles lifts the good plans from 25% to 62.5%. Better angles reach nearly 70%. More rounds can lift them further. But each run still gives *one* plan, and it may have a clash. So you run it many times, count the clashes of each plan, and keep the best one. Counting clashes is easy.",
+      "sources": ["qaoa"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Two jobs clash with each other. Which plans are good, and how often does chance find one?",
+      "work": [
+        "There are 2 · 2 = 4 plans: 00, 01, 10 and 11.",
+        "Equal digits mean the same slot, so 00 and 11 clash.",
+        "01 and 10 are good. That is 2 of 4."
+      ],
+      "answer": "Chance finds a good plan in 50% of the cases. For two jobs, one round of QAOA lifts this to 100%. You will do this in the lab.",
+      "sources": ["qaoa"]
+    },
+    {
+      "id": "honest",
+      "type": "text",
+      "title": "An honest look",
+      "body": "Is this faster than an ordinary computer? Nobody has shown it for real plans. For small problems, a laptop checks all plans in an instant. For large ones, ordinary programs find very good plans without checking them all. Researchers still argue about whether QAOA can beat them, and noise makes it harder.",
+      "sources": ["qaoa-review", "small-problems"]
+    },
+    {
+      "id": "try-count",
+      "type": "check",
+      "title": "Count the plans",
+      "item": {
+        "id": "count-chain",
+        "type": "numeric",
+        "skills": ["science.quantum.plan-schedules"],
+        "prompt": "Four jobs stand in a row, and each clashes with the next one: 1 with 2, 2 with 3, and 3 with 4. There are two slots. How many plans have no clash?",
+        "answer": 2,
+        "unit": "plans",
+        "hints": [
+          {
+            "text": "Choose the slot of job 1. What is left to choose for the others?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If job 1 gets a 0, all others follow: 0101. If it gets a 1: 1010.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 16,
+            "feedback": "These are all plans, also those with clashes."
+          },
+          {
+            "answer": 1,
+            "feedback": "Job 1 may take either slot."
+          },
+          {
+            "answer": 8,
+            "feedback": "After job 1, nothing is free to choose."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "count-easy",
+          "type": "numeric",
+          "skills": ["science.quantum.plan-schedules"],
+          "prompt": "Five jobs can each go into one of two slots. How many plans are there in all?",
+          "answer": 32,
+          "unit": "plans",
+          "hints": [
+            {
+              "text": "Each job doubles the number of plans.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 · 2 · 2 · 2 · 2 = 32.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "The choices multiply. They do not add up."
+            },
+            {
+              "answer": 25,
+              "feedback": "Each job has two choices, so take 2 five times."
+            }
+          ]
+        },
+        {
+          "id": "count-hard",
+          "type": "numeric",
+          "skills": ["science.quantum.plan-schedules"],
+          "prompt": "Three jobs all clash with each other, and there are only two slots. How many clashes does the *best* plan have?",
+          "answer": 1,
+          "unit": "clashes",
+          "hints": [
+            {
+              "text": "Try to give each job a slot. What happens to the third one?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two of the three jobs must share a slot. So one clash is left, as in 001.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 0,
+              "feedback": "Three jobs in two slots: two must share one."
+            },
+            {
+              "answer": 3,
+              "feedback": "This is the plan with all jobs in one slot."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-judge",
+      "type": "check",
+      "title": "Judge the plan",
+      "item": {
+        "id": "judge-run",
+        "type": "choice",
+        "skills": ["science.quantum.plan-schedules"],
+        "prompt": "QAOA gives you a plan. What do you do with it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Use it. The method has already checked it.",
+            "feedback": "A run gives a good plan only with some chance."
+          },
+          {
+            "id": "b",
+            "text": "Count its clashes, and compare runs."
+          },
+          {
+            "id": "c",
+            "text": "Throw it away, because it is only approximate.",
+            "feedback": "A good plan is still useful."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is each result a good plan?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Checking one plan is easy. The best of many runs is often good enough.",
+        "difficulty": 3.2,
+        "sources": ["qaoa"]
+      },
+      "others": [
+        {
+          "id": "judge-easy",
+          "type": "choice",
+          "skills": ["science.quantum.plan-schedules"],
+          "prompt": "What does the cost step do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It deletes all plans with a clash.",
+              "feedback": "No plan is deleted. The chances do not change in this step."
+            },
+            {
+              "id": "b",
+              "text": "It counts the clashes and prints them.",
+              "feedback": "Nothing can be read before the end."
+            },
+            {
+              "id": "c",
+              "text": "It turns the phase of each plan."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Chances or phases?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The cost step changes only phases. The mix step then turns them into chances.",
+          "difficulty": 2.7,
+          "sources": ["qaoa"]
+        },
+        {
+          "id": "judge-hard",
+          "type": "choice",
+          "skills": ["science.quantum.plan-schedules"],
+          "prompt": "A seller says: “Our quantum planner made better plans than your old rule of thumb.” What do you ask first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "How good is the best ordinary program on the same task?"
+            },
+            {
+              "id": "b",
+              "text": "How many qubits does it have?",
+              "feedback": "This does not tell if the plans are better than others."
+            },
+            {
+              "id": "c",
+              "text": "How often was it better than the rule of thumb?",
+              "feedback": "A rule of thumb is easy to beat. Compare with the best you could get."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What else could make better plans than a rule of thumb?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A fair test compares with the best ordinary way, and not with a weak one.",
+          "difficulty": 3.7,
+          "sources": ["qaoa-review"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your own plan",
+      "body": "Think of a plan that you or your family make each week. What are the jobs, what are the slots, and what is a clash?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The lowest energy”. This is a case in which nature itself follows quantum rules."
+    }
+  ]
+}

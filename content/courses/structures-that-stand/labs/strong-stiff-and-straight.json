@@ -1,0 +1,448 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "strong-stiff-and-straight",
+  "minutes": 35,
+  "title": "Strong, stiff and straight",
+  "summary": "Follow a load over a bridge, choose a beam that is strong and stiff, and push a rod until it buckles.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "engineering.civil.load-paths",
+    "engineering.civil.beams-columns",
+    "engineering.civil.bridges-codes"
+  ],
+  "difficulty": 3.2,
+  "sources": ["umich", "purdue", "uw"],
+  "goal": "A pump will stand on a new steel beam in the test hall. You choose the beam, and test a rod for its cover. The model of a bridge is on its own stand. Do parts 1 to 4 in order.\n\n1. *The model.* Make the bridge transparent. Look closely at the stiff frames that bring the wind down at both ends. Stop at the step in which the load of the truck arrives at the bearings. Set the weight of the truck so that the two bearings at the left end get 160 kN together.\n2. *On paper.* The pump puts 10 kN of dead load and 30 kN of live load on the middle of the beam. Set on the line the factored load that decides, in kilonewtons.\n3. *The beam.* Put on the goggles, and put the beam on the beam rig. Set the span to 6 m. Make the beam an I-beam, 100 mm wide. Set the load to the factored load from part 2. Find the lowest height, in steps of 10 mm, at which the stress is at most 225 MPa. That is 0.9 times the strength of this steel. Read the rig with the data logger. Then go back to the live load of 30 kN. The pump must stay level, so this load may make the beam sag 10 mm at most. Find the lowest height for that, and read the rig again.\n4. *The rod.* The rod is steel, 10 mm thick and 1,000 mm long, so its I is 491 mm⁴. Both ends can turn. Set on the line the load at which it should buckle, in newtons, with E = 200,000 MPa. Test this on the column rig. First set the load to 950 N, and read it. Then set it to 1,000 N, and see what happens. Clamp both ends, and read the rig again. Set on the last line how many times as much the clamped rod can carry.",
+  "materials": [
+    {
+      "id": "hall-bridge",
+      "name": "Bridge model",
+      "equipment": "study-model",
+      "model": "truss-bridge"
+    },
+    {
+      "id": "goggles",
+      "name": "Safety goggles",
+      "equipment": "safety-goggles"
+    },
+    {
+      "id": "logger",
+      "name": "Data logger",
+      "equipment": "data-logger"
+    },
+    {
+      "id": "bend-rig",
+      "name": "Beam rig",
+      "equipment": "beam-rig"
+    },
+    {
+      "id": "beam",
+      "name": "Steel beam",
+      "equipment": "test-beam",
+      "values": {
+        "material": 1
+      }
+    },
+    {
+      "id": "push-rig",
+      "name": "Column rig",
+      "equipment": "column-rig",
+      "values": {
+        "material": 1,
+        "diameter": 10
+      }
+    },
+    {
+      "id": "factored-line",
+      "name": "Line for the factored load, in kN",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 100,
+        "step": 1,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "buckle-line",
+      "name": "Line for the load at which the rod buckles, in N",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 2000,
+        "step": 10,
+        "start": 0,
+        "label-every": 20
+      }
+    },
+    {
+      "id": "times-line",
+      "name": "Line for how many times as much",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 10,
+        "step": 1,
+        "start": 0,
+        "label-every": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "model",
+      "title": "The model",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "see-through",
+          "instruction": "Go to the stand, and make the bridge transparent.",
+          "action": "set",
+          "target": "hall-bridge",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "transparent"
+          },
+          "hint": "The view is one of the settings of the model.",
+          "feedback": "Choose the view “transparent”."
+        },
+        {
+          "id": "find-portals",
+          "instruction": "Look closely at the stiff frames that bring the wind down at both ends.",
+          "action": "inspect",
+          "target": "hall-bridge-portals",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The road runs under them.",
+          "feedback": "They stand between the slanted posts at the two ends.",
+          "find": true
+        },
+        {
+          "id": "stop-ground",
+          "instruction": "Stop at the step in which the load of the truck arrives at the bearings.",
+          "action": "set",
+          "target": "hall-bridge",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "Look for green arrows that point up.",
+          "feedback": "The load has left the trusses, and the abutments push back."
+        },
+        {
+          "id": "set-truck",
+          "instruction": "Set the weight of the truck so that the two bearings at the left end get 160 kN together.",
+          "action": "set",
+          "target": "hall-bridge",
+          "check": {
+            "type": "equals",
+            "property": "truck-weight",
+            "value": 320
+          },
+          "hint": "The bridge has four bearings, and the truck stands in the middle.",
+          "feedback": "The left end gets half of the truck."
+        }
+      ]
+    },
+    {
+      "id": "paper",
+      "title": "On paper",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "say-factored",
+          "instruction": "The pump puts 10 kN of dead load and 30 kN of live load on the middle of the beam. Set on the line the factored load that decides, in kilonewtons.",
+          "action": "set",
+          "target": "factored-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 60,
+            "max": 60
+          },
+          "hint": "There are two combinations: 1.2 D + 1.6 L, and 1.4 D.",
+          "feedback": "1.2 × 10 + 1.6 × 30 = 60. The other one is only 14."
+        }
+      ]
+    },
+    {
+      "id": "beam-stage",
+      "title": "The beam",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "goggles-on",
+          "instruction": "Put on the safety goggles. Steel under load can jump.",
+          "action": "wear",
+          "target": "goggles",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They hang at the entrance of the hall."
+        },
+        {
+          "id": "lay-beam",
+          "instruction": "Put the steel beam on the beam rig.",
+          "action": "place",
+          "target": "beam",
+          "to": "bend-rig",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The beam rig has two supports and a press.",
+          "feedback": "The beam belongs on the two supports."
+        },
+        {
+          "id": "span-6",
+          "instruction": "Set the span of the beam rig to 6 m.",
+          "action": "set",
+          "target": "bend-rig",
+          "check": {
+            "type": "range",
+            "property": "span",
+            "min": 6,
+            "max": 6
+          },
+          "hint": "It is a setting of the rig.",
+          "feedback": "The supports must be 6 m apart."
+        },
+        {
+          "id": "shape-i",
+          "instruction": "Make the beam an I-beam.",
+          "action": "set",
+          "target": "beam",
+          "check": {
+            "type": "equals",
+            "property": "shape",
+            "value": "i-beam"
+          },
+          "hint": "The shape is a setting of the beam.",
+          "feedback": "An I-beam has its steel at the top and at the bottom."
+        },
+        {
+          "id": "width-100",
+          "instruction": "Make the beam 100 mm wide.",
+          "action": "set",
+          "target": "beam",
+          "check": {
+            "type": "range",
+            "property": "width",
+            "min": 100,
+            "max": 100
+          },
+          "hint": "The width is a setting of the beam.",
+          "feedback": "The beam must be 100 mm wide."
+        },
+        {
+          "id": "load-60",
+          "instruction": "Set the load of the beam rig to the factored load, 60 kN.",
+          "action": "set",
+          "target": "bend-rig",
+          "check": {
+            "type": "range",
+            "property": "load",
+            "min": 60,
+            "max": 60
+          },
+          "hint": "It is a setting of the rig.",
+          "feedback": "The load must be 60 kN."
+        },
+        {
+          "id": "strong-height",
+          "instruction": "Find the lowest height, in steps of 10 mm, at which the stress is at most 225 MPa.",
+          "action": "set",
+          "target": "beam",
+          "check": {
+            "type": "range",
+            "property": "depth",
+            "min": 210,
+            "max": 210
+          },
+          "hint": "The rig shows the stress. Try a height, and go up or down.",
+          "feedback": "At 200 mm, the stress is still above 225 MPa."
+        },
+        {
+          "id": "read-strong",
+          "instruction": "Read the beam rig with the data logger. Note the stress.",
+          "action": "measure",
+          "target": "bend-rig",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "stress",
+            "min": 219.4,
+            "max": 223.4
+          },
+          "hint": "Take the data logger to it.",
+          "feedback": "Check: 6 m, 60 kN, an I-beam 210 mm high and 100 mm wide."
+        },
+        {
+          "id": "load-30",
+          "instruction": "Strong enough! Now go back to the live load of 30 kN, for a normal day.",
+          "action": "set",
+          "target": "bend-rig",
+          "check": {
+            "type": "range",
+            "property": "load",
+            "min": 30,
+            "max": 30
+          },
+          "hint": "The factors are not used for the sag.",
+          "feedback": "The load must be 30 kN."
+        },
+        {
+          "id": "stiff-height",
+          "instruction": "The pump must stay level, so the beam may sag 10 mm at most. Find the lowest height for that, in steps of 10 mm.",
+          "action": "set",
+          "target": "beam",
+          "check": {
+            "type": "range",
+            "property": "depth",
+            "min": 250,
+            "max": 250
+          },
+          "hint": "The rig shows the sag. The height counts three times.",
+          "feedback": "At 240 mm, it still sags more than 10 mm."
+        },
+        {
+          "id": "read-stiff",
+          "instruction": "Read the beam rig once more. Note the sag and the factor of safety.",
+          "action": "measure",
+          "target": "bend-rig",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "deflection",
+            "min": 8.9,
+            "max": 9.5
+          },
+          "hint": "Take the data logger to it.",
+          "feedback": "Check: 6 m, 30 kN, an I-beam 250 mm high and 100 mm wide."
+        }
+      ]
+    },
+    {
+      "id": "rod-stage",
+      "title": "The rod",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "say-buckle",
+          "instruction": "The rod is steel, 10 mm thick and 1,000 mm long. Its I is 491 mm⁴, and both ends can turn. Set on the line the load at which it should buckle, in newtons. Take E as 200,000 MPa.",
+          "action": "set",
+          "target": "buckle-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 960,
+            "max": 980
+          },
+          "hint": "π² times E times I, divided by the length squared.",
+          "feedback": "9.87 × 200,000 × 491 ÷ 1,000,000 is about 970."
+        },
+        {
+          "id": "load-950",
+          "instruction": "Set the load of the column rig to 950 N.",
+          "action": "set",
+          "target": "push-rig",
+          "check": {
+            "type": "range",
+            "property": "load",
+            "min": 950,
+            "max": 950
+          },
+          "hint": "It is a setting of the column rig.",
+          "feedback": "The load must be 950 N."
+        },
+        {
+          "id": "read-rod",
+          "instruction": "Read the column rig with the data logger. Note how far the rod has moved sideways.",
+          "action": "measure",
+          "target": "push-rig",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "sideways",
+            "min": 95,
+            "max": 107
+          },
+          "hint": "Take the data logger to it.",
+          "feedback": "Check: 950 N, 1,000 mm, both ends turn."
+        },
+        {
+          "id": "load-1000",
+          "instruction": "That is close to the end. Set the load to 1,000 N, and see what happens.",
+          "action": "set",
+          "target": "push-rig",
+          "check": {
+            "type": "range",
+            "property": "load",
+            "min": 1000,
+            "max": 1000
+          },
+          "hint": "It is a setting of the column rig.",
+          "feedback": "The load must be 1,000 N."
+        },
+        {
+          "id": "clamp-ends",
+          "instruction": "It jumped aside. Now clamp both ends of the rod.",
+          "action": "set",
+          "target": "push-rig",
+          "check": {
+            "type": "equals",
+            "property": "ends",
+            "value": "both-ends-clamped"
+          },
+          "hint": "The ends are a setting of the column rig.",
+          "feedback": "Choose “both ends clamped”."
+        },
+        {
+          "id": "read-clamped",
+          "instruction": "Read the column rig again. The same 1,000 N, and the rod hardly moves.",
+          "action": "measure",
+          "target": "push-rig",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "sideways",
+            "min": 0.5,
+            "max": 0.9
+          },
+          "hint": "Take the data logger to it.",
+          "feedback": "Check: 1,000 N, 1,000 mm, both ends clamped."
+        },
+        {
+          "id": "say-times",
+          "instruction": "How many times as much can the rod carry with both ends clamped? Set it on the line.",
+          "action": "set",
+          "target": "times-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 4,
+            "max": 4
+          },
+          "hint": "K falls from 1 to 0.5, and it is squared.",
+          "feedback": "1 ÷ 0.5² = 4."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 35,
+    "passScore": 0.7
+  }
+}

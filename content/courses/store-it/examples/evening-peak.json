@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "evening-peak",
+  "title": "How large must the battery of the power company be?",
+  "industry": "energy-utilities",
+  "skills": ["science.energy-systems.large-storage"],
+  "scenario": "A power company wants to replace an old plant that runs only in the evening, at 50 megawatts. A dealer offers a battery with 50 megawatts and 100 megawatt-hours.",
+  "input": {
+    "ask": "How long does the evening gap last?",
+    "options": [
+      {
+        "label": "1 hour",
+        "result": 50,
+        "familiar": 100,
+        "says": "The battery on offer is larger than it has to be."
+      },
+      {
+        "label": "2 hours",
+        "result": 100,
+        "familiar": 100,
+        "says": "The offer fits exactly."
+      },
+      {
+        "label": "4 hours",
+        "result": 200,
+        "familiar": 100,
+        "says": "The offer would be empty halfway through the evening."
+      },
+      {
+        "label": "6 hours",
+        "result": 300,
+        "familiar": 100,
+        "says": "In winter, the gap may last this long. The offer covers a third of it."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Energy that the battery must hold",
+    "unit": "MWh"
+  },
+  "method": {
+    "name": "Count power and hours",
+    "about": "50 megawatts × hours."
+  },
+  "familiar": {
+    "name": "Look at the megawatts",
+    "about": "The offer has 50 megawatts, like the old plant."
+  },
+  "leavesOut": [
+    "Some energy is lost, so more must go in than comes out.",
+    "The gap is smaller at the start and at the end.",
+    "A battery gets weaker over the years."
+  ],
+  "numbers": "made-up"
+}

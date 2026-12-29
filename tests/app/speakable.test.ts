@@ -87,3 +87,15 @@ it('reads Markdown without its marks', () => {
     'One bold word. first. is 1 over 2. Done!',
   )
 })
+
+it('says a mixed number with its whole number', () => {
+  expect(speakable('Cut 1$\\frac{1}{2}$ inches.')).toBe('Cut 1 and 1 over 2 inches.')
+})
+
+it('has a word for an empty box and for a gap', () => {
+  expect(speakable('$8 + \\square = 11$')).toBe('8 plus an empty box equals 11.')
+  expect(canSay('8 + \\square = 11')).toBe(true)
+  expect(speakable('What goes in the box? 6 × □ = 54')).toBe('What goes in the box? 6 × an empty box = 54.')
+  expect(speakable('“The dog is ___ now.”')).toContain('is blank now')
+  expect(speakable('The method __init__ runs first.')).toContain('__init__')
+})

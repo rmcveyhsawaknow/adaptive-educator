@@ -1,0 +1,425 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "what-is-it-made-of-check",
+  "minutes": 13,
+  "title": "Show what you know about materials",
+  "summary": "Twelve questions, and one of them is with a pencil.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "a-table-c",
+      "type": "choice",
+      "skills": ["science.matter.describe-materials"],
+      "prompt": "Look at the table. A is hard, and you can see through it. B is hard, but you can not see through it. C is not hard, and you can not see through it. Which one can be glass?",
+      "image": {
+        "src": "media/a-table.svg",
+        "alt": "A table. A: hard yes, see through yes. B: hard yes, see through no. C: hard no, see through no."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A"
+        },
+        {
+          "id": "b",
+          "text": "B",
+          "feedback": "Can you see through a glass window?"
+        },
+        {
+          "id": "c",
+          "text": "C",
+          "feedback": "C is not hard. What is glass like?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Think of a window. What is the glass like?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Glass is hard, and you can see through it. That is A.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "a-boots",
+      "type": "choice",
+      "skills": ["science.matter.describe-materials"],
+      "prompt": "You want to walk in deep puddles. Which boots do you take?",
+      "options": [
+        {
+          "id": "a",
+          "text": "thick cloth boots",
+          "feedback": "Cloth lets water in."
+        },
+        {
+          "id": "b",
+          "text": "rubber boots"
+        },
+        {
+          "id": "c",
+          "text": "paper boots",
+          "feedback": "Paper gets wet and falls apart."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What must stay dry?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Rubber bends, and it keeps the water out.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "a-pencil-task",
+      "type": "task",
+      "skills": ["science.matter.describe-materials"],
+      "prompt": "Now show it on the pencil.",
+      "explanation": "The wood goes around the core. The eraser is the soft part at the end.",
+      "difficulty": -1.6,
+      "points": 2,
+      "goal": "Cut the pencil open. Stop when the gray core lies in the lower wood, and the other wood is not on top yet. Then look closely at the soft part that rubs out marks.",
+      "materials": [
+        {
+          "id": "test-pencil",
+          "name": "Pencil",
+          "equipment": "study-model",
+          "model": "pencil"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-cut",
+              "instruction": "Cut the pencil open.",
+              "action": "set",
+              "target": "test-pencil",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is a setting of the pencil."
+            },
+            {
+              "id": "t-core",
+              "instruction": "Go through the steps. Stop when the core lies in the lower wood, and the other wood is not on top yet.",
+              "action": "set",
+              "target": "test-pencil",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 2
+              },
+              "feedback": "Look at the gray core. Does it lie in the lower wood? Can you still see it from above?"
+            },
+            {
+              "id": "t-eraser",
+              "instruction": "Which part is soft and rubs out marks? Look closely at it.",
+              "action": "inspect",
+              "target": "test-pencil-eraser",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "That is another part. Which one is soft?",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "a-crayon-sun",
+      "type": "choice",
+      "skills": ["science.matter.heating-cooling"],
+      "prompt": "You left a crayon in the hot sun. What happened to it?",
+      "image": {
+        "src": "media/a-crayon.svg",
+        "alt": "A crayon. An arrow with the words hot sun. Then runny red wax."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It froze.",
+          "feedback": "Cold makes things freeze. It was hot."
+        },
+        {
+          "id": "b",
+          "text": "It burned.",
+          "feedback": "It did not catch fire. Look at the picture."
+        },
+        {
+          "id": "c",
+          "text": "It melted."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Hard wax got runny. What is the word for that?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The wax got warm and melted.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "a-crayon-back",
+      "type": "choice",
+      "skills": ["science.matter.heating-cooling"],
+      "prompt": "The wax from the crayon cools down. What do you have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "hard wax"
+        },
+        {
+          "id": "b",
+          "text": "runny wax",
+          "feedback": "It is runny when it is hot."
+        },
+        {
+          "id": "c",
+          "text": "no wax at all",
+          "feedback": "It did not go away."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Think of the butter.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The wax gets hard again. The shape is new, but it is still wax.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "a-pancake",
+      "type": "choice",
+      "skills": ["science.matter.heating-cooling"],
+      "prompt": "Dad makes pancakes. Rosa says: “Put them in the freezer. Then they turn back into batter.” Is she right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes. Cold undoes all that heat did.",
+          "feedback": "It works for ice and butter. Does it work for an egg?"
+        },
+        {
+          "id": "b",
+          "text": "No. You get cold pancakes."
+        },
+        {
+          "id": "c",
+          "text": "Yes, but just for one day.",
+          "feedback": "A cooked thing stays cooked."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Think of the egg.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Cooking a pancake can not be undone. It stays a pancake.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "a-question-bird",
+      "type": "choice",
+      "skills": ["science.practices.ask-questions"],
+      "prompt": "A small bird sits on the edge of a deep bowl. The water is down at the bottom. The bird wants to drink, but it can not. What is the problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The water is blue.",
+          "feedback": "A bird can drink blue water. Where is the water?"
+        },
+        {
+          "id": "b",
+          "text": "The bowl is made of clay.",
+          "feedback": "A bird can drink from a clay bowl. Where is the water?"
+        },
+        {
+          "id": "c",
+          "text": "The water is too far down."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where is the bird? Where is the water?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The bird can not reach the water. Now you know what to fix.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "a-tool-berries",
+      "type": "choice",
+      "skills": ["science.practices.ask-questions"],
+      "prompt": "You washed some berries. You want the water to run off, but the berries must stay. What must your bowl have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "small holes"
+        },
+        {
+          "id": "b",
+          "text": "a lid",
+          "feedback": "A lid keeps the water in."
+        },
+        {
+          "id": "c",
+          "text": "a long stick",
+          "feedback": "That helps you reach. Does it let water out?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What must go out? What must stay in?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The water runs out of the small holes. The berries are too big for them.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "a-why-draw",
+      "type": "choice",
+      "skills": ["science.practices.ask-questions"],
+      "prompt": "Ben draws his new tool. He writes a word next to each part. How does the drawing help?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The drawing does all of the hard work.",
+          "feedback": "A drawing of a scoop can not hold seeds."
+        },
+        {
+          "id": "b",
+          "text": "It shows how the tool will work."
+        },
+        {
+          "id": "c",
+          "text": "Now he does not have to make it.",
+          "feedback": "A plan comes first. What comes next?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who can look at the drawing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A drawing shows the shape and the parts. Others can help him then.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "a-mouth",
+      "type": "choice",
+      "skills": ["arts.visual.materials"],
+      "prompt": "Lee wants to make clay soft. What does Lee do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "put a little bit in the mouth",
+          "feedback": "Never put art materials in your mouth."
+        },
+        {
+          "id": "b",
+          "text": "leave it out all night",
+          "feedback": "Then it gets dry and hard."
+        },
+        {
+          "id": "c",
+          "text": "press it with both hands"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What part of you shapes clay?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Clay gets soft when you press and roll it with your hands.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "a-wide-line",
+      "type": "choice",
+      "skills": ["arts.visual.materials"],
+      "prompt": "You want to fill a big sky with blue. What do you use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a wide brush"
+        },
+        {
+          "id": "b",
+          "text": "a sharp pencil",
+          "feedback": "A pencil makes a thin line. That takes very long."
+        },
+        {
+          "id": "c",
+          "text": "a thin brush",
+          "feedback": "It makes thin lines. The sky is big."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one makes the widest line?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A wide brush makes wide lines. It fills a big space fast.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "a-clean-up",
+      "type": "choice",
+      "skills": ["arts.visual.materials"],
+      "prompt": "Art time is over. Which child does all of it right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ana closes the paint and leaves the brush in it.",
+          "feedback": "What happens to the brush?"
+        },
+        {
+          "id": "b",
+          "text": "Raj closes the paint, washes the brush and washes his hands."
+        },
+        {
+          "id": "c",
+          "text": "Kai washes the brush on his shirt.",
+          "feedback": "Use soap and water."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "There are three things to do.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Close the paint, wash the brush, wash your hands.",
+      "difficulty": -1.6
+    }
+  ]
+}

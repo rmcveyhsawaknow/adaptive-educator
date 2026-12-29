@@ -1,0 +1,268 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-earns-what-and-why",
+  "title": "Who earns what, and how long it takes",
+  "summary": "Read job data on care work without falling for a single number.",
+  "skills": ["health.careers.compare-training"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The best job for whom?",
+      "body": "Three friends want to work in care. Amara wants to earn money by summer. Luis can study for a year. Mei wants to run a hospital ward one day. They ask: “What is the best job in care?” There is no answer to that. But there is one for each of them, and data help to find it."
+    },
+    {
+      "id": "jobs",
+      "type": "image",
+      "title": "Pay and training",
+      "image": {
+        "src": "media/jobs.svg",
+        "alt": "Median pay and training. Aide: $35,800, on the job. Assistant: $42,260, short course. Practical nurse: $64,400, 1 year. Registered nurse: $97,550, 2-4 years."
+      },
+      "body": "These are medians for the United States in May 2025. **Median** means that half of the people in this job earned more, and half earned less. A beginner often starts below it. In other countries, the numbers and even the jobs are different.\n\nMany care aides learn on the job. But in certified home health and hospice agencies, they first have to finish a training and pass a test. Some states also ask for a license or a certificate.\n\nA short training gets you to work soon. A longer one tends to raise the pay. This holds here, but it is no law of nature, so look it up for each job.",
+      "sources": ["ooh-aide", "ooh-assistant", "ooh-lpn", "ooh-rn"]
+    },
+    {
+      "id": "try-median",
+      "type": "check",
+      "title": "Read the median",
+      "item": {
+        "id": "read-median",
+        "type": "choice",
+        "skills": ["health.careers.compare-training"],
+        "prompt": "The median pay of practical nurses was \\$64,400. What does this tell you about your first year in the job?",
+        "options": [
+          {
+            "id": "a",
+            "text": "You will earn \\$64,400.",
+            "feedback": "Half of all practical nurses earned less, and beginners are often among them."
+          },
+          {
+            "id": "b",
+            "text": "You will earn more, because pay rises each year.",
+            "feedback": "The number says nothing about you or about next year."
+          },
+          {
+            "id": "c",
+            "text": "You may well earn less than that at the start."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who is counted in this number?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The median lies in the middle of all workers, also of those with 20 years behind them.",
+        "difficulty": 2.9,
+        "sources": ["ooh-lpn"]
+      },
+      "others": [
+        {
+          "id": "median-meaning",
+          "type": "choice",
+          "skills": ["health.careers.compare-training"],
+          "prompt": "The median pay of care aides was \\$35,800. How many of them earned less than that?",
+          "options": [
+            {
+              "id": "a",
+              "text": "about half"
+            },
+            {
+              "id": "b",
+              "text": "about one in ten",
+              "feedback": "That is the group at the lowest end."
+            },
+            {
+              "id": "c",
+              "text": "nobody",
+              "feedback": "It is the middle, and not the lowest pay."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What lies on each side of the median?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The median splits all workers into two halves.",
+          "difficulty": 2.4,
+          "sources": ["ooh-aide"]
+        },
+        {
+          "id": "two-regions",
+          "type": "choice",
+          "skills": ["health.careers.compare-training"],
+          "prompt": "Your city pays assistants \\$46,000 a year, more than the national median. Rent there is twice the national average. What can you conclude?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You are better off there, because the pay is higher.",
+              "feedback": "What does the rent do to it?"
+            },
+            {
+              "id": "b",
+              "text": "You need to compare what is left after rent."
+            },
+            {
+              "id": "c",
+              "text": "The national median must be wrong.",
+              "feedback": "A median hides that places differ."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do you have to pay for in that city?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Higher pay can go along with higher costs. What counts is what stays with you.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "openings",
+      "type": "text",
+      "title": "Growth is not the same as openings",
+      "body": "Two numbers describe the demand for a job, and they are easy to mix up:\n\n- **Growth** is how many *more* jobs there will be. Registered nurses: 6 percent more from 2025 to 2035.\n- **Openings** also count the people who leave and have to be replaced. Registered nurses: about 180,800 a year.\n\nFor nursing assistants, growth is only 3 percent. Still, together with orderlies there are about 203,300 openings a year. Most come from people who leave.",
+      "sources": ["ooh-rn", "ooh-assistant"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "About 1,558,700 people work as nursing assistants or orderlies. There are 203,300 openings a year. How many openings is that for each 100 jobs?",
+      "work": [
+        "Divide openings by jobs: 203,300 ÷ 1,558,700 = 0.130.",
+        "For each 100 jobs: 0.130 × 100 = 13."
+      ],
+      "answer": "13 openings a year for each 100 jobs.",
+      "sources": ["ooh-assistant"]
+    },
+    {
+      "id": "turnover",
+      "type": "image",
+      "title": "A door that swings both ways",
+      "image": {
+        "src": "media/turnover.svg",
+        "alt": "Bars of openings a year for each 100 jobs: care aide 16, assistant (with orderlies) 13, practical nurse 8, registered nurse 5."
+      },
+      "body": "A tall bar is good and bad news at once. It is easier to get in. But a job that so many people leave deserves a question: why do they go? It may be pay, strain or hours. Or they may move up to the next job.",
+      "sources": ["ooh-aide", "ooh-assistant", "ooh-lpn", "ooh-rn"]
+    },
+    {
+      "id": "try-rate",
+      "type": "check",
+      "title": "Openings for each 100 jobs",
+      "item": {
+        "id": "openings-rate",
+        "type": "numeric",
+        "skills": ["health.careers.compare-training"],
+        "prompt": "About 471,200 people work as pharmacy technicians, and there are 44,700 openings a year. How many openings is that for each 100 jobs? Round to one decimal place.",
+        "answer": 9.5,
+        "unit": "openings",
+        "hints": [
+          {
+            "text": "Divide openings by jobs, then multiply by 100.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "44,700 ÷ 471,200 = 0.0949, so 9.5 for each 100 jobs.",
+        "difficulty": 2.9,
+        "sources": ["ooh-pharmacy"],
+        "mistakes": [
+          {
+            "answer": 10.5,
+            "feedback": "Turn the division around."
+          },
+          {
+            "answer": 0.1,
+            "feedback": "Multiply by 100 as well."
+          },
+          {
+            "answer": 0.095,
+            "feedback": "Multiply by 100 as well."
+          },
+          {
+            "answer": 9,
+            "feedback": "Give one decimal place."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "rate-easy",
+          "type": "numeric",
+          "skills": ["health.careers.compare-training"],
+          "prompt": "A region (made up) has 2,000 jobs for care aides and 300 openings a year. How many openings is that for each 100 jobs?",
+          "answer": 15,
+          "unit": "openings",
+          "hints": [
+            {
+              "text": "Divide openings by jobs.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "300 ÷ 2,000 = 0.15, and 0.15 × 100 = 15.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 6.67,
+              "feedback": "Turn the division around."
+            },
+            {
+              "answer": 6.7,
+              "feedback": "Turn the division around."
+            },
+            {
+              "answer": 0.15,
+              "feedback": "Multiply by 100 as well."
+            }
+          ]
+        },
+        {
+          "id": "growth-openings",
+          "type": "choice",
+          "skills": ["health.careers.compare-training"],
+          "prompt": "Job A grows by 20 percent in ten years, from 1,000 jobs. Job B does not grow and has 10,000 jobs. In both, 5 of every 100 workers leave each year. (Made-up numbers.) Where are more openings over ten years?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Job A, because it is the only one of the two that grows.",
+              "feedback": "Growth brings only 200 new jobs in ten years."
+            },
+            {
+              "id": "b",
+              "text": "Both the same.",
+              "feedback": "Work out the openings for both."
+            },
+            {
+              "id": "c",
+              "text": "Job B, because so many people have to be replaced."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many people does each job need in ten years?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Job A has 200 new jobs and at most 60 leavers a year, so 800 openings at most. Job B has 500 *each year*, or 5,000.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "Next",
+      "body": "You can now read what a job pays and how often a place opens up. Next, you will put the cost of the training beside it."
+    }
+  ]
+}

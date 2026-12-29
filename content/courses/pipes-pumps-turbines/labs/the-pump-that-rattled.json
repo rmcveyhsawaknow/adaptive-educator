@@ -1,0 +1,373 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-pump-that-rattled",
+  "minutes": 35,
+  "title": "The pump that rattled",
+  "summary": "Look into a pump, then calm one down that cavitates, first with a valve and then with its speed.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "engineering.fluids.pipe-losses",
+    "engineering.fluids.pump-curves",
+    "engineering.fluids.turbines-cavitation"
+  ],
+  "difficulty": 3.2,
+  "sources": ["pumps", "book", "speed"],
+  "goal": "A pump in the test hall rattles. It stands 7 m above the water. In all, it lifts the water by 10 m, from the lower to the upper tank, and pushes it through 60 m of pipe. It must fill 50 L in 15 seconds or less. And its suction head must be at least 1.25 times what the pump needs. The model of a pump is on its own stand. Do parts 1 to 4 in order.\n\n1. *The model.* Cut the pump open. Look closely at the wheel that throws the water outward. Stop at the step that shows why a pump can rattle and lose metal. Set the speed so that the loop with friction only gets 10 L/s.\n2. *The rattle.* Put on the goggles. On the flow bench, choose the large pump and the pipe of 50 mm. Leave the speed at 3,000 and the valve open. Switch it on, and read it with the data logger. Set on the line how many kilojoules it takes to fill 50 L.\n3. *With the valve.* Close the valve to 10 % open, and read again. Set on the line how many kilojoules it takes now.\n4. *With the speed.* Open the valve fully. Find the speed, in steps of 100, at which both demands are met, and read the bench. Set on the lines how many meters of head the pipe and its parts take, and how many kilojoules the 50 L cost now.",
+  "materials": [
+    {
+      "id": "hall-pump",
+      "name": "Pump model",
+      "equipment": "study-model",
+      "model": "centrifugal-pump"
+    },
+    {
+      "id": "goggles",
+      "name": "Safety goggles",
+      "equipment": "safety-goggles"
+    },
+    {
+      "id": "logger",
+      "name": "Data logger",
+      "equipment": "data-logger"
+    },
+    {
+      "id": "bench",
+      "name": "Flow bench",
+      "equipment": "flow-bench",
+      "values": {
+        "lift": 10,
+        "length": 60,
+        "suction": 7
+      }
+    },
+    {
+      "id": "first-line",
+      "name": "Line for the energy at full speed, in kJ",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 30,
+        "step": 0.5,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "valve-line",
+      "name": "Line for the energy with the valve, in kJ",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 30,
+        "step": 0.5,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "loss-line",
+      "name": "Line for the head lost in the pipe, in m",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 20,
+        "step": 0.1,
+        "start": 0,
+        "label-every": 20
+      }
+    },
+    {
+      "id": "speed-line",
+      "name": "Line for the energy with the new speed, in kJ",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 30,
+        "step": 0.5,
+        "start": 0,
+        "label-every": 10
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "model",
+      "title": "The model",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Go to the stand, and cut the pump open.",
+          "action": "set",
+          "target": "hall-pump",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of the settings of the model.",
+          "feedback": "Choose the view “cutaway”."
+        },
+        {
+          "id": "find-wheel",
+          "instruction": "Look closely at the wheel that throws the water outward.",
+          "action": "inspect",
+          "target": "hall-pump-impeller",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is the color of brass, and it has bent vanes.",
+          "feedback": "Which part turns and pushes the water?",
+          "find": true
+        },
+        {
+          "id": "stop-bubbles",
+          "instruction": "Stop at the step that shows why a pump can rattle and lose metal.",
+          "action": "set",
+          "target": "hall-pump",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 6
+          },
+          "hint": "White balls appear at the vanes.",
+          "feedback": "It is the last step."
+        },
+        {
+          "id": "set-model",
+          "instruction": "Set the speed so that the loop with friction only gets 10 L/s.",
+          "action": "set",
+          "target": "hall-pump",
+          "check": {
+            "type": "equals",
+            "property": "speed",
+            "value": 2500
+          },
+          "hint": "At 1,000 turns a minute it gets 4 L/s. The flow goes in step with the speed.",
+          "feedback": "10 is 2.5 times 4."
+        }
+      ]
+    },
+    {
+      "id": "rattle",
+      "title": "The rattle",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "goggles-on",
+          "instruction": "Put on the safety goggles. A pipe under pressure can spray.",
+          "action": "wear",
+          "target": "goggles",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They hang at the entrance of the hall."
+        },
+        {
+          "id": "choose-pump",
+          "instruction": "On the flow bench, choose the large pump.",
+          "action": "set",
+          "target": "bench",
+          "check": {
+            "type": "equals",
+            "property": "pump",
+            "value": "large"
+          },
+          "hint": "The pump is one of the settings of the bench.",
+          "feedback": "Choose “large”."
+        },
+        {
+          "id": "choose-pipe",
+          "instruction": "Choose the pipe with 50 mm inside. Leave the speed at 3,000 and the valve open.",
+          "action": "set",
+          "target": "bench",
+          "check": {
+            "type": "equals",
+            "property": "pipe",
+            "value": "50-mm"
+          },
+          "hint": "A wide pipe loses less.",
+          "feedback": "Choose 50 mm."
+        },
+        {
+          "id": "on-one",
+          "instruction": "Switch the pump on, and listen.",
+          "action": "switch-on",
+          "target": "bench",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The switch is on the bench."
+        },
+        {
+          "id": "read-first",
+          "instruction": "Read the flow bench with the data logger. Compare the suction head with what the pump needs. Note the power and the time.",
+          "action": "measure",
+          "target": "bench",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "flow",
+            "min": 4.34,
+            "max": 4.44
+          },
+          "hint": "Take the data logger to the flow bench.",
+          "feedback": "Check: large pump, 50 mm, 3,000 turns a minute, valve open."
+        },
+        {
+          "id": "say-first",
+          "instruction": "The pump rattles, because all its suction head is used up. It takes 1,784 W, and fills 50 L in 11.4 s. How many kilojoules are this? Set it on the line.",
+          "action": "set",
+          "target": "first-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 20.0,
+            "max": 21.0
+          },
+          "hint": "Energy is power times time. 1,000 J are 1 kJ.",
+          "feedback": "1,784 × 11.4 ÷ 1,000 is about 20.3."
+        }
+      ]
+    },
+    {
+      "id": "valve",
+      "title": "With the valve",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "close-valve",
+          "instruction": "Close the valve until it is 10 % open.",
+          "action": "set",
+          "target": "bench",
+          "check": {
+            "type": "range",
+            "property": "valve",
+            "min": 10,
+            "max": 10
+          },
+          "hint": "The valve sits behind the pump.",
+          "feedback": "It must show 10 % open."
+        },
+        {
+          "id": "read-valve",
+          "instruction": "Read the bench again. The rattle is gone. Compare the two suction heads, and note the power and the time.",
+          "action": "measure",
+          "target": "bench",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "flow",
+            "min": 3.78,
+            "max": 3.88
+          },
+          "hint": "Take the data logger to the flow bench.",
+          "feedback": "Check: valve 10 % open, and still 3,000 turns a minute."
+        },
+        {
+          "id": "say-valve",
+          "instruction": "Now it takes 1,676 W, and fills 50 L in 13.1 s. How many kilojoules are this? Set it on the line.",
+          "action": "set",
+          "target": "valve-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 21.5,
+            "max": 22.5
+          },
+          "hint": "Energy is power times time.",
+          "feedback": "1,676 × 13.1 ÷ 1,000 is about 22. It is calm, but it takes even more energy than before. And the suction head is less than 1.2 times what the pump needs."
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "title": "With the speed",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-valve",
+          "instruction": "Open the valve fully again.",
+          "action": "set",
+          "target": "bench",
+          "check": {
+            "type": "range",
+            "property": "valve",
+            "min": 100,
+            "max": 100
+          },
+          "hint": "The rattle comes back until you slow the pump down.",
+          "feedback": "It must show 100 % open."
+        },
+        {
+          "id": "find-speed",
+          "instruction": "Lower the speed in steps of 100, and read the bench each time. The 50 L must run in 15 s or less. The suction head must be at least 1.25 times what the pump needs. Which speed meets both?",
+          "action": "set",
+          "target": "bench",
+          "check": {
+            "type": "range",
+            "property": "speed",
+            "min": 2100,
+            "max": 2100
+          },
+          "hint": "Try 2,300, then 2,200, and so on. At 2,000, the tank fills too slowly.",
+          "feedback": "Divide the suction head by what the pump needs. At 2,200, this is only 1.18."
+        },
+        {
+          "id": "read-last",
+          "instruction": "Read the bench at this speed, and note the head, the power and the time.",
+          "action": "measure",
+          "target": "bench",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "flow",
+            "min": 3.407,
+            "max": 3.507
+          },
+          "hint": "Take the data logger to the flow bench.",
+          "feedback": "Check: 2,100 turns a minute, and the valve open."
+        },
+        {
+          "id": "say-loss",
+          "instruction": "The pump makes 14.8 m of head, and lifts the water by 10 m in all. How many meters do the pipe and its parts take? Set it on the line.",
+          "action": "set",
+          "target": "loss-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 4.7,
+            "max": 4.9
+          },
+          "hint": "Take the lift off the head of the pump.",
+          "feedback": "14.8 − 10 = 4.8 m."
+        },
+        {
+          "id": "say-speed",
+          "instruction": "Now it takes 648 W, and fills 50 L in 14.5 s. How many kilojoules are this? Set it on the line.",
+          "action": "set",
+          "target": "speed-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 9.0,
+            "max": 10.0
+          },
+          "hint": "Energy is power times time.",
+          "feedback": "648 × 14.5 ÷ 1,000 is about 9.4. This is less than half of what the valve took."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 35,
+    "passScore": 0.7
+  }
+}

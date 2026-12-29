@@ -38,8 +38,11 @@ function wrap(context: CanvasRenderingContext2D, text: string, width: number): s
 }
 
 /** The first sentences of a text, at most as many as fit. One is always left. */
-function beginning(text: string, fits: (part: string) => boolean): string {
-  const sentences = text.match(/[^.!?\n]+(?:[.!?]+(?=\s|$)|\n|$|[.!?])\s*/g) ?? [text]
+export function beginning(text: string, fits: (part: string) => boolean): string {
+  // The number of a list item belongs to the sentence after it.
+  const sentences = text.match(/(?:(?<=^|\n)\d{1,2}\. )?[^.!?\n]+(?:[.!?]+(?=\s|$)|\n|$|[.!?])\s*/g) ?? [
+    text,
+  ]
   let part = sentences[0]!
   for (const sentence of sentences.slice(1)) {
     if (!fits(part + sentence)) break

@@ -6,7 +6,7 @@
 
 `src/app/placement.ts` joins the banks of one subject into an `Assessment`, and `src/app/screens/placement.ts` runs it. A bank takes part when its id starts with `placement-`. The content index lists them under `placements`, and `catalogOf` tells the planner which subjects have a check.
 
-What is read aloud: everything, except items that measure decoding or fluency, and in the reading check every item of a skill from grade 3 up. For spelling, and for reading items that say "Look at", only the prompt is read. Someone who listens to a passage has not shown that they can read it, and the result of the reading check decides which answers in other subjects count.
+What is read aloud: everything, except items that measure decoding or fluency (for decoding before grade 3 the direction is read, without the words to read, and the answer does not count as read aloud), and in the reading check every item of a skill from grade 3 up. For spelling, and for reading items that say "Look at", only the prompt is read. Someone who listens to a passage has not shown that they can read it, and the result of the reading check decides which answers in other subjects count.
 
 ## Running one
 

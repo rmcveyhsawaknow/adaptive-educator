@@ -6,7 +6,16 @@ import { countColors, expect, keepFrames, openFixture, test } from './helpers'
 const ROOMS = {
   'study-nook': ['desk', 'chair'],
   classroom: ['seat', 'library'],
-  workshop: ['gear-wall', 'welding-booth', 'electrical-bench', 'woodworking-bench', 'automotive-bay'],
+  workshop: [
+    'gear-wall',
+    'welding-booth',
+    'electrical-bench',
+    'woodworking-bench',
+    'automotive-bay',
+    'motor-bay',
+    'pump-bay',
+    'heat-pump-bay',
+  ],
   'science-lab': [
     'safety-station',
     'chemistry-bench',
@@ -26,7 +35,17 @@ const ROOMS = {
     'control',
     'electronics',
   ],
-  'research-lab': ['entrance', 'chemistry', 'light', 'motion', 'fields', 'dna', 'microbes'],
+  'research-lab': ['entrance', 'chemistry', 'light', 'photons', 'motion', 'fields', 'dna', 'microbes'],
+  cleanroom: ['gowning-room', 'production-room', 'quality-bench'],
+  'hydro-station': [
+    'design-office',
+    'dam-crest',
+    'pipe-tunnel',
+    'turbine-floor',
+    'generator-hall',
+    'control-room',
+  ],
+  'grid-control': ['planning-desk', 'control-room', 'relay-room', 'yard-door', 'substation-yard'],
 }
 
 // One test for each station, so that a room with many of them does not run out of time on a slow machine.
@@ -706,7 +725,7 @@ test('a science lab has a table for cards, which stays within the scene budget',
   await page.waitForFunction(() => window.room)
   const table = page.getByRole('button', { name: /work table/ }).first()
   await table.click()
-  await page.getByRole('button', { name: 'Pick up the makes food' }).first().click()
+  await page.getByRole('button', { name: 'Pick up the card “Makes food”' }).first().click()
   const calls = await page.evaluate(() => {
     const { stage, world } = window.room
     world.perform('receive:jobs')

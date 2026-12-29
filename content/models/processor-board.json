@@ -1,0 +1,318 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "processor-board",
+  "name": "Processor board",
+  "kind": "machine",
+  "summary": "A small processor, built from single chips on one board. Lamps show the numbers. Follow one order through it, from the program to the result.",
+  "cut": {
+    "axis": "z",
+    "at": 0.0063,
+    "keeps": -1,
+    "removes": "the black tops of the chips"
+  },
+  "groups": [
+    {
+      "id": "order",
+      "name": "What handles the order"
+    },
+    {
+      "id": "numbers",
+      "name": "What handles the numbers"
+    },
+    {
+      "id": "chip",
+      "name": "What a chip is made of"
+    },
+    {
+      "id": "ways",
+      "name": "What joins them"
+    }
+  ],
+  "parts": [
+    {
+      "id": "clock",
+      "name": "Clock",
+      "about": "A small silver can at the top left, with one lamp. The lamp blinks. It beats time for all chips.",
+      "layer": "outside",
+      "group": "order",
+      "sources": ["okanagan"]
+    },
+    {
+      "id": "program-counter",
+      "name": "Program counter",
+      "about": "The blue chip beside the clock. It holds the address of the order that is next. Its four lamps show the address as a binary number.",
+      "layer": "outside",
+      "group": "order",
+      "sources": ["memorial", "cambridge"]
+    },
+    {
+      "id": "program-memory",
+      "name": "Program memory",
+      "about": "The purple chip at the top, in the middle. It holds the whole program: a list of orders, each with an address.",
+      "layer": "outside",
+      "group": "order",
+      "sources": ["cambridge"]
+    },
+    {
+      "id": "instruction-register",
+      "name": "Instruction register",
+      "about": "The yellow chip at the top right. It holds the one order that is being carried out. It has eight lamps.",
+      "layer": "outside",
+      "group": "order",
+      "sources": ["memorial"]
+    },
+    {
+      "id": "control-unit",
+      "name": "Control unit",
+      "about": "The orange chip at the right, below the instruction register. It reads the order and tells the other chips what to do.",
+      "layer": "outside",
+      "group": "order",
+      "sources": ["cambridge", "okanagan"]
+    },
+    {
+      "id": "registers",
+      "name": "Registers",
+      "about": "Three green chips on the left, one above the other: register 0, 1 and 2. Each holds one number and shows it with four lamps.",
+      "layer": "outside",
+      "group": "numbers",
+      "sources": ["memorial", "okanagan"]
+    },
+    {
+      "id": "arithmetic-unit",
+      "name": "Arithmetic unit",
+      "about": "The red chip in the middle, also called the ALU. It gets two numbers and works out a new one. Its four lamps show the result.",
+      "layer": "outside",
+      "group": "numbers",
+      "sources": ["cambridge", "memorial"]
+    },
+    {
+      "id": "chip-tops",
+      "name": "Tops of the chips",
+      "about": "Black plastic with a colored label. It protects what is inside.",
+      "layer": "shell",
+      "group": "chip",
+      "sources": ["wires"]
+    },
+    {
+      "id": "silicon",
+      "name": "Silicon",
+      "about": "A thin gray-blue plate in the middle of each chip, with darker blocks on it. All of the logic is in it.",
+      "layer": "inside",
+      "group": "chip",
+      "sources": ["wires"]
+    },
+    {
+      "id": "gold-wires",
+      "name": "Fine wires",
+      "about": "Thin golden threads from the silicon to the pins. Most carry a signal, and some carry the power.",
+      "layer": "inside",
+      "group": "chip",
+      "sources": ["wires"]
+    },
+    {
+      "id": "data-wires",
+      "name": "Data wires",
+      "about": "Pale green lines on the board, side by side. They carry numbers and orders from chip to chip, one bit on each wire. Eight wires carry an order, and four carry a number or an address.",
+      "layer": "outside",
+      "group": "ways",
+      "sources": ["cambridge"]
+    },
+    {
+      "id": "control-wires",
+      "name": "Control wires",
+      "about": "Orange lines from the control unit to the registers, the arithmetic unit and the program counter. They light up when it gives its commands.",
+      "layer": "outside",
+      "group": "ways",
+      "sources": ["cambridge"]
+    },
+    {
+      "id": "signal",
+      "name": "Signals",
+      "about": "Blue dots that run along the data wires. They show where a number is going.",
+      "layer": "outside",
+      "group": "ways",
+      "sources": ["cambridge"]
+    },
+    {
+      "id": "board",
+      "name": "Circuit board",
+      "about": "A green plate that holds the chips and the wires.",
+      "layer": "outside",
+      "group": "ways",
+      "sources": ["cambridge"]
+    },
+    {
+      "id": "stand",
+      "name": "Stand",
+      "about": "A wooden foot. It holds the board upright.",
+      "layer": "outside",
+      "group": "ways",
+      "sources": ["wires"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "point",
+      "name": "Point to the order",
+      "body": "The program counter shows 0010, which is 2. It sends this address to the program memory.",
+      "parts": ["silicon", "gold-wires", "program-counter", "program-memory", "signal", "data-wires"],
+      "at": 0.09,
+      "sources": ["memorial"]
+    },
+    {
+      "id": "fetch",
+      "name": "Fetch it",
+      "body": "The program memory sends the order with address 2 to the instruction register. Its lamps show 0110 0001.",
+      "parts": ["silicon", "gold-wires", "program-memory", "instruction-register", "signal", "data-wires"],
+      "at": 0.3,
+      "sources": ["memorial"]
+    },
+    {
+      "id": "decode",
+      "name": "Decode it",
+      "body": "The control unit reads the order. It means: add register 0 and register 1, and put the result into register 2. The control wires light up.",
+      "parts": ["silicon", "gold-wires", "instruction-register", "control-unit", "control-wires"],
+      "at": 0.45,
+      "sources": ["memorial", "cambridge"]
+    },
+    {
+      "id": "add",
+      "name": "Carry it out",
+      "body": "Register 0 sends 0101, which is 5. Register 1 sends 0011, which is 3. The arithmetic unit adds them and shows 1000, which is 8.",
+      "parts": [
+        "silicon",
+        "gold-wires",
+        "registers",
+        "arithmetic-unit",
+        "signal",
+        "data-wires",
+        "control-wires"
+      ],
+      "at": 0.6,
+      "sources": ["memorial", "cambridge"]
+    },
+    {
+      "id": "store",
+      "name": "Store the result",
+      "body": "The result goes back to the registers. Register 2 now shows 1000. Registers 0 and 1 keep their numbers.",
+      "parts": [
+        "silicon",
+        "gold-wires",
+        "registers",
+        "arithmetic-unit",
+        "signal",
+        "data-wires",
+        "control-wires"
+      ],
+      "at": 0.755,
+      "sources": ["okanagan"]
+    },
+    {
+      "id": "count",
+      "name": "Count on",
+      "body": "The program counter goes up by one, to 0011, which is 3. So it points to the next order.",
+      "parts": ["silicon", "gold-wires", "program-counter"],
+      "at": 0.9,
+      "sources": ["memorial"]
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  },
+  "settings": [
+    {
+      "property": "clock",
+      "name": "speed of the clock",
+      "min": 0,
+      "max": 60,
+      "step": 6,
+      "value": 6,
+      "unit": "ticks a second"
+    }
+  ],
+  "readings": [
+    {
+      "property": "orders",
+      "name": "orders carried out",
+      "setting": "clock",
+      "from": 0,
+      "to": 10,
+      "unit": "a second"
+    }
+  ],
+  "facts": [
+    {
+      "text": "Each fine wire in a chip is thinner than a hair: about a fortieth of a millimeter, or less.",
+      "sources": ["wires"]
+    },
+    {
+      "text": "The processor does not know what a program is for. It fetches an order, carries it out, and fetches the next one.",
+      "sources": ["okanagan"]
+    },
+    {
+      "text": "An order is a number, too. In our order, the first two bits say “add”, and the next six say with which registers.",
+      "sources": ["cambridge"]
+    }
+  ],
+  "simplifies": [
+    "A real processor has all of these parts on one single piece of silicon, with up to billions of tiny switches. Here each part has its own chip.",
+    "The board is our own design, with numbers of only four bits. Most processors in phones and computers work with 64 bits, and small ones with 8, 16 or 32.",
+    "Our order takes six ticks. Real processors differ, and many work on several orders at the same time.",
+    "Many processors count on already while they fetch. Here it is the last step.",
+    "After the last step, the model starts again with the same order and an empty register 2.",
+    "The board shows only what this one order needs. A whole processor also has wires from each register to each input, a way back into every register, and a way for numbers and jumps from the order.",
+    "The memory for data, the power supply and the wire from the clock to every chip are left out. The data wires end beside a chip, and not at its pins.",
+    "In the complete view, all chip tops stay as they are in each step. The cutaway shows best which chips are working.",
+    "The silicon and the fine wires are drawn much thicker than they are. The dots are only signs for the signals.",
+    "The picture runs much slower than any real clock. The slider changes only the reading."
+  ],
+  "sources": [
+    {
+      "id": "cambridge",
+      "title": "Digital Electronics: Introduction to Processor Architecture",
+      "publisher": "I. J. Wassell, University of Cambridge",
+      "url": "https://www.cl.cam.ac.uk/teaching/2627/DigElec/Micro_26.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "The Arithmetic Logic Unit (ALU) performs computations",
+        "the control unit issues multiplexer select, register enable and memory write signals"
+      ]
+    },
+    {
+      "id": "memorial",
+      "title": "Computer Science 1000, part 5: Computer Organization",
+      "publisher": "Memorial University of Newfoundland",
+      "url": "https://www.cs.mun.ca/~harold/Courses/Old/CS1000.W19/Diary/organization.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Holds the current instruction being executed.",
+        "Holds address in memory of next instruction to be executed.",
+        "Determine which circuitry must be activated to execute the instruction."
+      ]
+    },
+    {
+      "id": "okanagan",
+      "title": "COSC 122 Computer Fluency: Computer Organization",
+      "publisher": "Ramon Lawrence, University of British Columbia Okanagan",
+      "url": "https://cmps-people.ok.ubc.ca/rlawrenc/teaching/122/Notes/122_7_ComputerOrganization.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "The computer performs the following cycle of operations to process instructions:",
+        "The most basic measurement is the speed of the CPU clock"
+      ]
+    },
+    {
+      "id": "wires",
+      "title": "US patent 6,313,519 B1: Support for semiconductor bond wires, background section",
+      "publisher": "Google Patents",
+      "url": "https://patents.google.com/patent/US6313519B1/en",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["Bond wires are on the order of one thousandth of an inch, or less, in diameter."]
+    }
+  ]
+}
