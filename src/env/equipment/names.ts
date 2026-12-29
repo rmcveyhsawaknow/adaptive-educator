@@ -4,7 +4,7 @@ export function midSentence(name: string): string {
 }
 
 /** Kinds of cards that a lab writes on. What is on them can be anything, such as a day, a job or a sentence. */
-const CARDS = new Set(['card', 'word-card'])
+const CARDS = new Set(['card', 'word-card', 'event-card'])
 /** Names that say already what the thing is: "Picture of a dog", "Word card heat", "Pin A card", "Clue “Warm all year”". */
 const IS_PAPER =
   /^([\p{L}-]+ )?(cards?|labels?|pictures?|photos?|drawings?)\b|^(\S+ ){1,2}card$|^(\p{L}+ ){1,2}“[^“]*”$/iu

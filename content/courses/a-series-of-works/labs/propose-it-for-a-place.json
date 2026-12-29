@@ -1,0 +1,321 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "propose-it-for-a-place",
+  "minutes": 22,
+  "title": "Propose it for a place",
+  "summary": "Read a place, compare three ideas, check the rights to the pictures, and choose the sentence for the wall.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["arts.visual.propose-for-a-place", "arts.responding.interpret-in-context"],
+  "difficulty": 2.1,
+  "goal": "Jun’s group may show a work in the waiting room of a clinic. (The clinic is made up.) The room has gray walls and one window. Patients look at the floor. Nobody has asked them what they would like. Do the four parts in order.\n\n1. **Read the place.** Put each of the three notes on the chart “Physical”, “Psychological” or “Social”.\n2. **Compare.** The ideas are compared with a plain poster: better is +1, the same is 0, worse is −1. Photos: fits the place +1, moves people +1, easy to care for 0, cost −1. Paper birds: +1, +1, −1, +1. Sound: 0, +1, +1, −1. Set bar 1 of the chart “Sums” for the photos, bar 2 for the birds and bar 3 for the sound. Then put the card with the best sum on the chart “We propose”.\n3. **Check the rights.** The group wants to show pictures of birds, too. One is a drawing that Jun made for this project. Put each of the three picture cards on “We may use it” or “Ask first”.\n4. **The wall.** By now, the group has asked the patients, and they have folded the birds. One sentence on the wall should help visitors to interpret the work. Put the card that names evidence *in the work* and its *context* on the chart “On the wall”.",
+  "materials": [
+    {
+      "id": "physical",
+      "name": "Chart “Physical”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "psychological",
+      "name": "Chart “Psychological”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "social",
+      "name": "Chart “Social”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "n-window",
+      "name": "Card: One window, gray walls",
+      "equipment": "card"
+    },
+    {
+      "id": "n-floor",
+      "name": "Card: People look down and feel small",
+      "equipment": "card"
+    },
+    {
+      "id": "n-asked",
+      "name": "Card: Nobody has asked the patients",
+      "equipment": "card"
+    },
+    {
+      "id": "sums",
+      "name": "Chart “Sums”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 4,
+        "step": 1
+      }
+    },
+    {
+      "id": "propose",
+      "name": "Chart “We propose”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "i-photos",
+      "name": "Card: Photos of hands",
+      "equipment": "card"
+    },
+    {
+      "id": "i-birds",
+      "name": "Card: Forty paper birds",
+      "equipment": "card"
+    },
+    {
+      "id": "i-sound",
+      "name": "Card: A soft sound at the door",
+      "equipment": "card"
+    },
+    {
+      "id": "free",
+      "name": "Chart “We may use it”",
+      "equipment": "chart"
+    },
+    {
+      "id": "ask",
+      "name": "Chart “Ask first”",
+      "equipment": "chart"
+    },
+    {
+      "id": "r-own",
+      "name": "Card: A bird that Jun drew for this project",
+      "equipment": "card"
+    },
+    {
+      "id": "r-old",
+      "name": "Card: A bird print from 1831, public domain",
+      "equipment": "card"
+    },
+    {
+      "id": "r-new",
+      "name": "Card: A new bird photo from a photographer’s website",
+      "equipment": "card"
+    },
+    {
+      "id": "text",
+      "name": "Chart “On the wall”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "w-nice",
+      "name": "Card: These birds are beautiful and make everybody happy.",
+      "equipment": "card"
+    },
+    {
+      "id": "w-good",
+      "name": "Card: Forty birds, folded by patients, fly to the only window.",
+      "equipment": "card"
+    },
+    {
+      "id": "w-fact",
+      "name": "Card: Paper was invented a long time ago in China.",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "read-stage",
+      "title": "Read the place",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-n-window",
+          "instruction": "“One window, gray walls.” Which side of the place is this? Put the card on its chart.",
+          "action": "place",
+          "target": "n-window",
+          "to": "physical",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could you measure it or photograph it?",
+          "feedback": "Is this a thing, a feeling, or about who decides?"
+        },
+        {
+          "id": "put-n-floor",
+          "instruction": "“People look down and feel small.” Put the card on its chart.",
+          "action": "place",
+          "target": "n-floor",
+          "to": "psychological",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What is it like to be there?",
+          "feedback": "Is this a thing, a feeling, or about who decides?"
+        },
+        {
+          "id": "put-n-asked",
+          "instruction": "“Nobody has asked the patients.” Put the card on its chart.",
+          "action": "place",
+          "target": "n-asked",
+          "to": "social",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who has a say here?",
+          "feedback": "Is this a thing, a feeling, or about who decides?"
+        }
+      ]
+    },
+    {
+      "id": "compare-stage",
+      "title": "Compare",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "sum-photos",
+          "instruction": "Photos: +1, +1, 0, −1. Set bar 1 of the chart “Sums”.",
+          "action": "set",
+          "target": "sums",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 1
+          },
+          "hint": "Add up the four numbers.",
+          "feedback": "A minus takes one away."
+        },
+        {
+          "id": "sum-birds",
+          "instruction": "Paper birds: +1, +1, −1, +1. Set bar 2.",
+          "action": "set",
+          "target": "sums",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 2
+          },
+          "hint": "Add up the four numbers.",
+          "feedback": "A minus takes one away."
+        },
+        {
+          "id": "sum-sound",
+          "instruction": "Sound: 0, +1, +1, −1. Set bar 3.",
+          "action": "set",
+          "target": "sums",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 1
+          },
+          "hint": "Add up the four numbers.",
+          "feedback": "A minus takes one away."
+        },
+        {
+          "id": "put-i-birds",
+          "instruction": "Which idea has the best sum? Put its card on the chart “We propose”.",
+          "action": "place",
+          "target": "i-birds",
+          "to": "propose",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare the three bars.",
+          "feedback": "Which bar is the highest?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "rights-stage",
+      "title": "Check the rights",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-r-own",
+          "instruction": "A bird that Jun drew for this project: put the card on the right chart.",
+          "action": "place",
+          "target": "r-own",
+          "to": "free",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who made it?",
+          "feedback": "Jun is in the group."
+        },
+        {
+          "id": "put-r-old",
+          "instruction": "A bird print from 1831, marked as public domain: put the card on the right chart.",
+          "action": "place",
+          "target": "r-old",
+          "to": "free",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What does public domain mean?",
+          "feedback": "Think of the Great Wave in the museum."
+        },
+        {
+          "id": "put-r-new",
+          "instruction": "A new bird photo from a photographer’s website: put the card on the right chart.",
+          "action": "place",
+          "target": "r-new",
+          "to": "ask",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who made it, and when?",
+          "feedback": "Everybody can see it. Is it free because of that?"
+        }
+      ]
+    },
+    {
+      "id": "wall-stage",
+      "title": "The wall",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-w-good",
+          "instruction": "Which sentence names something in the work and something about its context? Put the card on the chart “On the wall”.",
+          "action": "place",
+          "target": "w-good",
+          "to": "text",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look for something that you can see, and for how it came about.",
+          "feedback": "Does this help a visitor to find a meaning in this work?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 22,
+    "passScore": 0.7
+  },
+  "sources": ["made-public", "evaluate-ideas", "how-long", "work-for-hire"],
+  "place": {
+    "bay": "belonging"
+  }
+}

@@ -1,0 +1,39 @@
+# Review of Our days, our land, our Earth
+
+- Verdict: passed
+- Fingerprint: ded4d132b169fb6a
+- Reviewed: 2026-12-29
+- Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
+- Owner sign-off: not a trades course. The safety sentences were [approved by Ryan](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1210#issuecomment-8189294003) with their [list](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1210#issuecomment-8189241722)
+
+## Points
+
+- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages
+- [x] Every answer, wrong option, number and lab range was worked out again
+- [x] Every standard named is taught and tested, and quoted only where its license allows. 1-ESS1-2, 2-ESS1-1, 2-ESS2-1, 2-ESS2-3, K-ESS2-2 and K-ESS3-1 to K-ESS3-3
+- [x] Reading level, text length and new words fit the age band. Grade 0.2 by Flesch-Kincaid before the last fixes, at most two new words in a lesson
+- [x] People, places, jobs and examples are fair and varied, taken together
+- [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The lab has no hazards. [Ryan approved](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1210#issuecomment-8189294003) the [safety sentences](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1210#issuecomment-8189241722), and they are word for word as on the list
+- [x] Assessment items cover every skill at three difficulties, and none gives away another
+- [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner. Wrong moves were tried in the lab, also after a step was done
+- [x] The whole course was finished in 3D. The study model `hillside` has its own [review](models/hillside.md)
+- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
+- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All pictures are our own
+
+## Found and fixed
+
+| Place                                | What was wrong                                                                                                          | Level     | Fixed in                                                                |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------- |
+| Lab `hill-light-water`               | The view and the step of the hill could be changed after the step was done, and the lab still ended as passed with 100% | Fix first | [#1315](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1315) |
+| Lesson `hold-the-land`, step `green` | The cited page speaks of roots, not of slow water. The page of the Government of Ontario does                           | Can wait  | [#1315](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1315) |
+
+The [first review](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1210#issuecomment-8198060084) has the details. After the fixes, every change was read, the lab was played again in flat view and in 3D, and a finished setting was changed before the last step: the lab does not end until it is right again.
+
+## Not checked
+
+- Sources were read through a tool that sums up pages, not in a browser.
+- The read-aloud voice was not listened to.
+- No teacher has read the course.
+- No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes

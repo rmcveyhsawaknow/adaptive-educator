@@ -65,7 +65,7 @@ describe('the order of a merge', () => {
     const go = () =>
       mergeSafely({
         develop: () => develop.shift() ?? 'last',
-        attempt: (commit) => {
+        attempt: async (commit) => {
           log.push(`try ${commit}`)
           if (commit === broken) throw new Error('duplicate')
         },
@@ -73,43 +73,43 @@ describe('the order of a merge', () => {
           log.push('merge')
           return refused-- > 0 ? undefined : { commit: 'new', base }
         },
-        recheck: (commit) => void log.push(`recheck ${commit}`),
+        recheck: async (commit) => void log.push(`recheck ${commit}`),
         say: () => {},
       })
     return { log, go }
   }
 
-  it('merges what it has tried', () => {
+  it('merges what it has tried', async () => {
     const { log, go } = play(['a', 'a'], 'a')
-    go()
+    await go()
     expect(log).toEqual(['try a', 'merge'])
   })
-  it('starts again when develop moved', () => {
+  it('starts again when develop moved', async () => {
     const { log, go } = play(['a', 'b', 'b', 'b'], 'b')
-    go()
+    await go()
     expect(log).toEqual(['try a', 'try b', 'merge'])
   })
-  it('does not merge what breaks', () => {
+  it('does not merge what breaks', async () => {
     const { log, go } = play(['a', 'b', 'b', 'b'], 'b', 'b')
-    expect(go).toThrow('duplicate')
+    await expect(go()).rejects.toThrow('duplicate')
     expect(log).toEqual(['try a', 'try b'])
   })
-  it('checks develop again when another merge slipped in between', () => {
+  it('checks develop again when another merge slipped in between', async () => {
     const { log, go } = play(['a', 'a'], 'b')
-    go()
+    await go()
     expect(log).toEqual(['try a', 'merge', 'recheck new'])
   })
-  it('looks at develop anew when GitHub says to try again', () => {
+  it('looks at develop anew when GitHub says to try again', async () => {
     const { log, go } = play(['a', 'a', 'b', 'b'], 'b', undefined, 1)
-    go()
+    await go()
     expect(log).toEqual(['try a', 'merge', 'try b', 'merge'])
   })
-  it('gives up when develop never rests', () => {
+  it('gives up when develop never rests', async () => {
     const { log, go } = play(
       Array.from({ length: 40 }, (_, at) => String(at)),
       '',
     )
-    expect(go).toThrow('Nothing was merged')
+    await expect(go()).rejects.toThrow('Nothing was merged')
     expect(log).not.toContain('merge')
   })
 })
@@ -149,18 +149,25 @@ describe('two branches together', () => {
   })
   afterEach(() => rmSync(root, { recursive: true }))
 
-  it('finds that each is fine alone and both together are not', () => {
+  it('finds that each is fine alone and both together are not', async () => {
     const one = branch('one', 'one', 'same')
     const two = branch('two', 'two', 'same')
-    expect(() => checkMerged(root, 'develop', one, check)).not.toThrow()
-    expect(() => checkMerged(root, 'develop', two, check)).not.toThrow()
-    expect(() => checkMerged(root, one, two, check)).toThrow('defined twice: first,same,same')
+    await expect(checkMerged(root, 'develop', one, check)).resolves.toBeUndefined()
+    await expect(checkMerged(root, 'develop', two, check)).resolves.toBeUndefined()
+    await expect(checkMerged(root, one, two, check)).rejects.toThrow('defined twice: first,same,same')
   })
 
-  it('names a conflict, and leaves the branches and folders as they were', () => {
+  it('names everything that fails', async () => {
+    const one = branch('one', 'one', 'one')
+    const fail = (word: string) => ['node', '-e', `console.log('${word}');process.exit(1)`]
+    const both = checkMerged(root, 'develop', one, [fail('red'), ...check, fail('blue')])
+    await expect(both).rejects.toThrow(/red[^]*blue/)
+  })
+
+  it('names a conflict, and leaves the branches and folders as they were', async () => {
     const one = branch('one', 'new', 'one')
     const two = branch('two', 'new', 'two')
-    expect(() => checkMerged(root, one, two, check)).toThrow('conflict')
+    await expect(checkMerged(root, one, two, check)).rejects.toThrow('conflict')
     expect(git('rev-parse', 'one')).toBe(one)
     expect(git('worktree', 'list').split('\n')).toHaveLength(1)
     expect(existsSync(join(root, 'skills', 'new'))).toBe(true)

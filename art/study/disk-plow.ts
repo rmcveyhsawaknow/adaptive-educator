@@ -35,10 +35,11 @@ const { cos, sin, PI } = Math
 const COLORS = {
   deep: 0x8f673f,
   sod: 0x5d4128,
-  loose: 0xa87c4e,
+  loose: 0x6b4a2d,
   root: 0xe6d3a6,
   dead: 0xb79b6d,
   grass: 0x7f9a4a,
+  turf: 0x74893f,
   dry: 0xa9a85c,
   frame: 0xb23a26,
   steel: 0x9aa3ab,
@@ -89,6 +90,17 @@ export function build(tier: Tier): StudySource {
     }
   }
   const tufts = (add: Add, x: [number, number], z: [number, number]) => {
+    // The low tier has few blades, so a green top closes the ground between them
+    if (tier === 'low')
+      add(
+        new BoxGeometry(x[1] - x[0], 0.0012, z[1] - z[0]).translate(
+          (x[0] + x[1]) / 2,
+          0.0006,
+          (z[0] + z[1]) / 2,
+        ),
+        'leaf',
+        COLORS.turf,
+      )
     const gap = by(0.0145, 0.009, 0.0078)
     const [nx, nz] = [
       Math.max(1, Math.round((x[1] - x[0]) / gap)),
@@ -182,7 +194,13 @@ export function build(tier: Tier): StudySource {
       const z = -0.006 - (r / (rows - 1)) * 0.068
       const high = 0.009 + 0.004 * chance()
       cover(
-        bar([x, -0.007, z], [x + (chance() - 0.5) * 0.003, high - 0.006, z], 0.0007, 0.0006, by(3, 5, 6)),
+        bar(
+          [x, -0.007, z],
+          [x + (chance() - 0.5) * 0.003, high - 0.006, z],
+          by(0.0011, 0.0007, 0.0007),
+          by(0.0009, 0.0006, 0.0006),
+          by(3, 5, 6),
+        ),
         'wood',
         COLORS.stalk,
       )
