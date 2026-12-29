@@ -1690,6 +1690,29 @@ describe('the lab of run a job', () => {
   })
 })
 
+describe('the lab of line work and substations', () => {
+  const lab = () => startLab('line-work-and-substations', 'a-line-to-make-safe')
+
+  it.each(
+    ['put-hat', 'put-shield', 'put-gloves'].flatMap((gear) =>
+      ['live', 'open-breaker'].map((work) => [gear, work] as const),
+    ),
+  )('stops the learner without %s before %s', async (gear, work) => {
+    const { session, upTo, attempt } = await lab()
+    upTo(gear)
+    attempt(work)
+    expect(session.isDone(work)).toBe(false)
+  })
+
+  it('has a dead line in the middle and a live one at the end', async () => {
+    const { world, upTo } = await lab()
+    upTo('people')
+    expect(world.value('line', 'safe-to-work')).toBe(true)
+    upTo('sort-station')
+    expect(world.value('line', 'line-voltage')).toBe(138)
+  })
+})
+
 describe('the lab of electrical work after the first circuit', () => {
   const lab = () => startLab('electrical-work-after-the-first-circuit', 'the-breaker-that-will-not-stay-on')
 
