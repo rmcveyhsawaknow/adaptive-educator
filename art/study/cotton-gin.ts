@@ -287,7 +287,7 @@ export function build(tier: Tier): StudySource {
         }
   }
   const lint = body('lint', 'lint-pile')
-  for (let i = 0; i < by(7, 22, 26); i++) {
+  for (let i = 0; i < by(6, 22, 26); i++) {
     const z = (chance() * 2 - 1) * by(0.05, 0.11, 0.11)
     puff(
       lint,
@@ -297,7 +297,7 @@ export function build(tier: Tier): StudySource {
       by(0, 2, 3),
     )
   }
-  for (let i = 0; i < by(16, 60, 80); i++)
+  for (let i = 0; i < by(11, 60, 80); i++)
     grain(
       heap,
       [
