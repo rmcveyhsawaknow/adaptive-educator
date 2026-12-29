@@ -1,0 +1,317 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-the-machine-wrote",
+  "title": "What the machine wrote",
+  "summary": "Check code from an AI tool for mistakes, and for whether people can use it.",
+  "skills": ["computing.programming.check-and-improve"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-credit",
+        "type": "choice",
+        "skills": ["computing.programming.work-with-others"],
+        "prompt": "What does a good attribution say?",
+        "options": [
+          {
+            "id": "a",
+            "text": "only that you are sorry",
+            "feedback": "For what?"
+          },
+          {
+            "id": "b",
+            "text": "what it is, who made it and where it is from"
+          },
+          {
+            "id": "c",
+            "text": "how long you looked for it",
+            "feedback": "Does the maker need to know?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which three things would a reader want to know?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Then the maker is thanked, and others can find the source.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two seconds later",
+      "body": "Mateo types a request into an AI tool: “Write a function. Families with 1 to 3 people get 1 box. Families with 4 or more get 2.” Two seconds later, there is code. It looks neat. Mateo says: “Done!” June says: “Is it?” (This app does not use an AI tool. We wrote the answers here ourselves, in the style of one.)"
+    },
+    {
+      "id": "code",
+      "type": "image",
+      "title": "Looks right, is wrong",
+      "image": {
+        "src": "media/ai-boxes.svg",
+        "alt": "Code (in = indented). 1: def boxes(people): 2 (in): if people > 4: 3 (in twice): return 2. 4 (in): return 1."
+      },
+      "body": "Read it line by line. A family of 6 gets 2 boxes. Right. A family of 2 gets 1 box. Right. Now try the edge of the rule: *4 people*. Is 4 greater than 4? No. So they get 1 box, and one box is missing. The code should say `>= 4`."
+    },
+    {
+      "id": "checks",
+      "type": "text",
+      "title": "Five checks",
+      "body": "Code from an AI tool is a *draft*. Check it in five steps.\n\n1. **Read it.** Can you explain each line? If not, don’t use it yet.\n2. **Compare** it with the request. Is anything missing or added?\n3. **Test the edges**: 3 and 4 people, 0, and odd input.\n4. **Look up** each command that you don’t know.\n5. **Think of the users.** Are the names and messages clear?"
+    },
+    {
+      "id": "invented",
+      "type": "image",
+      "title": "A command that isn’t there",
+      "image": {
+        "src": "media/ai-draw.svg",
+        "alt": "Code. 1: import random. 2: names = a list with Ana, Bo and Cy. 3: print(random.pick(names))."
+      },
+      "body": "Here is another one. It should draw a name. `random.pick` sounds good. But the manual has no such command. The right one is `random.choice`. AI tools put together what *often* goes together. So they can invent commands that don’t exist, and they sound just as sure as when they are right.",
+      "sources": ["py-random"]
+    },
+    {
+      "id": "sure",
+      "type": "text",
+      "title": "Too sure",
+      "body": "In a study from 2022, people solved programming tasks about security, with or without an AI helper. Those with the helper wrote *less* safe code. And they were *more* sure that it was safe. Those who trusted the helper less and changed their requests did better.\n\nSo a tool can save you time. But you are the one who puts the code to work. Say in your notes which parts it wrote, and never type names, addresses or passwords into it.",
+      "sources": ["ai-code-study"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Request: “Tell the user when the fridge is too warm: above 40 °F.” Answer of the tool: `if temp > 40: print(\"ERR 7\")`. Check it.",
+      "work": [
+        "Read and compare: it reacts above 40. That fits.",
+        "Edges: 40 gives nothing, 41 gives a message. Fits “above 40.”",
+        "Commands: `print` exists.",
+        "Users: “ERR 7” tells a helper nothing."
+      ],
+      "answer": "The rule is right, but it can’t be used like this. Better: `print(\"Fridge too warm: call Mr. Diaz\")`. Correct code can still be bad for people."
+    },
+    {
+      "id": "try-edge",
+      "type": "check",
+      "title": "Test the edge",
+      "item": {
+        "id": "find-edge",
+        "type": "choice",
+        "skills": ["computing.programming.check-and-improve"],
+        "prompt": "Request: “Bags up to and including 8 kg: free. Heavier: \\$8.” Which test is most likely to find a mistake in the code?",
+        "options": [
+          {
+            "id": "a",
+            "text": "bags of 2 and 30 kg",
+            "feedback": "Would a small slip at the edge show up there?"
+          },
+          {
+            "id": "b",
+            "text": "bags of 8 and 9 kg"
+          },
+          {
+            "id": "c",
+            "text": "bags of 20 and 21 kg",
+            "feedback": "On which side of the rule are both?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where does the price change?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Mistakes with > and >= hide right at the edge of a rule.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "what-draft",
+          "type": "choice",
+          "skills": ["computing.programming.check-and-improve"],
+          "prompt": "What does “AI code is a draft” mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is always wrong.",
+              "feedback": "Is it?"
+            },
+            {
+              "id": "b",
+              "text": "It may only be printed on paper.",
+              "feedback": "What do you do with the draft of an essay?"
+            },
+            {
+              "id": "c",
+              "text": "You check and correct it before you use it."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do you do with a draft?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It may be right, but you don’t know until you have checked.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "fix-right",
+          "type": "choice",
+          "skills": ["computing.programming.check-and-improve"],
+          "prompt": "The tool wrote `if people > 4` and you need “4 or more.” Which repairs are right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "`if people >= 4` or `if people > 3`"
+            },
+            {
+              "id": "b",
+              "text": "only `if people > 5`",
+              "feedback": "Does a family of 4 get two boxes then?"
+            },
+            {
+              "id": "c",
+              "text": "`if people == 4`",
+              "feedback": "What about a family of 6?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Try 3, 4 and 5 with each one.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "For whole numbers, “4 or more” and “more than 3” are the same.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-invented",
+      "type": "check",
+      "title": "Can you trust it?",
+      "item": {
+        "id": "unknown-command",
+        "type": "choice",
+        "skills": ["computing.programming.check-and-improve"],
+        "prompt": "An AI tool uses the command `list.sort_nicely()`. You have never seen it. What do you do first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Trust it, since the tool knows more commands than you.",
+            "feedback": "Can a tool invent a command?"
+          },
+          {
+            "id": "b",
+            "text": "Look for it in the manual of the language."
+          },
+          {
+            "id": "c",
+            "text": "Rename it to something shorter.",
+            "feedback": "Would it exist then?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who knows for sure which commands exist?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If the manual does not list it, it may be invented. (This one is.)",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "private-input",
+          "type": "choice",
+          "skills": ["computing.programming.check-and-improve"],
+          "prompt": "Which text should you *not* type into an AI tool?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the list of families with names and addresses"
+            },
+            {
+              "id": "b",
+              "text": "“How do I repeat a line ten times?”",
+              "feedback": "Is there anything private in it?"
+            },
+            {
+              "id": "c",
+              "text": "a line of your own code that adds two numbers",
+              "feedback": "Whom could it harm?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Whose data is it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You don’t know where the text goes. The families have not agreed.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "sure-study",
+          "type": "choice",
+          "skills": ["computing.programming.check-and-improve"],
+          "prompt": "What does the study with the AI helper show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AI helpers make all code safe.",
+              "feedback": "What was found about safety?"
+            },
+            {
+              "id": "b",
+              "text": "People should never use such tools.",
+              "feedback": "Who did better?"
+            },
+            {
+              "id": "c",
+              "text": "A tool can make you feel safer than you are."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Compare how safe the code was with how safe people felt.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The people with the helper were more sure, and their code was less safe. Those who trusted it less and reworked their requests did better.",
+          "difficulty": 1.45,
+          "sources": ["ai-code-study"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A friend says: “I don’t read the code. If it runs, it’s right.” What do you answer? Use an example.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Does the box program run?", "Who would notice the mistake, and when?"],
+      "answer": "For example: “The box program runs without an error. But a family of four gets one box too few. The computer won’t tell you. The family will, and they may be too polite to say it.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The robot’s program is correct now. Then the first users arrive, and nothing works as planned."
+    }
+  ]
+}
