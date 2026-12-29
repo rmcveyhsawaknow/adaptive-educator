@@ -1,0 +1,50 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "one-line-or-two",
+  "title": "One long line, or a store between",
+  "industry": "manufacturing",
+  "skills": ["engineering.capstone.control-protect"],
+  "scenario": "A factory fills bottles in two steps, one behind the other. Each step stands still for 10% of the time, for reasons of its own. When one stops, the other must stop, too. The team can put a store of bottles between them. Or it can buy a second machine for step one, which takes over when the first one stops.",
+  "input": {
+    "ask": "What do you build?",
+    "options": [
+      {
+        "label": "Leave it as it is",
+        "result": 81,
+        "familiar": 90,
+        "says": "Both must run at once. So the line runs less than each of its steps."
+      },
+      {
+        "label": "A large store between the steps",
+        "result": 90,
+        "familiar": 90,
+        "says": "When one stops, the other goes on from the store, like a town that lives from its lake."
+      },
+      {
+        "label": "A second machine for step one",
+        "result": 89,
+        "familiar": 99,
+        "says": "Step one hardly ever stands still now. Step two still does."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Time in which bottles come out",
+    "unit": "%",
+    "better": "more"
+  },
+  "method": {
+    "name": "Follow the whole line",
+    "about": "Without a store, multiply the shares of time in which the steps run. With one, the weaker step decides."
+  },
+  "familiar": {
+    "name": "Look at one step",
+    "about": "Take the share of time in which the improved step runs, and forget the other one."
+  },
+  "leavesOut": [
+    "A store costs room, and the bottles in it can get old.",
+    "If both steps stop for the same reason, such as a power cut, a store helps little.",
+    "A step that breaks for days empties any store."
+  ],
+  "numbers": "made-up"
+}
