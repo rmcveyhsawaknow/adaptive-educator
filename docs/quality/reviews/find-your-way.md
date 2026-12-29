@@ -1,8 +1,8 @@
 # Review of Maps and biomes
 
 - Verdict: passed
-- Fingerprint: b2b4195c4183418a
-- Reviewed: 2026-12-27
+- Fingerprint: 661d003132f94649
+- Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -38,3 +38,4 @@
 ## Later changes
 
 - 2026-12-28: two industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.
+- 2026-12-29: the lab "Open the globe", a lesson step and a test task with the model of a globe, and a new source for the prairie. Everything that changed was read again, the new sources were opened, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/52#issuecomment-8173173594).
