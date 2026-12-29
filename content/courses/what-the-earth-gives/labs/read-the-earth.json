@@ -1,0 +1,528 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "read-the-earth",
+  "minutes": 26,
+  "title": "Read the Earth",
+  "summary": "Read maps of climates and plates, follow warm water in a model, and make a forecast that knows its limits.",
+  "sources": [
+    "scijinks-gulf",
+    "noaa-gyres",
+    "noaa-amoc",
+    "usgs-ground",
+    "usgs-copper",
+    "usgs-aquifer",
+    "geo-oil"
+  ],
+  "guidance": ["guided", "hinted", "independent"],
+  "place": {
+    "journey": "ring-of-fire"
+  },
+  "skills": [
+    "science.earth.climate-patterns",
+    "science.earth.resource-places",
+    "science.earth.hazard-forecasts",
+    "science.earth.people-and-use"
+  ],
+  "difficulty": 0.95,
+  "goal": "Work from part 1 to part 5. The model of the Earth stands on its own stand, the globe is in the room, and everything else is on the work table.\n\n1. *Same latitude, other climate.* Set the globe to show climates. Look closely at pins A, B and C on the globe. Then put the card of each pin on “Mild”, “Cold winters” or “Dry”. Pins A and B lie just as far north!\n2. *What warms the coast?* Make the model of the Earth transparent. Set the step in which the sea carries heat, and press Check. Then look closely at the *warm* water.\n3. *What lies in the ground?* Set the globe to show plates, and look closely at the pin of the copper mine. Then put each of the four cards on “Where a plate sinks”, “Layers of an old sea” or “Gravel and sand”.\n4. *A forecast.* A valley had 24 large slides in 300 years. (The numbers in parts 4 and 5 are made up.) Set the number line to the chance for *one* year, in percent. Then put each of the four cards on “The numbers say this” or “The numbers can’t say this”.\n5. *People and use.* Set the bars of the chart “Use of a town” to the whole use, in thousands of units.\n - Bar 1: today, 5 thousand people use 3 units each.\n - Bar 2: later, 6 thousand people use 4 units each.\n - Bar 3: later, but with a better plan, 6 thousand people use 2 units each.",
+  "materials": [
+    {
+      "id": "globe",
+      "name": "Globe",
+      "equipment": "globe",
+      "values": {
+        "layers": 1
+      }
+    },
+    {
+      "id": "pin-a",
+      "name": "Pin A",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": 52,
+        "longitude": -1
+      }
+    },
+    {
+      "id": "pin-b",
+      "name": "Pin B",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": 52,
+        "longitude": -85
+      }
+    },
+    {
+      "id": "pin-c",
+      "name": "Pin C",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": -23,
+        "longitude": 15
+      }
+    },
+    {
+      "id": "mine",
+      "name": "Copper mine",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": -22,
+        "longitude": -69
+      }
+    },
+    {
+      "id": "mild",
+      "name": "Chart “Mild”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "cold",
+      "name": "Chart “Cold winters”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "dry",
+      "name": "Chart “Dry”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "c-b",
+      "name": "Card “Pin B”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-c",
+      "name": "Card “Pin C”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-a",
+      "name": "Card “Pin A”",
+      "equipment": "card"
+    },
+    {
+      "id": "earth-model",
+      "name": "Earth and its air",
+      "equipment": "study-model",
+      "model": "earth-and-air"
+    },
+    {
+      "id": "sinks",
+      "name": "Chart “Where a plate sinks”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "oldsea",
+      "name": "Chart “Layers of an old sea”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "gaps",
+      "name": "Chart “Gravel and sand”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "r-gravel",
+      "name": "Card “Rain soaks down and fills the gaps”",
+      "equipment": "card"
+    },
+    {
+      "id": "r-cracks",
+      "name": "Card “Hot water left metal in broken rock”",
+      "equipment": "card"
+    },
+    {
+      "id": "r-dome",
+      "name": "Card “Tiny living things were buried, and a dense layer keeps the oil in”",
+      "equipment": "card"
+    },
+    {
+      "id": "r-andes",
+      "name": "Card “Rock melts below the Andes”",
+      "equipment": "card"
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 20,
+        "step": 1,
+        "start": 0,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "can",
+      "name": "Chart “The numbers say this”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "cant",
+      "name": "Chart “The numbers can’t say this”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "f-day",
+      "name": "Card “The day of the next slide”",
+      "equipment": "card"
+    },
+    {
+      "id": "f-hundred",
+      "name": "Card “About 16 slides in the next 200 years”",
+      "equipment": "card"
+    },
+    {
+      "id": "f-none",
+      "name": "Card “There will be no slide next year”",
+      "equipment": "card"
+    },
+    {
+      "id": "f-compare",
+      "name": "Card “More slides here than in a valley that had 3 in 300 years”",
+      "equipment": "card"
+    },
+    {
+      "id": "town-use",
+      "name": "Chart “Use of a town”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 30,
+        "step": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "climates",
+      "title": "Same latitude, other climate",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "show-climate",
+          "instruction": "Set the globe to show climates.",
+          "action": "set",
+          "target": "globe",
+          "check": {
+            "type": "equals",
+            "property": "layer",
+            "value": "climate"
+          },
+          "hint": "The globe has a setting for what it shows.",
+          "feedback": "The globe should show climates."
+        },
+        {
+          "id": "put-c-a",
+          "instruction": "Look closely at Pin A on the globe. What climate does it have? Put its card on the right chart.",
+          "action": "place",
+          "target": "c-a",
+          "to": "mild",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Turn the globe to the pin and read the climate in the middle.",
+          "feedback": "Look closely at this pin on the globe again, and read the climate.",
+          "find": true
+        },
+        {
+          "id": "put-c-b",
+          "instruction": "Look closely at Pin B on the globe. What climate does it have? Put its card on the right chart.",
+          "action": "place",
+          "target": "c-b",
+          "to": "cold",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Turn the globe to the pin and read the climate in the middle.",
+          "feedback": "Look closely at this pin on the globe again, and read the climate.",
+          "find": true
+        },
+        {
+          "id": "put-c-c",
+          "instruction": "Look closely at Pin C on the globe. What climate does it have? Put its card on the right chart.",
+          "action": "place",
+          "target": "c-c",
+          "to": "dry",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Turn the globe to the pin and read the climate in the middle.",
+          "feedback": "Look closely at this pin on the globe again, and read the climate.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "warm-coast",
+      "title": "What warms the coast?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "see-through",
+          "instruction": "Make the model of the Earth transparent.",
+          "action": "set",
+          "target": "earth-model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "transparent"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to transparent. Leave it so.",
+          "stays": true
+        },
+        {
+          "id": "sea-step",
+          "instruction": "Set the step in which the sea carries heat, and press Check.",
+          "action": "set",
+          "target": "earth-model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 6
+          },
+          "hint": "Read the names of the steps.",
+          "feedback": "In which step does the sea carry heat?",
+          "stays": true
+        },
+        {
+          "id": "see-warm",
+          "instruction": "Look closely at the warm water.",
+          "action": "inspect",
+          "target": "earth-model-warm-water",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It flows north near the top of the sea.",
+          "feedback": "This is another part. Which line shows the warm water?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "ground",
+      "title": "What lies in the ground?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "show-plates",
+          "instruction": "Set the globe to show plates.",
+          "action": "set",
+          "target": "globe",
+          "check": {
+            "type": "equals",
+            "property": "layer",
+            "value": "plates"
+          },
+          "hint": "The globe has a setting for what it shows.",
+          "feedback": "The globe should show plates.",
+          "stays": true
+        },
+        {
+          "id": "see-mine",
+          "instruction": "Look closely at the pin of the copper mine. Is it near an edge?",
+          "action": "inspect",
+          "target": "mine",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The pin is in South America.",
+          "feedback": "This is another place. Look for the copper mine.",
+          "find": true
+        },
+        {
+          "id": "put-r-cracks",
+          "instruction": "What kind of ground is this about? Put the card on the right chart: “Hot water left metal in broken rock.”",
+          "action": "place",
+          "target": "r-cracks",
+          "to": "sinks",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is it about hot water and melted rock, about oil, or about rain?",
+          "feedback": "Think of how it formed. What did it need?",
+          "find": true
+        },
+        {
+          "id": "put-r-dome",
+          "instruction": "What kind of ground is this about? Put the card on the right chart: “Tiny living things were buried, and a dense layer keeps the oil in.”",
+          "action": "place",
+          "target": "r-dome",
+          "to": "oldsea",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is it about hot water and melted rock, about oil, or about rain?",
+          "feedback": "Think of how it formed. What did it need?",
+          "find": true
+        },
+        {
+          "id": "put-r-gravel",
+          "instruction": "What kind of ground is this about? Put the card on the right chart: “Rain soaks down and fills the gaps.”",
+          "action": "place",
+          "target": "r-gravel",
+          "to": "gaps",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is it about hot water and melted rock, about oil, or about rain?",
+          "feedback": "Think of how it formed. What did it need?",
+          "find": true
+        },
+        {
+          "id": "put-r-andes",
+          "instruction": "What kind of ground is this about? Put the card on the right chart: “Rock melts below the Andes.”",
+          "action": "place",
+          "target": "r-andes",
+          "to": "sinks",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is it about hot water and melted rock, about oil, or about rain?",
+          "feedback": "Think of how it formed. What did it need?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "forecast",
+      "title": "A forecast",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "chance",
+          "instruction": "What is the chance of a large slide in one year, in percent? Set the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 8
+          },
+          "hint": "Divide the slides by the years. Then turn it into percent.",
+          "feedback": "24 slides in 300 years. How many is this in 100 years?",
+          "stays": true
+        },
+        {
+          "id": "put-f-hundred",
+          "instruction": "Can the numbers tell this? Put the card on the right chart: “About 16 slides in the next 200 years.”",
+          "action": "place",
+          "target": "f-hundred",
+          "to": "can",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is it about how often, or about a certain day or year?",
+          "feedback": "The numbers tell how often it happens on average. Can they tell this?",
+          "find": true
+        },
+        {
+          "id": "put-f-day",
+          "instruction": "Can the numbers tell this? Put the card on the right chart: “The day of the next slide.”",
+          "action": "place",
+          "target": "f-day",
+          "to": "cant",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is it about how often, or about a certain day or year?",
+          "feedback": "The numbers tell how often it happens on average. Can they tell this?",
+          "find": true
+        },
+        {
+          "id": "put-f-compare",
+          "instruction": "Can the numbers tell this? Put the card on the right chart: “More slides here than in a valley that had 3 in 300 years.”",
+          "action": "place",
+          "target": "f-compare",
+          "to": "can",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is it about how often, or about a certain day or year?",
+          "feedback": "The numbers tell how often it happens on average. Can they tell this?",
+          "find": true
+        },
+        {
+          "id": "put-f-none",
+          "instruction": "Can the numbers tell this? Put the card on the right chart: “There will be no slide next year.”",
+          "action": "place",
+          "target": "f-none",
+          "to": "cant",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is it about how often, or about a certain day or year?",
+          "feedback": "The numbers tell how often it happens on average. Can they tell this?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "use-stage",
+      "title": "People and use",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "bar-today",
+          "instruction": "Set bar 1 to the whole use today, in thousands of units: 5 thousand people use 3 units each.",
+          "action": "set",
+          "target": "town-use",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 15
+          },
+          "hint": "People times use per person.",
+          "feedback": "Multiply 5 by 3."
+        },
+        {
+          "id": "bar-later",
+          "instruction": "Set bar 2 to the whole use later, in thousands of units: 6 thousand people use 4 units each.",
+          "action": "set",
+          "target": "town-use",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 24
+          },
+          "hint": "People times use per person.",
+          "feedback": "Multiply people by use per person."
+        },
+        {
+          "id": "bar-plan",
+          "instruction": "Set bar 3 to the whole use later with a better plan, in thousands of units: 6 thousand people use 2 units each.",
+          "action": "set",
+          "target": "town-use",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 12
+          },
+          "hint": "People times use per person.",
+          "feedback": "Multiply people by use per person."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 26,
+    "passScore": 0.7
+  }
+}

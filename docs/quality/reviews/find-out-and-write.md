@@ -1,7 +1,7 @@
 # Review of Find out and write about it
 
 - Verdict: passed
-- Fingerprint: a444ae875d87775f
+- Fingerprint: 33ab0c875722bddb
 - Reviewed: 2026-12-29
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -33,4 +33,4 @@ Nothing had to be fixed before release. The point that can wait is in the [comme
 
 ## Later changes
 
-None.
+- 2026-12-29: Rechecked after [#1161](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1161) by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not a person and not the author. Only the names of two standards changed. W.4.9.b and W.5.9.b are on the list of standards, and they fit, because the course works with texts about real things and not with stories. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/945#issuecomment-8187644489).

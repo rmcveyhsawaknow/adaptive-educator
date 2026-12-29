@@ -1,7 +1,7 @@
 # Review of Physics: energy and electricity
 
 - Verdict: passed
-- Fingerprint: b0434bd74bd9cfc9
+- Fingerprint: 072676bc49b8f661
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -36,3 +36,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - The study model of a hand-crank generator has its own review.
 - 2026-12-28: three industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.
 - 2026-12-29: corrections after the state evaluation (#1064, #1065). Every change was read again, every new source was opened, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/303#issuecomment-8183026962).
+- 2026-12-29: the points of #1148. Every change was read again, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/303#issuecomment-8186136859).

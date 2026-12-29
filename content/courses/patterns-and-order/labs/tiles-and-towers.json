@@ -15,7 +15,10 @@
     {
       "id": "tray-a",
       "name": "Tray A",
-      "equipment": "tile-grid"
+      "equipment": "tile-grid",
+      "values": {
+        "rows": 4
+      }
     },
     {
       "id": "tray-b",
@@ -101,8 +104,22 @@
       "ordered": false,
       "steps": [
         {
+          "id": "a-rows",
+          "instruction": "Start with Tray A. Give it just 1 row.",
+          "action": "set",
+          "target": "tray-a",
+          "check": {
+            "type": "range",
+            "property": "rows",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Set the rows to 1.",
+          "feedback": "Tray A needs just 1 row."
+        },
+        {
           "id": "a-columns",
-          "instruction": "Tray A has 1 row. How many columns do you need for 12 tiles? That is how many tiles are in the row.",
+          "instruction": "How many columns does Tray A need for 12 tiles? That is how many tiles are in the row.",
           "action": "set",
           "target": "tray-a",
           "check": {
