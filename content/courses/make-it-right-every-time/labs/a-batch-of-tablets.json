@@ -16,7 +16,7 @@
     "room": "cleanroom",
     "bay": "gowning-room"
   },
-  "goal": "All numbers are made up, and the room is not a real plant. Do parts 1 to 5 in order.\n\n1. *Dress.* Put the seven garments on in the order the room asks for, and wash your hands for at least 20 seconds where that belongs.\n2. *Look inside.* A model of the press stands on its own stand beside the press. Cut it open. Look closely at the part that takes off the powder standing above the bore. Then set the step whose text tells how the tablet is lifted to the top of the table.\n3. *Set the press.* The powder holds 50 mg for each millimeter of depth, and the batch asks for 500 mg. Set the fill depth for that weight, a force between 7 and 12 kilonewtons, and a speed of 50 turns a minute or less. Switch the press on and take a sample of 20 tablets with the tray.\n4. *Test them.* Carry the tray to the quality bench. Weigh the sample, break a tablet, set the dissolution tester to 30 minutes and read it.\n5. *Decide and finish.* Set the decision in the batch record, switch the press off, put the tray down and take your gloves off.",
+  "goal": "All numbers are made up, and the room is not a real plant. Do parts 1 to 5 in order.\n\nIn this run you stand in for the quality unit, which is why you decide and the person who pressed the batch does not. The test of how much medicine is in each tablet is already in the record, and it passed.\n\n1. *Dress.* Put the seven garments on in the order the room asks for, and wash your hands for at least 20 seconds where that belongs.\n2. *Look inside.* A model of the press stands on its own stand beside the press. Cut it open. Look closely at the part that takes off the powder standing above the bore. Then set the step whose text tells how the tablet is lifted to the top of the table.\n3. *Set the press.* The powder holds 50 mg for each millimeter of depth, and the batch asks for 500 mg. Set the fill depth for that weight, a force between 7 and 12 kilonewtons, and a speed of 50 turns a minute or less. Switch the press on, take a sample of 20 tablets with the tray, and switch the press off again.\n4. *Test them.* Carry the tray to the quality bench. Weigh the sample, break a tablet, set the dissolution tester to 30 minutes and read it.\n5. *Decide and finish.* Set the decision in the batch record, put the tray down and take your gloves off.",
   "materials": [
     {
       "id": "press",
@@ -215,7 +215,8 @@
             "value": "cutaway"
           },
           "hint": "The view is one of its settings.",
-          "feedback": "Set the view to cut open."
+          "feedback": "Set the view to cut open.",
+          "stays": true
         },
         {
           "id": "find-scraper",
@@ -240,7 +241,8 @@
             "value": 5
           },
           "hint": "The six steps follow one die through a turn.",
-          "feedback": "A cam pushes the lower punch up until its face is level with the table."
+          "feedback": "A cam pushes the lower punch up until its face is level with the table.",
+          "stays": true
         }
       ]
     },
@@ -319,6 +321,17 @@
           },
           "hint": "Pick the tray up first, then hold it to the press.",
           "feedback": "The tray takes the tablets as the press is making them now."
+        },
+        {
+          "id": "switch-off",
+          "instruction": "Switch the press off.",
+          "action": "switch-off",
+          "target": "press",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The press has a switch of its own.",
+          "feedback": "Nothing is left running when you leave the room."
         }
       ]
     },
@@ -340,7 +353,9 @@
             "max": 2
           },
           "hint": "Hold the tray to the scale.",
-          "feedback": "At most 2 of the 20 may be more than 5% from the average."
+          "feedback": "At most 2 of the 20 may be more than 5% from the average.",
+          "until": ["press"],
+          "stays": true
         },
         {
           "id": "break",
@@ -356,7 +371,9 @@
             "unit": "N"
           },
           "hint": "Hold the tray to the hardness tester.",
-          "feedback": "This batch asks for a breaking force between 70 and 120 newtons."
+          "feedback": "This batch asks for a breaking force between 70 and 120 newtons.",
+          "until": ["press"],
+          "stays": true
         },
         {
           "id": "set-time",
@@ -386,7 +403,9 @@
             "unit": "%"
           },
           "hint": "Hold the tray to the tester, as you did at the scale.",
-          "feedback": "At least 80% of the slowest tablet has to be dissolved by then."
+          "feedback": "At least 80% of the slowest tablet has to be dissolved by then.",
+          "until": ["press"],
+          "stays": true
         }
       ]
     },
@@ -408,17 +427,6 @@
           "hint": "The record shows the limits and the results side by side.",
           "feedback": "Every result is inside its limit and the run is complete, so this batch is released.",
           "stays": true
-        },
-        {
-          "id": "switch-off",
-          "instruction": "Switch the press off.",
-          "action": "switch-off",
-          "target": "press",
-          "check": {
-            "type": "done"
-          },
-          "hint": "The press has a switch of its own.",
-          "feedback": "Nothing is left running when you leave the room."
         },
         {
           "id": "tray-down",
