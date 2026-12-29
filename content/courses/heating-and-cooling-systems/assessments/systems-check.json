@@ -8,6 +8,26 @@
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "readings",
+      "title": "Reading the two pressures",
+      "domains": ["practical.climate-systems.cycle-readings"],
+      "floor": 0.3
+    },
+    {
+      "id": "air",
+      "title": "Moving air",
+      "domains": ["practical.climate-systems.air-flow"],
+      "floor": 0.3
+    },
+    {
+      "id": "rules",
+      "title": "Rules for refrigerant",
+      "domains": ["practical.climate-systems.refrigerant-rules"],
+      "floor": 0.4
+    }
+  ],
   "items": [
     {
       "id": "check-superheat",
@@ -394,7 +414,7 @@
     {
       "id": "check-lie",
       "type": "choice",
-      "skills": ["practical.climate-systems.refrigerant-rules"],
+      "skills": ["practical.climate-systems.cycle-readings"],
       "prompt": "You clean the fins of a unit that has a new filter. Before, the high side was at 380 psi, a bit above normal. Now it is at 260, far below. What did the dirt do?",
       "options": [
         {
@@ -490,7 +510,7 @@
       "id": "check-scale",
       "type": "numeric",
       "skills": ["practical.climate-systems.refrigerant-rules"],
-      "prompt": "An empty recovery cylinder weighs 26 pounds and can hold 30 pounds. You may fill it to 80 percent. At what weight on the scale do you stop, in pounds?",
+      "prompt": "An empty recovery cylinder weighs 26 pounds and can hold 30 pounds of this refrigerant. You may fill it to 80 percent. At what weight on the scale do you stop, in pounds?",
       "answer": 50,
       "unit": "pounds",
       "hints": [
@@ -590,7 +610,7 @@
       "difficulty": 3.2,
       "points": 10,
       "sources": ["achr-pillars", "lowes", "osha-3120", "epa-cert", "cfr-tech", "esco-safety"],
-      "goal": "The room is at 80 °F, and it stays warm. The numbers for this bench are:\n\n- *No fault:* 120 and 340 psi, air out at 60 °F.\n- *Dirty outdoor coil:* 135 and 460 psi, 66 °F.\n- *Full filter:* 95 and 300 psi, 52 °F.\n- *Low refrigerant:* 85 and 260 psi, 70 °F.\n\nMore than one thing is wrong. On a real unit, only a certified technician connects gauges, or a registered apprentice with one close by. There, you also cut the power of the indoor unit before you open it, lock the cut-off, and try to start the unit. Even without power, parts inside can hold a dangerous charge. Clean the fins from outside, and leave the electrical cover closed.\n\nProtect yourself, and ask for 70 °F. Measure the air, and then both pressures. Then do the outdoor unit: cut it off, look closely at it, clean the fins, and switch it on again. Measure both pressures. Next, set the thermostat to 85 °F, change the filter, and ask for 70 °F again. Measure both pressures a last time. If the numbers now fit work for a certified technician, leave the outdoor unit without power.",
+      "goal": "The room is at 80 °F, and it stays warm. The numbers for this bench are:\n\n- *No fault:* 120 and 340 psi, air out at 60 °F.\n- *Dirty outdoor coil:* 135 and 460 psi, 66 °F.\n- *Full filter:* 95 and 300 psi, 52 °F.\n- *Low refrigerant:* 85 and 260 psi, 70 °F.\n\nMore than one thing is wrong. On a real unit, only a certified technician connects gauges, or a registered apprentice with one close by. There, you also cut the power of the indoor unit before you open it, lock the cut-off, and try to start the unit. Even without power, parts inside can hold a dangerous charge. Clean the fins from outside, and leave the electrical cover closed.\n\nProtect yourself, and ask for 70 °F. Measure the air, and then both pressures. Then do the outdoor unit: cut it off, look closely at it, clean the fins, and switch it on again. Measure both pressures. Next, set the thermostat to 85 °F, change the filter, and ask for 70 °F again. Measure both pressures a last time. If the numbers now fit work for a certified technician, leave the outdoor unit without power. Look closely at it once more, to be sure that it stands still.",
       "materials": [
         {
           "id": "outdoor-unit",
@@ -741,7 +761,18 @@
               "target": "outdoor-unit",
               "check": {
                 "type": "done"
-              }
+              },
+              "given": [
+                {
+                  "target": "power-box",
+                  "check": {
+                    "type": "equals",
+                    "property": "on",
+                    "value": false
+                  },
+                  "feedback": "The cut-off is on, and the fan of the outdoor unit can turn. Switch the cut-off off, and look again."
+                }
+              ]
             },
             {
               "id": "t-brush",
@@ -855,6 +886,27 @@
               "check": {
                 "type": "done"
               }
+            },
+            {
+              "id": "t-see-still",
+              "instruction": "Make sure that it stands still.",
+              "action": "inspect",
+              "target": "outdoor-unit",
+              "check": {
+                "type": "done"
+              },
+              "given": [
+                {
+                  "target": "power-box",
+                  "check": {
+                    "type": "equals",
+                    "property": "on",
+                    "value": false
+                  },
+                  "feedback": "The cut-off is on, and the fan of the outdoor unit can turn. Switch the cut-off off, and look again."
+                }
+              ],
+              "feedback": "The cut-off is on, and the fan of the outdoor unit can turn. Switch the cut-off off, and look again."
             }
           ]
         }

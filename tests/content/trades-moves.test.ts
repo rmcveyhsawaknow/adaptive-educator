@@ -189,3 +189,102 @@ describe('the wires of an outlet', () => {
     },
   )
 })
+
+describe('the nails of a box', () => {
+  it('are marked at both ends of a side', async () => {
+    const { session, world, to, attempt } = await start('measure-and-build', 'build-a-box')
+    to('mark-one-right')
+    // The line of the left end again.
+    world.set('side-one', 'mark-at', 0.375)
+    if (world.held !== 'pencil') world.perform('pick-up:pencil')
+    world.pointAt('side-one')
+    world.perform(world.actionsFor('side-one').find(({ deed }) => deed.action === 'mark')!.id)
+    expect(world.value('side-one', 'marked-at')).toBe(0.375)
+    expect(session.isDone('mark-one-right')).toBe(false)
+    attempt('mark-one-right')
+    expect(world.value('side-one', 'marked-at')).toBe(8.625)
+    expect(session.isDone('mark-one-right')).toBe(true)
+  })
+})
+
+describe('a wheel whose nuts are loose again', () => {
+  it.each([
+    ['by-the-card', 'filter-away', 'loosen', 'check-nuts'],
+    ['check-wheel-task', 't-filter', 't-loosen', 't-check'],
+  ])('gets the torque wrench last in %s', async (lab, step, loosen, last) => {
+    const { session, task, to, attempt } = await start('look-after-a-car', lab)
+    to(step)
+    attempt(loosen)
+    to(last)
+    expect(session.result).toBeFalsy()
+    if (task) expect(task.passed).not.toContain(last)
+    attempt(last)
+    expect(session.result?.passed).toBe(true)
+  })
+
+  it('is not tightened to another number at the end', async () => {
+    const { session, world, to, attempt } = await start('look-after-a-car', 'by-the-card')
+    to('check-nuts')
+    world.set('clicker', 'torque', 60)
+    attempt('check-nuts')
+    expect(session.isDone('check-nuts')).toBe(false)
+  })
+})
+
+describe('a pipe', () => {
+  it.each([
+    ['a-line-that-holds', 'smooth-pipe'],
+    ['check-line-task', 't-smooth'],
+  ])('is not smoothed without glasses in %s', async (lab, step) => {
+    const { session, task, to, act, attempt } = await start('pipes-that-hold', lab)
+    to(step)
+    act('glasses', 'place')
+    attempt(step)
+    expect((task ?? session).alarm?.name).toBe('Smoothing a pipe without safety glasses')
+  })
+
+  it.each([
+    ['a-line-that-holds', 'check-fall'],
+    ['check-line-task', 't-level'],
+  ])('is not left under pressure in %s', async (lab, last) => {
+    const { session, task, to, act, attempt } = await start('pipes-that-hold', lab)
+    to(last)
+    act('red-valve', 'switch-on')
+    attempt(last)
+    expect(session.result).toBeFalsy()
+    if (task) expect(task.passed).not.toContain(last)
+    act('red-valve', 'switch-off')
+    attempt(last)
+    expect(session.result?.passed).toBe(true)
+  })
+
+  it('has to be in its joint at the end', async () => {
+    const { session, task, to, act, attempt, free, last } = await start(
+      'pipes-that-hold',
+      'check-line-task',
+    )
+    to(last)
+    act('long-pipe', 'disconnect')
+    free()
+    attempt(last)
+    expect(session.result).toBeFalsy()
+    expect(task!.passed).not.toContain('t-long')
+  })
+})
+
+describe('an outdoor unit that still runs', () => {
+  it.each([
+    ['the-air-feels-right', 'see-still'],
+    ['check-hidden-task', 't-see-still'],
+  ])('is noticed in %s', async (lab, last) => {
+    const { session, task, to, act, attempt } = await start('heating-and-cooling-systems', lab)
+    to(last)
+    act('power-box', 'switch-on')
+    attempt(last)
+    expect(session.result).toBeFalsy()
+    if (task) expect(task.passed).not.toContain(last)
+    act('power-box', 'switch-off')
+    attempt(last)
+    expect(session.result?.passed).toBe(true)
+  })
+})

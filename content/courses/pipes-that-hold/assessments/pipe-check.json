@@ -8,6 +8,44 @@
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "lengths",
+      "title": "Adding lengths",
+      "domains": ["practical.measuring.add-measurements"],
+      "floor": 0.2
+    },
+    {
+      "id": "fall",
+      "title": "Level and fall",
+      "domains": ["practical.measuring.square-level"],
+      "floor": 0.25
+    },
+    {
+      "id": "circles",
+      "title": "Round pipes",
+      "domains": ["math.geometry.circles"],
+      "floor": 0.25
+    },
+    {
+      "id": "pressure",
+      "title": "Water pressure and traps",
+      "domains": ["science.forces.pressure"],
+      "floor": 0.3
+    },
+    {
+      "id": "faults",
+      "title": "Finding a leak",
+      "domains": ["practical.tools.troubleshoot"],
+      "floor": 0.25
+    },
+    {
+      "id": "proof",
+      "title": "Checking the finished work",
+      "domains": ["practical.working.quality-check"],
+      "floor": 0.25
+    }
+  ],
   "items": [
     {
       "id": "check-cut",
@@ -740,7 +778,8 @@
                 "max": 1,
                 "unit": "in"
               },
-              "feedback": "What does the card say about each end?"
+              "feedback": "What does the card say about each end?",
+              "stays": true
             },
             {
               "id": "t-push-short",
@@ -754,7 +793,8 @@
                 "max": 1,
                 "unit": "in"
               },
-              "feedback": "What does the card say about each end?"
+              "feedback": "What does the card say about each end?",
+              "stays": true
             },
             {
               "id": "t-long",
@@ -764,7 +804,8 @@
               "to": "wall-board",
               "check": {
                 "type": "done"
-              }
+              },
+              "stays": true
             },
             {
               "id": "t-short",
@@ -774,7 +815,8 @@
               "to": "wall-board",
               "check": {
                 "type": "done"
-              }
+              },
+              "stays": true
             },
             {
               "id": "t-coupling",
@@ -784,7 +826,8 @@
               "to": "wall-board",
               "check": {
                 "type": "done"
-              }
+              },
+              "stays": true
             },
             {
               "id": "t-open",
@@ -841,7 +884,8 @@
                 "max": 0.25,
                 "unit": "in"
               },
-              "feedback": "What does the card say about the drain?"
+              "feedback": "What does the card say about the drain?",
+              "stays": true
             },
             {
               "id": "t-level",
@@ -856,7 +900,18 @@
                 "max": 0.25,
                 "unit": "in"
               },
-              "feedback": "Compare the fall with the card."
+              "feedback": "Compare the fall with the card.",
+              "given": [
+                {
+                  "target": "red-valve",
+                  "check": {
+                    "type": "equals",
+                    "property": "on",
+                    "value": false
+                  },
+                  "feedback": "The water valve is open, so the line is under pressure again. Close it before you leave the line."
+                }
+              ]
             }
           ]
         }
@@ -871,6 +926,18 @@
             "type": "require-before",
             "step": "t-glasses",
             "before": "t-use"
+          },
+          "sources": ["cfr-133"]
+        },
+        {
+          "id": "no-glasses-smooth",
+          "name": "Smoothing a pipe without safety glasses",
+          "severity": "danger",
+          "teaching": "Bits of metal can fly off when you cut and smooth a pipe. Put on your safety glasses first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-glasses",
+            "before": "t-smooth"
           },
           "sources": ["cfr-133"]
         },

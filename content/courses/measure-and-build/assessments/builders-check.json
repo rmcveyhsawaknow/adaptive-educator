@@ -8,6 +8,32 @@
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "adding",
+      "title": "Adding and taking away lengths",
+      "domains": ["practical.measuring.add-measurements"],
+      "floor": 0.25
+    },
+    {
+      "id": "marking",
+      "title": "Marking a board",
+      "domains": ["practical.tools.layout-mark"],
+      "floor": 0.25
+    },
+    {
+      "id": "corners",
+      "title": "Square corners",
+      "domains": ["practical.measuring.square-level"],
+      "floor": 0.25
+    },
+    {
+      "id": "nails",
+      "title": "Nails and screws",
+      "domains": ["practical.tools.fasteners"],
+      "floor": 0.25
+    }
+  ],
   "place": {
     "bay": "woodworking-bench"
   },
@@ -158,7 +184,7 @@
       "id": "equal-diagonals",
       "type": "choice",
       "skills": ["practical.measuring.square-level"],
-      "prompt": "You build a frame with two pairs of equal sides. You measure from corner to corner both ways: $14\\frac{1}{2}$ inches and $14\\frac{1}{2}$ inches. What do you know?",
+      "prompt": "You build a frame. The sides across from each other are equal. You measure from corner to corner both ways: $14\\frac{1}{2}$ inches and $14\\frac{1}{2}$ inches. What do you know?",
       "options": [
         {
           "id": "a",
@@ -482,7 +508,8 @@
                 "min": 0.32,
                 "max": 0.43,
                 "unit": "in"
-              }
+              },
+              "feedback": "The nails have to hit the middle of the end board."
             },
             {
               "id": "hold-work",
@@ -496,9 +523,9 @@
             },
             {
               "id": "drive-nails",
-              "instruction": "Lay the side on the end board and drive the nails. The holes are already drilled.",
+              "instruction": "Lay the side on the end board, and drive the nails through it into the end board. Use the hammer on the board that cannot move. The holes are already drilled.",
               "action": "use",
-              "target": "test-side",
+              "target": "test-end",
               "with": "hammer-tool",
               "check": {
                 "type": "done"

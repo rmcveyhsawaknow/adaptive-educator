@@ -16,7 +16,7 @@
     "practical.tools.name-tools"
   ],
   "difficulty": 0.5,
-  "goal": "First cut open the model of a screw joint on its stand. Stop at the step “Drill the pilot hole”. Find the part that keeps the wood from splitting. Then stop at “Pull tight” and find the part of the screw that grips the lower board. After that, join two sides and two ends into a box of 9 by $6\\frac{1}{4}$ inches with square corners. The holes for the nails are already drilled.",
+  "goal": "First cut open the model of a screw joint on its stand. Stop at the step “Drill the pilot hole”. Find the part that keeps the wood from splitting. Then stop at “Pull tight” and find the part of the screw that grips the lower board. After that, join two sides of 9 inches and two ends of $4\\frac{3}{4}$ inches into a box of 9 by $6\\frac{1}{4}$ inches with square corners. The holes for the nails are already drilled.",
   "materials": [
     {
       "id": "tape",
@@ -36,22 +36,34 @@
     {
       "id": "side-one",
       "name": "Side 1",
-      "equipment": "pine-board"
+      "equipment": "pine-board",
+      "values": {
+        "length": 9
+      }
     },
     {
       "id": "side-two",
       "name": "Side 2",
-      "equipment": "pine-board"
+      "equipment": "pine-board",
+      "values": {
+        "length": 9
+      }
     },
     {
       "id": "end-one",
       "name": "End 1",
-      "equipment": "pine-board"
+      "equipment": "pine-board",
+      "values": {
+        "length": 4.75
+      }
     },
     {
       "id": "end-two",
       "name": "End 2",
-      "equipment": "pine-board"
+      "equipment": "pine-board",
+      "values": {
+        "length": 4.75
+      }
     },
     {
       "id": "hammer-tool",
@@ -191,23 +203,23 @@
             "unit": "in"
           },
           "hint": "The end board is $\\frac{3}{4}$ inch thick. The nails go into its middle.",
-          "feedback": "Half of $\\frac{3}{4}$ is $\\frac{3}{8}$. Measure from the end that the instruction names."
+          "feedback": "Half of $\\frac{3}{4}$ is $\\frac{3}{8}$. Measure from the left end, where the tape is hooked."
         },
         {
           "id": "mark-one-right",
-          "instruction": "Mark a nail line on side 1, $\\frac{3}{8}$ inch from the right end.",
+          "instruction": "Mark a nail line on side 1, $\\frac{3}{8}$ inch from the right end. The tape is still hooked to the left end, and the side is 9 inches long.",
           "action": "mark",
           "target": "side-one",
           "with": "pencil",
           "check": {
             "type": "range",
             "property": "mark-at",
-            "min": 0.32,
-            "max": 0.43,
+            "min": 8.57,
+            "max": 8.68,
             "unit": "in"
           },
-          "hint": "The end board is $\\frac{3}{4}$ inch thick. The nails go into its middle.",
-          "feedback": "Half of $\\frac{3}{4}$ is $\\frac{3}{8}$. Measure from the end that the instruction names."
+          "hint": "Take $\\frac{3}{8}$ inch away from 9 inches.",
+          "feedback": "The line must be $\\frac{3}{8}$ inch from the *right* end. Counted from the left end, that is $9 - \\frac{3}{8} = 8\\frac{5}{8}$ inches."
         },
         {
           "id": "mark-two-left",
@@ -223,23 +235,23 @@
             "unit": "in"
           },
           "hint": "The end board is $\\frac{3}{4}$ inch thick. The nails go into its middle.",
-          "feedback": "Half of $\\frac{3}{4}$ is $\\frac{3}{8}$. Measure from the end that the instruction names."
+          "feedback": "Half of $\\frac{3}{4}$ is $\\frac{3}{8}$. Measure from the left end, where the tape is hooked."
         },
         {
           "id": "mark-two-right",
-          "instruction": "Mark a nail line on side 2, $\\frac{3}{8}$ inch from the right end.",
+          "instruction": "Mark a nail line on side 2, $\\frac{3}{8}$ inch from the right end. The tape is still hooked to the left end, and the side is 9 inches long.",
           "action": "mark",
           "target": "side-two",
           "with": "pencil",
           "check": {
             "type": "range",
             "property": "mark-at",
-            "min": 0.32,
-            "max": 0.43,
+            "min": 8.57,
+            "max": 8.68,
             "unit": "in"
           },
-          "hint": "The end board is $\\frac{3}{4}$ inch thick. The nails go into its middle.",
-          "feedback": "Half of $\\frac{3}{4}$ is $\\frac{3}{8}$. Measure from the end that the instruction names."
+          "hint": "Take $\\frac{3}{8}$ inch away from 9 inches.",
+          "feedback": "The line must be $\\frac{3}{8}$ inch from the *right* end. Counted from the left end, that is $9 - \\frac{3}{8} = 8\\frac{5}{8}$ inches."
         }
       ]
     },
@@ -261,7 +273,7 @@
         },
         {
           "id": "nail-end-one",
-          "instruction": "Lay side 1 on end 1 and line up the edges. Drive the nails through side 1 into end 1.",
+          "instruction": "Lay side 1 on end 1 and line up the edges. Drive the nails through side 1 into end 1. Use the hammer on end 1, which the vise holds.",
           "action": "use",
           "target": "end-one",
           "with": "hammer-tool",
@@ -292,7 +304,7 @@
         },
         {
           "id": "nail-end-two",
-          "instruction": "Lay the other end of side 1 on end 2. Drive the nails into end 2.",
+          "instruction": "Lay the other end of side 1 on end 2. Drive the nails into end 2. Use the hammer on end 2, which the vise holds.",
           "action": "use",
           "target": "end-two",
           "with": "hammer-tool",
