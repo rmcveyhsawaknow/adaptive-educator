@@ -1,10 +1,10 @@
 # Review of Pipes and water systems
 
 - Verdict: passed
-- Fingerprint: 38ee323be37022ce
+- Fingerprint: 3ac14bd3239ea55b
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/713#issuecomment-8187033442
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/713#issuecomment-8193455794
 
 ## Points
 
@@ -33,4 +33,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: points of [#1221](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1221) were fixed. In the lab `a-line-for-the-preventer`, the line has to stay joined, and the test counts only with the valve open and the lengths of the job card. In the task `check-line-task`, both smooth edges, the pressure test, the closed valve and glasses for smoothing now decide whether the test is passed. The goal says so. The room keeps the cutter from bare eyes. Played as well: the other pipe first, both cuts before the smoothing, the joints before the depth, and the drain first. None costs anything. A pipe that was never cut is noticed, and the words about it are true. A rounded answer is right in `check-fall`. The check has a floor for each of its three skills. The task was played in order, without each of its steps, and with each pair of neighboring steps swapped. The right way costs nothing. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. Safety content changed, so the owner has to sign it.

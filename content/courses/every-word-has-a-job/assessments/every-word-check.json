@@ -1,0 +1,669 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "every-word-check",
+  "minutes": 22,
+  "title": "Show what you can do",
+  "summary": "Twenty questions about the jobs of words, about words that fit together, and about joining ideas.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "jobs",
+      "title": "The jobs of words",
+      "domains": ["ela.language.word-jobs"],
+      "floor": 0.25
+    },
+    {
+      "id": "plurals",
+      "title": "Plurals and tenses",
+      "domains": ["ela.language.plurals-and-tenses"],
+      "floor": 0.25
+    },
+    {
+      "id": "fit",
+      "title": "Fit and compare",
+      "domains": ["ela.language.agree-and-compare"],
+      "floor": 0.25
+    },
+    {
+      "id": "join",
+      "title": "Join ideas",
+      "domains": ["ela.language.join-ideas"],
+      "floor": 0.25
+    },
+    {
+      "id": "effect",
+      "title": "Words for effect",
+      "domains": ["ela.language.words-for-effect"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "check-noun",
+      "type": "choice",
+      "skills": ["ela.language.word-jobs"],
+      "prompt": "“Two goats climbed the wall slowly.” Which word is a **noun**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "climbed",
+          "feedback": "It tells what the goats did."
+        },
+        {
+          "id": "b",
+          "text": "goats"
+        },
+        {
+          "id": "c",
+          "text": "slowly",
+          "feedback": "It tells how they climbed."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which word names something?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Goats” names animals.",
+      "difficulty": -1.8
+    },
+    {
+      "id": "check-pronoun",
+      "type": "choice",
+      "skills": ["ela.language.word-jobs"],
+      "prompt": "“Maya gave the ball to Sam, and he threw it.” What does **it** stand in for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Maya",
+          "feedback": "A girl would be “she.”"
+        },
+        {
+          "id": "b",
+          "text": "Sam",
+          "feedback": "Sam is “he” in this sentence."
+        },
+        {
+          "id": "c",
+          "text": "the ball"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did he throw?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Sam threw the ball. So “it” stands in for “the ball.”",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-abstract",
+      "type": "choice",
+      "skills": ["ela.language.word-jobs"],
+      "prompt": "Which word is an **abstract noun**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "courage"
+        },
+        {
+          "id": "b",
+          "text": "brave",
+          "feedback": "It tells what kind of person. So it is an adjective."
+        },
+        {
+          "id": "c",
+          "text": "helmet",
+          "feedback": "You can touch a helmet."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "It has to be a name, and you cannot touch it.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Courage” names something that you cannot see or touch.",
+      "difficulty": -0.8
+    },
+    {
+      "id": "check-adverb",
+      "type": "choice",
+      "skills": ["ela.language.word-jobs"],
+      "prompt": "“The tired nurse sat down quietly.” What does **quietly** do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It tells what kind of nurse.",
+          "feedback": "Which word does that?"
+        },
+        {
+          "id": "b",
+          "text": "It names a thing.",
+          "feedback": "Which word is a name here?"
+        },
+        {
+          "id": "c",
+          "text": "It tells how the nurse sat down."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which word does it tell more about?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Quietly” is an adverb. It tells more about the verb “sat.”",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-plural",
+      "type": "choice",
+      "skills": ["ela.language.plurals-and-tenses"],
+      "prompt": "Which word is right for more than one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "brushes"
+        },
+        {
+          "id": "b",
+          "text": "brushs",
+          "feedback": "Say it out loud. You hear one more beat."
+        },
+        {
+          "id": "c",
+          "text": "brushies",
+          "feedback": "There is no “y” at the end of “brush.”"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What comes after “sh”?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "After “sh,” a noun takes “-es.”",
+      "difficulty": -1.8
+    },
+    {
+      "id": "check-odd-plural",
+      "type": "choice",
+      "skills": ["ela.language.plurals-and-tenses"],
+      "prompt": "Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The mouses ate two loafs.",
+          "feedback": "Both words change in their own way."
+        },
+        {
+          "id": "b",
+          "text": "The mice ate two loaves."
+        },
+        {
+          "id": "c",
+          "text": "The mice ate two loafs.",
+          "feedback": "One loaf, two …"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Say “one …, two …” with both words.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Mice” and “loaves” change in their own way.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-past",
+      "type": "choice",
+      "skills": ["ela.language.plurals-and-tenses"],
+      "prompt": "“Last night, the wind ___ the door shut.” Which word fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "blowed",
+          "feedback": "“Blow” does not take “-ed.”"
+        },
+        {
+          "id": "b",
+          "text": "will blow",
+          "feedback": "“Last night” is over."
+        },
+        {
+          "id": "c",
+          "text": "blew"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "It is over. And this verb changes in its own way.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Blew” is the past of “blow.”",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-tenses",
+      "type": "multi",
+      "skills": ["ela.language.plurals-and-tenses"],
+      "prompt": "Which sentences tell about the **past**? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "We sang a song."
+        },
+        {
+          "id": "b",
+          "text": "I will sing with them.",
+          "feedback": "“Will” shows the future."
+        },
+        {
+          "id": "c",
+          "text": "Lena caught the ball."
+        },
+        {
+          "id": "d",
+          "text": "He catches fish.",
+          "feedback": "That is what he does now."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Two verbs changed in their own way.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Sang” and “caught” are the past of “sing” and “catch.”",
+      "difficulty": -0.8
+    },
+    {
+      "id": "check-agree",
+      "type": "choice",
+      "skills": ["ela.language.agree-and-compare"],
+      "prompt": "Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The bag of apples are heavy.",
+          "feedback": "What is heavy? One bag."
+        },
+        {
+          "id": "b",
+          "text": "The bag of apples is heavy."
+        },
+        {
+          "id": "c",
+          "text": "The bags of apples is heavy.",
+          "feedback": "How many bags are there?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is the sentence about: the bag or the apples?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The subject is “bag.” One bag **is** heavy.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-their",
+      "type": "choice",
+      "skills": ["ela.language.agree-and-compare"],
+      "prompt": "“The twins forgot ___ lunch.” Which word fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "their"
+        },
+        {
+          "id": "b",
+          "text": "her",
+          "feedback": "That fits one girl."
+        },
+        {
+          "id": "c",
+          "text": "its",
+          "feedback": "That fits one thing or one animal."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "One person or more?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Twins are two people, so “their” fits.",
+      "difficulty": -1.8
+    },
+    {
+      "id": "check-compare",
+      "type": "choice",
+      "skills": ["ela.language.agree-and-compare"],
+      "prompt": "Three kites are in the sky. Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The red kite is the higher of all.",
+          "feedback": "“-er” is for two things."
+        },
+        {
+          "id": "b",
+          "text": "The red kite is the most highest.",
+          "feedback": "“Most” and “-est” do the same job."
+        },
+        {
+          "id": "c",
+          "text": "The red kite is the highest."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How many kites are there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For three or more, “high” takes “-est.”",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-careful",
+      "type": "choice",
+      "skills": ["ela.language.agree-and-compare"],
+      "prompt": "Nia drives with care. Joe drives with even more care. Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Joe drives more carefully than Nia."
+        },
+        {
+          "id": "b",
+          "text": "Joe drives carefuller than Nia.",
+          "feedback": "“Carefully” is a long word. What does it take?"
+        },
+        {
+          "id": "c",
+          "text": "Joe drives most carefully than Nia.",
+          "feedback": "“Most” is for three or more."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Two drivers, and a long word.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Carefully” takes “more,” and there are two drivers.",
+      "difficulty": -0.8
+    },
+    {
+      "id": "check-but",
+      "type": "choice",
+      "skills": ["ela.language.join-ideas"],
+      "prompt": "“I called you, ___ nobody answered.” Which word fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "or",
+          "feedback": "Is there a choice?"
+        },
+        {
+          "id": "b",
+          "text": "but"
+        },
+        {
+          "id": "c",
+          "text": "because",
+          "feedback": "Is “nobody answered” the reason for the call?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is the second part what the caller wanted?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You call and hope for an answer. “But” shows that it went another way.",
+      "difficulty": -1.8
+    },
+    {
+      "id": "check-if",
+      "type": "choice",
+      "skills": ["ela.language.join-ideas"],
+      "prompt": "“We can eat outside ___ the sun comes out.” Which word fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "although",
+          "feedback": "That would mean that sun is a problem."
+        },
+        {
+          "id": "b",
+          "text": "but",
+          "feedback": "That shows something that goes the other way."
+        },
+        {
+          "id": "c",
+          "text": "if"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What has to happen first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The sun has to come out first. “If” shows that.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-complex",
+      "type": "choice",
+      "skills": ["ela.language.join-ideas"],
+      "prompt": "Which sentence has two whole ideas that are **equally strong** (compound)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The train was late, so we played cards."
+        },
+        {
+          "id": "b",
+          "text": "We played cards while we waited.",
+          "feedback": "“While we waited” leans on the first part."
+        },
+        {
+          "id": "c",
+          "text": "The late train had no lights.",
+          "feedback": "That is one idea."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Take each sentence apart. Can both parts stand alone?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“The train was late” and “we played cards” can both stand alone.",
+      "difficulty": -0.8
+    },
+    {
+      "id": "check-join-reason",
+      "type": "choice",
+      "skills": ["ela.language.join-ideas"],
+      "prompt": "Join: “The road was icy. The bus drove slowly.” Which sentence shows best how the two belong together?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The road was icy, or the bus drove slowly.",
+          "feedback": "Is there a choice?"
+        },
+        {
+          "id": "b",
+          "text": "Because the road was icy, the bus drove slowly."
+        },
+        {
+          "id": "c",
+          "text": "Although the road was icy, the bus drove slowly.",
+          "feedback": "Is it a surprise that a bus is slow on ice?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Why did the bus drive slowly?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The ice is the reason. “Because” shows that.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-effect",
+      "type": "choice",
+      "skills": ["ela.language.words-for-effect"],
+      "prompt": "A boy is very angry. Which sentence shows this best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He went out and closed the door.",
+          "feedback": "That tells what he did, but not how."
+        },
+        {
+          "id": "b",
+          "text": "He was at the door, and then he was not.",
+          "feedback": "Can you see how he feels?"
+        },
+        {
+          "id": "c",
+          "text": "He stormed out and slammed the door."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which verbs show how he feels?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Stormed” and “slammed” show that he is angry.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-hear",
+      "type": "choice",
+      "skills": ["ela.language.words-for-effect"],
+      "prompt": "“The old stairs ___ under his feet.” Which word makes you hear them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "groaned"
+        },
+        {
+          "id": "b",
+          "text": "were",
+          "feedback": "That tells only that they were there."
+        },
+        {
+          "id": "c",
+          "text": "stood",
+          "feedback": "Can you hear something stand?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Say the sentence with each word.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Groaned” is a sound.",
+      "difficulty": -1.8
+    },
+    {
+      "id": "check-place",
+      "type": "choice",
+      "skills": ["ela.language.words-for-effect"],
+      "prompt": "You write a report about owls for school. Which sentence fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Owls? Oh man, they’re so cool!",
+          "feedback": "You might say this to a friend."
+        },
+        {
+          "id": "b",
+          "text": "Owls can turn their heads very far."
+        },
+        {
+          "id": "c",
+          "text": "They can go like this, all the way.",
+          "feedback": "A reader cannot see you show it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Can a reader understand it without hearing or seeing you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is a whole sentence that a reader understands without seeing you.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-talk",
+      "type": "choice",
+      "skills": ["ela.language.words-for-effect"],
+      "prompt": "Which line sounds like someone **talking**, and not like a written report?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Well, um, so we, like, saw this huge whale!"
+        },
+        {
+          "id": "b",
+          "text": "We saw a large whale near the coast.",
+          "feedback": "This is a whole sentence without extra words. It fits a report."
+        },
+        {
+          "id": "c",
+          "text": "The whale swam slowly past our little boat.",
+          "feedback": "This is a whole sentence without extra words. It fits a report."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Read each one aloud. Which one has words that people say while they think?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Well, um” and “like” are words of talk. We leave them out of a report.",
+      "difficulty": -0.8
+    }
+  ]
+}

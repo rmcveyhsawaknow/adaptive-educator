@@ -1,0 +1,205 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-show-for-radio-kea",
+  "minutes": 12,
+  "title": "A show for Radio Kea",
+  "summary": "Pick out the reasons that hold, put a discussion in order, and choose what fits the radio.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["ela.speaking.heard-reasons", "ela.speaking.build-on-others", "ela.speaking.speak-to-fit"],
+  "difficulty": -0.6,
+  "goal": "Radio Kea has a show about noise at lunch. Aroha’s claim is: “The dining hall is too loud. We need a quiet corner.” We made up this case. Put the two cards that back up her claim, and that people can check, on the chart “Backs it up.” Then lay the four “Talk” cards on the rack “Discussion,” from left to right, so that each one answers the one before. Last, put the two things that work on the **radio** on the chart “For the radio.” Cards that do not fit stay on the table.",
+  "materials": [
+    {
+      "id": "backs",
+      "name": "Chart “Backs it up”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "everyone",
+      "name": "Everybody hates noise.",
+      "equipment": "card"
+    },
+    {
+      "id": "measured",
+      "name": "We measured the noise: as loud as a busy street.",
+      "equipment": "card"
+    },
+    {
+      "id": "soup",
+      "name": "The soup is good on Fridays.",
+      "equipment": "card"
+    },
+    {
+      "id": "asked",
+      "name": "We asked 50 children. 38 want a quiet corner.",
+      "equipment": "card"
+    },
+    {
+      "id": "discussion",
+      "name": "Rack “Discussion”",
+      "equipment": "row"
+    },
+    {
+      "id": "sum",
+      "name": "Talk: “So we agree: we try the corner by the window for a week.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "add",
+      "name": "Talk: “Yes, and the corner by the window would be free.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "open",
+      "name": "Talk: “What could we do about the noise at lunch?”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "idea",
+      "name": "Talk: “We could make one corner a quiet corner.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "radio",
+      "name": "Chart “For the radio”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "photo",
+      "name": "A photo of the dining hall",
+      "equipment": "card"
+    },
+    {
+      "id": "recording",
+      "name": "A recording of the noise at lunch",
+      "equipment": "card"
+    },
+    {
+      "id": "bars",
+      "name": "A colorful bar chart on the wall",
+      "equipment": "card"
+    },
+    {
+      "id": "words",
+      "name": "A sentence: “It was so loud that we had to shout.”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "reasons",
+      "title": "Which reasons hold?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-measured",
+          "instruction": "One card tells what was **measured**. Does it back up the claim? If so, put it on the chart “Backs it up.”",
+          "action": "place",
+          "target": "measured",
+          "to": "backs",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "You can measure it again and check.",
+          "feedback": "Ask: could someone go and check this? And does it have to do with the noise?",
+          "stays": true
+        },
+        {
+          "id": "put-asked",
+          "instruction": "One more card backs up the claim, and people can check it. Put it on the chart.",
+          "action": "place",
+          "target": "asked",
+          "to": "backs",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Look for numbers that you could count again.",
+          "feedback": "Ask: could someone go and check this? And does it have to do with the noise?",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "discuss",
+      "title": "Put the talk in order",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "lay-talk",
+          "instruction": "Lay the four “Talk” cards on the rack “Discussion.” Each one answers the one before. Then check.",
+          "action": "set",
+          "target": "discussion",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "open-idea-add-sum"
+          },
+          "hint": "Which card opens the talk with a question? Which one says what was agreed?",
+          "feedback": "The question comes first. “Yes, and …” needs an idea in front of it. What was agreed comes last."
+        }
+      ]
+    },
+    {
+      "id": "on-air",
+      "title": "On the air",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-recording",
+          "instruction": "Nobody can see you on the radio. Which card is something to **play**? Put it on the chart “For the radio.”",
+          "action": "place",
+          "target": "recording",
+          "to": "radio",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What could you play?",
+          "feedback": "Can listeners get it with their ears alone?",
+          "stays": true
+        },
+        {
+          "id": "put-words",
+          "instruction": "Which card paints a picture with **words**? Put it on the chart.",
+          "action": "place",
+          "target": "words",
+          "to": "radio",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Look for a sentence.",
+          "feedback": "Can listeners get it with their ears alone?",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "passScore": 0.7,
+    "targetMinutes": 12
+  },
+  "sources": ["ccss-sl3", "ccss-sl4", "ccss-sl5"]
+}

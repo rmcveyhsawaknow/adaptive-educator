@@ -1,0 +1,282 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-fits-and-who-may-drive",
+  "title": "What fits, and who may drive",
+  "summary": "Check weight, space and the order of loading, and plan within the legal driving hours.",
+  "skills": ["practical.logistics.times-and-limits"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-sheet",
+        "type": "choice",
+        "skills": ["practical.logistics.times-and-limits"],
+        "prompt": "What belongs in a time sheet besides the driving?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the price of the goods for each customer",
+            "feedback": "It does not change the time."
+          },
+          {
+            "id": "b",
+            "text": "the name of the street",
+            "feedback": "It is good to know, but takes no time."
+          },
+          {
+            "id": "c",
+            "text": "the work at each stop and the waiting"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does the van do when it is not driving?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They often take more time than the driving.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Pillows and cement",
+      "body": "2,000 pillows weigh almost nothing, and the truck is full. 30 bags of cement take up a corner, and the van is too heavy. Which limit comes first?"
+    },
+    {
+      "id": "load",
+      "type": "image",
+      "title": "Last stop in first",
+      "image": {
+        "src": "media/load.svg",
+        "alt": "A van from the side. At the front wall are the goods of the last stop, then those of the second. Next to the door are those of the first stop."
+      },
+      "body": "Check *both* limits: **weight** and **space**. The one that is reached first counts.\n\nThen load it *backward*: what comes out last goes in first. If you load it in the order of the route, the goods for the first stop are behind all the others."
+    },
+    {
+      "id": "us",
+      "type": "text",
+      "title": "Hours in the United States",
+      "body": "A tired driver is dangerous. In a large study of truck crashes in the United States, 13% of the drivers were judged to be tired when they crashed. So the law limits the hours. For *trucks with goods in the United States*, the main rules are (as of December 29, 2026):\n\n- At most **11 hours** at the wheel, after 10 hours off.\n- No driving after the **14th hour** since the start of work, breaks included.\n- After 8 hours of driving, a break of **30 minutes** from driving.\n- No driving after 60 hours of work in 7 days, or 70 in 8 days.",
+      "sources": ["fatigue", "fmcsa", "cfr"]
+    },
+    {
+      "id": "hours",
+      "type": "image",
+      "title": "Two clocks",
+      "image": {
+        "src": "media/hours.svg",
+        "alt": "A line of hours from 0 to 14 after the start of work. No driving after 14 hours. At most 11 of these hours at the wheel."
+      },
+      "body": "Two clocks run at the same time. The first one counts only the driving. The second one starts with the work and *does not stop*, not even at lunch. There are exceptions, such as for short trips and for bad weather, and two trials with other rules are planned for 2027. So look up the rule for your truck, your country and today’s date.",
+      "sources": ["fmcsa", "pilots"]
+    },
+    {
+      "id": "eu",
+      "type": "text",
+      "title": "Another country, another rule",
+      "body": "In the *European Union*, it is stricter: usually 9 hours at the wheel a day, and a break of 45 minutes after at most 4½ hours.\n\nA limit is not a goal. If you are tired after 5 hours, you are tired. Coffee and an open window don’t help reliably. Then the only right plan is to stop at a safe place and sleep. A good planner makes sure that no one gets into trouble for it.",
+      "sources": ["eu", "fatigue"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A driver in the United States starts work at 6:00, loads for 2 hours, and then drives 5 hours. She waits 3 hours at a warehouse. How long may she still drive today?",
+      "work": [
+        "Clock 1: 11 − 5 = 6 hours of driving are left.",
+        "Clock 2: 14 hours after 6:00 is 20:00. It is now 6 + 2 + 5 + 3 = 16:00. 4 hours are left.",
+        "The smaller number counts."
+      ],
+      "answer": "4 hours. The waiting took 2 hours of driving from her. Also, after 3 more hours at the wheel she has driven 8 hours. But the 3 hours of waiting were already a break from driving.",
+      "sources": ["fmcsa"]
+    },
+    {
+      "id": "try-hours",
+      "type": "check",
+      "title": "How long may they drive?",
+      "item": {
+        "id": "hours-left",
+        "type": "numeric",
+        "skills": ["practical.logistics.times-and-limits"],
+        "prompt": "United States, truck with goods. A driver starts work at 5:00. It is now 15:00, and he has driven 8.5 hours, with a break. How many hours may he still drive today?",
+        "answer": 2.5,
+        "unit": "hours",
+        "hints": [
+          {
+            "text": "Work out both clocks.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "11 − 8.5 = 2.5. The other clock ends at 19:00, which is 4 hours. The smaller one counts.",
+        "difficulty": 2.9,
+        "sources": ["fmcsa"],
+        "mistakes": [
+          {
+            "answer": 4,
+            "feedback": "He may only drive 11 hours in all."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "fourteen",
+          "type": "numeric",
+          "skills": ["practical.logistics.times-and-limits"],
+          "prompt": "United States, truck with goods. A driver starts work at 7:00. At what hour of the day, counted from 0 to 24, does driving have to end at the latest?",
+          "answer": 21,
+          "unit": "o’clock",
+          "hints": [
+            {
+              "text": "14 hours after the start of work.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "7 + 14 = 21.",
+          "difficulty": 2.4,
+          "sources": ["fmcsa"],
+          "mistakes": [
+            {
+              "answer": 18,
+              "feedback": "11 hours are only for the time at the wheel."
+            }
+          ]
+        },
+        {
+          "id": "two-days",
+          "type": "numeric",
+          "skills": ["practical.logistics.times-and-limits"],
+          "prompt": "A trip in the United States is 1,150 miles. The truck averages 50 miles an hour, and there is one driver. He drives at most 11 hours a day. On the last day, how many hours does he drive?",
+          "answer": 1,
+          "unit": "hours",
+          "hints": [
+            {
+              "text": "How many hours in all, and how many full days?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1,150 ÷ 50 = 23 hours. Two days with 11 hours are 22. One hour is left.",
+          "difficulty": 3.4,
+          "sources": ["fmcsa"],
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "He may only drive 11 a day."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-load",
+      "type": "check",
+      "title": "What fits?",
+      "item": {
+        "id": "which-limit",
+        "type": "choice",
+        "skills": ["practical.logistics.times-and-limits"],
+        "prompt": "A van takes 1,000 kg and 10 m³. A box weighs 25 kg and takes 0.2 m³. How many boxes fit?",
+        "options": [
+          {
+            "id": "a",
+            "text": "50, because of the space",
+            "feedback": "50 boxes weigh 1,250 kg."
+          },
+          {
+            "id": "b",
+            "text": "40, because of the weight"
+          },
+          {
+            "id": "c",
+            "text": "90, because both limits are added",
+            "feedback": "Each limit counts for itself."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Work out both.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1,000 ÷ 25 = 40, and 10 ÷ 0.2 = 50. The smaller number counts.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "load-order",
+          "type": "choice",
+          "skills": ["practical.logistics.times-and-limits"],
+          "prompt": "The route is hotel, school, clinic. What goes into the van first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the goods for the hotel",
+              "feedback": "They come out first, so they go in last."
+            },
+            {
+              "id": "b",
+              "text": "the goods for the school",
+              "feedback": "They go in second."
+            },
+            {
+              "id": "c",
+              "text": "the goods for the clinic"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What comes out last?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The last stop goes in first.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "late-driver",
+          "type": "choice",
+          "skills": ["practical.logistics.times-and-limits"],
+          "prompt": "A driver calls: “I still have two hours on the clock, but I can’t keep my eyes open.” What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Stop at a safe place. I’ll call the customer."
+            },
+            {
+              "id": "b",
+              "text": "You have two hours. Just get it done.",
+              "feedback": "The law sets a limit, and not a duty."
+            },
+            {
+              "id": "c",
+              "text": "Get a coffee and open the window.",
+              "feedback": "This does not help reliably."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is the limit also a goal?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Tired is tired, whatever the clock says. The customer gets a new time.",
+          "difficulty": 3.4,
+          "sources": ["fatigue"]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now you have two plans that both work. Which one is better? Next is “What does a mile cost?”"
+    }
+  ]
+}

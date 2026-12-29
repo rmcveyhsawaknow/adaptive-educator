@@ -467,7 +467,7 @@
       "explanation": "The breaker is locked. The meter is checked on a live outlet before and after the board is proved dead. Only then do wires go in. The switch cuts the hot wire. Before the power comes on, all screws are tight, the tools are away, and everyone knows. The lock comes off last. With the light off and the breaker on, the lamp holder shows 0 volts to ground. At the end the board is dead again, and the meter shows it.",
       "difficulty": 2.4,
       "points": 6,
-      "goal": "A tested light circuit with the switch in the right wire. The lamp holder is dead when the light is off, and the board is dead when you leave it. To pass, keep your safety glasses on. Work on the board only when you have proved it dead and your lock is on. Tighten every screw. Cut the power at the end, and prove that the board is dead.",
+      "goal": "A tested light circuit with the switch in the right wire. The lamp holder is dead when the light is off, and the board is dead when you leave it. To pass, connect the lamp and the switch, with the switch in the right wire. Keep your safety glasses on. Work on the board only when you have proved it dead and your lock is on. Tighten every screw. Cut the power at the end, and prove that the board is dead.",
       "materials": [
         {
           "id": "board",
@@ -621,7 +621,8 @@
               "check": {
                 "type": "done"
               },
-              "stays": true
+              "stays": true,
+              "critical": true
             },
             {
               "id": "connect-switch",
@@ -633,7 +634,8 @@
                 "type": "done"
               },
               "hint": "The switch has a green screw too.",
-              "stays": true
+              "stays": true,
+              "critical": true
             },
             {
               "id": "choose-wire",
@@ -646,7 +648,8 @@
                 "value": "hot"
               },
               "feedback": "The switch belongs in the black hot wire. In the white neutral wire, the lamp holder stays live when the lamp is dark. Between black and white, the breaker trips. With no wires, the lamp cannot light.",
-              "stays": true
+              "stays": true,
+              "critical": true
             },
             {
               "id": "tighten",

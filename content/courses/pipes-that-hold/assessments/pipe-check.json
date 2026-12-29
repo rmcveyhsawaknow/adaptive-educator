@@ -639,7 +639,7 @@
       "difficulty": 0.5,
       "points": 10,
       "sources": ["copper", "icc"],
-      "goal": "*The job card:* Between the fittings, 13 5/8 inches of the long pipe can be seen. It goes 1 inch into the fitting at each end. The line holds 60 psi for ten minutes, while the main is shut off for you. The drain falls 1/4 inch on each foot. The short pipe has been cut and smoothed already. Work as safely as in a real shop. Measure the long pipe before you cut it, and close the valve after the test. Take care of the drain last, and check it with the level. To pass, wear safety glasses. Smooth the edge that you cut. Push both pipes in all the way before you open the valve, and close it at the end.",
+      "goal": "*The job card:* Between the fittings, 13 5/8 inches of the long pipe can be seen. It goes 1 inch into the fitting at each end. The line holds 60 psi for ten minutes, while the main is shut off for you. The drain falls 1/4 inch on each foot. The short pipe has been cut and smoothed already. Work as safely as in a real shop. Measure the long pipe before you cut it, and close the valve after the test. Take care of the drain last, and check it with the level. To pass, cut the pipe to the right length, and show that the line holds the pressure. Wear safety glasses. Smooth the edge that you cut. Push both pipes in all the way before you open the valve, and close it at the end.",
       "materials": [
         {
           "id": "long-pipe",
@@ -865,7 +865,7 @@
             },
             {
               "id": "t-gauge",
-              "instruction": "Test if the line holds the pressure.",
+              "instruction": "Show that the line, cut to the right length, holds the pressure.",
               "action": "measure",
               "target": "wall-board",
               "with": "dial",
@@ -876,9 +876,32 @@
                 "max": 60,
                 "unit": "psi"
               },
-              "feedback": "The pressure falls. What did you miss?",
+              "feedback": "The pipe needs the length of the card and a smooth edge. Both pipes go in all the way, and the valve is open while you measure. Then the pressure stays at 60 psi.",
               "until": ["long-pipe", "short-pipe", "coupling"],
-              "stays": true
+              "stays": true,
+              "given": [
+                {
+                  "target": "red-valve",
+                  "check": {
+                    "type": "equals",
+                    "property": "on",
+                    "value": true
+                  },
+                  "feedback": "The valve is closed, so no water presses on the pipes. Open the valve, and measure again."
+                },
+                {
+                  "target": "long-pipe",
+                  "check": {
+                    "type": "range",
+                    "property": "length",
+                    "min": 15.625,
+                    "max": 15.625,
+                    "unit": "in"
+                  },
+                  "feedback": "The long pipe does not have the length that the card asks for."
+                }
+              ],
+              "critical": true
             },
             {
               "id": "t-close",

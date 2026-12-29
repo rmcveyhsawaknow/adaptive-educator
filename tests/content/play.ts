@@ -331,6 +331,24 @@ export function doStep(world: World, session: ProcedureSession, step: ProcedureS
     if (session.step?.id === step.id) session.check()
     return
   }
+  // A corner that a lab makes crooked is tapped until it is square.
+  if (
+    action === 'measure' &&
+    check.type === 'range' &&
+    check.property === 'angle' &&
+    world.thing(target).values?.['joint-angle'] !== undefined &&
+    world.value(target, 'angle') !== 90
+  ) {
+    const hammer = world.things.find(({ equipment }) => equipment === 'hammer')!.id
+    if (world.held !== hammer) {
+      if (world.held) world.perform(`put-back:${world.held}`)
+      world.pointAt(hammer)
+      world.perform(`pick-up:${hammer}`)
+    }
+    world.pointAt(target)
+    const tap = world.actionsFor(target).find(({ deed }) => deed.with === hammer)
+    if (tap) world.perform(tap.id)
+  }
   // Where the pencil draws is set on the board first.
   if (action === 'mark' && check.type === 'range')
     world.set(target, check.property, (check.min + check.max) / 2)

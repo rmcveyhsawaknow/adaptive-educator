@@ -1,0 +1,359 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "alarm-furnace-duct",
+  "minutes": 26,
+  "title": "The alarm, the furnace and the duct",
+  "summary": "Do the right thing when the alarm sounds. Then find where a furnace stops, call the right person, and close a duct that loses air.",
+  "sources": [
+    "co-questions",
+    "beeps",
+    "start",
+    "steps",
+    "works",
+    "meter",
+    "duct-rules",
+    "leaks",
+    "duct-work",
+    "backdraft",
+    "asbestos"
+  ],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "practical.heating.carbon-monoxide",
+    "practical.heating.furnace",
+    "practical.heating.gas-limits",
+    "practical.heating.ducts"
+  ],
+  "difficulty": 1.7,
+  "goal": "You help in a house where nobody has slept well. The large model on its own stand is there to be looked at.\n\n1. *The alarm.* A box on the wall makes noise. Look at it, and do what is right. Look at the front door to see where you are. When you may go back in, test the alarm.\n2. *Look.* Cut the large model open. Set the step in which the big fan runs. Then look closely at the part that has fumes on its inside, while the big fan blows the air of the rooms around its outside.\n3. *The furnace.* The helpers found the cause: somebody had run a generator in the garage. It is gone. A technician has also checked the vent and the metal of the furnace, found no fault, and says that it may run. Nobody has asked it for heat yet. The house is cold, so switch the furnace on and watch its start. Find the step at which it stops. Then write on the card who does the repair, and leave the furnace off.\n4. *The duct.* It sags, and it loses warm air. Put both right. The owner wants tape on the seam, and no paste.\n\nThis workshop leaves some things out. In a real house:\n\n- An alarm does not sound at once when there is only a little gas. So never wait for it when you feel ill.\n- You count the people outside, and help those who cannot walk.\n- A furnace tries to start a few times before it stops for good.\n- The outside of the vent has to be looked at from the ground. Nobody climbs on a roof for this without training.\n- A duct is fastened with screws before it is sealed. You wear gloves, because its edges are sharp.\n- After work on ducts, it is wise to let a trained person test that the fumes still leave through the vent.\n- Old ducts can have asbestos on them. Nobody touches such a wrap before it was tested.\n- The code of your state says how a duct is hung, and who may work on a furnace.",
+  "materials": [
+    {
+      "id": "model",
+      "name": "Large model",
+      "equipment": "study-model",
+      "model": "gas-furnace"
+    },
+    {
+      "id": "alarm",
+      "name": "CO alarm",
+      "equipment": "co-alarm",
+      "values": {
+        "level": 80
+      }
+    },
+    {
+      "id": "door",
+      "name": "Front door",
+      "equipment": "front-door"
+    },
+    {
+      "id": "furnace",
+      "name": "Gas furnace",
+      "equipment": "furnace",
+      "values": {
+        "fault": 2
+      }
+    },
+    {
+      "id": "card",
+      "name": "Service card",
+      "equipment": "service-card"
+    },
+    {
+      "id": "duct",
+      "name": "Duct",
+      "equipment": "duct"
+    }
+  ],
+  "stages": [
+    {
+      "id": "alarm-stage",
+      "title": "The alarm",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "hear",
+          "instruction": "Look closely at the alarm.",
+          "action": "inspect",
+          "target": "alarm",
+          "check": {
+            "type": "equals",
+            "property": "alarm",
+            "value": "sounding"
+          },
+          "hint": "It hangs on the wall.",
+          "feedback": "Look at the box on the wall."
+        },
+        {
+          "id": "out",
+          "instruction": "Do what comes first.",
+          "action": "set",
+          "target": "door",
+          "check": {
+            "type": "equals",
+            "property": "place",
+            "value": "outside"
+          },
+          "hint": "Where is the air good?",
+          "feedback": "You are still in the gas."
+        },
+        {
+          "id": "fresh",
+          "instruction": "Look closely at the place where you are now.",
+          "action": "inspect",
+          "target": "door",
+          "check": {
+            "type": "equals",
+            "property": "outside",
+            "value": true
+          },
+          "hint": "Look closely at the front door.",
+          "feedback": "Nobody looked at the door while you were outside."
+        },
+        {
+          "id": "in",
+          "instruction": "The helpers let you in again. Go in.",
+          "action": "set",
+          "target": "door",
+          "check": {
+            "type": "equals",
+            "property": "place",
+            "value": "inside"
+          },
+          "hint": "Use the front door.",
+          "feedback": "You are still outside."
+        },
+        {
+          "id": "button",
+          "instruction": "Press the test button of the alarm.",
+          "action": "set",
+          "target": "alarm",
+          "check": {
+            "type": "equals",
+            "property": "test",
+            "value": "pressed"
+          },
+          "hint": "The button is on the alarm.",
+          "feedback": "The alarm was not tested."
+        }
+      ]
+    },
+    {
+      "id": "look",
+      "title": "The large model",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "see-inside",
+          "instruction": "Set the view of the large model to cutaway.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Choose the view in which the front is gone."
+        },
+        {
+          "id": "see-air",
+          "instruction": "Set the step in which the big fan runs.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "Orange dots rise in this step.",
+          "feedback": "It is the step in which warm air goes to the rooms."
+        },
+        {
+          "id": "find-wall",
+          "instruction": "Look closely at the part that has fumes on its inside, and the moving air of the rooms on its outside.",
+          "action": "inspect",
+          "target": "model-heat-tube",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Follow the red dots, and see where the orange dots pass them.",
+          "feedback": "Which part has fumes on one side, and house air on the other?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "furnace-stage",
+      "title": "The furnace",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "power",
+          "instruction": "Give the furnace power.",
+          "action": "set",
+          "target": "furnace",
+          "check": {
+            "type": "equals",
+            "property": "power",
+            "value": "on"
+          },
+          "hint": "The helpers have switched it off.",
+          "feedback": "The furnace has no power."
+        },
+        {
+          "id": "call",
+          "instruction": "Ask for heat.",
+          "action": "set",
+          "target": "furnace",
+          "check": {
+            "type": "equals",
+            "property": "call-for-heat",
+            "value": "on"
+          },
+          "hint": "This is the job of the thermostat.",
+          "feedback": "Nobody asks for heat yet."
+        },
+        {
+          "id": "watch",
+          "instruction": "Watch one step after the other, until you see the one that goes wrong.",
+          "action": "set",
+          "target": "furnace",
+          "check": {
+            "type": "equals",
+            "property": "watch",
+            "value": 5
+          },
+          "hint": "Look closely at the furnace after each step. The flames come, but do they stay?",
+          "feedback": "This is not the step at which it stops."
+        },
+        {
+          "id": "see",
+          "instruction": "Look closely at the furnace.",
+          "action": "inspect",
+          "target": "furnace",
+          "check": {
+            "type": "equals",
+            "property": "stops-at",
+            "value": 5
+          },
+          "hint": "Look closely at the furnace.",
+          "feedback": "The furnace does not run, so it does not show where it stops."
+        },
+        {
+          "id": "who",
+          "instruction": "Write on the card who does the repair.",
+          "action": "set",
+          "target": "card",
+          "check": {
+            "type": "equals",
+            "property": "who",
+            "value": "licensed-person"
+          },
+          "hint": "On which side of the line is the flame sensor?",
+          "feedback": "The flame sensor sits on the gas side.",
+          "stays": true
+        },
+        {
+          "id": "off",
+          "instruction": "Leave the furnace so that nobody starts it.",
+          "action": "set",
+          "target": "furnace",
+          "check": {
+            "type": "equals",
+            "property": "power",
+            "value": "off"
+          },
+          "hint": "Take its power away.",
+          "feedback": "The furnace still has power.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "duct-stage",
+      "title": "The duct",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "hang",
+          "instruction": "Keep the duct from sagging.",
+          "action": "set",
+          "target": "duct",
+          "check": {
+            "type": "equals",
+            "property": "hangers",
+            "value": "spaced"
+          },
+          "hint": "What carries a long duct?",
+          "feedback": "The duct still sags in the middle.",
+          "stays": true
+        },
+        {
+          "id": "seal",
+          "instruction": "Close the seam with a tape that lasts. The owner wants no paste.",
+          "action": "set",
+          "target": "duct",
+          "check": {
+            "type": "equals",
+            "property": "seam",
+            "value": "foil-tape"
+          },
+          "hint": "Heat dries out the glue of one of them.",
+          "feedback": "The seam needs a tape that lasts in the heat. Paste lasts, too, but this owner wants tape.",
+          "stays": true
+        },
+        {
+          "id": "air",
+          "instruction": "Look closely at the duct to see how much air it loses.",
+          "action": "inspect",
+          "target": "duct",
+          "check": {
+            "type": "range",
+            "property": "air-lost",
+            "min": 0,
+            "max": 5,
+            "unit": "%"
+          },
+          "hint": "Look closely at the duct.",
+          "feedback": "Nobody has looked, or the seam still loses much air.",
+          "given": [
+            {
+              "target": "duct",
+              "check": {
+                "type": "equals",
+                "property": "hangers",
+                "value": "spaced"
+              },
+              "feedback": "The duct sags in the middle."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "guess",
+      "name": "Calling for a repair before you know where the furnace stops",
+      "severity": "caution",
+      "teaching": "The technician will ask what you saw. Watch the start first, and find the step at which it stops.",
+      "rule": {
+        "type": "require-before",
+        "step": "see",
+        "before": "who"
+      },
+      "sources": ["start"]
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.5,
+      "order": 0.15,
+      "safety": 0.35,
+      "time": 0
+    },
+    "targetMinutes": 24,
+    "passScore": 0.75
+  }
+}

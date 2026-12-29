@@ -6,7 +6,7 @@ Department of education: [Texas Education Agency](https://tea.texas.gov/), check
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 141 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -19,15 +19,15 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 6-8    | 12 + 81 of 325  | 12 + 81 of 325   |
 | English        | 9-12   | 2 + 50 of 811   | 2 + 50 of 811    |
 | Science        | K-2    | 0 + 11 of 166   | 0 + 11 of 166    |
-| Science        | 3-5    | 2 + 34 of 169   | 2 + 34 of 169    |
-| Science        | 6-8    | 3 + 43 of 193   | 3 + 43 of 193    |
-| Science        | 9-12   | 5 + 29 of 568   | 5 + 29 of 568    |
+| Science        | 3-5    | 2 + 35 of 169   | 2 + 35 of 169    |
+| Science        | 6-8    | 3 + 45 of 193   | 3 + 45 of 193    |
+| Science        | 9-12   | 5 + 34 of 568   | 5 + 36 of 568    |
 | Social studies | K-2    | 5 + 21 of 130   | 5 + 21 of 130    |
 | Social studies | 3-5    | 8 + 33 of 195   | 8 + 33 of 195    |
 | Social studies | 6-8    | 8 + 34 of 240   | 8 + 34 of 240    |
 | Social studies | 9-12   | 2 + 29 of 808   | 2 + 29 of 808    |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 80 of our courses with tests or program standards of Texas. What they found stands in the result of each course.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 83 of our courses with tests or program standards of Texas. What they found stands in the result of each course.
 
 ## Standards
 

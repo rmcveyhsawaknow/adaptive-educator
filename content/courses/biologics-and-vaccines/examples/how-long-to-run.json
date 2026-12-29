@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "how-long-to-run",
+  "title": "How long should we run the tank?",
+  "industry": "pharma-life-sciences",
+  "skills": ["science.pharma.cell-factories"],
+  "scenario": "A plant grows an antibody in a 2,000 liter tank. The cells go on making it for about two weeks, but the ones that die let out enzymes that break down what is already in the broth.",
+  "input": {
+    "ask": "When do we harvest?",
+    "options": [
+      {
+        "label": "day 8",
+        "result": 300,
+        "familiar": 300,
+        "says": "The cells are still healthy and nothing has been lost yet. Both ways agree here."
+      },
+      {
+        "label": "day 11",
+        "result": 410,
+        "familiar": 420,
+        "says": "A little has been broken down, so the two ways no longer agree."
+      },
+      {
+        "label": "day 14",
+        "result": 420,
+        "familiar": 480,
+        "says": "The cells are making less and losing more. This is the best day by the method, and the last one worth running."
+      },
+      {
+        "label": "day 17",
+        "result": 320,
+        "familiar": 500,
+        "says": "Many cells have died by now, and what they let out is working on the rest."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Antibody that can still be purified",
+    "unit": "g",
+    "better": "more"
+  },
+  "method": {
+    "name": "Count what survives to the column",
+    "about": "Take what the cells made, then take away what the dead ones have broken down."
+  },
+  "familiar": {
+    "name": "Count what the cells made",
+    "about": "Add up the antibody in the broth and stop when the cells stop making more."
+  },
+  "leavesOut": [
+    "A longer run also costs food, air and tank time.",
+    "The broken pieces make the purifying harder, not only smaller.",
+    "A run that goes wrong late costs everything that went into it."
+  ],
+  "numbers": "made-up"
+}

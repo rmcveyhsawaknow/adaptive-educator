@@ -1,0 +1,323 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "no-drop-no-smell",
+  "title": "No drop, no smell",
+  "summary": "Set a sink and a toilet, and test them well.",
+  "skills": ["practical.plumbing.fixtures"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-wet",
+        "type": "choice",
+        "skills": ["practical.plumbing.plastic-pipe"],
+        "prompt": "When does the cement go on?",
+        "options": [
+          {
+            "id": "a",
+            "text": "while the primer is still wet"
+          },
+          {
+            "id": "b",
+            "text": "after the primer is dry",
+            "feedback": "Then the plastic is hard again."
+          },
+          {
+            "id": "c",
+            "text": "before the primer",
+            "feedback": "Primer comes first."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does the primer do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Wet primer means soft plastic.",
+        "difficulty": 1.7,
+        "sources": ["cement"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "What smells here?",
+      "body": "A new bathroom. Nothing drips, and all shines. Still, it smells bad after each bath. The sink stands right, but one bend under it is wrong."
+    },
+    {
+      "id": "trap",
+      "type": "image",
+      "title": "A bend full of water",
+      "image": {
+        "src": "media/trap.svg",
+        "alt": "Two drains. A has a bend below that is full of water. B has no bend, and a red arrow shows gas that comes up from the sewer into the room."
+      },
+      "body": "Behind each drain is the sewer, with its gas. The gas must not come into the room. So each drain has a **trap** (A): a bend that always keeps some water. The water lets nothing through.\n\nIn B, there is no bend. The way is open for the gas. A drain that nobody uses can dry out, too. Then run some water.",
+      "sources": ["traps", "dry-trap"]
+    },
+    {
+      "id": "vent",
+      "type": "text",
+      "title": "Why pipes need air",
+      "body": "Water that rushes down can *suck* the trap empty. A **vent** stops this. It lets air into the pipe, so that the water does not pull at the trap.\n\nThat is why the arm of a trap goes to the side, into the wall, and not straight down again.",
+      "sources": ["traps"]
+    },
+    {
+      "id": "nuts",
+      "type": "text",
+      "title": "By hand first",
+      "body": "The trap is held by **slip nuts** with a soft ring in each. The slanted side of the ring looks to the fitting. Turn the nuts *by hand*. If one still drips, turn it a little more with pliers. Too much force cracks the plastic.",
+      "sources": ["p-trap"]
+    },
+    {
+      "id": "test",
+      "type": "text",
+      "title": "Test it hard",
+      "body": "Now the test. A thin stream can miss a leak.\n\n1. Close the stopper, and fill the sink.\n2. Open it, and let *all* the water out at once.\n3. Look for wet spots on a paper towel that lies below.\n\nNow the pipe is really full, and a bad joint shows.",
+      "sources": ["sink-test"]
+    },
+    {
+      "id": "toilet",
+      "type": "text",
+      "title": "A ring of wax",
+      "body": "A toilet has its trap inside. Below it, a **wax ring** keeps water and gas in the drain.\n\n- The ring is pressed flat once. So each time you lift the toilet, it gets a *new* one.\n- Set the toilet straight down, and press it onto the ring.\n- Tighten the two bolts *in turn*, a little at a time. If one side is pulled hard, the bowl can crack.\n- It must not rock. A toilet that rocks breaks the seal. Look at the *flange*, too. It is the part on the floor that holds the bolts, and it may be cracked.",
+      "sources": ["wax"]
+    },
+    {
+      "id": "heavy",
+      "type": "text",
+      "title": "Before you lift",
+      "body": "Before a toilet is lifted, its valve is closed, and the tank and the bowl are emptied. It is heavy. Get a second person.",
+      "sources": ["wax"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "After a flush, water shows at the foot of a toilet. The toilet stands firm. The valve and the hose behind it are dry. What is most likely?",
+      "work": [
+        "The water comes only with a flush. So it comes from the drain side.",
+        "The toilet does not rock, so the bolts are fine.",
+        "What is left between the toilet and the drain? The wax ring."
+      ],
+      "answer": "The wax ring does not seal. The toilet has to come off, and gets a new ring.",
+      "sources": ["wax"]
+    },
+    {
+      "id": "try-sink",
+      "type": "check",
+      "title": "Under the sink",
+      "item": {
+        "id": "thin-stream",
+        "type": "choice",
+        "skills": ["practical.plumbing.fixtures"],
+        "prompt": "You set a trap. A thin stream runs for a minute, and all is dry. Your boss is not happy. Why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The pipe was never full."
+          },
+          {
+            "id": "b",
+            "text": "The water was too cold.",
+            "feedback": "It does not matter here."
+          },
+          {
+            "id": "c",
+            "text": "A minute is too long for a test.",
+            "feedback": "Time is not the problem."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How much water runs in a thin stream?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Fill the sink, then let all out at once.",
+        "difficulty": 1.7,
+        "sources": ["sink-test"]
+      },
+      "others": [
+        {
+          "id": "crack",
+          "type": "choice",
+          "skills": ["practical.plumbing.fixtures"],
+          "prompt": "A slip nut of plastic drips a little. What do you do first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Pull it as hard as you can with a long wrench.",
+              "feedback": "It can crack."
+            },
+            {
+              "id": "b",
+              "text": "Turn it a little more."
+            },
+            {
+              "id": "c",
+              "text": "Wrap the nut in tape on the outside.",
+              "feedback": "The ring inside has to seal."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What can break?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A little is often enough. Too much force cracks it.",
+          "difficulty": 1.2,
+          "sources": ["p-trap"]
+        },
+        {
+          "id": "gurgle",
+          "type": "choice",
+          "skills": ["practical.plumbing.fixtures"],
+          "prompt": "When the bathtub empties, the sink beside it gurgles. Later it smells. What is most likely?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The faucet of the sink is worn.",
+              "feedback": "It has nothing to do with the drain."
+            },
+            {
+              "id": "b",
+              "text": "The trap of the sink has too much water in it.",
+              "feedback": "It has too little now."
+            },
+            {
+              "id": "c",
+              "text": "The water of the tub sucked the trap empty."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does a vent bring into the pipe?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A vent is missing or blocked, so the rushing water pulls at the trap.",
+          "difficulty": 2.2,
+          "sources": ["traps"]
+        }
+      ]
+    },
+    {
+      "id": "try-toilet",
+      "type": "check",
+      "title": "Around the toilet",
+      "item": {
+        "id": "old-ring",
+        "type": "choice",
+        "skills": ["practical.plumbing.fixtures"],
+        "prompt": "You lift a toilet to change the floor. The wax ring looks fine. May you use it again?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, if it is clean.",
+            "feedback": "It is pressed flat already."
+          },
+          {
+            "id": "b",
+            "text": "No, it gets a new one."
+          },
+          {
+            "id": "c",
+            "text": "Yes, but turn it over.",
+            "feedback": "It is flat on both sides."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happened to the ring the first time?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Wax does not spring back.",
+        "difficulty": 1.2,
+        "sources": ["wax"]
+      },
+      "others": [
+        {
+          "id": "bolt-order",
+          "type": "choice",
+          "skills": ["practical.plumbing.fixtures"],
+          "prompt": "How do you tighten the two bolts of a toilet?",
+          "options": [
+            {
+              "id": "a",
+              "text": "first the left one, all the way, then the right one",
+              "feedback": "The bowl tips and can crack."
+            },
+            {
+              "id": "b",
+              "text": "in turn, a little each time"
+            },
+            {
+              "id": "c",
+              "text": "only one, so that the toilet can move with the floor",
+              "feedback": "A toilet must not move."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How does the bowl stay level?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "So the toilet comes down evenly.",
+          "difficulty": 1.7,
+          "sources": ["wax"]
+        },
+        {
+          "id": "smell-only",
+          "type": "choice",
+          "skills": ["practical.plumbing.fixtures"],
+          "prompt": "A guest bathroom has not been used for months. It smells of sewer, but nothing is wet. All parts are good. What helps first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Run water into each drain."
+            },
+            {
+              "id": "b",
+              "text": "Change all wax rings.",
+              "feedback": "They were good before."
+            },
+            {
+              "id": "c",
+              "text": "Close the vent on the roof.",
+              "feedback": "The traps need this air."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What keeps the gas out?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The water in the traps has dried up. New water closes the way again.",
+          "difficulty": 2.2,
+          "sources": ["dry-trap"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Cold water is easy. Hot water holds a lot of energy. In “The valve that saves the house”, you look into a water heater."
+    }
+  ]
+}

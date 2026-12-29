@@ -1,0 +1,613 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "factory-to-door-check",
+  "minutes": 42,
+  "title": "Show what you can do",
+  "summary": "Eighteen questions about flows, ways of travel and weak links, and one task at the ship. Paper and a calculator are welcome.",
+  "passScore": 0.75,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "flows",
+      "title": "What flows",
+      "domains": ["practical.logistics.trace-flow"],
+      "floor": 0.33
+    },
+    {
+      "id": "travel",
+      "title": "How it travels",
+      "domains": ["practical.logistics.choose-transport"],
+      "floor": 0.33
+    },
+    {
+      "id": "weak",
+      "title": "The weak link",
+      "domains": ["practical.logistics.weak-links"],
+      "floor": 0.33
+    }
+  ],
+  "items": [
+    {
+      "id": "check-flows",
+      "type": "match",
+      "skills": ["practical.logistics.trace-flow"],
+      "prompt": "What flows here? Match each event with the kind of flow.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "A truck brings 20 tents.",
+          "right": "goods"
+        },
+        {
+          "id": "p2",
+          "left": "A shop orders 20 tents.",
+          "right": "information"
+        },
+        {
+          "id": "p3",
+          "left": "A shop pays for 20 tents.",
+          "right": "money"
+        }
+      ],
+      "hints": [
+        {
+          "text": "A thing, a message, or a payment?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each of the three has its own way and its own speed.",
+      "difficulty": 2.4,
+      "sources": ["scu"]
+    },
+    {
+      "id": "check-wait-share",
+      "type": "numeric",
+      "skills": ["practical.logistics.trace-flow"],
+      "prompt": "A jacket takes 50 days to the customer. On 10 of them it travels, and on 5 someone works on it. How many days does it wait?",
+      "answer": 35,
+      "unit": "days",
+      "hints": [
+        {
+          "text": "What is left?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "50 − 10 − 5 = 35.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 40,
+          "feedback": "Someone also works on it for 5 days."
+        }
+      ]
+    },
+    {
+      "id": "check-order-way",
+      "type": "numeric",
+      "skills": ["practical.logistics.trace-flow"],
+      "prompt": "A shop wants 200 lamps on the shelf and on the way together. It has 70, and 85 are on the way. How many does it order?",
+      "answer": 45,
+      "unit": "lamps",
+      "hints": [
+        {
+          "text": "Count what is coming as well.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "70 + 85 = 155. 200 − 155 = 45.",
+      "difficulty": 2.9,
+      "sources": ["stability"],
+      "mistakes": [
+        {
+          "answer": 130,
+          "feedback": "You forgot the 85 on the way."
+        },
+        {
+          "answer": 115,
+          "feedback": "You forgot the 70 on the shelf."
+        }
+      ]
+    },
+    {
+      "id": "check-whip",
+      "type": "choice",
+      "skills": ["practical.logistics.trace-flow"],
+      "prompt": "The shops sell 100 pillows a week, always. The factory gets orders for 60, then 180, then 20. What is most likely the reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "People buy pillows by season.",
+          "feedback": "They buy 100 each week."
+        },
+        {
+          "id": "b",
+          "text": "The factory has counted its own pillows wrong.",
+          "feedback": "These are the orders that come in."
+        },
+        {
+          "id": "c",
+          "text": "The links between add and leave out orders."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where do the swings come from, if not from the customers?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each link reacts to the orders of the next one, and not to the sales.",
+      "difficulty": 2.9,
+      "sources": ["stability"]
+    },
+    {
+      "id": "check-pipeline",
+      "type": "numeric",
+      "skills": ["practical.logistics.trace-flow"],
+      "prompt": "A shop sells 24 toasters a day. One takes 35 days from the factory to the shop. The company cuts this to 25 days. How many toasters fewer are on the way?",
+      "answer": 240,
+      "unit": "toasters",
+      "hints": [
+        {
+          "text": "How many are on the way before and after?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "24 × 35 = 840, and 24 × 25 = 600. The difference is 240.",
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 600,
+          "feedback": "These are on the way afterward."
+        },
+        {
+          "answer": 10,
+          "feedback": "These are the days."
+        }
+      ]
+    },
+    {
+      "id": "check-share-sales",
+      "type": "choice",
+      "skills": ["practical.logistics.trace-flow"],
+      "prompt": "A store tells the factory each evening what its shops have sold. The orders stay as they were. What is the use of it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The factory can plan for the real sales."
+        },
+        {
+          "id": "b",
+          "text": "None, because only orders bring money.",
+          "feedback": "But the factory has to plan before the order comes."
+        },
+        {
+          "id": "c",
+          "text": "The shops now sell more, because the factory knows about it.",
+          "feedback": "They sell the same."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does an order not tell the factory?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It sees early if a large order comes from many customers, or only from a careful link.",
+      "difficulty": 3.4,
+      "sources": ["stability"]
+    },
+    {
+      "id": "check-way",
+      "type": "choice",
+      "skills": ["practical.logistics.choose-transport"],
+      "prompt": "500 tons of sand go 700 miles, and are needed in 10 days. A railroad goes there, and there is no river. Which way?",
+      "options": [
+        {
+          "id": "a",
+          "text": "by plane",
+          "feedback": "Far too dear for sand."
+        },
+        {
+          "id": "b",
+          "text": "by train"
+        },
+        {
+          "id": "c",
+          "text": "by ship",
+          "feedback": "There is no water."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is it worth, and how much time is there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Heavy, cheap, far, and there is time.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-ton-miles",
+      "type": "numeric",
+      "skills": ["practical.logistics.choose-transport"],
+      "prompt": "A train carries 60 US tons over 400 miles. It gives off 0.021 kg of CO₂ for each ton and mile. How many kilograms are that?",
+      "answer": 504,
+      "unit": "kg",
+      "hints": [
+        {
+          "text": "Tons times miles first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "60 × 400 = 24,000. × 0.021 = 504.",
+      "difficulty": 2.4,
+      "sources": ["epa-factors"],
+      "mistakes": [
+        {
+          "answer": 24000,
+          "feedback": "These are the ton-miles."
+        },
+        {
+          "answer": 5040,
+          "feedback": "Check the place of the point."
+        }
+      ]
+    },
+    {
+      "id": "check-total",
+      "type": "numeric",
+      "skills": ["practical.logistics.choose-transport"],
+      "prompt": "4 tons of parts go by train for \\$90 a ton in 6 days. Each day on the way costs \\$150. What is the cost in all, in dollars?",
+      "answer": 1260,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "The trip, and the days.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 × 90 = 360. 6 × 150 = 900. Together 1,260.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 360,
+          "feedback": "You forgot the days."
+        },
+        {
+          "answer": 900,
+          "feedback": "You forgot the trip."
+        }
+      ]
+    },
+    {
+      "id": "check-box-price",
+      "type": "numeric",
+      "skills": ["practical.logistics.choose-transport"],
+      "prompt": "A trip costs \\$1,500,000, and each box adds \\$200. What does each box cost with 6,000 on board, in dollars?",
+      "answer": 450,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "Share the trip, then add the box itself.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,500,000 ÷ 6,000 = 250. Plus 200 = 450.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 250,
+          "feedback": "Each box also adds 200."
+        }
+      ]
+    },
+    {
+      "id": "check-day-value",
+      "type": "numeric",
+      "skills": ["practical.logistics.choose-transport"],
+      "prompt": "By ship, a load costs \\$240 and takes 30 days. By train, it costs \\$360 and takes 6 days. From which cost of a day on is the train as cheap as the ship, in dollars?",
+      "answer": 5,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "How much more, and how many days fewer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "120 more, and 24 days saved. 120 ÷ 24 = 5.",
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 20,
+          "feedback": "It saves 24 days, not 6."
+        },
+        {
+          "answer": 120,
+          "feedback": "Divide by the days saved."
+        }
+      ]
+    },
+    {
+      "id": "check-mix",
+      "type": "choice",
+      "skills": ["practical.logistics.choose-transport"],
+      "prompt": "A toy maker needs 1,000 dolls a week all year, and 6,000 a week in December. Nobody knows in the summer if it will be 5,000 or 7,000. What is the best plan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "everything by plane, to be safe in December as well",
+          "feedback": "Dear, also for the dolls that it knows about."
+        },
+        {
+          "id": "b",
+          "text": "everything by ship, and hope",
+          "feedback": "If 7,000 are wanted, a ship is too late."
+        },
+        {
+          "id": "c",
+          "text": "the sure part by ship, and the rest by plane if needed"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which part is certain long before?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It pays for speed only for the part that nobody can know.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "check-survive",
+      "type": "numeric",
+      "skills": ["practical.logistics.weak-links"],
+      "prompt": "A garage uses 14 oil filters a day and has 168. For how many days do they last?",
+      "answer": 12,
+      "unit": "days",
+      "hints": [
+        {
+          "text": "Divide the stock by the use of a day.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "168 ÷ 14 = 12.",
+      "difficulty": 2.7,
+      "sources": ["survive"],
+      "mistakes": [
+        {
+          "answer": 154,
+          "feedback": "Divide, do not subtract."
+        }
+      ]
+    },
+    {
+      "id": "check-one-road",
+      "type": "choice",
+      "skills": ["practical.logistics.weak-links"],
+      "prompt": "A village shop has four suppliers. All of them come over the same bridge. What is the weak link?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the bridge"
+        },
+        {
+          "id": "b",
+          "text": "the smallest supplier",
+          "feedback": "Three others can help out."
+        },
+        {
+          "id": "c",
+          "text": "the shop itself",
+          "feedback": "It depends on what comes over the bridge."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do all four have in common?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If it closes, all four are gone at once.",
+      "difficulty": 2.7
+    },
+    {
+      "id": "check-gap",
+      "type": "numeric",
+      "skills": ["practical.logistics.weak-links"],
+      "prompt": "A factory uses 80 lids a day and has 1,200. Its supplier fails for 50 days. Another one could deliver after 28 days. How many days is the gap?",
+      "answer": 13,
+      "unit": "days",
+      "hints": [
+        {
+          "text": "How long do they last, and when does help come?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,200 ÷ 80 = 15. 28 − 15 = 13.",
+      "difficulty": 3.2,
+      "sources": ["survive"],
+      "mistakes": [
+        {
+          "answer": 35,
+          "feedback": "The second supplier is faster than 50 days."
+        },
+        {
+          "answer": 28,
+          "feedback": "The stock covers some of them."
+        }
+      ]
+    },
+    {
+      "id": "check-cheap-part",
+      "type": "choice",
+      "skills": ["practical.logistics.weak-links"],
+      "prompt": "Which of these parts of a washing machine is the greatest danger?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the motor: \\$60, lasts 25 days, new source in 25 days",
+          "feedback": "It is just enough."
+        },
+        {
+          "id": "b",
+          "text": "the hose: \\$2, lasts 6 days, new source in 30 days"
+        },
+        {
+          "id": "c",
+          "text": "the drum: \\$45, lasts 40 days, new source in 35 days",
+          "feedback": "There is no gap."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Compare the two times for each part.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A gap of 24 days. No hose, no washing machine, whatever it costs.",
+      "difficulty": 3.2,
+      "sources": ["mit-risk"]
+    },
+    {
+      "id": "check-worth",
+      "type": "numeric",
+      "skills": ["practical.logistics.weak-links"],
+      "prompt": "A closed road has a chance of 6% a year, and would cost \\$150,000. A second warehouse for \\$5,000 a year brings the damage down to \\$25,000. How many dollars a year are saved on average, after its price?",
+      "answer": 2500,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "Work out the expected loss before and after.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Now 9,000, then 1,500. Saved: 7,500 − 5,000 = 2,500.",
+      "difficulty": 3.7,
+      "sources": ["mit-risk"],
+      "mistakes": [
+        {
+          "answer": 7500,
+          "feedback": "Take away the price of the warehouse."
+        },
+        {
+          "answer": 4000,
+          "feedback": "Some damage is left: 6% of 25,000."
+        }
+      ]
+    },
+    {
+      "id": "check-both",
+      "type": "choice",
+      "skills": ["practical.logistics.weak-links"],
+      "prompt": "A company has stock for 10 days. A second source needs 25 days to start. The budget is enough for one of these. Which closes the gap?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a third source that also needs 25 days",
+          "feedback": "It would come just as late."
+        },
+        {
+          "id": "b",
+          "text": "a contract that brings the second source to 18 days",
+          "feedback": "A gap of 8 days is left."
+        },
+        {
+          "id": "c",
+          "text": "stock for 10 days more, and a contract that brings the second source to 20 days"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "For each one, compare the days that the stock lasts with the days until help comes.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "20 days of stock, and the second source starts after 20 days. Two smaller steps meet in the middle.",
+      "difficulty": 3.7,
+      "sources": ["survive"]
+    },
+    {
+      "id": "check-ship-task",
+      "type": "task",
+      "skills": ["practical.logistics.choose-transport"],
+      "prompt": "Show on the ship how boxes share a trip, with no hints.",
+      "explanation": "The boxes in the hold stand below the deck. The lids carry the ones on top. At 5 thousand boxes, each pays \\$400 for the trip and \\$300 for itself, which is \\$700.",
+      "difficulty": 2.9,
+      "points": 3,
+      "goal": "A trip costs \\$2,000,000, and each box adds \\$300. Cut the ship open. Look closely at the parts that close the holds. Set the step in which boxes are put on top of them. Last, set the number of boxes at which each box costs \\$700 in all.",
+      "materials": [
+        {
+          "id": "test-ship",
+          "name": "Container ship",
+          "equipment": "study-model",
+          "model": "container-ship"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the ship open.",
+              "action": "set",
+              "target": "test-ship",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-lids",
+              "instruction": "Look closely at the parts that close the holds.",
+              "action": "inspect",
+              "target": "test-ship-hatch-covers",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "They keep the seawater out."
+            },
+            {
+              "id": "t-stack",
+              "instruction": "Set the step in which boxes are put on top of them.",
+              "action": "set",
+              "target": "test-ship",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "Read the text of each step."
+            },
+            {
+              "id": "t-boxes",
+              "instruction": "Set the number of boxes at which each box costs \\$700 in all.",
+              "action": "set",
+              "target": "test-ship",
+              "check": {
+                "type": "equals",
+                "property": "boxes",
+                "value": 5
+              },
+              "feedback": "\\$400 of each box pay for the trip."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "census-tabulator",
+  "name": "Census machine of 1890",
+  "kind": "machine",
+  "summary": "The machine that counted the people of the United States from punched cards. Cut the press open to see how a hole in a card becomes a number on a dial.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the press, the desk and the sorting box"
+  },
+  "groups": [
+    {
+      "id": "reader",
+      "name": "Reading a card"
+    },
+    {
+      "id": "counter",
+      "name": "Counting"
+    },
+    {
+      "id": "sorting",
+      "name": "Sorting"
+    },
+    {
+      "id": "stand",
+      "name": "Desk and case"
+    }
+  ],
+  "parts": [
+    {
+      "id": "card",
+      "name": "Punched card",
+      "about": "A card of stiff paper. It stands for one person. Each hole stands for one fact, and its place says which fact. A corner is cut off, so that a clerk sees at once when a card lies the wrong way round.",
+      "layer": "inside",
+      "group": "reader",
+      "sources": ["census", "boundary"],
+      "cut": true
+    },
+    {
+      "id": "press",
+      "name": "Press",
+      "about": "A box with a handle. A clerk pulls it down onto the card. It holds the pins.",
+      "layer": "shell",
+      "group": "reader",
+      "sources": ["census"]
+    },
+    {
+      "id": "pins",
+      "name": "Pins",
+      "about": "Metal pins on springs. A pin over paper is held up. A pin over a hole goes through. Those that find a hole are red here.",
+      "layer": "inside",
+      "group": "reader",
+      "sources": ["census"],
+      "cut": true
+    },
+    {
+      "id": "plate",
+      "name": "Plate",
+      "about": "A plate of hard rubber under the card. No electricity can pass through it, except in its cups.",
+      "layer": "shell",
+      "group": "reader",
+      "sources": ["franklin"]
+    },
+    {
+      "id": "cups",
+      "name": "Cups of mercury",
+      "about": "Small wells with mercury, a metal that is liquid and poisonous. A pin that dips into it closes an electric circuit.",
+      "layer": "inside",
+      "group": "reader",
+      "sources": ["census"],
+      "cut": true
+    },
+    {
+      "id": "wires",
+      "name": "Wires",
+      "about": "They lead from the cups under the desk to the magnets behind the dials. Only three are drawn.",
+      "layer": "inside",
+      "group": "counter"
+    },
+    {
+      "id": "current",
+      "name": "Current",
+      "about": "Yellow dots show where electricity flows. You could not see it in the real machine.",
+      "layer": "inside",
+      "group": "counter"
+    },
+    {
+      "id": "battery",
+      "name": "Battery",
+      "about": "Jars that push the current around the circuit.",
+      "layer": "inside",
+      "group": "counter"
+    },
+    {
+      "id": "magnets",
+      "name": "Magnets",
+      "about": "Coils of wire. While current flows in one, it is a magnet and moves the hand of its dial on.",
+      "layer": "inside",
+      "group": "counter",
+      "sources": ["columbia"]
+    },
+    {
+      "id": "dials",
+      "name": "Dials",
+      "about": "Forty small clocks that count. Each has two hands and counts one kind of fact.",
+      "layer": "outside",
+      "group": "counter",
+      "sources": ["census", "si-counter"]
+    },
+    {
+      "id": "bell",
+      "name": "Bell",
+      "about": "It rings when the circuit was closed as it should be. Then the clerk takes out the card.",
+      "layer": "outside",
+      "group": "counter",
+      "sources": ["census"]
+    },
+    {
+      "id": "sorter",
+      "name": "Sorting box",
+      "about": "A box of oak with 26 narrow places for cards, in two rows.",
+      "layer": "shell",
+      "group": "sorting",
+      "sources": ["si-sorter"]
+    },
+    {
+      "id": "lids",
+      "name": "Lids",
+      "about": "Each place has a lid of brass, held by a catch. The machine lets one lid spring open, and the clerk puts the card in there.",
+      "layer": "outside",
+      "group": "sorting",
+      "sources": ["si-sorter", "franklin"],
+      "cut": true
+    },
+    {
+      "id": "desk",
+      "name": "Desk",
+      "about": "The clerk worked at it for the whole day.",
+      "layer": "shell",
+      "group": "stand"
+    },
+    {
+      "id": "case",
+      "name": "Case",
+      "about": "A wooden case. The magnets and wires are inside.",
+      "layer": "shell",
+      "group": "stand"
+    }
+  ],
+  "steps": [
+    {
+      "id": "card",
+      "name": "A card lies ready",
+      "body": "One card, one person. This card has only three holes, so that you can follow each one. The press is open.",
+      "parts": ["card", "press", "pins", "plate"],
+      "at": 0.05,
+      "sources": ["census"]
+    },
+    {
+      "id": "press",
+      "name": "The press comes down",
+      "body": "The clerk pulls the handle. Most pins hit paper and stop. Three red pins find a hole, go through the card and dip into the mercury.",
+      "parts": ["press", "pins", "card", "cups", "plate"],
+      "at": 0.255,
+      "sources": ["census"]
+    },
+    {
+      "id": "count",
+      "name": "Three dials count",
+      "body": "Now current can flow: from the battery, through pins and mercury, along the wires to three magnets. Each magnet moves the hand of its dial one step on. The bell rings.",
+      "parts": ["current", "pins", "cups", "wires", "battery", "magnets", "dials", "bell"],
+      "at": 0.41,
+      "sources": ["census", "columbia"]
+    },
+    {
+      "id": "sort",
+      "name": "One lid is open",
+      "body": "The press goes up. At the sorting box, one lid is open. It shows the clerk where this card belongs.",
+      "parts": ["card", "lids", "sorter", "press"],
+      "at": 0.655,
+      "sources": ["si-sorter", "franklin"]
+    },
+    {
+      "id": "next",
+      "name": "The next card",
+      "body": "The lid is shut again, and the clerk lays the next card down. The dials keep their numbers, so they grow card by card.",
+      "parts": ["card", "press", "dials", "lids"],
+      "at": 0.94,
+      "sources": ["census"]
+    }
+  ],
+  "speed": {
+    "from": 0.06,
+    "to": 0.06
+  },
+  "facts": [
+    {
+      "text": "In a test in 1888, copying the facts onto cards took 72.5 hours, and the count then took five and a half. The two other ways needed more than 100 hours to copy and more than 44 to count.",
+      "sources": ["census"]
+    },
+    {
+      "text": "At the end of the day, clerks wrote down the number on each dial and set it back to zero.",
+      "sources": ["columbia"]
+    }
+  ],
+  "simplifies": [
+    "A real card had places for hundreds of holes, and the press had a pin for each place. Here, there are 40 pins and three holes.",
+    "On a real dial, one step was a hundredth of the way round. Here, the hand jumps a tenth, so that you can see it.",
+    "The press here slides straight down on two posts. The real one was hinged and closed like a waffle iron.",
+    "Pins, cups and card are drawn larger than they were next to the desk.",
+    "Only three wires are drawn, and none to the bell and to the sorting box.",
+    "The red color of pins, hands and one lid was chosen for this model.",
+    "Mercury is poisonous. The model does not show how clerks were in contact with it."
+  ],
+  "sources": [
+    {
+      "id": "census",
+      "title": "The Hollerith Machine",
+      "publisher": "US Census Bureau",
+      "url": "https://www.census.gov/about/history/bureau-history/census-innovations/technology/hollerith-machine.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Pins that passed through the punch card completed an electrical circuit when contacting the mercury below.",
+        "The 1890 Hollerith tabulators consisted of 40 data-recording dials."
+      ]
+    },
+    {
+      "id": "columbia",
+      "title": "Hollerith 1890 census tabulator",
+      "publisher": "Columbia University Computing History",
+      "url": "https://columbia.edu/cu/computinghistory/census-tabulator.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Each completed circuit caused an electromagnet to advance a counting dial by one number.",
+        "At the end of the day, the total on each dial was recorded by hand and the dial set back to zero."
+      ]
+    },
+    {
+      "id": "boundary",
+      "title": "The first electric census, brought to you by the Hollerith tabulator",
+      "publisher": "WETA, Boundary Stones",
+      "url": "https://boundarystones.weta.org/2024/04/16/first-electric-census-brought-you-hollerith-tabulator",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The Bureau began cutting the top left corners of cards to keep them in the right orientation for tabulation."
+      ]
+    },
+    {
+      "id": "franklin",
+      "title": "Case files: Herman Hollerith",
+      "publisher": "The Franklin Institute",
+      "url": "https://fi.edu/en/news/case-files-herman-hollerith",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "a hard rubber bedplate containing an arrangement of small cups of mercury",
+        "a slot in the sorting box was popped open by electrical signal"
+      ]
+    },
+    {
+      "id": "si-counter",
+      "title": "Counter for a Hollerith tabulating machine",
+      "publisher": "Smithsonian, National Museum of American History",
+      "url": "https://www.si.edu/object/nmah_690548",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Two hands are on the face of the dial."]
+    },
+    {
+      "id": "si-sorter",
+      "title": "Hollerith card sorter",
+      "publisher": "Smithsonian, National Museum of American History",
+      "url": "https://si.edu/object/hollerith-card-sorter:nmah_694412",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["an oak box with 26 vertical compartments arranged in two rows"]
+    }
+  ]
+}

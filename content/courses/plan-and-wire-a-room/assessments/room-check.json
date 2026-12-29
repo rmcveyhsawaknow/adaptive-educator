@@ -658,7 +658,7 @@
       "difficulty": 2.5,
       "points": 10,
       "sources": ["cfr-333", "fluke-isolation", "fluke-outlets"],
-      "goal": "Two outlets for a workbench, a left one and a right one. Both always have power, and both have a ground. Work as safely as on a real circuit. Use the meter twice at each outlet: first read hot to neutral, then hot to ground. Leave the board dead, and prove it. To pass, keep your safety glasses on. Work on the board only when you have proved it dead and your lock is on. Tighten every screw. Cut the power at the end, and prove that the board is dead.",
+      "goal": "Two outlets for a workbench, a left one and a right one. Both always have power, and both have a ground. Work as safely as on a real circuit. Use the meter twice at each outlet: first read hot to neutral, then hot to ground. Leave the board dead, and prove it. To pass, connect all three wires of both outlets to the right screws. Keep your safety glasses on. Work on the board only when you have proved it dead and your lock is on. Tighten every screw. Cut the power at the end, and prove that the board is dead.",
       "materials": [
         {
           "id": "board",
@@ -796,7 +796,8 @@
               "check": {
                 "type": "done"
               },
-              "stays": true
+              "stays": true,
+              "critical": true
             },
             {
               "id": "left-outlet-hot",
@@ -809,11 +810,12 @@
                 "value": "brass"
               },
               "feedback": "Hot belongs on the brass screw.",
-              "stays": true
+              "stays": true,
+              "critical": true
             },
             {
               "id": "left-outlet-neutral",
-              "instruction": "Connect its neutral wire.",
+              "instruction": "Connect the neutral wire of the left outlet.",
               "action": "set",
               "target": "left-outlet",
               "check": {
@@ -822,11 +824,12 @@
                 "value": "silver"
               },
               "feedback": "Neutral belongs on the silver screw.",
-              "stays": true
+              "stays": true,
+              "critical": true
             },
             {
               "id": "left-outlet-ground",
-              "instruction": "Connect its ground wire.",
+              "instruction": "Connect the ground wire of the left outlet.",
               "action": "set",
               "target": "left-outlet",
               "check": {
@@ -835,7 +838,8 @@
                 "value": "green"
               },
               "feedback": "Ground belongs on the green screw.",
-              "stays": true
+              "stays": true,
+              "critical": true
             },
             {
               "id": "connect-right",
@@ -846,7 +850,8 @@
               "check": {
                 "type": "done"
               },
-              "stays": true
+              "stays": true,
+              "critical": true
             },
             {
               "id": "right-outlet-hot",
@@ -859,11 +864,12 @@
                 "value": "brass"
               },
               "feedback": "Hot belongs on the brass screw.",
-              "stays": true
+              "stays": true,
+              "critical": true
             },
             {
               "id": "right-outlet-neutral",
-              "instruction": "Connect its neutral wire.",
+              "instruction": "Connect the neutral wire of the right outlet.",
               "action": "set",
               "target": "right-outlet",
               "check": {
@@ -872,11 +878,12 @@
                 "value": "silver"
               },
               "feedback": "Neutral belongs on the silver screw.",
-              "stays": true
+              "stays": true,
+              "critical": true
             },
             {
               "id": "right-outlet-ground",
-              "instruction": "Connect its ground wire.",
+              "instruction": "Connect the ground wire of the right outlet.",
               "action": "set",
               "target": "right-outlet",
               "check": {
@@ -885,7 +892,8 @@
                 "value": "green"
               },
               "feedback": "Ground belongs on the green screw.",
-              "stays": true
+              "stays": true,
+              "critical": true
             },
             {
               "id": "tight",

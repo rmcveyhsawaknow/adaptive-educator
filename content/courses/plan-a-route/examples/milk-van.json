@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "milk-van",
+  "title": "How many crates of milk fit?",
+  "industry": "food-beverage",
+  "skills": ["practical.logistics.times-and-limits"],
+  "scenario": "A dairy buys a van with 8 cubic meters of space. A crate takes 0.1 cubic meters and weighs 20 kilograms. “So 80 crates fit,” says the seller. But the van also has a limit for the weight.",
+  "input": {
+    "ask": "How much may the van carry?",
+    "options": [
+      {
+        "label": "600 kg",
+        "result": 30,
+        "familiar": 80,
+        "says": "Not even half full. The rest of the space is no use."
+      },
+      {
+        "label": "1,000 kg",
+        "result": 50,
+        "familiar": 80,
+        "says": "The van still looks empty at the top."
+      },
+      {
+        "label": "1,600 kg",
+        "result": 80,
+        "familiar": 80,
+        "says": "Now both limits are reached at the same time."
+      },
+      {
+        "label": "2,000 kg",
+        "result": 80,
+        "familiar": 80,
+        "says": "Here the space is the limit, and the seller is right."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Crates in the van",
+    "unit": "crates"
+  },
+  "method": {
+    "name": "Check both limits",
+    "about": "The smaller of weight and space."
+  },
+  "familiar": {
+    "name": "Look at the space",
+    "about": "8 ÷ 0.1."
+  },
+  "leavesOut": [
+    "The driver weighs something, too.",
+    "Milk needs a cooler, which takes space.",
+    "The load must be spread and tied down."
+  ],
+  "numbers": "made-up"
+}

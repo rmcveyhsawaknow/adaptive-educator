@@ -1,0 +1,318 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-case-of-the-flag",
+  "minutes": 15,
+  "title": "The case of the flag",
+  "summary": "Put the years in order, choose the sources from the time, build an argument, and find a weak spot.",
+  "place": {
+    "variant": "the-flag-case",
+    "bay": "flag-room"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "social-studies.inquiry.choose-sources",
+    "social-studies.inquiry.build-argument",
+    "social-studies.inquiry.test-argument",
+    "social-studies.inquiry.big-and-small"
+  ],
+  "difficulty": 0,
+  "goal": "Who made the first flag? Work on the case.\n\n1. *Time.* Lay the four event cards on the timeline, from the earliest to the latest.\n2. *Small questions.* On the tray “Helps us,” put the two small questions that help to answer the big one.\n3. *From the time.* On the tray “From that time,” put the two sources that were written by 1780.\n4. *Argument.* Lay the four “Part” cards on the rack: first the claim, then the evidence, then the reason, then the other side.\n5. *Weak spot.* Read the argument card: “Her family told the story, so it is proved.” Put the card with its weak spot on the tray “Weak spot.”",
+  "materials": [
+    {
+      "id": "line",
+      "name": "Timeline",
+      "equipment": "timeline"
+    },
+    {
+      "id": "talk",
+      "name": "“Canby tells the story, 1870”",
+      "equipment": "event-card",
+      "values": {
+        "year": 1870
+      }
+    },
+    {
+      "id": "law",
+      "name": "“A law says what the flag looks like, 1777”",
+      "equipment": "event-card",
+      "values": {
+        "year": 1777
+      }
+    },
+    {
+      "id": "death",
+      "name": "“Betsy Ross dies, 1836”",
+      "equipment": "event-card",
+      "values": {
+        "year": 1836
+      }
+    },
+    {
+      "id": "bill",
+      "name": "“Hopkinson asks for pay, 1780”",
+      "equipment": "event-card",
+      "values": {
+        "year": 1780
+      }
+    },
+    {
+      "id": "helps",
+      "name": "Tray “Helps us”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "q-who",
+      "name": "“Who made flags in 1777?”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "q-story",
+      "name": "“When was the story first told in public?”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "q-color",
+      "name": "“Which color do I like best?”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "old",
+      "name": "Tray “From that time”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "s-note",
+      "name": "Source: a note about pay for ships’ flags, May 1777",
+      "equipment": "word-card"
+    },
+    {
+      "id": "s-bill",
+      "name": "Source: a bill for the design of a flag, 1780",
+      "equipment": "word-card"
+    },
+    {
+      "id": "s-talk",
+      "name": "Source: a talk about his grandmother, 1870",
+      "equipment": "word-card"
+    },
+    {
+      "id": "s-book",
+      "name": "Source: a school book, 1909",
+      "equipment": "word-card"
+    },
+    {
+      "id": "rack",
+      "name": "Rack “Argument”",
+      "equipment": "row"
+    },
+    {
+      "id": "reason",
+      "name": "Part: “The note is from that time, and it is about money.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "claim",
+      "name": "Part: “Betsy Ross made flags in 1777.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "other",
+      "name": "Part: “But the note does not say that hers was the first.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "evidence",
+      "name": "Part: “A note says that she was paid for ships’ flags.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "weak",
+      "name": "Tray “Weak spot”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "argument",
+      "name": "Argument: “Her family told the story, so it is proved.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "w-family",
+      "name": "“It all comes from one family, many years later.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "w-flags",
+      "name": "“Betsy Ross never made a flag.”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "time",
+      "title": "Time",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "lay-line",
+          "instruction": "Lay the four event cards on the timeline, from the earliest to the latest. Then check.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "law-bill-death-talk"
+          },
+          "hint": "The year is on each card.",
+          "feedback": "Read the years. The smallest number comes first, on the left."
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "title": "Small questions",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-q-who",
+          "instruction": "The big question is: “Who made the first flag?” Find a small question about the people who did this work. Put it on the tray “Helps us.”",
+          "action": "place",
+          "target": "q-who",
+          "to": "helps",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which question could a list of payments answer?",
+          "feedback": "Would the answer tell you something about flags in that time?",
+          "stays": true
+        },
+        {
+          "id": "put-q-story",
+          "instruction": "Find the small question about the story itself. Put it on the same tray.",
+          "action": "place",
+          "target": "q-story",
+          "to": "helps",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "It asks about time.",
+          "feedback": "Would the answer tell you how old the story is?",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "title": "From the time",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-s-note",
+          "instruction": "Which source is from 1777? Put it on the tray “From that time.”",
+          "action": "place",
+          "target": "s-note",
+          "to": "old",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Look for the year.",
+          "feedback": "Read the card again. When was it written, and does it fit this tray?",
+          "stays": true
+        },
+        {
+          "id": "put-s-bill",
+          "instruction": "One more source was written by 1780. Put it on the same tray.",
+          "action": "place",
+          "target": "s-bill",
+          "to": "old",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Look for the year.",
+          "feedback": "Read the card again. When was it written, and does it fit this tray?",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "title": "Argument",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "lay-rack",
+          "instruction": "Lay the four “Part” cards on the rack: claim, evidence, reason, other side. Then check.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "claim-evidence-reason-other"
+          },
+          "hint": "The claim is what you want to show. The other side begins with “But.”",
+          "feedback": "Start with what you want to show. Then comes what shows it, then why that is a good source, and last what speaks against it."
+        }
+      ]
+    },
+    {
+      "id": "weak-spot",
+      "title": "Weak spot",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "read-argument",
+          "instruction": "Look closely at the argument card.",
+          "action": "inspect",
+          "target": "argument",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It begins with “Argument.”",
+          "feedback": "That is another card."
+        },
+        {
+          "id": "put-w-family",
+          "instruction": "What is its weak spot? Put that card on the tray “Weak spot.”",
+          "action": "place",
+          "target": "w-family",
+          "to": "weak",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "She did make flags for ships. So what else could be weak?",
+          "feedback": "Is that true? And does it speak about *this* argument?",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "passScore": 0.7,
+    "targetMinutes": 15
+  },
+  "sources": ["ushistory", "cw-crews", "loc-june"]
+}

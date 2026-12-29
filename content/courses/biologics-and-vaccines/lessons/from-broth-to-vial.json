@@ -1,0 +1,197 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "from-broth-to-vial",
+  "title": "From broth to vial",
+  "summary": "Put the steps that purify a biologic in order, and say what each one takes away.",
+  "skills": ["science.pharma.purify-and-cold-chain"],
+  "modalities": ["read", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall-vaccine",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-antigen",
+        "type": "choice",
+        "skills": ["science.pharma.vaccines"],
+        "prompt": "What does a vaccine put in front of the immune system?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the antibodies that will pick the germ out later",
+            "feedback": "The body makes those itself."
+          },
+          {
+            "id": "b",
+            "text": "an antigen: a piece or a likeness of the germ"
+          },
+          {
+            "id": "c",
+            "text": "a medicine that kills the germ on the spot",
+            "feedback": "That is an antibiotic or an antiviral."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What has to be recognized again later?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The active ingredient in all vaccines is an antigen.",
+        "difficulty": 2.9,
+        "sources": ["cdc-vaccines"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "What the tank really holds",
+      "body": "At the end of a run the tank holds what the cells made. It also holds the cells themselves, their waste, the rest of the food, and a little of everything ever added. The medicine may be one part in a thousand of what is in there. Everything that follows is about taking the other 999 away without harming the one."
+    },
+    {
+      "id": "steps",
+      "type": "image",
+      "title": "The chain of steps",
+      "image": {
+        "src": "media/steps.svg",
+        "alt": "Six steps in order: harvest, filter out the cells, capture column, polish column, formulate, fill vials. Pure only after the columns."
+      },
+      "body": "The first move is to get the cells out, by filtering or spinning them down. What is left is a clear liquid that still holds almost everything that was dissolved. The columns that follow do the real work. The first catches the medicine and lets the rest run past. Others clean up what the first one could not."
+    },
+    {
+      "id": "capture",
+      "type": "text",
+      "title": "Catching one protein",
+      "body": "The catching column is the clever one. For an antibody the usual choice is protein A, used as the “capture step”. The column is packed with beads that hold protein A. Antibodies stick to them while the rest of the broth flows through. The column is then washed, and the antibody is let go by changing the liquid around it.",
+      "sources": ["antibody-purify"]
+    },
+    {
+      "id": "elute",
+      "type": "text",
+      "title": "The cost of letting go",
+      "body": "Letting go is done with acid, and acid is hard on a protein. The same review warns that “this acid elution can cause denaturation and hence a loss of potency”. So the pH is brought back up once the step is over, and how long the antibody spent in acid is one of the things a maker watches.",
+      "sources": ["antibody-purify"]
+    },
+    {
+      "id": "fill",
+      "type": "text",
+      "title": "Into the vial",
+      "body": "After one or two more columns the protein is pure. It is put into the liquid it will be sold in, with salts and sugars that hold its shape. Then it is filtered one last time and filled into vials, in a room where the air itself is filtered. From the fill on, nothing can be put right: whatever is in the vial is what the patient gets."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A tank gives 400 L of broth holding 1.2 g of antibody in each liter. The capture column keeps 92% of it, and the two columns after it keep 95% and 90%. How much is left? (The numbers are made up.)",
+      "work": [
+        "400 × 1.2 = 480 g go into the chain.",
+        "480 × 0.92 = 441.6 g after the capture column.",
+        "441.6 × 0.95 = 419.52, and × 0.90 = 377.6 g."
+      ],
+      "answer": "About 378 g, which is 79% of what the cells made. Every step keeps most of it, and together they still lose a fifth."
+    },
+    {
+      "id": "try-purify",
+      "type": "check",
+      "title": "Think it through",
+      "item": {
+        "id": "yield",
+        "type": "numeric",
+        "skills": ["science.pharma.purify-and-cold-chain"],
+        "prompt": "A step keeps 90% of what goes in, and the step after it keeps 80%. What percent of the start is left after both?",
+        "answer": 72,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Multiply the two shares, do not add them.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.90 × 0.80 = 0.72, which is 72%.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 170,
+            "feedback": "Shares multiply, they do not add."
+          },
+          {
+            "answer": 85,
+            "feedback": "This is the average of the two."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "what-first",
+          "type": "choice",
+          "skills": ["science.pharma.purify-and-cold-chain"],
+          "prompt": "What is taken away first, right after the harvest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the cells themselves, by filtering or spinning them down"
+            },
+            {
+              "id": "b",
+              "text": "the salts and sugars that were in the food",
+              "feedback": "The columns deal with those."
+            },
+            {
+              "id": "c",
+              "text": "the water, so that what is left is dry and easy to store",
+              "feedback": "Drying comes much later, if at all."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is the biggest thing in the broth?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The first move clears the cells out and leaves a liquid the columns can take.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "why-quick",
+          "type": "choice",
+          "skills": ["science.pharma.purify-and-cold-chain"],
+          "prompt": "Why does the liquid that comes off the capture column fall straight into a buffer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "because the buffer washes the column ready for the batch that follows",
+              "feedback": "The column is cleaned separately."
+            },
+            {
+              "id": "b",
+              "text": "because the acid that let the protein go can damage it if it stays in it"
+            },
+            {
+              "id": "c",
+              "text": "because the volume has to be made up before the protein can be measured",
+              "feedback": "Measuring is not the reason."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What was used to let the protein go?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Acid elution can cause denaturation and a loss of potency, so the time at low pH is kept short.",
+          "difficulty": 3.7,
+          "sources": ["antibody-purify"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The cold chain”. What keeps a finished vial worth giving."
+    }
+  ]
+}
