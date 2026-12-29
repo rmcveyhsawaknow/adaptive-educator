@@ -1,0 +1,614 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "series-of-works-check",
+  "minutes": 36,
+  "place": {
+    "bay": "message"
+  },
+  "title": "Show what you can do",
+  "summary": "Seventeen questions about planning, proposing and interpreting works, and one task at a painting.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "plan",
+      "title": "From a start to a plan",
+      "domains": ["arts.visual.plan-series"],
+      "floor": 0.16
+    },
+    {
+      "id": "place",
+      "title": "A work for a place",
+      "domains": ["arts.visual.propose-for-a-place"],
+      "floor": 0.16
+    },
+    {
+      "id": "meaning",
+      "title": "What works say to people",
+      "domains": ["arts.responding.interpret-in-context"],
+      "floor": 0.16
+    }
+  ],
+  "items": [
+    {
+      "id": "check-moves",
+      "type": "match",
+      "skills": ["arts.visual.plan-series"],
+      "prompt": "Match each start with the first move behind it.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "She turns left at each corner and draws what she sees there.",
+          "right": "Follow a rule"
+        },
+        {
+          "id": "p2",
+          "left": "He fills a jar with keys that nobody needs any more.",
+          "right": "Collect"
+        },
+        {
+          "id": "p3",
+          "left": "She paints a day on which she was proud.",
+          "right": "Start from a feeling"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What decides about the next step?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A rule leads, a pile grows, or a feeling gives the direction.",
+      "difficulty": 1.5
+    },
+    {
+      "id": "check-question",
+      "type": "choice",
+      "skills": ["arts.visual.plan-series"],
+      "prompt": "Which one can guide a series about life today best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Social media: good or bad?",
+          "feedback": "With two answers to choose from, there is little to discover."
+        },
+        {
+          "id": "b",
+          "text": "What do my friends leave out of their photos?"
+        },
+        {
+          "id": "c",
+          "text": "All apps that have been made since 2010, in order",
+          "feedback": "That is a list for a museum of technology."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "For which one could you make six pictures?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is open, it is small enough, and the answer needs eyes, not only words.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-way",
+      "type": "choice",
+      "skills": ["arts.visual.plan-series"],
+      "prompt": "The question is: “How does it sound when a town wakes up?” Which way of working fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Six portraits of early workers, in oil",
+          "feedback": "They would show faces, not sounds."
+        },
+        {
+          "id": "b",
+          "text": "A list with the opening hours of all shops",
+          "feedback": "That is information. Where is the sound?"
+        },
+        {
+          "id": "c",
+          "text": "Six sounds, each played where it was recorded"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do you need in order to answer it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The question is about sound and places. This way uses both.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-order",
+      "type": "order",
+      "skills": ["arts.visual.plan-series"],
+      "prompt": "Put the notes from one journal in order, from the first idea to the finished work.",
+      "entries": [
+        {
+          "id": "e1",
+          "text": "I follow my shadow for a week. Where does it go?"
+        },
+        {
+          "id": "e2",
+          "text": "The photos all look alike. Only one is strange: the shadow on the stairs."
+        },
+        {
+          "id": "e3",
+          "text": "So I look only for broken shadows now, on steps and fences."
+        },
+        {
+          "id": "e4",
+          "text": "Eight broken shadows are printed. The series is complete."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which note tells you why the plan changed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The strange picture is the turn. After it, the theme is smaller and clearer.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-note",
+      "type": "choice",
+      "skills": ["arts.visual.plan-series"],
+      "prompt": "Ravi’s series began as “my city at night”. It ended as six photos of lit windows. Which note documents this best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Streets looked like postcards. In the windows, I saw people. My question is about them."
+        },
+        {
+          "id": "b",
+          "text": "Took 200 photos in five nights. Chose six of them. It was cold, and I am happy with it.",
+          "feedback": "That is a report. Why the windows?"
+        },
+        {
+          "id": "c",
+          "text": "Night photos are hard. A camera on three legs helps a lot. Next time, I will bring one.",
+          "feedback": "That helps with the camera, but it does not explain the change."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which note explains why he changed the theme?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It names what did not work, what he saw instead, and how it fits his question.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "check-painting",
+      "type": "task",
+      "skills": ["arts.visual.plan-series"],
+      "prompt": "Show what you know about the trail inside a painting, with no hints.",
+      "explanation": "The sketch is the first plan. The first, quiet colors cover it, and later nobody sees it from outside.",
+      "difficulty": 2.5,
+      "points": 2,
+      "goal": "A painting stands in front of you. You want to show a friend how its idea grew. Set the view to transparent. Set the step in which the painter works in layers of color. Then look closely at the layer that shows the painter’s **first plan**.",
+      "materials": [
+        {
+          "id": "canvas",
+          "name": "Framed painting",
+          "equipment": "study-model",
+          "model": "framed-painting"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Set the view to transparent.",
+              "action": "set",
+              "target": "canvas",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of the settings of the painting."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which the painter works in layers of color.",
+              "action": "set",
+              "target": "canvas",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "The sketch is done, and the varnish is not on yet."
+            },
+            {
+              "id": "t-plan",
+              "instruction": "Look closely at the layer that shows the painter’s first plan.",
+              "action": "inspect",
+              "target": "canvas-sketch",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It was there before any color."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-sides",
+      "type": "match",
+      "skills": ["arts.visual.propose-for-a-place"],
+      "prompt": "Match each note about a subway station with the side of the place that it shows.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "The train is so loud that you can’t talk.",
+          "right": "physical"
+        },
+        {
+          "id": "p2",
+          "left": "At night, many people don’t feel safe there.",
+          "right": "psychological"
+        },
+        {
+          "id": "p3",
+          "left": "Musicians need a license to play there.",
+          "right": "social"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Thing, feeling, or people and rules?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Noise is a thing, fear is a feeling, and a license is about who may do what.",
+      "difficulty": 1.5
+    },
+    {
+      "id": "check-sum",
+      "type": "numeric",
+      "skills": ["arts.visual.propose-for-a-place"],
+      "prompt": "A group compares a swing with a statue. The swing fits the place better, moves people more, is harder to care for, costs the same, and more children can use it. What is the sum for the swing?",
+      "answer": 2,
+      "hints": [
+        {
+          "text": "Write +1, 0 or −1 for each point.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "+1, +1, −1, 0, +1. Together, this is 2.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-proposal",
+      "type": "choice",
+      "skills": ["arts.visual.propose-for-a-place"],
+      "prompt": "“At the river path, nobody knows the names of the birds. We want to paint ten birds on the ten posts, each where it can really be seen. The city and the bird club have agreed. It costs 150 dollars, and the club will touch up the paint.” What is missing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "What the group found out about the place",
+          "feedback": "Nobody knows the names of the birds."
+        },
+        {
+          "id": "b",
+          "text": "Who must agree to the plan",
+          "feedback": "The city and the bird club have agreed."
+        },
+        {
+          "id": "c",
+          "text": "When it will be done"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Go through the five parts, and look at the last one closely.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Place, idea, change, people, cost and care are there. The time is missing.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-objection",
+      "type": "choice",
+      "skills": ["arts.visual.propose-for-a-place"],
+      "prompt": "A group plans a bright light work for a park. A resident says: “Bats live there, and they need the dark.” Which answer makes the proposal stronger?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask an expert on bats, and change the plan."
+        },
+        {
+          "id": "b",
+          "text": "Leave it out of the proposal, so that nobody else worries.",
+          "feedback": "The objection will come back, and then it looks as if you hid it."
+        },
+        {
+          "id": "c",
+          "text": "Explain that art is more important than a few bats.",
+          "feedback": "That is not an answer to the problem."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What turns an objection into a strong point?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The group takes the worry seriously, finds out more, and improves the plan.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "check-ask",
+      "type": "choice",
+      "skills": ["arts.visual.propose-for-a-place"],
+      "prompt": "A band wants a painting from 2019 on its new album. The painter lives in the next town. What should the band do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Print the painting a bit smaller than it is.",
+          "feedback": "The size does not change who made it."
+        },
+        {
+          "id": "b",
+          "text": "Ask the painter, and agree on the use."
+        },
+        {
+          "id": "c",
+          "text": "Name the painter on the back, and print it.",
+          "feedback": "A name is polite. But it is no permission."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who decides about copies of this painting?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The painter has the copyright, and an album is sold.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-fair",
+      "type": "multi",
+      "skills": ["arts.visual.propose-for-a-place"],
+      "prompt": "Which facts speak *for* fair use? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "A teacher shows a small part of a film, to explain a trick with the camera."
+        },
+        {
+          "id": "b",
+          "text": "A shop prints a whole photo on cups, and sells them.",
+          "feedback": "It uses all of it, to sell, and the photographer loses customers."
+        },
+        {
+          "id": "c",
+          "text": "A critic prints one panel of a comic, to write about its style."
+        },
+        {
+          "id": "d",
+          "text": "Somebody uploads a whole new book, so that nobody has to buy it.",
+          "feedback": "That harms the market for the book."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Why, what kind, how much, harm?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Small parts, used to teach or to comment, and nobody buys less of the original.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "check-changed",
+      "type": "choice",
+      "skills": ["arts.responding.interpret-in-context"],
+      "prompt": "For years, all pictures of a desert in schoolbooks showed only sand. Then a series shows its flowers after rain. Which sentence explains the effect best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The photos of flowers are more colorful than sand.",
+          "feedback": "That describes the pictures. What changes in the viewer?"
+        },
+        {
+          "id": "b",
+          "text": "I thought deserts were dead. The flowers say: no."
+        },
+        {
+          "id": "c",
+          "text": "Deserts are found on nearly all of the continents.",
+          "feedback": "That is a fact, but the series does not show it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for before, picture and after.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It names the view before, something that can be seen, and the view after.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-frame",
+      "type": "choice",
+      "skills": ["arts.responding.interpret-in-context"],
+      "prompt": "A photo shows a long table with food, and nobody is there. The next photo, taken one step further back, shows a line of hungry people behind a fence. What did the first one do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It left out what changes the meaning."
+        },
+        {
+          "id": "b",
+          "text": "It showed something that was not there.",
+          "feedback": "The food was there."
+        },
+        {
+          "id": "c",
+          "text": "It was taken on another day.",
+          "feedback": "Both show the same moment."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What did you not know after the first photo?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The frame hid the people. Nothing in the picture was false.",
+      "difficulty": 1.5
+    },
+    {
+      "id": "check-evidence",
+      "type": "match",
+      "skills": ["arts.responding.interpret-in-context"],
+      "prompt": "A memorial for sailors is a boat of steel without a floor. Match each piece of evidence with its kind.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "You can look through the boat down to the water.",
+          "right": "in the work"
+        },
+        {
+          "id": "p2",
+          "left": "It was put up two years after a ship sank.",
+          "right": "context: its time"
+        },
+        {
+          "id": "p3",
+          "left": "Each spring, families bring lamps there.",
+          "right": "context: what people do with it"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one could you see on your first visit?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first can be seen in the work. The other two have to be found out.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-reading",
+      "type": "choice",
+      "skills": ["arts.responding.interpret-in-context"],
+      "prompt": "Which interpretation of the boat of steel without a floor has the best support?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Steel boats are stronger than wooden boats.",
+          "feedback": "That is about boats, and not about this memorial."
+        },
+        {
+          "id": "b",
+          "text": "The sailors should have learned to swim better.",
+          "feedback": "Nothing in the work or its history says so."
+        },
+        {
+          "id": "c",
+          "text": "What should have carried them is gone."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one explains the missing floor?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It explains the missing floor, the water below, and why it stands there.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "check-response",
+      "type": "choice",
+      "skills": ["arts.responding.interpret-in-context"],
+      "prompt": "Two visitors look at a painting of a crow. For Lin, crows stand for bad luck. For Sam, they are clever tricksters from stories of his people. What explains this best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One of them does not understand art.",
+          "feedback": "Both see the crow, and both have a reason."
+        },
+        {
+          "id": "b",
+          "text": "They grew up with different stories."
+        },
+        {
+          "id": "c",
+          "text": "The painter was not able to decide.",
+          "feedback": "The painting is the same for both."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does each of them bring along?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Stories that we grow up with shape how we respond.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-kind",
+      "type": "choice",
+      "skills": ["arts.responding.interpret-in-context"],
+      "prompt": "“The small house under the huge tower shows how weak people are against money.” A friend says: “That is just your feeling.” What is the best answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is an interpretation. Look at the sizes, and at who built the tower."
+        },
+        {
+          "id": "b",
+          "text": "You are right, all sentences about art are only feelings.",
+          "feedback": "Some can be checked against the work."
+        },
+        {
+          "id": "c",
+          "text": "I am right, because I have thought about it for a long time.",
+          "feedback": "Time is no evidence."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can the speaker point at?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It claims something about the work, and it can be supported with evidence.",
+      "difficulty": 2.5
+    }
+  ]
+}
