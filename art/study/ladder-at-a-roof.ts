@@ -2,6 +2,7 @@
 // rungs, so the hollow rungs and one of the two locks can be seen. How it moves is in ladder-at-a-roof-motion.ts.
 import { CatmullRomCurve3, ExtrudeGeometry, Path, Shape, Vector3 } from 'three'
 import {
+  awayAt,
   climberAt,
   EDGE,
   FOOT,
@@ -63,6 +64,8 @@ export function build(tier: Tier): StudySource {
   const NARROW = 0.0185
   /** The upper section lies in front, on the side of the climber. */
   const AHEAD = -0.0062
+  /** From the middle of the lower rails to the back of the upper ones. */
+  const REST = -AHEAD - 0.003
   const base = body('base-section')
   for (const side of [-1, 1])
     base(box([-0.0045, 0.0045], [0.006, BASE], side < 0 ? [-WIDE - 0.002, -WIDE + 0.002] : [WIDE - 0.002, WIDE + 0.002]), 'plastic', COLORS.rail) // prettier-ignore
@@ -124,17 +127,17 @@ export function build(tier: Tier): StudySource {
     COLORS.ground,
   )
   const building = body('building')
-  building(box([0.0125, 0.0225], [0, HEIGHT - 0.013], [-DEEP, DEEP]), 'plastic', COLORS.wall)
-  building(box([0.0125, 0.15], [HEIGHT - 0.0127, HEIGHT - 0.003], [-DEEP, DEEP]), 'plastic', COLORS.roof)
+  building(box([0.0008, 0.0108], [0, HEIGHT - 0.013], [-DEEP, DEEP]), 'plastic', COLORS.wall)
+  building(box([0.0008, 0.15], [HEIGHT - 0.0127, HEIGHT - 0.003], [-DEEP, DEEP]), 'plastic', COLORS.roof)
   // Joints between the rows of blocks
   for (let y = 2 * FOOT; y < HEIGHT - 0.02; y += 2 * FOOT)
-    building(box([0.0117, 0.0123], [y, y + 0.0014], [-DEEP, DEEP], 0.0001), 'plastic', 0xa87353)
-  body('roof-edge')(box([0.0066, 0.022], [HEIGHT - 0.0026, HEIGHT + 0.002], [-DEEP, DEEP], 0.0008), 'machined', COLORS.edge) // prettier-ignore
+    building(box([0.0002, 0.0007], [y, y + 0.0014], [-DEEP, DEEP], 0.0001), 'plastic', 0xa87353)
+  body('roof-edge')(box([0, 0.022], [HEIGHT - 0.0028, HEIGHT], [-DEEP, DEEP], 0.0008), 'machined', COLORS.edge) // prettier-ignore
 
   // --- Ropes from each rail to a ring on the roof ---
   const ropes = body('tie-ropes')
   for (const side of [-1, 1]) {
-    const z = side * (WIDE + 0.004)
+    const z = side * 0.0222
     const line = (points: [number, number, number][], closed = false) =>
       tube(
         new CatmullRomCurve3(
@@ -144,8 +147,9 @@ export function build(tier: Tier): StudySource {
         0.0013,
       )
     const y = HEIGHT + 0.0105
-    ropes(line([[-0.0055, y, z], [-0.0055, y, side * 0.0155], [0.0105, y, side * 0.0155], [0.0105, y, z]], true), 'rubber', COLORS.rope) // prettier-ignore
-    ropes(line([[0.0105, y, z], [0.028, HEIGHT + 0.007, side * 0.036], [0.05, HEIGHT + 0.0015, side * 0.046]]), 'rubber', COLORS.rope) // prettier-ignore
+    // The rail of the upper section is here between x = -0.0047 and 0.0027, and 0.0167 to 0.0203 from the middle
+    ropes(line([[-0.0063, y, z], [-0.0063, y, side * 0.0149], [0.0045, y, side * 0.0149], [0.0045, y, z]], true), 'rubber', COLORS.rope) // prettier-ignore
+    ropes(line([[0.0045, y, z], [0.028, HEIGHT + 0.007, side * 0.036], [0.05, HEIGHT + 0.0015, side * 0.046]]), 'rubber', COLORS.rope) // prettier-ignore
     ropes(
       bar([0.05, HEIGHT - 0.0026, side * 0.046], [0.05, HEIGHT + 0.004, side * 0.046], 0.0028),
       'dark-steel',
@@ -199,7 +203,8 @@ export function build(tier: Tier): StudySource {
   const grow = (size: number, position: Vector3): Pose =>
     size < 0.002 ? { position, ...HIDDEN } : { position, scale: new Vector3(size, size, size) }
   const pose = (phase: number): Record<string, Pose> => {
-    const foot = new Vector3(-outAt(phase) * FOOT, 0, 0)
+    // The back of the upper rails lies on the roof edge, at x = 0
+    const foot = new Vector3(-outAt(phase) * FOOT + REST / cos(leanAt(phase)), 0, 0)
     const lean = leanAt(phase)
     const leaning: Pose = { position: foot, rotation: turned('z', -lean) }
     const poses: Record<string, Pose> = {
@@ -210,14 +215,14 @@ export function build(tier: Tier): StudySource {
       'label-band': { ...leaning },
       feet: { position: foot.clone() },
       'tie-ropes': grow(ropeAt(phase), new Vector3(0.02, HEIGHT, 0).multiplyScalar(1 - ropeAt(phase))),
-      'height-strip': grow(heightStripAt(phase), new Vector3(0.0145, HEIGHT + 0.0023, 0.034)),
+      'height-strip': grow(heightStripAt(phase), new Vector3(0.0145, HEIGHT + 0.0003, -0.034)),
     }
     for (let i = 0; i < 4; i++)
-      poses[`field-${i}`] = grow(groundStripAt(phase), new Vector3(-(i + 0.5) * FOOT, 0, 0.044))
+      poses[`field-${i}`] = grow(groundStripAt(phase), new Vector3(-(i + 0.5) * FOOT, 0, -0.044))
     for (const limb of LIMBS) {
       // Rungs above the start of the upper section are its own, a little nearer to the climber
       const at = rungAt(limb, phase) * RUNG * FOOT
-      const near = at >= HOOK - 0.001 ? AHEAD : 0
+      const near = (at >= HOOK - 0.001 ? AHEAD : 0) - awayAt(limb, phase)
       const place = new Vector3(
         near * cos(lean) + at * sin(lean),
         at * cos(lean) - near * sin(lean),

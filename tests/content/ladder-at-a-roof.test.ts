@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import model from '../../content/models/ladder-at-a-roof.json'
 import {
+  awayAt,
   climberAt,
   groundStripAt,
   heightStripAt,
@@ -20,12 +21,12 @@ const at = (id: string) => model.steps.find((step) => step.id === id)!.at
 const phases = Array.from({ length: 401 }, (_, i) => i / 400)
 
 describe('the ladder at a roof', () => {
-  it('ends a cycle where it began, too close and without marks', () => {
+  it('rests at the right angle and without marks, and is too steep only in the first step', () => {
     for (const phase of [0, 1]) {
-      expect(outAt(phase)).toBeCloseTo(NEAR, 9)
+      expect(outAt(phase)).toBeCloseTo(RIGHT, 9)
       for (const size of [groundStripAt, heightStripAt, ropeAt, climberAt]) expect(size(phase)).toBe(0)
     }
-    expect(outAt(at('too-steep'))).toBeCloseTo(1.5, 9)
+    expect(outAt(at('too-steep'))).toBeCloseTo(NEAR, 9)
   })
 
   it('stands out by a quarter of its working length from the second step on', () => {
@@ -48,6 +49,18 @@ describe('the ladder at a roof', () => {
     expect(heightStripAt(at('above-roof'))).toBe(1)
     expect(ropeAt(at('tied'))).toBe(1)
     expect(climberAt(at('climb'))).toBe(1)
+  })
+
+  it('takes a hand or foot around the rung between', () => {
+    for (const limb of LIMBS) {
+      const passing = phases.filter(
+        (phase) => Math.abs(((rungAt(limb, phase) - rungAt(limb, 0)) % 2) - 1) < 0.4,
+      )
+      expect(passing.length).toBeGreaterThan(0)
+      for (const phase of passing) expect(awayAt(limb, phase)).toBeGreaterThan(0.014)
+      expect(awayAt(limb, 0)).toBe(0)
+      expect(awayAt(limb, 1)).toBe(0)
+    }
   })
 
   it('moves one hand or foot at a time, and only when the ladder is tied', () => {

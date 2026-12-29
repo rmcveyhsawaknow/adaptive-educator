@@ -39,63 +39,68 @@
       "id": "check-label",
       "type": "choice",
       "skills": ["practical.safety.worker-rights"],
-      "prompt": "On your first day, you get gloves for a job with acid. The safety rules ask for these gloves. Who pays for them?",
+      "prompt": "Paulo starts at a roofing company. Which of these does the employer have to do, without being asked?",
       "options": [
         {
           "id": "a",
-          "text": "you, because they are yours to keep",
-          "feedback": "They are for the job."
+          "text": "pay for his driving license",
+          "feedback": "The safety rules do not ask for this."
         },
         {
           "id": "b",
-          "text": "you and the boss, half each",
-          "feedback": "The rule does not split it."
+          "text": "train him about the dangers of the job"
         },
         {
           "id": "c",
-          "text": "the employer"
+          "text": "find him a flat near the site",
+          "feedback": "This has nothing to do with safety."
         }
       ],
-      "answer": "c",
+      "answer": "b",
       "hints": [
         {
-          "text": "Who has to make the work safe?",
+          "text": "Which one keeps him safe?",
           "cost": 0.25
         }
       ],
-      "explanation": "The employer has to provide the gear that the rules ask for. With a few exceptions, it costs the worker nothing.",
+      "explanation": "The employer has to teach each worker to see and avoid the dangers of the job.",
       "difficulty": 1.2,
-      "sources": ["pay-gear"]
+      "sources": ["site-training", "workers"]
     },
     {
       "id": "check-stay",
       "type": "choice",
       "skills": ["practical.safety.worker-rights"],
-      "prompt": "A crane swings steel beams right over the heads of Lin’s crew. She asks the boss to stop it. He laughs and says no. Somebody could be killed any minute, so she refuses to work there. What else should she do?",
+      "prompt": "Four workers do not like a job. Whom does the law most likely protect when they refuse it?",
       "options": [
         {
           "id": "a",
-          "text": "Ask for other work, and stay at the site."
+          "text": "Lin: “This beam swings over our heads right now. I asked you to stop it, and you said no.”"
         },
         {
           "id": "b",
-          "text": "Drive home, and call in sick.",
-          "feedback": "Then nobody knows that she refused because of the danger."
+          "text": "Max: “The site is muddy, and my boots are new.”",
+          "feedback": "Mud on boots does not kill anybody."
         },
         {
           "id": "c",
-          "text": "Work faster, to be done sooner.",
-          "feedback": "She would still be under the beams."
+          "text": "Eva: “It may get windy next week.”",
+          "feedback": "The danger is not there yet."
+        },
+        {
+          "id": "d",
+          "text": "Raj: “I did not ask anyone, but I went home.”",
+          "feedback": "He has to ask first, and stay at the site."
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "What do you do after you have said no?",
+          "text": "Who asked, and is in danger right now?",
           "cost": 0.25
         }
       ],
-      "explanation": "She has asked, the danger is real, and there is no time. So the law protects her, if she says why and stays until she is told to leave.",
+      "explanation": "Lin asked, the danger of death is real, and it is there right now.",
       "difficulty": 1.7,
       "sources": ["refuse"]
     },
@@ -103,39 +108,39 @@
       "id": "check-rights",
       "type": "choice",
       "skills": ["practical.safety.worker-rights"],
-      "prompt": "Which of these may a worker ask for?",
+      "prompt": "Zoe wants to know how many people got hurt at her workplace last year. The boss says: “That is none of your business.” Is he right?",
       "options": [
         {
           "id": "a",
-          "text": "the home address of the person who made a mistake",
-          "feedback": "This is private."
+          "text": "Yes. Only a doctor may see this.",
+          "feedback": "Workers may see these records, too."
         },
         {
           "id": "b",
-          "text": "a promise that no one ever gets hurt",
-          "feedback": "Nobody can promise that."
+          "text": "Yes. She has to wait for an inspection.",
+          "feedback": "She does not need one for this."
         },
         {
           "id": "c",
-          "text": "the data sheet of a glue that they work with"
+          "text": "No. She may see the records."
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "What helps you to protect yourself?",
+          "text": "What did you learn about records?",
           "cost": 0.25
         }
       ],
-      "explanation": "The employer has to keep the sheets where the workers can get at them during each shift.",
+      "explanation": "Workers may see the records of injuries and illnesses at their workplace.",
       "difficulty": 1.7,
-      "sources": ["hazcom"]
+      "sources": ["workers", "rights-book"]
     },
     {
       "id": "check-late",
       "type": "choice",
       "skills": ["practical.safety.worker-rights"],
-      "prompt": "Two weeks ago, Dev called OSHA about bare wires. Yesterday, he was fired for it. He is angry and wants to wait until spring to do something. What do you tell him?",
+      "prompt": "Two weeks ago, Dev called OSHA about bare wires. Yesterday, he was fired for it. He is angry and wants to wait for half a year before he does something. What do you tell him?",
       "options": [
         {
           "id": "a",
@@ -167,26 +172,26 @@
       "id": "check-out",
       "type": "numeric",
       "skills": ["practical.safety.work-at-height"],
-      "prompt": "A ladder is 28 feet long from its feet to the edge of the roof. How many feet from the wall do its feet stand?",
-      "answer": 7,
+      "prompt": "The feet of a ladder stand 7 feet out, and the angle is right. How many feet of the ladder are between its feet and the edge of the roof?",
+      "answer": 28,
       "unit": "ft",
       "hints": [
         {
-          "text": "The feet stand at a quarter.",
+          "text": "The feet are at one quarter of this length.",
           "cost": 0.25
         }
       ],
-      "explanation": "28 ÷ 4 = 7.",
+      "explanation": "The feet stand at a quarter of the working length. 7 × 4 = 28 feet.",
       "difficulty": 1.2,
       "sources": ["ladders"],
       "mistakes": [
         {
-          "answer": 24,
-          "feedback": "You took 4 away."
+          "answer": 1.75,
+          "feedback": "You divided. The ladder is longer than the distance on the ground."
         },
         {
-          "answer": 4,
-          "feedback": "This is the number that you divide by."
+          "answer": 11,
+          "feedback": "You added 4. Multiply by 4."
         }
       ]
     },
@@ -233,7 +238,7 @@
       "prompt": "Look at the scaffold. It is new, and it is 14 feet high. How many things are wrong?",
       "image": {
         "src": "media/t-scaf.svg",
-        "alt": "A scaffold with wheels. A wide gap is between the planks. The top rail is 31 inches above the platform. Text: wheels locked."
+        "alt": "A scaffold with wheels and a ladder of its own. A wide gap is between the planks. The top rail is 31 inches above the platform. Text: wheels locked."
       },
       "options": [
         {
@@ -266,43 +271,44 @@
       "id": "check-tools",
       "type": "choice",
       "skills": ["practical.safety.work-at-height"],
-      "prompt": "You need a drill and a box of screws on the roof. How do they get there?",
+      "prompt": "Four people climb the same ladder. Who does it right?",
       "options": [
         {
           "id": "a",
-          "text": "One in each hand, while you lean on the ladder.",
-          "feedback": "Then no hand holds the ladder."
+          "text": "Ali holds a drill in one hand and looks out over the site.",
+          "feedback": "He has to face the ladder, with nothing in his hands."
         },
         {
           "id": "b",
-          "text": "Someone throws them up to you.",
-          "feedback": "You would let go to catch them, and they can hit someone."
+          "text": "Bea stands on the top rung to reach further.",
+          "feedback": "The three top rungs are not for standing."
         },
         {
           "id": "c",
-          "text": "In a bag, on a rope."
+          "text": "Cem faces the ladder. His pliers are in his belt."
+        },
+        {
+          "id": "d",
+          "text": "Dee hops up while Eli pushes the ladder to the left.",
+          "feedback": "A ladder is never moved while someone is on it."
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "What do your hands do on a ladder?",
+          "text": "Whose hands are free?",
           "cost": 0.25
         }
       ],
-      "explanation": "On the ladder, you need both hands. So the tools come up after you.",
+      "explanation": "Cem faces the ladder, and his hands are free to hold on.",
       "difficulty": 1.7,
-      "sources": ["ladders"]
+      "sources": ["ladders", "ladder-card", "extension-card"]
     },
     {
       "id": "check-smoke",
       "type": "choice",
       "skills": ["practical.safety.data-sheets"],
       "prompt": "A can of thinner has caught fire. You want to know if you may use water on it. Which section do you open?",
-      "image": {
-        "src": "media/sheet.svg",
-        "alt": "Table of sections. 1: name and who to call. 2: dangers. 4: first aid. 5: fire. 6: spill. 7: use and storage. 8: what to wear."
-      },
       "options": [
         {
           "id": "a",
@@ -435,31 +441,31 @@
       "id": "check-eighty",
       "type": "choice",
       "skills": ["practical.safety.move-loads"],
-      "prompt": "A motor weighs 95 pounds. There is no hand truck. What do you do?",
+      "prompt": "Which of these would you lift alone, without wheels?",
       "options": [
         {
           "id": "a",
-          "text": "Lift it alone, but slowly.",
-          "feedback": "It is almost twice the limit."
+          "text": "a motor of 95 pounds, slowly",
+          "feedback": "It is almost twice the 50 pounds."
         },
         {
           "id": "b",
-          "text": "Get a second person, or wheels."
+          "text": "a tool box of 20 pounds, on a table"
         },
         {
           "id": "c",
-          "text": "Roll it across the floor with your foot.",
-          "feedback": "It can roll back onto your foot."
+          "text": "a 45-pound bag, deep in a corner behind a pipe",
+          "feedback": "You would have to bend and twist, so even less can be too much."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "Compare it with 50 pounds.",
+          "text": "Look at the weight, and at where it is.",
           "cost": 0.25
         }
       ],
-      "explanation": "For more than 50 pounds, use wheels, or two or more people.",
+      "explanation": "It is light, you can hold it close, and it is at the right height.",
       "difficulty": 1.2,
       "sources": ["heavy"]
     },
@@ -475,15 +481,15 @@
         },
         {
           "id": "b",
-          "text": "Fetch the hand truck."
+          "text": "Choose the hand truck, because it is over 50 pounds."
         },
         {
           "id": "c",
-          "text": "Walk the way, and clear it."
+          "text": "Put the box on the truck."
         },
         {
           "id": "d",
-          "text": "Put the box low on the truck, and strap it on."
+          "text": "Strap it on."
         },
         {
           "id": "e",
@@ -496,39 +502,43 @@
           "cost": 0.25
         }
       ],
-      "explanation": "First the weight, because it tells you what you need. Then the truck and the way. Only then the load.",
+      "explanation": "First the weight, because it tells you what you need. Then the truck, the load and the strap. Only then you move.",
       "difficulty": 1.7,
-      "sources": ["heavy", "pushing", "tidy"]
+      "sources": ["heavy", "pushing", "hand-truck"]
     },
     {
       "id": "check-corner",
       "type": "choice",
       "skills": ["practical.safety.move-loads"],
-      "prompt": "A 30-pound box lies on the floor behind a pipe. To reach it, you would have to bend and twist. What is the best first step?",
+      "prompt": "Look at the picture. All three boxes weigh 30 pounds. Person B has a sore back in the evening. What would help B most?",
+      "image": {
+        "src": "media/carry.svg",
+        "alt": "Three people hold a box. A holds it close, between thigh and chest. B holds it far out with long arms. C bends far down and holds it near the feet."
+      },
       "options": [
         {
           "id": "a",
-          "text": "Pull it out fast with one arm.",
-          "feedback": "Bent and twisted, even 30 pounds can hurt your back."
+          "text": "Hold the box even further out.",
+          "feedback": "The further out it is, the harder it pulls."
         },
         {
           "id": "b",
-          "text": "Lift it over the pipe, because it is under 50 pounds.",
-          "feedback": "The number is for a load that you can hold well."
+          "text": "Lift faster, so that it is over sooner.",
+          "feedback": "A jerk makes it worse."
         },
         {
           "id": "c",
-          "text": "Make room, so that you can face it."
+          "text": "Bring the box close to the body."
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "What makes a light box hard to lift?",
+          "text": "Compare B with A.",
           "cost": 0.25
         }
       ],
-      "explanation": "The 50 pounds are for a good grip, close to the body. Bent and twisted, much less can be too much.",
+      "explanation": "The same box is much easier to hold close to the body.",
       "difficulty": 1.7,
       "sources": ["heavy"]
     },
@@ -574,8 +584,8 @@
       "explanation": "The ladder with the bent rung gets the tag. A quarter of 22 feet is 5.5 feet. The rails go on for at least 3 feet, the hooks are closed, and the top is tied. A spill is in section 6. The crate weighs more than 50 pounds, so it goes on the truck, strapped, on a clear way.",
       "difficulty": 1.7,
       "points": 10,
-      "sources": ["ladders", "ladder-card", "hazcom", "sheet-card", "heavy", "pushing"],
-      "goal": "Protect your head first. *The ladders:* Look closely at both. Put the tag on the one that must not be used. Set up the other one for a climb onto the roof. From its feet to the edge it is 22 feet long. Set the distance of its feet, its height above the edge, its two hooks and the rope at the top. The roof is waiting, so all of this has to be right.\n\n*The glue:* Some glue has run across the floor. Leave the data sheet open at the section for this. Then put on the small bottle what the crew needs to know.\n\n*The crate:* Weigh it. Then bring it to the shed in a safe way.",
+      "sources": ["ladders", "ladder-card", "hazcom", "sheet-card", "heavy", "pushing", "hand-truck"],
+      "goal": "Protect your head first. *The ladders:* Look closely at both. Put the tag on the one that must not be used. Set up the other one for a climb onto the roof. From its feet to the edge it is 22 feet long. Set the distance of its feet, its height above the edge, its two hooks and the rope at the top. A trained person on the roof ties it when you say so. The crew is waiting to climb, so *all* of this has to be right.\n\n*The glue:* Some glue has run across the floor. Leave the data sheet open at the section for this. Then put on the small bottle what the crew needs to know.\n\n*The crate:* Omar helps you to move it onto the scale and onto the truck. Weigh it. Then bring it to the shed in a safe way.",
       "materials": [
         {
           "id": "hat",
@@ -676,8 +686,8 @@
               "check": {
                 "type": "range",
                 "property": "foot-out",
-                "min": 5.5,
-                "max": 5.5,
+                "min": 5.25,
+                "max": 5.75,
                 "unit": "ft"
               },
               "feedback": "A quarter of 22 feet is 5.5 feet.",
@@ -716,7 +726,7 @@
             },
             {
               "id": "t-tie",
-              "instruction": "Tie the top of the good ladder.",
+              "instruction": "Have the top of the good ladder tied.",
               "action": "set",
               "target": "ladder-a",
               "check": {
@@ -725,7 +735,8 @@
                 "value": "yes"
               },
               "feedback": "The top could slide to the side.",
-              "stays": true
+              "stays": true,
+              "critical": true
             }
           ]
         },
@@ -834,6 +845,42 @@
       ],
       "hazards": [
         {
+          "id": "t-no-hat-above",
+          "name": "Working at the ladder without a hard hat",
+          "severity": "danger",
+          "teaching": "People work above you, and things can fall. Put on your hard hat first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-hat-on",
+            "before": "t-above"
+          },
+          "sources": ["hard-hats"]
+        },
+        {
+          "id": "t-no-hat-lock",
+          "name": "Working at the ladder without a hard hat",
+          "severity": "danger",
+          "teaching": "People work above you, and things can fall. Put on your hard hat first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-hat-on",
+            "before": "t-lock"
+          },
+          "sources": ["hard-hats"]
+        },
+        {
+          "id": "t-no-hat-tie",
+          "name": "Working at the ladder without a hard hat",
+          "severity": "danger",
+          "teaching": "People work above you, and things can fall. Put on your hard hat first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-hat-on",
+            "before": "t-tie"
+          },
+          "sources": ["hard-hats"]
+        },
+        {
           "id": "t-bad-ladder",
           "name": "Setting up a ladder with a bent rung",
           "severity": "danger",
@@ -862,13 +909,13 @@
           "id": "t-loose-crate",
           "name": "Moving a crate that is not strapped on",
           "severity": "danger",
-          "teaching": "The crate can slide off the truck and hit your legs. Strap it on first.",
+          "teaching": "The crate can slip off the truck and hit your legs. Strap it on first.",
           "rule": {
             "type": "require-before",
             "step": "t-strap",
             "before": "t-deliver"
           },
-          "sources": ["pushing"]
+          "sources": ["hand-truck"]
         },
         {
           "id": "t-blocked-way",
@@ -889,11 +936,11 @@
       "type": "task",
       "skills": ["practical.safety.work-at-height"],
       "prompt": "Show what makes this ladder safe to step off, with no hints.",
-      "explanation": "The blue strip is 3 feet high. The rails go on past it, so there is something to hold. The rubber feet keep the ladder from sliding on the ground. With a working length of 12 feet, the feet stand 3 feet out.",
+      "explanation": "The blue strip is 3 feet high. The rails go on just as far, so there is something to hold. The rubber feet help to keep the ladder from sliding on the ground. With a working length of 12 feet, the feet stand 3 feet out.",
       "difficulty": 1.7,
       "points": 3,
       "sources": ["ladders"],
-      "goal": "Bring the distance of the feet from the wall to 3 feet. You can only set the working length. Then set the step that shows how far the rails go on above the roof. Last, look closely at the part that keeps the ladder from sliding on the ground.",
+      "goal": "Bring the distance of the feet from the wall to 3 feet. You can only set the working length. Then set the step that shows how far the rails go on above the roof. Last, look closely at the part that helps to keep the ladder from sliding on the ground.",
       "materials": [
         {
           "id": "show",
@@ -936,7 +983,7 @@
             },
             {
               "id": "t-feet",
-              "instruction": "Look closely at the part that keeps it from sliding on the ground.",
+              "instruction": "Look closely at the part that helps to keep it from sliding on the ground.",
               "action": "inspect",
               "target": "show-feet",
               "check": {

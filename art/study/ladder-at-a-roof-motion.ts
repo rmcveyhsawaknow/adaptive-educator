@@ -20,9 +20,9 @@ export const ease = (from: number, to: number, at: number) => {
   return t * t * (3 - 2 * t)
 }
 
-/** How far the feet stand from the wall, in feet. */
+/** How far the feet stand from the wall, in feet. It starts and ends right, and is too steep only for the first step. */
 export const outAt = (phase: number) =>
-  NEAR + (RIGHT - NEAR) * (ease(0.08, 0.24, phase) - ease(0.95, 0.995, phase))
+  NEAR + (RIGHT - NEAR) * (1 - ease(0.005, 0.045, phase) + ease(0.08, 0.24, phase))
 /** The lean from upright, in radians, so that the ladder always lies on the roof edge. */
 export const leanAt = (phase: number) => atan2(outAt(phase), EDGE)
 /** Along the ladder from its feet to the roof edge, in feet. */
@@ -49,4 +49,9 @@ export const rungAt = (limb: (typeof LIMBS)[number], phase: number) => {
     rung += 2 * ease(START + move * each, START + (move + 0.9) * each, phase)
   }
   return rung
+}
+/** How far a hand or boot is taken away from the rungs on its way up, in the units of the model. */
+export const awayAt = (limb: (typeof LIMBS)[number], phase: number) => {
+  const on = (rungAt(limb, phase) - FIRST[limb]) % 2
+  return 0.016 * sqrt(sqrt(max(0, on * (2 - on))))
 }

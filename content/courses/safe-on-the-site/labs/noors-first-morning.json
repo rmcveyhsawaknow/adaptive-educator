@@ -4,7 +4,7 @@
   "minutes": 24,
   "title": "Noor’s first morning",
   "summary": "Tag a bad ladder and set up a good one, label a bottle with the help of the data sheet, and bring a heavy crate to the shed.",
-  "sources": ["ladders", "ladder-card", "hazcom", "sheet-card", "heavy", "pushing"],
+  "sources": ["ladders", "ladder-card", "hazcom", "sheet-card", "heavy", "pushing", "hand-truck"],
   "guidance": ["guided", "hinted", "independent"],
   "skills": [
     "practical.safety.work-at-height",
@@ -12,7 +12,7 @@
     "practical.safety.move-loads"
   ],
   "difficulty": 1.7,
-  "goal": "Three jobs wait for you before the crew can start. The large ladder on its own stand is there to be looked at.\n\n1. *The ladder.* Look at both ladders. One is broken: mark it, and leave it alone. Set up the other one. From its feet to the edge of the roof it is 18 feet long. When you are done, its angle is right, it goes on for at least 3 feet above the edge, both hooks are locked, and the top is tied.\n2. *The glue.* Find out in the data sheet what to do when glue gets into an eye, and how to store the glue. Then label the small bottle for the crew.\n3. *The crate.* Weigh it. Clear the way. Bring it to the shed on the hand truck.\n\nNobody climbs here. On a real site, a trained person sets up the ladder with you.",
+  "goal": "Three jobs wait for you before the crew can start. The large ladder on its own stand is there to be looked at.\n\n1. *The ladder.* Look at both ladders. One is broken: mark it, and leave it alone. Set up the other one. From its feet to the edge of the roof it is 18 feet long. When you are done, its angle is right, it goes on for at least 3 feet above the edge, both hooks are locked, and the top is tied.\n2. *The glue.* Find out in the data sheet what to do when glue gets into an eye, and how to store the glue. Then label the small bottle for the crew.\n3. *The crate.* Nobody knows its weight. So Omar helps you to move it onto the floor scale and onto the hand truck. Weigh it, clear the way, and bring it to the shed.\n\nYou stay on the ground. A trained person stands on the roof and ties the top when you say so. On a real site, a trained person also sets up the ladder with you.",
   "materials": [
     {
       "id": "model",
@@ -186,8 +186,8 @@
           "check": {
             "type": "range",
             "property": "foot-out",
-            "min": 4.5,
-            "max": 4.5,
+            "min": 4.25,
+            "max": 4.75,
             "unit": "ft"
           },
           "hint": "Take a quarter of 18 feet.",
@@ -226,7 +226,7 @@
         },
         {
           "id": "tie",
-          "instruction": "Tie the top.",
+          "instruction": "Have the top tied.",
           "action": "set",
           "target": "ladder-b",
           "check": {
@@ -253,8 +253,8 @@
               "check": {
                 "type": "range",
                 "property": "foot-out",
-                "min": 4.5,
-                "max": 4.5,
+                "min": 4.25,
+                "max": 4.75,
                 "unit": "ft"
               },
               "feedback": "The feet do not stand at a quarter of the working length."
@@ -345,6 +345,27 @@
           "feedback": "Which section is about use and storage?"
         },
         {
+          "id": "read-storage",
+          "instruction": "Read how the glue is stored.",
+          "action": "inspect",
+          "target": "sheet",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look closely at the sheet.",
+          "given": [
+            {
+              "target": "sheet",
+              "check": {
+                "type": "equals",
+                "property": "section",
+                "value": 7
+              },
+              "feedback": "Open the section about use and storage first."
+            }
+          ]
+        },
+        {
           "id": "label",
           "instruction": "Label the small bottle for the crew.",
           "action": "set",
@@ -378,7 +399,7 @@
             "max": 70,
             "unit": "lb"
           },
-          "hint": "Use the floor scale. Then compare it with 50 pounds.",
+          "hint": "Omar helps you to put it on the floor scale. Then compare it with 50 pounds.",
           "feedback": "Put the crate on the floor scale."
         },
         {
@@ -404,7 +425,7 @@
           "check": {
             "type": "done"
           },
-          "hint": "It weighs more than 50 pounds. So the wheels carry it."
+          "hint": "It weighs more than 50 pounds. So Omar tips it a little, and you push the plate under it."
         },
         {
           "id": "strap",
@@ -462,13 +483,13 @@
       "id": "loose-crate",
       "name": "Moving a crate that is not strapped on",
       "severity": "danger",
-      "teaching": "The crate can slide off the truck and hit your legs. Strap it on first.",
+      "teaching": "The crate can slip off the truck and hit your legs. Strap it on first.",
       "rule": {
         "type": "require-before",
         "step": "strap",
         "before": "deliver"
       },
-      "sources": ["pushing"]
+      "sources": ["hand-truck"]
     },
     {
       "id": "blocked-way",
