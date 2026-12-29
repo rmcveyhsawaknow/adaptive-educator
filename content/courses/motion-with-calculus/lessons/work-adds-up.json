@@ -46,7 +46,7 @@
           "options": [
             {
               "id": "a",
-              "text": "the sum of all forces on the thing"
+              "text": "the net force on the thing"
             },
             {
               "id": "b",
@@ -66,7 +66,7 @@
               "cost": 0.25
             }
           ],
-          "explanation": "All forces *on* the thing are added, with their directions.",
+          "explanation": "It is the sum of all forces *on* the thing, with their directions.",
           "difficulty": 1.9
         },
         {
@@ -127,7 +127,7 @@
       "title": "Work turns into speed",
       "tex": "W = \\int_{x_1}^{x_2} F\\,dx = \\frac{1}{2}mv_2^2 - \\frac{1}{2}mv_1^2",
       "spoken": "W is the integral of F from x 1 to x 2. It equals one half m v 2 squared minus one half m v 1 squared.",
-      "body": "Here *F* is the sum of all forces along the way. The work of all forces together is the change of **kinetic energy**, $\\frac{1}{2}mv^2$. So you can find a speed without knowing the time.",
+      "body": "Here *F* is the net force along the way. The work of all forces together is the change of **kinetic energy**, $\\frac{1}{2}mv^2$. So you can find a speed without knowing the time.",
       "sources": ["work"]
     },
     {
@@ -311,26 +311,26 @@
           "id": "brake-hard",
           "type": "numeric",
           "skills": ["science.physics.work-energy"],
-          "prompt": "A cyclist rides at a steady 10 m/s. Drag and rolling take 25 N. The road then gets steeper, and holds the bike back with 15 N more. Which power is needed for the same speed, in watts?",
-          "answer": 400,
+          "prompt": "A cyclist rides at 10 m/s, and drag is 25 N. Drag goes with the square of the speed. Which power do they need for 20 m/s, in watts? Leave out all other forces.",
+          "answer": 2000,
           "unit": "W",
           "hints": [
             {
-              "text": "At a steady speed, the push is as large as all that holds the bike back.",
+              "text": "Find the drag at 20 m/s first. Then use P = F · v.",
               "cost": 0.25
             }
           ],
-          "explanation": "(25 + 15) × 10 = 400.",
+          "explanation": "Drag is 4 × 25 = 100 N. 100 × 20 = 2,000. That is more than a person can hold for long.",
           "difficulty": 2.9,
           "sources": ["work"],
           "mistakes": [
             {
-              "answer": 250,
-              "feedback": "This was before the hill."
+              "answer": 1000,
+              "feedback": "The speed is twice as high, too."
             },
             {
-              "answer": 150,
-              "feedback": "This is only the extra part."
+              "answer": 500,
+              "feedback": "Twice the speed gives four times the drag."
             }
           ]
         }

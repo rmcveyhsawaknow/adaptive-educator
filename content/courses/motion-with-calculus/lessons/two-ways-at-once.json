@@ -51,7 +51,7 @@
             },
             {
               "id": "b",
-              "text": "the change of place"
+              "text": "the displacement"
             },
             {
               "id": "c",
@@ -107,8 +107,8 @@
       "id": "parts",
       "type": "text",
       "title": "One vector, two easy problems",
-      "body": "A place in a plane has two numbers, *x* and *y*. Put them together, and you have a **vector** that depends on time. The nice part: you can take the derivative of each number *on its own*. So one hard motion turns into two easy ones. The size of a vector comes from its parts: $v = \\sqrt{v_x^2 + v_y^2}$.",
-      "sources": ["kinematics"]
+      "body": "A position in a plane has two numbers, *x* and *y*. Put them together, and you have a **vector** that depends on time. The nice part: you can take the derivative of each number *on its own*. So one hard motion turns into two easy ones. The size of a vector comes from its parts: $v = \\sqrt{v_x^2 + v_y^2}$.",
+      "sources": ["two-directions"]
     },
     {
       "id": "throw",
@@ -118,7 +118,8 @@
         "src": "media/throw.svg",
         "alt": "The arch of a thrown ball. At the start, one arrow points across and one up. At the top there is only the one across. At the end, one points across, one down."
       },
-      "body": "Without air, a thrown ball has only one acceleration: 9.8 m/s² *downward*. So the speed across never changes, and the speed up gets smaller by 9.8 m/s in each second."
+      "body": "Without air, a thrown ball has only one acceleration: 9.8 m/s² *downward*. So the speed across never changes, and the speed up gets smaller by 9.8 m/s in each second.",
+      "sources": ["two-directions"]
     },
     {
       "id": "worked",
@@ -197,7 +198,7 @@
           "id": "throw-hard",
           "type": "numeric",
           "skills": ["science.physics.motion-calculus"],
-          "prompt": "A drone has the place $x = 3t^2$ and $y = 4t^2$, in meters. How large is its acceleration, in m/s²?",
+          "prompt": "A drone has the position $x = 3t^2$ and $y = 4t^2$, in meters. How large is its acceleration, in m/s²?",
           "answer": 10,
           "unit": "m/s²",
           "hints": [
@@ -229,7 +230,8 @@
         "src": "media/circle.svg",
         "alt": "A ball at four places of a circle. At each place, a blue arrow for the velocity runs along the circle, and a red one for the acceleration points to the middle."
       },
-      "body": "Now let something go around a circle at a *steady* speed. Its velocity is a vector, and its direction keeps changing. So there is an acceleration, even though the speed stays the same. It points to the middle of the circle."
+      "body": "Now let something go around a circle at a *steady* speed. Its velocity is a vector, and its direction keeps changing. So there is an acceleration, even though the speed stays the same. It points to the middle of the circle.",
+      "sources": ["circular"]
     },
     {
       "id": "circle-math",
@@ -237,7 +239,8 @@
       "title": "Where the formula comes from",
       "tex": "x = r\\cos(\\omega t) \\;\\Rightarrow\\; \\frac{d^2x}{dt^2} = -\\omega^2 x \\qquad a = \\omega^2 r = \\frac{v^2}{r}",
       "spoken": "x is r times the cosine of omega t. Its second derivative is minus omega squared times x. So a is omega squared r, or v squared over r.",
-      "body": "ω, the small Greek letter omega, tells how many radians it turns in a second. A full turn is 2π radians, and $v = \\omega r$. Take the derivative of *x* twice, and of *y* as well. Both come out as −ω² times the place. The minus sign says: back to the middle."
+      "body": "ω, the small Greek letter omega, tells how many radians it turns in a second. A full turn is 2π radians, and $v = \\omega r$. Take the derivative of *x* twice, and of *y* as well. Both come out as −ω² times the position. The minus sign says: back to the middle.",
+      "sources": ["circular"]
     },
     {
       "id": "curve-check",
@@ -304,31 +307,31 @@
           "id": "curve-hard",
           "type": "choice",
           "skills": ["science.physics.motion-calculus"],
-          "prompt": "A driver takes the same curve twice as fast. By how much does the acceleration change?",
+          "prompt": "A driver goes twice as fast, through a curve with *half* the radius. By how much does the acceleration grow?",
           "options": [
             {
               "id": "a",
-              "text": "It is twice as large.",
-              "feedback": "The speed is squared in the formula."
+              "text": "It is 4 times as large.",
+              "feedback": "This is only from the speed. The radius counts, too."
             },
             {
               "id": "b",
-              "text": "It is the same, because the curve is the same.",
-              "feedback": "The speed counts as well."
+              "text": "It is the same, because the two changes cancel.",
+              "feedback": "Both make it larger."
             },
             {
               "id": "c",
-              "text": "It is four times as large."
+              "text": "It is 8 times as large."
             }
           ],
           "answer": "c",
           "hints": [
             {
-              "text": "What does the square do to a factor of 2?",
+              "text": "Look at each change on its own. Then multiply.",
               "cost": 0.25
             }
           ],
-          "explanation": "a = v² ÷ r. Twice the speed gives 2² = 4 times the acceleration.",
+          "explanation": "a = v² ÷ r. The speed gives 2² = 4, and half the radius gives 2 more. 4 × 2 = 8.",
           "difficulty": 2.9
         }
       ]

@@ -31,7 +31,7 @@
         },
         {
           "answer": 8,
-          "feedback": "This is the place at 2 s."
+          "feedback": "This is the position at 2 s."
         },
         {
           "answer": 0,
@@ -70,46 +70,41 @@
       ]
     },
     {
-      "id": "check-curve",
-      "type": "choice",
+      "id": "check-river",
+      "type": "numeric",
       "skills": ["science.physics.motion-calculus"],
-      "prompt": "A plane flies a wide turn at a steady speed. What is true?",
-      "options": [
-        {
-          "id": "a",
-          "text": "It has no acceleration, because its speed stays the same.",
-          "feedback": "The direction of the velocity changes."
-        },
-        {
-          "id": "b",
-          "text": "It has an acceleration toward the inside of the turn."
-        },
-        {
-          "id": "c",
-          "text": "It has an acceleration forward, along its path.",
-          "feedback": "Then its speed would grow."
-        }
-      ],
-      "answer": "b",
+      "prompt": "A boat heads straight across a river at 4 m/s. The water carries it along the river at 3 m/s. How fast does it move over the ground, in m/s?",
+      "answer": 5,
+      "unit": "m/s",
       "hints": [
         {
-          "text": "Is velocity only a number?",
+          "text": "Draw the two parts as arrows. Which triangle do you get?",
           "cost": 0.25
         }
       ],
-      "explanation": "The velocity changes its direction, so there is an acceleration, v² ÷ r, toward the middle.",
-      "difficulty": 1.9
+      "explanation": "The two parts stand at a right angle. √(16 + 9) = 5.",
+      "difficulty": 1.9,
+      "mistakes": [
+        {
+          "answer": 7,
+          "feedback": "The parts stand at a right angle. Do not just add them."
+        },
+        {
+          "answer": 1,
+          "feedback": "The water pushes to the side, and not against the boat."
+        }
+      ]
     },
     {
       "id": "check-drag",
       "type": "numeric",
       "skills": ["science.physics.work-energy"],
-      "prompt": "A drop of 2 grams falls through oil. The oil holds it back with $F = 0.04v$, in N, with *v* in m/s. What is its terminal speed, in m/s? Take 10 m/s² for gravity here.",
+      "prompt": "A drop of 2 grams falls through oil. The oil holds it back with $F = 0.04v$, in N, with *v* in m/s. What is its terminal speed, in m/s? Take 10 m/s² for gravity here, and leave out the lift of the oil.",
       "answer": 0.5,
       "unit": "m/s",
       "hints": [
         {
-          "text": "When is the sum of the forces 0?",
+          "text": "When is the net force 0?",
           "cost": 0.25
         }
       ],
@@ -165,7 +160,7 @@
         },
         {
           "id": "b",
-          "text": "It is negative, and a longer path makes it larger."
+          "text": "It takes energy out, and more on a longer path."
         },
         {
           "id": "c",
@@ -292,7 +287,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "In the hit, momentum stays the same, but energy does not. In the swing, it is the other way around.",
+      "explanation": "In the hit, momentum stays the same, but kinetic energy does not. In the swing, *K* + *U* stays the same, but momentum does not.",
       "difficulty": 2.9,
       "sources": ["collisions", "potential"]
     },
@@ -368,7 +363,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "r = 7,000 km. 398,600 ÷ 7,000 = 56.9. The root is 7.55.",
+      "explanation": "r = 7,000 km. 398,600 ÷ 7,000 = 56.9. The root is 7.546.",
       "difficulty": 2.9,
       "sources": ["celestial", "earth"],
       "mistakes": [
@@ -388,36 +383,35 @@
       "tolerance": 0.06
     },
     {
-      "id": "check-sink",
-      "type": "choice",
+      "id": "check-raise",
+      "type": "numeric",
       "skills": ["science.physics.momentum-rotation"],
-      "prompt": "Over a few years, drag from thin air lowers a satellite on a circle. How do its energies change?",
-      "options": [
-        {
-          "id": "a",
-          "text": "K grows, U falls, and their sum falls."
-        },
-        {
-          "id": "b",
-          "text": "K falls, U falls, and their sum falls.",
-          "feedback": "What does a smaller radius do to the speed?"
-        },
-        {
-          "id": "c",
-          "text": "K grows, U falls, and their sum stays the same.",
-          "feedback": "Drag takes energy out."
-        }
-      ],
-      "answer": "a",
+      "prompt": "A satellite moves on a circle with 12 GJ of kinetic energy. A rocket shall bring it to a circle with twice the radius. How much energy does this take, in GJ?",
+      "answer": 6,
+      "unit": "GJ",
       "hints": [
         {
-          "text": "Which orbit is faster, a low or a high one?",
+          "text": "On a circle, the total energy is as large as K, but negative. What does twice the radius do to it?",
           "cost": 0.25
         }
       ],
-      "explanation": "Lower orbits are faster, so K grows. U falls by twice as much. The sum falls.",
+      "explanation": "The total energy is −12 GJ now. With twice the radius, it is half of that, −6 GJ. The difference is 6 GJ.",
       "difficulty": 3.4,
-      "sources": ["celestial", "orbits"]
+      "sources": ["celestial"],
+      "mistakes": [
+        {
+          "answer": 12,
+          "feedback": "This would be enough to leave the Earth for good."
+        },
+        {
+          "answer": -6,
+          "feedback": "K falls by 6 GJ. But U grows by more, so energy must go in."
+        },
+        {
+          "answer": 24,
+          "feedback": "The new circle has half the total energy, and not twice."
+        }
+      ]
     },
     {
       "id": "check-model",

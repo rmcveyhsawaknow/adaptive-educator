@@ -107,7 +107,7 @@
       "id": "newton",
       "type": "text",
       "title": "From forces to motion",
-      "body": "Newton’s second law: $F = m \\cdot a$, where *F* is the sum of all forces. Draw the thing on its own, with an arrow for each force on it. This is a **free-body diagram**. Add the forces in each direction. Then divide by the mass, and you have the acceleration. From there on, you know the way: areas give speed and place.",
+      "body": "Newton’s second law: $F = m \\cdot a$, where *F* is the sum of all forces, with their directions. It is called the **net force**. Draw the thing on its own, with an arrow for each force on it. This is a **free-body diagram**. Add the forces in each direction. Then divide by the mass, and you have the acceleration. From there on, you know the way: areas give speed and place.",
       "sources": ["second-law"]
     },
     {
@@ -167,7 +167,7 @@
         "unit": "m/s²",
         "hints": [
           {
-            "text": "What is the sum of the forces?",
+            "text": "What is the net force?",
             "cost": 0.25
           }
         ],
@@ -193,7 +193,7 @@
           "id": "drag-easy",
           "type": "choice",
           "skills": ["science.physics.work-energy"],
-          "prompt": "A skydiver falls at a steady 56 m/s. How large is the sum of the forces on them?",
+          "prompt": "A skydiver falls at a steady 56 m/s. How large is the net force on them?",
           "options": [
             {
               "id": "a",
@@ -353,10 +353,47 @@
       ]
     },
     {
+      "id": "what-if",
+      "type": "check",
+      "title": "What if?",
+      "item": {
+        "id": "open-chute",
+        "type": "choice",
+        "skills": ["science.physics.work-energy"],
+        "prompt": "A skydiver falls at a steady 56 m/s. What if the parachute opens now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The skydiver moves up for a moment.",
+            "feedback": "They get slower. But they still move down."
+          },
+          {
+            "id": "b",
+            "text": "The speed stays the same, because the weight stays the same.",
+            "feedback": "The drag has changed."
+          },
+          {
+            "id": "c",
+            "text": "Drag is larger than the weight, so the fall gets slower."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which of the two forces changes when the chute opens?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The net force points up now. The speed falls, and drag with it, until both forces are equal again. This is a new, much lower terminal speed.",
+        "difficulty": 2.4,
+        "sources": ["falling"]
+      }
+    },
+    {
       "id": "recap",
       "type": "text",
       "title": "What to keep",
-      "body": "- Add up all forces, and divide by the mass. This gives the acceleration.\n- When a force depends on the speed, you get a differential equation.\n- At the terminal speed, drag and weight cancel.\n- Small steps solve almost any such equation."
+      "body": "- Divide the net force by the mass. This gives the acceleration.\n- When a force depends on the speed, you get a differential equation.\n- At the terminal speed, drag and weight cancel.\n- Small steps solve almost any such equation."
     }
   ]
 }

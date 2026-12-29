@@ -11,7 +11,7 @@
       "id": "hook",
       "type": "text",
       "title": "A ride in one formula",
-      "body": "An elevator starts so gently that your coffee stays in the cup. It rushes up, slows down, and stops exactly at the floor. Somebody wrote one short formula for this ride. What can you read from it?"
+      "body": "An elevator sets off, rushes up, slows down, and stops exactly at the right floor. Somebody wrote one short formula for this ride. What can you read from it?"
     },
     {
       "id": "height",
@@ -21,7 +21,7 @@
         "src": "media/elevator-height.svg",
         "alt": "A curve of height over 8 s. It starts flat, is steepest at 4 s and 16 m, and is flat again at 32 m. A dashed line touches it at 4 s, slope 6 m/s."
       },
-      "body": "This ride follows $y = 1.5t^2 - 0.125t^3$, with *y* in meters and *t* in seconds. The numbers are made up. How fast is the elevator at 4 s? Look at how steep the curve is there. The slope of the line that touches the curve is the **velocity**."
+      "body": "This ride follows $y = 1.5t^2 - 0.125t^3$, with *y* in meters and *t* in seconds. The numbers are made up. How fast is the elevator at 4 s? Look at how steep the curve is there. The slope of the line that touches the curve is the **velocity**. The height is the elevator’s **position**, the place where it is."
     },
     {
       "id": "derivatives",
@@ -29,7 +29,7 @@
       "title": "Two derivatives",
       "tex": "v = \\frac{dy}{dt} \\qquad a = \\frac{dv}{dt}",
       "spoken": "v is the derivative of y with respect to t. a is the derivative of v with respect to t.",
-      "body": "Velocity is the derivative of the place. **Acceleration** is the derivative of the velocity. For powers of *t*, the rule is short: $t^n$ turns into $n \\cdot t^{n-1}$.",
+      "body": "Velocity is the derivative of the position. **Acceleration** is the derivative of the velocity. For powers of *t*, the rule is short: $t^n$ turns into $n \\cdot t^{n-1}$.",
       "sources": ["kinematics"]
     },
     {
@@ -52,29 +52,29 @@
         "id": "slope-now",
         "type": "numeric",
         "skills": ["science.physics.motion-calculus"],
-        "prompt": "A cart rolls down a track. Its place is $x = 4t^2 + 3$, in meters. How fast is it at 2 s, in m/s?",
-        "answer": 16,
+        "prompt": "A cart rolls down a track. Its position is $x = 2t^2 + 5$, in meters. How fast is it at 3 s, in m/s?",
+        "answer": 12,
         "unit": "m/s",
         "hints": [
           {
-            "text": "Take the derivative first. What happens to the 3?",
+            "text": "Take the derivative first. What happens to the 5?",
             "cost": 0.25
           }
         ],
-        "explanation": "v = 8t, and 8 × 2 = 16.",
+        "explanation": "v = 4t, and 4 × 3 = 12.",
         "difficulty": 2.4,
         "mistakes": [
           {
-            "answer": 19,
-            "feedback": "This is the place at 2 s. Take the derivative first."
+            "answer": 23,
+            "feedback": "This is the position at 3 s. Take the derivative first."
           },
           {
-            "answer": 8,
-            "feedback": "This is the acceleration. The speed is 8 times t."
+            "answer": 4,
+            "feedback": "This is the acceleration. The speed is 4 times t."
           },
           {
-            "answer": 11,
-            "feedback": "The 3 does not change with time. So its derivative is 0."
+            "answer": 17,
+            "feedback": "The 5 does not change with time. So its derivative is 0."
           }
         ]
       },
@@ -83,7 +83,7 @@
           "id": "slope-easy",
           "type": "choice",
           "skills": ["science.physics.motion-calculus"],
-          "prompt": "On a graph of place over time, the curve gets flatter and flatter. What does the cart do?",
+          "prompt": "On a graph of position over time, the curve gets flatter and flatter. What does the cart do?",
           "options": [
             {
               "id": "a",
@@ -146,7 +146,7 @@
         "src": "media/elevator-speed.svg",
         "alt": "A curve of speed over 8 s. It rises from 0 to 6 m/s at 4 s, where its slope is 0, and falls to 0 again. The area under it is 32 m."
       },
-      "body": "Now go back. In a very short time, the elevator moves by speed × time. On this graph, that is a thin strip under the curve. Add all strips, and you have the whole way. So the *area* under the velocity is the change of place. Such a sum of tiny strips is an **integral**.",
+      "body": "Now go back. In a very short time, the elevator moves by speed × time. On this graph, that is a thin strip under the curve. Add all strips, and you have the whole way. So the *area* under the velocity is the change of position, the **displacement**. Such a sum of tiny strips is an **integral**.",
       "sources": ["kinematics"]
     },
     {
@@ -154,8 +154,8 @@
       "type": "math",
       "title": "The way back",
       "tex": "\\Delta x = \\int_{t_1}^{t_2} v\\,dt \\qquad \\Delta v = \\int_{t_1}^{t_2} a\\,dt",
-      "spoken": "The change of place is the integral of v from t 1 to t 2. The change of velocity is the integral of a from t 1 to t 2.",
-      "body": "For powers, go backward: $\\int t^n\\,dt = \\frac{t^{n+1}}{n+1}$. The area gives only the *change*. To know the place itself, you also need the place at the start. An area below the axis counts as negative: there, the thing moves back.",
+      "spoken": "The displacement is the integral of v from t 1 to t 2. The change of velocity is the integral of a from t 1 to t 2.",
+      "body": "For powers, go backward: $\\int t^n\\,dt = \\frac{t^{n+1}}{n+1}$. The area gives only the *change*. To know the position itself, you also need the position at the start. An area below the axis counts as negative: there, the thing moves back.",
       "sources": ["kinematics"]
     },
     {
@@ -164,7 +164,7 @@
       "problem": "A bus starts from rest. For 6 s its acceleration is $a = 0.5t$, in m/s². How far does it get?",
       "work": [
         "*Velocity:* $v = \\frac{0.5t^2}{2} = 0.25t^2$. At the start it is 0, so nothing is added.",
-        "*Place:* $x = \\frac{0.25t^3}{3}$.",
+        "*Position:* $x = \\frac{0.25t^3}{3}$.",
         "At 6 s: 0.25 × 216 ÷ 3 = 18."
       ],
       "answer": "18 m."
@@ -200,7 +200,7 @@
             "cost": 0.25
           }
         ],
-        "explanation": "12 m forward and 12 m back: the change of place is 0. The path itself was 24 m long.",
+        "explanation": "12 m forward and 12 m back: the displacement is 0. The path itself was 24 m long.",
         "difficulty": 2.4
       },
       "others": [
@@ -259,10 +259,46 @@
       ]
     },
     {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-start",
+        "type": "choice",
+        "skills": ["science.physics.motion-calculus"],
+        "prompt": "You know the velocity of a ship at each moment of its trip. *Why* can you still not tell where it is?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Velocity says nothing about the direction.",
+            "feedback": "It does: the sign or the vector tells it."
+          },
+          {
+            "id": "b",
+            "text": "The area gives only how far it is from its start."
+          },
+          {
+            "id": "c",
+            "text": "Velocities cannot be added up.",
+            "feedback": "In thin strips, they can."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does an integral from one time to another give?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You also need to know where the ship was at the start.",
+        "difficulty": 2.4
+      }
+    },
+    {
       "id": "recap",
       "type": "text",
       "title": "What to keep",
-      "body": "- The derivative of the place is the velocity. The derivative of the velocity is the acceleration.\n- The area under the velocity is the change of place.\n- The area under the acceleration is the change of velocity.\n- An area gives a *change*. Add what was there at the start."
+      "body": "- The derivative of the position is the velocity. The derivative of the velocity is the acceleration.\n- The area under the velocity is the displacement.\n- The area under the acceleration is the change of velocity.\n- An area gives a *change*. Add what was there at the start."
     }
   ]
 }
