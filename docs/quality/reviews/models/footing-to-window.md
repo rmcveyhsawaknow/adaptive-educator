@@ -13,7 +13,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - [x] The text of every step matches its source, and the picture shows what the text says. Step 1 needs the transparent view, as the lesson uses it
 - [x] Every fact, number, setting and reading was checked. The sizes of the slab, the wall and the frost are an example, as `simplifies` says
 - [x] Every quote is on its page, word for word. Through a reader that works from copies of the pages
-- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. Compared with the written descriptions in the sources and by the numbers in the script, not with a drawing side by side
+- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. The owner was shown pictures of the model, whole and cut open, with links to the pictures named below, and answered on 2026-12-29 that they match. The agents compared written descriptions only.
 - [x] Each part moves the right way, and in the right order. From the numbers, the test and still pictures, not by watching it run
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see
@@ -23,6 +23,8 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 | Picture or drawing                                                                                                                                                                                                               | What was compared                                                               |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| [Foundation Handbook: Figure 4-12 or 4-14, slab with a concrete stem wall](https://foundationhandbook.ornl.gov/handbook/section4-2.shtml), by the owner                                                                          | Shape and place of the parts                                                    |
+| [PNNL guide: drawings of a flashed window](https://basc.pnnl.gov/resource-guides/fully-flashed-window-and-door-openings), by the owner                                                                                           | Shape and place of the parts                                                    |
 | [Foundation Design Handbook: Slab-on-grade](https://foundationhandbook.ornl.gov/handbook/section4-4.shtml), text only                                                                                                            | Gravel, plastic sheet, gap beside the slab, height of the wood above the ground |
 | [How It Works: Frost Heave](https://www.finehomebuilding.com/project-guides/decks/how-it-works-frost-heave), text only                                                                                                           | Footing below the frost                                                         |
 | [How To Reinforce Concrete Slab on Ground](https://www.forconstructionpros.com/concrete/equipment-products/rebar-accessories-equipment/article/10116892/how-to-reinforce-concrete-slab-on-ground-to-control-cracking), text only | Place of the steel in a slab of 4 inches, chairs                                |
@@ -43,9 +45,11 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 ## Not checked
 
 - Nobody who builds houses has looked at the model.
-- The drawings and photos in the sources could not be seen, only their text.
+- No agent has seen the drawings and photos in the sources, only their text. The comparison with the pictures is the owner's alone.
 - The model was not watched while it runs, and not used on a phone or with a screen reader.
 
 ## Later changes
 
 - 2026-12-29: the model was renamed from `slab-and-window`, because a room has that name. Its fingerprint was 421bad8d108dd15b at the review. Shapes, words and pictures are the same.
+- 2026-12-29: the point about a named picture was opened again on the word of the quality team. The model did not change.
+- 2026-12-29: the owner answered "Matches" in the photo check of this fingerprint. The model did not change.

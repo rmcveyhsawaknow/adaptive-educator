@@ -1,0 +1,700 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "body-and-organs",
+  "name": "Body and organs",
+  "kind": "living",
+  "person": true,
+  "summary": "A grown man, standing, about 1.7 meters tall and shown at a smaller size. Take off the skin and the bones to see where his organs lie, and take off the large organs to see what is behind them.",
+  "cut": {
+    "axis": "z",
+    "at": 0.029,
+    "keeps": -1,
+    "removes": "the front half of the skin and the clothes"
+  },
+  "tilt": 0.05,
+  "layers": [
+    {
+      "id": "bones-and-organs",
+      "name": "Bones and organs",
+      "hides": ["skin", "clothes", "hair", "eyes"]
+    },
+    {
+      "id": "organs",
+      "name": "Organs",
+      "hides": ["skull", "ribs", "shoulder-bones", "arm-bones", "leg-bones", "diaphragm"]
+    },
+    {
+      "id": "deep-organs",
+      "name": "Deep organs",
+      "hides": ["cerebrum", "lungs", "heart", "liver", "stomach", "small-bowel", "large-bowel"]
+    }
+  ],
+  "groups": [
+    {
+      "id": "outside",
+      "name": "Outside"
+    },
+    {
+      "id": "bone",
+      "name": "Bones"
+    },
+    {
+      "id": "nerves",
+      "name": "Brain"
+    },
+    {
+      "id": "breathing",
+      "name": "Breathing"
+    },
+    {
+      "id": "blood",
+      "name": "Heart and vessels"
+    },
+    {
+      "id": "digestion",
+      "name": "Digestion"
+    },
+    {
+      "id": "urine",
+      "name": "Kidneys and bladder"
+    },
+    {
+      "id": "others",
+      "name": "Spleen and glands"
+    }
+  ],
+  "parts": [
+    {
+      "id": "skin",
+      "name": "Skin",
+      "about": "The outer layer over the whole body. Here it is one thin wall. The clothes cover part of it.",
+      "layer": "shell",
+      "group": "outside",
+      "sources": ["bodyparts3d"]
+    },
+    {
+      "id": "clothes",
+      "name": "Sportswear",
+      "about": "A blue top without sleeves and shorts that reach to the middle of the thighs.",
+      "layer": "shell",
+      "group": "outside"
+    },
+    {
+      "id": "hair",
+      "name": "Hair",
+      "about": "Short dark hair and eyebrows.",
+      "layer": "shell",
+      "group": "outside"
+    },
+    {
+      "id": "eyes",
+      "name": "Eyes",
+      "about": "Two white balls with a brown ring, the iris.",
+      "layer": "shell",
+      "group": "outside"
+    },
+    {
+      "id": "skull",
+      "name": "Skull and jaw",
+      "about": "The bones of the head, with the teeth. The bones around the brain are joined tightly.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-intro"]
+    },
+    {
+      "id": "spine",
+      "name": "Spine",
+      "about": "A column of bones, called vertebrae, with soft disks between them. It carries the head and the trunk.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-axial", "s-joints"]
+    },
+    {
+      "id": "ribs",
+      "name": "Ribs and breastbone",
+      "about": "Twelve curved bones on each side make a cage around the heart and the lungs. Springy cartilage ties most of them to the flat breastbone in front.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-axial", "s-joints", "s-intro"]
+    },
+    {
+      "id": "shoulder-bones",
+      "name": "Shoulder bones",
+      "about": "The two slim collarbones in front and the two flat shoulder blades on the back. Each shoulder blade has the shallow socket for an upper arm.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-app"]
+    },
+    {
+      "id": "pelvis",
+      "name": "Pelvis",
+      "about": "The two hip bones and the sacrum, the lower end of the spine between them. The bladder and the end of the bowel lie inside this ring.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-app", "s-axial", "o-bladder"]
+    },
+    {
+      "id": "arm-bones",
+      "name": "Arm bones",
+      "about": "The bones of the upper arms, the forearms and the hands.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-app"]
+    },
+    {
+      "id": "leg-bones",
+      "name": "Leg bones",
+      "about": "The thighbones, the kneecaps and the bones of the lower legs and the feet.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-app"]
+    },
+    {
+      "id": "cerebrum",
+      "name": "Large brain",
+      "about": "The largest part of the brain, with a folded surface. A deep cleft parts it into a left and a right half. Conscious thoughts and actions come from here. The large brain is also called the cerebrum.",
+      "layer": "inside",
+      "group": "nerves",
+      "sources": ["o-brain", "o-brain2"]
+    },
+    {
+      "id": "cerebellum",
+      "name": "Small brain",
+      "about": "It lies below the back of the large brain and coordinates movement. It is called the cerebellum.",
+      "layer": "inside",
+      "group": "nerves",
+      "sources": ["o-brain2"]
+    },
+    {
+      "id": "brain-stem",
+      "name": "Brain stem",
+      "about": "The stalk between the brain and the spinal cord. The nerve fibers that join the two pass through it, and it helps control breathing and the heart rate.",
+      "layer": "inside",
+      "group": "nerves",
+      "sources": ["o-brain", "o-brain2"]
+    },
+    {
+      "id": "voice-box",
+      "name": "Voice box",
+      "about": "Pieces of cartilage at the top of the windpipe, with the vocal cords inside. A flap above it helps keep food out of the airway. It is called the larynx.",
+      "layer": "inside",
+      "group": "breathing",
+      "sources": ["o-larynx"]
+    },
+    {
+      "id": "windpipe",
+      "name": "Windpipe and airways",
+      "about": "The windpipe runs down behind the breastbone and divides into two tubes, one for each lung. In the lungs these branch again and again. Cartilage keeps the windpipe open.",
+      "layer": "inside",
+      "group": "breathing",
+      "sources": ["o-larynx", "o-lungs"]
+    },
+    {
+      "id": "lungs",
+      "name": "Lungs",
+      "about": "The right lung has three parts, called lobes, and the left has two. The left one leaves room for the tip of the heart. Air gives oxygen to the blood here.",
+      "layer": "inside",
+      "group": "breathing",
+      "sources": ["o-lungs", "o-paths"]
+    },
+    {
+      "id": "diaphragm",
+      "name": "Diaphragm",
+      "about": "A thin dome of muscle below the lungs. It parts the chest from the belly and shortens and flattens when you breathe in, which gives the lungs more room.",
+      "layer": "inside",
+      "group": "breathing",
+      "sources": ["m-trunk", "o-breath"]
+    },
+    {
+      "id": "heart",
+      "name": "Heart",
+      "about": "A hollow muscle about the size of a fist. It lies between the lungs, with about two thirds of it on the left. It has four rooms, called chambers, and pumps the blood.",
+      "layer": "inside",
+      "group": "blood",
+      "sources": ["o-heart", "o-lungs"]
+    },
+    {
+      "id": "arteries",
+      "name": "Arteries",
+      "about": "Vessels that carry blood away from the heart. The large one that arches over the heart and runs down along the spine is the aorta. All other arteries that are red here branch from it. The short red vessels at the lungs are veins.",
+      "layer": "inside",
+      "group": "blood",
+      "sources": ["o-vessels", "o-paths"]
+    },
+    {
+      "id": "veins",
+      "name": "Veins",
+      "about": "Vessels that carry blood back to the heart. The two largest, from above and from below, end in the right side of the heart. They are drawn blue here, but the blood in them is dark red.",
+      "layer": "inside",
+      "group": "blood",
+      "sources": ["o-vessels", "o-paths"]
+    },
+    {
+      "id": "lung-arteries",
+      "name": "Lung arteries",
+      "about": "They carry blood with little oxygen from the heart to the lungs. That is why they are blue here although they are arteries.",
+      "layer": "inside",
+      "group": "blood",
+      "sources": ["o-vessels", "o-paths"]
+    },
+    {
+      "id": "lung-veins",
+      "name": "Lung veins",
+      "about": "Short vessels that bring blood full of oxygen from the lungs back to the left side of the heart. That is why they are red here although they are veins.",
+      "layer": "inside",
+      "group": "blood",
+      "sources": ["o-paths"]
+    },
+    {
+      "id": "portal-vein",
+      "name": "Portal vein and its branches",
+      "about": "It collects blood from the bowels and other organs of digestion and takes it to the liver, not straight to the heart. The blood brings nutrients from food.",
+      "layer": "inside",
+      "group": "blood",
+      "sources": ["o-helpers"]
+    },
+    {
+      "id": "gullet",
+      "name": "Gullet",
+      "about": "A soft tube of muscle behind the windpipe. It passes through an opening in the diaphragm and takes food to the stomach. It is called the esophagus.",
+      "layer": "inside",
+      "group": "digestion",
+      "sources": ["o-gullet"]
+    },
+    {
+      "id": "stomach",
+      "name": "Stomach",
+      "about": "A bag of muscle at the upper left of the belly. Food comes in from the gullet, is broken down with acid juice and goes on to the small bowel.",
+      "layer": "inside",
+      "group": "digestion",
+      "sources": ["o-stomach", "o-digest"]
+    },
+    {
+      "id": "small-bowel",
+      "name": "Small bowel",
+      "about": "A long, thin tube in many loops. It finishes breaking the food down and takes the nutrients into the blood. It is also called the small intestine.",
+      "layer": "inside",
+      "group": "digestion",
+      "sources": ["o-bowels"]
+    },
+    {
+      "id": "large-bowel",
+      "name": "Large bowel",
+      "about": "A wider tube that runs around the small bowel like a frame. It takes up water and salts. What is left leaves the body at its end. It is also called the large intestine.",
+      "layer": "inside",
+      "group": "digestion",
+      "sources": ["o-bowels"]
+    },
+    {
+      "id": "liver",
+      "name": "Liver",
+      "about": "The largest gland of the body, mostly on the right below the diaphragm. Among many other jobs it makes bile, which helps to digest fat, and stores nutrients.",
+      "layer": "inside",
+      "group": "digestion",
+      "sources": ["o-helpers", "o-digest"]
+    },
+    {
+      "id": "gallbladder",
+      "name": "Gallbladder",
+      "about": "A small pouch below the liver that stores bile until it is needed.",
+      "layer": "inside",
+      "group": "digestion",
+      "sources": ["o-helpers"]
+    },
+    {
+      "id": "pancreas",
+      "name": "Pancreas",
+      "about": "A long gland behind the stomach. It sends enzymes for digestion into the small bowel, and insulin into the blood.",
+      "layer": "inside",
+      "group": "digestion",
+      "sources": ["o-helpers", "o-pancreas"]
+    },
+    {
+      "id": "kidneys",
+      "name": "Kidneys",
+      "about": "Two bean-shaped organs at the back, one on each side of the spine. They filter waste out of the blood and make urine. The right one is often a little lower, because the liver lies above it.",
+      "layer": "inside",
+      "group": "urine",
+      "sources": ["o-kidneys"]
+    },
+    {
+      "id": "ureters",
+      "name": "Ureters",
+      "about": "Two thin tubes, each about 25 centimeters long. They carry urine from the kidneys to the bladder.",
+      "layer": "inside",
+      "group": "urine",
+      "sources": ["o-ureters"]
+    },
+    {
+      "id": "bladder",
+      "name": "Bladder",
+      "about": "A stretchy bag of muscle in the pelvis that stores urine. It is nearly empty here.",
+      "layer": "inside",
+      "group": "urine",
+      "sources": ["o-bladder"]
+    },
+    {
+      "id": "spleen",
+      "name": "Spleen",
+      "about": "It lies at the upper left of the belly, below the diaphragm and beside the stomach. It filters the blood, helps against germs and removes old red blood cells.",
+      "layer": "inside",
+      "group": "others",
+      "sources": ["o-spleen"]
+    },
+    {
+      "id": "adrenal-glands",
+      "name": "Adrenal glands",
+      "about": "A small gland near the top of each kidney. They make hormones, and some of these prepare the body for sudden stress.",
+      "layer": "inside",
+      "group": "others",
+      "sources": ["o-adrenal"]
+    }
+  ],
+  "facts": [
+    {
+      "text": "Left and right are always those of the person you look at. His liver is on his right, so you see it on your left.",
+      "sources": ["o-helpers"]
+    },
+    {
+      "text": "A normal adult heart pumps about 5 liters of blood every minute.",
+      "sources": ["o-beat"]
+    },
+    {
+      "text": "The diaphragm parts the trunk in two. The heart and the lungs lie above it. The liver, the stomach and the bowels lie below.",
+      "sources": ["m-trunk", "o-gullet"]
+    },
+    {
+      "text": "In an adult, each kidney is about 12 centimeters long, 6 wide and 3 thick.",
+      "sources": ["o-kidneys"]
+    }
+  ],
+  "simplifies": [
+    "This is one man with an invented face. The size, shape and place of organs differ from person to person, and they move a little with each breath.",
+    "The outer shape of the lungs is our own. It fills the room that the ribs, the diaphragm and the heart leave, so its edges, its tops and the clefts between the lobes are less exact.",
+    "The colors tell the organs apart. In a real body most are shades of red, brown and yellow. Blue vessels carry blood with little oxygen, but no blood is blue.",
+    "All muscles except the diaphragm are left out. So are nerves, the spinal cord, lymph nodes, fat, and the thin skins that hold the organs in place. In a real body no gaps are left.",
+    "The mouth, the throat and the thyroid gland are left out, so the gullet and the voice box begin without them.",
+    "Only the largest vessels are shown. They end at the neck, the shoulders and the groin, and in the lungs and the liver, where they would go on in smaller branches.",
+    "What has to do with reproduction is left out, and so are the tube that leads urine out of the bladder and the muscles that close the bottom of the pelvis.",
+    "A few small bones are left out, and the cartilage of ribs 8 to 10 is missing, so these ribs seem to end free.",
+    "On a slow device the folds of the brain, the loops of the small bowel and the single bones of the spine are smoothed into one shape each. The skull, the ribs and the other bones are coarse there too.",
+    "Nothing moves here. In life the heart beats, the lungs fill and the bowels push food along."
+  ],
+  "sources": [
+    {
+      "id": "s-intro",
+      "title": "Introduction to the Skeletal System",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/skeletal/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The fused bones of the cranium surround the brain to make it less vulnerable to injury.",
+        "Vertebrae surround and protect the spinal cord and bones of the rib cage help protect the heart and lungs of the thorax."
+      ]
+    },
+    {
+      "id": "s-joints",
+      "title": "Articulations",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/skeletal/articulations.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The sutures in the skull are examples of immovable joints.",
+        "The ribs connected to the sternum by costal cartilages are slightly movable joints connected by hyaline cartilage.",
+        "The joints between the vertebrae and the intervertebral disks are also of this type."
+      ]
+    },
+    {
+      "id": "s-axial",
+      "title": "Axial Skeleton (80 bones)",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/skeletal/divisions/axial.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Thoracic vertebrae (12)", "Sternum (1)", "Ribs (24)"]
+    },
+    {
+      "id": "s-app",
+      "title": "Appendicular Skeleton (126 bones)",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/skeletal/divisions/appendicular.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Clavicle (2)",
+        "Scapula (2)",
+        "Humerus (2)",
+        "Radius (2)",
+        "Carpals (16)",
+        "Metacarpals (10)",
+        "Phalanges (28)",
+        "Femur (2)"
+      ]
+    },
+    {
+      "id": "m-trunk",
+      "title": "Muscles of the Trunk",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/muscular/groups/trunk.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The diaphragm is a dome-shaped muscle that forms a partition between the thorax and the abdomen."
+      ]
+    },
+    {
+      "id": "o-brain",
+      "title": "The Central Nervous System",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/nervous/organization/cns.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The largest and most obvious portion of the brain is the cerebrum",
+        "All the ascending (sensory) and descending (motor) nerve fibers connecting the brain and spinal cord pass through the medulla."
+      ]
+    },
+    {
+      "id": "o-brain2",
+      "title": "Brain Basics: Know Your Brain",
+      "publisher": "National Institute of Neurological Disorders and Stroke",
+      "url": "https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-know-your-brain",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The cerebrum sits at the topmost part of the brain and is the source of conscious thoughts and actions.",
+        "The cerebellum coordinates movement and is involved in learned movements.",
+        "The hindbrain controls the body's vital functions such as respiration and heart rate."
+      ]
+    },
+    {
+      "id": "o-larynx",
+      "title": "Larynx & Trachea",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/respiratory/passages/larynx.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The trachea, commonly called the windpipe, is the main airway to the lungs.",
+        "The epiglottis acts like a trap door to keep food and other particles from entering the larynx.",
+        "The hyaline cartilage in the tracheal wall provides support and keeps the trachea from collapsing."
+      ]
+    },
+    {
+      "id": "o-lungs",
+      "title": "Bronchi, Bronchial Tree, & Lungs",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/respiratory/passages/bronchi.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "It is divided into three lobes",
+        "The left lung has two lobes.",
+        "They are separated from each other by the mediastinum, which contains the heart."
+      ]
+    },
+    {
+      "id": "o-heart",
+      "title": "Structure of the Heart",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/cardiovascular/heart/structure.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "shaped and sized roughly like a man's closed fist with two-thirds of the mass to the left of midline.",
+        "The internal cavity of the heart is divided into four chambers"
+      ]
+    },
+    {
+      "id": "o-vessels",
+      "title": "Classification & Structure of Blood Vessels",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/cardiovascular/blood/classification.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Arteries carry blood away from the heart.",
+        "Pulmonary arteries transport blood that has a low oxygen content from the right ventricle to the lungs.",
+        "Veins carry blood toward the heart."
+      ]
+    },
+    {
+      "id": "o-paths",
+      "title": "Circulatory Pathways",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/cardiovascular/blood/pathways.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Then it returns the oxygen-rich blood to the left atrium.",
+        "All systemic arteries are branches, either directly or indirectly, from the aorta.",
+        "until the blood reaches either the superior vena cava or inferior vena cava, which drain into the right atrium."
+      ]
+    },
+    {
+      "id": "o-gullet",
+      "title": "Pharynx & Esophagus",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/digestive/regions/pharynx.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "As it descends, it is posterior to the trachea and anterior to the vertebral column.",
+        "It passes through an opening in the diaphragm, called the esophageal hiatus, and then empties into the stomach."
+      ]
+    },
+    {
+      "id": "o-stomach",
+      "title": "Stomach",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/digestive/regions/stomach.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The stomach, which receives food from the esophagus, is located in the upper left quadrant of the abdomen.",
+        "Relaxation of the pyloric sphincter allows chyme to pass from the stomach into the small intestine."
+      ]
+    },
+    {
+      "id": "o-bowels",
+      "title": "Small & Large Intestine",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/digestive/regions/intestine.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The small intestine is divided into the duodenum, jejunum, and ileum.",
+        "The large intestine is larger in diameter than the small intestine.",
+        "Functions of the large intestine include the absorption of water and electrolytes"
+      ]
+    },
+    {
+      "id": "o-helpers",
+      "title": "Accessory Organs",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/digestive/regions/accessory.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "It is the largest gland in the body.",
+        "The principal function of the gallbladder is to serve as a storage reservoir for bile.",
+        "Blood that is rich in nutrients from the digestive tract is carried to the liver by the hepatic portal vein.",
+        "which secrete the hormones insulin and glucagon into the blood."
+      ]
+    },
+    {
+      "id": "o-pancreas",
+      "title": "Pancreas",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/endocrine/glands/pancreas.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "lies transversely along the posterior abdominal wall, posterior to the stomach, and extends from the region of the duodenum to the spleen."
+      ]
+    },
+    {
+      "id": "o-breath",
+      "title": "Mechanics of Ventilation",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/respiratory/mechanics.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["During inspiration, the diaphragm contracts and the thoracic cavity increases in volume."]
+    },
+    {
+      "id": "o-digest",
+      "title": "Your Digestive System & How it Works",
+      "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Glands in your stomach lining make stomach acid and enzymes that break down food.",
+        "Your liver makes a digestive juice called bile that helps digest fats and some vitamins.",
+        "Your liver stores, processes, and delivers nutrients to the rest of your body when needed."
+      ]
+    },
+    {
+      "id": "o-kidneys",
+      "title": "Kidneys",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/urinary/components/kidney.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The kidneys are the organs that filter the blood, remove the wastes, and excrete the wastes in the urine.",
+        "The right kidney usually is slightly lower than the left because the liver displaces it downward."
+      ]
+    },
+    {
+      "id": "o-ureters",
+      "title": "Ureters",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/urinary/components/ureters.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Each ureter is a small tube, about 25 cm long, that carries urine from the renal pelvis to the urinary bladder."
+      ]
+    },
+    {
+      "id": "o-bladder",
+      "title": "Urinary Bladder",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/urinary/components/bladder.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The urinary bladder is a temporary storage reservoir for urine.",
+        "It is located in the pelvic cavity, posterior to the symphysis pubis, and below the parietal peritoneum."
+      ]
+    },
+    {
+      "id": "o-spleen",
+      "title": "Spleen",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/lymphatic/components/spleen.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The spleen filters blood in much the way that the lymph nodes filter lymph.",
+        "The spleen, along with the liver, removes old and damaged erythrocytes from the circulating blood."
+      ]
+    },
+    {
+      "id": "o-adrenal",
+      "title": "Adrenal Gland",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/endocrine/glands/adrenal.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The adrenal, or suprarenal, gland is paired with one gland located near the upper portion of each kidney."
+      ]
+    },
+    {
+      "id": "o-beat",
+      "title": "The Heart",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/cardiovascular/heart/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["The normal adult heart pumps about 5 liters of blood every minute throughout life."]
+    },
+    {
+      "id": "bodyparts3d",
+      "title": "BodyParts3D",
+      "publisher": "The Database Center for Life Science",
+      "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/",
+      "accessed": "2026-12-29",
+      "use": "adapted",
+      "license": "cc-by",
+      "quotes": [
+        "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International"
+      ]
+    }
+  ]
+}

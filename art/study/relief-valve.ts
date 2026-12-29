@@ -78,11 +78,11 @@ export function build(tier: Tier): StudySource {
       (y[0] + y[1]) / 2,
       (z[0] + z[1]) / 2,
     )
-  /** A round wall that stands, and a round plate in two halves, so that both show a cut face. */
+  /** A round wall that stands, and a round plate. */
   const ring = (inner: number, outer: number, low: number, high: number) =>
     lathe([[inner, low], [outer, low], [outer, high], [inner, high], [inner, low]], round) // prettier-ignore
-  const plate = (r: number, low: number, high: number, side: 1 | -1) =>
-    new CylinderGeometry(r, r, high - low, round, 1, false, side > 0 ? -PI / 2 : PI / 2, PI).translate(0, (low + high) / 2, side * 0.01) // prettier-ignore
+  const plate = (r: number, low: number, high: number) =>
+    new CylinderGeometry(r, r, high - low, round).translate(0, (low + high) / 2, 0)
 
   // --- The tank in its jacket ---
   const jacket = part('jacket')
@@ -91,14 +91,13 @@ export function build(tier: Tier): StudySource {
   foam(ring(9.02, 10.58, 4.2, 50.8), COLORS.foam, 'cast')
   const tank = part('tank')
   tank(ring(TANK.r, 9, TANK.low, TANK.high), COLORS.tank, 'cast')
-  for (const side of [1, -1] as const) {
-    jacket(plate(11, 52.42, 52.8, side), COLORS.jacket)
-    jacket(plate(11, 2.6, 2.98, side), COLORS.jacket)
-    foam(plate(10.58, 50.82, 52.38, side), COLORS.foam, 'cast')
-    foam(plate(10.58, 3, 4.18, side), COLORS.foam, 'cast')
-    tank(plate(9, TANK.high + 0.02, TANK.high + 0.5, side), COLORS.tank, 'cast')
-    tank(plate(9, TANK.low - 0.5, TANK.low - 0.02, side), COLORS.tank, 'cast')
-  }
+  jacket(plate(11, 52.42, 52.8), COLORS.jacket)
+  jacket(plate(11, 2.6, 2.98), COLORS.jacket)
+  foam(plate(9, TANK.high + 0.52, 50.8), COLORS.foam, 'cast')
+  foam(plate(10.58, 50.82, 52.38), COLORS.foam, 'cast')
+  foam(plate(10.58, 3, 4.18), COLORS.foam, 'cast')
+  tank(plate(9, TANK.high + 0.02, TANK.high + 0.5), COLORS.tank, 'cast')
+  tank(plate(9, TANK.low - 0.5, TANK.low - 0.02), COLORS.tank, 'cast')
   for (const [x, z] of [
     [-7, -7],
     [7, -7],
@@ -126,17 +125,19 @@ export function build(tier: Tier): StudySource {
   const cold = part('cold-pipe')
   cold(bar([COLD, 53, 0], [COLD, 61, 0], 1.05, 1.05, round), COLORS.blue, 'brass')
   const dip = part('dip-tube')
-  dip(bar([COLD, FOOT, 0], [COLD, 49.9, 0], 0.62, 0.62, round), COLORS.plastic, 'plastic')
+  dip(bar([COLD, FOOT, 0], [COLD, 53, 0], 0.62, 0.62, round), COLORS.plastic, 'plastic')
   const out = part('hot-pipe')
   out(bar([HOT, 53, 0], [HOT, 61, 0], 1.05, 1.05, round), COLORS.copper, 'brass')
+  out(bar([HOT, 49.4, 0], [HOT, 53, 0], 0.62, 0.62, round), COLORS.copper, 'brass')
   const anode = part('anode')
   anode(bar([0, 17, 0], [0, 49.9, 0], 0.5, 0.5, round), COLORS.anode, 'cast')
 
-  // --- Two elements with their thermostats ---
+  // --- Two elements with their thermostats. The loops pass in front of the dip tube and the anode rod ---
   const element = part('elements')
   const glow = part('elements', 'glow', true)
+  const FRONT = 1.1
   const loop = (y: number) =>
-    smoothPath([[-8.5, y - 0.8, 0], [0, y - 0.8, 0], [5.4, y - 0.8, 0], [6.4, y, 0], [5.4, y + 0.8, 0], [0, y + 0.8, 0], [-8.5, y + 0.8, 0]]) // prettier-ignore
+    smoothPath([[-8.5, y - 0.8, FRONT], [0, y - 0.8, FRONT], [5.4, y - 0.8, FRONT], [6.4, y, FRONT], [5.4, y + 0.8, FRONT], [0, y + 0.8, FRONT], [-8.5, y + 0.8, FRONT]]) // prettier-ignore
   const thermostat = part('thermostats')
   for (const y of ELEMENTS) {
     element(tube(loop(y), 0.32, by(24, 48, 80), by(6, 10, 14)), COLORS.element)
@@ -198,8 +199,7 @@ export function build(tier: Tier): StudySource {
   const pipe = part('relief-pipe')
   pipe(ring(1.35, 1.7, PIPE_END, y - half - 0.02).translate(down, 0, 0), COLORS.copper, 'brass')
   const cap = part('cap')
-  for (const side of [1, -1] as const)
-    cap(plate(2.15, PIPE_END - 1.1, PIPE_END - 0.02, side).translate(down, 0, 0), COLORS.cap)
+  cap(plate(2.15, PIPE_END - 1.1, PIPE_END - 0.02).translate(down, 0, 0), COLORS.cap)
   cap(ring(1.75, 2.15, PIPE_END, PIPE_END + 1.6).translate(down, 0, 0), COLORS.cap)
 
   // --- The floor with a drain ---
@@ -247,7 +247,7 @@ export function build(tier: Tier): StudySource {
     const many = floor(full / pitch)
     const spots = Array.from({ length: many + 1 }, (_, i) => {
       const [x, at] = pointAt(line, Math.min((i * full) / many, full - 1e-6))
-      return new Vector3((x - MX) * S, at * S, (way === 'relief' && x > 12 ? 1.2 : 1.35) * S)
+      return new Vector3((x - MX) * S, at * S, (way === 'relief' ? 1.2 : 2.05) * S)
     })
     const made = body('flow', `flow-${way}`, true)
     for (const spot of spots.slice(0, many))

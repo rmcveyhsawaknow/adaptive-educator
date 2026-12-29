@@ -1,0 +1,302 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-seesaw-on-wheels",
+  "title": "A seesaw on wheels",
+  "summary": "See why a load far out on the forks can tip a heavy truck forward.",
+  "skills": ["practical.logistics.keep-it-stable"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-permit",
+        "type": "choice",
+        "skills": ["practical.logistics.lift-and-carry"],
+        "prompt": "You have no forklift training, no trainer is there, and you are in a hurry. When may you drive the forklift?",
+        "options": [
+          {
+            "id": "a",
+            "text": "not at all"
+          },
+          {
+            "id": "b",
+            "text": "if a coworker watches you",
+            "feedback": "Only a trainer may supervise you."
+          },
+          {
+            "id": "c",
+            "text": "if the forks are empty",
+            "feedback": "Empty trucks tip over, too."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Does being in a hurry change the rule?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Training and an evaluation come first.",
+        "difficulty": 2.4,
+        "sources": ["trucks"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The rear wheels go up",
+      "body": "A forklift drives up to a long crate. It has lifted heavier ones all day. This time, the rear wheels leave the floor. The crate is not too heavy. What is it, then?"
+    },
+    {
+      "id": "cut-open",
+      "type": "scene",
+      "title": "The iron at the back",
+      "cue": "show",
+      "target": "counterweight",
+      "model": "forklift",
+      "view": "cutaway",
+      "body": "This forklift is cut open. It has no feet in front that could hold it, as a crane does. Look for what works against the load: the thick block of iron at the back is there for nothing but its weight, and the battery helps.\n\nThe red ball is the **balance point** of the truck: all of its weight seems to act there. A line shows where it is above the floor.",
+      "sources": ["app-a"]
+    },
+    {
+      "id": "seesaw",
+      "type": "image",
+      "title": "Weight times distance",
+      "image": {
+        "src": "media/seesaw.svg",
+        "alt": "A seesaw on the front wheels. On the left the truck, 40 inches out. On the right the load, 45 inches out."
+      },
+      "body": "A forklift is a seesaw that turns on its *front wheels*. What counts on a seesaw is weight times distance. This is called the **moment**:\n\n$\\text{moment} = \\text{weight} \\times \\text{distance}$\n\nIf the moment of the load is greater than that of the truck, the truck tips forward.",
+      "sources": ["app-a"]
+    },
+    {
+      "id": "center",
+      "type": "text",
+      "title": "The load center",
+      "body": "How far out is a load? The **load center** is the distance from the front face of the forks to the middle of the weight. For a pallet that is 48 inches deep, it is 24 inches. A longer load has its middle farther out, although it weighs the same. This is why a truck may carry less of it.",
+      "sources": ["composition"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "The same weight, farther out",
+      "problem": "The truck of our model weighs 9,000 pounds, and its balance point is 40 inches behind the front wheels. The face of the forks is 21 inches in front of them. A load weighs 5,000 pounds. What is its moment with a load center of 24 inches, and with 48 inches?",
+      "work": [
+        "The truck: 9,000 × 40 = 360,000.",
+        "24 inches: the load is 21 + 24 = 45 inches out. 5,000 × 45 = 225,000.",
+        "48 inches: 21 + 48 = 69 inches out. 5,000 × 69 = 345,000."
+      ],
+      "answer": "At 24 inches, 135,000 are left over for the truck. At 48 inches, only 15,000 are left. The rear wheels hardly touch the floor. They do the steering, and at the first braking the truck tips forward. The unit is the inch-pound.",
+      "sources": ["app-a"]
+    },
+    {
+      "id": "plate",
+      "type": "text",
+      "title": "The plate decides",
+      "body": "Don’t use this sum to find out what a real truck may carry. Its maker has tested it, and has written the limit on the **data plate**: so many pounds, at this load center, at this height. This is the only number that counts. It gets smaller with a longer load, and often with height. If someone adds another tool to the forks, there has to be a new plate. *No readable plate, no lifting.*",
+      "sources": ["composition", "trucks"]
+    },
+    {
+      "id": "forks",
+      "type": "text",
+      "title": "Bring it closer",
+      "body": "And use the seesaw well: put the forks *as far under the load as they go*, with the heaviest side toward the mast. Then lean the mast back a little. All three bring the weight closer to the wheels.",
+      "sources": ["trucks", "composition"]
+    },
+    {
+      "id": "try-moment",
+      "type": "check",
+      "title": "What is the moment?",
+      "item": {
+        "id": "moment-load",
+        "type": "numeric",
+        "skills": ["practical.logistics.keep-it-stable"],
+        "prompt": "The face of the forks is 20 inches in front of the front wheels. A load weighs 2,000 pounds, and its load center is 30 inches. What is its moment, in inch-pounds?",
+        "answer": 100000,
+        "unit": "inch-pounds",
+        "hints": [
+          {
+            "text": "How far is the middle of the load from the wheels?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "20 + 30 = 50 inches. 2,000 × 50 = 100,000.",
+        "difficulty": 2.9,
+        "sources": ["app-a"],
+        "mistakes": [
+          {
+            "answer": 60000,
+            "feedback": "Add the 20 inches up to the face of the forks."
+          },
+          {
+            "answer": 40000,
+            "feedback": "The load center has to be added."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "load-center",
+          "type": "numeric",
+          "skills": ["practical.logistics.keep-it-stable"],
+          "prompt": "A crate is 60 inches deep, and its weight is spread evenly. It touches the face of the forks. What is its load center, in inches?",
+          "answer": 30,
+          "unit": "inches",
+          "hints": [
+            {
+              "text": "Where is its middle?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Half of 60.",
+          "difficulty": 2.4,
+          "sources": ["composition"],
+          "mistakes": [
+            {
+              "answer": 60,
+              "feedback": "This is its far end."
+            }
+          ]
+        },
+        {
+          "id": "rear-left",
+          "type": "numeric",
+          "skills": ["practical.logistics.keep-it-stable"],
+          "prompt": "A truck of 8,000 pounds has its balance point 42 inches behind the front wheels. The rear wheels are 56 inches behind them. A load has a moment of 224,000 inch-pounds. What weight is left on the rear wheels, in pounds?",
+          "answer": 2000,
+          "unit": "pounds",
+          "hints": [
+            {
+              "text": "What is left of the moment of the truck? The rear wheels carry it at 56 inches.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "8,000 × 42 = 336,000. 336,000 − 224,000 = 112,000. 112,000 ÷ 56 = 2,000.",
+          "difficulty": 3.4,
+          "sources": ["app-a"],
+          "mistakes": [
+            {
+              "answer": 112000,
+              "feedback": "Divide it by the 56 inches."
+            },
+            {
+              "answer": 6000,
+              "feedback": "That is without a load."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-plate",
+      "type": "check",
+      "title": "Read the plate",
+      "item": {
+        "id": "long-load",
+        "type": "choice",
+        "skills": ["practical.logistics.keep-it-stable"],
+        "prompt": "The data plate says: 4,000 pounds at 24 inches. A crate weighs 3,900 pounds, and its load center is 36 inches. What is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Lift it, because 3,900 is less than 4,000.",
+            "feedback": "This is only true at 24 inches."
+          },
+          {
+            "id": "b",
+            "text": "Don’t lift it with this truck."
+          },
+          {
+            "id": "c",
+            "text": "Lift it with someone sitting on the back.",
+            "feedback": "Never. People are not a counterweight."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "For which distance is the number on the plate?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With 36 inches, the truck may carry clearly less than 4,000. Ask for a larger truck, or split the load.",
+        "difficulty": 2.9,
+        "sources": ["composition"]
+      },
+      "others": [
+        {
+          "id": "tips-over",
+          "type": "choice",
+          "skills": ["practical.logistics.keep-it-stable"],
+          "prompt": "A load is too heavy for a forklift. Around what does the truck tip?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the rear wheels",
+              "feedback": "They are the ones that go up."
+            },
+            {
+              "id": "b",
+              "text": "the overhead guard",
+              "feedback": "It is only a roof."
+            },
+            {
+              "id": "c",
+              "text": "the front wheels"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which wheels stay on the floor?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They are the middle of the seesaw.",
+          "difficulty": 2.4,
+          "sources": ["app-a"]
+        },
+        {
+          "id": "uneven",
+          "type": "choice",
+          "skills": ["practical.logistics.keep-it-stable"],
+          "prompt": "A machine stands on a pallet. Its motor, the heaviest part, is at one end. How should the pallet be on the forks?",
+          "options": [
+            {
+              "id": "a",
+              "text": "with the motor next to the mast"
+            },
+            {
+              "id": "b",
+              "text": "with the motor at the tips of the forks",
+              "feedback": "Then the weight is far out."
+            },
+            {
+              "id": "c",
+              "text": "it makes no difference, the weight is the same",
+              "feedback": "The distance is not the same."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "On which side is the weight closer to the wheels?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Then the load center is short, and the moment is small.",
+          "difficulty": 3.4,
+          "sources": ["composition"]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "So far, the truck can only tip forward. But most often, it falls to the *side*. Next is “The triangle on the floor”."
+    }
+  ]
+}

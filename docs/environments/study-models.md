@@ -80,6 +80,8 @@ The renderer needs `localClippingEnabled`, which `Stage` sets. It costs nothing 
 
 The learner stays where they are and the model turns on its stand. A drag, the arrow keys and four buttons in the picture turn it to the sides, and up and down. The wheel, a pinch, the plus and minus keys and two more buttons zoom, and one button brings the first view back. At the limit of the zoom the wheel scrolls the page again. When a part is picked and the view is close, the camera aims at the part. Turning is not an action of the lab, so it changes no score, and no lab step can ask for it.
 
+With `"person": true` in the model's file there is one more button, which changes the [color of the skin](human-body.md#skin-color).
+
 A learner starts a little above the model, at a tilt of 0.2. When what matters lies on top, such as a drawing on a lid, set `"tilt": 0.45` or so in its file. 0 is level with it, and 1.2 almost straight above it.
 
 ### Light on the model
@@ -139,7 +141,7 @@ The two models, against the [limits for a study model](../design/art-direction.m
 
 The faces of a cut add up to one draw call for each mesh of the shell.
 
-The whole human body, with skin, muscles and bones (`human-body`, grade 6 and up) or with skin and bones only (`body-and-bones`, grades 3 to 5), and one arm that bends (`bending-arm`), have [their own report](human-body.md): where the shapes come from, what was measured and what is missing.
+The whole human body, with skin, muscles and bones (`human-body`, grade 6 and up), with bones and organs (`body-and-organs`, grade 6 and up) or with skin and bones only (`body-and-bones`, grades 3 to 5), and one arm that bends (`bending-arm`), have [their own report](human-body.md): where the shapes come from, what was measured and what is missing.
 
 Why study models are drawn with WebGL and not with WebGPU is in [a report with measurements](webgpu.md).
 

@@ -2767,6 +2767,8 @@ describe('the labs that were left after the state evaluation (#1148)', () => {
     ['how-long-what-time', 'measure-and-pay', 'clock', 'minute', 40],
     ['how-long-what-time', 'measure-and-pay', 'line', 'at', 7],
     ['rocks-maps-and-energy', 'test-the-pattern', 'model', 'view', 'complete'],
+    ['maps-that-show-why', 'a-town-and-the-world', 'school', 'down', 6],
+    ['maps-that-show-why', 'a-town-and-the-world', 'globe', 'layer', 'climate'],
   ]
   it.each(SLIPS)('%s, %s: %s has to be right at the end', async (course, lab, target, property, wrong) => {
     const { session, world, upTo, attempt } = await startLab(course, lab)

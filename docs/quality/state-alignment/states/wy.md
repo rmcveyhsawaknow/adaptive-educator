@@ -6,7 +6,7 @@ Department of education: [Wyoming Department of Education](https://edu.wyoming.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 141 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -17,7 +17,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 30 + 62 of 224  | 30 + 62 of 224   |
 | English        | 3-5    | 47 + 114 of 262 | 47 + 114 of 262  |
 | English        | 6-8    | 81 + 87 of 273  | 81 + 87 of 273   |
-| English        | 9-12   | 11 + 44 of 228  | 11 + 44 of 228   |
+| English        | 9-12   | 11 + 44 of 228  | 33 + 54 of 228   |
 | Science        | K-2    | 0 + 5 of 9      | 0 + 5 of 9       |
 | Science        | 3-5    | 8 + 9 of 17     | 8 + 9 of 17      |
 | Science        | 6-8    | 9 + 18 of 28    | 10 + 18 of 28    |

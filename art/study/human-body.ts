@@ -41,7 +41,7 @@ export const BONES = [
   'foot-bones',
 ] as const
 
-/** Reads the shapes that human-body-source.ts or bending-arm-source.ts stored. */
+/** Reads the shapes that human-body-source.ts, bending-arm-source.ts or human-organs-source.ts stored. */
 export function stored(file = 'human-body.bin.gz'): Map<string, Mesh> {
   const packed = gunzipSync(readFileSync(join(import.meta.dirname, file)))
   const bytes = packed.buffer.slice(packed.byteOffset, packed.byteOffset + packed.length)

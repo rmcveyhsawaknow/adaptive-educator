@@ -13,7 +13,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - [x] The text of every step matches its source, and the picture shows what the text says. In the transparent view, the floor panels are faded at step 6, as in every step
 - [x] Every fact, number, setting and reading was checked
 - [x] Every quote is on its page, word for word. Through a reader that works from copies of the pages, except the federal rule, which was opened directly
-- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. Compared with the written descriptions in the sources and by the numbers in the script, not with a drawing side by side
+- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. The owner was shown pictures of the model, whole and cut open, with links to the pictures named below, and answered on 2026-12-29 that they match. The agents compared written descriptions only.
 - [x] Each part moves the right way, and in the right order. From the numbers and still pictures, not by watching it run
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see
@@ -21,14 +21,15 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 ## Compared with
 
-| Picture or drawing                                                                                                                                    | What was compared                                           |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| [Components of a House Frame](https://www.finehomebuilding.com/project-guides/framing/components-of-a-house-frame), text only                         | Sill, beam, joists, headers, walls, rafters, ridge, panels  |
-| [Pro Guide to Roof Framing](https://www.homedepot.com/c/ah/pro-guide-to-roof-framing/9ba683603be9fa5395fab90188285eb8), text only                     | Run, notch, ceiling joists                                  |
-| [Seattle Residential Code, chapter 5](https://www.seattle.gov/documents/Departments/SDCI/Codes/SeattleResidentialCode/2021SRCChapter5.pdf), text only | How far joists rest on their supports, frame of the opening |
-| [Stairs, handrails and guardrails](https://www.KnoxCounty.org/codes/pdfs/construction_info/Stairs.pdf), text only                                     | Height and depth of the steps, height of the rail           |
-| [Laying Out Basic Stair Stringers](https://www.finehomebuilding.com/project-guides/stairs/laying-out-basic-stair-stringers), text only                | Number of treads                                            |
-| [29 CFR 1926.502](https://www.law.cornell.edu/cfr/text/29/1926.502)                                                                                   | Cover of the opening and its mark                           |
+| Picture or drawing                                                                                                                                                         | What was compared                                           |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| [Fine Homebuilding: the two drawings of the first and the second floor](https://www.finehomebuilding.com/project-guides/framing/components-of-a-house-frame), by the owner | Shape and place of the parts                                |
+| [Components of a House Frame](https://www.finehomebuilding.com/project-guides/framing/components-of-a-house-frame), text only                                              | Sill, beam, joists, headers, walls, rafters, ridge, panels  |
+| [Pro Guide to Roof Framing](https://www.homedepot.com/c/ah/pro-guide-to-roof-framing/9ba683603be9fa5395fab90188285eb8), text only                                          | Run, notch, ceiling joists                                  |
+| [Seattle Residential Code, chapter 5](https://www.seattle.gov/documents/Departments/SDCI/Codes/SeattleResidentialCode/2021SRCChapter5.pdf), text only                      | How far joists rest on their supports, frame of the opening |
+| [Stairs, handrails and guardrails](https://www.KnoxCounty.org/codes/pdfs/construction_info/Stairs.pdf), text only                                                          | Height and depth of the steps, height of the rail           |
+| [Laying Out Basic Stair Stringers](https://www.finehomebuilding.com/project-guides/stairs/laying-out-basic-stair-stringers), text only                                     | Number of treads                                            |
+| [29 CFR 1926.502](https://www.law.cornell.edu/cfr/text/29/1926.502)                                                                                                        | Cover of the opening and its mark                           |
 
 ## Found and fixed
 
@@ -46,9 +47,11 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 ## Not checked
 
 - Nobody who builds houses has looked at the model.
-- The drawings and photos in the sources could not be seen, only their text.
+- No agent has seen the drawings and photos in the sources, only their text. The comparison with the pictures is the owner's alone.
 - The model was not watched while it runs, and not used on a phone or with a screen reader.
 
 ## Later changes
 
 - 2026-12-29: the model was renamed from `house-frame`, because a room has that name. Its fingerprint was 5fc1d50038f0c111 at the review. Shapes, words and pictures are the same.
+- 2026-12-29: the point about a named picture was opened again on the word of the quality team. The model did not change.
+- 2026-12-29: the owner answered "Matches" in the photo check of this fingerprint. The model did not change.
