@@ -16,8 +16,6 @@ const CLOSE_UP = { fov: 30, share: 0.22, least: 96, most: 210, background: new C
 /** A part wider than this share of the model fills the picture anyway. */
 const LARGE = 0.6
 const EDGE = 8
-/** The width of the buttons that turn the model. */
-const TURN_BAR = 48
 
 /** What the learner looks at in this frame. */
 export interface Attention {
@@ -134,7 +132,7 @@ export class StudyCover {
       anchors,
       subject,
       area: {
-        width: width - TURN_BAR,
+        width: width - this.#bars.side - EDGE,
         top: this.#bars.top,
         bottom,
         // Only when the close-up reaches into the column.
@@ -146,6 +144,14 @@ export class StudyCover {
         to: width / 2 + half,
       },
     })
+  }
+
+  /** The learner is somewhere else. When they come back, everything is drawn again. */
+  rest(): void {
+    this.closeUp = undefined
+    this.#last = []
+    // The room may have other lights by then.
+    this.#lit = false
   }
 
   /** Whether nothing has changed since the last frame, so that the labels and the close-up can stay as they are. */

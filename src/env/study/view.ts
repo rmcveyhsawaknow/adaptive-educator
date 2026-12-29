@@ -121,6 +121,8 @@ export class StudyModelView {
         const shell = part.layer === 'shell'
         if (shell || part.cut) {
           material.clippingPlanes = [this.#plane]
+          // What is cut away throws no shadow on what it hid.
+          material.clipShadows = true
           // What fills the shell, such as oil, shows its own color where it is cut. So do clear shells, such as glass
           // and water, because red would hide that one can see through them, and things that glow, such as lava.
           const plain = shell && !material.transparent && surface !== 'spark'

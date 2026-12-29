@@ -230,7 +230,7 @@ export const PHOTONS = {
   'laser-goggles': {
     name: 'laser goggles',
     about:
-      'Goggles with green filters. A label on them says that they stop light of 800 nanometers, which is the light of the photon bench. Goggles for another laser would not.',
+      'Goggles with green filters. A label on them says that they stop light of 800 nanometers, which is the light of the photon bench. Goggles for another laser may not.',
     wearable: true,
   },
   'photon-bench': {
@@ -239,7 +239,7 @@ export const PHOTONS = {
       'A heavy metal table with a grid of holes. A source on the left sends light of 800 nanometers. A first splitter, a half-silvered mirror, parts it into an upper path, at the back, and a lower one, at the front. Each path has a mirror, and the paths meet at a second splitter. Behind it are detector 1 and detector 2. A detector clicks when light arrives, at most once for each photon or pulse sent. In the upper path stand a glass plate that you tilt to change the phase, and a mirror on a fine screw that makes the path longer or shorter. The light starts out polarized at 0°. A half-wave plate after the source turns that by twice its own angle. A second plate can go into the upper path to mark it: it turns light at 0° to 90°. A polarizer in front of each detector lets through only the part of the light along its own angle. A card can block one path. The light is invisible, and the lines on the table show where it runs. Each reading with the data logger counts a new second.',
     needs: {
       gear: ['laser-goggles'],
-      why: 'You cannot see light of 800 nanometers, so your eye does not blink, and a stray beam can harm it.',
+      why: 'You cannot see light of 800 nanometers, so nothing warns you of a stray beam, and it can harm your eye.',
     },
     controls: [
       { type: 'switch', property: 'on', name: 'source', on: false },

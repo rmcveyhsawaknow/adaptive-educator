@@ -88,6 +88,15 @@ describe('turning a study model', () => {
     expect(orbit.now.zoom).toBe(1)
   })
 
+  it('stops where the stand is in the way, so that the next press up is seen', () => {
+    const orbit = make()
+    orbit.lowest = -0.1
+    for (let i = 0; i < 4; i++) orbit.step('down')
+    orbit.step('up')
+    settle(orbit)
+    expect(orbit.now.tilt).toBeCloseTo(-0.1 + Math.PI / 12)
+  })
+
   it('takes a moment, or none with less motion', () => {
     const orbit = make()
     orbit.step('right')

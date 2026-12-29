@@ -164,6 +164,7 @@ A study model is the thing a course teaches, such as an engine or a heart. It st
 | `id`, `name`, `summary` | `summary` says what it is and how large |
 | `kind` | `machine`, `living` or `other`. It decides the color of the cut faces |
 | `cut` | Where the cut runs: the `axis`, the place `at` in meters, the side that it `keeps` (1 or -1), and what it `removes` in words, such as "the front half" |
+| `tilt` | Optional. From how far above the learner looks at it at first, in radians: 0 is level, 1.2 almost straight down, 0.2 unless set. A learner can still turn it |
 | `parts` | `id`, `name`, `about` (what a person would see and what it does), a `layer`, and optional `group` and `sources`. `shell` is what the views open, `inside` is what they show, and `outside` stands beside the shell, such as a pipe. `"cut": true` cuts an inside or outside part together with the shell, such as oil in a case. Give `sources` when `about` says more than what can be seen |
 | `groups` | Optional. Parts that do one job together, shown as a legend |
 | `layers` | Optional. More views for a model with more than one shell, from the outside in. Each has a `name`, such as "muscles", and lists the parts it `hides` |
