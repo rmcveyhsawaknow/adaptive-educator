@@ -30,6 +30,7 @@ const ROOMS: Record<NonNullable<CourseCard['environment']['room']>, string> = {
   'test-hall': 'Engineering test hall',
   'research-lab': 'Research lab',
   'grid-control': 'Grid control room',
+  cleanroom: 'Pharmaceutical cleanroom',
 }
 const placeOf = ({ room, kind }: CourseCard['environment']) => (room ? ROOMS[room] : PLACES[kind])
 
