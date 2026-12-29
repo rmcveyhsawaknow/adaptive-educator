@@ -1,13 +1,27 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "networks-and-ai-check",
-  "minutes": 42,
+  "minutes": 44,
   "title": "Show what you can do",
-  "summary": "Nineteen questions about networks, weak points and AI answers, and one task at the router.",
+  "summary": "Twenty questions about networks, weak points and AI answers, and one task at the router.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "network-map",
+      "title": "Networks",
+      "domains": ["computing.systems.network-map"],
+      "floor": 0.15
+    },
+    {
+      "id": "judge-ai",
+      "title": "AI answers",
+      "domains": ["computing.data.judge-ai"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "check-diagram",
@@ -264,6 +278,41 @@
       "explanation": "New holes are found, and nobody closes them any more. A good password helps, but it is not enough.",
       "difficulty": 2.2,
       "sources": ["fbi-routers"]
+    },
+    {
+      "id": "check-single-two",
+      "type": "multi",
+      "skills": ["computing.systems.network-map"],
+      "prompt": "A small office has one internet line, one router, two switches and four computers. Each switch serves two computers. Which parts are *single* weak points, so that nobody gets online when they fail? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "the internet line"
+        },
+        {
+          "id": "b",
+          "text": "the router"
+        },
+        {
+          "id": "c",
+          "text": "one of the switches",
+          "feedback": "Then two computers are cut off. What about the other two?"
+        },
+        {
+          "id": "d",
+          "text": "one of the computers",
+          "feedback": "The other three do not need it."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "Which parts must the data of *all* computers pass?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All data must go through the router and the one line. If one switch fails, half of the office can still work.",
+      "difficulty": 1.7
     },
     {
       "id": "check-next",
@@ -631,7 +680,7 @@
       "prompt": "Use the router to answer, with no hints.",
       "explanation": "The working memory holds the routing table. 16 videos use 80 megabits per second. So 20 are left.",
       "difficulty": 1.7,
-      "points": 3,
+      "points": 1,
       "goal": "Make the case of the router transparent. Look closely at the chip that holds the routing table. It forgets the table when the power goes off. Then set the number of HD videos. They should use four times as much as what is left for all others.",
       "materials": [
         {
