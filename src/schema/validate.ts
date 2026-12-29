@@ -906,6 +906,7 @@ function checkStudyMaterials(
       const at = [...path, 'stages', s, 'steps', i]
       check(step, at, step.action)
       step.given?.forEach((given, g) => check(given, [...at, 'given', g]))
+      step.also?.forEach((id, a) => known(id, [...at, 'also', a]))
       for (const field of ['with', 'to'] as const) {
         known(step[field], [...at, field])
         if (step[field] === first.id || parts.has(step[field] ?? ''))
@@ -1120,6 +1121,13 @@ function checkProcedure(
     stage.steps.forEach((entry, i) => {
       material(entry.target, ['stages', s, 'steps', i, 'target'])
       material(entry.with, ['stages', s, 'steps', i, 'with'])
+      entry.also?.forEach((id, a) => material(id, ['stages', s, 'steps', i, 'also', a]))
+      if (entry.also && !(entry.find && entry.action === 'inspect' && entry.check.type === 'done'))
+        report(
+          file,
+          [...path, 'stages', s, 'steps', i, 'also'],
+          'Only a step that finds something by looking closely can have other right things',
+        )
       material(entry.to, ['stages', s, 'steps', i, 'to'])
       entry.given?.forEach(({ target }, g) =>
         material(target, ['stages', s, 'steps', i, 'given', g, 'target']),

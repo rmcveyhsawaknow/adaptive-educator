@@ -63,6 +63,11 @@ export function side(a: Pick<Spot, 'column' | 'row'>, b: Pick<Spot, 'column' | '
   const [down, across] = [Math.sign(a.row - b.row), Math.sign(a.column - b.column)]
   return `${['north', '', 'south'][down + 1]}${['west', '', 'east'][across + 1]}`
 }
+/** The same in words that young children know. The two are side by side. */
+function beside(a: Spot, b: Spot): string {
+  if (a.row !== b.row) return a.row < b.row ? 'above it' : 'below it'
+  return a.column < b.column ? 'on the left' : 'on the right'
+}
 /** What a distance is when one of the two is not on the map, so no limit is kept by accident. */
 const NOT_THERE = 99
 const count = (many: number) => `${many} ${many === 1 ? 'block' : 'blocks'}`
@@ -135,9 +140,9 @@ export function simulateTown(world: World): void {
     const { map, all } = laid.find(({ all }) => all.some(({ thing }) => thing.id === target)) ?? {}
     const here = all?.find(({ thing }) => thing.id === target)
     if (!map || !all || !here || (action !== 'place' && action !== 'set')) return undefined
-    const beside = all
+    const neighbors = all
       .filter((other) => blocks(here, other) === 1)
-      .map((other) => `the ${other.thing.name} to the ${side(other, here)}`)
+      .map((other) => `the ${other.thing.name} ${beside(other, here)}`)
     const homes = all.filter(({ thing }) => HOMES.includes(thing.equipment!) && thing.id !== target)
     const nearest = homes.length ? Math.min(...homes.map((home) => blocks(home, here))) : 0
     const swapped = all.find(({ thing }) => thing.id === map.swapped())
@@ -146,7 +151,7 @@ export function simulateTown(world: World): void {
         `The ${here.thing.name} is on ${square(here.column, here.row)}.`,
         swapped &&
           `It changed places with the ${swapped.thing.name}, which is now on ${square(swapped.column, swapped.row)}.`,
-        beside.length && `Beside it: ${tidyList(beside)}.`,
+        neighbors.length && `Next to it: ${tidyList(neighbors)}.`,
         nearest > 1 &&
           `The nearest ${HOMES.includes(here.thing.equipment!) ? 'other ' : ''}home is ${count(nearest)} away.`,
       ]

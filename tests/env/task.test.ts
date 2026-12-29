@@ -9,7 +9,7 @@ import { createWorld as nook } from '../../src/env/rooms/study-nook.world'
 import { createWorld as science } from '../../src/env/rooms/science-lab.world'
 import { createWorld as workshop } from '../../src/env/rooms/workshop.world'
 import { scoreItem } from '../../src/app/assessment/score'
-import { openWorld, placeFor, roomFor } from '../../src/env/registry'
+import { openWorld, placeFor, roomFor, ROOMS } from '../../src/env/registry'
 import type { Assessment, Item } from '../../src/schema/content'
 import { studyIn } from '../content/play'
 import { follow } from './follow'
@@ -58,6 +58,43 @@ describe('a practical task', () => {
     expect(session.passed).toEqual(['dog'])
     world.perform('pick-up:oak')
     expect(session.passed).toEqual(['dog', 'cat'])
+  })
+
+  describe('that asks for parts of a study model', () => {
+    const materials = [
+      { id: 'hill', name: 'Hill', equipment: 'study-model', model: 'hillside' },
+    ] as Procedure['materials']
+    const start = async (...parts: string[]) => {
+      const world = await openWorld(ROOMS['study-nook'], { materials, study: studyIn(materials) })
+      const { session } = task(
+        world,
+        materials,
+        parts.map((part) => step(part, 'inspect', `hill-${part}`)),
+      )
+      const look = (...ids: string[]) => {
+        for (const id of ids) expect(world.perform(`inspect:hill-${id}`).done, id).toBe(true)
+        return session.passed
+      }
+      return { session, look, world }
+    }
+
+    it('takes the part that was looked at last as the answer', async () => {
+      const { session, look, world } = await start('soil')
+      expect(session.looked).toBeUndefined()
+      expect(look('soil')).toEqual(['soil'])
+      expect(session.looked).toEqual({ names: [world.thing('hill-soil').name], count: 1 })
+      expect(look('rock')).toEqual([])
+      expect(session.touched).toBe(true)
+      expect(look('soil')).toEqual(['soil'])
+    })
+
+    it('takes as many parts as it asks for, in any order and also when one is looked at twice', async () => {
+      const { look } = await start('soil', 'rock')
+      expect(look('rock', 'soil', 'soil')).toEqual(['soil', 'rock'])
+      expect(look('cloud')).toEqual(['soil'])
+      expect(look('rock')).toEqual(['rock'])
+      expect(look('soil')).toEqual(['soil', 'rock'])
+    })
   })
 
   it('takes the marks at the end as the answer', () => {

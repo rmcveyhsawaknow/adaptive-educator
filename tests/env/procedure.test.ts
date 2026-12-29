@@ -657,6 +657,48 @@ describe('steps', () => {
       return { world, put, ...start({ ...WELD, materials: set, hazards: [], stages }, world) }
     }
 
+    it('speaks about the card in the hand, and not about the first one that is left', () => {
+      const told = steps.map((step) => ({ ...step, feedback: `Think about the ${step.target}.` }))
+      const { session, put, of } = sorting(false, [{ id: 'a', title: 'A', ordered: false, steps: told }])
+      put('oak', 'animals')
+      expect(session.feedback).toEqual({ kind: 'miss', text: 'Think about the oak.' })
+      expect(of('performed')).toMatchObject([{ object: 'oak-on', score: 0 }])
+      // Also once that card was right.
+      put('oak', 'plants')
+      put('oak', 'animals')
+      expect(session.feedback).toEqual({ kind: 'miss', text: 'Think about the oak.' })
+    })
+
+    it('says that a card without a place does not belong there, also when one step is left for that chart', () => {
+      const told = [...steps, { ...steps[0]!, id: 'cat-on', target: 'oak' }].map((step) => ({
+        ...step,
+        feedback: `Think about the ${step.id}.`,
+      }))
+      const { session, put } = sorting(false, [{ id: 'a', title: 'A', ordered: false, steps: told }])
+      put('dog', 'animals')
+      put('spoon', 'animals')
+      expect(session.feedback?.text).toBe('The card spoon does not belong on the animals.')
+      // One thing belongs on this chart, so the words can be about the chart.
+      put('spoon', 'plants')
+      expect(session.feedback?.text).toBe('Think about the oak-on.')
+    })
+
+    it.each([true, false])(
+      'counts a wrong card for the open step, not for an old one (ordered: %s)',
+      (ordered) => {
+        const told = steps.map((step) => ({ ...step, feedback: `Think about the ${step.target}.` }))
+        const sort = (id: string, some: typeof told) => ({ id, title: id, ordered, steps: some })
+        const { put, session, of } = sorting(
+          false,
+          ordered ? [sort('a', told)] : [sort('a', [told[0]!]), sort('b', [told[1]!])],
+        )
+        put('dog', 'animals')
+        put('dog', 'plants')
+        expect(session.feedback?.text).toBe('Think about the oak.')
+        expect(of('performed').at(-1)).toMatchObject({ object: 'oak-on', score: 0 })
+      },
+    )
+
     it('says so when a wrong card comes to a chart whose steps are done, and counts it', () => {
       const { session, put, of } = sorting()
       put('dog', 'animals')
@@ -809,6 +851,77 @@ describe('steps', () => {
       put('oak', 'plants')
       put('dog', 'plants')
       expect(session.result?.accuracy).toBe(1)
+    })
+  })
+
+  describe('asked to check settings that can come in any order', () => {
+    const play = (
+      materials: Procedure['materials'],
+      settings: [string, string, number | boolean][],
+      world: World,
+    ) => {
+      const steps = settings.map(([target, property, value]) => ({
+        id: `${target}-${property}`,
+        instruction: 'Set it.',
+        action: 'set' as const,
+        target,
+        check: { type: 'equals' as const, property, value },
+        feedback: `Look at the ${property} of ${target}.`,
+      }))
+      const stages = [{ id: 'a', title: 'A', ordered: false, steps }]
+      const { session } = start({ ...WELD, materials, hazards: [], stages }, world)
+      return () => {
+        session.check()
+        return session.feedback?.text
+      }
+    }
+
+    it('speaks about the card from which a counter was taken', () => {
+      const materials: Procedure['materials'] = [
+        { id: 'one', name: 'Card 1', equipment: 'number-card', values: { number: 1 } },
+        { id: 'two', name: 'Card 2', equipment: 'number-card', values: { number: 2 } },
+        { id: 'dots', name: 'Counter', equipment: 'counter', quantity: 5 },
+      ]
+      const world = nook({ materials })
+      const check = play(
+        materials,
+        [
+          ['one', 'matches', true],
+          ['two', 'matches', true],
+        ],
+        world,
+      )
+      const put = (id: string, to: string) => {
+        world.perform(`pick-up:${id}`)
+        expect(world.perform(`receive:${to}`).done).toBe(true)
+      }
+      for (const id of ['dots', 'dots-2', 'dots-3']) put(id, 'two')
+      for (const id of ['dots-4', 'dots-5']) put(id, 'one')
+      expect(check()).toBe('Look at the matches of one.')
+      for (const id of ['dots', 'dots-2']) {
+        world.perform(`pick-up:${id}`)
+        world.perform(`put-back:${id}`)
+      }
+      expect(check()).toBe('Look at the matches of two.')
+    })
+
+    it('speaks about the setting that was changed, when one thing has several', () => {
+      const materials: Procedure['materials'] = [
+        { id: 'strings', name: 'String box', equipment: 'string-box', quantity: 1 },
+      ]
+      const world = science({ materials })
+      const check = play(
+        materials,
+        [
+          ['strings', 'length', 20],
+          ['strings', 'pull', 9],
+        ],
+        world,
+      )
+      world.set('strings', 'pull', 5)
+      expect(check()).toBe('Look at the pull of strings.')
+      world.set('strings', 'length', 30)
+      expect(check()).toBe('Look at the length of strings.')
     })
   })
 

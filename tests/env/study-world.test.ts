@@ -58,7 +58,13 @@ describe.each(Object.keys(ROOMS) as EnvironmentId[])('a study model in the %s', 
           steps: [
             step('open', 'set', 'engine', { type: 'equals', property: 'view', value: 'cutaway' }),
             step('find', 'inspect', 'engine-piston', { type: 'done' }, { find: true }),
-            step('second', 'inspect', 'engine-crankshaft', { type: 'done' }, { find: true }),
+            step(
+              'second',
+              'inspect',
+              'engine-crankshaft',
+              { type: 'done' },
+              { find: true, also: ['engine-crankcase'] },
+            ),
             step('burn', 'set', 'engine', { type: 'equals', property: 'step', value: 3 }),
             step('fast', 'set', 'engine', {
               type: 'range',
@@ -92,7 +98,8 @@ describe.each(Object.keys(ROOMS) as EnvironmentId[])('a study model in the %s', 
     world.perform('inspect:engine-piston')
     expect(session.isDone('find')).toBe(true)
     expect(session.isDone('second')).toBe(false)
-    world.perform('inspect:engine-crankshaft')
+    // What stands for the same is right too.
+    world.perform('inspect:engine-crankcase')
     expect(session.isDone('second')).toBe(true)
     world.set('engine', 'step', 3)
     expect(world.set('engine', 'throttle', 100).message).toBe(

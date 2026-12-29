@@ -904,6 +904,16 @@ describe('study models', () => {
     ['a model on other equipment', (l) => (l.materials[0].equipment = 'mat'), 'Only the equipment'],
     ['two of them', (l) => (l.materials[0].quantity = 2), 'one study model'],
     ['an unknown part', (l) => (l.stages[0].steps[1].target = 'engine-wing'), 'has no part "wing"'],
+    [
+      'an unknown part that is right too',
+      (l) => Object.assign(l.stages[0].steps[1], { find: true, also: ['engine-wing'] }),
+      'has no part "wing"',
+    ],
+    [
+      'other right things when nothing has to be found',
+      (l) => Object.assign(l.stages[0].steps[1], { find: false, also: ['engine-piston'] }),
+      'Only a step that finds something',
+    ],
     ['an unknown view', (l) => (l.stages[0].steps[0].check.value = 'x-ray'), '"view" is one of: complete'],
     [
       'an unknown setting',

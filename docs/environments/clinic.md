@@ -103,7 +103,7 @@ Two readings of the same person differ a little. For the watch, counting whole b
 
 The `patient-chart` shows one day of a patient who is made up, measured every two hours from 8:00 to 22:00. `sign` is `temperature`, `pulse`, `breathing`, `systolic`, `diastolic` or `oxygen`. The learner sets `marked` to the time when a change starts, such as `at-14-00`, or to `none`.
 
-The usual numbers lie within what [MedlinePlus](https://medlineplus.gov/ency/article/002341.htm) gives for a healthy adult at rest. For oxygen, 95 to 100 % is usual ([MedlinePlus on pulse oximetry](https://medlineplus.gov/lab-tests/pulse-oximetry/)).
+The usual numbers lie within what [Open RN](https://wtcs.pressbooks.pub/nurseassist/chapter/7-5-normal-ranges-for-vital-signs/) (CC BY 4.0) gives for a healthy adult at rest. For oxygen, 95 to 100 % is usual ([MedlinePlus on pulse oximetry](https://medlineplus.gov/lab-tests/pulse-oximetry/)).
 
 Without `values`, nothing changes but the small differences that are always there. A lab makes a change with:
 
