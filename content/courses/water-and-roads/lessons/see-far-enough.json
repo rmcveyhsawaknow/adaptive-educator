@@ -1,0 +1,282 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "see-far-enough",
+  "title": "See far enough",
+  "summary": "Find how far a driver must see, and how tight a curve may be.",
+  "skills": ["engineering.civil.roads-traffic"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 21,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ct",
+        "type": "numeric",
+        "skills": ["engineering.civil.water-treatment"],
+        "prompt": "The table asks for a $CT$ of 36 mg·min/L. The water stays for 45 minutes. How many mg/L of chlorine must be left at the end?",
+        "answer": 0.8,
+        "unit": "mg/L",
+        "hints": [
+          {
+            "text": "Solve for the concentration.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$36 \\div 45 = 0.8$ mg/L.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 1.25,
+            "feedback": "Divide the other way around."
+          },
+          {
+            "answer": 1620,
+            "feedback": "Divide. Do not multiply."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Behind the hill",
+      "body": "A road goes over the top of a hill. Behind the top, a tree lies on the road. The driver comes up the hill, sees it, and brakes. Will the car stop in time? The person who drew this road years ago has already decided."
+    },
+    {
+      "id": "stop-pic",
+      "type": "image",
+      "title": "React, then brake",
+      "image": {
+        "src": "media/stop-way.svg",
+        "alt": "A car at 25 m/s sees a box on the road. First it drives 62.5 m while the driver reacts. Then it brakes for 91.9 m, and stops just before the box."
+      },
+      "body": "The way to a stop has two parts. First, the driver sees the danger, understands it, and moves a foot. Designers take 2.5 seconds for this. The car is not braking yet. Then the brakes slow it down. Designers take 3.4 m/s², which most drivers can do, even on a wet road.",
+      "sources": ["sight"]
+    },
+    {
+      "id": "ssd",
+      "type": "math",
+      "title": "How far must you see?",
+      "tex": "s = v \\cdot t + \\frac{v^2}{2a}",
+      "spoken": "s equals v times t plus v squared over 2 a.",
+      "body": "This is the **stopping sight distance**. At each point of a road, a driver must see at least this far. $v$ is the design speed in m/s, $t$ is 2.5 s, and $a$ is 3.4 m/s². This is why hilltops are rounded off, and trees inside a curve are cut back.",
+      "sources": ["sight"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Which distance does a road for 25 m/s need?",
+      "work": ["$25 \\times 2.5 = 62.5$ m to react.", "$25^2 \\div (2 \\times 3.4) = 91.9$ m to brake."],
+      "answer": "154 m, or about one and a half soccer fields."
+    },
+    {
+      "id": "try-stop",
+      "type": "check",
+      "title": "Is it far enough?",
+      "item": {
+        "id": "stop-highway",
+        "type": "numeric",
+        "skills": ["engineering.civil.roads-traffic"],
+        "prompt": "A highway is planned for 30 m/s. Take 2.5 s to react, and 3.4 m/s² to brake. How many meters must a driver see? Round to a whole number.",
+        "answer": 207,
+        "unit": "m",
+        "hints": [
+          {
+            "text": "Add both parts of the way.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$75 + 900 \\div 6.8 = 75 + 132.4 = 207$ m.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 132,
+            "feedback": "You left out the time to react."
+          },
+          {
+            "answer": 75,
+            "feedback": "You left out the braking."
+          },
+          {
+            "answer": 340,
+            "feedback": "Do not forget the 2 below $v^2$."
+          }
+        ],
+        "tolerance": 0.6
+      },
+      "others": [
+        {
+          "id": "stop-react",
+          "type": "numeric",
+          "skills": ["engineering.civil.roads-traffic"],
+          "prompt": "A driver goes 18 m/s, and needs 2.5 s to react. How many meters does the car go before it even begins to brake?",
+          "answer": 45,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "Speed times time.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$18 \\times 2.5 = 45$ m.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 7.2,
+              "feedback": "Multiply. Do not divide."
+            }
+          ]
+        },
+        {
+          "id": "stop-speed",
+          "type": "numeric",
+          "skills": ["engineering.civil.roads-traffic"],
+          "prompt": "On an old road, you can see only 85 m ahead. For which speed is it safe, with 2.5 s to react and 3.4 m/s² to brake? Solve $v^2 / 6.8 + 2.5 v = 85$. Give the speed in m/s, with one decimal place.",
+          "answer": 17,
+          "unit": "m/s",
+          "hints": [
+            {
+              "text": "Multiply all by 6.8. Then use the quadratic formula.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$v^2 + 17 v - 578 = 0$, so $v = 17$ m/s, or 61 km/h.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 24,
+              "feedback": "You left out the time to react."
+            },
+            {
+              "answer": 34,
+              "feedback": "You left out the braking."
+            }
+          ],
+          "tolerance": 0.05
+        }
+      ]
+    },
+    {
+      "id": "tilt-pic",
+      "type": "image",
+      "title": "Lean into the curve",
+      "image": {
+        "src": "media/tilted-road.svg",
+        "alt": "A car from behind on a road that is tilted toward the middle of the curve. The tilt and the grip of the tires together push the car toward the middle."
+      },
+      "body": "In a curve, a car needs a push toward the middle, or it goes straight on. The grip of the tires gives a part of it. If the road is tilted inward, its push helps. This tilt is called **superelevation**, or $e$. In Texas, it is at most 6 to 8%. Where ice and snow are common, 8% is about the most. Elsewhere, 10 to 12% is possible.",
+      "sources": ["curve", "friction"]
+    },
+    {
+      "id": "radius",
+      "type": "math",
+      "title": "The tightest curve",
+      "tex": "R = \\frac{v^2}{g \\cdot (e + f)}",
+      "spoken": "R equals v squared over g times e plus f.",
+      "body": "$R$ is the smallest radius of the curve. $f$ is the share of the grip that the designer uses, about 0.1 to 0.2. It falls with speed. A tire on a dry road could hold far more. But a road must also work in the rain, for tired people in old cars. In kilometers an hour, this is $R = V^2 / (127 (e + f))$.",
+      "sources": ["radius", "friction"]
+    },
+    {
+      "id": "try-curve",
+      "type": "check",
+      "title": "How tight?",
+      "item": {
+        "id": "curve-radius",
+        "type": "numeric",
+        "skills": ["engineering.civil.roads-traffic"],
+        "prompt": "A road for 15 m/s has a tilt of 0.08, and $f$ is 0.17. How many meters is the smallest radius? Take $g = 9.8$ m/s², and round to a whole number.",
+        "answer": 92,
+        "unit": "m",
+        "hints": [
+          {
+            "text": "Add $e$ and $f$ first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$225 \\div (9.8 \\times 0.25) = 92$ m.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 135,
+            "feedback": "The tilt helps as well."
+          },
+          {
+            "answer": 287,
+            "feedback": "The tires help as well."
+          },
+          {
+            "answer": 900,
+            "feedback": "Do not forget $g$."
+          }
+        ],
+        "tolerance": 0.6
+      },
+      "others": [
+        {
+          "id": "curve-double",
+          "type": "numeric",
+          "skills": ["engineering.civil.roads-traffic"],
+          "prompt": "With the same tilt and the same $f$, you double the design speed. How many times as large must the radius be?",
+          "answer": 4,
+          "hints": [
+            {
+              "text": "Look at the power of $v$ in the formula.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The speed is squared: $2^2 = 4$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "The speed is squared."
+            }
+          ]
+        },
+        {
+          "id": "curve-speed",
+          "type": "numeric",
+          "skills": ["engineering.civil.roads-traffic"],
+          "prompt": "An old curve has a radius of 250 m, a tilt of 0.06, and $f$ is 0.14. For which speed does it fit, in m/s? Take $g = 9.8$ m/s², and give one decimal place.",
+          "answer": 22.1,
+          "unit": "m/s",
+          "hints": [
+            {
+              "text": "Solve the formula for $v$.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$v^2 = 250 \\times 9.8 \\times 0.2 = 490$, so $v = 22.1$ m/s.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 490,
+              "feedback": "Take the square root."
+            },
+            {
+              "answer": 18.5,
+              "feedback": "The tilt helps as well."
+            },
+            {
+              "answer": 12.1,
+              "feedback": "The tires help as well."
+            },
+            {
+              "answer": 7.1,
+              "feedback": "Do not forget $g$."
+            }
+          ],
+          "tolerance": 0.06
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “How many cars?”. A good road is not only safe. It must also carry its traffic."
+    }
+  ]
+}

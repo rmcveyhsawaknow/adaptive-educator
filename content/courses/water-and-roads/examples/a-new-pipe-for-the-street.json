@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "a-new-pipe-for-the-street",
+  "title": "A new pipe below the street",
+  "industry": "government",
+  "skills": ["engineering.civil.runoff"],
+  "scenario": "Each heavy rain floods a street. In such a rain, 1.0 m³/s arrives, but the old pipe of 0.45 m carries only 0.29 m³/s. The town wants to dig only once.",
+  "input": {
+    "ask": "Which pipe do you put in?",
+    "options": [
+      {
+        "label": "0.60 m",
+        "result": 0.61,
+        "familiar": 0.39,
+        "says": "It helps, but the street still floods."
+      },
+      {
+        "label": "0.75 m",
+        "result": 1.11,
+        "familiar": 0.48,
+        "says": "It takes the whole flow, with a little to spare."
+      },
+      {
+        "label": "0.90 m",
+        "result": 1.81,
+        "familiar": 0.58,
+        "says": "It takes far more than such a rain brings, and costs more."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "What the pipe can carry",
+    "unit": "m³/s"
+  },
+  "method": {
+    "name": "Manning’s formula",
+    "about": "The flow grows with the diameter to the power 8/3."
+  },
+  "familiar": {
+    "name": "In step with the width",
+    "about": "Take it that a pipe that is twice as wide carries twice as much."
+  },
+  "leavesOut": [
+    "If the town plans for more houses uphill, the largest pipe can be right.",
+    "A pond uphill could make the old pipe enough.",
+    "Other pipes in the ground may leave no room for a large one."
+  ],
+  "numbers": "made-up"
+}
