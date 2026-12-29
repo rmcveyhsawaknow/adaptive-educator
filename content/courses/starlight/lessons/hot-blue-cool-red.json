@@ -1,0 +1,274 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "hot-blue-cool-red",
+  "title": "Hot blue, cool red",
+  "summary": "Read temperature and size of a star from its color and luminosity.",
+  "skills": ["science.astronomy.star-lives"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-fade",
+        "type": "numeric",
+        "skills": ["science.astronomy.light-distance"],
+        "prompt": "Two stars have the same luminosity. The near one is 6 parsecs away, the other looks 49 times fainter. How many parsecs away is it?",
+        "answer": 42,
+        "unit": "parsecs",
+        "hints": [
+          {
+            "text": "Take a square root.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "√49 = 7. 7 × 6 = 42.",
+        "difficulty": 2.4,
+        "sources": ["brightness"],
+        "mistakes": [
+          {
+            "answer": 294,
+            "feedback": "Take the square root of 49 first."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-fade-easy",
+          "type": "choice",
+          "skills": ["science.astronomy.light-distance"],
+          "prompt": "What changes when you look at the same star from farther away?",
+          "options": [
+            {
+              "id": "a",
+              "text": "its luminosity",
+              "feedback": "It still sends out the same light."
+            },
+            {
+              "id": "b",
+              "text": "its apparent brightness"
+            },
+            {
+              "id": "c",
+              "text": "its temperature",
+              "feedback": "The star does not know where you are."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which of the two depends on where you stand?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The light spreads over a larger area.",
+          "difficulty": 1.9,
+          "sources": ["brightness"]
+        },
+        {
+          "id": "recall-fade-hard",
+          "type": "numeric",
+          "skills": ["science.astronomy.light-distance"],
+          "prompt": "Star B has 16 times the luminosity of star A, and is 8 times as far away. How many times fainter than A does it look?",
+          "answer": 4,
+          "hints": [
+            {
+              "text": "Work out both effects, then combine them.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The distance makes it 64 times fainter, the luminosity 16 times brighter. 64 ÷ 16 = 4.",
+          "difficulty": 2.9,
+          "sources": ["brightness"],
+          "mistakes": [
+            {
+              "answer": 64,
+              "feedback": "This is the distance alone."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Stars have colors",
+      "body": "Look at the stars on a clear night. Some are white like snow, others orange like embers. The color is no accident. It is a thermometer."
+    },
+    {
+      "id": "wien",
+      "type": "text",
+      "title": "The hotter, the bluer",
+      "body": "Every hot body sends out many wavelengths, but one of them the most. The hotter it is, the shorter this **peak**. In numbers: temperature in kelvin = 2,900,000 ÷ peak in nm. This is **Wien’s law**.",
+      "sources": ["spectra"]
+    },
+    {
+      "id": "colors",
+      "type": "text",
+      "title": "Color as a thermometer",
+      "body": "- *Blue:* over 30,000 K.\n- *Blue-white:* 10,000 to 30,000 K.\n- *White:* 7,500 to 10,000 K.\n- *Yellow-white:* 6,000 to 7,500 K.\n- *Yellow, like our Sun:* 5,200 to 6,000 K.\n- *Orange:* 3,700 to 5,200 K.\n- *Red:* below 3,700 K.\n\nA red star is hot too. It is only cooler than the others.",
+      "sources": ["classes"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The light of a star peaks at 500 nm. How hot is its surface?",
+      "work": ["*Divide:* 2,900,000 ÷ 500.", "*Compare:* yellow stars have 5,200 to 6,000 K."],
+      "answer": "5,800 K, like the Sun.",
+      "sources": ["spectra", "classes"]
+    },
+    {
+      "id": "hr-pic",
+      "type": "image",
+      "title": "A map of stars",
+      "image": {
+        "src": "media/map-of-stars.svg",
+        "alt": "A map of stars: hot on the left, bright at the top. A band of stars runs from top left to bottom right. Giants lie top right, white dwarfs bottom left."
+      },
+      "body": "Put each star on a map: hot ones to the left, bright ones to the top. Most stars fall on one band, the **main sequence**. The Sun is on it. This map is the *Hertzsprung-Russell diagram*.",
+      "sources": ["hr", "hr-esa"]
+    },
+    {
+      "id": "size",
+      "type": "text",
+      "title": "Giants and dwarfs",
+      "body": "What about the stars at the top right? They are cool, yet bright. Each square meter of a cool star sends out *little* light. So the star must have very many square meters: it is a **giant**. At the bottom left, it is the other way round. **White dwarfs** are hot but dim, so they must be small.",
+      "sources": ["hr"]
+    },
+    {
+      "id": "size-rule",
+      "type": "text",
+      "title": "How large?",
+      "body": "At the *same* temperature, the luminosity grows with the surface, and so with the width times itself. A star with 100 times the luminosity is 10 times as wide.",
+      "sources": ["hr"]
+    },
+    {
+      "id": "color-check",
+      "type": "check",
+      "item": {
+        "id": "color-now",
+        "type": "numeric",
+        "skills": ["science.astronomy.star-lives"],
+        "prompt": "The light of a star peaks at 290 nm. How hot is its surface, in K?",
+        "answer": 10000,
+        "unit": "K",
+        "hints": [
+          {
+            "text": "Divide the fixed number by the peak.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2,900,000 ÷ 290 = 10,000.",
+        "difficulty": 2.4,
+        "sources": ["spectra"],
+        "mistakes": [
+          {
+            "answer": 1000,
+            "feedback": "Count the zeros again."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "color-easy",
+          "type": "choice",
+          "skills": ["science.astronomy.star-lives"],
+          "prompt": "Which star has the hottest surface?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a red one",
+              "feedback": "It is the coolest of the three."
+            },
+            {
+              "id": "b",
+              "text": "a yellow one",
+              "feedback": "Blue ones are hotter."
+            },
+            {
+              "id": "c",
+              "text": "a blue one"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which color has the shortest wavelength?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The hotter, the shorter the wavelength. Blue is shorter than yellow and red.",
+          "difficulty": 1.9,
+          "sources": ["classes"]
+        },
+        {
+          "id": "color-hard",
+          "type": "numeric",
+          "skills": ["science.astronomy.star-lives"],
+          "prompt": "Two stars have the same color. One has 900 times the luminosity of the other. How many times as wide is it?",
+          "answer": 30,
+          "hints": [
+            {
+              "text": "Same color means same light from each square meter.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "30 × 30 = 900.",
+          "difficulty": 2.9,
+          "sources": ["hr"],
+          "mistakes": [
+            {
+              "answer": 900,
+              "feedback": "The luminosity grows with the surface, and not with the width."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-giant",
+        "type": "choice",
+        "skills": ["science.astronomy.star-lives"],
+        "prompt": "*Why* must a red star with a high luminosity be very large?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Each square meter of it gives little light."
+          },
+          {
+            "id": "b",
+            "text": "Red light needs more room.",
+            "feedback": "Red light fits into any star."
+          },
+          {
+            "id": "c",
+            "text": "Large stars are always red.",
+            "feedback": "Many large stars are blue."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How much light does a cool square meter send out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Little light from each square meter adds up only on a huge surface.",
+        "difficulty": 2.4,
+        "sources": ["hr"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Temperature in K = 2,900,000 ÷ peak in nm.\n- Blue is hot, red is cooler.\n- Most stars lie on the main sequence.\n- Cool but bright means giant. Hot but dim means white dwarf."
+    }
+  ]
+}

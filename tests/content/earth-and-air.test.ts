@@ -1,19 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import {
-  FRAMES,
-  headAt,
-  isBack,
-  JUMPS,
-  kept,
-  LAPS,
-  LAYERS,
-  R,
-  RAYS,
-  stepAt,
-  WAYS,
-  weightsAt,
-  type Way,
-} from '../../art/study/earth-and-air-motion'
+import { isBack, kept, LAYERS, R, RAYS, WAYS } from '../../art/study/earth-and-air-motion'
+import { FRAMES, headAt, JUMPS, LAPS, stepAt, weightsAt, type Way } from '../../art/study/flow'
 import model from '../../content/models/earth-and-air.json'
 
 const radius = ({ x, y }: { x: number; y: number }) => Math.hypot(x, y)
