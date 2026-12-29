@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "power-for-the-heat",
+  "title": "Power for the heat",
+  "industry": "energy-utilities",
+  "skills": ["science.climate.energy-balance", "science.climate.records-models"],
+  "scenario": "A power company in Spain plans for summer evenings, when all air conditioners run. It can use mean temperatures of the last 30 years. Or it can add the trend.",
+  "input": {
+    "ask": "How does the next summer turn out?",
+    "options": [
+      {
+        "label": "As cool as those 30 years ago",
+        "result": 4,
+        "familiar": 1,
+        "says": "The extra power stands idle. This year, the old mean wins."
+      },
+      {
+        "label": "A little warmer than the mean",
+        "result": 2,
+        "familiar": 6,
+        "says": "The trend had it right. The old mean leaves a gap on some evenings."
+      },
+      {
+        "label": "A heat wave of two weeks",
+        "result": 5,
+        "familiar": 18,
+        "says": "Nobody saw the date coming. But the plan with the trend had some room for it."
+      },
+      {
+        "label": "Hot nights, too",
+        "result": 6,
+        "familiar": 21,
+        "says": "Damp air holds back the heat at night. So machines run around the clock."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Evenings with too much or too little power",
+    "unit": "evenings",
+    "better": "less"
+  },
+  "method": {
+    "name": "Mean plus trend",
+    "about": "Take the records, add the warming since then, and keep a reserve for heat waves."
+  },
+  "familiar": {
+    "name": "Mean of 30 years",
+    "about": "Plan with the usual number for each month."
+  },
+  "leavesOut": [
+    "What a reserve costs when it is not used.",
+    "Solar power, which fades just when the evening starts.",
+    "Old and sick people, for whom a failure is a danger."
+  ],
+  "numbers": "made-up"
+}

@@ -1,0 +1,309 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "air-that-turns-over",
+  "title": "Air that turns over",
+  "summary": "Explain where it rains, where it is dry, and which way the wind blows.",
+  "skills": ["science.climate.circulation"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-push",
+        "type": "choice",
+        "skills": ["science.climate.energy-balance"],
+        "prompt": "CO₂ grows from 280 to 380, and later from 1,000 to 1,100 parts per million. Which step gives the stronger push?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the second one",
+            "feedback": "1,100 is only 1.1 times as much as 1,000."
+          },
+          {
+            "id": "b",
+            "text": "the first one"
+          },
+          {
+            "id": "c",
+            "text": "both the same",
+            "feedback": "Doublings count, not parts."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many times as much is it, each time?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "380 ÷ 280 is 1.36, but 1,100 ÷ 1,000 is only 1.1.",
+        "difficulty": 1.9,
+        "sources": ["push"]
+      },
+      "others": [
+        {
+          "id": "recall-push-easy",
+          "type": "choice",
+          "skills": ["science.climate.energy-balance"],
+          "prompt": "What is a climate forcing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a push that upsets the energy balance"
+            },
+            {
+              "id": "b",
+              "text": "a wind that comes from the pole",
+              "feedback": "This is weather."
+            },
+            {
+              "id": "c",
+              "text": "a rule that countries agree on",
+              "feedback": "It is a term from physics."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "In which unit is it measured?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is measured in watts per square meter.",
+          "difficulty": 1.4,
+          "sources": ["energy-all"]
+        },
+        {
+          "id": "recall-push-hard",
+          "type": "choice",
+          "skills": ["science.climate.energy-balance"],
+          "prompt": "Warm air takes up more water vapor, and this makes the air still warmer. What do you call this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "an albedo",
+              "feedback": "This is the share of light that is sent back."
+            },
+            {
+              "id": "b",
+              "text": "a balance",
+              "feedback": "It moves the Earth away from the old balance."
+            },
+            {
+              "id": "c",
+              "text": "a feedback"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "The answer makes the change larger.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The change feeds itself.",
+          "difficulty": 2.4,
+          "sources": ["vapor"]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The number 30",
+      "body": "The Sahara, the deserts of Australia, and the Kalahari have one thing in common. It is not the soil. It is a number: all lie near 30 degrees north or south. The reason starts thousands of kilometers away, in the rain forest."
+    },
+    {
+      "id": "uneven",
+      "type": "text",
+      "title": "Too much here, too little there",
+      "body": "The books of the Earth balance only as a whole. Near the equator, more energy comes in than goes out. Near the poles, it is the other way round. Air and sea carry the extra heat toward the poles. This is what drives all winds and currents.",
+      "sources": ["energy-all"]
+    },
+    {
+      "id": "see-cells",
+      "type": "scene",
+      "title": "Three loops on each side",
+      "cue": "show",
+      "target": "earth-and-air",
+      "model": "earth-and-air",
+      "view": "complete",
+      "step": "cells",
+      "body": "Near the equator, air is heated and rises. High up, it flows toward the poles, cools, and sinks near 30 degrees. Near the ground, it flows back. This loop is the **Hadley cell**. A second and a third loop follow, up to the pole.",
+      "sources": ["cells", "trades"]
+    },
+    {
+      "id": "rain",
+      "type": "text",
+      "title": "Rain where it rises",
+      "body": "Rising air cools, and cold air holds less water vapor. So clouds form, and it rains: a rain forest. Sinking air gets warmer, and its clouds dry up: a desert. Where air rises, the pressure at the ground is low. Where it sinks, it is high.",
+      "sources": ["cells"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A cubic meter of air at 30 °C carries 25 grams of water vapor. It rises and cools to 15 °C. Air of 15 °C can hold only about 13 grams. How much water falls out?",
+      "work": ["*It carries:* 25 g.", "*It can still hold:* 13 g.", "*Falls out:* 25 − 13."],
+      "answer": "12 grams from each cubic meter. A cloud has billions of cubic meters."
+    },
+    {
+      "id": "belts-pic",
+      "type": "image",
+      "title": "Why winds blow sideways",
+      "image": {
+        "src": "media/belts-of-wind.svg",
+        "alt": "A map of wind belts. Trade winds blow west and toward the equator. Westerlies blow east. Rain at 0 and 60 degrees, dry at 30."
+      },
+      "body": "The Earth turns below the air. So moving air bends: to the *right* in the north, to the *left* in the south. This is the **Coriolis effect**. Air that flows back to the equator bends toward the west. These are the *trade winds*. Between about 35 and 60 degrees, winds mostly blow from west to east.",
+      "sources": ["trades", "cells"]
+    },
+    {
+      "id": "cells-check",
+      "type": "check",
+      "item": {
+        "id": "cells-now",
+        "type": "choice",
+        "skills": ["science.climate.circulation"],
+        "prompt": "A sailing ship wants to cross the Atlantic from Spain to the Caribbean, at 15 degrees north. Which wind can it use?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the trade wind, toward the west"
+          },
+          {
+            "id": "b",
+            "text": "the westerlies, toward the west",
+            "feedback": "They blow *from* the west, and farther north."
+          },
+          {
+            "id": "c",
+            "text": "no wind, as air only rises there",
+            "feedback": "It rises near the equator, and blows toward it here."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "In which loop is 15 degrees?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Between 30 degrees and the equator, air flows back and bends to the west.",
+        "difficulty": 2.4,
+        "sources": ["trades"]
+      },
+      "others": [
+        {
+          "id": "cells-easy",
+          "type": "choice",
+          "skills": ["science.climate.circulation"],
+          "prompt": "Where does air mostly sink?",
+          "options": [
+            {
+              "id": "a",
+              "text": "at the equator",
+              "feedback": "There, it is heated and rises."
+            },
+            {
+              "id": "b",
+              "text": "near 30 degrees"
+            },
+            {
+              "id": "c",
+              "text": "near 60 degrees",
+              "feedback": "There, it mostly rises."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where are the great deserts?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "This is where the first loop comes down.",
+          "difficulty": 1.9,
+          "sources": ["trades", "cells"]
+        },
+        {
+          "id": "cells-hard",
+          "type": "choice",
+          "skills": ["science.climate.circulation"],
+          "prompt": "Suppose the Earth turned the other way round. Which way would the trade winds blow?",
+          "options": [
+            {
+              "id": "a",
+              "text": "still toward the west",
+              "feedback": "The bend comes from the turning."
+            },
+            {
+              "id": "b",
+              "text": "straight to the equator",
+              "feedback": "It would still turn, so they would still bend."
+            },
+            {
+              "id": "c",
+              "text": "toward the east"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What makes the winds bend?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The bend would go to the other side.",
+          "difficulty": 2.9,
+          "sources": ["trades"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-desert",
+        "type": "choice",
+        "skills": ["science.climate.circulation"],
+        "prompt": "*Why* is it so dry near 30 degrees?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The Sun is the strongest there.",
+            "feedback": "It is the strongest nearer to the equator."
+          },
+          {
+            "id": "b",
+            "text": "Sinking air warms, so clouds dry up."
+          },
+          {
+            "id": "c",
+            "text": "No sea is close to these places.",
+            "feedback": "Many deserts lie right at the coast."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happens to air that sinks?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It lost much of its water when it rose near the equator.",
+        "difficulty": 2.4,
+        "sources": ["cells"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Too much energy at the equator, too little at the poles.\n- Air rises near 0° and 60°: rain. It sinks near 30° and at the poles: dry.\n- Winds bend to the right in the north, to the left in the south."
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-blanket-of-air",
+  "title": "The blanket of air",
+  "summary": "Explain how the air keeps the ground warm, layer by layer.",
+  "skills": ["science.climate.energy-balance"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-gap",
+        "type": "choice",
+        "skills": ["science.climate.energy-balance"],
+        "prompt": "The Moon is as far from the Sun as the Earth is, and has no air. What do you expect?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Its mean is warmer than that of the Earth.",
+            "feedback": "Nothing keeps its ground warm."
+          },
+          {
+            "id": "b",
+            "text": "It has no temperature.",
+            "feedback": "Everything has one."
+          },
+          {
+            "id": "c",
+            "text": "Its mean is below that of the Earth."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What did the Earth get from its air?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without air, sunlight alone sets the balance.",
+        "difficulty": 1.9,
+        "sources": ["simple-model"]
+      },
+      "others": [
+        {
+          "id": "recall-gap-easy",
+          "type": "choice",
+          "skills": ["science.climate.energy-balance"],
+          "prompt": "What does *T* stand for in the law *E* = *σT*⁴?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the temperature in kelvin"
+            },
+            {
+              "id": "b",
+              "text": "the temperature in °C",
+              "feedback": "Below zero, this would give nonsense."
+            },
+            {
+              "id": "c",
+              "text": "the time in seconds",
+              "feedback": "The law has no time in it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which scale starts at the coldest possible point?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Add 273 to the degrees Celsius.",
+          "difficulty": 1.4,
+          "sources": ["simple-model"]
+        },
+        {
+          "id": "recall-gap-hard",
+          "type": "numeric",
+          "skills": ["science.climate.energy-balance"],
+          "prompt": "How many watts per square meter does a body of 288 K send out? Round to a whole number.",
+          "answer": 390,
+          "unit": "watts",
+          "hints": [
+            {
+              "text": "Multiply 288 by itself four times.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "288⁴ = 6,880,000,000. Times 0.0000000567 is 390.",
+          "difficulty": 2.4,
+          "sources": ["simple-model"],
+          "mistakes": [
+            {
+              "answer": 241,
+              "feedback": "This is what the Earth sends to space."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Who holds it back?",
+      "body": "The ground sends out about 390 watts per square meter. Only 241 get away to space. Who holds back the rest? It is not the gases that make up most of the air. It is a few that you hardly find."
+    },
+    {
+      "id": "see-trap",
+      "type": "scene",
+      "title": "Down again",
+      "cue": "show",
+      "target": "earth-and-air",
+      "model": "earth-and-air",
+      "view": "cutaway",
+      "step": "trap",
+      "body": "Sunlight passes the air quite easily. Infrared does not. **Greenhouse gases** take it in, get warmer, and send heat out on all sides, also back down. So the ground gets energy twice: from the Sun, and from the air.",
+      "sources": ["greenhouse"]
+    },
+    {
+      "id": "which",
+      "type": "text",
+      "title": "Few, but strong",
+      "body": "Nitrogen and oxygen make up most of the air, but let infrared pass. *Water vapor* makes about half of the greenhouse effect. *Carbon dioxide*, or CO₂, is next. In 2025, there were about 426 parts of it in a million parts of air. This is little, but each part counts, because the others do nothing.",
+      "sources": ["vapor", "gases"]
+    },
+    {
+      "id": "height-pic",
+      "type": "image",
+      "title": "Up through the air",
+      "image": {
+        "src": "media/up-through-the-air.svg",
+        "alt": "A red line shows the temperature. It falls up to 12 km, rises to 50 km, falls to 80 km, and rises again above."
+      },
+      "body": "Now go up. In the **troposphere**, air gets colder with height, because the ground heats it from below. In the **stratosphere**, *ozone* takes in ultraviolet light, so the top is the warmest part. Above come the mesosphere and the thermosphere.",
+      "sources": ["layers", "ozone"]
+    },
+    {
+      "id": "see-layers",
+      "type": "scene",
+      "title": "Four rings",
+      "cue": "show",
+      "target": "earth-and-air",
+      "model": "earth-and-air",
+      "view": "cutaway",
+      "step": "layers",
+      "body": "Look for the green band: the ozone layer. And think of how thin all this is. Nearly all water vapor and weather lies in the lowest 12 km. If the Earth were an apple, this would be thinner than its skin.",
+      "sources": ["layers"]
+    },
+    {
+      "id": "fingerprint",
+      "type": "text",
+      "title": "A fingerprint",
+      "body": "Here is a test for detectives. If the *Sun* had become stronger, all layers would warm. If greenhouse gases grow, the lower air warms, but the stratosphere *cools*: there, more CO₂ sends more heat out to space. Since the mid-1980s, the stratosphere has cooled by about 2 degrees.",
+      "sources": ["sun", "radiator"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The ground of a planet sends 500 watts per square meter up. Space gets 300. How strong is its greenhouse effect?",
+      "work": ["*Sent up by the ground:* 500.", "*Reaches space:* 300.", "*Difference:* 500 − 300."],
+      "answer": "200 watts per square meter are held back. For the Earth, it is about 390 − 241 = 149."
+    },
+    {
+      "id": "blanket-check",
+      "type": "check",
+      "item": {
+        "id": "blanket-now",
+        "type": "choice",
+        "skills": ["science.climate.energy-balance"],
+        "prompt": "Clear, dry desert nights are much colder than damp, cloudy ones. Which reason fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Dry air holds back less infrared."
+          },
+          {
+            "id": "b",
+            "text": "Dry air holds more oxygen.",
+            "feedback": "Oxygen lets infrared pass."
+          },
+          {
+            "id": "c",
+            "text": "The desert gets less sunlight by day.",
+            "feedback": "It mostly gets more."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which gas makes half of the greenhouse effect?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Water vapor and clouds send heat back down. Without them, the ground cools fast.",
+        "difficulty": 1.9,
+        "sources": ["vapor"]
+      },
+      "others": [
+        {
+          "id": "blanket-easy",
+          "type": "choice",
+          "skills": ["science.climate.energy-balance"],
+          "prompt": "Which gas lets infrared pass?",
+          "options": [
+            {
+              "id": "a",
+              "text": "carbon dioxide",
+              "feedback": "It takes in infrared."
+            },
+            {
+              "id": "b",
+              "text": "nitrogen"
+            },
+            {
+              "id": "c",
+              "text": "water vapor",
+              "feedback": "It takes in the most of all."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one is no greenhouse gas?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It makes up most of the air, but does not hold back heat.",
+          "difficulty": 1.4
+        },
+        {
+          "id": "blanket-hard",
+          "type": "choice",
+          "skills": ["science.climate.energy-balance"],
+          "prompt": "Suppose the Sun had become stronger since 1980. What would you measure?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a warmer ground and a cooler stratosphere",
+              "feedback": "This is the mark of greenhouse gases."
+            },
+            {
+              "id": "b",
+              "text": "a cooler ground and a warmer stratosphere",
+              "feedback": "More sunlight does not cool the ground."
+            },
+            {
+              "id": "c",
+              "text": "a warmer ground and a warmer stratosphere"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does each layer get from the Sun?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "More sunlight would warm both. In fact, the stratosphere cooled.",
+          "difficulty": 2.4,
+          "sources": ["sun"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-strato",
+        "type": "choice",
+        "skills": ["science.climate.energy-balance"],
+        "prompt": "*Why* does the air get warmer toward the top of the stratosphere?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is closer to the Sun there.",
+            "feedback": "A few kilometers more or less do not matter."
+          },
+          {
+            "id": "b",
+            "text": "Ozone takes in ultraviolet light there."
+          },
+          {
+            "id": "c",
+            "text": "Warm air from the ground collects there.",
+            "feedback": "It hardly ever gets that high."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is the green band made of?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The light comes from above, so the top gets the most of it.",
+        "difficulty": 1.9,
+        "sources": ["ozone", "layers"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Greenhouse gases let sunlight in and hold back infrared.\n- Water vapor makes about half of the effect, CO₂ comes next.\n- Colder, warmer, colder, warmer: this is the way up.\n- Warm below and cool above is the mark of greenhouse gases."
+    }
+  ]
+}

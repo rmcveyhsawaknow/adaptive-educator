@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "the-price-of-a-flood",
+  "title": "What does a flood cost next year?",
+  "industry": "insurance",
+  "skills": ["science.climate.records-models"],
+  "scenario": "An insurer in the Netherlands sets the price for flood cover. It can take the mean loss of the last 30 years. Or it can add climate models, which say how heavy rain changes.",
+  "input": {
+    "ask": "How did heavy rain change in that region?",
+    "options": [
+      {
+        "label": "Not at all in 30 years",
+        "result": 3,
+        "familiar": 3,
+        "says": "Nothing has changed, so the past is as good a guide as the model."
+      },
+      {
+        "label": "A little more in each decade",
+        "result": 6,
+        "familiar": 14,
+        "says": "The old mean lags behind. The price was too low."
+      },
+      {
+        "label": "Much more, but only in summer",
+        "result": 9,
+        "familiar": 27,
+        "says": "The model tells the seasons apart. The mean of the year hides it."
+      },
+      {
+        "label": "One lucky decade without storms",
+        "result": 11,
+        "familiar": 34,
+        "says": "The past looked calm by chance. Those who trusted it paid for it."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "How far the price was off",
+    "unit": "%",
+    "better": "less"
+  },
+  "method": {
+    "name": "Records and models together",
+    "about": "Start with the measured losses, then shift them by what tested models say."
+  },
+  "familiar": {
+    "name": "The last 30 years",
+    "about": "Take the mean of what was paid, as always."
+  },
+  "leavesOut": [
+    "If people can still pay the price.",
+    "Dikes and drains, which change the risk as well.",
+    "How far the models differ from each other."
+  ],
+  "numbers": "made-up"
+}
