@@ -1,8 +1,8 @@
 # Review of the study model Bike helmet in a drop test
 
 - Verdict: passed
-- Fingerprint: 034102bfa2272d5c
-- Reviewed: 2026-12-28
+- Fingerprint: e133b175ded54219
+- Reviewed: 2026-12-29
 - Reviewer: a second agent that did not make the model, for the pull request 537
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/218#issuecomment-8159861928
 
@@ -51,3 +51,4 @@ All three were compared as text.
 ## Later changes
 
 - 2026-12-28: the owner signed off the safety sentences on replacing and wearing a helmet, for `forces-at-work` and `physics-motion`. The model did not change.
+- 2026-12-29, [#962](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/962), rechecked by the Quality team, not the author: The shapes did not change. Sources that may not be cited were replaced. Each new page was opened, and the quotes are on it. No other text changed.
