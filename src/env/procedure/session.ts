@@ -587,7 +587,10 @@ export class ProcedureSession {
     const again = open.find(({ id }) => this.#counted.has(id))
     if (again && this.#feedback?.kind !== 'miss')
       this.#feedback = this.#checks!.isAsLeft(again)
-        ? { kind: 'good', text: 'That is right again. Press Check.' }
+        ? {
+            kind: 'good',
+            text: `That is right again. Press ${this.#guidance === 'independent' ? 'Check my work' : 'Check'}.`,
+          }
         : { kind: 'miss', text: this.#whatIsWrong(again) }
   }
 
