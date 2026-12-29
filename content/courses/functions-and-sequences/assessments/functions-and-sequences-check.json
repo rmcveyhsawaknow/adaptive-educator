@@ -1,0 +1,808 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "functions-and-sequences-check",
+  "minutes": 36,
+  "title": "Show what you can do",
+  "summary": "Twenty-five questions about functions, sequences and their graphs.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "notation",
+      "title": "Functions and f(x)",
+      "domains": ["math.functions.notation"],
+      "floor": 0.12
+    },
+    {
+      "id": "sequences",
+      "title": "Sequences",
+      "domains": ["math.functions.sequences"],
+      "floor": 0.12
+    },
+    {
+      "id": "equal-steps",
+      "title": "Same amount or same factor",
+      "domains": ["math.functions.equal-steps"],
+      "floor": 0.12
+    },
+    {
+      "id": "pieces",
+      "title": "Corners, jumps and roots",
+      "domains": ["math.functions.pieces"],
+      "floor": 0.12
+    },
+    {
+      "id": "compare",
+      "title": "Compare functions",
+      "domains": ["math.functions.compare"],
+      "floor": 0.12
+    }
+  ],
+  "items": [
+    {
+      "id": "check-table-range",
+      "type": "choice",
+      "skills": ["math.functions.notation"],
+      "prompt": "A function has the points (−2, 3), (0, 3) and (5, 9). What is its range?",
+      "options": [
+        {
+          "id": "a",
+          "text": "−2, 0 and 5",
+          "feedback": "Those are the inputs. They are the domain."
+        },
+        {
+          "id": "b",
+          "text": "3 and 9"
+        },
+        {
+          "id": "c",
+          "text": "Only 9",
+          "feedback": "The range has every output that appears."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Range means outputs.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The outputs are 3, 3 and 9.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "check-f-value",
+      "type": "numeric",
+      "skills": ["math.functions.notation"],
+      "prompt": "Let $f(x) = x^2 - 4x$. What is f(−2)?",
+      "answer": 12,
+      "hints": [
+        {
+          "text": "Put −2 in parentheses for each x.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$(-2)^2 - 4(-2) = 4 + 8$.",
+      "difficulty": 1.7,
+      "mistakes": [
+        {
+          "answer": -4,
+          "feedback": "−4 times −2 is +8."
+        },
+        {
+          "answer": 4,
+          "feedback": "The square of −2 is +4. Add the 8."
+        },
+        {
+          "answer": -12,
+          "feedback": "The square of −2 is +4, and −4 times −2 is +8."
+        }
+      ]
+    },
+    {
+      "id": "check-meaning",
+      "type": "choice",
+      "skills": ["math.functions.notation"],
+      "prompt": "d(t) is the distance of a train from its first station, in miles, after t minutes. What does d(45) = 30 say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "After 45 minutes, the train is 30 miles away."
+        },
+        {
+          "id": "b",
+          "text": "After 30 minutes, the train is 45 miles away.",
+          "feedback": "The input is in the parentheses. It is the time."
+        },
+        {
+          "id": "c",
+          "text": "The train goes 30 miles in each 45 minutes.",
+          "feedback": "It tells about one moment, not about all of them."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which number is the input?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "45 is the input, the minutes. 30 is the output, the miles.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-domain",
+      "type": "choice",
+      "skills": ["math.functions.notation"],
+      "prompt": "You cut a square with the side x out of each corner of a sheet, and fold up the sides to a box. The sheet is 12 inches wide and 12 long. The volume is $x(12 - 2x)^2$. Which inputs make sense?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All numbers from 0 up",
+          "feedback": "For x = 7, two cuts would need 14 of the 12 inches."
+        },
+        {
+          "id": "b",
+          "text": "All numbers between 0 and 12",
+          "feedback": "Two squares must fit along each side."
+        },
+        {
+          "id": "c",
+          "text": "All numbers between 0 and 6"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How much of a side is left after two cuts?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both the height x and the width $12 - 2x$ must be greater than 0.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-not-function",
+      "type": "multi",
+      "skills": ["math.functions.notation"],
+      "prompt": "In which tables is the second number **not** a function of the first one? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "(1, 4), (2, 5), (1, 6)"
+        },
+        {
+          "id": "b",
+          "text": "(1, 4), (2, 4), (3, 4)",
+          "feedback": "Three inputs share an output. That is allowed."
+        },
+        {
+          "id": "c",
+          "text": "(4, 1), (5, 2), (6, 1)",
+          "feedback": "Each input appears once."
+        },
+        {
+          "id": "d",
+          "text": "(0, 0), (4, 2), (4, −2)"
+        }
+      ],
+      "answers": ["a", "d"],
+      "hints": [
+        {
+          "text": "Look for an input that appears twice.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In the first one, input 1 has the outputs 4 and 6. In the last one, input 4 has 2 and −2.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-recursive",
+      "type": "numeric",
+      "skills": ["math.functions.sequences"],
+      "prompt": "A sequence starts with a(1) = 3, and $a(n) = a(n - 1) + 8$. What is a(4)?",
+      "answer": 27,
+      "hints": [
+        {
+          "text": "Write the first four numbers.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3, 11, 19, 27.",
+      "difficulty": 1.2,
+      "mistakes": [
+        {
+          "answer": 35,
+          "feedback": "That is a(5). Count 3 as the first number."
+        },
+        {
+          "answer": 32,
+          "feedback": "Start at 3, and add 8 three times."
+        },
+        {
+          "answer": 19,
+          "feedback": "That is a(3)."
+        }
+      ]
+    },
+    {
+      "id": "check-arithmetic",
+      "type": "numeric",
+      "skills": ["math.functions.sequences"],
+      "prompt": "The first step of a stair is 9 inches above the street. Each next step is 7 inches higher. How many inches above the street is the 16th step?",
+      "answer": 114,
+      "unit": "in",
+      "hints": [
+        {
+          "text": "How many times is 7 added until the 16th step?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "7 is added 15 times: 9 + 105.",
+      "difficulty": 1.7,
+      "mistakes": [
+        {
+          "answer": 121,
+          "feedback": "From the 1st to the 16th step there are 15 steps up."
+        },
+        {
+          "answer": 112,
+          "feedback": "That is 7 × 16. Start at 9, and add 7 fifteen times."
+        },
+        {
+          "answer": 105,
+          "feedback": "Do not forget the first 9 inches."
+        }
+      ]
+    },
+    {
+      "id": "check-geometric",
+      "type": "choice",
+      "skills": ["math.functions.sequences"],
+      "prompt": "Which rule gives 7, 21, 63 … for n = 1, 2, 3 …?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$a(n) = 7 + 14(n - 1)$",
+          "feedback": "For n = 3 this gives 35."
+        },
+        {
+          "id": "b",
+          "text": "$a(n) = 7 \\cdot  3^{n - 1}$"
+        },
+        {
+          "id": "c",
+          "text": "$a(n) = 7 \\cdot  3^n$",
+          "feedback": "For n = 1 this gives 21."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Test n = 1 and n = 3.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each step multiplies by 3. For n = 1, the 3 is not used yet.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-translate",
+      "type": "choice",
+      "skills": ["math.functions.sequences"],
+      "prompt": "A sequence has the rule $a(n) = 9 + 7(n - 1)$. Which step-by-step rule gives the same numbers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a(1) = 7, and $a(n) = a(n - 1) + 9$",
+          "feedback": "Put 1 in for n. What is the first number?"
+        },
+        {
+          "id": "b",
+          "text": "a(1) = 9, and $a(n) = a(n - 1) + 7$"
+        },
+        {
+          "id": "c",
+          "text": "a(1) = 9, and $a(n) = 7 \\cdot  a(n - 1)$",
+          "feedback": "Here 7 is added each time. Nothing is multiplied."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What are the first three numbers?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first number is 9, and each step adds 7.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-geo-term",
+      "type": "numeric",
+      "skills": ["math.functions.sequences"],
+      "prompt": "A sequence has g(1) = 800, and $g(n) = 0.5 \\cdot  g(n - 1)$. What is g(6)?",
+      "answer": 25,
+      "hints": [
+        {
+          "text": "How many times do you halve from the 1st to the 6th number?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Halve five times: 400, 200, 100, 50, 25.",
+      "difficulty": 2.2,
+      "mistakes": [
+        {
+          "answer": 12.5,
+          "feedback": "From the 1st to the 6th number there are 5 steps."
+        },
+        {
+          "answer": 50,
+          "feedback": "That is g(5)."
+        }
+      ]
+    },
+    {
+      "id": "check-linear-table",
+      "type": "choice",
+      "skills": ["math.functions.equal-steps"],
+      "prompt": "x is 0, 1, 2, 3. Which outputs belong to an **exponential** function?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5, 10, 15, 20",
+          "feedback": "Each step adds 5. That is linear."
+        },
+        {
+          "id": "b",
+          "text": "1, 3, 6, 10",
+          "feedback": "The differences grow, and the factors are 3, 2 and 1.67."
+        },
+        {
+          "id": "c",
+          "text": "5, 10, 20, 40"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Divide neighbors.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each step multiplies by 2.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "check-same-percent",
+      "type": "choice",
+      "skills": ["math.functions.equal-steps"],
+      "prompt": "Which one changes by the same **factor** in equal times?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A herd grows by 6% each year."
+        },
+        {
+          "id": "b",
+          "text": "A truck uses 9 gallons each hour.",
+          "feedback": "That is the same amount each hour."
+        },
+        {
+          "id": "c",
+          "text": "A snow pile loses 4 inches each day.",
+          "feedback": "That is the same amount each day."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where is it a percent of what is there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6% more each year means times 1.06 each year.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-prove",
+      "type": "choice",
+      "skills": ["math.functions.equal-steps"],
+      "prompt": "Why does $f(x) = 7x + 2$ grow by the same amount over each step of 1?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because f(0) is 2",
+          "feedback": "That tells where it starts, not how it grows."
+        },
+        {
+          "id": "b",
+          "text": "Because $f(x + 1) - f(x)$ is 7 for every x"
+        },
+        {
+          "id": "c",
+          "text": "Because $f(x + 1) \\div  f(x)$ is 7 for every x",
+          "feedback": "From f(0) = 2 to f(1) = 9 the factor is 4.5."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you get when you subtract?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$7(x + 1) + 2 - (7x + 2) = 7$. The x drops out, so it is the same everywhere.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-prove-factor",
+      "type": "choice",
+      "skills": ["math.functions.equal-steps"],
+      "prompt": "Why does $g(x) = 5 \\cdot  3^x$ change by the same factor over each step of 1?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because $g(x + 1) \\div  g(x)$ is 3 for every x"
+        },
+        {
+          "id": "b",
+          "text": "Because $g(x + 1) - g(x)$ is 3 for every x",
+          "feedback": "From g(0) = 5 to g(1) = 15 the difference is 10."
+        },
+        {
+          "id": "c",
+          "text": "Because g(0) is 5",
+          "feedback": "That tells where it starts, not how it grows."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do you get when you divide?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$5 \\cdot  3^{x + 1}$ divided by $5 \\cdot  3^x$ is 3. The 5 and the x drop out.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-equal-intervals",
+      "type": "numeric",
+      "skills": ["math.functions.equal-steps"],
+      "prompt": "A function is exponential. h(1) = 6 and h(3) = 54. What is h(5)?",
+      "answer": 486,
+      "hints": [
+        {
+          "text": "What is the factor from 1 to 3?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From 1 to 3, the factor is 9. From 3 to 5 is an equal step, so the factor is 9 again: 54 × 9.",
+      "difficulty": 2.2,
+      "mistakes": [
+        {
+          "answer": 102,
+          "feedback": "You added 48. An exponential function multiplies."
+        },
+        {
+          "answer": 162,
+          "feedback": "3 is the factor for one step. From 3 to 5 there are two steps."
+        }
+      ]
+    },
+    {
+      "id": "check-absolute",
+      "type": "numeric",
+      "skills": ["math.functions.pieces"],
+      "prompt": "Let $f(x) = |x - 9| + 1$. What is f(4)?",
+      "answer": 6,
+      "hints": [
+        {
+          "text": "How far is 4 from 9?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 − 9 is −5. Its distance from 0 is 5. And 5 + 1 = 6.",
+      "difficulty": 1.2,
+      "mistakes": [
+        {
+          "answer": -4,
+          "feedback": "The absolute value of −5 is 5."
+        },
+        {
+          "answer": 5,
+          "feedback": "Add the 1, too."
+        },
+        {
+          "answer": 14,
+          "feedback": "It is 4 − 9, not 4 + 9."
+        }
+      ]
+    },
+    {
+      "id": "check-step-graph",
+      "type": "choice",
+      "skills": ["math.functions.pieces"],
+      "prompt": "The graph shows what it costs to send a package. What does a package of exactly 4 pounds cost?",
+      "image": {
+        "src": "media/t-steps.svg",
+        "alt": "Level steps. $3 up to 2 pounds, $5 up to 4, $9 up to 6. Left ends are open dots, and right ends are full dots."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "\\$9",
+          "feedback": "The dot at \\$9 is open. It does not belong to the graph."
+        },
+        {
+          "id": "b",
+          "text": "\\$5"
+        },
+        {
+          "id": "c",
+          "text": "\\$7",
+          "feedback": "A step function has no value in between."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which dot above 4 is full?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At 4 pounds, the full dot is at \\$5.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-tax",
+      "type": "numeric",
+      "skills": ["math.functions.pieces"],
+      "prompt": "In a made-up country, people pay 10% tax on the first \\$20,000 they earn, and 30% on everything above that. How many dollars of tax does somebody pay who earns \\$50,000?",
+      "answer": 11000,
+      "hints": [
+        {
+          "text": "How much of the money lies above \\$20,000?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "10% of 20,000 is 2,000. 30% of the other 30,000 is 9,000.",
+      "difficulty": 1.7,
+      "mistakes": [
+        {
+          "answer": 15000,
+          "feedback": "Only the part above \\$20,000 is taxed at 30%."
+        },
+        {
+          "answer": 5000,
+          "feedback": "The part above \\$20,000 is taxed at 30%, not 10%."
+        },
+        {
+          "answer": 9000,
+          "feedback": "That is only the tax on the part above \\$20,000."
+        }
+      ]
+    },
+    {
+      "id": "check-which-rule",
+      "type": "choice",
+      "skills": ["math.functions.pieces"],
+      "prompt": "A bike costs \\$12 for up to 3 hours. After that, it costs \\$2 for each hour, and parts of an hour count as parts. Which rule fits t hours, when t is greater than 3?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$12 + 2t$",
+          "feedback": "The first 3 hours are already in the \\$12."
+        },
+        {
+          "id": "b",
+          "text": "$2(t - 3)$",
+          "feedback": "The \\$12 are missing."
+        },
+        {
+          "id": "c",
+          "text": "$12 + 2(t - 3)$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the rule say for 5 hours?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "\\$12 for the first 3 hours, and \\$2 for each hour after them. For t = 5 that is \\$16.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-cube-root",
+      "type": "choice",
+      "skills": ["math.functions.pieces"],
+      "prompt": "Which statement about the graphs of the square root and the cube root is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the cube root has points to the left of 0."
+        },
+        {
+          "id": "b",
+          "text": "Only the square root has points to the left of 0.",
+          "feedback": "The square root of a negative number is not a real number."
+        },
+        {
+          "id": "c",
+          "text": "To the right of 0, both rise faster and faster.",
+          "feedback": "There, both rise more and more slowly."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Can you take the root of −8? And the cube root?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The cube root of −8 is −2, so the graph goes on to the left. A square root needs 0 or more.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-growth-rate",
+      "type": "choice",
+      "skills": ["math.functions.compare"],
+      "prompt": "A town has $12,000 \\cdot  1.04^t$ people after t years. What happens each year?",
+      "options": [
+        {
+          "id": "a",
+          "text": "40 more people live there.",
+          "feedback": "1.04 is a factor, not an amount."
+        },
+        {
+          "id": "b",
+          "text": "The number grows by 104%.",
+          "feedback": "The 1 is the old number. How much comes on top?"
+        },
+        {
+          "id": "c",
+          "text": "The number grows by 4%."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How much more than 1 is 1.04?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1.04 is 1 + 0.04. The whole stays, and 4% comes on top.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "check-rewrite",
+      "type": "numeric",
+      "skills": ["math.functions.compare"],
+      "prompt": "A savings account adds 0.5% each month. By about how many percent does it grow in a **year**? Round to one digit after the point.",
+      "answer": 6.2,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Which power of 1.005 do you need?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A year has 12 months: $1.005^{12}$ is about 1.0617.",
+      "difficulty": 2.2,
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "Each month also adds 0.5% of what came before. Work out $1.005^{12}$."
+        },
+        {
+          "answer": 0.5,
+          "feedback": "That is one month."
+        },
+        {
+          "answer": 6.17,
+          "feedback": "Round to one digit after the point."
+        }
+      ]
+    },
+    {
+      "id": "check-compare-graph",
+      "type": "choice",
+      "skills": ["math.functions.compare"],
+      "prompt": "The graph shows f. The table shows g:\n\ng(0) = 1, g(2) = 6, g(4) = 11, g(6) = 16\n\nWhich function grows faster?",
+      "image": {
+        "src": "media/t-graph-f.svg",
+        "alt": "A rising line that starts at (0, 3) and goes through (5, 13)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "f",
+          "feedback": "f goes from 3 to 13 in 5 steps. That is 2 for each step. How much is it for g?"
+        },
+        {
+          "id": "b",
+          "text": "g"
+        },
+        {
+          "id": "c",
+          "text": "Both the same",
+          "feedback": "g adds 5 in 2 steps. How much is that for one step?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How much does each one grow in one step?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "f grows by 2 in each step. g grows by 5 in 2 steps, so by 2.5 in one.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-compare-max",
+      "type": "choice",
+      "skills": ["math.functions.compare"],
+      "prompt": "The graph shows f. The rule of g is $g(x) = 10 - (x - 1)^2$. Which function has the greater highest value?",
+      "image": {
+        "src": "media/t-parabola.svg",
+        "alt": "A curve that opens down. Its highest point is at (3, 8)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "f",
+          "feedback": "The highest point of f is at 8. What is g(1)?"
+        },
+        {
+          "id": "b",
+          "text": "Both the same",
+          "feedback": "The highest point of f is at 8. What is g(1)?"
+        },
+        {
+          "id": "c",
+          "text": "g"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "For which x is the square in g equal to 0?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "f reaches 8. g reaches 10, because the square is 0 at x = 1.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-overtake",
+      "type": "numeric",
+      "skills": ["math.functions.compare"],
+      "prompt": "Shop A sells $60 + 30n$ cups in month n. Shop B sells $5 \\cdot  2^n$ cups. In which month does shop B first sell more than shop A?",
+      "answer": 6,
+      "hints": [
+        {
+          "text": "Make a table for months 4, 5 and 6.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Month 5: A sells 210, and B sells 160. Month 6: A sells 240, and B sells 320.",
+      "difficulty": 2.2,
+      "mistakes": [
+        {
+          "answer": 5,
+          "feedback": "In month 5, A sells 210, and B sells 160."
+        },
+        {
+          "answer": 7,
+          "feedback": "B is ahead a month earlier."
+        }
+      ]
+    }
+  ]
+}
