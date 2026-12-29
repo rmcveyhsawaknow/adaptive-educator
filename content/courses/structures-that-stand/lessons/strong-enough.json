@@ -1,0 +1,361 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "strong-enough",
+  "title": "Strong enough",
+  "summary": "Find the bending moment under a spread load, and choose a beam that can take it.",
+  "skills": ["engineering.civil.beams-columns"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 23,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-rods",
+        "type": "numeric",
+        "skills": ["engineering.civil.load-paths"],
+        "prompt": "A balcony hangs under another balcony. Each weighs 60 kN and is held by two rods. The lower one hangs from the upper one. How many kilonewtons press on each nut under the *upper* balcony?",
+        "answer": 60,
+        "unit": "kN",
+        "hints": [
+          {
+            "text": "What hangs below these two nuts?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both balconies weigh 120 kN. Two nuts share it: 60 kN each.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 30,
+            "feedback": "The lower balcony hangs there, too."
+          },
+          {
+            "answer": 120,
+            "feedback": "Two nuts share it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "This one will do",
+      "body": "A carpenter picks a beam by looking at it. “This one will do.” Often it does. But for a school or a crane, “often” is not enough. How do you pick a beam that you never have to worry about?"
+    },
+    {
+      "id": "moment",
+      "type": "math",
+      "title": "A spread load",
+      "tex": "M = \\frac{w \\, L^2}{8}",
+      "spoken": "The moment M equals w times L squared, over 8.",
+      "body": "A load $F$ in the middle gives $M = F L \\div 4$, as you know from “Strength of materials”. A load $w$ that is spread along the whole beam gives this. $w$ is in kilonewtons for each meter, and $L$ is the span. Twice the span gives *four times* the moment. This holds for a beam on two supports, with the largest moment in the middle.",
+      "sources": ["purdue"]
+    },
+    {
+      "id": "try-moment",
+      "type": "check",
+      "title": "How large is the moment?",
+      "item": {
+        "id": "moment-spread",
+        "type": "numeric",
+        "skills": ["engineering.civil.beams-columns"],
+        "prompt": "A beam of 6 m carries 12 kN on each meter. How large is the largest bending moment, in kN·m?",
+        "answer": 54,
+        "unit": "kN·m",
+        "hints": [
+          {
+            "text": "Square the span first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$12 \\times 6^2 \\div 8 = 54$ kN·m.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 9,
+            "feedback": "The span is squared."
+          },
+          {
+            "answer": 108,
+            "feedback": "You divided by 4. This is for a load in the middle."
+          },
+          {
+            "answer": 432,
+            "feedback": "Divide by 8."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "moment-small",
+          "type": "numeric",
+          "skills": ["engineering.civil.beams-columns"],
+          "prompt": "A beam of 4 m carries 6 kN on each meter. How large is the largest bending moment, in kN·m?",
+          "answer": 12,
+          "unit": "kN·m",
+          "hints": [
+            {
+              "text": "Use the formula for a spread load.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$6 \\times 4^2 \\div 8 = 12$ kN·m.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 3,
+              "feedback": "The span is squared."
+            },
+            {
+              "answer": 24,
+              "feedback": "You divided by 4."
+            }
+          ]
+        },
+        {
+          "id": "moment-both",
+          "type": "numeric",
+          "skills": ["engineering.civil.beams-columns"],
+          "prompt": "A beam of 6 m carries 10 kN on each meter, and also a machine of 20 kN in the middle. How large is the largest bending moment, in kN·m?",
+          "answer": 75,
+          "unit": "kN·m",
+          "hints": [
+            {
+              "text": "Find both moments. They are largest at the same place.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Spread: $10 \\times 36 \\div 8 = 45$. Middle: $20 \\times 6 \\div 4 = 30$. Together 75 kN·m.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 45,
+              "feedback": "This is only the spread load."
+            },
+            {
+              "answer": 60,
+              "feedback": "The machine sits in the middle, so it counts with $F L \\div 4$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section",
+      "type": "math",
+      "title": "What must the beam have?",
+      "tex": "S \\ge \\frac{M}{\\sigma_{\\text{allowed}}}",
+      "spoken": "S must be at least M divided by the allowed stress.",
+      "body": "$S$ is the **section modulus**. It says how well a shape takes bending. Makers print it in their tables. You worked it out for a bar before, as $Z = b h^2 \\div 6$. Take $M$ in N·mm and the stress in MPa, and $S$ comes out in mm³. And 1 cm³ is 1,000 mm³."
+    },
+    {
+      "id": "beams-pic",
+      "type": "image",
+      "title": "Three beams",
+      "image": {
+        "src": "media/beams.svg",
+        "alt": "Made-up steel beams. A: 300 mm high, S 560 cm³, I 8,400 cm⁴. B: 360 mm, S 900, I 16,200. C: 400 mm, S 1,160, I 23,200. A is the lightest, C the heaviest."
+      },
+      "body": "Here is a small table with made-up beams. A is the lightest, and C the heaviest. $S$ tells how strong a beam is, and $I$ how stiff. You need $I$ in the next lesson. The steel yields at 350 MPa. With a factor of safety of 1.67, that leaves 210 MPa. We use this for the whole course."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A floor beam of 8 m carries 20 kN on each meter. Which beam from the table is the lightest that holds?",
+      "work": [
+        "$M = 20 \\times 8^2 \\div 8 = 160$ kN·m, or 160,000,000 N·mm.",
+        "$S = 160{,}000{,}000 \\div 210 = 762{,}000$ mm³, or 762 cm³.",
+        "A has 560: too weak. B has 900: enough."
+      ],
+      "answer": "Beam B. We also leave out something here: a high, thin beam can tip over sideways. Floors and bracing hold it upright."
+    },
+    {
+      "id": "try-section",
+      "type": "check",
+      "title": "Which size?",
+      "item": {
+        "id": "section-need",
+        "type": "numeric",
+        "skills": ["engineering.civil.beams-columns"],
+        "prompt": "The largest moment in a beam is 84 kN·m. The stress may be 210 MPa. How large must $S$ be at least, in cm³?",
+        "answer": 400,
+        "unit": "cm³",
+        "hints": [
+          {
+            "text": "Write the moment in N·mm.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$84{,}000{,}000 \\div 210 = 400{,}000$ mm³ = 400 cm³.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 400000,
+            "feedback": "This is in mm³."
+          },
+          {
+            "answer": 0.4,
+            "feedback": "1 kN·m is 1,000,000 N·mm."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "section-stress",
+          "type": "numeric",
+          "skills": ["engineering.civil.beams-columns"],
+          "prompt": "A beam has $S = 500$ cm³, or 500,000 mm³. The largest moment is 75 kN·m, or 75,000,000 N·mm. How large is the highest stress, in MPa?",
+          "answer": 150,
+          "unit": "MPa",
+          "hints": [
+            {
+              "text": "Stress is moment over $S$.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$75{,}000{,}000 \\div 500{,}000 = 150$ MPa.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 0.15,
+              "feedback": "Take the moment in N·mm."
+            }
+          ]
+        },
+        {
+          "id": "section-longer",
+          "type": "numeric",
+          "skills": ["engineering.civil.beams-columns"],
+          "prompt": "A beam with $S = 400$ cm³ is just strong enough for its floor. The next hall has the same floor, with the same distance between the beams, but a span that is 1.5 times as long. How large must $S$ be now, in cm³?",
+          "answer": 900,
+          "unit": "cm³",
+          "hints": [
+            {
+              "text": "What happens to the moment when the span grows?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The moment goes with the square of the span: $1.5^2 = 2.25$. $400 \\times 2.25 = 900$ cm³.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 600,
+              "feedback": "The moment goes with the *square* of the span."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-pick",
+      "type": "check",
+      "title": "Pick a beam",
+      "item": {
+        "id": "pick-table",
+        "type": "choice",
+        "skills": ["engineering.civil.beams-columns"],
+        "prompt": "A beam of 6 m carries 50 kN on each meter. The stress may be 210 MPa. Which beam from the table do you take?",
+        "image": {
+          "src": "media/beams.svg",
+          "alt": "Made-up steel beams. A: 300 mm high, S 560 cm³, I 8,400 cm⁴. B: 360 mm, S 900, I 16,200. C: 400 mm, S 1,160, I 23,200. A is the lightest, C the heaviest."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "A",
+            "feedback": "It has only 560 cm³."
+          },
+          {
+            "id": "b",
+            "text": "B",
+            "feedback": "It has 900 cm³, and 1,071 are needed."
+          },
+          {
+            "id": "c",
+            "text": "C"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "First the moment, then $S$.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$M = 50 \\times 36 \\div 8 = 225$ kN·m. $S = 225{,}000{,}000 \\div 210 = 1{,}071$ cm³. Only C has more.",
+        "difficulty": 3.2
+      },
+      "others": [
+        {
+          "id": "pick-turn",
+          "type": "choice",
+          "skills": ["engineering.civil.beams-columns"],
+          "prompt": "A worker lays beam B on its side, because it lies better that way. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It carries much less."
+            },
+            {
+              "id": "b",
+              "text": "It carries the same, because it is the same steel.",
+              "feedback": "The shape against the load has changed."
+            },
+            {
+              "id": "c",
+              "text": "It carries more, because it is wider now.",
+              "feedback": "For bending, height counts far more than width."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How high is the beam now?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "On its side, the steel lies close to the middle of the height. There it does little.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "pick-load",
+          "type": "numeric",
+          "skills": ["engineering.civil.beams-columns"],
+          "prompt": "Beam A has $S = 560$ cm³, and may be stressed to 210 MPa. It spans 7 m. How many kilonewtons may lie on each of its meters? Round to one decimal place.",
+          "image": {
+            "src": "media/beams.svg",
+            "alt": "Made-up steel beams. A: 300 mm high, S 560 cm³, I 8,400 cm⁴. B: 360 mm, S 900, I 16,200. C: 400 mm, S 1,160, I 23,200. A is the lightest, C the heaviest."
+          },
+          "answer": 19.2,
+          "unit": "kN",
+          "hints": [
+            {
+              "text": "First find the largest moment that A can take.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$M = 560{,}000 \\times 210 = 117{,}600{,}000$ N·mm = 117.6 kN·m. $w = 8 \\times 117.6 \\div 49 = 19.2$ kN/m.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 134.4,
+              "feedback": "You divided by the span once. It is squared."
+            },
+            {
+              "answer": 9.6,
+              "feedback": "For a spread load, the number is 8, not 4."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Stiff enough”. A beam can be strong, and still be a bad floor."
+    }
+  ]
+}

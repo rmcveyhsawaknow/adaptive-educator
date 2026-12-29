@@ -1,0 +1,284 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "cut-form-cast-or-print",
+  "title": "Cut, form, cast or print",
+  "summary": "Compare four ways to make a part, and see how much metal each one wastes.",
+  "skills": ["engineering.mechanical.processes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A call from the workshop",
+      "body": "You have drawn a bracket. It holds a bearing, and it is strong enough. You are proud of it! Then the workshop calls: “We can make it. It costs 400 dollars. Move two things, and it costs 90.” What did they see that you did not?"
+    },
+    {
+      "id": "licence",
+      "type": "text",
+      "title": "What this course can do",
+      "body": "This course prepares you for study and for exams. It does not make anyone a licensed engineer. For real work that people depend on, a qualified engineer checks and signs."
+    },
+    {
+      "id": "ways-pic",
+      "type": "image",
+      "title": "Four ways",
+      "image": {
+        "src": "media/four-ways.svg",
+        "alt": "Cut: a tool has taken metal off a block. Form: a stamp pushes a sheet into a hollow. Cast: hot metal fills a hollow in sand. Print: thin layers form a stack."
+      },
+      "body": "Most metal parts are made in one of four ways, or in a mix of them.\n\n- **Cutting** starts with a block. A tool takes off all that is not the part.\n- **Forming** presses or bends metal into shape. Forging and stamping belong here.\n- **Casting** pours molten metal into a mold.\n- **Printing** builds the part layer by layer. Its formal name is *additive manufacturing*.",
+      "sources": ["ways"]
+    },
+    {
+      "id": "job-scene",
+      "type": "scene",
+      "title": "One job, three shapes",
+      "cue": "show",
+      "target": "three-brackets",
+      "model": "three-brackets",
+      "view": "cutaway",
+      "step": "same-job",
+      "body": "All three brackets do the same job. The cut one is thick, because each extra face costs time to cut. The cast one has a thin web, because metal flows wherever the mold has a hollow. The printed one is even hollow inside. So the way of making it shapes the part."
+    },
+    {
+      "id": "ratio",
+      "type": "math",
+      "title": "What you buy and what you keep",
+      "tex": "r = \\frac{m_{\\text{bought}}}{m_{\\text{part}}}",
+      "spoken": "r equals the mass of the metal that you buy, over the mass of the part.",
+      "body": "How much metal turns into chips? Compare what you buy with what is in the part. For airplanes this is called the **buy-to-fly ratio**. In one study that the National Institute of Standards and Technology reports, printing paid off for a part with a ratio of 12 to 1. Cut from a block, 11 of 12 kilograms of it would never fly.",
+      "sources": ["printing"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The bracket on the left is cut from a block of 2.42 kg. It has 1.05 kg. How large is the ratio, and how much of the block is lost?",
+      "work": [
+        "$2.42 \\div 1.05 = 2.3$.",
+        "$2.42 - 1.05 = 1.37$ kg are chips.",
+        "$1.37 \\div 2.42 = 57\\%$."
+      ],
+      "answer": "A ratio of 2.3. More than half of the block turns into chips. They can be melted again, but you paid for good steel."
+    },
+    {
+      "id": "try-ratio",
+      "type": "check",
+      "title": "How much is wasted?",
+      "item": {
+        "id": "ratio-plate",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.processes"],
+        "prompt": "A wing rib is cut from a plate of 45 kg. In the end, 36 kg of chips lie on the floor. How large is the buy-to-fly ratio?",
+        "answer": 5,
+        "hints": [
+          {
+            "text": "How heavy is the finished rib?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The rib has $45 - 36 = 9$ kg. $45 \\div 9 = 5$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 1.25,
+            "feedback": "You compared with the chips. Compare with the part."
+          },
+          {
+            "answer": 4,
+            "feedback": "This is chips to part. Compare what you *buy* with the part."
+          },
+          {
+            "answer": 0.8,
+            "feedback": "This is the share that is lost."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "ratio-easy",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.processes"],
+          "prompt": "You buy a block of 8 kg, and cut a part of 2 kg from it. How large is the ratio of bought metal to part?",
+          "answer": 4,
+          "hints": [
+            {
+              "text": "What you buy, divided by what you keep.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$8 \\div 2 = 4$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 0.25,
+              "feedback": "Divide the other way around."
+            },
+            {
+              "answer": 3,
+              "feedback": "This is chips to part."
+            }
+          ]
+        },
+        {
+          "id": "ratio-money",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.processes"],
+          "prompt": "A part has 2.5 kg of titanium. Cut from a block, its ratio is 12. Forged close to its shape first, the ratio is 3. Titanium costs 30 dollars for each kilogram here. How many dollars of metal does the forging save?",
+          "answer": 675,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "How many kilograms do you buy in each case?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$(12 - 3) \\times 2.5 = 22.5$ kg less to buy. $22.5 \\times 30 = 675$ dollars.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 270,
+              "feedback": "You left out that the part has 2.5 kg."
+            },
+            {
+              "answer": 900,
+              "feedback": "This is all the metal for the block."
+            },
+            {
+              "answer": 225,
+              "feedback": "This is the metal for the forged part."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "good-at",
+      "type": "text",
+      "title": "Good at, bad at",
+      "body": "What is each way good at?\n\n- *Cutting* is exact, and it needs no mold. But it is slow, and it wastes metal.\n- *Forming* is quick, and often makes the metal stronger. But the tools and presses are expensive, and the shapes are limited.\n- *Casting* makes complex shapes in one go. But faces are rough, and small holes can be left inside the metal.\n- *Printing* needs no mold, and can make shapes that no cutter can reach. But machines are expensive and slow, and faces are rough.",
+      "sources": ["ways", "forming", "printing"]
+    },
+    {
+      "id": "try-way",
+      "type": "check",
+      "title": "Which way?",
+      "item": {
+        "id": "way-covers",
+        "type": "choice",
+        "skills": ["engineering.mechanical.processes"],
+        "prompt": "You need 20,000 small aluminum housings a year, with thin walls and many ribs. Which way is best to look at first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Print each of them, because ribs are no trouble for a printer.",
+            "feedback": "They are not. But 20,000 prints take far too much machine time."
+          },
+          {
+            "id": "b",
+            "text": "Cast them in a steel mold."
+          },
+          {
+            "id": "c",
+            "text": "Cut each of them from a block.",
+            "feedback": "You would turn most of the aluminum into chips, 20,000 times."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who shares the cost of a mold?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A steel mold is expensive, but 20,000 parts share its cost. Ribs and thin walls come out of it in one go.",
+        "difficulty": 3.2,
+        "sources": ["ways"]
+      },
+      "others": [
+        {
+          "id": "way-two",
+          "type": "choice",
+          "skills": ["engineering.mechanical.processes"],
+          "prompt": "A machine from 1960 needs two new handles with a curved channel inside. Nobody has a mold. Which way fits best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Print them."
+            },
+            {
+              "id": "b",
+              "text": "Stamp them from sheet metal.",
+              "feedback": "A stamp costs a lot for two parts, and it makes no channel."
+            },
+            {
+              "id": "c",
+              "text": "Cut them from a block.",
+              "feedback": "No cutter reaches around a curve inside."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which way needs no mold, and can work inside?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "For two parts, no mold pays off. And layers can leave a curved channel open.",
+          "difficulty": 2.7,
+          "sources": ["ways"]
+        },
+        {
+          "id": "way-hook",
+          "type": "choice",
+          "skills": ["engineering.mechanical.processes"],
+          "prompt": "A car maker needs 300,000 steel arms a year. Each one takes hard knocks, and must not break. Which way is best to look at first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cast them in sand, because this is the cheapest mold.",
+              "feedback": "A cast part can have small holes inside. Knocks make them grow."
+            },
+            {
+              "id": "b",
+              "text": "Print them, because the shape can be anything.",
+              "feedback": "The number is far too large for printers, and strength matters more than shape."
+            },
+            {
+              "id": "c",
+              "text": "Forge them, then cut the few faces that must be exact."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which way makes the strongest metal?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Forging makes strong metal with hardly any holes in it. 300,000 parts share the cost of the tools. A last cut makes the holes exact.",
+          "difficulty": 3.7,
+          "sources": ["ways"]
+        }
+      ]
+    },
+    {
+      "id": "mix",
+      "type": "text",
+      "title": "Often it is a mix",
+      "body": "Did you notice the last answer? Most parts use two ways. The first one gives the rough shape. Then a cutter makes the few faces that must be exact."
+    },
+    {
+      "id": "look",
+      "type": "text",
+      "title": "Look around you",
+      "body": "Look at a door handle, a pan or a tap near you. Which way was it made? Look for a seam, for tool marks, or for a face that is rougher than the others."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A shape that can be made”. What the workshop saw in your drawing."
+    }
+  ]
+}

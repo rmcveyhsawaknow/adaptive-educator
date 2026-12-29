@@ -1,0 +1,279 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "test-the-pattern",
+  "minutes": 13,
+  "title": "Test the pattern",
+  "summary": "Turn the globe to six real places, and see what most volcanoes and earthquakes share.",
+  "place": {
+    "journey": "ring-of-fire"
+  },
+  "sources": ["usgs-ring", "usgs-hotspots", "usgs-quakes"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.earth.map-patterns"],
+  "difficulty": -0.7,
+  "goal": "There is a globe, a model of a block of the Earth, and a table with charts and cards.\n\n1. Set the **globe** to show plates. Thick lines are the edges of the plates.\n2. Look closely at each of the six places on the globe. Is it near an edge? Put its card on **Near an edge** or on **Far from every edge**.\n3. Which claim fits all six cards? Put that one claim on **What the map shows**.\n4. What happens below the ground at such an edge? Cut the **model** open. Set the step in which the two plates slip. Then look closely at the place where the ground starts to shake.",
+  "materials": [
+    {
+      "id": "globe",
+      "name": "Globe",
+      "equipment": "globe",
+      "values": {
+        "layers": 1
+      }
+    },
+    {
+      "id": "model",
+      "name": "Block of the Earth",
+      "equipment": "study-model",
+      "model": "moving-plates"
+    },
+    {
+      "id": "edge",
+      "name": "Near an edge",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "far",
+      "name": "Far from every edge",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "shows",
+      "name": "What the map shows",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "fuji-card",
+      "name": "Mount Fuji, a volcano",
+      "equipment": "card"
+    },
+    {
+      "id": "cotopaxi-card",
+      "name": "Cotopaxi, a volcano",
+      "equipment": "card"
+    },
+    {
+      "id": "krakatau-card",
+      "name": "Krakatau, a volcano",
+      "equipment": "card"
+    },
+    {
+      "id": "valdivia-card",
+      "name": "Valdivia, a huge earthquake in 1960",
+      "equipment": "card"
+    },
+    {
+      "id": "loa-card",
+      "name": "Mauna Loa, a volcano",
+      "equipment": "card"
+    },
+    {
+      "id": "manaus-card",
+      "name": "Manaus, a city with no volcano",
+      "equipment": "card"
+    },
+    {
+      "id": "most-card",
+      "name": "Most of the volcanoes are near an edge",
+      "equipment": "card"
+    },
+    {
+      "id": "all-card",
+      "name": "All of the volcanoes are near an edge",
+      "equipment": "card"
+    },
+    {
+      "id": "none-card",
+      "name": "The volcanoes follow no pattern",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "plates",
+      "title": "Show the plates",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "plate-layer",
+          "instruction": "Set the globe to show plates.",
+          "action": "set",
+          "target": "globe",
+          "check": {
+            "type": "equals",
+            "property": "layer",
+            "value": "plates"
+          },
+          "hint": "The globe has a setting for what it shows.",
+          "feedback": "The globe should show plates. Change what it shows.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "six-places",
+      "title": "Six places",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-fuji-card",
+          "instruction": "Look closely at this place on the globe. Then put its card on the right chart: “Mount Fuji, a volcano”.",
+          "action": "place",
+          "target": "fuji-card",
+          "to": "edge",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Read what the globe says about the edges of the plates.",
+          "feedback": "Look closely at this place on the globe again. Is an edge near it?",
+          "find": true
+        },
+        {
+          "id": "put-cotopaxi-card",
+          "instruction": "Look closely at this place on the globe. Then put its card on the right chart: “Cotopaxi, a volcano”.",
+          "action": "place",
+          "target": "cotopaxi-card",
+          "to": "edge",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Read what the globe says about the edges of the plates.",
+          "feedback": "Look closely at this place on the globe again. Is an edge near it?",
+          "find": true
+        },
+        {
+          "id": "put-krakatau-card",
+          "instruction": "Look closely at this place on the globe. Then put its card on the right chart: “Krakatau, a volcano”.",
+          "action": "place",
+          "target": "krakatau-card",
+          "to": "edge",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Read what the globe says about the edges of the plates.",
+          "feedback": "Look closely at this place on the globe again. Is an edge near it?",
+          "find": true
+        },
+        {
+          "id": "put-valdivia-card",
+          "instruction": "Look closely at this place on the globe. Then put its card on the right chart: “Valdivia, a huge earthquake in 1960”.",
+          "action": "place",
+          "target": "valdivia-card",
+          "to": "edge",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Read what the globe says about the edges of the plates.",
+          "feedback": "Look closely at this place on the globe again. Is an edge near it?",
+          "find": true
+        },
+        {
+          "id": "put-loa-card",
+          "instruction": "Look closely at this place on the globe. Then put its card on the right chart: “Mauna Loa, a volcano”.",
+          "action": "place",
+          "target": "loa-card",
+          "to": "far",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Read what the globe says about the edges of the plates.",
+          "feedback": "Look closely at this place on the globe again. Is an edge near it?",
+          "find": true
+        },
+        {
+          "id": "put-manaus-card",
+          "instruction": "Look closely at this place on the globe. Then put its card on the right chart: “Manaus, a city with no volcano”.",
+          "action": "place",
+          "target": "manaus-card",
+          "to": "far",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Read what the globe says about the edges of the plates.",
+          "feedback": "Look closely at this place on the globe again. Is an edge near it?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "claim",
+      "title": "What does the map show?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-claim",
+          "instruction": "Which claim fits all the cards? Put it on “What the map shows”.",
+          "action": "place",
+          "target": "most-card",
+          "to": "shows",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Count the volcanoes near an edge, and those far from it.",
+          "feedback": "Look at your two charts again. Does this claim fit each volcano?"
+        }
+      ]
+    },
+    {
+      "id": "below",
+      "title": "What happens below?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-model",
+          "instruction": "Set the view of the model to cut open.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the model.",
+          "feedback": "The model is still closed. Set the view to cut open.",
+          "stays": true
+        },
+        {
+          "id": "slip-step",
+          "instruction": "Set the step in which the two plates slip.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "One plate goes down at the trench there.",
+          "feedback": "Not this step. Read what the plates do now.",
+          "stays": true
+        },
+        {
+          "id": "find-quake",
+          "instruction": "Where does the ground start to shake? Look closely at that place.",
+          "action": "inspect",
+          "target": "model-earthquake",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is where the two plates touch, deep below.",
+          "feedback": "That is another part. Where are the two plates stuck?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 13,
+    "passScore": 0.7
+  }
+}

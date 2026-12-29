@@ -1,0 +1,72 @@
+# Iowa
+
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Iowa. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+
+Department of education: [Iowa Department of Education](https://educate.iowa.gov/), checked 2026-12-28.
+
+## What our courses cover
+
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
+
+| Subject        | Grades | Today           | With all courses |
+| -------------- | ------ | --------------- | ---------------- |
+| Math           | K-2    | 19 + 47 of 91   | 19 + 47 of 91    |
+| Math           | 3-5    | 58 + 55 of 114  | 58 + 55 of 114   |
+| Math           | 6-8    | 64 + 57 of 123  | 64 + 57 of 123   |
+| Math           | 9-12   | 26 + 86 of 284  | 26 + 86 of 284   |
+| English        | K-2    | 22 + 58 of 242  | 22 + 58 of 242   |
+| English        | 3-5    | 41 + 112 of 267 | 41 + 112 of 267  |
+| English        | 6-8    | 70 + 97 of 289  | 70 + 97 of 289   |
+| English        | 9-12   | 10 + 46 of 232  | 30 + 59 of 232   |
+| Science        | K-2    | 0 + 9 of 39     | 0 + 9 of 39      |
+| Science        | 3-5    | 25 + 26 of 51   | 25 + 26 of 51    |
+| Science        | 6-8    | 22 + 41 of 67   | 31 + 36 of 67    |
+| Science        | 9-12   | 9 + 39 of 71    | 9 + 40 of 71     |
+| Social studies | K-2    | 3 + 15 of 64    | 3 + 15 of 64     |
+| Social studies | 3-5    | 0 + 30 of 71    | 0 + 30 of 71     |
+| Social studies | 6-8    | 3 + 31 of 142   | 3 + 31 of 142    |
+| Social studies | 9-12   | 0 + 20 of 212   | 0 + 20 of 212    |
+
+Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Iowa itself.
+
+## Standards
+
+| Subject                        | Document                                                                                                                                                                                                                                                                                                  | Checked    |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Math                           | [Iowa Academic Standards for Mathematics](https://educate.iowa.gov/pk-12/standards/academics/mathematics). Kindergarten to grade 12. Adopted in 2024. Schools have used it since fall 2024. A code looks like this: 1.OA.A.1                                                                              | 2026-12-28 |
+| English                        | [Iowa Academic Standards for English Language Arts and Literacy in History/Social Studies, Science, and Technical Subjects](https://educate.iowa.gov/pk-12/standards/academics/literacy). Kindergarten to grade 12. Adopted in 2024. Schools have used it since fall 2024. A code looks like this: RI.4.3 | 2026-12-28 |
+| Science                        | [Iowa Academic Standards for Science](https://educate.iowa.gov/pk-12/standards/academics/science). Kindergarten to grade 12. Based on: ngss. The state made changes. Adopted in 2025. Schools have used it since fall 2025. A code looks like this: 4-PS3-1                                               | 2026-12-28 |
+| Social studies                 | [Iowa Academic Standards for Social Studies](https://educate.iowa.gov/pk-12/standards/academics/social-studies). Kindergarten to grade 12. Adopted in 2026. Schools have used it since fall 2026. A code looks like this: SS.K.1                                                                          | 2026-12-28 |
+| Arts                           | [Iowa Fine Arts Standards](https://educate.iowa.gov/pk-12/standards/instruction/fine-arts). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2017. A code looks like this: MU:Cr1.1.1                                                                                         | 2026-12-28 |
+| Computing                      | [Iowa Computer Science Standards](https://educate.iowa.gov/pk-12/standards/instruction/computer-science). Kindergarten to grade 12. The same as: csta. Adopted in 2018. A code looks like this: 1A-CS-01                                                                                                  | 2026-12-28 |
+| Career and technical education | [Iowa Career and Technical Education Standards](https://educate.iowa.gov/higher-ed/cte/iowa-quality/programs-study/cte-standards). A code looks like this: IT 1.1.1                                                                                                                                       | 2026-12-28 |
+
+## Tests
+
+| Test                                                                                               | Who takes it                                   | School year | Checked    |
+| -------------------------------------------------------------------------------------------------- | ---------------------------------------------- | ----------- | ---------- |
+| [Early literacy universal screening](https://educate.iowa.gov/pk-12/standards/assessment/required) | English: kindergarten to grade 6               | 2026-27     | 2026-12-28 |
+| [Mathematics universal screening](https://educate.iowa.gov/pk-12/standards/assessment/required)    | Math: kindergarten to grade 6                  | 2026-27     | 2026-12-28 |
+| [Iowa LEAD, English Language Arts](https://educate.iowa.gov/pk-12/standards/assessment)            | English: grades 3 to 11                        | 2026-27     | 2026-12-28 |
+| [Iowa LEAD, Mathematics](https://educate.iowa.gov/pk-12/standards/assessment)                      | Math: grades 3 to 11                           | 2026-27     | 2026-12-28 |
+| [Iowa LEAD, Science](https://educate.iowa.gov/pk-12/standards/assessment)                          | Science: grades 5, 8 and 11                    | 2026-27     | 2026-12-28 |
+| [State social studies assessment](https://educate.iowa.gov/pk-12/standards/assessment)             | Social studies: grades 8 and 11                | 2027-28     | 2026-12-28 |
+| [Civics test](https://educate.iowa.gov/media/12696/download)                                       | Social studies: once, in grade 9, 10, 11 or 12 | 2026-27     | 2026-12-28 |
+
+## Diploma
+
+### Iowa minimum graduation requirements
+
+Read on [the state’s page](https://educate.iowa.gov/media/5467/download), 2026-12-28. Total: 14 credits. A test has to be passed. Students have to pass a civics test with at least 60 percent of the answers right. They can repeat it as often as needed. The rule began in the school year 2026-27.
+
+| Subject                       | Amount in credits | Note                                                                                     |
+| ----------------------------- | ----------------- | ---------------------------------------------------------------------------------------- |
+| English                       | 4                 |                                                                                          |
+| Math                          | 3                 |                                                                                          |
+| Science                       | 3                 |                                                                                          |
+| Social studies                | 3                 | One unit of American history and half a unit of US government.                           |
+| Health and physical education | 1                 | Physical education, one eighth of a unit in each semester. Some students can be excused. |
+
+- A course in cardiopulmonary resuscitation (CPR) by the end of grade 12.
+- Schools have to offer half a unit each of financial literacy and computer science. Districts decide whether students have to take them.
+- Districts set the full requirements and may ask for more, such as health, arts, languages or career courses.

@@ -1,0 +1,235 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-windings-one-core",
+  "title": "Two windings, one core",
+  "summary": "Change a voltage with a transformer, and see what it does to the current.",
+  "skills": ["engineering.electrical.transformers"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 23,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "From 138,000 to 120",
+      "body": "The line outside a town carries 138,000 volts. The outlet in your wall gives 120. On the way there is no engine and no moving part, only copper and iron. And the power hardly gets smaller on its way. How can a lump of iron do that?"
+    },
+    {
+      "id": "licence",
+      "type": "text",
+      "title": "What this course can do",
+      "body": "This course prepares you for study and for exams. It does not make anyone a licensed engineer. For real work that people depend on, a qualified engineer checks and signs."
+    },
+    {
+      "id": "core-pic",
+      "type": "image",
+      "title": "Two coils",
+      "image": {
+        "src": "media/core.svg",
+        "alt": "A ring of iron. On its left side, a wire goes around it 8 times: the way in. On its right side, another wire goes around it 4 times: the way out."
+      },
+      "body": "This is a **transformer**: two coils on one iron core. The first coil carries an alternating current, so its magnetic field grows, shrinks and turns around, 60 times a second. The iron leads this changing field through the second coil. There, it makes a voltage. No current flows from one coil to the other.\n\nA steady current gives a steady field, and this makes no voltage at all. So a transformer needs alternating current.",
+      "sources": ["neets"]
+    },
+    {
+      "id": "ratio",
+      "type": "math",
+      "title": "Turns set the voltage",
+      "tex": "\\frac{V_2}{V_1} = \\frac{N_2}{N_1}, \\qquad \\frac{I_2}{I_1} = \\frac{N_1}{N_2}",
+      "spoken": "V two over V one equals N two over N one. I two over I one equals N one over N two.",
+      "body": "Each turn of wire gets the same voltage. So twice the turns give twice the voltage. $N$ is the number of turns, 1 is the side of the source, and 2 the side of the load. The power is nearly the same on both sides. So where the voltage goes *down*, the current goes *up*.",
+      "sources": ["neets"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A transformer has 500 turns on the side of the source, and 50 on the side of the load. The source gives 240 V. The load takes 5 A. What are the voltage at the load and the current from the source?",
+      "work": [
+        "$V_2 = 240 \\times 50 \\div 500 = 24$ V.",
+        "$I_1 = 5 \\times 50 \\div 500 = 0.5$ A.",
+        "Check: $240 \\times 0.5 = 120$ W, and $24 \\times 5 = 120$ W."
+      ],
+      "answer": "24 V and 0.5 A. A tenth of the voltage, ten times the current, and the same power."
+    },
+    {
+      "id": "try-ratio",
+      "type": "check",
+      "title": "Use the turns",
+      "item": {
+        "id": "ratio-current",
+        "type": "numeric",
+        "skills": ["engineering.electrical.transformers"],
+        "prompt": "A transformer on a pole turns 7,200 V into 240 V. The house takes 120 A. How many amperes flow in the 7,200 V line? Leave out all losses.",
+        "answer": 4,
+        "unit": "A",
+        "hints": [
+          {
+            "text": "By which factor does the voltage change?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The voltage falls to a thirtieth. So the current in the line is a thirtieth: $120 \\div 30 = 4$ A.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 3600,
+            "feedback": "The side with the higher voltage has the *smaller* current."
+          },
+          {
+            "answer": 30,
+            "feedback": "This is the ratio of the voltages."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "ratio-turns",
+          "type": "numeric",
+          "skills": ["engineering.electrical.transformers"],
+          "prompt": "A coil of 800 turns is joined to 240 V. The second coil must give 12 V. How many turns does it need?",
+          "answer": 40,
+          "hints": [
+            {
+              "text": "How many volts does each turn get?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$800 \\times 12 \\div 240 = 40$ turns.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 16000,
+              "feedback": "A lower voltage needs fewer turns."
+            },
+            {
+              "answer": 20,
+              "feedback": "This is the ratio."
+            }
+          ]
+        },
+        {
+          "id": "ratio-seen",
+          "type": "numeric",
+          "skills": ["engineering.electrical.transformers"],
+          "prompt": "A loudspeaker of 8 Ω is connected to a transformer. The side of the amplifier has 4 times as many turns. What resistance does the amplifier feel, in ohms?",
+          "answer": 128,
+          "unit": "Ω",
+          "hints": [
+            {
+              "text": "Resistance is voltage over current. How does each of them change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The amplifier gives 4 times the voltage of the loudspeaker, and a quarter of its current. Voltage over current is $4 \\times 4 = 16$ times as large: 128 Ω.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 32,
+              "feedback": "Both the voltage *and* the current change."
+            },
+            {
+              "answer": 2,
+              "feedback": "Seen from the side with more turns, the resistance looks larger."
+            },
+            {
+              "answer": 0.5,
+              "feedback": "Seen from the side with more turns, the resistance looks larger."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why-high",
+      "type": "text",
+      "title": "Why so high?",
+      "body": "Why do we need such high voltages at all? A long line has a resistance $R$, and it turns $I^2 R$ into heat. The power that you send is $V \\times I$. So with ten times the voltage, a tenth of the current is enough. Then the line loses only a *hundredth*. A transformer steps the voltage up at the power station, and others step it down near the houses."
+    },
+    {
+      "id": "try-line",
+      "type": "check",
+      "title": "What does the line lose?",
+      "item": {
+        "id": "line-loss",
+        "type": "numeric",
+        "skills": ["engineering.electrical.transformers"],
+        "prompt": "A line has a resistance of 2 Ω in all. It carries 500 kW at 5 kV, with a power factor of 1. How many *kilowatts* does it turn into heat? Take it as one loop of two wires.",
+        "answer": 20,
+        "unit": "kW",
+        "hints": [
+          {
+            "text": "First find the current.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$I = 500 \\div 5 = 100$ A. $100^2 \\times 2 = 20{,}000$ W, or 20 kW.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 200,
+            "feedback": "You used amperes times ohms. The heat goes with the *square* of the current."
+          },
+          {
+            "answer": 20000,
+            "feedback": "This is in watts."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "line-ten",
+          "type": "numeric",
+          "skills": ["engineering.electrical.transformers"],
+          "prompt": "You send the same power through the same line, but with 5 times the voltage. How many times smaller is the loss?",
+          "answer": 25,
+          "hints": [
+            {
+              "text": "What happens to the current, and how does it stand in $I^2 R$?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A fifth of the current, squared, is one twenty-fifth.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "This is the current. The loss goes with its square."
+            },
+            {
+              "answer": 10,
+              "feedback": "Square the 5. Do not double it."
+            }
+          ]
+        },
+        {
+          "id": "line-voltage",
+          "type": "numeric",
+          "skills": ["engineering.electrical.transformers"],
+          "prompt": "A line of 5 Ω must carry 1,000 kW, and may lose only 2% of it. What is the lowest voltage, in kilovolts? The power factor is 1. Round to one decimal place.",
+          "answer": 15.8,
+          "unit": "kV",
+          "hints": [
+            {
+              "text": "First find the largest current that the loss allows.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The loss may be 20,000 W. $I = \\sqrt{20{,}000 \\div 5} = 63.2$ A. $V = 1{,}000{,}000 \\div 63.2 = 15{,}800$ V.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 0.25,
+              "feedback": "You forgot to take the root."
+            }
+          ],
+          "tolerance": 0.1
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What a transformer keeps”. It hums, and it is warm. Both cost money."
+    }
+  ]
+}

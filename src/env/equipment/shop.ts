@@ -33,8 +33,8 @@ export interface Bay {
   ground?: number
   /** Parts that never move. */
   build(kit: Kit): void
-  /** Machines and gear that stay here, by equipment id. */
-  fixed: Record<string, Object3D>
+  /** Machines and gear that stay here, by equipment id. More than one, where a lab can bring a second one. */
+  fixed: Record<string, Object3D | Object3D[]>
   /** Where a thing goes that is placed on or connected to one of them. */
   slots?: Record<string, Spot[]>
   /** The middle of the tool board and of the bench top, for the tools that are set out. */
@@ -217,9 +217,9 @@ export function buildShop(
     const here = world.things.filter((thing) => thing.station === station)
     const tools: { id: string; object: Object3D; flat: boolean }[] = []
     for (const { id, equipment } of here) {
-      const machine = bay.fixed[equipment!]
-      // A lab can bring a second one of something that is fixed here. It is set out like a tool.
-      if (machine && !machine.parent) {
+      const machine = [bay.fixed[equipment!] ?? []].flat().find((one) => !one.parent)
+      // When there is no place for another one of something that is fixed here, it is set out like a tool.
+      if (machine) {
         objects[id] = machine
         group.add(machine)
         slots[id] = (bay.slots?.[equipment!] ?? []).map(({ at, turn = [0, 0, 0] }) => {

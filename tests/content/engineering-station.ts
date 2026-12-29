@@ -48,6 +48,9 @@ export const chosen = {
 
   ratedPower: 60e6, // VA
   overspeedLimit: 1.7, // times the normal speed
+  rotorStress: 80e6, // Pa, the highest one at normal speed
+  rotorYield: 350e6, // Pa
+  shaftStressAllowed: 35e6, // Pa
   tooFast: 1.2, // times the normal speed, where a sensor asks for a trip
   relayTrip: 1.5, // times the current in normal work
   inertiaConstant: 4, // s, stored energy over rated power
@@ -204,4 +207,5 @@ export const levelError = c.levelTolerance * Math.sqrt(c.levelRun) // mm
 // Computer
 export const toothRate = turnsPerSecond * c.speedWheelTeeth // Hz
 export const signalAt = (head: number) => 0.004 + (0.016 * head) / c.pressureRange // A
-export const smallestStep = c.pressureRange / (2 ** c.converterBits - 1) // m, over 4 to 20 mA
+/** The converter covers 0 to 5 V, so that a broken wire reads 0. The sensor gives 1 to 5 V. */
+export const smallestStep = (c.pressureRange / 4) * (5 / 2 ** c.converterBits) // m

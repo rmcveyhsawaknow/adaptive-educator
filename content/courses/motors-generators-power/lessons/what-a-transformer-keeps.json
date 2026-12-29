@@ -1,0 +1,267 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-a-transformer-keeps",
+  "title": "What a transformer keeps",
+  "summary": "Find the losses of a transformer and the voltage that it gives under load.",
+  "skills": ["engineering.electrical.transformers"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ratio",
+        "type": "numeric",
+        "skills": ["engineering.electrical.transformers"],
+        "prompt": "A transformer turns 480 V into 120 V. The load takes 60 A. How many amperes come from the 480 V side, without losses?",
+        "answer": 15,
+        "unit": "A",
+        "hints": [
+          {
+            "text": "Which side has the smaller current?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A quarter of the voltage, so the source gives a quarter of the current: 15 A.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 240,
+            "feedback": "The side with the higher voltage has the smaller current."
+          },
+          {
+            "answer": 4,
+            "feedback": "This is the ratio."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The hum at night",
+      "body": "Put your ear near a transformer station at night. The town sleeps, and hardly any lamp is on. Yet the iron hums as loudly as at noon. What is it doing, if nobody uses power?"
+    },
+    {
+      "id": "two-kinds",
+      "type": "text",
+      "title": "Copper and iron",
+      "body": "A transformer loses power in two ways.\n\n- **Copper loss**: the current warms the wires, with $I^2 R$. At half the load, it is only a *quarter*. With no load, it is almost zero.\n- **Core loss**: the field turns around 60 times a second. Each time, the iron resists a bit. The field also drives small whirls of current through it, the **eddy currents**. This loss is there day and night, and it hardly depends on the load.\n\nAgainst the eddy currents, the core is made of thin sheets with a coat between them. Then the whirls stay small.",
+      "sources": ["neets", "navsea", "dt"]
+    },
+    {
+      "id": "losses-pic",
+      "type": "image",
+      "title": "Losses over the load",
+      "image": {
+        "src": "media/losses.svg",
+        "alt": "Losses over the load. The core loses 100 W at any load. The copper loses nothing at no load and 400 W at full load. Together they lose 200 W at half load."
+      },
+      "body": "The picture shows a transformer for 50 kW. Look at half load: there, the copper loses just as much as the core. At this load, the transformer works with its highest **efficiency**. Below it, the core loss weighs too much, and above it, the copper loss."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "This transformer loses 100 W in the core, and 400 W in the copper at full load. What is its efficiency at full load, and at half load?",
+      "work": [
+        "Full: it gives 50,000 W and loses 500 W. $50{,}000 \\div 50{,}500 = 99.0\\%$.",
+        "Half: copper loss $400 \\div 4 = 100$ W, together 200 W.",
+        "$25{,}000 \\div 25{,}200 = 99.2\\%$."
+      ],
+      "answer": "99.0% and 99.2%. Hardly any other machine is as good. But a large one still has to get rid of a lot of heat, so it often stands in oil, with fins or fans."
+    },
+    {
+      "id": "try-loss",
+      "type": "check",
+      "title": "Count the losses",
+      "item": {
+        "id": "loss-half",
+        "type": "numeric",
+        "skills": ["engineering.electrical.transformers"],
+        "prompt": "A transformer loses 80 W in its core, and 320 W in the copper at full load. How many watts does it lose in all at half load?",
+        "answer": 160,
+        "unit": "W",
+        "hints": [
+          {
+            "text": "Which of the two losses changes, and how?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Core 80 W. Copper $320 \\div 4 = 80$ W. Together 160 W.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 200,
+            "feedback": "This is half of everything. The core loss stays, and the copper loss falls to a quarter."
+          },
+          {
+            "answer": 240,
+            "feedback": "At half load, the copper loss is a quarter, not half."
+          },
+          {
+            "answer": 100,
+            "feedback": "The core loss does not shrink."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "loss-night",
+          "type": "numeric",
+          "skills": ["engineering.electrical.transformers"],
+          "prompt": "The same kind of transformer loses 90 W in its core, and 360 W in the copper at full load. At night, nobody takes any power. How many watts does it still lose?",
+          "answer": 90,
+          "unit": "W",
+          "hints": [
+            {
+              "text": "Which loss needs a load?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Without a load, only the core loss is left.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 0,
+              "feedback": "The field still turns around in the iron."
+            },
+            {
+              "answer": 450,
+              "feedback": "This is at full load."
+            }
+          ]
+        },
+        {
+          "id": "loss-best",
+          "type": "numeric",
+          "skills": ["engineering.electrical.transformers"],
+          "prompt": "A transformer loses 50 W in its core, and 800 W in the copper at full load. At what percent of full load does it work best?",
+          "answer": 25,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Where are the two losses equal?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is best where both are equal: $800 \\, x^2 = 50$. So $x^2 = 0.0625$, and $x = 0.25$.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 6.25,
+              "feedback": "You forgot to take the root."
+            },
+            {
+              "answer": 50,
+              "feedback": "This would be so if the copper lost 4 times as much as the core. Here it is 16 times."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drop",
+      "type": "text",
+      "title": "Less under load",
+      "body": "A real winding also takes some voltage for itself. With no load, you measure what the turns promise. The more current flows, the more voltage stays in the wires: for a heater, about $I \\times R$. Here $R$ is the resistance of both windings, counted on the side of the load. So lamps dim a little when a large heater starts."
+    },
+    {
+      "id": "try-drop",
+      "type": "check",
+      "title": "What is left?",
+      "item": {
+        "id": "drop-find",
+        "type": "numeric",
+        "skills": ["engineering.electrical.transformers"],
+        "prompt": "Without a load, a transformer gives 48 V. The resistance of its windings is 0.4 Ω, seen from the load. A heater takes 5 A. How many volts does the heater get?",
+        "answer": 46,
+        "unit": "V",
+        "hints": [
+          {
+            "text": "How many volts do the windings take?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$0.4 \\times 5 = 2$ V stay in the windings. 46 V are left.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 2,
+            "feedback": "This is what the windings take."
+          },
+          {
+            "answer": 50,
+            "feedback": "The windings take voltage. They do not add it."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "drop-more",
+          "type": "choice",
+          "skills": ["engineering.electrical.transformers"],
+          "prompt": "You join a second heater next to the first. What happens to the voltage of the transformer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It rises, because more current flows.",
+              "feedback": "More current leaves more voltage in the windings."
+            },
+            {
+              "id": "b",
+              "text": "It stays exactly the same, because the turns are the same.",
+              "feedback": "This is true only with no load."
+            },
+            {
+              "id": "c",
+              "text": "It falls a little."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do the windings do with more current?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Twice the current leaves twice as many volts in the windings.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "drop-two",
+          "type": "numeric",
+          "skills": ["engineering.electrical.transformers"],
+          "prompt": "With no load, a transformer gives 12.6 V. With a heater that takes 3 A, it gives 12.0 V. How many volts does it give when a heater takes 5 A?",
+          "answer": 11.6,
+          "unit": "V",
+          "hints": [
+            {
+              "text": "First find the resistance of the windings.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.6 \\div 3 = 0.2$ Ω. $0.2 \\times 5 = 1.0$ V. $12.6 - 1.0 = 11.6$ V.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 11,
+              "feedback": "Start from the 12.6 V."
+            },
+            {
+              "answer": 12.4,
+              "feedback": "This is the drop for 1 A only."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Three waves, one cable”. A large plug has more than two pins. Why?"
+    }
+  ]
+}

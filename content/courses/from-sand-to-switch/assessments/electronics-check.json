@@ -1,0 +1,455 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "electronics-check",
+  "minutes": 35,
+  "title": "Show what you can do",
+  "summary": "Nine questions about silicon, amplifiers and chips, and one task with a transistor and an op-amp.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-guest",
+      "type": "choice",
+      "skills": ["engineering.electrical.semiconductors"],
+      "prompt": "Which of these makes silicon n-type?",
+      "options": [
+        {
+          "id": "a",
+          "text": "atoms with three outer electrons",
+          "feedback": "These leave holes, and make it p-type."
+        },
+        {
+          "id": "b",
+          "text": "more atoms of silicon",
+          "feedback": "They have four outer electrons, just like all the others."
+        },
+        {
+          "id": "c",
+          "text": "atoms with five outer electrons"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How many electrons go into bonds?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The fifth electron finds no bond, so it is free.",
+      "difficulty": 2.7,
+      "sources": ["doping"]
+    },
+    {
+      "id": "check-led",
+      "type": "numeric",
+      "skills": ["engineering.electrical.semiconductors"],
+      "prompt": "Two LEDs in a row take 2 V each. They run on 12 V with 16 mA. Which resistor do they need, in Ω?",
+      "answer": 500,
+      "unit": "Ω",
+      "hints": [
+        {
+          "text": "What do both LEDs take together?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$12 - 4 = 8$ V. $8 \\div 0.016 = 500$ Ω.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 625,
+          "feedback": "There are two LEDs, and each takes 2 V."
+        },
+        {
+          "answer": 750,
+          "feedback": "You left out the voltage of the LEDs."
+        },
+        {
+          "answer": 250,
+          "feedback": "This is the voltage of the LEDs. The resistor gets the rest."
+        }
+      ]
+    },
+    {
+      "id": "check-switch",
+      "type": "numeric",
+      "skills": ["engineering.electrical.semiconductors"],
+      "prompt": "A pin of 5 V should switch a motor with 430 mA through a bipolar transistor with a $\\beta$ of 100. The base should get twice what it needs. The pin can give 20 mA at most. A diode sits across the motor, as always. How many Ω must the resistor before the base have?",
+      "answer": 500,
+      "unit": "Ω",
+      "hints": [
+        {
+          "text": "First find the current into the base.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It needs 4.3 mA, so give it 8.6 mA. This is below 20 mA. $4.3 \\div 0.0086 = 500$ Ω.",
+      "difficulty": 3.7,
+      "mistakes": [
+        {
+          "answer": 581,
+          "feedback": "The base takes 0.7 V of the 5 V."
+        },
+        {
+          "answer": 581.4,
+          "feedback": "The base takes 0.7 V of the 5 V."
+        },
+        {
+          "answer": 1000,
+          "feedback": "Give the base twice what it needs."
+        },
+        {
+          "answer": 215,
+          "feedback": "Take the 8.6 mA that the base should get, not the 20 mA of the pin."
+        },
+        {
+          "answer": 250,
+          "feedback": "The base takes 0.7 V, and it should get 8.6 mA, not 20 mA."
+        }
+      ]
+    },
+    {
+      "id": "check-feedback",
+      "type": "numeric",
+      "skills": ["engineering.electrical.amplifiers"],
+      "prompt": "$R_f$ is 63 kΩ, and $R_g$ is 7 kΩ. How large is the gain of the op-amp?",
+      "answer": 10,
+      "hints": [
+        {
+          "text": "Use the formula with the two resistors.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$1 + 63 \\div 7 = 10$.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 9,
+          "feedback": "Do not forget the 1."
+        },
+        {
+          "answer": 1.11,
+          "feedback": "Divide $R_f$ by $R_g$, not the other way around."
+        },
+        {
+          "answer": 1.1,
+          "feedback": "Divide $R_f$ by $R_g$, not the other way around."
+        }
+      ]
+    },
+    {
+      "id": "check-rest",
+      "type": "numeric",
+      "skills": ["engineering.electrical.amplifiers"],
+      "prompt": "A transistor with a $\\beta$ of 180 gets 15 µA into its base. The load is 2 kΩ, and the supply 9 V. At how many volts does the output rest? Give one decimal place.",
+      "answer": 3.6,
+      "unit": "V",
+      "hints": [
+        {
+          "text": "First find the current into the collector.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$180 \\times 15 = 2{,}700$ µA. The load takes 5.4 V. $9 - 5.4 = 3.6$ V.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 5.4,
+          "feedback": "This is the voltage over the load."
+        }
+      ]
+    },
+    {
+      "id": "check-limit",
+      "type": "numeric",
+      "skills": ["engineering.electrical.amplifiers"],
+      "prompt": "An op-amp with a gain-bandwidth product of 1 MHz must turn 20 mV into 8 V. Up to which frequency does it keep up, in kilohertz? Give one decimal place.",
+      "answer": 2.5,
+      "unit": "kHz",
+      "hints": [
+        {
+          "text": "First find the gain.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$G = 8 \\div 0.02 = 400$. $1{,}000 \\div 400 = 2.5$ kHz.",
+      "difficulty": 3.7,
+      "mistakes": [
+        {
+          "answer": 400,
+          "feedback": "This is the gain."
+        },
+        {
+          "answer": 50,
+          "feedback": "This is 1 MHz divided by the 20. First find the gain."
+        },
+        {
+          "answer": 125,
+          "feedback": "This is 1 MHz divided by the 8. First find the gain."
+        },
+        {
+          "answer": 2500,
+          "feedback": "This is in hertz."
+        }
+      ]
+    },
+    {
+      "id": "check-steps",
+      "type": "match",
+      "skills": ["engineering.electrical.chip-making"],
+      "prompt": "What happens to the wafer in each step?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "expose",
+          "right": "light draws the pattern"
+        },
+        {
+          "id": "p2",
+          "left": "etch",
+          "right": "bare parts of a layer vanish"
+        },
+        {
+          "id": "p3",
+          "left": "implant",
+          "right": "atoms with more or fewer electrons enter"
+        },
+        {
+          "id": "p4",
+          "left": "deposit",
+          "right": "a new layer covers all"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one works with light?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "These four kinds of steps come again and again.",
+      "difficulty": 2.7,
+      "sources": ["steps", "layout"]
+    },
+    {
+      "id": "check-yield",
+      "type": "numeric",
+      "skills": ["engineering.electrical.chip-making"],
+      "prompt": "A chip has 2 cm², and there are 0.05 defects in each square centimeter. A wafer costs 9,050 dollars and holds 200 chips. What does one good chip cost, in dollars? Take $e^{-0.1} = 0.905$.",
+      "answer": 50,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "First find how many chips work.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$200 \\times 0.905 = 181$ good chips. $9{,}050 \\div 181 = 50$ dollars.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 45.25,
+          "feedback": "The good chips must pay for the bad ones, too."
+        },
+        {
+          "answer": 45,
+          "feedback": "The good chips must pay for the bad ones, too."
+        },
+        {
+          "answer": 40.95,
+          "feedback": "Divide by the yield. Do not multiply."
+        },
+        {
+          "answer": 47.6,
+          "feedback": "A chip has 2 cm², so it gets 0.1 defects."
+        }
+      ]
+    },
+    {
+      "id": "check-order",
+      "type": "order",
+      "skills": ["engineering.electrical.chip-making"],
+      "prompt": "The transistor is finished, up to its source and drain. Now it should be wired. Put the steps in order.",
+      "entries": [
+        {
+          "id": "glass",
+          "text": "Cover all with thick glass."
+        },
+        {
+          "id": "resist",
+          "text": "Coat the glass with photoresist, and expose the places of the contacts."
+        },
+        {
+          "id": "holes",
+          "text": "Etch holes through the glass."
+        },
+        {
+          "id": "fill",
+          "text": "Strip the resist, and fill the holes with metal."
+        },
+        {
+          "id": "wires",
+          "text": "Cover the glass with metal, and etch it into wires."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What must be there before you can etch a hole through it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The glass comes first, because it keeps the wires apart from the silicon. The resist decides where the holes go.",
+      "difficulty": 3.7,
+      "sources": ["steps", "layout"]
+    },
+    {
+      "id": "check-task",
+      "type": "task",
+      "skills": ["engineering.electrical.semiconductors", "engineering.electrical.amplifiers"],
+      "prompt": "Look into the transistor, and build an amplifier, with no hints.",
+      "explanation": "The electrons gather in the channel. A gain of 16 needs $15 \\times 4 = 60$ kΩ. A signal of 250 mV then becomes 4 V.",
+      "difficulty": 3.2,
+      "points": 3,
+      "goal": "Go to the model of the transistor, and cut it open. Stop at the step where a current flows. Look closely at the thin layer in which the electrons gather. Then build an amplifier: connect the op-amp to the board. A sensor gives 250 mV, so set this as the signal. It should become 4 V. Set the resistor to ground to 4 kΩ, and choose the one from the output. Then read the gain.",
+      "materials": [
+        {
+          "id": "test-model",
+          "name": "Transistor model",
+          "equipment": "study-model",
+          "model": "chip-transistor"
+        },
+        {
+          "id": "test-logger",
+          "name": "Data logger",
+          "equipment": "data-logger"
+        },
+        {
+          "id": "test-board",
+          "name": "Amplifier board",
+          "equipment": "amplifier-board"
+        },
+        {
+          "id": "test-chip",
+          "name": "Op-amp",
+          "equipment": "op-amp"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the model open.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of the settings of the model."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Stop at the step where a current flows.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 2
+              },
+              "feedback": "The gate must have a voltage."
+            },
+            {
+              "id": "t-channel",
+              "instruction": "Look closely at the thin layer in which the electrons gather.",
+              "action": "inspect",
+              "target": "test-model-channel",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It is there only while the gate has a voltage.",
+              "find": true
+            }
+          ]
+        },
+        {
+          "id": "build-stage",
+          "title": "Build it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-plug",
+              "instruction": "Connect the op-amp to the board.",
+              "action": "connect",
+              "target": "test-chip",
+              "to": "test-board",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The op-amp belongs into the socket of the board."
+            },
+            {
+              "id": "t-signal",
+              "instruction": "A sensor gives 250 mV. Set this signal on the board.",
+              "action": "set",
+              "target": "test-board",
+              "check": {
+                "type": "range",
+                "property": "signal",
+                "min": 250,
+                "max": 250
+              },
+              "feedback": "The signal must be 250 mV."
+            },
+            {
+              "id": "t-ground",
+              "instruction": "Set the resistor to ground to 4 kΩ.",
+              "action": "set",
+              "target": "test-chip",
+              "check": {
+                "type": "range",
+                "property": "ground",
+                "min": 4,
+                "max": 4
+              },
+              "feedback": "The resistor to ground must be 4 kΩ."
+            },
+            {
+              "id": "t-gain",
+              "instruction": "The 250 mV should become 4 V. Set the resistor from the output.",
+              "action": "set",
+              "target": "test-chip",
+              "check": {
+                "type": "range",
+                "property": "feedback",
+                "min": 60,
+                "max": 60
+              },
+              "feedback": "Find the gain first. Then mind the 1 in the formula."
+            },
+            {
+              "id": "t-read",
+              "instruction": "Read the gain with the data logger.",
+              "action": "measure",
+              "target": "test-board",
+              "with": "test-logger",
+              "check": {
+                "type": "range",
+                "property": "gain",
+                "min": 15.9,
+                "max": 16.1
+              },
+              "feedback": "The gain must be 16."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

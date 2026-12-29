@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { gunzipSync } from 'node:zlib'
 import { readdirSync, readFileSync } from 'node:fs'
-import { Box3, Raycaster, Vector3, type Object3D } from 'three'
+import {
+  Box3,
+  Mesh,
+  Raycaster,
+  Vector3,
+  type BufferGeometry,
+  type Material,
+  type MeshLambertMaterial,
+  type Object3D,
+} from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { World } from '../../src/env/interaction/world'
 import {
@@ -17,11 +26,13 @@ import {
   viewsOf,
 } from '../../src/env/study/model'
 import { Finishes } from '../../src/env/study/finish'
+import { SKINS } from '../../src/env/study/skin'
 import { StudyModelView } from '../../src/env/study/view'
 import { build } from '../../art/study/petrol-engine'
 import { bump, CRANK, pose, ROD, VALVE_LIFT } from '../../art/study/petrol-engine-motion'
 import { beat } from '../../art/study/human-heart-motion'
 import heart from '../../content/models/human-heart.json'
+import router from '../../content/models/wifi-router.json'
 import petrolEngine from '../../content/models/petrol-engine.json'
 import type { StudyModel } from '../../src/schema/content'
 
@@ -91,8 +102,10 @@ describe('a study model in a room', () => {
       'It is closed. From outside you see the cylinder, cylinder head, valve cover, crankcase, flywheel, timing chain, carburetor and exhaust pipe.',
     )
     expect(said(PETROL_ENGINE, 'cutaway')).toMatch(
-      /^The front half of the cylinder.* is cut away\. 9 parts are inside/,
+      /^Cut away: the front half of the cylinder.*\. 9 parts are inside/,
     )
+    // A model that already says of what is not told twice.
+    expect(said(router as StudyModel, 'cutaway')).toMatch(/^Cut away: the front of the case\. /)
     expect(said(heart as StudyModel, 'complete')).not.toMatch(/septum/)
     expect(said(PETROL_ENGINE, 'transparent')).toMatch(/are clear like glass/)
   })
@@ -348,6 +361,14 @@ describe('the drawn petrol engine', async () => {
     drawn.object.updateMatrixWorld(true)
   }
 
+  it('has no shadow of what is cut away', () => {
+    const { material } = (drawn.object.getObjectByName('barrel') as Object3D).children
+      .flatMap((child) => [child, ...child.children])
+      .find((child) => child instanceof Mesh) as Mesh<BufferGeometry, Material>
+    expect(material.clippingPlanes).toHaveLength(1)
+    expect(material.clipShadows).toBe(true)
+  })
+
   it('moves as its rules say', () => {
     const piston = drawn.object.getObjectByName('piston-body')!
     const height = (phase: number) => {
@@ -415,5 +436,69 @@ describe('the drawn petrol engine', async () => {
   it('refuses shapes that lack a part', () => {
     const more = { ...PETROL_ENGINE, parts: [...PETROL_ENGINE.parts, { ...part('piston'), id: 'turbo' }] }
     expect(() => new StudyModelView(more).dress(fresh, finishes)).toThrow(/no object for its part "turbo"/)
+  })
+})
+
+describe('the skin of a person', async () => {
+  const model = JSON.parse(readFileSync('content/models/human-body.json', 'utf8')) as StudyModel
+  const drawn = new StudyModelView(model)
+  const file = gunzipSync(readFileSync('content/models/media/human-body/low.glbz'))
+  const { scene } = await new GLTFLoader().parseAsync(new Uint8Array(file).buffer, '')
+  drawn.dress(scene, new Finishes('low'))
+  const materialOf = (part: string) => {
+    let found: MeshLambertMaterial | undefined
+    drawn.parts[part].traverse((node) => {
+      if (node instanceof Mesh && node.geometry.getAttribute('color')) found ??= node.material
+    })
+    return found!
+  }
+
+  it('takes each color that is offered, and gets its own back', () => {
+    const colors = SKINS.map(({ color }) => {
+      drawn.color(color)
+      return materialOf('skin').color.toArray().join()
+    })
+    expect(new Set(colors).size).toBe(SKINS.length)
+    drawn.color(undefined)
+    expect(materialOf('skin').color.getHex()).toBe(0xffffff)
+  })
+
+  it.each(['human-body', 'body-and-bones', 'body-and-organs', 'woman-body-and-bones', 'bending-arm'])(
+    'of %s hardly changes with the color that it was made with',
+    async (id) => {
+      const file = gunzipSync(readFileSync(`content/models/media/${id}/low.glbz`))
+      const { scene } = await new GLTFLoader().parseAsync(new Uint8Array(file).buffer, '')
+      const model = JSON.parse(readFileSync(`content/models/${id}.json`, 'utf8')) as StudyModel
+      expect(model.person).toBe(true)
+      const view = new StudyModelView(model)
+      view.dress(scene, new Finishes('low'))
+      view.color(SKINS.find(({ made }) => made)!.color)
+      const tints: number[] = []
+      view.object.traverse((node) => {
+        if (node instanceof Mesh && (node.material as Material).name === 'skin')
+          tints.push(...(node.material as MeshLambertMaterial).color.toArray())
+      })
+      expect(tints.length).toBeGreaterThan(0)
+      for (const tint of tints) expect(Math.abs(tint - 1)).toBeLessThan(0.03)
+    },
+  )
+
+  it('keeps the color when it gets a better copy of its shapes', async () => {
+    drawn.color(SKINS[0].color)
+    const before = materialOf('skin')
+    const better = gunzipSync(readFileSync('content/models/media/human-body/medium.glbz'))
+    drawn.dress(
+      (await new GLTFLoader().parseAsync(new Uint8Array(better).buffer, '')).scene,
+      new Finishes('low'),
+    )
+    const after = materialOf('skin')
+    expect(after).not.toBe(before)
+    for (const [i, share] of after.color.toArray().entries())
+      expect(share).toBeCloseTo(before.color.toArray()[i], 1)
+  })
+
+  it('leaves everything else as it is', () => {
+    drawn.color(SKINS[4].color)
+    for (const part of ['clothes', 'hair', 'eyes']) expect(materialOf(part).color.getHex()).toBe(0xffffff)
   })
 })

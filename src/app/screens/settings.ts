@@ -39,7 +39,7 @@ export const settings: ShowScreen = async (context, route) => {
   const states = el(
     'a',
     { class: 'button plain', href: hrefTo({ name: 'settings', id: 'states' }) },
-    'State standards and tests',
+    'How our courses fit your state',
   )
   const back = { name: learner ? 'plan' : 'home' } as const
   if (!learner)

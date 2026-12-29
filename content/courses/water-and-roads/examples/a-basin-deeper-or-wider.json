@@ -1,0 +1,50 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "a-basin-deeper-or-wider",
+  "title": "Deeper, or wider?",
+  "industry": "water-sanitation",
+  "skills": ["engineering.civil.water-treatment"],
+  "scenario": "A water plant treats 0.3 m³/s. Its settling basin has 400 m² and is 3 m deep. Too many clumps are lost over the edge. There is money for one change.",
+  "input": {
+    "ask": "What do you build?",
+    "options": [
+      {
+        "label": "Same area, 6 m deep",
+        "result": 0.75,
+        "familiar": 0.38,
+        "says": "The water stays twice as long, but the clumps also have twice as far to sink."
+      },
+      {
+        "label": "Twice the area, 3 m deep",
+        "result": 0.38,
+        "familiar": 0.38,
+        "says": "Clumps that sink half as fast now reach the floor."
+      },
+      {
+        "label": "A quarter more area, 4 m deep",
+        "result": 0.6,
+        "familiar": 0.45,
+        "says": "It catches a few more."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Slowest clump that is caught",
+    "unit": "mm/s",
+    "better": "less"
+  },
+  "method": {
+    "name": "Flow over area",
+    "about": "Divide the flow by the area of the basin, seen from above."
+  },
+  "familiar": {
+    "name": "Longer must be better",
+    "about": "Work out how long the water stays, and take it that each clump has the old 3 m to sink."
+  },
+  "leavesOut": [
+    "Slanted plates in the old basin add area without any new land.",
+    "A better dose makes the clumps heavier, and may save the building.",
+    "Very shallow basins stir up their own mud."
+  ],
+  "numbers": "made-up"
+}

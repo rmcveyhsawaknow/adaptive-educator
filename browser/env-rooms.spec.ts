@@ -1,4 +1,6 @@
 import budgets from '../scripts/asset-budgets.json' with { type: 'json' }
+import type { Page } from '@playwright/test'
+import type { Mesh } from 'three'
 import type {} from './fixtures/room'
 import { countColors, expect, keepFrames, openFixture, test } from './helpers'
 
@@ -6,7 +8,26 @@ import { countColors, expect, keepFrames, openFixture, test } from './helpers'
 const ROOMS = {
   'study-nook': ['desk', 'chair'],
   classroom: ['seat', 'library'],
-  workshop: ['gear-wall', 'welding-booth', 'electrical-bench', 'woodworking-bench', 'automotive-bay'],
+  workshop: [
+    'gear-wall',
+    'welding-booth',
+    'electrical-bench',
+    'woodworking-bench',
+    'automotive-bay',
+    'motor-bay',
+    'pump-bay',
+    'heat-pump-bay',
+    'site-corner',
+    'metal-shop',
+    'cutting-bay',
+    'house-frame',
+    'slab-and-window',
+    'trench-site',
+    'axle-bay',
+    'conduit-bench',
+    'bath-corner',
+    'utility-room',
+  ],
   'science-lab': [
     'safety-station',
     'chemistry-bench',
@@ -27,7 +48,16 @@ const ROOMS = {
     'electronics',
   ],
   'research-lab': ['entrance', 'chemistry', 'light', 'photons', 'motion', 'fields', 'dna', 'microbes'],
+  clinic: ['wash-station', 'bed-one', 'bed-two', 'chart-desk'],
   cleanroom: ['gowning-room', 'production-room', 'quality-bench'],
+  'hydro-station': [
+    'design-office',
+    'dam-crest',
+    'pipe-tunnel',
+    'turbine-floor',
+    'generator-hall',
+    'control-room',
+  ],
   'grid-control': ['planning-desk', 'control-room', 'relay-room', 'yard-door', 'substation-yard'],
 }
 
@@ -563,8 +593,7 @@ test('a learner finds places by latitude and longitude, and reads about them', a
   await expect(words.getByRole('heading')).toHaveText('Kyoto')
 })
 
-test('a long list of choices stays beside the thing it belongs to', async ({ page }, info) => {
-  test.skip(info.project.name === 'phone', 'A phone has no room beside the thing')
+test('a long list of choices leaves the upper half of the picture free', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await openFixture(page, 'room.html?room=workshop&bay=electrical-bench')
   await page.waitForFunction(() => window.room)
@@ -581,9 +610,43 @@ test('a long list of choices stays beside the thing it belongs to', async ({ pag
   // Looking closely puts the thing in the middle of the view.
   const view = (await page.locator('#stage').boundingBox())!
   const list = (await page.locator('.env-bubble').boundingBox())!
-  const middle = view.x + view.width / 2
-  expect(list.height).toBeGreaterThan(view.height / 2)
-  expect(list.x > middle || list.x + list.width < middle).toBe(true)
+  expect(list.y).toBeGreaterThan(view.y + view.height / 2)
+})
+
+test('a bench with many choices shows one kind at a time, and stays at the one that was set', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await openFixture(page, 'room.html?room=research-lab&bay=photons&materials=photons')
+  await page.waitForFunction(() => window.room)
+  await page.locator('#stage').focus()
+  await page.evaluate(() => {
+    const { world, stage } = window.room
+    world.setFocus('my-bench')
+    stage.step(16)
+  })
+  const bubble = page.locator('.env-bubble')
+  const buttons = bubble.locator('button')
+  await expect(buttons).toHaveText([
+    'Switch on the source',
+    'Raise to 15 °',
+    /^Look closely/,
+    /^Next: fine screw/,
+  ])
+  // The bench stays in view. It ends a little below the middle.
+  const { y, height } = (await page.locator('#stage').boundingBox())!
+  expect((await bubble.boundingBox())!.y).toBeGreaterThan(y + height * 0.55)
+  const title = bubble.locator('strong')
+  for (let i = 0; i < 12 && !(await title.textContent())!.includes('number sent'); i++)
+    await buttons.filter({ hasText: 'Next' }).click()
+  await expect(title).toHaveText('Lab bench: number sent in a second 1,000')
+  await buttons.getByText('10', { exact: true }).click()
+  await expect(title).toHaveText('Lab bench: number sent in a second 10')
+  // The keys go on with the same setting.
+  await page.locator('#stage').focus()
+  await page.keyboard.press('ArrowUp')
+  await expect(title).toHaveText('Lab bench: number sent in a second 100')
+  expect(await page.evaluate(() => window.room.world.value('my-bench', 'phase'))).toBe(0)
 })
 
 test('a lab turns the globe under the name that it gave it, in 3D and on the small map', async ({
@@ -608,6 +671,51 @@ test('a lab turns the globe under the name that it gave it, in 3D and on the sma
   const after = await look()
   expect(after.picture).not.toBe(before.picture)
   expect(after.marker).not.toBe(before.marker)
+})
+
+test('Enter goes through the options of a choice, and the highlighted action can always be seen', async ({
+  page,
+}, info) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await openFixture(page, 'room.html?room=science-lab&bay=demonstration-table')
+  await page.waitForFunction(() => window.room)
+  const focus = (id: string) =>
+    page.evaluate((id) => {
+      const { world, stage } = window.room
+      const { station } = world.thing(id)
+      if (world.station !== station) world.perform(`travel:${station}`)
+      world.setHidden(id, false)
+      world.setFocus(id)
+      stage.step(16)
+    }, id)
+  const chosen = page.locator('.env-bubble .is-chosen')
+  await focus('microscope')
+  await page.locator('#stage').focus()
+  const seen = new Set<unknown>()
+  for (let i = 0; i < 3; i++) {
+    await expect(chosen).toContainText('magnification')
+    await page.keyboard.press('Enter')
+    seen.add(await page.evaluate(() => window.room.world.value('microscope', 'magnification')))
+  }
+  expect(seen.size).toBe(3)
+
+  await focus('body-model')
+  for (const key of ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'Enter']) {
+    await expect(chosen).toBeVisible()
+    await page.keyboard.press(key)
+  }
+  if (info.project.name === 'phone') return
+  // A menu that is too tall to stand above its thing stands beside it.
+  await page.setViewportSize({ width: 1100, height: 420 })
+  await focus('microscope')
+  await page.evaluate(() => {
+    window.room.world.perform('inspect:microscope')
+    window.room.stage.step(16)
+  })
+  const view = (await page.locator('#stage').boundingBox())!
+  const list = (await page.locator('.env-bubble').boundingBox())!
+  const middle = view.x + view.width / 2
+  expect(list.x > middle || list.x + list.width < middle).toBe(true)
 })
 
 test('a graph with many settings shows one of them at a time below it', async ({ page }) => {
@@ -708,7 +816,7 @@ test('a science lab has a table for cards, which stays within the scene budget',
   await page.waitForFunction(() => window.room)
   const table = page.getByRole('button', { name: /work table/ }).first()
   await table.click()
-  await page.getByRole('button', { name: 'Pick up the makes food' }).first().click()
+  await page.getByRole('button', { name: 'Pick up the card “Makes food”' }).first().click()
   const calls = await page.evaluate(() => {
     const { stage, world } = window.room
     world.perform('receive:jobs')
@@ -823,4 +931,87 @@ test('a town is laid out with the keyboard', async ({ page }) => {
       ]
     }),
   ).toEqual([3, true])
+})
+
+/** How many dots of the 3D picture have the yellow of the highlight. Call keepFrames before opening the page. */
+const highlighted = (page: Page) =>
+  page.locator('#stage').evaluate((source: HTMLCanvasElement) => {
+    const copy = document.createElement('canvas')
+    copy.width = 600
+    copy.height = Math.round((600 * source.height) / source.width)
+    const context = copy.getContext('2d')!
+    context.drawImage(source, 0, 0, copy.width, copy.height)
+    const { data } = context.getImageData(0, 0, copy.width, copy.height)
+    let count = 0
+    for (let i = 0; i < data.length; i += 4)
+      if (data[i] > 235 && data[i + 1] > 190 && data[i + 1] < 225 && data[i + 2] < 90) count++
+    return count
+  })
+
+test('blocks on a highlighted mat stay in sight', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await keepFrames(page)
+  await openFixture(page, 'room.html?room=classroom&bay=work-table&materials=math')
+  await page.waitForFunction(() => window.room)
+  /** The inner part of the mat on the page, away from the rim. */
+  const clip = await page.evaluate(() => {
+    const { world, stage, environment } = window.room
+    for (const id of ['flat', 'rod', 'rod-2', 'cube-of-one']) {
+      world.perform(`pick-up:my-${id}`)
+      world.perform('receive:my-mat')
+    }
+    world.setFocus(null)
+    stage.pause()
+    for (let i = 0; i < 40; i++) stage.step(100)
+    const mat = environment.interaction.objects['my-mat']
+    const { min, max } = (mat.children[0] as Mesh).geometry.boundingBox!
+    const canvas = document.getElementById('stage')!.getBoundingClientRect()
+    const corners = [min.x, max.x].flatMap((x) =>
+      [min.z, max.z].map((z) => {
+        const at = mat.localToWorld(min.clone().set(x * 0.9, max.y, z * 0.9)).project(environment.camera)
+        return [canvas.x + ((at.x + 1) / 2) * canvas.width, canvas.y + ((1 - at.y) / 2) * canvas.height]
+      }),
+    )
+    // The mat leans on the picture, so take the box between its sides.
+    const [x1, x2] = corners
+      .map(([x]) => x)
+      .sort((a, b) => a - b)
+      .slice(1, 3)
+    const [y1, y2] = corners
+      .map(([, y]) => y)
+      .sort((a, b) => a - b)
+      .slice(1, 3)
+    return { x: x1, y: y1, width: x2 - x1, height: y2 - y1 }
+  })
+  const picture = () => page.screenshot({ clip })
+  const before = await picture()
+  const yellow = await highlighted(page)
+  const on = await page.evaluate(() =>
+    ['flat', 'rod', 'rod-2', 'cube-of-one'].map((id) => window.room.world.placeOf(`my-${id}`)),
+  )
+  for (const place of on) expect(place).toMatchObject({ at: 'on', id: 'my-mat' })
+  await page.evaluate(() => {
+    window.room.world.setFocus('my-mat')
+    window.room.stage.step(16)
+  })
+  await expect(page.locator('.env-bubble')).toContainText('Lab mat')
+  expect((await picture()).equals(before)).toBe(true)
+  expect(await highlighted(page)).toBeGreaterThan(yellow + 150)
+})
+
+test('a thin thing far away on a bench can be seen when it is highlighted', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await keepFrames(page)
+  await openFixture(page, 'room.html?room=workshop&bay=conduit-bench')
+  await page.waitForFunction(() => window.room)
+  const counts: number[] = []
+  for (const id of [null, 'conduit']) {
+    await page.evaluate((id) => {
+      window.room.stage.pause()
+      window.room.world.setFocus(id)
+      for (let i = 0; i < 20; i++) window.room.stage.step(100)
+    }, id)
+    counts.push(await highlighted(page))
+  }
+  expect(counts[1]).toBeGreaterThan(counts[0] + 100)
 })

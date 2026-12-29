@@ -387,39 +387,38 @@
     },
     {
       "id": "check-evidence",
-      "type": "choice",
+      "type": "multi",
       "skills": ["ela.writing.argument"],
-      "prompt": "Reason: “Lake Street is dangerous for people on foot.” Which fact does **not** help to support this reason?",
+      "prompt": "Reason: “Lake Street is dangerous for people on foot.” Which facts help to support this reason? Pick every right answer.",
       "options": [
         {
           "id": "a",
-          "text": "Last year, nine people on foot were hurt there, say the police.",
-          "feedback": "That counts exactly what the reason is about."
+          "text": "Nine people on foot were hurt there last year, say the police."
         },
         {
           "id": "b",
-          "text": "In a speed check, every third car on Lake Street was too fast.",
-          "feedback": "Fast cars are a danger for people on foot, so this helps."
+          "text": "In a town survey, drivers asked for more parking there.",
+          "feedback": "That is what drivers would like. Does it show a danger?"
         },
         {
           "id": "c",
-          "text": "In a town survey, drivers asked for more parking on Lake Street."
+          "text": "In a speed check, every third car was too fast."
         },
         {
           "id": "d",
-          "text": "Lake Street has no crossing for more than a kilometer.",
-          "feedback": "People must cross without a safe place, so this helps."
+          "text": "The street has the oldest houses in the whole town.",
+          "feedback": "That may be true. But what does it say about danger?"
         }
       ],
-      "answer": "c",
       "hints": [
         {
           "text": "Ask of each fact: does it tell you something about danger?",
           "cost": 0.25
         }
       ],
-      "explanation": "What drivers would like does not show how dangerous the street is. It may be true and still not belong here.",
-      "difficulty": 0.95
+      "explanation": "The number of people hurt and the speed of the cars both tell something about danger. The other two may be true and still not belong here.",
+      "difficulty": 0.95,
+      "answers": ["a", "c"]
     },
     {
       "id": "check-counter",
@@ -535,7 +534,7 @@
         },
         {
           "id": "evidence",
-          "text": "In a survey at the health center, 60 of 90 older visitors said that they need a place to sit."
+          "text": "In a survey of 400 homes, chosen at random, 150 said that they need a place to sit."
         },
         {
           "id": "other",
@@ -590,6 +589,26 @@
       ],
       "explanation": "The band and its drums were never mentioned before. The writer should support this reason earlier, or leave it out.",
       "difficulty": 0.95
+    }
+  ],
+  "parts": [
+    {
+      "id": "plan-inquiry",
+      "title": "Plan a search",
+      "domains": ["social-studies.inquiry.plan-inquiry"],
+      "floor": 0.15
+    },
+    {
+      "id": "research",
+      "title": "Research",
+      "domains": ["ela.writing.research"],
+      "floor": 0.15
+    },
+    {
+      "id": "argument",
+      "title": "Argument",
+      "domains": ["ela.writing.argument"],
+      "floor": 0.15
     }
   ]
 }

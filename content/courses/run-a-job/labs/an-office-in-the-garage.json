@@ -1,0 +1,468 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "an-office-in-the-garage",
+  "minutes": 30,
+  "title": "An office in the garage",
+  "summary": "Run a whole job: count, set a price, sort out permits and inspections, plan the days, and handle one change.",
+  "sources": ["vertigraph", "markup", "stpaul", "portland", "cmu", "cslb", "citytech"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "practical.running-jobs.take-off",
+    "practical.running-jobs.permits-and-inspection",
+    "practical.running-jobs.schedule-change-bill"
+  ],
+  "difficulty": 2.9,
+  "goal": "A family wants an office in their garage. All numbers are made up, and paper and pencil help.\n\n1. *Count and price.* The office is 12 by 10 feet, and its walls are 8 feet high. A door has 21 square feet, and a window 12. Add 10 percent for waste. A sheet covers 32 square feet. Direct cost: material 2,500 dollars, 40 hours at 50 dollars, electrician 1,200, permit 300. The margin is 25 percent.\n\n2. *Permit.* Building walls, wires, pipes and heating need a permit. Paint, carpet and cabinets do not. Put each card on its chart.\n\n3. *Inspections.* What is hidden must be seen first. Nobody moves in before the final approval. Sort these cards, too.\n\n4. *Days.* Frame, wires and pipes take 7 days, and then the rough inspection 1 day. The window comes 11 days after the order, on day 1. When both are done, the rest takes 6 days.\n\n5. *Change and bill.* The family wants a second window for a direct cost of 600 dollars, with the same margin. An engineer has checked the wall, and the city has approved the new plan. Three days are added at the end. Then write the first bill: half of the whole price is done, with the change. The owner holds back 10 percent.",
+  "materials": [
+    {
+      "id": "sheets",
+      "name": "Line “Sheets of drywall”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 20,
+        "step": 1,
+        "start": 0,
+        "label-every": 2
+      }
+    },
+    {
+      "id": "cost",
+      "name": "Line “Direct cost”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 10000,
+        "step": 500,
+        "start": 0,
+        "label-every": 2
+      }
+    },
+    {
+      "id": "price",
+      "name": "Line “Price”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 10000,
+        "step": 500,
+        "start": 0,
+        "label-every": 2
+      }
+    },
+    {
+      "id": "days",
+      "name": "Line “Days”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 30,
+        "step": 1,
+        "start": 0,
+        "label-every": 3
+      }
+    },
+    {
+      "id": "extra",
+      "name": "Line “Price of the change”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 2000,
+        "step": 100,
+        "start": 0,
+        "label-every": 2
+      }
+    },
+    {
+      "id": "bill",
+      "name": "Line “First bill”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 6000,
+        "step": 40,
+        "start": 0,
+        "label-every": 15
+      }
+    },
+    {
+      "id": "need",
+      "name": "Chart “Needs a permit”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "free",
+      "name": "Chart “No permit”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "rough",
+      "name": "Chart “Before the rough inspection”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "middle",
+      "name": "Chart “Between rough and final”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "after",
+      "name": "Chart “After the final approval”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "start",
+      "name": "Chart “Before the saw starts”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "k-wall",
+      "name": "Card “Build a new wall”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-oven",
+      "name": "Card “Pull a wire for an outlet”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-heat",
+      "name": "Card “Put in a heating pipe”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-paint",
+      "name": "Card “Paint the walls”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-carpet",
+      "name": "Card “Lay carpet”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-cabinet",
+      "name": "Card “Hang cabinets”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-frame",
+      "name": "Card “Frame, wires and pipes”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-drywall",
+      "name": "Card “Drywall”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-trim",
+      "name": "Card “Paint”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-move",
+      "name": "Card “Family moves in”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-signed",
+      "name": "Card “Change order, signed by both”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-nod",
+      "name": "Card “A nod at the door”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-later",
+      "name": "Card “A line on the last bill”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "count-price",
+      "title": "Count and price",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-sheets",
+          "instruction": "Set the number of sheets for the walls.",
+          "action": "set",
+          "target": "sheets",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 11
+          },
+          "hint": "Perimeter times height, minus the openings. Then the waste.",
+          "feedback": "Do not forget the openings and the waste. Round up.",
+          "stays": true
+        },
+        {
+          "id": "set-cost",
+          "instruction": "Set the direct cost.",
+          "action": "set",
+          "target": "cost",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 6000
+          },
+          "hint": "Add up four numbers. The hours have to be multiplied first.",
+          "feedback": "Four things belong to the direct cost.",
+          "stays": true
+        },
+        {
+          "id": "set-price",
+          "instruction": "Set the price.",
+          "action": "set",
+          "target": "price",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 8000
+          },
+          "hint": "Divide by 1 minus the margin.",
+          "feedback": "25 percent of the *price*, not of the cost.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "permit",
+      "title": "Permit or not?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "wall",
+          "instruction": "Sort the card “Build a new wall”.",
+          "action": "place",
+          "target": "k-wall",
+          "to": "need",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is it a surface, or could a mistake hurt people?",
+          "feedback": "Read the card again, and compare it with the job card."
+        },
+        {
+          "id": "oven",
+          "instruction": "Sort the card “Pull a wire for an outlet”.",
+          "action": "place",
+          "target": "k-oven",
+          "to": "need",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is it a surface, or could a mistake hurt people?",
+          "feedback": "Read the card again, and compare it with the job card."
+        },
+        {
+          "id": "heat",
+          "instruction": "Sort the card “Put in a heating pipe”.",
+          "action": "place",
+          "target": "k-heat",
+          "to": "need",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is it a surface, or could a mistake hurt people?",
+          "feedback": "Read the card again, and compare it with the job card."
+        },
+        {
+          "id": "paint",
+          "instruction": "Sort the card “Paint the walls”.",
+          "action": "place",
+          "target": "k-paint",
+          "to": "free",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is it a surface, or could a mistake hurt people?",
+          "feedback": "Read the card again, and compare it with the job card."
+        },
+        {
+          "id": "carpet",
+          "instruction": "Sort the card “Lay carpet”.",
+          "action": "place",
+          "target": "k-carpet",
+          "to": "free",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is it a surface, or could a mistake hurt people?",
+          "feedback": "Read the card again, and compare it with the job card."
+        },
+        {
+          "id": "cabinet",
+          "instruction": "Sort the card “Hang cabinets”.",
+          "action": "place",
+          "target": "k-cabinet",
+          "to": "free",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is it a surface, or could a mistake hurt people?",
+          "feedback": "Read the card again, and compare it with the job card."
+        }
+      ]
+    },
+    {
+      "id": "inspect",
+      "title": "When does the inspector come?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "frame",
+          "instruction": "Sort the card “Frame, wires and pipes”.",
+          "action": "place",
+          "target": "k-frame",
+          "to": "rough",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What does the inspector have to see first?",
+          "feedback": "Read the card again, and compare it with the job card."
+        },
+        {
+          "id": "drywall",
+          "instruction": "Sort the card “Drywall”.",
+          "action": "place",
+          "target": "k-drywall",
+          "to": "middle",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What does the inspector have to see first?",
+          "feedback": "Read the card again, and compare it with the job card."
+        },
+        {
+          "id": "trim",
+          "instruction": "Sort the card “Paint”.",
+          "action": "place",
+          "target": "k-trim",
+          "to": "middle",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What does the inspector have to see first?",
+          "feedback": "Read the card again, and compare it with the job card."
+        },
+        {
+          "id": "move",
+          "instruction": "Sort the card “Family moves in”.",
+          "action": "place",
+          "target": "k-move",
+          "to": "after",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What does the inspector have to see first?",
+          "feedback": "Read the card again, and compare it with the job card."
+        }
+      ]
+    },
+    {
+      "id": "plan-days",
+      "title": "The days",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-days",
+          "instruction": "Set how many days the job takes.",
+          "action": "set",
+          "target": "days",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 17
+          },
+          "hint": "Two chains lead to the last part. Which one is longer?",
+          "feedback": "The last part has to wait for the inspection *and* for the window."
+        }
+      ]
+    },
+    {
+      "id": "change-bill",
+      "title": "The change and the bill",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-extra",
+          "instruction": "Set the price of the change.",
+          "action": "set",
+          "target": "extra",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 800
+          },
+          "hint": "Work as with the first price.",
+          "feedback": "Divide by 0.75.",
+          "stays": true
+        },
+        {
+          "id": "sign",
+          "instruction": "What do you need before the work on the change starts? Put this card on the chart “Before the saw starts”.",
+          "action": "place",
+          "target": "k-signed",
+          "to": "start",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Both have to agree, and on paper.",
+          "feedback": "Would it help you if the family forgets?"
+        },
+        {
+          "id": "new-days",
+          "instruction": "Set the new number of days.",
+          "action": "set",
+          "target": "days",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 20
+          },
+          "hint": "The family’s change comes at the end.",
+          "feedback": "Add the days of the change to the old number.",
+          "stays": true
+        },
+        {
+          "id": "set-bill",
+          "instruction": "Set the first bill, in dollars.",
+          "action": "set",
+          "target": "bill",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 3960
+          },
+          "hint": "First add the change to the price. Then take half.",
+          "feedback": "Half of the whole price, minus 10 percent.",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.7,
+      "order": 0.3,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 30,
+    "passScore": 0.75
+  }
+}

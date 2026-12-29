@@ -3,11 +3,37 @@
   "id": "cut-drill-join-check",
   "minutes": 42,
   "title": "Show what you can do",
-  "summary": "Eighteen questions about lengths, plans, cuts, holes and checks, and two tasks with your hands.",
+  "summary": "Nineteen questions about lengths, plans, cuts, holes and checks, and two tasks with your hands.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "lengths",
+      "title": "Long lengths",
+      "domains": ["practical.measuring.long-lengths"],
+      "floor": 0.2
+    },
+    {
+      "id": "plan",
+      "title": "Following a plan",
+      "domains": ["practical.working.follow-instructions"],
+      "floor": 0.25
+    },
+    {
+      "id": "tools",
+      "title": "Saw and drill",
+      "domains": ["practical.tools.saw-drill"],
+      "floor": 0.25
+    },
+    {
+      "id": "quality",
+      "title": "Checking the work",
+      "domains": ["practical.working.quality-check"],
+      "floor": 0.25
+    }
+  ],
   "place": {
     "bay": "woodworking-bench"
   },
@@ -395,6 +421,42 @@
       "difficulty": 0.49
     },
     {
+      "id": "check-ready-drill",
+      "type": "multi",
+      "skills": ["practical.tools.saw-drill"],
+      "prompt": "Four people want to use the drill. Who is ready? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lena: safety glasses on, long hair tied back"
+        },
+        {
+          "id": "b",
+          "text": "Marco: safety glasses and thick work gloves on",
+          "feedback": "What can a turning bit do with a glove?"
+        },
+        {
+          "id": "c",
+          "text": "Aisha: safety glasses on, sleeves pushed up"
+        },
+        {
+          "id": "d",
+          "text": "Tom: safety glasses pushed up on his forehead",
+          "feedback": "What do glasses protect up there?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Nothing loose near the bit, and eyes covered.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The glasses must sit in front of the eyes. A turning bit can catch gloves, loose hair and sleeves.",
+      "difficulty": 0.95,
+      "sources": ["ccohs-drills", "osha-3080"]
+    },
+    {
       "id": "check-split",
       "type": "choice",
       "skills": ["practical.tools.saw-drill"],
@@ -679,7 +741,7 @@
       "explanation": "1 ft 3 in is 15 inches. Glasses and the check of the saw come first. The vise holds the board, not your hand. At the end, you measure.",
       "difficulty": 0.95,
       "points": 4,
-      "goal": "Here is the plan for one side of a bird house. You do not need the band saw, the breaker or the welder. Leave them off.\n\n1. Before you touch the board, get yourself ready, and check your tool.\n2. The side is 1 ft 3 in long, $\\frac{1}{16}$ inch more or less. Mark the line only after the board is held.\n3. Cut. Then check the length of your piece.",
+      "goal": "Here is the plan for one side of a bird house. You do not need the band saw, the breaker or the welder. Leave them off.\n\n1. Before you touch the board, get yourself ready, and check your tool.\n2. The side is 1 ft 3 in long, $\\frac{1}{16}$ inch more or less. Mark the line only after the board is held.\n3. Cut. Then check the length of your piece.\n\nTo pass, cut the side to its length, and measure it at the end. Wear safety glasses, and saw only a board that is held. Leave the band saw, the breaker and the welder off.",
       "materials": [
         {
           "id": "glasses",
@@ -815,7 +877,8 @@
                 "max": 15.07,
                 "unit": "in"
               },
-              "feedback": "Measure the piece that you cut."
+              "feedback": "The piece has to be cut to 15 inches. Then measure it. A piece that is too short stays too short. Take a new board, and cut it again.",
+              "critical": true
             }
           ]
         }
@@ -825,6 +888,7 @@
           "id": "t-bare-eyes",
           "name": "Sawing without safety glasses",
           "severity": "danger",
+          "critical": true,
           "teaching": "Chips and dust fly when you saw. They can hurt your eyes for good. Put on your glasses before you pick up the saw, and keep them on until the work is done.",
           "rule": {
             "type": "require-before",
@@ -834,9 +898,22 @@
           "sources": ["osha-3080"]
         },
         {
+          "id": "t-saw-not-checked",
+          "name": "Using a saw that you did not check",
+          "severity": "caution",
+          "teaching": "A loose handle can slip off, and a dull blade needs force and can jump. Look at the saw before the first cut. Give a damaged one to your teacher.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-saw",
+            "before": "t-saw-it"
+          },
+          "sources": ["osha-3080"]
+        },
+        {
           "id": "t-loose",
           "name": "Sawing a loose board",
           "severity": "danger",
+          "critical": true,
           "teaching": "A loose board can slide or turn, and then the saw jumps toward your hand. Let the vise hold the board, and keep your free hand far from the blade.",
           "rule": {
             "type": "require-before",
@@ -849,6 +926,7 @@
           "id": "t-band-saw-on",
           "name": "Switching on the band saw",
           "severity": "danger",
+          "critical": true,
           "teaching": "This big saw can cut a finger in a moment. It is only for people who were trained to use it. Leave the switch alone. If you find it running, tell your teacher.",
           "rule": {
             "type": "forbid",
@@ -861,7 +939,8 @@
           "id": "t-breaker-on",
           "name": "Switching the breaker",
           "severity": "danger",
-          "teaching": "This switch feeds power to the shop. Only an adult works with it. Leave it alone. If the power must go off fast, call an adult.",
+          "critical": true,
+          "teaching": "This switch feeds power to the practice board at the electrical bench. Only an adult works with it. Leave it alone. If the power must go off fast, call an adult.",
           "rule": {
             "type": "forbid",
             "action": "switch-on",
@@ -872,6 +951,7 @@
           "id": "t-welder-on",
           "name": "Switching on the welder",
           "severity": "danger",
+          "critical": true,
           "teaching": "A welder makes light and heat that can burn eyes and skin. It is only for people who were trained to use it. Leave the switch alone.",
           "rule": {
             "type": "forbid",

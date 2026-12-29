@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "three-sets-of-pipes",
+  "title": "Three sets of pipes",
+  "summary": "Tell supply, drain and vent apart, and choose how wide a drain has to be.",
+  "skills": ["practical.pipe-systems.supply-drain-vent"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Pipes with nothing in them",
+      "body": "Rosa is an apprentice in her second year. She looks at the bare walls of a new building with six floors. She sees thin pipes and wide ones, and some that seem to carry nothing at all. “Can we leave those out?” asks the owner."
+    },
+    {
+      "id": "simulation",
+      "type": "text",
+      "title": "Before you start",
+      "body": "This course prepares you for an apprenticeship or a technical program. It does not give you a license. This simulation teaches ideas, steps and safety. It does not replace hands-on training with a qualified teacher.\n\n**Drinking water keeps people alive, or makes them ill.** Most states ask for a license for this work. Apprentices learn it on the job for 4 or 5 years.\n\nEach state or city has a plumbing code. The numbers in this course come from named places. On a real job, look up your own.",
+      "sources": ["bls"]
+    },
+    {
+      "id": "sets",
+      "type": "image",
+      "title": "Supply, drain, vent",
+      "image": {
+        "src": "media/three-sets.svg",
+        "alt": "House with a sink on two floors. Thin pipe A goes up to both. From each sink, a trap leads to wide pipe B, going down. C goes on up through the roof."
+      },
+      "body": "Every building has three sets of pipes:\n\n- **Supply** (A) brings clean water under pressure. It can go up, down and around corners.\n- **Drain** (B) takes used water away. Nothing pushes it, so it has to go downhill all the way.\n- **Vent** (C) carries air. Without it, falling water would pull the water out of the traps, and gas from the sewer would come in.",
+      "sources": ["icc-vents", "jlc-drains"]
+    },
+    {
+      "id": "first",
+      "type": "text",
+      "title": "Draw the drain first",
+      "body": "Which set do you draw first? The drain. It is wide, and it cannot go up over a beam. A supply pipe can go around it. The vents come next, because they start at the drain. They need a slope, too, so that any water in them runs back to the drain.",
+      "sources": ["wisconsin"]
+    },
+    {
+      "id": "unit-list",
+      "type": "image",
+      "title": "Count in units",
+      "image": {
+        "src": "media/units.svg",
+        "alt": "Drainage fixture units in Wisconsin. Bathroom sink 1, kitchen sink 2, shower or tub 2, toilet in a home 4."
+      },
+      "body": "How much does a drain have to carry? Plumbers count in **drainage fixture units**. A toilet sends a lot at once, and a small sink sends little. Add up all that flows into a pipe. This list is from the state of Wisconsin.",
+      "sources": ["wisconsin"]
+    },
+    {
+      "id": "width-list",
+      "type": "image",
+      "title": "From units to inches",
+      "image": {
+        "src": "media/drains.svg",
+        "alt": "Most units on a level drain in Wisconsin. 1 1/2 inches: 3. 2 inches: 6. 3 inches: 20. 4 inches: 160."
+      },
+      "body": "Then choose the width. This table is for drains that run almost level. The main drain of a whole building has a table of its own. Two more rules count:\n\n- A drain for a toilet is at least 3 inches wide.\n- On its way to the street, a drain never gets smaller.",
+      "sources": ["wisconsin", "jlc-drains"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "One level drain takes the water of two bathrooms. Each one has a sink, a shower and a toilet. A kitchen sink joins them. How wide is the drain?",
+      "work": [
+        "One bathroom: 1 + 2 + 4 = 7 units.",
+        "Two bathrooms and the kitchen: 7 + 7 + 2 = 16 units.",
+        "2 inches carry 6 units, and 3 inches carry 20."
+      ],
+      "answer": "The drain has to be 3 inches wide. This is also enough for the toilets.",
+      "sources": ["wisconsin", "jlc-drains"]
+    },
+    {
+      "id": "try-units",
+      "type": "check",
+      "title": "Count the units",
+      "item": {
+        "id": "units-four",
+        "type": "numeric",
+        "skills": ["practical.pipe-systems.supply-drain-vent"],
+        "prompt": "A drain takes three kitchen sinks, two showers and four bathroom sinks. How many units is this?",
+        "image": {
+          "src": "media/units.svg",
+          "alt": "Drainage fixture units in Wisconsin. Bathroom sink 1, kitchen sink 2, shower or tub 2, toilet in a home 4."
+        },
+        "answer": 14,
+        "unit": "units",
+        "hints": [
+          {
+            "text": "Multiply first, then add.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 × 2 + 2 × 2 + 4 × 1 = 14 units.",
+        "difficulty": 2.9,
+        "sources": ["wisconsin"],
+        "mistakes": [
+          {
+            "answer": 9,
+            "feedback": "You counted the fixtures. Count their units."
+          },
+          {
+            "answer": 18,
+            "feedback": "A bathroom sink counts only 1."
+          },
+          {
+            "answer": 5,
+            "feedback": "Each fixture counts by itself."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "which-set",
+          "type": "choice",
+          "skills": ["practical.pipe-systems.supply-drain-vent"],
+          "prompt": "A pipe goes up through the roof and is open at its end. What is it for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It lets rain into the drain.",
+              "feedback": "Rain is not what it is for."
+            },
+            {
+              "id": "b",
+              "text": "It lets air into the drain."
+            },
+            {
+              "id": "c",
+              "text": "It brings water to a tank on the roof.",
+              "feedback": "Then it would not be open."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What comes in at an open end?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "This is a vent. Air can come in when water runs down.",
+          "difficulty": 2.4,
+          "sources": ["icc-vents"]
+        },
+        {
+          "id": "one-toilet",
+          "type": "choice",
+          "skills": ["practical.pipe-systems.supply-drain-vent"],
+          "prompt": "A drain takes only one toilet, with 4 units. By the table, 2 inches would carry 6. How wide is the drain?",
+          "image": {
+            "src": "media/drains.svg",
+            "alt": "Most units on a level drain in Wisconsin. 1 1/2 inches: 3. 2 inches: 6. 3 inches: 20. 4 inches: 160."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "3 inches"
+            },
+            {
+              "id": "b",
+              "text": "2 inches",
+              "feedback": "One more rule counts for a toilet."
+            },
+            {
+              "id": "c",
+              "text": "1 1/2 inches",
+              "feedback": "This carries 3 units only."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which rule is special for toilets?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The table is not the only rule. A drain for a toilet is at least 3 inches wide.",
+          "difficulty": 3.4,
+          "sources": ["wisconsin", "jlc-drains"]
+        }
+      ]
+    },
+    {
+      "id": "try-width",
+      "type": "check",
+      "title": "Choose the width",
+      "item": {
+        "id": "width-apartment",
+        "type": "choice",
+        "skills": ["practical.pipe-systems.supply-drain-vent"],
+        "prompt": "A level drain takes 26 units. How wide is it at least?",
+        "image": {
+          "src": "media/drains.svg",
+          "alt": "Most units on a level drain in Wisconsin. 1 1/2 inches: 3. 2 inches: 6. 3 inches: 20. 4 inches: 160."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "2 inches",
+            "feedback": "It carries 6 units."
+          },
+          {
+            "id": "b",
+            "text": "3 inches",
+            "feedback": "It carries 20 units."
+          },
+          {
+            "id": "c",
+            "text": "4 inches"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Go down the table until it is enough.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "26 is more than 20, so 3 inches are not enough.",
+        "difficulty": 2.9,
+        "sources": ["wisconsin"]
+      },
+      "others": [
+        {
+          "id": "drain-or-supply",
+          "type": "choice",
+          "skills": ["practical.pipe-systems.supply-drain-vent"],
+          "prompt": "A supply pipe and a drain want the same place under the floor. Which one moves?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the supply pipe"
+            },
+            {
+              "id": "b",
+              "text": "the drain",
+              "feedback": "It has to keep its slope."
+            },
+            {
+              "id": "c",
+              "text": "both, by the same amount",
+              "feedback": "Only one of them has to run downhill."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one needs a slope?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Water under pressure can go around. A drain has to run downhill all the way.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "shrink",
+          "type": "choice",
+          "skills": ["practical.pipe-systems.supply-drain-vent"],
+          "prompt": "A 3-inch drain reaches a wall with a hole for 2 inches. Only 5 units flow in it. A helper wants to go on with 2 inches. What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Fine. 2 inches carry 6 units.”",
+              "feedback": "Think of the way to the street."
+            },
+            {
+              "id": "b",
+              "text": "“Fine, if you make it steeper there.”",
+              "feedback": "More slope does not make it wider."
+            },
+            {
+              "id": "c",
+              "text": "“No. A drain never gets smaller.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What happens where a pipe gets narrow?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "What comes through 3 inches can get stuck at a narrow place. The hole has to be made larger.",
+          "difficulty": 3.4,
+          "sources": ["jlc-drains"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Rosa tells the owner why the empty pipes stay. Next, in “Close to the vent”, you find out where they have to go."
+    }
+  ]
+}

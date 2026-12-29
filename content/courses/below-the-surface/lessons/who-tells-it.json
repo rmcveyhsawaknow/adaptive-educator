@@ -1,0 +1,307 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-tells-it",
+  "title": "Who tells it?",
+  "summary": "Compare how two people in a story see the same moment.",
+  "skills": ["ela.literature.viewpoints"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 9,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-tone",
+        "type": "choice",
+        "skills": ["ela.literature.words-and-tone"],
+        "prompt": "“The old dog limped home” or “The old dog came home.” Which word carries more feeling?",
+        "options": [
+          {
+            "id": "a",
+            "text": "home",
+            "feedback": "It is in both sentences."
+          },
+          {
+            "id": "b",
+            "text": "old",
+            "feedback": "It is in both sentences."
+          },
+          {
+            "id": "c",
+            "text": "limped"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which word is different?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Limped” tells how the dog came, and it makes us feel sorry for it.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One evening, twice",
+      "body": "Kai plays the trumpet in the school concert. His father has promised to come. Two people will now tell you about the same evening."
+    },
+    {
+      "id": "two-voices",
+      "type": "text",
+      "title": "The empty chair",
+      "body": "**Kai.** I waited until ten past six. All the families were there. Only Dad’s chair was empty, and he had promised. When the lights went out, I decided not to look anymore. I played every note to the back wall.\n\n**Dad.** The bus stood still on the bridge for forty minutes. I ran the last mile in my work boots. The door of the hall was closed already. So I stood outside and put my ear to the wood. He had never played so well. He does not need me here, I thought. I walked home before the clapping was over."
+    },
+    {
+      "id": "views",
+      "type": "image",
+      "title": "Who knows what?",
+      "image": {
+        "src": "media/three-views.svg",
+        "alt": "A box on top: what really happens. Three arrows go down to three boxes: Kai sees, the reader reads both, Dad hears."
+      },
+      "body": "Kai sees an empty chair. His father hears the music through a door. Each knows a part. Only the reader gets both parts."
+    },
+    {
+      "id": "narrator",
+      "type": "text",
+      "title": "The point of view",
+      "body": "The one who tells a story is the **narrator**. Kai and his father are both narrators here, and each one says “I.” A narrator’s **point of view** is what they can know, and also how they feel about it. The author chooses it. If only Kai told the story, we would think badly of his father."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "“I played every note to the back wall.” What does this line mean to Kai, and what does it mean to the reader?",
+      "work": [
+        "Kai: he does not want to look at the empty chair. So he looks over all the people.",
+        "The reader: his father stands on the other side of a wall and listens.",
+        "Kai does not know how close he is to the truth."
+      ],
+      "answer": "For Kai, it is a sad line. For us, it is also a hopeful one, because we know that someone behind the wall hears him."
+    },
+    {
+      "id": "try-view",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "wrong-both",
+        "type": "choice",
+        "skills": ["ela.literature.viewpoints"],
+        "prompt": "Each of them believes something that is not true. What is it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Kai thinks that his father did not care. His father thinks that Kai does not need him."
+          },
+          {
+            "id": "b",
+            "text": "Kai thinks that the concert was bad. His father thinks that it was too long.",
+            "feedback": "Does either of them say that?"
+          },
+          {
+            "id": "c",
+            "text": "Kai thinks that his father is outside. His father thinks that Kai saw him.",
+            "feedback": "Then Kai would not be sad. Did anyone see his father?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does each one conclude at the end?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both are wrong, and each one is hurt. If they talked for one minute, it would be over.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "who-knows-bus",
+          "type": "choice",
+          "skills": ["ela.literature.viewpoints"],
+          "prompt": "Who knows that the bus stood still on the bridge?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Kai and his father",
+              "feedback": "Does Kai say anything about a bus?"
+            },
+            {
+              "id": "b",
+              "text": "his father and the reader"
+            },
+            {
+              "id": "c",
+              "text": "only Kai",
+              "feedback": "Who sat on the bus?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who tells about the bus? Who is told?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "His father was there, and he tells us. Kai only sees that the chair is empty.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "only-one-voice",
+          "type": "choice",
+          "skills": ["ela.literature.viewpoints"],
+          "prompt": "The author could have told everything through Kai. What does the second voice change?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It makes the story longer, but it adds nothing that we need.",
+              "feedback": "What do you know after the second part that Kai does not?"
+            },
+            {
+              "id": "b",
+              "text": "It proves that Kai is lying about the chair.",
+              "feedback": "The chair *was* empty. So is he lying?"
+            },
+            {
+              "id": "c",
+              "text": "It turns our anger at the father into pity for both."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What did you think of the father after part 1? And after part 2?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "After the first part, we side with Kai. After the second, we see that no one is to blame.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-build",
+      "type": "check",
+      "title": "And here?",
+      "item": {
+        "id": "dad-walks-home",
+        "type": "choice",
+        "skills": ["ela.literature.viewpoints"],
+        "prompt": "“He does not need me here, I thought.” Which words show how the father reached this wrong idea?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“I ran the last mile in my work boots.”",
+            "feedback": "That shows how much he wants to be there."
+          },
+          {
+            "id": "b",
+            "text": "“He had never played so well.”"
+          },
+          {
+            "id": "c",
+            "text": "“The door of the hall was closed already.”",
+            "feedback": "That explains why he is outside. Why does he *leave*?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does he hear just before he thinks it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "He takes the good playing as a sign that Kai is fine without him. We know that Kai was hurt.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "sees-or-feels",
+          "type": "choice",
+          "skills": ["ela.literature.viewpoints"],
+          "prompt": "Which sentence shows how Kai **feels**, and not only what he sees?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“… I decided not to look anymore.”"
+            },
+            {
+              "id": "b",
+              "text": "“All the families were there.”",
+              "feedback": "That is what he sees."
+            },
+            {
+              "id": "c",
+              "text": "“When the lights went out …”",
+              "feedback": "That is what happens."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which line tells about something inside him?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "He is hurt, so he stops looking. The other lines tell what anyone in the hall could see.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "third-voice",
+          "type": "choice",
+          "skills": ["ela.literature.viewpoints"],
+          "prompt": "Write a third part, told by a woman who came late and stood next to the father. What could **only** she tell us?",
+          "options": [
+            {
+              "id": "a",
+              "text": "That the chair in the hall was empty",
+              "feedback": "She was outside. Who could see the chair?"
+            },
+            {
+              "id": "b",
+              "text": "That Kai had been waiting for his father",
+              "feedback": "Only Kai knows that. How could she know it?"
+            },
+            {
+              "id": "c",
+              "text": "That the father wiped his eyes while he listened"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where does she stand? What can she see from there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "He does not mention it himself, and Kai cannot see him. Only someone next to him could tell.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Which of the two do you understand better? Is it the author who makes you feel like that?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Kai speaks first. So his pain is the first thing we hear.",
+        "The father ran a mile in his boots. This detail makes us like him.",
+        "The author does not tell us who is right."
+      ],
+      "answer": "You may choose either one. In both cases, the order and the details lead your feelings. That is the author’s work."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, a story about a day that really happened."
+    }
+  ]
+}

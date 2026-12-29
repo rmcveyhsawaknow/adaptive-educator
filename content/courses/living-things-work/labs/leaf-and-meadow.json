@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "leaf-and-meadow",
-  "minutes": 14,
+  "minutes": 15,
   "title": "A leaf, a body and a meadow",
   "summary": "Look into a leaf and a body, grow a plant in two places, and change a food web.",
   "place": {
@@ -10,7 +10,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["science.life.body-structures", "science.life.habitats", "science.life.food-webs"],
   "difficulty": -0.5,
-  "goal": "First, put the slide with the leaf on the microscope. Set the magnification to 400 and the focus wheel to 70. Look for the tiny openings that let air in. Next, find out where a bean plant does well. Give it no light, as in a cave, and let 28 days pass. Then give it 12 hours of light a day, and compare. After that, use the body model. Show the system that takes in oxygen, and set the effort to 8. Then show the system that pumps the oxygen to the muscles. Last, use the food web. Take out one animal, so that the frogs have nothing to eat. Put it back. Then take out the one animal that eats frogs.",
+  "goal": "First, put the slide with the leaf on the microscope. Set the magnification to 400 and the focus wheel to 70. Look for the tiny openings that let air in. Next, find out where a bean plant does well. Give it no light, as in a cave, and let 28 days pass. Then give it 12 hours of light a day, and compare. After that, use the body model. Show the system that takes in oxygen, and set the effort to 8. Then show the system that pumps the oxygen to the muscles. Last, use the food web. Take out one animal, so that the frogs have nothing to eat. Look closely at the food web. Then put the animal back. Now take out only the one animal that eats frogs, and look closely again.",
   "materials": [
     {
       "id": "scope",
@@ -117,7 +117,7 @@
         },
         {
           "id": "cave-days",
-          "instruction": "Let 28 days pass. Read how tall the plant is, and how its leaves look.",
+          "instruction": "Let 28 days pass.",
           "action": "set",
           "target": "bean",
           "check": {
@@ -130,8 +130,53 @@
           "feedback": "The days should be 28."
         },
         {
+          "id": "look-cave",
+          "instruction": "Look closely at the plant. How tall is it? What color are its leaves? Keep both in mind.",
+          "action": "inspect",
+          "target": "bean",
+          "check": {
+            "type": "equals",
+            "property": "color",
+            "value": "yellow"
+          },
+          "hint": "Look closely at the bean plant.",
+          "feedback": "The plant should have had no light for 28 days.",
+          "given": [
+            {
+              "target": "bean",
+              "check": {
+                "type": "range",
+                "property": "light",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "In a cave there is no light. Set it to 0, and look again."
+            },
+            {
+              "target": "bean",
+              "check": {
+                "type": "range",
+                "property": "water",
+                "min": 40,
+                "max": 40
+              },
+              "feedback": "The water should be 40 mL a day in both places. Set it back, and look again."
+            },
+            {
+              "target": "bean",
+              "check": {
+                "type": "range",
+                "property": "days",
+                "min": 28,
+                "max": 28
+              },
+              "feedback": "The days should be 28. Set them back, and look again."
+            }
+          ]
+        },
+        {
           "id": "sun-light",
-          "instruction": "Now a sunny field. Set the light to 12 hours a day, and compare. In which place does it do well? This is a model. A real bean plant would soon die in the dark.",
+          "instruction": "Now a sunny field. Set the light to 12 hours a day. Change nothing else.",
           "action": "set",
           "target": "bean",
           "check": {
@@ -142,6 +187,51 @@
           },
           "hint": "Set the light to 12.",
           "feedback": "The light should be 12 hours a day."
+        },
+        {
+          "id": "look-field",
+          "instruction": "Look closely again, and compare. In which place does the plant do well? This is a model. A real bean plant would soon die in the dark.",
+          "action": "inspect",
+          "target": "bean",
+          "check": {
+            "type": "equals",
+            "property": "color",
+            "value": "green"
+          },
+          "hint": "Look closely at the bean plant.",
+          "feedback": "The plant should have 12 hours of light a day.",
+          "given": [
+            {
+              "target": "bean",
+              "check": {
+                "type": "range",
+                "property": "light",
+                "min": 12,
+                "max": 12
+              },
+              "feedback": "The light should be 12 hours a day. Set it back, and look again."
+            },
+            {
+              "target": "bean",
+              "check": {
+                "type": "range",
+                "property": "water",
+                "min": 40,
+                "max": 40
+              },
+              "feedback": "The water should be 40 mL a day in both places. Set it back, and look again."
+            },
+            {
+              "target": "bean",
+              "check": {
+                "type": "range",
+                "property": "days",
+                "min": 28,
+                "max": 28
+              },
+              "feedback": "The days should be 28. Set them back, and look again."
+            }
+          ]
         }
       ]
     },
@@ -161,8 +251,7 @@
             "value": "breathing"
           },
           "hint": "What do you do with air?",
-          "feedback": "Look for the system with the lungs.",
-          "find": true
+          "feedback": "Look for the system with the lungs."
         },
         {
           "id": "work-hard",
@@ -189,8 +278,7 @@
             "value": "heart-and-blood"
           },
           "hint": "What carries the oxygen? What pumps it?",
-          "feedback": "Look for the system with the pump.",
-          "find": true
+          "feedback": "Look for the system with the pump."
         }
       ]
     },
@@ -210,12 +298,24 @@
             "value": "gone"
           },
           "hint": "What do the frogs eat?",
-          "feedback": "First, make sure that all the animals are there. Then take out the one that frogs eat.",
-          "find": true
+          "feedback": "Which animal do the frogs eat? Take out that one. All the others should be there."
+        },
+        {
+          "id": "look-hungry",
+          "instruction": "Look closely at the food web. What happened to the frogs and the snakes?",
+          "action": "inspect",
+          "target": "meadow",
+          "check": {
+            "type": "equals",
+            "property": "grasshoppers",
+            "value": "gone"
+          },
+          "hint": "The grasshoppers should be out. Choose the food web, and look closely.",
+          "feedback": "Take out the animal that frogs eat. Then look closely again."
         },
         {
           "id": "back-again",
-          "instruction": "See what happened to the frogs and the snakes. Then put that animal back.",
+          "instruction": "Now put that animal back.",
           "action": "set",
           "target": "meadow",
           "check": {
@@ -228,7 +328,7 @@
         },
         {
           "id": "no-hunter",
-          "instruction": "Now take out the one animal that eats frogs. What happens to the frogs this time?",
+          "instruction": "Now take out the one animal that eats frogs.",
           "action": "set",
           "target": "meadow",
           "check": {
@@ -237,8 +337,58 @@
             "value": "gone"
           },
           "hint": "Read what the food web says about each animal.",
-          "feedback": "First, make sure that all the animals are there. Then take out the one that eats frogs.",
-          "find": true
+          "feedback": "First, make sure that all the animals are there. Then take out the one that eats frogs."
+        },
+        {
+          "id": "look-meadow",
+          "instruction": "Look closely at the food web. What happens to the frogs this time?",
+          "action": "inspect",
+          "target": "meadow",
+          "check": {
+            "type": "equals",
+            "property": "snakes",
+            "value": "gone"
+          },
+          "hint": "The snakes should be out, and all the others should be there.",
+          "feedback": "Take out the one animal that eats frogs. Then look again.",
+          "given": [
+            {
+              "target": "meadow",
+              "check": {
+                "type": "equals",
+                "property": "hawks",
+                "value": "there"
+              },
+              "feedback": "Only the animal that eats frogs should be missing. Put the others back, and look again."
+            },
+            {
+              "target": "meadow",
+              "check": {
+                "type": "equals",
+                "property": "mice",
+                "value": "there"
+              },
+              "feedback": "Only the animal that eats frogs should be missing. Put the others back, and look again."
+            },
+            {
+              "target": "meadow",
+              "check": {
+                "type": "equals",
+                "property": "grasshoppers",
+                "value": "there"
+              },
+              "feedback": "Only the animal that eats frogs should be missing. Put the others back, and look again."
+            },
+            {
+              "target": "meadow",
+              "check": {
+                "type": "equals",
+                "property": "frogs",
+                "value": "there"
+              },
+              "feedback": "Only the animal that eats frogs should be missing. Put the others back, and look again."
+            }
+          ]
         }
       ]
     }

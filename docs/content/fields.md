@@ -12,7 +12,19 @@ course, pathway  <--courses, pathways--  field  --industries-->  industry  <--in
                                            +------ need numbers find both by these codes ------+
 ```
 
-Write a link in one place only. The app finds the way back: a course card in `index.json` names its fields. The links to courses are in the field, because a change to a course file would ask for a new review of the course. Whoever writes a course or a pathway adds its id to the fields it belongs to.
+Write a link in one place only. The app finds the way back: a course card in `index.json` names its fields. The links to courses are outside the course folder, because a change there would ask for a new review of the course.
+
+Whoever writes a course names its fields in a file of its own, `content/fields/courses/<course-id>.json`. Two teams then never change the same file:
+
+```json
+{
+  "$schema": "../../../src/schema/json/course-fields.schema.json",
+  "id": "the-power-grid",
+  "fields": ["energy", "electrical-engineering"]
+}
+```
+
+Older courses are listed under `courses` in the fields. Both ways read the same, and one is enough. Do not add to those lists. Whoever writes a pathway adds its id to `pathways` of the fields it belongs to.
 
 The app reads all fields, industries and numbers from one file, `content/fields.json`, which the build makes.
 
@@ -28,7 +40,7 @@ The app reads all fields, industries and numbers from one file, `content/fields.
 | `jobs` | `{ "code": "17-2051", "title": "Civil Engineers", "level": "professional" }`. `level` is `technician`, `professional` or `researcher`. The code is the six-digit SOC code, without the `.00` of O*NET |
 | `days` | One typical working day for each level that has a job, and for no other |
 | `industries` | Fields only. Industries it leads to, the main one first |
-| `courses`, `pathways` | Fields only. Ids of the courses and pathways that belong to it |
+| `courses`, `pathways` | Fields only. Ids of the pathways and older courses that belong to it. A new course has [a file of its own](#how-they-are-joined) |
 | `naics` | Industries only. NAICS codes such as `"3254"`, or a range such as `"31-33"` |
 
 At least two fields have to lead to every industry.
@@ -95,12 +107,12 @@ For a single number, such as one about the whole world or from a survey:
 | `exactness` | Optional: `about`, `at-least`, `more-than`, `less-than` or `up-to`, when the source says so |
 | `place` | `us` or `world`. For a part of the world, write `world` and name the part in `name` |
 | `when` | `{ "year": 2025 }`, or `{ "from": 2025, "to": 2035 }`. A change and hires always have a period, `employed` and `pay` always one year |
-| `kind` | `count`, `projection`, `survey` or `industry-study`. The app shows it, so an employer survey never looks like a count |
+| `kind` | `count`, `projection`, `estimate`, `survey`, `industry-study` or `scenario`. The app shows it, so an employer survey never looks like a count |
 | `sources`, `note` | At least one source. `note` is what a reader has to know to read the number right |
 
 ### Drivers
 
-A driver is a reason why the need moves beyond the official ten years. It has a `title`, a `body`, a `direction` (`rising`, `steady`, `falling`, `unknown`), a `place`, the `fields` or `industries` it moves, `sources`, and optionally `until`, the year its source looks ahead to. It has no number, because nobody counts jobs that far ahead.
+A driver is a reason why the need moves beyond the official ten years. It has a `title`, a `body`, a `direction` (`rising`, `steady`, `falling`, `unknown`), a `place`, the `fields` or `industries` it moves, `sources`, and optionally `until`, the year its source looks ahead to. A driver that ends within the ten years is still shown, but it sets no direction for later. It has no number, because nobody counts jobs that far ahead.
 
 ## People
 
@@ -121,7 +133,7 @@ A driver is a reason why the need moves beyond the official ten years. It has a 
 | `title` | The question somebody at work has |
 | `industry`, `skills` | An industry, and skills of the course that the example uses |
 | `scenario` | Markdown. Who asks, and why it matters to them |
-| `input` | `ask` is what the learner changes. `options` are 3 to 9 settings in order, each with a `label`, the `result` of the course's method, the number for the `familiar` way, and `says`, what this shows in words |
+| `input` | `ask` is what the learner changes. `options` are 3 to 9 settings in order, each with a `label`, the `result` of the course's method, the number for the `familiar` way, and `says`, what this shows in words. A number may be below 0. The bars then start at a line that marks 0 |
 | `outcome` | What both numbers count: `name`, and optionally `unit` (`$` and `%` are written the usual way) and which is `better`, `more` or `less` |
 | `method`, `familiar` | The way this course teaches, and what people do without it. Each has a `name` and an `about` |
 | `leavesOut` | 1 to 5 things a real case has and this does not |

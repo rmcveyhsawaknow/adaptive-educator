@@ -234,6 +234,34 @@ const procedureStepSchema = z.strictObject({
     .boolean()
     .optional()
     .describe('Finding the right thing is the task, so the room never points at the target'),
+  also: z
+    .array(id)
+    .min(1)
+    .refine(uniqueValues, 'The same thing is listed twice')
+    .optional()
+    .describe(
+      'Other things that are right as well when a look finds the target, such as the trees in a park',
+    ),
+  stays: z
+    .boolean()
+    .optional()
+    .describe(
+      'What the step put in place, put on, switched or set has to be so at the end, too, such as the number of counters in a box or a breaker that is off. With until, what it showed has to count at the end. What is set on a bar chart, a graph board, a tile grid, a grid board, a row, a timeline or a gallery wall stays by itself, unless a later step changes it or this is false',
+    ),
+  until: z
+    .array(id)
+    .min(1)
+    .refine(uniqueValues, 'The same thing is listed twice')
+    .optional()
+    .describe(
+      'What the step showed counts only until one of these things is changed, such as a zero test until the breaker is switched. For measure, inspect and use. It works together with stays, or with a require-before hazard that asks for the step',
+    ),
+  critical: z
+    .boolean()
+    .optional()
+    .describe(
+      'Only in a practical task of an assessment. Without this step the assessment is not passed, whatever the points',
+    ),
 })
 
 const hazardSchema = z.strictObject({
@@ -241,10 +269,26 @@ const hazardSchema = z.strictObject({
   name: label,
   severity: z.enum(['caution', 'danger']),
   teaching: markdown.describe('Why it is dangerous and what to do instead'),
+  critical: z
+    .boolean()
+    .optional()
+    .describe(
+      'Only in a practical task of an assessment. Whom this danger stops does not pass the assessment, whatever the points',
+    ),
   sources: cites,
   rule: z.discriminatedUnion('type', [
     z
-      .strictObject({ type: z.literal('require-before'), step: id, before: id })
+      .strictObject({
+        type: z.literal('require-before'),
+        step: id,
+        before: id,
+        exact: z
+          .boolean()
+          .optional()
+          .describe(
+            'Only a value that meets the check of the step in before counts, such as opening a switch and not closing it. For a set step with a check',
+          ),
+      })
       .describe('One step must be done before another'),
     z
       .strictObject({ type: z.literal('forbid'), action: labActionSchema, target: id })
@@ -694,8 +738,8 @@ export const assessmentSchema = z.strictObject({
             z
               .string()
               .regex(
-                /^[a-z0-9-]+\.[a-z0-9-]+$/,
-                'Use a subject and a domain, such as "engineering.fluids"',
+                /^[a-z0-9-]+(\.[a-z0-9-]+){1,2}$/,
+                'Use a subject and a domain, such as "engineering.fluids", or the id of a skill',
               ),
           )
           .min(1)
@@ -706,7 +750,9 @@ export const assessmentSchema = z.strictObject({
     .min(2)
     .refine(uniqueIds, uniqueIdsMessage)
     .optional()
-    .describe('Disciplines with a result of their own. To pass, the learner reaches the floor of each'),
+    .describe(
+      'Disciplines or skills with a result of their own. To pass, the learner reaches the floor of each',
+    ),
   items: z.array(itemSchema).min(1).refine(uniqueIds, uniqueIdsMessage),
 })
 
@@ -947,6 +993,16 @@ export const modelSchema = z
         removes: label.max(60).describe('What is cut away, in words, such as "the front half"'),
       })
       .describe('The cut of the cutaway view'),
+    tilt: z
+      .number()
+      .min(0)
+      .max(1.2)
+      .optional()
+      .describe('From how far above the learner looks at it at first, in radians. 0.2 unless set'),
+    person: z
+      .literal(true)
+      .optional()
+      .describe('It shows a person or a part of one, so a learner can choose the color of the skin'),
     layers: z
       .array(
         z.strictObject({

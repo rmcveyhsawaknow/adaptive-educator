@@ -1,13 +1,45 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "store-check",
-  "minutes": 18,
+  "minutes": 20,
   "title": "Show what you can do",
-  "summary": "Sixteen questions about rounding, adding, taking away, large numbers, multiplying and sharing.",
+  "summary": "Eighteen questions about rounding, adding, taking away, large numbers, multiplying and sharing.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "rounding",
+      "title": "Round to estimate",
+      "domains": ["math.place-value.rounding"],
+      "floor": 0.25
+    },
+    {
+      "id": "add-sub-1000",
+      "title": "Add and take away",
+      "domains": ["math.place-value.add-sub-1000"],
+      "floor": 0.25
+    },
+    {
+      "id": "large-numbers",
+      "title": "Large numbers",
+      "domains": ["math.place-value.large-numbers"],
+      "floor": 0.15
+    },
+    {
+      "id": "multi-digit-multiply",
+      "title": "Multiply",
+      "domains": ["math.place-value.multi-digit-multiply"],
+      "floor": 0.15
+    },
+    {
+      "id": "long-division",
+      "title": "Divide",
+      "domains": ["math.place-value.long-division"],
+      "floor": 0.25
+    }
+  ],
   "items": [
     {
       "id": "check-round-ten",
@@ -85,6 +117,41 @@
       ],
       "explanation": "94 is 4 away from 90 and 6 away from 100. 84 rounds to 80, and 96 rounds to 100.",
       "difficulty": -0.8
+    },
+    {
+      "id": "check-round-to-4000",
+      "type": "multi",
+      "skills": ["math.place-value.large-numbers"],
+      "prompt": "Which numbers round to 4,000, to the nearest thousand? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "3,618"
+        },
+        {
+          "id": "b",
+          "text": "4,512",
+          "feedback": "The hundreds digit is 5. So it rounds up to 5,000."
+        },
+        {
+          "id": "c",
+          "text": "4,499"
+        },
+        {
+          "id": "d",
+          "text": "3,489",
+          "feedback": "3,489 is closer to 3,000."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Look at the hundreds digit of each number.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3,618 rounds up to 4,000. 4,499 rounds down to 4,000.",
+      "difficulty": -0.4
     },
     {
       "id": "check-add",
@@ -282,6 +349,35 @@
         {
           "answer": 638500,
           "feedback": "That is the nearest hundred. Look for thousands."
+        }
+      ]
+    },
+    {
+      "id": "check-seats",
+      "type": "numeric",
+      "skills": ["math.place-value.multi-digit-multiply"],
+      "prompt": "A train car has 80 seats. How many seats do 5 of these cars have?",
+      "answer": 400,
+      "hints": [
+        {
+          "text": "80 is 8 tens. How many tens are 5 groups of 8 tens?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 × 8 = 40. That is 40 tens, or 400.",
+      "difficulty": -1.3,
+      "mistakes": [
+        {
+          "answer": 40,
+          "feedback": "That is how many **tens** there are. What are 40 tens?"
+        },
+        {
+          "answer": 85,
+          "feedback": "You added. There are 5 cars with 80 seats in each."
+        },
+        {
+          "answer": 4000,
+          "feedback": "40 tens are 400. You have one zero too many."
         }
       ]
     },

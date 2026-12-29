@@ -1,0 +1,357 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "earth-dam",
+  "name": "Earth dam",
+  "kind": "other",
+  "summary": "A slice of a dam made of soil, with a lake on the left. A little water always seeps through. The clay core keeps it small, and sand and gravel lead it out.",
+  "cut": {
+    "axis": "z",
+    "at": -0.00035,
+    "keeps": -1,
+    "removes": "the front half of the slice, so that you see the section"
+  },
+  "groups": [
+    {
+      "id": "dam",
+      "name": "The dam"
+    },
+    {
+      "id": "cover",
+      "name": "What covers it"
+    },
+    {
+      "id": "water",
+      "name": "Water"
+    },
+    {
+      "id": "around",
+      "name": "Around it"
+    }
+  ],
+  "parts": [
+    {
+      "id": "shoulders",
+      "name": "Shoulders",
+      "about": "The large brown body of the dam, in layers of soil that were pressed down one by one. Their weight holds the lake.",
+      "layer": "shell",
+      "group": "dam",
+      "sources": ["usace"]
+    },
+    {
+      "id": "core",
+      "name": "Clay core",
+      "about": "The red-brown wall in the middle. It is 10 m wide, and its foot stands in the rock. Water gets through clay only very slowly.",
+      "layer": "inside",
+      "group": "dam",
+      "sources": ["usace"],
+      "cut": true
+    },
+    {
+      "id": "filter",
+      "name": "Filter",
+      "about": "A light yellow layer of sand behind the core. It lets water through, but holds back the grains of clay.",
+      "layer": "inside",
+      "group": "dam",
+      "sources": ["fema"],
+      "cut": true
+    },
+    {
+      "id": "drain",
+      "name": "Drain",
+      "about": "A gray layer of gravel behind the filter, and flat along the ground. It leads the water out at the foot of the dam.",
+      "layer": "inside",
+      "group": "dam",
+      "sources": ["usace"],
+      "cut": true
+    },
+    {
+      "id": "stones",
+      "name": "Stones",
+      "about": "Rough gray rocks on the slope at the lake. They keep the waves from washing the soil away.",
+      "layer": "outside",
+      "group": "cover",
+      "sources": ["ohio"],
+      "cut": true
+    },
+    {
+      "id": "grass",
+      "name": "Grass",
+      "about": "It covers the slope at the valley, so that rain does not wash the soil away.",
+      "layer": "outside",
+      "group": "cover",
+      "sources": ["nc"],
+      "cut": true
+    },
+    {
+      "id": "road",
+      "name": "Road",
+      "about": "A gravel road on the top of the dam. The top is 3 m above the full lake.",
+      "layer": "outside",
+      "group": "cover",
+      "cut": true
+    },
+    {
+      "id": "truck",
+      "name": "Truck",
+      "about": "It is 8 m long, and shows how large the dam is.",
+      "layer": "outside",
+      "group": "around"
+    },
+    {
+      "id": "rock",
+      "name": "Rock",
+      "about": "The gray ground below. The foot of the core sits in a trench in it.",
+      "layer": "shell",
+      "group": "around"
+    },
+    {
+      "id": "lake",
+      "name": "Lake",
+      "about": "The blue water on the left. It is 27 m deep when it is full.",
+      "layer": "shell",
+      "group": "water"
+    },
+    {
+      "id": "wet-soil",
+      "name": "Wet soil",
+      "about": "The dark part of the section. Here, water fills all gaps between the grains. In the core, its top falls steeply.",
+      "layer": "inside",
+      "group": "water",
+      "sources": ["heath"]
+    },
+    {
+      "id": "seepage",
+      "name": "Seepage",
+      "about": "Bright blue drops that show the way of the water: through the soil and the core, down behind it, and out.",
+      "layer": "inside",
+      "group": "water",
+      "sources": ["usace"]
+    },
+    {
+      "id": "push-arrows",
+      "name": "Push of the lake",
+      "about": "Three blue arrows. They show how hard the water pushes sideways. The deeper, the longer.",
+      "layer": "inside",
+      "group": "water"
+    },
+    {
+      "id": "weight-arrow",
+      "name": "Weight of the dam",
+      "about": "A yellow arrow that points down. It shows at the first step only.",
+      "layer": "inside",
+      "group": "around"
+    },
+    {
+      "id": "grains",
+      "name": "Grains of clay",
+      "about": "Small red grains that the water takes along. They stop at the filter.",
+      "layer": "inside",
+      "group": "water",
+      "sources": ["fema"]
+    },
+    {
+      "id": "measuring-box",
+      "name": "Measuring box",
+      "about": "A white box at the foot of the dam with a V cut into its end. The higher the water stands in the V, the more flows.",
+      "layer": "outside",
+      "group": "water",
+      "sources": ["nc"],
+      "cut": true
+    },
+    {
+      "id": "box-water",
+      "name": "Water in the box",
+      "about": "All the water that the drain has collected. It should be clear.",
+      "layer": "outside",
+      "group": "water",
+      "sources": ["nc"],
+      "cut": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "push-and-weight",
+      "name": "Push and weight",
+      "body": "The lake pushes sideways against the dam, hardest at the bottom. The yellow arrow is the weight of the dam. It presses the dam onto the ground, and so friction holds it in place.",
+      "parts": [
+        "push-arrows",
+        "weight-arrow",
+        "shoulders",
+        "core",
+        "filter",
+        "drain",
+        "lake",
+        "grass",
+        "road",
+        "stones",
+        "wet-soil"
+      ],
+      "at": 0.1,
+      "sources": ["usace"]
+    },
+    {
+      "id": "through-the-core",
+      "name": "Through the core",
+      "body": "On the left, the soil is wet as high as the lake. The clay lets so little through that the water level falls steeply inside the core. Behind it, the soil stays dry.",
+      "parts": ["core", "wet-soil", "seepage", "shoulders", "filter", "drain", "grass", "road", "stones"],
+      "at": 0.28,
+      "sources": ["usace", "heath"]
+    },
+    {
+      "id": "stopped-by-sand",
+      "name": "Stopped by sand",
+      "body": "The water takes along a few grains of clay. The sand of the filter stops them. The water goes on through the gravel. Without a filter, more and more clay could get lost, until a hole runs through the dam.",
+      "parts": [
+        "grains",
+        "filter",
+        "drain",
+        "seepage",
+        "grass",
+        "road",
+        "stones",
+        "shoulders",
+        "core",
+        "wet-soil"
+      ],
+      "at": 0.5,
+      "sources": ["fema"]
+    },
+    {
+      "id": "count-the-water",
+      "name": "Count the water",
+      "body": "All the water comes out in one place. It is measured in a box, again and again. More water than usual, or muddy water, is a warning.",
+      "parts": [
+        "measuring-box",
+        "box-water",
+        "drain",
+        "grass",
+        "road",
+        "stones",
+        "shoulders",
+        "core",
+        "filter",
+        "wet-soil"
+      ],
+      "at": 0.64,
+      "sources": ["nc"]
+    },
+    {
+      "id": "the-lake-falls",
+      "name": "The lake falls",
+      "body": "Now the lake falls by 8 m. The soil on the left cannot dry so quickly. It is still heavy with water, but the lake no longer supports the upper part of the slope. So this slope must be checked for this case, too.",
+      "parts": ["lake", "wet-soil", "shoulders", "stones", "core", "grass", "road", "filter", "drain"],
+      "at": 0.85,
+      "sources": ["drop"]
+    }
+  ],
+  "speed": {
+    "from": 0.06,
+    "to": 0.06
+  },
+  "facts": [
+    {
+      "text": "Of more than 11,000 large earth dams in one study, 136 had failed. Water that seeped through caused close to half of these failures.",
+      "sources": ["seep"]
+    },
+    {
+      "text": "Every earth dam lets some water through. The question is how much, where it comes out, and whether it is clear.",
+      "sources": ["usace", "nc"]
+    },
+    {
+      "text": "The top is built a bit higher than planned, because the soil sinks a little after the work is done.",
+      "sources": ["usace"]
+    }
+  ],
+  "simplifies": [
+    "The dam belongs to a power station that we made up. Its sizes and slopes are ours. Only 60 m of its 300 m are shown.",
+    "The drops run millions of times faster than real water, and at one speed everywhere. Real water is far slower in clay than in gravel. It takes months to get through such a core.",
+    "The filter and the drain are drawn thicker than most real ones. The flat drain has no sand below and above it, but real ones do. The foot of the core has no filter here, and real dams need care there.",
+    "The measuring box, the stones, the grains and the grass are drawn far too large. The box collects water only in the middle of the slice, and the stones cover only the upper half of the slope.",
+    "The blue arrows show the sideways push only. The water also presses down on the slope, and it lifts the dam from below.",
+    "The yellow arrow has another scale than the blue ones. The weight is about 15 times the push.",
+    "In the core, the edge of the wet part is a straight line. In truth it is curved, and ends closer to the ground.",
+    "Behind the filter, the soil is drawn dry. Rain wets it in a real dam.",
+    "Real rock has cracks, and water goes under the dam too. They are often filled with cement.",
+    "The lake falls and fills within seconds. In our station it takes hours.",
+    "The spillway, the pipe to the power station and all instruments but one are left out.",
+    "The colors of clay, sand and wet soil are chosen so that you can tell them apart."
+  ],
+  "sources": [
+    {
+      "id": "usace",
+      "title": "EM 1110-2-2300: Design of Earth and Rock-Fill Dams",
+      "publisher": "US Army Corps of Engineers, copy at Graz University of Technology",
+      "url": "https://www.tugraz.at/fileadmin/user_upload/Institute/IAG/Files/13_Design_of_Earth_and_Rock_Fill_Dams.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Seepage through the embankment, foundation, and abutments must be collected and controlled",
+        "The crest of the dam will generally include overbuild to allow for postconstruction settlements."
+      ]
+    },
+    {
+      "id": "fema",
+      "title": "Filters for Embankment Dams",
+      "publisher": "Federal Emergency Management Agency",
+      "url": "https://fema.gov/sites/default/files/2020-08/filters_embankment_dams_update.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Placing a filter against the fine-grained soil (core zone) prevents the movement of soil particles"
+      ]
+    },
+    {
+      "id": "seep",
+      "title": "Seepage through dams: workshop report",
+      "publisher": "Federal Emergency Management Agency",
+      "url": "https://fema.gov/sites/default/files/2020-08/seepage.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["of the failures, 59, or about 44 percent, were caused by seepage and piping"]
+    },
+    {
+      "id": "nc",
+      "title": "Dam Operation, Maintenance, and Inspection Manual",
+      "publisher": "North Carolina Department of Environment and Natural Resources",
+      "url": "https://deq.nc.gov/media/10451/download",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Grass vegetation is an effective and inexpensive way to prevent erosion of embankment surfaces.",
+        "The v-notch weir is probably the most commonly used device to measure flow rates of seepage.",
+        "The inspector should always look for increases in flow and evidence of flow carrying soil particles."
+      ]
+    },
+    {
+      "id": "ohio",
+      "title": "Dam Safety: Upstream Slope Protection",
+      "publisher": "Ohio Department of Natural Resources",
+      "url": "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/water/dam-safety/fctsht52_19%20Upstream%20Slope%20Protection.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Slope protection is usually needed to protect the upstream slope against erosion due to wave action."
+      ]
+    },
+    {
+      "id": "heath",
+      "title": "Basic Ground-Water Hydrology, Water-Supply Paper 2220",
+      "publisher": "US Geological Survey, copy at the US Nuclear Regulatory Commission",
+      "url": "https://www.nrc.gov/docs/ML1417/ML14171A704.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "K is the hydraulic conductivity and depends on the size and arrangement of the water-transmitting openings"
+      ]
+    },
+    {
+      "id": "drop",
+      "title": "Best Practices in Dam and Levee Safety Risk Analysis, D-5: Embankment Slope Instability",
+      "publisher": "US Bureau of Reclamation and US Army Corps of Engineers",
+      "url": "https://www.usbr.gov/damsafety/Risk/BestPractices/Chapters/D5-EmbankmentSlopeInstability.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["the reservoir falls faster than the soil can drain"]
+    }
+  ]
+}

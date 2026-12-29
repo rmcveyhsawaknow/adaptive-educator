@@ -1,0 +1,316 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "load-the-ship",
+  "minutes": 11,
+  "title": "Load the ship",
+  "summary": "Send a ship out, sort goods from near and far, and help a town.",
+  "skills": [
+    "social-studies.economics.near-and-far",
+    "social-studies.economics.good-and-bad",
+    "social-studies.civics.leaders-and-helpers",
+    "social-studies.civics.better-place"
+  ],
+  "goal": "The ship is out at sea with 6 thousand boxes. Each card lies on the right tray.",
+  "difficulty": -2.1,
+  "materials": [
+    {
+      "id": "big-ship",
+      "name": "Big ship",
+      "equipment": "study-model",
+      "model": "container-ship"
+    },
+    {
+      "id": "near-tray",
+      "name": "Tray “From near”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "far-tray",
+      "name": "Tray “From far away”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "banana-card",
+      "name": "Bananas",
+      "equipment": "word-card"
+    },
+    {
+      "id": "milk-card",
+      "name": "Milk from the farm next door",
+      "equipment": "word-card"
+    },
+    {
+      "id": "ship-tv",
+      "name": "A TV from across the sea",
+      "equipment": "word-card"
+    },
+    {
+      "id": "good-tray",
+      "name": "Tray “Good”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "cost-tray",
+      "name": "Tray “Cost”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "get-money",
+      "name": "I get two dollars",
+      "equipment": "word-card"
+    },
+    {
+      "id": "less-play",
+      "name": "I play less",
+      "equipment": "word-card"
+    },
+    {
+      "id": "town-tray",
+      "name": "Tray “The town does it”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "home-tray",
+      "name": "Tray “We do it at home”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "fix-road",
+      "name": "Fix the road",
+      "equipment": "word-card"
+    },
+    {
+      "id": "make-bed",
+      "name": "Make the bed",
+      "equipment": "word-card"
+    },
+    {
+      "id": "build-park",
+      "name": "Build a park",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "ship-stage",
+      "title": "Send the ship out",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "boxes",
+          "instruction": "Load the ship. Set it to 6 thousand boxes.",
+          "action": "set",
+          "target": "big-ship",
+          "check": {
+            "type": "equals",
+            "property": "boxes",
+            "value": 6
+          },
+          "hint": "Look for the setting “thousand containers on board”. A container is a big steel box.",
+          "feedback": "Look at the number. Set it to 6.",
+          "stays": true
+        },
+        {
+          "id": "cut-open",
+          "instruction": "Look inside the ship. Set the view to cut open.",
+          "action": "set",
+          "target": "big-ship",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the ship.",
+          "feedback": "It is still closed. Set the view to cut open.",
+          "stays": true
+        },
+        {
+          "id": "engine",
+          "instruction": "What moves the ship? Find the engine.",
+          "action": "inspect",
+          "target": "big-ship-engine",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is low in the back of the ship.",
+          "feedback": "That is another part. Look low in the back of the ship.",
+          "find": true
+        },
+        {
+          "id": "to-sea",
+          "instruction": "Now go through the steps until the ship is out at sea.",
+          "action": "set",
+          "target": "big-ship",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "First load it. Close the lid. Put more boxes on top. Then go.",
+          "feedback": "It is still at the dock. Go on to the last step.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "near-stage",
+      "title": "Near or far?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-banana-card",
+          "instruction": "You live where it snows. Where do the bananas come from? Put the card on the right tray.",
+          "action": "place",
+          "target": "banana-card",
+          "to": "far-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it need to come here on a ship?",
+          "feedback": "Bananas grow where it is hot all year.",
+          "stays": true
+        },
+        {
+          "id": "put-milk-card",
+          "instruction": "Where does this milk come from? Put the card on the right tray.",
+          "action": "place",
+          "target": "milk-card",
+          "to": "near-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it need to come here on a ship?",
+          "feedback": "The farm is next door.",
+          "stays": true
+        },
+        {
+          "id": "put-ship-tv",
+          "instruction": "Where does this TV come from? Put the card on the right tray.",
+          "action": "place",
+          "target": "ship-tv",
+          "to": "far-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it need to come here on a ship?",
+          "feedback": "It came from across the sea.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "cost-stage",
+      "title": "Good or cost?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-get-money",
+          "instruction": "You help your aunt in the yard. “I get two dollars.” Is that good, or is it a cost?",
+          "action": "place",
+          "target": "get-money",
+          "to": "good-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do you get something, or do you give something up?",
+          "feedback": "You get something.",
+          "stays": true
+        },
+        {
+          "id": "put-less-play",
+          "instruction": "“I play less.” Is that good, or is it a cost?",
+          "action": "place",
+          "target": "less-play",
+          "to": "cost-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do you get something, or do you give something up?",
+          "feedback": "You give up some time to play.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "town-stage",
+      "title": "Who does it?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-fix-road",
+          "instruction": "Who fixes the road? Put the card on the right tray.",
+          "action": "place",
+          "target": "fix-road",
+          "to": "town-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does everyone use it?",
+          "feedback": "We all use the road. So the town takes care of it.",
+          "stays": true
+        },
+        {
+          "id": "put-make-bed",
+          "instruction": "Who makes your bed? Put the card on the right tray.",
+          "action": "place",
+          "target": "make-bed",
+          "to": "home-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does everyone use it?",
+          "feedback": "Your bed is at home.",
+          "stays": true
+        },
+        {
+          "id": "put-build-park",
+          "instruction": "Who builds a park for all? Put the card on the right tray.",
+          "action": "place",
+          "target": "build-park",
+          "to": "town-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does everyone use it?",
+          "feedback": "It is a place for all. The town plans it, and people can help.",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 11,
+    "passScore": 0.6
+  },
+  "sources": ["usitc", "frbsl", "wh-local"]
+}

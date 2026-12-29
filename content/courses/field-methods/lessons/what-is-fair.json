@@ -1,0 +1,198 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-is-fair",
+  "title": "A part that stands for all",
+  "summary": "Tell a fair sample from a biased one.",
+  "skills": ["science.fieldwork.fair-sample"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Forty orchids by the path",
+      "body": "A town in Ireland wants to sell a wet meadow. A visitor counts the rare orchids beside the path: 40 in one square meter! “There must be thousands of them.” But why did the path lead just there?"
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "The whole and the part",
+      "body": "You can rarely count all. The whole that you want to know about is the **population**. It can be all plants of a field, or all square meters of it. The part that you do count is the **sample**. From the sample, you *estimate* the whole. This works only if each place had a fair chance to be picked.",
+      "sources": ["sampling"]
+    },
+    {
+      "id": "bias",
+      "type": "text",
+      "title": "Nobody means to cheat",
+      "body": "If some places are more likely to be picked than others, the sample is **biased**. The usual causes are harmless: the path is easy to walk on, the flowers there are pretty, the thorns are far away. “I took typical places” is a bias, too. You picked what *you* think is typical.",
+      "sources": ["sampling"]
+    },
+    {
+      "id": "targets-pic",
+      "type": "image",
+      "title": "Chance or bias?",
+      "image": {
+        "src": "media/targets.svg",
+        "alt": "Two targets. Left: hits spread wide around the middle. Right: hits close together, but far from the middle."
+      },
+      "body": "Two different problems. *Left:* chance spreads the results, but around the truth. More counting helps. *Right:* all results agree, and all are wrong. More counting does not help at all. It only makes you more certain of the wrong number.",
+      "sources": ["sampling"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "To count snails in a garden, a class looks under 30 stones. They find 3 snails per stone, and one stone covers a tenth of a square meter. “So there are 30 snails per square meter.” What is wrong?",
+      "work": [
+        "*Where did they look?* Only under stones.",
+        "*Where do snails hide by day?* Under stones.",
+        "*So* the sample shows the best places, not the garden."
+      ],
+      "answer": "They know how many snails sit under stones. About the garden, they know nothing yet. 300 stones would not help."
+    },
+    {
+      "id": "fair-check",
+      "type": "check",
+      "item": {
+        "id": "fair-now",
+        "type": "choice",
+        "skills": ["science.fieldwork.fair-sample"],
+        "prompt": "A farmer wants to know how healthy 10,000 trees are. Which sample is fair?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the 100 trees next to the road, as it saves time",
+            "feedback": "Trees by the road get more dust, light and wind."
+          },
+          {
+            "id": "b",
+            "text": "100 trees, picked by numbers from a random list"
+          },
+          {
+            "id": "c",
+            "text": "100 trees that an expert finds typical",
+            "feedback": "Then you learn what the expert thinks is typical."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "In which one can each tree be picked?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each tree has the same chance to be on the list.",
+        "difficulty": 2.4,
+        "sources": ["sampling"]
+      },
+      "others": [
+        {
+          "id": "fair-easy",
+          "type": "choice",
+          "skills": ["science.fieldwork.fair-sample"],
+          "prompt": "You want to know the mean height of all plants on a dune. What is the *population*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the 50 plants you measure",
+              "feedback": "This is the sample."
+            },
+            {
+              "id": "b",
+              "text": "the tallest plant",
+              "feedback": "This is only one of them."
+            },
+            {
+              "id": "c",
+              "text": "all plants on the dune"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do you want to know about in the end?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is the whole that you want to know about.",
+          "difficulty": 1.9,
+          "sources": ["sampling"]
+        },
+        {
+          "id": "fair-hard",
+          "type": "choice",
+          "skills": ["science.fieldwork.fair-sample"],
+          "prompt": "Survey A has 20 random frames. Survey B has 200 frames, all near the road. They disagree. Which one do you trust more, and why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A, as nothing in B can repair the bias."
+            },
+            {
+              "id": "b",
+              "text": "B, as ten times as many frames are more exact.",
+              "feedback": "They are more exact about the roadside."
+            },
+            {
+              "id": "c",
+              "text": "Neither, so take the mean of the two.",
+              "feedback": "Then half of the bias stays in."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What gets better with more frames, and what does not?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "More of the same mistake is still a mistake.",
+          "difficulty": 2.9,
+          "sources": ["sampling"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-typical",
+        "type": "choice",
+        "skills": ["science.fieldwork.fair-sample"],
+        "prompt": "*Why* is it a problem when an expert picks “typical” places?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Experts know too little about plants.",
+            "feedback": "They know a lot. This is not the point."
+          },
+          {
+            "id": "b",
+            "text": "It takes much longer than random places.",
+            "feedback": "It may even be faster."
+          },
+          {
+            "id": "c",
+            "text": "What they expect goes into the result."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who decides what is typical?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If the field has changed, the expert may pick places that look like the old field.",
+        "difficulty": 2.4,
+        "sources": ["sampling"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Population: the whole. Sample: the part you count.\n- Biased: some places are more likely to be picked.\n- More counting helps against chance, but never against bias."
+    }
+  ]
+}

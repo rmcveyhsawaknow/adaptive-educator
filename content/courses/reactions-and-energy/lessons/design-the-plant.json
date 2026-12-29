@@ -1,0 +1,224 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "design-the-plant",
+  "title": "Design the plant",
+  "summary": "Choose conditions that give the most ammonia in a day, and improve the design.",
+  "skills": ["science.matter.reversible-reactions", "science.matter.reaction-energy"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-push",
+        "type": "choice",
+        "skills": ["science.matter.reversible-reactions"],
+        "prompt": "Making ammonia gives out heat: N₂ + 3 H₂ ⇌ 2 NH₃. What do you do to get a **larger share** of ammonia?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Heat it and squeeze it",
+            "feedback": "Heating favors the way back."
+          },
+          {
+            "id": "b",
+            "text": "Cool it and lower the pressure",
+            "feedback": "A low pressure favors the side with more molecules."
+          },
+          {
+            "id": "c",
+            "text": "Cool it and squeeze it"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look at the heat first, and then at the number of molecules.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Cooling favors the way that gives out heat. Squeezing favors fewer molecules.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Are they doing it wrong?",
+      "body": "By the rule, a cool reactor is best. But real ammonia plants run at 400 to 450 °C. Are the engineers wrong?",
+      "sources": ["haber"]
+    },
+    {
+      "id": "speed",
+      "type": "text",
+      "title": "A share, and a speed",
+      "body": "They are not. In a cool reactor, few molecules get over the energy hill. The share of ammonia would be large, but you might wait for years. A plant is paid for what it makes in a **day**. So two things count: how large the **share** is, and how **fast** it gets there.",
+      "sources": ["haber"]
+    },
+    {
+      "id": "bars",
+      "type": "image",
+      "title": "The share falls with the heat",
+      "image": {
+        "src": "media/share-by-heat.svg",
+        "alt": "Five bars for the share of ammonia at 200 atmospheres. At 400 °C it is 38 percent, at 425 it is 33, at 450 it is 28, at 475 it is 23, and at 500 it is 18."
+      },
+      "body": "Here is the share at 200 atmospheres. The numbers are rounded for this course. To keep it simple, we count the percent by weight. The hotter it is, the smaller the share. Now the speed: at 400 °C our small plant gets 6 batches of gas through in a day. For each 25 °C more, it gets 2 batches more."
+    },
+    {
+      "id": "day",
+      "type": "example",
+      "title": "Tons in a day",
+      "problem": "Each batch has 100 tons of gas. How much ammonia is that in a day at 400 °C, and how much at 500 °C?",
+      "work": [
+        "400 °C: 38 tons from each batch, times 6 batches = 228 tons.",
+        "500 °C: 18 tons from each batch, times 14 batches = 252 tons."
+      ],
+      "answer": "500 °C wins over 400 °C, although the share is less than half. Neither has to be the best. In the lab, you test the temperatures in between."
+    },
+    {
+      "id": "pressure",
+      "type": "text",
+      "title": "Pressure has a price",
+      "body": "And the pressure? A high pressure gives a larger share **and** more speed. But it needs thicker steel, more energy and more care. At some point, more pressure costs more than the ammonia brings in. Many plants use about 200 atmospheres.",
+      "sources": ["haber"]
+    },
+    {
+      "id": "separate",
+      "type": "scene",
+      "title": "Take out what you want",
+      "cue": "focus",
+      "target": "ammonia-plant",
+      "model": "ammonia-plant",
+      "view": "cutaway",
+      "step": "apart",
+      "body": "Now look at the drum on the right. The gas was cooled first. So the ammonia turned into a liquid and falls down. Nitrogen and hydrogen are still a gas and leave at the top. This is the trick of the whole plant: the product is taken away, and it can’t turn back.",
+      "sources": ["haber"]
+    },
+    {
+      "id": "again",
+      "type": "scene",
+      "title": "And once more",
+      "cue": "focus",
+      "target": "ammonia-plant",
+      "model": "ammonia-plant",
+      "view": "cutaway",
+      "step": "back",
+      "body": "The pump sends the rest back to the reactor. In a real plant, only about 15% of the gas reacts on each pass. But it goes round again and again. In the end, about 98% is used.",
+      "sources": ["haber"]
+    },
+    {
+      "id": "try-design",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "tons-a-day",
+        "type": "numeric",
+        "skills": ["science.matter.reversible-reactions"],
+        "prompt": "A plant gets 9 batches through in a day. Each batch has 100 tons of gas, and 32% of it turns into ammonia. How many tons of ammonia is that in a day?",
+        "answer": 288,
+        "unit": "tons",
+        "hints": [
+          {
+            "text": "How much ammonia comes from one batch?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "32 tons from each batch, times 9.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 32,
+            "feedback": "That is from one batch."
+          },
+          {
+            "answer": 900,
+            "feedback": "That is all the gas."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "why-hot",
+          "type": "choice",
+          "skills": ["science.matter.reversible-reactions"],
+          "prompt": "Why do ammonia plants run hot, although heat makes the share of ammonia smaller?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Heat turns the ammonia into a liquid.",
+              "feedback": "Cooling does that."
+            },
+            {
+              "id": "b",
+              "text": "At a low temperature, it takes far too long."
+            },
+            {
+              "id": "c",
+              "text": "Heat moves the balance to the right.",
+              "feedback": "It moves it to the left, because the way back takes heat in."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What else counts, besides the share?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "More molecules get over the energy hill when it is hot.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "two-designs",
+          "type": "numeric",
+          "skills": ["science.matter.reversible-reactions"],
+          "prompt": "Design A turns 40% of each batch into product and gets 5 batches through in a day. Design B turns 25% and gets 11 through. Each batch has 100 tons. How many tons **more** does the better design make in a day?",
+          "answer": 75,
+          "unit": "tons",
+          "hints": [
+            {
+              "text": "Work out the tons in a day for each design.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A: 40 × 5 = 200. B: 25 × 11 = 275.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 275,
+              "feedback": "That is design B. How much more is it than design A?"
+            },
+            {
+              "answer": 15,
+              "feedback": "That is the difference for one batch."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Your plant has a budget for **one** change: a better catalyst, a higher pressure, or a colder cooler that takes out more ammonia. Choose one, and defend your choice. What would you want to measure first?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Which of them changes the balance, and which one only the speed?",
+        "What does each one cost or risk?"
+      ],
+      "answer": "There is no single right answer. A better catalyst lets you run cooler at the same speed, so the share grows. A higher pressure gives more share and speed, but it needs stronger steel and more energy. A colder cooler sends less ammonia back into the reactor, so more can form. First measure how many tons the plant makes in a day now, then change one thing and measure again.",
+      "sources": ["haber", "lechatelier"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now go to the lab, and find the best temperature yourself."
+    }
+  ]
+}

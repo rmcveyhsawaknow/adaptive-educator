@@ -1,0 +1,376 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "heat-check",
+  "minutes": 35,
+  "title": "Show what you can do",
+  "summary": "Nine questions about cycles, coolers and refrigerators, and one task at the heat exchanger.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-loop",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.heat-cycles"],
+      "prompt": "In a steam plant, each kilogram gives 1,250 kJ in the turbine. The pump takes 14 kJ of this. 50 kg of water go around each second. How many megawatts are left?",
+      "answer": 61.8,
+      "unit": "MW",
+      "hints": [
+        {
+          "text": "What is left of each kilogram’s work?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$1250 - 14 = 1236$ kJ. $1236 \\times 50 = 61{,}800$ kW.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 62.5,
+          "feedback": "You left out the pump."
+        },
+        {
+          "answer": 63.2,
+          "feedback": "The pump *takes* work."
+        },
+        {
+          "answer": 61800,
+          "feedback": "This is in kilowatts."
+        }
+      ]
+    },
+    {
+      "id": "check-claim",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.heat-cycles"],
+      "prompt": "An inventor promises an engine that runs between 377 °C and 27 °C and has an efficiency of 60%. How many percent does nature allow at most? Round to one decimal place.",
+      "answer": 53.8,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Add 273 to both temperatures first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$1 - 300 \\div 650 = 0.538$. So the promise cannot be true.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 92.8,
+          "feedback": "You took degrees Celsius. Count from absolute zero."
+        },
+        {
+          "answer": 46.2,
+          "feedback": "This is the part that must leave."
+        }
+      ],
+      "tolerance": 0.04
+    },
+    {
+      "id": "check-two",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.heat-cycles"],
+      "prompt": "A gas turbine gives 200 MW with an efficiency of 40%. Its exhaust heats a steam loop with an efficiency of 30%. How many megawatts does the steam loop add?",
+      "answer": 90,
+      "unit": "MW",
+      "hints": [
+        {
+          "text": "How much heat does the gas turbine leave over?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The gas brings $200 \\div 0.4 = 500$ MW, and 300 MW are left. $300 \\times 0.3 = 90$ MW.",
+      "difficulty": 3.7,
+      "mistakes": [
+        {
+          "answer": 60,
+          "feedback": "You took 30% of the 200 MW. The steam loop gets the *heat* that is left."
+        },
+        {
+          "answer": 150,
+          "feedback": "You took 30% of all the heat."
+        }
+      ]
+    },
+    {
+      "id": "check-stream",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.heat-exchangers"],
+      "prompt": "Milk and water flow through a cooler. For each kelvin, both take the same heat per kilogram. 1 kg/s of milk cools by 30 K. 3 kg/s of water run on the other side. By how many kelvin does the water get warmer?",
+      "answer": 10,
+      "unit": "K",
+      "hints": [
+        {
+          "text": "Which stream is larger?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Three times the flow, a third of the change.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 90,
+          "feedback": "The larger stream changes less."
+        },
+        {
+          "answer": 30,
+          "feedback": "The water flow is three times as large."
+        }
+      ]
+    },
+    {
+      "id": "check-mean",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.heat-exchangers"],
+      "prompt": "Counterflow: hot oil cools from 120 °C to 70 °C, and water warms from 20 °C to 40 °C. How large is the log mean difference, in kelvin? Round to one decimal place.",
+      "answer": 63.8,
+      "unit": "K",
+      "hints": [
+        {
+          "text": "In counterflow, the hot inlet is next to the cold outlet.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The ends have 80 K and 50 K. $30 \\div \\ln(1.6) = 63.8$ K.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 65,
+          "feedback": "This is the plain average."
+        },
+        {
+          "answer": 58.1,
+          "feedback": "These are the ends for flows that go the same way."
+        }
+      ],
+      "tolerance": 0.06
+    },
+    {
+      "id": "check-years",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.heat-exchangers"],
+      "prompt": "A cooler has a clean $U$ of 2,000 W for each m² and K. After a year, a layer of lime adds $R = 0.0003$ m²·K for each W. How many percent of its $U$ has it lost?",
+      "answer": 37.5,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "First find the new $U$.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$1 \\div 2000 + 0.0003 = 0.0008$, so $U = 1250$. $750 \\div 2000 = 37.5\\%$.",
+      "difficulty": 3.7,
+      "mistakes": [
+        {
+          "answer": 62.5,
+          "feedback": "This is what is left."
+        },
+        {
+          "answer": 60,
+          "feedback": "Compare with the clean $U$ of 2,000."
+        }
+      ]
+    },
+    {
+      "id": "check-room",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.refrigeration"],
+      "prompt": "An air conditioner takes 5 kW of heat out of a room. Its compressor uses 1.25 kW. How large is its COP?",
+      "answer": 4,
+      "hints": [
+        {
+          "text": "Heat from the cold side, divided by the work.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$5 \\div 1.25 = 4$.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 0.25,
+          "feedback": "Divide the other way around."
+        },
+        {
+          "answer": 5,
+          "feedback": "You added the work to the heat. That counts for heating. For cooling, only the 5 kW count."
+        }
+      ]
+    },
+    {
+      "id": "check-store",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.refrigeration"],
+      "prompt": "A cold store holds −3 °C. On a mild day, its coils outdoors have 27 °C. On a hot day, they have 42 °C. What is the best COP that nature allows on the *hot* day?",
+      "answer": 6,
+      "hints": [
+        {
+          "text": "Which two temperatures count on the hot day?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$T_C = 270$ K, and the hill is 45 K high. $270 \\div 45 = 6$. On the mild day, it is 9.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 9,
+          "feedback": "This is for the mild day."
+        },
+        {
+          "answer": 7,
+          "feedback": "This is $T_H$ over the difference. It counts for heating."
+        }
+      ]
+    },
+    {
+      "id": "check-dryer",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.refrigeration"],
+      "prompt": "A heat pump dryer has a COP of 3 for *cooling* the wet air. It uses 0.8 kW. With its warm side, it heats the same air again. How many kilowatts of heat does the warm side give?",
+      "answer": 3.2,
+      "unit": "kW",
+      "hints": [
+        {
+          "text": "The warm side gives the work as well.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It takes in $3 \\times 0.8 = 2.4$ kW, and the work comes on top: 3.2 kW.",
+      "difficulty": 3.7,
+      "mistakes": [
+        {
+          "answer": 2.4,
+          "feedback": "This is the cold side. The work comes on top."
+        },
+        {
+          "answer": 0.8,
+          "feedback": "This is only the work."
+        }
+      ]
+    },
+    {
+      "id": "check-size",
+      "type": "task",
+      "skills": ["engineering.mechanical.heat-exchangers"],
+      "prompt": "Look into the cooler and size a heat exchanger, with no hints.",
+      "explanation": "The tube sheets hold the ends of the tubes, and keep the two waters apart. With 2 m, the hot water leaves at 41.4 °C. With 1.75 m, it would leave at 43.1 °C.",
+      "difficulty": 3.2,
+      "points": 3,
+      "goal": "Make the model transparent. Look closely at the parts that keep the hot water apart from the cold water at the ends of the tubes. Then go to the heat exchanger. Its hot water comes in at 60 °C. Give it 40 tubes, and raise the cold flow to 2 kg/s. Then find the shortest tubes at which the hot water leaves at 42 °C or colder.",
+      "materials": [
+        {
+          "id": "test-cooler",
+          "name": "Cooler model",
+          "equipment": "study-model",
+          "model": "tube-cooler"
+        },
+        {
+          "id": "test-logger",
+          "name": "Data logger",
+          "equipment": "data-logger"
+        },
+        {
+          "id": "test-rig",
+          "name": "Heat exchanger",
+          "equipment": "heat-exchanger",
+          "values": {
+            "hot-in": 60,
+            "cold-in": 10
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the model transparent.",
+              "action": "set",
+              "target": "test-cooler",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of the settings of the model."
+            },
+            {
+              "id": "t-sheets",
+              "instruction": "Look closely at the parts that keep the hot water apart from the cold water at the ends of the tubes.",
+              "action": "inspect",
+              "target": "test-cooler-tube-sheets",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "All tubes end in them.",
+              "find": true
+            }
+          ]
+        },
+        {
+          "id": "size-stage",
+          "title": "Size it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-tubes",
+              "instruction": "Give it 40 tubes.",
+              "action": "set",
+              "target": "test-rig",
+              "check": {
+                "type": "range",
+                "property": "tubes",
+                "min": 40,
+                "max": 40
+              },
+              "feedback": "It must have 40 tubes."
+            },
+            {
+              "id": "t-flow",
+              "instruction": "Raise the cold flow to 2 kg/s.",
+              "action": "set",
+              "target": "test-rig",
+              "check": {
+                "type": "range",
+                "property": "cold-flow",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "The cold flow must be 2 kg/s."
+            },
+            {
+              "id": "t-length",
+              "instruction": "Find the shortest tubes at which the hot water leaves at 42 °C or colder.",
+              "action": "set",
+              "target": "test-rig",
+              "check": {
+                "type": "range",
+                "property": "length",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "Go up or down by 0.25 m, and watch the hot water that leaves."
+            },
+            {
+              "id": "t-read",
+              "instruction": "Read the temperature of the hot water with the data logger.",
+              "action": "measure",
+              "target": "test-rig",
+              "with": "test-logger",
+              "check": {
+                "type": "range",
+                "property": "hot-out",
+                "min": 41,
+                "max": 42
+              },
+              "feedback": "The hot water must leave at 42 °C or colder."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

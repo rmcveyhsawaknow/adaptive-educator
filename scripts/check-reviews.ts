@@ -1,5 +1,5 @@
-// Fails when a published course, or a study model in it, has no passed review, or changed after it. A trades course
-// also needs the owner's sign-off. Rules: docs/quality/content-review.md. `npm run check:reviews` lists every course
+// Fails when a published course, or a study model in it, has no passed review, or changed after it. A course that needs
+// the owner's sign-off is held back until its review links one. Rules: docs/quality/content-review.md. `npm run check:reviews` lists every course
 // and model with its fingerprint.
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
@@ -67,14 +67,22 @@ export function reviewProblems(
   review: string | undefined,
 ): string[] {
   const problems = pointProblems(print, review)
-  const signOff = field(review ?? '', 'Owner sign-off')
-  if (
-    review !== undefined &&
-    course.environment.kind === 'trade' &&
-    !/^https:\/\/github\.com\/\S+#issuecomment-\d+$/.test(signOff ?? '')
-  )
-    problems.push("has no link to the owner's sign-off, which trades safety needs")
+  if (review !== undefined && !signedOff(course, field(review, 'Owner sign-off') ?? ''))
+    problems.push("has no link to the owner's sign-off, and its review does not say that none is needed")
   return problems
+}
+
+const COMMENT = String.raw`https://github\.com/[^\s)]+#issuecomment-\d+`
+
+/**
+ * A trade needs the link and nothing else. Other courses can need a sign-off too, because line work is taught in the
+ * science room and planning a job at a desk. There the review says that none is needed, or links the one it has.
+ */
+function signedOff({ environment }: Pick<Course, 'environment'>, line: string): boolean {
+  if (environment.kind === 'trade') return new RegExp(`^${COMMENT}$`).test(line)
+  // A line can link an old sign-off and still say that a new one is missing.
+  if (/\b(missing|not (yet )?given|wait(s|ing)?|pending)\b/i.test(line)) return false
+  return /^not (needed|a trades course)\b/i.test(line) || new RegExp(COMMENT).test(line)
 }
 
 /** What is missing in the review of a course or a study model. */

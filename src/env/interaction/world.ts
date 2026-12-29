@@ -41,6 +41,12 @@ export function shown({ show, unit }: NumberControl, value: number): string {
   return show ? show(value) : `${value}${unit ? ` ${unit}` : ''}`
 }
 
+/** Where a control starts: at what the lab asks for, when the learner could set that too. */
+function startOf({ min, max, step, value }: NumberControl, asked = NaN): number {
+  const steps = (asked - min) / step
+  return asked >= min && asked <= max && Math.abs(steps - Math.round(steps)) < 1e-6 ? asked : value
+}
+
 export interface SwitchControl {
   type: 'switch'
   property: string
@@ -73,7 +79,10 @@ export interface Thing {
   material?: string
   /** Its name as the lab wrote it, before it was fitted into a sentence. */
   label?: string
-  /** What it measures, such as its length. A room's simulation and lab checks read them like settings. */
+  /**
+   * What it measures, such as its length. A room's simulation and lab checks read them like settings. One with the
+   * name of a number control is where that control starts, if the control can be set to it.
+   */
   values?: Record<string, number>
   /** What the learner reads when inspecting it. */
   about: string
@@ -120,6 +129,8 @@ export interface Reading {
 
 /** What a deed leads to in a room that simulates something. */
 export interface Consequence {
+  /** The message stands in place of the usual one, for a deed that did not lead to what it says. */
+  isInstead?: boolean
   /** Full sentences, read after the message of the deed. */
   message?: string
   readings?: Reading[]
@@ -197,9 +208,15 @@ export class World {
 
   /**
    * Adds a station with its things to a room that nobody has used yet, such as the stand of a study model. The learner
-   * starts there when `first` is set.
+   * starts there when `first` is set. A tool of the room with the same id makes room for it, but nothing
+   * that a lab brought does.
    */
   extend({ station, things, first }: { station: Station; things: Thing[]; first?: boolean }): void {
+    const ids = new Set(things.map(({ id }) => id))
+    this.#things = this.#things.filter(
+      ({ id, movable, material }) => !(movable && !material && ids.has(id)),
+    )
+    for (const id of ids) this.#notes.delete(id)
     this.#add([station], things)
     if (first) this.#start = this.#station = station.id
   }
@@ -221,7 +238,7 @@ export class World {
     if (unusable !== undefined) throw new Error(`Use lowercase words joined by hyphens, not "${unusable}"`)
     const repeated = ids.find((id, i) => ids.indexOf(id) !== i)
     if (repeated) throw new Error(`The id "${repeated}" is used twice`)
-    for (const { id, station, controls = [] } of things) {
+    for (const { id, station, controls = [], values = {} } of things) {
       if (!this.#stations.some((known) => known.id === station)) {
         throw new Error(`"${id}" is at the unknown station "${station}"`)
       }
@@ -234,7 +251,11 @@ export class World {
         }
         this.#values.set(
           `${id}.${control.property}`,
-          control.type === 'switch' ? control.on : control.value,
+          control.type === 'switch'
+            ? control.on
+            : control.type === 'number'
+              ? startOf(control, values[control.property])
+              : control.value,
         )
       }
     }
@@ -606,6 +627,7 @@ export class World {
     const readings: Reading[] = []
     for (const effect of this.#effects) {
       const consequence = effect(deed)
+      if (consequence?.isInstead) messages[0] = swapped.trim()
       if (consequence?.message) messages.push(consequence.message)
       readings.push(...(consequence?.readings ?? []))
     }

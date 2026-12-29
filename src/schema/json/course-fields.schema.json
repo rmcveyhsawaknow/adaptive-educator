@@ -1,0 +1,28 @@
+{
+  "title": "Adaptive Educator course-fields",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "$schema": { "$ref": "#/definitions/__schema0" },
+    "id": { "$ref": "#/definitions/__schema2" },
+    "fields": { "$ref": "#/definitions/__schema4" }
+  },
+  "required": ["id", "fields"],
+  "additionalProperties": false,
+  "description": "The fields of study of one course",
+  "definitions": {
+    "__schema0": {
+      "description": "Path to the JSON Schema, for editor help",
+      "allOf": [{ "$ref": "#/definitions/__schema1" }]
+    },
+    "__schema1": { "type": "string" },
+    "__schema2": { "description": "Id of the course", "allOf": [{ "$ref": "#/definitions/__schema3" }] },
+    "__schema3": { "type": "string", "maxLength": 64, "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "__schema4": {
+      "minItems": 1,
+      "type": "array",
+      "items": { "$ref": "#/definitions/__schema3" },
+      "description": "Ids of the fields it belongs to"
+    }
+  }
+}

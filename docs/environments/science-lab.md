@@ -135,6 +135,7 @@ These work like the models above, on the `physics-table`. All but the `collision
 | `insulated-cup` | `wrap`: `none`, `foam` or `foam-and-a-lid`, and `minutes` from 0 to 60 | `temperature` in °C, from 80 at the start |
 | `push-box` | `from-left` and `from-right`, 0 to 10 N, and `ground`: `ice` or `rough-wood` | `net` force in N, `acceleration` in m/s² and `moves`: `left`, `right` or `no`. To the right is above zero |
 
+- The string of the `string-box` is plucked after each change. It is drawn 60 times slower than it shakes in life, and with reduced motion it stays still. With sound on, the learner hears its pitch. The number of shakes is in the message too, so ask about that number.
 - The learner is not told the momentum, the energy, the net force or the strength of the coil. They work these out, or answer a question about them after the lab.
 - The lens bench has two dots, one focal length away on each side of the lens. The words do not give the focal length, so give it in the instruction when the learner needs it. Use a `focal` of 5, 10, 15 or 20, or one below zero. With others the picture is often too large for the bench. A picture more than 60 cm behind the lens is past the end of the rail, and the learner hears that nothing is sharp.
 - A learner who works out the strength of the coil needs its length, 10 cm, and that iron makes it 20 times as strong. For the net force on rough wood they need the 3 N that it holds back. Give these in the instruction.
@@ -153,7 +154,7 @@ These work like the models above, on the `physics-table`. All but the `collision
 | Microscope | The width of the view is 180 mm divided by the magnification. Cells have typical sizes | The picture is not turned around as in a real one, the samples are stained, and pond life stands still |
 | Weather | The most water that air can hold, from the Magnus formula. Rain above 0 °C and snow below | Wind, pressure, and the heat that is freed when vapor turns into drops |
 | Seasons and phases | An axis that leans 23.4 degrees, a year of 365.25 days and a month of 29.53 days, both with an even speed | The stretched paths, the lean of the Moon's path, eclipses, and all sizes and distances |
-| Plant | It grows with light up to 12 hours and water up to 40 to 60 mL a day, and stretches in the dark | Temperature, soil and seasons. In real life a bean in the dark dies after some weeks. The numbers are typical and not measured |
+| Plant | It grows with light up to 12 hours and water up to 40 to 60 mL a day, and stretches in the dark. For two weeks a bean in the dark is taller than one in the light, on food from its seed. Then it stops | Temperature, soil and seasons. In real life a bean in the dark dies after some weeks. The numbers are typical and not measured |
 | Stream | Twice the slope, the flow or the time carries twice the sand. Plants keep back four fifths | Grain size, and the way real channels move |
 | Body | At rest 70 beats and 14 breaths a minute, and more with effort in even steps, up to 38 °C | Age, fitness and health. Real people differ, so say that in the lesson |
 | Food web | Less food means fewer animals, and fewer hunters mean more. A change goes on through the web until it settles | Time, seasons, and everything else the animals eat |

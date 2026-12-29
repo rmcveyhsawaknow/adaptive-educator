@@ -1,0 +1,365 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "counting-ticks",
+  "title": "Counting ticks",
+  "summary": "Set a timer, control power with a pin, and measure the speed of a wheel.",
+  "skills": ["engineering.computer.pins-timers"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 24,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-bits",
+        "type": "numeric",
+        "skills": ["engineering.computer.pins-timers"],
+        "prompt": "A register holds 0101 0010, which is 82. You switch on pin 7, and leave the others as they are. Which value does it hold now? Write it as a normal number.",
+        "answer": 210,
+        "hints": [
+          {
+            "text": "How much is bit 7 worth?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Bit 7 is worth 128. $82 + 128 = 210$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 89,
+            "feedback": "Bit 7 is worth $2^7$."
+          },
+          {
+            "answer": 128,
+            "feedback": "The other pins went off now."
+          },
+          {
+            "answer": 146,
+            "feedback": "Count from 0. This is bit 6, and it was on already."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Counting out loud",
+      "body": "You want a lamp to blink once a second. You could let the chip count to a few million, and do nothing else. It works. But for this whole second, the chip is deaf and blind. Nobody would hire a guard who counts out loud. How can it count and still watch the door?"
+    },
+    {
+      "id": "timer",
+      "type": "text",
+      "title": "A counter that runs alone",
+      "body": "It gives the counting to a **timer**. This is a counter on the same chip. It counts the ticks of the clock by itself, while the program does other things. 16 million ticks a second are fast. So a **prescaler** lets through only every 8th, 64th or 256th tick. When the count reaches a value that you chose, the timer starts again from 0 and gives a signal.",
+      "sources": ["timers"]
+    },
+    {
+      "id": "timer-rule",
+      "type": "math",
+      "title": "How often does it signal?",
+      "tex": "f = \\frac{f_{\\text{clock}}}{p \\, (m + 1)}",
+      "spoken": "The frequency f equals the clock frequency over p times m plus one.",
+      "body": "Here $p$ is the prescaler, and $m$ is the largest count. The timer counts from 0 to $m$, so one round has $m + 1$ steps. People forget this “plus one” all the time.",
+      "sources": ["timers"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The clock runs at 16 MHz, and the prescaler is 64. You want a signal every millisecond. What is the largest count?",
+      "work": [
+        "$16{,}000{,}000 \\div 64 = 250{,}000$ steps a second.",
+        "In 1 ms, that is 250 steps.",
+        "The count starts at 0, so it goes up to 249."
+      ],
+      "answer": "$m = 249$. It fits into a timer of 8 bits, which can count to 255."
+    },
+    {
+      "id": "try-timer",
+      "type": "check",
+      "title": "Set the timer",
+      "item": {
+        "id": "timer-count",
+        "type": "numeric",
+        "skills": ["engineering.computer.pins-timers"],
+        "prompt": "The clock runs at 16 MHz, and the prescaler is 256. A timer must give a signal every 2 ms. What is its largest count?",
+        "answer": 124,
+        "hints": [
+          {
+            "text": "First find the steps in 2 ms.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$16{,}000{,}000 \\div 256 = 62{,}500$ steps a second, so 125 in 2 ms. From 0, this goes up to 124.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 125,
+            "feedback": "The count starts at 0."
+          },
+          {
+            "answer": 62499,
+            "feedback": "This would be one signal a second."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "timer-steps",
+          "type": "numeric",
+          "skills": ["engineering.computer.pins-timers"],
+          "prompt": "The clock runs at 8 MHz, and the prescaler is 8. How many steps does the timer count in 1 ms?",
+          "answer": 1000,
+          "hints": [
+            {
+              "text": "How many steps in a second?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$8{,}000{,}000 \\div 8 = 1{,}000{,}000$ a second, so 1,000 in a millisecond.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 1000000,
+              "feedback": "This is in a second."
+            },
+            {
+              "answer": 8000,
+              "feedback": "You left out the prescaler."
+            }
+          ]
+        },
+        {
+          "id": "timer-fits",
+          "type": "choice",
+          "skills": ["engineering.computer.pins-timers"],
+          "prompt": "A timer of 8 bits can count to 255. The clock runs at 16 MHz. It must give a signal every 4 ms. Which is the *smallest* prescaler that works?",
+          "options": [
+            {
+              "id": "a",
+              "text": "8",
+              "feedback": "This needs 8,000 steps in a round."
+            },
+            {
+              "id": "b",
+              "text": "64",
+              "feedback": "This needs 1,000 steps in a round."
+            },
+            {
+              "id": "c",
+              "text": "256"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many steps fit into one round?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With 256, there are $62{,}500 \\times 0.004 = 250$ steps. This fits into 8 bits.",
+          "difficulty": 3.7
+        }
+      ]
+    },
+    {
+      "id": "pwm-pic",
+      "type": "image",
+      "title": "Half the time, not half on",
+      "image": {
+        "src": "media/pwm.svg",
+        "alt": "The count of a timer climbs from 0 to 199 and starts again, three times. The pin is on from each start until the count reaches 60. Then it is off."
+      },
+      "body": "A timer can also switch a pin by itself, without the program. The pin goes on when the count starts, and off when it reaches the **compare value**. This is **pulse width modulation**, or PWM. The share of the time that the pin is on is the **duty cycle**. Here one round has 200 steps, and the pin is on for 60 of them: 30%.",
+      "sources": ["timers"]
+    },
+    {
+      "id": "try-pwm",
+      "type": "check",
+      "title": "How much power?",
+      "item": {
+        "id": "pwm-volts",
+        "type": "numeric",
+        "skills": ["engineering.computer.pins-timers"],
+        "prompt": "One round of a timer has 400 steps. The pin is on until the count reaches 150. It switches a motor on a supply of 24 V. How many volts does the motor get on average?",
+        "answer": 9,
+        "unit": "V",
+        "hints": [
+          {
+            "text": "Which share of the time is the pin on?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$150 \\div 400 = 0.375$. $0.375 \\times 24 = 9$ V.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 0.375,
+            "feedback": "This is the duty cycle. Multiply it by the voltage."
+          },
+          {
+            "answer": 15,
+            "feedback": "This is while the pin is off."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "pwm-share",
+          "type": "numeric",
+          "skills": ["engineering.computer.pins-timers"],
+          "prompt": "A pin is on for 3 ms, then off for 1 ms, and so on. What is its duty cycle, in percent?",
+          "answer": 75,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "How long is one whole round?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One round takes 4 ms. $3 \\div 4 = 75\\%$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 300,
+              "feedback": "Divide by the whole round."
+            },
+            {
+              "answer": 33,
+              "feedback": "You compared the time off with the time on."
+            },
+            {
+              "answer": 25,
+              "feedback": "This is the share of the time that the pin is off."
+            }
+          ]
+        },
+        {
+          "id": "pwm-compare",
+          "type": "numeric",
+          "skills": ["engineering.computer.pins-timers"],
+          "prompt": "The clock runs at 16 MHz, and the prescaler is 8. A pin must switch a heater 10,000 times a second, with a duty cycle of 35%. At which count must it go off?",
+          "answer": 70,
+          "hints": [
+            {
+              "text": "First find the steps in one round.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2,000,000 steps a second, by 10,000 rounds, are 200 steps in a round. 35% of 200 is 70.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 35,
+              "feedback": "One round has 200 steps, not 100."
+            },
+            {
+              "answer": 130,
+              "feedback": "This is how long the pin is *off*."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wheel",
+      "type": "math",
+      "title": "How fast does it turn?",
+      "tex": "n = \\frac{60 \\, f}{z}",
+      "spoken": "The speed n equals 60 f over z.",
+      "body": "Now the other way: the timer measures. In “Machines in motion”, a toothed wheel passed a sensor and gave pulses. With $z$ teeth and $f$ pulses a second, the speed is $n$ turns a minute. Your station has 60 teeth, so 360 pulses a second mean 360 rpm."
+    },
+    {
+      "id": "try-wheel",
+      "type": "check",
+      "title": "From pulses to speed",
+      "item": {
+        "id": "wheel-speed",
+        "type": "numeric",
+        "skills": ["engineering.computer.pins-timers"],
+        "prompt": "A wheel with 36 teeth gives 540 pulses a second. How fast does it turn, in rpm?",
+        "answer": 900,
+        "unit": "rpm",
+        "hints": [
+          {
+            "text": "How many turns a second are 540 pulses?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$60 \\times 540 \\div 36 = 900$ rpm.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 15,
+            "feedback": "This is in turns a second."
+          },
+          {
+            "answer": 540,
+            "feedback": "This is so only with 60 teeth. Here there are 36."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "wheel-pulses",
+          "type": "numeric",
+          "skills": ["engineering.computer.pins-timers"],
+          "prompt": "A wheel with 20 teeth turns 5 times a second. How many pulses does the sensor give in a second?",
+          "answer": 100,
+          "hints": [
+            {
+              "text": "How many pulses come from one turn?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each turn gives 20 pulses. $20 \\times 5 = 100$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "Multiply. Do not divide."
+            }
+          ]
+        },
+        {
+          "id": "wheel-gap",
+          "type": "numeric",
+          "skills": ["engineering.computer.pins-timers"],
+          "prompt": "A wheel has 40 teeth. The time from one pulse to the next is 2.5 ms. How fast does it turn, in rpm?",
+          "answer": 600,
+          "unit": "rpm",
+          "hints": [
+            {
+              "text": "First find the pulses in a second.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$1 \\div 0.0025 = 400$ pulses a second. $60 \\times 400 \\div 40 = 600$ rpm.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "This is in turns a second."
+            },
+            {
+              "answer": 24000,
+              "feedback": "You left out the teeth."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gap",
+      "type": "text",
+      "title": "Count the gap",
+      "body": "Counting pulses takes time. In 10 ms, your station gives only 3 or 4 of them. That could mean 300 or 400 rpm: far too rough. So the timer measures the *gap* between two pulses instead. At 250,000 steps a second, a gap of 2.78 ms is about 694 steps. That is too many for 8 bits, but most chips also have a timer of 16 bits. One step more or less changes the speed by only half an rpm."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Please interrupt me”. What if a pulse comes while the program is busy?"
+    }
+  ]
+}

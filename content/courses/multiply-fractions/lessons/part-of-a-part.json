@@ -79,22 +79,6 @@
       "answer": "He needs $\\frac{1}{3}$ of a cup."
     },
     {
-      "id": "area-rule",
-      "type": "image",
-      "title": "Area with tiles",
-      "image": {
-        "src": "media/mat.svg",
-        "alt": "A square cut into 4 columns and 3 rows. Each column is one fourth wide and each row is one third high. A mat covers 3 columns and 2 rows."
-      },
-      "body": "The large square is 1 yard on each side. A mat covers $\\frac{3}{4}$ yard by $\\frac{2}{3}$ yard of it. 12 tiles fill the square yard, so each tile is $\\frac{1}{12}$ of it. The mat has 3 × 2 = 6 tiles. Its area is $\\frac{6}{12}$ of a square yard. Length times width gives the same: $\\frac{3}{4}$ × $\\frac{2}{3}$ = $\\frac{6}{12}$."
-    },
-    {
-      "id": "mixed",
-      "type": "text",
-      "title": "With mixed numbers",
-      "body": "A rug is $2\\frac{1}{2}$ feet long and $1\\frac{1}{3}$ feet wide. Change both mixed numbers first: $\\frac{5}{2}$ and $\\frac{4}{3}$. Then multiply: $\\frac{5}{2}$ × $\\frac{4}{3}$ = $\\frac{20}{6}$. That is $3\\frac{1}{3}$ square feet."
-    },
-    {
       "id": "try-field",
       "type": "check",
       "title": "Your turn",
@@ -129,6 +113,87 @@
       },
       "others": [
         {
+          "id": "half-of-half",
+          "type": "numeric",
+          "skills": ["math.fractions.multiply"],
+          "prompt": "What is $\\frac{1}{2}$ × $\\frac{1}{3}$? Type a fraction.",
+          "answer": "1/6",
+          "hints": [
+            {
+              "text": "Cut a strip into thirds. Then cut each third in half.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Top: 1 × 1 = 1. Bottom: 2 × 3 = 6.",
+          "difficulty": -0.5,
+          "mistakes": [
+            {
+              "answer": "2/5",
+              "feedback": "You added the tops and the bottoms. Multiply them here."
+            },
+            {
+              "answer": "2/6",
+              "feedback": "The top is 1 × 1."
+            }
+          ]
+        },
+        {
+          "id": "fence-paint",
+          "type": "numeric",
+          "skills": ["math.fractions.multiply"],
+          "prompt": "$\\frac{7}{8}$ of a fence is old. Kofi paints $\\frac{3}{5}$ of the old part. What fraction of the whole fence does Kofi paint? Type a fraction.",
+          "answer": "21/40",
+          "hints": [
+            {
+              "text": "“Of” means times.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Top: 3 × 7 = 21. Bottom: 5 × 8 = 40.",
+          "difficulty": 0.5,
+          "mistakes": [
+            {
+              "answer": "10/13",
+              "feedback": "You added the tops and the bottoms. “Of” means times here."
+            },
+            {
+              "answer": "24/35",
+              "feedback": "One of the fractions got turned around. Multiply top by top, and bottom by bottom."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-of-a-number",
+      "type": "check",
+      "item": {
+        "id": "eggs-for-cake",
+        "type": "numeric",
+        "skills": ["math.fractions.multiply"],
+        "prompt": "There are 24 eggs in a box. $\\frac{5}{8}$ of them go into cakes. How many eggs is that?",
+        "answer": 15,
+        "hints": [
+          {
+            "text": "How many eggs are in one eighth of the box?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "24 eggs in 8 equal groups are 3 in each group. 5 groups are 15.",
+        "difficulty": 0,
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "That is one eighth of the eggs. Take 5 eighths."
+          },
+          {
+            "answer": 19,
+            "feedback": "You took 5 away. Take 5 eighths of 24."
+          }
+        ]
+      },
+      "others": [
+        {
           "id": "bus-riders",
           "type": "numeric",
           "skills": ["math.fractions.multiply"],
@@ -154,31 +219,27 @@
           ]
         },
         {
-          "id": "mixed-trail",
+          "id": "ribbon-part",
           "type": "numeric",
           "skills": ["math.fractions.multiply"],
-          "prompt": "A trail is $3\\frac{1}{2}$ miles long. Zoe has walked $\\frac{2}{3}$ of it. How many miles is that? Type a fraction, or a mixed number with a space after the whole number.",
-          "answer": "7/3",
+          "prompt": "A ribbon is 5 meters long. Sofia uses $\\frac{2}{3}$ of it. How many meters is that? Type a fraction, or a mixed number with a space after the whole number.",
+          "answer": "10/3",
           "hints": [
             {
-              "text": "Change $3\\frac{1}{2}$ into halves first.",
+              "text": "Take $\\frac{2}{3}$ of each of the 5 meters.",
               "cost": 0.25
             }
           ],
-          "explanation": "$3\\frac{1}{2}$ = $\\frac{7}{2}$. $\\frac{2}{3}$ × $\\frac{7}{2}$ = $\\frac{14}{6}$ = $\\frac{7}{3}$. That is $2\\frac{1}{3}$ miles.",
+          "explanation": "$\\frac{2}{3}$ × 5 = $\\frac{10}{3}$. That is $3\\frac{1}{3}$ meters.",
           "difficulty": 0.5,
           "mistakes": [
             {
-              "answer": "10/3",
-              "feedback": "You took $\\frac{2}{3}$ of the $\\frac{1}{2}$ only. Take $\\frac{2}{3}$ of the 3 miles too."
+              "answer": "5/3",
+              "feedback": "That is one third of the ribbon. Take 2 thirds."
             },
             {
-              "answer": "2/1",
-              "feedback": "You took $\\frac{2}{3}$ of the 3 miles only. Take $\\frac{2}{3}$ of the $\\frac{1}{2}$ too."
-            },
-            {
-              "answer": "7/2",
-              "feedback": "That is the whole trail. Take $\\frac{2}{3}$ of it."
+              "answer": "10/15",
+              "feedback": "Only the top is multiplied by 5. Five times 2 thirds are 10 thirds."
             }
           ]
         }
@@ -186,15 +247,21 @@
     },
     {
       "id": "why",
-      "type": "text",
+      "type": "example",
       "title": "Think about it",
-      "body": "$\\frac{1}{2}$ × $\\frac{3}{4}$ is smaller than $\\frac{3}{4}$. But 2 × $\\frac{3}{4}$ is larger. Why does multiplying make some numbers smaller?"
+      "problem": "Half of $\\frac{3}{4}$ is $\\frac{3}{8}$. Ivan works out $\\frac{3}{4}$ − $\\frac{1}{2}$ = $\\frac{1}{4}$. Why does he not get the same?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Half *of* $\\frac{3}{4}$ is a part of what is there. You cut the $\\frac{3}{4}$ into 2 equal parts and take one.",
+        "Ivan takes away $\\frac{1}{2}$ of a *whole*. That is more than half of $\\frac{3}{4}$.",
+        "So less is left: $\\frac{1}{4}$ is less than $\\frac{3}{8}$."
+      ],
+      "answer": "“Half of” means “half times”. It does not mean “take away a half”."
     },
     {
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next: how many small parts fit, and how to split a small part."
+      "body": "Next, you see how large an answer will be before you work it out."
     }
   ]
 }

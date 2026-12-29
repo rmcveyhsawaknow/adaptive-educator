@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "sorting-before-the-holidays",
+  "title": "One bearing out of forty",
+  "industry": "logistics",
+  "skills": ["practical.machine-care.bearings-belts-seals", "practical.machine-care.plan-and-record"],
+  "scenario": "A warehouse sorts parcels day and night. One bearing of the main belt gets 6 °F warmer each week. It is at 140 °F now. The plant wants to stop the belt before the bearing reaches 200 °F. The belt has a quiet Sunday every week.",
+  "input": {
+    "ask": "In how many weeks do you change it?",
+    "options": [
+      {
+        "label": "2 weeks",
+        "result": 152,
+        "familiar": 140,
+        "says": "Safe, and the new part is there by then."
+      },
+      {
+        "label": "5 weeks",
+        "result": 170,
+        "familiar": 140,
+        "says": "Still safe, if it does not climb faster."
+      },
+      {
+        "label": "8 weeks",
+        "result": 188,
+        "familiar": 140,
+        "says": "Close to the limit. Faults often speed up."
+      },
+      {
+        "label": "11 weeks",
+        "result": 206,
+        "familiar": 140,
+        "says": "Too late. The belt has to stop on a busy day."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Heat that you expect on that day",
+    "unit": "°F"
+  },
+  "method": {
+    "name": "Follow the trend",
+    "about": "Add 6 °F for each week that you wait."
+  },
+  "familiar": {
+    "name": "Look at today",
+    "about": "Say that 140 °F is fine, and do not think ahead."
+  },
+  "leavesOut": [
+    "A bearing that wears out often warms up faster and faster.",
+    "The limit of 200 °F is made up for this example.",
+    "A camera for heat can check all forty bearings in one walk."
+  ],
+  "numbers": "made-up"
+}

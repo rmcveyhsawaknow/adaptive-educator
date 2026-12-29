@@ -1,0 +1,1137 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "water-check",
+  "minutes": 45,
+  "title": "Show what you can do",
+  "summary": "Eighteen questions about drains, pressure and backflow, and two tasks with your hands.",
+  "passScore": 0.7,
+  "parts": [
+    {
+      "id": "drains",
+      "title": "Supply, drains and vents",
+      "domains": ["practical.pipe-systems.supply-drain-vent"],
+      "floor": 0.3
+    },
+    {
+      "id": "pressure",
+      "title": "Pressure in a building",
+      "domains": ["practical.pipe-systems.building-pressure"],
+      "floor": 0.3
+    },
+    {
+      "id": "backflow",
+      "title": "Keeping water clean",
+      "domains": ["practical.pipe-systems.backflow"],
+      "floor": 0.3
+    }
+  ],
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-units",
+      "type": "numeric",
+      "skills": ["practical.pipe-systems.supply-drain-vent"],
+      "prompt": "A drain takes two toilets, two bathroom sinks and one shower in a home. How many units is this?",
+      "image": {
+        "src": "media/units.svg",
+        "alt": "Drainage fixture units in Wisconsin. Bathroom sink 1, kitchen sink 2, shower or tub 2, toilet in a home 4."
+      },
+      "answer": 12,
+      "unit": "units",
+      "hints": [
+        {
+          "text": "Multiply first, then add.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2 × 4 + 2 × 1 + 2 = 12 units.",
+      "difficulty": 2.4,
+      "sources": ["wisconsin"],
+      "mistakes": [
+        {
+          "answer": 5,
+          "feedback": "You counted the fixtures. Count their units."
+        },
+        {
+          "answer": 7,
+          "feedback": "Each fixture counts by itself."
+        }
+      ]
+    },
+    {
+      "id": "check-width",
+      "type": "choice",
+      "skills": ["practical.pipe-systems.supply-drain-vent"],
+      "prompt": "A level drain takes three toilets, with 4 units each, and four showers, with 2 units each. How wide is it at least?",
+      "image": {
+        "src": "media/drains.svg",
+        "alt": "Most units on a level drain in Wisconsin. 1 1/2 inches: 3. 2 inches: 6. 3 inches: 20. 4 inches: 160."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "2 inches",
+          "feedback": "12 + 8 = 20 units."
+        },
+        {
+          "id": "b",
+          "text": "3 inches"
+        },
+        {
+          "id": "c",
+          "text": "4 inches",
+          "feedback": "A smaller one is enough."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Add up the units first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "12 + 8 = 20 units. 3 inches carry just that, and they are enough for toilets.",
+      "difficulty": 2.9,
+      "sources": ["wisconsin", "jlc-drains"]
+    },
+    {
+      "id": "check-vent",
+      "type": "choice",
+      "skills": ["practical.pipe-systems.supply-drain-vent"],
+      "prompt": "What goes through a vent pipe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "air"
+        },
+        {
+          "id": "b",
+          "text": "clean water",
+          "feedback": "This is the supply."
+        },
+        {
+          "id": "c",
+          "text": "used water from the upper floors",
+          "feedback": "This is the drain."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does a drain need behind the water?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A vent lets air in and out, so that the traps keep their water.",
+      "difficulty": 2.4,
+      "sources": ["icc-vents"]
+    },
+    {
+      "id": "check-arm",
+      "type": "choice",
+      "skills": ["practical.pipe-systems.supply-drain-vent"],
+      "prompt": "A kitchen sink with a trap of 1 1/2 inches moves to the middle of the room. The vent stays in the wall, 7 feet away. What is wrong?",
+      "image": {
+        "src": "media/arms.svg",
+        "alt": "Farthest vent from a trap. 1 1/4 in: 3 1/2 ft. 1 1/2 in: 5 ft. 2 in: 6 ft, all with 1/4 in of fall on a foot. 3 in, with 1/8 in: 10 ft."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The drain is too narrow for a kitchen.",
+          "feedback": "2 units fit into 1 1/2 inches."
+        },
+        {
+          "id": "b",
+          "text": "Nothing. The vent is still there.",
+          "feedback": "Look at how far it is."
+        },
+        {
+          "id": "c",
+          "text": "The vent is 2 feet too far away."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Find the row in the table.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With 1 1/2 inches, the vent may be 5 feet away at most.",
+      "difficulty": 2.9,
+      "sources": ["jlc-drains"]
+    },
+    {
+      "id": "check-fall",
+      "type": "numeric",
+      "skills": ["practical.pipe-systems.supply-drain-vent"],
+      "prompt": "A drain is 1 7/8 inches wide outside and runs 18 feet. It falls 1/4 inch on each foot. How much room does it need under the floor, in inches? You may write a decimal.",
+      "answer": 6.375,
+      "unit": "in",
+      "hints": [
+        {
+          "text": "Work out the fall, and add the pipe.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "18 × 1/4 = 4 1/2 inches. 4 1/2 + 1 7/8 = 6 3/8 inches.",
+      "difficulty": 2.9,
+      "sources": ["jlc-drains"],
+      "mistakes": [
+        {
+          "answer": 4.5,
+          "feedback": "The pipe itself needs room, too."
+        },
+        {
+          "answer": 1.875,
+          "feedback": "This is only the pipe."
+        }
+      ],
+      "tolerance": 0.005
+    },
+    {
+      "id": "check-clean",
+      "type": "choice",
+      "skills": ["practical.pipe-systems.supply-drain-vent"],
+      "prompt": "A painter wants to close a cleanout behind a new wall, “because it is ugly”. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Good, if the drain is new.”",
+          "feedback": "New drains get blocked, too."
+        },
+        {
+          "id": "b",
+          "text": "“Leave a door there, with free space.”"
+        },
+        {
+          "id": "c",
+          "text": "“Good, but mark the place on the plan.”",
+          "feedback": "Nobody can push a cable through a wall."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does a plumber need there one day?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A cleanout has to stay within reach. A small door hides it, and still opens.",
+      "difficulty": 3.4,
+      "sources": ["jlc-drains"]
+    },
+    {
+      "id": "check-height",
+      "type": "numeric",
+      "skills": ["practical.pipe-systems.building-pressure"],
+      "prompt": "A gauge at the ground shows 75 psi, and no water runs. How much is there at a faucet 50 feet higher, in psi? Use 0.433, and round to a whole number.",
+      "answer": 53,
+      "unit": "psi",
+      "hints": [
+        {
+          "text": "Higher up, there is less.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "50 × 0.433 ≈ 22. 75 − 22 = 53 psi.",
+      "difficulty": 2.4,
+      "sources": ["epa"],
+      "mistakes": [
+        {
+          "answer": 97,
+          "feedback": "Higher up, there is less."
+        },
+        {
+          "answer": 22,
+          "feedback": "This is what the height costs."
+        },
+        {
+          "answer": 25,
+          "feedback": "One foot costs 0.433 psi."
+        }
+      ]
+    },
+    {
+      "id": "check-friction",
+      "type": "choice",
+      "skills": ["practical.pipe-systems.building-pressure"],
+      "prompt": "When does a wider pipe give a better shower?",
+      "options": [
+        {
+          "id": "a",
+          "text": "at night, when nobody uses water",
+          "feedback": "Then there is no friction."
+        },
+        {
+          "id": "b",
+          "text": "always, because more water has more weight",
+          "feedback": "Width does not change the pressure of standing water."
+        },
+        {
+          "id": "c",
+          "text": "when a lot of water runs at once"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which loss depends on the width?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A wider pipe helps against friction, and friction grows with the flow.",
+      "difficulty": 2.4,
+      "sources": ["pm-booster"]
+    },
+    {
+      "id": "check-needed",
+      "type": "numeric",
+      "skills": ["practical.pipe-systems.building-pressure"],
+      "prompt": "The highest shower is 90 feet above the pump, and should have 40 psi. Friction takes 6 psi. How much pressure has to leave the pump, in psi? Use 0.433, and round to a whole number.",
+      "answer": 85,
+      "unit": "psi",
+      "hints": [
+        {
+          "text": "Three things to add.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "40 + 39 + 6 = 85 psi.",
+      "difficulty": 2.9,
+      "sources": ["pm-booster", "epa"],
+      "mistakes": [
+        {
+          "answer": 79,
+          "feedback": "Friction is missing."
+        },
+        {
+          "answer": 45,
+          "feedback": "The 40 psi for the shower are missing."
+        },
+        {
+          "answer": 136,
+          "feedback": "One foot costs 0.433 psi, not 1 psi."
+        }
+      ]
+    },
+    {
+      "id": "check-add",
+      "type": "numeric",
+      "skills": ["practical.pipe-systems.building-pressure"],
+      "prompt": "105 psi have to leave a pump. The street gives 62 psi. The meter and the preventer take 22 psi together. How much does the pump add, in psi?",
+      "answer": 65,
+      "unit": "psi",
+      "hints": [
+        {
+          "text": "First find out what arrives.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "62 − 22 = 40 psi arrive. 105 − 40 = 65 psi.",
+      "difficulty": 2.9,
+      "sources": ["cse-pumps"],
+      "mistakes": [
+        {
+          "answer": 43,
+          "feedback": "The meter and the preventer take some of the 62."
+        },
+        {
+          "answer": 21,
+          "feedback": "They make it harder for the pump, not easier."
+        },
+        {
+          "answer": 40,
+          "feedback": "This is what arrives."
+        }
+      ]
+    },
+    {
+      "id": "check-zone",
+      "type": "choice",
+      "skills": ["practical.pipe-systems.building-pressure"],
+      "prompt": "In a zone of 8 floors, the pressure reducing valve is set so that the lowest floor has 60 psi. Each floor is 10 feet high. The highest floor needs 40 psi. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leave it. 60 is more than 40.",
+          "feedback": "60 is on the lowest floor."
+        },
+        {
+          "id": "b",
+          "text": "Set the valve about 10 psi higher."
+        },
+        {
+          "id": "c",
+          "text": "Set the valve about 10 psi lower.",
+          "feedback": "The highest floor would get even less."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How much is left on the highest floor?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The highest floor is 70 feet above the lowest: 60 − 30 = 30 psi. With 70 psi below, it gets 40, and 70 is still less than 80.",
+      "difficulty": 3.4,
+      "sources": ["phcp-zones", "cse-pumps"]
+    },
+    {
+      "id": "check-lock",
+      "type": "choice",
+      "skills": ["practical.pipe-systems.building-pressure"],
+      "prompt": "A pump has been switched off and locked. A helper wants to open its housing at once. What is still missing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The valves are open, and the water above still presses."
+        },
+        {
+          "id": "b",
+          "text": "The helper needs a larger wrench.",
+          "feedback": "Think of what is in the pipes."
+        },
+        {
+          "id": "c",
+          "text": "The motor has to cool down for a day.",
+          "feedback": "Something else can hurt the helper now."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is in the pipe to the upper floors?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Close the valves on both sides, let the pressure out, and prove it with a gauge. Only then open the housing.",
+      "difficulty": 3.4,
+      "sources": ["cfr-147", "cfr-147a"]
+    },
+    {
+      "id": "check-cross",
+      "type": "choice",
+      "skills": ["practical.pipe-systems.backflow"],
+      "prompt": "Which of these is a cross-connection?",
+      "options": [
+        {
+          "id": "a",
+          "text": "two supply pipes that cross in a wall",
+          "feedback": "They do not touch what is inside."
+        },
+        {
+          "id": "b",
+          "text": "a drain below a supply pipe",
+          "feedback": "No water can get from one to the other."
+        },
+        {
+          "id": "c",
+          "text": "a hose with its end in a pool"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where can the two waters touch?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Through the hose, pool water can touch drinking water.",
+      "difficulty": 2.7,
+      "sources": ["epa"]
+    },
+    {
+      "id": "check-pull",
+      "type": "choice",
+      "skills": ["practical.pipe-systems.backflow"],
+      "prompt": "A pipe in the street breaks. Which kind of backflow is this most likely to cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "back-siphonage"
+        },
+        {
+          "id": "b",
+          "text": "back-pressure",
+          "feedback": "Nothing in the building presses harder than before."
+        },
+        {
+          "id": "c",
+          "text": "none, because the street is empty",
+          "feedback": "That is just why the building’s water is pulled."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Pulled or pushed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The pressure in the street falls, and water is pulled back.",
+      "difficulty": 2.7,
+      "sources": ["epa", "austin"]
+    },
+    {
+      "id": "check-gap",
+      "type": "numeric",
+      "skills": ["practical.pipe-systems.backflow"],
+      "prompt": "A pipe that is 1 1/2 inches wide fills a tank with fertilizer. How high does its end have to be above the rim at least, in inches?",
+      "answer": 3,
+      "unit": "in",
+      "hints": [
+        {
+          "text": "Twice the width.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2 × 1 1/2 = 3 inches.",
+      "difficulty": 3.2,
+      "sources": ["epa", "usc"],
+      "mistakes": [
+        {
+          "answer": 1.5,
+          "feedback": "Take twice the width."
+        },
+        {
+          "answer": 1,
+          "feedback": "1 inch is only enough for narrow pipes."
+        }
+      ]
+    },
+    {
+      "id": "check-choose",
+      "type": "choice",
+      "skills": ["practical.pipe-systems.backflow"],
+      "prompt": "A car wash uses its water again, with soap and oil in it, and pumps it at high pressure. Which guard does its pipe from the street need?",
+      "image": {
+        "src": "media/guards.svg",
+        "alt": "What each guard stops: water pulled back, water pushed back, poison. Air gap: all. Vacuum breaker: not pushed. Double check: not poison. Reduced pressure: all."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "a vacuum breaker",
+          "feedback": "It does not help when a pump pushes."
+        },
+        {
+          "id": "b",
+          "text": "a reduced pressure preventer"
+        },
+        {
+          "id": "c",
+          "text": "a double check",
+          "feedback": "A car wash counts as a high risk."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Pushed or pulled? Harmful or not?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The pump can push, and the dirty water can make people ill. Only this guard and an air gap stop both.",
+      "difficulty": 3.2,
+      "sources": ["epa", "usc"]
+    },
+    {
+      "id": "check-plug",
+      "type": "choice",
+      "skills": ["practical.pipe-systems.backflow"],
+      "prompt": "The relief valve of a preventer drips on a storage room floor. What is the right thing to do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Close the opening with a plug, and dry the floor.",
+          "feedback": "Then the guard is gone, and nobody sees it."
+        },
+        {
+          "id": "b",
+          "text": "Move the boxes, and let it drip.",
+          "feedback": "The drip is a message."
+        },
+        {
+          "id": "c",
+          "text": "Let it fall into a drain, with air in between, and call a tester."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is the drip for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The opening stays free. A hose pushed into the drain would be a new cross-connection. A tester finds out which valve does not close.",
+      "difficulty": 3.2,
+      "sources": ["epa", "austin"]
+    },
+    {
+      "id": "check-why-zone",
+      "type": "choice",
+      "skills": ["practical.pipe-systems.backflow"],
+      "prompt": "Both check valves of a reduced pressure preventer have some grit in them. The street bursts. Why does no dirty water reach it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It falls out of the zone to the floor."
+        },
+        {
+          "id": "b",
+          "text": "The grit blocks its way.",
+          "feedback": "Water gets past the grit."
+        },
+        {
+          "id": "c",
+          "text": "The pump pulls it up again.",
+          "feedback": "The pump pushes water up, but it does not pull it out of the zone."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which valve is open now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The relief valve is open, because the street has no pressure. What leaks through the second valve finds the open way down.",
+      "difficulty": 3.7,
+      "sources": ["epa", "usc"]
+    },
+    {
+      "id": "check-line-task",
+      "type": "task",
+      "skills": ["practical.pipe-systems.supply-drain-vent"],
+      "prompt": "Fit a line, test it, and set its drain. There are no hints.",
+      "explanation": "The hidden ends count: 16 7/8 + 2 = 18 7/8 inches, and 8 1/4 + 2 = 10 1/4 inches. With smooth edges and both pipes in all the way, the pressure stays at 60 psi. A drain of 2 inches falls 1/4 inch on each foot.",
+      "difficulty": 2.9,
+      "points": 10,
+      "sources": ["copper", "cfr-133", "jlc-drains"],
+      "goal": "*The job card:* Between the fittings, you see 16 7/8 inches of the pipe on the street side, and 8 1/4 inches of the pipe on the pump side. Each one goes 1 inch into a fitting at each end. The line has to hold 60 psi for ten minutes. The drain is 2 inches wide, and has to fall 1/4 inch on each foot.\n\nProtect yourself. Cut and smooth the pipe on the street side first, then the other one. Set both to go in all the way, and join them with the coupling. Open the valve, measure, and close it again. Then set the drain, and prove its fall.\n\nTo pass, cut both pipes to the right length, and show that the line holds the pressure. Wear safety glasses, and smooth both cut edges. Set both pipes to go in all the way before the water comes on, and leave the valve closed.",
+      "materials": [
+        {
+          "id": "street-piece",
+          "name": "Pipe on the street side",
+          "equipment": "water-pipe",
+          "values": {
+            "length": 24
+          }
+        },
+        {
+          "id": "pump-piece",
+          "name": "Pipe on the pump side",
+          "equipment": "water-pipe",
+          "values": {
+            "length": 24
+          }
+        },
+        {
+          "id": "coupling",
+          "name": "Coupling",
+          "equipment": "pipe-fitting"
+        },
+        {
+          "id": "glasses",
+          "name": "Safety glasses",
+          "equipment": "safety-glasses"
+        },
+        {
+          "id": "tape",
+          "name": "Tape measure",
+          "equipment": "tape-measure"
+        },
+        {
+          "id": "cutter",
+          "name": "Pipe cutter",
+          "equipment": "pipe-cutter"
+        },
+        {
+          "id": "cone",
+          "name": "Reamer",
+          "equipment": "reamer"
+        },
+        {
+          "id": "dial",
+          "name": "Pressure gauge",
+          "equipment": "pressure-gauge"
+        },
+        {
+          "id": "bubble",
+          "name": "Level",
+          "equipment": "spirit-level"
+        },
+        {
+          "id": "wall-board",
+          "name": "Test wall",
+          "equipment": "test-rig"
+        },
+        {
+          "id": "red-valve",
+          "name": "Water valve",
+          "equipment": "water-valve"
+        },
+        {
+          "id": "waste-pipe",
+          "name": "Drain pipe",
+          "equipment": "drain-pipe"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-cut",
+          "title": "Cut both pipes",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-glasses",
+              "instruction": "Protect your eyes.",
+              "action": "wear",
+              "target": "glasses",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-street-set",
+              "instruction": "Set the cut on the pipe on the street side.",
+              "action": "set",
+              "target": "street-piece",
+              "check": {
+                "type": "range",
+                "property": "cut-at",
+                "min": 18.875,
+                "max": 18.875,
+                "unit": "in"
+              },
+              "feedback": "How much is hidden at both ends together?"
+            },
+            {
+              "id": "t-street-cut",
+              "instruction": "Cut the pipe on the street side.",
+              "action": "use",
+              "target": "street-piece",
+              "with": "cutter",
+              "check": {
+                "type": "range",
+                "property": "length",
+                "min": 18.875,
+                "max": 18.875,
+                "unit": "in"
+              },
+              "feedback": "It has another length than planned. Look where the cutter was set."
+            },
+            {
+              "id": "t-street-smooth",
+              "instruction": "Make the pipe on the street side safe for the coupling.",
+              "action": "use",
+              "target": "street-piece",
+              "with": "cone",
+              "check": {
+                "type": "equals",
+                "property": "sharp",
+                "value": false
+              },
+              "feedback": "The edge is still sharp.",
+              "critical": true
+            },
+            {
+              "id": "t-pump-set",
+              "instruction": "Set the cut on the pipe on the pump side.",
+              "action": "set",
+              "target": "pump-piece",
+              "check": {
+                "type": "range",
+                "property": "cut-at",
+                "min": 10.25,
+                "max": 10.25,
+                "unit": "in"
+              },
+              "feedback": "How much is hidden at both ends together?"
+            },
+            {
+              "id": "t-pump-cut",
+              "instruction": "Cut the pipe on the pump side.",
+              "action": "use",
+              "target": "pump-piece",
+              "with": "cutter",
+              "check": {
+                "type": "range",
+                "property": "length",
+                "min": 10.25,
+                "max": 10.25,
+                "unit": "in"
+              },
+              "feedback": "It has another length than planned. Look where the cutter was set."
+            },
+            {
+              "id": "t-pump-smooth",
+              "instruction": "Make the pipe on the pump side safe for the coupling.",
+              "action": "use",
+              "target": "pump-piece",
+              "with": "cone",
+              "check": {
+                "type": "equals",
+                "property": "sharp",
+                "value": false
+              },
+              "feedback": "The edge is still sharp.",
+              "critical": true
+            }
+          ]
+        },
+        {
+          "id": "t-join",
+          "title": "Join and test",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-push-street",
+              "instruction": "Set the pipe on the street side to go in all the way.",
+              "action": "set",
+              "target": "street-piece",
+              "check": {
+                "type": "range",
+                "property": "push-in",
+                "min": 1,
+                "max": 1,
+                "unit": "in"
+              },
+              "feedback": "It has to go in 1 inch.",
+              "stays": true
+            },
+            {
+              "id": "t-push-pump",
+              "instruction": "Set the pipe on the pump side to go in all the way.",
+              "action": "set",
+              "target": "pump-piece",
+              "check": {
+                "type": "range",
+                "property": "push-in",
+                "min": 1,
+                "max": 1,
+                "unit": "in"
+              },
+              "feedback": "It has to go in 1 inch.",
+              "stays": true
+            },
+            {
+              "id": "t-join-street",
+              "instruction": "Put the pipe on the street side on the test wall.",
+              "action": "connect",
+              "target": "street-piece",
+              "to": "wall-board",
+              "check": {
+                "type": "done"
+              },
+              "stays": true
+            },
+            {
+              "id": "t-join-pump",
+              "instruction": "Put the pipe on the pump side on the test wall.",
+              "action": "connect",
+              "target": "pump-piece",
+              "to": "wall-board",
+              "check": {
+                "type": "done"
+              },
+              "stays": true
+            },
+            {
+              "id": "t-join-coupling",
+              "instruction": "Join both with the coupling.",
+              "action": "connect",
+              "target": "coupling",
+              "to": "wall-board",
+              "check": {
+                "type": "done"
+              },
+              "stays": true
+            },
+            {
+              "id": "t-open-valve",
+              "instruction": "Open the water valve, and look at the joint.",
+              "action": "switch-on",
+              "target": "red-valve",
+              "check": {
+                "type": "equals",
+                "property": "leak",
+                "value": "none"
+              },
+              "feedback": "Water comes out. Close the valve, and look at both pipes."
+            },
+            {
+              "id": "t-read-gauge",
+              "instruction": "Show that the line, cut to the right lengths, holds the pressure for ten minutes.",
+              "action": "measure",
+              "target": "wall-board",
+              "with": "dial",
+              "check": {
+                "type": "range",
+                "property": "pressure-after",
+                "min": 60,
+                "max": 60,
+                "unit": "psi"
+              },
+              "feedback": "Both pipes need the length of the card and a smooth edge. They go in all the way, and the valve is open while you measure. Then the pressure stays at 60 psi.",
+              "given": [
+                {
+                  "target": "red-valve",
+                  "check": {
+                    "type": "equals",
+                    "property": "on",
+                    "value": true
+                  },
+                  "feedback": "The valve is closed, so no water presses on the pipes. Open the valve, and measure again."
+                },
+                {
+                  "target": "street-piece",
+                  "check": {
+                    "type": "range",
+                    "property": "length",
+                    "min": 18.875,
+                    "max": 18.875,
+                    "unit": "in"
+                  },
+                  "feedback": "The pipe on the street side does not have the length of the job card. Start again with new pipes."
+                },
+                {
+                  "target": "pump-piece",
+                  "check": {
+                    "type": "range",
+                    "property": "length",
+                    "min": 10.25,
+                    "max": 10.25,
+                    "unit": "in"
+                  },
+                  "feedback": "The pipe on the pump side does not have the length of the job card. Start again with new pipes."
+                }
+              ],
+              "critical": true,
+              "until": ["street-piece", "pump-piece", "coupling"],
+              "stays": true
+            },
+            {
+              "id": "t-close-valve",
+              "instruction": "Close the water valve.",
+              "action": "switch-off",
+              "target": "red-valve",
+              "check": {
+                "type": "done"
+              },
+              "stays": true,
+              "critical": true
+            }
+          ]
+        },
+        {
+          "id": "t-drain",
+          "title": "The drain",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-fall",
+              "instruction": "Set the fall.",
+              "action": "set",
+              "target": "waste-pipe",
+              "check": {
+                "type": "range",
+                "property": "fall",
+                "min": 0.25,
+                "max": 0.25,
+                "unit": "in"
+              },
+              "feedback": "Read the job card."
+            },
+            {
+              "id": "t-level",
+              "instruction": "Prove the fall.",
+              "action": "measure",
+              "target": "waste-pipe",
+              "with": "bubble",
+              "check": {
+                "type": "range",
+                "property": "fall",
+                "min": 0.25,
+                "max": 0.25,
+                "unit": "in"
+              },
+              "feedback": "It should show 1/4 inch on each foot."
+            }
+          ]
+        }
+      ],
+      "hazards": [
+        {
+          "id": "no-glasses-1",
+          "name": "Cutting a pipe without safety glasses",
+          "severity": "danger",
+          "teaching": "Bits of metal can fly off when you cut and smooth a pipe. Put on your safety glasses first, and keep them on.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-glasses",
+            "before": "t-street-cut"
+          },
+          "sources": ["cfr-133"]
+        },
+        {
+          "id": "no-glasses-2",
+          "name": "Smoothing a pipe without safety glasses",
+          "severity": "danger",
+          "critical": true,
+          "teaching": "Bits of metal can fly off when you cut and smooth a pipe. Put on your safety glasses first, and keep them on.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-glasses",
+            "before": "t-street-smooth"
+          },
+          "sources": ["cfr-133"]
+        },
+        {
+          "id": "no-glasses-3",
+          "name": "Cutting a pipe without safety glasses",
+          "severity": "danger",
+          "teaching": "Bits of metal can fly off when you cut and smooth a pipe. Put on your safety glasses first, and keep them on.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-glasses",
+            "before": "t-pump-cut"
+          },
+          "sources": ["cfr-133"]
+        },
+        {
+          "id": "no-glasses-4",
+          "name": "Smoothing a pipe without safety glasses",
+          "severity": "danger",
+          "critical": true,
+          "teaching": "Bits of metal can fly off when you cut and smooth a pipe. Put on your safety glasses first, and keep them on.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-glasses",
+            "before": "t-pump-smooth"
+          },
+          "sources": ["cfr-133"]
+        },
+        {
+          "id": "sharp-edge-1",
+          "name": "Joining a pipe with a sharp edge",
+          "severity": "caution",
+          "teaching": "A fresh cut is sharp. It can cut your hand, and the rubber ring in the coupling. Smooth it first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-street-smooth",
+            "before": "t-join-street"
+          },
+          "sources": ["copper"]
+        },
+        {
+          "id": "sharp-edge-2",
+          "name": "Joining a pipe with a sharp edge",
+          "severity": "caution",
+          "teaching": "A fresh cut is sharp. It can cut your hand, and the rubber ring in the coupling. Smooth it first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-pump-smooth",
+            "before": "t-join-pump"
+          },
+          "sources": ["copper"]
+        },
+        {
+          "id": "not-in-1",
+          "name": "Water on before a pipe is in all the way",
+          "severity": "danger",
+          "critical": true,
+          "teaching": "A pipe that is not at the stop can slip out under pressure. Set both pipes to go in all the way first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-push-street",
+            "before": "t-open-valve"
+          },
+          "sources": ["copper"]
+        },
+        {
+          "id": "not-in-2",
+          "name": "Water on before a pipe is in all the way",
+          "severity": "danger",
+          "critical": true,
+          "teaching": "A pipe that is not at the stop can slip out under pressure. Set both pipes to go in all the way first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-push-pump",
+            "before": "t-open-valve"
+          },
+          "sources": ["copper"]
+        }
+      ]
+    },
+    {
+      "id": "check-model-task",
+      "type": "task",
+      "skills": ["practical.pipe-systems.backflow"],
+      "prompt": "Show what happens when the street loses its pressure, with no hints.",
+      "explanation": "The diaphragm feels the pressure of the street. When it is gone, the relief valve opens, and the zone runs empty.",
+      "difficulty": 3.2,
+      "points": 3,
+      "sources": ["epa", "usc"],
+      "goal": "Set the view of the model to cut open. Look closely at the soft part that feels the pressure of the street, and holds the relief valve shut. Last, set the step in which the street has no pressure.",
+      "materials": [
+        {
+          "id": "show",
+          "name": "Backflow preventer with pump",
+          "equipment": "study-model",
+          "model": "backflow-pump"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-guard",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "p-view",
+              "instruction": "Set the view to cut open.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of the settings."
+            },
+            {
+              "id": "p-skin",
+              "instruction": "Look closely at the part that feels the pressure of the street.",
+              "action": "inspect",
+              "target": "show-diaphragm",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which part does the thin pipe from the street lead to?",
+              "find": true
+            },
+            {
+              "id": "p-burst",
+              "instruction": "Set the step in which the street has no pressure.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "In which step does the first gauge show 0?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

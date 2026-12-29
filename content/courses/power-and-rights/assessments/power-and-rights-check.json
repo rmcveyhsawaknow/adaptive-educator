@@ -84,7 +84,7 @@
         },
         {
           "id": "b",
-          "text": "An agency may not spend any money.",
+          "text": "An agency can’t spend money.",
           "feedback": "It may, for what Congress has approved."
         },
         {
@@ -165,40 +165,45 @@
     },
     {
       "id": "check-duty",
-      "type": "choice",
+      "type": "multi",
       "skills": ["social-studies.civics.citizen-roles"],
-      "prompt": "Which of these is a *duty*, and not only a right?",
+      "prompt": "Which of these are *duties*, and not only rights? Pick every right answer.",
       "options": [
         {
           "id": "a",
-          "text": "to sign a petition",
-          "feedback": "You may do this, but you do not have to."
+          "text": "to sign a petition for a new park",
+          "feedback": "You may do this, but no one can make you."
         },
         {
           "id": "b",
-          "text": "to speak at a town meeting",
-          "feedback": "You may do this, but you do not have to."
+          "text": "to pay taxes"
         },
         {
           "id": "c",
-          "text": "to pay taxes"
+          "text": "to speak at a town meeting",
+          "feedback": "You may do this, but no one can make you."
+        },
+        {
+          "id": "d",
+          "text": "to obey the law, even one you do not like"
         }
       ],
-      "answer": "c",
       "hints": [
         {
-          "text": "Which one can you be punished for if you do not do it?",
+          "text": "What must you do, even if you do not want to?",
           "cost": 0.25
         }
       ],
-      "explanation": "If you do not pay the taxes that you owe, you can be punished.",
-      "difficulty": 0.45
+      "explanation": "The law says that people have to pay taxes and to obey the law. They may still speak up against a law. The other two are rights.",
+      "difficulty": 0.45,
+      "answers": ["b", "d"],
+      "sources": ["uscis"]
     },
     {
       "id": "check-jury-role",
       "type": "choice",
       "skills": ["social-studies.civics.citizen-roles"],
-      "prompt": "In a trial, two witnesses tell different stories. Whose job is it to decide whom to believe?",
+      "prompt": "In a jury trial, two witnesses tell different stories. Whose job is it to decide whom to believe?",
       "options": [
         {
           "id": "a",
@@ -206,7 +211,7 @@
         },
         {
           "id": "b",
-          "text": "the judge",
+          "text": "a judge",
           "feedback": "In a jury trial, the judge explains the law."
         },
         {
@@ -340,8 +345,8 @@
         },
         {
           "id": "c",
-          "text": "the right to a lawyer",
-          "feedback": "No one is on trial here."
+          "text": "free speech",
+          "feedback": "Free speech is about what people may say. Is anybody kept from speaking here?"
         }
       ],
       "answer": "b",
@@ -562,7 +567,7 @@
         },
         {
           "id": "c",
-          "text": "nothing, because the law was enough",
+          "text": "nothing more",
           "feedback": "Could they all vote?"
         }
       ],
@@ -749,7 +754,7 @@
         },
         {
           "id": "b",
-          "text": "Only the president may order a tax.",
+          "text": "Only the president may do it.",
           "feedback": "States can have taxes of their own. Who makes state laws?"
         },
         {
@@ -798,6 +803,38 @@
       ],
       "explanation": "A constitution works only if courts, voters and the press can make leaders keep to it.",
       "difficulty": 1.85
+    }
+  ],
+  "parts": [
+    {
+      "id": "branches",
+      "title": "The three branches",
+      "domains": ["social-studies.civics.branches"],
+      "floor": 0.15
+    },
+    {
+      "id": "citizen-roles",
+      "title": "Roles of citizens",
+      "domains": ["social-studies.civics.citizen-roles"],
+      "floor": 0.15
+    },
+    {
+      "id": "founding-principles",
+      "title": "Founding ideas",
+      "domains": ["social-studies.civics.founding-principles"],
+      "floor": 0.15
+    },
+    {
+      "id": "win-rights",
+      "title": "How rights are won",
+      "domains": ["social-studies.civics.win-rights"],
+      "floor": 0.15
+    },
+    {
+      "id": "compare-governments",
+      "title": "Kinds of government",
+      "domains": ["social-studies.civics.compare-governments"],
+      "floor": 0.15
     }
   ]
 }

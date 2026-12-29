@@ -1,0 +1,399 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-the-force-changes",
+  "title": "When the force changes",
+  "summary": "Turn Newton’s second law into an equation for the speed, and solve it in small steps.",
+  "skills": ["science.physics.work-energy", "science.physics.motion-calculus"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-circle",
+        "type": "numeric",
+        "skills": ["science.physics.motion-calculus"],
+        "prompt": "A stone on a string goes around a circle with a radius of 0.5 m at 3 m/s. How large is its acceleration, in m/s²?",
+        "answer": 18,
+        "unit": "m/s²",
+        "hints": [
+          {
+            "text": "Which formula has the square of the speed in it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3² ÷ 0.5 = 18.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 6,
+            "feedback": "Square the speed first."
+          },
+          {
+            "answer": 4.5,
+            "feedback": "Divide by the radius. Do not multiply."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-circle-easy",
+          "type": "choice",
+          "skills": ["science.physics.motion-calculus"],
+          "prompt": "A ball rolls off a table. What happens to its speed *across* while it falls, without air?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It stays the same."
+            },
+            {
+              "id": "b",
+              "text": "It grows, because gravity pulls.",
+              "feedback": "Gravity has no part across."
+            },
+            {
+              "id": "c",
+              "text": "It gets smaller, until the ball falls straight down.",
+              "feedback": "Nothing slows it across."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which force acts across?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There is no force across, and so no acceleration.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "recall-circle-hard",
+          "type": "numeric",
+          "skills": ["science.physics.motion-calculus"],
+          "prompt": "A wheel turns with 4 radians in a second. How large is the acceleration of a point 0.5 m from the axis, in m/s²?",
+          "answer": 8,
+          "unit": "m/s²",
+          "hints": [
+            {
+              "text": "Use the form with ω.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "ω² · r = 16 × 0.5 = 8.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "This is the speed, ω · r."
+            },
+            {
+              "answer": 32,
+              "feedback": "Multiply 16 by 0.5."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Falling, but not faster",
+      "body": "A skydiver steps out of a plane. For the first second, they fall almost like a stone. After about 15 seconds, they hardly get any faster, though gravity still pulls with all its strength. What has changed?"
+    },
+    {
+      "id": "newton",
+      "type": "text",
+      "title": "From forces to motion",
+      "body": "Newton’s second law: $F = m \\cdot a$, where *F* is the sum of all forces, with their directions. It is called the **net force**. Draw the thing on its own, with an arrow for each force on it. This is a **free-body diagram**. Add the forces in each direction. Then divide by the mass, and you have the acceleration. From there on, you know the way: areas give speed and place.",
+      "sources": ["second-law"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A rope pulls a sled of 40 kg over level snow with 120 N. Sliding friction is 0.10 times the force of the ground. What is the acceleration?",
+      "work": [
+        "*Up and down:* the sled does not rise or sink. So the ground pushes up with the weight: 40 × 9.8 = 392 N.",
+        "*Friction:* 0.10 × 392 = 39.2 N, against the motion.",
+        "*Along the ground:* 120 − 39.2 = 80.8 N.",
+        "80.8 ÷ 40 = 2.02."
+      ],
+      "answer": "About 2.0 m/s².",
+      "sources": ["second-law"]
+    },
+    {
+      "id": "fall",
+      "type": "image",
+      "title": "Drag catches up",
+      "image": {
+        "src": "media/fall-speed.svg",
+        "alt": "A curve of speed over 20 s. It rises steeply at first, then bends, and comes close to a dashed line at 56 m/s."
+      },
+      "body": "Drag, the push of the air, grows with the *square* of the speed. So the faster you fall, the more it holds you back. At some speed, drag is as large as the weight. Then the acceleration is 0. This is the **terminal speed**. The picture is for a made-up skydiver of 80 kg.",
+      "sources": ["falling"]
+    },
+    {
+      "id": "drag-math",
+      "type": "math",
+      "title": "An equation for the speed",
+      "tex": "m\\frac{dv}{dt} = mg - kv^2",
+      "spoken": "m times the derivative of v equals m g minus k times v squared.",
+      "body": "Newton’s law has turned into an equation in which *v* and its derivative both appear. It is a **differential equation**. The number *k* stands for the shape, the size and the air. For the terminal speed, set $\\frac{dv}{dt} = 0$. So $kv^2 = mg$.",
+      "sources": ["falling", "second-law"]
+    },
+    {
+      "id": "worked-drag",
+      "type": "example",
+      "problem": "For our skydiver, *k* is 0.25 kg/m and the mass 80 kg. Find the terminal speed. How large is the acceleration at half this speed?",
+      "work": [
+        "*Weight:* 80 × 9.8 = 784 N.",
+        "*Terminal speed:* $v = \\sqrt{\\frac{784}{0.25}} = \\sqrt{3136} = 56$.",
+        "*At half, 28 m/s,* drag is only a quarter: 0.25 × 784 = 196 N.",
+        "*Acceleration:* (784 − 196) ÷ 80 = 7.35."
+      ],
+      "answer": "56 m/s. At half of it, the acceleration is still 7.35 m/s²."
+    },
+    {
+      "id": "drag-check",
+      "type": "check",
+      "item": {
+        "id": "drag-now",
+        "type": "numeric",
+        "skills": ["science.physics.work-energy"],
+        "prompt": "A sack of 50 kg falls. At the moment, drag is 190 N. How large is its acceleration, in m/s²? Take 9.8 m/s² for gravity.",
+        "answer": 6,
+        "unit": "m/s²",
+        "hints": [
+          {
+            "text": "What is the net force?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Weight 490 N. (490 − 190) ÷ 50 = 6.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 9.8,
+            "feedback": "This would be without drag."
+          },
+          {
+            "answer": 3.8,
+            "feedback": "This is only drag ÷ mass. Start with the weight."
+          },
+          {
+            "answer": 13.6,
+            "feedback": "Drag points up. Subtract it."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "drag-easy",
+          "type": "choice",
+          "skills": ["science.physics.work-energy"],
+          "prompt": "A skydiver falls at a steady 56 m/s. How large is the net force on them?",
+          "options": [
+            {
+              "id": "a",
+              "text": "as large as the weight",
+              "feedback": "Drag acts as well, and points up."
+            },
+            {
+              "id": "b",
+              "text": "larger than the weight",
+              "feedback": "Then they would get faster than in free fall."
+            },
+            {
+              "id": "c",
+              "text": "0"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does a steady speed say about the acceleration?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The speed does not change, so the acceleration is 0. Drag and weight cancel.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "drag-hard",
+          "type": "choice",
+          "skills": ["science.physics.work-energy"],
+          "prompt": "Two balls have the same size and shape. One has 4 times the mass of the other. How do their terminal speeds compare?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The heavy one’s is 4 times as high.",
+              "feedback": "Drag goes with the *square* of the speed."
+            },
+            {
+              "id": "b",
+              "text": "The heavy one’s is twice as high."
+            },
+            {
+              "id": "c",
+              "text": "They are the same, because all things fall equally fast.",
+              "feedback": "This is true only without air."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which speed gives 4 times the drag?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "kv² = mg. With 4 times the mass, v² is 4 times as large. So v is twice as large.",
+          "difficulty": 2.9
+        }
+      ]
+    },
+    {
+      "id": "small-steps",
+      "type": "text",
+      "title": "Solve it in small steps",
+      "body": "Often, no formula solves the equation. Then a computer goes in small steps. It takes the speed now, and works out the forces and the acceleration. It lets this acceleration act for a very short time, Δt. Then it starts again with the new speed:\n\nnew speed = old speed + acceleration × Δt\n\nThe shorter the steps, the better the result. Weather models, games and flight programs all work in small steps like this."
+    },
+    {
+      "id": "step-check",
+      "type": "check",
+      "item": {
+        "id": "step-now",
+        "type": "numeric",
+        "skills": ["science.physics.work-energy"],
+        "prompt": "A ball falls with $a = 9.8 - 0.05v^2$, in m/s². Now its speed is 10 m/s. What is it after *one* step of 0.1 s, in m/s?",
+        "answer": 10.48,
+        "unit": "m/s",
+        "hints": [
+          {
+            "text": "Work out a for 10 m/s first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "a = 9.8 − 0.05 × 100 = 4.8. The new speed is 10 + 4.8 × 0.1 = 10.48.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 10.98,
+            "feedback": "You left out the drag."
+          },
+          {
+            "answer": 14.8,
+            "feedback": "This would be a step of 1 s."
+          },
+          {
+            "answer": 0.48,
+            "feedback": "This is only the change. Add the old speed."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "step-easy",
+          "type": "choice",
+          "skills": ["science.physics.work-energy"],
+          "prompt": "A computer works out a fall in steps of 1 s. How can you make its result better?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Take longer steps.",
+              "feedback": "In a long step, the drag changes too much."
+            },
+            {
+              "id": "b",
+              "text": "Take shorter steps."
+            },
+            {
+              "id": "c",
+              "text": "Leave out the drag.",
+              "feedback": "Then the program answers another question."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the program leave unchanged during a step?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In each step, the acceleration is taken as steady. In a short step, this is nearly true.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "step-hard",
+          "type": "numeric",
+          "skills": ["science.physics.work-energy"],
+          "prompt": "A ball starts from rest with $a = 10 - v$, in m/s². Take *two* steps of 0.5 s. What is the speed, in m/s?",
+          "answer": 7.5,
+          "unit": "m/s",
+          "hints": [
+            {
+              "text": "Work out a again after the first step.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "First step: a = 10, so v = 5. Second step: a = 10 − 5 = 5, so v = 5 + 2.5 = 7.5.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "The acceleration changes after the first step."
+            },
+            {
+              "answer": 5,
+              "feedback": "This is after one step."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-if",
+      "type": "check",
+      "title": "What if?",
+      "item": {
+        "id": "open-chute",
+        "type": "choice",
+        "skills": ["science.physics.work-energy"],
+        "prompt": "A skydiver falls at a steady 56 m/s. What if the parachute opens now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The skydiver moves up for a moment.",
+            "feedback": "They get slower. But they still move down."
+          },
+          {
+            "id": "b",
+            "text": "The speed stays the same, because the weight stays the same.",
+            "feedback": "The drag has changed."
+          },
+          {
+            "id": "c",
+            "text": "Drag is larger than the weight, so the fall gets slower."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which of the two forces changes when the chute opens?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The net force points up now. The speed falls, and drag with it, until both forces are equal again. This is a new, much lower terminal speed.",
+        "difficulty": 2.4,
+        "sources": ["falling"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Divide the net force by the mass. This gives the acceleration.\n- When a force depends on the speed, you get a differential equation.\n- At the terminal speed, drag and weight cancel.\n- Small steps solve almost any such equation."
+    }
+  ]
+}

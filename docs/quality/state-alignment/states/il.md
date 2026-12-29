@@ -1,0 +1,92 @@
+# Illinois
+
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Illinois. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+
+Department of education: [Illinois State Board of Education](https://www.isbe.net/), checked 2026-12-28.
+
+## What our courses cover
+
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
+
+| Subject        | Grades | Today           | With all courses |
+| -------------- | ------ | --------------- | ---------------- |
+| Math           | K-2    | 21 + 43 of 77   | 21 + 43 of 77    |
+| Math           | 3-5    | 61 + 52 of 114  | 61 + 52 of 114   |
+| Math           | 6-8    | 73 + 53 of 126  | 73 + 53 of 126   |
+| Math           | 9-12   | 23 + 75 of 192  | 23 + 75 of 192   |
+| English        | K-2    | 30 + 62 of 224  | 30 + 62 of 224   |
+| English        | 3-5    | 47 + 114 of 262 | 47 + 114 of 262  |
+| English        | 6-8    | 81 + 87 of 273  | 81 + 87 of 273   |
+| English        | 9-12   | 11 + 44 of 228  | 33 + 54 of 228   |
+| Science        | K-2    | 0 + 9 of 118    | 0 + 9 of 118     |
+| Science        | 3-5    | 24 + 21 of 161  | 24 + 21 of 161   |
+| Science        | 6-8    | 21 + 34 of 226  | 28 + 31 of 226   |
+| Science        | 9-12   | 10 + 38 of 249  | 10 + 39 of 249   |
+| Social studies | K-2    | 7 + 10 of 37    | 7 + 10 of 37     |
+| Social studies | 3-5    | 8 + 25 of 51    | 8 + 25 of 51     |
+| Social studies | 6-8    | 3 + 33 of 71    | 3 + 33 of 71     |
+| Social studies | 9-12   | 3 + 24 of 106   | 3 + 24 of 106    |
+
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Illinois. What they found stands in the result of each course.
+
+## Standards
+
+| Subject                        | Document                                                                                                                                                                                                                                           | Checked    |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Math                           | [Illinois Learning Standards for Mathematics](https://www.isbe.net/Pages/Standards-Courses.aspx). Kindergarten to grade 12. The same as: ccss-math. Adopted in 2010. Schools have used it since fall 2013. A code looks like this: 1.OA.6          | 2026-12-28 |
+| English                        | [Illinois Learning Standards for English Language Arts](https://www.isbe.net/Pages/Standards-Courses.aspx). Kindergarten to grade 12. The same as: ccss-ela. Adopted in 2010. Schools have used it since fall 2013. A code looks like this: RI.4.3 | 2026-12-28 |
+| Science                        | [Illinois Learning Standards for Science](https://www.isbe.net/Pages/Science-Standards.aspx). Kindergarten to grade 12. The same as: ngss. Adopted in 2014. Schools have used it since fall 2016. A code looks like this: K-PS2-1                  | 2026-12-28 |
+| Social studies                 | [Illinois Learning Standards for Social Science](https://www.isbe.net/Pages/Social-Science-Standards.aspx). Kindergarten to grade 12. Adopted in 2021. Schools have used it since fall 2022. A code looks like this: SS.K-2.IS.1                   | 2026-12-28 |
+| Arts                           | [Illinois Arts Learning Standards](https://www.isbe.net/Pages/Standards-Courses.aspx). Kindergarten to grade 12. Adopted in 2016. Schools have used it since fall 2018. A code looks like this: MU:Cr1.1.1                                         | 2026-12-28 |
+| Computing                      | [Illinois Computer Science Standards](https://www.isbe.net/Pages/Standards-Courses.aspx). Kindergarten to grade 12. Based on: csta and K-12 Computer Science Framework. The state made changes. A code looks like this: K-2.CS.1                   | 2026-12-28 |
+| Career and technical education | We looked and found no answer.                                                                                                                                                                                                                     | 2026-12-28 |
+
+## Tests
+
+| Test                                                                                             | Who takes it                               | School year | Checked    |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------ | ----------- | ---------- |
+| [Kindergarten Individual Development Survey (KIDS)](https://www.isbe.net/KIDS)                   | English and Math: kindergarten             | 2026-27     | 2026-12-28 |
+| [Illinois Assessment of Readiness (IAR), English Language Arts](https://www.isbe.net/iar)        | English: grades 3 to 8                     | 2026-27     | 2026-12-28 |
+| [Illinois Assessment of Readiness (IAR), Mathematics](https://www.isbe.net/iar)                  | Math: grades 3 to 8                        | 2026-27     | 2026-12-28 |
+| [Illinois Science Assessment (ISA)](https://www.isbe.net/Pages/Illinois-Science-Assessment.aspx) | Science: grades 5 and 8                    | 2026-27     | 2026-12-28 |
+| [PreACT 9 Secure and PreACT Secure](https://www.isbe.net/Pages/HS-Assessment.aspx)               | English, Math and Science: grades 9 and 10 | 2026-27     | 2026-12-28 |
+| [ACT + Science + Writing](https://www.isbe.net/Pages/HS-Assessment.aspx)                         | English, Math and Science: grade 11        | 2026-27     | 2026-12-28 |
+
+## Diploma
+
+### Illinois graduation requirements, students entering grade 9 from 2024-25 to 2027-28
+
+Read on [the state’s page](https://www.isbe.net/Documents/grad_require.pdf), 2026-12-28. First class: 2028. Total: 16 years. A test has to be passed. Every student has to pass an examination on American patriotism, the principles of the US and Illinois constitutions, the flag and voting. Students also have to take the state's final high school test, the ACT, unless they are exempt.
+
+| Subject                                                  | Amount in years | Note                                                                                                                                         |
+| -------------------------------------------------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| English                                                  | 4               |                                                                                                                                              |
+| Math                                                     | 3               | One year of Algebra I and one year with geometry content. Advanced Placement computer science can count.                                     |
+| Science                                                  | 2               | Laboratory science. The state does not say which science.                                                                                    |
+| Social studies                                           | 2               | One year of US history, or US history with American government, and one semester of civics.                                                  |
+| Arts, Languages, Career and technical education or Other | 1               | The student chooses one: art, music, a world language (American Sign Language counts), career and technical education, or speech and debate. |
+
+- One year of a course that teaches computer literacy. It may be part of another required course.
+- Two years of courses with a lot of writing, one of them in English. They may count toward other requirements.
+- Consumer education, which covers handling money: nine weeks or the same amount of time, in any of grades 9 to 12. It may be part of another course.
+- One semester of health education, and physical education at least three days a week. Some students can be excused from physical education.
+- Every student files an application for federal or state student aid, or a form to opt out.
+
+### Illinois graduation requirements, students entering grade 9 in 2028-29 or later
+
+Read on [the state’s page](https://www.isbe.net/Documents/grad_require.pdf), 2026-12-28. First class: 2032. Total: 16 years. A test has to be passed. Every student has to pass an examination on American patriotism, the principles of the US and Illinois constitutions, the flag and voting. Students also have to take the state's final high school test, the ACT, unless they are exempt.
+
+| Subject                                                  | Amount in years | Note                                                                                                                                         |
+| -------------------------------------------------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| English                                                  | 4               |                                                                                                                                              |
+| Math                                                     | 3               | One year of Algebra I and one year with geometry content. Advanced Placement computer science can count.                                     |
+| Science                                                  | 2               | Laboratory science. The state does not say which science.                                                                                    |
+| Social studies                                           | 2               | One year of US history, or US history with American government, and one semester of civics.                                                  |
+| Languages or Career and technical education              | 2               | Two years of a world language (American Sign Language counts) or two years of approved career and technical education.                       |
+| Arts, Languages, Career and technical education or Other | 1               | The student chooses one: art, music, a world language (American Sign Language counts), career and technical education, or speech and debate. |
+
+- One year of a course that teaches computer literacy. It may be part of another required course.
+- Two years of courses with a lot of writing, one of them in English. They may count toward other requirements.
+- Consumer education, which covers handling money: nine weeks or the same amount of time, in any of grades 9 to 12. It may be part of another course.
+- One semester of health education, and physical education at least three days a week. Some students can be excused from physical education.
+- Every student files an application for federal or state student aid, or a form to opt out.

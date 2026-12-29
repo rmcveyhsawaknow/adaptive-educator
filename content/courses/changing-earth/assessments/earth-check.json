@@ -1,13 +1,45 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "earth-check",
-  "minutes": 22,
+  "minutes": 24,
   "title": "Show what you can do",
-  "summary": "Seventeen questions and a task about climate, storms, erosion, the sky and far-away disasters.",
+  "summary": "Nineteen questions and a task about climate, storms, erosion, the sky and far-away disasters.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "climates",
+      "title": "Weather and climate",
+      "domains": ["science.earth.climates"],
+      "floor": 0.15
+    },
+    {
+      "id": "severe-weather",
+      "title": "Storms",
+      "domains": ["science.earth.severe-weather"],
+      "floor": 0.25
+    },
+    {
+      "id": "erosion",
+      "title": "Rock and soil",
+      "domains": ["science.earth.erosion"],
+      "floor": 0.15
+    },
+    {
+      "id": "earth-orbit",
+      "title": "Sun and stars",
+      "domains": ["science.earth.earth-orbit"],
+      "floor": 0.15
+    },
+    {
+      "id": "disasters",
+      "title": "Disasters far away",
+      "domains": ["geography.environment.disasters"],
+      "floor": 0.25
+    }
+  ],
   "items": [
     {
       "id": "check-kind",
@@ -39,6 +71,41 @@
       ],
       "explanation": "One morning is a short time. That is weather.",
       "difficulty": -1.8
+    },
+    {
+      "id": "check-climate-lines",
+      "type": "multi",
+      "skills": ["science.earth.climates"],
+      "prompt": "Which ones tell you about *climate*? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "July is usually the hottest month here."
+        },
+        {
+          "id": "b",
+          "text": "It will rain this afternoon.",
+          "feedback": "That is about one day. So it is weather."
+        },
+        {
+          "id": "c",
+          "text": "Most winters here are dry."
+        },
+        {
+          "id": "d",
+          "text": "Yesterday was colder than today.",
+          "feedback": "That compares two days. So it is weather."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Which ones tell about many years?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*Usually* and *most winters* tell about many years. That is climate.",
+      "difficulty": -1.1
     },
     {
       "id": "check-hill-town",
@@ -74,6 +141,41 @@
       ],
       "explanation": "It is mild in both months. But rain falls in July, and not in January.",
       "difficulty": -1.3
+    },
+    {
+      "id": "check-season-graph",
+      "type": "choice",
+      "skills": ["science.earth.climates"],
+      "prompt": "Usual temperatures in Pine Falls, a made-up town: winter 2 °C, spring 8 °C, summer 22 °C, fall 9 °C. Someone made this graph. What is wrong with it?",
+      "image": {
+        "src": "media/pine-falls.svg",
+        "alt": "A bar graph of temperature. Winter: a bar up to 12. Spring: up to 8. Summer: up to 22. Fall: up to 9."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Summer should not have the tallest bar.",
+          "feedback": "Summer has the largest number."
+        },
+        {
+          "id": "b",
+          "text": "Spring and fall should have the same bar.",
+          "feedback": "8 and 9 are close, but they are not the same."
+        },
+        {
+          "id": "c",
+          "text": "The bar for winter does not fit its number."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Compare each bar with its number.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Winter is 2 °C, but its bar goes up to 12. It should be the shortest bar.",
+      "difficulty": -0.3
     },
     {
       "id": "check-which-place",

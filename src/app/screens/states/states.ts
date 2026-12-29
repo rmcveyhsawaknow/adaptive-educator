@@ -11,6 +11,7 @@ import {
   amountInWords,
   AREA_NAMES,
   capital,
+  comparedOnly,
   COVERAGE_WORDS,
   coverageInWords,
   coverageWord,
@@ -116,12 +117,26 @@ function tableWord(
   band: GradeChoice,
 ): Child {
   const counts = fitting(entries, band)
-  if (entry.status === 'not-found') return wordOf([])
+  if (entry.status === 'not-found') return 'Not found'
   const documents =
     entry.status === 'found' ? entry.documents.filter(({ grades }) => fitsGrades(grades, band)) : []
   if (documents.length + counts.length === 0) return 'No state standards'
-  return wordOf(counts, gradesNotCompared(documents, counts, band).length === 0)
+  return wordOf(counts, gradesNotCompared(documents, comparedOnly(counts), band).length === 0)
 }
+
+/** Something in the state's standards was not compared with our courses yet. */
+const isUnfinished = ({ subjects }: StateCoverage, facts: StateFacts, grades: GradeChoice) =>
+  STATE_SUBJECTS.some((subject) => {
+    const entry = facts.standards[subject]
+    if (entry.status !== 'found') return false
+    const counts = fitting(subjects[subject], grades)
+    const { total, covered, part, missing } = sumCoverage(counts)
+    const documents = entry.documents.filter((document) => fitsGrades(document.grades, grades))
+    return (
+      total > covered + part + missing ||
+      gradesNotCompared(documents, comparedOnly(counts), grades).length > 0
+    )
+  })
 
 /** All subjects by grade band, for wide screens. The cards below it say the same, with more. */
 function coverageTable({ subjects }: StateCoverage, facts: StateFacts): HTMLElement {
@@ -227,7 +242,7 @@ function subjectCard(
   const documents = entry.documents.filter((document) => fitsGrades(document.grades, grades))
   if (documents.length + counts.length === 0)
     return opening(title, 'None for these grades', el('p', {}, 'We found standards for other grades only.'))
-  const left = gradesNotCompared(documents, counts, grades)
+  const left = gradesNotCompared(documents, comparedOnly(counts), grades)
   return opening(
     title,
     coverage
@@ -338,6 +353,13 @@ const factsOf = (facts: StateFacts & { coverage?: StateCoverage }, grades: Grade
     {},
     facts.coverage ? `How our courses fit ${facts.name}` : `What ${facts.name} asks students to learn`,
   ),
+  !!facts.coverage &&
+    isUnfinished(facts.coverage, facts, grades) &&
+    el(
+      'p',
+      {},
+      'We are still comparing our courses, one after another. Not checked means that we have not looked yet. It does not mean that a course is missing.',
+    ),
   !!facts.coverage && grades === 'all' && coverageTable(facts.coverage, facts),
   ...STATE_SUBJECTS.map((subject) => subjectCard(facts.name, subject, facts, grades, facts.coverage)),
   !!facts.coverage && whatWordsMean(),
@@ -468,7 +490,7 @@ export const states: ShowScreen = ({ content }) => {
       el(
         'p',
         {},
-        'For parents and teachers. See what your state asks students to learn, what it tests, and what it takes to graduate.',
+        'For parents and teachers. See what your state asks students to learn, how our courses fit, what the state tests, and what it takes to graduate.',
       ),
       el('div', { class: 'state-picks not-on-paper' }, state.element, grades.element),
       el('small', { class: 'not-on-paper' }, 'We do not save your choice or send it anywhere.'),

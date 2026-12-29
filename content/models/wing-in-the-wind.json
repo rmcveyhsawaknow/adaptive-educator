@@ -1,0 +1,297 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "wing-in-the-wind",
+  "name": "A wing in the wind tunnel",
+  "kind": "machine",
+  "summary": "A piece of a wing, 15 cm from front to back, stands on the balance of a wind tunnel. Threads of smoke show how the air goes around it, and where it breaks away.",
+  "cut": {
+    "axis": "z",
+    "at": -0.00035,
+    "keeps": -1,
+    "removes": "the front half, so that you see into the wing"
+  },
+  "groups": [
+    {
+      "id": "wing",
+      "name": "The wing"
+    },
+    {
+      "id": "tunnel",
+      "name": "The tunnel"
+    },
+    {
+      "id": "air",
+      "name": "The air"
+    },
+    {
+      "id": "force",
+      "name": "Forces"
+    }
+  ],
+  "parts": [
+    {
+      "id": "skin",
+      "name": "Skin",
+      "about": "The orange outside of the wing. It is round at the front and thin at the back. The top is more curved than the underside.",
+      "layer": "shell",
+      "group": "wing"
+    },
+    {
+      "id": "spar",
+      "name": "Spars",
+      "about": "Two gray walls inside the wing. They keep the skin in shape and carry the load.",
+      "layer": "inside",
+      "group": "wing",
+      "cut": true
+    },
+    {
+      "id": "holes",
+      "name": "Pressure holes",
+      "about": "Ten small dark dots in the skin: six on top and four below. At each of them, the pressure of the air is measured.",
+      "layer": "outside",
+      "group": "wing",
+      "sources": ["taps"],
+      "cut": true
+    },
+    {
+      "id": "tubes",
+      "name": "Tubes",
+      "about": "Thin tubes that lead from the holes out of the far end of the wing. Blue ones come from the top, and red ones from below.",
+      "layer": "inside",
+      "group": "wing",
+      "sources": ["taps"],
+      "cut": true
+    },
+    {
+      "id": "posts",
+      "name": "Posts",
+      "about": "Two flat posts that carry the wing. They go through the floor, down to the balance.",
+      "layer": "outside",
+      "group": "tunnel",
+      "sources": ["testing"],
+      "cut": true
+    },
+    {
+      "id": "balance",
+      "name": "Balance",
+      "about": "The yellow box below the floor. It measures how hard the air lifts the wing and pushes it back.",
+      "layer": "outside",
+      "group": "tunnel",
+      "sources": ["testing"]
+    },
+    {
+      "id": "floor",
+      "name": "Floor of the tunnel",
+      "about": "A dark plate. The walls and the roof of the tunnel are left out.",
+      "layer": "outside",
+      "group": "tunnel"
+    },
+    {
+      "id": "smoke",
+      "name": "Smoke",
+      "about": "Blue puffs that drift from left to right. Puffs that start together show how fast the air is on each way.",
+      "layer": "outside",
+      "group": "air",
+      "sources": ["testing"],
+      "cut": true
+    },
+    {
+      "id": "whirls",
+      "name": "Whirls",
+      "about": "Red puffs above and behind the wing. Here the air no longer follows the skin. It goes around in circles.",
+      "layer": "outside",
+      "group": "air",
+      "sources": ["tilt"],
+      "cut": true
+    },
+    {
+      "id": "lift",
+      "name": "Lift",
+      "about": "The green arrow. It is the part of the force that stands across the wind. The longer it is, the more lift there is.",
+      "layer": "outside",
+      "group": "force",
+      "sources": ["lift"]
+    },
+    {
+      "id": "drag",
+      "name": "Drag",
+      "about": "The purple arrow at the back. It is the part of the force that points with the wind.",
+      "layer": "outside",
+      "group": "force",
+      "sources": ["lift"]
+    },
+    {
+      "id": "pressures",
+      "name": "Pressure on the skin",
+      "about": "Small arrows. Blue ones point away: there, the pressure is lower than in the air far ahead of the wing. Orange ones push on the skin: there, it is higher.",
+      "layer": "outside",
+      "group": "force",
+      "sources": ["taps", "newton"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "on-the-balance",
+      "name": "On the balance",
+      "body": "The fan is off. The wing stands on two posts, and the balance feels each force on it. Tubes lead from small holes in the skin to instruments outside.",
+      "parts": ["skin", "spar", "holes", "tubes", "posts", "balance", "floor"],
+      "at": 0.05,
+      "sources": ["testing", "taps"]
+    },
+    {
+      "id": "four-degrees",
+      "name": "Four degrees",
+      "body": "The fan runs, and the wing is tilted a little. The smoke follows the skin on both sides. Look at the puffs above the wing: they run ahead of those below, and never meet them again. The purple arrow at the back is so short that you can hardly see it.",
+      "parts": ["skin", "smoke", "lift", "drag", "posts", "balance", "floor"],
+      "at": 0.2,
+      "sources": ["transit"]
+    },
+    {
+      "id": "ten-degrees",
+      "name": "Ten degrees",
+      "body": "The wing is tilted more, and the green arrow is twice as long. The air behind the wing is sent further down.",
+      "parts": ["skin", "smoke", "lift", "drag", "posts", "balance", "floor"],
+      "at": 0.425,
+      "sources": ["tilt"]
+    },
+    {
+      "id": "feel-the-pressure",
+      "name": "Feel the pressure",
+      "body": "The same ten degrees, without the smoke. Above, the pressure is lower than in the air far ahead, most of all near the front. Below, it is higher. The difference is the lift. The pressure is measured through the small holes in the skin.",
+      "parts": ["skin", "holes", "pressures", "posts", "balance", "floor"],
+      "at": 0.55,
+      "sources": ["taps", "newton"]
+    },
+    {
+      "id": "it-stalls",
+      "name": "It stalls",
+      "body": "At eighteen degrees, the air cannot follow the top any more. It breaks away and whirls. The lift has fallen, and the drag is almost eight times as large.",
+      "parts": ["skin", "smoke", "whirls", "lift", "drag", "posts", "balance", "floor"],
+      "at": 0.8,
+      "sources": ["tilt", "faa"]
+    }
+  ],
+  "speed": {
+    "from": 0.04,
+    "to": 0.04
+  },
+  "facts": [
+    {
+      "text": "One airliner model for wind tunnels has 291 pressure holes in its wings.",
+      "sources": ["crm"]
+    },
+    {
+      "text": "A wing can stall at any speed. What counts is its angle to the air.",
+      "sources": ["faa"]
+    },
+    {
+      "text": "The puffs above and below the wing do not meet again at its back. The idea that they must is wrong, but still very common.",
+      "sources": ["transit"]
+    }
+  ],
+  "simplifies": [
+    "At four and ten degrees, the flow is computed without friction. Close to a real skin, the air is slower.",
+    "The stalled flow is drawn by hand. Real whirls come and go, and never look the same twice.",
+    "The smoke is far slower than in a real tunnel. There, the air would cross this picture in about a hundredth of a second.",
+    "The drag arrow is drawn five times longer than the lift arrow for the same force. Otherwise, it would be too short to see.",
+    "The arrows for lift and drag show the values of the tunnel in our test hall. They are typical, but not of one real wing.",
+    "The smoke is shown in one sheet through the middle, and in one in front of the wing. In a real tunnel, threads of smoke come from a rake.",
+    "The smoke does not feel the posts, the floor or the ends of the wing.",
+    "A real model of this kind has more holes, and they are smaller. The tubes would be bundled.",
+    "The walls and the roof of the tunnel, the fan and the tilting gear are left out.",
+    "The blue and the red puffs are colored so that you can tell them apart. Real smoke is white everywhere."
+  ],
+  "sources": [
+    {
+      "id": "tilt",
+      "title": "Effects of Inclination on Lift",
+      "publisher": "National Aeronautics and Space Administration",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/effects-of-inclination-on-lift-interactive/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "For airfoils, the lift varies almost linearly for small angles of attack (within +/- 10 degrees).",
+        "The separation of the boundary layer explains why aircraft wings will abruptly lose lift at high inclination to the flow."
+      ]
+    },
+    {
+      "id": "transit",
+      "title": "Equal Transit Theory",
+      "publisher": "National Aeronautics and Space Administration",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/equal-transit-theory-interactive/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Two molecules near each other at the leading edge will not end up next to each other at the trailing edge."
+      ]
+    },
+    {
+      "id": "lift",
+      "title": "Lift Equation",
+      "publisher": "National Aeronautics and Space Administration",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-equation",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The lift equation states that lift L is equal to the lift coefficient Cl times the density"
+      ]
+    },
+    {
+      "id": "newton",
+      "title": "Bernoulli and Newton",
+      "publisher": "National Aeronautics and Space Administration",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/bernoulli-and-newton/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "as the velocity changes around the object, the pressure changes as well.",
+        "From Newton's third law of motion, a turning action of the flow will result in a re-action (aerodynamic force) on the object."
+      ]
+    },
+    {
+      "id": "testing",
+      "title": "Wind Tunnel Testing",
+      "publisher": "National Aeronautics and Space Administration",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/wind-tunnel-testing/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The model is mounted in the tunnel on a special machine called a force balance.",
+        "include free stream smoke, laser sheet, or surface oil flow"
+      ]
+    },
+    {
+      "id": "taps",
+      "title": "Static Pressure",
+      "publisher": "National Aeronautics and Space Administration",
+      "url": "https://nasa.gov/aeronautics/aeronautics-stem/bga/static-pressure",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "small holes drilled perpendicular to the surface of the blade",
+        "long thin tubes connect the taps to a pressure transducer located outside of the wind tunnel model"
+      ]
+    },
+    {
+      "id": "faa",
+      "title": "Pilot’s Handbook of Aeronautical Knowledge, Chapter 5",
+      "publisher": "Federal Aviation Administration",
+      "url": "https://www.faa.gov/sites/faa.gov/files/07_phak_ch5_0.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "An aircraft stall results from a rapid decrease in lift caused by the separation of airflow from the wing's surface",
+        "The wing can be brought into an excessive AOA at any speed."
+      ]
+    },
+    {
+      "id": "crm",
+      "title": "Common Research Model: wind tunnel data",
+      "publisher": "National Aeronautics and Space Administration",
+      "url": "https://www.nasa.gov/?p=1040367",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["using 291 pressure orifices located in 9 span-wise wing stations"]
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "run-it-again",
+  "title": "Run it again",
+  "summary": "Make an analysis that gives the same result tomorrow, on another computer.",
+  "skills": ["computing.data-work.repeatable-analysis"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-p",
+        "type": "choice",
+        "skills": ["computing.data-work.simulate-chance"],
+        "prompt": "In a shuffle test, what does the share at the end tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "how often chance alone does at least as well"
+          },
+          {
+            "id": "b",
+            "text": "how large the effect is",
+            "feedback": "The difference itself tells you this."
+          },
+          {
+            "id": "c",
+            "text": "how likely it is that you are right with your claim",
+            "feedback": "No test can say this."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does the program count?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It counts the shuffles that were as good as the real result.",
+        "difficulty": 2.7,
+        "sources": ["asa"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Three numbers",
+      "body": "You report: “p = 0.032.” A coworker runs your program and gets 0.029. A year later, *you* run it again and get 0.18. The coworker’s number is harmless. Yours is not. What happened?"
+    },
+    {
+      "id": "seed",
+      "type": "text",
+      "title": "The seed",
+      "body": "First the harmless one. The program shuffles, so each run is a little different. If you want the *same* shuffles each time, set a **seed**: `random.seed(42)` at the top. The computer then starts its chain of “random” numbers at the same place.\n\nWhich seed you take doesn’t matter. But note it down, and never try out seeds until you like the result. If another seed changes your conclusion, you need more runs, or you have less than you thought.",
+      "sources": ["py-random", "ten"]
+    },
+    {
+      "id": "chain",
+      "type": "image",
+      "title": "From raw to result",
+      "image": {
+        "src": "media/chain.svg",
+        "alt": "Raw data, which stay as they are. An arrow to the program, which does each step. An arrow to the result, which can be made again."
+      },
+      "body": "And the 0.18? A year ago, you had deleted two rows by hand in the spreadsheet, and forgotten it. The program was fine. A step was missing.\n\nSo the rule is: **everything from the raw data to the result is done by the program.** No clicks, no copying by hand. Then the program itself is the record of what you did.",
+      "sources": ["ten"]
+    },
+    {
+      "id": "versions",
+      "type": "text",
+      "title": "Which version?",
+      "body": "A program also stands on other programs. A new version of Python, or of a module, can work a little differently. Python’s handbook says that most ways to get random numbers may change between versions. So write down the versions, such as “Python 3.15.3”.\n\nAnd keep the old states of your own program. With *version control*, such as Git, you can go back to the state that made the figure in your report.",
+      "sources": ["py-random", "ten"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Someone sends you a folder. In it are results.xlsx, final.py, final2.py and final2_REALLY.py. What do you need in order to get the same number?",
+      "work": [
+        "The raw data. The folder holds only results.",
+        "One program, and the word which one it is. Old states belong in the version control.",
+        "The seed, if chance is involved, and the versions.",
+        "One sentence on how to start it."
+      ],
+      "answer": "Four things: raw data, one program, seed and versions, and how to run it.",
+      "sources": ["ten"]
+    },
+    {
+      "id": "try-seed",
+      "type": "check",
+      "title": "Seeds",
+      "item": {
+        "id": "seed-does",
+        "type": "choice",
+        "skills": ["computing.data-work.repeatable-analysis"],
+        "prompt": "What does `random.seed(42)` at the top of a program do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It makes the numbers more random.",
+            "feedback": "They are as random as before."
+          },
+          {
+            "id": "b",
+            "text": "It makes the result of the simulation more exact.",
+            "feedback": "For this, you need more runs."
+          },
+          {
+            "id": "c",
+            "text": "It gives the same random numbers in each run."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is the same when you run it twice?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The chain of numbers always starts at the same place. So others can get exactly your result.",
+        "difficulty": 2.7,
+        "sources": ["py-random"]
+      },
+      "others": [
+        {
+          "id": "seed-shopping",
+          "type": "choice",
+          "skills": ["computing.data-work.repeatable-analysis"],
+          "prompt": "With seed 1, the p-value is 0.054. With seed 2, it is 0.051. With seed 3, it is 0.049. Someone reports only the last one. What is wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "nothing, because each seed is as good as the other",
+              "feedback": "Just for this reason, you may not pick."
+            },
+            {
+              "id": "b",
+              "text": "They chose the seed for its result."
+            },
+            {
+              "id": "c",
+              "text": "They should have taken the average of the seeds.",
+              "feedback": "More runs would help. But the problem is another one."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "When was the seed chosen: before, or after they saw the result?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All three say the same: about 0.05. Set the seed *before* you look, and take more runs.",
+          "difficulty": 3.2,
+          "sources": ["ten", "asa"]
+        },
+        {
+          "id": "two-answers",
+          "type": "choice",
+          "skills": ["computing.data-work.repeatable-analysis"],
+          "prompt": "With 500 runs, seed 1 gives 0.030 and seed 2 gives 0.062. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Take many more runs, and see where the number settles."
+            },
+            {
+              "id": "b",
+              "text": "Report the smaller one, and name the seed.",
+              "feedback": "Naming it doesn’t make it right."
+            },
+            {
+              "id": "c",
+              "text": "Leave out the seed, so that nobody notices.",
+              "feedback": "Then nobody can check you."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What makes the answer of a simulation steadier?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "500 runs are too few to say if it is 0.03 or 0.06. With 50,000 runs, two seeds give nearly the same.",
+          "difficulty": 3.7
+        }
+      ]
+    },
+    {
+      "id": "try-chain",
+      "type": "check",
+      "title": "Close the gaps",
+      "item": {
+        "id": "hand-step",
+        "type": "choice",
+        "skills": ["computing.data-work.repeatable-analysis"],
+        "prompt": "An analysis has five steps. Four of them are in a program. The third is: “Open the file, and delete the strange rows.” What is the best cure?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Describe the third step in the report.",
+            "feedback": "“Strange” is not a rule that others can follow."
+          },
+          {
+            "id": "b",
+            "text": "Let two people do the third step together, to be sure.",
+            "feedback": "It is still done by hand."
+          },
+          {
+            "id": "c",
+            "text": "Write a rule for these rows, and put it into the program."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How can someone else delete just the same rows?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Times below 0 or above 200 are left out” can be read, checked and repeated.",
+        "difficulty": 3.2,
+        "sources": ["ten"]
+      },
+      "others": [
+        {
+          "id": "raw-kept",
+          "type": "choice",
+          "skills": ["computing.data-work.repeatable-analysis"],
+          "prompt": "Your program reads the raw data, repairs them and saves them. Where should it save them?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in a new file"
+            },
+            {
+              "id": "b",
+              "text": "in the raw file, so that there is only one",
+              "feedback": "Then the raw data are gone."
+            },
+            {
+              "id": "c",
+              "text": "nowhere, because the result is enough",
+              "feedback": "A saved step in between helps to find mistakes."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do you need if the repair was wrong?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The raw file stays as it was. From it, everything can be made again.",
+          "difficulty": 2.7,
+          "sources": ["ten"]
+        },
+        {
+          "id": "new-number",
+          "type": "choice",
+          "skills": ["computing.data-work.repeatable-analysis"],
+          "prompt": "You run your old program again. The data, the program and the seed are the same. Still, the last digits differ. What do you check first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "if the computer has a virus",
+              "feedback": "There is a simpler reason."
+            },
+            {
+              "id": "b",
+              "text": "if the version of Python or of a module has changed"
+            },
+            {
+              "id": "c",
+              "text": "if the raw data are still as true as they were a year ago",
+              "feedback": "They are the same as before."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What else was different a year ago?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "What stands *under* your program can change, too. That is why you note the versions.",
+          "difficulty": 3.7,
+          "sources": ["ten", "py-random"]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now your analysis can be repeated. Can others also *understand* it, and find your mistakes? Next is “Let others look”."
+    }
+  ]
+}

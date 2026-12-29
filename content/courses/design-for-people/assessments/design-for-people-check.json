@@ -459,34 +459,38 @@
     },
     {
       "id": "check-affected",
-      "type": "choice",
+      "type": "multi",
       "skills": ["computing.design.who-it-helps"],
-      "prompt": "A city tests cars without drivers. Who is affected and did not choose it?",
+      "prompt": "A city tests cars without drivers. Who is affected and did not choose it? Pick every right answer.",
       "options": [
         {
           "id": "a",
-          "text": "the people who ride in them",
+          "text": "the people who ride in these cars",
           "feedback": "They chose to get in."
         },
         {
           "id": "b",
-          "text": "the company that builds them",
-          "feedback": "It decided to do this."
+          "text": "people who cross the street"
         },
         {
           "id": "c",
-          "text": "people who cross the street"
+          "text": "the company that builds the cars",
+          "feedback": "It chose to build and test them."
+        },
+        {
+          "id": "d",
+          "text": "riders of bicycles nearby"
         }
       ],
-      "answer": "c",
       "hints": [
         {
           "text": "Who meets the cars without wanting to?",
           "cost": 0.25
         }
       ],
-      "explanation": "They share the street with the cars. So they should have a say, too.",
-      "difficulty": 1.4
+      "explanation": "People on foot and on bicycles share the street with the cars. No one asked them.",
+      "difficulty": 1.4,
+      "answers": ["b", "d"]
     },
     {
       "id": "check-decision",
@@ -612,6 +616,26 @@
         }
       ],
       "hazards": []
+    }
+  ],
+  "parts": [
+    {
+      "id": "user-needs",
+      "title": "User needs",
+      "domains": ["computing.design.user-needs"],
+      "floor": 0.15
+    },
+    {
+      "id": "model-3d",
+      "title": "3D models",
+      "domains": ["computing.design.model-3d"],
+      "floor": 0.15
+    },
+    {
+      "id": "who-it-helps",
+      "title": "Whom it helps",
+      "domains": ["computing.design.who-it-helps"],
+      "floor": 0.15
     }
   ]
 }

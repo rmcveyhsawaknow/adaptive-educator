@@ -1,0 +1,390 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "frames-and-lines",
+  "title": "Frames and lines",
+  "summary": "Use a quadrat for “how many”, and a transect for “how it changes”.",
+  "skills": ["science.fieldwork.transects-maps"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-mark",
+        "type": "numeric",
+        "skills": ["science.fieldwork.fair-sample"],
+        "prompt": "You mark 50 crabs. In the second catch of 70, 10 have a mark. How many are there?",
+        "answer": 350,
+        "hints": [
+          {
+            "text": "What share of the second catch has a mark?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "50 × 70 ÷ 10 = 350.",
+        "difficulty": 2.4,
+        "sources": ["marking"],
+        "mistakes": [
+          {
+            "answer": 3500,
+            "feedback": "Now divide by those with a mark."
+          },
+          {
+            "answer": 110,
+            "feedback": "Compare shares. Do not add."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-mark-easy",
+          "type": "choice",
+          "skills": ["science.fieldwork.fair-sample"],
+          "prompt": "Nearly all of your second catch has a mark. What does this tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You marked nearly all there are."
+            },
+            {
+              "id": "b",
+              "text": "There are very many more than that.",
+              "feedback": "Then you would find few marks."
+            },
+            {
+              "id": "c",
+              "text": "The paint is poor.",
+              "feedback": "It has stayed on well."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What share did you mark?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The share of marks in the catch is about the share in all.",
+          "difficulty": 1.9,
+          "sources": ["marking"]
+        },
+        {
+          "id": "recall-mark-hard",
+          "type": "choice",
+          "skills": ["science.fieldwork.fair-sample"],
+          "prompt": "Marked mice have learned that traps hold food, and like to come back. What does this do to the result?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is too high.",
+              "feedback": "More marks come back. You divide by a larger number."
+            },
+            {
+              "id": "b",
+              "text": "It is too low."
+            },
+            {
+              "id": "c",
+              "text": "It does not change.",
+              "feedback": "The number of marks found changes."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which number in the formula gets larger?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Too many marks are found.",
+          "difficulty": 2.9,
+          "sources": ["marking"]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "From clover to wet shoes",
+      "body": "At the hedge, the meadow is dry and full of clover. At the ditch, your shoes get wet, and all is yellow with buttercups. A mean for the whole plot hides just this. To see it, walk a line."
+    },
+    {
+      "id": "quadrat",
+      "type": "text",
+      "title": "What a frame can tell",
+      "body": "A **quadrat** is a frame with a known size, often 1 m². In it, you can record three things. *Density:* how many plants in a square meter. *Frequency:* in what share of the frames the plant shows up at all. *Cover:* what share of the ground it covers. Grass has no single plants to count, so there you use frequency or cover.",
+      "sources": ["vegetation"]
+    },
+    {
+      "id": "edge-pic",
+      "type": "image",
+      "title": "On the edge",
+      "image": {
+        "src": "media/edge-rule.svg",
+        "alt": "A square frame with plants inside and on its edges. Plants on the top and left edge count. Those on the bottom and right edge do not."
+      },
+      "body": "What about a plant right on the edge? Count it on two sides only: here, top and left. Then a neighboring frame would count the others, and nothing is counted twice. It is where the plant has its *root* that matters, not where its leaves hang.",
+      "sources": ["vegetation"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Ten frames of 0.25 m² hold 35 daisies in all. How many are in a square meter, and how many on a lawn of 400 m²?",
+      "work": [
+        "*Area counted:* 10 × 0.25 = 2.5 m².",
+        "*Density:* 35 ÷ 2.5 = 14 in each m².",
+        "*Lawn:* 14 × 400 = 5,600."
+      ],
+      "answer": "14 in each square meter, and about 5,600 in all.",
+      "sources": ["vegetation"]
+    },
+    {
+      "id": "density-check",
+      "type": "check",
+      "item": {
+        "id": "density-now",
+        "type": "numeric",
+        "skills": ["science.fieldwork.transects-maps"],
+        "prompt": "Eight frames of 0.5 m² hold 36 thistles in all. How many thistles do you expect on 1,000 m²?",
+        "answer": 9000,
+        "hints": [
+          {
+            "text": "How many square meters did you count?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8 × 0.5 = 4 m². 36 ÷ 4 = 9 in each m². 9 × 1,000 = 9,000.",
+        "difficulty": 2.4,
+        "sources": ["vegetation"],
+        "mistakes": [
+          {
+            "answer": 4500,
+            "feedback": "A frame is only half a square meter."
+          },
+          {
+            "answer": 36000,
+            "feedback": "Divide by the area that you counted."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "density-easy",
+          "type": "numeric",
+          "skills": ["science.fieldwork.transects-maps"],
+          "prompt": "A plant shows up in 9 of 30 frames. What is its frequency, in %?",
+          "answer": 30,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "What share of the frames has it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "9 ÷ 30 = 0.30.",
+          "difficulty": 1.9,
+          "sources": ["vegetation"],
+          "mistakes": [
+            {
+              "answer": 9,
+              "feedback": "This is the number of frames."
+            },
+            {
+              "answer": 270,
+              "feedback": "Divide 9 by 30."
+            }
+          ]
+        },
+        {
+          "id": "density-hard",
+          "type": "choice",
+          "skills": ["science.fieldwork.transects-maps"],
+          "prompt": "Two teams count the same field. Team A counts every plant that *touches* the frame, and team B follows the edge rule. Who gets more, and who is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "B gets more, and A is right.",
+              "feedback": "A counts some plants that B leaves out."
+            },
+            {
+              "id": "b",
+              "text": "Both get the same, as the field is the same.",
+              "feedback": "They treat the edge in different ways."
+            },
+            {
+              "id": "c",
+              "text": "A gets more, and B is right."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which team counts more sides?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A counts the plants on all four sides, so some would be counted twice by neighboring frames.",
+          "difficulty": 2.9,
+          "sources": ["vegetation"]
+        }
+      ]
+    },
+    {
+      "id": "line-img",
+      "type": "image",
+      "title": "A line across the change",
+      "image": {
+        "src": "media/line-pic.svg",
+        "alt": "A line from a hedge to a ditch with five frames. At 2, 12, 22, 32 and 42 m, they hold 0, 1, 3, 4 and 7 buttercups."
+      },
+      "body": "A **transect** is a line, marked by a tape. Lay it *across* the change: here, from dry to wet. Then put frames along it at equal steps. It shows *where* things change. One line is one sample, so lay two or three more at random places beside it.",
+      "sources": ["vegetation"]
+    },
+    {
+      "id": "line-check",
+      "type": "check",
+      "item": {
+        "id": "line-now",
+        "type": "choice",
+        "skills": ["science.fieldwork.transects-maps"],
+        "prompt": "You want to know how far salt from a road reaches into a meadow. How do you lay the tape?",
+        "options": [
+          {
+            "id": "a",
+            "text": "along the edge of the road, at the same distance",
+            "feedback": "Then all frames are at the same distance."
+          },
+          {
+            "id": "b",
+            "text": "away from the road, straight into the meadow"
+          },
+          {
+            "id": "c",
+            "text": "in a circle around the meadow",
+            "feedback": "Then the distance does not grow evenly."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Along which direction does the salt change?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You need frames at many distances from the road.",
+        "difficulty": 2.4,
+        "sources": ["vegetation"]
+      },
+      "others": [
+        {
+          "id": "line-easy",
+          "type": "choice",
+          "skills": ["science.fieldwork.transects-maps"],
+          "prompt": "Which question calls for a transect?",
+          "options": [
+            {
+              "id": "a",
+              "text": "How do plants change from the beach to the forest?"
+            },
+            {
+              "id": "b",
+              "text": "How many daisies are on this lawn?",
+              "feedback": "For this, random frames are better."
+            },
+            {
+              "id": "c",
+              "text": "How many beetles live in this hedge during the summer?",
+              "feedback": "For this, you use marks."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one asks about a change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A line shows change from one side to the other.",
+          "difficulty": 1.9,
+          "sources": ["vegetation"]
+        },
+        {
+          "id": "line-hard",
+          "type": "choice",
+          "skills": ["science.fieldwork.transects-maps"],
+          "prompt": "From one transect, a student works out the mean of the *whole* meadow. What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Fine, since the line crosses the whole meadow from end to end.",
+              "feedback": "It crosses it at one place only."
+            },
+            {
+              "id": "b",
+              "text": "Fine, if the steps are equal.",
+              "feedback": "Equal steps do not make up for a single line."
+            },
+            {
+              "id": "c",
+              "text": "One line is one place. Chance alone could make it special."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many places did chance pick?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Lay several lines at random places, or use random frames.",
+          "difficulty": 2.9,
+          "sources": ["vegetation"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-both",
+        "type": "choice",
+        "skills": ["science.fieldwork.transects-maps"],
+        "prompt": "*Why* would you use both, random frames and a transect, on the same meadow?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The second one checks the first one for mistakes.",
+            "feedback": "They answer different questions."
+          },
+          {
+            "id": "b",
+            "text": "One tells how many there are, and the other where they change."
+          },
+          {
+            "id": "c",
+            "text": "Random frames work only for plants, and lines work only for animals.",
+            "feedback": "Both work for many things."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does each one tell you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Choose the tool that fits the question.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Density, frequency and cover are three different numbers.\n- Edge rule: count on two sides, and go by the root.\n- Random frames answer “how many”. A transect answers “where does it change”."
+    }
+  ]
+}

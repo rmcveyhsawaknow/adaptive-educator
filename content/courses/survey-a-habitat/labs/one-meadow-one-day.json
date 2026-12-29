@@ -1,0 +1,490 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "one-meadow-one-day",
+  "minutes": 40,
+  "title": "One meadow, one day",
+  "summary": "Count plants at random places and along a tape, estimate how many beetles live there, and compare the meadow with a lawn.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "science.ecology.count-organisms",
+    "science.ecology.mark-recapture",
+    "science.ecology.measure-diversity"
+  ],
+  "difficulty": 2.9,
+  "sources": ["blm-veg", "idaho-marks"],
+  "goal": "All numbers here are made up. Do parts 1 to 5 in order. The charts and lines stand on a work table beside the meadow.\n\n1. *Let chance choose.* Lay the frame on the old meadow. Use the random numbers on the frame, and count the plants with the field notebook. Do both once more, so that you have counted two random places.\n2. *Follow the tape.* Lay the tape on the meadow, 7 meters from the path. Put the frame 0 meters along and 7 meters from the path, and count. Then put it 19 meters along and 7 meters from the path, and count. The hedge is at 0 meters, and the ditch is at the far end. Put the cards “White clover” and “Buttercup” on “More at the hedge” or “More at the ditch”.\n3. *From a part to the whole.* On the mown lawn next door, your team has counted 6 random places of 1 square meter. It found 35 clovers in all. The lawn has 200 square meters. Set the line “Clovers” to your estimate, rounded to the nearest 100.\n4. *Beetles with a dot.* Let one night pass at the traps, and check your work before you go on. Then let a second night pass, and check your work again. The traps tell you what was caught. Set the line “Beetles” to the Lincoln–Petersen estimate, rounded to the nearest 10.\n5. *Which is richer?* In each place, 6 frames gave 100 plants. Lawn: 35, 30, 20, 10 and 5 plants of five kinds. Old meadow: 20, 20, 15, 15, 15, 10 and 5 plants of seven kinds. On the chart “Simpson”, set bar 1 (lawn) and bar 2 (old meadow) to 100 times the index 1 − Σp², rounded to the nearest 5.",
+  "materials": [
+    {
+      "id": "old-meadow",
+      "name": "Old meadow",
+      "equipment": "meadow-plot",
+      "values": {
+        "meadow": 2
+      }
+    },
+    {
+      "id": "frame",
+      "name": "Frame",
+      "equipment": "quadrat"
+    },
+    {
+      "id": "numbers",
+      "name": "Random numbers",
+      "equipment": "random-numbers"
+    },
+    {
+      "id": "book",
+      "name": "Field notebook",
+      "equipment": "field-notebook"
+    },
+    {
+      "id": "tape",
+      "name": "Tape",
+      "equipment": "transect-tape"
+    },
+    {
+      "id": "traps",
+      "name": "Beetle traps",
+      "equipment": "beetle-traps",
+      "values": {
+        "beetles": 250,
+        "seed": 3
+      }
+    },
+    {
+      "id": "hedge",
+      "name": "Chart “More at the hedge”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "ditch",
+      "name": "Chart “More at the ditch”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "clovers",
+      "name": "Line “Clovers”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 2000,
+        "step": 100,
+        "start": 0,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "beetles",
+      "name": "Line “Beetles”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 400,
+        "step": 10,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "simpson",
+      "name": "Chart “Simpson”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 2,
+        "most": 100,
+        "step": 5
+      }
+    },
+    {
+      "id": "k-clover",
+      "name": "Card “White clover”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-butter",
+      "name": "Card “Buttercup”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "chance-stage",
+      "title": "Let chance choose",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay",
+          "instruction": "Lay the frame on the old meadow.",
+          "action": "place",
+          "target": "frame",
+          "to": "old-meadow",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Pick up the frame, and choose the meadow.",
+          "feedback": "The frame belongs on the old meadow."
+        },
+        {
+          "id": "r-one",
+          "instruction": "Use the random numbers on the frame. They tell you where it goes.",
+          "action": "use",
+          "target": "frame",
+          "with": "numbers",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Choose the random numbers, and then the frame.",
+          "feedback": "Let the random numbers choose the place."
+        },
+        {
+          "id": "c-one",
+          "instruction": "Count the plants in the frame with the field notebook.",
+          "action": "measure",
+          "target": "frame",
+          "with": "book",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Choose the field notebook, and then the frame.",
+          "feedback": "Count at the place that the random numbers gave you.",
+          "given": [
+            {
+              "target": "old-meadow",
+              "feedback": "Count at the place that the random numbers gave you.",
+              "check": {
+                "type": "range",
+                "property": "random-samples",
+                "min": 1,
+                "max": 200
+              }
+            }
+          ]
+        },
+        {
+          "id": "r-two",
+          "instruction": "Use the random numbers on the frame again.",
+          "action": "use",
+          "target": "frame",
+          "with": "numbers",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Choose the random numbers, and then the frame.",
+          "feedback": "Let the random numbers choose the place."
+        },
+        {
+          "id": "c-two",
+          "instruction": "Count the plants at this second place, too.",
+          "action": "measure",
+          "target": "frame",
+          "with": "book",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Choose the field notebook, and then the frame.",
+          "feedback": "Count at the second place that the random numbers gave you.",
+          "given": [
+            {
+              "target": "old-meadow",
+              "feedback": "Count at the second place that the random numbers gave you.",
+              "check": {
+                "type": "range",
+                "property": "random-samples",
+                "min": 2,
+                "max": 200
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tape-stage",
+      "title": "Follow the tape",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-tape",
+          "instruction": "Lay the tape on the old meadow. It runs from the hedge to the ditch.",
+          "action": "place",
+          "target": "tape",
+          "to": "old-meadow",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Pick up the tape, and choose the meadow.",
+          "feedback": "The tape belongs on the old meadow."
+        },
+        {
+          "id": "tape-seven",
+          "instruction": "Set the tape to 7 meters from the path.",
+          "action": "set",
+          "target": "tape",
+          "check": {
+            "type": "equals",
+            "property": "across",
+            "value": 7
+          },
+          "hint": "The tape has one setting.",
+          "feedback": "It should lie 7 meters from the path.",
+          "stays": true
+        },
+        {
+          "id": "hedge-side",
+          "instruction": "Put the frame under the tape: 7 meters from the path.",
+          "action": "set",
+          "target": "frame",
+          "check": {
+            "type": "equals",
+            "property": "across",
+            "value": 7
+          },
+          "hint": "The frame has two settings.",
+          "feedback": "It should lie 7 meters from the path.",
+          "stays": true
+        },
+        {
+          "id": "hedge-place",
+          "instruction": "Move the frame along the tape to the hedge, at 0 meters.",
+          "action": "set",
+          "target": "frame",
+          "check": {
+            "type": "equals",
+            "property": "along",
+            "value": 0
+          },
+          "hint": "Change only how far along it lies.",
+          "feedback": "Set it to 0 meters along."
+        },
+        {
+          "id": "c-hedge",
+          "instruction": "Count the plants at the hedge with the field notebook. Look at white clover and buttercup.",
+          "action": "measure",
+          "target": "frame",
+          "with": "book",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Choose the field notebook, and then the frame.",
+          "feedback": "Count where the tape begins, at 0 meters.",
+          "given": [
+            {
+              "target": "frame",
+              "feedback": "Count where the tape begins, at 0 meters.",
+              "check": {
+                "type": "equals",
+                "property": "along",
+                "value": 0
+              }
+            },
+            {
+              "target": "frame",
+              "feedback": "Keep it 7 meters from the path.",
+              "check": {
+                "type": "equals",
+                "property": "across",
+                "value": 7
+              }
+            }
+          ]
+        },
+        {
+          "id": "ditch-place",
+          "instruction": "Move the frame along the tape to the ditch, at 19 meters.",
+          "action": "set",
+          "target": "frame",
+          "check": {
+            "type": "equals",
+            "property": "along",
+            "value": 19
+          },
+          "hint": "Change only how far along it lies.",
+          "feedback": "Set it to 19 meters along.",
+          "stays": true
+        },
+        {
+          "id": "c-ditch",
+          "instruction": "Count the plants at the ditch. Compare white clover and buttercup with your count at the hedge.",
+          "action": "measure",
+          "target": "frame",
+          "with": "book",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Choose the field notebook, and then the frame.",
+          "feedback": "Count where the tape ends, at 19 meters.",
+          "given": [
+            {
+              "target": "frame",
+              "feedback": "Count where the tape ends, at 19 meters.",
+              "check": {
+                "type": "equals",
+                "property": "along",
+                "value": 19
+              }
+            },
+            {
+              "target": "frame",
+              "feedback": "Keep it 7 meters from the path.",
+              "check": {
+                "type": "equals",
+                "property": "across",
+                "value": 7
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "where-stage",
+      "title": "Who grows where?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-k-clover",
+          "instruction": "You counted at the hedge and at the ditch. Where did you find more of “White clover”? Put its card on “More at the hedge” or on “More at the ditch”.",
+          "action": "place",
+          "target": "k-clover",
+          "to": "hedge",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Your counts are in the notebook.",
+          "feedback": "Compare your two counts along the tape."
+        },
+        {
+          "id": "put-k-butter",
+          "instruction": "You counted at the hedge and at the ditch. Where did you find more of “Buttercup”? Put its card on “More at the hedge” or on “More at the ditch”.",
+          "action": "place",
+          "target": "k-butter",
+          "to": "ditch",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Your counts are in the notebook.",
+          "feedback": "Compare your two counts along the tape."
+        }
+      ]
+    },
+    {
+      "id": "whole-stage",
+      "title": "From a part to the whole",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "s-clover",
+          "instruction": "On the mown lawn next door, your team has counted 6 random places of 1 square meter. It found 35 clovers in all. The lawn has 200 square meters. Set the line “Clovers” to your estimate, rounded to the nearest 100.",
+          "action": "set",
+          "target": "clovers",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 1200
+          },
+          "hint": "First find the number for one square meter.",
+          "feedback": "Divide 35 by 6, and multiply by 200. Then round to the nearest 100.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "beetle-stage",
+      "title": "Beetles with a dot",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "night-one",
+          "instruction": "Let one night pass at the beetle traps. Read how many beetles got a dot.",
+          "action": "set",
+          "target": "traps",
+          "check": {
+            "type": "equals",
+            "property": "night",
+            "value": 1
+          },
+          "hint": "The traps have a setting for the nights.",
+          "feedback": "One night should have passed."
+        },
+        {
+          "id": "night-two",
+          "instruction": "Let a second night pass. Read how many were caught, and how many of them have a dot.",
+          "action": "set",
+          "target": "traps",
+          "check": {
+            "type": "equals",
+            "property": "night",
+            "value": 2
+          },
+          "hint": "The traps have a setting for the nights.",
+          "feedback": "Two nights should have passed.",
+          "stays": true
+        },
+        {
+          "id": "s-beetles",
+          "instruction": "Set the line “Beetles” to the Lincoln–Petersen estimate from your two nights, rounded to the nearest 10.",
+          "action": "set",
+          "target": "beetles",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 250
+          },
+          "hint": "Which three numbers do you need?",
+          "feedback": "Marked on the first night, times caught on the second, divided by those with a dot. Then round.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "rich-stage",
+      "title": "Which is richer?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "s-lawn",
+          "instruction": "On the lawn, the team found 100 plants: 35, 30, 20, 10 and 5 of five kinds. On the chart “Simpson”, set bar 1 to 100 times the index 1 − Σp², rounded to the nearest 5.",
+          "action": "set",
+          "target": "simpson",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 75
+          },
+          "hint": "The parts are 0.35, 0.30, and so on. What do you do with each part?",
+          "feedback": "Square the five parts, add them up, and take the sum from 1. Then take it times 100, and round."
+        },
+        {
+          "id": "s-old",
+          "instruction": "In the old meadow, the team found 100 plants: 20, 20, 15, 15, 15, 10 and 5 of seven kinds. Set bar 2 to 100 times the index 1 − Σp², rounded to the nearest 5.",
+          "action": "set",
+          "target": "simpson",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 85
+          },
+          "hint": "Do the same with seven parts.",
+          "feedback": "Square the seven parts, add them up, and take the sum from 1. Then take it times 100, and round."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 40,
+    "passScore": 0.7
+  }
+}

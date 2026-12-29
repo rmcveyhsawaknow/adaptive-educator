@@ -106,34 +106,38 @@
     },
     {
       "id": "check-shortcut",
-      "type": "choice",
+      "type": "multi",
       "skills": ["science.earth.rock-cycle"],
-      "prompt": "Which sentence about rocks is true?",
+      "prompt": "Which sentences about rocks are true? Pick every right answer.",
       "options": [
         {
           "id": "a",
-          "text": "Only igneous rock can ever turn into metamorphic rock.",
+          "text": "Only igneous rock can turn into metamorphic rock.",
           "feedback": "Any rock can be changed by heat and pressure."
         },
         {
           "id": "b",
-          "text": "Sedimentary rock can never melt, not even deep down.",
-          "feedback": "Any rock melts if it gets hot enough."
+          "text": "Metamorphic rock can melt deep below the ground."
         },
         {
           "id": "c",
-          "text": "Old sandstone can wear down and become new sandstone."
+          "text": "Sedimentary rock can never melt.",
+          "feedback": "Any rock melts if it gets hot enough."
+        },
+        {
+          "id": "d",
+          "text": "Old sandstone can become new sandstone."
         }
       ],
-      "answer": "c",
       "hints": [
         {
           "text": "Think of the shortcuts in the rock cycle.",
           "cost": 0.25
         }
       ],
-      "explanation": "It wears down to sand, and the sand is buried again. There are many paths through the rock cycle.",
-      "difficulty": 1.15
+      "explanation": "Any rock can melt when it gets hot enough. And sandstone wears down to sand, which can be buried again. There are many paths through the rock cycle.",
+      "difficulty": 1.15,
+      "answers": ["b", "d"]
     },
     {
       "id": "check-sun",
@@ -626,7 +630,7 @@
       "id": "check-band",
       "type": "choice",
       "skills": ["science.earth.geologic-time"],
-      "prompt": "When did the dark band E form?",
+      "prompt": "Layer B was laid down on the worn top of the dark band. When did the dark band E form?",
       "image": {
         "src": "media/test-cut.svg",
         "alt": "Four flat layers: A on top, then B, C and D. A dark band, E, cuts through D and C and stops at the bottom of B."
@@ -851,6 +855,26 @@
       "explanation": "The fossils show a great change, and the ash gives its date. The Mesozoic era begins there.",
       "difficulty": 1.85,
       "sources": ["nps-mesozoic"]
+    }
+  ],
+  "parts": [
+    {
+      "id": "rock-cycle",
+      "title": "Rocks",
+      "domains": ["science.earth.rock-cycle"],
+      "floor": 0.15
+    },
+    {
+      "id": "plate-tectonics",
+      "title": "Plates",
+      "domains": ["science.earth.plate-tectonics"],
+      "floor": 0.15
+    },
+    {
+      "id": "geologic-time",
+      "title": "Deep time",
+      "domains": ["science.earth.geologic-time"],
+      "floor": 0.15
     }
   ]
 }

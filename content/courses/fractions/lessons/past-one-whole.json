@@ -169,8 +169,8 @@
           "id": "try-mixed-subtract-twice",
           "type": "numeric",
           "skills": ["math.fractions.add-like"],
-          "prompt": "A roll has $6$ meters of tape. You use $1\\frac{7}{10}$ meters, then $2\\frac{6}{10}$ meters. How many meters are left?",
-          "answer": "17/10",
+          "prompt": "A roll has $6$ meters of tape. You use $1\\frac{7}{10}$ meters, then $2\\frac{4}{10}$ meters. How many meters are left?",
+          "answer": "19/10",
           "unit": "meters",
           "hints": [
             {
@@ -178,12 +178,16 @@
               "cost": 0.25
             }
           ],
-          "explanation": "You used $3\\frac{13}{10}$, which is $4\\frac{3}{10}$ meters. $6 - 4\\frac{3}{10} = 1\\frac{7}{10}$.",
+          "explanation": "You used $3\\frac{11}{10}$, which is $4\\frac{1}{10}$ meters. Trade 1 whole for 10 tenths: $6 = 5\\frac{10}{10}$. Then $5\\frac{10}{10}$ − $4\\frac{1}{10}$ = $1\\frac{9}{10}$.",
           "difficulty": 0.6,
           "mistakes": [
             {
               "answer": "43/10",
               "feedback": "That is what is left after the first piece. Take away the second piece as well."
+            },
+            {
+              "answer": "41/10",
+              "feedback": "That is how much tape you used. The question asks how much is left of the 6 meters."
             }
           ]
         }
@@ -216,9 +220,15 @@
     },
     {
       "id": "why",
-      "type": "text",
+      "type": "example",
       "title": "Think about it",
-      "body": "In the example you traded 1 whole for 4 fourths. What would you trade it for if the parts were fifths?"
+      "problem": "In the example you traded 1 whole for 4 fourths. What would you trade it for if the parts were fifths?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "One whole is all of its parts. If the parts are fifths, there are 5 of them.",
+        "So $2\\frac{1}{5}$ is the same as $1\\frac{6}{5}$. Now you have enough fifths to take away 3 or 4 of them.",
+        "It works with any parts: 1 whole is 8 eighths, or 12 twelfths."
+      ],
+      "answer": "You would trade it for 5 fifths."
     },
     {
       "id": "next",

@@ -1,10 +1,12 @@
-import { existsSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { wikiPages, wikiPictures } from '../scripts/build-wiki.ts'
 import { readStatus, type Issue } from '../scripts/wiki-status.ts'
 
 const REPOSITORY = 'https://github.com/rmcveyhsawaknow/adaptive-educator'
 const BOARD = 'https://github.com/users/rmcveyhsawaknow/projects/13'
+/** The public app. */
+const SITE = 'https://rmcveyhsawaknow.github.io/adaptive-educator/'
 const PICTURES = 'https://raw.githubusercontent.com/wiki/rmcveyhsawaknow/adaptive-educator/'
 const issue = (number: number, title: string, more: Partial<Issue> = {}): Issue => ({
   number,
@@ -14,9 +16,13 @@ const issue = (number: number, title: string, more: Partial<Issue> = {}): Issue 
   milestone: 'M5 Pathways and expansion',
   ...more,
 })
+/** Any course that is still a draft. Which ones are drafts changes with each release. */
+const DRAFT = readdirSync('content/courses')
+  .map((id) => JSON.parse(readFileSync(`content/courses/${id}/course.json`, 'utf8')))
+  .find(({ title, status }) => status === 'draft' && /^[\w ]+$/.test(title)).title as string
 const ISSUES = [
   issue(214, 'Course: Multiply and divide (grades 3-5)', { labels: ['type:content'] }),
-  issue(300, 'Course: Statistics you can trust (grades 9-12)', { state: 'closed' }),
+  issue(300, `Course: ${DRAFT} (grades 9-12)`, { state: 'closed' }),
   issue(9001, 'Course: Not written (grades 6-8)'),
   issue(9002, 'Course: Given up (grades 6-8)', { state: 'closed' }),
   issue(9003, 'Request: Beekeeping', { labels: ['course-request'], milestone: undefined }),
@@ -33,7 +39,12 @@ describe('the wiki', () => {
       const form = link!.match(/\/issues\/new\?template=(.+)$/)?.[1]
       if (file) expect(existsSync(file), link).toBe(true)
       else if (form) expect(existsSync(`.github/ISSUE_TEMPLATE/${form}`), link).toBe(true)
-      else if (!link!.startsWith(REPOSITORY) && link !== BOARD && !link!.startsWith(PICTURES))
+      else if (
+        !link!.startsWith(REPOSITORY) &&
+        link !== BOARD &&
+        link !== SITE &&
+        !link!.startsWith(PICTURES)
+      )
         expect(pages.has(`${link}.md`), link).toBe(true)
     }
   })
@@ -74,7 +85,7 @@ describe('the status', () => {
 
   it('says where a course and its issue differ', () => {
     expect(about('Multiply and divide')).toContain('has no review label')
-    expect(about('Statistics you can trust')).toContain('is a draft, but its issue is closed')
+    expect(about(DRAFT)).toContain('is a draft, but its issue is closed')
     expect(about('Wire a light')).toContain('has no course issue')
   })
 

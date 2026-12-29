@@ -1,0 +1,296 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "where-the-carbon-goes",
+  "title": "Where the carbon goes",
+  "summary": "Follow carbon between air, sea, land and rock, and work out how much stays in the air.",
+  "skills": ["science.earth.carbon-model"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-plants",
+        "type": "choice",
+        "skills": ["science.life.carbon-cycle"],
+        "prompt": "How does carbon from the air get into a tree?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Its roots take it up from the soil, together with the water.",
+            "feedback": "Roots take up water and minerals."
+          },
+          {
+            "id": "b",
+            "text": "Its leaves take in carbon dioxide and build sugar with it."
+          },
+          {
+            "id": "c",
+            "text": "It comes with the light of the Sun.",
+            "feedback": "Light brings energy, and no carbon."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do leaves take in from the air?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With the energy of light, leaves build sugar from carbon dioxide and water.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The missing half",
+      "body": "People give off carbon dioxide each year when they burn coal, oil and gas. If all of it stayed in the air, the amount there would rise twice as fast as it really does. Where is the missing half? To find out, scientists count carbon like money: every ton has to be somewhere.",
+      "sources": ["carbon-budget"]
+    },
+    {
+      "id": "stores",
+      "type": "text",
+      "title": "Stores of carbon",
+      "body": "Carbon sits in large stores. Most of it, by far, is in *rocks*: about 65,500 billion tons. The *sea* also holds a lot, and so do *soil* and *living things*. The *air* holds little. In 2024, there were about 423 parts of carbon dioxide in a million parts of air. Each part stands for 2.12 billion tons of carbon. So the air held about 423 × 2.12 ≈ 900 billion tons. (Careful when you read elsewhere: 1 ton of *carbon* makes about 3.7 tons of *carbon dioxide*.)",
+      "sources": ["carbon-cycle", "carbon-budget"]
+    },
+    {
+      "id": "two-speeds",
+      "type": "text",
+      "title": "Fast and slow",
+      "body": "Carbon moves between the stores at two speeds. Plants, soil, sea and air trade *billions of tons* each year. That is the fast part. Rocks form and melt so slowly that only 10 to 100 *million* tons a year take this way, and one round takes 100 to 200 million years. When we burn coal and oil, we take carbon out of the slow part and put it into the fast part.",
+      "sources": ["carbon-cycle"]
+    },
+    {
+      "id": "shares",
+      "type": "image",
+      "title": "A hundred tons on their way",
+      "image": {
+        "src": "media/shares.svg",
+        "alt": "Of each 100 tons of carbon that people put into the air, 50 stay in the air, 29 go into the sea, and 21 go into the land."
+      },
+      "body": "Here is where our carbon went in the years 2015 to 2024. The sea took in some of it, because carbon dioxide dissolves in water. Forests and soil took in some more, because plants grew more. Half of it stayed in the air.",
+      "sources": ["carbon-budget"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "From tons to parts in a million",
+      "problem": "In a made-up year, people give off 14 billion tons of carbon. Half of it stays in the air. By how many parts in a million does the air rise? (1 part = 2.12 billion tons.)",
+      "work": ["Stays in the air: 14 ÷ 2 = 7 billion tons.", "7 ÷ 2.12 ≈ 3.3"],
+      "answer": "The air rises by about 3.3 parts in a million in this year.",
+      "sources": ["carbon-budget"]
+    },
+    {
+      "id": "try-shares",
+      "type": "check",
+      "title": "Count the carbon",
+      "item": {
+        "id": "stays-air",
+        "type": "numeric",
+        "skills": ["science.earth.carbon-model"],
+        "prompt": "In a made-up year, people give off 9 billion tons of carbon. The sea takes in 3 billion tons, and the land takes in 2.2 billion tons. How many billion tons stay in the air?",
+        "answer": 3.8,
+        "unit": "billion tons",
+        "hints": [
+          {
+            "text": "Every ton has to be somewhere.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "9 − 3 − 2.2 = 3.8.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 5.2,
+            "feedback": "This is what goes into the sea and the land. How much is left?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "largest-store",
+          "type": "choice",
+          "skills": ["science.earth.carbon-model"],
+          "prompt": "Which store holds by far the most carbon?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the air",
+              "feedback": "It holds only about 900 billion tons."
+            },
+            {
+              "id": "b",
+              "text": "forests",
+              "feedback": "They hold much, but far less than this store."
+            },
+            {
+              "id": "c",
+              "text": "rocks"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which store changes so slowly that we hardly notice?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Rocks hold about 65,500 billion tons.",
+          "difficulty": 1.55,
+          "sources": ["carbon-cycle"]
+        },
+        {
+          "id": "ppm-rise",
+          "type": "numeric",
+          "skills": ["science.earth.carbon-model"],
+          "prompt": "In ten made-up years, people give off 100 billion tons of carbon. 47 billion tons go into the sea and the land. By how many parts in a million does the air rise? Use 1 part = 2.12 billion tons.",
+          "answer": 25,
+          "unit": "parts in a million",
+          "hints": [
+            {
+              "text": "How much stays in the air? Then divide.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "100 − 47 = 53. 53 ÷ 2.12 = 25.",
+          "difficulty": 2.45,
+          "mistakes": [
+            {
+              "answer": 24,
+              "feedback": "You took half. Here, 47 billion tons go into the sea and the land."
+            },
+            {
+              "answer": 53,
+              "feedback": "This is in billion tons. Divide by 2.12."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-speeds",
+      "type": "check",
+      "title": "Fast or slow?",
+      "item": {
+        "id": "why-new",
+        "type": "choice",
+        "skills": ["science.earth.carbon-model"],
+        "prompt": "A tree that rots gives off carbon dioxide, too. Why is burning coal still different?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It adds carbon that had been underground for ages."
+          },
+          {
+            "id": "b",
+            "text": "Carbon from coal is much heavier than carbon from trees, so it stays longer.",
+            "feedback": "Both are the same element."
+          },
+          {
+            "id": "c",
+            "text": "A tree that rots gives off no carbon dioxide.",
+            "feedback": "It does. The question says so."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "When was the carbon in each of them last in the air?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The tree gives back what it took from the air some years ago. Coal adds carbon from the slow part.",
+        "difficulty": 2.0,
+        "sources": ["carbon-cycle"]
+      },
+      "others": [
+        {
+          "id": "fast-part",
+          "type": "choice",
+          "skills": ["science.earth.carbon-model"],
+          "prompt": "Which of these moves carbon within hours or days?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Shells on the sea floor turn into limestone.",
+              "feedback": "This takes a very long time."
+            },
+            {
+              "id": "b",
+              "text": "Leaves take in carbon dioxide in sunlight."
+            },
+            {
+              "id": "c",
+              "text": "Limestone melts deep down, and a volcano gives off gas.",
+              "feedback": "This is part of the slow round."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one can you watch in a day?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Life trades carbon with the air all the time.",
+          "difficulty": 1.55,
+          "sources": ["carbon-cycle"]
+        },
+        {
+          "id": "volcano-share",
+          "type": "choice",
+          "skills": ["science.earth.carbon-model"],
+          "prompt": "Volcanoes give off about 0.3 billion tons of carbon dioxide a year. People gave off about 38 billion tons in 2024 from coal, oil, gas and cement. About how many times as much is that?",
+          "options": [
+            {
+              "id": "a",
+              "text": "10 times",
+              "feedback": "10 × 0.3 is only 3."
+            },
+            {
+              "id": "b",
+              "text": "40 times",
+              "feedback": "40 × 0.3 is only 12."
+            },
+            {
+              "id": "c",
+              "text": "more than 100 times"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How often does 0.3 fit into 38?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "38 ÷ 0.3 is about 127.",
+          "difficulty": 2.45,
+          "sources": ["volcanoes", "carbon-budget"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "The other half",
+      "problem": "Only half of the carbon that we give off stays in the air. Explain in three or four sentences where the rest is, and why this is not only good news. Think first. Then open the answer and compare.",
+      "work": ["Which two stores take in the other half?", "What could happen to them?"],
+      "answer": "One answer: “The sea takes in about 29 of each 100 tons, and the land about 21. So only half stays in the air. But the carbon has not gone away. It is now in the sea, where it makes the water more acidic, and in forests, which can burn. If these stores take in less one day, the air will rise faster.”",
+      "sources": ["carbon-budget", "acid"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You can count one year. In the next lesson, you let a small model run for many years, and ask what happens if we change something."
+    }
+  ]
+}

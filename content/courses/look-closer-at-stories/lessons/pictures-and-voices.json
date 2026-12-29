@@ -1,0 +1,217 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "pictures-and-voices",
+  "title": "Pictures and voices",
+  "summary": "See what a picture or a voice adds to a story.",
+  "skills": ["ela.literature.story-pictures"],
+  "modalities": ["read", "listen", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-play",
+        "type": "choice",
+        "skills": ["ela.literature.forms-and-tellers"],
+        "prompt": "NOOR (whispers): Is it asleep?  \nSAM (nods): Don’t move.\n\nWhat kind of text is this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A poem",
+            "feedback": "Is there a beat or a rhyme? What stands before each speech?"
+          },
+          {
+            "id": "b",
+            "text": "A story in the first person",
+            "feedback": "Nobody tells this. What stands before each speech?"
+          },
+          {
+            "id": "c",
+            "text": "A play"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What stands before each speech?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A name stands before each speech. The words in parentheses tell the actors what to do.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The picture in your head",
+      "body": "Close your eyes and think of Tala’s boat at night. What color is your river? How large is the lamp? The story does not say."
+    },
+    {
+      "id": "night",
+      "type": "image",
+      "title": "The Lamp Boat",
+      "image": {
+        "src": "media/lamp-night.svg",
+        "alt": "Night. White stars in the sky and small ones in the water. A dark boat with three people. One rows. One holds a lamp with a warm yellow light."
+      },
+      "body": "This picture shows a line from the story: “The stars lay in the water.” It also shows more. Look how small the light is, and how wide the dark. You feel how alone the three of them are."
+    },
+    {
+      "id": "fog",
+      "type": "image",
+      "title": "Fog",
+      "image": {
+        "src": "media/fog-boat.svg",
+        "alt": "Fog. All is gray and pale. The edges of the boat and the rower are soft. The lamp is a dull spot. At the left, rocks are hard to see."
+      },
+      "body": "Now it is all gray. There are no clear lines. The lamp is “only a yellow smudge”. Did you find the rocks? Tala did not see them, either. So the picture lets us feel just as lost as she is."
+    },
+    {
+      "id": "mood",
+      "type": "text",
+      "title": "What makes the mood?",
+      "body": "The feeling that a story or picture gives you is its **mood**. Colors, light, size and lines make the mood. Warm light can feel safe. Gray without edges can feel lost."
+    },
+    {
+      "id": "voice",
+      "type": "narrated",
+      "title": "A voice adds something, too",
+      "transcript": "Listen to one line, first fast, then slow. Something scraped along the side. A rock! And now slowly. Something… scraped… along the side. A… rock. Which one makes you hold your breath?"
+    },
+    {
+      "id": "voice-adds",
+      "type": "text",
+      "title": "Words, pictures, sounds",
+      "body": "A voice can be loud or soft, fast or slow. A film can add music. The words stay the same, but the mood changes. Some things are only in the text, too. No picture can show that Tala counts to ten."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What does the fog picture add to the story?",
+      "work": [
+        "What does the text say? The lamp is a smudge, and the front of the boat is gone.",
+        "What does the picture show that the text leaves out? The rocks are already near.",
+        "So what do we know before Tala does?"
+      ],
+      "answer": "We can see the rocks before she hits them. That makes us worry for her."
+    },
+    {
+      "id": "try-picture",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "mood-change",
+        "type": "choice",
+        "skills": ["ela.literature.story-pictures"],
+        "prompt": "An artist paints Tala’s night boat again. Now the sky is light blue, and the sun shines. How does the mood change?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It gets more scary",
+            "feedback": "How do you feel on a bright day?"
+          },
+          {
+            "id": "b",
+            "text": "It gets less scary"
+          },
+          {
+            "id": "c",
+            "text": "It stays the same",
+            "feedback": "What did the dark do in the first picture?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did the dark add?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The dark made the boat look alone. In bright light, the trip looks safe. So the picture would not fit the story.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "picture-shows",
+          "type": "choice",
+          "skills": ["ela.literature.story-pictures"],
+          "prompt": "A story says: “Mila opened the door.” The picture shows Mila with a dripping umbrella. What do we learn **only** from the picture?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Mila opens a door",
+              "feedback": "The story says that, too."
+            },
+            {
+              "id": "b",
+              "text": "It is raining outside"
+            },
+            {
+              "id": "c",
+              "text": "Her name is Mila",
+              "feedback": "Where do you read her name?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do the words say? What else can you see?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The words do not say a thing about the weather. The umbrella shows it.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "voice-shows",
+          "type": "choice",
+          "skills": ["ela.literature.story-pictures"],
+          "prompt": "The text says: “‘Great,’ said Leo.” The reader says it slowly, in a flat, low voice. What does the voice tell us?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Leo is not happy"
+            },
+            {
+              "id": "b",
+              "text": "Leo is very happy",
+              "feedback": "How do you say “great” when you are happy?"
+            },
+            {
+              "id": "c",
+              "text": "Leo wants to speak loudly",
+              "feedback": "“Low” and “flat” are the words here."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Say it yourself in a slow, flat voice.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The word says one thing, and the voice says another. So Leo is not happy.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "You make a film of “Fog”. When would you use music, and when would you have no sound at all? Why?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: one story from Greece and one from India. They are almost the same."
+    }
+  ]
+}

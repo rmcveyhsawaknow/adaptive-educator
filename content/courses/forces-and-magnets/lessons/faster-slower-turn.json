@@ -5,7 +5,7 @@
   "summary": "Find out what a force does to things that move.",
   "skills": ["science.forces.balanced-forces"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 11,
   "steps": [
     {
       "id": "recall",
@@ -53,7 +53,7 @@
       "id": "keep-on",
       "type": "text",
       "title": "No change without a force",
-      "body": "No. A moving thing keeps moving, straight on and at the same speed. A thing at rest stays at rest. Only a force that is not balanced can change that.",
+      "body": "No. A moving thing keeps moving, straight on and at the same speed. A thing at rest stays at rest. Only a force that is not balanced can change that. So balanced forces do not only mean “it stands still”. They can also mean “it keeps going at a steady speed”.",
       "sources": ["nasa-newton"]
     },
     {
@@ -79,6 +79,36 @@
         "The car stops sooner on the rug. So there is more friction on the rug."
       ],
       "answer": "The rug slows the car down more than the smooth floor does."
+    },
+    {
+      "id": "try-steady",
+      "type": "check",
+      "title": "A steady speed",
+      "item": {
+        "id": "sled-steady",
+        "type": "numeric",
+        "skills": ["science.forces.balanced-forces"],
+        "prompt": "A dog pulls a sled straight on over the snow, at a steady speed. It pulls with 40 newtons. With how many newtons does the friction hold the sled back?",
+        "answer": 40,
+        "hints": [
+          {
+            "text": "The speed does not change. What does that tell you about the two forces?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The speed stays the same, so the two forces are balanced. The friction is 40 newtons, too.",
+        "difficulty": -0.8,
+        "mistakes": [
+          {
+            "answer": 0,
+            "feedback": "Then only the dog would pull. The sled would get faster and faster."
+          },
+          {
+            "answer": 80,
+            "feedback": "Then friction would win, and the sled would get slower."
+          }
+        ]
+      }
     },
     {
       "id": "try-puck",
@@ -218,15 +248,21 @@
     },
     {
       "id": "why",
-      "type": "text",
+      "type": "example",
       "title": "Think about it",
-      "body": "You sit in a bus. It stops quickly, and you tip forward. Why?"
+      "problem": "You sit in a bus. It stops quickly, and you tip forward. Why?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "You and the bus move at the same speed. A moving thing keeps moving, until a force changes that.",
+        "The brakes slow down the bus. They do not touch you.",
+        "So you tip forward. Then the seat belt or your hands on the seat slow you down."
+      ],
+      "answer": "The bus gets slower, but your body keeps moving."
     },
     {
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next, you meet a force that works without touching."
+      "body": "Next, you watch things that move in the same way again and again."
     }
   ]
 }

@@ -1,0 +1,509 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "pumped-storage",
+  "name": "Pumped-storage station",
+  "kind": "machine",
+  "summary": "A whole power station that stores energy as water on a hill, cut open from the upper lake to the town. Watch it make electricity in the evening and lose its line. At night, it pumps the water back.",
+  "cut": {
+    "axis": "z",
+    "at": -0.00035,
+    "keeps": -1,
+    "removes": "the front half of ground, dam, lakes, hall, pipes and stator"
+  },
+  "groups": [
+    {
+      "id": "civil",
+      "name": "Hill, dam and buildings"
+    },
+    {
+      "id": "water",
+      "name": "The way of the water"
+    },
+    {
+      "id": "machine",
+      "name": "What turns"
+    },
+    {
+      "id": "electric",
+      "name": "Electricity"
+    },
+    {
+      "id": "control",
+      "name": "Control"
+    }
+  ],
+  "parts": [
+    {
+      "id": "hill",
+      "name": "Hill and ground",
+      "about": "The gray-brown rock with grass on top. The pipe runs down through a tunnel in it.",
+      "layer": "shell",
+      "group": "civil"
+    },
+    {
+      "id": "dam",
+      "name": "Dam",
+      "about": "The light brown bank of soil at the right side of the upper lake. A road runs along its top.",
+      "layer": "shell",
+      "group": "civil"
+    },
+    {
+      "id": "clay-core",
+      "name": "Clay core",
+      "about": "The red-brown wall in the middle of the dam. Clay lets hardly any water through.",
+      "layer": "inside",
+      "group": "civil",
+      "cut": true
+    },
+    {
+      "id": "spillway",
+      "name": "Spillway",
+      "about": "A gray open channel over the dam and down its slope. If the lake gets too full, the water runs off here, and not over the soil.",
+      "layer": "outside",
+      "group": "civil",
+      "sources": ["dams"]
+    },
+    {
+      "id": "trees",
+      "name": "Trees",
+      "about": "Small green trees on the slope of the hill.",
+      "layer": "outside",
+      "group": "civil"
+    },
+    {
+      "id": "upper-lake",
+      "name": "Upper lake",
+      "about": "The blue water at the top left. It is the store of the station. Its level falls in the evening and rises at night.",
+      "layer": "shell",
+      "group": "water",
+      "sources": ["doe"]
+    },
+    {
+      "id": "lower-lake",
+      "name": "Lower lake",
+      "about": "The blue water beside the powerhouse. It is large, so its level hardly moves.",
+      "layer": "shell",
+      "group": "water",
+      "sources": ["doe"]
+    },
+    {
+      "id": "intake",
+      "name": "Intake",
+      "about": "A round cage of dark bars with a gray lid, on the floor of the upper lake. It keeps branches out of the pipe.",
+      "layer": "inside",
+      "group": "water",
+      "cut": true
+    },
+    {
+      "id": "pipe",
+      "name": "Pressure pipe",
+      "about": "The long steel pipe from the intake down to the powerhouse. Engineers also call it a penstock.",
+      "layer": "inside",
+      "group": "water",
+      "sources": ["glossary"],
+      "cut": true
+    },
+    {
+      "id": "bend-block",
+      "name": "Block at the bend",
+      "about": "A pale block of concrete around the pipe, where it turns from the slope to level. It holds the pipe still.",
+      "layer": "inside",
+      "group": "civil",
+      "sources": ["penstocks"],
+      "cut": true
+    },
+    {
+      "id": "water",
+      "name": "Drops of water",
+      "about": "Light blue drops that show the way of the water: down through the pipe in the evening, and up at night.",
+      "layer": "inside",
+      "group": "water",
+      "sources": ["doe"]
+    },
+    {
+      "id": "spiral",
+      "name": "Spiral case",
+      "about": "A blue steel tube around the runner, like the shell of a snail. It gets narrower, so that every gate gets the same share of water.",
+      "layer": "inside",
+      "group": "water",
+      "sources": ["glossary"],
+      "cut": true
+    },
+    {
+      "id": "gates",
+      "name": "Gates",
+      "about": "Twelve yellow blades in a ring between the spiral case and the runner. They turn on their pins to let more or less water in. Closed, they touch each other.",
+      "layer": "inside",
+      "group": "control",
+      "sources": ["glossary"]
+    },
+    {
+      "id": "runner",
+      "name": "Runner",
+      "about": "The orange wheel with bent blades. Water that falls turns it. When the motor turns it the other way, it pumps the water up.",
+      "layer": "inside",
+      "group": "machine",
+      "sources": ["glossary"]
+    },
+    {
+      "id": "draft-tube",
+      "name": "Draft tube",
+      "about": "The gray tube below the runner. It gets wider and leads the water to the lower lake.",
+      "layer": "inside",
+      "group": "water",
+      "sources": ["glossary"],
+      "cut": true
+    },
+    {
+      "id": "shaft",
+      "name": "Shaft",
+      "about": "The bright steel rod between the runner and the rotor. A red stripe shows how it turns.",
+      "layer": "inside",
+      "group": "machine"
+    },
+    {
+      "id": "rotor",
+      "name": "Rotor",
+      "about": "The green wheel with 20 magnets, red and blue in turn. One is white, so that you can count the turns.",
+      "layer": "inside",
+      "group": "electric"
+    },
+    {
+      "id": "stator",
+      "name": "Stator",
+      "about": "The dark ring around the rotor, with coils of copper. It stands still. The voltage arises here.",
+      "layer": "inside",
+      "group": "electric",
+      "cut": true
+    },
+    {
+      "id": "transformer",
+      "name": "Transformer",
+      "about": "A gray box beside the powerhouse, with three brown posts on top, and the copper bars that lead to it. It raises the voltage from 13.8 to 138 kilovolts.",
+      "layer": "outside",
+      "group": "electric"
+    },
+    {
+      "id": "line",
+      "name": "Power line",
+      "about": "Two steel towers and the wires between them.",
+      "layer": "outside",
+      "group": "electric"
+    },
+    {
+      "id": "current",
+      "name": "Electric power",
+      "about": "Yellow dots that show which way the energy goes: to the town in the evening, and from the grid at night.",
+      "layer": "outside",
+      "group": "electric"
+    },
+    {
+      "id": "town",
+      "name": "Town",
+      "about": "A few houses on the other shore. They stand for the 25,000 homes that the station serves.",
+      "layer": "outside",
+      "group": "electric"
+    },
+    {
+      "id": "hall",
+      "name": "Powerhouse",
+      "about": "The pale building at the lower lake. More than half of it is below the water level.",
+      "layer": "shell",
+      "group": "civil"
+    },
+    {
+      "id": "crane",
+      "name": "Crane",
+      "about": "A yellow bridge under the roof. It can lift the rotor out.",
+      "layer": "inside",
+      "group": "civil",
+      "cut": true
+    },
+    {
+      "id": "controller",
+      "name": "Controller",
+      "about": "A dark cabinet with a green screen, at the left of the generator. It reads the sensors and moves the gates.",
+      "layer": "inside",
+      "group": "control"
+    },
+    {
+      "id": "sensors",
+      "name": "Sensors",
+      "about": "Six pink sensors. Three of them, on the pipe, measure the pressure. The other three count the teeth of a wheel on the shaft, which tells the speed.",
+      "layer": "inside",
+      "group": "control"
+    },
+    {
+      "id": "signals",
+      "name": "Signal cables",
+      "about": "Two thin pink cables from the sensors to the controller.",
+      "layer": "inside",
+      "group": "control"
+    },
+    {
+      "id": "push",
+      "name": "Push of the water",
+      "about": "Red arrows that show how the water pushes on the pipe while the gates close. The large one is the push on the bend.",
+      "layer": "inside",
+      "group": "water",
+      "sources": ["usace", "fist"]
+    },
+    {
+      "id": "fault",
+      "name": "Lost line",
+      "about": "A red flash on the wires. It shows the moment when the station loses the grid.",
+      "layer": "outside",
+      "group": "electric"
+    }
+  ],
+  "steps": [
+    {
+      "id": "evening",
+      "name": "Evening: water becomes light",
+      "body": "The town needs power. Water falls from the upper lake through the pipe. It turns the runner, the shaft and the rotor. The stator makes electricity, and the line takes it to the town.",
+      "parts": [
+        "hill",
+        "dam",
+        "hall",
+        "upper-lake",
+        "lower-lake",
+        "pipe",
+        "water",
+        "spiral",
+        "gates",
+        "runner",
+        "draft-tube",
+        "shaft",
+        "rotor",
+        "stator",
+        "transformer",
+        "line",
+        "current",
+        "town"
+      ],
+      "at": 0.06,
+      "sources": ["doe"]
+    },
+    {
+      "id": "the-store",
+      "name": "The store on the hill",
+      "body": "The dam holds the water, and the clay in it keeps the water in. The spillway stands ready for a storm. While the station works, the level falls.",
+      "parts": ["hill", "dam", "clay-core", "spillway", "upper-lake", "intake"],
+      "at": 0.15,
+      "sources": ["dams"]
+    },
+    {
+      "id": "through-the-machine",
+      "name": "Through the machine",
+      "body": "The spiral case leads the water all around the gates. The gates stand open and send it into the runner. Below, the draft tube takes it out to the lower lake.",
+      "parts": ["hall", "pipe", "water", "spiral", "gates", "runner", "draft-tube", "shaft", "lower-lake"],
+      "at": 0.22,
+      "closeUp": "spiral",
+      "sources": ["glossary"]
+    },
+    {
+      "id": "to-the-grid",
+      "name": "From the shaft to the grid",
+      "body": "The rotor carries 20 magnets around, 360 times a minute. This makes a voltage in the copper of the stator that swings 60 times a second, like the grid. The transformer raises it for the long line.",
+      "parts": ["hall", "shaft", "rotor", "stator", "transformer", "line", "current", "town"],
+      "at": 0.3,
+      "closeUp": "rotor",
+      "sources": ["pole"]
+    },
+    {
+      "id": "line-lost",
+      "name": "The line is lost",
+      "body": "The line fails, so nothing holds the rotor back, and it runs faster and faster. The controller closes the gates. Not too fast, because the water that is stopped pushes hard on the pipe, most of all at the bend.",
+      "parts": [
+        "hill",
+        "hall",
+        "controller",
+        "sensors",
+        "signals",
+        "gates",
+        "runner",
+        "pipe",
+        "bend-block",
+        "push",
+        "rotor",
+        "shaft",
+        "fault",
+        "line"
+      ],
+      "at": 0.383,
+      "sources": ["fist", "usace"]
+    },
+    {
+      "id": "night",
+      "name": "Night: back up the hill",
+      "body": "At night, few people need power. Now the generator is a motor. It turns the runner the other way, and the runner pumps the water up. This takes more energy than the evening gave.",
+      "parts": [
+        "hill",
+        "dam",
+        "hall",
+        "upper-lake",
+        "lower-lake",
+        "pipe",
+        "water",
+        "spiral",
+        "gates",
+        "runner",
+        "draft-tube",
+        "shaft",
+        "rotor",
+        "stator",
+        "transformer",
+        "line",
+        "current"
+      ],
+      "at": 0.75,
+      "sources": ["doe", "eia"]
+    }
+  ],
+  "speed": {
+    "from": 0.022,
+    "to": 0.022
+  },
+  "facts": [
+    {
+      "text": "In 2005, the upper lake at Taum Sauk in Missouri ran over its rim, and the rim broke. The lake had no spillway, and its sensors had come loose.",
+      "sources": ["taum"]
+    },
+    {
+      "text": "The four machines at Raccoon Mountain in Tennessee can give 1,700 megawatts. That is about 34 times as much as the station here.",
+      "sources": ["tva"]
+    }
+  ],
+  "simplifies": [
+    "The station is made up. It is no design to build from.",
+    "Nothing is to scale. The machine and the dam are far too large, the slopes too steep, and the pipe far too short.",
+    "One evening and one night take a minute here. The machine turns far more slowly than 360 times a minute.",
+    "Between evening and night, a real station stands still for hours.",
+    "The rock and concrete around the spiral case and the draft tube are left out.",
+    "The bearings, the seals, the cooling and the gear that moves the gates are left out.",
+    "The arrows show the push only roughly.",
+    "The colors only tell the parts apart. Real sensors are not pink, and the rotor is not green.",
+    "The lower lake would rise a little in the evening. Here it stands still.",
+    "A real spillway leads the water down to a safe place. Here it ends on the slope.",
+    "Breakers and relays, a large valve in front of the spiral case, and gates at the lake are left out.",
+    "The fine line around the closed station only shows where it will be cut."
+  ],
+  "sources": [
+    {
+      "id": "doe",
+      "title": "Pumped Storage Hydropower",
+      "publisher": "United States Department of Energy",
+      "url": "https://www.energy.gov/node/3460949",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Pumped storage hydropower (PSH) is a type of hydroelectric energy storage.",
+        "The system also requires power as it pumps water back into the upper reservoir (recharge)."
+      ]
+    },
+    {
+      "id": "glossary",
+      "title": "Glossary of Hydropower Terms",
+      "publisher": "United States Bureau of Reclamation",
+      "url": "https://www.usbr.gov/power/edu/Glossary%20of%20Hydropower%20Terms.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "A spiral-shaped steel intake guiding the flow into the wicket gates located just prior to the turbine.",
+        "Adjustable elements that control the flow of water to the turbine passage.",
+        "A closed conduit or pipe for conducting water to the powerhouse.",
+        "The rotating part of the turbine that converts the energy of falling water into mechanical energy."
+      ]
+    },
+    {
+      "id": "usace",
+      "title": "EM 1110-2-3001: Planning and Design of Hydroelectric Power Plant Structures",
+      "publisher": "United States Army Corps of Engineers",
+      "url": "https://apps.dtic.mil/sti/pdfs/ADA402934.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Spiral cases should be designed to withstand the bursting pressure of maximum headwater plus water hammer.",
+        "the pressure of water in the penstocks should be included as hydraulic thrust resulting from wicket gate closure"
+      ]
+    },
+    {
+      "id": "fist",
+      "title": "FIST 2-3: Mechanical Governors for Hydroelectric Units",
+      "publisher": "United States Bureau of Reclamation",
+      "url": "https://www.usbr.gov/power/data/fist/FIST_2-3_(1-2021).pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Faster wicket gate timing results in a lower maximum overspeed, but the penstock pressure transients will be higher."
+      ]
+    },
+    {
+      "id": "taum",
+      "title": "Taum Sauk Dam, Missouri, 2005",
+      "publisher": "Association of State Dam Safety Officials",
+      "url": "https://damfailures.org/case-study/taum-sauk-dam-missouri-2005",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Because no spillway system was incorporated into the original design",
+        "several of the HDPE transducer-housing conduits had become detached from their original and intended positions"
+      ]
+    },
+    {
+      "id": "tva",
+      "title": "Raccoon Mountain",
+      "publisher": "Tennessee Valley Authority",
+      "url": "https://tva.com/energy/our-power-system/hydroelectric/raccoon-mountain",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["It has four generating units with a summer net dependable capacity of 1,700 megawatts."]
+    },
+    {
+      "id": "dams",
+      "title": "Fact sheet: Dam awareness",
+      "publisher": "Federal Emergency Management Agency",
+      "url": "https://fema.gov/sites/default/files/2020-08/fact-sheet_dam-awareness.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Spillways are used to help regulate the volume of water in the reservoir.",
+        "Overtopping can cause erosion and head-cutting of embankment materials and can lead to dam failure."
+      ]
+    },
+    {
+      "id": "pole",
+      "title": "Generator theory",
+      "publisher": "PJM Interconnection",
+      "url": "https://www.pjm.com/-/media/DotCom/training/nerc-certifications/trans-exam-materials-20261209/generator-theory.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "A generator which is connected to the grid has a constant speed dictated by grid frequency.",
+        "As the rotor spins, it acts via electromagnetic induction to induce a voltage in the armature windings of the stator."
+      ]
+    },
+    {
+      "id": "eia",
+      "title": "Pumped storage provides grid reliability even with net generation loss",
+      "publisher": "United States Energy Information Administration",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=11991",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Although more electricity is used to force the water uphill at night than is produced when it flows downhill during the day"
+      ]
+    },
+    {
+      "id": "penstocks",
+      "title": "Engineering Monograph 3: Welded Steel Penstocks",
+      "publisher": "United States Bureau of Reclamation, copy at Universitas Gadjah Mada",
+      "url": "https://luk.staff.ugm.ac.id/USBR/EM3-SteelPenstock.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Freely supported penstocks must be anchored at bends, and sometimes at intermediate points"
+      ]
+    }
+  ]
+}

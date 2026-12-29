@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "cheap-at-the-factory",
+  "title": "Is the low price really low?",
+  "industry": "wholesale-distribution",
+  "skills": ["practical.logistics.who-pays-for-what"],
+  "scenario": "A wholesaler gets two offers for the same chairs. Offer A: 20 dollars each, picked up at the factory. All costs of the trip together are 3,000 dollars, for any number of chairs that fits into one container. Offer B: 28 dollars each, brought to the door with all paid.",
+  "input": {
+    "ask": "How many chairs do you buy?",
+    "options": [
+      {
+        "label": "100",
+        "result": 2800,
+        "familiar": 5000,
+        "says": "The trip costs more than the chairs. Offer B is far better."
+      },
+      {
+        "label": "375",
+        "result": 10500,
+        "familiar": 10500,
+        "says": "Now both offers cost the same."
+      },
+      {
+        "label": "500",
+        "result": 13000,
+        "familiar": 13000,
+        "says": "From here on, the factory price wins."
+      },
+      {
+        "label": "800",
+        "result": 19000,
+        "familiar": 19000,
+        "says": "The more chairs share the trip, the better A gets."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "What it costs at the door",
+    "unit": "dollars",
+    "better": "less"
+  },
+  "method": {
+    "name": "Bring both to the door",
+    "about": "20 × chairs + 3,000, or 28 × chairs, whichever is less."
+  },
+  "familiar": {
+    "name": "Take the lower price",
+    "about": "Always offer A, at 20 dollars."
+  },
+  "leavesOut": [
+    "With offer A, someone has to arrange the trip.",
+    "The risk on the way is not the same.",
+    "The chairs must be paid for before they arrive."
+  ],
+  "numbers": "made-up"
+}

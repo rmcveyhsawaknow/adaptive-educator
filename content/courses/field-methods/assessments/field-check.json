@@ -1,0 +1,548 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "field-check",
+  "minutes": 38,
+  "title": "Show what you can do",
+  "summary": "Thirteen questions about fair samples, maps, notes and safety, and one task at the beetle traps.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "sample",
+      "title": "A fair sample",
+      "domains": ["science.fieldwork.fair-sample"],
+      "floor": 0.15
+    },
+    {
+      "id": "survey",
+      "title": "Lines and maps",
+      "domains": ["science.fieldwork.transects-maps"],
+      "floor": 0.15
+    },
+    {
+      "id": "day",
+      "title": "Notes and safety",
+      "domains": ["science.fieldwork.notebook-safety"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "check-phone",
+      "type": "choice",
+      "skills": ["science.fieldwork.fair-sample"],
+      "prompt": "A radio station asks its listeners to call in and say if the new road is good. 9 of 10 callers say no. What does this show about the town?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nearly all people in the town are against it.",
+          "feedback": "People who are angry are more likely to call."
+        },
+        {
+          "id": "b",
+          "text": "Not much, as the callers picked themselves."
+        },
+        {
+          "id": "c",
+          "text": "It would be right with more callers.",
+          "feedback": "More callers of the same kind do not help."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who decides who is in the sample?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Whoever is upset is more likely to call.",
+      "difficulty": 1.9,
+      "sources": ["sampling"]
+    },
+    {
+      "id": "check-strata",
+      "type": "numeric",
+      "skills": ["science.fieldwork.fair-sample"],
+      "prompt": "A lake shore is 70 % sand and 30 % rock. You find 10 snails per m² on sand, and 50 on rock. What is the mean for the whole shore?",
+      "answer": 22,
+      "hints": [
+        {
+          "text": "Weigh by the share of the shore.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.7 × 10 + 0.3 × 50 = 7 + 15 = 22.",
+      "difficulty": 2.4,
+      "sources": ["vegetation"],
+      "mistakes": [
+        {
+          "answer": 30,
+          "feedback": "Sand and rock are not of the same size."
+        },
+        {
+          "answer": 60,
+          "feedback": "Weigh them. Do not add them."
+        }
+      ]
+    },
+    {
+      "id": "check-range",
+      "type": "numeric",
+      "skills": ["science.fieldwork.fair-sample"],
+      "prompt": "You count 64 frames. The mean is 12, and the standard deviation is 8. What is the *lower* end of the likely range?",
+      "answer": 10,
+      "hints": [
+        {
+          "text": "First the standard error. Then double it.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "8 ÷ √64 = 1. 12 − 2 × 1 = 10.",
+      "difficulty": 2.4,
+      "sources": ["sampling"],
+      "mistakes": [
+        {
+          "answer": 11,
+          "feedback": "Take twice the standard error."
+        },
+        {
+          "answer": 4,
+          "feedback": "8 is the spread of single frames, not of the mean."
+        }
+      ]
+    },
+    {
+      "id": "check-worth",
+      "type": "choice",
+      "skills": ["science.fieldwork.fair-sample"],
+      "prompt": "A survey has 100 random frames, but the team mixed up two kinds of grass half of the time. What helps most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "training the team, and checking some frames again"
+        },
+        {
+          "id": "b",
+          "text": "counting 300 more random frames in just the same way",
+          "feedback": "The mix-up stays the same."
+        },
+        {
+          "id": "c",
+          "text": "leaving out the frames that look odd",
+          "feedback": "Then you choose what fits your idea."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Is this chance, or a mistake that repeats?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "More frames help only against chance.",
+      "difficulty": 2.9,
+      "sources": ["sampling"]
+    },
+    {
+      "id": "check-noon",
+      "type": "choice",
+      "skills": ["science.fieldwork.fair-sample"],
+      "prompt": "You measure the air temperature each day at noon, for a week. You report: “It hardly changes here between day and night.” What went wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A week is too short to see a change.",
+          "feedback": "Day and night change every day."
+        },
+        {
+          "id": "b",
+          "text": "Air temperature needs a more exact tool.",
+          "feedback": "The best tool at noon still tells nothing about the night."
+        },
+        {
+          "id": "c",
+          "text": "Your steps always met the same point of the day."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did your steps never meet?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The steps fit the pattern of the day. Measure each hour instead.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-dots",
+      "type": "numeric",
+      "skills": ["science.fieldwork.fair-sample"],
+      "prompt": "You mark 45 lizards. In the second catch of 40, 9 have a dot. How many live there?",
+      "answer": 200,
+      "hints": [
+        {
+          "text": "What share of the second catch has a dot?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "45 × 40 ÷ 9 = 1,800 ÷ 9 = 200.",
+      "difficulty": 2.4,
+      "sources": ["marking"],
+      "mistakes": [
+        {
+          "answer": 1800,
+          "feedback": "Now divide by those with a dot."
+        },
+        {
+          "answer": 76,
+          "feedback": "Compare shares. Do not add."
+        }
+      ]
+    },
+    {
+      "id": "check-seedlings",
+      "type": "numeric",
+      "skills": ["science.fieldwork.transects-maps"],
+      "prompt": "Five frames of 2 m² hold 60 seedlings in all. How many are in one square meter?",
+      "answer": 6,
+      "hints": [
+        {
+          "text": "How many square meters did you count?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 × 2 = 10 m². 60 ÷ 10 = 6.",
+      "difficulty": 1.9,
+      "sources": ["vegetation"],
+      "mistakes": [
+        {
+          "answer": 12,
+          "feedback": "This is the number in one frame. A frame has 2 m²."
+        },
+        {
+          "answer": 24,
+          "feedback": "Divide by the area. Do not multiply by it."
+        }
+      ]
+    },
+    {
+      "id": "check-hill",
+      "type": "choice",
+      "skills": ["science.fieldwork.transects-maps"],
+      "prompt": "You want to know at which height on a hill the trees stop. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Put random frames all over the country.",
+          "feedback": "Few would lie near the tree line."
+        },
+        {
+          "id": "b",
+          "text": "Lay a tape around the hill, always at the same height.",
+          "feedback": "Then the height does not change."
+        },
+        {
+          "id": "c",
+          "text": "Lay tapes from the foot to the top, at several places."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "In which direction do things change?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The line has to follow the change, and here this is the height.",
+      "difficulty": 2.4,
+      "sources": ["vegetation"]
+    },
+    {
+      "id": "check-map",
+      "type": "numeric",
+      "skills": ["science.fieldwork.transects-maps"],
+      "prompt": "On a map at 1 : 50,000, a trail is 7 cm long. How long is it in reality, in km?",
+      "answer": 3.5,
+      "unit": "km",
+      "hints": [
+        {
+          "text": "How many meters is 1 cm?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "7 × 50,000 cm = 350,000 cm = 3,500 m = 3.5 km.",
+      "difficulty": 2.4,
+      "sources": ["map-compass"],
+      "mistakes": [
+        {
+          "answer": 3500,
+          "feedback": "This is in meters."
+        },
+        {
+          "answer": 35,
+          "feedback": "Check the zeros: 100 cm are 1 m, and 1,000 m are 1 km."
+        }
+      ]
+    },
+    {
+      "id": "check-east",
+      "type": "numeric",
+      "skills": ["science.fieldwork.transects-maps"],
+      "prompt": "A nest is 200 m away at a bearing of 30°. How many meters *east* of you is it?",
+      "answer": 100,
+      "unit": "m",
+      "hints": [
+        {
+          "text": "Draw it: 30° from north, toward the east.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "200 × sin 30° = 100.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 173,
+          "feedback": "This is how far north it is."
+        },
+        {
+          "answer": 200,
+          "feedback": "This is the straight way."
+        }
+      ]
+    },
+    {
+      "id": "check-entry",
+      "type": "choice",
+      "skills": ["science.fieldwork.notebook-safety"],
+      "prompt": "Which entry can a stranger use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Some ducks again, about as many as last time.",
+          "feedback": "How many? When was last time?"
+        },
+        {
+          "id": "b",
+          "text": "12 April, 6:50, north pond, mallards 7, fog"
+        },
+        {
+          "id": "c",
+          "text": "Pond, morning, ducks seem happy.",
+          "feedback": "No date, no number, and a guess."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What would you need to compare it with next year?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has a date, a time, a place, a count and the weather.",
+      "difficulty": 1.4,
+      "sources": ["journal", "bird-notes"]
+    },
+    {
+      "id": "check-late",
+      "type": "choice",
+      "skills": ["science.fieldwork.notebook-safety"],
+      "prompt": "You are the person at home. The team wanted to check in at 18:00. It is 18:40, and nobody answers. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wait until the next morning.",
+          "feedback": "Then help may come too late."
+        },
+        {
+          "id": "b",
+          "text": "Drive to the place alone at once, without telling anyone.",
+          "feedback": "Then two parties may be missing."
+        },
+        {
+          "id": "c",
+          "text": "Follow the plan: try all numbers, then call for help."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did you agree on?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "This is just what the plan and the time were made for.",
+      "difficulty": 1.9,
+      "sources": ["plan"]
+    },
+    {
+      "id": "check-stream",
+      "type": "choice",
+      "skills": ["science.fieldwork.notebook-safety"],
+      "prompt": "The last sample is due in the middle of a brown, fast stream. Your partner is ill today. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leave it out, and write down why."
+        },
+        {
+          "id": "b",
+          "text": "Wade in, slowly and with a stick.",
+          "feedback": "Never without someone on the bank, and not if you cannot see the ground."
+        },
+        {
+          "id": "c",
+          "text": "Take it at the edge, and write “middle”.",
+          "feedback": "Then the record is false."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which two rules would you break?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A gap in the data is honest, and you are safe.",
+      "difficulty": 2.4,
+      "sources": ["field-rules", "field-guide"]
+    },
+    {
+      "id": "check-beetles",
+      "type": "task",
+      "skills": ["science.fieldwork.fair-sample", "science.fieldwork.notebook-safety"],
+      "prompt": "Show that you can estimate animals that hide, with no hints.",
+      "explanation": "76 beetles got a dot, the second catch was 99, and 25 of these had one: 76 × 99 ÷ 25 is about 300. If marked beetles avoid the traps, too few are found again, and the result gets too high. “Some beetles have a dot” is what you saw. Why they came back is an idea.",
+      "difficulty": 2.4,
+      "points": 3,
+      "goal": "Beetles live in the edge of a meadow. Go on to the second night at the traps, and look closely at them. They tell how many beetles got a dot on the first morning, how many were caught on the second one, and how many of these had a dot. Set the line “Beetles in all” to your estimate. Then put the card “Marked ones avoid traps” on the chart that tells what it does to the result. Last, put the card “Some beetles have a dot” on the chart where it belongs in a notebook. The numbers are made up.",
+      "materials": [
+        {
+          "id": "traps",
+          "name": "Beetle traps",
+          "equipment": "beetle-traps",
+          "values": {
+            "beetles": 300,
+            "seed": 6
+          }
+        },
+        {
+          "id": "beetle-line",
+          "name": "Line “Beetles in all”",
+          "equipment": "number-line",
+          "values": {
+            "to": 1000,
+            "step": 10,
+            "label-every": 100
+          }
+        },
+        {
+          "id": "too-high",
+          "name": "Chart “Result too high”",
+          "equipment": "chart"
+        },
+        {
+          "id": "too-low",
+          "name": "Chart “Result too low”",
+          "equipment": "chart"
+        },
+        {
+          "id": "wash-card",
+          "name": "Card “Marked ones avoid traps”",
+          "equipment": "card"
+        },
+        {
+          "id": "saw-it",
+          "name": "Chart “Saw it”",
+          "equipment": "chart"
+        },
+        {
+          "id": "think-it",
+          "name": "Chart “Think it”",
+          "equipment": "chart"
+        },
+        {
+          "id": "dot-card",
+          "name": "Card “Some beetles have a dot”",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-night",
+              "instruction": "Go on to the second night.",
+              "action": "set",
+              "target": "traps",
+              "check": {
+                "type": "equals",
+                "property": "night",
+                "value": 2
+              },
+              "feedback": "The night is one of the settings of the traps."
+            },
+            {
+              "id": "t-look",
+              "instruction": "Look closely at the traps.",
+              "action": "inspect",
+              "target": "traps",
+              "check": {
+                "type": "range",
+                "property": "marked-again",
+                "min": 1,
+                "max": 99
+              },
+              "feedback": "Two nights have to pass first."
+            },
+            {
+              "id": "t-count",
+              "instruction": "Set the line “Beetles in all” to your estimate.",
+              "action": "set",
+              "target": "beetle-line",
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 290,
+                "max": 310
+              },
+              "feedback": "Marked × second catch ÷ marked again."
+            },
+            {
+              "id": "t-wash",
+              "instruction": "Put the card “Marked ones avoid traps” on the right chart.",
+              "action": "place",
+              "target": "wash-card",
+              "to": "too-high",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which number of the formula gets smaller?"
+            },
+            {
+              "id": "t-dot",
+              "instruction": "Put the card “Some beetles have a dot” on the right chart.",
+              "action": "place",
+              "target": "dot-card",
+              "to": "saw-it",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Could a camera have recorded it?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

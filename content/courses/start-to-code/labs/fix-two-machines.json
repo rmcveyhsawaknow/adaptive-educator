@@ -14,7 +14,7 @@
     "computing.programming.variables"
   ],
   "difficulty": 1.2,
-  "goal": "Do parts 1 to 3 in order.\n\n1. A ticket machine is split into three functions. Put each line of code on the chart of the function that it belongs to.\n2. The machine gets a new rule. The code does not have it yet, because you write the tests first: people under 6 and people who are 65 or older ride for free. Everyone else pays. What *should* come out for the ages 5, 6, 64 and 65? Put each card on the chart “Free” or “Pays”.\n3. A robot starts on C3 and looks up. It should walk in a spiral to A1: 1 square, turn right, 2 squares, turn right, 3 squares, turn right, 4 squares. This program has a bug: *set number 1, repeat 4, repeat number, forward, end, turn right, end, add 1 to number*.\n - Trace it. On which square does it end? Put the card of this square on the chart “My guess”.\n - Build this program and switch the robot on. A new block goes to the end. To move it, change its place in the program. After each change, switch the robot on again.\n - Fix it, so that the robot gets to A1. You only need to move one block.\n - What is the number in its memory at the end? Set it on the number line, and press Check.\n - Three gems lie on the way. Add *if gem*, *pick up* and *end* at the right place, so that the robot brings all three.",
+  "goal": "Do parts 1 to 3 in order.\n\n1. A ticket machine is split into three functions. Put each line of code on the chart of the function that it belongs to.\n2. The machine gets a new rule. The code does not have it yet, because you write the tests first: people under 6 and people who are 65 or older ride for free. Everyone else pays. What *should* come out for the ages 5, 6, 64 and 65? Put each card on the chart “Free” or “Pays”.\n3. A robot starts on C3 and looks up. It should walk in a spiral to A1: 1 square, turn right, 2 squares, turn right, 3 squares, turn right, 4 squares. This program has a bug: *set number 1, repeat 4, repeat number, forward, end, turn right, end, add 1 to number*.\n - Trace it. On which square does it end? Put the card of this square on the chart “My guess”.\n - Build this program and switch the robot on. A new block goes to the end. To move it, change its place in the program. After each change, switch the robot on again.\n - Fix it, so that the robot gets to A1. You only need to move one block.\n - What is the number in its memory at the end? Set it on the number line, and press Check.\n - Three gems lie on the way. Add *if gem*, *pick up* and *end* at the right place, so that the robot brings all three and picks up only where there is a gem. The program should end with *turn right, add 1 to number, end*. Switch the robot on again. Then look closely at the robot board.",
   "materials": [
     {
       "id": "f-ask",
@@ -366,7 +366,7 @@
             "value": true
           },
           "hint": "Where must the add block stand, so that it is done four times?",
-          "feedback": "The add block must be inside the outer repeat, before the last end."
+          "feedback": "The number should grow once in each round, and only after the robot has walked. So the add block belongs after the end of the inner repeat, and before the end of the outer one."
         },
         {
           "id": "last-number",
@@ -383,7 +383,7 @@
         },
         {
           "id": "get-gems",
-          "instruction": "Now add if gem, pick up and end, so that the robot looks for a gem after each step forward. Switch it on.",
+          "instruction": "Now add if gem, pick up and end, so that the robot looks for a gem after each step forward. The program should end with turn right, add 1, end. Switch it on.",
           "action": "switch-on",
           "target": "robot-board",
           "check": {
@@ -393,6 +393,30 @@
           },
           "hint": "The three blocks belong right after forward, inside the inner loop.",
           "feedback": "Does the robot look for a gem on every square? The three blocks must be inside the loop that walks."
+        },
+        {
+          "id": "see-gems",
+          "instruction": "Look closely at the robot board. Does the robot pick up only *if* there is a gem?",
+          "action": "inspect",
+          "target": "robot-board",
+          "check": {
+            "type": "equals",
+            "property": "gems",
+            "value": 3
+          },
+          "hint": "The program has 11 blocks now.",
+          "feedback": "Switch the robot on again. It should bring all three gems.",
+          "given": [
+            {
+              "target": "robot-board",
+              "check": {
+                "type": "equals",
+                "property": "program",
+                "value": "set-number-1-repeat-4-repeat-number-forward-if-gem-pick-up-end-end-right-add-number-1-end"
+              },
+              "feedback": "Pick up must stand between if gem and end, right after forward. The program ends with turn right, add 1, end. Put that right, switch the robot on, and look again."
+            }
+          ]
         }
       ]
     }

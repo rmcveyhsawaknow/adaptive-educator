@@ -110,8 +110,10 @@ export function said(model: StudyModel, view: string): string {
       : `Inside you see the ${some}`
   if (view === 'transparent')
     return `The ${shell} ${of('shell').length > 1 ? 'are' : 'is'} clear like glass. ${seen}.`
+  // Most models say of what, such as "the front half of the wood and the skin". Only a bare "the front" needs it.
   const { removes } = model.cut
-  return `${removes[0]!.toUpperCase()}${removes.slice(1)} of the ${shell} is cut away. ${seen}.`
+  const what = /^the (front|\w+ (half|side))$/.test(removes) ? `${removes} of the ${shell}` : removes
+  return `Cut away: ${what}. ${seen}.`
 }
 
 function list(names: string[]): string {

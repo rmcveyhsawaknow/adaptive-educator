@@ -47,6 +47,49 @@ for (const flat of [false, true])
     await expect(page.locator('.assessment-review > li').last()).toContainText('Place one strip. Right')
   })
 
+test('the result names a critical step that is missing', async ({ page }) => {
+  await disableWebGL(page)
+  await page.route('**/assessments/unit-check.json', async (route) => {
+    const assessment = await (await route.fetch()).json()
+    assessment.items.at(-1).stages[0].steps[0].critical = true
+    await route.fulfill({ json: assessment })
+  })
+  await toTheTask(page)
+  await press(page, 'Finish')
+  await press(page, 'Hand in anyway')
+  await expect(heading(page)).toHaveText('Not there yet')
+  await expect(page.locator('.assessment .note')).toHaveText(
+    'You need this step to pass. It was missing or not safe:Place one strip.',
+  )
+})
+
+test('a critical danger is told at once, and named in the result', async ({ page }) => {
+  await disableWebGL(page)
+  await page.route('**/assessments/unit-check.json', async (route) => {
+    const assessment = await (await route.fetch()).json()
+    assessment.items.at(-1).hazards = [
+      {
+        id: 'bare',
+        name: 'Working without gloves',
+        severity: 'danger',
+        teaching: 'Put on gloves first.',
+        critical: true,
+        rule: { type: 'forbid', action: 'pick-up', target: 'fourths' },
+      },
+    ]
+    await route.fulfill({ json: assessment })
+  })
+  await toTheTask(page)
+  await act(page, 'pick-up:fourths')
+  await expect(page.locator('.item-task')).toContainText('nobody passes with this danger')
+  await press(page, 'I understand')
+  await press(page, 'Finish')
+  await press(page, 'Hand in anyway')
+  await expect(page.locator('.assessment .note')).toHaveText(
+    'You did not pass because of this danger:Working without gloves',
+  )
+})
+
 test('a learner can go on when the room of a task does not open', async ({ page }) => {
   await page.route(/study-nook\.world/, (route) => route.abort())
   await page.goto(`${DEV_URL}/#course=sample-fractions&assessment=unit-check`)
@@ -130,3 +173,20 @@ for (const [name, environment] of Object.entries(ROOMS))
     if (name === 'classroom') expect(seen.lesson).toBeGreaterThan(100)
     else expect(seen.lesson).toBe(0)
   })
+
+test('a task says which parts of a study model count as the answer', async ({ page }) => {
+  await page.goto(`${DEV_URL}/#course=places-and-people&assessment=places-check`)
+  await press(page, 'Start')
+  const task = page.locator('.item-task')
+  while (!(await task.isVisible())) {
+    const before = await heading(page).textContent()
+    await press(page, 'Next')
+    await expect(heading(page)).not.toHaveText(before!)
+  }
+  const status = task.getByRole('status')
+  await expect(status).toContainText('Work in the room.', { timeout: 15_000 })
+  await act(page, 'inspect:test-ger-wall')
+  await expect(status).toContainText('The last 2 parts you look at count as your answer. So far:')
+  await act(page, 'inspect:test-ger-felt')
+  await expect(status).toContainText('To change it, look at both again.')
+})

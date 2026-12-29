@@ -1,0 +1,103 @@
+# Utah
+
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Utah. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+
+Department of education: [Utah State Board of Education](https://schools.utah.gov/), checked 2026-12-28.
+
+## What our courses cover
+
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
+
+| Subject        | Grades | Today          | With all courses |
+| -------------- | ------ | -------------- | ---------------- |
+| Math           | K-2    | 20 + 47 of 108 | 20 + 47 of 108   |
+| Math           | 3-5    | 58 + 63 of 155 | 58 + 63 of 155   |
+| Math           | 6-8    | 70 + 58 of 157 | 70 + 58 of 157   |
+| Math           | 9-12   | 28 + 88 of 259 | 28 + 88 of 259   |
+| English        | K-2    | 2 + 30 of 139  | 2 + 30 of 139    |
+| English        | 3-5    | 4 + 70 of 137  | 4 + 70 of 137    |
+| English        | 6-8    | 4 + 57 of 88   | 4 + 57 of 88     |
+| English        | 9-12   | 0 + 37 of 92   | 0 + 44 of 92     |
+| Science        | K-2    | 0 + 6 of 32    | 0 + 6 of 32      |
+| Science        | 3-5    | 10 + 29 of 40  | 10 + 29 of 40    |
+| Science        | 6-8    | 12 + 38 of 89  | 17 + 36 of 89    |
+| Science        | 9-12   | 8 + 22 of 217  | 8 + 22 of 217    |
+| Social studies | K-2    | 5 + 14 of 53   | 5 + 14 of 53     |
+| Social studies | 3-5    | 1 + 35 of 77   | 1 + 35 of 77     |
+| Social studies | 6-8    | 0 + 7 of 21    | 0 + 7 of 21      |
+
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 8 of our courses with tests or program standards of Utah. What they found stands in the result of each course.
+
+## Standards
+
+| Subject                        | Document                                                                                                                                                                                                                      | Checked    |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Math                           | [Utah Core Standards for Mathematics (2016)](https://schools.utah.gov/curr/mathematics/core). Kindergarten to grade 12. Adopted in 2016. A code looks like this: 3.OA.1                                                       | 2026-12-28 |
+| Math                           | [Utah Core Mathematics Standards (2026)](https://schools.utah.gov/curr/mathematics/core). Kindergarten to grade 12. Adopted in 2026.                                                                                          | 2026-12-28 |
+| English                        | [Utah State Standards for P-12 English Language Arts](https://schools.utah.gov/curr/englishlanguagearts/). Kindergarten to grade 12. Adopted in 2023. Schools have used it since fall 2023. A code looks like this: 4.R.5     | 2026-12-28 |
+| Science                        | [Utah Science with Engineering Education (SEEd) Standards](https://schools.utah.gov/curr/science). Kindergarten to grade 12. Based on: ngss. The state made changes. Adopted in 2023. A code looks like this: K.1.1           | 2026-12-28 |
+| Social studies                 | [Utah Core Standards for Social Studies, Elementary](https://schools.utah.gov/curr/socialstudies). Kindergarten to grade 6. Adopted in 2022. Schools have used it since fall 2023. A code looks like this: 3.1.1              | 2026-12-28 |
+| Social studies                 | [Utah Core State Standards for Social Studies, Grades 7-12](https://schools.utah.gov/curr/socialstudies). Grades 7 to 12. Adopted in 2016. A code looks like this: WG Standard 1.1                                            | 2026-12-28 |
+| Social studies                 | [American Constitutional Government and Citizenship Standards](https://schools.utah.gov/curr/socialstudies). Grades 9 to 12. Adopted in 2026. Schools start to use it in fall 2027. A code looks like this: ACGC Standard 1.1 | 2026-12-28 |
+| Arts                           | [Utah Core State Standards for Fine Arts](https://schools.utah.gov/curr/finearts). Kindergarten to grade 12. Adopted in 2016. Schools have used it since fall 2017. A code looks like this: 3.V.CR.1                          | 2026-12-28 |
+| Computing                      | [Utah K-5 Computer Science Standards](https://schools.utah.gov/cte/computerscienceutah). Kindergarten to grade 5. Written by the state itself. Adopted in 2019. A code looks like this: 3.CS.1                                | 2026-12-28 |
+| Computing                      | [Utah 6-12 Computer Science Standards](https://schools.utah.gov/cte/computerscienceutah). Grades 6 to 12. Written by the state itself. A code looks like this: 6.NI.1                                                         | 2026-12-28 |
+| Career and technical education | [Career and technical education strands and standards](https://schools.utah.gov/cte/pathways/utah).                                                                                                                           | 2026-12-28 |
+
+## Tests
+
+| Test                                                                                 | Who takes it                                                                             | School year | Checked    |
+| ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- | ----------- | ---------- |
+| [RISE English Language Arts](https://schools.utah.gov/assessment/assessments/rise)   | English: grades 3 to 10                                                                  | 2026-27     | 2026-12-28 |
+| [RISE Mathematics](https://schools.utah.gov/assessment/assessments/rise)             | Math: grades 3 to 8                                                                      | 2026-27     | 2026-12-28 |
+| [RISE Secondary Math I and II](https://schools.utah.gov/assessment/assessments/rise) | Math: grades 9 and 10, and at the end of Secondary Math I or Secondary Math II           | 2026-27     | 2026-12-28 |
+| [RISE Science](https://schools.utah.gov/assessment/assessments/rise)                 | Science: grades 4 to 8                                                                   | 2026-27     | 2026-12-28 |
+| [RISE High School Science](https://schools.utah.gov/assessment/assessments/rise)     | Science: grades 9 and 10, and at the end of Earth Science, Biology, Physics or Chemistry | 2026-27     | 2026-12-28 |
+| [Acadience Reading](https://schools.utah.gov/assessment/assessments/acadience)       | English: kindergarten to grade 3                                                         | 2026-27     | 2026-12-28 |
+| [ACT](https://schools.utah.gov/assessment/assessments/act)                           | English, Math and Science: grade 11                                                      | 2026-27     | 2026-12-28 |
+
+## Diploma
+
+### Utah High School Diploma
+
+Read on [the state’s page](https://schools.utah.gov/adminrules/R277-700), 2026-12-28. Total: 24 credits. No test has to be passed. No test has to be passed for the diploma. A 2025 law dropped the civics test that students used to need.
+
+| Subject                        | Amount in credits | Note                                                                                                                         |
+| ------------------------------ | ----------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| English                        | 4                 | One credit at the level of each grade from 9 to 12.                                                                          |
+| Math                           | 3                 |                                                                                                                              |
+| Science                        | 3                 |                                                                                                                              |
+| Social studies                 | 3                 | World geography 0.5, world history 0.5, U.S. history 1, U.S. government and citizenship 0.5, and 0.5 chosen by the district. |
+| Arts                           | 1.5               | Visual arts, music, dance, theatre or media arts.                                                                            |
+| Health and physical education  | 2                 | Half a credit of health education and 1.5 credits of physical education.                                                     |
+| Career and technical education | 1                 |                                                                                                                              |
+| Computing                      | 0.5               | Digital studies.                                                                                                             |
+| Personal finance               | 0.5               | General financial literacy.                                                                                                  |
+| Courses the student chooses    | 5.5               |                                                                                                                              |
+
+- Mathematics: Secondary Mathematics I, II and III. With a written request from a parent, another approved course can replace III.
+- Science: two credits from two of five areas (earth science, biology, chemistry, physics, computer science) and one more credit.
+- Students who plan to go to college also have to show they are ready for college mathematics, for example with a set score on the ACT or by taking a full-year mathematics course in the last year.
+- Districts and charter schools may ask for more credits.
+
+### Utah High School Diploma, for students in grade 10 in 2026-27 and later
+
+Read on [the state’s page](https://schools.utah.gov/adminrules/R277-700), 2026-12-28. First class: 2029. Total: 24 credits. No test has to be passed. No test has to be passed for the diploma. A 2025 law dropped the civics test that students used to need.
+
+| Subject                        | Amount in credits | Note                                                                                                                                          |
+| ------------------------------ | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| English                        | 4                 | One credit at the level of each grade from 9 to 12.                                                                                           |
+| Math                           | 3                 |                                                                                                                                               |
+| Science                        | 3                 |                                                                                                                                               |
+| Social studies                 | 3.5               | World geography 0.5, world history 0.5, U.S. history 1, American constitutional government and citizenship 1, and 0.5 chosen by the district. |
+| Arts                           | 1.5               | Visual arts, music, dance, theatre or media arts.                                                                                             |
+| Health and physical education  | 2                 | Half a credit of health education and 1.5 credits of physical education.                                                                      |
+| Career and technical education | 1                 |                                                                                                                                               |
+| Computing                      | 0.5               | Digital studies.                                                                                                                              |
+| Personal finance               | 0.5               | General financial literacy.                                                                                                                   |
+| Courses the student chooses    | 5                 |                                                                                                                                               |
+
+- Mathematics: Secondary Mathematics I, II and III. With a written request from a parent, another approved course can replace III.
+- Science: two credits from two of five areas (earth science, biology, chemistry, physics, computer science) and one more credit.
+- Students who plan to go to college also have to show they are ready for college mathematics, for example with a set score on the ACT or by taking a full-year mathematics course in the last year.
+- Districts and charter schools may ask for more credits.

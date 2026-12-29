@@ -1,6 +1,10 @@
 // Deterministic scoring for every item type. No page code, so it can be tested and reused anywhere.
 import type { Item } from '../../schema/content.ts'
 
+type TaskItem = Extract<Item, { type: 'task' }>
+export type TaskStep = TaskItem['stages'][number]['steps'][number]
+export type TaskHazard = TaskItem['hazards'][number]
+
 /** What the learner answered. Plain data, so an unfinished assessment can be saved. */
 export type Response =
   | { type: 'choice'; picked: string }
@@ -11,8 +15,11 @@ export type Response =
   | { type: 'order'; order: string[] }
   /** For the pair whose left side is the key, the pair whose right side was chosen. */
   | { type: 'match'; pairs: Record<string, string> }
-  /** Ids of the steps that passed their check, and of those that were dangerous and stay without points. */
-  | { type: 'task'; passed: string[]; unsafe?: string[] }
+  /**
+   * Ids of the steps that passed their check, of those that were dangerous and stay without points, and of the critical
+   * hazards that stopped the learner.
+   */
+  | { type: 'task'; passed: string[]; unsafe?: string[]; dangers?: string[] }
 
 /** Reads "0.75", "-2", "1,250", "3/4" and "1 1/2". Undefined when it is not a number. */
 export function parseNumber(text: string): number | undefined {
@@ -90,6 +97,21 @@ export function scoreItem(item: Item, response: Response | undefined): number {
       return steps.filter((step) => passed.has(step.id)).length / steps.length
     }
   }
+}
+
+/** The critical steps of a practical task that are not right. Without them the assessment is not passed. */
+export function criticalMissed(item: Item, response: Response | undefined): TaskStep[] {
+  if (item.type !== 'task') return []
+  const passed = response?.type === 'task' ? response.passed : []
+  return item.stages.flatMap(({ steps }) =>
+    steps.filter(({ id, critical }) => critical && !passed.includes(id)),
+  )
+}
+
+/** The critical hazards that stopped the learner. With one of these the assessment is not passed. */
+export function criticalDangers(item: Item, response: Response | undefined): TaskHazard[] {
+  if (item.type !== 'task' || response?.type !== 'task') return []
+  return item.hazards.filter(({ id, critical }) => critical && response.dangers?.includes(id))
 }
 
 /** The chance of a right answer by guessing (docs/adaptive/model.md, section 1). */

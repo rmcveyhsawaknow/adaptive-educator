@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { readContentFolder } from '../../scripts/content-files'
+import { skillTable } from '../../scripts/coverage'
 import { validateContent } from '../../src/schema/validate'
 
 const content = readContentFolder('content')
@@ -38,6 +39,8 @@ function gradesOf(code: string, framework: string): [number, number] {
   if (AFTER_GRADE_12.test(framework)) return [13, 16]
   if (code.startsWith('HS')) return [9, 12]
   if (code.startsWith('MS')) return [6, 8]
+  const computing = /^E(\d)-/.exec(code)?.[1]
+  if (computing) return [Number(computing), Number(computing)]
   const arts = /^[A-Z]{2}:[A-Z][a-z]\d+\.\d\.(\d|I)/.exec(code)?.[1]
   if (arts) return arts === 'I' ? [9, 12] : [Number(arts), Number(arts)]
   const match = /(?:^|\.)(K|\d+)(?:-(\d+))?(?=[.-]|$)/.exec(
@@ -120,56 +123,11 @@ describe('skill graph content', () => {
     expect(requiredBy(id)).toContain(needed)
   })
 
-  /** Update the page with `npx vitest run tests/content/skills.test.ts -u` after changing skills. */
-  it('matches the coverage report', async () => {
-    await expect(report()).toMatchFileSnapshot('../../docs/content/coverage.md')
+  it('are all counted in the table of skills', () => {
+    const table = skillTable(library)
+    for (const { title } of library.subjects.values()) expect(table).toContain(`| ${title} |`)
+    const byDomain = table.slice(table.indexOf('## By domain'))
+    const counts = [...byDomain.matchAll(/ of (\d+) \|/g)].map(([, count]) => Number(count))
+    expect(counts.reduce((sum, count) => sum + count, 0)).toBe(skills.length)
   })
 })
-
-function report(): string {
-  const bands = Object.keys(BANDS)
-  const table = (heading: string, rows: (string | number)[][], columns: string[]) =>
-    [
-      `## ${heading}`,
-      '',
-      `| ${columns.join(' | ')} |`,
-      `| ${columns.map(() => '---').join(' | ')} |`,
-      ...rows.map((row) => `| ${row.join(' | ')} |`),
-      '',
-    ].join('\n')
-  const cell = (list: typeof skills) =>
-    `${list.filter(({ baseline }) => baseline).length} of ${list.length}`
-
-  const bySubject = [...library.subjects.values()].map(({ id, title }) => {
-    const own = skills.filter((skill) => subjectOf(skill.id) === id)
-    return [
-      title,
-      ...Object.values(BANDS).map((range) => cell(own.filter(({ grade }) => inBand(grade, range)))),
-      cell(own),
-    ]
-  })
-  const byDomain = [...library.subjects.values()].flatMap(({ id, title }) => {
-    const domains = new Map<string, typeof skills>()
-    for (const skill of skills.filter((skill) => subjectOf(skill.id) === id)) {
-      const domain = skill.id.split('.')[1]!
-      domains.set(domain, [...(domains.get(domain) ?? []), skill])
-    }
-    return [...domains].map(([domain, list]) => {
-      const grades = list.map(({ grade }) => grade)
-      const name = (grade: number) => (grade === 0 ? 'K' : String(grade))
-      return [title, domain, cell(list), `${name(Math.min(...grades))} to ${name(Math.max(...grades))}`]
-    })
-  })
-  return [
-    '# Skill coverage',
-    '',
-    'Made by `tests/content/skills.test.ts` from `content/skills/`. Do not edit it by hand.',
-    '',
-    'Each cell gives the baseline skills out of all skills. Baseline skills are the fundamentals that every learner is guaranteed.',
-    '',
-    table('By subject and grade band', bySubject, ['Subject', ...bands, 'All']),
-    table('By domain', byDomain, ['Subject', 'Domain', 'Skills', 'Grades']),
-    '`npm run content:coverage` counts the standards that the skills cite. The code lists for computing and the arts are not complete yet, and a skill may cover only part of a standard it cites. [Standards](standards.md) says what is missing.',
-    '',
-  ].join('\n')
-}

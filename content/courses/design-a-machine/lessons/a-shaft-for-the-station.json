@@ -1,0 +1,479 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-shaft-for-the-station",
+  "title": "A shaft for the station",
+  "summary": "Choose the main shaft of the power station, and find the speed that it must never pass.",
+  "skills": ["engineering.mechanical.shafts-bearings-gears", "engineering.mechanical.joints-fasteners"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-miner",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.fatigue-life"],
+        "prompt": "Each week, a lift makes 50 heavy trips and 200 light ones. A chain lasts 50,000 heavy trips, or 400,000 light ones. After how many weeks is its life used up? Round to a whole number.",
+        "answer": 667,
+        "unit": "weeks",
+        "hints": [
+          {
+            "text": "Which share does one week use?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each week uses $0.001 + 0.0005 = 0.0015$. $1 \\div 0.0015 = 667$ weeks.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 1000,
+            "feedback": "The light trips use up life, too."
+          },
+          {
+            "answer": 2000,
+            "feedback": "The heavy trips use up life, too."
+          }
+        ],
+        "tolerance": 1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One piece of steel",
+      "body": "At our power station, one shaft joins the pump-turbine at the bottom to the motor-generator at the top. (The station is made up. Its numbers fit each other.) At night, the motor turns the shaft and pumps water uphill. In the evening, the water comes down and turns it back. There is no gearbox. Everything goes through this one piece of steel."
+    },
+    {
+      "id": "station-worked",
+      "type": "example",
+      "problem": "A smaller station turns its shaft at 300 rpm with 20 MW. 40 MPa are allowed. How thick must the shaft be?",
+      "work": [
+        "$9{,}550 \\times 20{,}000 \\div 300 = 637{,}000$ N·m, or 0.637 MN·m.",
+        "$16 \\times 0.637 \\div (\\pi \\times 40) = 0.0811$.",
+        "The cube root is 0.43."
+      ],
+      "answer": "0.43 m. With MN·m and MPa, the diameter comes out in meters."
+    },
+    {
+      "id": "try-station",
+      "type": "check",
+      "title": "The torque of a river",
+      "item": {
+        "id": "station-torque",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.shafts-bearings-gears"],
+        "prompt": "When it pumps, the shaft carries 52.8 MW at 360 rpm. How large is the torque, in MN·m? Give two decimal places. (52.8 MW are 52,800 kW.)",
+        "answer": 1.4,
+        "unit": "MN·m",
+        "hints": [
+          {
+            "text": "Use the formula with 9,550. A meganewton-meter is a million N·m.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$9{,}550 \\times 52{,}800 \\div 360 = 1{,}400{,}000$ N·m, or 1.40 MN·m.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 1400.67,
+            "feedback": "The power goes in as kilowatts."
+          },
+          {
+            "answer": 1400000,
+            "feedback": "This is in N·m."
+          },
+          {
+            "answer": 1400667,
+            "feedback": "This is in N·m."
+          }
+        ],
+        "tolerance": 0.011
+      },
+      "others": [
+        {
+          "id": "station-turns",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.shafts-bearings-gears"],
+          "prompt": "The shaft turns at 360 rpm. How many times does it turn in one second?",
+          "answer": 6,
+          "hints": [
+            {
+              "text": "A minute has 60 seconds.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$360 \\div 60 = 6$.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 21600,
+              "feedback": "Divide by 60."
+            }
+          ]
+        },
+        {
+          "id": "station-slow",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.shafts-bearings-gears"],
+          "prompt": "Another station has the same shaft power of 52.8 MW, but it turns at only 90 rpm. You allow 35 MPa. How thick must its shaft be, in meters? Give two decimal places.",
+          "answer": 0.93,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "Find the torque first. Then use the formula for the diameter.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$T = 9{,}550 \\times 52{,}800 \\div 90 = 5.60$ MN·m. $16 \\times 5.60 \\div (\\pi \\times 35) = 0.815$, and the cube root is 0.93 m.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 0.81,
+              "feedback": "Take the cube root."
+            },
+            {
+              "answer": 0.82,
+              "feedback": "Take the cube root."
+            },
+            {
+              "answer": 0.9,
+              "feedback": "Take the cube root, not the square root."
+            },
+            {
+              "answer": 0.37,
+              "feedback": "Do not forget the 16."
+            }
+          ],
+          "tolerance": 0.006
+        }
+      ]
+    },
+    {
+      "id": "try-diameter",
+      "type": "check",
+      "title": "How thick?",
+      "item": {
+        "id": "diameter-station",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.shafts-bearings-gears"],
+        "prompt": "You allow only 35 MPa in the main shaft, because it must last for decades. The torque is 1.40 MN·m. How thick must the shaft be at least, in meters? Give two decimal places.",
+        "answer": 0.59,
+        "unit": "m",
+        "hints": [
+          {
+            "text": "Put the torque in as MN·m and the stress as MPa. Then $d$ is in meters.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$16 \\times 1.40 \\div (\\pi \\times 35) = 0.204$. The cube root is 0.588, so 0.59 m. You order 0.60 m.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 0.2,
+            "feedback": "Take the cube root."
+          },
+          {
+            "answer": 0.45,
+            "feedback": "Take the cube root, not the square root."
+          },
+          {
+            "answer": 0.23,
+            "feedback": "Do not forget the 16."
+          }
+        ],
+        "tolerance": 0.006
+      },
+      "others": [
+        {
+          "id": "diameter-check",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.shafts-bearings-gears"],
+          "prompt": "You order a shaft of 0.60 m for a torque of 1.40 MN·m. How large is the shear stress in it, in MPa? Use $\\tau = 16T \\div (\\pi d^3)$, and round to a whole number.",
+          "answer": 33,
+          "unit": "MPa",
+          "hints": [
+            {
+              "text": "$0.60^3 = 0.216$.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$16 \\times 1.40 \\div (\\pi \\times 0.216) = 33$ MPa. “Strength of materials” found the same.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "Do not forget the 16."
+            },
+            {
+              "answer": 20,
+              "feedback": "Take $d$ to the third power, not the second."
+            },
+            {
+              "answer": 12,
+              "feedback": "Take $d$ to the third power."
+            }
+          ],
+          "tolerance": 0.5
+        },
+        {
+          "id": "diameter-bent",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.shafts-bearings-gears"],
+          "prompt": "In another design, the shaft lies flat. So the weight of its rotor also bends it, with 1.05 MN·m. The torque is 1.40 MN·m, and 35 MPa are allowed. How thick must it be, in meters? Give two decimal places.",
+          "answer": 0.63,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "First turn the two loads into one.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$T_e = \\sqrt{1.05^2 + 1.40^2} = 1.75$ MN·m. $16 \\times 1.75 \\div (\\pi \\times 35) = 0.255$, and the cube root is 0.63 m.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 0.59,
+              "feedback": "The shaft is bent as well."
+            },
+            {
+              "answer": 0.71,
+              "feedback": "Do not just add the two loads."
+            },
+            {
+              "answer": 0.25,
+              "feedback": "Take the cube root."
+            },
+            {
+              "answer": 0.26,
+              "feedback": "Take the cube root."
+            }
+          ],
+          "tolerance": 0.006
+        }
+      ]
+    },
+    {
+      "id": "fast",
+      "type": "text",
+      "title": "When nothing holds it back",
+      "body": "Now the worst case. The machine makes power at full load. Lightning strikes, and the grid is gone. Nothing holds the shaft back anymore, but the water still pushes. In a few seconds, everything turns faster and faster. The rotor weighs 110 t, and each kilogram pulls outward. This pull grows with the *square* of the speed. So how fast is too fast?",
+      "sources": ["flywheel"]
+    },
+    {
+      "id": "over-eq",
+      "type": "math",
+      "title": "A rule for the rotor",
+      "tex": "\\sigma = \\sigma_0 \\cdot x^2 \\le \\frac{2}{3} \\cdot \\sigma_{yield}",
+      "spoken": "sigma equals sigma 0 times x squared, and at most two thirds of the yield stress.",
+      "body": "$\\sigma_0$ is the stress in the rotor at normal speed, and $x$ says how many times faster it turns. The Army Corps of Engineers has a rule for the generators of water power plants. At the highest speed that you plan for, no stress should be above two thirds of the yield point.",
+      "sources": ["corps", "flywheel"]
+    },
+    {
+      "id": "try-over",
+      "type": "check",
+      "title": "How fast is too fast?",
+      "item": {
+        "id": "over-limit",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.shafts-bearings-gears"],
+        "prompt": "At normal speed, the highest stress in our rotor is 80 MPa. Its steel yields at 350 MPa. At most two thirds of this are allowed. How many times the normal speed may it reach? Give one decimal place.",
+        "answer": 1.7,
+        "hints": [
+          {
+            "text": "How many times may the stress grow? Then undo the square.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$350 \\times 2/3 = 233$ MPa. $233 \\div 80 = 2.92$, and the square root is 1.71. So the limit is 1.7.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 2.9,
+            "feedback": "The stress grows with the *square* of the speed."
+          },
+          {
+            "answer": 2.1,
+            "feedback": "Only two thirds of the yield point are allowed."
+          }
+        ],
+        "tolerance": 0.05
+      },
+      "others": [
+        {
+          "id": "over-double",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.shafts-bearings-gears"],
+          "prompt": "A wheel turns twice as fast as normal. How many times larger is the stress that pulls it apart?",
+          "answer": 4,
+          "hints": [
+            {
+              "text": "Does the stress grow as fast as the speed, or faster?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It grows with the square: $2^2 = 4$.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "It grows with the square of the speed."
+            },
+            {
+              "answer": 8,
+              "feedback": "Square it. Do not take the third power."
+            }
+          ]
+        },
+        {
+          "id": "over-more",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.shafts-bearings-gears"],
+          "prompt": "At normal speed, the stress in the rotor is 80 MPa, and its steel yields at 350 MPa. By mistake, it reaches 1.9 times the normal speed. How many percent of the yield point does the stress reach? Round to a whole number.",
+          "answer": 83,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "First find the stress at this speed.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$80 \\times 1.9^2 = 289$ MPa. $289 \\div 350 = 0.83$. It still holds, but the safety is almost gone.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 43,
+              "feedback": "Square the speed."
+            },
+            {
+              "answer": 289,
+              "feedback": "This is the stress in MPa."
+            },
+            {
+              "answer": 82,
+              "feedback": "289 ÷ 350 is 0.826."
+            }
+          ],
+          "tolerance": 0.6
+        }
+      ]
+    },
+    {
+      "id": "crane",
+      "type": "text",
+      "title": "The crane comes in pieces",
+      "body": "One more job. To repair the machine, a crane must lift the rotor out. In “Structures that stand”, each of its two girders got a bending moment of 2.36 MN·m in the middle. The girder is too long for a truck, so it comes in two pieces. Bolts join them. The top plate is pressed, and the bottom plate is pulled. Both forces are the moment, divided by the height between the plates."
+    },
+    {
+      "id": "try-crane",
+      "type": "check",
+      "title": "Bolts for the crane",
+      "item": {
+        "id": "crane-bolts",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.joints-fasteners"],
+        "prompt": "The moment in the girder is 2.36 MN·m, and its top and bottom plates are 1.6 m apart. At the bottom, the joint must carry the whole pull across its bolts. Each bolt holds 120 kN. How many bolts do you need there at least?",
+        "answer": 13,
+        "hints": [
+          {
+            "text": "First find the pull in the bottom plate.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$2{,}360 \\div 1.6 = 1{,}475$ kN. $1{,}475 \\div 120 = 12.3$. So you need 13. You would take 14, in two rows of 7.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 12,
+            "feedback": "Twelve hold only 1,440 kN."
+          },
+          {
+            "answer": 12.3,
+            "feedback": "Go up to a whole bolt."
+          },
+          {
+            "answer": 20,
+            "feedback": "Divide the moment by the height first."
+          },
+          {
+            "answer": 32,
+            "feedback": "Divide by the height. Do not multiply."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "crane-pull",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.joints-fasteners"],
+          "prompt": "A bending moment of 900 kN·m acts on a girder. Its top and bottom plates are 1.5 m apart. How large is the pull in the bottom plate, in kN?",
+          "answer": 600,
+          "unit": "kN",
+          "hints": [
+            {
+              "text": "Moment is force times lever.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$900 \\div 1.5 = 600$ kN.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 1350,
+              "feedback": "Divide by the height."
+            }
+          ]
+        },
+        {
+          "id": "crane-grip",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.joints-fasteners"],
+          "prompt": "In another joint, the plates must not slide at all. The bolts squeeze them, and only friction holds. Each bolt has a preload of 170 kN, and friction holds half of that. The joint must carry 1,475 kN. How many bolts do you need at least?",
+          "answer": 18,
+          "hints": [
+            {
+              "text": "How much does friction hold for each bolt?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each bolt holds 85 kN. $1{,}475 \\div 85 = 17.4$. So you need 18.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 9,
+              "feedback": "Friction holds only half of the preload."
+            },
+            {
+              "answer": 17,
+              "feedback": "Seventeen hold only 1,445 kN."
+            },
+            {
+              "answer": 17.4,
+              "feedback": "Go up to a whole bolt."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "others",
+      "type": "text",
+      "title": "Meets the other disciplines",
+      "body": "Now see how your work fits in. **Fluid** engineers gave you the shaft power, 52.8 MW, and **electrical** engineers the speed, 360 rpm. From these, you chose a shaft of *0.60 m*. “Drawings, tolerances and models” draws it, and “Strength of materials” checks its stress. **Civil** engineers gave you the moment in the crane. You hand on one more number: at most *1.7 times* the normal speed. In “From gates to a computer”, it becomes a rule in a program that closes the gates in time."
+    },
+    {
+      "id": "work",
+      "type": "text",
+      "title": "People who do this",
+      "body": "This is the daily work of many mechanical engineers. In the United States, about 298,500 people had this job in 2025. It should grow by 11% until 2035. Most start with a bachelor’s degree.",
+      "sources": ["jobs"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Show what you can do”. Ten questions, and one task at the gearbox."
+    }
+  ]
+}

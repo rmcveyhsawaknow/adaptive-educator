@@ -1,0 +1,266 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-is-the-evidence",
+  "title": "What is the evidence?",
+  "summary": "Argue with evidence that gravity always pulls, and that it depends on mass.",
+  "skills": ["science.earth.solar-system"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-pull",
+        "type": "choice",
+        "skills": ["science.earth.solar-system"],
+        "prompt": "What makes the pull between two things stronger?",
+        "options": [
+          {
+            "id": "a",
+            "text": "more mass, or a smaller distance"
+          },
+          {
+            "id": "b",
+            "text": "more light from the Sun",
+            "feedback": "Light does not change the pull."
+          },
+          {
+            "id": "c",
+            "text": "more air between the two things",
+            "feedback": "Gravity also works where there is no air."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Think of the Sun and a planet that is close to it.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "More mass makes the pull stronger. More distance makes it weaker.",
+        "difficulty": 0.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two classmates",
+      "body": "Mia says, “Only huge things like Earth have gravity.” Ben says, “Gravity can push things away, too.” Both are wrong. But how do you show it? “It says so in the book” is not enough."
+    },
+    {
+      "id": "argument",
+      "type": "text",
+      "title": "Three parts",
+      "body": "A good argument in science has three parts:\n\n- The **claim** says what you think is true.\n- The **evidence** is what people have seen or measured.\n- The **reasoning** says *why* this evidence supports the claim.\n\nHere is our claim: gravity always pulls, and it is stronger if the masses are larger. Now we need evidence."
+    },
+    {
+      "id": "lead-balls",
+      "type": "image",
+      "title": "Small things pull, too",
+      "image": {
+        "src": "media/lead-balls.svg",
+        "alt": "A beam on a wire, seen from above, with a small ball at each end. A large ball is near each one, on opposite sides of the beam. Arrows go to the large balls."
+      },
+      "body": "In 1798, Henry Cavendish hung a beam on a thin wire. At each end was a small ball of lead. Then he put a large lead ball near each small one. The beam turned a tiny bit: the balls pulled on each other! So Mia is wrong. Things in your room pull on each other as well. The pull is just too weak to notice.",
+      "sources": ["nist-gravity"]
+    },
+    {
+      "id": "always",
+      "type": "text",
+      "title": "Pull, never push",
+      "body": "What about Ben? Let us collect what we see. A ball falls to the ground in Boston. It also falls to the ground in Sydney, on the other side of the world. Both times, it moves toward the middle of Earth. The Moon’s path bends toward Earth, and the paths of the planets bend toward the Sun. The lead balls moved closer, too. Each time it is a pull. One case could be luck. Many cases that agree make strong evidence.",
+      "sources": ["sp-gravity"]
+    },
+    {
+      "id": "three-moons",
+      "type": "image",
+      "title": "Three moons",
+      "image": {
+        "src": "media/three-moons.svg",
+        "alt": "Planet mass (Earth = 1), distance of a moon in km, days for a trip. Earth: 1; 384,000; 27.3. Saturn: 95; 378,000; 2.7. Jupiter: 318; 422,000; 1.8."
+      },
+      "body": "Now to the second part: does the mass matter? Compare our Moon with Dione, a moon of Saturn, and Io, a moon of Jupiter. All three are about as far from their planets. But look at the days that they need for one trip!",
+      "sources": ["jpl-moons", "nssdc-ratio"]
+    },
+    {
+      "id": "why-faster",
+      "type": "text",
+      "title": "What the days tell us",
+      "body": "Dione’s path is about as long as our Moon’s, but Dione needs far less time. So it must be very fast. A fast moon would fly away if the pull were weak. The moons have different masses, too, so we compare the pull on *each kilogram* of a moon. Saturn pulls each kilogram of Dione much more strongly than Earth pulls each kilogram of our Moon. The distance is almost the same. What is left is the mass of the planet: Saturn has 95 times the mass of Earth.",
+      "sources": ["jpl-moons", "nssdc-ratio"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Write an argument with three parts: does Jupiter pull each kilogram of its moon Io more strongly than Earth pulls each kilogram of our Moon?",
+      "work": [
+        "Claim: Yes, Jupiter pulls more strongly.",
+        "Evidence: Io is even a bit farther away, 422,000 and not 384,000 km. But it needs only 1.8 days, and our Moon needs 27.3.",
+        "Reasoning: To hold such a fast moon, the pull must be stronger. The distance cannot be the reason, because more distance makes the pull weaker."
+      ],
+      "answer": "Jupiter pulls more strongly, because it has 318 times the mass of Earth.",
+      "sources": ["jpl-moons", "nssdc-ratio"]
+    },
+    {
+      "id": "try-parts",
+      "type": "check",
+      "title": "Your turn: the parts",
+      "item": {
+        "id": "name-the-part",
+        "type": "match",
+        "skills": ["science.earth.solar-system"],
+        "prompt": "Match each sentence with its part of the argument.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "The Sun pulls on comets.",
+            "right": "claim"
+          },
+          {
+            "id": "p2",
+            "left": "The path of a comet bends around the Sun.",
+            "right": "evidence"
+          },
+          {
+            "id": "p3",
+            "left": "Without a pull, the path would be straight.",
+            "right": "reasoning"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which sentence can you see in the sky? Which one says why?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The bent path is what people see. The reasoning links it to the claim.",
+        "difficulty": 0.95,
+        "sources": ["sp-gravity"]
+      },
+      "others": [
+        {
+          "id": "spot-evidence",
+          "type": "choice",
+          "skills": ["science.earth.solar-system"],
+          "prompt": "“The Moon pulls things down.” Which sentence is *evidence* for this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Everyone knows it.",
+              "feedback": "What many people think is not a measurement."
+            },
+            {
+              "id": "b",
+              "text": "On the Moon, a dropped hammer fell to the ground."
+            },
+            {
+              "id": "c",
+              "text": "The Moon must have gravity.",
+              "feedback": "This only says the claim again."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which sentence says what somebody saw?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Astronaut David Scott dropped a hammer on the Moon, and a camera filmed it. That is something people saw.",
+          "difficulty": 0.5,
+          "sources": ["nasa-hammer"]
+        },
+        {
+          "id": "what-reasoning-does",
+          "type": "choice",
+          "skills": ["science.earth.solar-system"],
+          "prompt": "Your friend writes, “Io needs 1.8 days. So Jupiter pulls strongly.” What is missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a longer list of moons",
+              "feedback": "More data can help. But first, one part is missing."
+            },
+            {
+              "id": "b",
+              "text": "the name of a famous person",
+              "feedback": "A name is not a reason."
+            },
+            {
+              "id": "c",
+              "text": "why a short trip means a strong pull"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Claim, evidence, and what else?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The reasoning is missing: only a strong pull can hold such a fast moon.",
+          "difficulty": 1.4,
+          "sources": ["jpl-moons"]
+        }
+      ]
+    },
+    {
+      "id": "try-fair",
+      "type": "check",
+      "title": "Is it a fair comparison?",
+      "item": {
+        "id": "two-moons-one-planet",
+        "type": "choice",
+        "skills": ["science.earth.solar-system"],
+        "prompt": "Io needs 1.8 days for one trip around Jupiter. Europa needs 3.5 days. Kim says, “So a planet with more mass pulls more strongly.” Why is this no evidence for the claim?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Both moons go around the same planet, so its mass is the same."
+          },
+          {
+            "id": "b",
+            "text": "Jupiter does not pull on its moons at all.",
+            "feedback": "Without a pull, both of them would fly away."
+          },
+          {
+            "id": "c",
+            "text": "A moon with a longer trip always goes around a heavier planet.",
+            "feedback": "Look at the table again. The moon of the lightest planet has the longest trip."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does the claim compare? Is it different here?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "To test whether the planet’s mass matters, you need planets with different masses. Here only the distance is different. That is why Europa needs longer.",
+        "difficulty": 1.4,
+        "sources": ["jpl-moons"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Triton is a moon of Neptune. It is 355,000 km away from Neptune, and it needs 5.9 days for one trip. Neptune has 17 times the mass of Earth. Write an argument: does Neptune pull each kilogram of its moon more strongly than Earth does? Use our Moon to compare.\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Does your claim answer the question?",
+        "Which numbers did you compare?",
+        "Did you say why the distance is not the main reason?"
+      ],
+      "answer": "Claim: Neptune pulls each kilogram more strongly than Earth. Evidence: Triton needs 5.9 days for one trip. Our Moon needs 27.3 days, though it is nearly as far from its planet. Reasoning: Only a stronger pull can hold a faster moon. Triton is a little closer, and that helps a little. But it is far too little to turn 27 days into 6. So the larger mass of Neptune must be the main reason.",
+      "sources": ["jpl-moons", "nssdc-ratio"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “From moons to galaxies”. What does the Sun itself go around?"
+    }
+  ]
+}

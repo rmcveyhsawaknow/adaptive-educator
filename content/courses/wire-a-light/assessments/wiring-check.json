@@ -3,11 +3,31 @@
   "id": "wiring-check",
   "minutes": 28,
   "title": "Wiring check",
-  "summary": "Eleven questions, one task with a model of a switch, and one light that you wire and test by yourself.",
+  "summary": "Twelve questions, one task with a model of a switch, and one light that you wire and test by yourself.",
   "passScore": 0.75,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "make-dead",
+      "title": "Making a circuit dead",
+      "domains": ["practical.safety.lockout"],
+      "floor": 0.33
+    },
+    {
+      "id": "cables",
+      "title": "Wires, cables and breakers",
+      "domains": ["practical.electrical.cables"],
+      "floor": 0.25
+    },
+    {
+      "id": "diagrams",
+      "title": "Reading a wiring diagram",
+      "domains": ["practical.drawings.schematic"],
+      "floor": 0.25
+    }
+  ],
   "place": {
     "bay": "electrical-bench"
   },
@@ -73,6 +93,33 @@
         }
       ],
       "explanation": "A meter that shows 0 on a live outlet is broken. You still know nothing about the wires.",
+      "difficulty": 1.7,
+      "sources": ["fluke-isolation"]
+    },
+    {
+      "id": "check-before-hands",
+      "type": "multi",
+      "skills": ["practical.safety.lockout"],
+      "prompt": "Your lock is on the breaker, and your meter shows 0 volts in the box. Which two checks let you believe this zero? Pick every right answer.",
+      "options": [
+        { "id": "a", "text": "Before it, the meter showed about 120 volts at a live outlet." },
+        {
+          "id": "b",
+          "text": "The lamp on this circuit is dark.",
+          "feedback": "The bulb can be out, or the switch can be off."
+        },
+        { "id": "c", "text": "After it, the meter showed about 120 volts at the live outlet again." },
+        {
+          "id": "d",
+          "text": "The meter is new.",
+          "feedback": "A new meter can be broken, too. What proves that it works?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        { "text": "A broken meter also shows 0. When do you have to know that it works?", "cost": 0.25 }
+      ],
+      "explanation": "The meter has to work before the zero and after it. Then it also worked in between.",
       "difficulty": 1.7,
       "sources": ["fluke-isolation"]
     },
@@ -193,35 +240,35 @@
       "id": "check-switch-place",
       "type": "choice",
       "skills": ["practical.drawings.schematic"],
-      "prompt": "Which diagram shows the switch in the right place?",
+      "prompt": "In this diagram, both switches are open and both lamps are dark. Which lamp holder is still live?",
       "image": {
-        "src": "media/two-diagrams.svg",
-        "alt": "Two diagrams with a source, a switch and a lamp. In A the switch is in the wire marked hot. In B it is in the wire marked neutral."
+        "src": "media/t-two-lamps.svg",
+        "alt": "Hot runs along the top, neutral along the bottom. On the left, a switch sits between hot and lamp 1. On the right, a switch sits between lamp 2 and neutral."
       },
       "options": [
         {
           "id": "a",
-          "text": "A"
+          "text": "the holder of lamp 1",
+          "feedback": "Its open switch is between hot and the lamp. Does hot still reach it?"
         },
         {
           "id": "b",
-          "text": "B",
-          "feedback": "Here the switch cuts the neutral, so the lamp holder stays live."
+          "text": "the holder of lamp 2"
         },
         {
           "id": "c",
-          "text": "Both, because the lamp goes out in both",
-          "feedback": "The lamp goes out, but in B the holder is still live."
+          "text": "neither, because both lamps are dark",
+          "feedback": "Dark is not the same as dead. Follow the hot wire to each lamp."
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "hints": [
         {
-          "text": "Which wire does each switch cut?",
+          "text": "Put a finger on hot. How far can you go before a switch stops you?",
           "cost": 0.25
         }
       ],
-      "explanation": "In A the switch cuts the hot wire. When it is open, the lamp holder is dead.",
+      "explanation": "The switch of lamp 2 is in the neutral wire. Nothing stops the hot wire before the lamp, so its holder stays live.",
       "difficulty": 1.4
     },
     {
@@ -290,25 +337,21 @@
       "id": "check-hook",
       "type": "choice",
       "skills": ["practical.electrical.devices"],
-      "prompt": "Which hook will the screw pull tight?",
-      "image": {
-        "src": "media/hooks.svg",
-        "alt": "Two screws with a hook of copper wire. In A the wire goes around clockwise, in B counterclockwise."
-      },
+      "prompt": "You look at the front of a screw. The wire comes up on its left. Its hook goes over the top and down on the right. What happens when you tighten the screw?",
       "options": [
         {
           "id": "a",
-          "text": "A"
+          "text": "The screw pulls the hook closed."
         },
         {
           "id": "b",
-          "text": "B",
-          "feedback": "Here the screw pushes the hook open as it turns."
+          "text": "The screw pushes the hook open.",
+          "feedback": "Trace the hook with a finger, from the wire to its end. Which way do you go around?"
         },
         {
           "id": "c",
-          "text": "Both the same",
-          "feedback": "The screw turns clockwise, so the direction matters."
+          "text": "Nothing, because the way around does not matter.",
+          "feedback": "A turning screw drags the wire along with it."
         }
       ],
       "answer": "a",
@@ -318,8 +361,8 @@
           "cost": 0.25
         }
       ],
-      "explanation": "A goes around clockwise. The screw also turns clockwise when you tighten it, so it pulls the hook closed.",
-      "difficulty": 1.5,
+      "explanation": "The hook goes clockwise, and a screw also tightens clockwise. So it pulls the hook closed.",
+      "difficulty": 1.2,
       "sources": ["hawaii-devices"]
     },
     {
@@ -359,7 +402,7 @@
       "skills": ["practical.electrical.devices"],
       "prompt": "Show how a switch works, with no hints.",
       "explanation": "The gap cuts the black wire to the lamp off from the breaker. In step 2 the handle is on its way, and the gap is getting smaller.",
-      "difficulty": 2.0,
+      "difficulty": 1.6,
       "points": 3,
       "sources": ["hometips-switch", "patent-switch"],
       "goal": "Make the switch transparent. Look closely at the wire that the switch cuts off from the breaker when it is off. Then stop at the step in which the handle is on its way from off to on.",
@@ -368,7 +411,7 @@
           "id": "test-switch",
           "name": "Light switch",
           "equipment": "study-model",
-          "model": "light-switch"
+          "model": "wall-switch"
         }
       ],
       "stages": [
@@ -424,7 +467,7 @@
       "explanation": "The breaker is locked. The meter is checked on a live outlet before and after the board is proved dead. Only then do wires go in. The switch cuts the hot wire. Before the power comes on, all screws are tight, the tools are away, and everyone knows. The lock comes off last. With the light off and the breaker on, the lamp holder shows 0 volts to ground. At the end the board is dead again, and the meter shows it.",
       "difficulty": 2.4,
       "points": 6,
-      "goal": "A tested light circuit with the switch in the right wire. The lamp holder is dead when the light is off, and the board is dead when you leave it.",
+      "goal": "A tested light circuit with the switch in the right wire. The lamp holder is dead when the light is off, and the board is dead when you leave it. To pass, connect the lamp and the switch, with the switch in the right wire. Keep your safety glasses on. Work on the board only when you have proved it dead and your lock is on. Tighten every screw. Cut the power at the end, and prove that the board is dead.",
       "materials": [
         {
           "id": "board",
@@ -534,7 +577,8 @@
                 "unit": "V"
               },
               "feedback": "There is still voltage on the board. Check the breaker.",
-              "hint": "Hot to neutral, and hot to ground."
+              "hint": "Hot to neutral, and hot to ground.",
+              "until": ["panel"]
             },
             {
               "id": "meter-again",
@@ -576,7 +620,9 @@
               "to": "board",
               "check": {
                 "type": "done"
-              }
+              },
+              "stays": true,
+              "critical": true
             },
             {
               "id": "connect-switch",
@@ -587,7 +633,9 @@
               "check": {
                 "type": "done"
               },
-              "hint": "The switch has a green screw too."
+              "hint": "The switch has a green screw too.",
+              "stays": true,
+              "critical": true
             },
             {
               "id": "choose-wire",
@@ -599,7 +647,9 @@
                 "property": "wire",
                 "value": "hot"
               },
-              "feedback": "The switch belongs in the black hot wire. In the white neutral wire, the lamp holder stays live when the lamp is dark. Between black and white, the breaker trips. With no wires, the lamp cannot light."
+              "feedback": "The switch belongs in the black hot wire. In the white neutral wire, the lamp holder stays live when the lamp is dark. Between black and white, the breaker trips. With no wires, the lamp cannot light.",
+              "stays": true,
+              "critical": true
             },
             {
               "id": "tighten",
@@ -611,7 +661,10 @@
                 "type": "equals",
                 "property": "tight",
                 "value": true
-              }
+              },
+              "critical": true,
+              "until": ["lamp-cable"],
+              "stays": true
             }
           ]
         },
@@ -707,18 +760,19 @@
             },
             {
               "id": "power-off",
-              "instruction": "Make the whole board dead.",
+              "instruction": "Cut the power at the end.",
               "action": "switch-off",
               "target": "panel",
               "check": {
                 "type": "equals",
                 "property": "on",
                 "value": false
-              }
+              },
+              "stays": true
             },
             {
               "id": "leave-dead",
-              "instruction": "Show that it is dead.",
+              "instruction": "Show that the board is dead when you leave it.",
               "action": "measure",
               "target": "board",
               "with": "meter",
@@ -729,8 +783,18 @@
                 "max": 1,
                 "unit": "V"
               },
-              "feedback": "There is still voltage. Is the breaker off?",
-              "hint": "Use the meter."
+              "feedback": "The board has to be dead and every screw tight at the end. Measure it after your last change.",
+              "hint": "Use the meter.",
+              "until": ["panel"],
+              "stays": true,
+              "critical": true,
+              "given": [
+                {
+                  "target": "board",
+                  "check": { "type": "equals", "property": "tight", "value": true },
+                  "feedback": "Something on the board is loose. With the breaker off, your lock on it and the board proved dead, put every part back and tighten every screw. Then test again."
+                }
+              ]
             },
             {
               "id": "meter-last",
@@ -745,7 +809,18 @@
                 "max": 130,
                 "unit": "V"
               },
-              "feedback": "The meter should show about 120 volts here."
+              "feedback": "Test the meter last, with the breaker off. It should show about 120 volts at the test outlet.",
+              "given": [
+                {
+                  "target": "panel",
+                  "check": {
+                    "type": "equals",
+                    "property": "on",
+                    "value": false
+                  },
+                  "feedback": "The breaker is on, so the board is live again. Switch it off, and prove the board dead once more."
+                }
+              ]
             }
           ]
         }
@@ -755,6 +830,7 @@
           "id": "bare-eyes",
           "name": "Power on without safety glasses",
           "severity": "danger",
+          "critical": true,
           "teaching": "A wrong connection can make a bright flash and throw hot bits of metal. Put your safety glasses on before the power comes on, and keep them on until the board is dead.",
           "sources": ["cfr-335"],
           "rule": {
@@ -767,6 +843,7 @@
           "id": "bare-eyes-check-meter",
           "name": "Measure live parts without safety glasses",
           "severity": "danger",
+          "critical": true,
           "teaching": "A wrong connection can make a bright flash and throw hot bits of metal. Put your safety glasses on before the power comes on, and keep them on until the board is dead.",
           "sources": ["cfr-335"],
           "rule": {
@@ -779,6 +856,7 @@
           "id": "bare-eyes-test-live",
           "name": "Measure live parts without safety glasses",
           "severity": "danger",
+          "critical": true,
           "teaching": "A wrong connection can make a bright flash and throw hot bits of metal. Put your safety glasses on before the power comes on, and keep them on until the board is dead.",
           "sources": ["cfr-335"],
           "rule": {
@@ -803,6 +881,7 @@
           "id": "not-proved-dead-connect-lamp",
           "name": "Work on a board that nobody tested",
           "severity": "danger",
+          "critical": true,
           "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box.",
           "sources": ["cfr-333"],
           "rule": {
@@ -815,6 +894,7 @@
           "id": "no-lock-connect-lamp",
           "name": "Work without your lock on the breaker",
           "severity": "danger",
+          "critical": true,
           "teaching": "Someone who does not see you can switch the breaker back on while your hands are in the box. Put your own lock on it first, and keep the key.",
           "sources": ["cfr-333"],
           "rule": {
@@ -827,6 +907,7 @@
           "id": "not-proved-dead-connect-switch",
           "name": "Work on a board that nobody tested",
           "severity": "danger",
+          "critical": true,
           "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box.",
           "sources": ["cfr-333"],
           "rule": {
@@ -839,6 +920,7 @@
           "id": "no-lock-connect-switch",
           "name": "Work without your lock on the breaker",
           "severity": "danger",
+          "critical": true,
           "teaching": "Someone who does not see you can switch the breaker back on while your hands are in the box. Put your own lock on it first, and keep the key.",
           "sources": ["cfr-333"],
           "rule": {
@@ -851,6 +933,7 @@
           "id": "not-proved-dead-choose-wire",
           "name": "Work on a board that nobody tested",
           "severity": "danger",
+          "critical": true,
           "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box.",
           "sources": ["cfr-333"],
           "rule": {
@@ -863,6 +946,7 @@
           "id": "no-lock-choose-wire",
           "name": "Work without your lock on the breaker",
           "severity": "danger",
+          "critical": true,
           "teaching": "Someone who does not see you can switch the breaker back on while your hands are in the box. Put your own lock on it first, and keep the key.",
           "sources": ["cfr-333"],
           "rule": {
@@ -875,6 +959,7 @@
           "id": "not-proved-dead-tighten",
           "name": "Work on a board that nobody tested",
           "severity": "danger",
+          "critical": true,
           "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box.",
           "sources": ["cfr-333"],
           "rule": {
@@ -887,6 +972,7 @@
           "id": "no-lock-tighten",
           "name": "Work without your lock on the breaker",
           "severity": "danger",
+          "critical": true,
           "teaching": "Someone who does not see you can switch the breaker back on while your hands are in the box. Put your own lock on it first, and keep the key.",
           "sources": ["cfr-333"],
           "rule": {

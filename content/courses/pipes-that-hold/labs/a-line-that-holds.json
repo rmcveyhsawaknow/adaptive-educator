@@ -146,7 +146,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "They hang at the gear wall."
+          "hint": "They hang at the gear wall.",
+          "stays": true
         },
         {
           "id": "measure-pipe",
@@ -193,7 +194,7 @@
             "unit": "in"
           },
           "hint": "Use the pipe cutter.",
-          "feedback": "The pipe has another length than you planned. Check where the cutter was set."
+          "feedback": "The pipe has another length than you planned. If it is too long, set the cutter again. A pipe that is too short stays too short. Then start the lab again with a new pipe."
         },
         {
           "id": "smooth-pipe",
@@ -229,7 +230,8 @@
             "unit": "in"
           },
           "hint": "The card says how deep.",
-          "feedback": "The stop is 1 inch deep in the fitting."
+          "feedback": "The stop is 1 inch deep in the fitting.",
+          "stays": true
         },
         {
           "id": "push-short",
@@ -244,7 +246,8 @@
             "unit": "in"
           },
           "hint": "It is the same fitting.",
-          "feedback": "The stop is 1 inch deep in the fitting."
+          "feedback": "The stop is 1 inch deep in the fitting.",
+          "stays": true
         },
         {
           "id": "join-long",
@@ -255,7 +258,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "The test wall has clips for two pipes."
+          "hint": "The test wall has clips for two pipes.",
+          "stays": true
         },
         {
           "id": "join-short",
@@ -266,7 +270,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "It goes beside the long one."
+          "hint": "It goes beside the long one.",
+          "stays": true
         },
         {
           "id": "join-coupling",
@@ -277,7 +282,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "It is the short brass sleeve."
+          "hint": "It is the short brass sleeve.",
+          "stays": true
         },
         {
           "id": "open-valve",
@@ -290,7 +296,7 @@
             "value": "none"
           },
           "hint": "The handle is red.",
-          "feedback": "Water comes out. Close the valve, and check how deep both pipes go in."
+          "feedback": "Water comes out. Close the valve. Is the edge of the long pipe smooth? Are both pipes in all the way?"
         },
         {
           "id": "read-gauge",
@@ -306,7 +312,40 @@
             "unit": "psi"
           },
           "hint": "The gauge tells you both numbers.",
-          "feedback": "The pressure falls. A joint leaks."
+          "feedback": "The pressure falls, so a joint leaks. Close the valve. Then look for a sharp edge, and check how deep both pipes go in.",
+          "until": ["long-pipe", "short-pipe", "coupling"],
+          "stays": true,
+          "given": [
+            {
+              "target": "red-valve",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": true
+              },
+              "feedback": "The valve is closed, so no water presses on the pipes. Open the valve, and measure again."
+            },
+            {
+              "target": "long-pipe",
+              "check": {
+                "type": "range",
+                "property": "length",
+                "min": 18.375,
+                "max": 18.375,
+                "unit": "in"
+              },
+              "feedback": "The long pipe does not have the length that the card asks for. If it is too short, start the lab again with a new pipe."
+            },
+            {
+              "target": "long-pipe",
+              "check": {
+                "type": "equals",
+                "property": "sharp",
+                "value": false
+              },
+              "feedback": "The end of the long pipe is sharp. Close the valve, take the pipe off, and smooth it."
+            }
+          ]
         },
         {
           "id": "close-valve",
@@ -316,7 +355,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "Shut the water off when the test is over. This wall then drains by itself."
+          "hint": "Shut the water off when the test is over. This wall then drains by itself.",
+          "stays": true
         }
       ]
     },
@@ -338,7 +378,8 @@
             "unit": "in"
           },
           "hint": "It is a quarter of an inch.",
-          "feedback": "The card says 1/4 inch on each foot."
+          "feedback": "The card says 1/4 inch on each foot.",
+          "stays": true
         },
         {
           "id": "check-fall",
@@ -354,7 +395,18 @@
             "unit": "in"
           },
           "hint": "The level is a long bar with a bubble in it.",
-          "feedback": "The fall is not the one on the card."
+          "feedback": "The fall is not the one on the card.",
+          "given": [
+            {
+              "target": "red-valve",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": false
+              },
+              "feedback": "The water valve is open, so the line is under pressure again. Close it before you leave the line."
+            }
+          ]
         }
       ]
     }
@@ -369,6 +421,18 @@
         "type": "require-before",
         "step": "glasses-on",
         "before": "cut-pipe"
+      },
+      "sources": ["cfr-133"]
+    },
+    {
+      "id": "no-glasses-smooth",
+      "name": "Smoothing a pipe without safety glasses",
+      "severity": "danger",
+      "teaching": "Bits of metal can fly off when you cut and smooth a pipe. Put on your safety glasses first.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "smooth-pipe"
       },
       "sources": ["cfr-133"]
     },

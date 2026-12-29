@@ -17,7 +17,7 @@
       "options": [
         {
           "id": "a",
-          "text": "It sells fewer scarves.",
+          "text": "It sells fewer.",
           "feedback": "What do buyers do at a lower price?"
         },
         {
@@ -65,7 +65,7 @@
       "id": "check-balance",
       "type": "choice",
       "skills": ["social-studies.economics.supply-demand"],
-      "prompt": "A graph shows that people want 40 kites at \\$7, and that stores offer 40 kites at \\$7. What is true at this price?",
+      "prompt": "At \\$7, people want 40 kites, and stores offer 40 kites. What is true at this price?",
       "options": [
         {
           "id": "a",
@@ -184,7 +184,7 @@
       ],
       "explanation": "The interest rate is the price of a loan. Demand up: price up.",
       "difficulty": 1.45,
-      "sources": ["openstax-credit"]
+      "sources": ["fed-loans"]
     },
     {
       "id": "check-currency",
@@ -216,38 +216,42 @@
       ],
       "explanation": "With a weaker US dollar, people from Canada need fewer Canadian dollars for the same price.",
       "difficulty": 1.45,
-      "sources": ["openstax-fx"]
+      "sources": ["fed-dollar"]
     },
     {
       "id": "check-news",
-      "type": "choice",
+      "type": "multi",
       "skills": ["social-studies.economics.supply-demand"],
-      "prompt": "A headline says: “Strawberries cost less, and people buy *fewer* of them.” What could be the reason?",
+      "prompt": "A headline says: “Strawberries cost less, and people buy *fewer* of them.” What could be the reason? Pick every right answer.",
       "options": [
         {
           "id": "a",
-          "text": "a very good harvest",
-          "feedback": "Then more would be sold."
+          "text": "a very good harvest in the whole country",
+          "feedback": "Then the price falls, but people buy more."
         },
         {
           "id": "b",
-          "text": "a frost in spring",
-          "feedback": "Then the price would go up."
+          "text": "a scare about their safety"
         },
         {
           "id": "c",
-          "text": "a scare about their safety"
+          "text": "a frost that kills many of the plants in spring",
+          "feedback": "Then there are fewer strawberries, and the price goes up."
+        },
+        {
+          "id": "d",
+          "text": "a new fruit that more people like"
         }
       ],
-      "answer": "c",
       "hints": [
         {
-          "text": "Which of the four rules has price down *and* less sold?",
+          "text": "Does the reason change demand or supply? Which way do price and number go then?",
           "cost": 0.25
         }
       ],
-      "explanation": "Price down and less sold: demand went down.",
-      "difficulty": 1.5
+      "explanation": "Both reasons make people want fewer strawberries at each price. Demand moves down, so the price and the number of boxes both fall.",
+      "difficulty": 1.5,
+      "answers": ["b", "d"]
     },
     {
       "id": "check-corp",
@@ -373,7 +377,7 @@
       ],
       "explanation": "The raise helps the workers who are there. But higher labor costs can lead to fewer new jobs.",
       "difficulty": 1.45,
-      "sources": ["openstax-union"]
+      "sources": ["mpls-unions"]
     },
     {
       "id": "check-liability",
@@ -387,7 +391,7 @@
         },
         {
           "id": "b",
-          "text": "It never has to pay its debts.",
+          "text": "It never pays its debts.",
           "feedback": "The corporation itself still owes the money."
         },
         {
@@ -615,6 +619,26 @@
       "explanation": "Cheaper loans lead to more borrowing and more investing. The danger is that prices may rise faster.",
       "difficulty": 1.8,
       "sources": ["pbs-fed"]
+    }
+  ],
+  "parts": [
+    {
+      "id": "supply-demand",
+      "title": "Supply and demand",
+      "domains": ["social-studies.economics.supply-demand"],
+      "floor": 0.15
+    },
+    {
+      "id": "business-types",
+      "title": "Kinds of business",
+      "domains": ["social-studies.economics.business-types"],
+      "floor": 0.15
+    },
+    {
+      "id": "borrowing",
+      "title": "Borrowing",
+      "domains": ["social-studies.economics.borrowing"],
+      "floor": 0.15
     }
   ]
 }

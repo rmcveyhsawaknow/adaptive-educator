@@ -129,7 +129,7 @@ Route: `placement`. One subject is checked now and a plan follows straight away.
 
 - `#placement` lists the subjects that have a check, with the next one on top: one that was begun, or else reading first. `#placement=<subject>` runs it. A subject without a check says so and starts at the grade.
 - Skipping is always possible and costs nothing. The plan then starts at the grade and offers the checks one a day.
-- Questions are read aloud by themselves unless the learner turns it off. Items that measure reading are not.
+- Questions are read aloud by themselves unless the learner turns it off. Items that measure reading are not. For first words, only what to do is read.
 - Pause is on every question. Kindergarten to grade 2 are offered a break after every five.
 - A question whose picture does not load is replaced and does not count. After three in a row the check stops and can be carried on later.
 - Without a voice on the device, the check asks whether someone is reading to the learner. Those answers count as read aloud.
@@ -252,7 +252,7 @@ Route: `settings`, page `states`. For parents and teachers. It shows how the cou
 - **The way in** is a button on the page for grown-ups and a line in Settings, which also works before anyone is set up. Nothing on Today, Courses or Paths leads here.
 - **Two lists** at the top: the state, and the grades. Both are native `select` elements with a visible label. The state starts empty and the grades start at All. They are not filled in from the learner.
 - **The order below them** is coverage by subject, what the state tests, what it asks to graduate, the links to its department of education, and how we checked.
-- **Four words** say how well something is covered: Covered, Partly, Not covered yet, Not checked. Each has its own icon shape. Not checked is never shown as zero.
+- **Four words** say how well something is covered: Covered, Partly, Not covered yet, Not checked. Each has its own icon shape. Not checked is never shown as zero. A subject whose standards we did not find on the state's pages says Not found instead. While any standard is not checked, a line above the subjects says that the comparison goes on.
 - **A subject opens in place.** It lists the grades, then what is missing, then the courses that cover the rest.
 - **Counts** are state standards that published courses teach and test, out of all state standards in that subject and grade. If the total is not known, the page gives no count and no word other than Not checked.
 - **Every fact** has its official link and the day it was read. A fact that was not found says so. One read more than a year ago says that it may have changed. A test or rule that is about to change names the school year.
@@ -300,7 +300,7 @@ Route: `fields`, in the Paths tab. `#fields=<field>` and `#fields=industry.<indu
 - **No figure** is said in words. It never looks like low need.
 - The star of Fits you stays on under Need, so both can be read together. There is no combined score.
 - Growth and openings are different things, so the page of a field gives both. A small field can grow fast and still have few jobs.
-- **Every number** has its source, its years and one of four labels: official projection, survey, industry study, or direction only. One tap explains the labels.
+- **Every number** has its source, its years and a label: official count or projection, estimate by an agency, survey, industry study, what could happen, or direction only. One tap explains the labels.
 
 **My working years**
 

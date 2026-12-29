@@ -1,0 +1,382 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "find-the-settings",
+  "title": "Find the settings",
+  "summary": "Read a response, find first settings for a controller, and tune the speed of your power station.",
+  "skills": ["engineering.electrical.tune-controller"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 25,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-integral",
+        "type": "numeric",
+        "skills": ["engineering.electrical.tune-controller"],
+        "prompt": "A level is 4 cm too low for 25 s. $K_p$ is 6% for each centimeter, and $K_i$ is 0.3. The sum starts at 0. At how many percent does the pump run after the 25 s?",
+        "answer": 54,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Work out both parts, then add them.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "P: $6 \\times 4 = 24\\%$. I: $0.3 \\times 4 \\times 25 = 30\\%$.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 30,
+            "feedback": "You left out the P part."
+          },
+          {
+            "answer": 24,
+            "feedback": "You left out the I part."
+          }
+        ]
+      }
+    },
+    {
+      "id": "three-pic",
+      "type": "image",
+      "title": "Three controllers",
+      "image": {
+        "src": "media/three-tanks.svg",
+        "alt": "A level over 200 s, with a dotted line at the target of 50 cm. A stops at 42. B reaches 50, and stays there. C swings between 44 and 59 without an end."
+      },
+      "body": "Three controllers fill the same tank. A has only P, with a small gain: it stops 8 cm too low. B has P and I, well tuned. C has a lot of I and little P: it never comes to rest. The sum always pushes late, and P is what calms it. So here the cure is *less I, or a bit more P*. Which one do *you* want in a power station?"
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Read the curve",
+      "body": "Engineers use a few words for such a curve. **Overshoot** is how far it goes past its final value, as a percentage of the whole step. **Settling time** is how long it takes until it stays close to the end value, here within 2 cm. And the *offset*, you know already."
+    },
+    {
+      "id": "try-shoot",
+      "type": "check",
+      "title": "How far past?",
+      "item": {
+        "id": "shoot-tank",
+        "type": "numeric",
+        "skills": ["engineering.electrical.tune-controller"],
+        "prompt": "A tank goes from 20 cm to a new target of 60 cm. The level climbs to 66 cm, and then settles at 60. How large is the overshoot, in percent of the step?",
+        "answer": 15,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "How large is the whole step?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 cm past, in a step of 40 cm. $6 \\div 40 = 15\\%$.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 10,
+            "feedback": "The step is 40 cm, because it starts at 20 cm."
+          },
+          {
+            "answer": 6,
+            "feedback": "This is in centimeters."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "shoot-peak",
+          "type": "numeric",
+          "skills": ["engineering.electrical.tune-controller"],
+          "prompt": "An oven goes from 0 to 200 °C above the room. It overshoots by 5%. How many degrees above the room is its highest point?",
+          "answer": 210,
+          "unit": "°C",
+          "hints": [
+            {
+              "text": "What is 5% of the step?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5% of 200 is 10. $200 + 10 = 210$ °C.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 205,
+              "feedback": "5% is not 5 °C."
+            }
+          ]
+        },
+        {
+          "id": "shoot-limit",
+          "type": "numeric",
+          "skills": ["engineering.electrical.tune-controller"],
+          "prompt": "A pressure rises from 4 bar to a target of 9 bar. A safety valve opens at 10 bar. At which overshoot does the valve just open, in percent of the step?",
+          "answer": 20,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "How much room is there above the target?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The step is 5 bar, and 1 bar is left. $1 \\div 5 = 20\\%$.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 11,
+              "feedback": "The step starts at 4 bar, not at 0."
+            },
+            {
+              "answer": 11.1,
+              "feedback": "The step starts at 4 bar, not at 0."
+            },
+            {
+              "answer": 10,
+              "feedback": "Compare with the step of 5 bar."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zn-pic",
+      "type": "image",
+      "title": "A recipe to start with",
+      "image": {
+        "src": "media/zn.svg",
+        "alt": "A table of first settings. P: K is 0.5 Kc. PI: K is 0.4 Kc, Ti is 0.8 Tc. PID: K is 0.6 Kc, Ti is 0.5 Tc, Td is 0.125 Tc."
+      },
+      "body": "Where do you start? An old recipe by Ziegler and Nichols works for many machines. Switch off I and D. Raise the gain, step by step, until the loop just keeps on swinging. This is the **critical gain** $K_c$, and one swing takes $T_c$. Then take the settings from the table. $K_i$ is $K \\div T_i$. The recipe is a bit wild, so most engineers go lower afterward. Do this only on a model, a simulator, or with an expert. A real plant that swings can break.",
+      "sources": ["pid"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A loop just keeps on swinging at a gain of 20% for each centimeter. One swing takes 12 s. What are the first settings for a controller with P and I?",
+      "work": [
+        "$K = 0.4 \\times 20 = 8\\%$ for each centimeter.",
+        "$T_i = 0.8 \\times 12 = 9.6$ s.",
+        "$K_i = 8 \\div 9.6 = 0.83$."
+      ],
+      "answer": "$K = 8$ and $K_i = 0.83$. From there, you try: less I for a calmer level, more for a quicker one."
+    },
+    {
+      "id": "try-recipe",
+      "type": "check",
+      "title": "First settings",
+      "item": {
+        "id": "recipe-pid",
+        "type": "numeric",
+        "skills": ["engineering.electrical.tune-controller"],
+        "prompt": "A loop just keeps on swinging at a gain of 15. One swing takes 40 s. You want a PID controller. What is the first setting for $T_i$, in seconds?",
+        "image": {
+          "src": "media/zn.svg",
+          "alt": "A table of first settings. P: K is 0.5 Kc. PI: K is 0.4 Kc, Ti is 0.8 Tc. PID: K is 0.6 Kc, Ti is 0.5 Tc, Td is 0.125 Tc."
+        },
+        "answer": 20,
+        "unit": "s",
+        "hints": [
+          {
+            "text": "Look at the row for PID.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$0.5 \\times 40 = 20$ s.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 32,
+            "feedback": "This is the row for PI."
+          },
+          {
+            "answer": 9,
+            "feedback": "This is the gain."
+          },
+          {
+            "answer": 5,
+            "feedback": "This is $T_d$."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recipe-gain",
+          "type": "numeric",
+          "skills": ["engineering.electrical.tune-controller"],
+          "prompt": "A loop just keeps on swinging at a gain of 30. You want only P. What is the first setting for the gain?",
+          "image": {
+            "src": "media/zn.svg",
+            "alt": "A table of first settings. P: K is 0.5 Kc. PI: K is 0.4 Kc, Ti is 0.8 Tc. PID: K is 0.6 Kc, Ti is 0.5 Tc, Td is 0.125 Tc."
+          },
+          "answer": 15,
+          "hints": [
+            {
+              "text": "Look at the row for P.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.5 \\times 30 = 15$.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "This is the row for PI."
+            },
+            {
+              "answer": 18,
+              "feedback": "This is the row for PID."
+            }
+          ]
+        },
+        {
+          "id": "recipe-ki",
+          "type": "numeric",
+          "skills": ["engineering.electrical.tune-controller"],
+          "prompt": "A loop just keeps on swinging at a gain of 15. One swing takes 40 s. You want a PID controller. What is the first setting for $K_i$? Round to two decimal places.",
+          "image": {
+            "src": "media/zn.svg",
+            "alt": "A table of first settings. P: K is 0.5 Kc. PI: K is 0.4 Kc, Ti is 0.8 Tc. PID: K is 0.6 Kc, Ti is 0.5 Tc, Td is 0.125 Tc."
+          },
+          "answer": 0.45,
+          "hints": [
+            {
+              "text": "$K_i$ is $K \\div T_i$.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$K = 0.6 \\times 15 = 9$, and $T_i = 0.5 \\times 40 = 20$ s. $9 \\div 20 = 0.45$.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 0.19,
+              "feedback": "This is for PI."
+            },
+            {
+              "answer": 0.188,
+              "feedback": "This is for PI."
+            },
+            {
+              "answer": 0.1875,
+              "feedback": "This is for PI."
+            },
+            {
+              "answer": 180,
+              "feedback": "Divide by $T_i$. Do not multiply."
+            }
+          ],
+          "tolerance": 0.006
+        }
+      ]
+    },
+    {
+      "id": "water-first",
+      "type": "text",
+      "title": "The water answers late",
+      "body": "Now your power station. The grid needs a bit more power, so the gates open. And at first, the power can *fall*! For a moment, the opening is larger, but the heavy water in the pipe has not sped up yet. So the pressure drops first. The controller asks for more, and gets less: a delay of the worst kind. Two times tell how bad it is. From “Fluids at rest and in motion”, you have the **water starting time**, $T_w = 1.76$ s. From “Motors, generators and power”, you have the **machine starting time**, $T_m = 9.2$ s.",
+      "sources": ["gaps"]
+    },
+    {
+      "id": "governor",
+      "type": "math",
+      "title": "Settings for the speed",
+      "tex": "\\delta = 2.5 \\, \\frac{T_w}{T_m}, \\qquad T_r = 5 \\, T_w",
+      "spoken": "Delta equals 2.5 times T w over T m. T r equals 5 times T w.",
+      "body": "Reclamation uses this rule for a first setting. $\\delta$ is the **temporary droop**. It holds back the gates for a short while, so that they do not run ahead of the water. From it, we take a gain of $1 \\div \\delta$. $T_r$ sets how fast this holding back fades, like the $T_i$ of an I part.",
+      "sources": ["fist"]
+    },
+    {
+      "id": "station",
+      "type": "example",
+      "problem": "Which settings does your station get?",
+      "work": [
+        "$T_m \\div T_w = 9.2 \\div 1.76 = 5.2$. We chose at least 5 when the station was planned.",
+        "$\\delta = 2.5 \\times 1.76 \\div 9.2 = 0.48$. The gain is $1 \\div 0.48 = 2.1$.",
+        "$T_r = 5 \\times 1.76 = 8.8$ s."
+      ],
+      "answer": "A gain of 2.1 and a time of 8.8 s. If the machine turns 1% too fast, the gates close by about 2.1% at first. If the error stays, they go on closing, until the lasting droop of 5% stops them. These are first settings. Experts test them on the real machine."
+    },
+    {
+      "id": "try-governor",
+      "type": "check",
+      "title": "Tune a station",
+      "item": {
+        "id": "governor-gain",
+        "type": "numeric",
+        "skills": ["engineering.electrical.tune-controller"],
+        "prompt": "Another station has $T_w = 1.2$ s and $T_m = 7.5$ s. Which gain does the rule give?",
+        "answer": 2.5,
+        "hints": [
+          {
+            "text": "First find the temporary droop.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\delta = 2.5 \\times 1.2 \\div 7.5 = 0.4$. $1 \\div 0.4 = 2.5$.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 0.4,
+            "feedback": "This is $\\delta$. The gain is 1 over it."
+          },
+          {
+            "answer": 15.6,
+            "feedback": "You swapped the two times in $\\delta$. The gain would then be tiny."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "governor-time",
+          "type": "numeric",
+          "skills": ["engineering.electrical.tune-controller"],
+          "prompt": "A station has $T_w = 1.4$ s. Which $T_r$ does the rule give, in seconds?",
+          "answer": 7,
+          "unit": "s",
+          "hints": [
+            {
+              "text": "$T_r$ depends only on the water.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$5 \\times 1.4 = 7$ s.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 3.5,
+              "feedback": "The number is 5, not 2.5."
+            }
+          ]
+        },
+        {
+          "id": "governor-pipe",
+          "type": "numeric",
+          "skills": ["engineering.electrical.tune-controller"],
+          "prompt": "The water in a pipe has $T_w = 2.0$ s, and nobody can change the pipe. The station needs a gain of 2. How large must $T_m$ be, in seconds?",
+          "answer": 10,
+          "unit": "s",
+          "hints": [
+            {
+              "text": "Which $\\delta$ belongs to a gain of 2?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$\\delta = 1 \\div 2 = 0.5$. $T_m = 2.5 \\times 2.0 \\div 0.5 = 10$ s. A heavier rotor gives such a time.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 2.5,
+              "feedback": "You took $\\delta = 2$. It is 1 over the gain."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Which sensor?”. A loop can only be as good as its eyes."
+    }
+  ]
+}

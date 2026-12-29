@@ -59,7 +59,7 @@ interface Recipe {
   soft?: number
 }
 
-const RECIPES: Record<Surface, Recipe> = {
+export const RECIPES: Record<Surface, Recipe> = {
   cast: { roughness: 0.55, metalness: 0.85, grain: { size: 0.0012, depth: 0.1 } },
   machined: { roughness: 0.24, metalness: 1 },
   'dark-steel': { roughness: 0.42, metalness: 0.9, grain: { size: 0.0009, depth: 0.05 } },

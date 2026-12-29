@@ -198,7 +198,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "Look at the gear wall."
+          "hint": "Look at the gear wall.",
+          "stays": true
         }
       ]
     },
@@ -330,7 +331,8 @@
             "unit": "A"
           },
           "hint": "3/32 inch is 0.094 inch. How many thousandths is that?",
-          "feedback": "1 amp for each thousandth of an inch: about 94."
+          "feedback": "1 amp for each thousandth of an inch: about 94.",
+          "stays": true
         },
         {
           "id": "set-speed",
@@ -345,7 +347,8 @@
             "unit": "in/min"
           },
           "hint": "It is too fast now.",
-          "feedback": "Stay between 10 and 16 inches a minute."
+          "feedback": "Stay between 10 and 16 inches a minute.",
+          "stays": true
         },
         {
           "id": "set-wire",
@@ -360,7 +363,8 @@
             "unit": "in"
           },
           "hint": "It is too long now.",
-          "feedback": "Stay between 3/8 and 1/2 inch."
+          "feedback": "Stay between 3/8 and 1/2 inch.",
+          "stays": true
         },
         {
           "id": "set-lean",
@@ -375,7 +379,8 @@
             "unit": "degrees"
           },
           "hint": "Straight up is 0 degrees.",
-          "feedback": "Aim for 10 or 15 degrees."
+          "feedback": "Aim for 10 or 15 degrees.",
+          "stays": true
         },
         {
           "id": "hood-on",
@@ -500,17 +505,61 @@
             "property": "on",
             "value": false
           },
-          "feedback": "The welder is still on."
+          "feedback": "The welder is still on.",
+          "stays": true
         },
         {
           "id": "look-weld",
-          "instruction": "The steel is still hot. Do not touch it. Look at the bead on corner A.",
+          "instruction": "The steel is still hot. Do not touch it. Look closely at the bead on corner A. All four corners must be good now.",
           "action": "inspect",
           "target": "corner-a",
           "check": {
             "type": "done"
           },
-          "hint": "Is it even? Do you see holes or grooves?"
+          "hint": "Is it even? Do you see holes or grooves?",
+          "given": [
+            {
+              "target": "corner-a",
+              "check": {
+                "type": "range",
+                "property": "bead-score",
+                "min": 0.8,
+                "max": 1
+              },
+              "feedback": "The bead on corner A is not good any more. Switch the welder on, and weld that corner once more."
+            },
+            {
+              "target": "corner-b",
+              "check": {
+                "type": "range",
+                "property": "bead-score",
+                "min": 0.8,
+                "max": 1
+              },
+              "feedback": "The bead on corner B is not good any more. Switch the welder on, and weld that corner once more."
+            },
+            {
+              "target": "corner-c",
+              "check": {
+                "type": "range",
+                "property": "bead-score",
+                "min": 0.8,
+                "max": 1
+              },
+              "feedback": "The bead on corner C is not good any more. Switch the welder on, and weld that corner once more."
+            },
+            {
+              "target": "corner-d",
+              "check": {
+                "type": "range",
+                "property": "bead-score",
+                "min": 0.8,
+                "max": 1
+              },
+              "feedback": "The bead on corner D is not good any more. Switch the welder on, and weld that corner once more."
+            }
+          ],
+          "feedback": "One bead is not good any more. Look at all four corners."
         },
         {
           "id": "last-look",
@@ -520,7 +569,39 @@
           "check": {
             "type": "done"
           },
-          "hint": "A spark can glow where nobody sees it."
+          "hint": "A spark can glow where nobody sees it.",
+          "given": [
+            {
+              "target": "corner-a",
+              "check": { "type": "range", "property": "bead-score", "min": 0.8, "max": 1 },
+              "feedback": "The bead on corner A is not good any more. Switch the welder on, and weld that corner once more. Then switch it off, and look around again."
+            },
+            {
+              "target": "corner-b",
+              "check": { "type": "range", "property": "bead-score", "min": 0.8, "max": 1 },
+              "feedback": "The bead on corner B is not good any more. Switch the welder on, and weld that corner once more. Then switch it off, and look around again."
+            },
+            {
+              "target": "corner-c",
+              "check": { "type": "range", "property": "bead-score", "min": 0.8, "max": 1 },
+              "feedback": "The bead on corner C is not good any more. Switch the welder on, and weld that corner once more. Then switch it off, and look around again."
+            },
+            {
+              "target": "corner-d",
+              "check": { "type": "range", "property": "bead-score", "min": 0.8, "max": 1 },
+              "feedback": "The bead on corner D is not good any more. Switch the welder on, and weld that corner once more. Then switch it off, and look around again."
+            },
+            {
+              "target": "mig-welder",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": false
+              },
+              "feedback": "The welder is on. Switch it off, and look around once more."
+            }
+          ],
+          "feedback": "The welder is on. Switch it off, and look around once more."
         }
       ]
     }
@@ -621,6 +702,54 @@
         "before": "machine-on"
       },
       "sources": ["tdi-welding", "cfr-1910-252"]
+    },
+    {
+      "id": "no-glasses-machine-on",
+      "name": "Welding without safety glasses under the helmet",
+      "severity": "danger",
+      "teaching": "Wear your safety glasses under the helmet, too. When you lift it to look at a bead, your eyes are bare without them.",
+      "rule": { "type": "require-before", "step": "wear-glasses", "before": "machine-on" },
+      "sources": ["osu-arc"]
+    },
+    {
+      "id": "no-glasses-bead-test",
+      "name": "Welding without safety glasses under the helmet",
+      "severity": "danger",
+      "teaching": "Wear your safety glasses under the helmet, too. When you lift it to look at a bead, your eyes are bare without them.",
+      "rule": { "type": "require-before", "step": "wear-glasses", "before": "bead-test" },
+      "sources": ["osu-arc"]
+    },
+    {
+      "id": "no-glasses-bead-first",
+      "name": "Welding without safety glasses under the helmet",
+      "severity": "danger",
+      "teaching": "Wear your safety glasses under the helmet, too. When you lift it to look at a bead, your eyes are bare without them.",
+      "rule": { "type": "require-before", "step": "wear-glasses", "before": "bead-first" },
+      "sources": ["osu-arc"]
+    },
+    {
+      "id": "no-glasses-bead-second",
+      "name": "Welding without safety glasses under the helmet",
+      "severity": "danger",
+      "teaching": "Wear your safety glasses under the helmet, too. When you lift it to look at a bead, your eyes are bare without them.",
+      "rule": { "type": "require-before", "step": "wear-glasses", "before": "bead-second" },
+      "sources": ["osu-arc"]
+    },
+    {
+      "id": "no-glasses-bead-third",
+      "name": "Welding without safety glasses under the helmet",
+      "severity": "danger",
+      "teaching": "Wear your safety glasses under the helmet, too. When you lift it to look at a bead, your eyes are bare without them.",
+      "rule": { "type": "require-before", "step": "wear-glasses", "before": "bead-third" },
+      "sources": ["osu-arc"]
+    },
+    {
+      "id": "no-glasses-bead-fourth",
+      "name": "Welding without safety glasses under the helmet",
+      "severity": "danger",
+      "teaching": "Wear your safety glasses under the helmet, too. When you lift it to look at a bead, your eyes are bare without them.",
+      "rule": { "type": "require-before", "step": "wear-glasses", "before": "bead-fourth" },
+      "sources": ["osu-arc"]
     },
     {
       "id": "no-extraction-1",

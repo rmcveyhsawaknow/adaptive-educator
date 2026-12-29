@@ -1,0 +1,290 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "bacterium",
+  "name": "Bacterium",
+  "kind": "living",
+  "summary": "A bacterium shaped like a rod, such as E. coli. Look through its three skins, find its DNA, and watch it swim and turn.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the three skins"
+  },
+  "groups": [
+    {
+      "id": "skins",
+      "name": "Keeps things in and out"
+    },
+    {
+      "id": "recipes",
+      "name": "Recipes and builders"
+    },
+    {
+      "id": "drive",
+      "name": "Moves the cell"
+    }
+  ],
+  "parts": [
+    {
+      "id": "outer-membrane",
+      "name": "Outer membrane",
+      "about": "The outermost skin, thin and yellow-brown. Many bacteria do not have one. It keeps some antibiotics out.",
+      "layer": "shell",
+      "group": "skins",
+      "sources": ["structure"]
+    },
+    {
+      "id": "pores",
+      "name": "Pores",
+      "about": "Small rings in the outer membrane. Only small molecules that mix with water fit through.",
+      "layer": "outside",
+      "group": "skins",
+      "sources": ["structure"],
+      "cut": true
+    },
+    {
+      "id": "cell-wall",
+      "name": "Cell wall",
+      "about": "The thin, darker layer in the middle. It is a strong net that gives the cell its shape and keeps it from bursting.",
+      "layer": "shell",
+      "group": "skins",
+      "sources": ["fsu", "structure"]
+    },
+    {
+      "id": "inner-membrane",
+      "name": "Inner membrane",
+      "about": "The innermost skin. It decides what gets in and out of the cell.",
+      "layer": "shell",
+      "group": "skins",
+      "sources": ["fsu"]
+    },
+    {
+      "id": "dna",
+      "name": "DNA",
+      "about": "One long, blue thread, closed to a ring. It holds the recipes of the cell. No wall is around it.",
+      "layer": "inside",
+      "group": "recipes",
+      "sources": ["fsu"]
+    },
+    {
+      "id": "plasmids",
+      "name": "Plasmids",
+      "about": "Small, pink rings of extra DNA. They can pass from one cell to another, some with genes against antibiotics.",
+      "layer": "inside",
+      "group": "recipes",
+      "sources": ["plasmid"]
+    },
+    {
+      "id": "ribosomes",
+      "name": "Ribosomes",
+      "about": "Many green grains. They read copies of the genes and build proteins.",
+      "layer": "inside",
+      "group": "recipes",
+      "sources": ["fsu"]
+    },
+    {
+      "id": "motor",
+      "name": "Motor",
+      "about": "Blue disks on a rod, set in the skins. The two outer disks only hold the rod. The inner ones turn it, with the hook and the flagellum.",
+      "layer": "inside",
+      "group": "drive",
+      "sources": ["motility"]
+    },
+    {
+      "id": "stators",
+      "name": "Stators",
+      "about": "Orange posts around the motor. Protons flow through them into the cell, and this drives the motor.",
+      "layer": "inside",
+      "group": "drive",
+      "sources": ["motility"]
+    },
+    {
+      "id": "hooks",
+      "name": "Hook",
+      "about": "A short, dark, bent piece. It passes the turning on, also around a corner.",
+      "layer": "outside",
+      "group": "drive",
+      "sources": ["motility"]
+    },
+    {
+      "id": "flagella",
+      "name": "Flagella",
+      "about": "Long, thin screws that push the cell. One of them is called a flagellum.",
+      "layer": "outside",
+      "group": "drive",
+      "sources": ["motility", "flagella"]
+    },
+    {
+      "id": "pili",
+      "name": "Pili",
+      "about": "Fine, short hairs. With them, the cell sticks to surfaces.",
+      "layer": "outside",
+      "group": "skins",
+      "sources": ["structure", "fsu"],
+      "cut": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "skins",
+      "name": "Three skins",
+      "body": "From the outside to the inside: outer membrane, cell wall, inner membrane. The wall is a net, and gives the cell its shape.",
+      "parts": ["outer-membrane", "cell-wall", "inner-membrane", "pores", "pili"],
+      "at": 0.05,
+      "sources": ["structure", "fsu"]
+    },
+    {
+      "id": "no-nucleus",
+      "name": "No nucleus",
+      "body": "The DNA lies free in the cell. There are no sacs and no other small organs, only grains and threads.",
+      "parts": ["dna", "ribosomes"],
+      "at": 0.15,
+      "sources": ["fsu"]
+    },
+    {
+      "id": "extra-ring",
+      "name": "Extra rings of DNA",
+      "body": "A plasmid carries a few extra genes. If one of them helps against an antibiotic, a copy can reach the next cell.",
+      "parts": ["plasmids", "dna"],
+      "at": 0.25,
+      "sources": ["plasmid"],
+      "closeUp": "plasmids"
+    },
+    {
+      "id": "motor-turns",
+      "name": "A motor in the skins",
+      "body": "Protons stream in through the stators. This turns the inner disks of the motor, the rod and the hook.",
+      "parts": ["motor", "stators", "hooks"],
+      "at": 0.35,
+      "sources": ["motility"],
+      "closeUp": "motor"
+    },
+    {
+      "id": "run",
+      "name": "A run: straight on",
+      "body": "Seen from behind, all flagella turn counterclockwise. They point back side by side, as a bundle, and push the cell forward.",
+      "parts": ["flagella", "hooks"],
+      "at": 0.55,
+      "sources": ["flagella", "motility"]
+    },
+    {
+      "id": "tumble",
+      "name": "A tumble: a new direction",
+      "body": "Motors switch to clockwise. The bundle falls apart, and the cell turns to a new direction by chance. Then the next run begins.",
+      "parts": ["flagella", "hooks", "motor"],
+      "at": 0.78,
+      "sources": ["flagella", "motility"]
+    }
+  ],
+  "settings": [
+    {
+      "property": "seconds",
+      "name": "Seconds at top speed",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "value": 0
+    }
+  ],
+  "speed": {
+    "from": 0.08,
+    "to": 0.08
+  },
+  "readings": [
+    {
+      "property": "turns",
+      "name": "turns of one motor",
+      "setting": "seconds",
+      "unit": "turns",
+      "from": 0,
+      "to": 3000
+    }
+  ],
+  "facts": [
+    {
+      "text": "With almost nothing to push, a motor of E. coli turns up to about 300 times each second.",
+      "sources": ["motility"]
+    }
+  ],
+  "simplifies": [
+    "The skins, pores, motors, ribosomes, DNA and flagella are far too thick and too large here. In a real cell of this size, you could not see them.",
+    "A real cell is about 2 micrometers long, and packed full. It has many thousands of ribosomes. Here only the back half holds some.",
+    "The ring of DNA is really about a thousand times as long as the cell. Here you see a few loops.",
+    "Colors are chosen to tell the parts apart. Most parts of a cell have no color.",
+    "The flagella of E. coli sit all around the cell. Here all four are at one end, they are too short, and have too many windings. In a real run, they wind into one tight bundle. Here they stay apart.",
+    "The motors turn far slower than real ones. In a swimming cell, they also stay below their top speed. The setting is not shown in the picture.",
+    "The cell stays in one place here, so that you can look at it. In truth, it swims and rolls.",
+    "A real run lasts about ten times as long as a tumble. In a tumble, one flagellum that switches can be enough. Its screw also changes its shape.",
+    "The protons are too small to see. Not all stators are at work at all times.",
+    "Not every bacterium has flagella, pili, plasmids or an outer membrane.",
+    "The cell does not grow or divide here.",
+    "Simpler devices show fewer ribosomes, pores and pili."
+  ],
+  "sources": [
+    {
+      "id": "structure",
+      "title": "Medical Microbiology, chapter 2: Structure",
+      "publisher": "University of Texas Medical Branch, at the National Library of Medicine",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK8477/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Outside the peptidoglycan layer in the Gram-negative envelope is an outer membrane structure",
+        "form a channel that limits the passage of hydrophilic molecules",
+        "They are important in adhesion to host surfaces"
+      ]
+    },
+    {
+      "id": "fsu",
+      "title": "Bacteria Cell Structure",
+      "publisher": "Molecular Expressions, Florida State University",
+      "url": "https://micro.magnet.fsu.edu/cells/bacteriacell.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "is not a membrane bound nucleus",
+        "The wall gives the cell its shape",
+        "attaching to other cells and surfaces",
+        "regulating the flow of materials in and out of the cell"
+      ]
+    },
+    {
+      "id": "plasmid",
+      "title": "Plasmid",
+      "publisher": "National Human Genome Research Institute",
+      "url": "https://www.genome.gov/genetics-glossary/plasmid",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "A plasmid is a small circular DNA molecule found in bacteria",
+        "can be passed from one cell to another"
+      ]
+    },
+    {
+      "id": "motility",
+      "title": "Flagella-Driven Motility of Bacteria",
+      "publisher": "Biomolecules, copy of PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6680979",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "acts as a universal joint to smoothly transmit torque",
+        "reaches 300 revolutions per second in E. coli and Salmonella",
+        "The flagellar motor is composed of a rotor and multiple stator units"
+      ]
+    },
+    {
+      "id": "flagella",
+      "title": "Visualizing Flagella while Tracking Bacteria",
+      "publisher": "Biophysical Journal, copy of PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4982932",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "as viewed from behind the cell",
+        "Cells run when pushed from behind by bundles of normal filaments spinning counterclockwise (CCW)",
+        "Tumbles occur when the sense of rotation switches from CCW to clockwise (CW)"
+      ]
+    }
+  ]
+}

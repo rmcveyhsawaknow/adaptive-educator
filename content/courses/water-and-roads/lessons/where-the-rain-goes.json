@@ -1,0 +1,341 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "where-the-rain-goes",
+  "title": "Where the rain goes",
+  "summary": "Work out how much water a storm sends off a piece of land.",
+  "skills": ["engineering.civil.runoff"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A new parking lot",
+      "body": "A meadow becomes a parking lot. The first big rain comes, and the street below it is under water. It has never been before. The clouds did not change. What did?"
+    },
+    {
+      "id": "licence",
+      "type": "text",
+      "title": "What this course can do",
+      "body": "This course prepares you for study and for exams. It does not make anyone a licensed engineer. For real work that people depend on, a qualified engineer checks and signs."
+    },
+    {
+      "id": "land-pic",
+      "type": "image",
+      "title": "Soak in, or run off?",
+      "image": {
+        "src": "media/three-lands.svg",
+        "alt": "The same rain on three pieces of land. In a park, C is 0.2 and most soaks in. With homes, C is 0.4. On a street, C is 0.9 and nearly all runs off."
+      },
+      "body": "A part of the rain soaks in, stays on leaves, or fills puddles. The rest runs off. The **runoff coefficient** $C$ is the share that runs off. On streets, it is 0.85 to 0.95. In a park, it is 0.10 to 0.25. So a town sends far more water to the river than a meadow does.",
+      "sources": ["rational", "town"]
+    },
+    {
+      "id": "rational-eq",
+      "type": "math",
+      "title": "From rain to flow",
+      "tex": "Q = \\frac{C \\cdot i \\cdot A}{360}",
+      "spoken": "Q equals C times i times A over 360.",
+      "body": "This is the **rational method**. $i$ is the rain in millimeters an hour. $A$ is the area in hectares (1 ha is 100 m times 100 m). $Q$ is the flow in m³/s. The 360 only turns the units: 1 mm on 1 ha is 10 m³. The method is meant for small areas, up to about 80 ha.",
+      "sources": ["rational"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A shopping center has 4 ha of roofs and pavement with a $C$ of 0.9. It rains 50 mm an hour. How much water runs off?",
+      "work": ["$0.9 \\times 50 \\times 4 = 180$.", "$180 \\div 360 = 0.5$ m³/s."],
+      "answer": "0.5 m³/s. That fills a bathtub three times each second."
+    },
+    {
+      "id": "try-flow",
+      "type": "check",
+      "title": "How much runs off?",
+      "item": {
+        "id": "flow-homes",
+        "type": "numeric",
+        "skills": ["engineering.civil.runoff"],
+        "prompt": "A district with homes has 24 ha and a $C$ of 0.4. It rains 45 mm an hour. How large is the flow, in m³/s?",
+        "answer": 1.2,
+        "unit": "m³/s",
+        "hints": [
+          {
+            "text": "Put the numbers into the formula.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$0.4 \\times 45 \\times 24 \\div 360 = 1.2$ m³/s.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "You left out the share that soaks in."
+          },
+          {
+            "answer": 432,
+            "feedback": "Divide by 360 to turn the units."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "flow-units",
+          "type": "numeric",
+          "skills": ["engineering.civil.runoff"],
+          "prompt": "It rains 6 mm on 2 ha of roofs, and all of it runs off. How many cubic meters is that?",
+          "answer": 120,
+          "unit": "m³",
+          "hints": [
+            {
+              "text": "How much is 1 mm on 1 ha?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1 mm on 1 ha is 10 m³. So $6 \\times 2 \\times 10 = 120$ m³.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "1 mm on 1 ha is 10 m³."
+            },
+            {
+              "answer": 12000,
+              "feedback": "6 mm are 0.006 m, not 0.6 m."
+            }
+          ]
+        },
+        {
+          "id": "flow-limit",
+          "type": "numeric",
+          "skills": ["engineering.civil.runoff"],
+          "prompt": "A pipe can carry 0.3 m³/s. It drains 6 ha, and must hold for a rain of 60 mm an hour. How large may $C$ be at most? Give one decimal place.",
+          "answer": 0.3,
+          "hints": [
+            {
+              "text": "Solve the formula for $C$.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$C = 360 \\times 0.3 \\div (60 \\times 6) = 0.3$. So the land must stay mostly green.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 3.3,
+              "feedback": "Divide the other way around. $C$ can never be above 1."
+            },
+            {
+              "answer": 0.001,
+              "feedback": "Do not forget the 360."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mix",
+      "type": "math",
+      "title": "Mixed land",
+      "tex": "C = \\frac{C_1 A_1 + C_2 A_2 + \\dots}{A_1 + A_2 + \\dots}",
+      "spoken": "C equals C 1 A 1 plus C 2 A 2 and so on, over A 1 plus A 2 and so on.",
+      "body": "Real land is a mix. So you take an average, and each part counts by its area.",
+      "sources": ["rational"]
+    },
+    {
+      "id": "try-mix",
+      "type": "check",
+      "title": "Roofs and lawns",
+      "item": {
+        "id": "mix-school",
+        "type": "numeric",
+        "skills": ["engineering.civil.runoff"],
+        "prompt": "A school has 3 ha of roofs and pavement with a $C$ of 0.9, and 7 ha of lawn with a $C$ of 0.2. How large is $C$ for all of it? Give two decimal places.",
+        "answer": 0.41,
+        "hints": [
+          {
+            "text": "Each part counts by its area.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$(3 \\times 0.9 + 7 \\times 0.2) \\div 10 = 4.1 \\div 10 = 0.41$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 0.55,
+            "feedback": "The lawn is larger, so it must count more."
+          },
+          {
+            "answer": 4.1,
+            "feedback": "Divide by the whole area."
+          },
+          {
+            "answer": 0.69,
+            "feedback": "You have swapped the two areas."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "mix-half",
+          "type": "numeric",
+          "skills": ["engineering.civil.runoff"],
+          "prompt": "Half of a lot is roof with a $C$ of 0.9. The other half is garden with a $C$ of 0.1. How large is $C$ for the lot?",
+          "answer": 0.5,
+          "hints": [
+            {
+              "text": "The two parts are equally large.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both halves are the same size, so take the middle.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 1,
+              "feedback": "Take the average, not the sum."
+            }
+          ]
+        },
+        {
+          "id": "mix-meadow",
+          "type": "numeric",
+          "skills": ["engineering.civil.runoff"],
+          "prompt": "A meadow of 10 ha has a $C$ of 0.2. Now 4 ha of it are paved, with a $C$ of 0.9. How many times as much water runs off in the same rain? Give one decimal place.",
+          "answer": 2.4,
+          "hints": [
+            {
+              "text": "Compare $C$ times $A$ before and after.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Before, $10 \\times 0.2 = 2$. After, $4 \\times 0.9 + 6 \\times 0.2 = 4.8$. That is 2.4 times.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 4.5,
+              "feedback": "Only 4 of the 10 ha are paved."
+            },
+            {
+              "answer": 1.8,
+              "feedback": "The 6 ha of meadow still send water, too."
+            },
+            {
+              "answer": 2.8,
+              "feedback": "4 ha are no longer meadow."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "type": "text",
+      "title": "How long must it rain?",
+      "body": "Which rain do you plan for? Short storms are fierce, and long ones are gentle. At first, only the land close to the drain sends water. The drop from the farthest corner arrives last. This time is the **time of concentration**. When the rain lasts that long, all of the land drains at once. So we take the rain that lasts just as long as this.",
+      "sources": ["rational"]
+    },
+    {
+      "id": "try-time",
+      "type": "check",
+      "title": "When does all of it flow?",
+      "item": {
+        "id": "time-concentration",
+        "type": "numeric",
+        "skills": ["engineering.civil.runoff"],
+        "prompt": "From the farthest corner of a field, water needs 12 minutes over the grass to reach a ditch. The ditch is 360 m long, and the water runs through it at 1.5 m/s. After how many minutes does the whole field drain at once?",
+        "answer": 16,
+        "unit": "minutes",
+        "hints": [
+          {
+            "text": "Add up the way over the grass and the way in the ditch.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$360 \\div 1.5 = 240$ s, or 4 minutes. $12 + 4 = 16$ minutes.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 12,
+            "feedback": "The water must still get through the ditch."
+          },
+          {
+            "answer": 252,
+            "feedback": "The time in the ditch is 240 *seconds*."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "time-short",
+          "type": "choice",
+          "skills": ["engineering.civil.runoff"],
+          "prompt": "From the farthest corner, water needs 20 minutes. It rains hard for only 5 minutes. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Never does all of the land drain at once."
+            },
+            {
+              "id": "b",
+              "text": "All of the land drains at once after 5 minutes.",
+              "feedback": "The farthest drop still has 15 minutes to go."
+            },
+            {
+              "id": "c",
+              "text": "Nothing runs off at all.",
+              "feedback": "The land close to the drain sends water soon."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where is the farthest drop after 5 minutes?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "When the last drops arrive, those from close by have long gone.",
+          "difficulty": 2.7,
+          "sources": ["rational"]
+        },
+        {
+          "id": "time-rain",
+          "type": "numeric",
+          "skills": ["engineering.civil.runoff"],
+          "prompt": "The heaviest rain to plan for depends on how long it lasts: 110 mm/h for 10 minutes, 80 mm/h for 20 minutes, 40 mm/h for 60 minutes. A site has 9 ha and a $C$ of 0.5. The farthest drop needs 20 minutes. Which flow do you plan for, in m³/s?",
+          "answer": 1,
+          "unit": "m³/s",
+          "hints": [
+            {
+              "text": "Which of the three rains fits the farthest drop?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Take the rain that lasts 20 minutes: $0.5 \\times 80 \\times 9 \\div 360 = 1$ m³/s.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 1.375,
+              "feedback": "In 10 minutes, only a part of the land drains."
+            },
+            {
+              "answer": 1.38,
+              "feedback": "In 10 minutes, only a part of the land drains."
+            },
+            {
+              "answer": 1.4,
+              "feedback": "In 10 minutes, only a part of the land drains."
+            },
+            {
+              "answer": 0.5,
+              "feedback": "All of the land drains after 20 minutes. Longer rain is gentler."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A pipe for the storm”. All this water needs a way out."
+    }
+  ]
+}

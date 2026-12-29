@@ -1,0 +1,801 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-breaker-that-will-not-stay-on",
+  "minutes": 26,
+  "title": "The breaker that will not stay on",
+  "summary": "Build Leo’s outlet just as he wired it, and see what the breaker does. It finds one of his two mistakes. You find both.",
+  "sources": ["cfr-333", "cfr-335", "fluke-isolation", "osha-group", "fhb-ground", "uw-reset"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["practical.building-power.fault-protection", "practical.building-power.load-calculation"],
+  "difficulty": 2.9,
+  "goal": "Leo has wired a kitchen outlet, and its breaker does not stay on. His note says: *black on brass, white on brass, and the bare wire hangs free.* Build it in the same way, and find out what is wrong. The large panel on its own stand is there to be looked at.\n\n1. *Look.* Cut the large panel open. Find the part that ties ground to neutral, and set the step in which a hot wire touches metal.\n2. *Make it dead.* Glasses, lock, and three tests.\n3. *Build it* as in Leo’s note, and tighten the screws.\n4. *Switch on once.* The breaker trips.\n5. *First mistake.* Lock and test again. Correct the wire that shares a screw with the hot one.\n6. *Prove it.* Switch on, and measure the outlet. One reading is still wrong.\n7. *Second mistake.* Make the board dead again, correct the last wire, and measure once more.\n\nOnly this simulated bench lets you build a mistake on purpose. Never do it with real wires. On a real job, only a trained person does this work, and an apprentice does it under a licensed electrician.",
+  "materials": [
+    {
+      "id": "model",
+      "name": "Large panel",
+      "equipment": "study-model",
+      "model": "breaker-panel"
+    },
+    {
+      "id": "board",
+      "name": "Practice board",
+      "equipment": "practice-board",
+      "values": {
+        "wired": 1
+      }
+    },
+    {
+      "id": "panel",
+      "name": "Breaker",
+      "equipment": "breaker"
+    },
+    {
+      "id": "meter",
+      "name": "Multimeter",
+      "equipment": "multimeter"
+    },
+    {
+      "id": "glasses",
+      "name": "Safety glasses",
+      "equipment": "safety-glasses"
+    },
+    {
+      "id": "lock",
+      "name": "Safety lock",
+      "equipment": "breaker-lock"
+    },
+    {
+      "id": "test-outlet",
+      "name": "Test outlet",
+      "equipment": "test-point"
+    },
+    {
+      "id": "driver",
+      "name": "Screwdriver",
+      "equipment": "screwdriver"
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen outlet",
+      "equipment": "outlet"
+    }
+  ],
+  "stages": [
+    {
+      "id": "look-inside",
+      "title": "The large panel",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-model",
+          "instruction": "Set the view of the large panel to cut open.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Choose the view that takes the cover away."
+        },
+        {
+          "id": "find-strap",
+          "instruction": "Look closely at the part that belongs in a main panel, but never in a second panel.",
+          "action": "inspect",
+          "target": "model-strap",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is short, and it joins two bars at the bottom.",
+          "feedback": "What ties neutral and ground together?",
+          "find": true
+        },
+        {
+          "id": "fault-step",
+          "instruction": "Set the step in which a hot wire touches metal.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "It comes just before the main breaker goes off.",
+          "feedback": "In which step does the bare wire carry current?"
+        }
+      ]
+    },
+    {
+      "id": "make-dead",
+      "title": "Make it dead",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "glasses-on",
+          "instruction": "Put on the safety glasses.",
+          "action": "wear",
+          "target": "glasses",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They hang at the gear wall.",
+          "stays": true
+        },
+        {
+          "id": "lock-on",
+          "instruction": "Put your lock on the breaker.",
+          "action": "place",
+          "target": "lock",
+          "to": "panel",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The breaker is off already. Make sure that it stays off."
+        },
+        {
+          "id": "first-meter",
+          "instruction": "See that your meter works. Measure the test outlet.",
+          "action": "measure",
+          "target": "test-outlet",
+          "with": "meter",
+          "check": {
+            "type": "range",
+            "property": "voltage",
+            "min": 110,
+            "max": 130,
+            "unit": "V"
+          },
+          "hint": "This outlet always has power.",
+          "feedback": "The meter should show about 120 volts."
+        },
+        {
+          "id": "first-dead",
+          "instruction": "Measure the board. Is it dead?",
+          "action": "measure",
+          "target": "board",
+          "with": "meter",
+          "check": {
+            "type": "range",
+            "property": "voltage-at-feed",
+            "min": 0,
+            "max": 1,
+            "unit": "V"
+          },
+          "hint": "Hot to neutral, hot to ground, neutral to ground.",
+          "feedback": "There is still voltage on the board. Check the breaker.",
+          "until": ["panel"]
+        },
+        {
+          "id": "first-again",
+          "instruction": "Measure the test outlet once more.",
+          "action": "measure",
+          "target": "test-outlet",
+          "with": "meter",
+          "check": {
+            "type": "range",
+            "property": "voltage",
+            "min": 110,
+            "max": 130,
+            "unit": "V"
+          },
+          "hint": "Only then can you believe the zero.",
+          "feedback": "The meter should show about 120 volts."
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "title": "Build Leo’s outlet",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "connect-kitchen",
+          "instruction": "Connect the kitchen outlet to the board.",
+          "action": "connect",
+          "target": "kitchen",
+          "to": "board",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Pick it up, and bring it to the practice board.",
+          "stays": true
+        },
+        {
+          "id": "copy-hot",
+          "instruction": "Put the black wire where Leo put it.",
+          "action": "set",
+          "target": "kitchen",
+          "check": {
+            "type": "equals",
+            "property": "hot-to",
+            "value": "brass"
+          },
+          "hint": "Look at his note in the goal.",
+          "feedback": "Leo put black on brass.",
+          "stays": true
+        },
+        {
+          "id": "copy-neutral",
+          "instruction": "Put the white wire where Leo put it. Only this simulated bench lets you build a mistake on purpose. Never do it with real wires.",
+          "action": "set",
+          "target": "kitchen",
+          "check": {
+            "type": "equals",
+            "property": "neutral-to",
+            "value": "brass"
+          },
+          "hint": "Look at his note in the goal.",
+          "feedback": "Leo put white on brass, too."
+        },
+        {
+          "id": "tight-one",
+          "instruction": "Tighten every screw on the board.",
+          "action": "use",
+          "target": "board",
+          "with": "driver",
+          "check": {
+            "type": "equals",
+            "property": "tight",
+            "value": true
+          },
+          "hint": "Take the screwdriver.",
+          "feedback": "Some screws are still loose."
+        }
+      ]
+    },
+    {
+      "id": "try-once",
+      "title": "Switch on once",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "unlock-one",
+          "instruction": "Tell everybody that the power comes back, and take off your lock.",
+          "action": "pick-up",
+          "target": "lock",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It hangs on the breaker."
+        },
+        {
+          "id": "power-one",
+          "instruction": "Switch on the breaker, and see what it does.",
+          "action": "switch-on",
+          "target": "panel",
+          "check": {
+            "type": "equals",
+            "property": "on",
+            "value": false
+          },
+          "hint": "Does it trip at once, or after some minutes?",
+          "feedback": "It should have tripped. Is the outlet wired as in Leo’s note?"
+        }
+      ]
+    },
+    {
+      "id": "find-first",
+      "title": "The first mistake",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lock-two",
+          "instruction": "Do not try again. Put your lock back on the breaker.",
+          "action": "place",
+          "target": "lock",
+          "to": "panel",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It tripped at once, so the fault is in the wires."
+        },
+        {
+          "id": "second-meter",
+          "instruction": "See that your meter works. Measure the test outlet.",
+          "action": "measure",
+          "target": "test-outlet",
+          "with": "meter",
+          "check": {
+            "type": "range",
+            "property": "voltage",
+            "min": 110,
+            "max": 130,
+            "unit": "V"
+          },
+          "hint": "This outlet always has power.",
+          "feedback": "The meter should show about 120 volts."
+        },
+        {
+          "id": "second-dead",
+          "instruction": "Measure the board. Is it dead?",
+          "action": "measure",
+          "target": "board",
+          "with": "meter",
+          "check": {
+            "type": "range",
+            "property": "voltage-at-feed",
+            "min": 0,
+            "max": 1,
+            "unit": "V"
+          },
+          "hint": "Hot to neutral, hot to ground, neutral to ground.",
+          "feedback": "There is still voltage on the board. Check the breaker."
+        },
+        {
+          "id": "second-again",
+          "instruction": "Measure the test outlet once more.",
+          "action": "measure",
+          "target": "test-outlet",
+          "with": "meter",
+          "check": {
+            "type": "range",
+            "property": "voltage",
+            "min": 110,
+            "max": 130,
+            "unit": "V"
+          },
+          "hint": "Only then can you believe the zero.",
+          "feedback": "The meter should show about 120 volts."
+        },
+        {
+          "id": "fix-neutral",
+          "instruction": "Which wire shares a screw with the hot one? Put it where it belongs.",
+          "action": "set",
+          "target": "kitchen",
+          "check": {
+            "type": "equals",
+            "property": "neutral-to",
+            "value": "silver"
+          },
+          "hint": "Two settings of the outlet say the same.",
+          "feedback": "White is neutral, and belongs on silver.",
+          "stays": true
+        },
+        {
+          "id": "tight-two",
+          "instruction": "Tighten every screw on the board again.",
+          "action": "use",
+          "target": "board",
+          "with": "driver",
+          "check": {
+            "type": "equals",
+            "property": "tight",
+            "value": true
+          },
+          "hint": "Take the screwdriver.",
+          "feedback": "Some screws are still loose."
+        }
+      ]
+    },
+    {
+      "id": "prove",
+      "title": "Prove it",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "unlock-two",
+          "instruction": "Tell everybody that the power comes back, and take off your lock.",
+          "action": "pick-up",
+          "target": "lock",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It hangs on the breaker."
+        },
+        {
+          "id": "power-two",
+          "instruction": "Switch on the breaker. Does it stay on?",
+          "action": "switch-on",
+          "target": "panel",
+          "check": {
+            "type": "equals",
+            "property": "on",
+            "value": true
+          },
+          "hint": "First look over your work.",
+          "feedback": "The breaker did not stay on. Lock it, prove the board dead, and look for the mistake."
+        },
+        {
+          "id": "kitchen-live",
+          "instruction": "Measure the kitchen outlet. Which reading is wrong?",
+          "action": "measure",
+          "target": "kitchen",
+          "with": "meter",
+          "check": {
+            "type": "range",
+            "property": "voltage-to-ground",
+            "min": 0,
+            "max": 1,
+            "unit": "V"
+          },
+          "hint": "Hot to neutral and hot to ground should both show 120 volts.",
+          "feedback": "You have moved the bare wire already, so no reading is wrong. To see what a missing ground does, make the board safe, let the bare wire hang free again, and measure.",
+          "given": [
+            {
+              "target": "panel",
+              "check": { "type": "equals", "property": "on", "value": true },
+              "feedback": "The breaker is off, so 0 volts says nothing. Switch it on, and measure again."
+            },
+            {
+              "target": "kitchen",
+              "check": { "type": "equals", "property": "neutral-to", "value": "silver" },
+              "feedback": "The white wire is not on silver. Make the board safe, and put it there."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "find-second",
+      "title": "The second mistake",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "power-off",
+          "instruction": "Switch off the breaker.",
+          "action": "switch-off",
+          "target": "panel",
+          "check": {
+            "type": "equals",
+            "property": "on",
+            "value": false
+          },
+          "hint": "It does not trip by itself this time."
+        },
+        {
+          "id": "lock-three",
+          "instruction": "Put your lock on the breaker.",
+          "action": "place",
+          "target": "lock",
+          "to": "panel",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The same steps as before."
+        },
+        {
+          "id": "third-meter",
+          "instruction": "See that your meter works. Measure the test outlet.",
+          "action": "measure",
+          "target": "test-outlet",
+          "with": "meter",
+          "check": {
+            "type": "range",
+            "property": "voltage",
+            "min": 110,
+            "max": 130,
+            "unit": "V"
+          },
+          "hint": "This outlet always has power.",
+          "feedback": "The meter should show about 120 volts."
+        },
+        {
+          "id": "third-dead",
+          "instruction": "Measure the board. Is it dead?",
+          "action": "measure",
+          "target": "board",
+          "with": "meter",
+          "check": {
+            "type": "range",
+            "property": "voltage-at-feed",
+            "min": 0,
+            "max": 1,
+            "unit": "V"
+          },
+          "hint": "Hot to neutral, hot to ground, neutral to ground.",
+          "feedback": "There is still voltage on the board. Check the breaker."
+        },
+        {
+          "id": "third-again",
+          "instruction": "Measure the test outlet once more.",
+          "action": "measure",
+          "target": "test-outlet",
+          "with": "meter",
+          "check": {
+            "type": "range",
+            "property": "voltage",
+            "min": 110,
+            "max": 130,
+            "unit": "V"
+          },
+          "hint": "Only then can you believe the zero.",
+          "feedback": "The meter should show about 120 volts."
+        },
+        {
+          "id": "fix-ground",
+          "instruction": "Which wire still hangs free? Put it where it belongs.",
+          "action": "set",
+          "target": "kitchen",
+          "check": {
+            "type": "equals",
+            "property": "ground-to",
+            "value": "green"
+          },
+          "hint": "Hot to ground showed 0 volts.",
+          "feedback": "The bare wire is the ground, and belongs on green.",
+          "stays": true
+        },
+        {
+          "id": "tight-three",
+          "instruction": "Tighten every screw on the board one last time.",
+          "action": "use",
+          "target": "board",
+          "with": "driver",
+          "check": {
+            "type": "equals",
+            "property": "tight",
+            "value": true
+          },
+          "hint": "Take the screwdriver.",
+          "feedback": "Some screws are still loose."
+        },
+        {
+          "id": "unlock-three",
+          "instruction": "Tell everybody that the power comes back, and take off your lock.",
+          "action": "pick-up",
+          "target": "lock",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It hangs on the breaker."
+        },
+        {
+          "id": "power-three",
+          "instruction": "Switch on the breaker.",
+          "action": "switch-on",
+          "target": "panel",
+          "check": {
+            "type": "equals",
+            "property": "on",
+            "value": true
+          },
+          "hint": "First look over your work.",
+          "feedback": "The breaker did not stay on. Lock it, prove the board dead, and look for the mistake."
+        },
+        {
+          "id": "kitchen-good",
+          "instruction": "Measure the kitchen outlet again.",
+          "action": "measure",
+          "target": "kitchen",
+          "with": "meter",
+          "check": {
+            "type": "range",
+            "property": "voltage-to-ground",
+            "min": 110,
+            "max": 130,
+            "unit": "V"
+          },
+          "hint": "Now hot to ground has to show 120 volts as well.",
+          "feedback": "Hot to ground should show about 120 volts. Is the bare wire on green, and are the screws tight?",
+          "given": [
+            {
+              "target": "kitchen",
+              "check": { "type": "equals", "property": "hot-to", "value": "brass" },
+              "feedback": "The black wire is not on brass any more. Make the board safe, and put it back."
+            },
+            {
+              "target": "kitchen",
+              "check": { "type": "equals", "property": "neutral-to", "value": "silver" },
+              "feedback": "The white wire is not on silver. Make the board safe, and put it there. On the green screw, it would send current through bare metal."
+            },
+            {
+              "target": "kitchen",
+              "check": { "type": "equals", "property": "ground-to", "value": "green" },
+              "feedback": "The bare wire is not on green. Make the board safe, and put it there."
+            },
+            {
+              "target": "board",
+              "check": { "type": "equals", "property": "tight", "value": true },
+              "feedback": "A screw on the board is loose. Make the board safe, and tighten every screw."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "bare-eyes-1",
+      "name": "Near live parts without safety glasses",
+      "severity": "danger",
+      "teaching": "A wrong connection can make a bright flash and throw hot bits of metal. Put your safety glasses on before you measure, and keep them on until the board is dead.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "first-meter"
+      },
+      "sources": ["cfr-335"]
+    },
+    {
+      "id": "bare-eyes-2",
+      "name": "Near live parts without safety glasses",
+      "severity": "danger",
+      "teaching": "A wrong connection can make a bright flash and throw hot bits of metal. Put your safety glasses on before you measure, and keep them on until the board is dead.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "power-one"
+      },
+      "sources": ["cfr-335"]
+    },
+    {
+      "id": "bare-eyes-3",
+      "name": "Near live parts without safety glasses",
+      "severity": "danger",
+      "teaching": "A wrong connection can make a bright flash and throw hot bits of metal. Put your safety glasses on before you measure, and keep them on until the board is dead.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "kitchen-live"
+      },
+      "sources": ["cfr-335"]
+    },
+    {
+      "id": "meter-not-checked",
+      "name": "Trusting a meter that nobody tested",
+      "severity": "caution",
+      "teaching": "A broken meter also shows 0 volts. See it work on something live before you believe a zero.",
+      "rule": {
+        "type": "require-before",
+        "step": "first-meter",
+        "before": "first-dead"
+      },
+      "sources": ["fluke-isolation"]
+    },
+    {
+      "id": "no-lock-first-1",
+      "name": "Working without your lock on the breaker",
+      "severity": "danger",
+      "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
+      "rule": {
+        "type": "require-before",
+        "step": "lock-on",
+        "before": "connect-kitchen"
+      },
+      "sources": ["cfr-333", "osha-group"]
+    },
+    {
+      "id": "no-lock-first-2",
+      "name": "Working without your lock on the breaker",
+      "severity": "danger",
+      "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
+      "rule": {
+        "type": "require-before",
+        "step": "lock-on",
+        "before": "copy-hot"
+      },
+      "sources": ["cfr-333", "osha-group"]
+    },
+    {
+      "id": "no-lock-first-3",
+      "name": "Working without your lock on the breaker",
+      "severity": "danger",
+      "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
+      "rule": {
+        "type": "require-before",
+        "step": "lock-on",
+        "before": "copy-neutral"
+      },
+      "sources": ["cfr-333", "osha-group"]
+    },
+    {
+      "id": "no-lock-first-4",
+      "name": "Working without your lock on the breaker",
+      "severity": "danger",
+      "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
+      "rule": {
+        "type": "require-before",
+        "step": "lock-on",
+        "before": "tight-one"
+      },
+      "sources": ["cfr-333", "osha-group"]
+    },
+    {
+      "id": "not-dead-first-1",
+      "name": "Working on a board that nobody tested",
+      "severity": "danger",
+      "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+      "rule": {
+        "type": "require-before",
+        "step": "first-dead",
+        "before": "connect-kitchen"
+      },
+      "sources": ["cfr-333"]
+    },
+    {
+      "id": "not-dead-first-2",
+      "name": "Working on a board that nobody tested",
+      "severity": "danger",
+      "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+      "rule": {
+        "type": "require-before",
+        "step": "first-dead",
+        "before": "copy-hot"
+      },
+      "sources": ["cfr-333"]
+    },
+    {
+      "id": "no-lock-second-1",
+      "name": "Working without your lock on the breaker",
+      "severity": "danger",
+      "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
+      "rule": {
+        "type": "require-before",
+        "step": "lock-two",
+        "before": "fix-neutral"
+      },
+      "sources": ["cfr-333", "osha-group"]
+    },
+    {
+      "id": "no-lock-second-2",
+      "name": "Working without your lock on the breaker",
+      "severity": "danger",
+      "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
+      "rule": {
+        "type": "require-before",
+        "step": "lock-two",
+        "before": "tight-two"
+      },
+      "sources": ["cfr-333", "osha-group"]
+    },
+    {
+      "id": "no-lock-third-1",
+      "name": "Working without your lock on the breaker",
+      "severity": "danger",
+      "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
+      "rule": {
+        "type": "require-before",
+        "step": "lock-three",
+        "before": "fix-ground"
+      },
+      "sources": ["cfr-333", "osha-group"]
+    },
+    {
+      "id": "no-lock-third-2",
+      "name": "Working without your lock on the breaker",
+      "severity": "danger",
+      "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
+      "rule": {
+        "type": "require-before",
+        "step": "lock-three",
+        "before": "tight-three"
+      },
+      "sources": ["cfr-333", "osha-group"]
+    },
+    {
+      "id": "not-dead-copy-neutral",
+      "name": "Working on a board that nobody tested",
+      "severity": "danger",
+      "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+      "rule": { "type": "require-before", "step": "first-dead", "before": "copy-neutral" },
+      "sources": ["cfr-333"]
+    },
+    {
+      "id": "not-dead-fix-ground",
+      "name": "Working on a board that nobody tested",
+      "severity": "danger",
+      "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+      "rule": { "type": "require-before", "step": "first-dead", "before": "fix-ground" },
+      "sources": ["cfr-333"]
+    },
+    {
+      "id": "not-dead-tight-one",
+      "name": "Working on a board that nobody tested",
+      "severity": "danger",
+      "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+      "rule": { "type": "require-before", "step": "first-dead", "before": "tight-one" },
+      "sources": ["cfr-333"]
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.4,
+      "order": 0.3,
+      "safety": 0.3,
+      "time": 0
+    },
+    "targetMinutes": 26,
+    "passScore": 0.75
+  }
+}

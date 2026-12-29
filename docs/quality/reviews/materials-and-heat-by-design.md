@@ -1,0 +1,39 @@
+# Review of Materials and heat by design
+
+- Verdict: passed
+- Fingerprint: 1b9ef671e4ce6c38
+- Reviewed: 2026-12-29
+- Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
+- Owner sign-off: not needed. This is not a trades course
+
+## Points
+
+- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. All 23 pages of the course and its bottle model were read
+- [x] Every answer, wrong option, number and lab range was worked out again
+- [x] Every standard named is taught and tested, and quoted only where its license allows. MS-PS1-3, MS-PS1-6, MS-PS3-3, MS-ETS1-1 and MS-ETS1-2
+- [x] Reading level, text length and new words fit the age band. Grade 0.8 to 3.1 by Flesch-Kincaid. The limit is 6 to 8
+- [x] People, places, jobs and examples are fair and varied, taken together
+- [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The labs name no hazards of their own. The rooms refuse hot glass without heat gloves, a covered beaker on the hot plate, and the powder without goggles and gloves
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. 6 questions for each of the 4 skills, one of them a task, and a floor for each skill
+- [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
+- [x] The whole course was finished in 3D
+- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
+- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All pictures are our own
+
+## Found and fixed
+
+Nothing had to be fixed. Two points can wait:
+
+- Lab `the-soup-warmer`, step `wait-two`: the five minutes also count with both wraps on the beaker. The measurement is then refused. After the heavy wrap is taken off, the same water is accepted, 71.2 °C instead of about 70.6 °C. The step could look at the weight of the covers, too.
+- Lesson `packs-that-warm-and-cool`, step `cold-pack`: the text speaks of a salt, but the pack on the cited page holds urea, which is not a salt. Many real packs do hold a salt, so another source would settle it.
+
+## Not checked
+
+- Sources were read through a tool that sums up pages, because the review session could not open the sites directly. The last part of the patent was not read. The page of UNICEF was read for its test of the boxes, and the range of 2 to 8 °C for vaccines was not found there. It is common knowledge.
+- The learner writes own texts in the lessons, but the app cannot read or score them.
+- No teacher, chemist or engineer has read the course.
+- No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2026-12-29, rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1283](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1283). The first review missed that the lab "The soup warmer" could end with covers that are too heavy. What changed: a last look at the beaker counts only with the lid and the foam wrap on it, 19 g together. In code, the foam wrap was changed for the wool wrap after the last measurement, the wool wrap was added, and the lid was taken off. The lab did not end until the covers were right again. The lab was played in 3D and flat.

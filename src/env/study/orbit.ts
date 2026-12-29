@@ -27,6 +27,8 @@ export class StudyOrbit implements Orbit {
   readonly #isActive: () => boolean
   readonly #owns: (subject: string) => boolean
   readonly now: Pose
+  /** From how far below the learner can look at it, when a stand is in the way sooner than usual. */
+  #lowest = LOWEST
   #goal: Pose
 
   constructor(tilt: number, isActive: () => boolean, owns: (subject: string) => boolean) {
@@ -35,6 +37,10 @@ export class StudyOrbit implements Orbit {
     this.#goal = { ...this.#start }
     this.#isActive = isActive
     this.#owns = owns
+  }
+
+  set lowest(tilt: number) {
+    this.#lowest = Math.max(LOWEST, tilt)
   }
 
   get active(): boolean {
@@ -48,7 +54,7 @@ export class StudyOrbit implements Orbit {
   /** The model follows the finger, so its front goes where the finger goes. */
   turn(yaw: number, pitch: number): void {
     this.#goal.turn += yaw
-    this.#goal.tilt = clamp(this.#goal.tilt + pitch, LOWEST, HIGHEST)
+    this.#goal.tilt = clamp(this.#goal.tilt + pitch, this.#lowest, HIGHEST)
   }
 
   canZoom(by: number): boolean {

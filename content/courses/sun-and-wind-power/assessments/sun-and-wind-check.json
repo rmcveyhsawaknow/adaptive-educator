@@ -1,0 +1,643 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "sun-and-wind-check",
+  "minutes": 38,
+  "title": "Show what you can do",
+  "summary": "Seventeen questions about cells, turbines and the energy of a year, and one task at the solar cell.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-photon",
+      "type": "choice",
+      "skills": ["science.energy-systems.solar-cells"],
+      "prompt": "What does a photon need, so that it can free an electron in silicon?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a partner that hits the same electron",
+          "feedback": "Photons do not add up here."
+        },
+        {
+          "id": "b",
+          "text": "at least the energy of the band gap"
+        },
+        {
+          "id": "c",
+          "text": "a wire that is already carrying a current",
+          "feedback": "The current comes afterward."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Think of the smallest portion that is enough.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With less, nothing gets free.",
+      "difficulty": 2.4,
+      "sources": ["psu-gap"]
+    },
+    {
+      "id": "check-field",
+      "type": "choice",
+      "skills": ["science.energy-systems.solar-cells"],
+      "prompt": "What is the electric field at the border of the two layers good for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It drives electrons one way and holes the other."
+        },
+        {
+          "id": "b",
+          "text": "It makes photons stronger, so that each frees two electrons.",
+          "feedback": "It does nothing to the light."
+        },
+        {
+          "id": "c",
+          "text": "It keeps the cell cool.",
+          "feedback": "It does not."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What would happen to free electrons without it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without this sorting, the electrons would fall straight back.",
+      "difficulty": 2.9,
+      "sources": ["psu-pv"]
+    },
+    {
+      "id": "check-panel",
+      "type": "numeric",
+      "skills": ["science.energy-systems.solar-cells"],
+      "prompt": "A carport has 80 square meters of panels with an efficiency of 20%. The sun gives 700 watts on each square meter. How many kilowatts do they give?",
+      "answer": 11.2,
+      "unit": "kilowatts",
+      "hints": [
+        {
+          "text": "First find all the sunlight on the panels.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "700 × 80 = 56,000, and 20% of it is 11,200 watts.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 56,
+          "feedback": "This is the sunlight."
+        },
+        {
+          "answer": 11200,
+          "feedback": "This is in watts."
+        },
+        {
+          "answer": 44.8,
+          "feedback": "This is what is lost."
+        },
+        {
+          "answer": 16,
+          "feedback": "This is for 1,000 watts of sun."
+        }
+      ]
+    },
+    {
+      "id": "check-cool",
+      "type": "choice",
+      "skills": ["science.energy-systems.solar-cells"],
+      "prompt": "Why is there often a gap for air between the panels and the roof?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Air carries the current from the panels down to the house.",
+          "feedback": "Wires do."
+        },
+        {
+          "id": "b",
+          "text": "More light comes in from behind.",
+          "feedback": "The back is dark."
+        },
+        {
+          "id": "c",
+          "text": "Moving air keeps them cool, and cool cells give more."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do cells not like?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Heat lowers the voltage of a cell.",
+      "difficulty": 2.4,
+      "sources": ["doe-perf"]
+    },
+    {
+      "id": "check-gap",
+      "type": "choice",
+      "skills": ["science.energy-systems.solar-cells"],
+      "prompt": "A photon has twice the energy of the band gap. What becomes of the extra energy in an ordinary cell?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It frees a second electron in the same moment.",
+          "feedback": "In an ordinary cell, one photon frees one electron."
+        },
+        {
+          "id": "b",
+          "text": "It warms the cell."
+        },
+        {
+          "id": "c",
+          "text": "It is stored in the metal lines until night.",
+          "feedback": "A cell stores nothing."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where does energy go that is not used?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "So even blue light loses a part of its energy.",
+      "difficulty": 3.4,
+      "sources": ["doe-perf", "psu-gap"]
+    },
+    {
+      "id": "check-cube",
+      "type": "numeric",
+      "skills": ["science.energy-systems.wind-power"],
+      "prompt": "The wind gets four times as fast. How many times as much power is in it?",
+      "answer": 64,
+      "unit": "times",
+      "hints": [
+        {
+          "text": "Does the power grow like the speed, or faster?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 × 4 × 4 = 64.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 4,
+          "feedback": "This is the speed."
+        },
+        {
+          "answer": 16,
+          "feedback": "This is squared."
+        },
+        {
+          "answer": 12,
+          "feedback": "Take the third power, and not 3 × 4."
+        }
+      ]
+    },
+    {
+      "id": "check-turbine",
+      "type": "numeric",
+      "skills": ["science.energy-systems.wind-power"],
+      "prompt": "The blades sweep 2,000 square meters. The wind blows at 10 meters a second and carries 600 watts on each square meter. The turbine takes 35%. How many kilowatts is that?",
+      "answer": 420,
+      "unit": "kilowatts",
+      "hints": [
+        {
+          "text": "First find the power in the whole circle.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "600 × 2,000 = 1,200,000 watts, and 35% of it is 420,000 watts.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 1200,
+          "feedback": "This is all the power in the wind."
+        },
+        {
+          "answer": 420000,
+          "feedback": "This is in watts."
+        },
+        {
+          "answer": 780,
+          "feedback": "This is what stays in the wind."
+        }
+      ]
+    },
+    {
+      "id": "check-betz",
+      "type": "choice",
+      "skills": ["science.energy-systems.wind-power"],
+      "prompt": "Why can no turbine take all the power out of the wind?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Air that has given up all its speed would block the way."
+        },
+        {
+          "id": "b",
+          "text": "The bearings and gears always lose at least 41% to friction.",
+          "feedback": "The limit holds even without any friction."
+        },
+        {
+          "id": "c",
+          "text": "The blades are never long enough.",
+          "feedback": "It does not depend on their length."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What has to happen with the air behind the blades?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The best possible is about 59%.",
+      "difficulty": 2.9,
+      "sources": ["psu-betz"]
+    },
+    {
+      "id": "check-blades",
+      "type": "numeric",
+      "skills": ["science.energy-systems.wind-power"],
+      "prompt": "Turbine B has blades twice as long as those of turbine A. But the wind there is only half as fast. Both take the same part. What percent of the power of A does B give?",
+      "answer": 50,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Which of the two counts more, the length or the speed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2 × 2 = 4 for the area, and ½ × ½ × ½ = ⅛ for the wind. 4 × ⅛ = ½.",
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 100,
+          "feedback": "They do not cancel out. The speed counts more."
+        },
+        {
+          "answer": 25,
+          "feedback": "The length counts squared."
+        },
+        {
+          "answer": 12.5,
+          "feedback": "This is only the slower wind."
+        },
+        {
+          "answer": 400,
+          "feedback": "This is only the longer blades."
+        },
+        {
+          "answer": 0.5,
+          "feedback": "Write it in percent."
+        }
+      ]
+    },
+    {
+      "id": "check-flat",
+      "type": "choice",
+      "skills": ["science.energy-systems.wind-power"],
+      "prompt": "A turbine reaches full power at 12 meters a second. What does it do at 18?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It gives more than three times as much power as at 12.",
+          "feedback": "The generator cannot take more."
+        },
+        {
+          "id": "b",
+          "text": "It stops, so that nothing breaks.",
+          "feedback": "Most stop only at much higher speeds."
+        },
+        {
+          "id": "c",
+          "text": "It turns its blades a little and lets some wind go past."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the flat part of the power curve mean?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "So the power stays the same.",
+      "difficulty": 2.9,
+      "sources": ["doe-parts"]
+    },
+    {
+      "id": "check-year",
+      "type": "numeric",
+      "skills": ["science.energy-systems.capacity-factor"],
+      "prompt": "A wind farm of 20 megawatts has a capacity factor of 30%. How many megawatt-hours does it make in a year of 8,760 hours?",
+      "answer": 52560,
+      "unit": "MWh",
+      "hints": [
+        {
+          "text": "Capacity × hours × capacity factor.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "20 × 8,760 × 0.3 = 52,560.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 175200,
+          "feedback": "This is at full power all year."
+        },
+        {
+          "answer": 6,
+          "feedback": "This is the average power."
+        },
+        {
+          "answer": 144,
+          "feedback": "This is for one day."
+        },
+        {
+          "answer": 122640,
+          "feedback": "This is what it does not make."
+        }
+      ]
+    },
+    {
+      "id": "check-factor",
+      "type": "numeric",
+      "skills": ["science.energy-systems.capacity-factor"],
+      "prompt": "A solar roof of 50 kilowatts makes 65,700 kilowatt-hours in a year of 8,760 hours. What is its capacity factor in percent?",
+      "answer": 15,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "How much would it make at full power all year?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "50 × 8,760 = 438,000, and 65,700 ÷ 438,000 = 0.15.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 0.15,
+          "feedback": "Write it in percent."
+        },
+        {
+          "answer": 7.5,
+          "feedback": "This is its average power in kilowatts."
+        },
+        {
+          "answer": 85,
+          "feedback": "This is the missing part."
+        },
+        {
+          "answer": 6.67,
+          "feedback": "It is the other way around: made ÷ possible."
+        }
+      ]
+    },
+    {
+      "id": "check-compare",
+      "type": "choice",
+      "skills": ["science.energy-systems.capacity-factor"],
+      "prompt": "A solar park and a nuclear plant both have a capacity of 1,000 megawatts. In the US, the capacity factors are about 24% for solar and 91% for nuclear. Which statement is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both make about the same energy in a year.",
+          "feedback": "Their capacity factors are very different."
+        },
+        {
+          "id": "b",
+          "text": "The nuclear plant makes nearly four times as much in a year."
+        },
+        {
+          "id": "c",
+          "text": "The solar park makes more, because sunlight is free and fuel is not.",
+          "feedback": "The price of the fuel does not change the output."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Compare the two factors.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "91 ÷ 24 is almost 3.8.",
+      "difficulty": 2.9,
+      "sources": ["eia-cf"]
+    },
+    {
+      "id": "check-battery",
+      "type": "numeric",
+      "skills": ["science.energy-systems.capacity-factor"],
+      "prompt": "A farm needs 60 kilowatt-hours during the night. Its battery gives back 80% of what goes in. How many kilowatt-hours must go in?",
+      "answer": 75,
+      "unit": "kWh",
+      "hints": [
+        {
+          "text": "60 is 80% of what number?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "60 ÷ 0.8 = 75.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 48,
+          "feedback": "More must go in than comes out."
+        },
+        {
+          "answer": 72,
+          "feedback": "Take 80% of what goes *in*, not 20% on top."
+        },
+        {
+          "answer": 60,
+          "feedback": "Some of it is lost on the way."
+        }
+      ]
+    },
+    {
+      "id": "check-week",
+      "type": "choice",
+      "skills": ["science.energy-systems.capacity-factor"],
+      "prompt": "A region covers its needs with solar, wind and batteries for four hours. Over a year, it makes more energy than it uses. Is that enough for a safe supply?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, because a calm, dark week would drain the batteries."
+        },
+        {
+          "id": "b",
+          "text": "Yes, because the energy of the whole year is what counts.",
+          "feedback": "The energy must be there at the right hour, too."
+        },
+        {
+          "id": "c",
+          "text": "Yes, because it is never dark and calm at the same time.",
+          "feedback": "It happens often. In Germany, it lasts ten hours or more about 144 times a year."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happens on the second day without sun and wind?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A sum over the year hides the gaps.",
+      "difficulty": 3.4,
+      "sources": ["uniper"]
+    },
+    {
+      "id": "check-site",
+      "type": "choice",
+      "skills": ["science.energy-systems.wind-power"],
+      "prompt": "What should a company know first about a hill where it wants to build large turbines?",
+      "options": [
+        {
+          "id": "a",
+          "text": "what the view from the top looks like in summer",
+          "feedback": "This is nice, but it does not decide."
+        },
+        {
+          "id": "b",
+          "text": "how sunny the summers are",
+          "feedback": "This matters for solar."
+        },
+        {
+          "id": "c",
+          "text": "how strong the wind is over a whole year"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does a turbine live on?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The wind changes with the seasons, and its third power decides.",
+      "difficulty": 2.4,
+      "sources": ["eia-wind-where"]
+    },
+    {
+      "id": "check-both",
+      "type": "numeric",
+      "skills": ["science.energy-systems.capacity-factor"],
+      "prompt": "A village needs 21,900 megawatt-hours a year. It has 5 megawatts of solar with a capacity factor of 20%. How many megawatts of wind with a factor of 30% must it add? A year has 8,760 hours.",
+      "answer": 5,
+      "unit": "megawatts",
+      "hints": [
+        {
+          "text": "How many megawatts does the village need on average?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "On average, the village needs 21,900 ÷ 8,760 = 2.5 megawatts. Solar gives 5 × 0.2 = 1, so 1.5 are missing, and 1.5 ÷ 0.3 = 5.",
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 1.5,
+          "feedback": "This is what is missing on average. Divide it by 0.3."
+        },
+        {
+          "answer": 8.3,
+          "feedback": "Take away what the solar plant gives."
+        },
+        {
+          "answer": 8.33,
+          "feedback": "Take away what the solar plant gives."
+        },
+        {
+          "answer": 2.5,
+          "feedback": "This is what the village needs on average."
+        },
+        {
+          "answer": 0.45,
+          "feedback": "Divide by 0.3, and do not multiply."
+        }
+      ]
+    },
+    {
+      "id": "check-cell",
+      "type": "task",
+      "skills": ["science.energy-systems.solar-cells"],
+      "prompt": "Show in the solar cell how light becomes a current, with no hints.",
+      "explanation": "The upper layer has phosphorus and so has electrons to spare. In step 2, “An electron gets free”, a hole is left behind. With 800 watts of light on each square meter, this cell gives 4 watts.",
+      "difficulty": 2.9,
+      "points": 3,
+      "goal": "Cut the solar cell open. Look closely at the layer that has electrons to spare. Set the step in which a hole is left behind. Last, set the light so that the cell gives 4 watts of electric power.",
+      "materials": [
+        {
+          "id": "test-cell",
+          "name": "Solar cell",
+          "equipment": "study-model",
+          "model": "solar-cell"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-open",
+              "instruction": "Cut the solar cell open.",
+              "action": "set",
+              "target": "test-cell",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-layer",
+              "instruction": "Look closely at the layer that has electrons to spare.",
+              "action": "inspect",
+              "target": "test-cell-upper-layer",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It has a little phosphorus in it."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which a hole is left behind.",
+              "action": "set",
+              "target": "test-cell",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 2
+              },
+              "feedback": "Read the text of each step."
+            },
+            {
+              "id": "t-sun",
+              "instruction": "Set the light so that the cell gives 4 watts of electric power.",
+              "action": "set",
+              "target": "test-cell",
+              "check": {
+                "type": "equals",
+                "property": "sun",
+                "value": 800
+              },
+              "feedback": "Read the electric power while you change the light."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

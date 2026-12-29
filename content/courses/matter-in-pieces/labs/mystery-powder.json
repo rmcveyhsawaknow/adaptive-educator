@@ -10,7 +10,7 @@
     "bay": "chemistry-bench"
   },
   "guidance": ["guided", "hinted", "independent"],
-  "goal": "Put on the goggles. In beaker 1, pour in water once and add one spoon of the powder. Look at it. In beaker 2, find out if the powder foams: pour in the right liquid once and add one spoon. In beaker 3, pour in only water, once. Put drops of cabbage juice into beaker 3, and then into the other beaker with water. Compare the colors. Then decide: is it salt, baking soda or cornstarch? Look closely at beaker 1 once more to finish.",
+  "goal": "Put on the goggles. In beaker 1, pour in water once and add one spoon of the powder. Look at it. In beaker 2, find out if the powder foams: pour in the right liquid once and add one spoon. In beaker 3, pour in only water, once. Put drops of cabbage juice into beaker 3, and then into the other beaker with water. Compare the colors. Then decide: is it salt, baking soda or cornstarch? Put the card with your answer on the chart “My answer”. The cards and the chart are on the work table.",
   "materials": [
     {
       "id": "goggles",
@@ -45,12 +45,36 @@
     {
       "id": "powder",
       "name": "Mystery powder",
-      "equipment": "baking-soda"
+      "equipment": "white-powder",
+      "values": {
+        "powder": 1
+      }
     },
     {
       "id": "juice",
       "name": "Red cabbage juice",
       "equipment": "cabbage-juice"
+    },
+    {
+      "id": "answer",
+      "name": "Chart “My answer”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "is-salt",
+      "name": "Card: It is salt",
+      "equipment": "card"
+    },
+    {
+      "id": "is-soda",
+      "name": "Card: It is baking soda",
+      "equipment": "card"
+    },
+    {
+      "id": "is-starch",
+      "name": "Card: It is cornstarch",
+      "equipment": "card"
     }
   ],
   "stages": [
@@ -100,7 +124,7 @@
           "check": {
             "type": "done"
           },
-          "hint": "It is the box with the spoon."
+          "hint": "It is the glass jar with the spoon. It has no label."
         },
         {
           "id": "powder-one",
@@ -221,24 +245,16 @@
         },
         {
           "id": "decide",
-          "instruction": "Decide now: is it salt, baking soda or cornstarch? Say it out loud. Then look closely at beaker 1 once more, and open the hint to check.",
-          "action": "inspect",
-          "target": "beaker-1",
+          "instruction": "Decide now: is it salt, baking soda or cornstarch? Put the card with its name on the chart “My answer”, on the work table.",
+          "action": "place",
+          "target": "is-soda",
+          "to": "answer",
           "check": {
             "type": "done"
           },
-          "hint": "It dissolves, it foams with vinegar, and it turns the juice blue. Only baking soda does all three.",
-          "given": [
-            {
-              "target": "beaker-1",
-              "check": {
-                "type": "equals",
-                "property": "color",
-                "value": "blue"
-              },
-              "feedback": "Do the color test in beaker 1 first."
-            }
-          ]
+          "hint": "Which powder does all three: it dissolves, it foams with vinegar, and it turns the juice blue?",
+          "feedback": "This powder does not fit all three tests. Did it dissolve? Did it foam with vinegar? What color did the juice turn? Take the card off, and try another.",
+          "find": true
         }
       ]
     }

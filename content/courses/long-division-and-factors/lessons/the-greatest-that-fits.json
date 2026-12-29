@@ -1,0 +1,197 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-greatest-that-fits",
+  "title": "The greatest number that fits",
+  "summary": "Find the greatest common factor of two numbers.",
+  "skills": ["math.operations.common-factors"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-point",
+        "type": "numeric",
+        "skills": ["math.place-value.decimals-any-length"],
+        "prompt": "What is 2.4 ÷ 0.06?",
+        "answer": 40,
+        "hints": [
+          {
+            "text": "Move both points two places.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Move both points two places: 240 ÷ 6 = 40.",
+        "difficulty": 0.5,
+        "mistakes": [
+          {
+            "answer": 4,
+            "feedback": "2.4 with the point moved two places is 240."
+          },
+          {
+            "answer": 0.4,
+            "feedback": "You moved only the point in 0.06. Move both."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Packs for new students",
+      "body": "A helper has 48 markers and 36 notebooks. They go into packs for new students. All packs must be the same, and nothing may be left over. What is the largest number of packs?"
+    },
+    {
+      "id": "factors",
+      "type": "text",
+      "title": "It must fit both",
+      "body": "For 48 markers, the number of packs must be a **factor** of 48. That is a number that divides it with nothing left. For the notebooks, it must be a factor of 36, too. A number that is a factor of both is a **common factor**."
+    },
+    {
+      "id": "lists",
+      "type": "image",
+      "title": "Two lists",
+      "image": {
+        "src": "media/shared-factors.svg",
+        "alt": "Factors of 48: 1, 2, 3, 4, 6, 8, 12, 16, 24, 48. Factors of 36: 1, 2, 3, 4, 6, 9, 12, 18, 36. Shared: 1, 2, 3, 4, 6 and 12."
+      },
+      "body": "Write all factors of each number, and circle the ones in both lists. The largest is the **greatest common factor**, or GCF. Here it is 12. So 12 packs work, with 4 markers and 3 notebooks in each.",
+      "sources": ["im-factors"]
+    },
+    {
+      "id": "pairs",
+      "type": "text",
+      "title": "Find them in pairs",
+      "body": "To miss no factor, look for pairs: 1 × 48, 2 × 24, 3 × 16, 4 × 12, 6 × 8. After 6 comes 7, which does not fit. Then comes 8, and you already have it. So you are done."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "A shorter way",
+      "problem": "What is the greatest common factor of 28 and 70?",
+      "work": [
+        "Factors of 28: 1 × 28, 2 × 14, 4 × 7.",
+        "Start with the largest one. 28 does not fit into 70.",
+        "14 fits: 14 × 5 = 70."
+      ],
+      "answer": "The GCF of 28 and 70 is 14. You need to list the factors of the smaller number only, and try them from the largest down."
+    },
+    {
+      "id": "try-gcf",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "gcf-54-72",
+        "type": "numeric",
+        "skills": ["math.operations.common-factors"],
+        "prompt": "What is the greatest common factor of 54 and 72?",
+        "answer": 18,
+        "hints": [
+          {
+            "text": "List the factors of 54. Try them on 72, from the largest down.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Factors of 54: 1, 2, 3, 6, 9, 18, 27, 54. 54 and 27 do not fit into 72. 18 does: 18 × 4 = 72.",
+        "difficulty": 0.4,
+        "mistakes": [
+          {
+            "answer": 9,
+            "feedback": "9 fits both. Is there a larger one?"
+          },
+          {
+            "answer": 6,
+            "feedback": "6 fits both. Is there a larger one?"
+          },
+          {
+            "answer": 216,
+            "feedback": "That is a number that both fit into. Look for a number that fits into both."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "gcf-20-30",
+          "type": "numeric",
+          "skills": ["math.operations.common-factors"],
+          "prompt": "What is the greatest common factor of 20 and 30?",
+          "answer": 10,
+          "hints": [
+            {
+              "text": "List the factors of 20. Which of them fit into 30?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Factors of 20: 1, 2, 4, 5, 10, 20. 20 does not fit into 30, but 10 does.",
+          "difficulty": -0.1,
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "5 fits both. Is there a larger one?"
+            },
+            {
+              "answer": 2,
+              "feedback": "2 fits both. Is there a larger one?"
+            },
+            {
+              "answer": 60,
+              "feedback": "That is a number that both fit into. Look for a number that fits into both."
+            }
+          ]
+        },
+        {
+          "id": "square-tiles",
+          "type": "numeric",
+          "skills": ["math.operations.common-factors"],
+          "prompt": "A floor is 84 inches by 60 inches. You cover it with equal square tiles, without cutting any. What is the longest side that a tile can have, in inches?",
+          "answer": 12,
+          "unit": "in",
+          "hints": [
+            {
+              "text": "The side of a tile must fit into both lengths.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The side must fit into 84 and into 60. The greatest number that does is 12: 12 × 7 = 84 and 12 × 5 = 60.",
+          "difficulty": 0.9,
+          "mistakes": [
+            {
+              "answer": 6,
+              "feedback": "Tiles of 6 inches fit. Is there a larger size?"
+            },
+            {
+              "answer": 4,
+              "feedback": "Tiles of 4 inches fit. Is there a larger size?"
+            },
+            {
+              "answer": 35,
+              "feedback": "That is how many tiles you need. How long is the side of one?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Can the greatest common factor of two numbers be one of the two numbers? Give an example, or say why not.\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Every number is a factor of itself.",
+        "When does the smaller number fit into the larger one?"
+      ],
+      "answer": "Yes. Take 7 and 28. 7 is a factor of itself, and it fits into 28 four times. No factor of 7 is larger than 7. So the GCF is 7. This happens each time the smaller number fits into the larger one."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you use the GCF to write a sum in a new way."
+    }
+  ]
+}

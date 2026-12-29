@@ -1,13 +1,39 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "govern-check",
-  "minutes": 15,
+  "minutes": 17,
   "title": "Show what you know",
-  "summary": "Fifteen questions on who governs, why, how laws change, and big questions.",
+  "summary": "Seventeen questions on who governs, why, how laws change, and big questions.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "levels-of-government",
+      "title": "Who does what",
+      "domains": ["social-studies.civics.levels-of-government"],
+      "floor": 0.15
+    },
+    {
+      "id": "why-government",
+      "title": "Why we govern",
+      "domains": ["social-studies.civics.why-government"],
+      "floor": 0.15
+    },
+    {
+      "id": "how-laws-change",
+      "title": "How laws change",
+      "domains": ["social-studies.civics.how-laws-change"],
+      "floor": 0.15
+    },
+    {
+      "id": "compelling-questions",
+      "title": "Big questions",
+      "domains": ["social-studies.inquiry.compelling-questions"],
+      "floor": 0.25
+    }
+  ],
   "items": [
     {
       "id": "check-snow",
@@ -71,6 +97,41 @@
       ],
       "explanation": "Money is the work of the whole country. So it is the same in each state.",
       "difficulty": -0.6
+    },
+    {
+      "id": "check-country-work",
+      "type": "multi",
+      "skills": ["social-studies.civics.levels-of-government"],
+      "prompt": "Which ones are work for the *whole country*, and not for a town or a state? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "to agree with Canada on rules for a shared lake"
+        },
+        {
+          "id": "b",
+          "text": "to fix a hole in Oak Street",
+          "feedback": "That is one street. Who is close to it?"
+        },
+        {
+          "id": "c",
+          "text": "to lead the army"
+        },
+        {
+          "id": "d",
+          "text": "to give out driver’s licenses",
+          "feedback": "Each state gives out its own."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Which work needs one voice for all people?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The country speaks to other countries and leads the army. Streets are for the town, and driver’s licenses are for the state.",
+      "difficulty": -0.3
     },
     {
       "id": "check-branches",
@@ -325,6 +386,41 @@
       ],
       "explanation": "In the ladybug story, a lawmaker from the town signed too. Then the idea got its number.",
       "difficulty": -0.5
+    },
+    {
+      "id": "check-before-signing",
+      "type": "multi",
+      "skills": ["social-studies.civics.how-laws-change"],
+      "prompt": "In Massachusetts, a bill is for a day for trees. Which things must happen *before* the governor signs it? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The House votes yes."
+        },
+        {
+          "id": "b",
+          "text": "The Senate votes yes."
+        },
+        {
+          "id": "c",
+          "text": "All children of the state vote yes.",
+          "feedback": "Children can ask for a law. But they do not vote on the bill."
+        },
+        {
+          "id": "d",
+          "text": "The mayor of the biggest city signs it, too.",
+          "feedback": "A mayor leads a city. This is a law for the state."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "Which two groups voted on the ladybug?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The House and the Senate are the two groups of lawmakers. Both have to vote yes.",
+      "difficulty": 0.1
     },
     {
       "id": "check-why-hearing",

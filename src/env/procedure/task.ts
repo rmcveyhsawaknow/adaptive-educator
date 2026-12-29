@@ -2,6 +2,7 @@ import { speakable } from '../../app/text/speakable'
 import type { LabAction } from '../../schema/content'
 import type { Deed, Guard, Outcome, World } from '../interaction/world'
 import { isSetting, StepChecks, type Hazard, type Procedure, type Step } from './checks'
+import { Proofs } from './proofs'
 
 const PREPARING: ReadonlySet<LabAction> = new Set(['inspect', 'pick-up', 'wear', 'travel'])
 /** Deeds that work with something, so what was made ready for them has served its purpose. */
@@ -9,10 +10,20 @@ const WORK: ReadonlySet<LabAction> = new Set(['use', 'measure', 'inspect'])
 const SWITCHES: ReadonlySet<LabAction> = new Set(['switch-on', 'switch-off'])
 const PUTS: ReadonlySet<LabAction> = new Set(['place', 'connect', 'disconnect', 'pick-up'])
 
+/** The study model that something is a part of. */
+const modelOf = (world: World, id: string): string | undefined =>
+  world.things.some((thing) => thing.id === id && thing.equipment === 'study-model-part')
+    ? world.things
+        .filter((thing) => thing.equipment === 'study-model' && id.startsWith(`${thing.id}-`))
+        .sort((a, b) => b.id.length - a.id.length)[0]?.id
+    : undefined
+
 export interface TaskOptions {
   procedure: Procedure
   /** Steps that were dangerous in an earlier try. They earn nothing in this one either. */
   unsafe?: readonly string[]
+  /** Critical hazards that stopped the learner in an earlier try. */
+  dangers?: readonly string[]
   /** The learner did something that counts, or a hazard stopped or let go of the work. */
   onChange?: () => void
 }
@@ -28,12 +39,20 @@ export class TaskSession {
   readonly #stages: Procedure['stages']
   readonly #steps: readonly Step[]
   readonly #checks: StepChecks
+  readonly #proofs = new Proofs()
+  /** What each thing was on before its last deed. Taking one thing puts another back first, which is a deed too. */
+  readonly #from = new Map<string, string | undefined>()
+  readonly #world: World
   readonly #passed = new Set<string>()
   /** When the deed of a step was last done, right or not, and when a measurement counted. */
   readonly #tried = new Map<string, number>()
   readonly #credited = new Map<string, number>()
   #deeds = 0
+  /** The parts of each study model that were looked at, the last one at the end. */
+  readonly #looks = new Map<string, string[]>()
+  #lookedAt: string | undefined
   readonly #unsafe: Set<string>
+  readonly #dangers: Set<string>
   /** A setting counts when the learner goes on, so that sliding through the right value does not. */
   #setting: { steps: Step[]; unit: string; property?: string } | undefined
   readonly #beyond = new Set<string>()
@@ -43,13 +62,15 @@ export class TaskSession {
   #touched = false
   readonly #detach: () => void
 
-  constructor(world: World, { procedure, unsafe = [], onChange = () => {} }: TaskOptions) {
+  constructor(world: World, { procedure, unsafe = [], dangers = [], onChange = () => {} }: TaskOptions) {
+    this.#world = world
     this.#hazards = procedure.hazards
     this.#onChange = onChange
     this.#stages = procedure.stages
     this.#steps = procedure.stages.flatMap(({ steps }) => steps)
-    this.#checks = new StepChecks(world, this.#steps, procedure.materials)
+    this.#checks = new StepChecks(world, this.#steps, procedure.materials, this.#proofs.lapsed)
     this.#unsafe = new Set(unsafe)
+    this.#dangers = new Set(dangers)
     for (const hazard of this.#hazards) if (this.#checks.isBeyond(hazard)) this.#beyond.add(hazard.id)
     // Nobody has to touch what is right already.
     for (const step of this.#steps) if (this.#isRightFromTheStart(step)) this.#passed.add(step.id)
@@ -81,10 +102,23 @@ export class TaskSession {
     return this.#touched
   }
 
+  /**
+   * The parts that count as the answer, by name, once the learner has looked at a study model that the task asks
+   * about. `count` is how many the task asks for.
+   */
+  get looked(): { names: string[]; count: number } | undefined {
+    const model = this.#lookedAt
+    if (!model) return undefined
+    const names = this.#answerIn(model).map((id) => this.#world.thing(id).name)
+    return { names, count: this.#looksAt(model).length }
+  }
+
   /** Ids of the steps that are right now, in the order of the task. */
   get passed(): string[] {
     const passed = new Set(this.#passed)
     this.#settle(passed)
+    for (const step of this.#steps)
+      if (this.#checks.stays(step) && !this.#checks.isAsLeft(step)) passed.delete(step.id)
     // Each thing that lies where it does not belong costs a step there, or putting everything on it would do.
     for (const surface of this.#checks.strays()) {
       const cost = this.#checks.stepsOn(surface).findLast((step) => passed.has(step.id))
@@ -98,6 +132,11 @@ export class TaskSession {
     return [...this.#unsafe]
   }
 
+  /** Ids of the critical hazards that stopped the learner. They decide that the assessment is not passed. */
+  get dangers(): string[] {
+    return [...this.#dangers]
+  }
+
   goOn(): void {
     this.#alarm = undefined
     this.#onChange()
@@ -109,15 +148,18 @@ export class TaskSession {
 
   readonly #guard: Guard = (deed) => {
     if (this.#alarm) return 'Read why the work stopped first.'
-    const hazard = this.#hazards.find((candidate) =>
-      this.#checks.isUnsafe(candidate, deed, (id) => this.#passed.has(id)),
-    )
+    const place = this.#world.placeOf(deed.target)
+    this.#from.set(deed.target, place.at === 'on' ? place.id : undefined)
+    const wasDone = (id: string) => this.#passed.has(id) && !this.#proofs.lapsed.has(id)
+    const found = this.#hazards.filter((candidate) => this.#checks.isUnsafe(candidate, deed, wasDone))
+    // One deed can be dangerous in several ways. The learner reads about one, and none that is critical is missed.
+    const [hazard] = [...found.filter(({ critical }) => critical), ...found]
     if (!hazard) return null
-    const { rule } = hazard
-    this.#stop(
-      hazard,
-      rule.type === 'require-before' ? [rule.before] : this.#matching(deed).map(({ id }) => id),
-    )
+    for (const one of new Set([hazard, ...found.filter(({ critical }) => critical), found[0]!]))
+      this.#stop(
+        one,
+        one.rule.type === 'require-before' ? [one.rule.before] : this.#matching(deed).map(({ id }) => id),
+      )
     this.#onChange()
     return { message: `Stop. ${hazard.name}. ${speakable(hazard.teaching)}`, unsafe: true }
   }
@@ -168,9 +210,13 @@ export class TaskSession {
   #stop(hazard: Hazard, steps: string[]) {
     this.#touched = true
     this.#alarm ??= hazard
+    if (hazard.critical) this.#dangers.add(hazard.id)
     this.#warning = undefined
-    // Something dangerous that is no part of a step costs the one the learner was at.
-    const at = this.#steps.find(({ id }) => !this.#passed.has(id) && !this.#unsafe.has(id))
+    // Something dangerous that is no part of a step costs the one the learner was at. A critical step decides
+    // about the whole assessment, so it only pays for a danger of its own.
+    const at = this.#steps.find(
+      ({ id, critical }) => !critical && !this.#passed.has(id) && !this.#unsafe.has(id),
+    )
     for (const id of steps.length ? steps : at ? [at.id] : []) this.#unsafe.add(id)
   }
 
@@ -198,6 +244,7 @@ export class TaskSession {
       return
     }
     this.#warning = undefined
+    this.#proofs.follow(this.#checks, this.#steps, deed, this.#from.get(deed.target), readings)
     const { unit, property } = this.#setting ?? {}
     if (deed.action !== 'set' || deed.target !== unit || deed.property !== property) {
       this.#settle(this.#passed)
@@ -218,13 +265,15 @@ export class TaskSession {
       else if (!open.length && deed.action !== 'measure' && !passes(others.at(-1)!))
         this.#passed.delete(others.at(-1)!.id)
     }
+    if (deed.action === 'inspect') this.#look(deed.target)
     this.#deeds++
     for (const { id } of matching) this.#tried.set(id, this.#deeds)
     this.#lookAgain()
-    // Looking around and getting ready is not an answer yet.
+    // Looking around the room and getting ready is not an answer yet. A part of a study model is, see #look.
     if (matching.length || (!PREPARING.has(deed.action) && !(deed.action === 'place' && !deed.to)))
       this.#touched = true
-    for (const hazard of this.#hazards) {
+    // The learner reads about one of them, so a critical one comes first.
+    for (const hazard of [...this.#hazards].sort((a, b) => +!!b.critical - +!!a.critical)) {
       if (!this.#checks.isBeyond(hazard)) this.#beyond.delete(hazard.id)
       else if (!this.#beyond.has(hazard.id)) {
         this.#beyond.add(hazard.id)
@@ -232,6 +281,35 @@ export class TaskSession {
       }
     }
     this.#onChange()
+  }
+
+  /** The parts of a model that the task asks for. */
+  #looksAt(model: string): string[] {
+    const targets = this.#steps
+      .filter(({ action, target }) => action === 'inspect' && modelOf(this.#world, target) === model)
+      .map(({ target }) => target)
+    return [...new Set(targets)]
+  }
+
+  /** Looking at every part is no answer. Those that the learner looked at last are, as many as the task asks for. */
+  #answerIn(model: string): string[] {
+    return (this.#looks.get(model) ?? []).slice(-this.#looksAt(model).length)
+  }
+
+  #look(part: string) {
+    const model = modelOf(this.#world, part)
+    if (!model || !this.#looksAt(model).length) return
+    this.#lookedAt = model
+    this.#looks.set(model, [...(this.#looks.get(model) ?? []).filter((id) => id !== part), part])
+    this.#touched = true
+    const answer = this.#answerIn(model)
+    for (const { id, action, target, also = [] } of this.#steps)
+      if (
+        action === 'inspect' &&
+        modelOf(this.#world, target) === model &&
+        ![target, ...also].some((one) => answer.includes(one))
+      )
+        this.#passed.delete(id)
   }
 
   /** The learner goes on from a setting, which says that it is right. */

@@ -1,6 +1,6 @@
 // The proof for study models (epic #479): the petrol engine on a stand in the real workshop, with the three
 // views, parts and steps. Open /docs/environments/reference/study-model/ with the development server running.
-// Add ?model= for another model, ?detail=low or high for another level of detail, &shadows for real shadows, and &view= &step= &pick= &turn= for a still.
+// Add ?model= for another model, ?detail=low or high for another level of detail, &shadows for real shadows, and &view= &step= &pick= &turn= for a still. &skin= from 0 to 4 for a person.
 import { Box3, PCFShadowMap, Raycaster, Vector2, Vector3, WebGLRenderer } from 'three'
 import { AssetCache } from '../../../../src/env/core/assets'
 import { QUALITY } from '../../../../src/env/core/quality'
@@ -9,6 +9,7 @@ import { ROOMS } from '../../../../src/env/registry'
 import { Finishes } from '../../../../src/env/study/finish'
 import { advance, controls, said, speed } from '../../../../src/env/study/model'
 import { loadShapes } from '../../../../src/env/study/asset'
+import { SKINS } from '../../../../src/env/study/skin'
 import { StudyModelView } from '../../../../src/env/study/view'
 import type { StudyModel } from '../../../../src/schema/content'
 
@@ -62,6 +63,7 @@ view.dress(
 )
 view.object.position.set(center.x, SIZE.benchHeight + 0.095, center.z)
 scene.add(view.object)
+if (query.has('skin')) view.color(SKINS[Number(query.get('skin'))]!.color)
 
 // --- What the learner has set. The same values a lab check would read. ---
 const state = {
@@ -122,7 +124,7 @@ if (viewControl?.type === 'choice')
     )
 
 const steps = group('How it works, step by step')
-MODEL.steps!.forEach((step, index) =>
+MODEL.steps?.forEach((step, index) =>
   toggle(
     steps,
     `${index + 1} ${step.name}`,

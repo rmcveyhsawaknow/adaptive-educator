@@ -1,0 +1,175 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "dots-on-a-line",
+  "title": "Dots on a line",
+  "summary": "Make a line plot from lengths that you measured.",
+  "skills": ["math.measurement.fraction-ruler"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A long list",
+      "body": "Aroha measured 8 leaves: 3 inches, $3\\frac{1}{4}$, $3\\frac{1}{2}$, $3\\frac{1}{2}$ and more. The list is long. How can you see at once which length came up most often?"
+    },
+    {
+      "id": "plot",
+      "type": "image",
+      "title": "Show what you measured",
+      "image": {
+        "src": "media/leaf-plot.svg",
+        "alt": "A line plot from 3 to 4 inches in fourths. There is 1 dot at 3, 2 at 3 1/4, 4 at 3 1/2, 1 at 3 3/4 and none at 4."
+      },
+      "body": "Aroha measured 8 leaves. Each dot is one leaf. This is a **line plot**. You can see at once that $3\\frac{1}{2}$ inches came up most often."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "How to make one",
+      "problem": "Six toy cars are 2 inches, $2\\frac{1}{2}$, $2\\frac{3}{4}$, $2\\frac{1}{2}$, $2\\frac{1}{2}$ and $2\\frac{3}{4}$ inches long. Make a line plot.",
+      "work": [
+        "The shortest car is 2 inches, and no car is longer than 3. Draw a line from 2 to 3.",
+        "Mark each fourth, also $2\\frac{1}{4}$, where no car is.",
+        "Go through the list. For each car, put one dot over its length.",
+        "Count the dots: 1 + 3 + 2 = 6. There are 6 cars, so none is missing."
+      ],
+      "answer": "The plot has three dots over $2\\frac{1}{2}$. So this length comes up most often."
+    },
+    {
+      "id": "finished",
+      "type": "image",
+      "title": "The finished plot",
+      "image": {
+        "src": "media/shoe-plot.svg",
+        "alt": "A line plot from 2 to 3 inches in fourths. 1 dot at 2, none at 2 1/4, 3 at 2 1/2, 2 at 2 3/4 and none at 3."
+      },
+      "body": "This is the line plot of the six cars. The mark for $2\\frac{1}{4}$ is there, but it has no dot."
+    },
+    {
+      "id": "try-dots",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "dots-for-seeds",
+        "type": "numeric",
+        "skills": ["math.measurement.fraction-ruler"],
+        "prompt": "You measure 7 beans, in inches: $\\frac{1}{2}$, $\\frac{3}{4}$, $\\frac{1}{2}$, 1, $\\frac{3}{4}$, $\\frac{1}{2}$, $\\frac{1}{2}$. You make a line plot. How many dots go over $\\frac{1}{2}$?",
+        "answer": 4,
+        "hints": [
+          {
+            "text": "Go through the list, and count each $\\frac{1}{2}$.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\frac{1}{2}$ is in the list 4 times, so 4 dots go over it.",
+        "difficulty": -1.3,
+        "mistakes": [
+          {
+            "answer": 2,
+            "feedback": "That is the number for $\\frac{3}{4}$. Count each $\\frac{1}{2}$."
+          },
+          {
+            "answer": 7,
+            "feedback": "That is the number of all beans."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "dots-in-all",
+          "type": "numeric",
+          "skills": ["math.measurement.fraction-ruler"],
+          "prompt": "You measure 9 keys, and you make a line plot. How many dots does it have in all?",
+          "answer": 9,
+          "hints": [
+            {
+              "text": "Each key gets one dot.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There is one dot for each key, so there are 9.",
+          "difficulty": -1.8
+        },
+        {
+          "id": "dots-equal-lengths",
+          "type": "numeric",
+          "skills": ["math.measurement.fraction-ruler"],
+          "prompt": "You measure 5 nails, in inches: $1\\frac{1}{2}$, $1\\frac{1}{4}$, $1\\frac{2}{4}$, 2, $1\\frac{1}{2}$. You make a line plot. How many dots go over $1\\frac{1}{2}$?",
+          "answer": 3,
+          "hints": [
+            {
+              "text": "Which other length is the same as $1\\frac{1}{2}$?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$1\\frac{2}{4}$ is the same length as $1\\frac{1}{2}$. So there are 3 dots.",
+          "difficulty": -0.8,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "One more nail has this length. Look at $1\\frac{2}{4}$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-missing",
+      "type": "check",
+      "item": {
+        "id": "what-is-missing",
+        "type": "choice",
+        "skills": ["math.measurement.fraction-ruler"],
+        "prompt": "Five worms are $2\\frac{1}{4}$, $2\\frac{1}{2}$, $2\\frac{1}{4}$, $2\\frac{3}{4}$ and $2\\frac{3}{4}$ inches long. Look at the line plot. What is wrong with it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "There is one dot too many over $2\\frac{1}{4}$.",
+            "feedback": "Two worms are $2\\frac{1}{4}$ inches long, so 2 dots are right."
+          },
+          {
+            "id": "b",
+            "text": "One dot over $2\\frac{3}{4}$ is missing."
+          },
+          {
+            "id": "c",
+            "text": "A dot over 3 is missing.",
+            "feedback": "No worm is 3 inches long."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Count the dots. Then go through the list.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two worms are $2\\frac{3}{4}$ inches long, but there is only 1 dot.",
+        "difficulty": -1,
+        "image": {
+          "src": "media/worm-plot.svg",
+          "alt": "A line plot from 2 to 3 inches in fourths. 2 dots at 2 1/4, 1 at 2 1/2, 1 at 2 3/4, and none at 2 and 3."
+        }
+      }
+    },
+    {
+      "id": "do-it",
+      "type": "text",
+      "title": "Make your own plot",
+      "body": "Get a ruler with inches and paper. Find 5 small things, such as a pencil, a key and a spoon. Measure each one to the nearest fourth of an inch. Then draw a line with fourths and put one dot for each thing."
+    },
+    {
+      "id": "compare",
+      "type": "text",
+      "title": "Look at your plot",
+      "body": "Is there one dot for each thing? Are the marks one fourth apart, with no mark left out? Which length came up most often?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next is a lab. You will measure strips and pick the ones that fit."
+    }
+  ]
+}

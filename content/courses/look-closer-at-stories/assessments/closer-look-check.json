@@ -1,0 +1,755 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "closer-look-check",
+  "minutes": 26,
+  "title": "Show what you can do",
+  "summary": "Twenty-two questions about new stories, poems and pictures.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "evidence",
+      "title": "Prove it with the words",
+      "domains": ["ela.literature.quote-evidence"],
+      "floor": 0.25
+    },
+    {
+      "id": "characters",
+      "title": "Compare characters",
+      "domains": ["ela.literature.compare-characters"],
+      "floor": 0.25
+    },
+    {
+      "id": "trouble",
+      "title": "What trouble teaches",
+      "domains": ["ela.literature.theme-from-challenge"],
+      "floor": 0.25
+    },
+    {
+      "id": "words",
+      "title": "Words in stories",
+      "domains": ["ela.literature.story-words"],
+      "floor": 0.25
+    },
+    {
+      "id": "forms",
+      "title": "Poem, play or story",
+      "domains": ["ela.literature.forms-and-tellers"],
+      "floor": 0.25
+    },
+    {
+      "id": "pictures",
+      "title": "Pictures and voices",
+      "domains": ["ela.literature.story-pictures"],
+      "floor": 0.25
+    },
+    {
+      "id": "compare",
+      "title": "Compare stories",
+      "domains": ["ela.literature.compare-stories"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "check-angry",
+      "type": "choice",
+      "skills": ["ela.literature.quote-evidence"],
+      "prompt": "“Ruben and Ines had one day to paint the sign for their father’s café. ‘Let’s start,’ said Ruben, and he dipped his brush. ‘Let’s measure first,’ said Ines. But Ruben had already painted a large, red C. By noon, he had no room left. CAFÉ LU, said the sign, and there it stopped. Ruben kicked the empty can. Ines said nothing. She turned the board over and held out the ruler. Ruben looked at it for a while. Then he took it. ‘You hold that end,’ he said.”\n\nWhich words prove that Ruben is angry?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Ruben looked at it for a while.”",
+          "feedback": "That shows that he thinks. When does he get angry?"
+        },
+        {
+          "id": "b",
+          "text": "“Let’s start,” said Ruben",
+          "feedback": "That is at the start. Nothing has gone wrong yet."
+        },
+        {
+          "id": "c",
+          "text": "“Ruben kicked the empty can.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does he do when the sign goes wrong?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Someone who kicks a can is angry. He has just seen that the sign is too short.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-no-plan",
+      "type": "multi",
+      "skills": ["ela.literature.quote-evidence"],
+      "prompt": "“Ruben and Ines had one day to paint the sign for their father’s café. ‘Let’s start,’ said Ruben, and he dipped his brush. ‘Let’s measure first,’ said Ines. But Ruben had already painted a large, red C. By noon, he had no room left. CAFÉ LU, said the sign, and there it stopped. Ruben kicked the empty can. Ines said nothing. She turned the board over and held out the ruler. Ruben looked at it for a while. Then he took it. ‘You hold that end,’ he said.”\n\nRuben does not listen to Ines at first, and it goes wrong. Which words prove this? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "“But Ruben had already painted a large, red C.”"
+        },
+        {
+          "id": "b",
+          "text": "“Ines said nothing.”",
+          "feedback": "That is about Ines. What does Ruben do?"
+        },
+        {
+          "id": "c",
+          "text": "“By noon, he had no room left.”"
+        },
+        {
+          "id": "d",
+          "text": "“You hold that end,” he said.",
+          "feedback": "By now he measures. That is the opposite."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Which lines are about the first sign and Ruben?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Ines wants to measure first, but he has already begun. Later, there is no room left. Both lines fit.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-exact",
+      "type": "choice",
+      "skills": ["ela.literature.quote-evidence"],
+      "prompt": "“Ruben and Ines had one day to paint the sign for their father’s café. ‘Let’s start,’ said Ruben, and he dipped his brush. ‘Let’s measure first,’ said Ines. But Ruben had already painted a large, red C. By noon, he had no room left. CAFÉ LU, said the sign, and there it stopped. Ruben kicked the empty can. Ines said nothing. She turned the board over and held out the ruler. Ruben looked at it for a while. Then he took it. ‘You hold that end,’ he said.”\n\nWho gives a right answer **and** quotes the story exactly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bea: Ines wants to try again. She “held out the ruler.”"
+        },
+        {
+          "id": "b",
+          "text": "Carl: Ines wants to try again. She “gave him a ruler.”",
+          "feedback": "The answer fits. But compare the words with the story."
+        },
+        {
+          "id": "c",
+          "text": "Dina: Ines wants to go home. She “turned the board over.”",
+          "feedback": "The words are exact. But do they show that she wants to go home?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Check two things: the answer, and each word of the quotation.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Bea’s answer fits the story, and her words are just the same as in the text.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-goat-start",
+      "type": "choice",
+      "skills": ["ela.literature.compare-characters"],
+      "prompt": "“The goat was gone again. ‘It always comes back,’ said Kofi, and he went on eating. Amina put on her boots. She found the goat at the well. Its horns were caught in the fence. She pulled, and it kicked her. She pulled harder, and it kicked her again. Then she sat down next to it and sang the song that Grandmother sang to the goats. The goat stood still. Amina turned its head gently, and it was free. At home, Kofi stood at the gate with his boots on. ‘Next time, wait for me,’ he said. ‘I can sing, too.’”\n\nHow are Kofi and Amina different at the start?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kofi is afraid of the goat, but Amina is not",
+          "feedback": "What does Kofi say about the goat?"
+        },
+        {
+          "id": "b",
+          "text": "Kofi does not worry, but Amina goes to look"
+        },
+        {
+          "id": "c",
+          "text": "Kofi looks for the goat, but Amina eats",
+          "feedback": "You have them the wrong way around."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does each one do when the goat is gone?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He says “It always comes back” and goes on eating. She puts on her boots.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-goat-change",
+      "type": "choice",
+      "skills": ["ela.literature.compare-characters"],
+      "prompt": "“The goat was gone again. ‘It always comes back,’ said Kofi, and he went on eating. Amina put on her boots. She found the goat at the well. Its horns were caught in the fence. She pulled, and it kicked her. She pulled harder, and it kicked her again. Then she sat down next to it and sang the song that Grandmother sang to the goats. The goat stood still. Amina turned its head gently, and it was free. At home, Kofi stood at the gate with his boots on. ‘Next time, wait for me,’ he said. ‘I can sing, too.’”\n\nHow has Kofi changed at the end?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He is angry that Amina went to the well alone",
+          "feedback": "What does he offer to do next time?"
+        },
+        {
+          "id": "b",
+          "text": "He thinks that the goat should stay away",
+          "feedback": "Why does he stand at the gate?"
+        },
+        {
+          "id": "c",
+          "text": "He wants to help the next time"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Compare what he does at the start and at the end.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At the start, he goes on eating. At the end, he has his boots on and wants to come along.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-two-bakers",
+      "type": "choice",
+      "skills": ["ela.literature.compare-characters"],
+      "prompt": "Text 1: “In the old kitchen, Pavel knew each spoon with his eyes shut. The bread was in the oven by six.”\n\nText 2: “In the new kitchen, nothing was where it should be. Pavel opened ten drawers. At seven, there was still no bread.”\n\nWhy does Pavel take longer in text 2?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He is in a strange new place"
+        },
+        {
+          "id": "b",
+          "text": "He has forgotten how to bake good bread",
+          "feedback": "Does he look for the recipe, or for his tools?"
+        },
+        {
+          "id": "c",
+          "text": "He gets up too late",
+          "feedback": "Does the text say when he gets up? What is he looking for?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who is the same? What is different?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is the same Pavel, but another setting. He has to look for all his things.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-goat-theme",
+      "type": "choice",
+      "skills": ["ela.literature.theme-from-challenge"],
+      "prompt": "“The goat was gone again. ‘It always comes back,’ said Kofi, and he went on eating. Amina put on her boots. She found the goat at the well. Its horns were caught in the fence. She pulled, and it kicked her. She pulled harder, and it kicked her again. Then she sat down next to it and sang the song that Grandmother sang to the goats. The goat stood still. Amina turned its head gently, and it was free. At home, Kofi stood at the gate with his boots on. ‘Next time, wait for me,’ he said. ‘I can sing, too.’”\n\nWhat does this story teach?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Being gentle can work better than force"
+        },
+        {
+          "id": "b",
+          "text": "Goats should live far from a well",
+          "feedback": "That is only about goats. What fails, and what works?"
+        },
+        {
+          "id": "c",
+          "text": "Pull harder when something is stuck",
+          "feedback": "What happens when she pulls harder?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does Amina try first? What does she try then?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Pulling fails two times. Sitting down, singing and a gentle hand work.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-goat-retell",
+      "type": "choice",
+      "skills": ["ela.literature.theme-from-challenge"],
+      "prompt": "“The goat was gone again. ‘It always comes back,’ said Kofi, and he went on eating. Amina put on her boots. She found the goat at the well. Its horns were caught in the fence. She pulled, and it kicked her. She pulled harder, and it kicked her again. Then she sat down next to it and sang the song that Grandmother sang to the goats. The goat stood still. Amina turned its head gently, and it was free. At home, Kofi stood at the gate with his boots on. ‘Next time, wait for me,’ he said. ‘I can sing, too.’”\n\nWhich one tells the story best in short?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amina has boots, and there is a well with a fence. Grandmother knows a song for the goats.",
+          "feedback": "These are details. What goes wrong, and how does it end?"
+        },
+        {
+          "id": "b",
+          "text": "A goat is stuck. Pulling does not help, but Amina calms it with a song and sets it free."
+        },
+        {
+          "id": "c",
+          "text": "Kofi should have gone to look for the goat, because he knew that it was gone.",
+          "feedback": "That is what you think of it. What happens in the story?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for the trouble, the tries and the end.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has the trouble, both tries and the end, and no small details.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-speaker-snow",
+      "type": "choice",
+      "skills": ["ela.literature.theme-from-challenge"],
+      "prompt": "I built a wall of snow so high,  \nso none of them could come inside.  \nI sat in there and wondered why  \nit was so quiet. Then I sighed  \nand cut a door.\n\nWhat does the speaker learn?",
+      "options": [
+        {
+          "id": "a",
+          "text": "High walls are good for games",
+          "feedback": "Is the speaker happy behind the wall?"
+        },
+        {
+          "id": "b",
+          "text": "Snow melts too fast",
+          "feedback": "Does any line say that? Why does the speaker cut a door?"
+        },
+        {
+          "id": "c",
+          "text": "It is lonely all alone"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Why does the speaker cut a door?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Behind the wall it is quiet, and the speaker sighs. The door shows that the speaker wants the others back.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-cold-water",
+      "type": "choice",
+      "skills": ["ela.literature.story-words"],
+      "prompt": "“The news hit Omar like cold water.” What does it mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Omar got wet",
+          "feedback": "Is there real water? Look for “like”."
+        },
+        {
+          "id": "b",
+          "text": "Omar was thirsty",
+          "feedback": "How do you feel when cold water hits you?"
+        },
+        {
+          "id": "c",
+          "text": "Omar was shocked"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How does it feel when cold water hits you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Cold water makes you jump. The news did the same to Omar.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-kite-wind",
+      "type": "choice",
+      "skills": ["ela.literature.story-words"],
+      "prompt": "My kite is a dog, and I hold on tight.  \nHe pulls me up hills with all of his might.\n\nWhen the wind lies down, then so does he.  \nI roll up the string. He comes home with me.\n\nWhat does “When the wind lies down” mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The wind stops"
+        },
+        {
+          "id": "b",
+          "text": "The wind gets stronger",
+          "feedback": "What does the kite do then?"
+        },
+        {
+          "id": "c",
+          "text": "Someone lies on the grass",
+          "feedback": "Who lies down in this line?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does a kite do without wind?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Wind cannot lie down. When it stops, the kite comes down, too.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-herculean",
+      "type": "choice",
+      "skills": ["ela.literature.story-words"],
+      "prompt": "Which job would you call **Herculean**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Opening a door for someone",
+          "feedback": "Think of the jobs that Hercules had to do. Were they small?"
+        },
+        {
+          "id": "b",
+          "text": "Moving a hill with a spoon"
+        },
+        {
+          "id": "c",
+          "text": "Reading a story from Greece",
+          "feedback": "The word comes from a Greek myth. But what does it say about a job?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What kind of jobs did Hercules have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Hercules had to do jobs that were almost too hard for anyone. Moving a hill with a spoon is such a job.",
+      "difficulty": -0.1,
+      "sources": ["mw-herculean"]
+    },
+    {
+      "id": "check-own-view",
+      "type": "choice",
+      "skills": ["ela.literature.forms-and-tellers"],
+      "prompt": "“Our new neighbor plays the drum all day. What a terrible noise!” Which sentence gives a view that is **not** the narrator’s?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The drum is much too loud.",
+          "feedback": "That is just what the narrator thinks."
+        },
+        {
+          "id": "b",
+          "text": "The neighbor is getting better every week."
+        },
+        {
+          "id": "c",
+          "text": "The neighbor should stop playing.",
+          "feedback": "The narrator would like that, too."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the narrator think about the drum?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The narrator hears only noise. You could also listen for how the playing changes.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-kite-poem",
+      "type": "choice",
+      "skills": ["ela.literature.forms-and-tellers"],
+      "prompt": "My kite is a dog, and I hold on tight.  \nHe pulls me up hills with all of his might.\n\nWhen the wind lies down, then so does he.  \nI roll up the string. He comes home with me.\n\nWhat shows that this is a poem, and not a story?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has a kite in it",
+          "feedback": "A story could have a kite, too. Look at how it is built."
+        },
+        {
+          "id": "b",
+          "text": "It has stanzas and rhymes"
+        },
+        {
+          "id": "c",
+          "text": "It uses the word “I” for the teller",
+          "feedback": "A story in the first person does that, too."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look at how the lines end.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are two stanzas, and the lines end in rhymes: tight and might, he and me.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-change-person",
+      "type": "choice",
+      "skills": ["ela.literature.forms-and-tellers"],
+      "prompt": "“Zara hid the letter. She hoped that her brother had not seen it.” Which one tells the same in the **first person**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Zara hid her letter. She hoped that he had not seen it.”",
+          "feedback": "Zara is still “she” here. Who says “I”?"
+        },
+        {
+          "id": "b",
+          "text": "“You hid the letter. You hoped that he had not seen it.”",
+          "feedback": "The first person says “I”."
+        },
+        {
+          "id": "c",
+          "text": "“I hid the letter. I hoped that my brother had not seen it.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who is the teller now? Which word does she use for herself?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Zara tells it herself. So “Zara” and “she” turn into “I”, and “her” turns into “my”.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-two-tellers",
+      "type": "choice",
+      "skills": ["ela.literature.forms-and-tellers"],
+      "prompt": "Text 1: “I heard steps behind me. My heart beat like a drum. I did not turn around.”\n\nText 2: “Leah heard steps and did not turn around. Behind her, Ben held up the hat that she had lost.”\n\nWhat can you know only from text 2?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leah hears steps",
+          "feedback": "Both texts say that."
+        },
+        {
+          "id": "b",
+          "text": "Leah’s heart beats fast",
+          "feedback": "Which text tells how she feels inside?"
+        },
+        {
+          "id": "c",
+          "text": "Who is walking behind Leah"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who tells each text? What can this teller see?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In text 1, Leah tells it herself, and she does not know who is there. The teller of text 2 stands outside and sees both of them.",
+      "difficulty": 0.2
+    },
+    {
+      "id": "check-sign-picture",
+      "type": "choice",
+      "skills": ["ela.literature.story-pictures"],
+      "prompt": "The story says: “CAFÉ LU, said the sign, and there it stopped.” What does the picture show that these words do **not** say?",
+      "image": {
+        "src": "media/cafe-sign.svg",
+        "alt": "A sign with red letters: CAFÉ LU. The C is very large. Each letter is smaller than the one before."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The letters shrink"
+        },
+        {
+          "id": "b",
+          "text": "The sign says CAFÉ LU",
+          "feedback": "The words say that, too."
+        },
+        {
+          "id": "c",
+          "text": "The sign is not finished",
+          "feedback": "“There it stopped.” The words say that, too."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do the words say? What else can you see?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You can see how the painter tried to save room. The words do not tell you that.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-chair",
+      "type": "choice",
+      "skills": ["ela.literature.story-pictures"],
+      "prompt": "The story says: “Everyone sat down to eat.” What does the picture add?",
+      "image": {
+        "src": "media/empty-chair.svg",
+        "alt": "A table with four chairs. Three people sit there with cups. One chair is empty. In front of it is a card with the name Theo."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "They are all happy",
+          "feedback": "You cannot see that in the picture. Look at the chairs."
+        },
+        {
+          "id": "b",
+          "text": "Someone is missing"
+        },
+        {
+          "id": "c",
+          "text": "Theo is drinking",
+          "feedback": "Look at the place with his name. Is anyone there?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Count the people and the chairs.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One chair is empty, and a card with the name Theo stands in front of it. The words do not say that he is not there.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-music",
+      "type": "choice",
+      "skills": ["ela.literature.story-pictures"],
+      "prompt": "In a film, two friends say goodbye at a bus. They laugh. But the music is slow and sad. What does the music tell us?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The bus is late",
+          "feedback": "Music gives a mood. Which one is it here?"
+        },
+        {
+          "id": "b",
+          "text": "They will miss each other"
+        },
+        {
+          "id": "c",
+          "text": "The friends are bad singers",
+          "feedback": "Nobody sings here. Where does the music come from?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you see? What do you hear? Do they fit?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Their faces laugh, but the music shows the mood below that. So we feel that the goodbye is hard.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-tales-same",
+      "type": "choice",
+      "skills": ["ela.literature.compare-stories"],
+      "prompt": "Tale 1, from Greece: “A rooster sat in a tree. ‘Come down!’ called a fox. ‘All animals are friends now.’ The rooster looked far away. ‘How nice!’ he said. ‘Two dogs are coming, too.’ The fox ran off.”\n\nTale 2, from India: “A monkey rode over a river on a crocodile. ‘My mother wants to eat your heart,’ said the crocodile. ‘What a pity!’ said the monkey. ‘I left it in my tree.’ The crocodile took him back, and the monkey jumped into his tree.”\n\nWhat do both tales teach?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is best to live in a high tree",
+          "feedback": "Does the tree save them, or what they say?"
+        },
+        {
+          "id": "b",
+          "text": "A quick mind can save you"
+        },
+        {
+          "id": "c",
+          "text": "Strong animals always win in the end",
+          "feedback": "Who gets away in each tale?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How does each animal get away?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rooster and the monkey are weaker. Each of them thinks of something to say, and it saves him.",
+      "difficulty": -1.1,
+      "sources": ["loc-rooster", "babbitt-jataka"]
+    },
+    {
+      "id": "check-tales-different",
+      "type": "choice",
+      "skills": ["ela.literature.compare-stories"],
+      "prompt": "Tale 1, from Greece: “A rooster sat in a tree. ‘Come down!’ called a fox. ‘All animals are friends now.’ The rooster looked far away. ‘How nice!’ he said. ‘Two dogs are coming, too.’ The fox ran off.”\n\nTale 2, from India: “A monkey rode over a river on a crocodile. ‘My mother wants to eat your heart,’ said the crocodile. ‘What a pity!’ said the monkey. ‘I left it in my tree.’ The crocodile took him back, and the monkey jumped into his tree.”\n\nWhat is **different** in tale 2?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A stronger animal wants to trick a weaker one",
+          "feedback": "The fox does that, too. Why does he want the rooster to come down?"
+        },
+        {
+          "id": "b",
+          "text": "The weaker animal gets away",
+          "feedback": "The rooster is safe, too."
+        },
+        {
+          "id": "c",
+          "text": "The animal is no longer in his tree"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where is each animal when the danger comes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rooster can stay up in his tree. The monkey is already on the river, so he first has to get back.",
+      "difficulty": -0.6,
+      "sources": ["loc-rooster", "babbitt-jataka"]
+    },
+    {
+      "id": "check-tales-proof",
+      "type": "choice",
+      "skills": ["ela.literature.compare-stories"],
+      "prompt": "Tale 1, from Greece: “A rooster sat in a tree. ‘Come down!’ called a fox. ‘All animals are friends now.’ The rooster looked far away. ‘How nice!’ he said. ‘Two dogs are coming, too.’ The fox ran off.”\n\nTale 2, from India: “A monkey rode over a river on a crocodile. ‘My mother wants to eat your heart,’ said the crocodile. ‘What a pity!’ said the monkey. ‘I left it in my tree.’ The crocodile took him back, and the monkey jumped into his tree.”\n\nWhich two lines, one from each tale, show the clever idea best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Come down!” and “My mother wants to eat your heart”",
+          "feedback": "These show the danger. Who says them?"
+        },
+        {
+          "id": "b",
+          "text": "“The fox ran off” and “The crocodile took him back”",
+          "feedback": "These show how it ends. What made it happen?"
+        },
+        {
+          "id": "c",
+          "text": "“Two dogs are coming, too” and “I left it in my tree”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do the rooster and the monkey say?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The fox is afraid of dogs, and the crocodile wants the heart. Each line makes the stronger one do what the weaker one needs.",
+      "difficulty": -0.1,
+      "sources": ["loc-rooster", "babbitt-jataka"]
+    }
+  ]
+}

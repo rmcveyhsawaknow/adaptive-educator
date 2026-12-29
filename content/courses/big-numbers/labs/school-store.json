@@ -14,7 +14,7 @@
     "math.place-value.multi-digit-multiply"
   ],
   "difficulty": -0.8,
-  "goal": "You run the school store. You have 270 pencils, and 150 more come in. Move the marker on the number line to the new number. Then share all of these pencils among Room A, Room B and Room C. Use blocks: a flat is 100, and a rod is 10. First give each room one flat. Trade the last flat: put it in the bank, and use ten rods in its place. Share all 12 rods. Each room gets the same number. Then order 8 packs with 14 pens each. The first grid shows the tens: 8 rows of 10. The second grid shows the other pens of each pack, also in 8 rows. Last, put the card with the number of all the pens on the order slip.",
+  "goal": "You run the school store. You have 270 pencils, and 150 more come in. Move the marker on the number line to the new number. Then share all of these pencils among Room A, Room B and Room C. Use blocks: a flat is 100, and a rod is 10. First give each room one flat. Trade the last flat: put it in the bank, and use ten rods in its place. Share all 12 rods. Each room gets the same number. Look closely at Room C when you have checked all three. Then order 8 packs with 14 pens each. The first grid shows the tens: 8 rows of 10. The second grid shows the other pens of each pack, also in 8 rows. Last, put the card with the number of all the pens on the order slip.",
   "materials": [
     {
       "id": "line",
@@ -122,8 +122,8 @@
     },
     {
       "id": "share",
-      "title": "Share the pencils",
-      "ordered": true,
+      "title": "Share the flats",
+      "ordered": false,
       "steps": [
         {
           "id": "flat-a",
@@ -169,7 +169,14 @@
           },
           "hint": "A flat is the large square. It is worth 100.",
           "feedback": "Each room gets one flat for now. Look at what lies in this room."
-        },
+        }
+      ]
+    },
+    {
+      "id": "swap",
+      "title": "Trade the last flat",
+      "ordered": true,
+      "steps": [
         {
           "id": "trade",
           "instruction": "One flat is left. You cannot share it among three rooms. Trade it: put it in the bank, and use ten of the rods in its place.",
@@ -184,10 +191,17 @@
           },
           "hint": "The bank is the tray. Does each room have just one flat?",
           "feedback": "Put the last flat in the bank tray, and nothing else."
-        },
+        }
+      ]
+    },
+    {
+      "id": "share-rods",
+      "title": "Share the rods",
+      "ordered": false,
+      "steps": [
         {
           "id": "rods-a",
-          "instruction": "Now you have 10 rods and 2 rods. Share all of them equally among the three rooms. Put the share of Room A there.",
+          "instruction": "Now you have 10 rods and 2 rods. Share all of them equally among the three rooms. Give Room A its share.",
           "action": "place",
           "target": "rod",
           "to": "room-a",
@@ -197,12 +211,13 @@
             "min": 140,
             "max": 140
           },
-          "hint": "12 rods for 3 rooms. How many does each one get?",
-          "feedback": "Each room needs one flat, and its share of the 12 rods. Count both in this room."
+          "hint": "12 rods for 3 rooms. You can also give each room one rod, and go around again.",
+          "feedback": "Each room needs one flat, and its share of the 12 rods. Count both in this room.",
+          "stays": true
         },
         {
           "id": "rods-b",
-          "instruction": "Give Room B its rods.",
+          "instruction": "Now you have 10 rods and 2 rods. Share all of them equally among the three rooms. Give Room B its share.",
           "action": "place",
           "target": "rod",
           "to": "room-b",
@@ -212,12 +227,13 @@
             "min": 140,
             "max": 140
           },
-          "hint": "12 rods for 3 rooms. How many does each one get?",
-          "feedback": "Each room needs one flat, and its share of the 12 rods. Count both in this room."
+          "hint": "12 rods for 3 rooms. You can also give each room one rod, and go around again.",
+          "feedback": "Each room needs one flat, and its share of the 12 rods. Count both in this room.",
+          "stays": true
         },
         {
           "id": "rods-c",
-          "instruction": "Give Room C its rods.",
+          "instruction": "Now you have 10 rods and 2 rods. Share all of them equally among the three rooms. Give Room C its share.",
           "action": "place",
           "target": "rod",
           "to": "room-c",
@@ -227,8 +243,52 @@
             "min": 140,
             "max": 140
           },
-          "hint": "12 rods for 3 rooms. How many does each one get?",
-          "feedback": "Each room needs one flat, and its share of the 12 rods. Count both in this room."
+          "hint": "12 rods for 3 rooms. You can also give each room one rod, and go around again.",
+          "feedback": "Each room needs one flat, and its share of the 12 rods. Count both in this room.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "check-share",
+      "title": "Check the shares",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "same-share",
+          "instruction": "Does each room have the same number now? Check, and then look closely at Room C.",
+          "action": "inspect",
+          "target": "room-c",
+          "check": {
+            "type": "range",
+            "property": "total",
+            "min": 140,
+            "max": 140
+          },
+          "hint": "A flat is 100, and a rod is 10.",
+          "feedback": "Each room needs one flat and 4 rods.",
+          "given": [
+            {
+              "target": "room-a",
+              "check": {
+                "type": "range",
+                "property": "total",
+                "min": 140,
+                "max": 140
+              },
+              "feedback": "Room A does not have its share now. Put that right. Then look closely at Room C again."
+            },
+            {
+              "target": "room-b",
+              "check": {
+                "type": "range",
+                "property": "total",
+                "min": 140,
+                "max": 140
+              },
+              "feedback": "Room B does not have its share now. Put that right. Then look closely at Room C again."
+            }
+          ]
         }
       ]
     },

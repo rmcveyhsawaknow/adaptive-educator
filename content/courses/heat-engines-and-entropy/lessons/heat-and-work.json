@@ -1,0 +1,367 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "heat-and-work",
+  "title": "Heat and work",
+  "summary": "Keep the books of energy for a gas, and find its work as an area.",
+  "skills": ["science.physics.thermodynamics", "science.physics.gas-laws"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-gas",
+        "type": "numeric",
+        "skills": ["science.physics.gas-laws"],
+        "prompt": "A gas has 3 L at 200 K. The pressure stays the same. How large is its volume at 400 K, in L?",
+        "answer": 6,
+        "unit": "L",
+        "hints": [
+          {
+            "text": "What stays the same here?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "V ÷ T stays the same. Twice the kelvins give twice the volume.",
+        "difficulty": 1.9,
+        "mistakes": [
+          {
+            "answer": 1.5,
+            "feedback": "A hotter gas needs more room."
+          },
+          {
+            "answer": 3,
+            "feedback": "Only the pressure stays the same."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-gas-easy",
+          "type": "choice",
+          "skills": ["science.physics.gas-laws"],
+          "prompt": "Which temperature belongs in the gas law?",
+          "options": [
+            {
+              "id": "a",
+              "text": "degrees Celsius",
+              "feedback": "At 0 °C, the pressure would come out as 0."
+            },
+            {
+              "id": "b",
+              "text": "kelvins"
+            },
+            {
+              "id": "c",
+              "text": "Both work, if you use only one of them.",
+              "feedback": "Only kelvins start at absolute zero."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "At which temperature is the pressure 0?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The law counts from absolute zero.",
+          "difficulty": 1.4,
+          "sources": ["state"]
+        },
+        {
+          "id": "recall-gas-hard",
+          "type": "numeric",
+          "skills": ["science.physics.gas-laws"],
+          "prompt": "A gas is at 100 kPa and 7 °C. You press it to half its volume, and it warms up to 77 °C. How high is the pressure, in kPa?",
+          "answer": 250,
+          "unit": "kPa",
+          "hints": [
+            {
+              "text": "Turn both temperatures into kelvins first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "280 K turn into 350 K. 100 × 2 × 350 ÷ 280 = 250.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 200,
+              "feedback": "The temperature has changed, too."
+            },
+            {
+              "answer": 2200,
+              "feedback": "Use kelvins, not degrees Celsius."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two ways to get warm",
+      "body": "Rub your hands, and they get warm. Hold them over a stove, and they get warm as well. Afterward, nobody can tell which way it was. Your hands have more energy, and that is all. So there are two ways in. How do we keep the books?"
+    },
+    {
+      "id": "inner",
+      "type": "text",
+      "title": "Internal energy",
+      "body": "All the energy inside a thing is its **internal energy**, *U*. In an ideal gas, it is only the motion of the molecules. So it depends on the temperature and on nothing else. There are two ways to change it. **Heat**, *Q*, flows on its own from hot to cool. **Work**, *W*, moves something with a force. Heat and work are not *in* a gas. They are ways to cross its border."
+    },
+    {
+      "id": "first-law",
+      "type": "math",
+      "title": "The first law",
+      "tex": "\\Delta U = Q - W",
+      "spoken": "Delta U equals Q minus W.",
+      "body": "This is the **first law of thermodynamics**. *Q* is the heat that goes *in*, and *W* is the work that the gas does on things *outside*. Heat out and work in count as negative. It says that energy is never lost and never made. Some books write + *W*, and count the work the other way around.",
+      "sources": ["processes"]
+    },
+    {
+      "id": "area",
+      "type": "image",
+      "title": "Work is an area",
+      "image": {
+        "src": "media/work-area.svg",
+        "alt": "A level line of pressure at 100 kPa, from 10 to 30 L. The area under it, down to zero, is 2,000 J."
+      },
+      "body": "A gas that **expands** gets larger, and it can push a piston. When you **compress** a gas, you press it together. For a small step, its work is pressure × change of volume. Add up all steps, and you have an area once more: $W = \\int p\\,dV$. Here it is 100 kPa × 20 L = 2,000 J. It helps to know that 1 kPa × 1 L is just 1 J.",
+      "sources": ["processes"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A gas pushes a piston at a steady 150 kPa, from 2 L to 6 L. It takes in 2,100 J of heat. How does its internal energy change?",
+      "work": ["*Work:* 150 × 4 = 600 J, done by the gas.", "*First law:* 2,100 − 600 = 1,500."],
+      "answer": "It grows by 1,500 J. So the gas gets hotter."
+    },
+    {
+      "id": "book-check",
+      "type": "check",
+      "item": {
+        "id": "book-now",
+        "type": "numeric",
+        "skills": ["science.physics.thermodynamics"],
+        "prompt": "A gas takes in 800 J of heat. It pushes a piston at a steady 100 kPa, from 1 L to 4 L. By how much does its internal energy change, in J?",
+        "answer": 500,
+        "unit": "J",
+        "hints": [
+          {
+            "text": "Find the work first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "W = 100 × 3 = 300 J. 800 − 300 = 500.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 1100,
+            "feedback": "The gas *gives* this work. So subtract it."
+          },
+          {
+            "answer": 400,
+            "feedback": "The volume grows by 3 L, and not by 4 L."
+          },
+          {
+            "answer": 300,
+            "feedback": "This is the work."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "book-easy",
+          "type": "choice",
+          "skills": ["science.physics.thermodynamics"],
+          "prompt": "A gas is in a closed steel can. You heat it. Where does all the heat go?",
+          "options": [
+            {
+              "id": "a",
+              "text": "into its internal energy"
+            },
+            {
+              "id": "b",
+              "text": "into work on the can",
+              "feedback": "The wall does not move."
+            },
+            {
+              "id": "c",
+              "text": "half into work and half into internal energy",
+              "feedback": "Without motion, there is no work."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Does anything move here?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The volume stays the same, so W = 0, and ΔU = Q.",
+          "difficulty": 1.9,
+          "sources": ["processes"]
+        },
+        {
+          "id": "book-hard",
+          "type": "numeric",
+          "skills": ["science.physics.thermodynamics"],
+          "prompt": "You press a gas together, and do 900 J of work on it. Its internal energy grows by 650 J. How much heat does it *give off*, in J?",
+          "answer": 250,
+          "unit": "J",
+          "hints": [
+            {
+              "text": "Which sign has the work here?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "W = −900 J. Q = ΔU + W = 650 − 900 = −250 J. So 250 J go out.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 1550,
+              "feedback": "You *put in* 900 J. Only a part of them stays."
+            },
+            {
+              "answer": -250,
+              "feedback": "The question asks how much goes out."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capacities",
+      "type": "text",
+      "title": "Two heat capacities",
+      "body": "To warm one mole by one kelvin takes a certain heat, the **heat capacity**. For a gas, it depends on how you do it. In a closed can, all heat makes it hotter: $Q = n C_V \\Delta T$. With a piston that is free to move, the gas also does work. So you need more: $Q = n C_p \\Delta T$, with $C_p = C_V + R$. For air, $C_p$ is 1.4 times $C_V$. Both together give $C_V = R \\div 0.4 = 20.8$ J/(mol·K), and $C_p = 29.1$ J/(mol·K).",
+      "sources": ["capacity", "processes"]
+    },
+    {
+      "id": "worked-two",
+      "type": "example",
+      "problem": "2 mol of air shall get 50 K warmer. How much heat does it take in a closed can, and how much under a free piston?",
+      "work": [
+        "*Closed can:* 2 × 20.8 × 50 = 2,080 J.",
+        "*Free piston:* 2 × 29.1 × 50 = 2,910 J.",
+        "*Difference:* 830 J."
+      ],
+      "answer": "2,080 J and 2,910 J. The other 830 J are the work that lifts the piston."
+    },
+    {
+      "id": "capacity-check",
+      "type": "check",
+      "item": {
+        "id": "capacity-now",
+        "type": "numeric",
+        "skills": ["science.physics.thermodynamics"],
+        "prompt": "0.5 mol of air in a closed can takes in 416 J. By how much does it warm up, in K? Take 20.8 J/(mol·K).",
+        "answer": 40,
+        "unit": "K",
+        "hints": [
+          {
+            "text": "How much heat does it take for one kelvin?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "416 ÷ (0.5 × 20.8) = 40.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 20,
+            "feedback": "There is only half a mole. So it warms up twice as much."
+          },
+          {
+            "answer": 10.4,
+            "feedback": "This is the heat for one kelvin."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "capacity-easy",
+          "type": "choice",
+          "skills": ["science.physics.thermodynamics"],
+          "prompt": "The same amount of air takes in the same heat, once in a closed can, and once under a free piston. Where does it get hotter?",
+          "options": [
+            {
+              "id": "a",
+              "text": "under the free piston",
+              "feedback": "There, a part of the energy goes into work."
+            },
+            {
+              "id": "b",
+              "text": "in the closed can"
+            },
+            {
+              "id": "c",
+              "text": "It gets just as hot in both.",
+              "feedback": "Look at where the energy goes."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "In which case does the gas do work?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In the can, no work is done. So all the heat stays as internal energy.",
+          "difficulty": 1.9,
+          "sources": ["processes"]
+        },
+        {
+          "id": "capacity-hard",
+          "type": "numeric",
+          "skills": ["science.physics.thermodynamics"],
+          "prompt": "1 mol of air under a free piston takes in 582 J. How much of it goes into *work*, in J? Take 29.1 and 20.8 J/(mol·K).",
+          "answer": 166,
+          "unit": "J",
+          "hints": [
+            {
+              "text": "Find the change of temperature first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It warms up by 582 ÷ 29.1 = 20 K. The internal energy takes 20.8 × 20 = 416 J. 582 − 416 = 166 J are left.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 416,
+              "feedback": "This stays in the gas. What is left?"
+            },
+            {
+              "answer": 8.3,
+              "feedback": "This is for one kelvin. How many kelvins are there?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "solids",
+      "type": "text",
+      "title": "Mixing hot and cool",
+      "body": "A solid or a liquid hardly expands. So one number is enough: the heat for one gram and one kelvin, *c*. The heat is $Q = m \\cdot c \\cdot \\Delta T$. Water has a large one, 4.18 J/(g·K). Iron has only 0.45. When a hot thing falls into cool water, and no heat gets out, the first law gives the end: what the hot one gives off, the water takes in."
+    },
+    {
+      "id": "worked-mix",
+      "type": "example",
+      "problem": "An iron nail of 100 g is at 90 °C. It falls into 200 g of water at 20 °C. How warm does the water get?",
+      "work": [
+        "*For each kelvin:* iron 100 × 0.45 = 45 J, water 200 × 4.18 = 836 J.",
+        "*Balance:* 45 × (90 − T) = 836 × (T − 20).",
+        "*Solve:* 4,050 + 16,720 = 881 T.",
+        "20,770 ÷ 881 = 23.6."
+      ],
+      "answer": "About 23.6 °C. The water takes so much heat for one kelvin that it hardly warms up."
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Heat and work are two ways to change the internal energy.\n- The first law: $\\Delta U = Q - W$, where *W* is the work that the gas does.\n- The work of a gas is the area under its pressure over the volume.\n- In an ideal gas, *U* depends on the temperature only.\n- In a mix, heat out of the hot thing = heat into the cool one."
+    }
+  ]
+}

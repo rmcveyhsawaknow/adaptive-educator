@@ -1,0 +1,186 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "x-at-the-bottom",
+  "title": "Equations with x at the bottom",
+  "summary": "Solve equations with fractions, and check what is allowed.",
+  "skills": ["math.algebra.root-fraction-equations"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-root",
+        "type": "numeric",
+        "skills": ["math.algebra.root-fraction-equations"],
+        "prompt": "Solve $\\sqrt{x - 2} = 5$.",
+        "answer": 27,
+        "hints": [
+          {
+            "text": "Square both sides.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "x − 2 = 25.",
+        "difficulty": 1.8,
+        "mistakes": [
+          {
+            "answer": 7,
+            "feedback": "You did not square the 5."
+          },
+          {
+            "answer": 23,
+            "feedback": "Add 2. Do not take it away."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two pipes",
+      "body": "One pipe fills a pool in 3 hours. Another one takes 6 hours. How long do both take together? 9 hours is nonsense. 4.5 hours is, too: one pipe alone is faster than that."
+    },
+    {
+      "id": "pipes",
+      "type": "example",
+      "title": "Two pipes, one pool",
+      "problem": "Work with what happens in **one** hour.",
+      "work": [
+        "The first pipe fills $\\frac{1}{3}$ of the pool, the second one $\\frac{1}{6}$.",
+        "Together, they need t hours: $\\frac{1}{3} + \\frac{1}{6} = \\frac{1}{t}$.",
+        "The left side is $\\frac{1}{2}$."
+      ],
+      "answer": "2 hours."
+    },
+    {
+      "id": "way",
+      "type": "text",
+      "title": "Get rid of the bottoms",
+      "body": "The general way: multiply **both sides** by the bottoms, so that all fractions go away. Before you start, write down which x would make a bottom 0. These numbers are **not allowed**.",
+      "sources": ["im-a2-2-22"]
+    },
+    {
+      "id": "fine",
+      "type": "example",
+      "title": "Both answers are true",
+      "problem": "Solve $\\frac{12}{x} = x + 1$.",
+      "work": [
+        "Not allowed: x = 0.",
+        "Times x: $12 = x^2 + x$, so $x^2 + x - 12 = 0$.",
+        "$(x - 3)(x + 4) = 0$."
+      ],
+      "answer": "x = 3 or x = −4. Both are allowed, and both pass the test."
+    },
+    {
+      "id": "trap",
+      "type": "example",
+      "title": "The trap",
+      "problem": "Solve $\\frac{x}{x - 2} + 1 = \\frac{2}{x - 2}$.",
+      "work": [
+        "Not allowed: x = 2.",
+        "Times x − 2: x + (x − 2) = 2, so 2x = 4.",
+        "x = 2. But 2 is not allowed!"
+      ],
+      "answer": "There is **no solution**. For x = 2 we multiplied by 0, and then anything looks equal."
+    },
+    {
+      "id": "try-fraction",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "two-workers",
+        "type": "numeric",
+        "skills": ["math.algebra.root-fraction-equations"],
+        "prompt": "One printer needs 4 hours for a job. Another one needs 12. How many hours do they need together?",
+        "answer": 3,
+        "unit": "h",
+        "hints": [
+          {
+            "text": "Which part of the job does each one do in one hour?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\frac{1}{4} + \\frac{1}{12} = \\frac{4}{12} = \\frac{1}{3}$.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 8,
+            "feedback": "That is the middle. Together, they must be faster than each one alone."
+          },
+          {
+            "answer": 16,
+            "feedback": "Together, they must be faster than each one alone."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "fraction-easy",
+          "type": "numeric",
+          "skills": ["math.algebra.root-fraction-equations"],
+          "prompt": "Solve $\\frac{18}{x + 1} = 6$.",
+          "answer": 2,
+          "hints": [
+            {
+              "text": "By what must you divide 18 to get 6?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "18 = 6(x + 1), so x + 1 = 3.",
+          "difficulty": 1.8,
+          "mistakes": [
+            {
+              "answer": 3,
+              "feedback": "That is x + 1."
+            }
+          ]
+        },
+        {
+          "id": "fraction-trap",
+          "type": "numeric",
+          "skills": ["math.algebra.root-fraction-equations"],
+          "prompt": "Solve $\\frac{x^2}{x - 5} = \\frac{25}{x - 5}$.",
+          "answer": -5,
+          "hints": [
+            {
+              "text": "Which x is not allowed?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "x² = 25 gives 5 and −5. But 5 makes the bottom 0.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "5 makes the bottom 0. It is not allowed."
+            },
+            {
+              "answer": 25,
+              "feedback": "That is x²."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Why may you not multiply both sides of an equation by 0?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What does 3 = 5 become?"],
+      "answer": "3 = 5 is false. Times 0, it becomes 0 = 0, and that is true. So a false statement turns into a true one, and you can’t trust the answers any more. If you multiply by x − 2, you do exactly that for x = 2."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you see on a graph what happens near a number that is not allowed."
+    }
+  ]
+}

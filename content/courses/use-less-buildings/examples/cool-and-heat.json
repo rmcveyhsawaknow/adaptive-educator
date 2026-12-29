@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "cool-and-heat",
+  "title": "Can one machine cool the milk and heat the water?",
+  "industry": "food-beverage",
+  "skills": ["science.energy-systems.heat-pumps"],
+  "scenario": "A dairy has to cool milk, and it needs hot water to clean its tanks. For each kilowatt-hour of power, its cooling machine takes 3 kilowatt-hours of heat out of the milk. It gives off 4 on its warm side. So far, this heat goes into the yard.",
+  "input": {
+    "ask": "How much of the heat on the warm side can be used for the water?",
+    "options": [
+      {
+        "label": "nothing",
+        "result": 3,
+        "familiar": 3,
+        "says": "This is what the dairy does now."
+      },
+      {
+        "label": "a quarter",
+        "result": 4,
+        "familiar": 3,
+        "says": "The machine does the same job, and some water is warm for free."
+      },
+      {
+        "label": "half",
+        "result": 5,
+        "familiar": 3,
+        "says": "The boiler has much less to do."
+      },
+      {
+        "label": "all of it",
+        "result": 7,
+        "familiar": 3,
+        "says": "The most one can get. Both sides of the machine are at work."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Useful for each kilowatt-hour",
+    "unit": "kilowatt-hours",
+    "better": "more"
+  },
+  "method": {
+    "name": "Count both sides",
+    "about": "3 + the heat that is used."
+  },
+  "familiar": {
+    "name": "Count the cooling only",
+    "about": "3 kilowatt-hours."
+  },
+  "leavesOut": [
+    "Milk and hot water are needed at different hours, so a tank must store the heat.",
+    "For very hot water, the machine has to work harder and uses more power.",
+    "The water for cleaning must reach the temperature that food rules ask for."
+  ],
+  "numbers": "made-up"
+}

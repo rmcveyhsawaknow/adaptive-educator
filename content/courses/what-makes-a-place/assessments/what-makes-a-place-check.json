@@ -1,0 +1,751 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "what-makes-a-place-check",
+  "minutes": 28,
+  "title": "Show what you can do",
+  "summary": "Questions about maps, graphs, places, far-off effects, shared rivers and land. Once, you work with the cut-open house.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "patterns",
+      "title": "Patterns on maps and graphs",
+      "domains": ["geography.maps.find-patterns"],
+      "floor": 0.18
+    },
+    {
+      "id": "places",
+      "title": "What makes a place",
+      "domains": ["geography.regions.place-character"],
+      "floor": 0.15
+    },
+    {
+      "id": "choices",
+      "title": "Choices near and far",
+      "domains": ["geography.environment.far-reaching-choices"],
+      "floor": 0.18
+    },
+    {
+      "id": "water",
+      "title": "Shared water",
+      "domains": ["geography.environment.shared-water"],
+      "floor": 0.18
+    },
+    {
+      "id": "land",
+      "title": "People and land",
+      "domains": ["geography.movement.land-use"],
+      "floor": 0.18
+    }
+  ],
+  "items": [
+    {
+      "id": "check-describe-towns",
+      "type": "choice",
+      "skills": ["geography.maps.find-patterns"],
+      "prompt": "Look at the map. Which sentence describes the pattern of the towns?",
+      "image": {
+        "src": "media/test-towns.svg",
+        "alt": "A map of ten towns. Nine stand in a line along a river. One, called Dorn, is far away from it."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Nine of the ten towns stand in a line along the river."
+        },
+        {
+          "id": "b",
+          "text": "The towns are spread out evenly over the land.",
+          "feedback": "Look at the lower left part of the map."
+        },
+        {
+          "id": "c",
+          "text": "All ten towns stand by the river, in one straight line.",
+          "feedback": "What about Dorn?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Count the towns by the river.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says what you see and leaves room for the one town that does not fit.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-dorn",
+      "type": "choice",
+      "skills": ["geography.maps.find-patterns"],
+      "prompt": "Dorn does not fit the pattern. You want to find out why it is there. Which map would help most?",
+      "image": {
+        "src": "media/test-towns.svg",
+        "alt": "A map of ten towns. Nine stand in a line along a river. One, called Dorn, is far away from it."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "a map of the same river in darker blue",
+          "feedback": "Would it show you anything new about Dorn?"
+        },
+        {
+          "id": "b",
+          "text": "a map that leaves out Dorn",
+          "feedback": "Then the question is gone, but not answered."
+        },
+        {
+          "id": "c",
+          "text": "a map of wells, mines and roads"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What else could bring people to a place?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A second map can show another reason to live there.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-read-graph",
+      "type": "choice",
+      "skills": ["geography.maps.find-patterns"],
+      "prompt": "Look at the climate graph of a made-up town. What is true?",
+      "image": {
+        "src": "media/test-graph.svg",
+        "alt": "A climate graph. The line stays between 24 and 29 °C all year. Rain: almost none from December to February, up to 290 mm in July."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Summers are hot, and winters are so cold that it freezes.",
+          "feedback": "Follow the line. How low does it go?"
+        },
+        {
+          "id": "b",
+          "text": "It is warm all year, with a rainy and a dry season."
+        },
+        {
+          "id": "c",
+          "text": "It rains about the same in each month.",
+          "feedback": "Compare the bars of January and July."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look at the line first, then at the bars.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The line is almost flat, between 24 and 29 °C. The bars go from almost nothing to 290 mm.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-same-total",
+      "type": "choice",
+      "skills": ["geography.maps.find-patterns"],
+      "prompt": "(Made up.) Two climate graphs show 900 mm of rain a year. In town P, all bars are about 75 mm high. In town Q, three bars are 300 mm high, and the others are empty. What does this mean for farmers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both need the same crops, because the total is the same.",
+          "feedback": "How long do the plants in Q wait for rain?"
+        },
+        {
+          "id": "b",
+          "text": "Q is the wetter town, because its bars are higher.",
+          "feedback": "Add up the bars of each town."
+        },
+        {
+          "id": "c",
+          "text": "Q has a long dry season, so farmers there may have to store water."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Compare the months, not only the total.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The total is equal, but the pattern over the year is not. In Q, nine months have no rain.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-place-both",
+      "type": "choice",
+      "skills": ["geography.regions.place-character"],
+      "prompt": "Which sentence names an environment *and* a culture that shape a place?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is cold there, and it snows a lot.",
+          "feedback": "Where are the people?"
+        },
+        {
+          "id": "b",
+          "text": "It snows a lot, so families build saunas and meet there each week."
+        },
+        {
+          "id": "c",
+          "text": "People there speak two languages, love to sing and have many old stories.",
+          "feedback": "Where is the land or the climate?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for nature first, then for a habit.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Snow is a part of nature. The weekly sauna is a custom.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-two-villages",
+      "type": "choice",
+      "skills": ["geography.regions.place-character"],
+      "prompt": "(Made up.) In a cold land, one village fishes in a bay. The next one, a day away, has no water nearby and keeps reindeer. In both, children learn the work from their grandparents. What makes the villages different?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The land offers other things, and each village passes on its own skills."
+        },
+        {
+          "id": "b",
+          "text": "Only the climate, because cold makes people do different things.",
+          "feedback": "Is the climate different for the two?"
+        },
+        {
+          "id": "c",
+          "text": "Only the grandparents, since the land around is exactly the same for both villages.",
+          "feedback": "What does one village have that the other one lacks?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Look for one thing in the land and one in what people learn.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A bay or no bay is environment. The skills that people pass on are culture.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-two-regions",
+      "type": "choice",
+      "skills": ["geography.regions.place-character"],
+      "prompt": "The table compares two made-up regions. Which sentence compares them best?",
+      "image": {
+        "src": "media/test-regions.svg",
+        "alt": "A table. Region A: dry, millet, clay walls, mainly Islam. Region B: tropical, rice, wooden homes on posts, Buddhism."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "People in A are poorer, because they eat millet.",
+          "feedback": "Does the table say anything about money?"
+        },
+        {
+          "id": "b",
+          "text": "They differ in climate and in culture, and the food fits the climate in each."
+        },
+        {
+          "id": "c",
+          "text": "They differ only in their faith.",
+          "feedback": "Go through all of the rows."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which rows are environment? Which are culture?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Climate is environment. Food, homes and faith are culture. Millet needs less rain than rice, so the food also shows the climate.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-air-house",
+      "type": "task",
+      "skills": ["geography.regions.place-character"],
+      "prompt": "Use the model to show how the house answers a hot climate, with no hints.",
+      "explanation": "Warm air rises and leaves through the second shaft of the tower, while fresh air comes in through the first. Wind and warm air are nature. A tower with a wall inside is an idea of people.",
+      "difficulty": 1.2,
+      "points": 1,
+      "goal": "A visitor asks: “If wind blows in all day, where does the used, warm air go?” Cut the house open. Then set it to the step that answers the question. Last, look closely at the part of the *building* that has a way in *and* a way out for air.",
+      "materials": [
+        {
+          "id": "test-house",
+          "name": "House from Yazd",
+          "equipment": "study-model",
+          "model": "wind-tower-house"
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-house-stage",
+          "title": "Where does the air go?",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the house open.",
+              "action": "set",
+              "target": "test-house",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-leave",
+              "instruction": "Set the house to the step that shows where the used, warm air goes.",
+              "action": "set",
+              "target": "test-house",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "Read the name of each step. Which one is about warm air?"
+            },
+            {
+              "id": "t-tower",
+              "instruction": "Look closely at the part of the building that has a way in and a way out for air.",
+              "action": "inspect",
+              "target": "test-house-tower",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which part has two shafts?",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-fair-region",
+      "type": "choice",
+      "skills": ["geography.regions.place-character"],
+      "prompt": "A travel guide says: “People in dry regions build with mud.” How can you make this sentence better?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Everyone in a dry region has always built with mud.",
+          "feedback": "Is this true of Las Vegas?"
+        },
+        {
+          "id": "b",
+          "text": "People in dry regions don’t build houses.",
+          "feedback": "What about Yazd and Taos?"
+        },
+        {
+          "id": "c",
+          "text": "In many dry regions, people have built with mud, because clay is easy to find there."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look for a word that leaves room, and for a reason.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says “many,” not “all,” and it gives a reason.",
+      "difficulty": 1.45,
+      "sources": ["nps-taos", "unesco-yazd"]
+    },
+    {
+      "id": "check-far-kind",
+      "type": "choice",
+      "skills": ["geography.environment.far-reaching-choices"],
+      "prompt": "People in many countries begin to eat more shrimp. On a coast far away, forest is cut down for shrimp ponds. What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A habit in one place can change the environment in another."
+        },
+        {
+          "id": "b",
+          "text": "Shrimp need forests to live in, so more shrimp means more trees.",
+          "feedback": "What happens to the forest in the story?"
+        },
+        {
+          "id": "c",
+          "text": "Forests grow back faster near the sea.",
+          "feedback": "Is that what the story tells?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where is the habit? Where is the change?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The demand from far away makes the ponds worth it.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-phone-chain",
+      "type": "order",
+      "skills": ["geography.environment.far-reaching-choices"],
+      "prompt": "(Made up.) Put this chain in order, from cause to effect.",
+      "entries": [
+        {
+          "id": "want",
+          "text": "Buyers in rich countries want a new phone every year."
+        },
+        {
+          "id": "mine",
+          "text": "A company digs a larger mine in a mountain valley."
+        },
+        {
+          "id": "river",
+          "text": "Mud from the mine gets into the river."
+        },
+        {
+          "id": "wash",
+          "text": "Families downstream can no longer use the river for washing."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What came first: the wish or the mine?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A habit leads to a decision, the decision changes the land, and this changes daily life.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-aral-effects",
+      "type": "multi",
+      "skills": ["geography.environment.far-reaching-choices"],
+      "prompt": "Water from two rivers was led to cotton fields. Which effects did this have on the Aral Sea area? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fishers lost their work."
+        },
+        {
+          "id": "b",
+          "text": "The lake got deeper.",
+          "feedback": "Where did the water go?"
+        },
+        {
+          "id": "c",
+          "text": "Wind blew salty dust over towns and fields."
+        },
+        {
+          "id": "d",
+          "text": "Winters got milder.",
+          "feedback": "A large lake keeps winters mild. What if it is gone?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What happens when a lake dries out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The lake shrank. Its dry bottom gave off dust, and winters got colder.",
+      "difficulty": 0.95,
+      "sources": ["nasa-aral"]
+    },
+    {
+      "id": "check-weigh-far",
+      "type": "choice",
+      "skills": ["geography.environment.far-reaching-choices"],
+      "prompt": "(Made up.) A city buys cheap timber from a poor country. This brings 3,000 jobs there. It also causes landslides that destroy fields. Which question helps most to judge the trade?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How many ships does the city need to carry the timber?",
+          "feedback": "Does this tell you who gains and who loses?"
+        },
+        {
+          "id": "b",
+          "text": "Who gains there, who loses, and could the wood be cut without the landslides?"
+        },
+        {
+          "id": "c",
+          "text": "Is the timber cheap in our city, and will it still be as cheap for us next year?",
+          "feedback": "That is only the buyers’ side."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Whose lives are changed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It looks at both sides in the far place, and it asks for a better way.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-upstream",
+      "type": "choice",
+      "skills": ["geography.environment.shared-water"],
+      "prompt": "(Made up.) Alba is at the source of a river. Besa is at its mouth. Alba begins to water new fields. Who notices it first in the river?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Alba, because its fields are close to the river",
+          "feedback": "Does the water flow back up to Alba?"
+        },
+        {
+          "id": "b",
+          "text": "both, at the same time and equally",
+          "feedback": "Which way does the river flow?"
+        },
+        {
+          "id": "c",
+          "text": "Besa, because less water arrives"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which way does the water flow?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What is taken out upstream is missing downstream.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-conflict-why",
+      "type": "choice",
+      "skills": ["geography.environment.shared-water"],
+      "prompt": "(Made up.) For 40 years, farms have taken more and more water from a lake shared by two countries. Now the lake is half as large. Why may this lead to conflict?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each may blame the other and want what is left."
+        },
+        {
+          "id": "b",
+          "text": "Lakes have no owner, so nobody cares.",
+          "feedback": "Who depends on the lake?"
+        },
+        {
+          "id": "c",
+          "text": "Both now have more fish than they can ever use.",
+          "feedback": "What happens to fish when a lake shrinks?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do both need?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The change came slowly, and now there is not enough for all.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-coop",
+      "type": "choice",
+      "skills": ["geography.environment.shared-water"],
+      "prompt": "(Made up.) Three countries share a lake. Two of them clean their waste water. The third does not. Five years later, the lake is still dirty. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cleaning waste water makes a lake dirtier.",
+          "feedback": "What do the two countries take out?"
+        },
+        {
+          "id": "b",
+          "text": "Dirt from one shore spreads through the whole lake."
+        },
+        {
+          "id": "c",
+          "text": "Five years is always too short to change anything in a lake.",
+          "feedback": "What still flows in each day?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Does water stop at a border?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They share the water, so they share the dirt. All three have to take part, as the countries of the Danube did.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-dry-year",
+      "type": "choice",
+      "skills": ["geography.environment.shared-water"],
+      "prompt": "(Made up.) A treaty says: A gets 60 units of water a year, and B gets 40. In a dry year, the river has only 70. A takes 60, and just 10 are left for B. Which change deals best with the *cause* of this fight?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both get 50 units in each year.",
+          "feedback": "How much is that in all? How much was in the river?"
+        },
+        {
+          "id": "b",
+          "text": "A pays B for one year, and the rule stays as it is.",
+          "feedback": "What happens in the next dry year?"
+        },
+        {
+          "id": "c",
+          "text": "A gets 60% and B 40% of what the river brings."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Try each rule with 70 units.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Then a dry year hits both. Of 70 units, A gets 42 and B gets 28.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-land-word",
+      "type": "choice",
+      "skills": ["geography.movement.land-use"],
+      "prompt": "A field becomes a parking lot. What has changed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the climate",
+          "feedback": "Has the weather of many years changed?"
+        },
+        {
+          "id": "b",
+          "text": "the land use"
+        },
+        {
+          "id": "c",
+          "text": "the shape of the land, such as hills",
+          "feedback": "Is there a new hill?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do people do there now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People now do something else with the land.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-leave",
+      "type": "choice",
+      "skills": ["geography.movement.land-use"],
+      "prompt": "(Made up.) A mine closes. Within ten years, half of the people leave the town. What will most likely happen to the land?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Some houses and shops stand empty, and plants grow over old lots."
+        },
+        {
+          "id": "b",
+          "text": "New streets with houses are built into the fields around the town.",
+          "feedback": "Who would live there?"
+        },
+        {
+          "id": "c",
+          "text": "Nothing, because land does not change.",
+          "feedback": "What did people do with it before?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who still needs the houses?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Fewer people use less land. What is left alone changes by itself.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-arrive",
+      "type": "choice",
+      "skills": ["geography.movement.land-use"],
+      "prompt": "(Made up.) A valley has 20,000 people and a lot of farmland. A new train makes it easy to work in the city nearby. Which prediction fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The valley will stay as it is, because its people work elsewhere.",
+          "feedback": "Who will want to live there now?"
+        },
+        {
+          "id": "b",
+          "text": "The people will leave the valley over time, and forest will take over the land.",
+          "feedback": "Does the train make it easier or harder to live there?"
+        },
+        {
+          "id": "c",
+          "text": "More people will move there, and homes will replace some of the fields."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who can now live there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It gets easier to live in the valley and work in the city.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-both-ends",
+      "type": "choice",
+      "skills": ["geography.movement.land-use"],
+      "prompt": "(Made up.) 50,000 people move from dry farm villages to a city by the sea in ten years. Which report is the most complete?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The city builds homes on wet land by the coast.",
+          "feedback": "And the villages?"
+        },
+        {
+          "id": "b",
+          "text": "The city builds homes on wet land by the coast, and in the villages, fields and wells are left alone."
+        },
+        {
+          "id": "c",
+          "text": "In the villages, fields and wells are left alone.",
+          "feedback": "And the city?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where do they come from? Where do they go?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A move changes land at both ends.",
+      "difficulty": 1.45
+    }
+  ]
+}

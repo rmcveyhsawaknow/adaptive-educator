@@ -2,6 +2,7 @@
 // nothing to download and nothing to license. `player.ts` plays them.
 import type { EnvironmentId } from '../../engine/environment'
 import type { Outcome, World } from '../interaction/world'
+import { soundOf } from './pitch'
 
 /** One short sound inside an effect. */
 export interface Burst {
@@ -230,6 +231,18 @@ export const AMBIENCE: Record<EnvironmentId, Ambience> = {
       { type: 'hum', hz: 150, gain: 0.005 },
     ],
   },
+  'hydro-station': {
+    layers: [
+      { type: 'noise', hz: 320, gain: 0.14 },
+      { type: 'hum', hz: 120, gain: 0.012 },
+    ],
+  },
+  clinic: {
+    layers: [
+      { type: 'noise', hz: 380, gain: 0.05 },
+      { type: 'hum', hz: 100, gain: 0.004 },
+    ],
+  },
   cleanroom: {
     layers: [
       { type: 'noise', hz: 420, gain: 0.1 },
@@ -264,6 +277,22 @@ const TOOLS: Record<string, EffectId> = {
   water: 'pour',
   vinegar: 'pour',
   beaker: 'pour',
+}
+
+/** A string that is plucked. `hz` is how many times it shakes in a second. */
+export const plucked = (hz: number): Effect => ({
+  caption: `The string sounds ${soundOf(hz) === 'middle' ? 'neither high nor low' : soundOf(hz)}`,
+  bursts: [
+    { at: 0, type: 'triangle', hz, gain: 0.4, attack: 0.004, decay: 1.8 },
+    { at: 0, type: 'sine', hz: hz * 2, gain: 0.12, attack: 0.004, decay: 0.9 },
+  ],
+})
+
+/** The string that a deed made sound. */
+export function stringOf(world: World, { deed, done }: Outcome): Effect | undefined {
+  if (!done || world.isTidying || deed.action !== 'set') return undefined
+  if (world.things.find(({ id }) => id === deed.target)?.equipment !== 'string-box') return undefined
+  return plucked(Number(world.value(deed.target, 'pitch')))
 }
 
 /** The sound of something the learner did, if it has one. */

@@ -63,7 +63,14 @@
             "type": "done"
           },
           "hint": "The goggles are at the safety station."
-        },
+        }
+      ]
+    },
+    {
+      "id": "rinse",
+      "title": "Clean beakers",
+      "ordered": false,
+      "steps": [
         {
           "id": "rinse-one",
           "instruction": "Rinse the first beaker in the sink.",
@@ -322,11 +329,11 @@
           "check": {
             "type": "range",
             "property": "ph",
-            "min": 6,
+            "min": 8.35,
             "max": 8.6
           },
           "hint": "Is the last pH below 6? Then step 4 comes again.",
-          "feedback": "Your last pH was still below 6. So the card asks for one more spoon.",
+          "feedback": "Your last pH was still below 6. So the card asks for one more spoon, and then you measure. Did you add more than that? Then empty the beaker into the sink, and do the steps of the card again.",
           "given": [
             {
               "target": "beaker-one",
@@ -350,11 +357,11 @@
           "check": {
             "type": "range",
             "property": "ph",
-            "min": 6,
+            "min": 8.35,
             "max": 8.6
           },
           "hint": "Use the pH meter on the first beaker.",
-          "feedback": "The pH has to be 6 or more. If it is not, add one more level spoon and measure again."
+          "feedback": "The card says “until the pH is 6 or more.” That takes 2 spoons, and then you stop. Is there more in it? Then empty the beaker into the sink, and do the steps of the card again."
         }
       ]
     }

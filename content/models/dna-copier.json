@@ -1,0 +1,321 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "dna-copier",
+  "name": "DNA copier and gel box",
+  "kind": "machine",
+  "summary": "The machine on the left heats and cools a tube of DNA, and each round doubles the copies. The gel box on the right then sorts the pieces by length.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the cycler and the front of the gel box"
+  },
+  "groups": [
+    {
+      "id": "cycler",
+      "name": "Thermal cycler"
+    },
+    {
+      "id": "dna",
+      "name": "DNA in the tube"
+    },
+    {
+      "id": "gel-group",
+      "name": "Gel box"
+    }
+  ],
+  "parts": [
+    {
+      "id": "case",
+      "name": "Case",
+      "about": "A pale gray box on four feet, with a hole for air in its floor and slits at both sides.",
+      "layer": "shell",
+      "group": "cycler"
+    },
+    {
+      "id": "lid",
+      "name": "Lid",
+      "about": "A blue lid with a metal plate under it. The plate presses on the tubes, and is even hotter than they are.",
+      "layer": "shell",
+      "group": "cycler",
+      "sources": ["build"]
+    },
+    {
+      "id": "block",
+      "name": "Metal block",
+      "about": "A block of aluminum with a hole for each tube. It takes heat to the tubes, and away from them.",
+      "layer": "inside",
+      "group": "cycler",
+      "sources": ["build"],
+      "cut": true
+    },
+    {
+      "id": "heat-pumps",
+      "name": "Heat pumps",
+      "about": "Two pale plates with rows of small blocks between them. Current one way heats the metal block. Current the other way cools it.",
+      "layer": "inside",
+      "group": "cycler",
+      "sources": ["build"],
+      "cut": true
+    },
+    {
+      "id": "cooling",
+      "name": "Fins and fan",
+      "about": "Gray metal fins with a fan below. They take away the heat when the block cools down.",
+      "layer": "inside",
+      "group": "cycler",
+      "sources": ["build"],
+      "cut": true
+    },
+    {
+      "id": "screen",
+      "name": "Screen",
+      "about": "A dark screen on a post. An orange line shows the temperature in one round, and a dot shows where it is now.",
+      "layer": "outside",
+      "group": "cycler"
+    },
+    {
+      "id": "tubes",
+      "name": "Tubes",
+      "about": "Three clear tubes with lids. The pale blue liquid holds the DNA and all that is needed to copy it.",
+      "layer": "inside",
+      "group": "cycler",
+      "sources": ["fact"],
+      "cut": true
+    },
+    {
+      "id": "old-strands",
+      "name": "First DNA",
+      "about": "Two blue strands that fit together like the two sides of a ladder.",
+      "layer": "inside",
+      "group": "dna",
+      "sources": ["fact"]
+    },
+    {
+      "id": "primers",
+      "name": "Primers",
+      "about": "Two short red pieces. Each one sits at one end of the part to be copied, and marks where to start.",
+      "layer": "inside",
+      "group": "dna",
+      "sources": ["pcr"]
+    },
+    {
+      "id": "enzyme",
+      "name": "Copying enzyme",
+      "about": "Two green lumps. This enzyme adds letter after letter, and bears the heat.",
+      "layer": "inside",
+      "group": "dna",
+      "sources": ["pcr"]
+    },
+    {
+      "id": "new-strands",
+      "name": "New strands",
+      "about": "Orange strands that grow along the blue ones.",
+      "layer": "inside",
+      "group": "dna",
+      "sources": ["fact"]
+    },
+    {
+      "id": "tank",
+      "name": "Tank",
+      "about": "A clear, open box on the right.",
+      "layer": "shell",
+      "group": "gel-group"
+    },
+    {
+      "id": "buffer",
+      "name": "Buffer",
+      "about": "A pale blue, salty liquid. It covers the gel and carries the current.",
+      "layer": "shell",
+      "group": "gel-group"
+    },
+    {
+      "id": "gel",
+      "name": "Gel",
+      "about": "A soft, cream-colored slab on a gray support, with four slots at its left end. It is full of tiny holes that hold up long pieces of DNA more than short ones.",
+      "layer": "inside",
+      "group": "gel-group",
+      "sources": ["gel"]
+    },
+    {
+      "id": "electrodes",
+      "name": "Wires",
+      "about": "A thin wire at each end of the tank. The black lead goes to the negative side, and the red one to the positive side.",
+      "layer": "inside",
+      "group": "gel-group",
+      "sources": ["gel"]
+    },
+    {
+      "id": "supply",
+      "name": "Power supply",
+      "about": "A dark gray box behind the tank. It drives the current.",
+      "layer": "outside",
+      "group": "gel-group"
+    },
+    {
+      "id": "pipette",
+      "name": "Pipette",
+      "about": "A thin, clear tip with purple dye in it. It fills the DNA into the slots.",
+      "layer": "inside",
+      "group": "gel-group",
+      "sources": ["gel"]
+    },
+    {
+      "id": "bands",
+      "name": "Bands",
+      "about": "Orange lines in the gel. Each one holds many pieces of the same length. The back lane has a ladder of known lengths.",
+      "layer": "inside",
+      "group": "gel-group",
+      "sources": ["gel"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "open-up",
+      "name": "Heat opens the DNA",
+      "body": "The tube gets very hot, about 95 °C. The two strands of the DNA come apart.",
+      "parts": ["old-strands", "heat-pumps", "screen"],
+      "at": 0.115,
+      "sources": ["fact", "build"],
+      "closeUp": "old-strands"
+    },
+    {
+      "id": "start-here",
+      "name": "Primers find their place",
+      "body": "The block cools down. Now the primers stick to the ends of the part that is to be copied.",
+      "parts": ["primers", "old-strands", "heat-pumps", "cooling"],
+      "at": 0.215,
+      "sources": ["pcr"],
+      "closeUp": "primers"
+    },
+    {
+      "id": "copy",
+      "name": "The enzyme copies",
+      "body": "At about 72 °C, the enzyme builds a new strand along each old one, letter by letter. One copy grows up, and the other one down.",
+      "parts": ["enzyme", "new-strands", "old-strands", "primers"],
+      "at": 0.35,
+      "sources": ["pcr", "build"],
+      "closeUp": "enzyme"
+    },
+    {
+      "id": "doubled",
+      "name": "One has become two",
+      "body": "Now there are two pieces of DNA. Each has an old strand and a new one. The next round makes four of them, and the one after it eight.",
+      "parts": ["old-strands", "new-strands", "primers"],
+      "at": 0.48,
+      "sources": ["fact"],
+      "closeUp": "new-strands"
+    },
+    {
+      "id": "load",
+      "name": "The DNA goes into the gel",
+      "body": "A pipette fills one slot of the gel after another. The current is still off. The dye makes it easy to see, and the liquid is heavy, so it sinks.",
+      "parts": ["pipette", "gel", "buffer"],
+      "at": 0.5535,
+      "sources": ["gel"]
+    },
+    {
+      "id": "sort",
+      "name": "The gel sorts by length",
+      "body": "The voltage pulls the DNA to the positive side. Short pieces get through the gel faster. The lane in front stays empty. Its tube had no DNA to copy.",
+      "parts": ["bands", "gel", "electrodes"],
+      "at": 0.9,
+      "sources": ["gel"],
+      "closeUp": "bands"
+    }
+  ],
+  "settings": [
+    {
+      "property": "volts",
+      "name": "voltage of the gel box in V",
+      "min": 20,
+      "max": 100,
+      "step": 20,
+      "value": 100
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  },
+  "readings": [
+    {
+      "property": "field",
+      "name": "voltage for each cm between the wires",
+      "setting": "volts",
+      "unit": "V/cm",
+      "from": 1,
+      "to": 5
+    }
+  ],
+  "facts": [
+    {
+      "text": "After 30 to 40 rounds, there can be more than one billion copies.",
+      "sources": ["fact"]
+    },
+    {
+      "text": "DNA has a negative charge. So it moves to the positive side.",
+      "sources": ["gel"]
+    }
+  ],
+  "simplifies": [
+    "DNA is far too small to see. Here it is drawn millions of times too wide, as a straight ladder with 15 rungs. In truth it is twisted, and a copied part has hundreds of rungs.",
+    "One piece of DNA is copied here. A real tube holds many thousands of them at the start.",
+    "In the first rounds, the copies are longer than the part between the primers. This is left out.",
+    "Three large tubes stand for the small ones of a real machine. Many machines hold 96.",
+    "The picture shows one round. A real run takes 30 or 40 rounds, and a few hours. The strands grow here in four jumps, and in truth letter by letter.",
+    "DNA cannot be seen in a gel by itself. It needs a dye that glows in special light. Here the bands simply glow.",
+    "The purple dye stays in the pipette here. In truth, it sinks into the slots with the DNA, and runs along in the gel.",
+    "The lid of the gel box is left out, and so are the cables inside the cycler.",
+    "The gel run takes some seconds here. A real one takes about an hour.",
+    "The reading is for a gel box with 20 cm between its wires. This one is smaller. The bands move at the same speed here at any setting."
+  ],
+  "sources": [
+    {
+      "id": "fact",
+      "title": "Polymerase Chain Reaction (PCR) Fact Sheet",
+      "publisher": "National Human Genome Research Institute",
+      "url": "https://www.genome.gov/about-genomics/fact-sheets/Polymerase-Chain-Reaction-Fact-Sheet",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "separates into two pieces of single-stranded DNA",
+        "repeated as many as 30 or 40 times",
+        "more than one billion exact copies of the original DNA segment"
+      ]
+    },
+    {
+      "id": "pcr",
+      "title": "The Polymerase Chain Reaction",
+      "publisher": "National Library of Medicine",
+      "url": "https://www.nlm.nih.gov/ncbi/workshops/2023-09_Primer-BLAST/PCR.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "lowering the temperature to allow the primers to bind (anneal)",
+        "raising the temperature and extending the primers using a thermostable polymerase"
+      ]
+    },
+    {
+      "id": "build",
+      "title": "DIY Biotech: Open Source PCR Thermocycler",
+      "publisher": "Nuts & Volts",
+      "url": "https://nutsvolts.com/magazine/article/diy-biotech-open-source-pcr-thermocycler",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["aluminum tube holder"]
+    },
+    {
+      "id": "gel",
+      "title": "Agarose Gel Electrophoresis for the Separation of DNA Fragments",
+      "publisher": "Journal of Visualized Experiments, copy of PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846332",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "DNA fragments will migrate to the positively charged anode",
+        "is inversely proportional to the log of its molecular weight"
+      ]
+    }
+  ]
+}

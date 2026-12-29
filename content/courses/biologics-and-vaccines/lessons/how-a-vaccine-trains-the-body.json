@@ -1,0 +1,205 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-a-vaccine-trains-the-body",
+  "title": "How a vaccine trains the body",
+  "summary": "Explain what a vaccine shows the body, and why protection takes weeks and then lasts.",
+  "skills": ["science.pharma.vaccines"],
+  "modalities": ["read", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A lesson, not a cure",
+      "body": "A vaccine is not a medicine that fights an illness. It is a lesson. It shows the immune system one piece of a germ, in a form that cannot make a person ill, and lets the body do the learning. The agency puts it plainly: vaccines “work by imitating an infection to engage the body’s natural defenses”.",
+      "sources": ["cdc-vaccines"]
+    },
+    {
+      "id": "recall-clean",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-plate",
+        "type": "choice",
+        "skills": ["science.pharma.cell-factories"],
+        "prompt": "A plate spread from the broth grows a colony of a shape the cell line never makes. What does that tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "that something got into the broth that does not belong there"
+          },
+          {
+            "id": "b",
+            "text": "that the cells have changed into something else",
+            "feedback": "A cell line does not turn into a colony of another shape."
+          },
+          {
+            "id": "c",
+            "text": "that the plate was left in the incubator too long",
+            "feedback": "Time does not change what grows into what."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Whose shape is it, if it is not the cell line’s?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A colony of another shape is a stranger, and a batch with a stranger in it is lost.",
+        "difficulty": 2.9
+      }
+    },
+    {
+      "id": "antigen",
+      "type": "text",
+      "title": "What is in the vial",
+      "body": "The piece that is shown is called the antigen, and “the active ingredient in all vaccines is an antigen”. It may be a whole germ that has been killed or weakened. It may be one protein off its surface. In a newer kind it is the instruction a cell needs to make that protein itself. What the body sees in the end is the same: a shape that does not belong.",
+      "sources": ["cdc-vaccines"]
+    },
+    {
+      "id": "immune",
+      "type": "image",
+      "title": "What happens after the shot",
+      "image": {
+        "src": "media/immune.svg",
+        "alt": "Five steps in order: the vaccine is given, the antigen is seen, antibodies are made, memory is kept, and weeks later the person is protected."
+      },
+      "body": "White blood cells meet the antigen and begin to answer it. Among the answers are antibodies, which the agency describes as “proteins produced by white blood cells to identify and neutralize foreign substances”. Making them takes time, which is why a vaccine given on the day of a trip is given too late: immunity can take weeks to develop.",
+      "sources": ["cdc-vaccines"]
+    },
+    {
+      "id": "memory",
+      "type": "text",
+      "title": "Why it lasts",
+      "body": "The useful part comes last. After the answer dies down, the body keeps the lesson. Meeting the real germ later, it recognizes the shape and answers in hours instead of weeks, often before the person feels anything. For some vaccines “the resulting protection can last a lifetime”. A live weakened vaccine copies itself for a while and gives the longest lesson. A vaccine of one purified protein gives a smaller one, so such vaccines usually need several doses, and the protection they give fades and is restored with boosters.",
+      "sources": ["cdc-vaccines"]
+    },
+    {
+      "id": "made",
+      "type": "text",
+      "title": "Where it comes from",
+      "body": "Much of this is made in the tanks of the last lessons. A protein antigen is a biologic like any other: grown in cells, harvested, purified and filled. Some vaccines are grown in eggs instead, and a newer kind is not grown at all but written as a strand of instructions and wrapped in fat. The rules that follow are the same, because what is in the vial has to be the same every time."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A traveler is offered a vaccine the day before a flight, and asks whether it will protect them on the trip. What is the honest answer? (The numbers are made up.)",
+      "work": [
+        "The body has to meet the antigen, answer it and build up antibodies.",
+        "That answer takes weeks, not hours.",
+        "So the vaccine is worth having, but it will not protect them for this trip."
+      ],
+      "answer": "Not for this trip. It is still worth having for the next one, and the traveler should ask what else protects them in the meantime."
+    },
+    {
+      "id": "try-vaccine",
+      "type": "check",
+      "title": "Think it through",
+      "item": {
+        "id": "what-antigen",
+        "type": "choice",
+        "skills": ["science.pharma.vaccines"],
+        "prompt": "What is the active ingredient of a vaccine?",
+        "options": [
+          {
+            "id": "a",
+            "text": "an antibody that the person’s body could not make for itself",
+            "feedback": "The body makes its own antibodies after the vaccine."
+          },
+          {
+            "id": "b",
+            "text": "an antigen, a piece or a likeness of the germ"
+          },
+          {
+            "id": "c",
+            "text": "a medicine that kills the germ wherever it is in the body",
+            "feedback": "That is an antibiotic or an antiviral."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does the body have to be shown?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The active ingredient in all vaccines is an antigen.",
+        "difficulty": 2.9,
+        "sources": ["cdc-vaccines"]
+      },
+      "others": [
+        {
+          "id": "why-weeks",
+          "type": "choice",
+          "skills": ["science.pharma.vaccines"],
+          "prompt": "Why is a vaccine given well before a trip and not on the day of it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "because the body needs weeks to build its answer"
+            },
+            {
+              "id": "b",
+              "text": "because the vaccine itself keeps working for only a few days",
+              "feedback": "It is not the vaccine that lasts, but the answer to it."
+            },
+            {
+              "id": "c",
+              "text": "because a vaccine cannot be given to anyone who is about to fly",
+              "feedback": "No rule says that."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "When are the antibodies ready?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Immunity can take weeks to develop after vaccination.",
+          "difficulty": 2.4,
+          "sources": ["cdc-vaccines"]
+        },
+        {
+          "id": "memory-why",
+          "type": "choice",
+          "skills": ["science.pharma.vaccines"],
+          "prompt": "Why is the answer to the real germ faster than the answer to the vaccine was?",
+          "options": [
+            {
+              "id": "a",
+              "text": "because the germ itself is weaker than the antigen in the vial",
+              "feedback": "It is usually stronger."
+            },
+            {
+              "id": "b",
+              "text": "because the antibodies made after the vaccine are still in the blood years later",
+              "feedback": "Some fade; the lasting part is the memory."
+            },
+            {
+              "id": "c",
+              "text": "because the body kept what it learned and recognizes the shape at once"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is left behind after the first answer?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The lesson is remembered, so the second answer takes hours instead of weeks.",
+          "difficulty": 3.4,
+          "sources": ["cdc-vaccines"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “From broth to vial”. Getting one protein out of everything else."
+    }
+  ]
+}

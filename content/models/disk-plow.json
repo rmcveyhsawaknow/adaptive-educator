@@ -1,0 +1,210 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "disk-plow",
+  "name": "Disk plow on the prairie",
+  "kind": "machine",
+  "summary": "A block of dry grassland on the Great Plains and a one-way disk plow of the 1920s. Cut the ground open to see the roots that hold the soil, and what is left after the plow and the wind.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the strip of grass in front, with the ground below it"
+  },
+  "groups": [
+    {
+      "id": "plow",
+      "name": "The plow"
+    },
+    {
+      "id": "prairie",
+      "name": "The prairie"
+    },
+    {
+      "id": "field",
+      "name": "The field"
+    }
+  ],
+  "parts": [
+    {
+      "id": "disks",
+      "name": "Steel disks",
+      "about": "Six round, hollow blades on one shaft. All of them stand at the same angle, and this gave the one-way plow its name. They cut the ground and turn it over.",
+      "layer": "outside",
+      "group": "plow",
+      "sources": ["kansas-plow"]
+    },
+    {
+      "id": "frame",
+      "name": "Frame and wheels",
+      "about": "A red steel frame holds the disks. Wheels keep them at the right depth. A tractor pulls at the ring in front.",
+      "layer": "outside",
+      "group": "plow"
+    },
+    {
+      "id": "grass",
+      "name": "Prairie grass",
+      "about": "Short, dense grass that can rest through dry times. It covers the ground, so the wind can’t reach the soil.",
+      "layer": "inside",
+      "group": "prairie",
+      "sources": ["usda-grass"],
+      "cut": true
+    },
+    {
+      "id": "sod",
+      "name": "Sod",
+      "about": "The dark top layer. A thick net of roots holds the soil together.",
+      "layer": "shell",
+      "group": "prairie",
+      "sources": ["usda-grass"]
+    },
+    {
+      "id": "roots",
+      "name": "Roots",
+      "about": "Thin, tough roots. Those of buffalo grass can go down four to six feet. Most of them are near the top.",
+      "layer": "inside",
+      "group": "prairie",
+      "sources": ["usda-grass"],
+      "cut": true
+    },
+    {
+      "id": "ground",
+      "name": "Ground below",
+      "about": "Lighter, dry soil under the sod.",
+      "layer": "shell",
+      "group": "prairie"
+    },
+    {
+      "id": "loose",
+      "name": "Loose soil",
+      "about": "Soil after the plow. When it was plowed again and again, it turned into a fine powder.",
+      "layer": "outside",
+      "group": "field",
+      "sources": ["kansas-plow"]
+    },
+    {
+      "id": "dust",
+      "name": "Dust",
+      "about": "The finest soil, carried away by the wind.",
+      "layer": "outside",
+      "group": "field",
+      "sources": ["kansas-plow"]
+    },
+    {
+      "id": "cover",
+      "name": "Stalks and new plants",
+      "about": "Old stalks of the last harvest that were left on the field, and young plants between them.",
+      "layer": "outside",
+      "group": "field",
+      "sources": ["kansas-angell"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "prairie",
+      "name": "Grass and roots",
+      "body": "Short grass covers the plains. Below it, roots hold the soil like a net. This grass has lived through many dry years.",
+      "parts": ["grass", "sod", "roots", "ground"],
+      "at": 0.06,
+      "sources": ["usda-grass"]
+    },
+    {
+      "id": "plow",
+      "name": "The plow turns the sod",
+      "body": "A tractor pulls the plow. The disks roll, cut the sod and turn it over. The net of roots is broken. One plow like this could do the work faster than older ones.",
+      "parts": ["disks", "frame", "loose", "sod", "roots", "grass"],
+      "at": 0.285,
+      "sources": ["kansas-plow"]
+    },
+    {
+      "id": "bare",
+      "name": "Bare, loose soil",
+      "body": "The strip is ready for wheat. As long as rain comes, wheat grows and covers the soil. Some fields were plowed many times. Then the top became a fine powder.",
+      "parts": ["loose", "sod", "roots", "grass", "ground"],
+      "at": 0.47,
+      "sources": ["kansas-plow"]
+    },
+    {
+      "id": "wind",
+      "name": "Drought and wind",
+      "body": "No rain falls, and no wheat grows. The wind picks up the loose soil. Look at the grass beside it: there, the soil stays.",
+      "parts": ["dust", "loose", "sod", "grass", "ground"],
+      "at": 0.66,
+      "sources": ["kansas-plow"]
+    },
+    {
+      "id": "cover",
+      "name": "Something covers the soil again",
+      "body": "Old stalks and new plants break the wind and hold the soil. But what the wind took is gone. The strip is lower than the grass beside it.",
+      "parts": ["cover", "loose", "sod", "grass", "ground"],
+      "at": 0.89,
+      "sources": ["kansas-angell", "drought-center"]
+    }
+  ],
+  "speed": {
+    "from": 0.06,
+    "to": 0.06
+  },
+  "facts": [
+    {
+      "text": "Charles Angell of Plains, Kansas, built close to 500 of these plows on his farm in the 1920s. Then he sold the rights to a company.",
+      "sources": ["kansas-plow"]
+    },
+    {
+      "text": "The same plow could also help the soil: used with care, it left stalks on the field, and these slowed the wind.",
+      "sources": ["kansas-angell"]
+    }
+  ],
+  "simplifies": [
+    "Plow, grass and roots are not drawn to the same scale. A real plow was about 10 feet wide, and the grass was only 4 to 6 inches high.",
+    "The red paint was chosen for this model, so that you can see the frame well.",
+    "The tractor is left out.",
+    "Here, one trip of the plow makes the soil loose. In real life, it took many trips and several dry years.",
+    "The model shows one strip. In the 1920s, millions of acres were plowed.",
+    "It shows that plowed soil can blow away. It does not show how much of the Dust Bowl came from plowing and how much from drought. Historians disagree about that."
+  ],
+  "sources": [
+    {
+      "id": "kansas-plow",
+      "title": "Angell plow",
+      "publisher": "Kansas Historical Society, Kansapedia",
+      "url": "https://www.kansashistory.gov/kansapedia/angell-plow/10136",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Angell's idea was to set all the plow's discs at the same vertical angle.",
+        "Their frequent use left a finely-pulverized surface layer that was extremely vulnerable to the wind."
+      ]
+    },
+    {
+      "id": "kansas-angell",
+      "title": "Charles Angell, Sr.",
+      "publisher": "Kansas Historical Society, Kansapedia",
+      "url": "https://www.kansashistory.gov/kansapedia/charles-angell-sr/11967",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "the stubble served as a mulch which helped conserve precious moisture and reduced erosion"
+      ]
+    },
+    {
+      "id": "usda-grass",
+      "title": "Plant guide: buffalograss",
+      "publisher": "US Department of Agriculture, Natural Resources Conservation Service",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_boda2.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["forms a dense sod that impedes soil erosion"]
+    },
+    {
+      "id": "drought-center",
+      "title": "The Dust Bowl",
+      "publisher": "National Drought Mitigation Center, University of Nebraska",
+      "url": "https://drought.unl.edu/dustbowl/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "demonstration projects were carried out to show the benefits of practices such as terracing and contouring"
+      ]
+    }
+  ]
+}

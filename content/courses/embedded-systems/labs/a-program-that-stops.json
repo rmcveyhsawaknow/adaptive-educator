@@ -1,0 +1,590 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-program-that-stops",
+  "minutes": 40,
+  "title": "A program that stops",
+  "summary": "Program a microcontroller to fill a tank. Then make it safe against a broken wire and a stop button.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "engineering.computer.pins-timers",
+    "engineering.computer.sensors-loads",
+    "engineering.computer.real-time"
+  ],
+  "difficulty": 3.2,
+  "sources": ["ma", "motor", "robust", "press"],
+  "goal": "You program the microcontroller in the control bay. It fills three tanks. The model of a board is on its own stand. Do parts 1 to 5 in order.\n\n1. *The model.* Cut it open. Look closely at the part that switches the large current. Stop at the step in which a hanging program is restarted. Set the value for the output pin so that a motor of 12 V gets 8 V on average.\n2. *On paper.* Pin A0 reads 205 for an empty tank, and 1,023 for a full one of 100 cm. Set on the two number lines what it reads at 45 cm and at 65 cm.\n3. *Fill the tank.* Line 1 runs the pump (D9) at full power, 255, below 45 cm. Line 2 switches it off above 65 cm. Place them, let the microcontroller control tank A, and start its trial. Read with the data logger how often the pump starts.\n4. *A wire breaks.* In tank B, the wire of the level sensor breaks during the trial. Start it, and look at the end. A broken wire reads 0, and no level reads below 205. So line 3 switches the pump off, and line 4 lights the alarm lamp (D10) with 255, whenever A0 reads below 100. Place them, and look again.\n5. *Stop.* In tank C, someone presses the stop button. Start it, and look at the end. Then line 5 switches the pump off when D4 reads above 0. Place it last, and look again. On a real machine, a line of a program must not be the only guard.",
+  "materials": [
+    {
+      "id": "hall-board",
+      "name": "Model of a microcontroller board",
+      "equipment": "study-model",
+      "model": "controller-board"
+    },
+    {
+      "id": "logger",
+      "name": "Data logger",
+      "equipment": "data-logger"
+    },
+    {
+      "id": "brain",
+      "name": "Microcontroller",
+      "equipment": "microcontroller"
+    },
+    {
+      "id": "line-1",
+      "name": "Program line 1",
+      "equipment": "program-line"
+    },
+    {
+      "id": "line-2",
+      "name": "Program line 2",
+      "equipment": "program-line"
+    },
+    {
+      "id": "line-3",
+      "name": "Program line 3",
+      "equipment": "program-line"
+    },
+    {
+      "id": "line-4",
+      "name": "Program line 4",
+      "equipment": "program-line"
+    },
+    {
+      "id": "line-5",
+      "name": "Program line 5",
+      "equipment": "program-line"
+    },
+    {
+      "id": "tank-a",
+      "name": "Tank A",
+      "equipment": "tank-rig"
+    },
+    {
+      "id": "tank-b",
+      "name": "Tank B",
+      "equipment": "tank-rig",
+      "values": {
+        "wire-breaks-at": 250
+      }
+    },
+    {
+      "id": "tank-c",
+      "name": "Tank C",
+      "equipment": "tank-rig",
+      "values": {
+        "stop-at": 150
+      }
+    },
+    {
+      "id": "low-line",
+      "name": "Line for the reading at 45 cm",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 1023,
+        "step": 1,
+        "start": 0,
+        "label-every": 100
+      }
+    },
+    {
+      "id": "high-line",
+      "name": "Line for the reading at 65 cm",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 1023,
+        "step": 1,
+        "start": 0,
+        "label-every": 100
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "model",
+      "title": "The model",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Go to the stand, and cut the model open.",
+          "action": "set",
+          "target": "hall-board",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of the settings of the model.",
+          "feedback": "Choose the view “cutaway”."
+        },
+        {
+          "id": "find-switch",
+          "instruction": "Look closely at the part that switches the large current for the motor.",
+          "action": "inspect",
+          "target": "hall-board-transistor",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It has a metal tab, and stands at the end of the wire from the output pin.",
+          "feedback": "It stands at the lower right, between the chip and the motor.",
+          "find": true
+        },
+        {
+          "id": "stop-dog",
+          "instruction": "Stop at the step in which a hanging program is restarted.",
+          "action": "set",
+          "target": "hall-board",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 6
+          },
+          "hint": "The motor stands still in this step.",
+          "feedback": "Look for the red block that is lit."
+        },
+        {
+          "id": "eight-volts",
+          "instruction": "Set the value for the output pin so that a motor of 12 V gets 8 V on average.",
+          "action": "set",
+          "target": "hall-board",
+          "check": {
+            "type": "range",
+            "property": "output-value",
+            "min": 170,
+            "max": 170
+          },
+          "hint": "Which share of 255 is it?",
+          "feedback": "8 of 12 V is two thirds. Take two thirds of 255."
+        }
+      ]
+    },
+    {
+      "id": "paper",
+      "title": "On paper",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "say-low",
+          "instruction": "Pin A0 reads 205 for an empty tank, and 1,023 for a full one of 100 cm. What does it read at 45 cm? Set it on the number line.",
+          "action": "set",
+          "target": "low-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 568,
+            "max": 578
+          },
+          "hint": "Between empty and full, there are 818 steps.",
+          "feedback": "205 + 0.45 × 818 is about 573."
+        },
+        {
+          "id": "say-high",
+          "instruction": "What does it read at 65 cm? Set it on the other number line.",
+          "action": "set",
+          "target": "high-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 732,
+            "max": 742
+          },
+          "hint": "Go up from 205 again.",
+          "feedback": "205 + 0.65 × 818 is about 737."
+        }
+      ]
+    },
+    {
+      "id": "fill",
+      "title": "Fill the tank",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "low-reading",
+          "instruction": "Line 1 says: if A0 reads below the number for 45 cm, run the pump. Set this number on line 1.",
+          "action": "set",
+          "target": "line-1",
+          "check": {
+            "type": "range",
+            "property": "reading",
+            "min": 568,
+            "max": 578
+          },
+          "hint": "You have just worked it out. It was about 573.",
+          "feedback": "It must be the reading at 45 cm, about 573."
+        },
+        {
+          "id": "full-power",
+          "instruction": "Let line 1 set the pump to full power, 255.",
+          "action": "set",
+          "target": "line-1",
+          "check": {
+            "type": "range",
+            "property": "value",
+            "min": 255,
+            "max": 255
+          },
+          "hint": "The value of the output goes from 0 to 255.",
+          "feedback": "Full power is 255."
+        },
+        {
+          "id": "put-1",
+          "instruction": "Place line 1 on the microcontroller.",
+          "action": "place",
+          "target": "line-1",
+          "to": "brain",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The microcontroller takes the lines in the order in which you place them.",
+          "feedback": "The line belongs on the microcontroller."
+        },
+        {
+          "id": "when-above",
+          "instruction": "Line 2 switches the pump off when the tank is full enough. Let it act when the pin reads *above* its number.",
+          "action": "set",
+          "target": "line-2",
+          "check": {
+            "type": "equals",
+            "property": "when",
+            "value": "above"
+          },
+          "hint": "The side is a setting of the line.",
+          "feedback": "Choose “above”."
+        },
+        {
+          "id": "high-reading",
+          "instruction": "Set the number of line 2 to the reading at 65 cm. Its value is 0 already, so the pump goes off.",
+          "action": "set",
+          "target": "line-2",
+          "check": {
+            "type": "range",
+            "property": "reading",
+            "min": 732,
+            "max": 742
+          },
+          "hint": "You have worked it out. It was about 737.",
+          "feedback": "It must be the reading at 65 cm, about 737."
+        },
+        {
+          "id": "put-2",
+          "instruction": "Place line 2 below line 1.",
+          "action": "place",
+          "target": "line-2",
+          "to": "brain",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The microcontroller takes the lines in the order in which you place them.",
+          "feedback": "The line belongs on the microcontroller."
+        },
+        {
+          "id": "join-a",
+          "instruction": "Let the microcontroller control tank A.",
+          "action": "set",
+          "target": "tank-a",
+          "check": {
+            "type": "equals",
+            "property": "controlled-by",
+            "value": "microcontroller"
+          },
+          "hint": "The control is a setting of the tank.",
+          "feedback": "Choose “microcontroller”."
+        },
+        {
+          "id": "run-a",
+          "instruction": "Start the trial of tank A.",
+          "action": "switch-on",
+          "target": "tank-a",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The trial is a switch of the tank."
+        },
+        {
+          "id": "read-a",
+          "instruction": "Read tank A with the data logger. How often did the pump start in the 400 seconds?",
+          "action": "measure",
+          "target": "tank-a",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "starts",
+            "min": 6,
+            "max": 6
+          },
+          "hint": "Take the data logger to it.",
+          "feedback": "It must be 6 starts. Check both lines: below 573 set 255, above 737 set 0."
+        }
+      ]
+    },
+    {
+      "id": "broken",
+      "title": "A wire breaks",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "join-b",
+          "instruction": "Let the microcontroller control tank B.",
+          "action": "set",
+          "target": "tank-b",
+          "check": {
+            "type": "equals",
+            "property": "controlled-by",
+            "value": "microcontroller"
+          },
+          "hint": "The control is a setting of the tank.",
+          "feedback": "Choose “microcontroller”."
+        },
+        {
+          "id": "run-b",
+          "instruction": "Start the trial of tank B. During the trial, the wire of its sensor breaks.",
+          "action": "switch-on",
+          "target": "tank-b",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The trial is a switch of the tank."
+        },
+        {
+          "id": "see-flood",
+          "instruction": "Look closely at tank B. What happened to the water?",
+          "action": "inspect",
+          "target": "tank-b",
+          "check": {
+            "type": "equals",
+            "property": "overflows",
+            "value": true
+          },
+          "hint": "A broken wire reads 0. What does line 1 say to that?",
+          "feedback": "The tank must run over with only lines 1 and 2."
+        },
+        {
+          "id": "fault-pump",
+          "instruction": "A broken wire reads 0, and no level reads below 205. Line 3 switches the pump off then. Set its number to 100.",
+          "action": "set",
+          "target": "line-3",
+          "check": {
+            "type": "range",
+            "property": "reading",
+            "min": 100,
+            "max": 100
+          },
+          "hint": "The number is a setting of the line.",
+          "feedback": "Line 3 must act below 100."
+        },
+        {
+          "id": "put-3",
+          "instruction": "Place line 3 below the others.",
+          "action": "place",
+          "target": "line-3",
+          "to": "brain",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The microcontroller takes the lines in the order in which you place them.",
+          "feedback": "The line belongs on the microcontroller."
+        },
+        {
+          "id": "fault-lamp",
+          "instruction": "Line 4 calls for help. It acts below 100, too. Set its number.",
+          "action": "set",
+          "target": "line-4",
+          "check": {
+            "type": "range",
+            "property": "reading",
+            "min": 100,
+            "max": 100
+          },
+          "hint": "Use the same number as in line 3.",
+          "feedback": "Line 4 must act below 100."
+        },
+        {
+          "id": "lamp-out",
+          "instruction": "Let line 4 set the alarm lamp, pin D10.",
+          "action": "set",
+          "target": "line-4",
+          "check": {
+            "type": "equals",
+            "property": "output",
+            "value": "lamp"
+          },
+          "hint": "The output is a setting of the line.",
+          "feedback": "Choose D10, the alarm lamp."
+        },
+        {
+          "id": "lamp-on",
+          "instruction": "Let line 4 light the lamp, with the value 255.",
+          "action": "set",
+          "target": "line-4",
+          "check": {
+            "type": "range",
+            "property": "value",
+            "min": 255,
+            "max": 255
+          },
+          "hint": "Any value above 0 lights it. Take 255.",
+          "feedback": "Set the value to 255."
+        },
+        {
+          "id": "put-4",
+          "instruction": "Place line 4 below the others.",
+          "action": "place",
+          "target": "line-4",
+          "to": "brain",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The microcontroller takes the lines in the order in which you place them.",
+          "feedback": "The line belongs on the microcontroller."
+        },
+        {
+          "id": "see-lamp",
+          "instruction": "The trial ran again with the new program. Look closely at tank B. Is the alarm lamp lit at the end?",
+          "action": "inspect",
+          "target": "tank-b",
+          "check": {
+            "type": "equals",
+            "property": "lamp-at-end",
+            "value": true
+          },
+          "hint": "The lamp must be lit, and the pump must be off.",
+          "feedback": "Check lines 3 and 4: both act below 100."
+        }
+      ]
+    },
+    {
+      "id": "stop",
+      "title": "Stop",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "join-c",
+          "instruction": "Let the microcontroller control tank C.",
+          "action": "set",
+          "target": "tank-c",
+          "check": {
+            "type": "equals",
+            "property": "controlled-by",
+            "value": "microcontroller"
+          },
+          "hint": "The control is a setting of the tank.",
+          "feedback": "Choose “microcontroller”."
+        },
+        {
+          "id": "run-c",
+          "instruction": "Start the trial of tank C. Someone presses the stop button during the trial.",
+          "action": "switch-on",
+          "target": "tank-c",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The trial is a switch of the tank."
+        },
+        {
+          "id": "see-pumping",
+          "instruction": "Look closely at tank C. The button was pressed. Is the pump at rest at the end?",
+          "action": "inspect",
+          "target": "tank-c",
+          "check": {
+            "type": "range",
+            "property": "pump-at-end",
+            "min": 50,
+            "max": 100
+          },
+          "hint": "No line of your program reads the button.",
+          "feedback": "Without a line for the button, the pump goes on."
+        },
+        {
+          "id": "stop-pin",
+          "instruction": "Line 5 reads the stop button. Choose its pin, D4.",
+          "action": "set",
+          "target": "line-5",
+          "check": {
+            "type": "equals",
+            "property": "pin",
+            "value": "stop-button"
+          },
+          "hint": "The pin is a setting of the line.",
+          "feedback": "Choose D4, the stop button."
+        },
+        {
+          "id": "stop-side",
+          "instruction": "Let line 5 act when the pin reads *above* its number.",
+          "action": "set",
+          "target": "line-5",
+          "check": {
+            "type": "equals",
+            "property": "when",
+            "value": "above"
+          },
+          "hint": "D4 reads 1 once the button has been pressed.",
+          "feedback": "Choose “above”."
+        },
+        {
+          "id": "stop-reading",
+          "instruction": "Set the number of line 5 to 0. Its value is 0 already, so the pump goes off.",
+          "action": "set",
+          "target": "line-5",
+          "check": {
+            "type": "range",
+            "property": "reading",
+            "min": 0,
+            "max": 0
+          },
+          "hint": "1 is above 0.",
+          "feedback": "The number must be 0."
+        },
+        {
+          "id": "put-5",
+          "instruction": "Place line 5 at the very end. It has the last word.",
+          "action": "place",
+          "target": "line-5",
+          "to": "brain",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The microcontroller takes the lines in the order in which you place them.",
+          "feedback": "The line belongs on the microcontroller."
+        },
+        {
+          "id": "see-rest",
+          "instruction": "Look closely at tank C once more. After the stop, the pump must not start again.",
+          "action": "inspect",
+          "target": "tank-c",
+          "check": {
+            "type": "range",
+            "property": "starts",
+            "min": 1,
+            "max": 3
+          },
+          "hint": "The page of the tank tells how often the pump has started. After the stop, it must not start again.",
+          "feedback": "Check line 5: if D4 reads above 0, set D9 to 0. It must be the last line."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 40,
+    "passScore": 0.7
+  }
+}

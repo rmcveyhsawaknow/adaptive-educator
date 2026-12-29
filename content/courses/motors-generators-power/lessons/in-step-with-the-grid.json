@@ -1,0 +1,447 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "in-step-with-the-grid",
+  "title": "In step with the grid",
+  "summary": "See how a generator works with the grid, and find the speed, the current and the heat of your station.",
+  "skills": ["engineering.electrical.motors-generators", "engineering.electrical.three-phase"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 25,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-torque",
+        "type": "numeric",
+        "skills": ["engineering.electrical.motors-generators"],
+        "prompt": "A motor gives 11 kW at 1,160 turns a minute. How many newton-meters is its torque? Round to whole newton-meters.",
+        "answer": 91,
+        "unit": "N·m",
+        "hints": [
+          {
+            "text": "Torque is power divided by $\\omega$.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\omega = 121.5$ rad/s. $11{,}000 \\div 121.5 = 91$ N·m.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 9.5,
+            "feedback": "You used turns a minute instead of radians a second."
+          },
+          {
+            "answer": 569,
+            "feedback": "You used turns a second. One turn is $2\\pi$ radians."
+          }
+        ],
+        "tolerance": 1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The same rhythm",
+      "body": "From the Atlantic coast to the foot of the Rockies, nearly every large generator turns in the same rhythm. Not nearly the same: exactly, day and night, for years. (Most of Texas, and Québec, have their own.) No boss gives the beat. If one machine tries to run ahead, the others hold it back. What ties them together?",
+      "sources": ["grid"]
+    },
+    {
+      "id": "sync-machine",
+      "type": "text",
+      "title": "A magnet that locks on",
+      "body": "Large generators are not induction machines. Their rotor is a strong magnet, made by a *direct* current in its coils. This is a **synchronous machine**. The magnet locks onto the turning field of the stator, like two gears. So it has no slip at all. Its speed is just $120 f \\div p$. Water turbines turn slowly, so their generators have many poles.\n\nThe same machine is a motor and a generator. If the shaft pulls it a bit ahead of the field, power flows out to the grid. If the shaft holds it back a bit, power flows in.",
+      "sources": ["pjm", "navsea", "nrcgen"]
+    },
+    {
+      "id": "try-poles",
+      "type": "check",
+      "title": "Count the poles",
+      "item": {
+        "id": "poles-find",
+        "type": "numeric",
+        "skills": ["engineering.electrical.motors-generators"],
+        "prompt": "A slow water turbine turns 150 times a minute. Its generator must give 60 Hz. How many poles does it need?",
+        "answer": 48,
+        "hints": [
+          {
+            "text": "Solve the formula for $p$.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$p = 120 \\times 60 \\div 150 = 48$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 24,
+            "feedback": "These are pairs of poles."
+          },
+          {
+            "answer": 2.5,
+            "feedback": "You divided the speed by the frequency. Use 120 × 60 ÷ 150."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "poles-speed",
+          "type": "numeric",
+          "skills": ["engineering.electrical.motors-generators"],
+          "prompt": "A generator has 24 poles, and gives 60 Hz. How many turns a minute does it make?",
+          "answer": 300,
+          "unit": "turns a minute",
+          "hints": [
+            {
+              "text": "A synchronous machine has no slip.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$120 \\times 60 \\div 24 = 300$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 150,
+              "feedback": "You counted 24 *pairs* of poles."
+            },
+            {
+              "answer": 600,
+              "feedback": "The factor is 120, not 240."
+            }
+          ]
+        },
+        {
+          "id": "poles-abroad",
+          "type": "numeric",
+          "skills": ["engineering.electrical.motors-generators"],
+          "prompt": "A generator with 14 poles was built for 60 Hz. It is moved to a country with 50 Hz. By how many turns a minute must it now turn more slowly? Round to whole turns.",
+          "answer": 86,
+          "unit": "turns a minute",
+          "hints": [
+            {
+              "text": "Work out both speeds.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$7200 \\div 14 = 514.3$. $6000 \\div 14 = 428.6$. The difference is 86.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 429,
+              "feedback": "This is the new speed."
+            },
+            {
+              "answer": 514,
+              "feedback": "This is the old speed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "join",
+      "type": "text",
+      "title": "Joining the grid",
+      "body": "Before a generator joins the grid, four things must fit: the voltage, the frequency, the order of the phases, and the moment of the peaks. Then the switch closes, and nobody feels a jolt. If they do not fit, a huge current flows and jerks the rotor into step. This strains the coils and the rotor, and can damage them.\n\nOnce it is joined, two handles are left. *More water* pushes harder on the shaft. The speed stays, but more power flows out. *More direct current* in the rotor makes a stronger magnet. This changes the voltage and the reactive power, not the true power.",
+      "sources": ["pjm", "nrcgen"]
+    },
+    {
+      "id": "try-join",
+      "type": "check",
+      "title": "On the grid",
+      "item": {
+        "id": "join-water",
+        "type": "choice",
+        "skills": ["engineering.electrical.motors-generators"],
+        "prompt": "A generator is joined to a large grid. The operator opens the water gates a bit more. What happens?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It gives more power, at the same speed."
+          },
+          {
+            "id": "b",
+            "text": "It turns faster, at the same power.",
+            "feedback": "The grid holds it in step."
+          },
+          {
+            "id": "c",
+            "text": "It turns faster, and gives more power.",
+            "feedback": "The grid holds it in step, so the speed can’t rise."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who sets the speed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The rotor pulls a tiny bit further ahead of the field, and more power flows out. The speed is set by the grid.",
+        "difficulty": 3.2,
+        "sources": ["pjm"]
+      },
+      "others": [
+        {
+          "id": "join-check",
+          "type": "choice",
+          "skills": ["engineering.electrical.motors-generators"],
+          "prompt": "A generator is about to join the grid. Its voltage and frequency are right, and so is the order of the phases. What else must fit?",
+          "options": [
+            {
+              "id": "a",
+              "text": "its power",
+              "feedback": "It gives no power yet. This comes after it has joined."
+            },
+            {
+              "id": "b",
+              "text": "the moment at which its phases peak"
+            },
+            {
+              "id": "c",
+              "text": "the number of its poles",
+              "feedback": "Machines with different numbers of poles can share one grid."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Four things must fit. Which one is missing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If its peaks come at another moment, a huge current jerks the rotor into step.",
+          "difficulty": 2.7,
+          "sources": ["pjm"]
+        },
+        {
+          "id": "join-lost",
+          "type": "numeric",
+          "skills": ["engineering.electrical.motors-generators"],
+          "prompt": "The rotor of a generator stores 240 MJ while it turns in step. Suddenly, the line to the grid is cut, but the water still pushes with 52.2 MW. After how many seconds does it turn 1.2 times as fast? The energy goes with the square of the speed. Round to one decimal place.",
+          "answer": 2,
+          "unit": "s",
+          "hints": [
+            {
+              "text": "How much more energy does the rotor store at 1.2 times the speed?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At 1.2 times the speed, it stores $240 \\times 1.44 = 345.6$ MJ. It must take up 105.6 MJ. $105.6 \\div 52.2 = 2.0$ s.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 6.6,
+              "feedback": "This is the time for all of the 345.6 MJ. It stores 240 MJ already."
+            },
+            {
+              "answer": 0.9,
+              "feedback": "The energy goes with the *square* of the speed."
+            }
+          ],
+          "tolerance": 0.05
+        }
+      ]
+    },
+    {
+      "id": "chain-pic",
+      "type": "image",
+      "title": "Your station",
+      "image": {
+        "src": "media/chain.svg",
+        "alt": "Power of the station, step by step. Water 58.0 MW, 90% of it on the shaft: 52.2. 98% of that from the generator: 51.1. 99.5% of that to the grid: 50.9 MW."
+      },
+      "body": "Now your made-up power station. “Pipes, pumps and turbines” hands you 52.2 MW on the shaft. The machine has 20 poles. So on a 60 Hz grid, it turns $7200 \\div 20$ = *360* times a minute, both as a generator and as a motor.\n\nThe generator makes 13.8 kV, and a transformer turns this into 138 kV for the long line. The turning rotor stores so much energy that the full push of the water would need *9.2 s* to bring it up to speed from rest. This is its **machine starting time**."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The rotor of your station has a moment of inertia of 338,000 kg·m². From rest, the turbine pushes it with the torque that gives 52.2 MW at full speed. How long does it take to reach 360 turns a minute?",
+      "work": [
+        "$\\omega = 2\\pi \\times 360 \\div 60 = 37.7$ rad/s.",
+        "$T = 52{,}200{,}000 \\div 37.7 = 1{,}385{,}000$ N·m.",
+        "It speeds up by $1{,}385{,}000 \\div 338{,}000 = 4.1$ rad/s each second.",
+        "$37.7 \\div 4.1 = 9.2$ s."
+      ],
+      "answer": "9.2 s. This is the machine starting time. A long time means a calm machine: when the load changes suddenly, its speed changes slowly."
+    },
+    {
+      "id": "station-check",
+      "type": "check",
+      "title": "Check the current",
+      "item": {
+        "id": "station-current",
+        "type": "numeric",
+        "skills": ["engineering.electrical.three-phase"],
+        "prompt": "While it makes power, your generator gives 51.1 MW at 13.8 kV, with a power factor of 0.90. How many amperes flow in each of its three wires? Round to whole amperes.",
+        "answer": 2375,
+        "unit": "A",
+        "hints": [
+          {
+            "text": "Solve the formula for $I$.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$51{,}100{,}000 \\div (1.732 \\times 13{,}800 \\times 0.90) = 2{,}375$ A.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 4114,
+            "feedback": "You left out the $\\sqrt{3}$."
+          },
+          {
+            "answer": 2138,
+            "feedback": "You left out the power factor."
+          }
+        ],
+        "tolerance": 8
+      },
+      "others": [
+        {
+          "id": "station-apparent",
+          "type": "numeric",
+          "skills": ["engineering.electrical.three-phase"],
+          "prompt": "Your generator gives 51.1 MW, with a power factor of 0.90. How large is its apparent power, in megavolt-amperes? Round to one decimal place.",
+          "answer": 56.8,
+          "unit": "MVA",
+          "hints": [
+            {
+              "text": "The true power is the apparent power times the power factor.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$51.1 \\div 0.90 = 56.8$ MVA. It is built for 60 MVA, so there is a bit to spare.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 46,
+              "feedback": "The apparent power is larger than the true power, not smaller."
+            }
+          ],
+          "tolerance": 0.1
+        },
+        {
+          "id": "station-line",
+          "type": "numeric",
+          "skills": ["engineering.electrical.three-phase"],
+          "prompt": "While it pumps, your station takes 54.2 MW from the 138 kV line, with a power factor of 0.90. By how many amperes would the current in each wire fall if more direct current in the rotor brought the power factor to 1? Round to whole amperes.",
+          "answer": 25,
+          "unit": "A",
+          "hints": [
+            {
+              "text": "Work out the current for both power factors.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With 0.90: $54{,}200{,}000 \\div (1.732 \\times 138{,}000 \\times 0.90) = 252$ A. With 1: 227 A. The difference is 25 A.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 252,
+              "feedback": "This is the current with 0.90."
+            },
+            {
+              "answer": 227,
+              "feedback": "This is the current with 1."
+            }
+          ],
+          "tolerance": 1
+        }
+      ]
+    },
+    {
+      "id": "heat-check",
+      "type": "check",
+      "title": "Check the heat",
+      "item": {
+        "id": "station-heat",
+        "type": "numeric",
+        "skills": ["engineering.electrical.motors-generators"],
+        "prompt": "While it pumps, your motor gives 52.8 MW to the shaft, with an efficiency of 98%. How many megawatts of heat does it make? Round to two decimal places.",
+        "answer": 1.08,
+        "unit": "MW",
+        "hints": [
+          {
+            "text": "First find what it takes from the grid.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It takes $52.8 \\div 0.98 = 53.88$ MW. $53.88 - 52.8 = 1.08$ MW.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 53.88,
+            "feedback": "This is what it takes. Now take off what it gives."
+          },
+          {
+            "answer": 1.06,
+            "feedback": "The 2% count from what goes *in*, not from what comes out."
+          }
+        ],
+        "tolerance": 0.01
+      },
+      "others": [
+        {
+          "id": "heat-gives",
+          "type": "numeric",
+          "skills": ["engineering.electrical.motors-generators"],
+          "prompt": "A generator gets 40 MW from its shaft, and gives 39.2 MW to the grid. How many megawatts turn into heat?",
+          "answer": 0.8,
+          "unit": "MW",
+          "hints": [
+            {
+              "text": "What goes in must come out somewhere.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$40 - 39.2 = 0.8$ MW.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 98,
+              "feedback": "This is the efficiency in percent."
+            },
+            {
+              "answer": 79.2,
+              "feedback": "Subtract. Do not add."
+            }
+          ]
+        },
+        {
+          "id": "heat-better",
+          "type": "numeric",
+          "skills": ["engineering.electrical.motors-generators"],
+          "prompt": "A better motor for your station would have 98.5% instead of 98%, and give the same 52.8 MW. How many megawatts of heat would it save? Round to two decimal places.",
+          "answer": 0.27,
+          "unit": "MW",
+          "hints": [
+            {
+              "text": "Work out the heat of both motors.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With 98%: 1.08 MW. With 98.5%: $52.8 \\div 0.985 - 52.8 = 0.80$ MW. It saves 0.27 MW, a quarter of the heat.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 0.8,
+              "feedback": "This is the heat of the better motor."
+            }
+          ],
+          "tolerance": 0.015
+        }
+      ]
+    },
+    {
+      "id": "others",
+      "type": "text",
+      "title": "Meets the other disciplines",
+      "body": "You received three things. The task, 50 MW for 6 hours, came from “Think like an engineer”. The current of 2,506 A while pumping, for which the windings are built, came from “Circuit analysis”. And the shaft power of 52.2 MW came from “Pipes, pumps and turbines”. You hand on:\n\n- *20 poles, so 360 turns a minute*, go to “Pipes, pumps and turbines” and to “Design a machine”.\n- *53.9 MW at a power factor of 0.9*, into the motor, go to “Circuit analysis”.\n- *1.08 MW of heat* go to “Heat and power”.\n- *9.2 s* of machine starting time go to “Signals and control”.\n- A rotor of *110 tonnes* goes to “Machines in motion”, which balances it, and to “Structures that stand”, whose crane must lift it.\n\nWe left out how such a heavy motor is started. In a real station, a drive or a small turbine brings it up to speed first."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you step up a voltage, load a motor until it gives up, and then let it run at just the speed that a conveyor belt needs."
+    }
+  ]
+}

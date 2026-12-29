@@ -1,0 +1,721 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "which-seed-is-edited",
+  "minutes": 40,
+  "title": "Which plant is edited?",
+  "summary": "Copy a piece of a gene from three plants, sort the copies on a gel, and find out which plant has the edit in both copies.",
+  "place": {
+    "bay": "dna"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "science.biology.copy-read-dna",
+    "science.biology.gene-editing",
+    "science.biology.inheritance"
+  ],
+  "difficulty": 2.4,
+  "goal": "A seed company edited a gene of rice. In the edited copies, a piece of the gene is missing. Without the edit, the PCR gives a piece of 700 base pairs. You have DNA from three plants, and a tube without DNA. All numbers are made up. This is a simulation. *Safety:* in a real lab, the power goes off and the leads come out before anyone opens a gel box.\n\n1. *Copy.* Put on the gloves. Put the four tubes into the thermal cycler. Each primer has 9 G or C and 11 A or T. Set the hot step to 95 °C. Work out the cool step, and the time at 72 °C for 700 letters. The enzyme needs a minute for 1,000 letters. Set 30 cycles. Switch the run on, and then off again.\n2. *Sort.* Put the ladder into the gel box first. Then add Plant A, Plant B, Plant C and No DNA, in this order. Set the gel to 1.5 %, 100 V and 60 minutes.\n3. *Read.* Measure the rungs 500 and 1,000 of the ladder with the data logger. Then measure the band of Plant C in lane 4. Set the line “Edited piece” to its length, and the line “Missing” to the number of base pairs that are gone.\n4. *Judge.* Measure lane 2, and both bands of lane 3. Put the card of each plant on the chart that fits, and the card “No DNA” on the one that tells what its lane shows. Set the time back to 0, so that the voltage is off. The company crosses Plant B with itself, and gets 400 seeds. Set the line “Both copies edited” to the number of seeds you expect.\n5. *The model.* Cut the model open. Set the step in which the primers find their place. Look closely at the primers. Then set the line “Copies” to what one piece gives after 6 rounds, at best.",
+  "materials": [
+    {
+      "id": "gloves",
+      "name": "Lab gloves",
+      "equipment": "lab-gloves"
+    },
+    {
+      "id": "logger",
+      "name": "Data logger",
+      "equipment": "data-logger"
+    },
+    {
+      "id": "cycler",
+      "name": "Thermal cycler",
+      "equipment": "thermal-cycler"
+    },
+    {
+      "id": "gel",
+      "name": "Gel box",
+      "equipment": "gel-box"
+    },
+    {
+      "id": "plant-a",
+      "name": "Plant A",
+      "equipment": "sample-tube",
+      "values": {
+        "melting": 58,
+        "size": 700
+      }
+    },
+    {
+      "id": "plant-b",
+      "name": "Plant B",
+      "equipment": "sample-tube",
+      "values": {
+        "melting": 58,
+        "size": 700,
+        "second-size": 500
+      }
+    },
+    {
+      "id": "plant-c",
+      "name": "Plant C",
+      "equipment": "sample-tube",
+      "values": {
+        "melting": 58,
+        "size": 500
+      }
+    },
+    {
+      "id": "no-dna",
+      "name": "No DNA",
+      "equipment": "sample-tube",
+      "values": {
+        "melting": 58,
+        "size": 700,
+        "template": 0
+      }
+    },
+    {
+      "id": "ladder",
+      "name": "DNA ladder",
+      "equipment": "dna-ladder"
+    },
+    {
+      "id": "size-line",
+      "name": "Line “Edited piece”",
+      "equipment": "number-line",
+      "values": {
+        "to": 1000,
+        "step": 10,
+        "label-every": 100
+      }
+    },
+    {
+      "id": "gone-line",
+      "name": "Line “Missing”",
+      "equipment": "number-line",
+      "values": {
+        "to": 500,
+        "step": 10,
+        "label-every": 100
+      }
+    },
+    {
+      "id": "seed-line",
+      "name": "Line “Both copies edited”",
+      "equipment": "number-line",
+      "values": {
+        "to": 400,
+        "step": 10,
+        "label-every": 100
+      }
+    },
+    {
+      "id": "copy-line",
+      "name": "Line “Copies”",
+      "equipment": "number-line",
+      "values": {
+        "to": 100,
+        "step": 1,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "is-none",
+      "name": "Chart “No copy edited”",
+      "equipment": "chart"
+    },
+    {
+      "id": "is-one",
+      "name": "Chart “One copy edited”",
+      "equipment": "chart"
+    },
+    {
+      "id": "is-both",
+      "name": "Chart “Both copies edited”",
+      "equipment": "chart"
+    },
+    {
+      "id": "card-a",
+      "name": "Card “Plant A”",
+      "equipment": "card"
+    },
+    {
+      "id": "card-b",
+      "name": "Card “Plant B”",
+      "equipment": "card"
+    },
+    {
+      "id": "card-c",
+      "name": "Card “Plant C”",
+      "equipment": "card"
+    },
+    {
+      "id": "card-empty",
+      "name": "Card “No DNA”",
+      "equipment": "card"
+    },
+    {
+      "id": "is-clean",
+      "name": "Chart “No stray DNA”",
+      "equipment": "chart"
+    },
+    {
+      "id": "is-stray",
+      "name": "Chart “Stray DNA got in”",
+      "equipment": "chart"
+    },
+    {
+      "id": "model",
+      "name": "DNA copier and gel box",
+      "equipment": "study-model",
+      "model": "dna-copier"
+    }
+  ],
+  "stages": [
+    {
+      "id": "copy-stage",
+      "title": "Copy",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "gloves-on",
+          "instruction": "Put on the lab gloves.",
+          "action": "wear",
+          "target": "gloves",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The gloves are at the entrance."
+        },
+        {
+          "id": "plant-a-in",
+          "instruction": "Put “Plant A” into the thermal cycler.",
+          "action": "place",
+          "target": "plant-a",
+          "to": "cycler",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It is on the bench.",
+          "feedback": "Is the run switched off?"
+        },
+        {
+          "id": "plant-b-in",
+          "instruction": "Put “Plant B” into the thermal cycler.",
+          "action": "place",
+          "target": "plant-b",
+          "to": "cycler",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It is on the bench.",
+          "feedback": "Is the run switched off?"
+        },
+        {
+          "id": "plant-c-in",
+          "instruction": "Put “Plant C” into the thermal cycler.",
+          "action": "place",
+          "target": "plant-c",
+          "to": "cycler",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It is on the bench.",
+          "feedback": "Is the run switched off?"
+        },
+        {
+          "id": "no-dna-in",
+          "instruction": "Put “No DNA” into the thermal cycler.",
+          "action": "place",
+          "target": "no-dna",
+          "to": "cycler",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It is on the bench.",
+          "feedback": "Is the run switched off?"
+        },
+        {
+          "id": "set-hot",
+          "instruction": "Set the hot step to 95 °C.",
+          "action": "set",
+          "target": "cycler",
+          "check": {
+            "type": "equals",
+            "property": "hot",
+            "value": 95
+          },
+          "hint": "It is one of the settings of the thermal cycler.",
+          "feedback": "Set the hot step to 95."
+        },
+        {
+          "id": "set-cool",
+          "instruction": "Set the cool step for these primers.",
+          "action": "set",
+          "target": "cycler",
+          "check": {
+            "type": "range",
+            "property": "anneal",
+            "min": 52,
+            "max": 54
+          },
+          "hint": "4 °C for each G or C, 2 °C for each A or T. Then take off 5.",
+          "feedback": "9 × 4 + 11 × 2 is where half of the primers let go. Go 5 °C below."
+        },
+        {
+          "id": "set-warm",
+          "instruction": "Set the time at 72 °C, long enough for 700 letters.",
+          "action": "set",
+          "target": "cycler",
+          "check": {
+            "type": "range",
+            "property": "extend",
+            "min": 50,
+            "max": 90
+          },
+          "hint": "A minute is enough for 1,000 letters.",
+          "feedback": "700 letters need 0.7 minutes. Round up."
+        },
+        {
+          "id": "set-rounds",
+          "instruction": "Set 30 cycles.",
+          "action": "set",
+          "target": "cycler",
+          "check": {
+            "type": "equals",
+            "property": "cycles",
+            "value": 30
+          },
+          "hint": "It is one of the settings of the thermal cycler.",
+          "feedback": "Set the cycles to 30."
+        },
+        {
+          "id": "run-on",
+          "instruction": "Switch the run on.",
+          "action": "switch-on",
+          "target": "cycler",
+          "check": {
+            "type": "done"
+          },
+          "hint": "All four tubes must be in it."
+        },
+        {
+          "id": "run-off",
+          "instruction": "Switch the run off again.",
+          "action": "switch-off",
+          "target": "cycler",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The run is over at once here."
+        }
+      ]
+    },
+    {
+      "id": "sort-stage",
+      "title": "Sort",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "ladder-gel",
+          "instruction": "Put “DNA ladder” into the gel box.",
+          "action": "place",
+          "target": "ladder",
+          "to": "gel",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The tubes go into the lanes one after another.",
+          "feedback": "The time must be at 0. Then the voltage is off."
+        },
+        {
+          "id": "plant-a-gel",
+          "instruction": "Put “Plant A” into the gel box.",
+          "action": "place",
+          "target": "plant-a",
+          "to": "gel",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The tubes go into the lanes one after another.",
+          "feedback": "The time must be at 0. Then the voltage is off."
+        },
+        {
+          "id": "plant-b-gel",
+          "instruction": "Put “Plant B” into the gel box.",
+          "action": "place",
+          "target": "plant-b",
+          "to": "gel",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The tubes go into the lanes one after another.",
+          "feedback": "The time must be at 0. Then the voltage is off."
+        },
+        {
+          "id": "plant-c-gel",
+          "instruction": "Put “Plant C” into the gel box.",
+          "action": "place",
+          "target": "plant-c",
+          "to": "gel",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The tubes go into the lanes one after another.",
+          "feedback": "The time must be at 0. Then the voltage is off."
+        },
+        {
+          "id": "no-dna-gel",
+          "instruction": "Put “No DNA” into the gel box.",
+          "action": "place",
+          "target": "no-dna",
+          "to": "gel",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The tubes go into the lanes one after another.",
+          "feedback": "The time must be at 0. Then the voltage is off."
+        },
+        {
+          "id": "set-percent",
+          "instruction": "Set the gel to 1.5 %.",
+          "action": "set",
+          "target": "gel",
+          "check": {
+            "type": "equals",
+            "property": "percent",
+            "value": 1.5
+          },
+          "hint": "It is one of the settings of the gel box.",
+          "feedback": "Set the gel strength to 1.5."
+        },
+        {
+          "id": "set-volts",
+          "instruction": "Set the voltage to 100 V.",
+          "action": "set",
+          "target": "gel",
+          "check": {
+            "type": "equals",
+            "property": "volts",
+            "value": 100
+          },
+          "hint": "It is one of the settings of the gel box.",
+          "feedback": "Set the voltage to 100."
+        },
+        {
+          "id": "set-time",
+          "instruction": "Set the time to 60 minutes.",
+          "action": "set",
+          "target": "gel",
+          "check": {
+            "type": "equals",
+            "property": "minutes",
+            "value": 60
+          },
+          "hint": "Do this last. The gel starts to run.",
+          "feedback": "Set the time to 60."
+        }
+      ]
+    },
+    {
+      "id": "read-stage",
+      "title": "Read",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "read-500",
+          "instruction": "Measure the rung 500 of the ladder.",
+          "action": "measure",
+          "target": "gel",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "ladder-500",
+            "min": 43.5,
+            "max": 45.5
+          },
+          "hint": "Choose the lane on the data logger.",
+          "feedback": "Check the settings of the gel, and the order of the lanes."
+        },
+        {
+          "id": "read-1000",
+          "instruction": "Measure the rung 1,000 of the ladder.",
+          "action": "measure",
+          "target": "gel",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "ladder-1000",
+            "min": 33,
+            "max": 35
+          },
+          "hint": "Choose the lane on the data logger.",
+          "feedback": "Check the settings of the gel, and the order of the lanes."
+        },
+        {
+          "id": "read-c",
+          "instruction": "Measure the band of Plant C, in lane 4.",
+          "action": "measure",
+          "target": "gel",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "lane-4",
+            "min": 43.5,
+            "max": 45.5
+          },
+          "hint": "Choose the lane on the data logger.",
+          "feedback": "Check the settings of the gel, and the order of the lanes."
+        },
+        {
+          "id": "set-size",
+          "instruction": "Set the line “Edited piece” to the length of the band of Plant C.",
+          "action": "set",
+          "target": "size-line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 500
+          },
+          "hint": "With which rung of the ladder does it line up?",
+          "feedback": "Compare it with the two rungs you measured."
+        },
+        {
+          "id": "set-gone",
+          "instruction": "Set the line “Missing” to the base pairs that are gone.",
+          "action": "set",
+          "target": "gone-line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 200
+          },
+          "hint": "Without the edit, the piece has 700.",
+          "feedback": "Take the length of the edited piece from 700."
+        }
+      ]
+    },
+    {
+      "id": "judge-stage",
+      "title": "Judge",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "read-a",
+          "instruction": "Measure the band of Plant A, in lane 2.",
+          "action": "measure",
+          "target": "gel",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "lane-2",
+            "min": 38,
+            "max": 41
+          },
+          "hint": "Choose the lane on the data logger.",
+          "feedback": "Check the settings of the gel, and the order of the lanes."
+        },
+        {
+          "id": "read-b",
+          "instruction": "Measure the first band of Plant B, in lane 3.",
+          "action": "measure",
+          "target": "gel",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "lane-3",
+            "min": 38,
+            "max": 46
+          },
+          "hint": "Choose the lane on the data logger.",
+          "feedback": "Check the settings of the gel, and the order of the lanes."
+        },
+        {
+          "id": "read-b-two",
+          "instruction": "Measure the second band of Plant B, in lane 3.",
+          "action": "measure",
+          "target": "gel",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "lane-3-second",
+            "min": 38,
+            "max": 46
+          },
+          "hint": "Choose the lane on the data logger.",
+          "feedback": "Check the settings of the gel, and the order of the lanes."
+        },
+        {
+          "id": "judge-a",
+          "instruction": "Put the card “Plant A” on the chart that fits.",
+          "action": "place",
+          "target": "card-a",
+          "to": "is-none",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How many bands does it have, and where?",
+          "feedback": "Compare its band with the one of Plant C."
+        },
+        {
+          "id": "judge-b",
+          "instruction": "Put the card “Plant B” on the chart that fits.",
+          "action": "place",
+          "target": "card-b",
+          "to": "is-one",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How many bands does it have, and where?",
+          "feedback": "Two bands mean two different copies."
+        },
+        {
+          "id": "judge-c",
+          "instruction": "Put the card “Plant C” on the chart that fits.",
+          "action": "place",
+          "target": "card-c",
+          "to": "is-both",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How many bands does it have, and where?",
+          "feedback": "It has only the short piece."
+        },
+        {
+          "id": "judge-empty",
+          "instruction": "Put the card “No DNA” on the chart that tells what its lane shows.",
+          "action": "place",
+          "target": "card-empty",
+          "to": "is-clean",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look at lane 5. Is there a band?",
+          "feedback": "A band there would mean that stray DNA got in."
+        },
+        {
+          "id": "gel-off",
+          "instruction": "Set the time of the gel box back to 0.",
+          "action": "set",
+          "target": "gel",
+          "check": {
+            "type": "equals",
+            "property": "minutes",
+            "value": 0
+          },
+          "hint": "At 0, the voltage is off.",
+          "feedback": "In a real lab, the power goes off and the leads come out before anyone opens the box."
+        },
+        {
+          "id": "set-seeds",
+          "instruction": "Set the line “Both copies edited” to the number of seeds you expect.",
+          "action": "set",
+          "target": "seed-line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 100
+          },
+          "hint": "Draw the square for two parents with one edited copy each.",
+          "feedback": "One box of four has the edit from both sides."
+        }
+      ]
+    },
+    {
+      "id": "model-stage",
+      "title": "The model",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-model",
+          "instruction": "Cut the model open.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cutaway."
+        },
+        {
+          "id": "primer-step",
+          "instruction": "Set the step in which the primers find their place.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 2
+          },
+          "hint": "It comes after the hot step.",
+          "feedback": "In this step, the tube is cool, and two red pieces sit on the blue strands."
+        },
+        {
+          "id": "find-primers",
+          "instruction": "Look closely at the primers.",
+          "action": "inspect",
+          "target": "model-primers",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They are the two short red pieces in the tube.",
+          "feedback": "They sit on the blue strands, one at the bottom and one at the top.",
+          "find": true
+        },
+        {
+          "id": "set-copies",
+          "instruction": "Set the line “Copies” to what one piece gives after 6 rounds.",
+          "action": "set",
+          "target": "copy-line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 64
+          },
+          "hint": "It doubles in each round.",
+          "feedback": "Double it six times: 2, 4, 8 and so on."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 40,
+    "passScore": 0.7
+  },
+  "sources": ["protocol", "gel", "risk", "shock"]
+}

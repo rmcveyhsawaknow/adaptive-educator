@@ -1,0 +1,958 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "rocks-maps-and-energy-check",
+  "minutes": 22,
+  "title": "Show what you can do",
+  "summary": "Twenty-four questions about rock layers, maps, energy and natural hazards.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "rocks",
+      "title": "Rock layers",
+      "domains": ["science.earth.landscape-clues"],
+      "floor": 0.12
+    },
+    {
+      "id": "maps",
+      "title": "Patterns on maps",
+      "domains": ["science.earth.map-patterns"],
+      "floor": 0.12
+    },
+    {
+      "id": "energy",
+      "title": "Energy",
+      "domains": ["science.earth.energy-sources"],
+      "floor": 0.12
+    },
+    {
+      "id": "hazards",
+      "title": "Hazards and designs",
+      "domains": ["science.earth.hazard-designs"],
+      "floor": 0.12
+    }
+  ],
+  "place": {
+    "bay": "discovery-table"
+  },
+  "items": [
+    {
+      "id": "check-lowest",
+      "type": "choice",
+      "skills": ["science.earth.landscape-clues"],
+      "prompt": "A cliff has four layers of rock. Which layer formed last?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the top one"
+        },
+        {
+          "id": "b",
+          "text": "the lowest one",
+          "feedback": "It was there first."
+        },
+        {
+          "id": "c",
+          "text": "the thickest one",
+          "feedback": "Thick does not mean young."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where does a new layer land?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each new layer comes on top of the others.",
+      "difficulty": -1.1,
+      "sources": ["nps-geology"]
+    },
+    {
+      "id": "check-first-place",
+      "type": "choice",
+      "skills": ["science.earth.landscape-clues"],
+      "prompt": "Look at the canyon. What was this place like at the time of layer 4?",
+      "image": {
+        "src": "media/test-walls.svg",
+        "alt": "A canyon with a river. Both walls show the same four layers. From top to bottom: 1 fish, 2 leaves, 3 tracks, 4 shells."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "a forest",
+          "feedback": "Leaves are in another layer."
+        },
+        {
+          "id": "b",
+          "text": "dry land",
+          "feedback": "Which layer has tracks?"
+        },
+        {
+          "id": "c",
+          "text": "a sea"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What was found in layer 4?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The shells in layer 4 are from sea animals.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-story",
+      "type": "order",
+      "skills": ["science.earth.landscape-clues"],
+      "prompt": "Use the canyon in the picture. Put its story in order, from first to last.",
+      "image": {
+        "src": "media/test-walls.svg",
+        "alt": "A canyon with a river. Both walls show the same four layers. From top to bottom: 1 fish, 2 leaves, 3 tracks, 4 shells."
+      },
+      "entries": [
+        {
+          "id": "a",
+          "text": "Animals with shells lived in a sea."
+        },
+        {
+          "id": "b",
+          "text": "Animals walked over the land."
+        },
+        {
+          "id": "c",
+          "text": "Plants dropped their leaves."
+        },
+        {
+          "id": "d",
+          "text": "The river cut the canyon."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which layer is the oldest? What came after all the layers?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Start with the lowest layer. The river came last, because it cut through all the layers.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-both-walls",
+      "type": "choice",
+      "skills": ["science.earth.landscape-clues"],
+      "prompt": "On the left wall, layer 2 is 10 meters thick. On the right wall, it is, too. How thick was it in the gap before the river came, most likely?",
+      "image": {
+        "src": "media/test-walls.svg",
+        "alt": "A canyon with a river. Both walls show the same four layers. From top to bottom: 1 fish, 2 leaves, 3 tracks, 4 shells."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "0 meters, because there was always a gap",
+          "feedback": "The river cut the gap later."
+        },
+        {
+          "id": "b",
+          "text": "about 10 meters, just as on the two walls"
+        },
+        {
+          "id": "c",
+          "text": "No one can say anything about it at all.",
+          "feedback": "Look at both walls. What was between them?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look at the same layer on both sides.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Layer 2 was one wide sheet. The river cut through it later.",
+      "difficulty": -0.6,
+      "sources": ["nps-principles"]
+    },
+    {
+      "id": "check-evidence",
+      "type": "multi",
+      "skills": ["science.earth.landscape-clues"],
+      "prompt": "Which two facts are evidence that a dry hill was once below the sea? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its rock is full of sea shells."
+        },
+        {
+          "id": "b",
+          "text": "It rains there in spring.",
+          "feedback": "Rain falls on land, too."
+        },
+        {
+          "id": "c",
+          "text": "There are fossils of sea fish inside it."
+        },
+        {
+          "id": "d",
+          "text": "It is a very high hill.",
+          "feedback": "The height does not tell about a sea."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What can only come from a sea?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Shells and sea fish come from animals that lived in the sea.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-fern-top",
+      "type": "choice",
+      "skills": ["science.earth.landscape-clues"],
+      "prompt": "A hill has sea shells in the lower layer and ferns in the upper one. Who tells its story best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ana: “First ferns grew here. Then the sea came.”",
+          "feedback": "Which layer is older?"
+        },
+        {
+          "id": "b",
+          "text": "Ben: “Ferns and shells lived side by side in the sea.”",
+          "feedback": "They are in two different layers."
+        },
+        {
+          "id": "c",
+          "text": "Cam: “First there was a sea. Then it left, and ferns grew.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Start at the bottom.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The lower layer is older. So the sea came first.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-map-row",
+      "type": "choice",
+      "skills": ["science.earth.map-patterns"],
+      "prompt": "What do most volcanoes around the Pacific Ocean do on a map?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They fill all of the land.",
+          "feedback": "They are not everywhere."
+        },
+        {
+          "id": "b",
+          "text": "They stand in long rows."
+        },
+        {
+          "id": "c",
+          "text": "They lie at the North Pole.",
+          "feedback": "The ring is around the ocean."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Think of a ring.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rows make the Ring of Fire.",
+      "difficulty": -1.1,
+      "sources": ["usgs-ring"]
+    },
+    {
+      "id": "check-together",
+      "type": "choice",
+      "skills": ["science.earth.map-patterns"],
+      "prompt": "Which three things are often close together on a map?",
+      "options": [
+        {
+          "id": "a",
+          "text": "trenches, volcanoes and earthquakes"
+        },
+        {
+          "id": "b",
+          "text": "trenches, deserts and large green forests",
+          "feedback": "Deserts and forests depend on the weather."
+        },
+        {
+          "id": "c",
+          "text": "volcanoes, rivers and large cities",
+          "feedback": "Look for what happens at the edge of a plate."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happens at the edge of two plates?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They are found where one plate goes down below another.",
+      "difficulty": -0.6,
+      "sources": ["usgs-understand"]
+    },
+    {
+      "id": "check-quake-map",
+      "type": "choice",
+      "skills": ["science.earth.map-patterns"],
+      "prompt": "This map shows where the ground shook in 100 years. Which town should plan the *most* for earthquakes?",
+      "image": {
+        "src": "media/test-quakes.svg",
+        "alt": "Map with a key. Nine earthquakes lie in a band around town P. One earthquake is near town Q. There is none near town R."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "town P"
+        },
+        {
+          "id": "b",
+          "text": "town Q",
+          "feedback": "Only one earthquake was near it."
+        },
+        {
+          "id": "c",
+          "text": "town R",
+          "feedback": "No earthquake was near it."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Count the circles close to each town.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Many earthquakes were close to town P. So more are likely there.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-volcano-model",
+      "type": "task",
+      "skills": ["science.earth.map-patterns"],
+      "prompt": "Show what you expect on the land beside a trench, with no hints.",
+      "explanation": "A volcano stands on the land, not far from the trench. Both belong to the same pattern.",
+      "difficulty": -0.6,
+      "points": 1,
+      "sources": ["usgs-understand"],
+      "goal": "A map shows a long trench beside a coast. What do you expect to find on the land? Show it on the model. Cut the model open. Set the step in which melted rock comes out on the land. Then look closely at the mountain that it comes out of.",
+      "materials": [
+        {
+          "id": "test-block",
+          "name": "Block of the Earth",
+          "equipment": "study-model",
+          "model": "moving-plates"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-it",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the block open.",
+              "action": "set",
+              "target": "test-block",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings.",
+              "stays": true
+            },
+            {
+              "id": "t-erupt",
+              "instruction": "Set the step in which melted rock comes out on the land.",
+              "action": "set",
+              "target": "test-block",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "Not this step. Read where the melted rock is now.",
+              "stays": true
+            },
+            {
+              "id": "t-mountain",
+              "instruction": "Look closely at the mountain that stands beside the trench.",
+              "action": "inspect",
+              "target": "test-block-volcano",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "That is another part. What stands on the land, not far from the trench?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-town-safe",
+      "type": "choice",
+      "skills": ["science.earth.map-patterns"],
+      "prompt": "A town plans a new school. A map shows many old earthquakes along the west coast. What is the best use of this map?",
+      "options": [
+        {
+          "id": "a",
+          "text": "build it extra strong if it is near the west coast"
+        },
+        {
+          "id": "b",
+          "text": "tell people the day of the next earthquake",
+          "feedback": "A map can’t tell the day."
+        },
+        {
+          "id": "c",
+          "text": "say that the east of the land never has an earthquake",
+          "feedback": "Rare does not mean never."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the pattern tell, and what does it not tell?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The map shows where earthquakes are most likely.",
+      "difficulty": -0.6,
+      "sources": ["usgs-quakes"]
+    },
+    {
+      "id": "check-map-read",
+      "type": "choice",
+      "skills": ["science.earth.map-patterns"],
+      "prompt": "Look at the map. Which sentence tells the pattern best?",
+      "image": {
+        "src": "media/test-map.svg",
+        "alt": "Map. Land on the left, ocean on the right. A trench runs along the coast. Six volcanoes stand in a row beside it. One volcano is far away on the left."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The volcanoes are spread evenly over the land.",
+          "feedback": "Look at how many stand by the coast."
+        },
+        {
+          "id": "b",
+          "text": "Most of the volcanoes stand in a row beside the trench."
+        },
+        {
+          "id": "c",
+          "text": "Every volcano on the map stands in a row close to the trench.",
+          "feedback": "Look at the left side of the map."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Count the volcanoes near the trench, and those far from it.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Six stand in a row by the trench. One is far away. So “most” is right, and “every” is not.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-coal-from",
+      "type": "choice",
+      "skills": ["science.earth.energy-sources"],
+      "prompt": "What was coal, a very long time ago?",
+      "options": [
+        {
+          "id": "a",
+          "text": "sea water",
+          "feedback": "Water does not turn into coal."
+        },
+        {
+          "id": "b",
+          "text": "plants in a swamp"
+        },
+        {
+          "id": "c",
+          "text": "melted rock from a volcano",
+          "feedback": "That turns into other rock."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Think of the first of the three pictures.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Layers covered the dead plants. Heat and pressure turned them into coal.",
+      "difficulty": -1.1,
+      "sources": ["eia-coal"]
+    },
+    {
+      "id": "check-renewable",
+      "type": "multi",
+      "skills": ["science.earth.energy-sources"],
+      "prompt": "Which sources are renewable? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "oil",
+          "feedback": "It is a fossil fuel."
+        },
+        {
+          "id": "b",
+          "text": "wind"
+        },
+        {
+          "id": "c",
+          "text": "natural gas",
+          "feedback": "It is a fossil fuel."
+        },
+        {
+          "id": "d",
+          "text": "moving water"
+        }
+      ],
+      "answers": ["b", "d"],
+      "hints": [
+        {
+          "text": "Which ones come back?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Wind and rain come back again and again. Oil and gas took millions of years.",
+      "difficulty": -1.1,
+      "sources": ["eia-sources", "eia-coal"]
+    },
+    {
+      "id": "check-bus",
+      "type": "order",
+      "skills": ["science.earth.energy-sources"],
+      "prompt": "A bus runs on electricity from a coal plant. Put the way of the energy in order, from first to last.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "sunlight"
+        },
+        {
+          "id": "b",
+          "text": "living things that grow in the light"
+        },
+        {
+          "id": "c",
+          "text": "coal"
+        },
+        {
+          "id": "d",
+          "text": "electricity"
+        },
+        {
+          "id": "e",
+          "text": "a bus that moves"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What gave the living things their energy?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The energy came from the sun long ago.",
+      "difficulty": -0.6,
+      "sources": ["doe-infobook"]
+    },
+    {
+      "id": "check-plan-table",
+      "type": "choice",
+      "skills": ["science.earth.energy-sources"],
+      "prompt": "Look at the table. The town wants clean air *and* a source that will not run out. Which plan fits?",
+      "image": {
+        "src": "media/test-energy.svg",
+        "alt": "Table of two plans. Plan P: does not come back, smoke in the air each day. Plan Q: comes back, covers part of a field."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "plan P",
+          "feedback": "Read what it does to the air."
+        },
+        {
+          "id": "b",
+          "text": "plan Q"
+        },
+        {
+          "id": "c",
+          "text": "both of the plans",
+          "feedback": "Only one of them comes back."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Check both wishes, one after the other.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Plan Q comes back and makes no smoke. It has a price, too: it takes a part of a field.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-mine",
+      "type": "choice",
+      "skills": ["science.earth.energy-sources"],
+      "prompt": "People dig up a hill to get coal. The rock and dirt go into the valley. What can happen there?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A stream can get covered with dirt."
+        },
+        {
+          "id": "b",
+          "text": "The wind can stop.",
+          "feedback": "A mine does not stop the wind."
+        },
+        {
+          "id": "c",
+          "text": "New coal can grow there in a few years.",
+          "feedback": "This takes millions of years."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What runs through many valleys?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Mines change the land, and also the water in the streams.",
+      "difficulty": -0.6,
+      "sources": ["eia-coal-env"]
+    },
+    {
+      "id": "check-solve",
+      "type": "choice",
+      "skills": ["science.earth.energy-sources"],
+      "prompt": "A town burns coal for its electricity. Its air is dirty, and the coal will run out. Which plan helps with *both* problems?",
+      "options": [
+        {
+          "id": "a",
+          "text": "clean the smoke with a scrubber",
+          "feedback": "The air gets cleaner. But will the coal last?"
+        },
+        {
+          "id": "b",
+          "text": "buy the same coal from another mine",
+          "feedback": "This does not help the air."
+        },
+        {
+          "id": "c",
+          "text": "use wind and sun, and less energy"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Check each plan against both problems.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Wind and sun do not run out, and they make no smoke.",
+      "difficulty": -0.1,
+      "sources": ["eia-coal-env", "eia-sources"]
+    },
+    {
+      "id": "check-can-stop",
+      "type": "choice",
+      "skills": ["science.earth.hazard-designs"],
+      "prompt": "What can people do about earthquakes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "build houses that shake without falling"
+        },
+        {
+          "id": "b",
+          "text": "stop the plates of the Earth from moving",
+          "feedback": "No one can stop the plates."
+        },
+        {
+          "id": "c",
+          "text": "keep the ground from shaking",
+          "feedback": "No one can stop an earthquake."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can we change, and what can’t we change?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "We can’t stop the hazard. We can make it do less harm.",
+      "difficulty": -1.1,
+      "sources": ["iris-walls"]
+    },
+    {
+      "id": "check-graph",
+      "type": "choice",
+      "skills": ["science.earth.hazard-designs"],
+      "prompt": "A class tests two designs for a model house in a flood. The graph shows how many cups of water got in. What does it show?",
+      "image": {
+        "src": "media/wall-test.svg",
+        "alt": "Bar graph of cups of water that got into a model house. No change: 90. Design A: 30. Design B: 60."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Design B works best.",
+          "feedback": "Lower bars mean less water."
+        },
+        {
+          "id": "b",
+          "text": "Design A works best."
+        },
+        {
+          "id": "c",
+          "text": "Both do nothing.",
+          "feedback": "Compare them with the first bar."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is a high bar good or bad here?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only 30 cups got in with design A. (We made up these numbers.)",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-fair",
+      "type": "choice",
+      "skills": ["science.earth.hazard-designs"],
+      "prompt": "The class wants to test the two designs again. What must be the *same* each time?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the design",
+          "feedback": "This is what they want to compare."
+        },
+        {
+          "id": "b",
+          "text": "the result that they get in the end",
+          "feedback": "They do not know it before the test."
+        },
+        {
+          "id": "c",
+          "text": "the amount of water that they pour"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is not part of the design?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If only the design changes, then the design must be the cause.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-list",
+      "type": "choice",
+      "skills": ["science.earth.hazard-designs"],
+      "prompt": "A family lives by a river. Their list says: “Keep the rooms dry. Stay in our street.” Which design fits *both* points?",
+      "options": [
+        {
+          "id": "a",
+          "text": "raise the house on posts"
+        },
+        {
+          "id": "b",
+          "text": "move to a high hill far away",
+          "feedback": "They want to stay in their street."
+        },
+        {
+          "id": "c",
+          "text": "put a sign by the river",
+          "feedback": "A sign does not keep rooms dry."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Check each design against both points.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rooms are above the water, and the house is still in the street.",
+      "difficulty": -0.6,
+      "sources": ["fema-retrofit"]
+    },
+    {
+      "id": "check-hill-task",
+      "type": "task",
+      "skills": ["science.earth.hazard-designs"],
+      "prompt": "Save the road from the mud, with no hints.",
+      "explanation": "Plants hold on to the soil. On a less steep hill, the water runs more slowly. Here, you need both to stay below 60 grams.",
+      "difficulty": -0.1,
+      "points": 1,
+      "sources": ["ontario-soil"],
+      "goal": "A storm brings 5 liters of water a minute, for 10 minutes. Set this storm. The road stays open if the hill loses **less than 60 grams** of sand. Change the hill until it does. You may change the ground and the slope, but not the storm. Then look closely at the hill to show that it works.",
+      "materials": [
+        {
+          "id": "test-hill",
+          "name": "Hill",
+          "equipment": "stream-table"
+        }
+      ],
+      "stages": [
+        {
+          "id": "save-road",
+          "title": "Save the road",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-flow",
+              "instruction": "Set the water of the storm.",
+              "action": "set",
+              "target": "test-hill",
+              "check": {
+                "type": "range",
+                "property": "flow",
+                "min": 5,
+                "max": 5
+              },
+              "feedback": "The storm brings 5 liters a minute."
+            },
+            {
+              "id": "t-time",
+              "instruction": "Set the time of the storm.",
+              "action": "set",
+              "target": "test-hill",
+              "check": {
+                "type": "range",
+                "property": "minutes",
+                "min": 10,
+                "max": 10
+              },
+              "feedback": "The storm lasts 10 minutes."
+            },
+            {
+              "id": "t-ground",
+              "instruction": "Choose the ground that keeps back the most sand.",
+              "action": "set",
+              "target": "test-hill",
+              "check": {
+                "type": "equals",
+                "property": "cover",
+                "value": "plants"
+              },
+              "feedback": "Which ground holds on to the sand?"
+            },
+            {
+              "id": "t-slope",
+              "instruction": "Set a slope that is not too steep.",
+              "action": "set",
+              "target": "test-hill",
+              "check": {
+                "type": "range",
+                "property": "slope",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "The hill still loses too much sand. How can the water run more slowly?"
+            },
+            {
+              "id": "t-lost",
+              "instruction": "Look closely at the hill when it loses less than 60 grams.",
+              "action": "inspect",
+              "target": "test-hill",
+              "check": {
+                "type": "range",
+                "property": "eroded",
+                "min": 1,
+                "max": 59
+              },
+              "feedback": "Check the storm. Is the sand that was lost less than 60 grams?",
+              "given": [
+                {
+                  "target": "test-hill",
+                  "check": {
+                    "type": "range",
+                    "property": "flow",
+                    "min": 5,
+                    "max": 5
+                  },
+                  "feedback": "The storm must still bring 5 liters a minute."
+                },
+                {
+                  "target": "test-hill",
+                  "check": {
+                    "type": "range",
+                    "property": "minutes",
+                    "min": 10,
+                    "max": 10
+                  },
+                  "feedback": "The storm must still last 10 minutes."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-compare",
+      "type": "choice",
+      "skills": ["science.earth.hazard-designs"],
+      "prompt": "Design A: a flood wall, high cost, works at once. Design B: a new wetland, low cost, needs 5 years. A large flood may come *next* year. What is a good plan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Do nothing, because both designs cost money.",
+          "feedback": "A flood can cost much more."
+        },
+        {
+          "id": "b",
+          "text": "Build only B, because it is cheaper.",
+          "feedback": "It is not ready next year."
+        },
+        {
+          "id": "c",
+          "text": "Build A now, and start B for later."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one is ready next year?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A helps next year. B helps later, and it also holds water when the wall is too low.",
+      "difficulty": -0.1,
+      "sources": ["epa-wetlands"]
+    }
+  ]
+}

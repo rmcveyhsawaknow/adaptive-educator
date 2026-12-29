@@ -1,0 +1,778 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "lift-load-and-store-check",
+  "minutes": 48,
+  "title": "Show what you can do",
+  "summary": "Eighteen questions about loads, balance, racks and docks, and two tasks with your hands. Paper and a calculator are welcome.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "loads",
+      "title": "Judge and carry",
+      "domains": ["practical.logistics.lift-and-carry"],
+      "floor": 0.33
+    },
+    {
+      "id": "balance",
+      "title": "What keeps it from tipping",
+      "domains": ["practical.logistics.keep-it-stable"],
+      "floor": 0.33
+    },
+    {
+      "id": "places",
+      "title": "Racks and docks",
+      "domains": ["practical.logistics.racks-and-docks"],
+      "floor": 0.33
+    }
+  ],
+  "items": [
+    {
+      "id": "check-half",
+      "type": "numeric",
+      "skills": ["practical.logistics.lift-and-carry"],
+      "prompt": "A box stands at the best height, and only the distance counts. Your hands are 20 inches out. What does the NIOSH formula allow, in pounds?",
+      "answer": 25.5,
+      "unit": "pounds",
+      "hints": [
+        {
+          "text": "What part of the 51 is left?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "51 × 10 ÷ 20 = 25.5.",
+      "difficulty": 2.4,
+      "sources": ["rnle"],
+      "mistakes": [
+        {
+          "answer": 51,
+          "feedback": "That is for 10 inches."
+        },
+        {
+          "answer": 102,
+          "feedback": "Farther out is worse."
+        }
+      ],
+      "tolerance": 0.5
+    },
+    {
+      "id": "check-not-for",
+      "type": "choice",
+      "skills": ["practical.logistics.lift-and-carry"],
+      "prompt": "For which job is the lifting formula *not* made?",
+      "options": [
+        {
+          "id": "a",
+          "text": "putting boxes from a table on a shelf",
+          "feedback": "This is what it is for."
+        },
+        {
+          "id": "b",
+          "text": "taking crates from a pallet with both hands",
+          "feedback": "This is what it is for."
+        },
+        {
+          "id": "c",
+          "text": "pushing a full cart up a ramp"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one is not lifting?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is about lifting with two hands, and not about pushing or carrying.",
+      "difficulty": 2.4,
+      "sources": ["rnle"]
+    },
+    {
+      "id": "check-both-effects",
+      "type": "numeric",
+      "skills": ["practical.logistics.lift-and-carry"],
+      "prompt": "Your hands are 10 inches out and 50 inches high. For each inch away from 30 inches of height, 0.75% is taken away. What is the limit, to a tenth of a pound?",
+      "answer": 43.4,
+      "unit": "pounds",
+      "hints": [
+        {
+          "text": "Only the height takes something away here.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "20 inches too high: 15% less. 51 × 0.85 = 43.35.",
+      "difficulty": 2.9,
+      "sources": ["rnle"],
+      "mistakes": [
+        {
+          "answer": 7.7,
+          "feedback": "85% is left, not 15%."
+        },
+        {
+          "answer": 51,
+          "feedback": "You left out the height."
+        }
+      ],
+      "tolerance": 0.1
+    },
+    {
+      "id": "check-pick-tool",
+      "type": "choice",
+      "skills": ["practical.logistics.lift-and-carry"],
+      "prompt": "Six boxes of 30 pounds go down a narrow hall and through two doors, 100 yards. What fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a hand truck, with the boxes strapped on"
+        },
+        {
+          "id": "b",
+          "text": "your hands, six times there and back",
+          "feedback": "That is 1,200 yards on foot, half of them with a load."
+        },
+        {
+          "id": "c",
+          "text": "a forklift with a very good driver",
+          "feedback": "It does not fit through the hall."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is narrow, and carries a stack?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One trip, and it fits through the doors.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-index",
+      "type": "numeric",
+      "skills": ["practical.logistics.lift-and-carry"],
+      "prompt": "A 60-pound box is lifted 12.75 inches out, at the best height. How many times the limit of the formula is this?",
+      "answer": 1.5,
+      "unit": "times",
+      "hints": [
+        {
+          "text": "First the limit, then divide the weight by it.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "51 × 10 ÷ 12.75 = 40. 60 ÷ 40 = 1.5.",
+      "difficulty": 3.4,
+      "sources": ["rnle"],
+      "mistakes": [
+        {
+          "answer": 40,
+          "feedback": "This is the limit."
+        },
+        {
+          "answer": 0.67,
+          "feedback": "Divide the weight by the limit, not the limit by the weight."
+        }
+      ]
+    },
+    {
+      "id": "check-other-card",
+      "type": "choice",
+      "skills": ["practical.logistics.lift-and-carry"],
+      "prompt": "Ana drove forklifts for five years in another company. She is 30, and starts here today. The truck is a different one. What comes first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "nothing, because she has more practice than all the others",
+          "feedback": "The practice is with another truck, in another place."
+        },
+        {
+          "id": "b",
+          "text": "an evaluation here, and training where it is needed"
+        },
+        {
+          "id": "c",
+          "text": "a week of driving alone, so that she gets used to it",
+          "feedback": "Not before someone has checked that she can do it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who has to be sure that she can do it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The employer has to make sure that she can drive *this* truck in *this* place.",
+      "difficulty": 3.4,
+      "sources": ["trucks"]
+    },
+    {
+      "id": "check-center",
+      "type": "numeric",
+      "skills": ["practical.logistics.keep-it-stable"],
+      "prompt": "A crate is 72 inches deep, and its weight is spread evenly. It touches the face of the forks. What is its load center, in inches?",
+      "answer": 36,
+      "unit": "inches",
+      "hints": [
+        {
+          "text": "Where is its middle?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Half of 72.",
+      "difficulty": 2.4,
+      "sources": ["composition"],
+      "mistakes": [
+        {
+          "answer": 72,
+          "feedback": "This is its far end."
+        }
+      ]
+    },
+    {
+      "id": "check-counter",
+      "type": "choice",
+      "skills": ["practical.logistics.keep-it-stable"],
+      "prompt": "What is the iron block at the back of a forklift for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It protects the driver when another truck comes from behind.",
+          "feedback": "This is not why it is there."
+        },
+        {
+          "id": "b",
+          "text": "It makes the truck faster on long ways.",
+          "feedback": "It makes it slower, if anything."
+        },
+        {
+          "id": "c",
+          "text": "It balances the weight of the load."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is on the other side of the seesaw?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without it, the truck would tip forward.",
+      "difficulty": 2.4,
+      "sources": ["app-a"]
+    },
+    {
+      "id": "check-moment",
+      "type": "numeric",
+      "skills": ["practical.logistics.keep-it-stable"],
+      "prompt": "The face of the forks is 18 inches in front of the front wheels. A load of 3,000 pounds has a load center of 24 inches. What is its moment, in inch-pounds?",
+      "answer": 126000,
+      "unit": "inch-pounds",
+      "hints": [
+        {
+          "text": "How far is the middle of the load from the wheels?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "18 + 24 = 42. 3,000 × 42 = 126,000.",
+      "difficulty": 2.9,
+      "sources": ["app-a"],
+      "mistakes": [
+        {
+          "answer": 72000,
+          "feedback": "Add the 18 inches."
+        }
+      ]
+    },
+    {
+      "id": "check-shift",
+      "type": "numeric",
+      "skills": ["practical.logistics.keep-it-stable"],
+      "prompt": "A wheel is in a hole, and the truck leans 1 inch in 15. The balance point is 90 inches high. How many inches does its line move to the side?",
+      "answer": 6,
+      "unit": "inches",
+      "hints": [
+        {
+          "text": "1 inch for every 15 inches of height.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "90 ÷ 15 = 6.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 1350,
+          "feedback": "Divide by 15."
+        }
+      ]
+    },
+    {
+      "id": "check-rear",
+      "type": "numeric",
+      "skills": ["practical.logistics.keep-it-stable"],
+      "prompt": "A truck of 10,000 pounds has its balance point 36 inches behind the front wheels, and the rear wheels are 60 inches behind them. The middle of a load of 4,000 pounds is 48 inches in front of the front wheels. What weight is left on the rear wheels, in pounds?",
+      "answer": 2800,
+      "unit": "pounds",
+      "hints": [
+        {
+          "text": "Work out both moments first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "360,000 − 192,000 = 168,000. 168,000 ÷ 60 = 2,800.",
+      "difficulty": 3.4,
+      "sources": ["app-a"],
+      "mistakes": [
+        {
+          "answer": 168000,
+          "feedback": "Divide it by the 60 inches."
+        },
+        {
+          "answer": 6000,
+          "feedback": "That is without a load."
+        }
+      ]
+    },
+    {
+      "id": "check-why-side",
+      "type": "choice",
+      "skills": ["practical.logistics.keep-it-stable"],
+      "prompt": "A truck stands still with a load high up. Then it drives 2 yards and brakes gently. It tips. What was the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It drove with the load up."
+        },
+        {
+          "id": "b",
+          "text": "It drove too short a way.",
+          "feedback": "A longer way would not be better."
+        },
+        {
+          "id": "c",
+          "text": "It braked too gently.",
+          "feedback": "Harder would be even worse."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is different from a truck that travels low?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With the balance point so high, a small push is enough. First lower it, then drive.",
+      "difficulty": 3.4,
+      "sources": ["composition", "app-a"]
+    },
+    {
+      "id": "check-level",
+      "type": "numeric",
+      "skills": ["practical.logistics.racks-and-docks"],
+      "prompt": "A level of a rack may carry 5,000 pounds. Three pallets of 1,350 pounds stand on it. How many pounds may still go there?",
+      "answer": 950,
+      "unit": "pounds",
+      "hints": [
+        {
+          "text": "What is on it already?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3 × 1,350 = 4,050. 5,000 − 4,050 = 950.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 3650,
+          "feedback": "There are three pallets."
+        }
+      ]
+    },
+    {
+      "id": "check-ride",
+      "type": "choice",
+      "skills": ["practical.logistics.racks-and-docks"],
+      "prompt": "Tom needs a box from the third level. The driver says: “Stand on the forks, I’ll lift you.” What is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tom does it, but holds on with both hands.",
+          "feedback": "The forks are not made for people."
+        },
+        {
+          "id": "b",
+          "text": "Tom says no, and asks for a proper way up."
+        },
+        {
+          "id": "c",
+          "text": "Tom does it, if it is only one box.",
+          "feedback": "One fall is enough."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What are forks made for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Nobody rides on the forks.",
+      "difficulty": 2.7,
+      "sources": ["walkers"]
+    },
+    {
+      "id": "check-trailer",
+      "type": "multi",
+      "skills": ["practical.logistics.racks-and-docks"],
+      "prompt": "Which *two* things have to be done before a forklift goes into a trailer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The brakes are set, and the wheels are blocked."
+        },
+        {
+          "id": "b",
+          "text": "The trailer is washed from the outside.",
+          "feedback": "This has nothing to do with safety."
+        },
+        {
+          "id": "c",
+          "text": "The floor of the trailer is checked."
+        },
+        {
+          "id": "d",
+          "text": "The dock door is closed.",
+          "feedback": "Then nobody can get in."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What could move, and what could break?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The trailer must not roll, and its floor has to carry the truck.",
+      "difficulty": 3.2,
+      "sources": ["trucks"]
+    },
+    {
+      "id": "check-no-sign",
+      "type": "choice",
+      "skills": ["practical.logistics.racks-and-docks"],
+      "prompt": "A rack looks new and strong. The load sign is missing. What do you do with a heavy pallet?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Put it on the lowest level of this rack.",
+          "feedback": "Even this level has a limit."
+        },
+        {
+          "id": "b",
+          "text": "Put it up, and watch if a beam bends.",
+          "feedback": "When you see it bend, it may be too late."
+        },
+        {
+          "id": "c",
+          "text": "Leave it on the floor, and ask."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How would you know how much it may carry?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without a sign, nobody knows the limit.",
+      "difficulty": 3.2,
+      "sources": ["racking"]
+    },
+    {
+      "id": "check-board",
+      "type": "numeric",
+      "skills": ["practical.logistics.racks-and-docks"],
+      "prompt": "A dockboard may carry 11,000 pounds. A forklift weighs 8,900 pounds. Pallets with boxes weigh 60 pounds, plus 40 pounds for each box. How many boxes may be on a pallet at most?",
+      "answer": 51,
+      "unit": "boxes",
+      "hints": [
+        {
+          "text": "What is left for the boxes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "11,000 − 8,900 − 60 = 2,040. 2,040 ÷ 40 = 51.",
+      "difficulty": 3.7,
+      "sources": ["boards"],
+      "mistakes": [
+        {
+          "answer": 275,
+          "feedback": "The truck crosses it, too."
+        },
+        {
+          "answer": 52,
+          "feedback": "The pallet weighs 60 pounds."
+        }
+      ]
+    },
+    {
+      "id": "check-near-miss",
+      "type": "choice",
+      "skills": ["practical.logistics.racks-and-docks"],
+      "prompt": "A truck has bumped into a rack. Nobody saw it, and there is a small dent. The driver tells the boss. What should the boss do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Thank him, close off the area, and call for a check."
+        },
+        {
+          "id": "b",
+          "text": "Take a day’s pay from him, so that the others learn from it.",
+          "feedback": "The others learn to keep quiet."
+        },
+        {
+          "id": "c",
+          "text": "Write it down, and look at it at the yearly inspection of all racks.",
+          "feedback": "It could fall before that."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What should the next driver do who bumps into something?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rack is made safe, and the next driver will speak up, too.",
+      "difficulty": 3.7,
+      "sources": ["warehouse", "racking"]
+    },
+    {
+      "id": "check-delivery-task",
+      "type": "task",
+      "skills": ["practical.logistics.lift-and-carry", "practical.logistics.racks-and-docks"],
+      "prompt": "Bring two crates in, with no hints.",
+      "explanation": "510 ÷ 15 = 34 pounds. The crate of hinges weighs 28 pounds, so you may carry it. The crate of paint weighs 47 pounds. That is less than 50, but more than the limit for 15 inches. So it goes on the hand truck, strapped, on a clear way.",
+      "difficulty": 2.9,
+      "points": 10,
+      "sources": ["rnle", "heavy", "hand-truck"],
+      "goal": "Weigh both crates. You would hold each one 15 inches out, at the best height. Work out what the formula allows: 51 pounds times 10, divided by the distance. It judges only the lift, but the way is short. Clear it. Carry the crate that is within the limit to the house by hand. Bring the other one there on the hand truck, in a safe way. *A crate that rolls off without its strap closed ends the test.*",
+      "materials": [
+        {
+          "id": "paint",
+          "name": "Crate of paint",
+          "equipment": "crate",
+          "values": {
+            "weight": 47
+          }
+        },
+        {
+          "id": "hinges",
+          "name": "Crate of hinges",
+          "equipment": "crate",
+          "values": {
+            "weight": 28
+          }
+        },
+        {
+          "id": "scale",
+          "name": "Floor scale",
+          "equipment": "floor-scale"
+        },
+        {
+          "id": "truck",
+          "name": "Hand truck",
+          "equipment": "hand-truck"
+        },
+        {
+          "id": "way",
+          "name": "Way to the house",
+          "equipment": "site-path"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-judge",
+          "title": "Judge",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-weigh-paint",
+              "instruction": "Weigh the crate of paint.",
+              "action": "measure",
+              "target": "paint",
+              "with": "scale",
+              "check": {
+                "type": "range",
+                "property": "weight",
+                "min": 47,
+                "max": 47,
+                "unit": "lb"
+              },
+              "feedback": "The floor scale tells you what you need."
+            },
+            {
+              "id": "t-weigh-hinges",
+              "instruction": "Weigh the crate of hinges.",
+              "action": "measure",
+              "target": "hinges",
+              "with": "scale",
+              "check": {
+                "type": "range",
+                "property": "weight",
+                "min": 28,
+                "max": 28,
+                "unit": "lb"
+              },
+              "feedback": "The floor scale tells you what you need."
+            }
+          ]
+        },
+        {
+          "id": "t-bring",
+          "title": "Bring them",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-clear",
+              "instruction": "Clear the way.",
+              "action": "set",
+              "target": "way",
+              "check": {
+                "type": "equals",
+                "property": "cleared",
+                "value": "yes"
+              },
+              "feedback": "Something lay on the way.",
+              "stays": true
+            },
+            {
+              "id": "t-hand",
+              "instruction": "Carry the crate that is within the limit to the house.",
+              "action": "place",
+              "target": "hinges",
+              "to": "way",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The limit is 34 pounds, and the crate of hinges weighs 28."
+            },
+            {
+              "id": "t-load",
+              "instruction": "Put the other crate on the hand truck.",
+              "action": "place",
+              "target": "paint",
+              "to": "truck",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "47 pounds is more than the limit, so the wheels carry it."
+            },
+            {
+              "id": "t-strap",
+              "instruction": "Strap it on.",
+              "action": "set",
+              "target": "truck",
+              "check": {
+                "type": "equals",
+                "property": "strapped",
+                "value": "yes"
+              },
+              "feedback": "The strap was open."
+            },
+            {
+              "id": "t-deliver",
+              "instruction": "Bring the loaded truck to the house.",
+              "action": "place",
+              "target": "truck",
+              "to": "way",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The loaded truck is not at the house."
+            }
+          ]
+        }
+      ],
+      "hazards": [
+        {
+          "id": "t-loose",
+          "name": "Moving a crate that is not strapped on",
+          "severity": "danger",
+          "teaching": "The crate can slip off the truck and hit your legs. Strap it on first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-strap",
+            "before": "t-deliver"
+          },
+          "sources": ["hand-truck"],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "check-model-task",
+      "type": "task",
+      "skills": ["practical.logistics.keep-it-stable"],
+      "prompt": "Show what keeps this forklift from tipping, with no hints.",
+      "explanation": "The mast leans back in step 2, so the load can’t slide off. The counterweight works against the load. With 2,000 pounds on the forks, 4,500 pounds are left on the rear wheels.",
+      "difficulty": 2.9,
+      "points": 3,
+      "sources": ["app-a", "trucks"],
+      "goal": "The forklift stands on its own stand. Set the step in which the mast leans back, and the truck has not started to drive. Look closely at the part that is there for nothing but its weight. Then set the load to the weight that leaves 4,500 pounds on the rear wheels.",
+      "materials": [
+        {
+          "id": "show",
+          "name": "Forklift model",
+          "equipment": "study-model",
+          "model": "forklift"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-show",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-lean",
+              "instruction": "Set the step in which the mast leans back, before the truck drives.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 2
+              },
+              "feedback": "It is the step right after the load was taken."
+            },
+            {
+              "id": "t-iron",
+              "instruction": "Look closely at the part that is there for nothing but its weight.",
+              "action": "inspect",
+              "target": "show-counterweight",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It is a thick block of iron at the back.",
+              "find": true
+            },
+            {
+              "id": "t-rear",
+              "instruction": "Bring the weight on the rear wheels to 4,500 pounds.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "load-weight",
+                "value": 2000
+              },
+              "feedback": "Less load in front leaves more on the rear wheels."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

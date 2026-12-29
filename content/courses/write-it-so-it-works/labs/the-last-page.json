@@ -1,0 +1,211 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-last-page",
+  "minutes": 16,
+  "title": "The last page",
+  "summary": "A letter to a town about a footbridge is almost ready. Put it in order, repair it, and give it one voice.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "ela.writing.argue-with-a-plan",
+    "ela.writing.fit-and-revise",
+    "ela.language.place-and-trim",
+    "ela.language.one-voice"
+  ],
+  "difficulty": 1,
+  "goal": "The town and the letter are made up. Your class writes to the town because the footbridge over Mill Creek is closed. The letter has to go out today. Do four parts. 1. Lay the four small cards that begin with “Letter” on the rack “Letter,” so that they make a good argument. Start with what you want. 2. One sentence is broken: “Closed for a year, children walk along the busy road.” Three cards begin with “Fix.” Put the one that repairs it on the chart “Repaired.” 3. Three cards begin with “Line.” Put the one that keeps the calm, formal tone on the chart “Same voice.” 4. Three cards begin with “End.” Put the best ending on the chart “Ending.” The other cards stay on the table.",
+  "materials": [
+    {
+      "id": "letter",
+      "name": "Rack “Letter”",
+      "equipment": "row"
+    },
+    {
+      "id": "fixed",
+      "name": "Chart “Repaired”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "voice",
+      "name": "Chart “Same voice”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "ending",
+      "name": "Chart “Ending”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "but",
+      "name": "Letter “But”: But two beams are enough, and a local builder will give them to us.",
+      "equipment": "word-card"
+    },
+    {
+      "id": "claim",
+      "name": "Letter “Please open”: Please open the footbridge over Mill Creek again.",
+      "equipment": "word-card"
+    },
+    {
+      "id": "some",
+      "name": "Letter “Some say”: Some say that the repair costs too much.",
+      "equipment": "word-card"
+    },
+    {
+      "id": "since",
+      "name": "Letter “Since”: Since it closed, 60 children have had to walk along the busy road.",
+      "equipment": "word-card"
+    },
+    {
+      "id": "fix-road",
+      "name": "Fix: Closed for a year, the busy road is used by children.",
+      "equipment": "card"
+    },
+    {
+      "id": "fix-bridge",
+      "name": "Fix: Because the bridge has been closed for a year, children walk along the busy road.",
+      "equipment": "card"
+    },
+    {
+      "id": "fix-they",
+      "name": "Fix: Closed for a year, they walk along the busy road.",
+      "equipment": "card"
+    },
+    {
+      "id": "line-formal",
+      "name": "Line: We have counted the walkers on five mornings.",
+      "equipment": "card"
+    },
+    {
+      "id": "line-slang",
+      "name": "Line: Trust us, we checked, it’s a total mess out there.",
+      "equipment": "card"
+    },
+    {
+      "id": "line-shout",
+      "name": "Line: OPEN THE BRIDGE NOW!!!",
+      "equipment": "card"
+    },
+    {
+      "id": "end-new",
+      "name": "End: By the way, the creek also needs more fish.",
+      "equipment": "card"
+    },
+    {
+      "id": "end-step",
+      "name": "End: We would be glad to show you the bridge on Friday at four.",
+      "equipment": "card"
+    },
+    {
+      "id": "end-over",
+      "name": "End: This was our letter about the bridge.",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "order",
+      "title": "The order",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "lay-letter",
+          "instruction": "Lay the four “Letter” cards on the rack “Letter,” in the order of a good argument. Then check.",
+          "action": "set",
+          "target": "letter",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "claim-since-some-but"
+          },
+          "hint": "What do we want? Why? Who disagrees? What do we answer?",
+          "feedback": "Go through the parts: What do we want? Why? Who disagrees? What do we answer? Only the four cards for the letter belong on this rack."
+        }
+      ]
+    },
+    {
+      "id": "repair",
+      "title": "The broken sentence",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-fix",
+          "instruction": "“Closed for a year, children walk along the busy road.” Which “Fix” card repairs it? Put it on the chart “Repaired.”",
+          "action": "place",
+          "target": "fix-bridge",
+          "to": "fixed",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What has been closed for a year? It must be in the sentence.",
+          "feedback": "Look only at the cards that begin with “Fix.” Is it clear who does what, and does each part stand next to its word? If not, take the card off.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "tone",
+      "title": "One voice",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-line",
+          "instruction": "Which “Line” card keeps the calm, formal tone? Put it on the chart “Same voice.”",
+          "action": "place",
+          "target": "line-formal",
+          "to": "voice",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which one would you say to a mayor whom you do not know?",
+          "feedback": "Look only at the cards that begin with “Line.” Read the line on this chart aloud. Does it sound like a letter to people whom you do not know? If not, take it off.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "The ending",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-end",
+          "instruction": "Which “End” card ends the letter best? Put it on the chart “Ending.”",
+          "action": "place",
+          "target": "end-step",
+          "to": "ending",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What should happen next?",
+          "feedback": "Look only at the cards that begin with “End.” Does it follow from the letter, and does it ask for a clear step? If not, take it off.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 16,
+    "passScore": 0.7
+  }
+}

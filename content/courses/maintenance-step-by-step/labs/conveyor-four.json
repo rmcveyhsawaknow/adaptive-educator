@@ -1,0 +1,504 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "conveyor-four",
+  "minutes": 30,
+  "title": "Conveyor 4 is too slow",
+  "summary": "Find out why a conveyor is slow. Lock it out, change the part, prove your repair, and look for the cause behind the cause.",
+  "sources": ["cfr-147", "cfr-147a", "cfr-333", "belts", "sew-table"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["practical.machine-care.fault-method", "practical.machine-care.bearings-belts-seals"],
+  "difficulty": 2.9,
+  "goal": "*The report:* “Conveyor 4 runs at 60 feet a minute, and it squeals. It should run at 100.” Now it is your turn.\n\n1. *Look and measure.* The conveyor runs, and the guard stays closed. A good bearing here is at about 130 °F, and the motor takes about 6.4 A.\n2. *Lock it out*, and prove that it is dead.\n3. *Repair.* Let the belt go slack, put in the new one, and set it right.\n4. *Prove it.* Run it, and measure again.\n5. *Ask why.* Oil lay on the old belt. Use the large model on its own stand to find out where such oil can come from. Until that part is clean, the new belt gets oily again.\n\n*Here it is simpler than in life.* The test points are in the door, and one lock stands for all energy. The heat shows at once. In life, run the machine under its normal load for an hour or more before you measure. You also tell everybody before you stop it and before you start it, and see that all are clear. Only a qualified person tests for voltage.",
+  "materials": [
+    {
+      "id": "conveyor",
+      "name": "Conveyor",
+      "equipment": "conveyor-motor",
+      "values": {
+        "worn-belt": 1,
+        "running": 1
+      }
+    },
+    {
+      "id": "glasses",
+      "name": "Safety glasses",
+      "equipment": "safety-glasses"
+    },
+    {
+      "id": "lock",
+      "name": "Personal lock and tag",
+      "equipment": "personal-lock"
+    },
+    {
+      "id": "meter",
+      "name": "Meter",
+      "equipment": "multimeter"
+    },
+    {
+      "id": "prover",
+      "name": "Proving unit",
+      "equipment": "proving-unit"
+    },
+    {
+      "id": "heat-gun",
+      "name": "Heat meter",
+      "equipment": "infrared-thermometer"
+    },
+    {
+      "id": "clamp",
+      "name": "Clamp meter",
+      "equipment": "clamp-meter"
+    },
+    {
+      "id": "belt",
+      "name": "New belt",
+      "equipment": "drive-belt"
+    },
+    {
+      "id": "model",
+      "name": "Large gearbox",
+      "equipment": "study-model",
+      "model": "gear-reducer"
+    }
+  ],
+  "stages": [
+    {
+      "id": "look-first",
+      "title": "Look and measure",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "see-speed",
+          "instruction": "Look at the conveyor. How fast is it?",
+          "action": "inspect",
+          "target": "conveyor",
+          "check": {
+            "type": "range",
+            "property": "belt-speed",
+            "min": 60,
+            "max": 60,
+            "unit": "ft/min"
+          },
+          "hint": "Just look closely at it while it runs.",
+          "feedback": "It has to run while you look."
+        },
+        {
+          "id": "see-heat",
+          "instruction": "Measure how hot the bearing is.",
+          "action": "measure",
+          "target": "conveyor",
+          "with": "heat-gun",
+          "check": {
+            "type": "range",
+            "property": "bearing",
+            "min": 130,
+            "max": 130,
+            "unit": "°F"
+          },
+          "hint": "Point the heat meter at it from outside.",
+          "feedback": "Measure while it runs."
+        },
+        {
+          "id": "see-current",
+          "instruction": "Measure the current of the motor.",
+          "action": "measure",
+          "target": "conveyor",
+          "with": "clamp",
+          "check": {
+            "type": "range",
+            "property": "current",
+            "min": 6,
+            "max": 6.8,
+            "unit": "A"
+          },
+          "hint": "The clamp meter closes around a loop of wire outside the case.",
+          "feedback": "Measure while it runs."
+        }
+      ]
+    },
+    {
+      "id": "make-safe",
+      "title": "Lock it out",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "glasses",
+          "instruction": "Put on the safety glasses.",
+          "action": "wear",
+          "target": "glasses",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They hang at the gear wall.",
+          "stays": true
+        },
+        {
+          "id": "stop",
+          "instruction": "Stop the conveyor.",
+          "action": "switch-off",
+          "target": "conveyor",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Use its stop button."
+        },
+        {
+          "id": "power",
+          "instruction": "Cut the power with the disconnect switch.",
+          "action": "set",
+          "target": "conveyor",
+          "check": {
+            "type": "equals",
+            "property": "disconnect",
+            "value": "off"
+          },
+          "hint": "It has a red handle, and is one of the settings.",
+          "feedback": "The disconnect switch has to be off."
+        },
+        {
+          "id": "lock",
+          "instruction": "Put your own lock and tag on it.",
+          "action": "place",
+          "target": "lock",
+          "to": "conveyor",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Pick up the lock, and bring it to the conveyor."
+        },
+        {
+          "id": "try",
+          "instruction": "Press the start button. Nothing may move.",
+          "action": "switch-on",
+          "target": "conveyor",
+          "check": {
+            "type": "equals",
+            "property": "tried",
+            "value": true
+          },
+          "hint": "With the power off and locked, you test it like this.",
+          "feedback": "The switch has to be off and locked first."
+        },
+        {
+          "id": "still",
+          "instruction": "Look closely: did anything move?",
+          "action": "inspect",
+          "target": "conveyor",
+          "check": {
+            "type": "equals",
+            "property": "tried",
+            "value": true
+          },
+          "hint": "Look at the conveyor.",
+          "feedback": "Press the start button first."
+        },
+        {
+          "id": "meter-works",
+          "instruction": "Try your meter on the proving unit.",
+          "action": "measure",
+          "target": "prover",
+          "with": "meter",
+          "check": {
+            "type": "equals",
+            "property": "voltage",
+            "value": 240
+          },
+          "hint": "The proving unit always gives 240 volts.",
+          "feedback": "It should show 240 volts."
+        },
+        {
+          "id": "dead",
+          "instruction": "Test that the wires are dead.",
+          "action": "measure",
+          "target": "conveyor",
+          "with": "meter",
+          "check": {
+            "type": "equals",
+            "property": "voltage-ab",
+            "value": 0
+          },
+          "hint": "Use the same meter on the conveyor.",
+          "feedback": "It should show 0 volts."
+        },
+        {
+          "id": "meter-again",
+          "instruction": "Try your meter once more.",
+          "action": "measure",
+          "target": "prover",
+          "with": "meter",
+          "check": {
+            "type": "equals",
+            "property": "voltage",
+            "value": 240
+          },
+          "hint": "Did it still work a moment ago? The proving unit tells you.",
+          "feedback": "It should show 240 volts."
+        },
+        {
+          "id": "safe",
+          "instruction": "Look closely: is it safe to work?",
+          "action": "inspect",
+          "target": "conveyor",
+          "check": {
+            "type": "equals",
+            "property": "safe-to-work",
+            "value": true
+          },
+          "hint": "Look at the conveyor.",
+          "feedback": "Something is missing: the switch, the lock or the test."
+        }
+      ]
+    },
+    {
+      "id": "new-belt",
+      "title": "Change the belt",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open",
+          "instruction": "Open the guard.",
+          "action": "set",
+          "target": "conveyor",
+          "check": {
+            "type": "equals",
+            "property": "cover",
+            "value": "open"
+          },
+          "hint": "Guard and door open together.",
+          "feedback": "The guard is still closed."
+        },
+        {
+          "id": "slack",
+          "instruction": "Let the belt go slack.",
+          "action": "set",
+          "target": "conveyor",
+          "check": {
+            "type": "equals",
+            "property": "tension",
+            "value": "slack"
+          },
+          "hint": "Never pry a belt over the edge of a wheel.",
+          "feedback": "The belt is still under tension."
+        },
+        {
+          "id": "change",
+          "instruction": "Put in the new belt.",
+          "action": "place",
+          "target": "belt",
+          "to": "conveyor",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Pick it up, and bring it to the conveyor.",
+          "stays": true
+        },
+        {
+          "id": "tension",
+          "instruction": "Set the tension.",
+          "action": "set",
+          "target": "conveyor",
+          "check": {
+            "type": "equals",
+            "property": "tension",
+            "value": "right"
+          },
+          "hint": "Neither slack nor too tight.",
+          "feedback": "Slack belts slip. Belts that are too tight wear out the bearing.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "prove",
+      "title": "Prove it",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "close",
+          "instruction": "Close the guard and the door.",
+          "action": "set",
+          "target": "conveyor",
+          "check": {
+            "type": "equals",
+            "property": "cover",
+            "value": "closed"
+          },
+          "hint": "Nobody runs a belt without its guard.",
+          "feedback": "The guard is still open."
+        },
+        {
+          "id": "unlock",
+          "instruction": "Take off your lock.",
+          "action": "pick-up",
+          "target": "lock",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Only you may do this."
+        },
+        {
+          "id": "power-on",
+          "instruction": "Switch the power on again.",
+          "action": "set",
+          "target": "conveyor",
+          "check": {
+            "type": "equals",
+            "property": "disconnect",
+            "value": "on"
+          },
+          "hint": "It is the switch with the red handle.",
+          "feedback": "The disconnect switch is still off."
+        },
+        {
+          "id": "start",
+          "instruction": "Start the conveyor.",
+          "action": "switch-on",
+          "target": "conveyor",
+          "check": {
+            "type": "equals",
+            "property": "on",
+            "value": true
+          },
+          "hint": "Use its start button.",
+          "feedback": "It does not run yet."
+        },
+        {
+          "id": "see-again",
+          "instruction": "How fast is it now?",
+          "action": "inspect",
+          "target": "conveyor",
+          "check": {
+            "type": "range",
+            "property": "belt-speed",
+            "min": 100,
+            "max": 100,
+            "unit": "ft/min"
+          },
+          "hint": "Look closely at it, as you did at first.",
+          "feedback": "It should run at 100 feet a minute."
+        },
+        {
+          "id": "heat-again",
+          "instruction": "Measure the bearing once more.",
+          "action": "measure",
+          "target": "conveyor",
+          "with": "heat-gun",
+          "check": {
+            "type": "range",
+            "property": "bearing",
+            "min": 130,
+            "max": 130,
+            "unit": "°F"
+          },
+          "hint": "A belt that is too tight would make it hotter.",
+          "feedback": "If it is hotter than before, look at the tension."
+        }
+      ]
+    },
+    {
+      "id": "ask-why",
+      "title": "Ask why",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Set the view of the large gearbox to cut open.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Choose the view that takes the front half away."
+        },
+        {
+          "id": "leak-step",
+          "instruction": "Set the step in which oil comes out at the seal.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "In this step, the seal is not to blame.",
+          "feedback": "In which step does the pressure grow?"
+        },
+        {
+          "id": "find-breather",
+          "instruction": "Look closely at the part that dirt has closed.",
+          "action": "inspect",
+          "target": "model-breather",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Warm air should go out there.",
+          "feedback": "Where should the warm air go out?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "no-lock-1",
+      "name": "Reaching in without your own lock",
+      "severity": "danger",
+      "teaching": "Anybody could switch the power on while your hand is inside. Put on your own lock and tag before you change a part.",
+      "rule": {
+        "type": "require-before",
+        "step": "lock",
+        "before": "change"
+      },
+      "sources": ["cfr-147", "cfr-147a"]
+    },
+    {
+      "id": "not-tried-1",
+      "name": "Reaching in without trying the start button",
+      "severity": "danger",
+      "teaching": "Perhaps you switched off the wrong machine. Press start before you reach in. If nothing moves, you know that it is the right one.",
+      "rule": {
+        "type": "require-before",
+        "step": "still",
+        "before": "change"
+      },
+      "sources": ["cfr-147a"]
+    },
+    {
+      "id": "not-tested-1",
+      "name": "Reaching in without a test",
+      "severity": "danger",
+      "teaching": "A switch can fail, and still look as if it is off. Test with a meter that the wires are dead before you change a part.",
+      "rule": {
+        "type": "require-before",
+        "step": "dead",
+        "before": "change"
+      },
+      "sources": ["cfr-333"]
+    },
+    {
+      "id": "meter-not-tried-1",
+      "name": "Trusting a meter that you did not try",
+      "severity": "caution",
+      "teaching": "A broken meter shows 0 at a live wire, too. Try it on the proving unit right before you use it.",
+      "rule": {
+        "type": "require-before",
+        "step": "meter-works",
+        "before": "dead"
+      },
+      "sources": ["cfr-333"]
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.4,
+      "order": 0.3,
+      "safety": 0.3,
+      "time": 0
+    },
+    "targetMinutes": 30,
+    "passScore": 0.75
+  }
+}

@@ -13,7 +13,7 @@
     "practical.drawings.schematic"
   ],
   "difficulty": 2,
-  "goal": "You wire a small room on the practice board: a lamp with its switch, a window outlet and a door outlet. The large breaker on its own stand is there to be looked at.\n\n*The plan:* The switch cuts the hot wire of the lamp, and only of the lamp. Both outlets always have power. Black goes on brass, white on silver, and the bare wire on green.\n\n1. *Look.* Cut the large breaker open. Look closely at the part that bends when too much current warms it. Then set the step with the short circuit.\n2. *Make it dead.* Glasses, lock, and three tests with the meter.\n3. *Wire it.* The lamp and its switch, then one outlet after the other. Tighten all screws.\n4. *Test it.* Take off the lock and switch on. Test the lamp and both outlets. Then switch the lamp off: the holder must be dead, and an outlet must not.\n5. *Leave it dead.* Switch off the breaker, and prove it.",
+  "goal": "You wire a small room on the practice board: a lamp with its switch, a window outlet and a door outlet. The large breaker on its own stand is there to be looked at.\n\n*The plan:* The switch cuts the hot wire of the lamp, and only of the lamp. Both outlets always have power. Black goes on brass, white on silver, and the bare wire on green.\n\n1. *Look.* Cut the large breaker open. Look closely at the part that bends when too much current warms it. Then set the step with the short circuit.\n2. *Make it dead.* Glasses, lock, and three tests with the meter.\n3. *Wire it.* The lamp and its switch, then one outlet after the other. Tighten all screws.\n4. *Test it.* Take off the lock and switch on. Test the lamp and both outlets. Measure each outlet from hot to neutral, and from hot to ground. Then switch the lamp off: the holder must be dead, and an outlet must not.\n5. *Leave it dead.* Switch off the breaker, and prove it.",
   "materials": [
     {
       "id": "model",
@@ -144,7 +144,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "They hang at the gear wall."
+          "hint": "They hang at the gear wall.",
+          "stays": true
         },
         {
           "id": "lock-on",
@@ -187,7 +188,8 @@
             "unit": "V"
           },
           "hint": "Hot to neutral, and hot to ground.",
-          "feedback": "There is still voltage on the board. Check the breaker."
+          "feedback": "There is still voltage on the board. Check the breaker.",
+          "until": ["panel"]
         },
         {
           "id": "meter-again",
@@ -231,7 +233,8 @@
           "to": "board",
           "check": {
             "type": "done"
-          }
+          },
+          "stays": true
         },
         {
           "id": "connect-switch",
@@ -241,7 +244,8 @@
           "to": "board",
           "check": {
             "type": "done"
-          }
+          },
+          "stays": true
         },
         {
           "id": "choose-wire",
@@ -254,7 +258,8 @@
             "value": "hot"
           },
           "hint": "The lamp holder must be dead when the light is off.",
-          "feedback": "The switch belongs in the hot wire."
+          "feedback": "The switch belongs in the hot wire.",
+          "stays": true
         }
       ]
     },
@@ -271,7 +276,8 @@
           "to": "board",
           "check": {
             "type": "done"
-          }
+          },
+          "stays": true
         },
         {
           "id": "window-outlet-hot",
@@ -284,7 +290,8 @@
             "value": "brass"
           },
           "hint": "Black is hot.",
-          "feedback": "Hot belongs on the brass screw."
+          "feedback": "Hot belongs on the brass screw.",
+          "stays": true
         },
         {
           "id": "window-outlet-neutral",
@@ -297,7 +304,8 @@
             "value": "silver"
           },
           "hint": "White is neutral.",
-          "feedback": "Neutral belongs on the silver screw."
+          "feedback": "Neutral belongs on the silver screw.",
+          "stays": true
         },
         {
           "id": "window-outlet-ground",
@@ -310,7 +318,8 @@
             "value": "green"
           },
           "hint": "The bare wire is the ground.",
-          "feedback": "Ground belongs on the green screw."
+          "feedback": "Ground belongs on the green screw.",
+          "stays": true
         },
         {
           "id": "connect-door",
@@ -320,7 +329,8 @@
           "to": "board",
           "check": {
             "type": "done"
-          }
+          },
+          "stays": true
         },
         {
           "id": "door-outlet-hot",
@@ -333,7 +343,8 @@
             "value": "brass"
           },
           "hint": "Black is hot.",
-          "feedback": "Hot belongs on the brass screw."
+          "feedback": "Hot belongs on the brass screw.",
+          "stays": true
         },
         {
           "id": "door-outlet-neutral",
@@ -346,7 +357,8 @@
             "value": "silver"
           },
           "hint": "White is neutral.",
-          "feedback": "Neutral belongs on the silver screw."
+          "feedback": "Neutral belongs on the silver screw.",
+          "stays": true
         },
         {
           "id": "door-outlet-ground",
@@ -359,7 +371,8 @@
             "value": "green"
           },
           "hint": "The bare wire is the ground.",
-          "feedback": "Ground belongs on the green screw."
+          "feedback": "Ground belongs on the green screw.",
+          "stays": true
         },
         {
           "id": "tighten",
@@ -373,7 +386,9 @@
             "value": true
           },
           "hint": "Take the screwdriver.",
-          "feedback": "Some screws are still loose."
+          "feedback": "Some screws are still loose.",
+          "until": ["lamp-cable", "window-outlet", "door-outlet"],
+          "stays": true
         }
       ]
     },
@@ -432,6 +447,22 @@
           "feedback": "It should be about 120 volts."
         },
         {
+          "id": "window-ground",
+          "instruction": "Measure the window outlet again, hot to ground.",
+          "action": "measure",
+          "target": "window-outlet",
+          "with": "meter",
+          "check": {
+            "type": "range",
+            "property": "voltage-to-ground",
+            "min": 110,
+            "max": 130,
+            "unit": "V"
+          },
+          "feedback": "It should be about 120 volts. If it is 0, the ground wire is open, or black and white are swapped. Switch off, lock and test before you touch a wire.",
+          "hint": "Read the number for hot to ground."
+        },
+        {
           "id": "door-ground",
           "instruction": "Measure the door outlet, hot to ground.",
           "action": "measure",
@@ -445,7 +476,7 @@
             "unit": "V"
           },
           "hint": "What do you expect?",
-          "feedback": "It should be about 120 volts."
+          "feedback": "It should be about 120 volts. If it is 0, the ground wire is open, or black and white are swapped. Switch off, lock and test before you touch a wire."
         },
         {
           "id": "lamp-off",
@@ -473,7 +504,14 @@
             "unit": "V"
           },
           "hint": "The board shows the voltage at the lamp.",
-          "feedback": "There is still voltage from hot to ground. The light has to be off, and its switch has to be in the hot wire."
+          "feedback": "There is still voltage from hot to ground. The light has to be off, and its switch has to be in the hot wire.",
+          "given": [
+            {
+              "target": "panel",
+              "check": { "type": "equals", "property": "on", "value": true },
+              "feedback": "The breaker is off, so 0 volts says nothing about the switch. Bring the power back first."
+            }
+          ]
         },
         {
           "id": "door-still-live",
@@ -508,7 +546,8 @@
             "property": "on",
             "value": false
           },
-          "feedback": "The breaker is still on."
+          "feedback": "The breaker is still on.",
+          "stays": true
         },
         {
           "id": "last-dead",
@@ -523,7 +562,9 @@
             "max": 1,
             "unit": "V"
           },
-          "feedback": "There is still voltage on the board."
+          "feedback": "There is still voltage on the board.",
+          "until": ["panel"],
+          "stays": true
         },
         {
           "id": "last-meter",
@@ -538,7 +579,23 @@
             "max": 130,
             "unit": "V"
           },
-          "feedback": "The meter should show about 120 volts."
+          "feedback": "The meter should show about 120 volts.",
+          "given": [
+            {
+              "target": "board",
+              "check": { "type": "equals", "property": "tight", "value": true },
+              "feedback": "Something on the board is loose. With the breaker off, your lock on it and the board proved dead, put every part back and tighten every screw. Then test again."
+            },
+            {
+              "target": "panel",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": false
+              },
+              "feedback": "The breaker is on, so the board is live again. Switch it off, and prove the board dead once more."
+            }
+          ]
         }
       ]
     }
@@ -577,6 +634,30 @@
         "type": "require-before",
         "step": "glasses-on",
         "before": "window-live"
+      },
+      "sources": ["cfr-335"]
+    },
+    {
+      "id": "bare-eyes-4",
+      "name": "Near live parts without safety glasses",
+      "severity": "danger",
+      "teaching": "A wrong connection can make a bright flash and throw hot bits of metal. Put your safety glasses on before you measure, and keep them on until the board is dead.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "door-ground"
+      },
+      "sources": ["cfr-335"]
+    },
+    {
+      "id": "bare-eyes-5",
+      "name": "Near live parts without safety glasses",
+      "severity": "danger",
+      "teaching": "A wrong connection can make a bright flash and throw hot bits of metal. Put your safety glasses on before you measure, and keep them on until the board is dead.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "prove-dead"
       },
       "sources": ["cfr-335"]
     },
@@ -781,6 +862,102 @@
         "type": "require-before",
         "step": "prove-dead",
         "before": "tighten"
+      },
+      "sources": ["cfr-333"]
+    },
+    {
+      "id": "no-lock-9",
+      "name": "Working without your lock on the breaker",
+      "severity": "danger",
+      "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
+      "rule": {
+        "type": "require-before",
+        "step": "lock-on",
+        "before": "window-outlet-neutral"
+      },
+      "sources": ["cfr-333", "osha-group"]
+    },
+    {
+      "id": "not-dead-9",
+      "name": "Working on a board that nobody tested",
+      "severity": "danger",
+      "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+      "rule": {
+        "type": "require-before",
+        "step": "prove-dead",
+        "before": "window-outlet-neutral"
+      },
+      "sources": ["cfr-333"]
+    },
+    {
+      "id": "no-lock-10",
+      "name": "Working without your lock on the breaker",
+      "severity": "danger",
+      "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
+      "rule": {
+        "type": "require-before",
+        "step": "lock-on",
+        "before": "window-outlet-ground"
+      },
+      "sources": ["cfr-333", "osha-group"]
+    },
+    {
+      "id": "not-dead-10",
+      "name": "Working on a board that nobody tested",
+      "severity": "danger",
+      "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+      "rule": {
+        "type": "require-before",
+        "step": "prove-dead",
+        "before": "window-outlet-ground"
+      },
+      "sources": ["cfr-333"]
+    },
+    {
+      "id": "no-lock-11",
+      "name": "Working without your lock on the breaker",
+      "severity": "danger",
+      "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
+      "rule": {
+        "type": "require-before",
+        "step": "lock-on",
+        "before": "door-outlet-neutral"
+      },
+      "sources": ["cfr-333", "osha-group"]
+    },
+    {
+      "id": "not-dead-11",
+      "name": "Working on a board that nobody tested",
+      "severity": "danger",
+      "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+      "rule": {
+        "type": "require-before",
+        "step": "prove-dead",
+        "before": "door-outlet-neutral"
+      },
+      "sources": ["cfr-333"]
+    },
+    {
+      "id": "no-lock-12",
+      "name": "Working without your lock on the breaker",
+      "severity": "danger",
+      "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
+      "rule": {
+        "type": "require-before",
+        "step": "lock-on",
+        "before": "door-outlet-ground"
+      },
+      "sources": ["cfr-333", "osha-group"]
+    },
+    {
+      "id": "not-dead-12",
+      "name": "Working on a board that nobody tested",
+      "severity": "danger",
+      "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+      "rule": {
+        "type": "require-before",
+        "step": "prove-dead",
+        "before": "door-outlet-ground"
       },
       "sources": ["cfr-333"]
     }

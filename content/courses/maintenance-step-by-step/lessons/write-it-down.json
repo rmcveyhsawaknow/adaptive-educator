@@ -1,0 +1,312 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "write-it-down",
+  "title": "Write it down",
+  "summary": "Write a record that others can use, and find the real cause in old ones.",
+  "skills": ["practical.machine-care.plan-and-record"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-due",
+        "type": "numeric",
+        "skills": ["practical.machine-care.plan-and-record"],
+        "prompt": "A belt is due after 3,000 hours. The machine runs 100 hours a week. After how many weeks is the belt due?",
+        "answer": 30,
+        "unit": "weeks",
+        "hints": [
+          {
+            "text": "Divide the hours.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3,000 ÷ 100 = 30 weeks.",
+        "difficulty": 2.7,
+        "mistakes": [
+          {
+            "answer": 300,
+            "feedback": "Look at the zeros."
+          },
+          {
+            "answer": 3,
+            "feedback": "Look at the zeros."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Half a page",
+      "body": "“Did somebody fix this before?” Nobody knows. The person who did it has a new job in another town. All that they knew went with them. It would have fit on half a page."
+    },
+    {
+      "id": "two-records",
+      "type": "image",
+      "title": "What belongs in it",
+      "image": {
+        "src": "media/records.svg",
+        "alt": "Two records. A: Fixed it. Runs again. B names date, person, machine, sign, cause, parts, hours, and the test run with its result."
+      },
+      "body": "Which one would you like to find? A good record says:\n\n- which machine, and when\n- the sign, and the **cause**\n- what was done, with which parts\n- how long it took, and who did it\n- how the repair was proved",
+      "sources": ["record"]
+    },
+    {
+      "id": "honest",
+      "type": "text",
+      "title": "Be honest",
+      "body": "Write what you saw, not what sounds good. “Cause not found” is a good sentence, because it warns the next person. If you made a mistake, write this, too. A record that hides something can hurt somebody."
+    },
+    {
+      "id": "old",
+      "type": "image",
+      "title": "What the past tells you",
+      "image": {
+        "src": "media/history.svg",
+        "alt": "Record of conveyor 4. January 9, March 2, April 20 and June 6: each time a new seal. It stopped for 3, 4, 3 and 4 hours."
+      },
+      "body": "Now read the past. Four new seals in five months. Each record was true, and each repair worked for some weeks. But nobody read them together. When the same repair comes back, it did not meet the cause.",
+      "sources": ["maintainx"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Ask why again",
+      "body": "Then ask **why**, again and again. Why did it stop? The belt slipped. Why? Oil was on it. Why? A seal leaked. Why? Pressure pushed the oil out. Why? The breather was full of flour, and it was on nobody’s list.\n\nThe last answer is one that you can change for good: put the breather on the list.",
+      "sources": ["whys", "sew-table"]
+    },
+    {
+      "id": "mtbf",
+      "type": "math",
+      "title": "Is it getting better?",
+      "tex": "T = \\frac{\\text{hours run}}{\\text{number of failures}}",
+      "spoken": "mean time between failures equals hours run divided by number of failures",
+      "body": "The mean time between failures (MTBF) tells you if things get better. It is a mean, so it does not say *when* the next fault comes.",
+      "sources": ["mtbf"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Conveyor 4 ran 2,600 hours in half a year and failed 4 times. After the breather went on the list, it ran 2,600 hours and failed once. What changed?",
+      "work": ["Before: 2,600 ÷ 4 = 650 hours.", "After: 2,600 ÷ 1 = 2,600 hours.", "2,600 ÷ 650 = 4."],
+      "answer": "The time between failures is four times as long. One failure is not much to count on, so keep watching.",
+      "sources": ["mtbf"]
+    },
+    {
+      "id": "try-record",
+      "type": "check",
+      "title": "A record that helps",
+      "item": {
+        "id": "what-missing",
+        "type": "choice",
+        "skills": ["practical.machine-care.plan-and-record"],
+        "prompt": "A record says: “May 3, mixer 2, loud at high speed. New belt B52, 40 minutes, Sam.” What is missing that the next person needs most?",
+        "image": {
+          "src": "media/records.svg",
+          "alt": "Two records. A: Fixed it. Runs again. B names date, person, machine, sign, cause, parts, hours, and the test run with its result."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "the price of the new belt, and the shop it is from",
+            "feedback": "Useful, but it does not help to find a fault."
+          },
+          {
+            "id": "b",
+            "text": "the cause, and how the repair was proved"
+          },
+          {
+            "id": "c",
+            "text": "the name of the machine",
+            "feedback": "It is there: mixer 2."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Go through the list.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Was the belt worn, or out of line? And is the noise gone at high speed? Without this, the next person starts again from nothing.",
+        "difficulty": 3.2,
+        "sources": ["record"]
+      },
+      "others": [
+        {
+          "id": "better-record",
+          "type": "choice",
+          "skills": ["practical.machine-care.plan-and-record"],
+          "prompt": "Which record helps more, A or B?",
+          "image": {
+            "src": "media/records.svg",
+            "alt": "Two records. A: Fixed it. Runs again. B names date, person, machine, sign, cause, parts, hours, and the test run with its result."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "B, because it tells the cause and the test run"
+            },
+            {
+              "id": "b",
+              "text": "A, because it is short",
+              "feedback": "Short is good, but it says nothing."
+            },
+            {
+              "id": "c",
+              "text": "Both, because the machine runs again",
+              "feedback": "What can you learn from A?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What can you learn from each?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "From B, the next person learns what was wrong, what was done, and that it worked.",
+          "difficulty": 2.7,
+          "sources": ["record"]
+        },
+        {
+          "id": "not-found",
+          "type": "choice",
+          "skills": ["practical.machine-care.plan-and-record"],
+          "prompt": "A pump stopped. A qualified person checked it, found nothing wrong, and reset it. It runs again, and nobody knows why it stopped. What do you write?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Repaired. No more trouble.”",
+              "feedback": "You repaired nothing."
+            },
+            {
+              "id": "b",
+              "text": "Nothing, because it runs.",
+              "feedback": "Then nobody knows when it happens again."
+            },
+            {
+              "id": "c",
+              "text": "“Reset at 3:10. Cause not found. Look again in a day.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do you really know?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is honest, and it tells the next person what to do. If it stops again, there are two times to compare.",
+          "difficulty": 3.7,
+          "sources": ["record"]
+        }
+      ]
+    },
+    {
+      "id": "try-history",
+      "type": "check",
+      "title": "Learn from the past",
+      "item": {
+        "id": "mtbf-pump",
+        "type": "numeric",
+        "skills": ["practical.machine-care.plan-and-record"],
+        "prompt": "A pump ran 4,200 hours in a year and failed 6 times. What is its mean time between failures, in hours?",
+        "answer": 700,
+        "unit": "hours",
+        "hints": [
+          {
+            "text": "Divide the hours by the failures.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4,200 ÷ 6 = 700 hours.",
+        "difficulty": 3.2,
+        "sources": ["mtbf"],
+        "mistakes": [
+          {
+            "answer": 25200,
+            "feedback": "Divide, do not multiply."
+          },
+          {
+            "answer": 70,
+            "feedback": "Look at the zeros."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "hours-lost",
+          "type": "numeric",
+          "skills": ["practical.machine-care.plan-and-record"],
+          "prompt": "Look at the record of conveyor 4. For how many hours did it stop in all?",
+          "image": {
+            "src": "media/history.svg",
+            "alt": "Record of conveyor 4. January 9, March 2, April 20 and June 6: each time a new seal. It stopped for 3, 4, 3 and 4 hours."
+          },
+          "answer": 14,
+          "unit": "hours",
+          "hints": [
+            {
+              "text": "Add up the last column.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3 + 4 + 3 + 4 = 14 hours.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "This is the number of repairs, or one of the stops."
+            },
+            {
+              "answer": 7,
+              "feedback": "These are only two of the stops."
+            }
+          ]
+        },
+        {
+          "id": "real-cause",
+          "type": "choice",
+          "skills": ["practical.machine-care.plan-and-record"],
+          "prompt": "A fuse blew because a pump was overloaded. Its bearing ran dry, because the oil line was closed by metal dust. The oil line has no filter. What keeps this from coming back?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a stronger fuse",
+              "feedback": "Then the pump burns instead of the fuse."
+            },
+            {
+              "id": "b",
+              "text": "a filter in the oil line"
+            },
+            {
+              "id": "c",
+              "text": "a new bearing every month",
+              "feedback": "The oil line would still be closed."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which answer is at the end of the row?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Ask why until you reach something that you can change for good. All other answers only repair the last damage.",
+          "difficulty": 3.7,
+          "sources": ["whys"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now it is your turn. In the lab, a conveyor is too slow. Lock it out, find the cause, and prove your repair."
+    }
+  ]
+}

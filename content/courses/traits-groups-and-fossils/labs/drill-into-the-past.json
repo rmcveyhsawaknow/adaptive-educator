@@ -1,0 +1,241 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "drill-into-the-past",
+  "minutes": 13,
+  "title": "Drill into the past",
+  "summary": "Open a block of rock, drill into a cliff, and tell the story of a place from its fossils.",
+  "place": {
+    "bay": "discovery-table"
+  },
+  "sources": ["nhm-fossils", "usgs-layers"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.life.fossils-past"],
+  "difficulty": -1.4,
+  "goal": "You have a model of a block of rock, a cliff with a drill, and a table with charts, cards and a rack.\n\n1. Cut the **model** open. Look closely at the layer that was mud at the bottom of the sea. Then set the step in which the mud turns to rock.\n2. Drill into the **cliff** until you find a leaf, and press Check. Go on in the same way for a curled shell, and then for a fish.\n3. What was the place like when each one lived? Put each card on **Water was here** or on **Land was here**.\n4. Put the three word cards on the **rack**, from the oldest find to the youngest. The deepest find is the oldest.",
+  "materials": [
+    {
+      "id": "model",
+      "name": "Model of the block",
+      "equipment": "study-model",
+      "model": "shell-in-rock"
+    },
+    {
+      "id": "cliff",
+      "name": "Cliff with a drill",
+      "equipment": "rock-layers"
+    },
+    {
+      "id": "water",
+      "name": "Water was here",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "land",
+      "name": "Land was here",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "leaf-find",
+      "name": "A leaf, in the yellow rock",
+      "equipment": "card"
+    },
+    {
+      "id": "shell-find",
+      "name": "A curled sea shell, in the pale rock",
+      "equipment": "card"
+    },
+    {
+      "id": "fish-find",
+      "name": "A fish, in the gray rock",
+      "equipment": "card"
+    },
+    {
+      "id": "rack",
+      "name": "Rack",
+      "equipment": "row"
+    },
+    {
+      "id": "leaf",
+      "name": "Word “leaf”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "shell",
+      "name": "Word “shell”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "fish",
+      "name": "Word “fish”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "open-it",
+      "title": "Open the block",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-model",
+          "instruction": "Set the view of the model to cut open.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the model.",
+          "feedback": "The model is still closed. Set the view to cut open."
+        },
+        {
+          "id": "find-sea",
+          "instruction": "Which layer was mud at the bottom of the sea? Look closely at it.",
+          "action": "inspect",
+          "target": "model-sea-layer",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Sea shells lie in it.",
+          "feedback": "That is another part. In which layer do the sea shells lie?",
+          "find": true
+        },
+        {
+          "id": "rock-there",
+          "instruction": "Set the step in which the mud turns to rock.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "All the layers are there, but no river has cut into them yet.",
+          "feedback": "Not this step. Read what happens now."
+        }
+      ]
+    },
+    {
+      "id": "drill",
+      "title": "Drill into the cliff",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "drill-leaf",
+          "instruction": "Drill into the cliff until you find a leaf.",
+          "action": "set",
+          "target": "cliff",
+          "check": {
+            "type": "range",
+            "property": "depth",
+            "min": 5,
+            "max": 10
+          },
+          "hint": "Go down 5 meters at a time.",
+          "feedback": "This is not a leaf. Read what the drill has found, and try another depth."
+        },
+        {
+          "id": "drill-ammonite",
+          "instruction": "Drill into the cliff until you find a curled shell.",
+          "action": "set",
+          "target": "cliff",
+          "check": {
+            "type": "range",
+            "property": "depth",
+            "min": 15,
+            "max": 20
+          },
+          "hint": "It lies deeper than the leaf.",
+          "feedback": "This is not a curled shell. Read what the drill has found, and try another depth."
+        },
+        {
+          "id": "drill-fish",
+          "instruction": "Drill into the cliff until you find a fish.",
+          "action": "set",
+          "target": "cliff",
+          "check": {
+            "type": "range",
+            "property": "depth",
+            "min": 25,
+            "max": 30
+          },
+          "hint": "It lies deeper than the shell.",
+          "feedback": "This is not a fish. Read what the drill has found, and try another depth."
+        }
+      ]
+    },
+    {
+      "id": "sort-it",
+      "title": "What was here?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-leaf-find",
+          "instruction": "What was here when it lived? Put the card on the right chart: “A leaf, in the yellow rock”.",
+          "action": "place",
+          "target": "leaf-find",
+          "to": "land",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Where do such living things live today?",
+          "feedback": "Think of where such a living thing can live. In water, or on land?",
+          "find": true
+        },
+        {
+          "id": "put-shell-find",
+          "instruction": "What was here when it lived? Put the card on the right chart: “A curled sea shell, in the pale rock”.",
+          "action": "place",
+          "target": "shell-find",
+          "to": "water",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Where do such living things live today?",
+          "feedback": "Think of where such a living thing can live. In water, or on land?",
+          "find": true
+        },
+        {
+          "id": "put-fish-find",
+          "instruction": "What was here when it lived? Put the card on the right chart: “A fish, in the gray rock”.",
+          "action": "place",
+          "target": "fish-find",
+          "to": "water",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Where do such living things live today?",
+          "feedback": "Think of where such a living thing can live. In water, or on land?",
+          "find": true
+        },
+        {
+          "id": "order-it",
+          "instruction": "Put the three word cards on the rack, from the oldest find to the youngest.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "fish-shell-leaf"
+          },
+          "hint": "The deepest find is the oldest. Where did you drill the deepest?",
+          "feedback": "Start with the find from the deepest layer. End with the one from the highest layer."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 13,
+    "passScore": 0.7
+  }
+}

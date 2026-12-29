@@ -1,13 +1,45 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-your-measure",
-  "minutes": 18,
+  "minutes": 19,
   "title": "Show what you can do",
-  "summary": "Fifteen questions and a task on lengths, weights, liquids, time, units and estimates.",
+  "summary": "Sixteen questions and a task on lengths, weights, liquids, time, units and estimates.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "elapsed-time",
+      "title": "Time",
+      "domains": ["math.measurement.elapsed-time"],
+      "floor": 0.25
+    },
+    {
+      "id": "liquid-mass",
+      "title": "Weights and liquids",
+      "domains": ["math.measurement.liquid-mass"],
+      "floor": 0.25
+    },
+    {
+      "id": "metric-ruler",
+      "title": "Lengths",
+      "domains": ["practical.measuring.metric-ruler"],
+      "floor": 0.25
+    },
+    {
+      "id": "convert-units",
+      "title": "Change the unit",
+      "domains": ["math.measurement.convert-units"],
+      "floor": 0.15
+    },
+    {
+      "id": "estimate-first",
+      "title": "Estimates",
+      "domains": ["practical.estimating.estimate-first"],
+      "floor": 0.25
+    }
+  ],
   "items": [
     {
       "id": "snack-minutes",
@@ -130,7 +162,7 @@
       "explanation": "A minute has 60 seconds. A quarter of 60 is 15, so the clock ticks 15 times. The red second hand is then a quarter of the way around its small ring.",
       "difficulty": -0.7,
       "points": 2,
-      "sources": ["wiki-anchor", "wiki-clock"],
+      "sources": ["usc-clock", "clock-repair"],
       "goal": "First, set the clock to the step in which it has ticked for a quarter of a minute. Then look closely at the hand that goes around once in a minute.",
       "materials": [
         {
@@ -328,6 +360,41 @@
           "feedback": "5 m are 500 cm, not 5,000 cm."
         }
       ]
+    },
+    {
+      "id": "same-as-two-meters",
+      "type": "multi",
+      "skills": ["math.measurement.convert-units"],
+      "prompt": "Which ones are as long as 2 meters? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "20 cm",
+          "feedback": "1 m is 100 cm. So 20 cm is much shorter."
+        },
+        {
+          "id": "b",
+          "text": "200 cm"
+        },
+        {
+          "id": "c",
+          "text": "2,000 mm"
+        },
+        {
+          "id": "d",
+          "text": "200 mm",
+          "feedback": "1 m is 1,000 mm. So 200 mm is much shorter."
+        }
+      ],
+      "answers": ["b", "c"],
+      "hints": [
+        {
+          "text": "How many centimeters are in 1 meter? How many millimeters?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2 × 100 cm = 200 cm, and 2 × 1,000 mm = 2,000 mm.",
+      "difficulty": -0.5
     },
     {
       "id": "estimate-cost",

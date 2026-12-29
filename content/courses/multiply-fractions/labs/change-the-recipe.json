@@ -10,7 +10,7 @@
   "skills": ["math.fractions.multiply-whole", "math.fractions.multiply", "math.fractions.divide-unit"],
   "difficulty": -0.1,
   "guidance": ["guided", "hinted", "independent"],
-  "goal": "The cup strip stands for 1 cup. There are three jobs, and you can do them in any order. Oats: each person needs $\\frac{1}{4}$ cup. Show how much 3 people need, with one-fourth strips on the cup strip. Milk: the recipe takes $\\frac{5}{6}$ cup, and you make half of it. Find the strip that fits on the milk strip exactly 2 times, and lay both on it. Honey: there is $\\frac{1}{3}$ cup, and 4 people share it. Find the small strips that fill the honey strip with exactly 4 equal parts, and lay them on it. Leave no other strips on top.",
+  "goal": "The cup strip stands for 1 cup. There are three jobs, and you can do them in any order. Oats: each person needs $\\frac{1}{4}$ cup. Show how much 3 people need, with one-fourth strips on the cup strip. Milk: the recipe takes $\\frac{5}{6}$ cup, and you make half of it. Find the strip that fits on the milk strip exactly 2 times, and lay both on it. Honey: there is $\\frac{1}{3}$ cup, and 4 people share it. Find the small strips that fill the honey strip with exactly 4 equal parts, and lay them on it. Leave no other strips on top. At the end, look closely at the cup strip.",
   "materials": [
     {
       "id": "cup",
@@ -100,7 +100,8 @@
             "value": 3
           },
           "hint": "One strip for each person.",
-          "feedback": "Lay the one-fourth strips on the cup strip, one for each of the 3 people. Take the wrong strips off first."
+          "feedback": "Lay the one-fourth strips on the cup strip, one for each of the 3 people. Take the wrong strips off first.",
+          "stays": true
         },
         {
           "id": "milk-half",
@@ -114,8 +115,9 @@
             "value": 2
           },
           "hint": "Lay one strip at an end of the milk strip. Is the part that is left just as long as your strip?",
-          "feedback": "This is half of the milk: 2 strips of one size fill the milk strip. There is no gap, and nothing sticks out. Take the wrong strips off first.",
-          "find": true
+          "feedback": "The milk strip is not right yet. 2 strips of one size must fill *the milk strip*, with no gap and nothing past its end. Do other strips lie on it? Take them off first.",
+          "find": true,
+          "stays": true
         },
         {
           "id": "honey-share",
@@ -130,7 +132,29 @@
           },
           "hint": "3 thirds make a cup. With 4 parts in each third, how many parts make a cup?",
           "feedback": "Lay the strips on the honey strip. You need 4 strips of one size that fill it from end to end. Take the wrong strips off first.",
-          "find": true
+          "find": true,
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "look-stage",
+      "title": "Check it",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "look-at-cup",
+          "instruction": "Look closely at the cup strip. Is there no strip too many?",
+          "action": "inspect",
+          "target": "cup",
+          "check": {
+            "type": "range",
+            "property": "covered",
+            "min": 0.74,
+            "max": 0.76
+          },
+          "hint": "3 people need 3 fourths of a cup. One fourth of the cup strip stays bare.",
+          "feedback": "The cup strip should show 3 × $\\frac{1}{4}$, and nothing else. Take off what is too much. Then look again."
         }
       ]
     }

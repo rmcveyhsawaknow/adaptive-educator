@@ -6,7 +6,13 @@ import { describe, expect, it } from 'vitest'
 import { buildIndex, isShipped, shippedPathway } from '../../scripts/content-files'
 import type { CourseKind } from '../../src/engine/environment'
 import { DIMENSIONS } from '../../src/engine/skill-graph'
-import { itemSchema, lessonStepSchema, type Course } from '../../src/schema/content'
+import {
+  itemSchema,
+  lessonStepSchema,
+  type Assessment,
+  type Course,
+  type Lesson,
+} from '../../src/schema/content'
 import { contentJsonSchemas } from '../../src/schema/json-schema'
 import { validateContent } from '../../src/schema/validate'
 
@@ -21,6 +27,19 @@ const part = (domain: string) => ({
   domains: [domain],
   floor: 0.6,
 })
+
+/** A check with 3 points about one skill and the rest about another, each with a floor. */
+const bySkill = (floor: number) => {
+  const skills = ['math.fractions.equal-shares', 'math.fractions.unit-fractions']
+  return {
+    [courseFile]: (course: Course) => (course.skills = skills),
+    [lessonFile]: (lesson: Lesson) => (lesson.skills = skills),
+    [assessmentFile]: (check: Assessment) => {
+      check.items.slice(0, 3).forEach((item) => (item.skills = [skills[0]!]))
+      check.parts = skills.map((id, i) => ({ id: `part-${i}`, title: id, domains: [id], floor }))
+    },
+  }
+}
 
 /** The sample course alone, so other content cannot change these results. */
 function sample(): Map<string, string> {
@@ -266,6 +285,128 @@ describe('rules across files', () => {
       'stages[0].steps[0].given[0].target',
     ],
     [
+      'a look that has to stay',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          Object.assign(step, { action: 'inspect', check: { type: 'done' }, stays: true })
+        },
+      },
+      'Only a step that puts something on another thing, wears it, turns a switch',
+    ],
+    [
+      'a switch that has to stay and is turned again later',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          const turn = { ...step, to: undefined, check: { type: 'done' } }
+          l.stages[0].steps = [
+            { ...turn, id: 'off', action: 'switch-off', stays: true },
+            { ...turn, id: 'on', action: 'switch-on' },
+          ]
+        },
+      },
+      'The step "on" changes it again',
+    ],
+    [
+      'something that has to stay in place and is taken away later',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          const lock = { ...step, target: 'whole', to: 'fourths', check: { type: 'done' } }
+          l.stages[0].steps = [
+            { ...lock, id: 'locked', action: 'place', stays: true },
+            { ...lock, id: 'unlocked', action: 'pick-up', to: undefined },
+          ]
+        },
+      },
+      'The step "unlocked" changes it again',
+    ],
+    [
+      'a proof that has to stay, about something that is taken off later',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          const one = { ...step, target: 'whole', to: undefined, check: { type: 'done' } }
+          l.stages[0].steps = [
+            { ...one, id: 'joined', action: 'connect', to: 'fourths' },
+            { ...one, id: 'tested', action: 'inspect', target: 'fourths', until: ['fourths'], stays: true },
+            { ...one, id: 'apart', action: 'disconnect' },
+          ]
+        },
+      },
+      'The step "apart" changes it again',
+    ],
+    [
+      'a proof that nothing asks for',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          Object.assign(step, { action: 'inspect', check: { type: 'done' }, until: [step.target] })
+        },
+      },
+      'It needs "stays": true, or a require-before hazard',
+    ],
+    [
+      'a proof that a step of the lab ends before the work',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          const one = { ...step, to: undefined, check: { type: 'done' } }
+          l.stages[0].steps = [
+            { ...one, id: 'dead', action: 'inspect', until: [step.target] },
+            { ...one, id: 'on', action: 'switch-on' },
+            { ...one, id: 'work', action: 'use' },
+          ]
+          l.hazards = [
+            {
+              id: 'untested',
+              name: 'Untested',
+              severity: 'danger',
+              teaching: 'Test first.',
+              rule: { type: 'require-before', step: 'dead', before: 'work' },
+            },
+          ]
+        },
+      },
+      'The step "on" ends what "dead" showed',
+    ],
+    [
+      'a critical step in a lab',
+      { [labFile]: (l) => (l.stages[0].steps[0].critical = true) },
+      'Only a practical task in an assessment with fixed delivery has critical steps',
+    ],
+    [
+      'a card that has to stay right and gets another counter later',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          const set = { ...step, action: 'set', to: undefined }
+          const check = (property: string, value: number | boolean) => ({ type: 'equals', property, value })
+          l.stages[0].steps = [
+            { ...set, id: 'right', check: check('matches', true), stays: true },
+            { ...set, id: 'one-more', check: check('pieces', 4) },
+          ]
+        },
+      },
+      'The step "one-more" changes it again',
+    ],
+    [
+      'a setting that has to stay and is changed later',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          const set = { ...step, action: 'set', to: undefined, stays: true }
+          l.stages[0].steps = [2, 3].map((value) => ({
+            ...set,
+            id: `to-${value}`,
+            check: { type: 'equals', property: 'parts', value },
+          }))
+        },
+      },
+      'The step "to-3" changes it again',
+    ],
+    [
       'a state for a step that puts something in place',
       {
         [labFile]: (l) => {
@@ -282,6 +423,17 @@ describe('rules across files', () => {
       'a lab step that is a walk to a station',
       { [labFile]: (l) => (l.stages[0].steps[0].action = 'travel') },
       'stages[0].steps[0].action',
+    ],
+    [
+      'a critical danger in a lab',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          const rule = { type: 'forbid', action: 'use', target: step.target }
+          l.hazards = [{ id: 'h', name: 'H', severity: 'danger', teaching: 'No.', critical: true, rule }]
+        },
+      },
+      'fixed delivery has critical dangers',
     ],
     [
       'an unknown material in an assessment task',
@@ -301,6 +453,44 @@ describe('rules across files', () => {
           }),
       },
       'There is no step "gloves"',
+    ],
+    [
+      'an exact hazard that an earlier step sets off',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          const set = (id: string, check: object) => ({ ...step, id, action: 'set', to: undefined, check })
+          l.stages[0].steps = [
+            set('first-round', { type: 'equals', property: 'turns', value: 6 }),
+            { ...step, id: 'look', action: 'inspect', to: undefined, check: { type: 'done' } },
+            set('next-round', { type: 'range', property: 'turns', min: 5, max: 7 }),
+          ]
+          l.hazards = [
+            {
+              id: 'unseen',
+              name: 'Unseen',
+              severity: 'danger',
+              teaching: 'Look first.',
+              rule: { type: 'require-before', step: 'look', before: 'next-round', exact: true },
+            },
+          ]
+        },
+      },
+      'The step "first-round" sets the same as "next-round"',
+    ],
+    [
+      'an exact hazard before a step that sets nothing',
+      {
+        [labFile]: (l) =>
+          l.hazards.push({
+            id: 'cut',
+            name: 'Paper cut',
+            severity: 'caution',
+            teaching: 'Hold the flat side.',
+            rule: { type: 'require-before', step: 'inspect-whole', before: 'cover-whole', exact: true },
+          }),
+      },
+      'hazards[0].rule.exact: The step "cover-whole" has to be a set step',
     ],
     ...(
       [
@@ -347,6 +537,11 @@ describe('rules across files', () => {
       'Only 0 points are about this',
     ],
     [
+      'a skill with 3 points and a floor that asks for two of them',
+      bySkill(0.5),
+      'or set the floor to 0.33 or less',
+    ],
+    [
       'an adaptive assessment by discipline',
       {
         [assessmentFile]: (a) => {
@@ -357,6 +552,9 @@ describe('rules across files', () => {
       'Parts need fixed delivery',
     ],
   ]
+  it('takes a floor for a skill with 3 points', () => {
+    expect(problemsAfter(bySkill(0.25))).toEqual([])
+  })
   it.each(cases)('refuses %s', (_, edits, expected) => {
     const found = problemsAfter(edits)
     expect(found).toHaveLength(1)
@@ -877,6 +1075,16 @@ describe('study models', () => {
     ['a model on other equipment', (l) => (l.materials[0].equipment = 'mat'), 'Only the equipment'],
     ['two of them', (l) => (l.materials[0].quantity = 2), 'one study model'],
     ['an unknown part', (l) => (l.stages[0].steps[1].target = 'engine-wing'), 'has no part "wing"'],
+    [
+      'an unknown part that is right too',
+      (l) => Object.assign(l.stages[0].steps[1], { find: true, also: ['engine-wing'] }),
+      'has no part "wing"',
+    ],
+    [
+      'other right things when nothing has to be found',
+      (l) => Object.assign(l.stages[0].steps[1], { find: false, also: ['engine-piston'] }),
+      'Only a step that finds something',
+    ],
     ['an unknown view', (l) => (l.stages[0].steps[0].check.value = 'x-ray'), '"view" is one of: complete'],
     [
       'an unknown setting',

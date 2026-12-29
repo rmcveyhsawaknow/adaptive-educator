@@ -4,15 +4,17 @@
 export const PARTS = {
   /** With fewer points than this a part says too little. The content check asks for them. */
   minPoints: 4,
+  /** Enough where the floor only asks for one of them, as in a check for young children. */
+  fewPoints: 3,
   /** Skills named to review in each part. */
   review: 3,
 } as const
 
-/** A discipline. It covers every skill whose id starts with one of the domains. */
+/** A discipline, or one skill of a check. It covers every skill whose id is, or starts with, one of the domains. */
 export interface Part {
   id: string
   title: string
-  /** The first two parts of the skill ids, such as "engineering.fluids". */
+  /** The first two parts of the skill ids, such as "engineering.fluids", or the whole id of a skill. */
   domains: readonly string[]
   /** The least share of its points, from 0 to 1. */
   floor: number
@@ -35,6 +37,10 @@ export interface PartResult {
   /** Its skills that went least well, the weakest first. Empty when everything was right. */
   review: string[]
 }
+
+/** The least points that a part has to be about alone. */
+export const pointsNeeded = (floor: number): number =>
+  floor * PARTS.fewPoints <= 1 + 1e-9 ? PARTS.fewPoints : PARTS.minPoints
 
 export const covers = ({ domains }: Pick<Part, 'domains'>, skill: string): boolean =>
   domains.some((domain) => skill === domain || skill.startsWith(`${domain}.`))

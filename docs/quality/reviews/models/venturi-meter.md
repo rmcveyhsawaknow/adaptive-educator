@@ -1,6 +1,6 @@
 # Review of the study model Venturi meter
 
-- Verdict: changes needed
+- Verdict: passed
 - Fingerprint: a93bb0fd2143b60c
 - Reviewed: 2026-12-28
 - Reviewer: a second agent that did not make the model, for the course of #657
@@ -13,7 +13,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - [x] The text of every step matches its source, and the picture shows what the text says
 - [x] Every fact, number, setting and reading was checked
 - [x] Every quote is on its page, word for word. Through a reader that gives extracts
-- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. No picture could be opened
+- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. The cone after the throat is shorter than in the picture, and `simplifies` says so
 - [x] Each part moves the right way, and in the right order. From the script and still pictures
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see
@@ -24,6 +24,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 | Picture or drawing                                                                                                       | What was compared                                                                 |
 | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
 | [USBR Water Measurement Manual, chapter 14](https://www.usbr.gov/tsc/techreferences/mands/wmm/chap14_03.html), text only | Short narrowing cone, throat, longer widening cone, taps before and in the throat |
+| [Venturi tube principle](https://commons.wikimedia.org/wiki/File:Venturi_tube_principle.png), a drawing cut open, seen on 2026-12-29 | Flange, short narrowing cone, throat, long widening cone, flange, and a pipe from the wide end and one from the throat |
 
 ## Found and fixed
 
@@ -37,10 +38,10 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 ## Not checked
 
-- To close the open point, someone has to compare the model with figure 14-2 of the manual, "Sectional view of venturi meter".
 - Nobody who works with such meters has looked at it.
 - The motion in the running app, the close-ups, the keyboard and a screen reader were not tried.
 
 ## Later changes
 
 - After the review, one sentence in `simplifies` was made less absolute, as the reviewer asked: real meters "often have" a longer cone.
+- 2026-12-29: the quality team compared the model, on the high tier and cut open, with the drawing above. The order and the shape of the parts match. This closes the last open point.

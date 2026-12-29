@@ -1,13 +1,39 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "read-with-ease-check",
-  "minutes": 20,
+  "minutes": 21,
   "title": "Show what you can do",
-  "summary": "Fifteen questions on long words, long sentences and word parts, and on how to read aloud.",
+  "summary": "Sixteen questions on long words, long sentences and word parts, and on how to read aloud.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "multisyllable",
+      "title": "Long words",
+      "domains": ["ela.foundations.multisyllable"],
+      "floor": 0.15
+    },
+    {
+      "id": "fluency",
+      "title": "Read smoothly",
+      "domains": ["ela.foundations.fluency"],
+      "floor": 0.15
+    },
+    {
+      "id": "fluency-grade-5",
+      "title": "Hard texts and poems",
+      "domains": ["ela.foundations.fluency-grade-5"],
+      "floor": 0.25
+    },
+    {
+      "id": "word-parts",
+      "title": "Word parts",
+      "domains": ["ela.vocabulary.word-parts"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "check-unkindness",
@@ -524,6 +550,41 @@
       ],
       "explanation": "A raft is on the water. So the moving water carried it.",
       "difficulty": -0.1
+    },
+    {
+      "id": "check-share-root",
+      "type": "multi",
+      "skills": ["ela.vocabulary.word-parts"],
+      "prompt": "The old root *port* means carry. In which words does it have this meaning? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "a **port**able radio"
+        },
+        {
+          "id": "b",
+          "text": "a **port**ion of rice",
+          "feedback": "A portion is a part of something. Nobody carries anything in this word."
+        },
+        {
+          "id": "c",
+          "text": "trucks trans**port** apples"
+        },
+        {
+          "id": "d",
+          "text": "a **port**rait of a queen",
+          "feedback": "A portrait is a picture of a person. Nobody carries anything in this word."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Put “carry” into each one. Does it make sense?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You can carry a portable radio. Trucks that transport apples carry them to another place.",
+      "difficulty": 0
     }
   ]
 }

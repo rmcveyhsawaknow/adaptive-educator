@@ -1,7 +1,7 @@
 # Review of Decimals
 
 - Verdict: passed
-- Fingerprint: 96ba804b75896808
+- Fingerprint: 9b45b1b418c3838f
 - Reviewed: 2026-12-29
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -10,7 +10,7 @@
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/241#issuecomment-8168790131)
 - [x] Every answer, wrong option, number and lab range was worked out again
-- [x] Every standard named is taught and tested, and quoted only where its license allows. 4.NF.C.5, 4.NF.C.6, 5.NBT.A.1, 5.NBT.A.3, 5.NBT.B.7
+- [x] Every standard named is taught and tested, and quoted only where its license allows. 4.NF.C.5, 4.NF.C.6, 5.NBT.A.1, 5.NBT.A.3, 5.NBT.B.7, 4.NF.C.7
 - [x] Reading level, text length and new words fit the age band. Grade 0.1 to 1.8 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
@@ -32,4 +32,5 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: The test now needs at least one right answer in each skill. New: a question with two right answers on 0.6. “Think about it” now shows a model answer in several lessons. A web address in the sources was cut off and is whole now. Every lesson, the labs and the test were played to the end in 3D, and in flat view with the keyboard. Every new number and answer was worked out again. Rechecked by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/241#issuecomment-8174178444).
+- 2026-12-29: Rechecked after [#1037](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1037) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person. The lesson “Which is greater?” has two new steps on parts of the same whole with three questions, and the test has one more question. Every new number, answer, wrong option and picture was checked. The new parts teach and test 4.NF.C.7. Measured reading grade: 0.1 to 1.2, and the limit is 3. All lessons and the test were played to the end in 3D, and in flat view with the keyboard. No lab changed, so the labs were not played again. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/241#issuecomment-8178773328).

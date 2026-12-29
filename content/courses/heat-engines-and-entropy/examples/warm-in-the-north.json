@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "warm-in-the-north",
+  "title": "Which heater for the cold?",
+  "industry": "construction",
+  "skills": ["science.physics.heat-engines"],
+  "scenario": "A builder in Norway plans small wooden houses. They need heat for a long winter, and they only have electricity. The builder compares a heat pump that uses the air outside with a plain electric heater.",
+  "input": {
+    "ask": "How cold is it outside?",
+    "options": [
+      {
+        "label": "10 °C",
+        "result": 22,
+        "familiar": 100,
+        "says": "The difference is small, and the pump has an easy job."
+      },
+      {
+        "label": "0 °C",
+        "result": 29,
+        "familiar": 100,
+        "says": "Most of the heat still comes from the air outside."
+      },
+      {
+        "label": "–10 °C",
+        "result": 40,
+        "familiar": 100,
+        "says": "The pump works harder, but it is still far better."
+      },
+      {
+        "label": "–30 °C",
+        "result": 100,
+        "familiar": 100,
+        "says": "This small pump has to switch over to its own electric heater. Now both are the same."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Electricity for 100 kWh of heat",
+    "unit": "kWh",
+    "better": "less"
+  },
+  "method": {
+    "name": "Carry heat in from outside",
+    "about": "A heat pump takes heat from the cold air, and brings it up to room temperature."
+  },
+  "familiar": {
+    "name": "Make heat from electricity",
+    "about": "A plain electric heater is cheap, and all of its electricity turns into heat."
+  },
+  "leavesOut": [
+    "The price of the heat pump.",
+    "How many days of each kind the winter has.",
+    "The noise of the part outside."
+  ],
+  "numbers": "made-up"
+}

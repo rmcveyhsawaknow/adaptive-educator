@@ -1,13 +1,39 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "energy-check",
-  "minutes": 46,
+  "minutes": 48,
   "title": "Show what you can do",
-  "summary": "Twenty questions about circuits, power, magnets and efficiency, and one task at the generator.",
+  "summary": "Twenty-one questions about circuits, power, magnets and efficiency, and one task at the generator.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "ohms-law",
+      "title": "Ohm’s law",
+      "domains": ["science.electricity.ohms-law"],
+      "floor": 0.15
+    },
+    {
+      "id": "electric-power",
+      "title": "Power",
+      "domains": ["science.electricity.electric-power"],
+      "floor": 0.15
+    },
+    {
+      "id": "generate-electricity",
+      "title": "Magnets and current",
+      "domains": ["science.electricity.generate-electricity"],
+      "floor": 0.12
+    },
+    {
+      "id": "energy-conversion",
+      "title": "Efficiency",
+      "domains": ["science.energy.energy-conversion"],
+      "floor": 0.12
+    }
+  ],
   "items": [
     {
       "id": "check-resistance",
@@ -234,7 +260,7 @@
       ],
       "explanation": "P = V × I. A small current means a very small I² × R.",
       "difficulty": 2.2,
-      "sources": ["os-generators"]
+      "sources": ["eia-science", "doe-transformer"]
     },
     {
       "id": "check-compare",
@@ -297,7 +323,7 @@
       ],
       "explanation": "A compass needle turns only when a field acts on it.",
       "difficulty": 1.85,
-      "sources": ["os-field"]
+      "sources": ["doe-electric"]
     },
     {
       "id": "check-plan",
@@ -360,7 +386,7 @@
       ],
       "explanation": "The field in the coil first grows, and then shrinks.",
       "difficulty": 2.3,
-      "sources": ["os-induction"]
+      "sources": ["doe-electric"]
     },
     {
       "id": "check-data",
@@ -423,7 +449,42 @@
       ],
       "explanation": "The field through the coil changes first in one direction, and then in the other.",
       "difficulty": 2.8,
-      "sources": ["os-induction", "os-generators"]
+      "sources": ["doe-electric", "eia-science", "doe-transformer"]
+    },
+    {
+      "id": "check-more-volts",
+      "type": "multi",
+      "skills": ["science.electricity.generate-electricity"],
+      "prompt": "A magnet turns between coils. You want the *same* highest voltage, but with fewer turns of wire. Which changes help? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn the magnet faster."
+        },
+        {
+          "id": "b",
+          "text": "Use a stronger magnet."
+        },
+        {
+          "id": "c",
+          "text": "Turn the magnet more slowly.",
+          "feedback": "Then the field changes more slowly. What does this do to the voltage?"
+        },
+        {
+          "id": "d",
+          "text": "Hold the magnet still, very close to a coil.",
+          "feedback": "Then the field in the coil does not change."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "What makes the field in the coils change more, or faster?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Fewer turns lower the voltage. A faster turn or a stronger magnet raises it again. A magnet at rest gives none.",
+      "difficulty": 2.3
     },
     {
       "id": "check-efficiency",
@@ -573,7 +634,7 @@
       ],
       "explanation": "Each part has an efficiency below 100%. So less and less is left.",
       "difficulty": 2.3,
-      "sources": ["os-machines"]
+      "sources": ["eia-efficiency"]
     },
     {
       "id": "check-arm",
@@ -612,7 +673,7 @@
       "prompt": "Show what you know about the generator, with no hints.",
       "explanation": "The small gear has 12 teeth, and the large one has 36. So it turns three times as fast. In step 4, the north end points to the left, and the field does not change for a moment. Two turns a second give 6 cycles a second.",
       "difficulty": 2.3,
-      "points": 3,
+      "points": 1,
       "goal": "Make the case transparent. Look closely at the *gear* that turns three times for each turn of the crank. Set the step in which the red north end points to the *left*, and the lamp is dark. Last, set the turns of the crank so that the current goes through 6 cycles each second.",
       "materials": [
         {

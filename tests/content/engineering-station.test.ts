@@ -127,6 +127,8 @@ describe('the shared station of the engineering courses', () => {
     expect(s.suctionHeadAvailable).toBeGreaterThan(s.suctionHeadNeeded)
     expect(s.overspeedAtMost).toBeLessThan(c.overspeedLimit)
     expect(c.tooFast).toBeLessThan(s.overspeed)
+    expect(c.rotorStress * c.overspeedLimit ** 2).toBeLessThan((2 / 3) * c.rotorYield)
+    expect(s.shaftStress).toBeLessThan(c.shaftStressAllowed)
     expect(s.machineStart / s.waterStart).toBeGreaterThan(5)
     expect(s.generatorOutput / c.powerFactor).toBeLessThan(c.ratedPower)
     expect(s.motorInput / c.powerFactor).toBeLessThan(c.ratedPower)

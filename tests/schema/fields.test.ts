@@ -168,6 +168,33 @@ describe('fields, industries, need and examples', () => {
     ])
   })
 
+  it('takes the fields of a course from a file of its own, or from the lists', () => {
+    const own = { id: 'sample-fractions', fields: ['physics', 'electricity'] }
+    const read = (link: Record<string, object>) => {
+      const files = new Map(base)
+      for (const [file, document] of Object.entries({ ...FILES, ...link }))
+        files.set(file, JSON.stringify(document))
+      const { library, problems } = validateContent(files)
+      const card = buildIndex(library, true).courses.find(({ id }) => id === 'sample-fractions')!
+      return { fields: card.fields, problems }
+    }
+    const { courses: _, ...unlisted } = field('physics')
+    const unlinked = {
+      'fields/electricity.json': { ...unlisted, id: 'electricity' },
+      'fields/physics.json': unlisted,
+    }
+    const both = { fields: ['electricity', 'physics'], problems: [] }
+    expect(read({})).toEqual(both)
+    expect(read(unlinked)).toEqual({ problems: [] })
+    expect(read({ ...unlinked, 'fields/courses/sample-fractions.json': own })).toEqual(both)
+    expect(read({ 'fields/courses/sample-fractions.json': own })).toEqual(both)
+    expect(
+      read({ 'fields/courses/alchemy.json': { id: 'alchemy', fields: ['gold'] } }).problems.map(
+        ({ path, message }) => `${path}: ${message}`,
+      ),
+    ).toEqual(['id: There is no course "alchemy"', 'fields[0]: There is no fields/gold.json'])
+  })
+
   it('needs two fields for an industry', () => {
     expect(check({ 'fields/electricity.json': null }).problems).toEqual([
       'industries/energy.json : At least two fields have to name it in their industries',

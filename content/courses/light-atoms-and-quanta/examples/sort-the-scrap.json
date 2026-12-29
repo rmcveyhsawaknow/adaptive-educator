@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "sort-the-scrap",
+  "title": "Which alloy is this?",
+  "industry": "manufacturing",
+  "skills": ["science.physics.atomic-spectra"],
+  "scenario": "A recycling yard in Spain sorts metal scrap. A handheld device makes a tiny spark on the surface. The hot vapor glows, and a grating splits its light. The other way is to sort by eye, with a magnet and a file.",
+  "input": {
+    "ask": "What is in the pile?",
+    "options": [
+      {
+        "label": "Copper pipes and steel beams",
+        "result": 99,
+        "familiar": 99,
+        "says": "The color and the magnet tell it at once. The spark test finds nothing new."
+      },
+      {
+        "label": "Aluminum and stainless steel",
+        "result": 98,
+        "familiar": 91,
+        "says": "Weight and a magnet help, but some pieces fool the eye."
+      },
+      {
+        "label": "Two kinds of stainless steel",
+        "result": 95,
+        "familiar": 62,
+        "says": "They look the same. Only the lines of molybdenum tell them apart."
+      },
+      {
+        "label": "Three aluminum alloys",
+        "result": 90,
+        "familiar": 38,
+        "says": "By eye, this is hardly better than a guess."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Pieces in the right bin",
+    "unit": "%",
+    "better": "more"
+  },
+  "method": {
+    "name": "Read the lines",
+    "about": "Each element in the spark gives its own lines. Compare several of them with a table."
+  },
+  "familiar": {
+    "name": "Sort by eye and magnet",
+    "about": "Skilled sorters know the look, the weight and the feel of common metals."
+  },
+  "leavesOut": [
+    "The price of the device.",
+    "Dirt and paint, which have to be filed off first.",
+    "The time for each piece."
+  ],
+  "numbers": "made-up"
+}

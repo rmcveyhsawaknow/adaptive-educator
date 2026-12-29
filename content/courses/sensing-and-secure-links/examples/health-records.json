@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "health-records",
+  "title": "When should the hospital start?",
+  "industry": "healthcare",
+  "skills": ["science.quantum.quantum-safe-codes"],
+  "scenario": "A hospital sends patient records with an old public-key code. Changing to a new code takes 5 years. For its plan, it supposes that a machine that breaks the old code comes in 15 years.",
+  "input": {
+    "ask": "How long must a record stay secret?",
+    "options": [
+      {
+        "label": "5 years",
+        "result": 0,
+        "familiar": 10,
+        "says": "If the change starts now, no record is ever open."
+      },
+      {
+        "label": "10 years",
+        "result": 0,
+        "familiar": 15,
+        "says": "The last old record is just safe, with no time to spare."
+      },
+      {
+        "label": "20 years",
+        "result": 10,
+        "familiar": 25,
+        "says": "Even with a start today, some records will be open for a while."
+      },
+      {
+        "label": "30 years",
+        "result": 20,
+        "familiar": 35,
+        "says": "Only a faster change makes this gap smaller."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Years in which old records lie open",
+    "unit": "years",
+    "better": "less"
+  },
+  "method": {
+    "name": "Start now",
+    "about": "The last record in the old code is sent when the change is done."
+  },
+  "familiar": {
+    "name": "Wait for the machine",
+    "about": "The change starts only when the machine exists, so old codes are in use for much longer."
+  },
+  "leavesOut": [
+    "Nobody knows when such a machine will exist. Plan with several values.",
+    "The records must also be stolen before anyone can open them."
+  ],
+  "numbers": "made-up"
+}

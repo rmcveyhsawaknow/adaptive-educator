@@ -1,0 +1,285 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "star-or-delta",
+  "title": "Star or delta",
+  "summary": "Work out power and current in a three-phase load, and choose how to join its coils.",
+  "skills": ["engineering.electrical.three-phase"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-root",
+        "type": "numeric",
+        "skills": ["engineering.electrical.three-phase"],
+        "prompt": "There are 400 V between two wires of a three-phase line. How many volts are there from one wire to the neutral? Round to whole volts.",
+        "answer": 231,
+        "unit": "V",
+        "hints": [
+          {
+            "text": "Which of the two is smaller?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$400 \\div 1.732 = 231$ V.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 693,
+            "feedback": "To the neutral, there is less."
+          },
+          {
+            "answer": 200,
+            "feedback": "The factor is $\\sqrt{3}$, not 2."
+          }
+        ],
+        "tolerance": 1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Three small bridges",
+      "body": "An electrician moves three small metal bridges in the box of a heater, and no other part. Now the same heater gives three times the heat. Nothing was added. What did the bridges change?"
+    },
+    {
+      "id": "power3",
+      "type": "math",
+      "title": "Power of three phases",
+      "tex": "P = \\sqrt{3} \\; V \\, I \\, \\cos\\varphi",
+      "spoken": "The power P equals the square root of three, times V, times I, times the cosine of phi.",
+      "body": "$V$ is the voltage between two wires, $I$ the current in one wire, and $\\cos\\varphi$ the power factor. Where does it come from? Three phases give $3 \\, V_{\\text{neutral}} \\, I \\cos\\varphi$, and $3 \\div \\sqrt{3} = \\sqrt{3}$. Without $\\cos\\varphi$, you get the apparent power, in volt-amperes.",
+      "sources": ["utah", "load"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A motor runs on 480 V. Each of its three wires carries 30 A, and the power factor is 0.85. How much electric power does it take?",
+      "work": ["$1.732 \\times 480 \\times 30 = 24{,}900$ VA.", "Times 0.85 is 21,200 W."],
+      "answer": "21.2 kW. If you forget the $\\sqrt{3}$, you are off by almost half."
+    },
+    {
+      "id": "try-power",
+      "type": "check",
+      "title": "How much current?",
+      "item": {
+        "id": "power-current",
+        "type": "numeric",
+        "skills": ["engineering.electrical.three-phase"],
+        "prompt": "A pump motor takes 20 kW from a 480 V line, with a power factor of 0.80. How many amperes flow in each wire? Round to whole amperes.",
+        "answer": 30,
+        "unit": "A",
+        "hints": [
+          {
+            "text": "Solve the formula for $I$.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$20{,}000 \\div (1.732 \\times 480 \\times 0.80) = 30$ A.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 52,
+            "feedback": "You left out the $\\sqrt{3}$."
+          },
+          {
+            "answer": 24,
+            "feedback": "You left out the power factor."
+          },
+          {
+            "answer": 17,
+            "feedback": "You divided by 3, but the formula has $\\sqrt{3}$."
+          }
+        ],
+        "tolerance": 0.6
+      },
+      "others": [
+        {
+          "id": "power-apparent",
+          "type": "numeric",
+          "skills": ["engineering.electrical.three-phase"],
+          "prompt": "Each wire of a 480 V three-phase line carries 50 A. How many *kilovolt-amperes* are this? Round to one decimal place.",
+          "answer": 41.6,
+          "unit": "kVA",
+          "hints": [
+            {
+              "text": "Apparent power has no power factor in it.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$1.732 \\times 480 \\times 50 = 41{,}600$ VA.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 24,
+              "feedback": "You left out the $\\sqrt{3}$."
+            },
+            {
+              "answer": 72,
+              "feedback": "With the voltage between two wires, the factor is $\\sqrt{3}$, not 3."
+            }
+          ],
+          "tolerance": 0.1
+        },
+        {
+          "id": "power-correct",
+          "type": "numeric",
+          "skills": ["engineering.electrical.three-phase"],
+          "prompt": "A motor takes 100 A, with a power factor of 0.75. Capacitors next to it bring the power factor of the line to 1. How many amperes flow in the line now?",
+          "answer": 75,
+          "unit": "A",
+          "hints": [
+            {
+              "text": "Which part of the formula must stay the same?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The true power stays the same, so $I \\cos\\varphi$ stays the same: $100 \\times 0.75 = 75$ A.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 133,
+              "feedback": "A better power factor needs *less* current."
+            },
+            {
+              "answer": 25,
+              "feedback": "This is what is saved."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "star-pic",
+      "type": "image",
+      "title": "Two ways to join",
+      "image": {
+        "src": "media/star-delta.svg",
+        "alt": "Two ways to join three coils to the wires A, B and C. Star: each coil runs from one wire to a common middle. Delta: each coil runs from one wire to the next."
+      },
+      "body": "Three coils can be joined in two ways. In a **star**, each coil sits between one wire and the common middle. So it gets only $V \\div \\sqrt{3}$, and the current of its wire. In a **delta**, each coil sits between two wires. So it gets the full $V$. But each wire feeds two coils. Their currents do not peak together, so the wire carries $\\sqrt{3}$ times the current of one coil.",
+      "sources": ["utah"]
+    },
+    {
+      "id": "three-times",
+      "type": "text",
+      "title": "Three times the power",
+      "body": "Now take three heaters from a star, and join them in a delta. Each gets $\\sqrt{3}$ times the voltage, and so also $\\sqrt{3}$ times the current. That is *three times* the power, as in the box of the electrician. Some large motors use this trick in the other direction. They start in a star, with a third of the current from the line, and switch to a delta when they run."
+    },
+    {
+      "id": "try-star",
+      "type": "check",
+      "title": "Star and delta",
+      "item": {
+        "id": "delta-wire",
+        "type": "numeric",
+        "skills": ["engineering.electrical.three-phase"],
+        "prompt": "Three equal heaters are joined in a delta. Each carries 10 A. How many amperes flow in each wire of the line? Round to one decimal place.",
+        "answer": 17.3,
+        "unit": "A",
+        "hints": [
+          {
+            "text": "Each wire feeds two heaters, but they do not peak together.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\sqrt{3} \\times 10 = 17.3$ A.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 20,
+            "feedback": "The two currents do not peak at the same time."
+          },
+          {
+            "answer": 5.8,
+            "feedback": "The wire carries more than one heater, not less."
+          },
+          {
+            "answer": 10,
+            "feedback": "This would be so in a star."
+          }
+        ],
+        "tolerance": 0.1
+      },
+      "others": [
+        {
+          "id": "star-choose",
+          "type": "choice",
+          "skills": ["engineering.electrical.three-phase"],
+          "prompt": "The three coils of a motor are each made for 277 V. The line has 480 V between two wires. How do you join them?",
+          "image": {
+            "src": "media/star-delta.svg",
+            "alt": "Two ways to join three coils to the wires A, B and C. Star: each coil runs from one wire to a common middle. Delta: each coil runs from one wire to the next."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "in a star"
+            },
+            {
+              "id": "b",
+              "text": "in a delta",
+              "feedback": "Then each coil gets 480 V, and burns."
+            },
+            {
+              "id": "c",
+              "text": "It does not matter.",
+              "feedback": "The two ways give the coils different voltages."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which voltage does a coil get in each way?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In a star, each coil gets $480 \\div 1.73 = 277$ V.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "delta-broken",
+          "type": "numeric",
+          "skills": ["engineering.electrical.three-phase"],
+          "prompt": "Three equal heaters give 9 kW in a star. They are now joined in a delta, and one of them burns out. How many kilowatts do the other two give?",
+          "answer": 18,
+          "unit": "kW",
+          "hints": [
+            {
+              "text": "First find what one heater gives in a delta.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In a delta, all three would give $3 \\times 9 = 27$ kW, so 9 kW each. The two others still get their full voltage: 18 kW.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 27,
+              "feedback": "One of the three is broken."
+            },
+            {
+              "answer": 6,
+              "feedback": "This would be two heaters of the star."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "type": "text",
+      "title": "Before anyone opens the box",
+      "body": "*Safety:* Voltages like these kill. Only trained people open a motor, a transformer or their cabinets. They first switch off, lock the switch, and measure that no voltage is left. They also wait until all parts stand still, and take care of energy that is still stored.",
+      "sources": ["live", "loto"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The field that turns”. Three coils that stand still can make something go around."
+    }
+  ]
+}

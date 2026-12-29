@@ -1,31 +1,57 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-what-you-know",
-  "minutes": 18,
+  "minutes": 26,
   "title": "Show what you know about fractions",
-  "summary": "Twelve questions on naming, comparing, adding and subtracting fractions.",
+  "summary": "Seventeen questions on naming, comparing, adding and subtracting fractions.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "make-equivalent",
+      "title": "Same amount",
+      "domains": ["math.fractions.make-equivalent"],
+      "floor": 0.25
+    },
+    {
+      "id": "compare",
+      "title": "Compare",
+      "domains": ["math.fractions.compare"],
+      "floor": 0.15
+    },
+    {
+      "id": "add-like",
+      "title": "Same bottom numbers",
+      "domains": ["math.fractions.add-like"],
+      "floor": 0.15
+    },
+    {
+      "id": "add-unlike",
+      "title": "Different bottom numbers",
+      "domains": ["math.fractions.add-unlike"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
-      "id": "thirds-to-twelfths",
+      "id": "fourths-to-twentieths",
       "type": "numeric",
       "skills": ["math.fractions.make-equivalent"],
-      "prompt": "Fill in the top number. $\\frac{2}{3}$ = $\\frac{?}{12}$",
-      "answer": 8,
+      "prompt": "Fill in the top number. $\\frac{3}{4}$ = $\\frac{?}{20}$",
+      "answer": 15,
       "hints": [
         {
-          "text": "How many twelfths fit in one third?",
+          "text": "How many twentieths fit in one fourth?",
           "cost": 0.25
         }
       ],
-      "explanation": "12 is 4 times 3, so each third is cut into 4. Multiply the top by 4 as well: $2 \\times 4 = 8$.",
+      "explanation": "20 is 5 times 4, so each fourth is cut into 5. Multiply the top by 5 as well: $3 \\times 5 = 15$.",
       "difficulty": -1.1,
       "mistakes": [
         {
-          "answer": 11,
+          "answer": 19,
           "feedback": "You added the same number to the top and the bottom. That changes the amount. Multiply both by the same number."
         }
       ]
@@ -187,6 +213,37 @@
       "difficulty": -0.1
     },
     {
+      "id": "two-water-tanks",
+      "type": "choice",
+      "skills": ["math.fractions.compare"],
+      "prompt": "The tank at Rosa's school is $\\frac{1}{4}$ full. The tank at Ben's farm is $\\frac{1}{3}$ full. When does that tell you that Ben's farm has more water?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Always, because $\\frac{1}{3}$ is greater than $\\frac{1}{4}$.",
+          "feedback": "The fractions name parts of two tanks. A third of a small tank can be less than a fourth of a big one."
+        },
+        {
+          "id": "b",
+          "text": "Never, because the bottom numbers differ.",
+          "feedback": "You can compare them with twelfths. But there is something else to know about the tanks."
+        },
+        {
+          "id": "c",
+          "text": "Only when both tanks are the same size."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What are the two wholes here?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$\\frac{1}{3}$ is greater than $\\frac{1}{4}$. It is also more water when both wholes, the tanks, are the same size.",
+      "difficulty": -0.3
+    },
+    {
       "id": "three-and-four-eighths",
       "type": "numeric",
       "skills": ["math.fractions.add-like"],
@@ -261,6 +318,41 @@
       "difficulty": -0.1
     },
     {
+      "id": "ways-to-make-seven",
+      "type": "multi",
+      "skills": ["math.fractions.add-like"],
+      "prompt": "Which sums make $\\frac{7}{8}$? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{3}{4}$ + $\\frac{4}{4}$",
+          "feedback": "That makes 7 fourths. Fourths are bigger than eighths."
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{5}{8}$ + $\\frac{2}{8}$"
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{1}{8}$ + $\\frac{3}{8}$ + $\\frac{4}{8}$",
+          "feedback": "That makes 8 eighths, one too many."
+        },
+        {
+          "id": "d",
+          "text": "$\\frac{3}{8}$ + $\\frac{3}{8}$ + $\\frac{1}{8}$"
+        }
+      ],
+      "answers": ["b", "d"],
+      "hints": [
+        {
+          "text": "How many eighths must there be in all?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 and 2 make 7 eighths. 3, 3 and 1 make 7 eighths, too.",
+      "difficulty": -0.4
+    },
+    {
       "id": "half-and-third",
       "type": "numeric",
       "skills": ["math.fractions.add-unlike"],
@@ -300,6 +392,74 @@
         {
           "answer": "6/4",
           "feedback": "You worked with the tops and the bottoms apart. Parts with different bottom numbers are not the same size. First cut both into parts of the same size."
+        }
+      ]
+    },
+    {
+      "id": "soup-pot",
+      "type": "numeric",
+      "skills": ["math.fractions.add-unlike"],
+      "prompt": "A cook pours $\\frac{3}{4}$ of a liter of water and $\\frac{2}{3}$ of a liter of milk into a pot. How many liters are in the pot?",
+      "answer": "17/12",
+      "unit": "liters",
+      "hints": [
+        {
+          "text": "Which parts fit both fourths and thirds?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In twelfths, $\\frac{9}{12}$ + $\\frac{8}{12}$ = $\\frac{17}{12}$. That is $1\\frac{5}{12}$ liters.",
+      "difficulty": 0.1,
+      "mistakes": [
+        {
+          "answer": "5/7",
+          "feedback": "You worked with the tops and the bottoms apart. Parts with different bottom numbers are not the same size. First cut both into parts of the same size."
+        }
+      ]
+    },
+    {
+      "id": "mixed-sum",
+      "type": "numeric",
+      "skills": ["math.fractions.add-unlike"],
+      "prompt": "What is $2\\frac{1}{2}$ + $1\\frac{4}{5}$?",
+      "answer": "43/10",
+      "hints": [
+        {
+          "text": "Tenths fit both. Do the parts make more than a whole?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In tenths, $2\\frac{5}{10}$ + $1\\frac{8}{10}$ = $3\\frac{13}{10}$. Trade 10 tenths for a whole: $4\\frac{3}{10}$.",
+      "difficulty": 0.4,
+      "mistakes": [
+        {
+          "answer": "26/7",
+          "feedback": "You worked with the tops and the bottoms apart. Parts with different bottom numbers are not the same size. First cut both into parts of the same size."
+        },
+        {
+          "answer": "33/10",
+          "feedback": "You have 13 tenths. 10 of them make 1 more whole."
+        }
+      ]
+    },
+    {
+      "id": "mixed-difference",
+      "type": "numeric",
+      "skills": ["math.fractions.add-unlike"],
+      "prompt": "What is $4\\frac{1}{4}$ − $2\\frac{2}{3}$?",
+      "answer": "19/12",
+      "hints": [
+        {
+          "text": "Use twelfths. Then look if you need to trade a whole.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In twelfths, $4\\frac{3}{12}$ − $2\\frac{8}{12}$. Trade a whole: $3\\frac{15}{12}$ − $2\\frac{8}{12}$ = $1\\frac{7}{12}$.",
+      "difficulty": 0.6,
+      "mistakes": [
+        {
+          "answer": "29/12",
+          "feedback": "You took the smaller part from the larger one. But $\\frac{2}{3}$ must come away from $\\frac{1}{4}$, and that is too little. Trade a whole first."
         }
       ]
     },

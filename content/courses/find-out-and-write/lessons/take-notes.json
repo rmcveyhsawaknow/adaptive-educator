@@ -1,0 +1,228 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "take-notes",
+  "title": "Take notes",
+  "summary": "Note what you need in your own words, and say where it comes from.",
+  "skills": ["ela.writing.notes-and-sources"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-question",
+        "type": "choice",
+        "skills": ["ela.writing.small-research"],
+        "prompt": "Sam wants to write about games. Which question is best for a short project?",
+        "options": [
+          {
+            "id": "a",
+            "text": "What games are there in all the world?",
+            "feedback": "Could you ever finish that list?"
+          },
+          {
+            "id": "b",
+            "text": "How did people play marbles long ago?"
+          },
+          {
+            "id": "c",
+            "text": "Are games fun to play?",
+            "feedback": "That is only yes or no."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "One thing, and more than yes or no.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is about one game and one time.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Now where was that?",
+      "body": "You read a good fact. A week later you want to use it. But where did you read it? Was it 35 pounds or 53?"
+    },
+    {
+      "id": "text-one",
+      "type": "text",
+      "title": "Text 1. Retold from NOAA",
+      "body": "Rain is a tiny bit acidic. It wears rocks on land away. Streams and rivers carry very small bits of the rock to the sea. Some salt also comes from openings in the sea floor. In 1,000 pounds of seawater, there are about 35 pounds of salt.",
+      "sources": ["noaa-salt"]
+    },
+    {
+      "id": "text-two",
+      "type": "text",
+      "title": "Text 2. Retold from the USGS",
+      "body": "The salt in the sea comes from rocks on land. Rain breaks the rocks down, and rivers carry the salts away. What if you took all the salt out of the sea and spread it over the land? The layer would be more than 500 feet thick. That is about as high as an office building with 40 floors.",
+      "sources": ["usgs-salt"]
+    },
+    {
+      "id": "who",
+      "type": "text",
+      "title": "Who says so?",
+      "body": "Both texts are retold here in short, easy words. NOAA and the USGS are offices of the US government. NOAA studies the sea and the weather. The USGS studies the land and the water on it. Scientists work at both. So these are good sources for this question."
+    },
+    {
+      "id": "card",
+      "type": "image",
+      "title": "A note card",
+      "image": {
+        "src": "media/note-card.svg",
+        "alt": "A note card. My question: Why is the sea salty? Notes: rain wears rocks away; rivers carry the salt to the sea. From: NOAA, Why Is the Ocean Salty?"
+      },
+      "body": "A **note** is short. It has just the fact, in your own words. Write down where it is from."
+    },
+    {
+      "id": "own-words",
+      "type": "text",
+      "title": "Your own words",
+      "body": "To use your own words, read a sentence. Cover it. Say it to yourself as you would tell a friend. Then write that down. If you want to use the exact words, put them in quotation marks. If you copy without marks, you take what someone else has written. That is called **plagiarism**."
+    },
+    {
+      "id": "list",
+      "type": "text",
+      "title": "A list of sources",
+      "body": "At the end of a report, list your sources. Give the title, who made it, and where you found it:\n\n“Why Is the Ocean Salty?” NOAA, oceanservice.noaa.gov.",
+      "sources": ["noaa-salt"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Our text 2 says: “Rain breaks the rocks down, and rivers carry the salts away.” Make a note.",
+      "work": [
+        "What is the fact? Rain and rivers bring salt.",
+        "Cover the sentence, and say it in your own way."
+      ],
+      "answer": "“Salt from rocks gets into rivers when it rains. (USGS)”",
+      "sources": ["usgs-salt"]
+    },
+    {
+      "id": "try-note",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "own-note",
+        "type": "choice",
+        "skills": ["ela.writing.notes-and-sources"],
+        "prompt": "Text: “Streams and rivers carry very small bits of the rock to the sea.” Which note is in the writer’s **own words**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Streams and rivers carry very small bits of rock to the sea.",
+            "feedback": "Compare it with the text. How many words have changed?"
+          },
+          {
+            "id": "b",
+            "text": "Rivers bring tiny pieces of stone to the ocean."
+          },
+          {
+            "id": "c",
+            "text": "Rivers are full of fish and small boats.",
+            "feedback": "Is that in the text at all?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Same fact, other words.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It has the same fact, but the writer said it in a new way.",
+        "difficulty": -0.6,
+        "sources": ["noaa-salt"]
+      },
+      "others": [
+        {
+          "id": "which-group",
+          "type": "choice",
+          "skills": ["ela.writing.notes-and-sources"],
+          "prompt": "You sort your notes under two headings: “Where the salt comes from” and “How much salt there is.” Where does this note go? “A layer more than 500 feet thick”",
+          "options": [
+            {
+              "id": "a",
+              "text": "Where the salt comes from",
+              "feedback": "Does the note tell of rocks or rivers?"
+            },
+            {
+              "id": "b",
+              "text": "Under both headings",
+              "feedback": "Does it tell where the salt comes from?"
+            },
+            {
+              "id": "c",
+              "text": "How much salt there is"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Does the note tell where from, or how much?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "500 feet tells how thick the layer would be. So it is about how much there is.",
+          "difficulty": -1.1,
+          "sources": ["usgs-salt"]
+        },
+        {
+          "id": "in-both",
+          "type": "choice",
+          "skills": ["ela.writing.notes-and-sources"],
+          "prompt": "Which fact is in **both** texts about the sea?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Salt comes from openings in the sea floor",
+              "feedback": "Which text says that? Look at the other one."
+            },
+            {
+              "id": "b",
+              "text": "Rivers carry salt from rocks to the sea"
+            },
+            {
+              "id": "c",
+              "text": "The salt layer would be as high as 40 floors",
+              "feedback": "Which text says that? Look at the other one."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look for each fact in text 1, and then in text 2.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both texts name the rain, the rocks, and the rivers. So you can be more sure of it.",
+          "difficulty": -0.1,
+          "sources": ["noaa-salt", "usgs-salt"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Your own notes",
+      "problem": "Make two notes that answer this question: “How much salt is in the sea?” Say where each one is from.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Look for numbers in both texts.", "Use your own words."],
+      "answer": "“About 35 of 1,000 pounds of seawater are salt. (NOAA)” and “Spread over the land, the salt would lie over 500 feet deep. (USGS)”",
+      "sources": ["noaa-salt", "usgs-salt"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you turn notes into a report."
+    }
+  ]
+}

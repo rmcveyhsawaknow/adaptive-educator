@@ -1,0 +1,263 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-a-forest-earns",
+  "title": "What a forest earns",
+  "summary": "Follow carbon into the leaves, and find out how much of it is left for growth.",
+  "skills": ["science.ecology.food-webs-productivity"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The income of a forest",
+      "body": "A leaf is a small factory. It takes carbon dioxide from the air and, with the help of light, builds sugar. Sugar is stored energy *and* building material. Nearly everything that lives in a forest lives on it: the tree itself, the caterpillar, the owl and the mushroom. So the first question about any ecosystem is: how much does it earn?"
+    },
+    {
+      "id": "goes-in",
+      "type": "scene",
+      "title": "Carbon goes in",
+      "cue": "play",
+      "target": "carbon-in",
+      "model": "forest-plot",
+      "view": "complete",
+      "step": "takes-in",
+      "body": "Here is a piece of forest. The purple balls stand for carbon dioxide. Watch them go into the crowns. Leaves use light to build sugar from it and from water. This is **photosynthesis**. All the carbon that plants catch in a year is the **gross primary production**, or GPP. It is like a wage before anything is paid.",
+      "sources": ["nasa-npp"]
+    },
+    {
+      "id": "goes-out",
+      "type": "scene",
+      "title": "The trees breathe out",
+      "cue": "play",
+      "target": "carbon-out",
+      "model": "forest-plot",
+      "view": "complete",
+      "step": "breathes",
+      "body": "But the plants must live, too. They burn sugar to grow, to repair themselves and to lift water. This is **cellular respiration**, and it gives carbon dioxide back to the air. What is left is the **net primary production**, or NPP. Only this can become wood, leaves, roots or somebody’s food.",
+      "sources": ["nasa-npp", "hb-carbon"]
+    },
+    {
+      "id": "split",
+      "type": "image",
+      "title": "More than half is gone",
+      "image": {
+        "src": "media/split.svg",
+        "alt": "Of 1,230 grams of carbon that the leaves caught, the plants breathed out 645. The other 585 were left for growth."
+      },
+      "body": "Scientists have measured the Hubbard Brook forest in New Hampshire for over 60 years. For each square meter in a year, they put the GPP at 1,230 grams of carbon. The plants breathed out 645 of them. Both numbers come from a model that is based on measurements. So NPP was 1,230 − 645 = 585 grams. That is 48% of the GPP. More than half was gone before anyone had eaten a bite. (What was measured on the trees and in the soil gave a lower NPP, of about 483 grams. Honest books name such gaps.)",
+      "sources": ["hb-carbon"]
+    },
+    {
+      "id": "units",
+      "type": "text",
+      "title": "Check the unit",
+      "body": "People count production in different units. Some weigh dry plants, some weigh only the carbon, and some count energy. About half of the weight of dry wood is carbon. So never compare 1,000 grams of *dry wood* with 600 grams of *carbon* before you have changed one of them. Areas differ, too: 1 gram for each square meter is 10 kilograms for each hectare.",
+      "sources": ["psu-convert"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "In a rainforest plot in Peru, plants caught 35.5 tons of carbon on each hectare in a year. They breathed out 20.5 tons. What was the NPP, and what share of the GPP is it?",
+      "work": ["NPP = GPP − respiration = 35.5 − 20.5 = 15.0 tons.", "Share: 15.0 ÷ 35.5 = 0.42."],
+      "answer": "15 tons, or 42%. The rainforest catches nearly three times as much as Hubbard Brook, which has 12.3 tons on a hectare. But its plants also breathe out a larger share.",
+      "sources": ["tambopata", "hb-carbon"]
+    },
+    {
+      "id": "try-npp",
+      "type": "check",
+      "title": "What is left?",
+      "item": {
+        "id": "npp-one",
+        "type": "numeric",
+        "skills": ["science.ecology.food-webs-productivity"],
+        "prompt": "A grassland catches 900 grams of carbon on each square meter in a year. Its plants breathe out 495. What percentage of the GPP is left as NPP?",
+        "answer": 45,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "First find how many grams are left.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "900 − 495 = 405, and 405 ÷ 900 = 45%.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 405,
+            "feedback": "This is the NPP in grams. What part of 900 is it?"
+          },
+          {
+            "answer": 55,
+            "feedback": "This part is breathed out."
+          },
+          {
+            "answer": 0.45,
+            "feedback": "Write it in percent."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "npp-easy",
+          "type": "numeric",
+          "skills": ["science.ecology.food-webs-productivity"],
+          "prompt": "A forest catches 1,400 grams of carbon on each square meter in a year. Its plants breathe out 800. How many grams are left as NPP?",
+          "answer": 600,
+          "unit": "grams",
+          "hints": [
+            {
+              "text": "NPP is what is left after the plants have breathed.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1,400 − 800 = 600.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 2200,
+              "feedback": "Subtract. Do not add."
+            }
+          ]
+        },
+        {
+          "id": "npp-unit",
+          "type": "numeric",
+          "skills": ["science.ecology.food-webs-productivity"],
+          "prompt": "A forest makes 1,300 grams of *dry matter* on each square meter in a year. Half of it is carbon. How many tons of *carbon* is this for each hectare? A hectare has 10,000 square meters.",
+          "answer": 6.5,
+          "unit": "tons",
+          "hints": [
+            {
+              "text": "First change dry matter to carbon.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1,300 ÷ 2 = 650 grams of carbon. 650 × 10,000 = 6,500,000 grams, or 6.5 tons.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 13,
+              "feedback": "This is dry matter. Half of it is carbon."
+            },
+            {
+              "answer": 65,
+              "feedback": "1 ton has 1,000,000 grams."
+            },
+            {
+              "answer": 6500,
+              "feedback": "This is in kilograms."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-idea",
+      "type": "check",
+      "title": "Read the sign",
+      "item": {
+        "id": "npp-negative",
+        "type": "choice",
+        "skills": ["science.ecology.food-webs-productivity"],
+        "prompt": "On a satellite map, a forest has a *negative* value in a winter month. What does this mean?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The satellite must be broken, since plants always add carbon.",
+            "feedback": "Not in the dark and cold."
+          },
+          {
+            "id": "b",
+            "text": "More carbon went out than came in that month."
+          },
+          {
+            "id": "c",
+            "text": "The forest has no carbon left.",
+            "feedback": "It still has all its wood."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which of the two goes on without light?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Plants breathe all year. In the dark months, they catch little or nothing.",
+        "difficulty": 2.9,
+        "sources": ["nasa-npp"]
+      },
+      "others": [
+        {
+          "id": "gpp-npp",
+          "type": "choice",
+          "skills": ["science.ecology.food-webs-productivity"],
+          "prompt": "What can a deer eat: GPP or NPP?",
+          "options": [
+            {
+              "id": "a",
+              "text": "only what is in the NPP"
+            },
+            {
+              "id": "b",
+              "text": "all of the GPP",
+              "feedback": "A part of it is already burned."
+            },
+            {
+              "id": "c",
+              "text": "both together",
+              "feedback": "NPP is a part of GPP."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is left after the plants have lived?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "What the plants have burned for themselves is gone.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "warm-night",
+          "type": "choice",
+          "skills": ["science.ecology.food-webs-productivity"],
+          "prompt": "Nights get warmer, and days stay as they are. Plants breathe faster when it is warmer. What do you expect for the NPP, if nothing else changes?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It rises, because warm plants catch more light at night.",
+              "feedback": "There is no light at night."
+            },
+            {
+              "id": "b",
+              "text": "It stays the same.",
+              "feedback": "One of the two parts has changed."
+            },
+            {
+              "id": "c",
+              "text": "It falls, because more sugar is burned."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which part of NPP = GPP − respiration changes?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "GPP is the same, and more is subtracted from it.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Up the food web”. Who gets the 585 grams?"
+    }
+  ]
+}

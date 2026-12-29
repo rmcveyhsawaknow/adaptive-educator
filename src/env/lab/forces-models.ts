@@ -1,4 +1,5 @@
 import {
+  BufferAttribute,
   Color,
   Group,
   Mesh,
@@ -311,6 +312,9 @@ function drawCarts(context: Context, w: number, h: number, read: Read) {
   )
 }
 
+/** How a plucked string is shown: so many times slower than in life, or nobody could see it shake. In meters. */
+const STRING = { pieces: 16, slower: 60, seconds: 5, wide: 0.035 }
+
 /** The face of a meter. Its case and its foot belong to the model. */
 const meter = (object: Object3D, at: Vec3, words: () => string) =>
   screen(object, [0.09, 0.045], at, (context, scale) => text(context, words(), 0, 0, 0.019 * scale))
@@ -431,16 +435,47 @@ export const BRING_FORCES: Partial<Record<keyof typeof FORCES, Bring>> = {
       )
       text(context, '1 m', w * 0.15, h * 0.42, h * 0.09)
     }),
-  'string-box'(object, { read }) {
+  'string-box'(object, { read, everyFrame }) {
     const bridge = new Kit().box([0.012, 0.03, 0.11], COLOR.walnut, { at: [0, 0.075, 0] }).build()
-    const string = new Kit()
-      .cylinder(0.002, 1, COLOR.steel, { turn: [0, 0, PI / 2], finish: 'metal' }, 6)
-      .build()
-    string.traverse((part) => (part.userData.resizes = true))
+    // In short pieces, so that it can bend.
+    const kit = new Kit()
+    for (let i = 0; i < STRING.pieces; i++)
+      kit.cylinder(
+        0.0035,
+        1 / STRING.pieces,
+        COLOR.iron,
+        { at: [(i + 0.5) / STRING.pieces - 0.5, 0, 0], turn: [0, 0, PI / 2] },
+        6,
+      )
+    const string = kit.build()
+    const bends: Mesh[] = []
+    string.traverse((part) => {
+      part.userData.resizes = true
+      if (!(part instanceof Mesh)) return
+      const { position } = part.geometry.attributes as { position: BufferAttribute }
+      const bend = new Float32Array(position.count * 3)
+      for (let i = 0; i < position.count; i++) bend[i * 3 + 2] = Math.cos(position.getX(i) * PI)
+      part.geometry.morphAttributes.position = [new BufferAttribute(bend, 3)]
+      part.geometry.morphTargetsRelative = true
+      part.updateMorphTargets()
+      bends.push(part)
+    })
     object.add(bridge, string)
     const shown = meter(object, [0.17, 0.13, -0.045], () => `${Number(read('pitch') ?? 0)} Hz`)
+    let since = Infinity
+    let isFirst = true
+    everyFrame((delta, still) => {
+      since += delta
+      const left = still ? 0 : Math.max(0, 1 - since / STRING.seconds)
+      const swing = Math.sin((2 * PI * since * Number(read('pitch') ?? 0)) / STRING.slower)
+      for (const { morphTargetInfluences } of bends)
+        morphTargetInfluences![0] = left ? STRING.wide * left * swing : 0
+    })
     return () => {
       shown.write()
+      // Every change plucks it.
+      if (!isFirst) since = 0
+      isFirst = false
       const length = (Number(read('length')) / 60) * 0.45
       bridge.position.x = -0.23 + length
       string.scale.x = length

@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "print-finer-lines",
+  "title": "How fine can light print?",
+  "industry": "semiconductors",
+  "skills": ["science.physics.interference"],
+  "scenario": "A chip maker in Taiwan prints patterns with light. One machine uses light of 193 nm through water. A newer one uses extreme ultraviolet light of 13.5 nm. The layers of a chip do not all need the same fineness.",
+  "input": {
+    "ask": "How fine is the pattern?",
+    "options": [
+      {
+        "label": "Lines 200 nm wide",
+        "result": 1,
+        "familiar": 1,
+        "says": "Both print this in one go. The older machine is cheaper, so it wins."
+      },
+      {
+        "label": "Lines 40 nm wide",
+        "result": 1,
+        "familiar": 1,
+        "says": "The older machine is close to its limit, but it still works."
+      },
+      {
+        "label": "Lines 20 nm wide",
+        "result": 1,
+        "familiar": 2,
+        "says": "The older one has to print every second line, and then the rest."
+      },
+      {
+        "label": "Lines 14 nm wide",
+        "result": 1,
+        "familiar": 4,
+        "says": "Four rounds have to fit on top of each other. Each one can go wrong."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Rounds of printing for one layer",
+    "unit": "rounds",
+    "better": "less"
+  },
+  "method": {
+    "name": "Use a shorter wave",
+    "about": "Light spreads less when its wave is short. So the pattern gets finer in one round."
+  },
+  "familiar": {
+    "name": "Print in several rounds",
+    "about": "Stay with the machine that you know. Print a part of the lines each time."
+  },
+  "leavesOut": [
+    "The price and the power use of the new machine.",
+    "Mirrors, which must replace lenses at 13.5 nm.",
+    "Chance: with few photons, the edges get rough."
+  ],
+  "numbers": "made-up"
+}

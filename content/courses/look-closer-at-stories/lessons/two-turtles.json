@@ -1,0 +1,217 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-turtles",
+  "title": "Two turtles",
+  "summary": "Compare stories from different places that teach the same thing.",
+  "skills": ["ela.literature.compare-stories"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-map-picture",
+        "type": "choice",
+        "skills": ["ela.literature.story-pictures"],
+        "prompt": "A story says: “They walked home.” The picture shows a tiny house, far away behind three hills. What does the picture add?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They walk",
+            "feedback": "The story says that, too."
+          },
+          {
+            "id": "b",
+            "text": "The way is long"
+          },
+          {
+            "id": "c",
+            "text": "They are at home now",
+            "feedback": "Where is the house in the picture?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How far away is the house?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The words do not say how far it is. The small house behind the hills shows it.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Stories travel",
+      "body": "A story can travel. People tell it, and others tell it again, a little differently. Could two stories from far apart be almost the same?"
+    },
+    {
+      "id": "greek",
+      "type": "text",
+      "title": "From Greece: a fable by Aesop",
+      "body": "A tortoise was tired of his home. He carried it on his back, and he never got far. He wanted to see the world.\n\nTwo ducks said: “We can help. Bite on this stick, and we will carry you through the air. But do not say a word!”\n\nUp they went. A crow flew by. “Look at that!” it cried. “This must be the king of all tortoises!”\n\n“Of course I am,” the tortoise began. But as soon as he opened his mouth, he lost the stick. He fell onto a rock.",
+      "sources": ["loc-tortoise"]
+    },
+    {
+      "id": "india",
+      "type": "text",
+      "title": "From India: a Jataka tale",
+      "body": "A turtle lived in a pond at the foot of a hill. Two young geese came by, and the three became good friends.\n\n“Our home is far away, and it is beautiful,” said the geese one day. “Come with us! We will carry you on a stick. But you must keep your mouth shut.” The turtle promised.\n\nThey flew over a village. The children looked up and shouted. “A turtle on a stick! How silly!” The turtle wanted to answer them. He opened his mouth, and he fell.\n\n“He could not stop talking,” people said, “and it cost him his life.”",
+      "sources": ["babbitt-jataka"]
+    },
+    {
+      "id": "about",
+      "type": "text",
+      "title": "Two old collections",
+      "body": "The Jataka tales are very old stories of the Buddhists. For a long time, people probably told them by mouth. Fables by Aesop are old, too. In both, animals speak, and a short story teaches something.",
+      "sources": ["babbitt-jataka"]
+    },
+    {
+      "id": "compare",
+      "type": "text",
+      "title": "Same and different",
+      "body": "Compare in this order.\n\n- What happens? Two birds, a stick, a rule, an open mouth, a fall. That is the same.\n\n- Why? The tortoise feels proud, because the crow calls him a king. The turtle wants to answer children who make fun of him. That is different.\n\n- What do they teach? Both show that there is a time to keep quiet."
+    },
+    {
+      "id": "kinds",
+      "type": "text",
+      "title": "Kinds of stories",
+      "body": "Stories that belong together are a **genre**. Fables are one genre. Adventure stories are another: someone goes out, meets danger and has to be clever. “The Lamp Boat” and “Fog” are adventures by the same writer. They have the same people, too. But each one teaches something else: “The Lamp Boat” is about fear, and “Fog” is about being too sure."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How do the two tales show the same theme in different ways?",
+      "work": [
+        "The theme: talking at the wrong time can hurt you.",
+        "In the Greek one, praise makes him talk.",
+        "In the Indian one, children who make fun of him make him talk."
+      ],
+      "answer": "Both animals cannot keep quiet, but the first one wants to be admired, and the second one wants to answer back."
+    },
+    {
+      "id": "try-tales",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "same-in-both",
+        "type": "choice",
+        "skills": ["ela.literature.compare-stories"],
+        "prompt": "What happens in **both** tales?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A crow calls out from the air",
+            "feedback": "Read the Indian tale again. Who is in the village?"
+          },
+          {
+            "id": "b",
+            "text": "Children shout",
+            "feedback": "That is only in one of them."
+          },
+          {
+            "id": "c",
+            "text": "An animal breaks a rule"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Go through each tale: who, what, how it ends.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both animals are told to keep quiet. Both open their mouths, and both fall.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "same-people",
+          "type": "choice",
+          "skills": ["ela.literature.compare-stories"],
+          "prompt": "“The Lamp Boat” and “Fog” are about the same girl. What does **only** “Fog” teach?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You can be afraid and still do it",
+              "feedback": "That is what “The Lamp Boat” teaches. Is Tala afraid at the start of “Fog”?"
+            },
+            {
+              "id": "b",
+              "text": "Do not be too sure of yourself"
+            },
+            {
+              "id": "c",
+              "text": "A river is no place for a boat",
+              "feedback": "Tala gets there in both stories."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How does Tala feel at the start of “Fog”?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In “Fog”, Tala says that she could row it asleep. Then she gets lost. The first story is about fear.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "different-reason",
+          "type": "choice",
+          "skills": ["ela.literature.compare-stories"],
+          "prompt": "Why does the animal open its mouth? Which sentence is true for both tales?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The Greek one is angry, and the Indian one is hungry.",
+              "feedback": "Is there any food? What does the crow say?"
+            },
+            {
+              "id": "b",
+              "text": "The Greek one is proud, and the Indian one wants to answer back."
+            },
+            {
+              "id": "c",
+              "text": "The Greek one wants to answer children, and the Indian one is called a king.",
+              "feedback": "You have them the wrong way around."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who speaks to each of them, and what do they say?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Of course I am,” says the Greek tortoise when he is called a king. The Indian turtle wants to answer the children who make fun of him.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Which of the two tales is sadder? Prove it with the words.\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Look at the friends. In the Indian tale, “the three became good friends”.",
+        "Look at what the animal wants. The tortoise wants to look important. The turtle only wants to answer."
+      ],
+      "answer": "One good answer: the Indian tale is sadder. The geese are his good friends and want to show him their home, but they lose him."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "Next, the lab",
+      "body": "In the lab, you sort both tales side by side, and you find the lines that prove it."
+    }
+  ]
+}

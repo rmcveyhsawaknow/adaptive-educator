@@ -8,7 +8,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["computing.systems.networks", "computing.systems.stay-secure", "computing.data.personal-data"],
   "difficulty": 1,
-  "goal": "Do parts 1 to 5 in order. The Wi-Fi router is on its own stand, and all else is on the work table.\n\n1. Four packets have arrived. Lay them on the rack in the right order, from the first one on the left to the last one on the right. Then press Check.\n2. The network board shows the times between the devices in milliseconds. (A *millisecond* is a thousandth of a second.) The board shows one message as one piece. A real one travels as many packets. The message goes from the phone to the library server, and it takes the quickest route. Leave the sender and the receiver as they are.\n - How many milliseconds does the whole route take? Set the number line and press Check.\n - Cut the cable from the home router to the north router. How long does the new route take? Set the number line again.\n - Cut the cable from the south router to the east router, too. How long does it take now?\n - Lock the message, so that the routers can’t read it. Then let it pass 5 cables, to the end.\n3. Sort five messages. Put each one on the chart “Trick” or “Seems fine”.\n4. A chess app finds you a partner who plays about as well as you do. It asks for four things. Put each card on the chart “The app needs it” or “Keep it”.\n5. Cut the Wi-Fi router open. Look closely at the part that reads the address of each packet. Then set the step in which a neighbor’s device could receive the packets, too. This is why Wi-Fi needs a lock.",
+  "goal": "Do parts 1 to 5 in order. The Wi-Fi router is on its own stand, and all else is on the work table.\n\n1. Four packets have arrived. Lay them on the rack in the right order, from the first one on the left to the last one on the right. Then press Check.\n2. The network board shows the times between the devices in milliseconds. (A *millisecond* is a thousandth of a second.) The board shows one message as one piece. A real one travels as many packets. The message goes from the phone to the library server, and it takes the quickest route. Leave the sender and the receiver as they are.\n - How many milliseconds does the whole route take? Set the number line and press Check.\n - Cut only the cable from the home router to the north router. Look closely at the board. How long does the new route take? Set the number line again.\n - Cut the cable from the south router to the east router, too. How long does it take now?\n - Lock the message, so that the routers can’t read it. Then let it pass 5 cables, to the end. Look closely at the board once more.\n3. Sort five messages. Put each one on the chart “Trick” or “Seems fine”.\n4. A chess app finds you a partner who plays about as well as you do. It asks for four things. Put each card on the chart “The app needs it” or “Keep it”.\n5. Cut the Wi-Fi router open. Look closely at the part that reads the address of each packet. Then set the step in which a neighbor’s device could receive the packets, too. This is why Wi-Fi needs a lock.",
   "materials": [
     {
       "id": "rack",
@@ -179,7 +179,58 @@
             "value": "cut"
           },
           "hint": "Look for this cable among the settings of the board.",
-          "feedback": "Cut the cable between the home router and the north router."
+          "feedback": "The cable between the home router and the north router is still whole."
+        },
+        {
+          "id": "look-net",
+          "instruction": "All other cables should be whole. Look closely at the board. Which way does the message take now?",
+          "action": "inspect",
+          "target": "net",
+          "check": {
+            "type": "equals",
+            "property": "path",
+            "value": "phone-home-south-east-library"
+          },
+          "given": [
+            {
+              "target": "net",
+              "check": {
+                "type": "equals",
+                "property": "home-south",
+                "value": "whole"
+              },
+              "feedback": "Only the cable between the home router and the north router should be cut. Make all others whole, and look again."
+            },
+            {
+              "target": "net",
+              "check": {
+                "type": "equals",
+                "property": "south-east",
+                "value": "whole"
+              },
+              "feedback": "Only the cable between the home router and the north router should be cut. Make all others whole, and look again."
+            },
+            {
+              "target": "net",
+              "check": {
+                "type": "equals",
+                "property": "north-east",
+                "value": "whole"
+              },
+              "feedback": "Only the cable between the home router and the north router should be cut. Make all others whole, and look again."
+            },
+            {
+              "target": "net",
+              "check": {
+                "type": "equals",
+                "property": "north-south",
+                "value": "whole"
+              },
+              "feedback": "Only the cable between the home router and the north router should be cut. Make all others whole, and look again."
+            }
+          ],
+          "hint": "Use “Look closely” on the network board.",
+          "feedback": "This is not the right route. The cable from the home router to the north router should be cut, and the message should go from the phone to the library server."
         },
         {
           "id": "time-two",
@@ -201,11 +252,11 @@
           "target": "net",
           "check": {
             "type": "equals",
-            "property": "south-east",
-            "value": "cut"
+            "property": "path",
+            "value": "phone-home-south-north-east-library"
           },
           "hint": "Look for this cable among the settings of the board.",
-          "feedback": "Cut the cable between the south router and the east router."
+          "feedback": "Two cables should be cut now: from the home router to the north router, and from the south router to the east router. All others should be whole."
         },
         {
           "id": "time-three",
@@ -240,11 +291,44 @@
           "target": "net",
           "check": {
             "type": "equals",
-            "property": "hop",
-            "value": 5
+            "property": "at",
+            "value": "library"
           },
           "hint": "Set the number of cables that it has passed.",
-          "feedback": "It is still on its way. How many cables does this route have?"
+          "feedback": "The message is not at the library server yet. How many cables does this route have? The receiver should be the library server, too."
+        },
+        {
+          "id": "look-arrived",
+          "instruction": "Look closely at the board once more. Is the message locked, and has it passed 5 cables?",
+          "action": "inspect",
+          "target": "net",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": "library"
+          },
+          "hint": "The two cables stay cut, and the message stays locked.",
+          "feedback": "The message should be at the library server.",
+          "given": [
+            {
+              "target": "net",
+              "check": {
+                "type": "equals",
+                "property": "lock",
+                "value": "locked"
+              },
+              "feedback": "The message is open again. Lock it, and look again."
+            },
+            {
+              "target": "net",
+              "check": {
+                "type": "equals",
+                "property": "path",
+                "value": "phone-home-south-north-east-library"
+              },
+              "feedback": "The message should go from the phone to the library server, and two cables should be cut: from the home router to the north router, and from the south router to the east router. Put that right, and look again."
+            }
+          ]
         }
       ]
     },

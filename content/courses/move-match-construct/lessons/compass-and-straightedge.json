@@ -1,0 +1,205 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "compass-and-straightedge",
+  "title": "Exact lines without numbers",
+  "summary": "Find a middle, a right angle and half of an angle with a compass.",
+  "skills": ["math.geometry.constructions"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-rect",
+        "type": "choice",
+        "skills": ["math.geometry.parallelograms"],
+        "prompt": "A frame has equal opposite sides. What shows that its corners are right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The diagonals cut each other in half.",
+            "feedback": "They do that in each parallelogram."
+          },
+          {
+            "id": "b",
+            "text": "The two diagonals are equally long."
+          },
+          {
+            "id": "c",
+            "text": "The frame has four sides.",
+            "feedback": "A leaning frame has four sides, too."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did the carpenter measure?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A parallelogram with equal diagonals is a rectangle.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "No numbers",
+      "body": "A board is somewhat longer than your ruler. You need its exact middle, and a line straight across it. You have a string, a pencil and a straight stick. No numbers at all. Can you do it?"
+    },
+    {
+      "id": "tools",
+      "type": "text",
+      "title": "Two tools",
+      "body": "In a **construction**, you use only two tools. A **compass** draws circles and keeps a distance. A **straightedge** draws lines through two points. It has no marks. What you get is exact, because each step has a reason, and not because you measured well.",
+      "sources": ["im-g-1-1"]
+    },
+    {
+      "id": "middle",
+      "type": "image",
+      "title": "The middle of a segment",
+      "image": {
+        "src": "media/middle-line.svg",
+        "alt": "A segment from A to B. Arcs from A and B cross at C above and D below. The line through C and D crosses the segment in the middle."
+      },
+      "body": "1. Open the compass **wider than half** of AB.\n\n2. Draw arcs around A, above and below.\n\n3. Keep the opening. Draw the same arcs around B.\n\n4. Draw the line through the crossings C and D."
+    },
+    {
+      "id": "why-works",
+      "type": "example",
+      "title": "The reason",
+      "problem": "Why is this line in the middle, and at a right angle?",
+      "work": [
+        "AC, BC, AD and BD are equal, because the opening stayed the same.",
+        "So AC = BC, AD = BD, and both triangles ACD and BCD have the side CD. They are congruent (SSS). The angles at C are equal.",
+        "Then a flip across the line CD puts A on B."
+      ],
+      "answer": "The line cuts AB in half, at a right angle. It is the **perpendicular bisector**. Each of its points is equally far from A and B."
+    },
+    {
+      "id": "angle",
+      "type": "text",
+      "title": "Half of an angle",
+      "body": "**Half of an angle.** Draw an arc around the corner. It crosses both sides, at P and Q. Draw equal arcs around P and Q. They cross at R. The line from the corner through R cuts the angle in half. The reason is the same: SSS. The two triangles have the same three lengths.\n\nYou can do the same with a string, by folding paper, or in a drawing program."
+    },
+    {
+      "id": "try-build",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "too-small",
+        "type": "choice",
+        "skills": ["math.geometry.constructions"],
+        "prompt": "You draw arcs around A and B, but they do not meet. What is wrong?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The compass is open too wide for this segment.",
+            "feedback": "Wider arcs meet for sure."
+          },
+          {
+            "id": "b",
+            "text": "The compass is open less than half of AB."
+          },
+          {
+            "id": "c",
+            "text": "A and B are too close.",
+            "feedback": "For close points, a small opening is enough."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How far must each arc reach?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two circles reach each other only when each reaches at least the middle.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "equally-far",
+          "type": "choice",
+          "skills": ["math.geometry.constructions"],
+          "prompt": "A new bus stop should be equally far from two schools. Where can it be?",
+          "options": [
+            {
+              "id": "a",
+              "text": "On the perpendicular bisector between them"
+            },
+            {
+              "id": "b",
+              "text": "On a circle around one of the schools",
+              "feedback": "Then the way to that school stays the same, but not the way to the other one."
+            },
+            {
+              "id": "c",
+              "text": "Only in the middle between them",
+              "feedback": "That is one place. There are more."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is special about the line through C and D?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each point of this line has the same distance from both ends.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "angle-reason",
+          "type": "choice",
+          "skills": ["math.geometry.constructions"],
+          "prompt": "You halve an angle with corner M. Arcs from P and Q cross at R. Which triangles show that both halves are equal?",
+          "options": [
+            {
+              "id": "a",
+              "text": "MPQ and RPQ",
+              "feedback": "They lie on both sides of PQ. They do not hold the two halves."
+            },
+            {
+              "id": "b",
+              "text": "MPR and MPQ",
+              "feedback": "Only one of the halves is in MPR."
+            },
+            {
+              "id": "c",
+              "text": "MPR and MQR"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which two triangles lie on both sides of the line MR?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "MP = MQ, PR = QR, and MR is shared. By SSS they match, so the angles at M are equal.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Why must you keep the same opening for the arcs around A and around B? What happens if you change it?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["How far is C from A, and how far from B?", "Where would the line lie?"],
+      "answer": "With one opening, C and D are equally far from A and B. That is the reason why the line is in the middle. With two openings, the crossings lie closer to one end. The line would still be at a right angle, but not in the middle."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you build whole shapes this way: a hexagon, a triangle and a square."
+    }
+  ]
+}

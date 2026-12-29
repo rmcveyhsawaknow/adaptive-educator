@@ -1,0 +1,463 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "energy-in-store",
+  "title": "Energy in store",
+  "summary": "Use stored energy, read a force from it, and find the speed that leaves a planet.",
+  "skills": ["science.physics.work-energy"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-work",
+        "type": "numeric",
+        "skills": ["science.physics.work-energy"],
+        "prompt": "A spring with *k* = 800 N/m is pressed in by 0.1 m. How much work does it take, in J?",
+        "answer": 4,
+        "unit": "J",
+        "hints": [
+          {
+            "text": "Square the 0.1 first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "½ × 800 × 0.1² = 4.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 8,
+            "feedback": "Do not forget the half."
+          },
+          {
+            "answer": 40,
+            "feedback": "Square the 0.1."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-work-easy",
+          "type": "choice",
+          "skills": ["science.physics.work-energy"],
+          "prompt": "What is the area under a graph of force over way?",
+          "options": [
+            {
+              "id": "a",
+              "text": "work"
+            },
+            {
+              "id": "b",
+              "text": "power",
+              "feedback": "Power is work for each second."
+            },
+            {
+              "id": "c",
+              "text": "speed",
+              "feedback": "Work changes the speed. But it is not the speed."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is force times way?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Thin strips of force × way add up to the work.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "recall-work-hard",
+          "type": "numeric",
+          "skills": ["science.physics.work-energy"],
+          "prompt": "A cart of 2 kg rolls at 3 m/s. Then 16 J of work are done on it. How fast is it now, in m/s?",
+          "answer": 5,
+          "unit": "m/s",
+          "hints": [
+            {
+              "text": "How much kinetic energy did it have before?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It had ½ × 2 × 9 = 9 J. Now 25 J, so v² = 25.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "You left out the energy that it had before."
+            },
+            {
+              "answer": 7,
+              "feedback": "Energies add up. Speeds do not."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two paths, one hill",
+      "body": "Two hikers with the same weight climb the same hill. One takes the steep path, and the other the long way around. Their legs feel it differently. But gravity took exactly the same from both. Why does it not care about the path?"
+    },
+    {
+      "id": "store",
+      "type": "text",
+      "title": "Forces that give back",
+      "body": "For some forces, the work depends only on the start and the end, and not on the path. Gravity and springs are like this. They are called **conservative**. What you put in against them is stored, and you get all of it back. This is **potential energy**, *U*. Friction is different: a longer path costs more, and it all turns into heat.",
+      "sources": ["potential"]
+    },
+    {
+      "id": "stores",
+      "type": "image",
+      "title": "Three stores",
+      "image": {
+        "src": "media/stores.svg",
+        "alt": "A table. Near the ground: m g h, zero where you like. Spring: one half k x squared, zero at rest. Far from Earth: minus G M m over r, zero far away."
+      },
+      "body": "You may choose where *U* is zero. Only differences count. For large distances, gravity gets weaker with $\\frac{1}{r^2}$. Then the integral gives $-\\frac{GMm}{r}$. It is negative, because zero is very far away, and everything nearer lies lower.",
+      "sources": ["potential"]
+    },
+    {
+      "id": "balance",
+      "type": "math",
+      "title": "The balance sheet",
+      "tex": "K_1 + U_1 + W_{\\text{other}} = K_2 + U_2",
+      "spoken": "K 1 plus U 1 plus the work of the other forces equals K 2 plus U 2.",
+      "body": "*K* is kinetic energy. The work of the other forces, such as friction, is negative when it takes energy out. If there are none, *K* + *U* stays the same all the way.",
+      "sources": ["potential"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A skier of 70 kg starts from rest and drops 20 m in height. Snow and air take 3,500 J. How fast is the skier at the bottom?",
+      "work": [
+        "*Stored at the top:* 70 × 9.8 × 20 = 13,720 J.",
+        "*Left at the bottom:* 13,720 − 3,500 = 10,220 J.",
+        "*Speed:* v² = 2 × 10,220 ÷ 70 = 292."
+      ],
+      "answer": "About 17 m/s."
+    },
+    {
+      "id": "balance-check",
+      "type": "check",
+      "item": {
+        "id": "balance-now",
+        "type": "numeric",
+        "skills": ["science.physics.work-energy"],
+        "prompt": "A sled of 50 kg starts from rest and drops 10 m in height. It reaches the bottom with 3,600 J of kinetic energy. How much did friction and air take, in J? Take 9.8 m/s² for gravity.",
+        "answer": 1300,
+        "unit": "J",
+        "hints": [
+          {
+            "text": "How much was stored at the top?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "50 × 9.8 × 10 = 4,900. 4,900 − 3,600 = 1,300.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 4900,
+            "feedback": "This was stored at the top. What is missing at the bottom?"
+          },
+          {
+            "answer": 8500,
+            "feedback": "Subtract. Do not add."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "balance-easy",
+          "type": "choice",
+          "skills": ["science.physics.work-energy"],
+          "prompt": "Two slides have the same height. One is steep and one is long and flat. There is no friction. Where are you faster at the bottom?",
+          "options": [
+            {
+              "id": "a",
+              "text": "on the steep one",
+              "feedback": "You speed up quicker there. But for a shorter way."
+            },
+            {
+              "id": "b",
+              "text": "equally fast on both"
+            },
+            {
+              "id": "c",
+              "text": "on the long one",
+              "feedback": "You have more time, but you speed up more slowly."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What decides how much energy is stored?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The same height gives the same energy, and so the same speed.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "balance-hard",
+          "type": "numeric",
+          "skills": ["science.physics.work-energy"],
+          "prompt": "A block of 2 kg slides at 3 m/s onto a rough floor. It stops after 1.5 m. How large was the friction, in N?",
+          "answer": 6,
+          "unit": "N",
+          "hints": [
+            {
+              "text": "Friction has to take out all the kinetic energy.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "½ × 2 × 9 = 9 J. 9 ÷ 1.5 = 6.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 13.5,
+              "feedback": "Divide the energy by the way."
+            },
+            {
+              "answer": 4,
+              "feedback": "Square the speed in the kinetic energy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hills",
+      "type": "image",
+      "title": "Read an energy curve",
+      "image": {
+        "src": "media/energy-hills.svg",
+        "alt": "A curve with two valleys, A and C, and a hill B between them. A dashed line for the total energy lies above the hill, and meets the curve at both ends."
+      },
+      "body": "Draw *U* over the place, and you can read a whole motion. The gap up to the total energy is *K*. Where the curves meet, *K* is 0: here the thing turns around. It is pushed downhill, and the steeper the curve, the stronger the push. In the valleys, there is no push. A small shift only brings it back, so A and C are **stable**. On the hill B, a small shift carries it away.",
+      "sources": ["potential"]
+    },
+    {
+      "id": "force-from-u",
+      "type": "math",
+      "title": "The force is a slope",
+      "tex": "F = -\\frac{dU}{dx}",
+      "spoken": "F is minus the derivative of U with respect to x.",
+      "body": "The force is the slope of the curve, with a minus sign: *downhill*. Try it with $U = \\frac{1}{2}kx^2$. You get $F = -kx$, the force of the spring.",
+      "sources": ["potential"]
+    },
+    {
+      "id": "curve-check",
+      "type": "check",
+      "item": {
+        "id": "curve-force",
+        "type": "numeric",
+        "skills": ["science.physics.work-energy"],
+        "prompt": "The potential energy of a bead on a wire is $U = 2x^2 - 8x$, in J, with *x* in meters. At which *x* does no force act on it, in m?",
+        "answer": 2,
+        "unit": "m",
+        "hints": [
+          {
+            "text": "Where is the slope of U zero?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The derivative is 4x − 8. It is 0 at x = 2.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 4,
+            "feedback": "Here U is 0. But the slope is not."
+          },
+          {
+            "answer": 8,
+            "feedback": "Set 4x − 8 = 0."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "valley-easy",
+          "type": "choice",
+          "skills": ["science.physics.work-energy"],
+          "prompt": "Look back at the picture with the two valleys. The ball lies still at B. Then someone gives it a tiny push. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It comes back to B.",
+              "feedback": "This happens in a valley."
+            },
+            {
+              "id": "b",
+              "text": "It stays where it is, next to B.",
+              "feedback": "There, the curve is no longer flat."
+            },
+            {
+              "id": "c",
+              "text": "It rolls away from B."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which way is downhill next to B?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "B is the top of a hill. A step to the side, and the push points away from it.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "valley-hard",
+          "type": "numeric",
+          "skills": ["science.physics.work-energy"],
+          "prompt": "The potential energy of a bead is $U = x^3 - 12x$, in J, for *x* from 0 to 5 m. How large is the force at 3 m, in N? Give it with its sign.",
+          "answer": -15,
+          "unit": "N",
+          "hints": [
+            {
+              "text": "Take the derivative, then the minus sign.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The derivative is 3x² − 12, which is 15 at 3 m. With the minus sign, −15.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 15,
+              "feedback": "The force points downhill. What does this do to the sign?"
+            },
+            {
+              "answer": 9,
+              "feedback": "This is −U at 3 m. Take the derivative first."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escape",
+      "type": "example",
+      "problem": "How fast must a thing leave Earth’s surface to never come back? Leave out the air. For Earth, *GM* is 3.986 × 10¹⁴ m³/s², and the radius 6.371 × 10⁶ m.",
+      "work": [
+        "*Very far away* it may just come to rest: K = 0 and U = 0. So the total is 0.",
+        "*At the start* it must be 0 as well: $\\frac{1}{2}mv^2 = \\frac{GMm}{R}$. The mass *m* cancels.",
+        "$v = \\sqrt{\\frac{2GM}{R}} = \\sqrt{1.2513 \\times 10^8}$."
+      ],
+      "answer": "11,186 m/s, or about 11.2 km/s. This is the **escape speed**. It is the same for a pebble and a rocket.",
+      "sources": ["potential", "earth"]
+    },
+    {
+      "id": "escape-check",
+      "type": "check",
+      "item": {
+        "id": "escape-now",
+        "type": "choice",
+        "skills": ["science.physics.work-energy"],
+        "prompt": "A planet has the same radius as Earth, but 4 times its mass. How high is its escape speed?",
+        "options": [
+          {
+            "id": "a",
+            "text": "twice as high"
+          },
+          {
+            "id": "b",
+            "text": "4 times as high",
+            "feedback": "The mass stands under a square root."
+          },
+          {
+            "id": "c",
+            "text": "just as high, because the mass cancels",
+            "feedback": "Only the mass of the *thrown thing* cancels."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does the root do to a factor of 4?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "v = √(2GM ÷ R). The root of 4 is 2.",
+        "difficulty": 2.4,
+        "sources": ["potential"]
+      },
+      "others": [
+        {
+          "id": "escape-easy",
+          "type": "choice",
+          "skills": ["science.physics.work-energy"],
+          "prompt": "A pebble and a rocket leave from the same place, without air. Which one needs the higher speed to escape?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the rocket, because it is heavier",
+              "feedback": "It needs more *energy*. But the speed is the same."
+            },
+            {
+              "id": "b",
+              "text": "the pebble, because it is light",
+              "feedback": "Its mass cancels."
+            },
+            {
+              "id": "c",
+              "text": "both the same"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which mass stands in the formula?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The mass of the thing stands on both sides, and cancels.",
+          "difficulty": 1.9,
+          "sources": ["potential"]
+        },
+        {
+          "id": "escape-hard",
+          "type": "choice",
+          "skills": ["science.physics.work-energy"],
+          "prompt": "A planet is made of the same stuff as Earth, but has twice the radius. So it has 8 times the mass. How high is its escape speed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "half as high",
+              "feedback": "The mass grows more than the radius."
+            },
+            {
+              "id": "b",
+              "text": "twice as high"
+            },
+            {
+              "id": "c",
+              "text": "4 times as high",
+              "feedback": "This is M ÷ R. Take the root."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How much larger is M ÷ R?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "M ÷ R is 8 ÷ 2 = 4 times as large. The root of 4 is 2.",
+          "difficulty": 2.9,
+          "sources": ["potential"]
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Gravity and springs store energy. Friction does not.\n- What friction takes is missing in *K* + *U*.\n- The force is the slope of *U*, with a minus sign.\n- In a valley of *U*, a thing rests safely.\n- With 11.2 km/s, a thing would leave Earth for good."
+    }
+  ]
+}

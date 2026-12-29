@@ -1,0 +1,201 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-parents-pass-on",
+  "title": "What parents pass on",
+  "summary": "Work out the chances of what children inherit from one gene.",
+  "skills": ["science.biology.inheritance"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A surprise in the family",
+      "body": "Two healthy parents have a child with **sickle cell disease**. Nobody in either family has ever had it. “How can this be?”, they ask. The answer was in both of them all along, and it needs only two letters."
+    },
+    {
+      "id": "versions",
+      "type": "text",
+      "title": "Every gene comes in pairs",
+      "body": "You have most genes twice: one copy from your mother, and one from your father. The versions of a gene are called **alleles**. The gene for the red blood pigment has a usual allele, *A*, and the sickle allele, *S*. Whoever has two copies of *S* gets the disease. One *S* is not enough. So the disease is **recessive**.",
+      "sources": ["patterns", "trait"]
+    },
+    {
+      "id": "carrier",
+      "type": "text",
+      "title": "Healthy, but with the letter",
+      "body": "A person with *A* and *S* is a **carrier**. They are healthy as a rule, but can pass *S* on. Problems are rare, but can come with very hard exercise, so carriers should tell their doctor. About 300 million people in the world carry it, most of them in Africa, the Middle East and India. One reason is that carriers are much less likely to fall badly ill with malaria.",
+      "sources": ["trait"]
+    },
+    {
+      "id": "square-pic",
+      "type": "image",
+      "title": "Four boxes",
+      "image": {
+        "src": "media/square.svg",
+        "alt": "A square with four boxes. Each parent gives A or S. The boxes are AA, AS, AS and SS."
+      },
+      "body": "Each parent passes on one of their two copies, by chance. In a **Punnett square**, the copies of one parent stand on top, and those of the other at the side. Each of the four boxes is just as likely. So the chance is 1/4 for *SS*, 2/4 for a carrier, and 1/4 for *AA*.",
+      "sources": ["risk"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Both parents are carriers. What is the chance that *neither* of two children has the disease?",
+      "work": ["*One child:* 1 − 1/4 = 3/4.", "*Both:* 3/4 × 3/4 = 9/16."],
+      "answer": "56 %. Each child is a new roll of the dice. A sick first child does not make the next one safer.",
+      "sources": ["risk"]
+    },
+    {
+      "id": "square-check",
+      "type": "check",
+      "item": {
+        "id": "square-now",
+        "type": "choice",
+        "skills": ["science.biology.inheritance"],
+        "prompt": "Both parents are carriers of a recessive disease. Their child is *healthy*. What is the chance that this child is a carrier?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1/2",
+            "feedback": "This is the chance before you know that the child is healthy."
+          },
+          {
+            "id": "b",
+            "text": "2/3"
+          },
+          {
+            "id": "c",
+            "text": "3/4",
+            "feedback": "This is the chance to be healthy."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Cross out the box that cannot be true any more.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "AA, AS and AS are left. Two of these three are carriers.",
+        "difficulty": 2.4,
+        "sources": ["risk"]
+      },
+      "others": [
+        {
+          "id": "square-easy",
+          "type": "choice",
+          "skills": ["science.biology.inheritance"],
+          "prompt": "One parent is a carrier, *AS*. The other one is *AA*. What is the chance that a child gets the disease?",
+          "options": [
+            {
+              "id": "a",
+              "text": "0"
+            },
+            {
+              "id": "b",
+              "text": "1/4",
+              "feedback": "For this, both parents have to give an S."
+            },
+            {
+              "id": "c",
+              "text": "1/2",
+              "feedback": "This is the chance to be a carrier."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which parent could give the second S?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A child needs an S from *both* parents.",
+          "difficulty": 1.9,
+          "sources": ["risk"]
+        },
+        {
+          "id": "square-hard",
+          "type": "numeric",
+          "skills": ["science.biology.inheritance"],
+          "prompt": "Both parents are carriers. They have three children. What is the chance that *at least one* of them has the disease, in %? Round to a whole number.",
+          "answer": 58,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Start with the chance that all three are healthy.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All three healthy: 0.75³ = 0.42. So 1 − 0.42 = 0.58.",
+          "difficulty": 2.9,
+          "sources": ["risk"],
+          "mistakes": [
+            {
+              "answer": 75,
+              "feedback": "Chances of several children do not simply add up."
+            },
+            {
+              "answer": 42,
+              "feedback": "This is the chance that all three are healthy."
+            },
+            {
+              "answer": 2,
+              "feedback": "This is the chance that all three are ill."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dominant",
+      "type": "text",
+      "title": "One copy is enough",
+      "body": "Some diseases need only one changed copy. They are **dominant**. An affected parent with one such copy passes it on with a chance of 1/2. *Dominant* does not mean common, and not strong either. It only tells you which allele shows.",
+      "sources": ["risk", "patterns"]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-hidden",
+        "type": "choice",
+        "skills": ["science.biology.inheritance"],
+        "prompt": "*Why* can a recessive disease stay hidden in a family for generations?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The allele rests, and wakes up again later.",
+            "feedback": "It is there all the time, in each carrier."
+          },
+          {
+            "id": "b",
+            "text": "It skips every second child.",
+            "feedback": "Each child is a new roll of the dice."
+          },
+          {
+            "id": "c",
+            "text": "Carriers do not show it."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does a carrier look like?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The allele is passed on from carrier to carrier, and nobody notices.",
+        "difficulty": 2.4,
+        "sources": ["patterns", "risk"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Genes come in pairs. Each parent passes on one copy, by chance.\n- Recessive: it takes two copies. Dominant: one is enough.\n- Two carriers: 1/4 ill, 1/2 carriers, 1/4 free of it.\n- Each child is a new roll of the dice. For your own family, ask a genetic counselor."
+    }
+  ]
+}

@@ -1,13 +1,33 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "grid-check",
-  "minutes": 21,
+  "minutes": 26,
   "title": "Show what you can do",
-  "summary": "Seventeen questions about angles, lines, shapes and points on a grid.",
+  "summary": "Twenty-one questions about angles, lines, shapes and points on a grid.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "angles",
+      "title": "Angles",
+      "domains": ["math.measurement.angles"],
+      "floor": 0.15
+    },
+    {
+      "id": "classify-shapes",
+      "title": "Lines and shapes",
+      "domains": ["math.geometry.classify-shapes"],
+      "floor": 0.15
+    },
+    {
+      "id": "coordinate-plane",
+      "title": "Points on a grid",
+      "domains": ["math.geometry.coordinate-plane"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "check-kind",
@@ -351,6 +371,93 @@
       "difficulty": -0.1
     },
     {
+      "id": "check-family",
+      "type": "choice",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "In every parallelogram, the two lines from corner to corner cut each other in half. What does that tell you about a rhombus?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is true for a rhombus only if it is a square.",
+          "feedback": "Is a rhombus with no right angle still a parallelogram?"
+        },
+        {
+          "id": "b",
+          "text": "It is true for every rhombus."
+        },
+        {
+          "id": "c",
+          "text": "It tells you nothing about a rhombus.",
+          "feedback": "Where is the rhombus in the family of shapes?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is every rhombus a parallelogram?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Every rhombus is a parallelogram. So what is true for all parallelograms is true for it, too.",
+      "difficulty": 0.1
+    },
+    {
+      "id": "check-quad",
+      "type": "choice",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "What do a rhombus, a trapezoid and a square *all* have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "four equal sides",
+          "feedback": "A trapezoid does not need four equal sides."
+        },
+        {
+          "id": "b",
+          "text": "four straight sides"
+        },
+        {
+          "id": "c",
+          "text": "a right angle",
+          "feedback": "A rhombus can be without any right angle."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Think of the top of the family tree.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All of them have four straight sides. So all of them are quadrilaterals.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-folds",
+      "type": "numeric",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "How many lines of symmetry does the capital letter H have?",
+      "answer": 2,
+      "hints": [
+        {
+          "text": "Write an H on paper. Which folds make the halves match?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The left half matches the right half. The top half matches the bottom half, too.",
+      "difficulty": -0.4,
+      "mistakes": [
+        {
+          "answer": 1,
+          "feedback": "You found one. Can you fold it the other way, too?"
+        },
+        {
+          "answer": 4,
+          "feedback": "From corner to corner, the halves do not match."
+        }
+      ]
+    },
+    {
       "id": "check-find",
       "type": "choice",
       "skills": ["math.geometry.coordinate-plane"],
@@ -483,6 +590,37 @@
           "feedback": "You added. How much *more* is it?"
         }
       ]
+    },
+    {
+      "id": "check-two-rules",
+      "type": "choice",
+      "skills": ["math.geometry.coordinate-plane"],
+      "prompt": "Two patterns start at 0. For x, you add 5 each time. For y, you add 10. Someone makes pairs (x, y) and puts them on a grid. Which point is one of them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(20, 10)",
+          "feedback": "Here y is half of x. It should be the other way around."
+        },
+        {
+          "id": "b",
+          "text": "(15, 20)",
+          "feedback": "Take x to 15: 0, 5, 10, 15. Where is y then?"
+        },
+        {
+          "id": "c",
+          "text": "(15, 30)"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Write both patterns, one below the other.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "x: 0, 5, 10, 15. y: 0, 10, 20, 30. y is always 2 times x.",
+      "difficulty": 0.1
     },
     {
       "id": "check-walk",

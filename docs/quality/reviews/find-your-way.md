@@ -1,8 +1,8 @@
 # Review of Maps and biomes
 
 - Verdict: passed
-- Fingerprint: b2b4195c4183418a
-- Reviewed: 2026-12-27
+- Fingerprint: ef565fb07055ecc4
+- Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -10,7 +10,7 @@
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages
 - [x] Every answer, wrong option, number and lab range was worked out again. This includes the squares, scales and points of both map pictures, and the ranges of the globe lab
-- [x] Every standard named is taught and tested, and quoted only where its license allows. D2.Geo.3.3-5, D2.Geo.5.6-8
+- [x] Every standard named is taught and tested, and quoted only where its license allows. D2.Geo.3.3-5
 - [x] Reading level, text length and new words fit the age band. Grade 0.5 to 2.9 by Flesch-Kincaid. The limit is 6 to 8
 - [x] People, places, jobs and examples are fair and varied, taken together. Places and knowledge come from many parts of the world. The charts of the Marshall Islands are shown as a skill of their own
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
@@ -22,9 +22,9 @@
 
 ## Found and fixed
 
-| Place | What was wrong | Level | Fixed in |
-| --- | --- | --- | --- |
-| Journey `four-biomes`, in 3D | The small map marked a place in the sea instead of each biome | Fix first | [#201](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/201) |
+| Place                                                                       | What was wrong                                                                                         | Level     | Fixed in                                                              |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | --------- | --------------------------------------------------------------------- |
+| Journey `four-biomes`, in 3D                                                | The small map marked a place in the sea instead of each biome                                          | Fix first | [#201](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/201) |
 | `sort-the-biomes`, `visit-four-biomes`, `sun-rain-and-life`, `read-a-place` | Four statements were not on their cited pages. Now with sources, and the one on farmland is more exact | Fix first | [#325](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/325) |
 
 ## Not checked
@@ -38,3 +38,8 @@
 ## Later changes
 
 - 2026-12-28: two industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.
+- 2026-12-29: the lab "Open the globe", a lesson step and a test task with the model of a globe, and a new source for the prairie. Everything that changed was read again, the new sources were opened, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/52#issuecomment-8173173594).
+- 2026-12-29, [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1041](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1041) and [#1042](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1042). What changed: the check has a floor for each skill. The charts of two labs take no wrong cards any more. In the globe lab, a look at the globe follows each place, and it catches a latitude or longitude that was changed again. D2.Geo.5.6-8 is no longer named. The labs were played in code with wrong cards and undone settings, and all of it was played in 3D and flat.
+- 2026-12-29, [#1161](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1161), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1148](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1148). What changed: in two labs, “Show me where” no longer leads to the right quarter or biome, and one explanation now says that latitude tells something about rain but does not settle it. The labs were played in code with wrong cards. The labs and the lesson were played in 3D and flat.
+- 2026-12-29, rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1226](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226). What changed: in the lab "Four quarters", the card of the ship can now be laid in any order with the cities. Before, a right card for the ship was called wrong when it came first. The lab was played in code with the ship first and with every card on every wrong quarter, and then in 3D and flat.
+- 2026-12-29, rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1283](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1283). What changed: the lab "Sort the biomes" has one part now, so each card can be laid at any time. Before, a number card on a wrong biome was sometimes told that something else comes first. In code, every card was laid on every wrong biome, on an empty board, after the number cards and at the end. Each time the learner reads why the card does not fit. The lab was played in 3D and flat.

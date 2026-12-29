@@ -1,0 +1,368 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-storm-above-the-road",
+  "minutes": 14,
+  "title": "A storm above the road",
+  "summary": "Test two designs that keep mud off a road in a storm, and compare them.",
+  "place": {
+    "bay": "discovery-table"
+  },
+  "sources": ["ontario-soil", "nps-roots"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.earth.hazard-designs"],
+  "difficulty": -0.5,
+  "goal": "A road runs below a steep, bare hill. In a storm, the water washes mud onto it. The stream table is a small model of this hill. The storm is always the same: 5 liters of water a minute, for 10 minutes.\n\n1. *The bare hill.* Set the slope to 8 degrees, and set the storm. Look closely at the hill. Set bar 1 of the chart **Sand lost** to the grams of sand that were lost.\n2. *Design A: plants.* Change only the ground, to plants. Look closely. Set bar 2.\n3. *Design B: steps.* Go back to bare sand. Steps make the hill less steep, so set the slope to 4 degrees. Look closely. Set bar 3.\n4. *Compare.* Put the card that tells what your test shows on **What the test shows**. Put the two cards that tell what to think of on **Think of this, too**.",
+  "materials": [
+    {
+      "id": "hill",
+      "name": "Hill",
+      "equipment": "stream-table"
+    },
+    {
+      "id": "lost",
+      "name": "Sand lost",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 800,
+        "step": 40
+      }
+    },
+    {
+      "id": "yes",
+      "name": "What the test shows",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "but",
+      "name": "Think of this, too",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "road-card",
+      "name": "On this hill, plants kept back more mud",
+      "equipment": "card"
+    },
+    {
+      "id": "time-card",
+      "name": "Design A needs time to grow in real life",
+      "equipment": "card"
+    },
+    {
+      "id": "steps-card",
+      "name": "Design B needs a lot of digging",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "bare",
+      "title": "The bare hill",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "steep",
+          "instruction": "Set the slope of the hill to 8 degrees.",
+          "action": "set",
+          "target": "hill",
+          "check": {
+            "type": "range",
+            "property": "slope",
+            "min": 8,
+            "max": 8
+          },
+          "hint": "The slope is a setting of the hill.",
+          "feedback": "The slope should be 8 degrees."
+        },
+        {
+          "id": "storm-water",
+          "instruction": "Let it rain hard: 5 liters of water a minute.",
+          "action": "set",
+          "target": "hill",
+          "check": {
+            "type": "range",
+            "property": "flow",
+            "min": 5,
+            "max": 5
+          },
+          "hint": "Set the water to 5.",
+          "feedback": "The water should be 5 liters a minute."
+        },
+        {
+          "id": "storm-time",
+          "instruction": "Let the storm last 10 minutes.",
+          "action": "set",
+          "target": "hill",
+          "check": {
+            "type": "range",
+            "property": "minutes",
+            "min": 10,
+            "max": 10
+          },
+          "hint": "Set the minutes to 10.",
+          "feedback": "The storm should last 10 minutes."
+        },
+        {
+          "id": "look-bare",
+          "instruction": "Look closely at the hill. How much sand was lost?",
+          "action": "inspect",
+          "target": "hill",
+          "check": {
+            "type": "range",
+            "property": "eroded",
+            "min": 800,
+            "max": 800
+          },
+          "hint": "Read the grams of sand.",
+          "feedback": "The hill should be bare, with a slope of 8 degrees and the full storm.",
+          "given": [
+            {
+              "target": "hill",
+              "check": {
+                "type": "range",
+                "property": "flow",
+                "min": 5,
+                "max": 5
+              },
+              "feedback": "The storm should bring 5 liters of water a minute. Set it back, and look again."
+            },
+            {
+              "target": "hill",
+              "check": {
+                "type": "range",
+                "property": "minutes",
+                "min": 10,
+                "max": 10
+              },
+              "feedback": "The storm should last 10 minutes. Set it back, and look again."
+            }
+          ]
+        },
+        {
+          "id": "bar-bare",
+          "instruction": "Set bar 1 to this number.",
+          "action": "set",
+          "target": "lost",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 800
+          },
+          "hint": "It is the number of grams that you just read.",
+          "feedback": "Read the grams again."
+        }
+      ]
+    },
+    {
+      "id": "plants",
+      "title": "Design A: plants",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "plant-it",
+          "instruction": "Change the ground to plants. Change nothing else.",
+          "action": "set",
+          "target": "hill",
+          "check": {
+            "type": "equals",
+            "property": "cover",
+            "value": "plants"
+          },
+          "hint": "The ground is a setting of the hill.",
+          "feedback": "The ground should be plants."
+        },
+        {
+          "id": "look-plants",
+          "instruction": "Look closely again. How much sand was lost now?",
+          "action": "inspect",
+          "target": "hill",
+          "check": {
+            "type": "range",
+            "property": "eroded",
+            "min": 160,
+            "max": 160
+          },
+          "hint": "Read the grams of sand.",
+          "feedback": "The slope should still be 8 degrees, with plants and the full storm.",
+          "given": [
+            {
+              "target": "hill",
+              "check": {
+                "type": "range",
+                "property": "flow",
+                "min": 5,
+                "max": 5
+              },
+              "feedback": "The storm should bring 5 liters of water a minute. Set it back, and look again."
+            },
+            {
+              "target": "hill",
+              "check": {
+                "type": "range",
+                "property": "minutes",
+                "min": 10,
+                "max": 10
+              },
+              "feedback": "The storm should last 10 minutes. Set it back, and look again."
+            }
+          ]
+        },
+        {
+          "id": "bar-plants",
+          "instruction": "Set bar 2 to this number.",
+          "action": "set",
+          "target": "lost",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 160
+          },
+          "hint": "It is the number of grams that you just read.",
+          "feedback": "Read the grams again."
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "Design B: steps",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "bare-again",
+          "instruction": "Go back to bare sand.",
+          "action": "set",
+          "target": "hill",
+          "check": {
+            "type": "equals",
+            "property": "cover",
+            "value": "bare-sand"
+          },
+          "hint": "Test only one change at a time.",
+          "feedback": "The ground should be bare sand again."
+        },
+        {
+          "id": "less-steep",
+          "instruction": "Set the slope to 4 degrees. Steps make a hill less steep.",
+          "action": "set",
+          "target": "hill",
+          "check": {
+            "type": "range",
+            "property": "slope",
+            "min": 4,
+            "max": 4
+          },
+          "hint": "Set the slope to 4.",
+          "feedback": "The slope should be 4 degrees."
+        },
+        {
+          "id": "look-steps",
+          "instruction": "Look closely. How much sand was lost this time?",
+          "action": "inspect",
+          "target": "hill",
+          "check": {
+            "type": "range",
+            "property": "eroded",
+            "min": 400,
+            "max": 400
+          },
+          "hint": "Read the grams of sand.",
+          "feedback": "The hill should be bare, with a slope of 4 degrees and the full storm.",
+          "given": [
+            {
+              "target": "hill",
+              "check": {
+                "type": "range",
+                "property": "flow",
+                "min": 5,
+                "max": 5
+              },
+              "feedback": "The storm should bring 5 liters of water a minute. Set it back, and look again."
+            },
+            {
+              "target": "hill",
+              "check": {
+                "type": "range",
+                "property": "minutes",
+                "min": 10,
+                "max": 10
+              },
+              "feedback": "The storm should last 10 minutes. Set it back, and look again."
+            }
+          ]
+        },
+        {
+          "id": "bar-steps",
+          "instruction": "Set bar 3 to this number.",
+          "action": "set",
+          "target": "lost",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 400
+          },
+          "hint": "It is the number of grams that you just read.",
+          "feedback": "Read the grams again."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "Compare the designs",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-road-card",
+          "instruction": "Where does this card go? “On this hill, plants kept back more mud”.",
+          "action": "place",
+          "target": "road-card",
+          "to": "yes",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Did you see it in the test, or is it something about real hills?",
+          "feedback": "Did your test show this? Or is it something else to think of?",
+          "find": true
+        },
+        {
+          "id": "put-time-card",
+          "instruction": "Where does this card go? “Design A needs time to grow in real life”.",
+          "action": "place",
+          "target": "time-card",
+          "to": "but",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Did you see it in the test, or is it something about real hills?",
+          "feedback": "Did your test show this? Or is it something else to think of?",
+          "find": true
+        },
+        {
+          "id": "put-steps-card",
+          "instruction": "Where does this card go? “Design B needs a lot of digging”.",
+          "action": "place",
+          "target": "steps-card",
+          "to": "but",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Did you see it in the test, or is it something about real hills?",
+          "feedback": "Did your test show this? Or is it something else to think of?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 14,
+    "passScore": 0.7
+  }
+}

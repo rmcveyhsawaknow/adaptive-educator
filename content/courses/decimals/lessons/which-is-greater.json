@@ -5,7 +5,7 @@
   "summary": "Compare decimals place by place.",
   "skills": ["math.place-value.decimals-read"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 9,
+  "minutes": 11,
   "steps": [
     {
       "id": "recall",
@@ -184,10 +184,121 @@
       ]
     },
     {
-      "id": "why",
+      "id": "same-whole",
       "type": "text",
+      "title": "The same whole",
+      "body": "0.5 is more than 0.45. But 0.5 of a small cake can be less than 0.45 of a large cake. You can only compare parts when they are parts of the **same whole**, or of wholes that have the same size."
+    },
+    {
+      "id": "try-whole",
+      "type": "check",
+      "item": {
+        "id": "two-jugs",
+        "type": "choice",
+        "skills": ["math.place-value.decimals-read"],
+        "prompt": "A small jug is 0.3 full. A large jug is 0.25 full. Which one holds more water?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The small one, since 0.3 is more than 0.25",
+            "feedback": "The jugs do not have the same size. 0.25 of a large jug can be more."
+          },
+          {
+            "id": "b",
+            "text": "The large one, since it is larger",
+            "feedback": "It could be only a little larger. Then the small one holds more."
+          },
+          {
+            "id": "c",
+            "text": "You cannot tell from these numbers."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Are both parts of the same whole?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The jugs have different sizes, and we do not know the sizes. So we cannot compare the parts.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "same-ribbon",
+          "type": "choice",
+          "skills": ["math.place-value.decimals-read"],
+          "prompt": "Two ribbons are the same length. Ravi uses 0.6 of his. Kim uses 0.52 of hers. Who uses more?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Kim, since 52 is more than 6",
+              "feedback": "6 tenths are 60 hundredths."
+            },
+            {
+              "id": "b",
+              "text": "Ravi, since 6 tenths are more than 5 tenths"
+            },
+            {
+              "id": "c",
+              "text": "You cannot tell.",
+              "feedback": "The ribbons have the same length. So you can compare."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Are the ribbons the same length? Then compare the tenths.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both ribbons are the same length, so you can compare. 0.60 is more than 0.52.",
+          "difficulty": -0.5
+        },
+        {
+          "id": "how-large-pan",
+          "type": "choice",
+          "skills": ["math.place-value.decimals-read"],
+          "prompt": "Mei ate 0.2 of a large pan of rice. Leo ate 0.4 of a small pan. Both ate the same amount of rice. How can that be?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The large pan holds 2 times as much as the small one."
+            },
+            {
+              "id": "b",
+              "text": "0.2 and 0.4 are the same.",
+              "feedback": "4 tenths are 2 times as much as 2 tenths."
+            },
+            {
+              "id": "c",
+              "text": "It cannot be.",
+              "feedback": "Try a large pan with 10 cups and a small pan with 5 cups."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Think of 10 cups in the large pan. How much is 0.2 of it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Say the large pan holds 10 cups and the small one 5. 0.2 of 10 is 2 cups, and 0.4 of 5 is 2 cups.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
       "title": "Think about it",
-      "body": "With whole numbers, the one with more digits is always greater. Why is this not true for decimals?"
+      "problem": "With whole numbers, the one with more digits is always greater. Why is this not true for decimals?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Compare 0.8 and 0.125. Start right after the point.",
+        "0.8 has 8 tenths. 0.125 has only 1 tenth. So 0.8 is greater.",
+        "With whole numbers, one more digit means a larger place in front. With decimals, it means a smaller place at the end."
+      ],
+      "answer": "The place of a digit counts, not how many digits there are."
     },
     {
       "id": "next",

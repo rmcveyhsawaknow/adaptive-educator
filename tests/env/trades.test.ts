@@ -96,6 +96,8 @@ describe('plumbing', () => {
     const world = bench()
     expect(world.set('drain-pipe', 'fall', 0.25).message).toContain('takes the scraps along')
     expect(apply(world, 'measure', 'spirit-level', 'drain-pipe').message).toContain('1/4 in')
+    // That the water runs away from the scraps in a steep drain is a myth (#1076).
+    expect(world.set('drain-pipe', 'fall', 1).message).toContain('takes the scraps along, but')
   })
 })
 
@@ -243,6 +245,7 @@ describe('a wall frame', () => {
     wear(world, 'safety-glasses')
     world.set('wall-frame', 'spacing', 16)
     expect(world.value('wall-frame', 'panel-fits')).toBe(true)
+    expect(world.noteOf('wall-frame')).toContain('at 0, 16, 32 and 48 inches')
     expect(apply(world, 'use', 'drill', 'wall-frame').done).toBe(false)
     for (const { id } of studs) put(world, id, 'wall-frame')
     expect(apply(world, 'use', 'drill', 'wall-frame').done).toBe(true)
@@ -292,6 +295,8 @@ describe('starting and gears', () => {
     const volts = (id: string) => apply(world, 'measure', 'multimeter', id).readings![0]!.value
     expect([volts('good'), volts('weak')]).toEqual([12.6, 12])
     expect(world.noteOf('good')).toBe('the posts are clean')
+    // It says what a person sees, and leaves the fault to the meter.
+    expect(world.noteOf('weak')).toBe('something white sits on the posts')
   })
 
   it('turns the other gear by the teeth', () => {

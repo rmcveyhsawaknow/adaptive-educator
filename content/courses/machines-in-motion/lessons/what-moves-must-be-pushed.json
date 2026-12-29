@@ -1,0 +1,278 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-moves-must-be-pushed",
+  "title": "What moves must be pushed",
+  "summary": "Find the forces that speed up and slow down the parts of a machine.",
+  "skills": ["engineering.mechanical.machine-forces", "engineering.mechanical.linkages-cams"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 23,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-cam",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.linkages-cams"],
+        "prompt": "A cam turns 20 times a minute. Its follower is up from 30 to 150 degrees. For how many seconds is it up?",
+        "answer": 1,
+        "unit": "s",
+        "hints": [
+          {
+            "text": "How long does one turn take?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One turn takes 3 s. 120 degrees are a third of a turn: 1 s.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "This is a whole turn."
+          },
+          {
+            "answer": 2,
+            "feedback": "This is the time for the rest of the turn."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A can of soda",
+      "body": "A piston in an engine can have the mass of a full can of soda, about 0.4 kg. At 6,000 turns a minute, turning it around at the top takes more than 8,000 N. This is the weight of more than 800 kg. You will work it out in this lesson. Where does such a force come from?"
+    },
+    {
+      "id": "newton",
+      "type": "text",
+      "title": "One step beyond standing still",
+      "body": "Until now, you added up forces so that nothing moves. In a machine, parts speed up and slow down. Then the forces do not add up to zero, but to mass times acceleration. You draw the same picture as before: cut the part free, and draw each force. Only the right side of the equation is new."
+    },
+    {
+      "id": "acc",
+      "type": "math",
+      "title": "How hard is it thrown?",
+      "tex": "a \\approx r \\omega^2 \\left( \\cos\\theta + \\frac{r}{L} \\cos 2\\theta \\right)",
+      "spoken": "The acceleration a is about r times omega squared, times the sum of the cosine of theta and r over L times the cosine of two theta.",
+      "body": "This is the acceleration of a piston toward the shaft. $\\omega$ is the speed of the crank in radians a second: turns a minute times $2\\pi \\div 60$. The first part comes from the crank. The second, smaller part comes from the leaning rod, and it swings *twice* in each turn.\n\nAt the outermost point, both parts add up: $r\\omega^2 (1 + r/L)$. At the innermost point, they work against each other: $r\\omega^2 (1 - r/L)$, now away from the shaft.",
+      "sources": ["recip"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A piston with its pin has a mass of 0.4 kg. The crank is 40 mm, the rod 120 mm, and the engine turns 3,000 times a minute. Which force turns the piston around at the outermost point?",
+      "work": [
+        "$\\omega = 3000 \\times 2\\pi \\div 60 = 314$ rad/s.",
+        "$r\\omega^2 = 0.04 \\times 314^2 = 3944$ m/s².",
+        "$1 + r/L = 1.333$. So $a = 5258$ m/s².",
+        "$F = 0.4 \\times 5258 = 2103$ N."
+      ],
+      "answer": "About 2,100 N. The piston weighs 4 N. So the force is more than 500 times its weight. At 6,000 turns a minute, it is four times as large: about 8,400 N."
+    },
+    {
+      "id": "try-inertia",
+      "type": "check",
+      "title": "Turn it around",
+      "item": {
+        "id": "inertia-top",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.machine-forces"],
+        "prompt": "A piston has a mass of 0.5 kg. The crank is 0.05 m, the rod 0.20 m, and $\\omega = 200$ rad/s. How large is the force that turns the piston around at the outermost point, in newtons?",
+        "answer": 1250,
+        "unit": "N",
+        "hints": [
+          {
+            "text": "At the outermost point, both parts add up.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$r\\omega^2 = 0.05 \\times 40{,}000 = 2000$ m/s². Times 1.25 is 2,500 m/s². Times 0.5 kg is 1,250 N.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 1000,
+            "feedback": "You left out the part of the leaning rod."
+          },
+          {
+            "answer": 750,
+            "feedback": "This is the force at the innermost point."
+          },
+          {
+            "answer": 2500,
+            "feedback": "This is the acceleration."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "inertia-double",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.machine-forces"],
+          "prompt": "At 2,000 turns a minute, a piston needs 500 N at the outermost point. How many newtons does it need at 4,000?",
+          "answer": 2000,
+          "unit": "N",
+          "hints": [
+            {
+              "text": "The speed stands in the formula as a square.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Twice the speed gives $2^2 = 4$ times the force.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 1000,
+              "feedback": "The force grows with the square of the speed."
+            },
+            {
+              "answer": 4000,
+              "feedback": "You took the third power. The speed is squared."
+            }
+          ]
+        },
+        {
+          "id": "rod-force",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.machine-forces"],
+          "prompt": "A piston is at the top, and burning gas pushes it down with 8,000 N. To speed it up downward as fast as the crank demands, 3,000 N are needed. With how many newtons does the piston push on the rod?",
+          "answer": 5000,
+          "unit": "N",
+          "hints": [
+            {
+              "text": "Two forces act on the piston. Together, they must give 3,000 N.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$8000 - R = 3000$. So $R = 5000$ N. The rest of the push goes into the piston itself.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 11000,
+              "feedback": "The rod pushes up, against the gas."
+            },
+            {
+              "answer": 8000,
+              "feedback": "A part of the push speeds up the piston."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forces-pic",
+      "type": "image",
+      "title": "Pushed and pulled",
+      "image": {
+        "src": "media/forces.svg",
+        "alt": "A piston in a cylinder. Gas pushes down on it with G. The rod pushes back up, along its own slanted line, with R. What is left accelerates the piston."
+      },
+      "body": "So when gas burns, the rod gets less than the full push. But on another stroke, the gas hardly pushes, and the rod must *pull* the piston back alone. So a fast engine loads its rod by turns: pushed, pulled, pushed. Loads that change again and again can crack steel in the end, even if one pull would do no harm."
+    },
+    {
+      "id": "side",
+      "type": "text",
+      "title": "Against the wall",
+      "body": "There is a second effect. The rod leans, and so it also pushes the piston *sideways*, against the wall. If the rod leans by the angle $\\varphi$, this side force is the push along the cylinder times $\\tan\\varphi$. It wears out the wall. A longer rod leans less, but it makes the engine taller and heavier."
+    },
+    {
+      "id": "try-side",
+      "type": "check",
+      "title": "Sideways",
+      "item": {
+        "id": "side-force",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.machine-forces"],
+        "prompt": "A piston pushes with 6,000 N along the cylinder. The rod leans by 15 degrees. With how many newtons does the piston press against the wall? Use $\\tan 15° = 0.268$.",
+        "answer": 1608,
+        "unit": "N",
+        "hints": [
+          {
+            "text": "The side force is the push times the tangent.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$6000 \\times 0.268 = 1608$ N.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 22388,
+            "feedback": "You divided. The side force is the smaller one."
+          },
+          {
+            "answer": 5795,
+            "feedback": "You used the cosine."
+          }
+        ],
+        "tolerance": 10
+      },
+      "others": [
+        {
+          "id": "side-zero",
+          "type": "choice",
+          "skills": ["engineering.mechanical.machine-forces"],
+          "prompt": "When does the rod *not* push the piston sideways?",
+          "options": [
+            {
+              "id": "a",
+              "text": "when the crank is at a right angle to the cylinder",
+              "feedback": "Then the rod leans the most."
+            },
+            {
+              "id": "b",
+              "text": "when the piston is at the top or at the bottom of its stroke"
+            },
+            {
+              "id": "c",
+              "text": "when the engine runs slowly",
+              "feedback": "The lean depends on the angle, not on the speed."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "When does the rod stand straight?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At both ends, crank and rod lie in one line with the cylinder. So the rod does not lean.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "lean-angle",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.machine-forces"],
+          "prompt": "A crank of 40 mm stands at a right angle to the cylinder. The rod is 160 mm. By how many degrees does the rod lean? Use $\\sin 14.5° = 0.25$ and $\\tan 14° = 0.25$.",
+          "answer": 14.5,
+          "unit": "degrees",
+          "hints": [
+            {
+              "text": "Which side of the triangle is the rod?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The tip of the crank is 40 mm beside the line. The rod is the long side of the triangle: $\\sin\\varphi = 40 \\div 160 = 0.25$, so 14.5 degrees.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 14,
+              "feedback": "The rod is the long side. So use the sine."
+            },
+            {
+              "answer": 75.5,
+              "feedback": "This is the angle to the crank."
+            }
+          ],
+          "tolerance": 0.1
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Power in motion”. From forces to what the shaft delivers."
+    }
+  ]
+}

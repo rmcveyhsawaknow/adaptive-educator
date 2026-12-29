@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "whose-hair-is-it",
+  "title": "How much DNA is enough?",
+  "industry": "government",
+  "skills": ["science.biology.copy-read-dna"],
+  "scenario": "A police lab in South Africa gets traces from crime scenes. PCR can copy a tiny trace, but it also copies stray DNA from anyone who touched it. The lab can copy with more rounds, or stay with the usual number.",
+  "input": {
+    "ask": "How much DNA is in the trace?",
+    "options": [
+      {
+        "label": "A blood stain, plenty",
+        "result": 99,
+        "familiar": 99,
+        "says": "Both give a clear result. More rounds bring nothing."
+      },
+      {
+        "label": "A few hairs with roots",
+        "result": 97,
+        "familiar": 90,
+        "says": "The usual number is nearly enough."
+      },
+      {
+        "label": "A touched door handle",
+        "result": 78,
+        "familiar": 41,
+        "says": "More rounds help. But now stray DNA shows up more often."
+      },
+      {
+        "label": "A few cells",
+        "result": 46,
+        "familiar": 6,
+        "says": "The trace can be read now and then. Such a result needs a second test, and other evidence."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Traces with a pattern that can be used",
+    "unit": "%",
+    "better": "more"
+  },
+  "method": {
+    "name": "Copy with more rounds",
+    "about": "A few more doublings make even a tiny trace visible. A tube without DNA shows whether stray DNA got in."
+  },
+  "familiar": {
+    "name": "Copy with the usual rounds",
+    "about": "It is quick, well tested, and gives few false patterns."
+  },
+  "leavesOut": [
+    "How the DNA got to the place, and when.",
+    "Whether two people touched the same thing.",
+    "The rights of people whose pattern is kept in a list."
+  ],
+  "numbers": "made-up"
+}

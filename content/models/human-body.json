@@ -1,0 +1,534 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "human-body",
+  "name": "Human body",
+  "kind": "living",
+  "person": true,
+  "summary": "A grown man, standing, about 1.7 meters tall and shown at a smaller size. Take off the skin to see his muscles, and take off the muscles to see his bones.",
+  "cut": {
+    "axis": "z",
+    "at": 0.029,
+    "keeps": -1,
+    "removes": "the front half of the skin and the clothes"
+  },
+  "tilt": 0.05,
+  "layers": [
+    {
+      "id": "muscles",
+      "name": "Muscles",
+      "hides": ["skin", "clothes", "hair", "eyes"]
+    },
+    {
+      "id": "bones",
+      "name": "Bones",
+      "hides": [
+        "trapezius",
+        "neck-muscles",
+        "deltoid",
+        "chest-muscle",
+        "biceps",
+        "triceps",
+        "forearm-muscles",
+        "hand-muscles",
+        "rib-muscles",
+        "diaphragm",
+        "belly-muscles",
+        "shoulder-blade-muscles",
+        "back-muscles",
+        "buttock-muscles",
+        "front-thigh-muscles",
+        "back-thigh-muscles",
+        "inner-thigh-muscles",
+        "calf-muscles",
+        "achilles-tendons",
+        "shin-muscles",
+        "foot-muscles",
+        "broad-back-muscles",
+        "chewing-muscles"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "outside",
+      "name": "Outside"
+    },
+    {
+      "id": "muscle",
+      "name": "Muscles"
+    },
+    {
+      "id": "bone",
+      "name": "Bones"
+    }
+  ],
+  "parts": [
+    {
+      "id": "skin",
+      "name": "Skin",
+      "about": "The outer layer over the whole body. Here it is one thin wall. The clothes cover part of it.",
+      "layer": "shell",
+      "group": "outside",
+      "sources": ["bodyparts3d"]
+    },
+    {
+      "id": "clothes",
+      "name": "Sportswear",
+      "about": "A blue top without sleeves and shorts that reach to the middle of the thighs.",
+      "layer": "shell",
+      "group": "outside"
+    },
+    {
+      "id": "hair",
+      "name": "Hair",
+      "about": "Short dark hair and eyebrows.",
+      "layer": "shell",
+      "group": "outside"
+    },
+    {
+      "id": "eyes",
+      "name": "Eyes",
+      "about": "Two white balls with a brown ring, the iris.",
+      "layer": "shell",
+      "group": "outside"
+    },
+    {
+      "id": "trapezius",
+      "name": "Trapezius",
+      "about": "A flat muscle over the upper back, from the back of the head to the shoulders. It moves the shoulder blades, as in a shrug.",
+      "layer": "inside",
+      "group": "muscle",
+      "sources": ["m-upper"]
+    },
+    {
+      "id": "broad-back-muscles",
+      "name": "Broad back muscles",
+      "about": "Called the latissimus dorsi. A wide sheet from the lower spine and the pelvis around the ribs to the upper arm. It pulls the arm down and back.",
+      "layer": "inside",
+      "group": "muscle",
+      "sources": ["m-upper"]
+    },
+    {
+      "id": "neck-muscles",
+      "name": "Neck muscles",
+      "about": "Bands on both sides of the neck and thin straps at its front. They turn and bend the head and help with swallowing.",
+      "layer": "inside",
+      "group": "muscle"
+    },
+    {
+      "id": "chewing-muscles",
+      "name": "Chewing muscles",
+      "about": "One runs from the cheekbone to the corner of the jaw. The other lies like a fan on the side of the skull. They close the jaw.",
+      "layer": "inside",
+      "group": "muscle",
+      "sources": ["m-head"]
+    },
+    {
+      "id": "deltoid",
+      "name": "Shoulder muscle",
+      "about": "Called the deltoid. A thick cap over the shoulder that lifts the arm to the side.",
+      "layer": "inside",
+      "group": "muscle",
+      "sources": ["m-upper"]
+    },
+    {
+      "id": "chest-muscle",
+      "name": "Chest muscle",
+      "about": "Called the pectoralis major. A broad fan from the breastbone to the upper arm. It pulls the arm forward and in.",
+      "layer": "inside",
+      "group": "muscle",
+      "sources": ["m-upper"]
+    },
+    {
+      "id": "biceps",
+      "name": "Biceps and neighbors",
+      "about": "On the front of the upper arm. They bend the elbow. The brachialis lies below the biceps and belongs to this part.",
+      "layer": "inside",
+      "group": "muscle",
+      "sources": ["m-upper"]
+    },
+    {
+      "id": "triceps",
+      "name": "Triceps",
+      "about": "On the back of the upper arm. It straightens the elbow, so it works against the biceps.",
+      "layer": "inside",
+      "group": "muscle",
+      "sources": ["m-upper"]
+    },
+    {
+      "id": "forearm-muscles",
+      "name": "Forearm muscles",
+      "about": "Many slim muscles between elbow and wrist. Their long tendons run into the hand and move the wrist and the fingers.",
+      "layer": "inside",
+      "group": "muscle",
+      "sources": ["m-upper"]
+    },
+    {
+      "id": "hand-muscles",
+      "name": "Hand muscles",
+      "about": "Small muscles in the palm, most of them at the thumb and the little finger. They make fine movements.",
+      "layer": "inside",
+      "group": "muscle"
+    },
+    {
+      "id": "rib-muscles",
+      "name": "Rib muscles",
+      "about": "Thin sheets between the ribs, and a muscle on the side of the chest. Those between the ribs help with breathing.",
+      "layer": "inside",
+      "group": "muscle",
+      "sources": ["m-trunk"]
+    },
+    {
+      "id": "diaphragm",
+      "name": "Diaphragm",
+      "about": "A thin dome below the ribs. It parts the chest from the belly and pulls down when you breathe in.",
+      "layer": "inside",
+      "group": "muscle",
+      "sources": ["m-trunk"]
+    },
+    {
+      "id": "belly-muscles",
+      "name": "Belly muscles",
+      "about": "The straight belly muscle is in front, with pale bands across it. On both sides of it lies the external oblique, a wide sheet. Together they bend and turn the trunk.",
+      "layer": "inside",
+      "group": "muscle",
+      "sources": ["m-trunk"]
+    },
+    {
+      "id": "shoulder-blade-muscles",
+      "name": "Shoulder blade muscles",
+      "about": "They lie on and around the shoulder blade. Some hold the ball of the upper arm in its socket.",
+      "layer": "inside",
+      "group": "muscle",
+      "sources": ["m-upper"]
+    },
+    {
+      "id": "back-muscles",
+      "name": "Back muscles",
+      "about": "Long bands on both sides of the spine, from the pelvis to the head. They hold you upright.",
+      "layer": "inside",
+      "group": "muscle",
+      "sources": ["m-trunk"]
+    },
+    {
+      "id": "buttock-muscles",
+      "name": "Buttock muscles",
+      "about": "The large ones are the gluteal muscles, behind and beside the hip. They move the thigh, for example when you climb a stair. Small ones below them turn it.",
+      "layer": "inside",
+      "group": "muscle"
+    },
+    {
+      "id": "front-thigh-muscles",
+      "name": "Front thigh muscles",
+      "about": "Four of them, the quadriceps, straighten the knee. Two more run from the spine and the pelvis to the thigh and lift it.",
+      "layer": "inside",
+      "group": "muscle",
+      "sources": ["m-lower"]
+    },
+    {
+      "id": "back-thigh-muscles",
+      "name": "Back thigh muscles",
+      "about": "Called the hamstrings. They bend the knee, so they work against the front thigh muscles.",
+      "layer": "inside",
+      "group": "muscle",
+      "sources": ["m-lower"]
+    },
+    {
+      "id": "inner-thigh-muscles",
+      "name": "Inner thigh muscles",
+      "about": "They pull the legs together. A long thin one, the sartorius, crosses the front of the thigh.",
+      "layer": "inside",
+      "group": "muscle",
+      "sources": ["m-lower"]
+    },
+    {
+      "id": "calf-muscles",
+      "name": "Calf muscles",
+      "about": "On the back of the lower leg. They push the front of the foot down, as when you stand on your toes.",
+      "layer": "inside",
+      "group": "muscle",
+      "sources": ["m-lower"]
+    },
+    {
+      "id": "achilles-tendons",
+      "name": "Achilles tendons",
+      "about": "Pale, strong bands from the calf muscles to the heel bones. A tendon joins a muscle to a bone and does not shorten by itself.",
+      "layer": "inside",
+      "group": "muscle"
+    },
+    {
+      "id": "shin-muscles",
+      "name": "Shin muscles",
+      "about": "On the front and the outer side of the lower leg. Those in front lift the foot.",
+      "layer": "inside",
+      "group": "muscle",
+      "sources": ["m-lower"]
+    },
+    {
+      "id": "foot-muscles",
+      "name": "Foot muscles",
+      "about": "Small muscles in the foot. They help to move the toes and hold up the arch.",
+      "layer": "inside",
+      "group": "muscle"
+    },
+    {
+      "id": "skull",
+      "name": "Skull",
+      "about": "The bones of the head without the jaw, with the upper teeth. They sit tightly together around the brain.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-intro"]
+    },
+    {
+      "id": "jaw",
+      "name": "Jaw",
+      "about": "The lower jaw with its teeth. It is the part of the skull that swings when you chew and talk.",
+      "layer": "inside",
+      "group": "bone"
+    },
+    {
+      "id": "spine",
+      "name": "Spine",
+      "about": "A column of bones, called vertebrae, with soft disks between them. It carries the head and the trunk.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-axial"]
+    },
+    {
+      "id": "ribs",
+      "name": "Ribs and breastbone",
+      "about": "Twelve curved bones on each side make a cage around the heart and the lungs. Springy cartilage ties most of them to the flat breastbone in front.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-axial"]
+    },
+    {
+      "id": "shoulder-bones",
+      "name": "Shoulder bones",
+      "about": "The two slim collarbones in front and the two flat shoulder blades on the back. Each shoulder blade has the shallow socket for an upper arm.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-app"]
+    },
+    {
+      "id": "upper-arm-bones",
+      "name": "Upper arm bones",
+      "about": "One in each arm, from the shoulder to the elbow. Each is called a humerus.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-app"]
+    },
+    {
+      "id": "forearm-bones",
+      "name": "Forearm bones",
+      "about": "Two in each forearm, the radius and the ulna. The radius turns around the ulna when you turn your palm.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-app"]
+    },
+    {
+      "id": "hand-bones",
+      "name": "Hand bones",
+      "about": "27 in each hand: eight in the wrist, five in the palm and fourteen in the fingers.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-app"]
+    },
+    {
+      "id": "pelvis",
+      "name": "Pelvis",
+      "about": "The two hip bones and the sacrum, the lower end of the spine between them. It passes the weight on to the legs.",
+      "layer": "inside",
+      "group": "bone"
+    },
+    {
+      "id": "thigh-bones",
+      "name": "Thighbones",
+      "about": "The longest bones of the body, one in each thigh. The ball at the top sits in the hip. Each is called a femur.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-app"]
+    },
+    {
+      "id": "kneecaps",
+      "name": "Kneecaps",
+      "about": "A small round bone in front of each knee.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-app"]
+    },
+    {
+      "id": "lower-leg-bones",
+      "name": "Lower leg bones",
+      "about": "Two in each leg. The thick tibia carries the weight, and the thin fibula lies on the outer side.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-app"]
+    },
+    {
+      "id": "foot-bones",
+      "name": "Foot bones",
+      "about": "26 in each foot, and a few tiny ones below the big toe. The largest is the heel bone.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-app"]
+    }
+  ],
+  "facts": [
+    {
+      "text": "An adult usually has 206 named bones: 80 in the head, neck and trunk, and 126 in the arms, the legs, the shoulders and the hips. This model leaves out a few small ones.",
+      "sources": ["s-div"]
+    },
+    {
+      "text": "Nearly every movement of the body comes from a muscle that shortens. Sitting and standing still take muscle work too.",
+      "sources": ["m-intro"]
+    },
+    {
+      "text": "Muscles often work in pairs. The front thigh muscles straighten the knee, and the hamstrings behind bend it.",
+      "sources": ["m-lower"]
+    },
+    {
+      "text": "Most of the muscles that move the fingers are not in the hand. They lie in the forearm.",
+      "sources": ["m-upper"]
+    },
+    {
+      "text": "Bones also make blood cells, in the red marrow inside them.",
+      "sources": ["s-intro"]
+    }
+  ],
+  "simplifies": [
+    "This is one man with an invented face. People differ in size, shape, skin and in the exact form of their muscles and bones. A woman's pelvis is usually wider.",
+    "Some muscles are shaped by hand, so their form is less exact: the broad back muscle, the straight belly muscle and two for chewing. The muscles of the face, two deep ones for chewing and two sheets below the side belly muscle are missing.",
+    "Small muscles deep in the neck, in the throat, at the eyes and between the bones of the spine are left out. So are the tiny bones in the ears, the bone in the throat and the tailbone.",
+    "The cartilage of ribs 8 to 10 is missing, so these ribs seem to end free. In a real body only the last two pairs do.",
+    "The organs, vessels, nerves, fat and ligaments are left out. In a real body they fill the gaps that you see here.",
+    "The muscles that close the bottom of the pelvis are left out, and so is everything that has to do with reproduction.",
+    "The colors are chosen so that parts can be told apart. In a real body, thin tissue covers the muscles, and tendons go over into them bit by bit.",
+    "Cartilage at the ends of the bones is left out, so the joints have small gaps.",
+    "Nothing moves here. The body stands still so that its layers can be compared."
+  ],
+  "sources": [
+    {
+      "id": "s-intro",
+      "title": "Introduction to the Skeletal System",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/skeletal/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The fused bones of the cranium surround the brain to make it less vulnerable to injury.",
+        "Hematopoiesis, the formation of blood cells, mostly takes place in the red marrow of the bones."
+      ]
+    },
+    {
+      "id": "s-div",
+      "title": "Divisions of the Skeleton",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/skeletal/divisions/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["The adult human skeleton usually consists of 206 named bones."]
+    },
+    {
+      "id": "s-axial",
+      "title": "Axial Skeleton (80 bones)",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/skeletal/divisions/axial.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Thoracic vertebrae (12)", "Sternum (1)", "Ribs (24)"]
+    },
+    {
+      "id": "s-app",
+      "title": "Appendicular Skeleton (126 bones)",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/skeletal/divisions/appendicular.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Clavicle (2)",
+        "Scapula (2)",
+        "Humerus (2)",
+        "Radius (2)",
+        "Carpals (16)",
+        "Metacarpals (10)",
+        "Phalanges (28)",
+        "Femur (2)"
+      ]
+    },
+    {
+      "id": "m-intro",
+      "title": "Introduction to the Muscular System",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/muscular/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Nearly all movement in the body is the result of muscle contraction.",
+        "Posture, such as sitting and standing, is maintained as a result of muscle contraction."
+      ]
+    },
+    {
+      "id": "m-head",
+      "title": "Muscles of the Head and Neck",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/muscular/groups/head_neck.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "There are four pairs of muscles that are responsible for chewing movements or mastication.",
+        "All of these muscles connect to the mandible and they are some of the strongest muscles in the body."
+      ]
+    },
+    {
+      "id": "m-upper",
+      "title": "Muscles of the Upper Extremity",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/muscular/groups/upper.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The pectoralis major, latissimus dorsi, deltoid, and rotator cuff muscles connect to the humerus and move the arm.",
+        "The 20 or more muscles that cause most wrist, hand, and finger movements are located along the forearm."
+      ]
+    },
+    {
+      "id": "m-trunk",
+      "title": "Muscles of the Trunk",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/muscular/groups/trunk.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The diaphragm is a dome-shaped muscle that forms a partition between the thorax and the abdomen.",
+        "External intercostal muscles contract to elevate the ribs during the inspiration phase of breathing.",
+        "These muscles are primarily responsible for extending the vertebral column to maintain erect posture.",
+        "The wall consists entirely of four muscle pairs, arranged in layers, and the fascia that envelops them."
+      ]
+    },
+    {
+      "id": "m-lower",
+      "title": "Muscles of the Lower Extremity",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/muscular/groups/lower.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The quadriceps femoris muscle group straightens the leg at the knee.",
+        "The hamstrings are antagonists to the quadriceps femoris muscle group, which are used to flex the leg at the knee."
+      ]
+    },
+    {
+      "id": "bodyparts3d",
+      "title": "BodyParts3D",
+      "publisher": "The Database Center for Life Science",
+      "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/",
+      "accessed": "2026-12-29",
+      "use": "adapted",
+      "license": "cc-by",
+      "quotes": [
+        "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International"
+      ]
+    }
+  ]
+}

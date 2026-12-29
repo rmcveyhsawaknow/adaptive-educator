@@ -1,0 +1,291 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "count-it-from-the-plan",
+  "title": "Count it from the plan",
+  "summary": "Turn a drawing into a list of amounts that you can order.",
+  "skills": ["practical.running-jobs.take-off"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Your name on the truck",
+      "body": "For eight years, Nadia built walls for other people. Now her name is on the truck. A family wants a new room, and asks: “What will it cost?” Nadia knows how to build it. But if her number is wrong, she works for nothing. Where does she start?"
+    },
+    {
+      "id": "simulation",
+      "type": "text",
+      "title": "Before you start",
+      "body": "This course shows how a job is run. It does not give you a license, and it is not legal advice. This simulation teaches ideas, steps and safety. It does not replace hands-on training with a qualified teacher.\n\nAll prices and job numbers here are made up. The rules come from named cities and states. On a real job, look up your own."
+    },
+    {
+      "id": "scope",
+      "type": "text",
+      "title": "What is in, and what is out",
+      "body": "First, write down what is part of the job, and what is not. This is the **scope**. “New room” is not enough. Who paints? Who takes the trash away? Is the ceiling part of it? Each thing that you do not name can turn into a fight later.",
+      "sources": ["oregon"]
+    },
+    {
+      "id": "kinds",
+      "type": "text",
+      "title": "Four ways to count",
+      "body": "Then go through the plan, and take off each amount. This is called a **takeoff**. Here are four common ways to count:\n\n- **Pieces:** doors, lamps, outlets\n- **Length:** baseboard, pipe, wire\n- **Area:** drywall, paint, tile\n- **Volume:** concrete, gravel\n\nMark each thing on the plan as soon as you have counted it. Then nothing is counted twice, and nothing is left out.",
+      "sources": ["autodesk"]
+    },
+    {
+      "id": "room-plan",
+      "type": "image",
+      "title": "Walls in one step",
+      "image": {
+        "src": "media/room.svg",
+        "alt": "Plan of a room, 16 by 12 feet, with walls 8 feet high. It has one door of 3 by 7 feet and one window of 4 by 3 feet."
+      },
+      "body": "For walls, there is a shortcut. Add up all four sides of the room. This is the **perimeter**. Multiply it by the height. Then take away the door and the window.",
+      "sources": ["vertigraph"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Use the plan. How many sheets of drywall do the walls need? One sheet is 4 by 8 feet, so it covers 32 square feet. Add 10 percent for waste.",
+      "work": [
+        "Perimeter: 16 + 12 + 16 + 12 = 56 feet. Walls: 56 × 8 = 448 square feet.",
+        "Openings: 3 × 7 + 4 × 3 = 33. 448 − 33 = 415 square feet.",
+        "With waste: 415 × 1.1 = 456.5. Sheets: 456.5 ÷ 32 ≈ 14.3."
+      ],
+      "answer": "15 sheets, because nobody sells a part of a sheet.",
+      "sources": ["vertigraph"]
+    },
+    {
+      "id": "concrete",
+      "type": "text",
+      "title": "Concrete comes in yards",
+      "body": "Concrete is sold by the **cubic yard**. A yard is 3 feet, so a cubic yard is 3 × 3 × 3 = 27 cubic feet.\n\nTurn *all* sizes into feet first. A slab that is 4 inches thick is 1/3 foot thick. Multiply length, width and thickness, and divide by 27. Then round *up* to the next quarter of a yard, because trucks bring it in such steps.\n\nThis is only the room inside the form. Real ground is uneven, and some concrete is spilled. So on a real job, ask how much more to order.",
+      "sources": ["penndot"]
+    },
+    {
+      "id": "try-walls",
+      "type": "check",
+      "title": "Take off a wall",
+      "item": {
+        "id": "wall-area",
+        "type": "numeric",
+        "skills": ["practical.running-jobs.take-off"],
+        "prompt": "A room is 14 by 10 feet, and its walls are 8 feet high. It has a door of 21 square feet and a window of 15. How many square feet of wall get drywall? Leave the waste out.",
+        "answer": 348,
+        "unit": "sq ft",
+        "hints": [
+          {
+            "text": "Start with the perimeter.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Perimeter: 48 feet. 48 × 8 = 384. 384 − 36 = 348 square feet.",
+        "difficulty": 2.9,
+        "sources": ["vertigraph"],
+        "mistakes": [
+          {
+            "answer": 384,
+            "feedback": "Take the door and the window away."
+          },
+          {
+            "answer": 156,
+            "feedback": "A room has four walls, not two."
+          },
+          {
+            "answer": 420,
+            "feedback": "The openings get no drywall. Take them away."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "which-way",
+          "type": "choice",
+          "skills": ["practical.running-jobs.take-off"],
+          "prompt": "How do you count the baseboard, the strip of wood along the floor?",
+          "options": [
+            {
+              "id": "a",
+              "text": "by area",
+              "feedback": "It is a long, thin strip."
+            },
+            {
+              "id": "b",
+              "text": "by length"
+            },
+            {
+              "id": "c",
+              "text": "by volume",
+              "feedback": "This is for concrete and gravel."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How does the store sell it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Baseboard is sold by the foot. Take the perimeter, and leave out the doors.",
+          "difficulty": 2.4,
+          "sources": ["autodesk"]
+        },
+        {
+          "id": "wall-sheets",
+          "type": "numeric",
+          "skills": ["practical.running-jobs.take-off"],
+          "prompt": "The walls of a room have 348 square feet, without the openings. Add 10 percent for waste. One sheet covers 32 square feet. How many sheets do you order?",
+          "answer": 12,
+          "unit": "sheets",
+          "hints": [
+            {
+              "text": "Add the waste first, then divide.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "348 × 1.1 = 382.8. 382.8 ÷ 32 ≈ 11.96. So 12 sheets.",
+          "difficulty": 3.4,
+          "sources": ["vertigraph"],
+          "mistakes": [
+            {
+              "answer": 11,
+              "feedback": "The waste is missing."
+            },
+            {
+              "answer": 11.96,
+              "feedback": "Nobody sells a part of a sheet."
+            },
+            {
+              "answer": 10,
+              "feedback": "Add the waste, and round up."
+            },
+            {
+              "answer": 13,
+              "feedback": "This is one more than you need."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-concrete",
+      "type": "check",
+      "title": "Fill a slab",
+      "item": {
+        "id": "slab-yards",
+        "type": "numeric",
+        "skills": ["practical.running-jobs.take-off"],
+        "prompt": "A slab is 18 feet long, 9 feet wide and 4 inches thick. How many cubic yards of concrete is this?",
+        "answer": 2,
+        "unit": "cubic yards",
+        "hints": [
+          {
+            "text": "4 inches are 1/3 foot.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "18 × 9 × 1/3 = 54 cubic feet. 54 ÷ 27 = 2 cubic yards.",
+        "difficulty": 2.9,
+        "sources": ["penndot"],
+        "mistakes": [
+          {
+            "answer": 54,
+            "feedback": "These are cubic feet. Divide by 27."
+          },
+          {
+            "answer": 24,
+            "feedback": "The 4 are inches. Turn them into feet first."
+          },
+          {
+            "answer": 648,
+            "feedback": "The 4 are inches. Turn them into feet first."
+          },
+          {
+            "answer": 18,
+            "feedback": "Divide by 27, not by 3."
+          },
+          {
+            "answer": 6,
+            "feedback": "Divide by 27, not by 9."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "yard-feet",
+          "type": "choice",
+          "skills": ["practical.running-jobs.take-off"],
+          "prompt": "How many cubic feet are in one cubic yard?",
+          "options": [
+            {
+              "id": "a",
+              "text": "3",
+              "feedback": "This is one side."
+            },
+            {
+              "id": "b",
+              "text": "9",
+              "feedback": "This is the bottom of the cube."
+            },
+            {
+              "id": "c",
+              "text": "27"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "A cube has three directions.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3 × 3 × 3 = 27.",
+          "difficulty": 2.4,
+          "sources": ["penndot"]
+        },
+        {
+          "id": "slab-order",
+          "type": "numeric",
+          "skills": ["practical.running-jobs.take-off"],
+          "prompt": "A slab is 20 by 11 feet and 4 inches thick. The truck brings concrete in steps of a quarter of a cubic yard. How much is the smallest order that is enough, in cubic yards?",
+          "answer": 2.75,
+          "unit": "cubic yards",
+          "hints": [
+            {
+              "text": "Work it out, then round up.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "20 × 11 × 1/3 ≈ 73.3 cubic feet. 73.3 ÷ 27 ≈ 2.72. The next step is 2.75.",
+          "difficulty": 3.4,
+          "sources": ["penndot"],
+          "mistakes": [
+            {
+              "answer": 2.72,
+              "feedback": "Now round up to the next quarter."
+            },
+            {
+              "answer": 2.7,
+              "feedback": "Now round up to the next quarter."
+            },
+            {
+              "answer": 2.5,
+              "feedback": "This is too little."
+            },
+            {
+              "answer": 3,
+              "feedback": "It is enough, but there is a smaller step."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Nadia has her list. Next, in “A price that pays the rent”, she turns it into a number for the family."
+    }
+  ]
+}

@@ -15,8 +15,10 @@ import {
 
 const book = { environment: { kind: 'book' as const } }
 const trade = { environment: { kind: 'trade' as const } }
-const passed = '- Verdict: passed\n- Fingerprint: abc\n\n- [x] Facts\n'
-const signed = `${passed}\n- Owner sign-off: https://github.com/owner/repo/issues/54#issuecomment-1\n`
+const unsigned = '- Verdict: passed\n- Fingerprint: abc\n\n- [x] Facts\n'
+const passed = `${unsigned}- Owner sign-off: not needed. This is not a trades course\n`
+const link = 'https://github.com/owner/repo/issues/54#issuecomment-1'
+const signed = `${unsigned}- Owner sign-off: ${link}\n`
 
 describe('what a course needs before it is published', () => {
   it('accepts a passed review of the same content', () => {
@@ -34,12 +36,32 @@ describe('what a course needs before it is published', () => {
     expect(reviewProblems(book, 'abc', review).join()).toContain(problem)
   })
 
-  it.each(['', '- Owner sign-off:\n', '- Owner sign-off: yes\n'])(
+  it.each(['', '- Owner sign-off:\n', '- Owner sign-off: yes\n', '- Owner sign-off: not needed\n'])(
     'refuses a trade signed off with "%s"',
     (line) => {
-      expect(reviewProblems(trade, 'abc', passed + line).join()).toContain("owner's sign-off")
+      expect(reviewProblems(trade, 'abc', unsigned + line).join()).toContain("owner's sign-off")
     },
   )
+
+  it.each([
+    link,
+    `Ryan, "approved", for the safety list. See the [comment](${link})`,
+    `not a trades course. The home activities were [approved](${link})`,
+  ])('accepts a course outside the workshop with "%s"', (line) => {
+    expect(reviewProblems(book, 'abc', `${unsigned}- Owner sign-off: ${line}\n`)).toEqual([])
+  })
+
+  // Line work is taught in the science room, and planning a job at a desk.
+  it.each([
+    '',
+    '- Owner sign-off: yes\n',
+    '- Owner sign-off: missing for the changes of #1221\n',
+    `- Owner sign-off: missing for the last change. The first list has [one](${link})\n`,
+    `- Owner sign-off: **not given yet**. The list is [here](${link})\n`,
+    "- Owner sign-off: trades courses only. Link to the owner's comment on the course issue\n",
+  ])('refuses a course outside the workshop with "%s"', (line) => {
+    expect(reviewProblems(book, 'abc', unsigned + line).join()).toContain("owner's sign-off")
+  })
 })
 
 describe('the fingerprint', () => {

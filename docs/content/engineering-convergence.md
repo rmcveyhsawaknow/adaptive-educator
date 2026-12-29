@@ -16,36 +16,36 @@ At night the station pumps water up to a small reservoir. In the evening the wat
 
 ### What was chosen
 
-| Choice                                           | Value                                                                                                          |
-| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| Water and gravity                                | 1,000 kg/m³, 9.81 m/s²                                                                                         |
-| Town                                             | 25,000 homes, 2 kW each in the evening, for 6 hours (our assumption)                                           |
-| Height between the two water levels (gross head) | 200 m on average                                                                                               |
-| Flow                                             | 30 m³/s when generating, 24 m³/s when pumping                                                                  |
-| Upper reservoir                                  | 81,000 m² of water surface                                                                                     |
-| Pipe                                             | Steel, 3.0 m inside, 800 m long, wall 32 mm, friction factor 0.010, fittings 0.6, a 45° bend at the powerhouse |
-| Pipe steel and the water in it                   | Yields at 350 MPa, stiffness 200 GPa, water 2.2 GPa                                                            |
-| Machine                                          | One pump-turbine, 90% efficient both ways, 30 m below the lower water level                                    |
-| Suction                                          | Air pressure 10 m of water, vapor 0.2 m, cavitation number 0.17 from the maker's model test                    |
-| Runner seal                                      | 2.0 m across, gap 1.5 mm, flow coefficient 0.6, with 60% of the gross head across it                           |
-| Motor-generator                                  | 60 MVA, 20 poles at 60 Hz, 13.8 kV, 98% efficient both ways, power factor 0.9, current transformer 3000 to 5   |
-| Transformer                                      | 13.8 kV to 138 kV, 99.5% efficient                                                                             |
-| Rotor and shaft                                  | Rotor 110 t, balance grade G 6.3, shaft 0.60 m, clearance in the guide bearing 0.30 mm on the radius           |
-| Turning energy                                   | 4 s of the 60 MVA rating                                                                                       |
-| Overspeed limit                                  | 1.7 times the normal speed                                                                                     |
-| A speed sensor says “too fast”                   | At 1.2 times the normal speed                                                                                  |
-| The relay for the current trips                  | At 1.5 times the current in normal work                                                                        |
-| Gates                                            | Close in 10 s                                                                                                  |
-| Cooling water                                    | Warms by 10 K, 4,186 J for each kg and K                                                                       |
-| Dam                                              | Earth, 30 m high, 27 m of water, crest 8 m wide and 300 m long, slopes 3 to 1 upstream and 2.5 to 1 downstream |
-| Soil in the dam                                  | 20 kN/m³, friction angle 32°, clay core 10 m wide that lets water through at 1 × 10⁻⁷ m/s                      |
-| Seepage alarm                                    | At 2 times the normal flow                                                                                     |
-| Storm                                            | 100 mm/h on 25 hectares (250,000 m²), 90% runs off                                                             |
-| Spillway                                         | 10 m long, coefficient 1.7                                                                                     |
-| Crane                                            | Span 14 m, two girders, rotor in the middle, 25% extra for movement                                            |
-| Wind and wire                                    | 40 m/s, air 1.225 kg/m³, wire 28 mm, 300 m between towers, drag coefficient 1                                  |
-| Leveling                                         | 1.6 km one way, 12 mm allowed for the square root of 1 km                                                      |
-| Sensors                                          | Pressure 0 to 400 m as 4 to 20 mA across 250 Ω, read with 12 bits over 1 to 5 V. Speed wheel with 60 teeth     |
+| Choice                                           | Value                                                                                                                                             |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Water and gravity                                | 1,000 kg/m³, 9.81 m/s²                                                                                                                            |
+| Town                                             | 25,000 homes, 2 kW each in the evening, for 6 hours (our assumption)                                                                              |
+| Height between the two water levels (gross head) | 200 m on average                                                                                                                                  |
+| Flow                                             | 30 m³/s when generating, 24 m³/s when pumping                                                                                                     |
+| Upper reservoir                                  | 81,000 m² of water surface                                                                                                                        |
+| Pipe                                             | Steel, 3.0 m inside, 800 m long, wall 32 mm, friction factor 0.010, fittings 0.6, a 45° bend at the powerhouse                                    |
+| Pipe steel and the water in it                   | Yields at 350 MPa, stiffness 200 GPa, water 2.2 GPa                                                                                               |
+| Machine                                          | One pump-turbine, 90% efficient both ways, 30 m below the lower water level                                                                       |
+| Suction                                          | Air pressure 10 m of water, vapor 0.2 m, cavitation number 0.17 from the maker's model test                                                       |
+| Runner seal                                      | 2.0 m across, gap 1.5 mm, flow coefficient 0.6, with 60% of the gross head across it. Each ring may be off by 0.25 mm on its radius               |
+| Motor-generator                                  | 60 MVA, 20 poles at 60 Hz, 13.8 kV, 98% efficient both ways, power factor 0.9, current transformer 3000 to 5                                      |
+| Transformer                                      | 13.8 kV to 138 kV, 99.5% efficient                                                                                                                |
+| Rotor and shaft                                  | Rotor 110 t, balance grade G 6.3, shaft 0.60 m for at most 35 MPa, clearance in the guide bearing at most 0.30 mm in all, so 0.15 mm to each side |
+| Turning energy                                   | 4 s of the 60 MVA rating                                                                                                                          |
+| Overspeed limit                                  | 1.7 times the normal speed: the rotor has 80 MPa at normal speed, and may have two thirds of its 350 MPa yield point                              |
+| A speed sensor says “too fast”                   | At 1.2 times the normal speed                                                                                                                     |
+| The relay for the current trips                  | At 1.5 times the current in normal work                                                                                                           |
+| Gates                                            | Close in 10 s                                                                                                                                     |
+| Cooling water                                    | Warms by 10 K, 4,186 J for each kg and K                                                                                                          |
+| Dam                                              | Earth, 30 m high, 27 m of water, crest 8 m wide and 300 m long, slopes 3 to 1 upstream and 2.5 to 1 downstream                                    |
+| Soil in the dam                                  | 20 kN/m³, friction angle 32°, clay core 10 m wide that lets water through at 1 × 10⁻⁷ m/s                                                         |
+| Seepage alarm                                    | At 2 times the normal flow                                                                                                                        |
+| Storm                                            | 100 mm/h on 25 hectares (250,000 m²), 90% runs off                                                                                                |
+| Spillway                                         | 10 m long, coefficient 1.7                                                                                                                        |
+| Crane                                            | Span 14 m, two girders, rotor in the middle, 25% extra for movement                                                                               |
+| Wind and wire                                    | 40 m/s, air 1.225 kg/m³, wire 28 mm, 300 m between towers, drag coefficient 1                                                                     |
+| Leveling                                         | 1.6 km one way, 12 mm allowed for the square root of 1 km                                                                                         |
+| Sensors                                          | Pressure 0 to 400 m as 4 to 20 mA across 250 Ω, read with 12 bits over 0 to 5 V. Speed wheel with 60 teeth                                        |
 
 ### What follows
 
@@ -94,14 +94,14 @@ At night the station pumps water up to a small reservoir. In the evening the wat
 | Wind on one wire                   | 980 Pa, 8.2 kN for each 300 m                                                  | 40 m/s on a 28 mm wire                                     |
 | Level closing error allowed        | 15 mm                                                                          | 12 mm × √1.6 km                                            |
 | Pressure sensor                    | 13.2 mA at 230 m, 16.1 mA at 303 m                                             | 4 to 20 mA for 0 to 400 m                                  |
-| Smallest step the controller sees  | 0.10 m                                                                         | 12 bits over 1 to 5 V                                      |
+| Smallest step the controller sees  | 0.12 m                                                                         | 12 bits over 0 to 5 V, so that a broken wire reads 0       |
 | Speed sensor                       | 360 pulses a second                                                            | 60 teeth                                                   |
 
 ### Closing the gates
 
 This is where all five disciplines pull on one number.
 
-- **Fluids** wants slow gates. Moving water that stops pushes on the pipe. Sudden closing would add 450 m of head. In 10 s it adds 69 m.
+- **Fluids** wants slow gates. Moving water that stops pushes on the pipe. Sudden closing would add 450 m of head. In 10 s it adds 69 m. This uses the simple rule 2Lv / (gT) for a gate that slows the water evenly. Tests on real valves gave higher pressures ([Kodura 2016](https://doi.org/10.1515/heem-2016-0003)), so it is a first estimate only.
 - **Mechanical** wants the pipe wall to hold that pressure: 139 MPa in steel that yields at 350 MPa.
 - **Electrical** wants fast gates. When the grid is lost, nothing holds the rotor back, and it speeds up until the gates are shut.
 - **Civil** has to hold the pipe bend still at the highest pressure.

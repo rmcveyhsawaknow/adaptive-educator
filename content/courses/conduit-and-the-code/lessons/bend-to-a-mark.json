@@ -1,0 +1,283 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "bend-to-a-mark",
+  "title": "Bend to a mark",
+  "summary": "Lead a steel tube around an edge with two bends.",
+  "skills": ["practical.electrical.bend-conduit"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Five inches off",
+      "body": "Mia fastens a steel tube along a wall. At the end sits a box. Its hole is 5 inches away from the wall. She could bend by eye, and throw away three tubes. Or she works out first where to bend."
+    },
+    {
+      "id": "simulation",
+      "type": "text",
+      "title": "Before you start",
+      "body": "This simulation teaches ideas, steps and safety. It does not replace hands-on training with a qualified teacher.\n\n**Electric current can kill.** Never open a panel, a box or an outlet because you took this course. A qualified person has to show you, and has to be there.",
+      "sources": ["cfr-333"]
+    },
+    {
+      "id": "conduit",
+      "type": "text",
+      "title": "A tube for wires",
+      "body": "A **conduit** is a tube that protects wires. You see it in shops, schools and garages. One common kind is a thin steel tube, 10 feet or about 3 meters long. You bend it by hand with a **bender**: a long handle with a curved foot.",
+      "sources": ["cut", "hand-bending"]
+    },
+    {
+      "id": "offset",
+      "type": "image",
+      "title": "Away, and straight again",
+      "image": {
+        "src": "media/offset.svg",
+        "alt": "A conduit runs along a wall. At mark 1, it bends away from the wall. At mark 2, it bends back and enters a box. The offset is how far the ends are apart."
+      },
+      "body": "Two bends of the *same* angle bring the tube away from the wall, and straight again. This is an **offset**.\n\nThe first bend is made at mark 1, and the second at mark 2. We always measure from the end at the wall, on the left. So mark 2 lies farther along, toward the box. Some guides start at the box, and count back.",
+      "sources": ["hand-bending"]
+    },
+    {
+      "id": "multiply",
+      "type": "text",
+      "title": "A number for each angle",
+      "body": "How far apart are the marks? Multiply the offset by a number that belongs to the angle:\n\n- 10°: multiply by 6\n- 22 1/2°: multiply by 2.6\n- 30°: multiply by 2\n- 45°: multiply by 1.4\n- 60°: multiply by 1.2\n\nThe number comes from a triangle. The tube between the marks is its long side. At 30 degrees, the long side is twice as long as the offset. It works in inches and in centimeters.",
+      "sources": ["bender", "hand-bending"]
+    },
+    {
+      "id": "shorter",
+      "type": "text",
+      "title": "A little shorter",
+      "body": "An offset also makes the tube a little *shorter*. At 30 degrees, it loses 1/4 inch for each inch of offset. At 45 degrees, it loses 3/8 inch.\n\nWhen the tube has to end right at a box, add this before you set the first mark. In our lab, you leave it out.",
+      "sources": ["bender"]
+    },
+    {
+      "id": "roll",
+      "type": "text",
+      "title": "Half way round",
+      "body": "After the first bend, turn the tube *half way round*, 180 degrees. Then make the second bend.\n\n- Forget the turn, and both bends go the same way.\n- Turn a bit too little, and one end sticks up from the floor. Electricians call this a **dog leg**.\n\nLook along the tube before you bend.",
+      "sources": ["hand-bending"]
+    },
+    {
+      "id": "foot",
+      "type": "text",
+      "title": "Step on it",
+      "body": "The foot of the bender does the work. Keep strong, steady pressure on it with your own foot, and pull the handle. If you only pull, the tube can go flat.",
+      "sources": ["hand-bending"]
+    },
+    {
+      "id": "burr",
+      "type": "text",
+      "title": "Sharp ends",
+      "body": "A cut tube has sharp edges, inside and outside. They cut skin, and they cut the cover of a wire. So a cut end is made smooth with a **reamer** or a file. Wear *safety glasses* and gloves when you cut. Whoever stands near needs glasses, too.",
+      "sources": ["cut"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The hole of a box is 7 inches from the wall. You bend at 30 degrees, and the first mark is at 26 inches. The second one lies farther along, toward the box. Where is it?",
+      "work": ["At 30 degrees, multiply by 2: 7 × 2 = 14 inches between the marks.", "26 + 14 = 40."],
+      "answer": "At 40 inches.",
+      "sources": ["bender"]
+    },
+    {
+      "id": "try-marks",
+      "type": "check",
+      "title": "The marks",
+      "item": {
+        "id": "apart",
+        "type": "numeric",
+        "skills": ["practical.electrical.bend-conduit"],
+        "prompt": "You need an offset of 4 inches, with two bends of 22 1/2 degrees. How far apart are the marks, in inches?",
+        "answer": 10.4,
+        "unit": "in",
+        "hints": [
+          {
+            "text": "Find the number for this angle in the list.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 × 2.6 = 10.4 inches.",
+        "difficulty": 1.7,
+        "sources": ["bender"],
+        "mistakes": [
+          {
+            "answer": 8,
+            "feedback": "This is the number for 30 degrees."
+          },
+          {
+            "answer": 5.6,
+            "feedback": "This is the number for 45 degrees."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "back",
+          "type": "numeric",
+          "skills": ["practical.electrical.bend-conduit"],
+          "prompt": "Two marks are 18 inches apart. Both bends have 30 degrees. How big is the offset, in inches?",
+          "answer": 9,
+          "unit": "in",
+          "hints": [
+            {
+              "text": "Go backward: divide.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "18 ÷ 2 = 9.",
+          "difficulty": 2.2,
+          "sources": ["bender"],
+          "mistakes": [
+            {
+              "answer": 36,
+              "feedback": "Divide by 2. The offset is the short side."
+            }
+          ]
+        },
+        {
+          "id": "same",
+          "type": "choice",
+          "skills": ["practical.electrical.bend-conduit"],
+          "prompt": "What must be the same in both bends of an offset?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the angle"
+            },
+            {
+              "id": "b",
+              "text": "the distance to the end of the tube",
+              "feedback": "The marks are at different places."
+            },
+            {
+              "id": "c",
+              "text": "the side to which the tube bends",
+              "feedback": "Then it never comes back."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "When do the ends run side by side?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With the same angle, both ends run the same way.",
+          "difficulty": 1.2,
+          "sources": ["hand-bending"]
+        }
+      ]
+    },
+    {
+      "id": "try-shape",
+      "type": "check",
+      "title": "The shape",
+      "item": {
+        "id": "flat-floor",
+        "type": "choice",
+        "skills": ["practical.electrical.bend-conduit"],
+        "prompt": "You lay a finished offset on the floor. One end sticks up. What went wrong?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The marks were too far apart.",
+            "feedback": "Then the offset is bigger, but it lies flat."
+          },
+          {
+            "id": "b",
+            "text": "The tube was not turned exactly half way."
+          },
+          {
+            "id": "c",
+            "text": "The angle was too large for this tube and this bender.",
+            "feedback": "A larger angle still lies flat."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do you do between the bends?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The two bends do not line up. This is a dog leg.",
+        "difficulty": 1.7,
+        "sources": ["hand-bending"]
+      },
+      "others": [
+        {
+          "id": "ream",
+          "type": "choice",
+          "skills": ["practical.electrical.bend-conduit"],
+          "prompt": "Why do you smooth the inside of a cut end?",
+          "options": [
+            {
+              "id": "a",
+              "text": "so that the tube looks clean at the inspection",
+              "feedback": "It is not about the look."
+            },
+            {
+              "id": "b",
+              "text": "so that it bends more easily",
+              "feedback": "The edge does not change the bend."
+            },
+            {
+              "id": "c",
+              "text": "so that it does not cut into the wires"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What slides over this edge later?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A sharp edge can cut the cover of a wire.",
+          "difficulty": 1.2,
+          "sources": ["cut"]
+        },
+        {
+          "id": "steeper",
+          "type": "choice",
+          "skills": ["practical.electrical.bend-conduit"],
+          "prompt": "Two offsets have the same size. One is bent at 45 degrees, the other at 10 degrees. Which one needs more length of wall?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the one with 45 degrees",
+              "feedback": "It rises fast, so it is short."
+            },
+            {
+              "id": "b",
+              "text": "the one with 10 degrees"
+            },
+            {
+              "id": "c",
+              "text": "both need the same",
+              "feedback": "Compare 1.4 and 6."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one rises slowly?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At 10 degrees, the marks are 6 times the offset apart. At 45 degrees, only 1.4 times.",
+          "difficulty": 2.2,
+          "sources": ["bender"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The tube fits. How many wires may go in? In “Wires that fit”, you count, and plan the pull."
+    }
+  ]
+}

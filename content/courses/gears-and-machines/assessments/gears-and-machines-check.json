@@ -3,11 +3,37 @@
   "id": "gears-and-machines-check",
   "minutes": 42,
   "title": "Show what you can do",
-  "summary": "Seventeen questions about gears, rods, ratios, electricity and teamwork, and two tasks with your hands.",
+  "summary": "Eighteen questions about gears, rods, ratios, electricity and teamwork, and two tasks with your hands.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "gears",
+      "title": "Gears and rods",
+      "domains": ["practical.tools.gears-mechanisms"],
+      "floor": 0.25
+    },
+    {
+      "id": "ratio",
+      "title": "Ratios",
+      "domains": ["math.ratios.ratio-language"],
+      "floor": 0.25
+    },
+    {
+      "id": "power",
+      "title": "Electrical safety",
+      "domains": ["practical.safety.electrical-safety"],
+      "floor": 0.5
+    },
+    {
+      "id": "team",
+      "title": "Working as a team",
+      "domains": ["practical.working.teamwork"],
+      "floor": 0.25
+    }
+  ],
   "place": {
     "bay": "automotive-bay"
   },
@@ -295,6 +321,45 @@
       ],
       "explanation": "18 to 45 is 2 to 5, because both can be divided by 9.",
       "difficulty": 1
+    },
+    {
+      "id": "t-ratio-same",
+      "type": "multi",
+      "skills": ["math.ratios.ratio-language"],
+      "prompt": "You want 2 teeth on the driver for every 3 teeth on the other gear. Which pairs fit? The driver comes first. Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "12 and 18"
+        },
+        {
+          "id": "b",
+          "text": "18 and 12",
+          "feedback": "Which gear comes first?"
+        },
+        {
+          "id": "c",
+          "text": "20 and 30"
+        },
+        {
+          "id": "d",
+          "text": "22 and 33"
+        },
+        {
+          "id": "e",
+          "text": "22 and 23",
+          "feedback": "One more tooth is not the same as a ratio of 2 to 3."
+        }
+      ],
+      "answers": ["a", "c", "d"],
+      "hints": [
+        {
+          "text": "Divide both numbers of a pair by the same number.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "12 and 18 are 6 times 2 and 3. 20 and 30 are 10 times, and 22 and 33 are 11 times.",
+      "difficulty": 0.5
     },
     {
       "id": "t-ratio-whole",
@@ -663,7 +728,8 @@
                 "property": "driver",
                 "value": 20
               },
-              "feedback": "The goal names the teeth of the left gear."
+              "feedback": "The goal names the teeth of the left gear.",
+              "stays": true
             },
             {
               "id": "t-right",
@@ -675,7 +741,8 @@
                 "property": "driven",
                 "value": 60
               },
-              "feedback": "For every 3 turns of the left gear, the right one should turn once."
+              "feedback": "For every 3 turns of the left gear, the right one should turn once.",
+              "stays": true
             },
             {
               "id": "t-between",
@@ -687,7 +754,8 @@
                 "property": "between",
                 "value": "one"
               },
-              "feedback": "Two gears that touch turn in opposite directions."
+              "feedback": "Two gears that touch turn in opposite directions.",
+              "stays": true
             }
           ]
         },
@@ -716,7 +784,8 @@
                 "property": "turns",
                 "value": 9
               },
-              "feedback": "The goal names the turns of the crank."
+              "feedback": "The goal names the turns of the crank.",
+              "stays": true
             },
             {
               "id": "t-result",
@@ -725,7 +794,46 @@
               "target": "gate-gears",
               "check": {
                 "type": "done"
-              }
+              },
+              "feedback": "At the end, the teeth, the direction and the turns must all fit the goal.",
+              "given": [
+                {
+                  "target": "gate-gears",
+                  "check": {
+                    "type": "equals",
+                    "property": "driver",
+                    "value": 20
+                  },
+                  "feedback": "At the end, the teeth, the direction and the turns must all fit the goal."
+                },
+                {
+                  "target": "gate-gears",
+                  "check": {
+                    "type": "equals",
+                    "property": "driven",
+                    "value": 60
+                  },
+                  "feedback": "At the end, the teeth, the direction and the turns must all fit the goal."
+                },
+                {
+                  "target": "gate-gears",
+                  "check": {
+                    "type": "equals",
+                    "property": "between",
+                    "value": "one"
+                  },
+                  "feedback": "At the end, the teeth, the direction and the turns must all fit the goal."
+                },
+                {
+                  "target": "gate-gears",
+                  "check": {
+                    "type": "equals",
+                    "property": "turns",
+                    "value": 9
+                  },
+                  "feedback": "At the end, the teeth, the direction and the turns must all fit the goal."
+                }
+              ]
             }
           ]
         }

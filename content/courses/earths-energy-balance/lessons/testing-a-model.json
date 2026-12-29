@@ -1,0 +1,305 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "testing-a-model",
+  "title": "Testing a model",
+  "summary": "Judge how far you can trust a climate model.",
+  "skills": ["science.climate.records-models"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-record",
+        "type": "choice",
+        "skills": ["science.climate.records-models"],
+        "prompt": "You want to know how much CO₂ was in the air 200,000 years ago. Where do you look?",
+        "options": [
+          {
+            "id": "a",
+            "text": "in air bubbles in old ice"
+          },
+          {
+            "id": "b",
+            "text": "in the rings of a living tree",
+            "feedback": "No tree is that old, and rings hold no old air."
+          },
+          {
+            "id": "c",
+            "text": "in ships’ logs",
+            "feedback": "People began to write only a few thousand years ago."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What keeps a piece of the air itself?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The snow closed around the air of that time.",
+        "difficulty": 2.9,
+        "sources": ["proxies", "co2"]
+      },
+      "others": [
+        {
+          "id": "recall-record-easy",
+          "type": "choice",
+          "skills": ["science.climate.records-models"],
+          "prompt": "What does an anomaly of +0.5 °C mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It has half a degree above zero.",
+              "feedback": "It is no temperature on a scale."
+            },
+            {
+              "id": "b",
+              "text": "It is half a degree above its own mean."
+            },
+            {
+              "id": "c",
+              "text": "The thermometer is wrong by half a degree.",
+              "feedback": "It is no error."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Above what?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The mean comes from fixed years, such as 1951 to 1980.",
+          "difficulty": 2.4,
+          "sources": ["measure"]
+        },
+        {
+          "id": "recall-record-hard",
+          "type": "numeric",
+          "skills": ["science.climate.records-models"],
+          "prompt": "Two stations: one rose from 5.0 to 6.2 °C, the other from 21.0 to 21.8 °C. Then the cold one closes. By how many °C does the *plain* mean of the thermometers jump, compared with the old mean of 13.0? Round to one decimal place.",
+          "answer": 8.8,
+          "unit": "°C",
+          "hints": [
+            {
+              "text": "Which thermometers are left?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only 21.8 is left. 21.8 − 13.0 = 8.8. The mean anomaly was only 1.0.",
+          "difficulty": 3.4,
+          "sources": ["measure"],
+          "mistakes": [
+            {
+              "answer": 1.0,
+              "feedback": "This is the mean anomaly. Take the plain mean."
+            },
+            {
+              "answer": 7.8,
+              "feedback": "Compare it with the *old* mean of 13.0."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Lagos, 2060",
+      "body": "Nobody can say if it will rain in Lagos on a day in the year 2060. And still, people build dams for that year. How can a model that fails at next month be of use for the next fifty years?"
+    },
+    {
+      "id": "grid",
+      "type": "text",
+      "title": "Many small boxes",
+      "body": "You have already used a climate model: one line with a fourth root. Large ones work with the same laws. They cut air and sea into a **grid** of cells, and work out for each one how heat, air and water move on, step by step. What is smaller than a cell, such as a single cloud, is put in with a simpler rule. This is one reason why models differ.",
+      "sources": ["models", "clouds"]
+    },
+    {
+      "id": "weather-climate",
+      "type": "text",
+      "title": "One roll, a thousand rolls",
+      "body": "**Weather** is what you get today. **Climate** is what you can expect, over decades. You cannot tell the next roll of dice. But you can tell the mean of a thousand rolls. A push on the balance is like a loaded die: single rolls still surprise you, but the mean shifts."
+    },
+    {
+      "id": "runs-pic",
+      "type": "image",
+      "title": "Ask it about yesterday",
+      "image": {
+        "src": "media/runs-and-record.svg",
+        "alt": "A thick black line of measured values rises. Thin blue lines of model runs lie around it, in a band that gets wider in later years."
+      },
+      "body": "How do you test it? Let the model start in the past, and give it only the pushes that were real. Then compare with what was measured. This is a **hindcast**. A model that fails here is of little use for tomorrow. The band of many runs shows how sure it is. The picture is only a sketch.",
+      "sources": ["models"]
+    },
+    {
+      "id": "score",
+      "type": "text",
+      "title": "Seventeen old forecasts",
+      "body": "And forecasts of the past? A study took 17 forecasts of warming, made between 1970 and 2007. Ten of them matched what came. When the true amounts of CO₂ and other pushes were put in, it was 14. So the physics was mostly right. What people would do was harder to guess.",
+      "sources": ["model-test"]
+    },
+    {
+      "id": "scenario",
+      "type": "text",
+      "title": "If, then",
+      "body": "So models do not say *what will be*. They say: *if* this much CO₂, *then* this much warming. Each “if” is a **scenario**. The width of the answer has more than one cause. Each model is a little different, and nobody knows what people will choose.",
+      "sources": ["models"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A model from 1990 said +0.30 °C for each ten years. Measured were +0.20. It had assumed a push that grew by 0.6 watts in ten years. In fact, it was 0.4. Was the model bad?",
+      "work": [
+        "*Its answer to a push:* 0.30 ÷ 0.6 = 0.5 °C for each watt.",
+        "*What was measured:* 0.20 ÷ 0.4 = 0.5 °C for each watt."
+      ],
+      "answer": "The model answered the push well. Its guess of the push was wrong. The numbers are made up."
+    },
+    {
+      "id": "model-check",
+      "type": "check",
+      "item": {
+        "id": "model-now",
+        "type": "numeric",
+        "skills": ["science.climate.records-models"],
+        "prompt": "A model said +0.36 °C for ten years, with a push that grows by 0.6 watts. In fact, the push grew by 0.5. What should it have said, with the true push, in °C? Round to one decimal place.",
+        "answer": 0.3,
+        "unit": "°C",
+        "hints": [
+          {
+            "text": "How many degrees does it give for each watt?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.36 ÷ 0.6 = 0.6 °C for each watt. 0.6 × 0.5 = 0.30.",
+        "difficulty": 2.9,
+        "sources": ["model-test"],
+        "mistakes": [
+          {
+            "answer": 0.4,
+            "feedback": "This is for the wrong push. First work out the degrees for one watt."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "model-easy",
+          "type": "choice",
+          "skills": ["science.climate.records-models"],
+          "prompt": "What is a hindcast?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a model run of the past, to compare with records"
+            },
+            {
+              "id": "b",
+              "text": "a forecast for the next ten days",
+              "feedback": "This is a weather forecast."
+            },
+            {
+              "id": "c",
+              "text": "a record from tree rings",
+              "feedback": "This is a proxy."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "The word is the opposite of forecast.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is a test with a known answer.",
+          "difficulty": 2.4,
+          "sources": ["models"]
+        },
+        {
+          "id": "model-hard",
+          "type": "choice",
+          "skills": ["science.climate.records-models"],
+          "prompt": "Model A fits the last 100 years perfectly. It has 40 numbers that people changed until it fit. Model B fits a little less well, but has only laws of physics and 3 such numbers. Which one do you trust more for the future?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A, because it fits perfectly",
+              "feedback": "With 40 such numbers, almost anything can be made to fit."
+            },
+            {
+              "id": "b",
+              "text": "B, because its fit was not made by hand"
+            },
+            {
+              "id": "c",
+              "text": "both the same",
+              "feedback": "One of them has shown much more."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What did each one know before it saw the data?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A fit made in this way may hold only for the data it was made with.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-climate",
+        "type": "choice",
+        "skills": ["science.climate.records-models"],
+        "prompt": "*Why* can we say something about the climate of 2060, but not about the weather on one day in 2060?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Weather has no laws, but climate does.",
+            "feedback": "Both follow the same laws."
+          },
+          {
+            "id": "b",
+            "text": "Models for 2060 are larger than those for weather.",
+            "feedback": "Size is not the reason."
+          },
+          {
+            "id": "c",
+            "text": "Means follow the balance, but single days depend on tiny details."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Think of dice.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A tiny error grows within days and spoils the forecast. It does not change the energy balance.",
+        "difficulty": 2.9,
+        "sources": ["models"]
+      }
+    },
+    {
+      "id": "job",
+      "type": "text",
+      "title": "Who does this work",
+      "body": "**Atmospheric scientists** study weather and climate, run models, and warn of storms. Most jobs start with a bachelor’s degree, and research often asks for more. Airports, power companies and grocery stores use their forecasts.",
+      "sources": ["job"]
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- A model is physics on a grid, plus simpler rules for what is too small.\n- Test it on the past.\n- Ask two questions: was the push right, and was the answer right?\n- Scenarios say “if, then”."
+    }
+  ]
+}

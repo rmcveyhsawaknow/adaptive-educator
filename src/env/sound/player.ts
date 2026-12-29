@@ -1,7 +1,7 @@
 // Plays the recipes of a room with Web Audio. Silent until a learner turns sound on and has touched the page.
 import type { EnvironmentId } from '../../engine/environment'
 import type { World } from '../interaction/world'
-import { AMBIENCE, effectOf, EFFECTS, type Ambience, type Effect, type EffectId } from './recipes'
+import { AMBIENCE, effectOf, EFFECTS, stringOf, type Ambience, type Effect } from './recipes'
 
 const NOISE_SECONDS = 3
 /** Smooth changes of loudness, in seconds. */
@@ -9,6 +9,8 @@ const FADE = 0.4
 /** How much is left of the room while something is read aloud, and during an assessment. */
 const DUCKED = 0.25
 const CALM = 0.4
+/** A slider sends many changes. The string is plucked once it rests this long, in milliseconds. */
+const REST = 200
 const silent = () => {}
 
 /** White noise that every effect and layer of a context shares. */
@@ -144,6 +146,7 @@ export class RoomSound {
   #leavePlace = () => {}
   #stopAmbience = silent
   #timer: ReturnType<typeof setTimeout> | undefined
+  #pluck: ReturnType<typeof setTimeout> | undefined
   #awaitsTouch = false
 
   constructor(onEffect: (caption: string) => void = () => {}) {
@@ -164,7 +167,11 @@ export class RoomSound {
       const { world } = place
       this.#leavePlace = world.subscribe((outcome) => {
         const effect = outcome && effectOf(world, outcome)
-        if (effect) this.#play(effect)
+        if (effect) this.#play(EFFECTS[effect])
+        const string = outcome && stringOf(world, outcome)
+        if (!string) return
+        clearTimeout(this.#pluck)
+        this.#pluck = setTimeout(() => this.#play(string), REST)
       })
       this.#stop()
     }
@@ -252,10 +259,9 @@ export class RoomSound {
     return { context, master, room, deeds }
   }
 
-  #play(id: EffectId) {
+  #play(effect: Effect) {
     // The clock of a context that waits stands still, and everything would sound at once later.
     if (!this.#isOn || this.#buses?.context.state !== 'running') return
-    const effect: Effect = EFFECTS[id]
     scheduleEffect(this.#buses.context, this.#buses.deeds, effect)
     if (effect.caption) this.#onEffect(effect.caption)
   }
@@ -276,6 +282,7 @@ export class RoomSound {
 
   #stop() {
     clearTimeout(this.#timer)
+    clearTimeout(this.#pluck)
     this.#stopAmbience()
     this.#stopAmbience = silent
     if (!this.#buses) return

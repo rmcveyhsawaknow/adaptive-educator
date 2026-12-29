@@ -1,0 +1,267 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-the-day-goes-wrong",
+  "title": "When the day goes wrong",
+  "summary": "Compare how plans hold up against delays, and change a plan during the day.",
+  "skills": ["practical.logistics.compare-plans"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-cost",
+        "type": "choice",
+        "skills": ["practical.logistics.compare-plans"],
+        "prompt": "Which two numbers are enough for a first cost of a plan?",
+        "options": [
+          {
+            "id": "a",
+            "text": "cost for each mile and for each hour"
+          },
+          {
+            "id": "b",
+            "text": "price of the van and of the garage",
+            "feedback": "They are the same for both plans."
+          },
+          {
+            "id": "c",
+            "text": "number of drivers and of customers",
+            "feedback": "They don’t have a price yet."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What grows with the way, and what with the time?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Miles × a + hours × b.",
+        "difficulty": 2.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One day in ten",
+      "body": "Plan B needs the bridge. On most days, it is ten minutes faster. On one day in ten, there is a traffic jam, and it takes an hour longer. On this day, the clinic gets nothing. Is B still the better plan?"
+    },
+    {
+      "id": "risk",
+      "type": "text",
+      "title": "The bad day counts too",
+      "body": "Compare plans on *three* kinds of days: the normal one, the good one and the bad one. And ask what being late costs: a fine, a customer, or someone’s medicine.\n\nAs with weak links, you can work with *chance × damage*. If a delay has a chance of 10% and costs \\$150, it costs \\$15 a day on average. If B saves \\$12 a day, that is less."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Plan B costs \\$222 a day. On 1 day in 20, it gets stuck, and that costs \\$300. Plan A costs \\$234, and gets stuck on 1 day in 100. What does each one cost on average?",
+      "work": ["B: 222 + 0.05 × 300 = 222 + 15 = \\$237.", "A: 234 + 0.01 × 300 = 234 + 3 = \\$237."],
+      "answer": "Both cost \\$237. Now something else can decide: which plan is easier to change on the way? Which one do the drivers prefer?"
+    },
+    {
+      "id": "change",
+      "type": "text",
+      "title": "The road is closed",
+      "body": "The road is closed, and the van is already out. What now?\n\n1. *What can’t wait?* Look for the tight windows and urgent goods.\n2. *What can go?* Which stop could be tomorrow, or go to another van?\n3. *Call.* A customer who hears of it early can often move. One who waits for nothing is angry.\n4. *Then* plan the rest again, from where the van is now."
+    },
+    {
+      "id": "people",
+      "type": "text",
+      "title": "Ask those who drive",
+      "body": "A plan is driven by people. If 30 stops can only be done without a break, the plan is wrong, not the driver. So ask those who drive: they know the gate that is always shut, and the street without a place to stop. And look at who gets the hard routes. If it is always the same person, this is a mistake, even if the computer planned it."
+    },
+    {
+      "id": "job",
+      "type": "text",
+      "title": "Work on the road",
+      "body": "In 2025, about 2.2 million people in the United States drove heavy trucks, with a median pay of \\$58,640 a year. The Bureau of Labor Statistics expects about 4% more by 2035, and more than 200,000 openings each year, mostly because others leave. You need a commercial driver’s license for it. Those who plan the routes are called dispatchers, and many have driven themselves.",
+      "sources": ["bls-truck"]
+    },
+    {
+      "id": "try-average",
+      "type": "check",
+      "title": "What does being late cost?",
+      "item": {
+        "id": "late-cost",
+        "type": "numeric",
+        "skills": ["practical.logistics.compare-plans"],
+        "prompt": "Plan C costs \\$180 a day. On 8% of the days, it is late, and that costs \\$250. What does it cost a day on average, in dollars?",
+        "answer": 200,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "Chance times damage, and the plan itself.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.08 × 250 = 20. 180 + 20 = 200.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 20,
+            "feedback": "This is only for being late."
+          },
+          {
+            "answer": 430,
+            "feedback": "It is not late every day."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "late-days",
+          "type": "numeric",
+          "skills": ["practical.logistics.compare-plans"],
+          "prompt": "A plan is late on 5% of 240 working days. How many days is that in a year?",
+          "answer": 12,
+          "unit": "days",
+          "hints": [
+            {
+              "text": "Take 5% of the days.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.05 × 240 = 12.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 48,
+              "feedback": "This would be a fifth."
+            }
+          ]
+        },
+        {
+          "id": "break-late",
+          "type": "numeric",
+          "skills": ["practical.logistics.compare-plans"],
+          "prompt": "Plan D is \\$18 a day cheaper than plan E. But D is late on 9% of the days, and E on 3%. At which cost of a late day are both equally dear, in dollars?",
+          "answer": 300,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "How much more often is D late?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6% more late days. 18 ÷ 0.06 = 300.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 200,
+              "feedback": "Take the difference: 9% − 3%."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-change",
+      "type": "check",
+      "title": "Change the plan",
+      "item": {
+        "id": "closed-road",
+        "type": "choice",
+        "skills": ["practical.logistics.compare-plans"],
+        "prompt": "A road is closed. Not all four stops can be done today. Which one do you move to tomorrow?",
+        "options": [
+          {
+            "id": "a",
+            "text": "insulin for a pharmacy",
+            "feedback": "Someone may need it today."
+          },
+          {
+            "id": "b",
+            "text": "bread for the lunch of 300 children at a school",
+            "feedback": "Lunch is today."
+          },
+          {
+            "id": "c",
+            "text": "paper for an office that has two boxes left"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What happens if it comes tomorrow?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It can wait, and a call is enough.",
+        "difficulty": 3.2
+      },
+      "others": [
+        {
+          "id": "first-call",
+          "type": "choice",
+          "skills": ["practical.logistics.compare-plans"],
+          "prompt": "A van will be 40 minutes late. When do you tell the customer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "as soon as you know it"
+            },
+            {
+              "id": "b",
+              "text": "when the van is at the door",
+              "feedback": "Then they have waited 40 minutes."
+            },
+            {
+              "id": "c",
+              "text": "only if they call and ask",
+              "feedback": "Then they are already angry."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "When can the customer still do something?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Perhaps they can move something. That works only if they know.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "steady-plan",
+          "type": "choice",
+          "skills": ["practical.logistics.compare-plans"],
+          "prompt": "Plan F takes 5 hours on most days, and sometimes 8. Plan G always takes between 5½ and 6 hours. The last stop is a clinic with a tight window. Which one?",
+          "options": [
+            {
+              "id": "a",
+              "text": "F, because it is faster on most days",
+              "feedback": "And on the others, the clinic gets nothing."
+            },
+            {
+              "id": "b",
+              "text": "G, because you can rely on it"
+            },
+            {
+              "id": "c",
+              "text": "whichever is cheaper for the fuel",
+              "feedback": "The window decides here."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What happens on the bad day?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With tight windows, a steady plan beats a fast one.",
+          "difficulty": 3.7
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you plan the round of a van with five stops, check the clock and the law, and choose between two plans."
+    }
+  ]
+}

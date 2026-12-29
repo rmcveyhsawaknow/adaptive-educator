@@ -118,7 +118,14 @@ export const ROOMS: Rooms = {
     choices: { theme: ['paint', 'theme'], time: ['window', 'time'], lamp: ['lamp', 'on'] },
   },
   workshop: {
-    world: () => import('./rooms/workshop.world'),
+    // Two halves, because one download may not be larger than 60 KB.
+    world: async () => {
+      const [{ workshopWith }, { MORE }] = await Promise.all([
+        import('./rooms/workshop-room'),
+        import('./rooms/workshop-more'),
+      ])
+      return { createWorld: workshopWith(MORE) }
+    },
     scene: () => import('./rooms/workshop'),
     follows: ['materials'],
   },
@@ -147,9 +154,17 @@ export const ROOMS: Rooms = {
     () => import('./rooms/grid-control.world'),
     () => import('./rooms/grid-control'),
   ),
+  clinic: rigs(
+    () => import('./rooms/clinic.world'),
+    () => import('./rooms/clinic'),
+  ),
   cleanroom: rigs(
     () => import('./rooms/cleanroom.world'),
     () => import('./rooms/cleanroom'),
+  ),
+  'hydro-station': rigs(
+    () => import('./rooms/hydro-station.world'),
+    () => import('./rooms/hydro-station'),
   ),
   museum: {
     world: () => import('./rooms/museum.world'),

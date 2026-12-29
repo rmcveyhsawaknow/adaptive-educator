@@ -5,7 +5,7 @@
   "summary": "Move figures on a grid, and say where their corners land.",
   "skills": ["math.geometry.transformations"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 13,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -26,8 +26,49 @@
     {
       "id": "same",
       "type": "text",
+      "title": "Test it with paper",
+      "body": "Draw a triangle on grid paper, with corners at (1, 1), (4, 1) and (1, 5). Trace it on thin paper. Now slide the tracing, flip it over, or turn it. Copy it in its new place. Measure the sides and the angles of both triangles with a ruler and a protractor. Do the same with two parallel lines. What do you find?"
+    },
+    {
+      "id": "try-measure",
+      "type": "check",
+      "title": "What did you find?",
+      "item": {
+        "id": "measure-image",
+        "type": "numeric",
+        "skills": ["math.geometry.transformations"],
+        "prompt": "In your drawing, the longest side goes from (4, 1) to (1, 5). Mark its length on a strip of paper, and lay the strip along a line of the grid. How many units long is the *image* of this side, after a half turn?",
+        "answer": 5,
+        "hints": [
+          {
+            "text": "Measure the side in both triangles. Does the turn change it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is 5 units long before and after the turn.",
+        "difficulty": 1,
+        "mistakes": [
+          {
+            "answer": 4,
+            "feedback": "That is the side that goes straight up."
+          },
+          {
+            "answer": 3,
+            "feedback": "That is the side that goes straight across."
+          },
+          {
+            "answer": 7,
+            "feedback": "You went along the grid lines. Measure the slanted side itself."
+          }
+        ],
+        "unit": "units"
+      }
+    },
+    {
+      "id": "stays",
+      "type": "text",
       "title": "What stays the same",
-      "body": "Measure the sides and the angles before and after. Nothing changes! Each side keeps its length, and each angle keeps its size. Parallel sides stay parallel. Only the place or the direction is new."
+      "body": "Nothing about the figure changes! Each line stays a line, and each side keeps its length. Each angle keeps its size. Parallel lines stay parallel. Only the place or the direction is new."
     },
     {
       "id": "numbers",
@@ -187,9 +228,11 @@
     },
     {
       "id": "why",
-      "type": "text",
+      "type": "example",
       "title": "Try it",
-      "body": "Flip a figure over the y-axis, and then flip the image over the x-axis. Which single move does the same?"
+      "problem": "Flip a figure over the y-axis, and then flip the image over the x-axis. Which single move does the same?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Follow one corner, such as (4, 1).", "First flip: (−4, 1). Second flip: (−4, −1)."],
+      "answer": "Both signs have changed. That is a half turn around (0, 0). It works for every corner, because each flip changes one of the two signs."
     },
     {
       "id": "next",

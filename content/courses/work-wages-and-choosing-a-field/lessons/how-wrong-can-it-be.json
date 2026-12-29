@@ -1,0 +1,300 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-wrong-can-it-be",
+  "title": "How wrong can it be?",
+  "summary": "Check old projections against what happened, and learn how to use new ones.",
+  "skills": ["social-studies.economics.use-projections"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-leave",
+        "type": "numeric",
+        "skills": ["social-studies.economics.use-projections"],
+        "prompt": "A job grows from 300,000 to 320,000 workers in ten years and has 34,000 openings a year. How many of these come from people who leave?",
+        "answer": 32000,
+        "unit": "openings",
+        "hints": [
+          {
+            "text": "Bring both numbers to one year.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "20,000 in ten years are 2,000 a year. 34,000 − 2,000 = 32,000.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 14000,
+            "feedback": "The 20,000 are for ten years."
+          },
+          {
+            "answer": 2000,
+            "feedback": "These come from growth."
+          },
+          {
+            "answer": 36000,
+            "feedback": "Subtract. Do not add."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wind",
+      "type": "image",
+      "title": "More than anyone expected",
+      "image": {
+        "src": "media/wind.svg",
+        "alt": "Bars of US wind technicians. 2014: 4,400. Projected for 2024: 9,200. Counted in 2024: 13,600."
+      },
+      "body": "In 2015, wind technician was the fastest-growing job on the US list. The projection said that their number would more than double by 2024, up 108%. Too bold? No, too *low*: in 2024, there were 13,600. (Methods of counting change a little over time, so take the comparison as rough. The count for 2025 is lower again: 11,800.) For a small, young job, one new law or one cheaper machine can change everything.",
+      "sources": ["wind-then", "wind-now", "ooh-wind"]
+    },
+    {
+      "id": "check",
+      "type": "text",
+      "title": "A report card",
+      "body": "The same office checked its projections for 2014 to 2024. For groups of jobs, it was right in 86% of cases about the *direction*, up or down. The *size* was another matter. On average, it had expected jobs to grow by 6.5%, and they grew by 12.9%. The long recovery and what followed the pandemic were part of the reason. Was the work useless? No. The office compared it with a simple rule: “every job keeps its share of all jobs”. Its projections were better for 475 jobs, and the simple rule was better for 345.",
+      "sources": ["bls-check"]
+    },
+    {
+      "id": "assume",
+      "type": "text",
+      "title": "If nothing unusual happens",
+      "body": "Every projection rests on **assumptions**. This one supposes that nearly everyone who wants work has it in the last year. It does not try to foresee a recession. It also supposes that technology changes about as fast as in the past. A sudden shock can break any of these. And it does *not* say that there will be a shortage. The office supposes that, overall, the supply of workers meets the demand.",
+      "sources": ["bls-faq"]
+    },
+    {
+      "id": "use",
+      "type": "text",
+      "title": "Five rules",
+      "body": "So how do you use it?\n\n- Trust the **direction** more than the size, and large jobs more than tiny ones.\n- **Compare** jobs with one another, and with 3.5% for all jobs.\n- Look for **several sources**, and for numbers from your own state.\n- Choose skills that are useful in *more than one* job.\n- Look again every year.",
+      "sources": ["bls-check", "bls-faq", "bls-all", "bls-size"]
+    },
+    {
+      "id": "app",
+      "type": "text",
+      "title": "In this app",
+      "body": "You know such numbers from the page “Fields and industries” in this app. It shows need in layers: now, in ten years, and further ahead. For the far future, it shows only a direction. Now you know why. The page also marks what fits your strengths and interests. That is on purpose: need can tell you where doors are open. It can’t tell you which door is yours."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "For a job, 8% growth was projected, and it grew by 14%. For another one, 10% was projected, and it shrank by 2%. Which projection was worse? (The numbers are made up.)",
+      "work": [
+        "First job: 14 − 8 = 6 points off. The direction was right.",
+        "Second job: 10 − (−2) = 12 points off. The direction was wrong."
+      ],
+      "answer": "The second one, on both counts. People who had trained for it met a shrinking job. An error in the direction hurts more than an error in the size."
+    },
+    {
+      "id": "try-error",
+      "type": "check",
+      "title": "Check the forecast",
+      "item": {
+        "id": "points-off",
+        "type": "numeric",
+        "skills": ["social-studies.economics.use-projections"],
+        "prompt": "A job was projected to grow by 9%. It shrank by 4%. By how many points was the projection off?",
+        "answer": 13,
+        "unit": "points",
+        "hints": [
+          {
+            "text": "Go from −4 up to 9.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "9 − (−4) = 13.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 5,
+            "feedback": "The job shrank. So it is −4."
+          },
+          {
+            "answer": -5,
+            "feedback": "Go from −4 up to 9."
+          },
+          {
+            "answer": 4,
+            "feedback": "This is what happened. How far is it from 9?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "points-easy",
+          "type": "numeric",
+          "skills": ["social-studies.economics.use-projections"],
+          "prompt": "A job was projected to grow by 6%. It grew by 11%. By how many points was the projection off?",
+          "answer": 5,
+          "unit": "points",
+          "hints": [
+            {
+              "text": "Compare the two percents.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "11 − 6 = 5.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 17,
+              "feedback": "Subtract. Do not add."
+            },
+            {
+              "answer": 11,
+              "feedback": "This is what happened."
+            }
+          ]
+        },
+        {
+          "id": "direction",
+          "type": "numeric",
+          "skills": ["social-studies.economics.use-projections"],
+          "prompt": "An office made projections for 50 jobs. It said “up” for 40, and 36 of these grew. It said “down” for 10, and 5 of these shrank. In what percent of cases was the direction right?",
+          "answer": 82,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Count the cases where “up” or “down” was right.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "36 + 5 = 41, and 41 ÷ 50 = 82%.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 41,
+              "feedback": "This is the number of cases. What percent of 50 is it?"
+            },
+            {
+              "answer": 72,
+              "feedback": "Count the “down” jobs as well."
+            },
+            {
+              "answer": 90,
+              "feedback": "This is only for the jobs that were to go up."
+            },
+            {
+              "answer": 70,
+              "feedback": "Do not take the middle of 90% and 50%. The two groups are not equally large."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-use",
+      "type": "check",
+      "title": "Use it well",
+      "item": {
+        "id": "best-use",
+        "type": "choice",
+        "skills": ["social-studies.economics.use-projections"],
+        "prompt": "Which use of a ten-year projection is the most careful?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“This job grows by 9.2%, so I will surely find work in my town.”",
+            "feedback": "It is a number for the country, and not a promise."
+          },
+          {
+            "id": "b",
+            "text": "“Forecasts are often wrong, so I will not look at any of them.”",
+            "feedback": "They were right about the direction in most cases."
+          },
+          {
+            "id": "c",
+            "text": "“This job is large and growing. Now I will check my region.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one uses it without trusting it blindly?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It uses the direction, and then looks for local facts.",
+        "difficulty": 2.9,
+        "sources": ["bls-check", "bls-faq"]
+      },
+      "others": [
+        {
+          "id": "tiny",
+          "type": "choice",
+          "skills": ["social-studies.economics.use-projections"],
+          "prompt": "Which projection should you trust *least*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one for a new job with 3,000 workers"
+            },
+            {
+              "id": "b",
+              "text": "one for nurses, with more than three million workers",
+              "feedback": "Large jobs change more slowly."
+            },
+            {
+              "id": "c",
+              "text": "one for electricians, who work in nearly every building",
+              "feedback": "This is a large and old job."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where can one event change the most?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In a tiny job, a single new law or invention can change everything.",
+          "difficulty": 2.4,
+          "sources": ["bls-size"]
+        },
+        {
+          "id": "shortage",
+          "type": "choice",
+          "skills": ["social-studies.economics.use-projections"],
+          "prompt": "“The government projects a shortage of 72,700 electricians a year.” What is wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The number is far too high for the whole country.",
+              "feedback": "The number is right. What does it count?"
+            },
+            {
+              "id": "b",
+              "text": "The number counts openings, and not missing people."
+            },
+            {
+              "id": "c",
+              "text": "Nothing. An opening and a shortage are the same thing.",
+              "feedback": "What if enough people apply?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the 72,700 stand for?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Openings are places that will be free. The office does not project whether people will be missing. That also depends on the wage.",
+          "difficulty": 3.4,
+          "sources": ["bls-faq", "bls-jobs"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now it is your turn: in the lab “Three jobs, side by side”, you compare real numbers and find out what they leave open."
+    }
+  ]
+}

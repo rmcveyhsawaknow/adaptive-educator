@@ -1,0 +1,234 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "inside-a-bioreactor",
+  "title": "Inside a bioreactor",
+  "summary": "Name the parts of a stirred tank, and say what each one holds steady for the cells.",
+  "skills": ["science.pharma.cell-factories"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 19,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-biologic",
+        "type": "choice",
+        "skills": ["science.pharma.cell-factories"],
+        "prompt": "What does a plant that makes a biologic actually do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "it builds the protein from small pieces, as a chemical plant does",
+            "feedback": "No chemical route builds it."
+          },
+          {
+            "id": "b",
+            "text": "it keeps living cells alive and takes what they make"
+          },
+          {
+            "id": "c",
+            "text": "it collects the protein from the blood of people who have recovered",
+            "feedback": "That is a different kind of product."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who makes the protein?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The cells make the medicine; the plant gives them what they need.",
+        "difficulty": 2.9
+      }
+    },
+    {
+      "id": "the-tank",
+      "type": "scene",
+      "title": "The tank and its jacket",
+      "cue": "show",
+      "target": "vessel",
+      "model": "bioreactor",
+      "view": "complete",
+      "body": "A bioreactor is a sealed steel tank with a jacket around it. Warm water in the jacket brings the broth to the temperature the cells need, and cool water takes away the heat they make. For cells of this kind the broth is brought to 37 degrees, the warmth of a human body. In many runs it is dropped a few degrees part way through, because cooler cells make more of some medicines.",
+      "sources": ["cho-process"]
+    },
+    {
+      "id": "stirring",
+      "type": "scene",
+      "title": "What the blades do",
+      "cue": "play",
+      "target": "impeller",
+      "model": "bioreactor",
+      "view": "cutaway",
+      "step": "seed",
+      "body": "A shaft hangs down the middle with two sets of blades on it. In a tank of animal cells the blades are angled and turn gently, because these are “animal cells, which are more shear sensitive” than bacteria. A tank growing bacteria uses flat blades on a disc, which stir harder. The angled blades push the broth down and round, so the food, the air and the cells never sit still anywhere in the tank.",
+      "sources": ["gentle-stirring"]
+    },
+    {
+      "id": "baffles",
+      "type": "scene",
+      "title": "Why the strips are there",
+      "cue": "show",
+      "target": "baffles",
+      "model": "bioreactor",
+      "view": "transparent",
+      "body": "Four flat strips stand against the wall. Without them the whole broth would turn with the shaft, like tea stirred in a cup, and nothing would really mix. The same review says baffles work “by reducing swirling and enhancing vertical flow”: they break the turning and drive the broth up and down. That review is of tanks that grow bacteria; a tank of animal cells may have fewer strips, or none.",
+      "sources": ["fermenter-cfd"]
+    },
+    {
+      "id": "air",
+      "type": "scene",
+      "title": "Air from the ring of holes",
+      "cue": "play",
+      "target": "sparger",
+      "model": "bioreactor",
+      "view": "cutaway",
+      "step": "air",
+      "body": "Cells use oxygen, and there is little of it in water. Air is pushed through a ring of small holes under the blades, and the bubbles carry oxygen into the broth on their way up. A probe reads how much is dissolved, and a usual set point is “50% regardless of scale”. More air or faster stirring brings it back when it falls.",
+      "sources": ["cho-process"]
+    },
+    {
+      "id": "held",
+      "type": "image",
+      "title": "Four things held steady",
+      "image": {
+        "src": "media/held.svg",
+        "alt": "A table of this run: temperature 37 degrees by the water jacket, oxygen 50 percent of air by air and stirring, pH 7.1 by gas or base, food by the pump."
+      },
+      "body": "Four things are held while the cells work: the temperature, the oxygen, the acid and the food. The cells make acid as they grow, so the pH would drift down on its own. The controller answers it, because “bioreactor pH is controlled through a combination of both gassing and acid or base additions to the culture”. In the run we follow the set point is 7.1.",
+      "sources": ["ph-sensors", "cho-process"]
+    },
+    {
+      "id": "harvest",
+      "type": "scene",
+      "title": "The end of the run",
+      "cue": "play",
+      "target": "harvest-line",
+      "model": "bioreactor",
+      "view": "cutaway",
+      "step": "harvest",
+      "body": "The run is stopped while the cells are still healthy, often after one to two weeks. A valve at the bottom is opened and the whole broth leaves the tank. What the cells made is in that liquid, mixed with the cells, their waste and the rest of the food. Nothing is pure yet."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A tank holds 500 L. The oxygen probe reads 38% and the set point is 50%. The operator may raise the air flow or the stirring. Which comes first, and why? (The numbers are made up.)",
+      "work": [
+        "Both bring more oxygen into the broth.",
+        "Faster stirring breaks the bubbles smaller, which puts more bubble surface against the broth, but it also shears the cells.",
+        "More air is the gentler first move, so the air flow goes up first and the stirring only if that is not enough."
+      ],
+      "answer": "Raise the air flow first. Stirring is the stronger lever and the harder one on the cells, so it is used second."
+    },
+    {
+      "id": "try-tank",
+      "type": "check",
+      "title": "Think it through",
+      "item": {
+        "id": "what-baffles",
+        "type": "choice",
+        "skills": ["science.pharma.cell-factories"],
+        "prompt": "What do the baffles in a stirred tank do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "they stop the broth from only turning with the shaft, so it mixes up and down"
+          },
+          {
+            "id": "b",
+            "text": "they hold the probes at the right depth in the broth",
+            "feedback": "The probes come through the lid."
+          },
+          {
+            "id": "c",
+            "text": "they keep the cells away from the wall, where the water is warm",
+            "feedback": "The cells go everywhere in the tank."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What would a cup of stirred tea do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Baffles reduce swirling and drive the broth up and down.",
+        "difficulty": 2.9,
+        "sources": ["fermenter-cfd"]
+      },
+      "others": [
+        {
+          "id": "what-sparger",
+          "type": "choice",
+          "skills": ["science.pharma.cell-factories"],
+          "prompt": "What does the ring of small holes under the blades do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "it lets air into the broth, so that oxygen can dissolve"
+            },
+            {
+              "id": "b",
+              "text": "it lets the finished medicine out at the end of the run",
+              "feedback": "The harvest line at the bottom does that."
+            },
+            {
+              "id": "c",
+              "text": "it sprays cleaning fluid over the inside of the tank between runs",
+              "feedback": "A real tank has that too, but it is not this ring."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where do the bubbles come from?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Air comes out of the ring as bubbles, and oxygen crosses into the broth.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "why-37",
+          "type": "choice",
+          "skills": ["science.pharma.cell-factories"],
+          "prompt": "Why is the jacket sometimes fed with cool water in the middle of a run?",
+          "options": [
+            {
+              "id": "a",
+              "text": "because the broth is warmer than the cells can stand as soon as the tank is full",
+              "feedback": "It is brought to 37 degrees before the cells go in."
+            },
+            {
+              "id": "b",
+              "text": "because the growing cells give off heat of their own"
+            },
+            {
+              "id": "c",
+              "text": "because the probes read a lower temperature when the broth is moving quickly",
+              "feedback": "The probe reads what the broth is."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What else in the tank is giving off heat?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A tank full of working cells makes heat, so holding 37 degrees can mean cooling.",
+          "difficulty": 3.4,
+          "sources": ["cho-process"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Keeping it clean”. One germ is enough to lose a batch."
+    }
+  ]
+}

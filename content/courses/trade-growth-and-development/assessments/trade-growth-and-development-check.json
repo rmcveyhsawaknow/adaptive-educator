@@ -1,0 +1,622 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "trade-growth-and-development-check",
+  "minutes": 40,
+  "title": "Show what you can do",
+  "summary": "Seventeen questions about trade, growth and supply chains, and one task at the ship.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-advantage",
+      "type": "choice",
+      "skills": ["social-studies.economics.trade-gains"],
+      "prompt": "In Norda, a day of work gives 8 sacks of rice or 2 bikes. In Sulia, it gives 6 sacks or 3 bikes. Who should export rice? (The numbers are made up.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sulia, because it gives up half a bike for a sack",
+          "feedback": "Norda gives up less."
+        },
+        {
+          "id": "b",
+          "text": "Norda, because it gives up a quarter of a bike for a sack"
+        },
+        {
+          "id": "c",
+          "text": "both of them, because rice is needed in every country",
+          "feedback": "Then who would buy it?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does one sack of rice cost each country in bikes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A sack costs Norda 2 ÷ 8 = 0.25 bikes, and Sulia 3 ÷ 6 = 0.5. Norda has the comparative advantage in rice.",
+      "difficulty": 2.4,
+      "sources": ["stl-trade"]
+    },
+    {
+      "id": "check-gain",
+      "type": "numeric",
+      "skills": ["social-studies.economics.trade-gains"],
+      "prompt": "The price of a bag falls by \\$5. Buyers go from 16 to 24 million bags. Home makers go from 16 to 10 million. How many million dollars does the country gain in all?",
+      "answer": 35,
+      "unit": "million dollars",
+      "hints": [
+        {
+          "text": "Use the average amount on each side.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Buyers gain 5 × 20 = 100. Makers lose 5 × 13 = 65. So 35 are left.",
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 100,
+          "feedback": "This is the gain of the buyers."
+        },
+        {
+          "answer": 65,
+          "feedback": "This is the loss of the makers."
+        },
+        {
+          "answer": 165,
+          "feedback": "Take the loss away."
+        },
+        {
+          "answer": 70,
+          "feedback": "Half of the 14 million imported bags count, because the gain shrinks to nothing."
+        }
+      ]
+    },
+    {
+      "id": "check-exporter",
+      "type": "choice",
+      "skills": ["social-studies.economics.trade-gains"],
+      "prompt": "A country starts to *export* cheese, and its price at home rises. Who is worse off?",
+      "options": [
+        {
+          "id": "a",
+          "text": "its cheese makers",
+          "feedback": "They sell more, and at a higher price."
+        },
+        {
+          "id": "b",
+          "text": "its cheese buyers"
+        },
+        {
+          "id": "c",
+          "text": "the buyers in the other country",
+          "feedback": "They now get cheese from here as well."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who pays the higher price at home?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With exports, makers win and buyers lose at home.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-shock",
+      "type": "choice",
+      "skills": ["social-studies.economics.trade-gains"],
+      "prompt": "What did economists find about US places that competed with imports from China after 1991?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Jobs were lost, and new ones were slow to come."
+        },
+        {
+          "id": "b",
+          "text": "Nothing changed, because workers moved at once.",
+          "feedback": "Many stayed, and many stayed without work."
+        },
+        {
+          "id": "c",
+          "text": "Training paid by the government made up for all of the losses.",
+          "feedback": "It was a very small part of the money that came."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Did people find new jobs quickly?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The losses were heavy, and they stayed local.",
+      "difficulty": 2.9,
+      "sources": ["nber-shock"]
+    },
+    {
+      "id": "check-tariff",
+      "type": "numeric",
+      "skills": ["social-studies.economics.trade-gains"],
+      "prompt": "A tariff costs buyers \\$140 million. Home makers gain \\$60 million, and the government gets \\$50 million. How many million dollars does the country lose?",
+      "answer": 30,
+      "unit": "million dollars",
+      "hints": [
+        {
+          "text": "Part of what buyers lose goes to someone else at home.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "140 − 60 − 50 = 30.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 140,
+          "feedback": "Part of this goes to others at home."
+        },
+        {
+          "answer": 80,
+          "feedback": "The government also gets something."
+        },
+        {
+          "answer": 250,
+          "feedback": "Take the gains away."
+        }
+      ]
+    },
+    {
+      "id": "check-pass",
+      "type": "choice",
+      "skills": ["social-studies.economics.trade-gains"],
+      "prompt": "After the US raised tariffs in 2025, the prices of taxed goods rose by about the full tariff within months. What does this suggest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sellers abroad paid most of it.",
+          "feedback": "Then they would have cut their prices."
+        },
+        {
+          "id": "b",
+          "text": "The government paid most of it.",
+          "feedback": "It got the money."
+        },
+        {
+          "id": "c",
+          "text": "Buyers in the US paid most of it."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who pays when the price in the shop rises by the full tax?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If sellers abroad had cut their prices, buyers would have seen a smaller rise.",
+      "difficulty": 3.4,
+      "sources": ["fed-tariff", "nber-pass"]
+    },
+    {
+      "id": "check-seventy",
+      "type": "numeric",
+      "skills": ["social-studies.economics.growth-causes"],
+      "prompt": "An economy grows by 1.4% a year. By the rule of 70, how many years does it take to double?",
+      "answer": 50,
+      "unit": "years",
+      "hints": [
+        {
+          "text": "Divide 70 by the percent.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "70 ÷ 1.4 = 50.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 98,
+          "feedback": "Divide, and do not multiply."
+        },
+        {
+          "answer": 5000,
+          "feedback": "Use 1.4, and not 0.014."
+        }
+      ]
+    },
+    {
+      "id": "check-doublings",
+      "type": "numeric",
+      "skills": ["social-studies.economics.growth-causes"],
+      "prompt": "Income per person is \\$3,000 and grows by 7% a year. By the rule of 70, how many dollars is it after 30 years?",
+      "answer": 24000,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "How many doublings fit into 30 years?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It doubles every 10 years. After three doublings, it is 3,000 × 8 = 24,000.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 9000,
+          "feedback": "Three doublings are 2 × 2 × 2, and not 3."
+        },
+        {
+          "answer": 18000,
+          "feedback": "Each doubling starts from the new number."
+        },
+        {
+          "answer": 9300,
+          "feedback": "Growth builds on growth."
+        },
+        {
+          "answer": 22837,
+          "feedback": "This is the exact formula. The question asks for the rule of 70."
+        }
+      ]
+    },
+    {
+      "id": "check-diminish",
+      "type": "choice",
+      "skills": ["social-studies.economics.growth-causes"],
+      "prompt": "Why can’t a country grow forever just by adding more machines?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Machines always wear out within one year.",
+          "feedback": "They last longer than this."
+        },
+        {
+          "id": "b",
+          "text": "Each extra machine helps a worker less than the last."
+        },
+        {
+          "id": "c",
+          "text": "Workers refuse to use more than one machine at the same time.",
+          "feedback": "This is not the reason."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What did the fifth sewing machine add?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Later growth depends more on better ideas.",
+      "difficulty": 2.9,
+      "sources": ["stl-ingredients"]
+    },
+    {
+      "id": "check-korea",
+      "type": "choice",
+      "skills": ["social-studies.economics.growth-causes"],
+      "prompt": "What explains South Korea’s growth since 1960 best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "much investment, good schools and exports"
+        },
+        {
+          "id": "b",
+          "text": "large amounts of oil and gas in its own ground",
+          "feedback": "This was not its story."
+        },
+        {
+          "id": "c",
+          "text": "a lower number of people to share its income",
+          "feedback": "The number per person rose because output rose."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Think of the four ingredients.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "More capital for each worker brought more than half of the growth in productivity.",
+      "difficulty": 2.9,
+      "sources": ["korea-growth"]
+    },
+    {
+      "id": "check-cause",
+      "type": "choice",
+      "skills": ["social-studies.economics.growth-causes"],
+      "prompt": "“Rich countries have good courts, so good courts make countries rich.” What is the weak point?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Poor countries never have any courts.",
+          "feedback": "They do."
+        },
+        {
+          "id": "b",
+          "text": "Courts have nothing to do with an economy.",
+          "feedback": "They keep contracts and property safe."
+        },
+        {
+          "id": "c",
+          "text": "Wealth could be the cause of good courts."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Could it be the other way around?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The cause could run either way. So researchers looked for what came first.",
+      "difficulty": 3.4,
+      "sources": ["nobel"]
+    },
+    {
+      "id": "check-convert",
+      "type": "numeric",
+      "skills": ["social-studies.economics.exchange-and-supply-chains"],
+      "prompt": "A guitar costs 45,000 yen. One dollar buys 125 yen. How many dollars does it cost?",
+      "answer": 360,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "Do you multiply or divide?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "45,000 ÷ 125 = 360.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 5625000,
+          "feedback": "Divide. A guitar does not cost millions."
+        },
+        {
+          "answer": 3600,
+          "feedback": "Check the zeros: 125 × 360 = 45,000."
+        }
+      ]
+    },
+    {
+      "id": "check-euro",
+      "type": "numeric",
+      "skills": ["social-studies.economics.exchange-and-supply-chains"],
+      "prompt": "A US company pays 50,000 euros each month. The rate goes from \\$1.10 to \\$1.25 for one euro. How many dollars more does it pay each month?",
+      "answer": 7500,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "How much more does each euro cost?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "50,000 × 0.15 = 7,500.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 62500,
+          "feedback": "This is the new price."
+        },
+        {
+          "answer": 55000,
+          "feedback": "This is the old price."
+        },
+        {
+          "answer": 5000,
+          "feedback": "This is a change of 10 cents. From \\$1.10 to \\$1.25, it is 15 cents."
+        }
+      ]
+    },
+    {
+      "id": "check-weak-dollar",
+      "type": "choice",
+      "skills": ["social-studies.economics.exchange-and-supply-chains"],
+      "prompt": "The dollar gets weaker. Who in the US is glad?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a store that sells wine from France",
+          "feedback": "It has to pay more for it."
+        },
+        {
+          "id": "b",
+          "text": "a company that sells tractors abroad"
+        },
+        {
+          "id": "c",
+          "text": "a family that is on vacation in Mexico",
+          "feedback": "Their dollars buy less there."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who sells to people who pay with another currency?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For buyers abroad, its tractors now cost less of their own money.",
+      "difficulty": 2.9,
+      "sources": ["stl-dollar"]
+    },
+    {
+      "id": "check-chain",
+      "type": "numeric",
+      "skills": ["social-studies.economics.exchange-and-supply-chains"],
+      "prompt": "A pump needs three parts. They are on time in 90%, 90% and 60% of cases. One delay has nothing to do with another. In what percent of cases are all three on time? Give one decimal.",
+      "answer": 48.6,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "All three must arrive. Multiply.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.9 × 0.9 × 0.6 = 0.486.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 80,
+          "feedback": "This is the average."
+        },
+        {
+          "answer": 60,
+          "feedback": "The other two can be late as well."
+        },
+        {
+          "answer": 0.486,
+          "feedback": "Write it in percent."
+        },
+        {
+          "answer": 48,
+          "feedback": "Give one decimal."
+        },
+        {
+          "answer": 49,
+          "feedback": "Give one decimal."
+        }
+      ]
+    },
+    {
+      "id": "check-plan",
+      "type": "choice",
+      "skills": ["social-studies.economics.exchange-and-supply-chains"],
+      "prompt": "A clinic gets all its gloves from one plant abroad. Which plan makes a stop *least* likely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a second supplier in another part of the world, and stock for two months"
+        },
+        {
+          "id": "b",
+          "text": "one new plant in the clinic’s own state, and no more stock than today",
+          "feedback": "One storm can stop one plant."
+        },
+        {
+          "id": "c",
+          "text": "a second supplier next door to the first one, which ships its gloves through the same port",
+          "feedback": "One event can stop both."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What could make each plan fail?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two sources that do not fail together, and time to react.",
+      "difficulty": 3.4,
+      "sources": ["stl-trade", "cea-supply"]
+    },
+    {
+      "id": "check-insure",
+      "type": "numeric",
+      "skills": ["social-studies.economics.exchange-and-supply-chains"],
+      "prompt": "There is a 4% chance each year of a stop that costs \\$5 million. How many dollars is the expected loss each year?",
+      "answer": 200000,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "Multiply the chance by the cost.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.04 × 5,000,000 = 200,000.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 2000000,
+          "feedback": "4% is 0.04, and not 0.4."
+        },
+        {
+          "answer": 20000,
+          "feedback": "4% is 0.04."
+        },
+        {
+          "answer": 1250000,
+          "feedback": "Multiply by the chance. Do not divide by 4."
+        }
+      ]
+    },
+    {
+      "id": "check-ship",
+      "type": "task",
+      "skills": ["social-studies.economics.exchange-and-supply-chains"],
+      "prompt": "Show on the ship what a longer trip does, with no hints.",
+      "explanation": "The engine drives the ship. In the step “Out to sea”, it turns the propeller. At 6 thousand containers, the trip costs \\$3,800,000 and brings \\$4,200,000. So \\$400,000 are left. After a detour for \\$300,000, there is still a little profit. At 5 thousand, income and cost are equal, so nothing is left for the detour.",
+      "difficulty": 2.9,
+      "points": 3,
+      "goal": "Cut the ship open. Look closely at the part that burns the fuel. Set the step in which the ship is at sea. A detour now costs \\$300,000 more for the trip. Last, set the lowest number of containers at which the income still covers the cost *and* the detour.",
+      "materials": [
+        {
+          "id": "test-ship",
+          "name": "Container ship",
+          "equipment": "study-model",
+          "model": "container-ship"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-open",
+              "instruction": "Cut the ship open.",
+              "action": "set",
+              "target": "test-ship",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-engine",
+              "instruction": "Look closely at the part that burns the fuel.",
+              "action": "inspect",
+              "target": "test-ship-engine",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It is deep in the back of the ship."
+            },
+            {
+              "id": "t-sail",
+              "instruction": "Set the step in which the ship is at sea.",
+              "action": "set",
+              "target": "test-ship",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "Read the text of each step."
+            },
+            {
+              "id": "t-boxes",
+              "instruction": "A detour costs \\$300,000 more. Set the lowest number of containers at which the income still covers the cost and the detour.",
+              "action": "set",
+              "target": "test-ship",
+              "check": {
+                "type": "equals",
+                "property": "boxes",
+                "value": 6
+              },
+              "feedback": "Add \\$300 thousand to the cost, and compare it with the income."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

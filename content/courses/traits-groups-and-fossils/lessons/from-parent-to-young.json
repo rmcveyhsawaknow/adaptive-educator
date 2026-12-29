@@ -1,0 +1,297 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "from-parent-to-young",
+  "title": "From parent to young",
+  "summary": "Use a table to find out what young animals get from their parents.",
+  "skills": ["science.life.inherited-traits"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 9,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-group",
+        "type": "choice",
+        "skills": ["science.life.groups"],
+        "prompt": "Why do muskoxen make a circle?",
+        "options": [
+          {
+            "id": "a",
+            "text": "to keep their calves safe"
+          },
+          {
+            "id": "b",
+            "text": "to sleep better",
+            "feedback": "They do it when wolves come."
+          },
+          {
+            "id": "c",
+            "text": "to find more grass under the snow",
+            "feedback": "They look out, and not down."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who is in the middle?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The adults stand outside, and the calves are inside.",
+        "difficulty": -1.8,
+        "sources": ["nps-muskox"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A black foal",
+      "body": "A mare has a foal. The mare is brown, but the foal is black! Is that really her foal? It can be. Let’s see why."
+    },
+    {
+      "id": "trait",
+      "type": "text",
+      "title": "What is a trait?",
+      "body": "A **trait** is something about a living thing that you can see or measure. The color of the coat is a trait. So is the shape of a leaf."
+    },
+    {
+      "id": "family",
+      "type": "image",
+      "title": "One family",
+      "image": {
+        "src": "media/horse-family.svg",
+        "alt": "Table. Mother: brown coat, star. Father: black, no star. Foal 1: brown, no star. Foal 2: black, star. Foal 3: brown, star."
+      },
+      "body": "Here is a family of horses. (We made it up.) A star is a white spot on the head. Look at each foal. Where did it get its coat? Where did it get its star?",
+      "sources": ["illinois-horse", "ucdavis-white"]
+    },
+    {
+      "id": "inherit",
+      "type": "text",
+      "title": "From both parents",
+      "body": "Each foal gets traits from **both** parents. We say it **inherits** them. Foal 2 has the black coat of its father and the star of its mother.",
+      "sources": ["illinois-horse", "ucdavis-white"]
+    },
+    {
+      "id": "not-same",
+      "type": "text",
+      "title": "A new mix each time",
+      "body": "The three foals have the same parents. But they do not look the same. Each one got its own mix. So brothers and sisters are alike, but not just the same.",
+      "sources": ["illinois-horse"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Is the brown coat of foal 1 inherited? How can the table help?",
+      "work": [
+        "Look at the parents. Is there a brown coat?",
+        "Yes: the mother is brown.",
+        "So the foal can have it from her."
+      ],
+      "answer": "Yes. The same trait is there in the mother and in the foal. This is a pattern, and we can use it as evidence.",
+      "sources": ["illinois-horse"]
+    },
+    {
+      "id": "not-inherited",
+      "type": "text",
+      "title": "What is not passed on",
+      "body": "Some things are *not* inherited. A horse may have a scar on its leg. Its foal is born without this scar. The scar came later in life."
+    },
+    {
+      "id": "try-table",
+      "type": "check",
+      "title": "Read the table",
+      "item": {
+        "id": "foal-one",
+        "type": "choice",
+        "skills": ["science.life.inherited-traits"],
+        "prompt": "Look at the table. Which two traits did foal 1 inherit, and from whom?",
+        "image": {
+          "src": "media/horse-family.svg",
+          "alt": "Table. Mother: brown coat, star. Father: black, no star. Foal 1: brown, no star. Foal 2: black, star. Foal 3: brown, star."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "brown from its father, and no star from its mother",
+            "feedback": "Check the coat of the father."
+          },
+          {
+            "id": "b",
+            "text": "brown from its mother, and no star from its father"
+          },
+          {
+            "id": "c",
+            "text": "both of them from its mother",
+            "feedback": "The mother has a star. Foal 1 has none."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look at one trait at a time.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The mother is brown. The father has no star. Foal 1 has a mix of both.",
+        "difficulty": -1.3,
+        "sources": ["illinois-horse"]
+      },
+      "others": [
+        {
+          "id": "which-inherited",
+          "type": "choice",
+          "skills": ["science.life.inherited-traits"],
+          "prompt": "Which one is an inherited trait of a cat?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It wears a blue collar.",
+              "feedback": "A person put it on."
+            },
+            {
+              "id": "b",
+              "text": "It comes when you call its name.",
+              "feedback": "It learned this."
+            },
+            {
+              "id": "c",
+              "text": "It has striped fur."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one was there when it was born?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A kitten can get striped fur from its parents.",
+          "difficulty": -1.8
+        },
+        {
+          "id": "foal-four",
+          "type": "choice",
+          "skills": ["science.life.inherited-traits"],
+          "prompt": "This family gets a fourth foal. Which foal fits the family best?",
+          "image": {
+            "src": "media/horse-family.svg",
+            "alt": "Table. Mother: brown coat, star. Father: black, no star. Foal 1: brown, no star. Foal 2: black, star. Foal 3: brown, star."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "gray, with a star",
+              "feedback": "No one in this family is gray."
+            },
+            {
+              "id": "b",
+              "text": "white, with no star",
+              "feedback": "No one in this family is white."
+            },
+            {
+              "id": "c",
+              "text": "black, with no star"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look for coats that are in the table.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The father has both of these traits. So a foal can inherit both from him.",
+          "difficulty": -0.8,
+          "sources": ["illinois-horse"]
+        }
+      ]
+    },
+    {
+      "id": "try-plants",
+      "type": "check",
+      "title": "Is it inherited?",
+      "item": {
+        "id": "pea-flowers",
+        "type": "choice",
+        "skills": ["science.life.inherited-traits"],
+        "prompt": "Two plants with white flowers make seeds. The new plants have white flowers, too. What does this show?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Plants inherit traits, too."
+          },
+          {
+            "id": "b",
+            "text": "White flowers grow best in the sun.",
+            "feedback": "This says nothing about the sun."
+          },
+          {
+            "id": "c",
+            "text": "All plants have white flowers.",
+            "feedback": "Think of a red rose."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who are the parents here?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Not only animals have parents. Seeds pass on traits as well.",
+        "difficulty": -1.3
+      },
+      "others": [
+        {
+          "id": "scar",
+          "type": "choice",
+          "skills": ["science.life.inherited-traits"],
+          "prompt": "A dog lost the tip of its tail in a door. Then it has puppies. What will their tails look like?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They have no tip, like the tail of the mother.",
+              "feedback": "The door changed the tail of one dog only."
+            },
+            {
+              "id": "b",
+              "text": "They have a tip, like most tails."
+            },
+            {
+              "id": "c",
+              "text": "They have half a tip.",
+              "feedback": "What the door did is not passed on."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Was the mother born like this?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The mother lost the tip in her life. That is not an inherited trait.",
+          "difficulty": -0.8
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your own words",
+      "problem": "A friend says: “This kitten can’t be from that cat. It has another color.” What do you say?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Think of the horse family.", "How many parents does a kitten have?"],
+      "answer": "It can be her kitten. A kitten gets traits from both parents. It may have its color from its father. Brothers and sisters can have different colors, too.",
+      "sources": ["illinois-horse"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Parents pass on many traits. But the place where you live can change some of them. You will see that next."
+    }
+  ]
+}

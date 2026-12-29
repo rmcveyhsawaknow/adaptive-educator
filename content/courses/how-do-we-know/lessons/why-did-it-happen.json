@@ -1,0 +1,210 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "why-did-it-happen",
+  "title": "Why did it happen?",
+  "summary": "Find reasons, and pick the ones that fit best.",
+  "skills": ["social-studies.history.why-it-happened"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "place": {
+    "variant": "long-ago-and-now",
+    "bay": "day-room"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-both",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.facts-and-accounts"],
+        "prompt": "Two old letters tell about a fire. Both say it was at night. One says 3 homes burned. One says 5. What can you trust most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It was at night."
+          },
+          {
+            "id": "b",
+            "text": "3 homes burned.",
+            "feedback": "Just one letter says so."
+          },
+          {
+            "id": "c",
+            "text": "5 homes burned.",
+            "feedback": "Just one letter says so."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is the same in both letters?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both letters say it was at night.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "She said no",
+      "transcript": "In 1955, a woman sat on a bus in Montgomery, a city in the South. The driver told her to get up. She said no. Her name was Rosa Parks."
+    },
+    {
+      "id": "bus",
+      "type": "image",
+      "title": "They walked",
+      "image": {
+        "src": "media/bus-walk.svg",
+        "alt": "An empty bus, and three people who walk."
+      },
+      "body": "A bad rule said: Black people must give their seat to white people. Rosa Parks said no. The police took her away. Then Black people in the city made a plan. They did not ride the bus for more than a year. Many walked. The rule was **changed**.",
+      "sources": ["nps-bus", "king-bus"]
+    },
+    {
+      "id": "ask",
+      "type": "text",
+      "title": "Ask her",
+      "body": "What would you ask Rosa Parks? “Were you scared?” “Who helped you?” Good questions help you learn about a person who changed something.",
+      "sources": ["c3"]
+    },
+    {
+      "id": "reasons",
+      "type": "text",
+      "title": "More than one reason",
+      "body": "Why did the rule change? There can be more than one **reason**. Judges said the rule was wrong. Many people did not ride. So the bus company lost money, too.",
+      "sources": ["nps-bus"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Why did many people walk to work that year? “The rule was not fair.” “They did not know the way to the bus.” Which reason fits best?",
+      "work": ["Did they know the way? Yes. They took the bus before.", "Did they want a new rule? Yes."],
+      "answer": "The rule was not fair. That fits what we know."
+    },
+    {
+      "id": "try-reason",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "town-by-river",
+        "type": "choice",
+        "skills": ["social-studies.history.why-it-happened"],
+        "prompt": "Long ago, many towns were made next to a river. Which reason fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Rivers are blue.",
+            "feedback": "The color does not help you live there."
+          },
+          {
+            "id": "b",
+            "text": "Rivers are loud.",
+            "feedback": "That does not help you live there."
+          },
+          {
+            "id": "c",
+            "text": "People need water."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do people need each day?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "People need water to drink, to cook and for the fields.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "school-closed",
+          "type": "choice",
+          "skills": ["social-studies.history.why-it-happened"],
+          "prompt": "There was no school on Monday. There was a lot of snow. What is the best reason?",
+          "options": [
+            {
+              "id": "a",
+              "text": "All the school books were red.",
+              "feedback": "That does not close a school."
+            },
+            {
+              "id": "b",
+              "text": "The bus could not drive."
+            },
+            {
+              "id": "c",
+              "text": "It was Monday.",
+              "feedback": "There is school on most Mondays."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does a lot of snow do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With a lot of snow, the bus cannot drive. So the school was closed.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "left-town",
+          "type": "choice",
+          "skills": ["social-studies.history.why-it-happened"],
+          "prompt": "All the people left an old town. The well was dry. A song was sung there. A mine had no more gold. Which reason does **not** fit?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They sang a song."
+            },
+            {
+              "id": "b",
+              "text": "The well was dry.",
+              "feedback": "People need water. That is a good reason to go."
+            },
+            {
+              "id": "c",
+              "text": "The mine had no more gold.",
+              "feedback": "Then there is no work. That is a good reason to go."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Why would you have to leave a town?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You do not leave a town for a song. You do leave when there is no water or no work.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Grace wrote a letter. Then Lincoln grew a beard. How do we know that the letter was a reason? Say your own answer first. Then read on.",
+      "work": ["First came the letter. Then came the beard.", "When they met, he told her so."],
+      "answer": "He said that he let it grow for her.",
+      "sources": ["npm-grace"]
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "What did your family change? Ask why. Is there more than one reason?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you tell what you found."
+    }
+  ]
+}

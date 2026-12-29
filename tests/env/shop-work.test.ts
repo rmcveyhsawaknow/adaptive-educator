@@ -138,6 +138,70 @@ describe('woodworking', () => {
     expect(world.perform('use:b0')).toMatchObject({ done: false })
   })
 
+  it('gives a new board after a wrong cut', () => {
+    const world = shop([10.25])
+    world.perform('pick-up:b0')
+    world.perform('receive:vise')
+    world.set('b0', 'mark-at', 5)
+    pickUse(world, 'pencil', 'mark:b0')
+    expect(pickUse(world, 'hand-saw', 'use:b0').message).toContain('now 5 in long')
+    expect(world.perform('choose.piece.new-one:b0').message).toContain('new board')
+    const of = (property: string) => world.value('b0', property)
+    expect([of('length'), of('marked'), of('piece')]).toEqual([10.25, false, 'this-one'])
+  })
+
+  it('keeps the boards of a box', () => {
+    const world = shop([20, 10, 20, 10])
+    for (let i = 0; i < 4; i++) {
+      world.perform(`pick-up:b${i}`)
+      world.perform('receive:box-base')
+      expect(world.perform(`choose.piece.new-one:b${i}`).message).toContain('Take it off')
+    }
+    pickUse(world, 'hammer', 'use:box-base')
+    expect(world.perform('choose.piece.new-one:b0')).toMatchObject({ done: false })
+    expect(world.value('b0', 'length')).toBe(20)
+  })
+
+  it('joins two boards only when one is held, and lets a crooked joint be put right', () => {
+    const materials = [
+      { id: 'end', name: 'End', equipment: 'pine-board' },
+      { id: 'side', name: 'Side', equipment: 'pine-board', values: { 'joint-angle': 87 } },
+      { id: 'square', name: 'Square', equipment: 'combination-square' },
+      { id: 'hammer', name: 'Hammer', equipment: 'hammer' },
+    ]
+    const world = createWorld({ bay: 'woodworking-bench', materials })
+    world.perform('travel:gear-wall')
+    world.perform('wear:safety-glasses')
+    world.perform('travel:woodworking-bench')
+    const corner = () => pickUse(world, 'square', 'measure:side')
+    expect(corner().message).toContain('The end of this board is square')
+    expect(pickUse(world, 'hammer', 'use:side')).toMatchObject({ done: false })
+    world.perform('put-back:hammer')
+    world.perform('pick-up:end')
+    world.perform('receive:vise')
+    expect(pickUse(world, 'hammer', 'use:side').message).toContain('nails are in the side')
+    expect(world.value('end', 'nailed')).toBe(true)
+    expect(corner().message).toContain('The corner is 87°')
+    pickUse(world, 'hammer', 'use:side')
+    expect(corner().message).toContain('The corner is square')
+    expect(pickUse(world, 'hammer', 'use:side').message).toContain('in already')
+    for (const board of ['side', 'end'])
+      expect(world.perform(`choose.piece.new-one:${board}`)).toMatchObject({ done: false })
+  })
+
+  it('has boards whose corner is off', () => {
+    const materials = [
+      { id: 'good', name: 'Good', equipment: 'pine-board' },
+      { id: 'off', name: 'Off', equipment: 'pine-board', values: { angle: 88 } },
+      { id: 'square', name: 'Square', equipment: 'combination-square' },
+    ]
+    const world = createWorld({ bay: 'woodworking-bench', materials })
+    expect(pickUse(world, 'square', 'measure:good').readings).toMatchObject([{ value: 90 }])
+    const { message, readings } = world.perform('measure:off')
+    expect(message).toContain('The end of this board is 88°, not 90°. It is not square.')
+    expect(readings).toMatchObject([{ property: 'angle', value: 88 }])
+  })
+
   it('builds a box whose corners show if the sides match', () => {
     const build = (lengths: number[]) => {
       const world = shop(lengths)

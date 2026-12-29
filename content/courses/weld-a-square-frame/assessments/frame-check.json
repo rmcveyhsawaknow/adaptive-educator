@@ -3,11 +3,49 @@
   "id": "frame-check",
   "minutes": 42,
   "title": "Show what you can do",
-  "summary": "Eighteen questions about drawings, joints, squareness, heat and tolerance, and two tasks with your hands.",
+  "summary": "Nineteen questions about drawings, joints, squareness, heat and tolerance, and two tasks with your hands.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "drawing",
+      "title": "Reading a drawing",
+      "domains": ["practical.drawings.shop-drawing"],
+      "floor": 0.25
+    },
+    {
+      "id": "joints",
+      "title": "Joints and weld sizes",
+      "domains": ["practical.welding.joints"],
+      "floor": 0.25
+    },
+    {
+      "id": "square",
+      "title": "Square frames",
+      "domains": ["practical.measuring.square-level"],
+      "floor": 0.25
+    },
+    {
+      "id": "bead",
+      "title": "Beads and heat",
+      "domains": ["practical.welding.bead"],
+      "floor": 0.2
+    },
+    {
+      "id": "limits",
+      "title": "Limits for a size",
+      "domains": ["practical.measuring.tolerance"],
+      "floor": 0.25
+    },
+    {
+      "id": "faults",
+      "title": "Finding faults",
+      "domains": ["practical.working.quality-check"],
+      "floor": 0.25
+    }
+  ],
   "items": [
     {
       "id": "check-between",
@@ -395,7 +433,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "D lies across from B, and C across from A. So the heat jumps over the frame each time.",
+      "explanation": "D lies across from B, and C across from A. So the heat jumps over the frame. Only from D to A it goes to the corner beside, because the corner across from D is done.",
       "difficulty": 2.5,
       "sources": ["lw-distortion"]
     },
@@ -560,6 +598,46 @@
       "sources": ["hii"]
     },
     {
+      "id": "check-report-faults",
+      "type": "multi",
+      "skills": ["practical.working.quality-check"],
+      "prompt": "You look at a finished weld. What do you have to report? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "a thin crack"
+        },
+        {
+          "id": "b",
+          "text": "even ripples",
+          "feedback": "They show a steady hand."
+        },
+        {
+          "id": "c",
+          "text": "a row of small holes"
+        },
+        {
+          "id": "d",
+          "text": "an edge that only lies on the plate"
+        },
+        {
+          "id": "e",
+          "text": "legs as long as the drawing says",
+          "feedback": "This is what was ordered."
+        }
+      ],
+      "answers": ["a", "c", "d"],
+      "hints": [
+        {
+          "text": "Which of these make the weld weaker?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A crack is the worst fault. Holes and an edge that did not melt in make the weld weaker, too.",
+      "difficulty": 0.9,
+      "sources": ["hii", "lw-assess"]
+    },
+    {
       "id": "check-hidden",
       "type": "choice",
       "skills": ["practical.working.quality-check"],
@@ -600,7 +678,7 @@
       "difficulty": 2.5,
       "points": 10,
       "sources": ["cfr-1910-252", "osha-3647", "miller-101"],
-      "goal": "A frame from steel 0.140 inch thick. Corners 1, 2, 3 and 4 go around it, clockwise. Corners 2 and 4 are done, and cold. Work as safely as in a real booth. Brush the three pieces, choose the settings yourself, and run a good bead on the test piece. Then weld corner 1, and after it the corner across. Leave the welder off, and look for sparks at the end.",
+      "goal": "A frame from steel 0.140 inch thick. Corners 1, 2, 3 and 4 go around it, clockwise. Corners 2 and 4 are done, and cold. Work as safely as in a real booth. Brush the three pieces, choose the settings yourself, and run a good bead on the test piece. Then weld corner 1 and the corner across from it, in the order that you like. Leave the welder off, and look for smoke and sparks at the end. To pass, run a good bead on both corners, and look around at the end. Get ready for a fire, put on your glasses and the helmet, and start the fume extractor before you switch on the welder. Leave it off at the end.",
       "materials": [
         {
           "id": "mig-welder",
@@ -795,7 +873,8 @@
                 "max": 150,
                 "unit": "A"
               },
-              "feedback": "How many thousandths of an inch is the steel?"
+              "feedback": "How many thousandths of an inch is the steel?",
+              "stays": true
             },
             {
               "id": "set-speed",
@@ -809,7 +888,8 @@
                 "max": 16,
                 "unit": "in/min"
               },
-              "feedback": "The gun is still too fast or too slow."
+              "feedback": "The gun is still too fast or too slow.",
+              "stays": true
             },
             {
               "id": "set-wire",
@@ -823,7 +903,8 @@
                 "max": 0.5,
                 "unit": "in"
               },
-              "feedback": "Too much or too little wire shows."
+              "feedback": "Too much or too little wire shows.",
+              "stays": true
             },
             {
               "id": "set-lean",
@@ -837,7 +918,8 @@
                 "max": 15,
                 "unit": "degrees"
               },
-              "feedback": "The gun leans too much or too little."
+              "feedback": "The gun leans too much or too little.",
+              "stays": true
             },
             {
               "id": "hood-on",
@@ -921,7 +1003,7 @@
           "steps": [
             {
               "id": "machine-off",
-              "instruction": "Leave the machine safe.",
+              "instruction": "Leave the welder off at the end.",
               "action": "switch-off",
               "target": "mig-welder",
               "check": {
@@ -929,16 +1011,53 @@
                 "property": "on",
                 "value": false
               },
-              "feedback": "The welder is still on."
+              "feedback": "The welder is still on.",
+              "stays": true,
+              "critical": true
             },
             {
               "id": "last-look",
-              "instruction": "Look for smoke and sparks.",
+              "instruction": "Leave a good bead on both corners, and look for smoke and sparks with the welder off.",
               "action": "inspect",
               "target": "extinguisher",
               "check": {
                 "type": "done"
-              }
+              },
+              "given": [
+                {
+                  "target": "mig-welder",
+                  "check": {
+                    "type": "equals",
+                    "property": "on",
+                    "value": false
+                  },
+                  "feedback": "At the end, the welder is off, and both corners have a good bead. Then look around for sparks."
+                },
+                {
+                  "target": "corner-1",
+                  "check": {
+                    "type": "range",
+                    "property": "bead-score",
+                    "min": 0.8,
+                    "max": 1
+                  },
+                  "feedback": "At the end, the welder is off, and both corners have a good bead. Then look around for sparks."
+                },
+                {
+                  "target": "corner-3",
+                  "check": {
+                    "type": "range",
+                    "property": "bead-score",
+                    "min": 0.8,
+                    "max": 1
+                  },
+                  "feedback": "At the end, the welder is off, and both corners have a good bead. Then look around for sparks."
+                }
+              ],
+              "feedback": "At the end, the welder is off, and both corners have a good bead. Then look around for sparks.",
+              "critical": true,
+              "until": ["mig-welder", "corner-1", "corner-3"],
+              "stays": true
             }
           ]
         }
@@ -984,6 +1103,7 @@
           "id": "no-fire-check",
           "name": "A spark with nothing ready for a fire",
           "severity": "danger",
+          "critical": true,
           "teaching": "Sparks can start a fire. Clear away what burns, close the screen and find the extinguisher before the first spark.",
           "rule": {
             "type": "require-before",
@@ -991,6 +1111,20 @@
             "before": "machine-on"
           },
           "sources": ["cfr-1910-252"]
+        },
+        {
+          "id": "no-trial-bead-one",
+          "name": "Welding the frame before a good test piece",
+          "severity": "caution",
+          "teaching": "The test piece shows if your settings fit this steel. A bad bead there costs nothing. On the frame, it has to be ground out.",
+          "rule": { "type": "require-before", "step": "bead-trial", "before": "bead-one" }
+        },
+        {
+          "id": "no-trial-bead-across",
+          "name": "Welding the frame before a good test piece",
+          "severity": "caution",
+          "teaching": "The test piece shows if your settings fit this steel. A bad bead there costs nothing. On the frame, it has to be ground out.",
+          "rule": { "type": "require-before", "step": "bead-trial", "before": "bead-across" }
         },
         {
           "id": "no-machine-check",
@@ -1008,6 +1142,7 @@
           "id": "no-helmet-1",
           "name": "An arc without a helmet",
           "severity": "danger",
+          "critical": true,
           "teaching": "The arc can burn your eyes within seconds, and you may not feel it until hours later. Put the helmet on before the machine goes on.",
           "rule": {
             "type": "require-before",
@@ -1017,9 +1152,43 @@
           "sources": ["tdi-welding", "cfr-1910-252"]
         },
         {
+          "id": "no-glasses-machine-on",
+          "name": "Welding without safety glasses under the helmet",
+          "severity": "danger",
+          "critical": true,
+          "teaching": "Wear your safety glasses under the helmet, too. When you lift it to look at a bead, your eyes are bare without them.",
+          "rule": { "type": "require-before", "step": "wear-glasses", "before": "machine-on" },
+          "sources": ["osu-arc"]
+        },
+        {
+          "id": "no-glasses-bead-trial",
+          "name": "Welding without safety glasses under the helmet",
+          "severity": "danger",
+          "teaching": "Wear your safety glasses under the helmet, too. When you lift it to look at a bead, your eyes are bare without them.",
+          "rule": { "type": "require-before", "step": "wear-glasses", "before": "bead-trial" },
+          "sources": ["osu-arc"]
+        },
+        {
+          "id": "no-glasses-bead-one",
+          "name": "Welding without safety glasses under the helmet",
+          "severity": "danger",
+          "teaching": "Wear your safety glasses under the helmet, too. When you lift it to look at a bead, your eyes are bare without them.",
+          "rule": { "type": "require-before", "step": "wear-glasses", "before": "bead-one" },
+          "sources": ["osu-arc"]
+        },
+        {
+          "id": "no-glasses-bead-across",
+          "name": "Welding without safety glasses under the helmet",
+          "severity": "danger",
+          "teaching": "Wear your safety glasses under the helmet, too. When you lift it to look at a bead, your eyes are bare without them.",
+          "rule": { "type": "require-before", "step": "wear-glasses", "before": "bead-across" },
+          "sources": ["osu-arc"]
+        },
+        {
           "id": "no-extraction-1",
           "name": "Welding without fume extraction",
           "severity": "danger",
+          "critical": true,
           "teaching": "Welding smoke can damage your lungs. The extractor has to run before the first smoke, close to the weld.",
           "rule": {
             "type": "require-before",

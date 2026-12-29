@@ -1,4 +1,4 @@
-import { partsResult } from '../assessment/parts-view.ts'
+import { partsResult, partsResultInWords } from '../assessment/parts-view.ts'
 import { AssessmentSession, type AssessmentResult } from '../assessment/session.ts'
 import { createAssessmentView } from '../assessment/view.ts'
 import { createTaskView, type OpenRoom } from '../assessment/task-view.ts'
@@ -15,7 +15,7 @@ let sittings = 0
 
 /** Runs an assessment of a course. It carries on at the question where the learner stopped. */
 export const assessment: ShowScreen<ActivityRoute> = async (context, { course: courseId, id }) => {
-  const { content, record, go } = context
+  const { content, learner, record, go } = context
   const place = { course: courseId, type: 'assessment', activity: id } as const
   const [course, assessment, state, speaker] = await Promise.all([
     content.course(courseId),
@@ -26,6 +26,7 @@ export const assessment: ShowScreen<ActivityRoute> = async (context, { course: c
   const save = bookmarkSaver(context, place)
   const session = new AssessmentSession({ assessment, course: courseId, state, tasks: true, record })
   const back = { name: 'course', course: courseId } as const
+  const band = learner?.preferences.look ?? learner?.profile.ageBand
   const media = (src: string) => content.media(courseId, src)
   // Movement is turned down, so nothing in the room takes the attention.
   const room = settingOf(content, course, assessment.place).then((usual) => ({ ...usual, calm: true }))
@@ -49,7 +50,9 @@ export const assessment: ShowScreen<ActivityRoute> = async (context, { course: c
   )
   // Read now, so the result does not wait for them. Without the names it still helps.
   const skillFiles = Promise.allSettled([...subjects].map(content.skills))
+  const inWords = ['k-2', '3-5'].includes(band ?? course.gradeBand)
   const renderResult = async (result: AssessmentResult) => {
+    if (inWords) return partsResultInWords(result, result.parts ?? [], assessment.passScore)
     const files = await skillFiles
     const names = new Map(
       files.flatMap((file) =>
@@ -73,6 +76,7 @@ export const assessment: ShowScreen<ActivityRoute> = async (context, { course: c
           : null,
       ),
     narrator: new Narrator(speaker),
+    narrate: () => learner?.preferences.narration ?? band === 'k-2',
     onProgress() {
       const now = session.snapshot()
       save(now.done ? undefined : { kind: 'assessment', ...now })

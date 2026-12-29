@@ -1,0 +1,73 @@
+# Minnesota
+
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Minnesota. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+
+Department of education: [Minnesota Department of Education](https://education.mn.gov/MDE/), checked 2026-12-28.
+
+## What our courses cover
+
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
+
+| Subject        | Grades | Today          | With all courses |
+| -------------- | ------ | -------------- | ---------------- |
+| Math           | K-2    | 6 + 33 of 79   | 6 + 33 of 79     |
+| Math           | 3-5    | 11 + 53 of 109 | 11 + 53 of 109   |
+| Math           | 6-8    | 12 + 63 of 107 | 12 + 63 of 107   |
+| Math           | 9-12   | 7 + 29 of 78   | 7 + 29 of 78     |
+| English        | K-2    | 2 + 24 of 224  | 2 + 24 of 224    |
+| English        | 3-5    | 5 + 65 of 208  | 5 + 65 of 208    |
+| English        | 6-8    | 10 + 70 of 189 | 10 + 70 of 189   |
+| English        | 9-12   | 1 + 35 of 191  | 2 + 46 of 191    |
+| Science        | K-2    | 0 + 14 of 45   | 1 + 13 of 45     |
+| Science        | 3-5    | 2 + 29 of 40   | 2 + 29 of 40     |
+| Science        | 6-8    | 12 + 37 of 57  | 14 + 37 of 57    |
+| Science        | 9-12   | 5 + 33 of 71   | 5 + 33 of 71     |
+| Social studies | K-2    | 2 + 16 of 59   | 2 + 16 of 59     |
+| Social studies | 3-5    | 1 + 23 of 68   | 1 + 23 of 68     |
+| Social studies | 6-8    | 0 + 26 of 104  | 0 + 26 of 104    |
+| Social studies | 9-12   | 0 + 21 of 167  | 0 + 21 of 167    |
+
+Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Minnesota itself.
+
+## Standards
+
+| Subject                        | Document                                                                                                                                                                                                                           | Checked    |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Math                           | [Minnesota K-12 Academic Standards in Mathematics (2007)](https://education.mn.gov/MDE/dse/stds/math). Kindergarten to grade 12. Adopted in 2008. Its use ends in spring 2027. A code looks like this: 3.1.3.1                     | 2026-12-28 |
+| Math                           | [2022 Minnesota Academic Standards in Mathematics](https://education.mn.gov/MDE/dse/stds/math). Kindergarten to grade 12. Adopted in 2025. Schools start to use it in fall 2027. A code looks like this: 0.2.4.3                   | 2026-12-28 |
+| English                        | [2020 Minnesota K–12 Academic Standards in English Language Arts (ELA)](https://education.mn.gov/mde/dse/stds/). Kindergarten to grade 12. Adopted in 2023. Schools have used it since fall 2025. A code looks like this: 11.1.6.2 | 2026-12-28 |
+| Science                        | [Minnesota Academic Standards in Science (2019)](https://education.mn.gov/mde/dse/stds/). Kindergarten to grade 12. Adopted in 2021. Schools have used it since fall 2024. A code looks like this: 5L.1.2.1.3                      | 2026-12-28 |
+| Social studies                 | [2021 Minnesota K–12 Academic Standards in Social Studies](https://education.mn.gov/mde/dse/stds/). Kindergarten to grade 12. Adopted in 2024. Schools have used it since fall 2026. A code looks like this: 3.1.4.1               | 2026-12-28 |
+| Arts                           | [2018 Minnesota K-12 Academic Standards in Arts Education](https://education.mn.gov/MDE/dse/stds/Arts/). Kindergarten to grade 12. Adopted in 2020. Schools have used it since fall 2023.                                          | 2026-12-28 |
+| Computing                      | The state says it has none.                                                                                                                                                                                                        | 2026-12-28 |
+| Career and technical education | The state says it has none.                                                                                                                                                                                                        | 2026-12-28 |
+
+## Tests
+
+| Test                                                                                                                                                   | Who takes it                            | School year | Checked    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------- | ----------- | ---------- |
+| [Minnesota Comprehensive Assessments (MCA), Reading](https://education.mn.gov/MDE/fam/tests/MinnesotasAcademicStandards-BasedAssessments)              | English: grades 3 to 8 and 10           | 2026-27     | 2026-12-28 |
+| [Minnesota Comprehensive Assessments (MCA), Mathematics](https://education.mn.gov/MDE/fam/tests/MinnesotasAcademicStandards-BasedAssessments)          | Math: grades 3 to 8 and 11              | 2026-27     | 2026-12-28 |
+| [Minnesota Comprehensive Assessments (MCA), Science](https://education.mn.gov/MDE/fam/tests/MinnesotasAcademicStandards-BasedAssessments)              | Science: grades 5 and 8                 | 2026-27     | 2026-12-28 |
+| [Minnesota Comprehensive Assessments (MCA), Science, high school](https://education.mn.gov/MDE/fam/tests/MinnesotasAcademicStandards-BasedAssessments) | Science: once, in grade 9, 10, 11 or 12 | 2026-27     | 2026-12-28 |
+
+## Diploma
+
+### Minnesota course credits for graduation
+
+Read on [the state’s page](https://education.mn.gov/MDE/fam/grad), 2026-12-28. First class: 2028. Total: 21.5 credits. No test has to be passed. No test score is needed for a diploma. An earlier rule on 50 civics questions was dropped from state law in 2023.
+
+| Subject                     | Amount in credits | Note                                                                                |
+| --------------------------- | ----------------- | ----------------------------------------------------------------------------------- |
+| English                     | 4                 |                                                                                     |
+| Math                        | 3                 | Up to algebra II, integrated math III or an equal course.                           |
+| Science                     | 3                 | One credit each in earth and space science, life science, and chemistry or physics. |
+| Social studies              | 3.5               | U.S. history, geography, government and citizenship, world history and economics.   |
+| Arts                        | 1                 |                                                                                     |
+| Courses the student chooses | 7                 |                                                                                     |
+
+- A course for credit in personal finance in grade 10, 11 or 12. The district decides how much credit it carries. It does not count toward the credits required in math or social studies.
+- A course in government and citizenship in grade 11 or 12, as part of the social studies credits. An AP, IB or similar course also counts.
+- Physical education and health, with the amount of credit set by the district.
+- Meeting the state standards in every required subject.
+- Districts have to offer the ACT or SAT to students in grades 11 and 12. Students do not have to take it.

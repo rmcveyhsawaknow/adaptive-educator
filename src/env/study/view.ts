@@ -49,6 +49,24 @@ const FAINT = 0.3
 /** The model is on this layer too, so that a close-up can leave out the room. */
 export const MODEL_LAYER = 1
 
+/**
+ * What turns the color that the skin was made with into another. The corners of the shapes hold that color, darker in
+ * the folds, so the brightest corner has it pure.
+ */
+function tintFor(skin: number, drawn: readonly Drawn[]): Color {
+  const made = new Color(0, 0, 0)
+  const corner = new Color()
+  for (const { mesh } of drawn) {
+    const colors = mesh.geometry.getAttribute('color')
+    for (let i = 0; i < colors.count; i++) {
+      corner.fromBufferAttribute(colors, i)
+      made.setRGB(Math.max(made.r, corner.r), Math.max(made.g, corner.g), Math.max(made.b, corner.b))
+    }
+  }
+  const tint = new Color(skin)
+  return tint.setRGB(tint.r / made.r, tint.g / made.g, tint.b / made.b)
+}
+
 export class StudyModelView {
   readonly object = new Group()
   /** One for each part. They stay when the shapes change, so the room can keep pointing at them. */
@@ -72,6 +90,8 @@ export class StudyModelView {
   #picked: string | undefined
   #focused: string | undefined
   #step = 0
+  /** The color of the skin that was chosen. */
+  #skin: number | undefined
   #dirty = true
   #looks = 0
 
@@ -121,6 +141,8 @@ export class StudyModelView {
         const shell = part.layer === 'shell'
         if (shell || part.cut) {
           material.clippingPlanes = [this.#plane]
+          // What is cut away throws no shadow on what it hid.
+          material.clipShadows = true
           // What fills the shell, such as oil, shows its own color where it is cut. So do clear shells, such as glass
           // and water, because red would hide that one can see through them, and things that glow, such as lava.
           const plain = shell && !material.transparent && surface !== 'spark'
@@ -152,6 +174,7 @@ export class StudyModelView {
       this.#drawn.set(part.id, list)
       for (const { mesh, cap } of list) for (const node of [mesh, cap]) node?.layers.enable(MODEL_LAYER)
     }
+    this.#paint()
     const [clip] = scene.animations
     if (clip) {
       this.#mixer = new AnimationMixer(this.object)
@@ -191,6 +214,22 @@ export class StudyModelView {
     if (step === this.#step) return
     this.#step = step
     this.#dirty = true
+  }
+
+  /** Gives the skin of a person another color, or the one it was made with. Lighter and darker places in it stay. */
+  color(skin: number | undefined): void {
+    if (skin === this.#skin) return
+    this.#skin = skin
+    this.#paint()
+    this.#looks++
+  }
+
+  #paint(): void {
+    if (!this.#model.person) return
+    const skins = [...this.#drawn.values()].flat().filter(({ material }) => material.name === 'skin')
+    const tint = this.#skin === undefined ? undefined : tintFor(this.#skin, skins)
+    for (const { material } of skins)
+      (material as Material as MeshLambertMaterial).color.copy(tint ?? new Color(0xffffff))
   }
 
   /** Makes a part, or the whole model, glow a little, because the learner points at it. */

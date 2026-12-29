@@ -1,0 +1,289 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-the-simple-picture-fails",
+  "title": "When the simple picture fails",
+  "summary": "See why pay differs within one job, what a powerful employer can do, and why students often arrive too late.",
+  "skills": ["social-studies.economics.labor-markets"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-gap",
+        "type": "numeric",
+        "skills": ["social-studies.economics.labor-markets"],
+        "prompt": "At \\$18 an hour, employers want 420 cleaners, and 300 people want to clean. How many are missing at this wage?",
+        "answer": 120,
+        "unit": "cleaners",
+        "hints": [
+          {
+            "text": "Compare the two numbers at the same wage.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "420 − 300 = 120.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 720,
+            "feedback": "Subtract. Do not add."
+          },
+          {
+            "answer": 300,
+            "feedback": "These are the people who are there."
+          }
+        ]
+      }
+    },
+    {
+      "id": "within",
+      "type": "text",
+      "title": "One job, many wages",
+      "body": "Look at one job: lawyer. In May 2014, the pay in the middle was \\$154,160 a year around Washington, D.C. In western Montana, it was \\$37,530. The job has one name but many markets. Pay within a job differs by\n\n- **place**: local demand and the cost of living\n- **experience** and skills that are in demand\n- **credentials**, such as a certificate or a license\n- **industry**, employer and the tasks themselves.\n\nSo “What does a lawyer earn?” has no single answer. Ask for the *middle* and for the spread.",
+      "sources": ["bls-vary"]
+    },
+    {
+      "id": "real",
+      "type": "text",
+      "title": "What the money buys",
+      "body": "A higher wage may also buy less. In city A, a job pays \\$72,000. In city B, it pays \\$80,000, but life there costs 25% more. To compare, divide: 80,000 ÷ 1.25 = \\$64,000 at the prices of city A. The job with the *lower* number buys more. (The numbers are made up.)"
+    },
+    {
+      "id": "power",
+      "type": "text",
+      "title": "Only one buyer",
+      "body": "The simple picture has many employers who compete. What if a town has only one hospital? A nurse there can’t easily leave for a better offer. The hospital can then pay *less* than a nurse’s work brings in and still keep its staff. This power is called **monopsony**. It can also come from the time and cost of looking for a new job, or from how jobs differ in place and hours. In one model by economists, such limits on searching push wages 30% to 40% below what the work brings in. This is a result of a model, and other methods give other numbers.",
+      "sources": ["stl-power"]
+    },
+    {
+      "id": "minimum",
+      "type": "text",
+      "title": "A debate with numbers on both sides",
+      "body": "This matters for a famous debate. Should the government raise the **minimum wage**? In 2021, the Congressional Budget Office looked at a plan for \\$15 an hour by 2025. Its average estimate: 17 million people would earn more, and 900,000 fewer would live in poverty. But 1.4 million fewer people would have a job. Young and less educated people would carry more than their share of that loss.\n\nSupporters point to the higher pay and the lower poverty. They add that where an employer has power over wages, a higher minimum can raise pay *and* jobs. Critics point to the lost jobs. They add that small firms are hit first, and that these often have little of that power. In one study, the gains turned into losses when the minimum went much above \\$8. Other studies give other numbers. Research can narrow down the size of each effect. How to weigh them is a question for voters.",
+      "sources": ["cbo-wage", "npr-wage", "mpls-power"]
+    },
+    {
+      "id": "late",
+      "type": "text",
+      "title": "Everyone reads the same news",
+      "body": "A last crack in the picture is *time*. When oil was dear, petroleum engineers were in demand, and students rushed in. At US colleges, their number reached about 11,500 in 2014. Then the price of oil crashed. Of those who finished in 2014, 95% found work in the oil and gas industry. Of those who finished in 2015, only 64% did. By 2017, the number of students had fallen by 45%. Those who chose by last year’s wage arrived four years late, together with all the others who had read the same news.",
+      "sources": ["cnbc-oil", "jpt-shift"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A nurse’s work brings a hospital \\$50 an hour. It pays \\$38, because the next hospital is 90 miles away. Then a clinic opens and offers \\$44. What can the first hospital do? (The numbers are made up.)",
+      "work": [
+        "At \\$38, it keeps 50 − 38 = \\$12 an hour.",
+        "At \\$44, it still keeps 50 − 44 = \\$6.",
+        "Without the nurse, it keeps nothing."
+      ],
+      "answer": "It can match the \\$44 and still gain. A second employer raised the wage, although nobody works harder. Competition among *employers* protects workers, as competition among shops protects buyers."
+    },
+    {
+      "id": "try-real",
+      "type": "check",
+      "title": "What does it buy?",
+      "item": {
+        "id": "real-pay",
+        "type": "numeric",
+        "skills": ["social-studies.economics.labor-markets"],
+        "prompt": "A job in Portside pays \\$69,000. Life there costs 15% more than in your town. How many dollars is this at the prices of your town?",
+        "answer": 60000,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "You need fewer dollars in your town to buy the same.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "69,000 ÷ 1.15 = 60,000.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 58650,
+            "feedback": "You took 15% off. Divide by 1.15 instead."
+          },
+          {
+            "answer": 79350,
+            "feedback": "Life there costs more. Do your dollars buy more or less?"
+          },
+          {
+            "answer": 54000,
+            "feedback": "15% is not a fixed sum of \\$15,000."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "real-easy",
+          "type": "numeric",
+          "skills": ["social-studies.economics.labor-markets"],
+          "prompt": "A job in Highmont pays \\$60,000. Life there costs 20% more than at home. How many dollars is this at the prices at home?",
+          "answer": 50000,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "You need fewer dollars at home to buy the same.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "60,000 ÷ 1.2 = 50,000.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 48000,
+              "feedback": "You took 20% off. Divide by 1.2 instead."
+            },
+            {
+              "answer": 72000,
+              "feedback": "Your dollars buy less there, and not more."
+            }
+          ]
+        },
+        {
+          "id": "real-match",
+          "type": "numeric",
+          "skills": ["social-studies.economics.labor-markets"],
+          "prompt": "You earn \\$54,000 at home. A city where life costs 30% more makes you an offer. How many dollars must it pay so that you can buy exactly the same as now?",
+          "answer": 70200,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "Now you go from home to the city.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "54,000 × 1.3 = 70,200.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 41538,
+              "feedback": "This is the wrong way around. You need more there."
+            },
+            {
+              "answer": 37800,
+              "feedback": "You need more there, and not less."
+            },
+            {
+              "answer": 84000,
+              "feedback": "30% of 54,000 is not 30,000."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-power",
+      "type": "check",
+      "title": "Beyond the crossing lines",
+      "item": {
+        "id": "one-mill",
+        "type": "choice",
+        "skills": ["social-studies.economics.labor-markets"],
+        "prompt": "Two towns each have 300 mill workers. Town A has one mill. Town B has six that compete. The work brings in the same. What do you expect?",
+        "options": [
+          {
+            "id": "a",
+            "text": "lower pay in town A"
+          },
+          {
+            "id": "b",
+            "text": "the same pay in both towns, because the work brings in the same",
+            "feedback": "Only if the mills in both towns must compete."
+          },
+          {
+            "id": "c",
+            "text": "lower pay in town B, because six owners all want to earn something",
+            "feedback": "They also have to win workers."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Where can a worker say: “Then I will go next door”?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In town A, workers have nowhere else to go. In town B, a mill that pays too little loses its people.",
+        "difficulty": 2.9,
+        "sources": ["stl-power"]
+      },
+      "others": [
+        {
+          "id": "min-both",
+          "type": "choice",
+          "skills": ["social-studies.economics.labor-markets"],
+          "prompt": "What did the estimate of 2021 say about a minimum wage of \\$15?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It would raise pay and cost no jobs at all.",
+              "feedback": "It did expect that jobs would be lost."
+            },
+            {
+              "id": "b",
+              "text": "It would raise pay for many and cost some jobs."
+            },
+            {
+              "id": "c",
+              "text": "It would cost more jobs than the number of people who gain.",
+              "feedback": "17 million against 1.4 million."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Think of both numbers in the report.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "That is why both sides could quote the same report.",
+          "difficulty": 2.4,
+          "sources": ["cbo-wage", "npr-wage"]
+        },
+        {
+          "id": "lag",
+          "type": "choice",
+          "skills": ["social-studies.economics.labor-markets"],
+          "prompt": "The news says that data analysts are scarce and well paid. Training takes four years. What should a careful student ask *first*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "How high is the best salary that anyone has been offered this year?",
+              "feedback": "This is one person, and it is this year."
+            },
+            {
+              "id": "b",
+              "text": "How can I start as soon as possible, before the wage falls again?",
+              "feedback": "You would still finish in four years."
+            },
+            {
+              "id": "c",
+              "text": "How many others are starting the same training right now?"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "When will this student look for a job?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "What counts is supply and demand in four years. Those who start today will all look for work together.",
+          "difficulty": 3.4,
+          "sources": ["cnbc-oil", "jpt-shift"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The price that is not on the bill”. Nobody sends you the largest part of the cost of training."
+    }
+  ]
+}

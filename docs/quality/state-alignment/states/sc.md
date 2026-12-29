@@ -1,0 +1,82 @@
+# South Carolina
+
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of South Carolina. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+
+Department of education: [South Carolina Department of Education](https://ed.sc.gov/), checked 2026-12-28.
+
+## What our courses cover
+
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
+
+| Subject        | Grades | Today           | With all courses |
+| -------------- | ------ | --------------- | ---------------- |
+| Math           | K-2    | 5 + 36 of 90    | 5 + 36 of 90     |
+| Math           | 3-5    | 13 + 53 of 104  | 13 + 53 of 104   |
+| Math           | 6-8    | 7 + 72 of 131   | 7 + 72 of 131    |
+| Math           | 9-12   | 5 + 58 of 279   | 5 + 58 of 279    |
+| English        | K-2    | 2 + 30 of 358   | 2 + 30 of 358    |
+| English        | 3-5    | 9 + 97 of 366   | 9 + 97 of 366    |
+| English        | 6-8    | 17 + 102 of 287 | 17 + 102 of 287  |
+| English        | 9-12   | 1 + 84 of 371   | 10 + 97 of 371   |
+| Science        | K-2    | 0 + 9 of 115    | 0 + 9 of 115     |
+| Science        | 3-5    | 17 + 33 of 157  | 17 + 33 of 157   |
+| Science        | 6-8    | 16 + 41 of 201  | 22 + 38 of 201   |
+| Science        | 9-12   | 9 + 38 of 335   | 9 + 39 of 335    |
+| Social studies | K-2    | 0 + 18 of 44    | 0 + 18 of 44     |
+| Social studies | 3-5    | 0 + 22 of 76    | 0 + 22 of 76     |
+| Social studies | 6-8    | 0 + 30 of 96    | 0 + 30 of 96     |
+| Social studies | 9-12   | 1 + 29 of 151   | 1 + 29 of 151    |
+
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 23 of our courses with tests or program standards of South Carolina. What they found stands in the result of each course.
+
+## Standards
+
+| Subject                        | Document                                                                                                                                                                                                                                                                                                                                                                                                                   | Checked    |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Math                           | [2025 South Carolina College- and Career-Ready Mathematics Standards](https://ed.sc.gov/instruction/standards/mathematics/standards/2025-south-carolina-college-and-career-ready-mathematics-standards/). Kindergarten to grade 12. Adopted in 2023. Schools have used it since fall 2025. A code looks like this: K.DPSR.1.1                                                                                              | 2026-12-28 |
+| English                        | [2024 South Carolina College- and Career-Ready English Language Arts Standards](https://ed.sc.gov/instruction/standards/english-language-arts/standards/2023-sc-ccr-ela-standards-approved/). Kindergarten to grade 12. Adopted in 2023. Schools have used it since fall 2024. A code looks like this: ELA.1.AOR.1.2                                                                                                       | 2026-12-28 |
+| Science                        | [South Carolina College- and Career-Ready Science Standards 2021](https://ed.sc.gov/instruction/standards/science/standards/south-carolina-college-and-career-ready-science-standards-2021-approved/). Kindergarten to grade 12. Adopted in 2021. Schools have used it since fall 2023. A code looks like this: K-PS2-1                                                                                                    | 2026-12-28 |
+| Social studies                 | [2019 South Carolina Social Studies College- and Career-Ready Standards](https://ed.sc.gov/instruction/standards/social-studies/standards/2019-south-carolina-social-studies-college-and-career-ready-standards/). Kindergarten to grade 12. Adopted in 2019. Schools have used it since fall 2021. A code looks like this: K.H.1                                                                                          | 2026-12-28 |
+| Arts                           | [2026 South Carolina College- and Career-Ready Visual and Performing Arts Proficiency Standards](https://ed.sc.gov/instruction/standards/visual-and-performing-arts/standards/south-carolina-college-and-career-ready-visual-and-performing-arts-proficiency-standards-print-version/). Based on: ncas. The state made changes. Adopted in 2025. Schools have used it since fall 2026. A code looks like this: D.CR.NL.1.1 | 2026-12-28 |
+| Computing                      | [South Carolina Computer Science and Digital Literacy Standards](https://ed.sc.gov/instruction/standards/computer-science/standards/). Kindergarten to grade 8. Adopted in 2017. A code looks like this: K.CS.1.1                                                                                                                                                                                                          | 2026-12-28 |
+| Computing                      | [South Carolina Computer Science Standards for High School](https://ed.sc.gov/instruction/standards/computer-science/standards/south-carolina-computer-science-standards-for-high-school/). Grades 9 to 12. A code looks like this: HS1.CS.1.1                                                                                                                                                                             | 2026-12-28 |
+| Career and technical education | [CTE Course Standards](https://ed.sc.gov/instruction/career-and-technical-education/programs-and-courses/cte-course-standards/). A code looks like this: CAR.L1.A                                                                                                                                                                                                                                                          | 2026-12-28 |
+
+## Tests
+
+| Test                                                                                                                                                  | Who takes it                                                             | School year | Checked    |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ----------- | ---------- |
+| [Kindergarten Readiness Assessment (KRA)](https://ed.sc.gov/tests/elementary/kindergarten-readiness-assessment-kra/)                                  | English and Math: kindergarten                                           | 2026-27     | 2026-12-28 |
+| [Gifted and Talented Program tests for grade 2 (CogAT and Iowa Assessments)](https://ed.sc.gov/tests/elementary/gifted-and-talented-program-grade-2/) | English and Math: grade 2                                                | 2026-27     | 2026-12-28 |
+| [SC READY English Language Arts](https://ed.sc.gov/tests/middle/sc-ready/)                                                                            | English: grades 3 to 8                                                   | 2026-27     | 2026-12-28 |
+| [SC READY Mathematics](https://ed.sc.gov/tests/middle/sc-ready/)                                                                                      | Math: grades 3 to 8                                                      | 2026-27     | 2026-12-28 |
+| [SC READY Science](https://ed.sc.gov/tests/middle/sc-ready/)                                                                                          | Science: grades 4 and 6                                                  | 2026-27     | 2026-12-28 |
+| [End-of-Course Examination Program: Algebra 1 and Intermediate Algebra](https://ed.sc.gov/tests/high/eocep/)                                          | Math: at the end of Algebra 1 or Intermediate Algebra                    | 2026-27     | 2026-12-28 |
+| [End-of-Course Examination Program: English 2](https://ed.sc.gov/tests/high/eocep/)                                                                   | English: at the end of English 2                                         | 2026-27     | 2026-12-28 |
+| [End-of-Course Examination Program: Biology 1](https://ed.sc.gov/tests/high/eocep/)                                                                   | Science: at the end of Biology 1                                         | 2026-27     | 2026-12-28 |
+| [End-of-Course Examination Program: United States History and the Constitution](https://ed.sc.gov/tests/high/eocep/)                                  | Social studies: at the end of United States History and the Constitution | 2026-27     | 2026-12-28 |
+| [The South Carolina Career Ready Test](https://ed.sc.gov/tests/high/south-carolina-career-readiness-assessment/)                                      | Math and English: grade 11                                               | 2026-27     | 2026-12-28 |
+| [Civics test](https://ed.sc.gov/instruction/standards/social-studies/standards/)                                                                      | Social studies: at the end of United States Government                   | Not stated  | 2026-12-28 |
+
+## Diploma
+
+### South Carolina High School Diploma
+
+Read on [the state’s page](https://www.scstatehouse.gov/coderegs/Chapter%2043.pdf), 2026-12-28. First class: 2027. Total: 24 credits. No test has to be passed. No state test has to be passed. The student must pass a science course and a U.S. history course that end with a state test, now Biology 1 and United States History and the Constitution. These tests count for 20 percent of the grade.
+
+| Subject                                     | Amount in credits | Note                                                                                        |
+| ------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------- |
+| English                                     | 4                 |                                                                                             |
+| Math                                        | 4                 |                                                                                             |
+| Science                                     | 3                 |                                                                                             |
+| Social studies                              | 3                 | U.S. History and Constitution (1), Economics (half), Government (half) and one more credit. |
+| Computing                                   | 1                 |                                                                                             |
+| Health and physical education               | 1                 | Physical education, Junior ROTC, or marching band with physical education.                  |
+| Languages or Career and technical education | 1                 |                                                                                             |
+| Personal finance                            | 0.5               | Called financial literacy in the rule.                                                      |
+| Courses the student chooses                 | 6.5               |                                                                                             |
+
+- Pass a classroom examination on the U.S. Constitution, the Declaration of Independence and the Federalist Papers, after a year of lessons on them.
+- Take the civics test in the U.S. Government course.
+- Be enrolled for at least one semester right before graduation.
+- CPR training at least once in grades 9 to 12.

@@ -58,7 +58,13 @@ describe.each(Object.keys(ROOMS) as EnvironmentId[])('a study model in the %s', 
           steps: [
             step('open', 'set', 'engine', { type: 'equals', property: 'view', value: 'cutaway' }),
             step('find', 'inspect', 'engine-piston', { type: 'done' }, { find: true }),
-            step('second', 'inspect', 'engine-crankshaft', { type: 'done' }, { find: true }),
+            step(
+              'second',
+              'inspect',
+              'engine-crankshaft',
+              { type: 'done' },
+              { find: true, also: ['engine-crankcase'] },
+            ),
             step('burn', 'set', 'engine', { type: 'equals', property: 'step', value: 3 }),
             step('fast', 'set', 'engine', {
               type: 'range',
@@ -92,7 +98,8 @@ describe.each(Object.keys(ROOMS) as EnvironmentId[])('a study model in the %s', 
     world.perform('inspect:engine-piston')
     expect(session.isDone('find')).toBe(true)
     expect(session.isDone('second')).toBe(false)
-    world.perform('inspect:engine-crankshaft')
+    // What stands for the same is right too.
+    world.perform('inspect:engine-crankcase')
     expect(session.isDone('second')).toBe(true)
     world.set('engine', 'step', 3)
     expect(world.set('engine', 'throttle', 100).message).toBe(
@@ -119,6 +126,7 @@ describe('what a study model does', () => {
       done: false,
       message: 'The piston is inside. Make the old petrol engine transparent or cut it open first.',
     })
+    expect(world.perform('inspect:engine-cams').message).toContain('The cams are inside.')
     expect(world.perform('inspect:engine-barrel').done).toBe(true)
     expect(world.value('engine', 'part')).toBe('barrel')
     expect(world.perform('choose.view.transparent:engine').message).toMatch(/clear like glass/)
@@ -167,4 +175,72 @@ describe('what a study model does', () => {
   it('is in the guide for lab authors', () => {
     expect(readFileSync('docs/environments/labs.md', 'utf8')).toContain('`study-model`')
   })
+})
+
+it('does not call a model closed when the learner made it transparent and has to cut it open', async () => {
+  const lab = {
+    goal: 'Find out how an engine works.',
+    materials: [material],
+    hazards: [],
+    stages: [
+      {
+        id: 'look',
+        title: 'Look inside',
+        ordered: true,
+        steps: [
+          {
+            id: 'open',
+            instruction: 'Set the view to cut open.',
+            action: 'set',
+            target: 'engine',
+            check: { type: 'equals', property: 'view', value: 'cutaway' },
+            hints: [],
+            feedback: 'The engine is still closed.',
+          },
+          {
+            id: 'run',
+            instruction: 'Let the engine run.',
+            action: 'switch-on',
+            target: 'engine',
+            check: { type: 'equals', property: 'running', value: true },
+            hints: [],
+          },
+        ],
+      },
+    ],
+  } as unknown as Lab
+  const world = await open('workshop')
+  const session = new ProcedureSession({
+    procedure: lab,
+    place: { course: 'x', type: 'lab', activity: 'x' },
+    skills: [],
+    difficulty: 0,
+    guidance: 'guided',
+    now: () => 0,
+  })
+  session.attach(world)
+  session.begin()
+  // Watching it move is a way of looking, also when a later step asks for it.
+  expect(world.perform('switch.running:engine').done).toBe(true)
+  session.check()
+  expect(session.feedback!.text).toBe('The engine is still closed.')
+  world.perform('choose.view.transparent:engine')
+  session.check()
+  expect(session.feedback!.text).toBe(
+    'You can see inside, but the old petrol engine is not cut open yet. Set the view to cut open.',
+  )
+  world.perform('choose.view.cutaway:engine')
+  session.check()
+  expect(session.isDone('open')).toBe(true)
+  expect(session.isDone('run')).toBe(true)
+  expect(session.result).toMatchObject({ order: 1 })
+})
+
+it('takes the place of a tool with the same id, so that the room still opens', async () => {
+  const model = { ...study.model, id: 'pencil' }
+  const world = await openWorld(ROOMS.workshop!, { study: { ...study, id: 'pencil', model } })
+  expect(world.things.filter(({ id }) => id === 'pencil')).toMatchObject([{ equipment: 'study-model' }])
+  // What a lab brings is never lost without a word.
+  const wrench = { id: 'engine-piston', name: 'Wrench', equipment: 'lug-wrench' }
+  await expect(open('workshop', [wrench])).rejects.toThrow('used twice')
 })

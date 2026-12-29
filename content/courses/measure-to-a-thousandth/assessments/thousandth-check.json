@@ -3,11 +3,43 @@
   "id": "thousandth-check",
   "minutes": 38,
   "title": "Show what you can do",
-  "summary": "Sixteen questions about calipers, limits, drawings, CAD and safety, and two tasks with your hands.",
+  "summary": "Seventeen questions about calipers, limits, drawings, CAD and safety, and two tasks with your hands.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "caliper",
+      "title": "Reading a caliper",
+      "domains": ["practical.measuring.calipers"],
+      "floor": 0.25
+    },
+    {
+      "id": "limits",
+      "title": "Limits for a part",
+      "domains": ["practical.measuring.tolerance"],
+      "floor": 0.25
+    },
+    {
+      "id": "lathe",
+      "title": "Safety at the lathe",
+      "domains": ["practical.safety.spot-hazards"],
+      "floor": 0.33
+    },
+    {
+      "id": "drawing",
+      "title": "Reading a drawing",
+      "domains": ["practical.drawings.shop-drawing"],
+      "floor": 0.25
+    },
+    {
+      "id": "cad",
+      "title": "Drawing on a computer",
+      "domains": ["computing.design.cad-drawing"],
+      "floor": 0.25
+    }
+  ],
   "items": [
     {
       "id": "check-read",
@@ -163,6 +195,45 @@
           "feedback": "0.004 is 4 thousandths, not 4 hundredths."
         }
       ]
+    },
+    {
+      "id": "check-good-pins",
+      "type": "multi",
+      "skills": ["practical.measuring.tolerance"],
+      "prompt": "A drawing says 0.750 ± 0.003 inch. Which pins are good? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.747 inch"
+        },
+        {
+          "id": "b",
+          "text": "0.754 inch",
+          "feedback": "What is the largest good size?"
+        },
+        {
+          "id": "c",
+          "text": "0.7525 inch"
+        },
+        {
+          "id": "d",
+          "text": "0.7465 inch",
+          "feedback": "What is the smallest good size?"
+        },
+        {
+          "id": "e",
+          "text": "0.753 inch"
+        }
+      ],
+      "answers": ["a", "c", "e"],
+      "hints": [
+        {
+          "text": "Work out both limits first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The limits are 0.747 and 0.753 inch. A pin that is just on a limit is still good.",
+      "difficulty": 1.35
     },
     {
       "id": "check-one-way",
@@ -519,7 +590,7 @@
       "explanation": "The limits are 0.495 and 0.505 inch. 0.507 is too large and can be cut again. 0.493 is too small and is scrap. 0.496 is good already.",
       "difficulty": 1.35,
       "points": 9,
-      "goal": "The drawing says 0.500 ± 0.005 inch. Measure all three pins with the caliper. Then put on safety glasses. Place the pin that can be saved with a cut in the lathe. Leave the lathe off.",
+      "goal": "The drawing says 0.500 ± 0.005 inch. Measure all three pins with the caliper. Then put on safety glasses. Place the pin that can be saved with a cut in the lathe. Leave the lathe off.\n\nTo pass, place the right pin, and never switch on the lathe.",
       "materials": [
         {
           "id": "jaw-tool",
@@ -638,12 +709,28 @@
                 "type": "done"
               },
               "feedback": "Work out both limits. Which pin has steel to spare?",
-              "find": true
+              "find": true,
+              "critical": true,
+              "stays": true
             }
           ]
         }
       ],
-      "hazards": []
+      "hazards": [
+        {
+          "id": "lathe-turned-on",
+          "name": "Switching on a lathe that must stay off",
+          "severity": "danger",
+          "critical": true,
+          "teaching": "A bar that spins can grab a sleeve or a hand, and chips can fly. Nobody cuts in this task. Leave the lathe off.",
+          "rule": {
+            "type": "forbid",
+            "action": "switch-on",
+            "target": "turner"
+          },
+          "sources": ["osha-lathe", "cornell-lathe"]
+        }
+      ]
     },
     {
       "id": "check-model-task",

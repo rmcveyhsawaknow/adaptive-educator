@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { ROOMS } from '../../src/env/registry'
 import { createWorld as science } from '../../src/env/rooms/science-lab.world'
 import { createWorld as workshop } from '../../src/env/rooms/workshop.world'
-import { AMBIENCE, effectOf, EFFECTS, type Effect } from '../../src/env/sound/recipes'
+import { AMBIENCE, effectOf, EFFECTS, stringOf, type Effect } from '../../src/env/sound/recipes'
 
 describe('the sound of the rooms', () => {
   it('has an ambience for every room', () => {
@@ -51,6 +51,21 @@ describe('the sound of the rooms', () => {
     // Once the vinegar is used up, more of it is quiet.
     world.perform(`use:${beaker}`)
     expect(effectOf(world, world.perform(`use:${beaker}`))).toBeUndefined()
+  })
+
+  it('plucks a string at the pitch that its length gives', () => {
+    const world = science({
+      materials: [{ id: 'strings', name: 'String box', equipment: 'string-box', quantity: 1 }],
+    })
+    const short = stringOf(world, world.set('strings', 'length', 20))!
+    const long = stringOf(world, world.set('strings', 'length', 60))!
+    expect(short.caption).toBe('The string sounds high')
+    expect(long.caption).toBe('The string sounds low')
+    expect(short.bursts[0]!.hz).toBeCloseTo(3 * long.bursts[0]!.hz, -1)
+    for (const { at, gain, attack, decay } of short.bursts) {
+      expect(gain).toBeLessThanOrEqual(0.5)
+      expect(at + attack + decay).toBeLessThan(3)
+    }
   })
 
   it('is silent while a slider moves', () => {

@@ -1,0 +1,474 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "light-warmth-check",
+  "minutes": 11,
+  "title": "Show what you know",
+  "summary": "Twelve questions and one task about light, the sun and a push.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "see",
+      "title": "Light to see",
+      "domains": ["science.waves.light-to-see"],
+      "floor": 0.25
+    },
+    {
+      "id": "meets",
+      "title": "What light does",
+      "domains": ["science.waves.light-meets-things"],
+      "floor": 0.25
+    },
+    {
+      "id": "warm",
+      "title": "Sun and shade",
+      "domains": ["science.energy.sun-warms"],
+      "floor": 0.25
+    },
+    {
+      "id": "push",
+      "title": "Did it work?",
+      "domains": ["science.forces.does-it-work"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "a-lost-key",
+      "type": "choice",
+      "skills": ["science.waves.light-to-see"],
+      "prompt": "You lost your key in the grass. When can you find it best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "in the day"
+        },
+        {
+          "id": "b",
+          "text": "at night, with no lamp",
+          "feedback": "What do your eyes need?"
+        },
+        {
+          "id": "c",
+          "text": "It is the same.",
+          "feedback": "Can you see in the dark?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "When is there light?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In the day there is light. It falls on the key, and you see it.",
+      "difficulty": -3.6
+    },
+    {
+      "id": "a-glow",
+      "type": "choice",
+      "skills": ["science.waves.light-to-see"],
+      "prompt": "Your room is all dark. You still see one small green spot. What can it be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a green sock",
+          "feedback": "A sock makes no light."
+        },
+        {
+          "id": "b",
+          "text": "a small lamp that is on"
+        },
+        {
+          "id": "c",
+          "text": "a green ball on the floor",
+          "feedback": "A ball makes no light."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one makes light?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You see it in the dark. So it makes its own light.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "a-teacher-dark",
+      "type": "choice",
+      "skills": ["science.waves.light-to-see"],
+      "prompt": "A cave has no light at all. Ed waits for a long time. Then he turns on a flashlight. When does he see the walls?",
+      "options": [
+        {
+          "id": "a",
+          "text": "while he waits in the dark",
+          "feedback": "With no light at all, eyes see nothing."
+        },
+        {
+          "id": "b",
+          "text": "He never sees them at all.",
+          "feedback": "What does the flashlight do?"
+        },
+        {
+          "id": "c",
+          "text": "when light falls on them"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do eyes need?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He sees the walls when light bounces off them and gets to his eyes.",
+      "difficulty": -2.6
+    },
+    {
+      "type": "task",
+      "id": "a-light-task",
+      "skills": ["science.waves.light-meets-things"],
+      "prompt": "Now show it on the flashlight.",
+      "explanation": "The clear cover lets the light go through. So the light gets out at the front.",
+      "difficulty": -3.1,
+      "points": 2,
+      "goal": "Cut the flashlight open, and stop when the light goes to the front. Then look closely at the part that the light goes through at the end.",
+      "materials": [
+        {
+          "id": "test-torch",
+          "name": "Flashlight",
+          "equipment": "study-model",
+          "model": "flashlight"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-open",
+              "instruction": "Cut the flashlight open.",
+              "action": "set",
+              "target": "test-torch",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is a setting of the flashlight."
+            },
+            {
+              "id": "t-beam",
+              "instruction": "Go through the steps. Stop when the light goes straight to the front.",
+              "action": "set",
+              "target": "test-torch",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "Look for the light in front of the flashlight. Try another step."
+            },
+            {
+              "id": "t-cover",
+              "instruction": "Which part lets the light out at the front? Look closely at it.",
+              "action": "inspect",
+              "target": "test-torch-lens",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "That is another part. Look for something clear, like a window.",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "a-fish-tank",
+      "type": "choice",
+      "skills": ["science.waves.light-meets-things"],
+      "prompt": "You want to see your fish. What is the best tank?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a big tank of wood",
+          "feedback": "Light does not go through wood."
+        },
+        {
+          "id": "b",
+          "text": "a clear glass tank"
+        },
+        {
+          "id": "c",
+          "text": "a tank of white stone",
+          "feedback": "Light does not go through stone."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one can you see through?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Light goes through clear glass. So you can see the fish.",
+      "difficulty": -3.6
+    },
+    {
+      "id": "a-dog-shadow",
+      "type": "choice",
+      "skills": ["science.waves.light-meets-things"],
+      "prompt": "The sun shines on a dog. There is a dark shape next to it. What made it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The dog stops the light."
+        },
+        {
+          "id": "b",
+          "text": "The dog makes something dark.",
+          "feedback": "A dog cannot make dark. What does it do to the light?"
+        },
+        {
+          "id": "c",
+          "text": "The ground is wet.",
+          "feedback": "It has the shape of the dog. Why?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Does light go through a dog?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Light does not go through the dog. So the ground behind it stays dark.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "a-three-pairs",
+      "type": "match",
+      "skills": ["science.waves.light-meets-things"],
+      "prompt": "What does light do here? Find the pairs.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "a clear window",
+          "right": "It goes through."
+        },
+        {
+          "id": "p2",
+          "left": "a mirror on the wall",
+          "right": "It bounces off a new way."
+        },
+        {
+          "id": "p3",
+          "left": "a thin white cloth",
+          "right": "Just some gets through."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one can you see through?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A clear window lets light through. A mirror sends it a new way. A thin cloth lets some through.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "a-slide-hot",
+      "type": "choice",
+      "skills": ["science.energy.sun-warms"],
+      "prompt": "The slide is hot. What made it hot?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the wind",
+          "feedback": "The wind cools you."
+        },
+        {
+          "id": "b",
+          "text": "the grass",
+          "feedback": "The grass is not hot."
+        },
+        {
+          "id": "c",
+          "text": "the sun"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is hot and up in the sky?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Light from the sun falls on the slide and warms it.",
+      "difficulty": -4.8
+    },
+    {
+      "id": "a-dog-bed",
+      "type": "choice",
+      "skills": ["science.energy.sun-warms"],
+      "prompt": "It is a hot day. Where do you put the bed for your dog?",
+      "options": [
+        {
+          "id": "a",
+          "text": "under a tree"
+        },
+        {
+          "id": "b",
+          "text": "on the ground in the sun",
+          "feedback": "The sun warms the bed there."
+        },
+        {
+          "id": "c",
+          "text": "on a rock in the sun",
+          "feedback": "The sun warms the rock and the bed."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where does no sun fall?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A tree makes shade. It is cooler there.",
+      "difficulty": -4.3
+    },
+    {
+      "id": "a-roof-pick",
+      "type": "choice",
+      "skills": ["science.energy.sun-warms"],
+      "prompt": "Two cups of water stand in the sun. You put a box over one. Later, which water is cooler?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the one with no box",
+          "feedback": "The sun falls right on it."
+        },
+        {
+          "id": "b",
+          "text": "the one under the box"
+        },
+        {
+          "id": "c",
+          "text": "They are the same.",
+          "feedback": "Just one has shade."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which cup does the sun not shine on?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The box stops the light. So that water stays cooler.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "a-swing",
+      "type": "choice",
+      "skills": ["science.forces.does-it-work"],
+      "prompt": "You want the swing to go high. You push. It moves just a little. Did your push do what you wanted?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No. It did not go high."
+        },
+        {
+          "id": "b",
+          "text": "Yes. It moved.",
+          "feedback": "It moved. But did it go high?"
+        },
+        {
+          "id": "c",
+          "text": "Yes. I gave it a push.",
+          "feedback": "Look at the swing. How high did it go?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What did you want? What do you see?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You wanted it to go high, and it did not. So try a new push.",
+      "difficulty": -4.8
+    },
+    {
+      "id": "a-car-short",
+      "type": "choice",
+      "skills": ["science.forces.does-it-work"],
+      "prompt": "Your car should roll to the wall. You push it. It stops too soon. What do you try?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a smaller push",
+          "feedback": "Then it stops even sooner."
+        },
+        {
+          "id": "b",
+          "text": "no push",
+          "feedback": "Then it does not roll at all."
+        },
+        {
+          "id": "c",
+          "text": "a bigger push"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "It stopped too soon. Do you need more push or less?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A bigger push makes it roll on for longer. Try it and look.",
+      "difficulty": -4.3
+    },
+    {
+      "id": "a-turn-ball",
+      "type": "choice",
+      "skills": ["science.forces.does-it-work"],
+      "prompt": "You want a ball to turn and go a new way. What can you try?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Put a block in its way."
+        },
+        {
+          "id": "b",
+          "text": "Just look at it.",
+          "feedback": "A ball goes on the same way if nothing pushes it."
+        },
+        {
+          "id": "c",
+          "text": "Let it roll on.",
+          "feedback": "Then it goes the same way."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can push the ball to the side?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The ball hits the block. The block pushes it, and it goes a new way.",
+      "difficulty": -3.8
+    }
+  ]
+}

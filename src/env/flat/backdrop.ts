@@ -114,6 +114,32 @@ const PLACES: Record<EnvironmentId, { wall: number; shapes: Shape[] }> = {
       ...room(COLOR.concrete, COLOR.slate),
     ],
   },
+  'hydro-station': {
+    wall: COLOR.sky,
+    shapes: [
+      [COLOR.leaf, `M0 130V70h110l130 60z`],
+      [COLOR.denim, `M0 70V42h78l-22 28z`],
+      [COLOR.oak, `M56 70l24-34h10l34 34z`],
+      [COLOR.steel, `M104 74l128 50h40v8h-42L100 82z`],
+      [COLOR.concrete, rect(262, 78, 84, 54)],
+      [COLOR.copper, rect(286, 88, 36, 18)],
+      [COLOR.teal, rect(290, 114, 28, 12)],
+      [COLOR.steel, rect(302, 104, 4, 12)],
+      ...room(COLOR.concrete, COLOR.iron),
+    ],
+  },
+  clinic: {
+    wall: COLOR.mint,
+    shapes: [
+      [COLOR.daylight, rect(28, 34, 60, 52)],
+      [COLOR.steel, rect(120, 104, 8, 40) + rect(222, 104, 8, 40) + rect(116, 84, 6, 34)],
+      [COLOR.paper, rect(120, 98, 112, 14) + rect(122, 90, 26, 10)],
+      [COLOR.sky, rect(150, 92, 82, 10)],
+      [COLOR.slate, rect(290, 44, 72, 46)],
+      [COLOR.oak, rect(280, 108, 92, 8)],
+      ...room(COLOR.concrete, COLOR.steel),
+    ],
+  },
   cleanroom: {
     wall: COLOR.paper,
     shapes: [

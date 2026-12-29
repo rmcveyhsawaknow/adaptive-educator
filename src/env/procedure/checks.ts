@@ -10,6 +10,12 @@ export type Hazard = Procedure['hazards'][number]
 /** Deeds that leave something the way it should stay. */
 const LASTING: ReadonlySet<LabAction> = new Set(['wear', 'switch-on', 'switch-off', 'place', 'connect'])
 
+/** A row of cards is one whole, so a later step on it always starts a new one. */
+const ROWS: ReadonlySet<string> = new Set(['row', 'timeline', 'gallery-wall'])
+
+/** What is set on these is a drawing or a row, which has to be right as a whole at the end. */
+const DRAWN: ReadonlySet<string> = new Set(['bar-chart', 'graph-board', 'tile-grid', 'grid-board', ...ROWS])
+
 /** Deeds that take something from where it lies. */
 const MOVES: ReadonlySet<LabAction> = new Set(['pick-up', 'disconnect', 'place', 'connect', 'wear'])
 
@@ -31,10 +37,18 @@ export class StepChecks {
   readonly #steps: readonly Step[]
   /** Materials on which nothing else may lie at the end. */
   readonly #only: ReadonlySet<string>
+  /** Steps whose proof does not count any more, see `Proofs`. */
+  readonly #lapsed: ReadonlySet<string>
 
-  constructor(world: World, steps: readonly Step[], materials: Procedure['materials'] = []) {
+  constructor(
+    world: World,
+    steps: readonly Step[],
+    materials: Procedure['materials'] = [],
+    lapsed: ReadonlySet<string> = new Set(),
+  ) {
     this.#world = world
     this.#steps = steps
+    this.#lapsed = lapsed
     this.#only = new Set(materials.flatMap(({ id, only }) => (only ? [id] : [])))
   }
 
@@ -55,19 +69,41 @@ export class StepChecks {
         const [first, then] = [rule.step, rule.before].map((id) =>
           this.#steps.find((step) => step.id === id),
         )
-        if (!first || !then || !this.matches(then, deed)) return false
+        if (!first || !then) return false
+        // Taking a wire off a board is work on it as much as putting it on.
+        if (!this.matches(then, deed) && !(first.until && this.#takesApart(then, deed))) return false
+        const sets = ({ check }: Step) =>
+          check.type !== 'done' && check.property === deed.property && meets(check, deed.value)
+        // Closing a switch is not opening it.
+        if (rule.exact && !sets(then)) return false
         // A deed that does the first step is the right one, even when a later step asks for the same.
-        if (!wasDone(first.id) && this.matches(first, deed)) return false
+        if (
+          !wasDone(first.id) &&
+          this.matches(first, deed) &&
+          !(rule.exact && isSetting(first) && !sets(first))
+        )
+          return false
         // The next board gets the same treatment, and what held the last one is out of the way.
         const isNext =
           wasDone(then.id) && this.#steps.some((step) => !wasDone(step.id) && this.matches(step, deed))
         if (isNext && ['place', 'connect'].includes(first.action)) return false
+        // Trying to start a locked machine leaves it off. What the try showed is what counts.
+        if (isSetting(first) || this.#showsMore(first)) return !this.passes(first)
         // Gear that was taken off again protects nobody.
         if (LASTING.has(first.action)) return !this.holds(first)
-        if (isSetting(first)) return !this.passes(first)
         return !wasDone(first.id)
       }
     }
+  }
+
+  /** The deed takes away what the step puts in place. Ask before it is done. */
+  #takesApart({ action, target, to }: Step, deed: Deed): boolean {
+    if (!['place', 'connect'].includes(action) || !['pick-up', 'disconnect'].includes(deed.action))
+      return false
+    const place = this.#world.placeOf(deed.target)
+    return (
+      this.material(deed.target) === target && place.at === 'on' && (!to || this.material(place.id) === to)
+    )
   }
 
   isBeyond({ rule }: Hazard): boolean {
@@ -81,11 +117,11 @@ export class StepChecks {
   }
 
   matches(step: Step, deed: Deed): boolean {
-    const { action, target, with: tool, to, check } = step
+    const { action, target, with: tool, to, check, also = [] } = step
     return (
       action === deed.action &&
       !isUndone(deed) &&
-      target === this.material(deed.target) &&
+      [target, ...also].includes(this.material(deed.target)) &&
       (!tool || (deed.with !== undefined && tool === this.material(deed.with))) &&
       (['place', 'connect'].includes(action)
         ? to === (deed.to === undefined ? undefined : this.material(deed.to))
@@ -95,6 +131,27 @@ export class StepChecks {
         check.type === 'done' ||
         !this.#hasControl(deed.target, check.property) ||
         check.property === deed.property)
+    )
+  }
+
+  /** Two things of one kind were compared, but the one to be measured was in the hand. */
+  isSwapped({ action, target, with: tool }: Step, deed: Deed): boolean {
+    return (
+      action === 'measure' &&
+      deed.action === 'measure' &&
+      deed.with !== undefined &&
+      tool === this.material(deed.target) &&
+      target === this.material(deed.with) &&
+      this.#world.thing(deed.target).equipment === this.#world.thing(deed.with).equipment
+    )
+  }
+
+  /** The step turns a switch to see something else, such as a press on start that tells if a machine is locked. */
+  #showsMore({ action, target, check }: Step): boolean {
+    return (
+      (action === 'switch-on' || action === 'switch-off') &&
+      check.type !== 'done' &&
+      !this.units(target).some((id) => this.#hasControl(id, check.property))
     )
   }
 
@@ -112,17 +169,24 @@ export class StepChecks {
     return this.#world.things.filter(({ id }) => this.material(id) === material).map(({ id }) => id)
   }
 
+  /** The switch that the step is about is on. */
+  isOn({ target, check }: Step): boolean {
+    return this.units(target).some((id) => {
+      const switches = this.#world.thing(id).controls?.filter(({ type }) => type === 'switch') ?? []
+      // A machine can have several switches, and the check can name one.
+      const named = switches.filter(({ property }) => check.type !== 'done' && check.property === property)
+      return (named.length ? named : switches).some(
+        ({ property }) => this.#world.value(id, property) === true,
+      )
+    })
+  }
+
   /** What the step leads to is the case now. */
   holds(step: Step): boolean {
     const world = this.#world
     const { action, target, to } = step
     const units = this.units(target)
     const some = (test: (id: string) => boolean) => units.some(test)
-    const isOn = (id: string) =>
-      world
-        .thing(id)
-        .controls?.some(({ type, property }) => type === 'switch' && world.value(id, property) === true) ??
-      false
     const state = () => {
       switch (action) {
         case 'wear':
@@ -130,9 +194,9 @@ export class StepChecks {
         case 'pick-up':
           return some((id) => world.placeOf(id).at === 'hand')
         case 'switch-on':
-          return some(isOn)
+          return this.isOn(step)
         case 'switch-off':
-          return units.length > 0 && !some(isOn)
+          return units.length > 0 && !this.isOn(step)
         case 'disconnect':
           return units.length > 0 && !some((id) => world.placeOf(id).at === 'on')
         case 'place':
@@ -220,10 +284,46 @@ export class StepChecks {
     return this.#world.things.flatMap(({ id }) => this.strayOn(id) ?? [])
   }
 
+  /** The result of the step has to be so at the end, too. A drawing says so by itself. */
+  stays(step: Step): boolean {
+    return step.stays ?? this.#staysDrawn(step)
+  }
+
+  /** The step sets something on a drawing or a row, such as a bar of a chart or the order of cards. */
+  isDrawn(step: Step): boolean {
+    const [unit] = this.units(step.target)
+    return isSetting(step) && unit !== undefined && DRAWN.has(this.#world.thing(unit).equipment ?? '')
+  }
+
+  #staysDrawn(step: Step): boolean {
+    const [unit] = this.units(step.target)
+    if (unit === undefined || !this.isDrawn(step)) return false
+    const propertyOf = ({ check }: Step) => (check.type === 'done' ? '' : check.property)
+    // The area of a shape, for example, changes with each of its corners.
+    const isWorkedOut = (one: Step) => !this.#hasControl(unit, propertyOf(one))
+    return !this.#steps
+      .slice(this.#steps.indexOf(step) + 1)
+      .some(
+        (later) =>
+          later.target === step.target &&
+          later.action === 'set' &&
+          (ROWS.has(this.#world.thing(unit).equipment!) ||
+            propertyOf(later) === propertyOf(step) ||
+            isWorkedOut(later) !== isWorkedOut(step)),
+      )
+  }
+
   /** What a step put in place is there now. Other things may have changed what its check looks at. */
   isBack(step: Step): boolean {
     const { check } = step
+    if (this.stays(step)) return this.isAsLeft(step)
     return check.type !== 'done' && check.property === 'placed' ? this.holds(step) : this.placed(step) > 0
+  }
+
+  /** All that the step asked for is so now. */
+  isAsLeft(step: Step): boolean {
+    if (step.until) return !this.#lapsed.has(step.id)
+    return step.action === 'set' ? this.passes(step) : this.holds(step)
   }
 
   /** More pieces lie there than the step allows. */
@@ -233,8 +333,14 @@ export class StepChecks {
     return this.placed(step) > (check.type === 'range' ? check.max : Number(check.value))
   }
 
-  /** Steps that put something on such a thing, where it no longer lies as it was: something is gone, or too much. */
+  /** Steps whose result has to be there at the end and is not: something is gone, or too much. */
   undone(): Step[] {
+    const gone = this.#goneFromSurfaces()
+    return this.#steps.filter((step) => (this.stays(step) ? !this.isAsLeft(step) : gone.includes(step)))
+  }
+
+  /** The same for the steps that put something where only the right things may lie. */
+  #goneFromSurfaces(): Step[] {
     return [...this.#only].flatMap((surface) => {
       const units = this.units(surface)
       const space = units.reduce((sum, id) => sum + (this.#world.thing(id).holds?.capacity ?? 1), 0)

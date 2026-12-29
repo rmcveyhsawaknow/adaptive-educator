@@ -1,0 +1,349 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "plan-the-trip",
+  "minutes": 15,
+  "title": "Plan the trip",
+  "summary": "Plan buses, water and money for 612 people.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "math.place-value.divide-two-digits",
+    "math.measurement.convert-stories",
+    "math.place-value.multiply-columns",
+    "math.place-value.add-sub-large",
+    "math.place-value.round-decimals"
+  ],
+  "difficulty": 0.1,
+  "goal": "612 people go on a trip. Plan it, and put four cards on the trip plan. Buses: each bus has 48 seats. Each step on the seat line is one more bus. Move the marker to the first place with a seat for everyone. Put the card with the number of buses on the plan. Water: each person gets 500 mL. Show on the water mat how many liters that is. A flat is 100 L, a rod is 10 L, and a small cube is 1 L. A jug holds 18 L. Put the card with the number of jugs on the plan. Money: each bus costs \\$385. Multiply this by the number of buses. Put the two rows on the cost work sheet, and the total on the plan. The group has \\$8,000. Put the card with the money that is left on the plan, too. Last, fuel costs \\$3.879 a gallon. Round it to the nearest cent on the price line.",
+  "materials": [
+    {
+      "id": "seats",
+      "name": "Seat line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 720,
+        "step": 48,
+        "start": 0,
+        "label-every": 240
+      }
+    },
+    {
+      "id": "water",
+      "name": "Water mat",
+      "equipment": "mat",
+      "only": true
+    },
+    {
+      "id": "flat",
+      "name": "Flat, 100 L",
+      "equipment": "base-ten",
+      "values": {
+        "cubes": 100
+      },
+      "quantity": 4
+    },
+    {
+      "id": "rod",
+      "name": "Rod, 10 L",
+      "equipment": "base-ten",
+      "values": {
+        "cubes": 10
+      },
+      "quantity": 3
+    },
+    {
+      "id": "small",
+      "name": "Small cube, 1 L",
+      "equipment": "base-ten",
+      "values": {
+        "cubes": 1
+      },
+      "quantity": 7
+    },
+    {
+      "id": "slip",
+      "name": "Trip plan",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "sheet",
+      "name": "Cost work sheet",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "buses-12",
+      "name": "Card: 12 buses",
+      "equipment": "card"
+    },
+    {
+      "id": "buses-13",
+      "name": "Card: 13 buses",
+      "equipment": "card"
+    },
+    {
+      "id": "jugs-16",
+      "name": "Card: 16 jugs",
+      "equipment": "card"
+    },
+    {
+      "id": "jugs-17",
+      "name": "Card: 17 jugs",
+      "equipment": "card"
+    },
+    {
+      "id": "jugs-18",
+      "name": "Card: 18 jugs",
+      "equipment": "card"
+    },
+    {
+      "id": "row-385",
+      "name": "Card: row 385",
+      "equipment": "card"
+    },
+    {
+      "id": "row-1155",
+      "name": "Card: row 1,155",
+      "equipment": "card"
+    },
+    {
+      "id": "row-3850",
+      "name": "Card: row 3,850",
+      "equipment": "card"
+    },
+    {
+      "id": "total-1540",
+      "name": "Card: $1,540 in all",
+      "equipment": "card"
+    },
+    {
+      "id": "total-5005",
+      "name": "Card: $5,005 in all",
+      "equipment": "card"
+    },
+    {
+      "id": "left-2995",
+      "name": "Card: $2,995 left",
+      "equipment": "card"
+    },
+    {
+      "id": "left-3995",
+      "name": "Card: $3,995 left",
+      "equipment": "card"
+    },
+    {
+      "id": "price",
+      "name": "Price line",
+      "equipment": "number-line",
+      "values": {
+        "from": 3.8,
+        "to": 3.9,
+        "step": 0.01,
+        "start": 3.8,
+        "label-every": 0.05
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "buses",
+      "title": "Seats for everyone",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "find-seats",
+          "instruction": "612 people need a seat. Each bus has 48. Each step on the seat line is one more bus. Move the marker to the first place with a seat for everyone.",
+          "action": "set",
+          "target": "seats",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 624,
+            "max": 624
+          },
+          "hint": "5 buses have 240 seats. How many seats do 10 buses have?",
+          "feedback": "Everyone needs a seat, but there should be no empty bus. Compare the number with 612.",
+          "stays": true
+        },
+        {
+          "id": "put-buses",
+          "instruction": "How many buses is that? Put the right card on the trip plan.",
+          "action": "place",
+          "target": "buses-13",
+          "to": "slip",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "5 buses have 240 seats, and 10 buses have 480. How many steps come after 480?",
+          "feedback": "Count the steps on the seat line up to your marker. Does everyone have a seat? If a wrong card is on the plan, take it off.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "title": "Water for everyone",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "water-flats",
+          "instruction": "Each of the 612 people gets 500 mL of water. How many liters is that in all? Show it on the water mat. First put on the flats of 100 L.",
+          "action": "place",
+          "target": "flat",
+          "to": "water",
+          "check": {
+            "type": "range",
+            "property": "total",
+            "min": 300,
+            "max": 300
+          },
+          "hint": "500 mL is half a liter. How many people share one liter?",
+          "feedback": "2 people drink 1 liter. How many hundreds of liters do 612 people drink?"
+        },
+        {
+          "id": "water-cubes",
+          "instruction": "Now put on the liters that are still missing.",
+          "action": "place",
+          "target": "small",
+          "to": "water",
+          "check": {
+            "type": "range",
+            "property": "total",
+            "min": 306,
+            "max": 306
+          },
+          "hint": "Work out 612 ÷ 2. Which places are not 0?",
+          "feedback": "The mat should show half of 612. Look at the tens and the ones.",
+          "stays": true
+        },
+        {
+          "id": "put-jugs",
+          "instruction": "A jug holds 18 L. How many jugs hold all this water? Put the right card on the trip plan.",
+          "action": "place",
+          "target": "jugs-17",
+          "to": "slip",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "18 × 10 = 180. How many liters are left then?",
+          "feedback": "Multiply the number on your card by 18. Do you get the liters on the mat? If a wrong card is on the plan, take it off.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "What the buses cost",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "row-ones",
+          "instruction": "A bus costs \\$385. Work out 385 × 13. Put the row for the 3 on the cost work sheet.",
+          "action": "place",
+          "target": "row-1155",
+          "to": "sheet",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What is 385 × 3?",
+          "feedback": "One row is 385 × 3. The other row is for the 1 in 13. What is the 1 worth? If a wrong row is on the work sheet, take it off.",
+          "find": true
+        },
+        {
+          "id": "row-tens",
+          "instruction": "Put the row for the 1 in 13 on the cost work sheet.",
+          "action": "place",
+          "target": "row-3850",
+          "to": "sheet",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The 1 in 13 stands for 10.",
+          "feedback": "One row is 385 × 3. The other row is for the 1 in 13. What is the 1 worth? If a wrong row is on the work sheet, take it off.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "title": "The money",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-total",
+          "instruction": "Add the two rows. Put the card with the cost of all the buses on the trip plan.",
+          "action": "place",
+          "target": "total-5005",
+          "to": "slip",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Add the ones first, then the tens.",
+          "feedback": "Add 1,155 and 3,850. Write ones under ones. If a wrong card is on the plan, take it off.",
+          "find": true
+        },
+        {
+          "id": "put-left",
+          "instruction": "The group has \\$8,000. How much is left after the buses are paid? Put the card on the trip plan.",
+          "action": "place",
+          "target": "left-2995",
+          "to": "slip",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Take away 5,000 first. Then take away 5 more.",
+          "feedback": "Add the money on your card to 5,005. Do you get 8,000? If a wrong card is on the plan, take it off.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "fuel",
+      "title": "The price of fuel",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "round-price",
+          "instruction": "A gallon of fuel costs \\$3.879. Round it to the nearest cent. Move the marker on the price line.",
+          "action": "set",
+          "target": "price",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 3.879,
+            "max": 3.881
+          },
+          "hint": "A cent is a hundredth of a dollar. Look at the digit after the 7.",
+          "feedback": "3.879 lies between 3.87 and 3.88. Which one is nearer?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 15,
+    "passScore": 0.7
+  }
+}

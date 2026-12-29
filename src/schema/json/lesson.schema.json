@@ -84,7 +84,9 @@
         "test-hall",
         "research-lab",
         "grid-control",
-        "cleanroom"
+        "cleanroom",
+        "clinic",
+        "hydro-station"
       ]
     },
     "__schema9": {
@@ -216,7 +218,7 @@
             "sources": { "$ref": "#/definitions/__schema11" },
             "type": { "$ref": "#/definitions/__schema24" },
             "item": { "$ref": "#/definitions/__schema25" },
-            "others": { "$ref": "#/definitions/__schema91" }
+            "others": { "$ref": "#/definitions/__schema98" }
           },
           "required": ["id", "type", "item"],
           "additionalProperties": false,
@@ -608,8 +610,8 @@
         "goal": { "$ref": "#/definitions/__schema3" },
         "materials": { "$ref": "#/definitions/__schema63" },
         "stages": { "$ref": "#/definitions/__schema68" },
-        "hazards": { "$ref": "#/definitions/__schema84" },
-        "type": { "$ref": "#/definitions/__schema90" }
+        "hazards": { "$ref": "#/definitions/__schema88" },
+        "type": { "$ref": "#/definitions/__schema97" }
       },
       "required": [
         "id",
@@ -718,6 +720,22 @@
         "find": {
           "description": "Finding the right thing is the task, so the room never points at the target",
           "allOf": [{ "$ref": "#/definitions/__schema83" }]
+        },
+        "also": {
+          "description": "Other things that are right as well when a look finds the target, such as the trees in a park",
+          "allOf": [{ "$ref": "#/definitions/__schema84" }]
+        },
+        "stays": {
+          "description": "What the step put in place, put on, switched or set has to be so at the end, too, such as the number of counters in a box or a breaker that is off. With until, what it showed has to count at the end. What is set on a bar chart, a graph board, a tile grid, a grid board, a row, a timeline or a gallery wall stays by itself, unless a later step changes it or this is false",
+          "allOf": [{ "$ref": "#/definitions/__schema85" }]
+        },
+        "until": {
+          "description": "What the step showed counts only until one of these things is changed, such as a zero test until the breaker is switched. For measure, inspect and use. It works together with stays, or with a require-before hazard that asks for the step",
+          "allOf": [{ "$ref": "#/definitions/__schema86" }]
+        },
+        "critical": {
+          "description": "Only in a practical task of an assessment. Without this step the assessment is not passed, whatever the points",
+          "allOf": [{ "$ref": "#/definitions/__schema87" }]
         }
       },
       "required": ["id", "instruction", "action", "target", "check"],
@@ -788,8 +806,12 @@
       "additionalProperties": false
     },
     "__schema83": { "type": "boolean" },
-    "__schema84": { "type": "array", "items": { "$ref": "#/definitions/__schema85" } },
-    "__schema85": {
+    "__schema84": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema1" } },
+    "__schema85": { "type": "boolean" },
+    "__schema86": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema1" } },
+    "__schema87": { "type": "boolean" },
+    "__schema88": { "type": "array", "items": { "$ref": "#/definitions/__schema89" } },
+    "__schema89": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema1" },
@@ -799,15 +821,20 @@
           "description": "Why it is dangerous and what to do instead",
           "allOf": [{ "$ref": "#/definitions/__schema3" }]
         },
+        "critical": {
+          "description": "Only in a practical task of an assessment. Whom this danger stops does not pass the assessment, whatever the points",
+          "allOf": [{ "$ref": "#/definitions/__schema90" }]
+        },
         "sources": { "$ref": "#/definitions/__schema11" },
         "rule": {
           "oneOf": [
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema86" },
+                "type": { "$ref": "#/definitions/__schema91" },
                 "step": { "$ref": "#/definitions/__schema1" },
-                "before": { "$ref": "#/definitions/__schema1" }
+                "before": { "$ref": "#/definitions/__schema1" },
+                "exact": { "$ref": "#/definitions/__schema92" }
               },
               "required": ["type", "step", "before"],
               "additionalProperties": false,
@@ -816,7 +843,7 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema87" },
+                "type": { "$ref": "#/definitions/__schema94" },
                 "action": { "$ref": "#/definitions/__schema71" },
                 "target": { "$ref": "#/definitions/__schema1" }
               },
@@ -827,10 +854,10 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema88" },
+                "type": { "$ref": "#/definitions/__schema95" },
                 "target": { "$ref": "#/definitions/__schema1" },
                 "property": { "$ref": "#/definitions/__schema1" },
-                "max": { "$ref": "#/definitions/__schema89" }
+                "max": { "$ref": "#/definitions/__schema96" }
               },
               "required": ["type", "target", "property", "max"],
               "additionalProperties": false,
@@ -842,21 +869,27 @@
       "required": ["id", "name", "severity", "teaching", "rule"],
       "additionalProperties": false
     },
-    "__schema86": { "type": "string", "const": "require-before" },
-    "__schema87": { "type": "string", "const": "forbid" },
-    "__schema88": { "type": "string", "const": "limit" },
-    "__schema89": { "type": "number" },
-    "__schema90": { "type": "string", "const": "task" },
-    "__schema91": {
-      "description": "Items the app may use in place of `item`: on the same skills but easier or harder, or on a prerequisite. See docs/adaptive/lessons.md",
-      "allOf": [{ "$ref": "#/definitions/__schema92" }]
-    },
+    "__schema90": { "type": "boolean" },
+    "__schema91": { "type": "string", "const": "require-before" },
     "__schema92": {
+      "description": "Only a value that meets the check of the step in before counts, such as opening a switch and not closing it. For a set step with a check",
+      "allOf": [{ "$ref": "#/definitions/__schema93" }]
+    },
+    "__schema93": { "type": "boolean" },
+    "__schema94": { "type": "string", "const": "forbid" },
+    "__schema95": { "type": "string", "const": "limit" },
+    "__schema96": { "type": "number" },
+    "__schema97": { "type": "string", "const": "task" },
+    "__schema98": {
+      "description": "Items the app may use in place of `item`: on the same skills but easier or harder, or on a prerequisite. See docs/adaptive/lessons.md",
+      "allOf": [{ "$ref": "#/definitions/__schema99" }]
+    },
+    "__schema99": {
       "minItems": 1,
       "maxItems": 20,
       "type": "array",
-      "items": { "$ref": "#/definitions/__schema93" }
+      "items": { "$ref": "#/definitions/__schema100" }
     },
-    "__schema93": { "allOf": [{ "$ref": "#/definitions/__schema25" }] }
+    "__schema100": { "allOf": [{ "$ref": "#/definitions/__schema25" }] }
   }
 }

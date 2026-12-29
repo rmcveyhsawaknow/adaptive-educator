@@ -20,7 +20,7 @@ The shell (`src/app/shell.ts`) opens the store, follows the address, and draws t
 | `#fields`, `#fields=<field>`, `#fields=industry.<industry>` | Fields and industries, or one of them. The view is never in the address |
 | `#settings` | Settings |
 | `#settings=offline` | Use it offline: save courses on the device |
-| `#settings=states` | State standards and tests. The chosen state is never in the address |
+| `#settings=states` | How our courses fit your state: standards, coverage and tests. The chosen state is never in the address |
 | `#settings=accessibility` | What works for whom, and what does not yet |
 | `#settings=data` | My data: save, reset or erase a learner |
 | `#kit`                                                  | The component gallery, outside the shell |
@@ -72,4 +72,4 @@ Three files are made by the build: `index.json` with all courses, `fields.json` 
 
 `context.content` reads course data (`src/app/content.ts`). `scripts/content-files.ts` puts the files of `content/` into the build and writes an index of the courses. A build has published courses only. `npm run dev` also shows drafts.
 
-A published course brings its source links into the build. Add each new host to `links` in `scripts/outbound-hosts.json`, as [privacy.md](privacy.md) describes.
+A published course brings its source links into the build. Add each new host to `scripts/outbound-hosts/<course-id>.json`, as [privacy.md](privacy.md) describes.

@@ -10,7 +10,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["math.measurement.angles", "math.geometry.classify-shapes", "math.geometry.coordinate-plane"],
   "difficulty": -0.3,
-  "goal": "First, use the two clocks. The minute hand stays on the 12. Turn the hour hand to a number from 1 to 5. On Clock 1, the hands make a right angle. On Clock 2, they make an angle of 150 degrees. Look closely at both clocks when you are done. Next, sort the cards with the angles of triangles. Put the right one on the chart “Right triangle”. Put the obtuse one on the chart “Obtuse triangle”. Last, mark a garden on the grid. It is a rectangle. Corner A is at (2, 3), and corner B is at (8, 3). Move corner C to the point that is 4 steps above B. Then move corner D, so that the garden is a rectangle.",
+  "goal": "First, use the two clocks. The minute hand stays on the 12. Turn the hour hand to a number from 1 to 5. On Clock 1, the hands make a right angle. On Clock 2, they make an angle of 150 degrees. Look closely at both clocks when you are done. Next, sort the cards with the angles of triangles. Put the right one on the chart “Right triangle”. Put the obtuse one on the chart “Obtuse triangle”. Then mark a garden on the grid. It is a rectangle. Corner A is at (2, 3), and corner B is at (8, 3). Move corner C to the point that is 4 steps above B. Then move corner D, so that the garden is a rectangle. A and B stay in place. Last, look closely at the garden grid.",
   "materials": [
     {
       "id": "clock-1",
@@ -94,7 +94,8 @@
             "max": 3
           },
           "hint": "From one number to the next is 30 degrees. How many times does 30 fit into 90?",
-          "feedback": "On Clock 1, the hands should make 90 degrees. Count 30 degrees for each number from the 12 on."
+          "feedback": "On Clock 1, the hands should make 90 degrees. Count 30 degrees for each number from the 12 on.",
+          "stays": true
         },
         {
           "id": "wide-hour",
@@ -108,7 +109,8 @@
             "max": 5
           },
           "hint": "How many times does 30 fit into 150?",
-          "feedback": "On Clock 2, the hands should make 150 degrees. Count 30 degrees for each number from the 12 on."
+          "feedback": "On Clock 2, the hands should make 150 degrees. Count 30 degrees for each number from the 12 on.",
+          "stays": true
         },
         {
           "id": "look-1",
@@ -141,7 +143,9 @@
               },
               "feedback": "Clock 1 does not show a right angle yet. The minute hand must be on the 12."
             }
-          ]
+          ],
+          "until": ["clock-1"],
+          "stays": true
         },
         {
           "id": "look-2",
@@ -174,7 +178,9 @@
               },
               "feedback": "Clock 2 does not show 150 degrees yet. The minute hand must be on the 12."
             }
-          ]
+          ],
+          "until": ["clock-2"],
+          "stays": true
         }
       ]
     },
@@ -275,6 +281,99 @@
           },
           "hint": "D is as high as C.",
           "feedback": "In a rectangle, corner D is as high as corner C."
+        }
+      ]
+    },
+    {
+      "id": "garden-look",
+      "title": "Look at the garden",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "look-garden",
+          "instruction": "Look closely at the garden grid. Are A and B still in place, and is the garden a rectangle?",
+          "action": "inspect",
+          "target": "garden",
+          "check": {
+            "type": "range",
+            "property": "y4",
+            "min": 7,
+            "max": 7
+          },
+          "hint": "A is at (2, 3), and B is at (8, 3). C and D are 4 steps above them.",
+          "feedback": "In a rectangle, corner D is as high as corner C.",
+          "given": [
+            {
+              "target": "garden",
+              "check": {
+                "type": "range",
+                "property": "x1",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "Corner A should be at (2, 3). Put it back."
+            },
+            {
+              "target": "garden",
+              "check": {
+                "type": "range",
+                "property": "y1",
+                "min": 3,
+                "max": 3
+              },
+              "feedback": "Corner A should be at (2, 3). Put it back."
+            },
+            {
+              "target": "garden",
+              "check": {
+                "type": "range",
+                "property": "x2",
+                "min": 8,
+                "max": 8
+              },
+              "feedback": "Corner B should be at (8, 3). Put it back."
+            },
+            {
+              "target": "garden",
+              "check": {
+                "type": "range",
+                "property": "y2",
+                "min": 3,
+                "max": 3
+              },
+              "feedback": "Corner B should be at (8, 3). Put it back."
+            },
+            {
+              "target": "garden",
+              "check": {
+                "type": "range",
+                "property": "x3",
+                "min": 8,
+                "max": 8
+              },
+              "feedback": "Corner C must be 4 steps right above corner B."
+            },
+            {
+              "target": "garden",
+              "check": {
+                "type": "range",
+                "property": "y3",
+                "min": 7,
+                "max": 7
+              },
+              "feedback": "Corner C must be 4 steps right above corner B."
+            },
+            {
+              "target": "garden",
+              "check": {
+                "type": "range",
+                "property": "x4",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "In a rectangle, corner D is right above corner A."
+            }
+          ]
         }
       ]
     }

@@ -1,6 +1,7 @@
 import { readContentFolder } from '../../scripts/content-files'
 import { letterOf } from '../../src/env/equipment/arranging'
 import type { World } from '../../src/env/interaction/world'
+import { StepChecks } from '../../src/env/procedure/checks'
 import { ProcedureSession } from '../../src/env/procedure/session'
 import { TaskSession } from '../../src/env/procedure/task'
 import { openWorld, placeFor, roomFor } from '../../src/env/registry'
@@ -19,6 +20,9 @@ export const { library } = validateContent(readContentFolder('content'))
  */
 export const NOT_SIMULATED: Record<string, string[]> = {}
 
+/** What keeps the heat in a beaker of the science lab. */
+const COVERS_OF_A_BEAKER = new Set(['beaker-lid', 'foam-wrap', 'wool-wrap', 'foil-wrap'])
+
 /** A program for each step that asks for one. The check looks at what the robot does, so others are right as well. */
 export const PROGRAMS: Record<string, string> = {
   'see-bug': 'forward right forward',
@@ -33,6 +37,12 @@ export const PROGRAMS: Record<string, string> = {
   'run-wall-way': 'repeat-until-goal forward if-wall left end end',
   'run-short-way': 'repeat:2 forward end left repeat:4 forward end',
   'task-robot': 'repeat-until-goal forward if-gem pick-up end end',
+  // The cart robot of Build it together. The first one of each pair has the mistake.
+  'run-team': 'repeat:3 forward end right repeat:3 forward end',
+  'fix-team': 'repeat:2 forward end right repeat:3 forward end',
+  'get-box': 'repeat:2 forward if-gem pick-up end end right repeat:3 forward end',
+  't-run': 'repeat:4 forward end left repeat:3 forward end',
+  't-fix': 'repeat:4 forward end right repeat:3 forward end',
 }
 
 /** Clears a program board and lays a program such as "repeat:4 forward end". */
@@ -126,7 +136,8 @@ function layRow(world: World, row: string, check: ProcedureStep['check']) {
     const place = world.placeOf(id)
     return place.at === 'on' && place.id === row
   }
-  for (const { id } of world.things.filter(({ id }) => onRow(id))) {
+  const lay = world.things.filter(({ id }) => onRow(id))
+  for (const { id } of lay) {
     take(id)
     world.perform(`put-back:${id}`)
   }
@@ -140,7 +151,10 @@ function layRow(world: World, row: string, check: ProcedureStep['check']) {
       ? Array<string>(Number(value)).fill('')
       : `${value}`.split(property === 'spells' ? '' : '-')
   for (const part of wanted) {
-    const next = fits.find(
+    // The kind that lay here comes first, and what lies on another row stays there.
+    const free = fits.filter(({ id }) => world.placeOf(id).at !== 'on')
+    const alike = free.filter(({ equipment }) => lay.some((piece) => piece.equipment === equipment))
+    const next = [...alike, ...free, ...fits].find(
       ({ id, equipment, values, material }) =>
         !onRow(id) &&
         (part === '' ||
@@ -207,6 +221,23 @@ const ROOM_7_BY_5: [number, number][] = [
 export const CORNERS: Record<string, [number, number][]> = {
   'draw-area': ROOM_7_BY_5,
   'draw-walls': ROOM_7_BY_5,
+  'frame-draw': [
+    [0, 0],
+    [6, 0],
+    [3, 4],
+  ],
+}
+
+/** The setting that brings a reading of a graph to its value, by step. */
+const SETTINGS: Record<string, Record<string, number>> = {
+  'trend-start': { start: 3 },
+  'six-clips': { current: 1.5 },
+  // The grid board and the relay panel of "A day at the control desk": plants in MW, and the time dial of relay A.
+  'hold-60': { hydro: 300, steam: 400, gas: 240 },
+  'hold-n1': { hydro: 240, steam: 300, gas: 400 },
+  'no-overload': { hydro: 200 },
+  'freq-again': { hydro: 200, steam: 250, gas: 400 },
+  'a-margin': { 'dial-a': 0.2 },
 }
 
 /** Moves the points of a graph board, one after the other. */
@@ -243,9 +274,33 @@ export function doStep(world: World, session: ProcedureSession, step: ProcedureS
     if (session.step?.id === step.id) session.check()
     return
   }
+  // Where a message is, or which way it takes, follows from the cables and from how far it is.
+  if (
+    action === 'set' &&
+    world.thing(target).equipment === 'network-board' &&
+    check.type === 'equals' &&
+    ['path', 'at'].includes(check.property)
+  ) {
+    const fits = () => world.value(target, check.property) === check.value
+    const cut = (cable: string) =>
+      world
+        .actionsFor(target)
+        .find(({ deed }) => deed.action === 'set' && deed.property === cable && deed.value === 'cut')
+    // The message takes the quickest way, so the way before the right one is closed first.
+    if (check.property === 'path')
+      for (const cable of ['home-north', 'south-east']) {
+        const next = fits() ? undefined : cut(cable)
+        if (next) world.perform(next.id)
+      }
+    if (check.property === 'at') for (let hop = 0; hop <= 5 && !fits(); hop++) world.set(target, 'hop', hop)
+    if (session.step?.id === step.id) session.check()
+    return
+  }
   if (action === 'set') {
     const value = check.type === 'range' ? (check.min + check.max) / 2 : 'value' in check ? check.value : ''
     if (CORNERS[step.id]) drawCorners(world, target, CORNERS[step.id]!)
+    else if (SETTINGS[step.id])
+      for (const [property, at] of Object.entries(SETTINGS[step.id]!)) world.set(target, property, at)
     else if (typeof value === 'number' && 'property' in check) {
       const { controls = [] } = world.thing(target)
       if (controls.some(({ property }) => property === check.property))
@@ -276,6 +331,24 @@ export function doStep(world: World, session: ProcedureSession, step: ProcedureS
     if (session.step?.id === step.id) session.check()
     return
   }
+  // A corner that a lab makes crooked is tapped until it is square.
+  if (
+    action === 'measure' &&
+    check.type === 'range' &&
+    check.property === 'angle' &&
+    world.thing(target).values?.['joint-angle'] !== undefined &&
+    world.value(target, 'angle') !== 90
+  ) {
+    const hammer = world.things.find(({ equipment }) => equipment === 'hammer')!.id
+    if (world.held !== hammer) {
+      if (world.held) world.perform(`put-back:${world.held}`)
+      world.pointAt(hammer)
+      world.perform(`pick-up:${hammer}`)
+    }
+    world.pointAt(target)
+    const tap = world.actionsFor(target).find(({ deed }) => deed.with === hammer)
+    if (tap) world.perform(tap.id)
+  }
   // Where the pencil draws is set on the board first.
   if (action === 'mark' && check.type === 'range')
     world.set(target, check.property, (check.min + check.max) / 2)
@@ -292,6 +365,23 @@ export function doStep(world: World, session: ProcedureSession, step: ProcedureS
       if (!pour) return `nobody can fill ${target} now`
       world.perform(pour.id)
     }
+  // A lid or a wrap goes on a beaker at the bench, and comes off before the beaker goes on the hot plate.
+  if (action === 'place' && to && !COVERS_OF_A_BEAKER.has(world.thing(target).equipment ?? '')) {
+    if (world.thing(to).equipment === 'hot-plate')
+      for (const { id, equipment } of world.things) {
+        const cover = world.placeOf(id)
+        if (!COVERS_OF_A_BEAKER.has(equipment ?? '') || cover.at !== 'on' || cover.id !== target) continue
+        if (world.held) world.perform(`put-back:${world.held}`)
+        world.perform(`pick-up:${id}`)
+      }
+  } else if (action === 'place' && to) {
+    const under = world.placeOf(to)
+    if (under.at === 'on' && world.thing(under.id).equipment === 'hot-plate') {
+      if (world.held) world.perform(`put-back:${world.held}`)
+      world.perform(`pick-up:${to}`)
+      world.perform(`put-back:${to}`)
+    }
+  }
   // The balance holds one thing, so what was weighed before comes off first.
   if (action === 'place' && to && world.thing(to).equipment === 'balance') {
     const last = world.things.find(({ id }) => {
@@ -305,7 +395,12 @@ export function doStep(world: World, session: ProcedureSession, step: ProcedureS
   }
   // How much water ends at the right temperature is found by trying, always for two minutes on the plate.
   // One pour alone gets so hot that the beaker needs gloves.
-  if (action === 'measure' && check.type === 'range' && check.property === 'temperature')
+  if (
+    action === 'measure' &&
+    check.type === 'range' &&
+    check.property === 'temperature' &&
+    world.things.some(({ equipment }) => equipment === 'hot-plate')
+  )
     for (let pours = 2; pours <= 5 && !inRange(world.value(target, 'temperature')); pours++) {
       const find = (equipment: string) => world.things.find((thing) => thing.equipment === equipment)!.id
       const work = (thing: string, act: string, held: string) => {
@@ -366,12 +461,53 @@ export function studyIn(materials: Lab['materials']): StudyRequest | undefined {
   return shown && model && { id: shown.id, name: shown.name, model, media: (file) => file }
 }
 
-/** Plays a lab or a practical task from start to end, by its steps. Returns everything that went wrong. */
+/** Sets what a step has set to something wrong. Returns how to put it right again. */
+function slip(world: World, { target, check }: ProcedureStep): () => void {
+  const { controls = [], equipment } = world.thing(target)
+  if (['row', 'timeline', 'gallery-wall'].includes(equipment ?? '')) {
+    const card = world.things.find(({ id }) => {
+      const place = world.placeOf(id)
+      return place.at === 'on' && place.id === target
+    })!.id
+    world.pointAt(target)
+    if (world.held) world.perform(`put-back:${world.held}`)
+    world.perform(`pick-up:${card}`)
+    world.perform(`put-back:${card}`)
+    return () => {
+      world.pointAt(target)
+      if (equipment !== 'gallery-wall' || ('property' in check && check.property === 'order'))
+        layRow(world, target, check)
+      else hangBalanced(world, target)
+    }
+  }
+  const property = 'property' in check ? check.property : ''
+  const numbers = controls.filter((control) => control.type === 'number')
+  const own = numbers.filter((control) => control.property === property)
+  const before = world.value(target, property)
+  const set = (name: string, value: number) => {
+    world.pointAt(target)
+    world.set(target, name, value)
+  }
+  // An area, for example, follows from several settings, and not every one of them is free.
+  for (const control of own.length ? own : numbers) {
+    const right = world.value(target, control.property) as number
+    set(control.property, right === control.min ? control.max : control.min)
+    if (world.value(target, property) !== before) return () => set(control.property, right)
+    set(control.property, right)
+  }
+  throw new Error(`nothing changes ${property} of ${target}`)
+}
+
+/**
+ * Plays a lab or a practical task from start to end, by its steps. Returns everything that went wrong. After the step
+ * `slipAfter`, the learner changes what it has set by mistake, just before the last step.
+ */
 export async function play(
   course: Pick<Course, 'id' | 'environment'>,
   lab: Pick<Lab, 'goal' | 'materials' | 'stages' | 'hazards'>,
   place: Lab['place'],
   space: 'shared' | 'private',
+  slipAfter?: string,
 ) {
   const journey = library.journeys.get(place?.journey ?? course.environment.journey ?? '')
   const { environment, ...request } = placeFor(
@@ -403,6 +539,12 @@ export async function play(
   const task = new TaskSession(world, { procedure: { ...lab, stages } })
   session.begin()
   const asked = lab.stages.flatMap(({ steps }) => steps)
+  // What is drawn has to be right at the end, although no step says so.
+  const checks = new StepChecks(world, asked)
+  const drawn = asked.filter((step) => step.stays === undefined && checks.stays(step)).map(({ id }) => id)
+  const slipped = asked.find(({ id }) => id === slipAfter)
+  let putRight = () => {}
+  let isOver = false
   for (const [index, step] of stages.flatMap(({ steps }) => steps).entries()) {
     const problem = doStep(world, session, step, piecesOf(lab.materials, step.target))
     const { check } = asked[index]!
@@ -411,9 +553,35 @@ export async function play(
     else if (problem || !session.isDone(step.id))
       problems.push(`${step.id}: ${problem ?? session.feedback?.text ?? 'not done'}`)
     if (problems.length) break
+    if (!slipped || index !== Math.max(asked.indexOf(slipped), asked.length - 2)) continue
+    // The Check of the last step ends a lab. A task goes on until the learner hands it in.
+    isOver = session.result !== undefined
+    putRight = slip(world, slipped)
+  }
+  if (slipped) {
+    const passed = () => session.result?.passed === true
+    // A look at the same drawing can be the last step, and notices it as well. Otherwise the step opens again.
+    const last = asked.at(-1)!
+    const isSeen = problems.length > 0 && last.action === 'inspect' && last.target === slipped.target
+    const isOpen = !problems.length && !passed() && !session.isDone(slipped.id)
+    const noticed = (isOver || isSeen || isOpen) && !task.passed.includes(slipped.id)
+    if (!problems.length && !isOver) {
+      putRight()
+      // A look that the slip has undone has to be taken again.
+      for (const step of stages.flatMap(({ steps }) => steps))
+        if (step.until && step.stays && !session.isDone(step.id))
+          doStep(world, session, step, piecesOf(lab.materials, step.target))
+      session.check()
+      // A look that counts only until the drawing is changed has to be taken again.
+      for (const step of asked)
+        if (step.until && !session.isDone(step.id))
+          doStep(world, session, step, piecesOf(lab.materials, step.target))
+      if (!passed()) problems.push('does not end after it was put right')
+    }
+    return { problems, missing, passed: task.passed, drawn, noticed }
   }
   if (!problems.length && !(session.result?.accuracy === 1 && session.result.safety === 1))
     problems.push(`ends with ${JSON.stringify(session.result)}`)
   // What an assessment would count, which gives no hints and takes a setting only once the learner goes on.
-  return { problems, missing, passed: task.passed }
+  return { problems, missing, passed: task.passed, drawn, noticed: false }
 }

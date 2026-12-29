@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "the-fish-count",
-  "minutes": 20,
+  "minutes": 26,
   "title": "The fish count",
   "summary": "Use samples, chances and a trend line to learn about the fish in a lake.",
   "place": {
@@ -15,7 +15,7 @@
     "math.data.scatter-plots"
   ],
   "difficulty": 1.1,
-  "goal": "A team looks after a lake. It catches fish at random, measures them and lets them go. All numbers in this lab are made up. Work from 1 to 5. A number line from 0 to 300 lies on the desk. Set each answer, press Check, and then go on to the next one.\n\n1. The team takes three random samples of 20 fish. They hold 7, 9 and 8 trout. Show this on the bar chart “Trout”: bar 1 is the first sample, bar 2 the second and bar 3 the third. What percent of all 60 fish are trout?\n2. The lake has about 600 fish. About how many of them are trout?\n3. Seven trout weigh 12, 9, 30, 11, 14, 10 and 13 ounces. One of them is an outlier. What is the median, in ounces? What is the interquartile range, in ounces?\n4. The team now uses these probabilities for one fish: trout 0.40, perch 0.35, bass 0.20 and pike 0.05. Four cards show events. Put each card on the chart “Less than ¼” or on the chart “More than ½”.\n5. The graph “Age and length” shows six perch. The age in years goes across, and the length in inches goes up. Lay a trend line through the middle of the dots. On average, the dots should be less than 1 inch away from it. Another team found the trend line y = 2x + 3. Which length does *that* line predict for 7 years?",
+  "goal": "A team looks after a lake. It catches fish at random, measures them and lets them go. All numbers in this lab are made up. Work from 1 to 7. A number line from 0 to 300 lies on the desk. Set each answer, press Check, and then go on to the next one.\n\n1. The team takes three random samples of 20 fish. They hold 7, 9 and 8 trout. Show this on the bar chart “Trout”: bar 1 is the first sample, bar 2 the second and bar 3 the third. What percent of all 60 fish are trout?\n2. The lake has about 600 fish. About how many of them are trout?\n3. Seven trout weigh 12, 9, 30, 11, 14, 10 and 13 ounces. One of them is an outlier. What is the median, in ounces? What is the interquartile range, in ounces? Leave the median out of both halves.\n4. The team now uses these probabilities for one fish: trout 0.40, perch 0.35, bass 0.20 and pike 0.05. Four cards show events. Put each card on the chart “Less than ¼” or on the chart “More than ½”.\n5. The graph “Age and length” shows six perch. The age in years goes across, and the length in inches goes up. Lay a trend line through the middle of the dots, with about as many dots above it as below, and as close to all the dots as you can. Another team found the trend line y = 2x + 3. Which length does *that* line predict for 7 years?\n6. Twelve bass are 8, 13, 11, 4, 16, 9, 12, 14, 7, 11, 18 and 10 inches long. Make a histogram on the bar chart “Bass”. Bar 1 is for 0 to 4 inches, bar 2 for 5 to 9, bar 3 for 10 to 14, and bar 4 for 15 to 19.\n7. Make a scatter plot of three bass on the graph “Bass by age”. The age in years goes across, and the length in inches goes up. Put A on 2 years and 7 inches, B on 4 years and 11 inches, and C on 6 years and 16 inches.",
   "materials": [
     {
       "id": "graph",
@@ -50,6 +50,28 @@
         "bars": 3,
         "most": 20,
         "step": 1
+      }
+    },
+    {
+      "id": "lengths",
+      "name": "Bass",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 4,
+        "most": 10,
+        "step": 1
+      }
+    },
+    {
+      "id": "bass",
+      "name": "Bass by age",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 10,
+        "y-from": 0,
+        "y-to": 20,
+        "points": 3
       }
     },
     {
@@ -190,7 +212,7 @@
         },
         {
           "id": "iqr",
-          "instruction": "What is the interquartile range of the seven weights, in ounces? Show it on the number line.",
+          "instruction": "What is the interquartile range of the seven weights, in ounces? Leave the median out of both halves. Show it on the number line.",
           "action": "set",
           "target": "line",
           "check": {
@@ -284,38 +306,24 @@
             "type": "range",
             "property": "slope",
             "min": 1.5,
-            "max": 2.5
+            "max": 2
           },
           "hint": "How much longer is a perch after one more year, about?",
-          "feedback": "From 1 year to 6 years, the length goes from 5 to 15 inches. About how much is that for one year?"
+          "feedback": "From 1 year to 6 years, the length goes from 5 to 15 inches. That is 10 inches in 5 years. How much is it for one year?"
         },
         {
           "id": "trend-start",
-          "instruction": "Now set where the line starts. About as many dots should lie above it as below.",
+          "instruction": "Now set where the line starts. It should go through the middle of the dots, with about as many of them above it as below.",
           "action": "set",
-          "target": "graph",
-          "check": {
-            "type": "range",
-            "property": "start",
-            "min": 1,
-            "max": 5
-          },
-          "hint": "Go back one year from the first dot.",
-          "feedback": "Look at the first dot: 5 inches at 1 year. Where would the line be at 0 years?"
-        },
-        {
-          "id": "trend-check",
-          "instruction": "Look at your line. The page tells how far the dots are from it on average. This should be less than 1 inch. If not, change the slope or the start.",
-          "action": "inspect",
           "target": "graph",
           "check": {
             "type": "range",
             "property": "miss",
             "min": 0,
-            "max": 0.95
+            "max": 0.8
           },
-          "hint": "Are most of the dots above the line, or below it?",
-          "feedback": "The line is still too far from the dots. Move it up or down, or change the slope."
+          "hint": "Read how many dots lie above the line, and how many below it.",
+          "feedback": "The line does not go through the middle of the dots. Are more dots above it, or below it? Move the start that way."
         },
         {
           "id": "predict",
@@ -331,6 +339,150 @@
           "feedback": "First multiply 7 by the slope. Then add the start."
         }
       ]
+    },
+    {
+      "id": "histogram",
+      "title": "Make a histogram",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "bass-bar-1",
+          "instruction": "Twelve bass are 8, 13, 11, 4, 16, 9, 12, 14, 7, 11, 18 and 10 inches long. Make a histogram on the bar chart “Bass”. Bar 1 is for 0 to 4 inches. How many bass are in this group? Set the bar.",
+          "action": "set",
+          "target": "lengths",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 1
+          },
+          "hint": "Go through the list, and count the lengths from 0 to 4.",
+          "feedback": "Go through the list once more. How many lengths are from 0 to 4 inches? All four bars together make 12."
+        },
+        {
+          "id": "bass-bar-2",
+          "instruction": "Bar 2 is for 5 to 9 inches. How many bass are in this group? Set the bar.",
+          "action": "set",
+          "target": "lengths",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 3
+          },
+          "hint": "Go through the list, and count the lengths from 5 to 9.",
+          "feedback": "Go through the list once more. How many lengths are from 5 to 9 inches? All four bars together make 12."
+        },
+        {
+          "id": "bass-bar-3",
+          "instruction": "Bar 3 is for 10 to 14 inches. How many bass are in this group? Set the bar.",
+          "action": "set",
+          "target": "lengths",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 6
+          },
+          "hint": "Go through the list, and count the lengths from 10 to 14.",
+          "feedback": "Go through the list once more. How many lengths are from 10 to 14 inches? All four bars together make 12."
+        },
+        {
+          "id": "bass-bar-4",
+          "instruction": "Bar 4 is for 15 to 19 inches. How many bass are in this group? Set the bar.",
+          "action": "set",
+          "target": "lengths",
+          "check": {
+            "type": "equals",
+            "property": "bar-4",
+            "value": 2
+          },
+          "hint": "Go through the list, and count the lengths from 15 to 19.",
+          "feedback": "Go through the list once more. How many lengths are from 15 to 19 inches? All four bars together make 12."
+        }
+      ]
+    },
+    {
+      "id": "scatter",
+      "title": "Make a scatter plot",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "bass-a-x",
+          "instruction": "Make a scatter plot of three bass on the graph “Bass by age”. The age goes across, and the length goes up. Put point A on 2 years and 7 inches. First set how far across.",
+          "action": "set",
+          "target": "bass",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 2
+          },
+          "hint": "The age tells how far across.",
+          "feedback": "The age goes across. Read the years once more."
+        },
+        {
+          "id": "bass-a-y",
+          "instruction": "Now set how far up point A is.",
+          "action": "set",
+          "target": "bass",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 7
+          },
+          "hint": "The length tells how far up.",
+          "feedback": "The length goes up. Read the inches once more."
+        },
+        {
+          "id": "bass-b-x",
+          "instruction": "Put point B on 4 years and 11 inches. First set how far across.",
+          "action": "set",
+          "target": "bass",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 4
+          },
+          "hint": "The age tells how far across.",
+          "feedback": "The age goes across. Read the years once more."
+        },
+        {
+          "id": "bass-b-y",
+          "instruction": "Now set how far up point B is.",
+          "action": "set",
+          "target": "bass",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": 11
+          },
+          "hint": "The length tells how far up.",
+          "feedback": "The length goes up. Read the inches once more."
+        },
+        {
+          "id": "bass-c-x",
+          "instruction": "Put point C on 6 years and 16 inches. First set how far across.",
+          "action": "set",
+          "target": "bass",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 6
+          },
+          "hint": "The age tells how far across.",
+          "feedback": "The age goes across. Read the years once more."
+        },
+        {
+          "id": "bass-c-y",
+          "instruction": "Now set how far up point C is.",
+          "action": "set",
+          "target": "bass",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": 16
+          },
+          "hint": "The length tells how far up.",
+          "feedback": "The length goes up. Read the inches once more."
+        }
+      ]
     }
   ],
   "hazards": [],
@@ -341,7 +493,7 @@
       "safety": 0,
       "time": 0
     },
-    "targetMinutes": 20,
+    "targetMinutes": 26,
     "passScore": 0.7
   }
 }

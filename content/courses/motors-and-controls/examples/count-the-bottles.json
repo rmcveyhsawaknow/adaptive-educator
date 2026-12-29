@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "count-the-bottles",
+  "title": "Which sensor counts best?",
+  "industry": "food-beverage",
+  "skills": ["practical.motor-control.starters-and-sensors"],
+  "scenario": "A line fills 1,000 clear bottles in a few minutes. A sensor counts them, and the count goes on the bill. Now there is an old photoelectric sensor. It misses 30 of 1,000.",
+  "input": {
+    "ask": "Which sensor do you put in?",
+    "options": [
+      {
+        "label": "photoelectric, as before",
+        "result": 30,
+        "familiar": 30,
+        "says": "Clear glass lets much of the light through."
+      },
+      {
+        "label": "photoelectric, made for clear glass",
+        "result": 4,
+        "familiar": 30,
+        "says": "Much better. It has to be kept clean."
+      },
+      {
+        "label": "ultrasonic",
+        "result": 2,
+        "familiar": 30,
+        "says": "Sound does not care how clear the glass is."
+      },
+      {
+        "label": "inductive",
+        "result": 1000,
+        "familiar": 30,
+        "says": "It sees no glass at all."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Bottles that are not counted, of 1,000",
+    "unit": "bottles",
+    "better": "less"
+  },
+  "method": {
+    "name": "Test each sensor",
+    "about": "Let 1,000 bottles pass, and compare the count."
+  },
+  "familiar": {
+    "name": "Leave the old one",
+    "about": "Go on with the sensor that is there."
+  },
+  "leavesOut": [
+    "Bottles that touch each other can count as one.",
+    "Foam, drops and steam can change the result.",
+    "What a sensor costs is left out."
+  ],
+  "numbers": "made-up"
+}

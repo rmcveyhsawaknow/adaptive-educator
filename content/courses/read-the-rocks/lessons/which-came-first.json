@@ -1,0 +1,335 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "which-came-first",
+  "title": "Which came first?",
+  "summary": "Put layers, tilts and cuts in the order in which they happened.",
+  "skills": ["science.geology.layers-maps"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-face",
+        "type": "choice",
+        "skills": ["science.geology.rocks-outcrop"],
+        "prompt": "A layer of shale lies on a layer of conglomerate. What does this tell about the water?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It got faster.",
+            "feedback": "Then the pebbles would lie on top."
+          },
+          {
+            "id": "b",
+            "text": "It got slower."
+          },
+          {
+            "id": "c",
+            "text": "It stayed the same.",
+            "feedback": "Then the grains would, too."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which grains does fast water leave behind?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Pebbles need fast water. Mud settles in still water.",
+        "difficulty": 1.9
+      },
+      "others": [
+        {
+          "id": "recall-face-easy",
+          "type": "choice",
+          "skills": ["science.geology.rocks-outcrop"],
+          "prompt": "Which of these rocks has the finest grains?",
+          "options": [
+            {
+              "id": "a",
+              "text": "sandstone",
+              "feedback": "You can feel its grains."
+            },
+            {
+              "id": "b",
+              "text": "conglomerate",
+              "feedback": "It has pebbles."
+            },
+            {
+              "id": "c",
+              "text": "shale"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one is made of mud?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Its grains are too small to see.",
+          "difficulty": 1.4,
+          "sources": ["sediment", "key"]
+        },
+        {
+          "id": "recall-face-hard",
+          "type": "choice",
+          "skills": ["science.geology.rocks-outcrop"],
+          "prompt": "You measure a tilted layer straight up and down, and not straight across it. What do you get?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a number that is too large"
+            },
+            {
+              "id": "b",
+              "text": "a number that is too small",
+              "feedback": "Straight across is the shortest way."
+            },
+            {
+              "id": "c",
+              "text": "the right number",
+              "feedback": "Only if the layer is flat."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Draw a tilted layer, and try both ways.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The way straight across is the shortest one.",
+          "difficulty": 2.4
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A story with no witness",
+      "body": "No one was there when these rocks formed. No clock is hidden in them that you could read with your eyes. And still, you can put the whole story in order, in ten minutes, with four simple rules."
+    },
+    {
+      "id": "see-laid",
+      "type": "scene",
+      "title": "Rule 1: the lowest is the oldest",
+      "cue": "show",
+      "target": "tilted-layers",
+      "model": "tilted-layers",
+      "view": "complete",
+      "step": "laid",
+      "body": "Layers settle one on top of the other, and flat. So the *lowest* one is the oldest. This rule is called **superposition**.",
+      "sources": ["time"]
+    },
+    {
+      "id": "see-tilt",
+      "type": "scene",
+      "title": "Rule 2: tilting comes later",
+      "cue": "show",
+      "target": "tilted-layers",
+      "model": "tilted-layers",
+      "view": "complete",
+      "step": "tilt",
+      "body": "Layers settle nearly flat. When you find them tilted, this happened *later*."
+    },
+    {
+      "id": "see-melt",
+      "type": "scene",
+      "title": "Rule 3: the cutter is younger",
+      "cue": "show",
+      "target": "tilted-layers",
+      "model": "tilted-layers",
+      "view": "cutaway",
+      "step": "melt",
+      "body": "Melted rock filled a crack. Such a wall of rock is called a **dike**. Whatever cuts through something is *younger* than what it cuts. Look closely: the black dike runs on without a break, and the red fault does not. So the dike is the younger one.",
+      "sources": ["time"]
+    },
+    {
+      "id": "see-worn",
+      "type": "scene",
+      "title": "Rule 4: look for the gap",
+      "cue": "show",
+      "target": "tilted-layers",
+      "model": "tilted-layers",
+      "view": "cutaway",
+      "step": "worn",
+      "body": "Tilted layers were worn flat. Then new ones settled on top. The surface between them is an **unconformity**: a gap, from which no rock is left here. In the Grand Canyon, flat layers also lie on much older, upright rock. There, about 1.2 billion years are missing.",
+      "sources": ["gap"]
+    },
+    {
+      "id": "cliff-pic",
+      "type": "image",
+      "title": "Read a cliff",
+      "image": {
+        "src": "media/cliff-order.svg",
+        "alt": "A cliff. Gray rock E lies at the bottom, then tilted layers A and B. A black dike C cuts all three, and ends at a flat, yellow layer D on top."
+      },
+      "body": "Try it here. E lies lowest. Then A came, then B, and all of them tilted. C cuts E, A and B, so it is younger. But it ends at D. So first all was worn flat, and then D came."
+    },
+    {
+      "id": "numbers",
+      "type": "text",
+      "title": "Order and years",
+      "body": "These rules give only the *order*. This is the **relative age**. For an age in years, one measures elements in the crystals of igneous rock that decay at a known rate. Say a dike is 60 million years old. Then all that it cuts is *older* than 60 million years.",
+      "sources": ["time"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A layer of ash is 80 million years old. Above it lies sandstone, and above that ash of 74 million years. How old is the sandstone?",
+      "work": ["*Superposition:* younger than 80.", "*And* older than 74."],
+      "answer": "Between 74 and 80 million years. The ash above and below it is what can be dated.",
+      "sources": ["time"]
+    },
+    {
+      "id": "order-check",
+      "type": "check",
+      "item": {
+        "id": "order-now",
+        "type": "choice",
+        "skills": ["science.geology.layers-maps"],
+        "prompt": "A dike cuts through layers 1, 2 and 3. A fault shifts the layers *and* the dike. What is the right order?",
+        "options": [
+          {
+            "id": "a",
+            "text": "layers, fault, dike",
+            "feedback": "Then the dike would run on without a break."
+          },
+          {
+            "id": "b",
+            "text": "dike, layers, fault",
+            "feedback": "The dike cuts the layers, so they were there before."
+          },
+          {
+            "id": "c",
+            "text": "layers, dike, fault"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What cuts all the others?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The fault cuts everything, so it is the youngest.",
+        "difficulty": 2.4,
+        "sources": ["time"]
+      },
+      "others": [
+        {
+          "id": "order-easy",
+          "type": "choice",
+          "skills": ["science.geology.layers-maps"],
+          "prompt": "Five flat layers lie on top of each other. Which one is the oldest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the lowest one"
+            },
+            {
+              "id": "b",
+              "text": "the top one",
+              "feedback": "It came last."
+            },
+            {
+              "id": "c",
+              "text": "the thickest one",
+              "feedback": "Thickness says nothing on age."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What must be there before a layer can settle on it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It had to be there first.",
+          "difficulty": 1.9,
+          "sources": ["time"]
+        },
+        {
+          "id": "order-hard",
+          "type": "choice",
+          "skills": ["science.geology.layers-maps"],
+          "prompt": "A dike of 50 million years ends sharply at a flat layer. Pebbles *of the dike* lie in this layer. How old is the layer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "older than 50 million years",
+              "feedback": "Then the pebbles would come from a rock that was not there yet."
+            },
+            {
+              "id": "b",
+              "text": "younger than 50 million years"
+            },
+            {
+              "id": "c",
+              "text": "just 50 million years",
+              "feedback": "The dike first had to be worn down."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What must happen before a rock can turn into pebbles?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The dike was there, was worn down, and its pebbles went into the new layer.",
+          "difficulty": 2.9,
+          "sources": ["time"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-gap",
+        "type": "choice",
+        "skills": ["science.geology.layers-maps"],
+        "prompt": "*Why* is there no rock from the time of the gap at an unconformity?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Rock was worn away, or none settled."
+          },
+          {
+            "id": "b",
+            "text": "Time stood still in this place.",
+            "feedback": "Time went on. Only the record is missing."
+          },
+          {
+            "id": "c",
+            "text": "The rock there is too thin to see.",
+            "feedback": "There is none."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does a hill lose with each rain?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Somewhere else, layers from that time may well be there.",
+        "difficulty": 2.4,
+        "sources": ["gap"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- The lowest layer is the oldest, if nothing turned them over.\n- Tilting comes after settling.\n- What cuts is younger than what it cuts.\n- A flat layer on tilted ones hides a gap in time."
+    }
+  ]
+}

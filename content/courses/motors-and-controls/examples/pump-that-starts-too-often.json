@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "pump-that-starts-too-often",
+  "title": "How far apart are the floats?",
+  "industry": "water-sanitation",
+  "skills": ["practical.motor-control.starters-and-sensors"],
+  "scenario": "A pump empties a pit of waste water. One float switch starts it, and a second one, lower down, stops it. Between them, water flows in at 50 gallons a minute. The pump moves 150. Each start heats the motor.",
+  "input": {
+    "ask": "How much water is between the two floats?",
+    "options": [
+      {
+        "label": "100 gallons",
+        "result": 20,
+        "familiar": 10,
+        "says": "A start every 3 minutes. This is a lot for a motor."
+      },
+      {
+        "label": "200 gallons",
+        "result": 10,
+        "familiar": 10,
+        "says": "A start every 6 minutes."
+      },
+      {
+        "label": "400 gallons",
+        "result": 5,
+        "familiar": 10,
+        "says": "A start every 12 minutes. The motor has time to cool."
+      },
+      {
+        "label": "800 gallons",
+        "result": 2.5,
+        "familiar": 10,
+        "says": "Easy on the motor, but the water stands for a long time and smells."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Starts in an hour",
+    "unit": "starts"
+  },
+  "method": {
+    "name": "Move the floats",
+    "about": "Time to fill plus time to empty makes one round."
+  },
+  "familiar": {
+    "name": "Leave them as they are",
+    "about": "Keep 200 gallons between the floats."
+  },
+  "leavesOut": [
+    "How often a motor may start is in its data sheet.",
+    "The flow changes during the day.",
+    "A real pit often has a second pump, in case one fails."
+  ],
+  "numbers": "made-up"
+}

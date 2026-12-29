@@ -1,5 +1,5 @@
 import type { Lab } from '../../schema/content'
-import { midSentence } from './names'
+import { midSentence, pieceName } from './names'
 import {
   World,
   type Control,
@@ -25,6 +25,8 @@ export interface Equipment extends Pick<Thing, 'name' | 'movable' | 'wearable'> 
   holds?: Thing['holds']
   /** Safety gear the learner must have on to pick this up, use it or switch it on. */
   needs?: { gear: string[]; why: string }
+  /** For gear that hangs where it is used, and not with the rest: the name of that station. */
+  kept?: string
   /** Gear that must be off first, such as gloves near a spinning blade. */
   bars?: { gear: string[]; why: string }
   /** A switch that must be off before anyone works on this. Measuring is allowed. */
@@ -71,12 +73,12 @@ export function outfit(plan: OutfitPlan): World {
   /** Each piece is a thing of its own. The first keeps the id of the material. */
   const open = materials.flatMap(({ id, name, equipment, quantity = 1, values }) =>
     Array.from({ length: quantity }, (_, i) => {
-      if (i === 0)
-        return { id, equipment, label: name, material: id, values, name: quantity > 1 ? `${name} 1` : name }
+      const called = pieceName(name, equipment, quantity > 1 ? i + 1 : undefined)
+      if (i === 0) return { id, equipment, label: name, material: id, values, name: called }
       let own = `${id}-${i + 1}`
       while (taken.has(own)) own = `${own}-more`
       taken.add(own)
-      return { id: own, equipment, label: name, material: id, values, name: `${name} ${i + 1}` }
+      return { id: own, equipment, label: name, material: id, values, name: called }
     }),
   )
 
@@ -214,7 +216,8 @@ function safetyRules(world: World, catalog: Catalog, gearStation: string) {
         const missing = (needs?.gear ?? []).flatMap((gear) => (worn(gear) ? [] : named(gear).slice(0, 1)))
         if (missing.length) {
           const names = list(missing.map(({ name }) => name))
-          return unsafe(`Put on ${names} first. ${needs!.why} Safety gear is at the ${gearStation}.`)
+          const places = [...new Set(missing.map(({ id }) => kindOf(id)?.kept ?? gearStation))]
+          return unsafe(`Put on ${names} first. ${needs!.why} Safety gear is at ${list(places)}.`)
         }
       }
     }

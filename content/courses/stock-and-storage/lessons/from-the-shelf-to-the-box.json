@@ -1,0 +1,264 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "from-the-shelf-to-the-box",
+  "title": "From the shelf to the box",
+  "summary": "Pick by date, plan the way through the aisles, and check before you close the box.",
+  "skills": ["practical.logistics.store-and-pick"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-trips",
+        "type": "choice",
+        "skills": ["practical.logistics.store-and-pick"],
+        "prompt": "What do you count to find the best place for a thing?",
+        "options": [
+          {
+            "id": "a",
+            "text": "how much it costs",
+            "feedback": "A dear thing may be picked once a year."
+          },
+          {
+            "id": "b",
+            "text": "how often someone goes to get it"
+          },
+          {
+            "id": "c",
+            "text": "how many pieces of it are sold in all",
+            "feedback": "One trip can fetch many pieces."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What costs time?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One trip for 500 screws is one trip.",
+        "difficulty": 2.4,
+        "sources": ["gatech"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Which one first?",
+      "body": "At the front of the shelf is yogurt that is good until June 20. Behind it is one that is good until June 9. Which one do you send today? And who put them there like this?"
+    },
+    {
+      "id": "fifo",
+      "type": "text",
+      "title": "What goes first",
+      "body": "The basic rule is **first in, first out**: what came first goes first. So new goods go to the *back*, and people take from the front. The US Department of Agriculture asks for this in stores with donated food.\n\nBut for goods with a date, the date wins: send first what has the *earliest date*, even if it arrived later.",
+      "sources": ["usda-fifo"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Three boxes of juice are in the store. A came on March 2 and is good until May 30. B came on March 9 and is good until May 12. C came on March 15 and is good until June 8. In which order do they go out?",
+      "work": [
+        "Look at the date on the box, not at the day it came.",
+        "May 12 is before May 30, and May 30 is before June 8."
+      ],
+      "answer": "B, A, C. With “first in, first out” alone, it would be A, B, C, and B might go bad.",
+      "sources": ["usda-fifo"]
+    },
+    {
+      "id": "route",
+      "type": "text",
+      "title": "One trip through the aisles",
+      "body": "For a long order, sort the list by *place*, not in the order in which the customer wrote it. Go through each aisle once, and never turn back. If two small orders go to the same aisles, collect both on *one* trip, with a box for each.\n\nBut every box more on the cart is a chance to put something into the wrong one. So there is a limit, and you find it by counting mistakes."
+    },
+    {
+      "id": "check",
+      "type": "text",
+      "title": "Check before you close it",
+      "body": "Before you close the box, *check it*. What does a mistake cost? The customer writes to you, someone answers, the wrong thing comes back, and the right one goes out. That can easily cost more than the whole thing. The best check is one that doesn’t depend on care: a scanner that beeps if it is the wrong thing, or a scale that knows how much the box should weigh."
+    },
+    {
+      "id": "try-date",
+      "type": "check",
+      "title": "Which one goes first?",
+      "item": {
+        "id": "which-box",
+        "type": "choice",
+        "skills": ["practical.logistics.store-and-pick"],
+        "prompt": "Which box of bread mix goes out first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "came on May 1, good until September 30",
+            "feedback": "It came first, but the date is later."
+          },
+          {
+            "id": "b",
+            "text": "came on May 20, good until October 15",
+            "feedback": "It has the latest date."
+          },
+          {
+            "id": "c",
+            "text": "came on May 8, good until August 14"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look at the date until which it is good.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The earliest date wins, whenever the box came.",
+        "difficulty": 2.9,
+        "sources": ["usda-fifo"]
+      },
+      "others": [
+        {
+          "id": "where-new",
+          "type": "choice",
+          "skills": ["practical.logistics.store-and-pick"],
+          "prompt": "New cans come in. Where do they go on the shelf?",
+          "options": [
+            {
+              "id": "a",
+              "text": "behind the old ones"
+            },
+            {
+              "id": "b",
+              "text": "in front of the old ones",
+              "feedback": "Then the old ones are never taken."
+            },
+            {
+              "id": "c",
+              "text": "on top of the old ones",
+              "feedback": "Then people take the new ones first."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "From where do people take?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "So people take the old ones first, without thinking about it.",
+          "difficulty": 2.4,
+          "sources": ["usda-fifo"]
+        },
+        {
+          "id": "short-date",
+          "type": "choice",
+          "skills": ["practical.logistics.store-and-pick"],
+          "prompt": "A box is good for 5 more days. The trip takes 4 days, and the customer needs a week to use it up. Do you send it because it has the earliest date?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, the earliest date always goes first.",
+              "feedback": "It must also be good when it is used."
+            },
+            {
+              "id": "b",
+              "text": "No, send one that lasts longer."
+            },
+            {
+              "id": "c",
+              "text": "Yes, but without a word about it.",
+              "feedback": "Then it will be thrown away."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How many days are left when it arrives?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The rule has a condition: enough time for the customer. Offer this box to someone who is near and needs it today.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "try-batch",
+      "type": "check",
+      "title": "Plan the trip",
+      "item": {
+        "id": "batch-meters",
+        "type": "numeric",
+        "skills": ["practical.logistics.store-and-pick"],
+        "prompt": "Four small orders are in the same aisles. Each trip is 180 meters. How many meters are saved if one person collects all four on one trip of 230 meters?",
+        "answer": 490,
+        "unit": "meters",
+        "hints": [
+          {
+            "text": "What would four single trips be?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 × 180 = 720. 720 − 230 = 490.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 720,
+            "feedback": "This is without the one trip that is left."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "order-time",
+          "type": "numeric",
+          "skills": ["practical.logistics.store-and-pick"],
+          "prompt": "A picker needs 6 minutes for a trip, and 1 minute for each thing. How many minutes for an order of 9 things?",
+          "answer": 15,
+          "unit": "minutes",
+          "hints": [
+            {
+              "text": "The trip, and the things.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6 + 9 = 15.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 54,
+              "feedback": "The trip is made only once."
+            }
+          ]
+        },
+        {
+          "id": "mistake-cost",
+          "type": "numeric",
+          "skills": ["practical.logistics.store-and-pick"],
+          "prompt": "A shop sends 2,000 boxes a week. 1.5% are wrong, and each mistake costs \\$18. A scanner brings this down to 0.2% and costs \\$300 a week. How many dollars does it save each week, after its price?",
+          "answer": 168,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "How many mistakes fewer are there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1.3% of 2,000 are 26 mistakes fewer. 26 × 18 = 468. 468 − 300 = 168.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 468,
+              "feedback": "Take away the price of the scanner."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The screen says that 25 locks are left. On the shelf are 19. Who is right? Next is “The screen and the shelf”."
+    }
+  ]
+}

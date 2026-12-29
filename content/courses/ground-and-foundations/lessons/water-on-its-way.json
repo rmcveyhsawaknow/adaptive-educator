@@ -1,0 +1,363 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "water-on-its-way",
+  "title": "Water on its way",
+  "summary": "Find out how much water flows through the ground, and how fast it goes.",
+  "skills": ["engineering.civil.groundwater"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 24,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-sink",
+        "type": "numeric",
+        "skills": ["engineering.civil.soil"],
+        "prompt": "A layer of clay is 5 m thick. A load lowers its void ratio from 0.80 to 0.71. How many centimeters does the ground sink?",
+        "answer": 25,
+        "unit": "cm",
+        "hints": [
+          {
+            "text": "By which part does the layer get thinner?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$0.09 \\div 1.80 = 0.05$. $0.05 \\times 500 = 25$ cm.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 45,
+            "feedback": "Divide by $1 + e_0$."
+          },
+          {
+            "answer": 0.25,
+            "feedback": "This is in meters."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "More gaps, less flow",
+      "body": "Pour a bucket of water on sand, and it is gone in a moment. Pour it on clay, and you get a puddle that stays for days. But clay has *more* gaps than sand! In a table of the Geological Survey, half of the clay is gaps, and only a quarter of the sand. So what is wrong?",
+      "sources": ["water"]
+    },
+    {
+      "id": "tiny",
+      "type": "text",
+      "title": "Tiny gaps",
+      "body": "In clay, the gaps are tiny. Water rubs along so many walls that it hardly moves. Large gaps count far more than many gaps. Engineers measure how easily water gets through, and call it the **hydraulic conductivity**, $k$. In soils and rocks, it covers 12 orders of magnitude. In an example of the Geological Survey, coarse sand has 60 m a day, and clay has 0.0001 m a day.",
+      "sources": ["water"]
+    },
+    {
+      "id": "pipes-pic",
+      "type": "image",
+      "title": "What makes it move?",
+      "image": {
+        "src": "media/two-pipes.svg",
+        "alt": "A layer of sand with two open pipes, 200 m apart. In the right pipe, the water stands 3 m lower. So water flows to the right through the sand."
+      },
+      "body": "What makes the water move? Put open pipes into the ground, and see how high the water stands in them. This height is the **head**. Water flows from the higher head to the lower one. The **gradient** $i$ is the drop for each meter of way. Here it is $3 \\div 200 = 0.015$."
+    },
+    {
+      "id": "darcy",
+      "type": "math",
+      "title": "Darcy’s law",
+      "tex": "Q = k \\cdot i \\cdot A",
+      "spoken": "Q equals k times i times A.",
+      "body": "This is **Darcy’s law** of 1856. $Q$ is the water that comes through each second or each day. $A$ is the area that it flows through, grains and gaps together.",
+      "sources": ["water"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A sand filter in a waterworks has 50 m², and $k = 60$ m a day. The water flows straight down, with a gradient of 0.5. How much water comes out?",
+      "work": ["$60 \\times 0.5 \\times 50 = 1{,}500$."],
+      "answer": "1,500 m³ a day."
+    },
+    {
+      "id": "try-flow",
+      "type": "check",
+      "title": "How much flows?",
+      "item": {
+        "id": "flow-layer",
+        "type": "numeric",
+        "skills": ["engineering.civil.groundwater"],
+        "prompt": "Look at the picture with the two pipes. The sand has $k = 20$ m a day, and the water flows through an area of 800 m². How many cubic meters flow each day?",
+        "answer": 240,
+        "unit": "m³",
+        "hints": [
+          {
+            "text": "First find the gradient.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$i = 3 \\div 200 = 0.015$. $20 \\times 0.015 \\times 800 = 240$ m³.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 48000,
+            "feedback": "Divide the drop by the 200 m."
+          },
+          {
+            "answer": 12,
+            "feedback": "You left out $k$."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "flow-gradient",
+          "type": "numeric",
+          "skills": ["engineering.civil.groundwater"],
+          "prompt": "In two wells, 500 m apart, the water stands at 104 m and at 100 m. How large is the gradient?",
+          "answer": 0.008,
+          "hints": [
+            {
+              "text": "Drop divided by way.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$4 \\div 500 = 0.008$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "Divide the drop by the way."
+            },
+            {
+              "answer": 125,
+              "feedback": "Divide the other way around."
+            }
+          ]
+        },
+        {
+          "id": "flow-pond",
+          "type": "numeric",
+          "skills": ["engineering.civil.groundwater"],
+          "prompt": "A pond is 2 m deep, and has 10,000 m². Below it lies a sheet of clay, 0.5 m thick, with $k = 1 \\times 10^{-9}$ m/s. Below the clay is dry gravel. How many cubic meters seep out each day? Round to one decimal place.",
+          "answer": 4.3,
+          "unit": "m³",
+          "hints": [
+            {
+              "text": "The head falls from the top of the water to the bottom of the clay.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "From the top of the water to the bottom of the clay, the head falls by 2.5 m. $i = 2.5 \\div 0.5 = 5$. $10^{-9} \\times 5 \\times 10{,}000 = 5 \\times 10^{-5}$ m³ each second. A day has 86,400 s.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 3.5,
+              "feedback": "The head also falls by the 0.5 m of the clay itself."
+            },
+            {
+              "answer": 3.456,
+              "feedback": "The head also falls by the 0.5 m of the clay itself."
+            },
+            {
+              "answer": 5e-5,
+              "feedback": "This is for one second."
+            }
+          ],
+          "tolerance": 0.06
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "type": "math",
+      "title": "And how fast is it?",
+      "tex": "v = \\frac{k \\cdot i}{n}",
+      "spoken": "v equals k times i over n.",
+      "body": "How fast does the water itself go? It has only the gaps to go through, so it must be faster than $k \\cdot i$. $n$ is the part of the *whole* volume that is gaps. It is called **porosity**.",
+      "sources": ["water"]
+    },
+    {
+      "id": "try-speed",
+      "type": "check",
+      "title": "How fast?",
+      "item": {
+        "id": "speed-days",
+        "type": "numeric",
+        "skills": ["engineering.civil.groundwater"],
+        "prompt": "Salt water leaks into the ground, and goes with the ground water. A well is 400 m away. The sand has $k = 10$ m a day, the gradient is 0.02, and a quarter of the sand is gaps. How many days until it reaches the well?",
+        "answer": 500,
+        "unit": "days",
+        "hints": [
+          {
+            "text": "First find the speed in the gaps.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$v = 10 \\times 0.02 \\div 0.25 = 0.8$ m a day. $400 \\div 0.8 = 500$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 2000,
+            "feedback": "The water goes only through the gaps, so it is 4 times as fast."
+          },
+          {
+            "answer": 8000,
+            "feedback": "Divide by the 0.25, and do not multiply."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "speed-easy",
+          "type": "numeric",
+          "skills": ["engineering.civil.groundwater"],
+          "prompt": "For a layer of sand, $k \\cdot i = 0.3$ m a day. 30% of it are gaps. How fast does the water go in the gaps, in meters a day?",
+          "answer": 1,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "Divide by the porosity.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.3 \\div 0.3 = 1$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 0.09,
+              "feedback": "Divide by the porosity. The water goes faster than $k \\cdot i$."
+            }
+          ]
+        },
+        {
+          "id": "speed-times",
+          "type": "numeric",
+          "skills": ["engineering.civil.groundwater"],
+          "prompt": "Two layers have the same porosity. The second one has a $k$ that is 12 times as large, but only a third of the gradient. How many times as fast does the water go in it?",
+          "answer": 4,
+          "hints": [
+            {
+              "text": "What happens to $k \\cdot i$?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$12 \\div 3 = 4$.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 36,
+              "feedback": "A smaller gradient makes the water slower."
+            },
+            {
+              "answer": 12,
+              "feedback": "The gradient counts as well."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-where",
+      "type": "check",
+      "title": "Where is the head lost?",
+      "item": {
+        "id": "where-head",
+        "type": "choice",
+        "skills": ["engineering.civil.groundwater"],
+        "prompt": "Water flows straight through 1 m of sand and then through 1 m of clay. Where does it lose most of its head?",
+        "options": [
+          {
+            "id": "a",
+            "text": "in the sand",
+            "feedback": "Hardly anything holds the water back there."
+          },
+          {
+            "id": "b",
+            "text": "half in each",
+            "feedback": "The same water must get through both. What does each layer need for this?"
+          },
+          {
+            "id": "c",
+            "text": "in the clay"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which layer needs the larger gradient for the same flow?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The same flow goes through both. Where $k$ is tiny, it takes a huge gradient to push it through.",
+        "difficulty": 3.2,
+        "sources": ["water"]
+      },
+      "others": [
+        {
+          "id": "where-liner",
+          "type": "choice",
+          "skills": ["engineering.civil.groundwater"],
+          "prompt": "A new landfill needs a floor that lets hardly any water through. What do you take?",
+          "options": [
+            {
+              "id": "a",
+              "text": "pressed clay"
+            },
+            {
+              "id": "b",
+              "text": "clean gravel",
+              "feedback": "It lets water through very easily."
+            },
+            {
+              "id": "c",
+              "text": "coarse sand",
+              "feedback": "It lets water through 600,000 times as easily as the clay in our example."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which soil has the smallest $k$?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Clay has a tiny $k$.",
+          "difficulty": 2.7,
+          "sources": ["water"]
+        },
+        {
+          "id": "where-share",
+          "type": "numeric",
+          "skills": ["engineering.civil.groundwater"],
+          "prompt": "Water flows straight through 2 m of silt, and then through 1 m of clay. The silt has a $k$ that is 8 times as large as that of the clay. In all, the head falls by 10 m. By how many meters does it fall in the clay?",
+          "answer": 8,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "How many meters of silt would hold back as much as 1 m of clay?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "For each meter, the clay needs 8 times the drop. 1 m of clay counts like 8 m of silt. $10 \\times 8 \\div (8 + 2) = 8$ m.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "You split the drop in halves."
+            },
+            {
+              "answer": 8.9,
+              "feedback": "The silt is 2 m thick, so it counts twice."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Drop by drop through a dam”. The most important wall of clay in our station."
+    }
+  ]
+}

@@ -8,7 +8,7 @@
   "skills": ["geography.maps.lat-long"],
   "sources": ["cities"],
   "difficulty": 0.6,
-  "goal": "The globe has shown Lima (12° S, 77° W), Sydney (34° S, 151° E) and a ship (40° N, 30° W), each close to its middle. Set and check the latitude first, then the longitude.",
+  "goal": "The globe has shown Lima (12° S, 77° W), Sydney (34° S, 151° E) and a ship (40° N, 30° W), each close to its middle, in this order. For each one, set and check the latitude first, then the longitude. Then look closely at the globe.",
   "materials": [
     {
       "id": "globe",
@@ -49,6 +49,32 @@
           },
           "hint": "West is to the left of the prime meridian.",
           "feedback": "The second number is the longitude: 77° W. The middle has to be west of the prime meridian, and close to 77°."
+        },
+        {
+          "id": "lima-look",
+          "instruction": "Look closely at the globe. Is Lima close to its middle?",
+          "action": "inspect",
+          "target": "globe",
+          "check": {
+            "type": "range",
+            "property": "longitude",
+            "min": -82,
+            "max": -72
+          },
+          "hint": "It should show about 12° S and 77° W.",
+          "feedback": "The longitude should be close to 77° W. Turn the globe, and look again.",
+          "given": [
+            {
+              "target": "globe",
+              "check": {
+                "type": "range",
+                "property": "latitude",
+                "min": -17,
+                "max": -7
+              },
+              "feedback": "The latitude should be close to 12° S. Turn the globe, and look again."
+            }
+          ]
         }
       ]
     },
@@ -84,6 +110,32 @@
           },
           "hint": "East this time, and very far: 180° is the other side of the world.",
           "feedback": "Read the second number again: 151° east. The middle of the globe has to say E, and be close to 150°."
+        },
+        {
+          "id": "sydney-look",
+          "instruction": "Look closely at the globe. Is Sydney close to its middle?",
+          "action": "inspect",
+          "target": "globe",
+          "check": {
+            "type": "range",
+            "property": "longitude",
+            "min": 146,
+            "max": 156
+          },
+          "hint": "It should show about 34° S and 151° E.",
+          "feedback": "The longitude should be close to 151° E. Turn the globe, and look again.",
+          "given": [
+            {
+              "target": "globe",
+              "check": {
+                "type": "range",
+                "property": "latitude",
+                "min": -39,
+                "max": -29
+              },
+              "feedback": "The latitude should be close to 34° S. Turn the globe, and look again."
+            }
+          ]
         }
       ]
     },
@@ -119,6 +171,32 @@
           },
           "hint": "Read the letter first. Is it E or W?",
           "feedback": "The longitude is 30° W: west of the prime meridian, and close to 30°. At 30° E, the rescuers would search on land."
+        },
+        {
+          "id": "ship-look",
+          "instruction": "Look closely at the globe. Is the ship close to its middle?",
+          "action": "inspect",
+          "target": "globe",
+          "check": {
+            "type": "range",
+            "property": "longitude",
+            "min": -35,
+            "max": -25
+          },
+          "hint": "It should show about 40° N and 30° W.",
+          "feedback": "The longitude should be close to 30° W. Turn the globe, and look again.",
+          "given": [
+            {
+              "target": "globe",
+              "check": {
+                "type": "range",
+                "property": "latitude",
+                "min": 35,
+                "max": 45
+              },
+              "feedback": "The latitude should be close to 40° N. Turn the globe, and look again."
+            }
+          ]
         }
       ]
     }

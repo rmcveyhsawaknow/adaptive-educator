@@ -1,7 +1,7 @@
 # Review of Multiply and share fractions
 
 - Verdict: passed
-- Fingerprint: da2c956d402c8820
+- Fingerprint: ae7f4e87ee06c4a7
 - Reviewed: 2026-12-29
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -10,7 +10,7 @@
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/242#issuecomment-8168790403)
 - [x] Every answer, wrong option, number and lab range was worked out again
-- [x] Every standard named is taught and tested, and quoted only where its license allows. 4.NF.B.4, 4.MD.B.4, 5.NF.B.3, 5.NF.B.4, 5.NF.B.6, 5.NF.B.7
+- [x] Every standard named is taught and tested, and quoted only where its license allows. 4.NF.B.4, 4.MD.B.4, 5.NF.B.3, 5.NF.B.4, 5.NF.B.6, 5.NF.B.7, 5.NF.B.5, 5.MD.B.2
 - [x] Reading level, text length and new words fit the age band. Grade 0.4 to 1.0 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
@@ -32,4 +32,8 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: The test now needs at least one right answer in each skill. New: the lesson “Areas and mixed numbers”, and more questions on area, on a part of a number and on how many fit. In the lab the answer to a wrong strip no longer says that it is right. That was tried with two wrong strips. One wrong number, 4/35 for 24/35, was found and is fixed in #957. This pass is for the course as it stands there. Every new number and answer was worked out again. Every lesson, the lab and the test were played to the end in 3D, and in flat view with the keyboard. Rechecked by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/242#issuecomment-8173199848).
+- 2026-12-29: Rechecked after the fixes for [#971](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/971) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person: the lab “Change the recipe” has a last look at the cup strip. It was played to the end in 3D, and in flat view with the keyboard. A fourth strip of oats and a missing strip of honey were tried after their steps. The last look finds both, says what to put right, and lets the lab end after that.
+- 2026-12-29: Rechecked after [#1005](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1005) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person: only the lab “Change the recipe” changed. Played to the end in 3D, and in flat view with the keyboard. After all three jobs were done, these were tried in the flat view: a strip of honey taken away, a strip of milk taken away, a fourth strip of oats, one half in place of two fourths, and one more strip on the milk and on the honey. A missing or wrong strip opens its job again at the last look, a fourth strip of oats is named at once, and the full milk and honey strips take no more. Where the fault was put right, the lab ended. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/242#issuecomment-8175935844).
+- 2026-12-29: Rechecked after [#1037](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1037) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person. New: the lesson “Larger or smaller?”, two steps on sharing out a line plot evenly, a new “Think about it”, two pictures, and two more questions in the test. Every new number, answer, wrong option and picture was checked. The new parts teach and test 5.NF.B.5, 5.MD.B.2. Measured reading grade: 0.4 to 1.2, and the limit is 3. All lessons and the test were played to the end in 3D, and in flat view with the keyboard. No lab changed, so the labs were not played again. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/242#issuecomment-8178774140).
+- 2026-12-29: Rechecked after [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person. Only the feedback to a wrong strip in the lab “Change the recipe” changed. It now names the milk strip, and it fits the step. Each changed lab was played to the end in 3D, and in flat view with the keyboard. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/242#issuecomment-8180504186).

@@ -113,11 +113,19 @@ A practical course often names few coded standards. Compare it with the state's 
 - Every link rests on the document named under `documents` and on that rule. Learning Commons lists skills for math in 48 places and for English in kindergarten to grade 2 in 12 places. All other links rest on the wording alone.
 - Many English, science and social studies standards of states with their own wording are still "not checked". The reviewer of curriculum reads those that a course names, together with the course.
 - Computer science, arts and practical skills have no open data, so they are "not checked" everywhere until a reviewer reads them.
-- `standards` counts what the state asks for in each grade. `total` is higher than the number of codes where a state uses one code for several standards, as Maine does in social studies.
+- `standards` counts what the state asks for in each grade. `total` is higher than the number of codes where a state uses one code for several standards, as Maine does in social studies. `repeated` lists those codes.
 - Two reviewers who did not write the script judged 566 links from all 51 places in December 2026. 12 claimed too much and 158 claimed too little. The script was corrected for the patterns they found, and links after the correction have not been judged again. Five of the 12 are still there: three "same" that should be "partly", because Learning Commons lists the same skills for both (Arkansas HSN.CN.A.1, Oklahoma HSN.CN.A.2, West Virginia 7.SP.C.8.c), and two "partly" that name a standard with little in common (Mississippi WHST.11-12.1.a, Wyoming 4.NF.C.7).
 - They found 84 of 88 standards in the official documents of 40 places. Arizona, Kentucky, Maine, Michigan, New York, Virginia and Nevada could not be compared, because their sites could not be read.
 
 For some subjects the linked document is not the newest one in our [state facts](../content/states.md), because a new one has been adopted since or takes effect later: Idaho and Indiana social studies, Indiana, Louisiana, North Carolina, South Dakota and Utah math, Louisiana, Montana, North Carolina, Ohio, Oregon and Tennessee English, Oklahoma, Ohio and Tennessee social studies, and Florida, Virginia and Washington science. Washington math and English still link to the Common Core. In the other direction, Maryland and Minnesota math, Kentucky English and Oklahoma science already link to the new document. Say in the report which document was used.
+
+### What a reviewer reads
+
+For the standards that a group of courses names, a reviewer reads the links the script left open. The results are in `docs/quality/state-alignment/read/<group>.json`: for each state, set and code a level and the state's codes. Here `none` is allowed, because somebody read the state's list and found nothing that fits. A pair that is in neither place is "not checked", for example where the open data has only headings (Kansas and Maine social studies, Wisconsin science). For math and English the reader got the likeliest standards and not the whole list, so a `none` there is weaker. The script wins where both have a link.
+
+### The numbers for each state
+
+`node scripts/build-coverage.ts` joins the evaluations with the links and writes `content/standards/coverage/<state>.json` for the page about the states ([fields](../content/states.md)). Run it after an evaluation is added and after a course is published. It uses only published courses whose evaluation fits the course as it is now, and no results of the trial. A code that a state uses for several standards counts as partly covered at most.
 
 To add a new version, download `nodes.jsonl` and `relationships.jsonl` from Learning Commons and run `node scripts/build-crosswalk.ts <folder>`.
 
@@ -135,6 +143,10 @@ Use the levels of the [content review](content-review.md#how-serious): "stops re
 
 Check a serious mistake a second time, in the code or by playing the lab, before filing it.
 
+## After a correction
+
+A result is out of date as soon as its course changes. When the corrections have passed the content review, each role judges the course again. The reviewer gets the first result of their own role and the full list of changes, reads in full every file that changed, and looks for new mistakes that came with the corrections. A rating goes up only for a reason in the course as it is now. Do this once, after all planned corrections of a group, and then run `node scripts/build-coverage.ts` again.
+
 ## Sources
 
 - Subject experts open the sources of facts that carry safety or that they doubt. The content review has opened all of them.
@@ -145,12 +157,12 @@ Check a serious mistake a second time, in the code or by playing the lab, before
 
 One file for each course in `docs/quality/state-alignment/courses/<course-id>.json`. `npm test` checks its form, that every question has an answer and evidence, that each place named exists, and that every standard of the course has a coverage.
 
-A place is written `<folder>/<file>#<id>`, such as `lessons/same-amount#two-strips`. Leave out `#<id>` for a whole file, and write `course` for `course.json`. A picture is `media/<file name>`.
+A place is written `<folder>/<file>#<id>`, such as `lessons/same-amount#two-strips`. Leave out `#<id>` for a whole file, and write `course` for `course.json`. A picture is `media/<file name>`, and an interactive example `examples/<file name>`.
 
 | Field                   | Meaning                                                                                                                                           |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `course`, `fingerprint` | From `npm run check:reviews`. When the course changes later, its result is out of date. The report says so, and the course needs a new evaluation |
-| `guide`                 | `trial` for the two results made with the first draft of this page, otherwise the date of this page                                               |
+| `guide`                 | The date of this page. `trial` stood for the two results made with its first draft                                                                |
 | `reviewers`             | For each role, `ai` or `person`, and the date                                                                                                     |
 | `ratings`               | Question, rating, evidence with places, and what to improve                                                                                       |
 | `coverage`              | Code, `full`, `part` or `none`, where it is taught, practiced and tested, and what is missing                                                     |
@@ -160,8 +172,29 @@ A place is written `<folder>/<file>#<id>`, such as `lessons/same-amount#two-stri
 | `disagreements`         | Both views, and how it ended                                                                                                                      |
 | `issues`                | Links to the issues that were filed                                                                                                               |
 
+## The report
+
+[How our courses fit the standards of each state](state-alignment/report.md) sums up all results and has a page for each state. A script writes it. Run it again after an evaluation, after courses were published, and after a change to the state facts:
+
+```sh
+node scripts/build-coverage.ts
+node scripts/build-state-report.ts
+```
+
+`npm test` fails when the pages do not say what the data says.
+
+## Results by group
+
+| Group                   | Results                                     | Courses           |
+| ----------------------- | ------------------------------------------- | ----------------- |
+| Kindergarten to grade 2 | [What was found](state-alignment/k-2.md)    | 17, December 2026 |
+| Grades 3 to 5           | [What was found](state-alignment/3-5.md)    | 34, December 2026 |
+| Grades 6 to 8           | [What was found](state-alignment/6-8.md)    | 45, December 2026 |
+| Grades 9 to 12          | [What was found](state-alignment/9-12.md)   | 27, December 2026 |
+| Trades                  | [What was found](state-alignment/trades.md) | 22, December 2026 |
+
 ## What the trial changed
 
 On 2026-12-27 four agent sessions tried a first draft on [Fractions](state-alignment/courses/fractions.json) and [Measurement and hand tools](state-alignment/courses/measure-and-build.json). Both courses had passed their content review. The panel still found a lab that refuses a correct mark, and assessments that can be passed without one of the skills (#362, #363).
 
-The draft did not say what counts as practiced or tested, how a wrong lab check is rated, or how `C1` follows from the coverage. `T4` asked two questions at once. These rules came out of that. The two results use the draft, so they have no `T5` and no lines for the coded parts of a standard. Evaluate both courses again with their wave.
+The draft did not say what counts as practiced or tested, how a wrong lab check is rated, or how `C1` follows from the coverage. `T4` asked two questions at once. These rules came out of that. Both courses were evaluated again with their wave by the rules of this page.

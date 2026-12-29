@@ -1,13 +1,51 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "functions-that-model-check",
-  "minutes": 35,
+  "minutes": 37,
   "title": "Show what you can do",
-  "summary": "Twenty-one questions about units, formulas, equations, graphs, growth and fraction exponents.",
+  "summary": "Twenty-two questions about units, formulas, equations, graphs, growth and fraction exponents.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "quantities",
+      "title": "Units",
+      "domains": ["math.numbers.quantities"],
+      "floor": 0.15
+    },
+    {
+      "id": "rearrange-formulas",
+      "title": "Formulas",
+      "domains": ["math.algebra.rearrange-formulas"],
+      "floor": 0.25
+    },
+    {
+      "id": "model-equations",
+      "title": "Equations",
+      "domains": ["math.algebra.model-equations"],
+      "floor": 0.15
+    },
+    {
+      "id": "read-graphs",
+      "title": "Graphs",
+      "domains": ["math.functions.read-graphs"],
+      "floor": 0.25
+    },
+    {
+      "id": "exponential",
+      "title": "Growth and decay",
+      "domains": ["math.functions.exponential"],
+      "floor": 0.12
+    },
+    {
+      "id": "rational-exponents",
+      "title": "Fraction exponents",
+      "domains": ["math.numbers.rational-exponents"],
+      "floor": 0.25
+    }
+  ],
   "items": [
     {
       "id": "check-flow",
@@ -87,7 +125,7 @@
       ],
       "explanation": "The height 0.4 has one significant figure. So the result has one, too.",
       "difficulty": 2.2,
-      "sources": ["os-accuracy"]
+      "sources": ["doe-math"]
     },
     {
       "id": "check-solve-easy",
@@ -640,6 +678,41 @@
         }
       ],
       "explanation": "10 × 2 to the power 20 is about 10 million. But space and light run out long before.",
+      "difficulty": 1.75
+    },
+    {
+      "id": "check-decay-facts",
+      "type": "multi",
+      "skills": ["math.functions.exponential"],
+      "prompt": "A pump loses pressure. The model is $f(x) = 80 \\times 0.75^x$, with x in hours. Which statements are true? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "It starts at 80."
+        },
+        {
+          "id": "b",
+          "text": "Each hour, it loses a quarter of what is left."
+        },
+        {
+          "id": "c",
+          "text": "Each hour, it loses 20.",
+          "feedback": "That is true only for the first hour. What is a quarter of 60?"
+        },
+        {
+          "id": "d",
+          "text": "After 4 hours, the model gives 0.",
+          "feedback": "What is 80 × 0.75 × 0.75 × 0.75 × 0.75?"
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "Work out the first three values.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The values are 80, 60, 45 and so on. The loss gets smaller, because it is always a quarter of what is left. The model never reaches 0.",
       "difficulty": 1.75
     }
   ]

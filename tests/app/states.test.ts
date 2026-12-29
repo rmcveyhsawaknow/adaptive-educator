@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   aboutDocument,
+  comparedOnly,
   coverageInWords,
   coverageWord,
   gradesNotCompared,
@@ -169,6 +170,14 @@ describe('coverage', () => {
     expect(gradesNotCompared(documents, [{ grades: [3] }], '3-5')).toEqual([4])
     expect(gradesNotCompared(documents, [{ grades: [3] }], '9-12')).toEqual([])
     expect(gradesNotCompared([{}], [{ grades: [9, 10] }], '9-12')).toEqual([11, 12])
+  })
+
+  it('does not take a group for compared when it only counts standards nobody compared', () => {
+    const counts = [
+      { grades: [2], ...sum(3, 1), missing: [] },
+      { grades: [0, 1, 2], ...sum(88), missing: [] },
+    ]
+    expect(gradesNotCompared([{ grades: [0, 1, 2] }], comparedOnly(counts), 'all')).toEqual([0, 1])
   })
 
   it('knows standards that are for other grades as well', () => {

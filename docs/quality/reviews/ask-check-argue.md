@@ -1,0 +1,36 @@
+# Review of Ask, check, argue: the case of the first flag
+
+- Verdict: passed
+- Fingerprint: 5f529797790b1fd7
+- Reviewed: 2026-12-29
+- Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
+- Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
+
+## Points
+
+- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages
+- [x] Every answer, wrong option, number and lab range was worked out again
+- [x] Every standard named is taught and tested, and quoted only where its license allows. D1.2.3-5, D1.3.3-5, D1.4.3-5, D1.5.3-5, D2.His.3.3-5, D2.His.5.3-5, D2.His.6.3-5, D2.His.12.3-5, D2.His.17.3-5, D3.1.3-5, D3.2.3-5, D3.3.3-5, D3.4.3-5, D4.2.3-5, D4.3.3-5, D4.4.3-5, D4.5.3-5
+- [x] Reading level, text length and new words fit the age band. Grade 1.0 to 1.8 by Flesch-Kincaid
+- [x] People, places, jobs and examples are fair and varied, taken together
+- [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. 3 questions for each skill
+- [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
+- [x] The whole course was finished in 3D
+- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
+- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All pictures are our own
+
+## Found and fixed
+
+Nothing had to be fixed before release.
+
+## Not checked
+
+- A script pressed the keys, not a person. In the labs, it went straight to each control instead of tabbing to it.
+- In 3D, the script used the list of things and keys, not a mouse or a finger.
+- No teacher has read the course.
+- No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+None.

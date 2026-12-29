@@ -1,0 +1,349 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "follow-the-carbon",
+  "minutes": 22,
+  "title": "Follow the carbon",
+  "summary": "Follow carbon and energy through a leaf cell, balance its sugar, and compare it with an animal cell.",
+  "sources": ["psu-equation", "mbc-energy", "mbc-wall"],
+  "guidance": ["guided", "hinted", "independent"],
+  "place": {
+    "bay": "discovery-table"
+  },
+  "skills": [
+    "science.life.light-to-sugar",
+    "science.life.sugar-to-parts",
+    "science.life.energy-and-oxygen"
+  ],
+  "difficulty": 2.0,
+  "goal": "A leaf cell has a busy hour. Follow its carbon. The model of the leaf cell stands on its own stand. Everything else is on the work table. (The numbers for this hour are made up.)\n\n1. *Open the cell.* Cut the model of the leaf cell open. Then look closely at the part that breaks sugar down with oxygen.\n2. *The sugar of one hour.* In this hour, the cell takes in *48* carbon dioxide molecules. Set “sugars built” to the number of sugars that this makes. The cell needs about *150* ATP. Set “sugars broken down with oxygen” to the number that gives this much.\n3. *What stays.* The rest of the sugar becomes part of the wall. Set the number line to the number of *carbon atoms* that stay in the wall. Then set the step of the model in which one sugar becomes a part, and press Check. Look closely at the chain of sugars in the wall.\n4. *Which cells?* Put each of the four cards on “Only the leaf cell” or “Leaf cell and animal cell”.\n5. *With oxygen or without?* Put each of the four cards on “With oxygen” or “Without oxygen”.",
+  "materials": [
+    {
+      "id": "leaf",
+      "name": "Leaf cell",
+      "equipment": "study-model",
+      "model": "plant-cell"
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 48,
+        "step": 2,
+        "start": 0,
+        "label-every": 6
+      }
+    },
+    {
+      "id": "plantonly",
+      "name": "Chart “Only the leaf cell”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "bothcells",
+      "name": "Chart “Leaf cell and animal cell”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "p-atp",
+      "name": "Card “Breaks sugar down with oxygen and makes ATP”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-build",
+      "name": "Card “Builds sugar from carbon dioxide and water”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-dna",
+      "name": "Card “Keeps DNA in a nucleus”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-wall",
+      "name": "Card “Has a stiff wall made of sugar chains”",
+      "equipment": "card"
+    },
+    {
+      "id": "withair",
+      "name": "Chart “With oxygen”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "noair",
+      "name": "Chart “Without oxygen”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "o-lactate",
+      "name": "Card “Leaves lactate in a muscle”",
+      "equipment": "card"
+    },
+    {
+      "id": "o-thirty",
+      "name": "Card “About 30 ATP from one glucose”",
+      "equipment": "card"
+    },
+    {
+      "id": "o-mito",
+      "name": "Card “Ends in the mitochondria”",
+      "equipment": "card"
+    },
+    {
+      "id": "o-dough",
+      "name": "Card “Makes the bubbles in a covered dough”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "open-it",
+      "title": "Open the cell",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-leaf",
+          "instruction": "Cut the model of the leaf cell open.",
+          "action": "set",
+          "target": "leaf",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open. Leave it so.",
+          "stays": true
+        },
+        {
+          "id": "see-mito",
+          "instruction": "Look closely at the part that breaks sugar down with oxygen.",
+          "action": "inspect",
+          "target": "leaf-mitochondria",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is a red capsule with folds inside.",
+          "feedback": "This part does another job. Look for a red capsule with folds.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "one-hour",
+      "title": "The sugar of one hour",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "sugars-built",
+          "instruction": "The cell takes in 48 carbon dioxide molecules. Set “sugars built”.",
+          "action": "set",
+          "target": "leaf",
+          "check": {
+            "type": "equals",
+            "property": "built",
+            "value": 8
+          },
+          "hint": "One sugar needs 6 carbon atoms.",
+          "feedback": "How many times does 6 fit into 48?",
+          "stays": true
+        },
+        {
+          "id": "sugars-used",
+          "instruction": "The cell needs about 150 ATP. Set “sugars broken down with oxygen”.",
+          "action": "set",
+          "target": "leaf",
+          "check": {
+            "type": "equals",
+            "property": "used",
+            "value": 5
+          },
+          "hint": "One sugar gives about 30 ATP.",
+          "feedback": "How many times does 30 fit into 150?",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "what-stays",
+      "title": "What stays",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "carbon-stays",
+          "instruction": "How many carbon atoms stay in the wall? Set the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 18
+          },
+          "hint": "First find out how many sugars are left. Each one has 6 carbon atoms.",
+          "feedback": "Subtract the sugars that were broken down from the sugars that were built. Then multiply by 6.",
+          "stays": true
+        },
+        {
+          "id": "wall-step",
+          "instruction": "Set the step in which one sugar becomes a part, and press Check.",
+          "action": "set",
+          "target": "leaf",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "Read the names of the steps.",
+          "feedback": "In which step does a sugar become a part?",
+          "stays": true
+        },
+        {
+          "id": "see-chain",
+          "instruction": "Look closely at the chain of sugars in the wall.",
+          "action": "inspect",
+          "target": "leaf-cellulose",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It lies in the wall, at the bottom. Its rings are dark.",
+          "feedback": "This is another part. Look for a chain of dark rings at the bottom of the wall.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "which-cells",
+      "title": "Which cells?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-p-build",
+          "instruction": "Which cells do this? Put the card on the right chart: “Builds sugar from carbon dioxide and water.”",
+          "action": "place",
+          "target": "p-build",
+          "to": "plantonly",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What does an animal cell not have?",
+          "feedback": "Think of the two cells. Does an animal cell do this, too?",
+          "find": true
+        },
+        {
+          "id": "put-p-atp",
+          "instruction": "Which cells do this? Put the card on the right chart: “Breaks sugar down with oxygen and makes ATP.”",
+          "action": "place",
+          "target": "p-atp",
+          "to": "bothcells",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What does an animal cell not have?",
+          "feedback": "Think of the two cells. Does an animal cell do this, too?",
+          "find": true
+        },
+        {
+          "id": "put-p-wall",
+          "instruction": "Which cells do this? Put the card on the right chart: “Has a stiff wall made of sugar chains.”",
+          "action": "place",
+          "target": "p-wall",
+          "to": "plantonly",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What does an animal cell not have?",
+          "feedback": "Think of the two cells. Does an animal cell do this, too?",
+          "find": true
+        },
+        {
+          "id": "put-p-dna",
+          "instruction": "Which cells do this? Put the card on the right chart: “Keeps DNA in a nucleus.”",
+          "action": "place",
+          "target": "p-dna",
+          "to": "bothcells",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What does an animal cell not have?",
+          "feedback": "Think of the two cells. Does an animal cell do this, too?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "oxygen",
+      "title": "With oxygen or without?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-o-thirty",
+          "instruction": "Which way of breaking down sugar is this? Put the card on the right chart: “About 30 ATP from one glucose.”",
+          "action": "place",
+          "target": "o-thirty",
+          "to": "withair",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is the sugar broken down all the way, or only split?",
+          "feedback": "With oxygen, sugar is broken down all the way. Without oxygen, it is only split, and something is left over.",
+          "find": true
+        },
+        {
+          "id": "put-o-lactate",
+          "instruction": "Which way of breaking down sugar is this? Put the card on the right chart: “Leaves lactate in a muscle.”",
+          "action": "place",
+          "target": "o-lactate",
+          "to": "noair",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is the sugar broken down all the way, or only split?",
+          "feedback": "With oxygen, sugar is broken down all the way. Without oxygen, it is only split, and something is left over.",
+          "find": true
+        },
+        {
+          "id": "put-o-mito",
+          "instruction": "Which way of breaking down sugar is this? Put the card on the right chart: “Ends in the mitochondria.”",
+          "action": "place",
+          "target": "o-mito",
+          "to": "withair",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is the sugar broken down all the way, or only split?",
+          "feedback": "With oxygen, sugar is broken down all the way. Without oxygen, it is only split, and something is left over.",
+          "find": true
+        },
+        {
+          "id": "put-o-dough",
+          "instruction": "Which way of breaking down sugar is this? Put the card on the right chart: “Makes the bubbles in a covered dough.”",
+          "action": "place",
+          "target": "o-dough",
+          "to": "noair",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is the sugar broken down all the way, or only split?",
+          "feedback": "With oxygen, sugar is broken down all the way. Without oxygen, it is only split, and something is left over.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 22,
+    "passScore": 0.7
+  }
+}

@@ -38,17 +38,17 @@ The options that were weighed are on [issue #575](https://github.com/rmcveyhsawa
 ## How the rules are enforced
 
 1. **In the browser.** The build adds a content security policy to every page (`vite.config.ts`). The browser then refuses any script, request, image, font, frame or form that points to another host, even if code tries it. The policy does not cover links the learner follows.
-2. **In CI.** `npm run check:hosts` reads the production build. It fails if a file names a host missing from `scripts/outbound-hosts.json`, if a page has no security policy, if the policy allows anything but local sources, or if the code uses peer connections. CI and the release workflow both run it.
+2. **In CI.** `npm run check:hosts` reads the production build. It fails if a file names a host missing from [the lists](#adding-a-host), if a page has no security policy, if the policy allows anything but local sources, or if the code uses peer connections. CI and the release workflow both run it.
 3. **In review.** The rules marked "review" cannot be tested by a script. The reviewer checks them.
 
 The CI check does not inspect images, audio, fonts or WebAssembly files, and it cannot see a host name assembled from pieces at run time. The security policy covers both, because the browser blocks the request itself.
 
 ## Adding a host
 
-`scripts/outbound-hosts.json` has two lists. Each entry gives the exact host name and the reason for it.
+Each entry gives the exact host name and the reason for it.
 
-- `links`: sites a learner can open by following a link, such as the source cited in a lesson. Add these in the pull request that adds the link. Check that the page is suitable for children and does not require an account to read.
-- `identifiers`: names that look like addresses but are never requested, such as XML namespaces.
+- **Links** are sites a learner can open by following a link, such as the source cited in a lesson. They are in `scripts/outbound-hosts/`, one file for each course or topic, such as `<course-id>.json` with `{ "www.example.org": "What it is, and what it is for." }`. The same host may be in two files. Older ones are under `links` in `scripts/outbound-hosts.json`. Do not add to that file, because every course would conflict there. Add these in the pull request that adds the link. Check that the page is suitable for children and does not require an account to read.
+- **Identifiers**, under `identifiers` in `scripts/outbound-hosts.json`, are names that look like addresses but are never requested, such as XML namespaces.
 
 There is no list for hosts the app itself may contact, because P5 allows none. Changing that needs the owner's decision on an issue.
 

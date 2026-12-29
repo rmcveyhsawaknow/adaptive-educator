@@ -1,0 +1,789 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "closer-facts-check",
+  "minutes": 26,
+  "title": "Show what you can do",
+  "summary": "Twenty-three questions about new texts: a road, the animals next to it, and more.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "evidence",
+      "title": "Prove it from the text",
+      "domains": ["ela.informational.quote-text"],
+      "floor": 0.25
+    },
+    {
+      "id": "main",
+      "title": "Main ideas",
+      "domains": ["ela.informational.main-ideas-summary"],
+      "floor": 0.25
+    },
+    {
+      "id": "why",
+      "title": "What happened, and why",
+      "domains": ["ela.informational.how-and-why"],
+      "floor": 0.25
+    },
+    {
+      "id": "words",
+      "title": "Words of a subject",
+      "domains": ["ela.informational.subject-words"],
+      "floor": 0.25
+    },
+    {
+      "id": "plan",
+      "title": "How a text is built",
+      "domains": ["ela.informational.compare-structures"],
+      "floor": 0.25
+    },
+    {
+      "id": "author",
+      "title": "What the author thinks",
+      "domains": ["ela.informational.authors-reasons"],
+      "floor": 0.25
+    },
+    {
+      "id": "two",
+      "title": "Two texts, one subject",
+      "domains": ["ela.informational.combine-texts"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "check-careful",
+      "type": "choice",
+      "skills": ["ela.informational.quote-text"],
+      "prompt": "“A busy highway runs through Banff National Park in Canada. Cars used to hit many animals there. So the park made a plan with two parts. Fences along both sides keep animals off the road. But with fences alone, animals could not get to the other side. That is why the plan also has 6 bridges and 38 tunnels for animals.\n\nElk used them first, even before the workers were done. Grizzly bears are more careful. It can take them up to five years to trust a crossing. Since 1996, large animals have crossed more than 150,000 times. And there are over 80 percent fewer crashes with animals than before.”\n\nWhich words prove that bears do not trust new things right away?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Elk used them first, even before the workers were done”",
+          "feedback": "That is about elk. What about the bears?"
+        },
+        {
+          "id": "b",
+          "text": "“up to five years to trust a crossing”"
+        },
+        {
+          "id": "c",
+          "text": "“Cars used to hit many animals”",
+          "feedback": "That is about the time before the crossings."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Find the sentence about bears.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Five years is a long time. So the bears are slow to trust something new.",
+      "difficulty": -1.1,
+      "sources": ["pc-crossings"]
+    },
+    {
+      "id": "check-works",
+      "type": "multi",
+      "skills": ["ela.informational.quote-text"],
+      "prompt": "“A busy highway runs through Banff National Park in Canada. Cars used to hit many animals there. So the park made a plan with two parts. Fences along both sides keep animals off the road. But with fences alone, animals could not get to the other side. That is why the plan also has 6 bridges and 38 tunnels for animals.\n\nElk used them first, even before the workers were done. Grizzly bears are more careful. It can take them up to five years to trust a crossing. Since 1996, large animals have crossed more than 150,000 times. And there are over 80 percent fewer crashes with animals than before.”\n\nWhich words prove that the crossings and fences work? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "“large animals have crossed more than 150,000 times”"
+        },
+        {
+          "id": "b",
+          "text": "“A busy highway runs through Banff National Park”",
+          "feedback": "That tells where it is. Does it show that something works?"
+        },
+        {
+          "id": "c",
+          "text": "“over 80 percent fewer crashes”"
+        },
+        {
+          "id": "d",
+          "text": "“Grizzly bears are more careful”",
+          "feedback": "That is about bears. Does it show that the crossings help?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What was the plan for? Which facts show that it came true?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Animals use the crossings, and there are far fewer crashes. Both show that the plan works.",
+      "difficulty": -0.6,
+      "sources": ["pc-crossings"]
+    },
+    {
+      "id": "check-exact",
+      "type": "choice",
+      "skills": ["ela.informational.quote-text"],
+      "prompt": "“A busy highway runs through Banff National Park in Canada. Cars used to hit many animals there. So the park made a plan with two parts. Fences along both sides keep animals off the road. But with fences alone, animals could not get to the other side. That is why the plan also has 6 bridges and 38 tunnels for animals.\n\nElk used them first, even before the workers were done. Grizzly bears are more careful. It can take them up to five years to trust a crossing. Since 1996, large animals have crossed more than 150,000 times. And there are over 80 percent fewer crashes with animals than before.”\n\nWho gives a right answer **and** copies the exact words?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Jan: Fences alone are not enough. Animals “could not cross the road any more.”",
+          "feedback": "The answer is right. But compare the words with the text."
+        },
+        {
+          "id": "b",
+          "text": "Kit: Fences alone are enough. They “keep animals off the road.”",
+          "feedback": "The words are exact. But read on: what was the new trouble?"
+        },
+        {
+          "id": "c",
+          "text": "Lou: Fences alone are not enough. Animals “could not get to the other side.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Check two things: the answer, and each word.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Lou’s answer fits the text, and the words are just the same.",
+      "difficulty": -0.1,
+      "sources": ["pc-crossings"]
+    },
+    {
+      "id": "check-main",
+      "type": "multi",
+      "skills": ["ela.informational.main-ideas-summary"],
+      "prompt": "“A busy highway runs through Banff National Park in Canada. Cars used to hit many animals there. So the park made a plan with two parts. Fences along both sides keep animals off the road. But with fences alone, animals could not get to the other side. That is why the plan also has 6 bridges and 38 tunnels for animals.\n\nElk used them first, even before the workers were done. Grizzly bears are more careful. It can take them up to five years to trust a crossing. Since 1996, large animals have crossed more than 150,000 times. And there are over 80 percent fewer crashes with animals than before.”\n\nWhich two sentences are the main ideas of the **whole** text? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The road was a danger, so the park made a plan"
+        },
+        {
+          "id": "b",
+          "text": "Elk used the crossings before the workers were done",
+          "feedback": "That is true. But it is one detail of a larger idea."
+        },
+        {
+          "id": "c",
+          "text": "Grizzly bears are careful",
+          "feedback": "That is true. But is a whole part about that?"
+        },
+        {
+          "id": "d",
+          "text": "The plan works"
+        }
+      ],
+      "answers": ["a", "d"],
+      "hints": [
+        {
+          "text": "What is most of the first part about? And the second part?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first part tells of the danger and the plan. The second part shows that the plan works.",
+      "difficulty": -1.1,
+      "sources": ["pc-crossings"]
+    },
+    {
+      "id": "check-detail",
+      "type": "choice",
+      "skills": ["ela.informational.main-ideas-summary"],
+      "prompt": "“A busy highway runs through Banff National Park in Canada. Cars used to hit many animals there. So the park made a plan with two parts. Fences along both sides keep animals off the road. But with fences alone, animals could not get to the other side. That is why the plan also has 6 bridges and 38 tunnels for animals.\n\nElk used them first, even before the workers were done. Grizzly bears are more careful. It can take them up to five years to trust a crossing. Since 1996, large animals have crossed more than 150,000 times. And there are over 80 percent fewer crashes with animals than before.”\n\nWhich detail shows that the road was a **danger**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It can take bears five years to trust a crossing",
+          "feedback": "That is in the second part."
+        },
+        {
+          "id": "b",
+          "text": "Banff National Park is in Canada",
+          "feedback": "That tells where it is. Does it show the danger?"
+        },
+        {
+          "id": "c",
+          "text": "Cars used to hit many animals there"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which detail tells what could happen to an animal?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An animal that is hit by a car can die. That is the danger.",
+      "difficulty": -0.6,
+      "sources": ["pc-crossings"]
+    },
+    {
+      "id": "check-summary",
+      "type": "choice",
+      "skills": ["ela.informational.main-ideas-summary"],
+      "prompt": "“A busy highway runs through Banff National Park in Canada. Cars used to hit many animals there. So the park made a plan with two parts. Fences along both sides keep animals off the road. But with fences alone, animals could not get to the other side. That is why the plan also has 6 bridges and 38 tunnels for animals.\n\nElk used them first, even before the workers were done. Grizzly bears are more careful. It can take them up to five years to trust a crossing. Since 1996, large animals have crossed more than 150,000 times. And there are over 80 percent fewer crashes with animals than before.”\n\nWhich one sums up the **whole** text best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "There are 6 bridges, 38 tunnels, elk, bears and two fences in the park.",
+          "feedback": "These are details. What was the trouble? What helped?"
+        },
+        {
+          "id": "b",
+          "text": "Fences and crossings keep animals off a busy road, and now there are far fewer crashes."
+        },
+        {
+          "id": "c",
+          "text": "Roads through parks are a bad idea, and I think that people should drive far more slowly there.",
+          "feedback": "Does the text say that? Or is it what someone thinks?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for both parts, with no opinion.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has the main ideas of both parts, and nothing that is not in the text.",
+      "difficulty": -0.1,
+      "sources": ["pc-crossings"]
+    },
+    {
+      "id": "check-why-built",
+      "type": "choice",
+      "skills": ["ela.informational.how-and-why"],
+      "prompt": "“A busy highway runs through Banff National Park in Canada. Cars used to hit many animals there. So the park made a plan with two parts. Fences along both sides keep animals off the road. But with fences alone, animals could not get to the other side. That is why the plan also has 6 bridges and 38 tunnels for animals.\n\nElk used them first, even before the workers were done. Grizzly bears are more careful. It can take them up to five years to trust a crossing. Since 1996, large animals have crossed more than 150,000 times. And there are over 80 percent fewer crashes with animals than before.”\n\nWhy does the plan need bridges and tunnels, **and** fences?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The fences may fall down in a storm",
+          "feedback": "Does the text say so?"
+        },
+        {
+          "id": "b",
+          "text": "Drivers want to cross the road on foot",
+          "feedback": "Who are the crossings for?"
+        },
+        {
+          "id": "c",
+          "text": "With fences alone, animals could not cross"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What would animals do if there were only fences?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Fences keep animals off the road. The crossings let them get to the other side.",
+      "difficulty": -1.1,
+      "sources": ["pc-crossings"]
+    },
+    {
+      "id": "check-order",
+      "type": "order",
+      "skills": ["ela.informational.how-and-why"],
+      "prompt": "“A busy highway runs through Banff National Park in Canada. Cars used to hit many animals there. So the park made a plan with two parts. Fences along both sides keep animals off the road. But with fences alone, animals could not get to the other side. That is why the plan also has 6 bridges and 38 tunnels for animals.\n\nElk used them first, even before the workers were done. Grizzly bears are more careful. It can take them up to five years to trust a crossing. Since 1996, large animals have crossed more than 150,000 times. And there are over 80 percent fewer crashes with animals than before.”\n\nPut the thoughts of the author in order.",
+      "entries": [
+        {
+          "id": "hit",
+          "text": "Cars hit many animals"
+        },
+        {
+          "id": "fence",
+          "text": "Fences can keep animals off the road"
+        },
+        {
+          "id": "blocked",
+          "text": "But then animals cannot get to the other side"
+        },
+        {
+          "id": "crossings",
+          "text": "So the plan needs bridges and tunnels, too"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is the first problem? What is wrong with fences alone?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each thought leads to the next one.",
+      "difficulty": -0.6,
+      "sources": ["pc-crossings"]
+    },
+    {
+      "id": "check-elk-bears",
+      "type": "choice",
+      "skills": ["ela.informational.how-and-why"],
+      "prompt": "“A busy highway runs through Banff National Park in Canada. Cars used to hit many animals there. So the park made a plan with two parts. Fences along both sides keep animals off the road. But with fences alone, animals could not get to the other side. That is why the plan also has 6 bridges and 38 tunnels for animals.\n\nElk used them first, even before the workers were done. Grizzly bears are more careful. It can take them up to five years to trust a crossing. Since 1996, large animals have crossed more than 150,000 times. And there are over 80 percent fewer crashes with animals than before.”\n\nTwo workers count tracks on a bridge in its first year. What do they most likely find?",
+      "options": [
+        {
+          "id": "a",
+          "text": "more elk than grizzly bears"
+        },
+        {
+          "id": "b",
+          "text": "more grizzly bears than elk",
+          "feedback": "Which animals used the crossings first?"
+        },
+        {
+          "id": "c",
+          "text": "no tracks at all",
+          "feedback": "Did elk wait for five years?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Compare how fast elk and bears trust something new.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Elk use a crossing right away. Grizzly bears may need up to five years.",
+      "difficulty": -0.1,
+      "sources": ["pc-crossings"]
+    },
+    {
+      "id": "check-barrier",
+      "type": "choice",
+      "skills": ["ela.informational.subject-words"],
+      "prompt": "“For the frogs, the road was a **barrier**. It stopped them on their way to the pond.” What is a barrier?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a place with much water",
+          "feedback": "That is the pond. What did the road do?"
+        },
+        {
+          "id": "b",
+          "text": "something that blocks the way"
+        },
+        {
+          "id": "c",
+          "text": "a sign that tells you where to go",
+          "feedback": "Did the road help the frogs to find the way?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Read the next sentence.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The next sentence explains it: the road stopped them.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-habitat",
+      "type": "choice",
+      "skills": ["ela.informational.subject-words"],
+      "prompt": "“A road can split a **habitat**. Then the place where an animal lives, eats and raises its young is cut in two.” What is a habitat?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the place where an animal lives"
+        },
+        {
+          "id": "b",
+          "text": "the food of an animal",
+          "feedback": "Food is a part of it. What is cut in two?"
+        },
+        {
+          "id": "c",
+          "text": "a group of young animals of one kind",
+          "feedback": "They live there. What is cut in two?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which words in the second sentence stand for “habitat”?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The second sentence says it in other words.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-monitor",
+      "type": "choice",
+      "skills": ["ela.informational.subject-words"],
+      "prompt": "“Scientists **monitor** the bridges. Every few days they look for tracks and write down what they see. They have done this for years.” What does **monitor** mean here?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a screen on a desk",
+          "feedback": "That is another meaning of the word. What do the scientists do here?"
+        },
+        {
+          "id": "b",
+          "text": "to repair something that is old or broken",
+          "feedback": "Do they mend anything?"
+        },
+        {
+          "id": "c",
+          "text": "to watch something over a long time"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do they do every few days?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They look again and again, for years, and write it down.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-structure",
+      "type": "choice",
+      "skills": ["ela.informational.compare-structures"],
+      "prompt": "“Cars hit many deer on this road. The town put up a fence. Now the deer are safe.” What is the plan of this text?",
+      "options": [
+        {
+          "id": "a",
+          "text": "compare",
+          "feedback": "Are two things put side by side?"
+        },
+        {
+          "id": "b",
+          "text": "a list of facts in any order",
+          "feedback": "Could you change the order here?"
+        },
+        {
+          "id": "c",
+          "text": "problem and solution"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What goes wrong? What helps?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The crashes are the problem, and the fence is the solution.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-search",
+      "type": "choice",
+      "skills": ["ela.informational.compare-structures"],
+      "prompt": "You read a web page about animals and roads. It has a long text, pictures and links. You want to know more about **bears** only. What is the fastest way?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Read the page again from the start",
+          "feedback": "That works, but it is slow. What on a web page can take you there?"
+        },
+        {
+          "id": "b",
+          "text": "Click on the link “Bears in the park”"
+        },
+        {
+          "id": "c",
+          "text": "Look at the largest picture on the page",
+          "feedback": "Will it show bears? How can you be sure?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What on a web page can take you to another page?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A link takes you right to a page about it.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-two-plans",
+      "type": "choice",
+      "skills": ["ela.informational.compare-structures"],
+      "prompt": "Text 1: “In 1981, the work began. In 1996, scientists began to count animals. In 2014, the last part was done.” Text 2: “Bridges and tunnels both help animals. But wolves like wide bridges, and black bears like narrow tunnels.” How do the plans differ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Text 1 compares, and text 2 is in time order",
+          "feedback": "You have them the wrong way around."
+        },
+        {
+          "id": "b",
+          "text": "Text 1 is in time order, and text 2 compares"
+        },
+        {
+          "id": "c",
+          "text": "Both texts tell of a problem and its solution",
+          "feedback": "Look at the years in text 1, and at “both” and “but” in text 2."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for years and for signal words.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The years show time order. “Both” and “but” show that things are compared.",
+      "difficulty": -0.1,
+      "sources": ["pc-crossings"]
+    },
+    {
+      "id": "check-opinion",
+      "type": "choice",
+      "skills": ["ela.informational.authors-reasons"],
+      "prompt": "Rosa writes: “The animal bridge is worth every cent.” Tom reads it. He thinks that the bridge cost too much. Who tells the two views apart?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ann: “Rosa and Tom both think that it cost too much.”",
+          "feedback": "Read Rosa’s words again. What does she think?"
+        },
+        {
+          "id": "b",
+          "text": "Bo: “Rosa likes the bridge, but Tom thinks that it cost too much.”"
+        },
+        {
+          "id": "c",
+          "text": "Cem: “Tom has read it, so he must think the same as Rosa.”",
+          "feedback": "Can you read a text and not agree?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does Rosa think? What does Tom think?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Rosa and Tom do not agree. A reader can have a view that is not the author’s.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-evidence",
+      "type": "choice",
+      "skills": ["ela.informational.authors-reasons"],
+      "prompt": "An author’s point is: “Our town should build a tunnel for toads.” Which reason holds it up **best**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Last spring, cars ran over 300 toads on that road."
+        },
+        {
+          "id": "b",
+          "text": "Toads are brown and have dry skin with many bumps.",
+          "feedback": "That is about toads. But why do they need a tunnel?"
+        },
+        {
+          "id": "c",
+          "text": "Every town has roads.",
+          "feedback": "Does that show that toads need help here?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one shows a problem that the tunnel would solve?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is a fact that you can check, and it shows why the toads need help.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-joined",
+      "type": "choice",
+      "skills": ["ela.informational.authors-reasons"],
+      "prompt": "“The road is wet and dark. Drivers cannot see the toads.” How does the first sentence help the second one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It tells what happened later.",
+          "feedback": "Which one comes first here, the dark or not seeing?"
+        },
+        {
+          "id": "b",
+          "text": "It gives the reason."
+        },
+        {
+          "id": "c",
+          "text": "It says the opposite.",
+          "feedback": "Do the two sentences fit together, or not?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Try to join them with “because.”",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Drivers cannot see the toads **because** the road is wet and dark.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-two-points",
+      "type": "choice",
+      "skills": ["ela.informational.authors-reasons"],
+      "prompt": "An author has two points. Point 1: Animal bridges save animals. Point 2: They save people money. Which evidence helps **point 2**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "More deer live in the woods now.",
+          "feedback": "That helps one of the points. Is it the one about money?"
+        },
+        {
+          "id": "b",
+          "text": "Some animal bridges have trees and grass.",
+          "feedback": "Does that show that animals or money are saved?"
+        },
+        {
+          "id": "c",
+          "text": "Drivers pay for fewer car repairs."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one is about money?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Fewer repairs mean that people spend less. The deer help point 1.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-firsthand",
+      "type": "choice",
+      "skills": ["ela.informational.combine-texts"],
+      "prompt": "Text 1: “I held my breath. A bear stood on the bridge, sniffed, and turned back.” Text 2: “Bears may need years before they use a bridge.” What does text 1 have that text 2 does not?",
+      "options": [
+        {
+          "id": "a",
+          "text": "facts about how bears act most of the time",
+          "feedback": "That is what text 2 has."
+        },
+        {
+          "id": "b",
+          "text": "the feelings of someone who was there"
+        },
+        {
+          "id": "c",
+          "text": "the number of years",
+          "feedback": "Is there a number in text 1?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who is telling text 1? How does that person feel?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“I held my breath.” Text 1 is firsthand.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-both-texts",
+      "type": "choice",
+      "skills": ["ela.informational.combine-texts"],
+      "prompt": "Text 1: “Hedgehogs walk far at night to find food.” Text 2: “Many gardens have fences down to the ground.” What can you say only when you use **both** texts?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hedgehogs look for food at night.",
+          "feedback": "Which text says that? Do you need the other one?"
+        },
+        {
+          "id": "b",
+          "text": "Fences are bad for all animals.",
+          "feedback": "Do the texts tell about all animals?"
+        },
+        {
+          "id": "c",
+          "text": "Hedgehogs need holes in garden fences."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does each text tell? What happens when a hedgehog meets a fence?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Text 1 tells that they walk far, and text 2 tells what stops them. Together they give the idea with the holes.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-say-both",
+      "type": "choice",
+      "skills": ["ela.informational.combine-texts"],
+      "prompt": "Text 1: “Toads cross the road in spring. Cars are a danger to them.” Text 2: “Many toads die under cars. A tunnel can help.” What do **both** texts say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cars are a danger to toads"
+        },
+        {
+          "id": "b",
+          "text": "Toads cross the road in spring",
+          "feedback": "Which text says that? Look at the other one, too."
+        },
+        {
+          "id": "c",
+          "text": "A tunnel can help the toads",
+          "feedback": "Which text says that? Look at the other one, too."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Take each answer, and look for it in both texts.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Text 1 says it with the word “danger.” Text 2 says that many toads die under cars.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-quick",
+      "type": "choice",
+      "skills": ["ela.informational.combine-texts"],
+      "prompt": "You need to know fast how far it is between two animal bridges. Which source do you look at first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a map of the park with a scale"
+        },
+        {
+          "id": "b",
+          "text": "a diary of a park ranger",
+          "feedback": "It may be in there. But how long would you have to look?"
+        },
+        {
+          "id": "c",
+          "text": "a long story about a lost bear",
+          "feedback": "Will a story tell you the number of miles?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which source shows places and how far apart they are?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A map with a scale shows where both bridges are and how far apart. The others may not have it at all.",
+      "difficulty": -0.1
+    }
+  ]
+}

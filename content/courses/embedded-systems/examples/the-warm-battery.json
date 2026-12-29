@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "the-warm-battery",
+  "title": "How long can the car wait?",
+  "industry": "automotive",
+  "skills": ["engineering.computer.real-time", "engineering.computer.pins-timers"],
+  "scenario": "A chip in an electric car guards the current of the battery. If a cable is crushed, the current jumps, and a fuse would be slow. The chip must open a switch before the cable gets too hot. The cable heats up by 2 °C in each millisecond. It may warm up by 60 °C at most.",
+  "input": {
+    "ask": "How long is one round of the program?",
+    "options": [
+      {
+        "label": "50 ms, with everything in one loop",
+        "result": 200,
+        "familiar": 100,
+        "says": "The loop also plays the radio, and the cable melts."
+      },
+      {
+        "label": "10 ms, with a loop only for the battery",
+        "result": 40,
+        "familiar": 20,
+        "says": "It is quick enough, with some room left."
+      },
+      {
+        "label": "1 ms, started by a timer",
+        "result": 4,
+        "familiar": 2,
+        "says": "The cable hardly gets warm, but the chip has less time for other work."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Warming of the cable to plan for",
+    "unit": "°C"
+  },
+  "method": {
+    "name": "Count two rounds",
+    "about": "The jump can come just after a reading. So the longest wait is two rounds."
+  },
+  "familiar": {
+    "name": "Count one round",
+    "about": "The chip reads the current once in each round, so it reacts within one round."
+  },
+  "leavesOut": [
+    "The switch itself needs time to open.",
+    "A fuse is still there in case the chip fails.",
+    "Real limits come from tests of the cable."
+  ],
+  "numbers": "made-up"
+}

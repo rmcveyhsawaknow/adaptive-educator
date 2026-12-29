@@ -10,6 +10,7 @@ import {
   SkinnedMesh,
   Vector2,
   Vector3,
+  type BufferGeometry,
   type Object3D,
   type PerspectiveCamera,
   type Scene,
@@ -17,16 +18,37 @@ import {
 import type { LabAction } from '../../schema/content'
 import type { FrameInfo } from '../core/stage'
 import { GamepadReader, listen, type Command } from './input'
-import { shown as shownValue, type Action, type Outcome, type World } from './world'
+import { shown as shownValue, type Action, type Control, type Outcome, type World } from './world'
 
 /** Deeds that are done up close, and deeds that leave the learner where they are. */
 const WORK = new Set<LabAction>(['inspect', 'use', 'measure', 'mark'])
 const STILL = new Set<LabAction>(['set', 'switch-on', 'switch-off'])
 /** Meters from the eye to a small thing up close. */
 const NEAREST = 0.95
-/** How many settings fit in the bubble at once. */
-const MOST_SETTINGS = 1
-const settingsOf = (actions: Action[]) => [...new Set(actions.flatMap(({ adjusts }) => adjusts ?? []))]
+/** With more actions than this, the bubble shows one setting at a time. So it does with two settings of a number. */
+const MOST_ACTIONS = 6
+/** The setting that an action changes: a number, or a choice between options. */
+const settingOf = ({ id, adjusts, deed }: Action) =>
+  adjusts ?? (id.startsWith('choose.') ? deed.property : undefined)
+/** The settings of a thing, numbers first. */
+const settingsOf = (actions: Action[]) => [
+  ...new Set([
+    ...actions.flatMap(({ adjusts }) => adjusts ?? []),
+    ...actions.flatMap((a) => settingOf(a) ?? []),
+  ]),
+]
+/** Goes by the settings and not by what is on offer, which is one less at the end of a range. The menu would jump. */
+function isLong(actions: Action[], controls: readonly Control[] = []): boolean {
+  const settings = settingsOf(actions)
+  const own = controls.filter(({ property }) => settings.includes(property))
+  const count = own.map((control) => (control.type === 'choice' ? control.options.length - 1 : 2))
+  const others = actions.filter((action) => !settingOf(action)).length
+  return (
+    own.length > 1 &&
+    (own.filter(({ type }) => type === 'number').length > 1 ||
+      count.reduce((sum, n) => sum + n, others) > MOST_ACTIONS)
+  )
+}
 
 export interface StationView {
   /** Where the learner's eyes are, in world units (meters). */
@@ -100,6 +122,8 @@ const MAX_VERTICAL_FOV = 78
 /** A thing lower than this counts as flat. */
 const FLAT_METERS = 0.01
 const OUTLINE_METERS = 0.012
+/** The widest frame around a flat thing that is seen from far off and from low down. */
+const WIDEST_FRAME = 0.05
 /** Where else to look when a finger just misses, in pixels. */
 const NEAR_MISSES = [12, 24]
 
@@ -276,7 +300,7 @@ export class InteractionView {
         const count = world.focus === null ? 0 : world.actionsFor(world.focus).length
         if (!count) return
         this.#choice = (this.#choice + 1) % count
-        this.#setting = world.actionsFor(world.focus!)[this.#choice].adjusts ?? this.#setting
+        this.#setting = settingOf(world.actionsFor(world.focus!)[this.#choice]) ?? this.#setting
         this.#fillBubble()
         this.#announce()
         return
@@ -355,9 +379,9 @@ export class InteractionView {
     // The setting that is shown. At the end of its range it stays there, and no other one moves in its place.
     const setting = subject === this.#world.focus ? this.#setting : settingsOf(actions)[0]
     const step = actions.find(({ id, adjusts }) => adjusts === setting && id.startsWith(`${direction}.`))
-    if (setting && !step) return
-    const options = actions.filter(({ id }) => id.startsWith('choose.'))
-    return step ?? options.at(direction === 'raise' ? 0 : -1)
+    if (step || setting === undefined) return step
+    const options = actions.filter((action) => !action.adjusts && settingOf(action) === setting)
+    return options.at(direction === 'raise' ? 0 : -1)
   }
 
   #announce() {
@@ -448,11 +472,21 @@ export class InteractionView {
     if (outcome || focus !== this.#outlined) {
       const actions = focus ? this.#world.actionsFor(focus) : []
       const settings = settingsOf(actions)
+      const { deed } = outcome ?? {}
+      // Also when it was changed in the list beside the picture.
+      if (deed?.action === 'set' && deed.target === focus) this.#setting = deed.property
       if (!settings.includes(this.#setting!)) this.#setting = settings[0]
       // Someone who turns a setting up usually wants to turn it up again.
-      const again = outcome?.deed.action === 'set' ? actions.findIndex(({ id }) => id === this.#kept) : -1
-      const first = actions.findIndex(({ adjusts }) => !adjusts || adjusts === this.#setting)
-      this.#choice = Math.max(0, again === -1 ? first : again)
+      const isPaged = settings.length > 0 && isLong(actions, this.#world.thing(focus!).controls)
+      const isShown = (action: Action) => !isPaged || [undefined, this.#setting].includes(settingOf(action))
+      const again =
+        deed?.action === 'set' ? actions.findIndex((a) => a.id === this.#kept && isShown(a)) : -1
+      // The option that was chosen is not on offer any more, but the learner stays at its setting.
+      const same = actions.findIndex((action) => settingOf(action) === this.#setting)
+      this.#choice = Math.max(
+        0,
+        again !== -1 ? again : deed?.action === 'set' ? same : actions.findIndex(isShown),
+      )
     }
     this.#fillBubble()
     this.#outline(this.#world.focus)
@@ -468,30 +502,55 @@ export class InteractionView {
     this.#outlined = subject
     const object = subject ? this.#setup.objects[subject] : undefined
     const meshes: Mesh[] = []
-    object?.traverse((node) => {
+    // What lies on the thing keeps its own look, so that it can be seen and counted.
+    const others = new Set<Object3D>()
+    for (const { id } of this.#world.things) {
+      const place = this.#world.placeOf(id)
+      const other = this.#setup.objects[id]
+      if (id !== subject && place.at === 'on' && other) others.add(other)
+    }
+    const collect = (node: Object3D) => {
+      if (node !== object && others.has(node)) return
+      node.children.forEach(collect)
       if (!(node instanceof Mesh) || node instanceof InstancedMesh || node instanceof SkinnedMesh) return
       // A part that changes size would stretch its outline.
       if (!node.userData.resizes) meshes.push(node)
-    })
+    }
+    if (object) collect(object)
     // Far away the rim is wider, so that it still shows.
-    const far = object ? boundsOf(object).getCenter(new Vector3()).distanceTo(this.#stationPose().eye) : 0
-    const rim = OUTLINE_METERS * Math.max(1, far / 5)
+    const sight = object
+      ? boundsOf(object).getCenter(new Vector3()).sub(this.#stationPose().eye)
+      : new Vector3(0, 0, 1)
+    const far = sight.length()
+    const upright = OUTLINE_METERS * Math.max(1, far / 5)
     for (const mesh of meshes) {
-      const { geometry } = mesh
+      // A thing made of many small parts names a plain shape, because the parts would show through its top.
+      const geometry = (mesh.userData.rim as BufferGeometry | undefined) ?? mesh.geometry
       if (!geometry.boundingBox) geometry.computeBoundingBox()
       const size = geometry.boundingBox!.getSize(new Vector3())
       const center = geometry.boundingBox!.getCenter(new Vector3())
       // The same shape, a little larger and seen from inside, shows only as a rim around the thing.
       const outline = new Mesh(geometry, this.#outlineMaterial)
       const world = mesh.getWorldScale(new Vector3())
+      const height = size.y * Math.abs(world.y)
+      const isFlat = height > 0 && height < FLAT_METERS
+      let rim = upright
+      if (isFlat) {
+        // A frame that lies down looks narrower the lower the eye is.
+        const up = new Vector3(0, 1, 0).applyQuaternion(mesh.getWorldQuaternion(new Quaternion()))
+        const slope = Math.max(Math.abs(up.dot(sight)) / far, 0.01)
+        rim = MathUtils.clamp(Math.max(0.008, 0.003 * far) / slope, upright, WIDEST_FRAME)
+      }
       for (const axis of ['x', 'y', 'z'] as const) {
         const extent = Math.max(size[axis] * Math.abs(world[axis]), 0.001)
         outline.scale[axis] = 1 + (2 * rim) / extent
         outline.position[axis] = center[axis] * (1 - outline.scale[axis])
       }
-      // The rim of a flat thing would sink into the table that it lies on.
-      const height = size.y * Math.abs(world.y)
-      if (height > 0 && height < FLAT_METERS) outline.position.y += (rim + height / 4) / Math.abs(world.y)
+      // A flat thing gets a flat frame just above the table. Stretched upward, its layers would come out on top.
+      if (isFlat) {
+        outline.scale.y = 0.01
+        outline.position.y = geometry.boundingBox!.min.y + size.y / 4
+      }
       outline.raycast = () => {}
       outline.userData.outline = true
       mesh.add(outline)
@@ -500,7 +559,11 @@ export class InteractionView {
   }
 
   #clearOutline() {
-    for (const outline of this.#outlines) outline.removeFromParent()
+    for (const outline of this.#outlines) {
+      // A plain shape that only the outline uses is not in the scene, where the stage would find and free it.
+      if (outline.geometry !== (outline.parent as Mesh | null)?.geometry) outline.geometry.dispose()
+      outline.removeFromParent()
+    }
     this.#outlines = []
     this.#outlined = null
   }
@@ -528,44 +591,50 @@ export class InteractionView {
       return button
     }
     // With many settings the list would cover the thing, so it shows one setting at a time.
-    const settings = settingsOf(actions)
-    const { controls = [] } = settings.length ? this.#world.thing(focus) : {}
-    const now =
-      settings.length > MOST_SETTINGS
-        ? controls.find((control) => control.type === 'number' && control.property === this.#setting)
-        : undefined
+    const { controls = [] } = settingsOf(actions).length ? this.#world.thing(focus) : {}
+    const pages = isLong(actions, controls) ? settingsOf(actions) : []
+    const now = controls.find(({ property }) => pages.includes(property) && property === this.#setting)
     this.#bubble.classList.toggle('is-short', now !== undefined)
-    if (now?.type === 'number')
-      title.textContent = `${this.#nameOf(focus)}: ${now.name} ${shownValue(now, Number(this.#world.value(focus, now.property)))}`
-    const buttons = actions.flatMap(({ id, label, adjusts, deed }, i) => {
-      if (now && adjusts && adjusts !== now.property) return []
-      const short =
-        now?.type === 'number' && adjusts
-          ? `${id.startsWith('raise.') ? 'Raise' : 'Lower'} to ${shownValue(now, Number(deed.value))}`
-          : label
+    if (now) title.textContent = `${this.#nameOf(focus)}: ${now.name} ${this.#shown(focus, now)}`
+    const buttons = actions.flatMap((action, i) => {
+      const { id, label, deed } = action
+      const setting = settingOf(action)
+      if (now && setting && setting !== now.property) return []
+      let short = label
+      if (setting && now?.type === 'number')
+        short = `${id.startsWith('raise.') ? 'Raise' : 'Lower'} to ${shownValue(now, Number(deed.value))}`
+      if (setting && now?.type === 'choice')
+        short = now.options.find(({ value }) => value === deed.value)!.label
       const button = make(short, () => {
         // The setting that was pressed is the one to go on with.
         this.#choice = i
         this.#kept = id
-        this.#setting = adjusts ?? this.#setting
+        this.#setting = setting ?? this.#setting
         this.#world.perform(id)
       })
       button.classList.toggle('is-chosen', i === this.#choice)
       return [button]
     })
     if (now) {
-      const next = settings[(settings.indexOf(now.property) + 1) % settings.length]
+      const next = pages[(pages.indexOf(now.property) + 1) % pages.length]
       const control = controls.find(({ property }) => property === next)
       buttons.push(
         make(`Next: ${control!.name}`, () => {
           this.#setting = next
-          this.#choice = actions.findIndex(({ adjusts }) => adjusts === next)
+          this.#choice = actions.findIndex((action) => settingOf(action) === next)
           this.#fillBubble()
           this.#announce()
         }),
       )
     }
     this.#bubble.replaceChildren(title, ...buttons)
+  }
+
+  /** The value of a setting in words, such as "20 °C" or "in both beakers". */
+  #shown(id: string, control: Control): string {
+    const value = this.#world.value(id, control.property)
+    if (control.type === 'number') return shownValue(control, Number(value))
+    return control.type === 'choice' ? control.options.find((option) => option.value === value)!.label : ''
   }
 
   // --- Per frame ---
@@ -770,7 +839,15 @@ export class InteractionView {
         return
       }
       x = ((point.x + 1) / 2) * width
-      y = ((1 - point.y) / 2) * height - 12
+      // What lies on a mat must stay in sight, so the list goes above its far edge and not above its middle.
+      const tops = [point]
+      if (this.#world.thing(focus).holds)
+        for (const edge of [box.min.x, box.max.x])
+          for (const far of [box.min.z, box.max.z]) {
+            const corner = new Vector3(edge, box.max.y, far).project(this.#camera)
+            if (Math.abs(corner.z) <= 1) tops.push(corner)
+          }
+      y = ((1 - Math.max(...tops.map((top) => top.y))) / 2) * height - 12
       const across = [box.min.x, box.max.x].flatMap((edge) =>
         [box.min.z, box.max.z].map((depth) => {
           const corner = new Vector3(edge, (box.min.y + box.max.y) / 2, depth).project(this.#camera)

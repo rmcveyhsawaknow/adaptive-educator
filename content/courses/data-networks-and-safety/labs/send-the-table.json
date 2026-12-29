@@ -1,0 +1,551 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "send-the-table",
+  "minutes": 16,
+  "title": "Send the table",
+  "summary": "Fill in a table, open a router, send the data past a broken cable, and set who may see it.",
+  "sources": ["cf-router", "ftc-wifi", "ibm-auth"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "computing.data.collect-table",
+    "computing.systems.wired-wireless",
+    "computing.systems.locks-and-permissions"
+  ],
+  "difficulty": 0,
+  "goal": "Room 12 wants to send its table to a class in another town. Do parts 1 to 5 in order. The router stands on its own stand. Everything else is on the work table.\n\n1. *The table.* Child B tells you: “On Tuesday, the sun was out, and my trip took 9 minutes. On Wednesday, it rained. It took twice as long as on Tuesday. On Friday, there was a strong wind, and it took 13 minutes.” Each day is one row. Put each card on its row. Two cards are private, and the class does not need them. Put them on the chart “Leave it out.”\n2. *The chart.* Set three bars to the minutes. Bar 1 is Tuesday, bar 2 is Wednesday, and bar 3 is Friday. Press Check after each bar.\n3. *The router.* Cut it open. Look closely at the ports for the devices at home, such as a laptop. Then look closely at an antenna, which sends packets out through the air.\n4. *The network.* The table goes from the laptop to the library server in the other town. Press Check after each setting.\n - Set the sender to the laptop.\n - A storm breaks the cable from the home router to the north router. Cut it on the board. Look closely: which way does the message take now?\n - Then the cable from the home router to the south router breaks, too. Cut it. Now there is no way.\n - Repair only the first cable, from the home router to the north router.\n - Lock the message. Let it pass 4 cables, to the library server. Then look closely at the board.\n5. *Who may do what?* Only the teacher may change the table. The two classes may only see it. No one else gets in. Put each card on the right chart.",
+  "materials": [
+    {
+      "id": "r-tue",
+      "name": "Row “Tuesday”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "r-wed",
+      "name": "Row “Wednesday”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "r-fri",
+      "name": "Row “Friday”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "c-out",
+      "name": "Chart “Leave it out”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "e-18",
+      "name": "Card “Minutes: 18”",
+      "equipment": "card"
+    },
+    {
+      "id": "e-addr",
+      "name": "Card “Home address of child B”",
+      "equipment": "card"
+    },
+    {
+      "id": "e-sun",
+      "name": "Card “Weather: sun”",
+      "equipment": "card"
+    },
+    {
+      "id": "e-13",
+      "name": "Card “Minutes: 13”",
+      "equipment": "card"
+    },
+    {
+      "id": "e-rain",
+      "name": "Card “Weather: rain”",
+      "equipment": "card"
+    },
+    {
+      "id": "e-phone",
+      "name": "Card “Phone number of child B”",
+      "equipment": "card"
+    },
+    {
+      "id": "e-nine",
+      "name": "Card “Minutes: 9”",
+      "equipment": "card"
+    },
+    {
+      "id": "e-wind",
+      "name": "Card “Weather: wind”",
+      "equipment": "card"
+    },
+    {
+      "id": "trip",
+      "name": "Chart of the minutes",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 20,
+        "step": 1
+      }
+    },
+    {
+      "id": "box",
+      "name": "Router",
+      "equipment": "study-model",
+      "model": "wifi-router"
+    },
+    {
+      "id": "net",
+      "name": "Network board",
+      "equipment": "network-board"
+    },
+    {
+      "id": "see",
+      "name": "Chart “May only see it”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "change",
+      "name": "Chart “May see and change it”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "none",
+      "name": "Chart “No way in”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "p-partner",
+      "name": "Card “Partner class in the other town”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-web",
+      "name": "Card “A stranger with a link”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-teacher",
+      "name": "Card “Teacher of Room 12”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-room",
+      "name": "Card “Children of Room 12”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "table",
+      "title": "Fill in the table",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-e-nine",
+          "instruction": "Put the card “Minutes: 9” on the row of its day, or leave it out.",
+          "action": "place",
+          "target": "e-nine",
+          "to": "r-tue",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Read again what child B says about each day.",
+          "feedback": "On which day was this? Or is it something private that the class does not need?",
+          "find": true
+        },
+        {
+          "id": "put-e-sun",
+          "instruction": "Put the card “Weather: sun” on the row of its day, or leave it out.",
+          "action": "place",
+          "target": "e-sun",
+          "to": "r-tue",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Read again what child B says about each day.",
+          "feedback": "On which day was this? Or is it something private that the class does not need?",
+          "find": true
+        },
+        {
+          "id": "put-e-18",
+          "instruction": "Put the card “Minutes: 18” on the row of its day, or leave it out.",
+          "action": "place",
+          "target": "e-18",
+          "to": "r-wed",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Read again what child B says about each day.",
+          "feedback": "On which day was this? Or is it something private that the class does not need?",
+          "find": true
+        },
+        {
+          "id": "put-e-rain",
+          "instruction": "Put the card “Weather: rain” on the row of its day, or leave it out.",
+          "action": "place",
+          "target": "e-rain",
+          "to": "r-wed",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Read again what child B says about each day.",
+          "feedback": "On which day was this? Or is it something private that the class does not need?",
+          "find": true
+        },
+        {
+          "id": "put-e-13",
+          "instruction": "Put the card “Minutes: 13” on the row of its day, or leave it out.",
+          "action": "place",
+          "target": "e-13",
+          "to": "r-fri",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Read again what child B says about each day.",
+          "feedback": "On which day was this? Or is it something private that the class does not need?",
+          "find": true
+        },
+        {
+          "id": "put-e-wind",
+          "instruction": "Put the card “Weather: wind” on the row of its day, or leave it out.",
+          "action": "place",
+          "target": "e-wind",
+          "to": "r-fri",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Read again what child B says about each day.",
+          "feedback": "On which day was this? Or is it something private that the class does not need?",
+          "find": true
+        },
+        {
+          "id": "put-e-addr",
+          "instruction": "Put the card “Home address of child B” on the row of its day, or leave it out.",
+          "action": "place",
+          "target": "e-addr",
+          "to": "c-out",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Read again what child B says about each day.",
+          "feedback": "On which day was this? Or is it something private that the class does not need?",
+          "find": true
+        },
+        {
+          "id": "put-e-phone",
+          "instruction": "Put the card “Phone number of child B” on the row of its day, or leave it out.",
+          "action": "place",
+          "target": "e-phone",
+          "to": "c-out",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Read again what child B says about each day.",
+          "feedback": "On which day was this? Or is it something private that the class does not need?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "bars",
+      "title": "Show it in a chart",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "bar-tue",
+          "instruction": "Bar 1 is Tuesday. Set it to its minutes and press Check.",
+          "action": "set",
+          "target": "trip",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 9
+          },
+          "hint": "Child B tells you the number.",
+          "feedback": "Set bar 1 to the minutes of Tuesday. Then press Check."
+        },
+        {
+          "id": "bar-wed",
+          "instruction": "Bar 2 is Wednesday. The trip took twice as long as on Tuesday. Set the bar and press Check.",
+          "action": "set",
+          "target": "trip",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 18
+          },
+          "hint": "Take the minutes of Tuesday two times.",
+          "feedback": "Twice as long means two times the minutes of Tuesday."
+        },
+        {
+          "id": "bar-fri",
+          "instruction": "Bar 3 is Friday. Set it to its minutes and press Check.",
+          "action": "set",
+          "target": "trip",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 13
+          },
+          "hint": "Child B tells you the number.",
+          "feedback": "Set bar 3 to the minutes of Friday. Then press Check."
+        }
+      ]
+    },
+    {
+      "id": "router",
+      "title": "Look into the router",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-box",
+          "instruction": "Cut the router open.",
+          "action": "set",
+          "target": "box",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open.",
+          "stays": true
+        },
+        {
+          "id": "see-port",
+          "instruction": "Look closely at the ports for the devices at home, such as a laptop.",
+          "action": "inspect",
+          "target": "box-cable-port",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look for a row of sockets on the right side.",
+          "feedback": "The cable from the internet has a port of its own. Look for the row of sockets on the other side of the box.",
+          "find": true
+        },
+        {
+          "id": "see-antenna",
+          "instruction": "Look closely at an antenna. It sends packets out through the air.",
+          "action": "inspect",
+          "target": "box-antenna",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It stands up from the box.",
+          "feedback": "An antenna is long and thin, and it stands up.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "title": "Send the table",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "from-laptop",
+          "instruction": "Set the sender to the laptop.",
+          "action": "set",
+          "target": "net",
+          "check": {
+            "type": "equals",
+            "property": "from",
+            "value": "laptop"
+          },
+          "hint": "The sender is one of the settings of the board.",
+          "feedback": "The table is on the laptop. So the laptop is the sender."
+        },
+        {
+          "id": "cut-north",
+          "instruction": "A storm breaks the cable from the home router to the north router. Cut it on the board.",
+          "action": "set",
+          "target": "net",
+          "check": {
+            "type": "equals",
+            "property": "home-north",
+            "value": "cut"
+          },
+          "hint": "Look for this cable among the settings of the board.",
+          "feedback": "The cable from the home router to the north router is still whole."
+        },
+        {
+          "id": "look-way",
+          "instruction": "Look closely at the board. Which way does the message take now?",
+          "action": "inspect",
+          "target": "net",
+          "check": {
+            "type": "equals",
+            "property": "path",
+            "value": "laptop-home-south-east-library"
+          },
+          "hint": "It goes by the south router.",
+          "feedback": "Only the cable from the home router to the north router should be cut. The message goes from the laptop to the library server."
+        },
+        {
+          "id": "cut-south",
+          "instruction": "Now the cable from the home router to the south router breaks, too. Cut it.",
+          "action": "set",
+          "target": "net",
+          "check": {
+            "type": "equals",
+            "property": "home-south",
+            "value": "cut"
+          },
+          "hint": "Look for this cable among the settings of the board.",
+          "feedback": "Both cables from the home router should be cut now. Then no way is left."
+        },
+        {
+          "id": "repair",
+          "instruction": "Repair only the cable from the home router to the north router.",
+          "action": "set",
+          "target": "net",
+          "check": {
+            "type": "equals",
+            "property": "home-north",
+            "value": "whole"
+          },
+          "hint": "Set this cable to whole again.",
+          "feedback": "The cable from the home router to the north router is still cut. Make it whole."
+        },
+        {
+          "id": "lock-it",
+          "instruction": "Lock the message, so that no one can read it on the way.",
+          "action": "set",
+          "target": "net",
+          "check": {
+            "type": "equals",
+            "property": "lock",
+            "value": "locked"
+          },
+          "hint": "The board has a setting for the message.",
+          "feedback": "The message is still open."
+        },
+        {
+          "id": "send-it",
+          "instruction": "Let the message pass 4 cables, so that it comes to the library server.",
+          "action": "set",
+          "target": "net",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": "library"
+          },
+          "hint": "Set the number of cables that it has passed.",
+          "feedback": "The message is not there yet. How many cables does this way have?"
+        },
+        {
+          "id": "look-end",
+          "instruction": "Look closely at the board. Is the message locked, and has it arrived?",
+          "action": "inspect",
+          "target": "net",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": "library"
+          },
+          "hint": "The message stays locked. One cable stays cut.",
+          "feedback": "The message should be at the library server.",
+          "given": [
+            {
+              "target": "net",
+              "check": {
+                "type": "equals",
+                "property": "lock",
+                "value": "locked"
+              },
+              "feedback": "The message is open again. Lock it, and look again."
+            },
+            {
+              "target": "net",
+              "check": {
+                "type": "equals",
+                "property": "path",
+                "value": "laptop-home-north-east-library"
+              },
+              "feedback": "The message should come from the laptop and go by the north router."
+            },
+            {
+              "target": "net",
+              "check": { "type": "equals", "property": "home-south", "value": "cut" },
+              "feedback": "Repair only the cable to the north router. Cut the cable to the south router again, and look again."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rights",
+      "title": "Who may do what?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-p-room",
+          "instruction": "What may this person or group do? Put the card on the right chart: “Children of Room 12.”",
+          "action": "place",
+          "target": "p-room",
+          "to": "see",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Read part 5 of the goal again.",
+          "feedback": "Only the teacher may change the table. The two classes may only see it. No one else gets in.",
+          "find": true
+        },
+        {
+          "id": "put-p-partner",
+          "instruction": "What may this person or group do? Put the card on the right chart: “Partner class in the other town.”",
+          "action": "place",
+          "target": "p-partner",
+          "to": "see",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Read part 5 of the goal again.",
+          "feedback": "Only the teacher may change the table. The two classes may only see it. No one else gets in.",
+          "find": true
+        },
+        {
+          "id": "put-p-teacher",
+          "instruction": "What may this person or group do? Put the card on the right chart: “Teacher of Room 12.”",
+          "action": "place",
+          "target": "p-teacher",
+          "to": "change",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Read part 5 of the goal again.",
+          "feedback": "Only the teacher may change the table. The two classes may only see it. No one else gets in.",
+          "find": true
+        },
+        {
+          "id": "put-p-web",
+          "instruction": "What may this person or group do? Put the card on the right chart: “A stranger with a link.”",
+          "action": "place",
+          "target": "p-web",
+          "to": "none",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Read part 5 of the goal again.",
+          "feedback": "Only the teacher may change the table. The two classes may only see it. No one else gets in.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 16,
+    "passScore": 0.7
+  }
+}

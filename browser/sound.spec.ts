@@ -3,8 +3,7 @@ import { DEV_URL, expect, openFixture, test } from './helpers'
 
 const LAB = `${DEV_URL}/#course=sample-fractions&lab=fraction-strips`
 /** The first room of a run has to be put together by the local server first, which takes a slow machine a while. */
-const drawn = (page: Page) =>
-  expect(page.locator('[data-scene=ready]')).toBeVisible({ timeout: 15_000 })
+const drawn = (page: Page) => expect(page.locator('[data-scene=ready]')).toBeVisible({ timeout: 15_000 })
 /** What each part of the page has asked the sound of the device for. */
 const contexts = (page: Page) =>
   page.evaluate(() =>

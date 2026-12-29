@@ -30,6 +30,7 @@ To open it, run `npm run dev` and go to `/docs/environments/reference/study-mode
 | `src/env/study/finish.ts`    | Surfaces by tier: physical materials with an environment made on the device, or flat colors          |
 | `src/env/study/orbit.ts`     | Turning and zooming: how far each goes and what its buttons do. No three.js                          |
 | `src/env/study/cover.ts`     | What lies over the picture: labels, the close-up and the two bars                                    |
+| `src/env/study/lamp.ts`      | Lights the model while the learner is at it, with the nearest lamp of the room                       |
 | `src/env/study/labels.ts`    | Where the labels go, so that they do not cover the model and their lines do not cross                |
 | `src/env/study/sight.ts`     | Finds a place on each part that the learner can see, for its label                                   |
 | `src/env/study/bars.ts`      | The buttons for turning, steps and views in the picture                                              |
@@ -58,6 +59,8 @@ An activity gives its room a `study`: the id, the model and where its files are.
 - The light copy loads with the room. The copy for the device's tier loads once the room can be used, and takes its place. When a copy does not load, the one before it stays. Without any there is no stand, and the words still work.
 - The code for study models is downloaded only for an activity that shows one.
 
+In a lesson, the model goes by the id of its file. When a loose tool of the room has the same id, such as `pencil` in the workshop, the tool is not set out. An id of something fixed, such as `vise`, would keep the room from opening, so `npm test` opens the room of every lesson, lab and task.
+
 ### The three views
 
 - **Complete.** Every part is solid.
@@ -75,7 +78,15 @@ The renderer needs `localClippingEnabled`, which `Stage` sets. It costs nothing 
 
 ### Turning and coming closer
 
-The learner stays where they are and the model turns on its stand. A drag, the arrow keys and two buttons in the picture turn it. The wheel, a pinch, the plus and minus keys and two more buttons zoom, and one button brings the first view back. At the limit of the zoom the wheel scrolls the page again. When a part is picked and the view is close, the camera aims at the part. Turning is not an action of the lab, so it changes no score, and no lab step can ask for it.
+The learner stays where they are and the model turns on its stand. A drag, the arrow keys and four buttons in the picture turn it to the sides, and up and down. The wheel, a pinch, the plus and minus keys and two more buttons zoom, and one button brings the first view back. At the limit of the zoom the wheel scrolls the page again. When a part is picked and the view is close, the camera aims at the part. Turning is not an action of the lab, so it changes no score, and no lab step can ask for it.
+
+With `"person": true` in the model's file there is one more button, which changes the [color of the skin](human-body.md#skin-color).
+
+A learner starts a little above the model, at a tilt of 0.2. When what matters lies on top, such as a drawing on a lid, set `"tilt": 0.45` or so in its file. 0 is level with it, and 1.2 almost straight above it.
+
+### Light on the model
+
+While the learner is at the stand, `lamp.ts` moves the lamp of the room that lights the model most in front of it. Where the rooms have it, above the table, it would burn a bright spot into a tall model and leave an upright front in the dark. At another table the lamp is back in its place. What the cut takes away throws no shadow.
 
 ### Labels and close-ups
 
@@ -103,7 +114,7 @@ The learner sees the picture of the view and step, drawn from the medium copy. T
 - **Files are packed.** They are GLB files packed with gzip, because GitHub Pages sends this kind of file as it is. Every browser that runs the app can unpack them.
 - **Offline.** The first visit downloads none of it. A model is kept once it was opened. A saved course brings the light copy and the pictures of its models ([offline use](../offline.md)).
 
-`npm run check:assets` runs in CI. It fails when a tier is over its limit, a part has no shape, a shape belongs to no part, a picture is missing, or `art/manifest.json` has no entry with the author and license. `npm run content:check` refuses a course that shows a model without shapes.
+`npm run check:assets` runs in CI. It fails when a tier is over its limit, a part has no shape, a shape belongs to no part, a picture is missing, or the model has no entry with its author and license in `art/manifest/`. `npm run content:check` refuses a course that shows a model without shapes.
 
 ### Detail by tier
 
@@ -130,6 +141,10 @@ The two models, against the [limits for a study model](../design/art-direction.m
 
 The faces of a cut add up to one draw call for each mesh of the shell.
 
+The whole human body, with skin, muscles and bones (`human-body`, grade 6 and up), with bones and organs (`body-and-organs`, grade 6 and up) or with skin and bones only (`body-and-bones`, grades 3 to 5), a woman with skin and bones (`woman-body-and-bones`, grade 3 and up), and one arm that bends (`bending-arm`), have [their own report](human-body.md): where the shapes come from, what was measured and what is missing.
+
+Why study models are drawn with WebGL and not with WebGPU is in [a report with measurements](webgpu.md).
+
 ## What is not shown yet
 
 - A frame rate on a real phone. The pictures were drawn by a software renderer.
@@ -143,5 +158,5 @@ The faces of a cut add up to one draw call for each mesh of the shell.
 4. For something alive, describe solids with `solid.ts` instead of joining meshes. Make the hollow spaces first, and the flesh as what is left around them. `tint` in a piece gives a color for each point.
 5. Choose the cut so that it opens what the steps talk about. A test checks that the part of each close-up can be seen in the cut open model. Make shell parts closed solids, so their cut faces are filled. Two solids that touch need a small gap, or their cut faces flicker.
 6. Run `npm run assets <id>`, look at every picture, and open the reference page with `?model=<id>`.
-7. Add `study/<id>` to `art/manifest.json`, and run `npm run check:assets`.
+7. Add `art/manifest/study/<id>.json` with `author`, `license`, `source`, `changes` and `scenes`, and run `npm run check:assets`.
 8. Add tests for how it moves. A wrong valve timing looks convincing.

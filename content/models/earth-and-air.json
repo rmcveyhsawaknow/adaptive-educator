@@ -1,0 +1,400 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "earth-and-air",
+  "name": "Earth and its air",
+  "kind": "other",
+  "summary": "The Earth, cut open, with its air in layers. Follow light and heat in and out, and see how air and sea carry heat around.",
+  "cut": {
+    "axis": "z",
+    "at": -0.0002,
+    "keeps": -1,
+    "removes": "the front half of the globe"
+  },
+  "groups": [
+    {
+      "id": "ball",
+      "name": "Land and sea"
+    },
+    {
+      "id": "air",
+      "name": "Layers of the air"
+    },
+    {
+      "id": "energy",
+      "name": "Light and heat"
+    },
+    {
+      "id": "flows",
+      "name": "Moving air and water"
+    }
+  ],
+  "parts": [
+    {
+      "id": "sea",
+      "name": "Sea",
+      "about": "It covers most of the Earth, and takes up most of the extra heat.",
+      "layer": "shell",
+      "group": "ball",
+      "sources": ["ocean"]
+    },
+    {
+      "id": "land",
+      "name": "Land",
+      "about": "Green on the globe. In the slice, land is where the brown rock comes up out of the sea.",
+      "layer": "shell",
+      "group": "ball"
+    },
+    {
+      "id": "ice",
+      "name": "Ice",
+      "about": "White lids around both poles. Ice and snow send much of the sunlight straight back.",
+      "layer": "shell",
+      "group": "ball",
+      "sources": ["albedo"]
+    },
+    {
+      "id": "rock",
+      "name": "Rock below",
+      "about": "Brown. It reaches up through the sea where land is.",
+      "layer": "shell",
+      "group": "ball"
+    },
+    {
+      "id": "deep-sea",
+      "name": "Deep sea",
+      "about": "The blue band in the slice, drawn far too deep.",
+      "layer": "shell",
+      "group": "ball"
+    },
+    {
+      "id": "troposphere",
+      "name": "Troposphere",
+      "about": "The pale blue ring at the ground, up to about 12 km. It holds nearly all water vapor, and most weather happens here.",
+      "layer": "outside",
+      "group": "air",
+      "sources": ["layers"]
+    },
+    {
+      "id": "clouds",
+      "name": "Clouds",
+      "about": "White. They send part of the sunlight back.",
+      "layer": "outside",
+      "group": "air",
+      "sources": ["budget"]
+    },
+    {
+      "id": "stratosphere",
+      "name": "Stratosphere",
+      "about": "The next ring, from about 12 to 50 km. It gets warmer with height.",
+      "layer": "outside",
+      "group": "air",
+      "sources": ["layers"]
+    },
+    {
+      "id": "ozone",
+      "name": "Ozone layer",
+      "about": "A green band in the stratosphere. Its gas, ozone, takes in ultraviolet light from the Sun. That warms the layer, and protects life.",
+      "layer": "outside",
+      "group": "air",
+      "sources": ["layers", "ozone"]
+    },
+    {
+      "id": "mesosphere",
+      "name": "Mesosphere",
+      "about": "From about 50 to 80 km. It gets colder with height. Most meteors burn up here.",
+      "layer": "outside",
+      "group": "air",
+      "sources": ["layers"]
+    },
+    {
+      "id": "thermosphere",
+      "name": "Thermosphere",
+      "about": "The outer ring, from about 80 to 700 km. The International Space Station flies here.",
+      "layer": "outside",
+      "group": "air",
+      "sources": ["layers"]
+    },
+    {
+      "id": "sunlight",
+      "name": "Sunlight",
+      "about": "Ten yellow arrows. Each one stands for about a tenth of the light that arrives.",
+      "layer": "outside",
+      "group": "energy",
+      "sources": ["budget"]
+    },
+    {
+      "id": "reflected",
+      "name": "Reflected sunlight",
+      "about": "Three pale yellow arrows. This light goes back to space, and warms nothing.",
+      "layer": "outside",
+      "group": "energy",
+      "sources": ["budget"]
+    },
+    {
+      "id": "heat-up",
+      "name": "Heat from the ground",
+      "about": "Red arrows from the ground into the air. This is infrared, a kind of light that eyes cannot see.",
+      "layer": "outside",
+      "group": "energy",
+      "sources": ["greenhouse"]
+    },
+    {
+      "id": "heat-back",
+      "name": "Heat sent back down",
+      "about": "Orange arrows. Greenhouse gases in the air take in the infrared, and send much of it back to the ground.",
+      "layer": "outside",
+      "group": "energy",
+      "sources": ["greenhouse"]
+    },
+    {
+      "id": "heat-out",
+      "name": "Heat to space",
+      "about": "Seven dark red arrows. In balance, this heat and the reflected light add up to what comes in.",
+      "layer": "outside",
+      "group": "energy",
+      "sources": ["budget"]
+    },
+    {
+      "id": "winds",
+      "name": "Winds at the ground",
+      "about": "Pale arrows on the globe. Because the Earth turns, they bend to the right in the north, and to the left in the south.",
+      "layer": "shell",
+      "group": "flows",
+      "sources": ["trades"]
+    },
+    {
+      "id": "tropical-cells",
+      "name": "Tropical cells",
+      "about": "Orange loops, one on each side of the equator. Air rises near the equator and sinks near 30 degrees. Also called Hadley cells.",
+      "layer": "outside",
+      "group": "flows",
+      "sources": ["cells", "trades"]
+    },
+    {
+      "id": "middle-cells",
+      "name": "Middle cells",
+      "about": "Green loops, between about 30 and 60 degrees. Also called Ferrel cells.",
+      "layer": "outside",
+      "group": "flows",
+      "sources": ["cells"]
+    },
+    {
+      "id": "polar-cells",
+      "name": "Polar cells",
+      "about": "Purple loops near the poles. Cold air sinks at the pole, and flows away near the ground.",
+      "layer": "outside",
+      "group": "flows",
+      "sources": ["cells"]
+    },
+    {
+      "id": "warm-water",
+      "name": "Warm surface water",
+      "about": "A light red line. Warm water of the Atlantic moves north near the surface.",
+      "layer": "inside",
+      "group": "flows",
+      "sources": ["amoc"]
+    },
+    {
+      "id": "cold-water",
+      "name": "Cold deep water",
+      "about": "A dark blue line. Cold, salty water sinks in the north and moves south in the deep.",
+      "layer": "inside",
+      "group": "flows",
+      "sources": ["amoc"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "in",
+      "name": "Sunlight comes in",
+      "body": "Of ten parts of sunlight, about five warm the ground and two warm the air. Three go straight back, from clouds, bright ground and the air.",
+      "parts": ["sunlight", "reflected", "clouds"],
+      "at": 0.06041666666666667,
+      "sources": ["budget"]
+    },
+    {
+      "id": "trap",
+      "name": "The air sends heat back",
+      "body": "The warm ground sends out infrared. Greenhouse gases take most of it in, and send much of it back down. So the ground gets warmer than sunlight alone would make it.",
+      "parts": ["heat-up", "heat-back", "troposphere"],
+      "at": 0.22708333333333333,
+      "sources": ["greenhouse"]
+    },
+    {
+      "id": "out",
+      "name": "Heat leaves to space",
+      "body": "Seven parts leave as infrared, on all sides, day and night. With the three parts that went straight back, that makes ten. When as much goes out as comes in, the Earth is in balance. Today a little less goes out, so the Earth warms up.",
+      "parts": ["heat-out", "reflected", "sunlight"],
+      "at": 0.39375,
+      "sources": ["budget", "ocean"]
+    },
+    {
+      "id": "layers",
+      "name": "Layer on layer",
+      "body": "Going up, the air gets colder, then warmer, then colder, and then warmer again. In the stratosphere, ozone takes in ultraviolet light, so it warms toward the top.",
+      "parts": ["troposphere", "stratosphere", "ozone", "mesosphere", "thermosphere"],
+      "at": 0.5604166666666667,
+      "sources": ["layers", "ozone"]
+    },
+    {
+      "id": "cells",
+      "name": "The air turns over",
+      "body": "The equator gets the most sunlight. Warm air rises there, flows away high up, and sinks near 30 degrees. Two more loops follow on each side. Sinking air is dry, and rising air brings clouds and rain.",
+      "parts": ["tropical-cells", "middle-cells", "polar-cells", "clouds", "winds"],
+      "at": 0.7270833333333333,
+      "sources": ["cells", "trades"]
+    },
+    {
+      "id": "sea",
+      "name": "The sea carries heat",
+      "body": "Warm water moves north in the Atlantic. There it cools, and ice forms and leaves its salt behind. The cold, salty water is heavy. It sinks, and flows south in the deep.",
+      "parts": ["warm-water", "cold-water", "deep-sea"],
+      "at": 0.8937499999999999,
+      "sources": ["amoc"]
+    }
+  ],
+  "settings": [
+    {
+      "property": "reflected",
+      "name": "Sunlight sent straight back, in percent",
+      "min": 20,
+      "max": 40,
+      "step": 1,
+      "value": 29
+    }
+  ],
+  "speed": {
+    "from": 0.04,
+    "to": 0.04
+  },
+  "readings": [
+    {
+      "property": "kept",
+      "name": "sunlight that stays, per square meter",
+      "setting": "reflected",
+      "unit": "W",
+      "from": 272,
+      "to": 204
+    }
+  ],
+  "facts": [
+    {
+      "text": "One bit of water needs an estimated 1,000 years for a full trip on the great current through all oceans.",
+      "sources": ["amoc"]
+    },
+    {
+      "text": "About 90 percent of the extra heat that the Earth takes up ends in the ocean.",
+      "sources": ["ocean"]
+    }
+  ],
+  "simplifies": [
+    "The air is drawn far too thick. On a globe 14 cm wide, the troposphere would be only about 0.14 mm thick, like a thick hair.",
+    "The outer layer is really much thicker than all the others together. And the air lies around the whole globe, not only in a flat slice.",
+    "The inside of the Earth is drawn as one brown rock. Really it has a thin crust, a thick mantle, and a core of metal.",
+    "To keep the picture clear, sunlight and the heat near the ground are on the left, and the loops of air and most of the heat to space on the right. Really they are all around the globe.",
+    "Ice is drawn only as two round lids. Greenland and the edge of Antarctica are really under ice too, and the slice shows none.",
+    "Real layers have no sharp edges. Their heights change with place and season, and very thin air goes on far above the last ring.",
+    "Day and night, the tilt of the Earth and its turning are not shown. The Sun would be far away on the left.",
+    "The arrows for heat between ground and air are not to scale. The ground also loses heat when water evaporates, and when warm air rises.",
+    "The loops of air are averages of many days, and storms cross them all the time. The current is one simple line. The real one has many branches, and water comes up again in several places.",
+    "The sea is drawn far too deep, and its floor far too rough.",
+    "The setting changes the reading, not the picture. Simpler devices show fewer islands."
+  ],
+  "sources": [
+    {
+      "id": "budget",
+      "title": "Climate and Earth’s Energy Budget: Earth’s Energy Budget",
+      "publisher": "NASA Earth Observatory",
+      "url": "https://earthobservatory.nasa.gov/features/EnergyBalance/page4.php",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "About 29 percent of the solar energy that arrives at the top of the atmosphere is reflected back to space",
+        "48 percent passes through the atmosphere and is absorbed by the surface"
+      ]
+    },
+    {
+      "id": "greenhouse",
+      "title": "Climate and Earth’s Energy Budget: The Atmosphere’s Energy Budget",
+      "publisher": "NASA Earth Observatory",
+      "url": "https://earthobservatory.nasa.gov/features/EnergyBalance/page6.php",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["When greenhouse gas molecules absorb thermal infrared energy, their temperature rises"]
+    },
+    {
+      "id": "layers",
+      "title": "Earth’s Atmosphere: A Multi-layered Cake",
+      "publisher": "NASA",
+      "url": "https://science.nasa.gov/earth/earth-atmosphere/earths-atmosphere-a-multi-layered-cake/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Most meteors burn up in this atmospheric layer",
+        "The International Space Station orbits in the thermosphere"
+      ]
+    },
+    {
+      "id": "cells",
+      "title": "Global Atmospheric Circulations",
+      "publisher": "U.S. National Oceanic and Atmospheric Administration",
+      "url": "https://www.noaa.gov/jetstream/global/global-circulations",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["At low latitudes, air moves toward the equator, where it is heated and rises vertically"]
+    },
+    {
+      "id": "amoc",
+      "title": "What is the Atlantic Meridional Overturning Circulation (AMOC)?",
+      "publisher": "NOAA National Ocean Service",
+      "url": "https://oceanservice.noaa.gov/facts/amoc.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The circulation process begins as warm water near the surface moves toward the poles",
+        "As this ice forms, salt is left behind in the ocean water"
+      ]
+    },
+    {
+      "id": "ocean",
+      "title": "Joint NASA, NOAA Study Finds Earth’s Energy Imbalance Has Doubled",
+      "publisher": "NOAA Climate.gov",
+      "url": "https://www.climate.gov/news-features/feed/joint-nasa-noaa-study-finds-earths-energy-imbalance-has-doubled",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "approximately 90 percent of the excess energy from an energy imbalance ends up in the ocean"
+      ]
+    },
+    {
+      "id": "ozone",
+      "title": "What is Ozone?",
+      "publisher": "NASA Ozone Watch",
+      "url": "https://ozonewatch.gsfc.nasa.gov/facts/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Ozone in the stratosphere absorbs most of the ultraviolet radiation from the Sun"]
+    },
+    {
+      "id": "trades",
+      "title": "Surface Ocean Currents",
+      "publisher": "NOAA National Ocean Service",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_currents/04currents2.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "As the air moves away from the equator, the Coriolis effect deflects it toward the right",
+        "It cools and descends near 30 degrees North latitude"
+      ]
+    },
+    {
+      "id": "albedo",
+      "title": "Albedo Values",
+      "publisher": "NASA",
+      "url": "https://mynasadata.larc.nasa.gov/basic-page/albedo-values",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Surfaces with high albedos include sand, snow and ice"]
+    }
+  ]
+}

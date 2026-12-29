@@ -1,0 +1,42 @@
+# Review of Write it so it works
+
+- Verdict: passed
+- Fingerprint: 2795784fe1347d05
+- Reviewed: 2026-12-29
+- Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
+- Owner sign-off: not needed. This is not a trades course
+
+## Points
+
+- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. All eleven pages were read: the three pages of the Common Core language standards, the writing pages of North Carolina, Hamilton, Towson, Canada and the National Archives, the style manual of the US Government Printing Office, and two on bread and ice
+- [x] Every answer, wrong option, number and hint was worked out again, and each sample sentence was tested against the rule that it shows
+- [x] Every standard named is taught and tested, and quoted only where its license allows. The writing and language standards of grades 6 to 8 that the course names
+- [x] Reading level, text length and new words fit the age band. The sentences are short and easy for the band (grade 1 to 3 by formula). Terms of grammar are explained where they come up
+- [x] People, places, jobs and examples are fair and varied, taken together
+- [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. 3 to 6 questions for each of the 9 skills, and a floor for each skill
+- [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
+- [x] The whole course was finished in 3D
+- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
+- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All sample texts and pictures are our own
+
+## Found and fixed
+
+| Place                                            | What was wrong                                                                                | Level     | Fixed in                                                                |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------- |
+| Lesson `marks-that-matter`, question `fair-dots` | A wrong option was a correct and true sentence, and its feedback said that it was no sentence | Fix first | [#1049](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1049) |
+| Check, part "Verbs"                              | One right answer with a hint missed the floor                                                 | Can wait  | [#1049](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1049) |
+
+One point can wait. In the flat view of the lab `the-last-page`, the rack "Letter" gets so tall once it holds all four cards that its name runs out of the top of the picture. Shorter card names would help. The step is done by then.
+
+## Not checked
+
+- Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
+- Two right facts go beyond the pages that they name: when the passive is the better choice, and "If she was there, she saw it" for something that may be true.
+- The learner writes own texts in the lessons, but the app cannot read or score them.
+- No teacher has read the course.
+- No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+None.

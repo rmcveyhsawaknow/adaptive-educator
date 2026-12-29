@@ -88,10 +88,21 @@ export const fieldSchema = z
     pathways: ids.optional().describe('Ids of the pathways that belong to it'),
     courses: ids
       .optional()
-      .describe('Ids of the courses that belong to it. Listed here, so that a link never resets a review'),
+      .describe(
+        'Ids of older courses that belong to it. A new course names its fields in fields/courses/<course>.json, so that two courses never change the same file',
+      ),
   })
   .refine(levelsAgree, levels)
   .describe('A field of study, with its courses and pathways, and the industries it leads to')
+
+/** Outside the folder of the course, so that a link never resets a review. */
+export const courseFieldsSchema = z
+  .strictObject({
+    ...editorSchema,
+    id: id.describe('Id of the course'),
+    fields: ids.describe('Ids of the fields it belongs to'),
+  })
+  .describe('The fields of study of one course')
 
 export const industrySchema = z
   .strictObject({
@@ -149,9 +160,9 @@ const recordFields = {
     )
     .describe('The year it was counted, or the period it covers'),
   kind: z
-    .enum(['count', 'projection', 'survey', 'industry-study'])
+    .enum(['count', 'projection', 'estimate', 'survey', 'industry-study', 'scenario'])
     .describe(
-      '"count" and "projection" only from a statistical office or an international agency. The app shows the kind',
+      '"count" and "projection" only from a statistical office. "estimate" is what another agency worked out, for a past year or for people missing or needed by a later one. "scenario" holds only if something is done, and is never shown as growth. The app shows the kind',
     ),
   sources: ids.describe('Ids of the sources that give this number'),
   note: plainText(300).optional().describe('What a reader has to know to read it right'),
@@ -286,7 +297,11 @@ const driverSchema = z
       .enum(['rising', 'steady', 'falling', 'unknown'])
       .describe('Where the need for people in these fields and industries goes'),
     place: z.enum(['us', 'world']),
-    until: year.optional().describe('How far the source looks ahead'),
+    until: year
+      .optional()
+      .describe(
+        'How far the source looks ahead. Within the official ten years it sets no direction for later',
+      ),
     fields: ids.optional(),
     industries: ids.optional(),
     sources: ids,
@@ -334,8 +349,8 @@ const methodSchema = z.strictObject({
 
 const optionSchema = z.strictObject({
   label: label.max(40).describe('What the learner picks, with its unit, for example "20 patients"'),
-  result: z.number().min(0),
-  familiar: z.number().min(0),
+  result: z.number().describe('May be below 0, such as degrees to spare when a load is too warm'),
+  familiar: z.number(),
   says: plainText(400).describe('What this shows, in words. It is read aloud'),
 })
 

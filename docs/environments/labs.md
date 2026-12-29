@@ -10,7 +10,7 @@ A lab runs from its content file in the room of its course. The [content schema]
 | [Science lab](science-lab.md)                                               | The equipment of the lab as in the workshop. Everything under [Things for the work table](#things-for-the-work-table) is on a work table in the same bay, one step away. The learner starts at the bench |
 | Study nook, classroom, [museum](museum.md) and [historic places](places.md) | On a work table that only a lab has. The learner starts there and can still walk around. A lab can also use the [globe](#turning-the-globe)                                                              |
 
-With a `quantity`, each piece is a thing of its own, called for example "one-fourth strips 2". Steps name the material and accept any piece. `values` say how large each piece is, and the check compares with them.
+With a `quantity`, each piece is a thing of its own, called for example "one-fourth strips 2", or "rod of 10, piece 2" when the name has a number in it. What stands on a `card` or a `word-card` is read in quotation marks, as in: The card “Monday: rain” is on the tray. Names that say what the thing is, such as "Picture of a barn", stay as they are. Steps name the material and accept any piece. `values` say how large each piece is, and the check compares with them. A value with the name of a setting that is a number is where that setting starts, such as `"slope": 8` for a stream table. It must be a number that the learner can set, too.
 
 An `equipment` id that a room does not know appears as a small box with the name of the material. A test of the courses fails then, and names the lab and the id. A material must not have the id of something that belongs to the room, such as `lamp`, `book` or `board`, or `globe` unless it is one, or of a station such as `desk`. A test sets out every lab to catch that.
 
@@ -187,7 +187,7 @@ A `bar-chart` has `bars` in its `values`, from 1 to 8 and 4 unless set, `most` f
 
 ### Pictures, letters and words
 
-For learners who cannot read yet. The screen of a lab reads its goal, steps, hints and feedback aloud for them (grades K to 2, or when it is switched on in the settings).
+For learners who cannot read yet. The screen of a lab reads its goal, steps, hints and feedback aloud for them by itself (grades K to 2, or when it is switched on in the settings). The button Read aloud repeats the step with the feedback and the hints on the page.
 
 | `equipment`   |                                                                                                                          |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------ |
@@ -384,11 +384,12 @@ A check on the board can read these. All but the counts are there before the mac
 - **Settings** (`set` with a value or range) count when the learner presses Check or goes on to the next thing. Passing through the right value is not enough.
 - **Several goes**: a step such as covering a strip or filling a beaker can take many actions. Getting closer is progress, and only going past the check is a wrong try.
 - A check reads the `target`. For `place` with a `to`, it reads what the target was laid on first, such as how much of a card is covered.
-- **Measuring** needs a new reading. Set things up first, then measure.
+- **Measuring** needs a new reading. Set things up first, then measure. When two things of one kind are compared, such as strips, `target` is the one that is measured and `with` the one in the hand. The other way around does not count, is no wrong try, and the learner is told to swap them, unless the step has `find`.
 - Do not write `travel` steps. The learner can always walk around, and Show me where takes them there.
 - **Order**: placing on, connecting, using, marking and switching on are refused when their step comes later. The learner hears what is first. Looking, picking up, walking, putting on gear, measuring, setting and switching off are always free, and so is doing a finished step again.
-- **Looking** at something with a check counts at its turn, when the check is true while the learner looks. An earlier look does not count.
-- **Finding** something is the task when a step has `"find": true`, such as "Only one rod weighs more than 100 g. Put it on the scale". The room then never points at the `target`. It points at the tool in `with` and, once the learner holds something, at the place in `to`. Show me where leads only to the station. In an `inspect` step, a look at a wrong one tells the learner so and is no miss, since looking is how one finds. It does not show the step's `feedback`. Name the wrong ones in no hint, and give each thing an `about` or a reading that tells it apart. Use it only for steps where the instruction does not name the thing.
+- **Looking** at something with a check counts at its turn, when the check is true while the learner looks. An earlier look does not count, and neither does an early look at something with `find`, except for a learner who works alone.
+- **Sorting** in any order: a wrong place shows the `feedback` of the thing in the hand, also when another step comes first in the list. A thing without a step of its own is told that it does not belong there, if the place is right for several things. If the place is right for one thing only, the `feedback` of that step is shown, so write it about the place. After Check, the `feedback` is about the setting that was changed last, or the card on which something was put or taken away.
+- **Finding** something is the task when a step has `"find": true`, such as "Only one rod weighs more than 100 g. Put it on the scale". The room then never points at the `target`. It points at the tool in `with` and, once the learner holds something, at the place in `to`. When the instruction names the thing to work on and not the tool, such as "Choose the tool that mends the battery", the tool is the answer. The room then points at the battery and says that the tool is to be found, as long as no other battery is there. In a stage without an order whose steps have different places, the place is the answer unless the instruction names it, and the room leads only to its station. Show me where leads only to the station, and for something in the hand of a stage without an order it helps with the step for that thing. In an `inspect` step, a look at a wrong one tells the learner so and is no miss, since looking is how one finds. It does not show the step's `feedback`. When other things are right as well, such as the trees in a park, list them in `also`. Name the wrong ones in no hint, and give each thing an `about` or a reading that tells it apart. Use it only for steps where the instruction does not name the thing.
 - **Marks** on cards can be taken off again. In a practical task the marks at the end are the answer, so a mark on another card costs the step.
 - **A wrong try** is one with the wrong tool, the wrong place, a mark on the wrong card or a value outside the check. The learner reads the `feedback` and tries again.
 
@@ -406,6 +407,57 @@ A `place` step looks at its own card, so a wrong card on the same chart does not
 - In a practical task, each thing that does not belong there costs one of the steps of that chart.
 - One piece of each material is enough. When the number matters, check `placed` in the step. It is looked at again at the end, and other checks are not. The learner is told whether something is gone or there is too much.
 - Leave it out where things may stay, such as spare parts on a bench.
+
+## What has to stay as it is
+
+Counters come from one pile, so a learner can take one from a box that was right already. Say `"stays": true` on a `place`, `connect`, `set`, `wear`, `switch-on` or `switch-off` step when its result must be so at the end, too:
+
+```json
+{
+  "id": "pack-two",
+  "instruction": "Put 4 buttons into box 2.",
+  "action": "place",
+  "target": "button",
+  "to": "box-2",
+  "check": { "type": "equals", "property": "placed", "value": 4 },
+  "stays": true
+}
+```
+
+- **A drawing or a row of cards stays by itself.** What a step sets on a `bar-chart`, `graph-board`, `tile-grid`, `grid-board`, `row`, `timeline` or `gallery-wall` has to be right at the end without `stays`, because the learner can change a bar by mistake while working on the next one. When a later step sets the same thing again, only the last one stays, and on a row any later step lays a new one. A step that asks for something worked out from several settings, such as an `area`, does not stay when a later step sets one of them, and the other way around. Say `"stays": false` when the learner may change it afterwards, such as a bar that shows a trial.
+- Number lines, study models and dials do not stay by themselves. They mostly answer one question, and then the next.
+- Use it when the same pieces go to several places, when more pieces could be added after the step was done, or when a card says that its number is right (`matches`).
+- When something is put on a thing that was right and is not any more, the learner reads it at once. This is no wrong try. What was taken away is told at the end, because the learner may be on the way with it.
+- The lab ends only when all these steps are right at the same time. A step that is not opens again, and a setting then waits for Check.
+- A look at the end with `given` for the same boxes is not needed then. It would count a wrong try for each look.
+- **Say it on what makes the end safe,** such as the breaker that stays off, the lock that stays on it, or the glasses that stay on until the last step. Without it, a learner can switch the breaker on again after the last look at it, and the lab still ends.
+- Leave it out when a later step changes the same thing, such as one more counter on the same card. Say it on the later step.
+- Test it: follow the lab, then undo an early step before the last one.
+
+## A proof that ends
+
+A reading says how things were when it was taken. A board that was dead is not proven dead any more once somebody has switched the breaker on, and a tested pipe joint is untested once it was taken apart. Say in `until` which things the proof depends on:
+
+```json
+{
+  "id": "prove-dead",
+  "instruction": "Measure the board, to show that it is dead.",
+  "action": "measure",
+  "target": "board",
+  "with": "meter",
+  "check": { "type": "equals", "property": "voltage-at-feed", "value": 0 },
+  "until": ["panel"]
+}
+```
+
+It is for `measure`, `inspect` and `use` steps, and it needs at least one of these:
+
+- **A `require-before` hazard whose `step` is the proof.** Say in `before` which work needs it, such as connecting the black wire. When the learner does this work again after the breaker was switched, or takes that wire off, the hazard stops them until they have measured the board dead again. Add a hazard for each step whose work needs the proof.
+- **`"stays": true`.** At the end, a proof that has ended opens again, and the learner has to show it once more. In a practical task the step earns nothing. Use it on the last test of a board, or on a pressure test with the pipes in `until`.
+
+What ends a proof is a deed on one of the things: it is set, switched, used on, marked, put on something or taken off it. Connecting something to it counts, and so does taking that off. Looking at it, measuring it, or laying a lock on it does not. Switching off, on and off again ends it, although all looks the same.
+
+A step of the lab may end the proof, such as switching on to test the lamp. Nothing opens then, as long as the proof has no `stays`. When work that needs the proof comes after such a step, let the learner show it again before that work, with a step that has the same check. `npm run content:check` tells you.
 
 ## What must be true first
 
@@ -437,8 +489,10 @@ Use a property that the thing keeps, such as `on`, and not one that only a meter
 
 A dangerous action is stopped before it happens. The learner reads the `teaching` and goes on when they are ready. Write what would happen in real life and what to do instead.
 
-- `require-before` looks at the present. Gear that was put on and taken off again does not count.
+- `require-before` looks at the present. Gear that was put on and taken off again does not count. A measurement counts for good, unless it says [until when](#a-proof-that-ends).
+- A `step` that turns a switch counts while the switch is as the step left it. When its `check` names something that is no switch or setting of the target, only that counts. So a hazard can ask for a press on the start button of a locked machine: `switch-on` with `tried` as `true`. Taking the lock off ends it.
 - `require-before` never stops a deed that does the `step` itself. When `step` and `before` have the same `action`, `target` and `with`, such as two measurements of one board, it therefore stops nothing. Give them different targets. It also stops an earlier step that looks the same as `before`.
+- `require-before` looks at the control, and not at its value. So a hazard before "open the ground switch" also stops the learner who closes that switch earlier. Add `"exact": true` to stop only a value that meets the `check` of the step in `before`: `{ "type": "require-before", "step": "people", "before": "unground", "exact": true }`. It is for a `set` step with a check. Leave it out where no change of that control is safe, because with it any other value passes without a word. A number moves one notch at a time. A learner who passes the value on the way to another one is stopped too, and one who stays short of it hears nothing. So use it for switches and choices, and for a number only when no earlier step moves that number past the value.
 - `limit` also notices a value that rises later, such as a temperature. A machine that starts above the limit sets off nothing until it is turned up.
 - The workshop and the science lab have safety rules of their own, such as gloves for hot glass. A hazard in the lab file is told first. Add one when the lab teaches that point.
 

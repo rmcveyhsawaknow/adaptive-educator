@@ -1,0 +1,240 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "look-inside",
+  "minutes": 24,
+  "title": "Look inside an interferometer",
+  "summary": "Open the model, follow one photon on two paths, and sort setups by what the phase does.",
+  "place": {
+    "bay": "discovery-table"
+  },
+  "sources": ["tutorial", "eraser"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.quantum.two-path-interference", "science.quantum.single-photons"],
+  "difficulty": 3.2,
+  "goal": "Do the parts in order. The interferometer is a model on its own stand. The charts, the cards and the number line are on the work table.\n\n1. Cut the dark cover open. Set the step in which one photon is on both paths and is not yet at the glass plate. Look closely at the part that can delay the light in the upper path. Then set the step in which detector 2 has clicked.\n2. Five cards describe a bench. Put each one on “The phase changes the counts” or on “The phase changes nothing”.\n3. The phase is 120 degrees, and both paths are open. Show on the number line which percent of the photons reach detector 1.",
+  "materials": [
+    {
+      "id": "model",
+      "name": "Photon interferometer",
+      "equipment": "study-model",
+      "model": "photon-interferometer"
+    },
+    {
+      "id": "yes",
+      "name": "Chart “The phase changes the counts”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "no",
+      "name": "Chart “The phase changes nothing”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "open",
+      "name": "Card “Both paths are open”",
+      "equipment": "card"
+    },
+    {
+      "id": "blocked",
+      "name": "Card “A card blocks one path”",
+      "equipment": "card"
+    },
+    {
+      "id": "out",
+      "name": "Card “The second splitter is out”",
+      "equipment": "card"
+    },
+    {
+      "id": "marked",
+      "name": "Card “The upper path is marked”",
+      "equipment": "card"
+    },
+    {
+      "id": "erased",
+      "name": "Card “Marked, then polarizers at 45 degrees”",
+      "equipment": "card"
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 100,
+        "step": 5,
+        "start": 0,
+        "label-every": 20
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "open-stage",
+      "title": "Look inside",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Go to the stand, and cut the dark cover open.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open."
+        },
+        {
+          "id": "both-paths",
+          "instruction": "Set the step in which one photon is on both paths, before the glass plate.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 2
+          },
+          "hint": "Look for two pale balls.",
+          "feedback": "The photon has passed the first splitter, and its wave has not yet reached the glass."
+        },
+        {
+          "id": "find-plate",
+          "instruction": "Which part can delay the light in the upper path? Look at it closely.",
+          "action": "inspect",
+          "target": "model-phase-plate",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Light is slower in glass.",
+          "feedback": "Follow the path at the back. Something thin stands in the middle of it."
+        },
+        {
+          "id": "click-two",
+          "instruction": "Set the step in which detector 2 has clicked.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 6
+          },
+          "hint": "The plate must have turned first.",
+          "feedback": "In this step, the lamp of detector 2 is lit."
+        }
+      ]
+    },
+    {
+      "id": "sort-stage",
+      "title": "What does the phase do?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-open",
+          "instruction": "Put “Both paths are open” on the right chart.",
+          "action": "place",
+          "target": "open",
+          "to": "yes",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can you still find out which path a photon took?",
+          "feedback": "Take the last card off. Ask yourself if the path of a photon can still be known."
+        },
+        {
+          "id": "put-blocked",
+          "instruction": "Put “A card blocks one path” on the right chart.",
+          "action": "place",
+          "target": "blocked",
+          "to": "no",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can you still find out which path a photon took?",
+          "feedback": "Take the last card off. Ask yourself if the path of a photon can still be known."
+        },
+        {
+          "id": "put-out",
+          "instruction": "Put “The second splitter is out” on the right chart.",
+          "action": "place",
+          "target": "out",
+          "to": "no",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can you still find out which path a photon took?",
+          "feedback": "Take the last card off. Ask yourself if the path of a photon can still be known."
+        },
+        {
+          "id": "put-marked",
+          "instruction": "Put “The upper path is marked” on the right chart.",
+          "action": "place",
+          "target": "marked",
+          "to": "no",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can you still find out which path a photon took?",
+          "feedback": "Take the last card off. Ask yourself if the path of a photon can still be known."
+        },
+        {
+          "id": "put-erased",
+          "instruction": "Put “Marked, then polarizers at 45 degrees” on the right chart.",
+          "action": "place",
+          "target": "erased",
+          "to": "yes",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can you still find out which path a photon took?",
+          "feedback": "Take the last card off. Ask yourself if the path of a photon can still be known."
+        }
+      ]
+    },
+    {
+      "id": "share-stage",
+      "title": "Read the share",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-share",
+          "instruction": "The phase is 120 degrees. Show the percent of photons at detector 1.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 25,
+            "max": 25
+          },
+          "hint": "The cosine of 120 degrees is −0.5.",
+          "feedback": "Work out 1 + cos(120°), and take half of it."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.7,
+      "order": 0.3,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 24,
+    "passScore": 0.7
+  }
+}

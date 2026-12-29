@@ -1,0 +1,326 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-change-and-a-fair-bill",
+  "title": "A change and a fair bill",
+  "summary": "Put a price on a change before the work starts, and ask for the money that you have earned.",
+  "skills": ["practical.running-jobs.schedule-change-bill"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-float",
+        "type": "choice",
+        "skills": ["practical.running-jobs.schedule-change-bill"],
+        "prompt": "A task is 2 days late, but the job still ends on time. What did the task have?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a permit",
+            "feedback": "This has nothing to do with time."
+          },
+          {
+            "id": "b",
+            "text": "a margin",
+            "feedback": "This belongs to the price."
+          },
+          {
+            "id": "c",
+            "text": "float"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is the room called?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It had at least 2 days of float.",
+        "difficulty": 2.7,
+        "sources": ["cmu"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "While you are here",
+      "body": "“While you are here, can you put in a second door?” Of course! Nadia’s crew is quick, and the family is happy. Then comes the bill. “But we thought this was included!” Who is right?"
+    },
+    {
+      "id": "order",
+      "type": "image",
+      "title": "Write it down first",
+      "image": {
+        "src": "media/change.svg",
+        "alt": "Change order 1. What: a second door. Costs: 600 dollars more. Time: 2 days more. Owner and contractor both signed on May 6."
+      },
+      "body": "A **change order** changes the contract. It says what will be done, how much more or less it costs, and how many days it takes. Both sign it, *before* the work starts. It protects both: the owner knows the price, and Nadia gets paid.\n\nIn California, the state tells owners: a change must be done with a written change order.",
+      "sources": ["redfin-change", "cslb", "oregon"]
+    },
+    {
+      "id": "price-change",
+      "type": "text",
+      "title": "Put a price on it",
+      "body": "How do you find the price? Work as in the first estimate:\n\n1. Add up the direct cost of what is new.\n2. Take away the cost of what is no longer needed.\n3. Divide by 1 minus your margin.\n\nThen look at the schedule. Does the change touch the critical path? Does the city have to see a new plan?",
+      "sources": ["markup", "cmu"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A second door costs 480 dollars more in material and work. Nothing falls away. The margin is 20 percent. The door takes 2 days, in a task with 0 days of float. What goes into the change order?",
+      "work": ["Price: 480 ÷ 0.8 = 600.", "Time: no float, so the end moves by 2 days."],
+      "answer": "“A second door, + \\$600, + 2 days.” Then two signatures. Nadia also asks an engineer if the wall holds something up, and the city if the permit covers the door. Only then comes the saw.",
+      "sources": ["markup", "cmu"]
+    },
+    {
+      "id": "values",
+      "type": "image",
+      "title": "Bill for what is done",
+      "image": {
+        "src": "media/values.svg",
+        "alt": "Parts of the job, value in dollars, and how much is done. Frame 3,000, 100%. Wires 2,000, 50%. Drywall 3,000, 0%. Paint 2,000, 0%."
+      },
+      "body": "Long jobs are paid in parts. Split the price into the parts of the job. Then each bill says how much of each part is done. Here it is 3,000 + half of 2,000 = 4,000 dollars.\n\nA fair bill is never ahead of the work. In California, this is the law for work on homes. The first payment there is also limited: 10 percent of the price or 1,000 dollars, whichever is *less*.",
+      "sources": ["citytech", "cslb"]
+    },
+    {
+      "id": "hold",
+      "type": "text",
+      "title": "Held back until the end",
+      "body": "On many jobs, the owner holds back a part of each payment, often 5 to 10 percent. This is called **retainage**. It is paid when all is done, also the small things. It gives you a good reason to come back for the last scratch in the paint. Some states limit it. In California, 5 percent is the most on many private jobs under contracts from 2026 on, but not on most homes.\n\nAnd the last payment? Owners are told not to make it before the work is done and they are happy with it.",
+      "sources": ["citytech", "ftc", "ca-8811"]
+    },
+    {
+      "id": "worked-bill",
+      "type": "example",
+      "problem": "Use the table. The owner holds back 10 percent. Nothing has been paid so far. How much is the first bill?",
+      "work": [
+        "Done: 3,000 + 0.5 × 2,000 = 4,000.",
+        "Held back: 10 percent of 4,000 = 400.",
+        "4,000 − 400 = 3,600."
+      ],
+      "answer": "\\$3,600. On the next bill, take away what was paid before.",
+      "sources": ["citytech"]
+    },
+    {
+      "id": "try-change",
+      "type": "check",
+      "title": "Price a change",
+      "item": {
+        "id": "change-price",
+        "type": "numeric",
+        "skills": ["practical.running-jobs.schedule-change-bill"],
+        "prompt": "A family wants a better floor. The new one has a direct cost of 900 dollars. The old one, for 300, is no longer needed. The margin is 25 percent. What goes into the change order, in dollars?",
+        "answer": 800,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "First find how much more it costs you.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "900 − 300 = 600. 600 ÷ 0.75 = \\$800.",
+        "difficulty": 3.2,
+        "sources": ["markup"],
+        "mistakes": [
+          {
+            "answer": 1200,
+            "feedback": "The old floor falls away."
+          },
+          {
+            "answer": 750,
+            "feedback": "Divide by 0.75. Do not add 25 percent."
+          },
+          {
+            "answer": 600,
+            "feedback": "This is your cost. The margin is missing."
+          },
+          {
+            "answer": 2400,
+            "feedback": "Divide by 0.75, not by 0.25."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "just-do-it",
+          "type": "choice",
+          "skills": ["practical.running-jobs.schedule-change-bill"],
+          "prompt": "“Just do it, we will sort it out later,” says the owner. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Do it now, and put it on the very last bill.",
+              "feedback": "This is how the fight starts."
+            },
+            {
+              "id": "b",
+              "text": "Write the change down, and both sign it."
+            },
+            {
+              "id": "c",
+              "text": "Do it for free, to be nice.",
+              "feedback": "A firm that works for nothing will close."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What comes before the work?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It takes ten minutes, and both know what they agreed on.",
+          "difficulty": 2.7,
+          "sources": ["cslb", "redfin-change"]
+        },
+        {
+          "id": "change-float",
+          "type": "choice",
+          "skills": ["practical.running-jobs.schedule-change-bill"],
+          "prompt": "A change makes a task 2 days longer. The task has 3 days of float. What do you write under “Time”?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“No change to the last day.”"
+            },
+            {
+              "id": "b",
+              "text": "“+ 2 days”",
+              "feedback": "The task still has room."
+            },
+            {
+              "id": "c",
+              "text": "“+ 1 day”",
+              "feedback": "How much float is left?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Does the end of the job move?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 days are less than 3, so the end stays. But 1 day of float is all that is left now.",
+          "difficulty": 3.7,
+          "sources": ["cmu", "redfin-change"]
+        }
+      ]
+    },
+    {
+      "id": "try-bill",
+      "type": "check",
+      "title": "Write the bill",
+      "item": {
+        "id": "second-bill",
+        "type": "numeric",
+        "skills": ["practical.running-jobs.schedule-change-bill"],
+        "prompt": "Look at the table. The owner holds back 10 percent, and has paid 2,000 dollars so far. How much is the next bill, in dollars?",
+        "image": {
+          "src": "media/values-two.svg",
+          "alt": "Parts of the job, value in dollars, and how much is done. Roof 4,000, 100%. Siding 6,000, 50%. Gutters 2,000, 0%."
+        },
+        "answer": 4300,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "Done, minus held back, minus paid.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Done: 4,000 + 3,000 = 7,000. Without the 10 percent: 6,300. 6,300 − 2,000 = \\$4,300.",
+        "difficulty": 3.2,
+        "sources": ["citytech"],
+        "mistakes": [
+          {
+            "answer": 6300,
+            "feedback": "2,000 are paid already."
+          },
+          {
+            "answer": 5000,
+            "feedback": "Hold back 10 percent of the 7,000."
+          },
+          {
+            "answer": 7000,
+            "feedback": "Take away what is held back, and what is paid."
+          },
+          {
+            "answer": 4500,
+            "feedback": "Hold back 10 percent of all that is done."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "hold-why",
+          "type": "choice",
+          "skills": ["practical.running-jobs.schedule-change-bill"],
+          "prompt": "An owner holds back 10 percent of each bill. When does the contractor get this money?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Never. It is a tax that goes to the city.",
+              "feedback": "The owner only keeps it for a while."
+            },
+            {
+              "id": "b",
+              "text": "With the next bill.",
+              "feedback": "The next bill has 10 percent held back, too."
+            },
+            {
+              "id": "c",
+              "text": "When all the work is finished."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the owner want to be sure of?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is your money, but it comes at the end.",
+          "difficulty": 2.7,
+          "sources": ["citytech"]
+        },
+        {
+          "id": "first-payment",
+          "type": "numeric",
+          "skills": ["practical.running-jobs.schedule-change-bill"],
+          "prompt": "A home in California gets a new bathroom for 24,000 dollars. How much may the contractor ask for as a first payment at most, in dollars?",
+          "answer": 1000,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "There are two limits. Which one is lower?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10 percent would be 2,400. But 1,000 is less, so it counts.",
+          "difficulty": 3.7,
+          "sources": ["cslb"],
+          "mistakes": [
+            {
+              "answer": 2400,
+              "feedback": "There is a second limit."
+            },
+            {
+              "answer": 24000,
+              "feedback": "Never ask for all the money first."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now it is your turn. In the lab “An office in the garage”, you run a whole job, from the plan to the bill."
+    }
+  ]
+}

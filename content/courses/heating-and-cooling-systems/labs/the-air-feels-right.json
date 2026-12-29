@@ -130,7 +130,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "They hang at the gear wall."
+          "hint": "They hang at the gear wall.",
+          "stays": true
         },
         {
           "id": "gloves-on",
@@ -220,7 +221,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "It goes into the opening near the floor."
+          "hint": "It goes into the opening near the floor.",
+          "stays": true
         },
         {
           "id": "cool-again",
@@ -284,7 +286,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "It is the gray box above the outdoor unit."
+          "hint": "It is the gray box above the outdoor unit.",
+          "stays": true
         },
         {
           "id": "see-still",
@@ -294,7 +297,19 @@
           "check": {
             "type": "done"
           },
-          "hint": "Look at the fan on top."
+          "hint": "Look at the fan on top.",
+          "given": [
+            {
+              "target": "power-box",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": false
+              },
+              "feedback": "The cut-off is on, and the fan of the outdoor unit can turn. Switch the cut-off off, and look again."
+            }
+          ],
+          "feedback": "The cut-off is on, and the fan of the outdoor unit can turn. Switch the cut-off off, and look again."
         }
       ]
     }

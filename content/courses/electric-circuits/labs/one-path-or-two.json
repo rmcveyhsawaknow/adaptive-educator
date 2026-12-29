@@ -20,7 +20,7 @@
   "summary": "Wire the same two resistors in series and then in parallel, and compare what the meters show.",
   "skills": ["science.electricity.series-parallel", "science.electricity.current-voltage"],
   "difficulty": 0.95,
-  "goal": "Find out how current and voltage are shared in series and in parallel.",
+  "goal": "Find out how current and voltage are shared in series and in parallel. Connect both resistors, look closely at the board, set 9 V and switch on. Start in series: measure the current through each resistor and the voltage across each one. Then switch off, change to parallel, switch on and measure all four again. Last, measure the total current at the board.",
   "materials": [
     {
       "id": "supply",
@@ -55,9 +55,9 @@
   ],
   "stages": [
     {
-      "id": "build-series",
-      "title": "Build one loop",
-      "ordered": true,
+      "id": "connect-both",
+      "title": "Connect the resistors",
+      "ordered": false,
       "steps": [
         {
           "id": "add-small",
@@ -78,8 +78,16 @@
           "to": "board",
           "check": {
             "type": "done"
-          }
-        },
+          },
+          "hint": "Check that the supply is off."
+        }
+      ]
+    },
+    {
+      "id": "build-series",
+      "title": "Build one loop",
+      "ordered": true,
+      "steps": [
         {
           "id": "see-series",
           "instruction": "Look at the board. The wiring is set to series.",
@@ -101,7 +109,8 @@
             "type": "equals",
             "property": "voltage",
             "value": 9
-          }
+          },
+          "feedback": "Set the supply to 9 V before you switch it on."
         },
         {
           "id": "series-on",
@@ -306,7 +315,7 @@
       "steps": [
         {
           "id": "total-current",
-          "instruction": "Work out the total current from your two readings. Then measure it at the board.",
+          "instruction": "Work out the total current from your two readings. Then measure it at the board, not at a resistor.",
           "action": "measure",
           "target": "board",
           "with": "amp-meter",
@@ -318,7 +327,7 @@
             "unit": "mA"
           },
           "hint": "Add the currents of the two branches.",
-          "feedback": "Measure at the board, not at one of the resistors."
+          "feedback": "For the total current, use the ammeter on the board. Both resistors must be on it, in parallel, with the supply on at 9 V."
         }
       ]
     }

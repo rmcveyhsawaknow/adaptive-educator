@@ -1,0 +1,87 @@
+# Arkansas
+
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Arkansas. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+
+Department of education: [Arkansas Department of Education, Division of Elementary and Secondary Education](https://dese.ade.arkansas.gov/), checked 2026-12-28.
+
+## What our courses cover
+
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
+
+| Subject        | Grades | Today          | With all courses |
+| -------------- | ------ | -------------- | ---------------- |
+| Math           | K-2    | 12 + 42 of 77  | 12 + 42 of 77    |
+| Math           | 3-5    | 24 + 62 of 97  | 24 + 62 of 97    |
+| Math           | 6-8    | 27 + 72 of 116 | 27 + 72 of 116   |
+| Math           | 9-12   | 12 + 75 of 264 | 12 + 75 of 264   |
+| English        | K-2    | 4 + 31 of 221  | 4 + 31 of 221    |
+| English        | 3-5    | 17 + 73 of 206 | 17 + 73 of 206   |
+| English        | 6-8    | 49 + 93 of 279 | 49 + 93 of 279   |
+| English        | 9-12   | 10 + 61 of 331 | 26 + 72 of 331   |
+| Science        | K-2    | 0 + 9 of 36    | 0 + 9 of 36      |
+| Science        | 3-5    | 23 + 22 of 45  | 23 + 22 of 45    |
+| Science        | 6-8    | 23 + 40 of 67  | 32 + 35 of 67    |
+| Science        | 9-12   | 37 + 96 of 258 | 37 + 100 of 258  |
+| Social studies | K-2    | 12 + 20 of 109 | 12 + 20 of 109   |
+| Social studies | 3-5    | 6 + 29 of 104  | 6 + 29 of 104    |
+| Social studies | 6-8    | 0 + 32 of 144  | 0 + 32 of 144    |
+| Social studies | 9-12   | 5 + 22 of 298  | 5 + 22 of 298    |
+
+Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Arkansas itself.
+
+## Standards
+
+| Subject                        | Document                                                                                                                                                                                                                                                                                                          | Checked    |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Math                           | [Arkansas Mathematics Standards: Grades K-8, Algebra I, Geometry](https://dese.ade.arkansas.gov/Offices/learning-services/curriculum-support/mathematics-standards-and-courses). Kindergarten to grade 10. Adopted in 2023. Schools have used it since fall 2023. A code looks like this: 3.NPV.1                 | 2026-12-28 |
+| Math                           | [Arkansas Mathematics Standards: secondary courses beyond Geometry](https://dese.ade.arkansas.gov/Offices/learning-services/curriculum-support/mathematics-standards-and-courses). Adopted in 2023. A code looks like this: A2.RC.1                                                                               | 2026-12-28 |
+| English                        | [Arkansas English Language Arts Standards, Grades K-12](https://dese.ade.arkansas.gov/Offices/learning-services/curriculum-support/english-language-arts-standards-and-courses). Kindergarten to grade 12. Adopted in 2023. Schools have used it since fall 2023. A code looks like this: K.RC.10.RL              | 2026-12-28 |
+| Science                        | [Arkansas K-12 Science Standards](https://dese.ade.arkansas.gov/Offices/learning-services/curriculum-support/science-standards-and-courses). Kindergarten to grade 12. Adopted in 2015. Schools have used it since fall 2016. A code looks like this: 3-PS2-1                                                     | 2026-12-28 |
+| Social studies                 | [2022 Approved Social Studies Standards](https://dese.ade.arkansas.gov/Offices/learning-services/curriculum-support/social-studies-standards-and-courses). Kindergarten to grade 12. Based on: c3. The state made changes. Adopted in 2022. Schools have used it since fall 2024. A code looks like this: C.1.3.1 | 2026-12-28 |
+| Arts                           | [2020 Fine Arts Standards](https://dese.ade.arkansas.gov/Offices/learning-services/curriculum-support/fine-arts-standards-and-courses/). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2020. Schools have used it since fall 2021. A code looks like this: CR.1                    | 2026-12-28 |
+| Computing                      | [Computer Science Standards and Courses](https://dese.ade.arkansas.gov/Offices/ar-comp-sci-initiative/computer-science-standards-and-courses). Kindergarten to grade 12. Schools have used it since fall 2025.                                                                                                    | 2026-12-28 |
+| Career and technical education | [Career and technical education pathways](https://dcte.ade.arkansas.gov/Page/Pathways).                                                                                                                                                                                                                           | 2026-12-28 |
+
+## Tests
+
+| Test                                                                                                                                                                                       | Who takes it                                   | School year | Checked    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | ----------- | ---------- |
+| [ATLAS K-2 Assessment, Literacy](https://dese.ade.arkansas.gov/Offices/public-school-accountability/assessment/k-3-atlas-screener--k-2-content-assessments)                                | English: kindergarten to grade 2               | 2026-27     | 2026-12-28 |
+| [ATLAS K-2 Assessment, Mathematics](https://dese.ade.arkansas.gov/Offices/public-school-accountability/assessment/k-3-atlas-screener--k-2-content-assessments)                             | Math: kindergarten to grade 2                  | 2026-27     | 2026-12-28 |
+| [ATLAS English Language Arts](https://dese.ade.arkansas.gov/Offices/public-school-accountability/assessment/3-hs-atlas-content-assessments)                                                | English: grades 3 to 8                         | 2026-27     | 2026-12-28 |
+| [ATLAS English Language Arts I and II](https://dese.ade.arkansas.gov/Offices/public-school-accountability/assessment/3-hs-atlas-content-assessments)                                       | English: grades 9 and 10                       | 2026-27     | 2026-12-28 |
+| [ATLAS Mathematics](https://dese.ade.arkansas.gov/Offices/public-school-accountability/assessment/3-hs-atlas-content-assessments)                                                          | Math: grades 3 to 8                            | 2026-27     | 2026-12-28 |
+| [ATLAS End-of-Course Mathematics](https://dese.ade.arkansas.gov/Offices/public-school-accountability/assessment/3-hs-atlas-content-assessments)                                            | Math: at the end of Algebra I or Geometry      | 2026-27     | 2026-12-28 |
+| [ATLAS Science](https://dese.ade.arkansas.gov/Offices/public-school-accountability/assessment/3-hs-atlas-content-assessments)                                                              | Science: grades 3 to 8                         | 2026-27     | 2026-12-28 |
+| [ATLAS End-of-Course Biology](https://dese.ade.arkansas.gov/Offices/public-school-accountability/assessment/3-hs-atlas-content-assessments)                                                | Science: at the end of Biology                 | 2026-27     | 2026-12-28 |
+| [College and career readiness assessment: PreACT 8/9, PreACT and ACT](https://dese.ade.arkansas.gov/Offices/public-school-accountability/assessment/college--career-readiness-assessments) | English, Math and Science: grades 9 to 11      | 2026-27     | 2026-12-28 |
+| [Arkansas Civics Exam](https://dese.ade.arkansas.gov/Offices/public-school-accountability/assessment/arkansas-civics-exam)                                                                 | Social studies: once, in grade 9, 10, 11 or 12 | 2026-27     | 2026-12-28 |
+
+## Diploma
+
+### Arkansas Graduation Requirements
+
+Read on [the state’s page](https://dese.ade.arkansas.gov/Offices/learning-services/curriculum-support/arkansas-graduation-requirements), 2026-12-28. First class: 2027. Total: 22 credits. A test has to be passed. Every student has to pass the Arkansas Civics Exam with at least 60 percent. No other state test has to be passed.
+
+| Subject                                                       | Amount in credits | Note                                                                                                    |
+| ------------------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------- |
+| English                                                       | 4                 |                                                                                                         |
+| Math                                                          | 4                 | Algebra I, Geometry, Algebra II or Quantitative Reasoning, and one more, which may be computer science. |
+| Science                                                       | 3                 | Biology, a physical science, and one more, which may be computer science.                               |
+| Social studies                                                | 3                 | World history 1, US history 1, civics 0.5, economics with personal finance 0.5.                         |
+| Health and physical education                                 | 1                 | Physical education 0.5, health and safety 0.5.                                                          |
+| Arts                                                          | 0.5               |                                                                                                         |
+| Other                                                         | 0.5               | Oral communication.                                                                                     |
+| Career and technical education or Courses the student chooses | 6                 | Career focus or further content.                                                                        |
+
+- 75 hours of community service in grades 9 to 12, from the class of 2027.
+- A course in grades 9 to 12 that covers the personal and family finance standards.
+- One credit in an approved computer science course or a related career and technical course, from the class of 2026.
+- Training in CPR.
+
+### Career-ready pathway to a diploma
+
+Read on [the state’s page](https://dese.ade.arkansas.gov/Files/Career_Ready_Pathways_6CARpt.106_Legal.pdf), 2026-12-28. First class: 2028. A test has to be passed. Every student has to pass the Arkansas Civics Exam with at least 60 percent. No other state test has to be passed.
+
+- The academic core that the state asks of every graduate.
+- A sequence of career and technical courses, or an approved training program, that leads to a recognized credential.

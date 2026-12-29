@@ -1,0 +1,279 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-much-at-once",
+  "title": "How much at once?",
+  "summary": "Balance the cost of ordering and the cost of storing, and find goods that should go.",
+  "skills": ["practical.logistics.trust-the-count"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-cycle",
+        "type": "choice",
+        "skills": ["practical.logistics.trust-the-count"],
+        "prompt": "What is cycle counting?",
+        "options": [
+          {
+            "id": "a",
+            "text": "counting all of the bicycles in a store",
+            "feedback": "It has nothing to do with bicycles."
+          },
+          {
+            "id": "b",
+            "text": "counting a small part of the stock again and again"
+          },
+          {
+            "id": "c",
+            "text": "counting everything once a year, with the store closed",
+            "feedback": "This is the other way."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Little and often, or all at once?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "So mistakes are found after days, and not after a year.",
+        "difficulty": 2.7,
+        "sources": ["gao"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A bargain",
+      "body": "“If we take 1,000, each one is 10 cents cheaper!” The boss is happy. Two years later, 700 of them are still in the store, and the new model needs another size. Were they cheap?"
+    },
+    {
+      "id": "costs",
+      "type": "text",
+      "title": "What a full shelf costs",
+      "body": "Goods in a store cost money, even if nobody touches them: the money that is tied up in them, the space, the insurance, and what breaks, gets old or is stolen. People often reckon with a share of the price for a year. In this course, we just say, for example, “\\$2 for each piece and year”.\n\nOn the other side, each *order* costs something: writing, delivery, unpacking, paying the bill.",
+      "sources": ["mit-eoq"]
+    },
+    {
+      "id": "eoq",
+      "type": "image",
+      "title": "The lowest point",
+      "image": {
+        "src": "media/eoq.svg",
+        "alt": "Cost by size of the order. The cost of ordering falls, the cost of storing rises. Both together are lowest at 300 pieces."
+      },
+      "body": "If you order seldom, there are few orders, but a full store. If you order often, it is the other way around. Between them is a lowest point. It is where both costs are the same.\n\nWith $D$ pieces a year, $K$ dollars for each order and $h$ dollars for storing a piece for a year, it is at\n\n$Q = \\sqrt{\\frac{2 D K}{h}}$\n\nIt is called the **economic order quantity**.",
+      "sources": ["mit-eoq"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A shop sells 2,000 brake pads a year. Each order costs \\$40, and each pad costs \\$4 a year to store. How many should it order at once, and how often?",
+      "work": [
+        "2 × 2,000 × 40 = 160,000.",
+        "160,000 ÷ 4 = 40,000. √40,000 = 200.",
+        "2,000 ÷ 200 = 10 orders a year."
+      ],
+      "answer": "200 at once, about every five weeks. On average, half an order is in the store: 100 pads for \\$400 a year. Ten orders also cost \\$400.",
+      "sources": ["mit-eoq"]
+    },
+    {
+      "id": "flat",
+      "type": "text",
+      "title": "You don’t need to hit it exactly",
+      "body": "The curve is flat at the bottom. If you order 20% more than the best amount, it costs less than 2% more. So do not search for the third digit. Round to full boxes.\n\nThe formula assumes that sales are even, and prices are fixed. For fresh bread or for Christmas lights, it is no use. There, the question is what you will still be able to sell *after*.",
+      "sources": ["mit-eoq"]
+    },
+    {
+      "id": "turn",
+      "type": "text",
+      "title": "How fast does it turn?",
+      "body": "How do you find what lies around too long? Divide what you use in a year by what is there on average. If you use 1,200 and have 200, the stock *turns over* 6 times a year. That is two months of stock. A 0.5 means two years. Look at these things first: sell them for less, send them back, or stop buying them.\n\nLess stock is not always better, though. Without a reserve, the first bad week stops you."
+    },
+    {
+      "id": "job",
+      "type": "text",
+      "title": "Where you can start",
+      "body": "Many people start in this field on the floor. In 2025, about 2.8 million people in the United States worked as stockers and order fillers, with a median pay of \\$37,330 a year. The Bureau of Labor Statistics expects 9% more by 2035. It is a projection, and robots may change the work faster than expected. Whoever understands *why* a shelf is empty has a good chance to run the store one day.",
+      "sources": ["bls-hand"]
+    },
+    {
+      "id": "try-eoq",
+      "type": "check",
+      "title": "How many at once?",
+      "item": {
+        "id": "best-order",
+        "type": "numeric",
+        "skills": ["practical.logistics.trust-the-count"],
+        "prompt": "A shop sells 1,600 filters a year. Each order costs \\$18, and a filter costs \\$4 a year to store. How many should it order at once?",
+        "answer": 120,
+        "unit": "filters",
+        "hints": [
+          {
+            "text": "Put the numbers into the formula, and take the root last.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 × 1,600 × 18 = 57,600. ÷ 4 = 14,400. The root is 120.",
+        "difficulty": 3.2,
+        "sources": ["mit-eoq"],
+        "mistakes": [
+          {
+            "answer": 14400,
+            "feedback": "Now take the root."
+          },
+          {
+            "answer": 85,
+            "feedback": "Don’t forget the 2."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "orders-year",
+          "type": "numeric",
+          "skills": ["practical.logistics.trust-the-count"],
+          "prompt": "A store uses 1,500 boxes a year and orders 250 at once. How many orders is that in a year?",
+          "answer": 6,
+          "unit": "orders",
+          "hints": [
+            {
+              "text": "How often do 250 go into 1,500?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1,500 ÷ 250 = 6.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 1250,
+              "feedback": "Divide."
+            }
+          ]
+        },
+        {
+          "id": "bargain",
+          "type": "numeric",
+          "skills": ["practical.logistics.trust-the-count"],
+          "prompt": "A shop uses 400 seals a year, and pays \\$30 for each order. Storing one costs \\$2 a year. It could order 100 at once, or 400 at once and save \\$100 in all on the price. Which is cheaper in a year, and by how many dollars? Give the difference.",
+          "answer": 110,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "For each: orders, average stock times \\$2, and the discount.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "100 at once: 4 × 30 + 50 × 2 = 220. 400 at once: 30 + 200 × 2 − 100 = 330. The small orders are cheaper by 110.",
+          "difficulty": 3.7,
+          "sources": ["mit-eoq"],
+          "mistakes": [
+            {
+              "answer": 210,
+              "feedback": "You forgot the 100 that are saved."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-turn",
+      "type": "check",
+      "title": "What should go?",
+      "item": {
+        "id": "too-long",
+        "type": "choice",
+        "skills": ["practical.logistics.trust-the-count"],
+        "prompt": "Which of these should you look at first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "tubes: 3,000 used a year, 500 there",
+            "feedback": "2 months of stock."
+          },
+          {
+            "id": "b",
+            "text": "saddles: 60 used a year, 180 there"
+          },
+          {
+            "id": "c",
+            "text": "bells: 900 used a year, 300 there",
+            "feedback": "4 months of stock."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "For how long does each one last?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "180 ÷ 60 = 3 years of stock.",
+        "difficulty": 3.2
+      },
+      "others": [
+        {
+          "id": "turnover",
+          "type": "numeric",
+          "skills": ["practical.logistics.trust-the-count"],
+          "prompt": "A store uses 960 lamps a year and has 120 on average. How many times a year does the stock turn over?",
+          "answer": 8,
+          "unit": "times",
+          "hints": [
+            {
+              "text": "Use in a year divided by stock.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "960 ÷ 120 = 8.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 840,
+              "feedback": "Divide."
+            }
+          ]
+        },
+        {
+          "id": "no-stock",
+          "type": "choice",
+          "skills": ["practical.logistics.trust-the-count"],
+          "prompt": "“Stock is waste,” says a consultant. “Order each part for the day you need it.” When is this dangerous?",
+          "options": [
+            {
+              "id": "a",
+              "text": "if the supplier is far away and often late"
+            },
+            {
+              "id": "b",
+              "text": "if the supplier is next door and never late",
+              "feedback": "Then it works best."
+            },
+            {
+              "id": "c",
+              "text": "if the parts are large and expensive",
+              "feedback": "Then you save most."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What happens if the part is a day late?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It works only with short and reliable ways. Otherwise, the reserve is no waste, but insurance.",
+          "difficulty": 3.7
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now you run the storeroom of a bicycle shop. In the lab, you order, sort, count and decide."
+    }
+  ]
+}

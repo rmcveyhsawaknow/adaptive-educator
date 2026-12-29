@@ -8,7 +8,7 @@ import {
 } from '../../src/app/assessment/session'
 import type { NewEvent } from '../../src/app/storage/event-log'
 import { eventSchema } from '../../src/app/storage/schema'
-import type { Assessment } from '../../src/schema/content'
+import type { Assessment, Item } from '../../src/schema/content'
 
 const assessment: Assessment = JSON.parse(
   readFileSync('content/courses/sample-fractions/assessments/unit-check.json', 'utf8'),
@@ -67,6 +67,73 @@ describe('an assessment across disciplines', () => {
     expect(result.parts).toBeUndefined()
     expect(result.completed).not.toHaveProperty('floorMissed')
   })
+})
+
+it('is not passed without a critical step of a practical task, whatever the points', () => {
+  const [question] = assessment.items
+  const task = structuredClone(assessment.items.find(({ type }) => type === 'task')!) as Extract<
+    Item,
+    { type: 'task' }
+  >
+  const steps = task.stages.flatMap((stage) => stage.steps)
+  steps[0]!.critical = true
+  const ids = steps.map(({ id }) => id)
+  const finish = (passed: string[] | undefined, tasks = true) => {
+    const items = [{ ...question!, points: 9 }, task]
+    const { session, events } = start({ assessment: { ...assessment, passScore: 0.5, items }, tasks })
+    session.respond({ type: 'choice', picked: 'b' })
+    session.next()
+    if (passed) session.respond({ type: 'task', passed })
+    return { ...session.handIn(), completed: events.at(-1) }
+  }
+  expect(finish(ids)).toMatchObject({ passed: true })
+  expect(finish(ids).critical).toBeUndefined()
+  const missed = finish(ids.slice(1))
+  expect(missed.score).toBeGreaterThan(0.8)
+  expect(missed).toMatchObject({ passed: false, critical: [{ id: ids[0] }] })
+  // So the portfolio does not list it as passed.
+  expect(missed.completed).toMatchObject({ floorMissed: true })
+  expect(finish(undefined).passed).toBe(false)
+  // Where the task cannot be done, nobody asks for it.
+  expect(finish(undefined, false).passed).toBe(true)
+})
+
+it('is not passed after a critical danger, also when the learner says that it is not learned yet', () => {
+  const [question] = assessment.items
+  const task = structuredClone(assessment.items.find(({ type }) => type === 'task')!) as Extract<
+    Item,
+    { type: 'task' }
+  >
+  const steps = task.stages.flatMap((stage) => stage.steps).map(({ id }) => id)
+  const rule = { type: 'require-before' as const, step: steps[0]!, before: steps[1]! }
+  const hazard = { id: 'bare', name: 'Bare eyes', severity: 'danger' as const, teaching: 'Glasses.', rule }
+  task.hazards = [
+    { ...hazard, critical: true },
+    { ...hazard, id: 'other' },
+  ]
+  const finish = (dangers: string[], notLearned = false) => {
+    const items = [{ ...question!, points: 9 }, task]
+    const { session, events } = start({ assessment: { ...assessment, passScore: 0.5, items }, tasks: true })
+    session.respond({ type: 'choice', picked: 'b' })
+    session.next()
+    session.respond({ type: 'task', passed: steps, dangers })
+    if (notLearned) session.sayNotLearned()
+    return { ...session.handIn(), completed: events.at(-1) }
+  }
+  expect(finish(['bare'])).toMatchObject({
+    passed: false,
+    dangers: [{ name: 'Bare eyes' }],
+    completed: { floorMissed: true },
+  })
+  expect(finish(['bare'], true)).toMatchObject({ passed: false, dangers: [{ id: 'bare' }] })
+  // What was dangerous in an earlier try is still known when the learner comes back to it.
+  const { session } = start({ tasks: true, assessment: { ...assessment, items: [task] } })
+  session.respond({ type: 'task', passed: steps, unsafe: [steps[1]!] })
+  session.sayNotLearned()
+  expect(session.answer.response).toEqual({ type: 'task', passed: [], unsafe: [steps[1]] })
+  // Only a hazard that is critical decides.
+  expect(finish(['other'])).toMatchObject({ passed: true })
+  expect(finish(['other']).dangers).toBeUndefined()
 })
 
 describe('a fixed assessment', () => {

@@ -1,0 +1,288 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "let-it-run",
+  "title": "Let it run",
+  "summary": "Run a simple model of carbon step by step, and use it to see how our actions change air and sea.",
+  "skills": ["science.earth.carbon-model"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-half",
+        "type": "choice",
+        "skills": ["science.earth.carbon-model"],
+        "prompt": "About how much of the carbon that people give off stays in the air?",
+        "options": [
+          {
+            "id": "a",
+            "text": "nearly none of it",
+            "feedback": "Then the air would hardly change."
+          },
+          {
+            "id": "b",
+            "text": "about half of it"
+          },
+          {
+            "id": "c",
+            "text": "all of it",
+            "feedback": "The sea and the land take in a part."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of the picture with 100 tons.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Of each 100 tons, about 50 stay in the air.",
+        "difficulty": 1.55
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A small Earth in a table",
+      "body": "Scientists can’t try things out on the real Earth. So they build a *model*: a set of rules that a computer works out again and again. Large climate models have a great many rules. But even a model with two rules can teach you something that surprises many people."
+    },
+    {
+      "id": "rules",
+      "type": "text",
+      "title": "Two rules",
+      "body": "Here is our made-up model. All numbers are in billion tons of carbon.\n\n1. Each year, people *put in* an amount.\n2. Each year, the sea and the land *take up* 2 of each 100 tons that are above 600 tons in the air.\n\nThe second rule says: the more extra carbon in the air, the more is taken up. That is roughly true today. It need not stay true forever: forests can burn, and warm water holds less gas.",
+      "sources": ["ocean-carbon"]
+    },
+    {
+      "id": "run",
+      "type": "image",
+      "title": "The first two years",
+      "image": {
+        "src": "media/runs.svg",
+        "alt": "Made-up model run, in billion tons. Start: 900 in the air. Year 1: 12 in, 6 taken up, 906. Year 2: 12 in, 6.1 taken up, 911.9."
+      },
+      "body": "The run starts with 900 in the air. That is 300 above 600, so 2 of 100 parts of 300, or 6, are taken up. People put in 12. So the new number is 900 + 12 − 6 = 906. In year 2, a little more is taken up, because there is more in the air."
+    },
+    {
+      "id": "bathtub",
+      "type": "text",
+      "title": "The bathtub surprise",
+      "body": "Now ask the model: what if people put in *less*, but still more than is taken up? The number in the air goes on rising, only more slowly. It is like a bathtub. As long as more runs in than runs out, the water rises, even if you turn the tap down a little. It stops rising only when both are the same. In our model, with 900 in the air, that means 6 a year: half of 12."
+    },
+    {
+      "id": "sea",
+      "type": "text",
+      "title": "One change, four systems",
+      "body": "The model shows a link to the sea, too. What the sea takes up makes it more *acidic*. Since people began to burn much coal, sea water has become about 30 percent more acidic. Mussels, corals and some tiny floating animals build shells. In more acidic water, this gets harder, and shells can even begin to dissolve. Fish eat such animals, and billions of people live from the sea. So one change by people runs through the air, the water, living things, and back to people.",
+      "sources": ["acid"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Work out one year",
+      "problem": "In the same model, 750 are in the air, and people put in 8. What is in the air after one year?",
+      "work": [
+        "Above 600: 750 − 600 = 150.",
+        "Taken up: 2 of 100 parts of 150 are 3.",
+        "750 + 8 − 3 = 755"
+      ],
+      "answer": "After one year, 755 billion tons are in the air. It still rises, because 8 is more than 3."
+    },
+    {
+      "id": "try-run",
+      "type": "check",
+      "title": "Let the model run",
+      "item": {
+        "id": "one-step",
+        "type": "numeric",
+        "skills": ["science.earth.carbon-model"],
+        "prompt": "In a made-up model, the sea and the land take up 2 of each 100 tons above 600. All numbers are in billion tons. Now 700 are in the air, and people put in 10. What is in the air after one year?",
+        "answer": 708,
+        "hints": [
+          {
+            "text": "First find how much is above 600. Take 2 of each 100 of it.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Above 600: 100. Taken up: 2. 700 + 10 − 2 = 708.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 710,
+            "feedback": "This leaves out what is taken up."
+          },
+          {
+            "answer": 696,
+            "feedback": "You used 2 of 100 parts of all 700. Only what is above 600 counts."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "uptake",
+          "type": "numeric",
+          "skills": ["science.earth.carbon-model"],
+          "prompt": "In a made-up model, the sea and the land take up 2 of each 100 tons above 600. All numbers are in billion tons. There are 850 in the air. How much is taken up in this year?",
+          "answer": 5,
+          "hints": [
+            {
+              "text": "How much is above 600?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "850 − 600 = 250. 2 of 100 parts of 250 are 5.",
+          "difficulty": 1.55,
+          "mistakes": [
+            {
+              "answer": 17,
+              "feedback": "You used all 850. Only what is above 600 counts."
+            }
+          ]
+        },
+        {
+          "id": "steady",
+          "type": "numeric",
+          "skills": ["science.earth.carbon-model"],
+          "prompt": "In a made-up model, the sea and the land take up 2 of each 100 tons above 600. All numbers are in billion tons. Now 1,000 are in the air. How much may people put in each year, so that the number stays at 1,000?",
+          "answer": 8,
+          "hints": [
+            {
+              "text": "When does the water in a bathtub stay at the same height?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1,000 − 600 = 400. 2 of 100 parts of 400 are 8. When 8 go in and 8 are taken up, nothing changes.",
+          "difficulty": 2.45,
+          "mistakes": [
+            {
+              "answer": 20,
+              "feedback": "Only what is above 600 counts."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-think",
+      "type": "check",
+      "title": "Think with the model",
+      "item": {
+        "id": "tap-down",
+        "type": "choice",
+        "skills": ["science.earth.carbon-model"],
+        "prompt": "A country lowers its emissions a little each year. Someone says: “Then the carbon dioxide in the air has to fall.” What does the bathtub say?",
+        "options": [
+          {
+            "id": "a",
+            "text": "That is right. Less going in always means a lower level.",
+            "feedback": "Turn the tap down a little: does the water fall?"
+          },
+          {
+            "id": "b",
+            "text": "It still rises, as long as more goes in than is taken up."
+          },
+          {
+            "id": "c",
+            "text": "That is wrong. The level never depends on what goes in.",
+            "feedback": "It does."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Compare what goes in with what goes out.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The level falls only when less goes in than goes out.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "acid-shells",
+          "type": "choice",
+          "skills": ["science.earth.carbon-model"],
+          "prompt": "What happens to sea water when it takes up more carbon dioxide?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It gets more acidic, and shells are harder to build."
+            },
+            {
+              "id": "b",
+              "text": "It gets less salty, and so shells and corals grow faster.",
+              "feedback": "Salt is not the point here."
+            },
+            {
+              "id": "c",
+              "text": "Nothing, because the sea is so large.",
+              "feedback": "Its acidity has already changed by about 30 percent."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What did you read about mussels and corals?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "This is one way in which burning coal reaches life in the sea.",
+          "difficulty": 1.55,
+          "sources": ["acid"]
+        },
+        {
+          "id": "model-limit",
+          "type": "choice",
+          "skills": ["science.earth.carbon-model"],
+          "prompt": "Our small model says that the sea and the land always take up 2 of each 100 extra tons. In which case would its forecast be too *hopeful*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Forests grow faster than before and store more carbon.",
+              "feedback": "Then more would be taken up than the model says."
+            },
+            {
+              "id": "b",
+              "text": "People put in less than the model was told.",
+              "feedback": "This changes what goes in, and not the rule."
+            },
+            {
+              "id": "c",
+              "text": "Large forests burn, and warm water holds less gas."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "When would *less* be taken up?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Then less is taken up than the rule says, and the air rises faster than in the model.",
+          "difficulty": 2.45,
+          "sources": ["ocean-carbon"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "What a model is good for",
+      "problem": "Name one thing that a model with two rules can show well, and one thing that it can’t show. Think first. Then open the answer and compare.",
+      "work": ["What did the bathtub teach?", "What is missing from the table?"],
+      "answer": "One answer: “It shows well that the level goes on rising as long as more goes in than comes out. It can’t show where on the Earth it gets warmer, or what happens when a forest burns, because it has no places and no fires in it.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now to people. Why do we live where we live, and what makes us leave?"
+    }
+  ]
+}

@@ -1,0 +1,558 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "change-check",
+  "minutes": 20,
+  "title": "Show what you can do",
+  "summary": "Fifteen questions about rules, groups, plans, and ways to change things.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "rules",
+      "title": "Rules and freedom",
+      "domains": ["social-studies.civics.rules-for-freedom"],
+      "floor": 0.25
+    },
+    {
+      "id": "groups",
+      "title": "Work together",
+      "domains": ["social-studies.civics.working-together"],
+      "floor": 0.25
+    },
+    {
+      "id": "policies",
+      "title": "From a problem to a plan",
+      "domains": ["social-studies.civics.how-policies-grow"],
+      "floor": 0.25
+    },
+    {
+      "id": "change",
+      "title": "How people changed things",
+      "domains": ["social-studies.civics.change-society"],
+      "floor": 0.25
+    },
+    {
+      "id": "action",
+      "title": "Plan an action",
+      "domains": ["social-studies.inquiry.plan-action"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "check-people",
+      "type": "choice",
+      "skills": ["social-studies.civics.rules-for-freedom"],
+      "prompt": "A king writes, “I, the King, give you these laws.” The US Constitution begins, “We the People.” What is the **difference**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "There is no difference between these two.",
+          "feedback": "Who speaks in each one?"
+        },
+        {
+          "id": "b",
+          "text": "In the US, the power comes from the people."
+        },
+        {
+          "id": "c",
+          "text": "In the US, there are no laws at all.",
+          "feedback": "What is the Constitution?"
+        },
+        {
+          "id": "d",
+          "text": "In the US, only the president makes laws.",
+          "feedback": "Who says “we” here?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who is speaking in each one?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A king gives laws from above. Here, the people themselves set up the government.",
+      "difficulty": 0,
+      "sources": ["archives-text"]
+    },
+    {
+      "id": "check-protect",
+      "type": "choice",
+      "skills": ["social-studies.civics.rules-for-freedom"],
+      "prompt": "“You may not open a letter that is addressed to someone else.” What does this rule protect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "other people’s privacy"
+        },
+        {
+          "id": "b",
+          "text": "the price of stamps",
+          "feedback": "Does a stamp get cheaper?"
+        },
+        {
+          "id": "c",
+          "text": "the color of the old mailbox",
+          "feedback": "Does the rule tell about colors?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What could someone find out if they opened your letter?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What is in your letters is nobody else’s business.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-duty",
+      "type": "choice",
+      "skills": ["social-studies.civics.rules-for-freedom"],
+      "prompt": "A garden club has this rule: “You may pick vegetables if you help one hour a week.” What does it set?",
+      "options": [
+        {
+          "id": "a",
+          "text": "only a freedom",
+          "feedback": "What about the hour?"
+        },
+        {
+          "id": "b",
+          "text": "only a duty",
+          "feedback": "What about the vegetables?"
+        },
+        {
+          "id": "c",
+          "text": "a freedom and a duty that goes with it"
+        },
+        {
+          "id": "d",
+          "text": "neither of them",
+          "feedback": "What may you do, and what must you do?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look for “may,” and look for what you have to do.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You may pick, and you must help.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-good-group",
+      "type": "choice",
+      "skills": ["social-studies.civics.working-together"],
+      "prompt": "What is a **good** side of a group that plans a festival?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It takes long to agree on a date.",
+          "feedback": "Is that a good side?"
+        },
+        {
+          "id": "b",
+          "text": "One can cook, one can build, and one can sing."
+        },
+        {
+          "id": "c",
+          "text": "Some people do nothing while the others do all the work.",
+          "feedback": "Is that a good side?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What can a group do that one person cannot?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Everyone can do what they do best.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-left-out",
+      "type": "choice",
+      "skills": ["social-studies.civics.working-together"],
+      "prompt": "In a reading club, two people choose all the books. The others stop coming. What could help **most**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Buy thicker books.",
+          "feedback": "Would that bring the others back?"
+        },
+        {
+          "id": "b",
+          "text": "Close the club.",
+          "feedback": "Does that help the club?"
+        },
+        {
+          "id": "c",
+          "text": "Let a new person choose each time."
+        },
+        {
+          "id": "d",
+          "text": "Tell the others that they are lazy.",
+          "feedback": "Would you come back then?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Why do the others stay away?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Then everyone has a say, and no one is left out.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-gov-work",
+      "type": "choice",
+      "skills": ["social-studies.civics.working-together"],
+      "prompt": "After a flood, volunteers clean the houses, and the government repairs the roads. Why does it make sense to **share** the work like this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Volunteers can start at once, and the government has heavy machines and money."
+        },
+        {
+          "id": "b",
+          "text": "Volunteers are not allowed to help people.",
+          "feedback": "Do they not help here?"
+        },
+        {
+          "id": "c",
+          "text": "The government does not care about houses.",
+          "feedback": "Does the text say that?"
+        },
+        {
+          "id": "d",
+          "text": "Roads are much less important than houses, so the government can take care of them later.",
+          "feedback": "How would helpers get there without roads?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can each of them do well?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each does what it can do best.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-first",
+      "type": "choice",
+      "skills": ["social-studies.civics.how-policies-grow"],
+      "prompt": "People say that the park is too dark at night. What should the town do **first**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Buy a hundred lamps",
+          "feedback": "Where would they put them?"
+        },
+        {
+          "id": "b",
+          "text": "Find out where it is dark, and who goes there"
+        },
+        {
+          "id": "c",
+          "text": "Close the park for ever, day and night",
+          "feedback": "Would that help the people who like it?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you need to know before you spend money?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You have to know the problem before you can fix it.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-policy-order",
+      "type": "order",
+      "skills": ["social-studies.civics.how-policies-grow"],
+      "prompt": "A school wants less food in the trash. Put the steps in order, from **first** to **last**.",
+      "entries": [
+        {
+          "id": "weigh",
+          "text": "Weigh the food that is thrown away"
+        },
+        {
+          "id": "ask",
+          "text": "Show the children how much was left, ask them why, and list ideas"
+        },
+        {
+          "id": "choose",
+          "text": "Choose one idea, and start it"
+        },
+        {
+          "id": "weigh-again",
+          "text": "Weigh the food again after a month"
+        }
+      ],
+      "hints": [
+        {
+          "text": "You can only weigh “again” if you have weighed before.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First they weigh. Then they can show the number and ask. Then they choose. In the end, they weigh again.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-look-again",
+      "type": "choice",
+      "skills": ["social-studies.civics.how-policies-grow"],
+      "prompt": "A town made a rule to save water. A year later, people use just as much as before. What should the town do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the rule, since a rule is a rule.",
+          "feedback": "What was the rule made for?"
+        },
+        {
+          "id": "b",
+          "text": "Find out why it did not work, and change it."
+        },
+        {
+          "id": "c",
+          "text": "Say that the numbers must be wrong, and go on.",
+          "feedback": "How would they know?"
+        },
+        {
+          "id": "d",
+          "text": "Stop counting how much water people use in a year.",
+          "feedback": "Would that save water?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What was the rule made for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A policy is there to reach a goal. If it does not, it should be changed.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-nz",
+      "type": "choice",
+      "skills": ["social-studies.civics.change-society"],
+      "prompt": "In New Zealand, about 9,000 women signed a petition in 1891. In 1893, nearly 32,000 did. What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fewer and fewer women wanted to vote.",
+          "feedback": "Compare the two numbers."
+        },
+        {
+          "id": "b",
+          "text": "All women could vote in 1891.",
+          "feedback": "Why would they sign then?"
+        },
+        {
+          "id": "c",
+          "text": "Petitions always work at the very first try.",
+          "feedback": "How often did they have to ask?"
+        },
+        {
+          "id": "d",
+          "text": "They did not give up, and more and more joined."
+        }
+      ],
+      "answer": "d",
+      "hints": [
+        {
+          "text": "Compare the numbers and the years.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They asked again, and the number grew.",
+      "difficulty": 0,
+      "sources": ["nzhistory"]
+    },
+    {
+      "id": "check-montgomery",
+      "type": "multi",
+      "skills": ["social-studies.civics.change-society"],
+      "prompt": "What helped the bus boycott in Montgomery to go on for so long? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "People shared their cars."
+        },
+        {
+          "id": "b",
+          "text": "The bus company gave free rides.",
+          "feedback": "Did people ride the buses?"
+        },
+        {
+          "id": "c",
+          "text": "Many people walked, even long ways."
+        },
+        {
+          "id": "d",
+          "text": "The boycott was over in a week.",
+          "feedback": "It went on from December 1955 to December 1956. How long is that?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "How did people get to work without a bus?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They found other ways to get to work. So they could stay away from the buses.",
+      "difficulty": 0.5,
+      "sources": ["nps-montgomery"]
+    },
+    {
+      "id": "check-ramps",
+      "type": "choice",
+      "skills": ["social-studies.civics.change-society"],
+      "prompt": "A town builds a ramp next to the library stairs, so that people in wheelchairs can get in. Who **else** does the ramp help?",
+      "options": [
+        {
+          "id": "a",
+          "text": "someone with a heavy cart of books"
+        },
+        {
+          "id": "b",
+          "text": "someone who stays at home and reads there",
+          "feedback": "Does this person use the ramp?"
+        },
+        {
+          "id": "c",
+          "text": "nobody else",
+          "feedback": "Who else has something with wheels?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who else has something with wheels?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A change for some people is often good for many.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-action",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.plan-action"],
+      "prompt": "The water fountain at school has been broken for a month. The children have told the principal once. What is a good **next** step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Paint the fountain in a new color.",
+          "feedback": "Does that bring water?"
+        },
+        {
+          "id": "b",
+          "text": "Forget about it, since one month is not a very long time.",
+          "feedback": "Does that bring water?"
+        },
+        {
+          "id": "c",
+          "text": "Write a letter that many sign, and say how many children are thirsty."
+        },
+        {
+          "id": "d",
+          "text": "Send all your complaints about it to the president of the United States.",
+          "feedback": "Who can fix a fountain at your school?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who can fix it? How can you show that it matters?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It goes to the person who can fix it, and it shows how large the problem is.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-soon-later",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.plan-action"],
+      "prompt": "A beach is full of trash. Plan A: clean it once with 50 people. Plan B: put up bins, and have them emptied each week. What is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Plan A helps for years.",
+          "feedback": "What happens when new trash comes?"
+        },
+        {
+          "id": "b",
+          "text": "Plan A helps at once, and plan B helps later, too."
+        },
+        {
+          "id": "c",
+          "text": "Plan B helps nobody, neither tomorrow nor in two months.",
+          "feedback": "Where can people put their trash then?"
+        },
+        {
+          "id": "d",
+          "text": "Both do the same thing.",
+          "feedback": "What does the beach look like after two months?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Think of the beach tomorrow, and in two months.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They could do both: clean it now, and keep it clean.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-fair-vote",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.plan-action"],
+      "prompt": "A class wants to decide on a trip in a fair way. What should it do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Let the oldest child choose.",
+          "feedback": "What about the others?"
+        },
+        {
+          "id": "b",
+          "text": "Shout, and see who is loudest.",
+          "feedback": "Can quiet children be heard?"
+        },
+        {
+          "id": "c",
+          "text": "Hear all ideas, and then vote."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How does each child get a say?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each child is heard, and each vote counts the same.",
+      "difficulty": -0.5
+    }
+  ]
+}

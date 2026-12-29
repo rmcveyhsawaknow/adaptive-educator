@@ -1,0 +1,312 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-a-report-must-say",
+  "title": "What a report must say",
+  "summary": "Follow a project through the levels of review, and know what the law asks for.",
+  "skills": ["science.ecology.impact-report"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-users",
+        "type": "numeric",
+        "skills": ["science.ecology.remote-sensing"],
+        "prompt": "Of 60 points that a map calls “cleared”, 45 really are. What is the user’s accuracy, in percent?",
+        "answer": 75,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Of what the map claims, how much is right?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "45 ÷ 60 = 0.75, or 75%.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 15,
+            "feedback": "These are the wrong ones."
+          },
+          {
+            "answer": 0.75,
+            "feedback": "Write it in percent."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Look before you decide",
+      "body": "In the United States, a federal agency that wants to build, permit or fund something must look at the environmental effects *before* it decides. The law that says so is the National Environmental Policy Act of 1969, which was signed on the first day of 1970. It forbids no project by itself. It asks the agency to find out what the effects would be, to write them down, and to let the public see them before it decides.",
+      "sources": ["epa-nepa"]
+    },
+    {
+      "id": "levels",
+      "type": "image",
+      "title": "Three levels",
+      "image": {
+        "src": "media/levels.svg",
+        "alt": "Three boxes, one under the other: no detailed study for a small, usual job; a short study, is the effect significant; a full report, up to 150 pages, in 2 years"
+      },
+      "body": "There are three levels. Most jobs are of a usual kind that the agency has already found harmless, and they need no detailed study. If the effects are unclear, the agency writes a short study, an **environmental assessment**. If that finds no significant effect, it says so and the work can begin. If the effects are significant, a full **environmental impact statement** follows.",
+      "sources": ["epa-nepa"]
+    },
+    {
+      "id": "contents",
+      "type": "text",
+      "title": "The five parts",
+      "body": "What must a full statement contain? The law lists five things. The environmental effects that can reasonably be foreseen. Those harmful effects that cannot be avoided. A reasonable range of alternatives, including doing nothing. The relation between short-term use of the land and its long-term productivity. And the commitments of resources that cannot be taken back.",
+      "sources": ["doi-nepa"]
+    },
+    {
+      "id": "limits",
+      "type": "text",
+      "title": "Pages and deadlines",
+      "body": "Since 2023 the law also sets sizes and times. A short study has at most 75 pages and is due within one year. A full statement has at most 150 pages, or 300 for a project of extraordinary complexity, and is due within two years. Citations and appendices do not count. One agency leads, and when several cannot agree within 45 days, a federal council names the leader.",
+      "sources": ["usc-4336a"]
+    },
+    {
+      "id": "who-writes",
+      "type": "text",
+      "title": "Who writes it, and who answers for it",
+      "body": "Who writes it? Often the company that wants to build pays for the work, and since 2023 the law says plainly that a project sponsor may prepare the document. But the lead agency must “independently evaluate” it and carries the responsibility for its contents. This is the point where readers should look hardest: the numbers in a report are only as good as the check that the agency made.",
+      "sources": ["usc-4336a"]
+    },
+    {
+      "id": "abroad",
+      "type": "text",
+      "title": "When the effect crosses a border",
+      "body": "Other countries have their own rules, and some effects cross borders. Under the Espoo Convention, a country must tell a neighbor that its plan may harm. The notice goes out as early as possible, and no later than it informs its own public. The people there get the same chance to comment as its own. Dust, water and noise do not stop at a border, and the paperwork should not either.",
+      "sources": ["espoo"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "An agency wants to widen a road through a wetland. It expects effects that are unclear, writes a short study, and finds that two protected species would lose part of their habitat. 14 months have passed. What follows, and by when? (The numbers are made up.)",
+      "work": [
+        "A short study that finds a significant effect leads to a full statement.",
+        "The two years for a full statement run from the soonest of three days: the agency decides that a full statement is needed, it tells the applicant that the application is complete, or it gives notice that it intends to write one. Here that is the decision now, after the short study.",
+        "So the full statement is due about two years from today, not 10 months from today.",
+        "The short study itself was due within one year, and 14 months have passed, so it ran about 2 months over."
+      ],
+      "answer": "A full environmental impact statement, of at most 150 pages, with a reasonable range of alternatives and a no-build option, due about two years from the decision made today. The short study itself ran about 2 months past its own one-year deadline.",
+      "sources": ["epa-nepa", "usc-4336a"]
+    },
+    {
+      "id": "try-levels",
+      "type": "check",
+      "title": "Which level?",
+      "item": {
+        "id": "which-level",
+        "type": "choice",
+        "skills": ["science.ecology.impact-report"],
+        "prompt": "A dam that will flood 400 hectares is planned. Which level of review fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "none, because the agency has done dams before",
+            "feedback": "No detailed study is for jobs of a usual kind that the agency has already found harmless."
+          },
+          {
+            "id": "b",
+            "text": "a full environmental impact statement"
+          },
+          {
+            "id": "c",
+            "text": "a short study, and nothing more, because the land is public",
+            "feedback": "Who owns the land does not decide the level."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How large is the effect, and how sure is it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Flooding 400 hectares is a significant effect, and that calls for the full statement.",
+        "difficulty": 2.9,
+        "sources": ["epa-nepa"]
+      },
+      "others": [
+        {
+          "id": "fonsi",
+          "type": "choice",
+          "skills": ["science.ecology.impact-report"],
+          "prompt": "A short study finds no significant effect. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The agency says so in writing, and the work can begin."
+            },
+            {
+              "id": "b",
+              "text": "A full statement follows anyway, because the short study is only ever a first step.",
+              "feedback": "It follows when there *is* a significant effect."
+            },
+            {
+              "id": "c",
+              "text": "The project is forbidden.",
+              "feedback": "The law forbids no project."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does “no significant effect” allow?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A finding of no significant impact ends the review at that level.",
+          "difficulty": 2.4,
+          "sources": ["epa-nepa"]
+        },
+        {
+          "id": "no-build",
+          "type": "choice",
+          "skills": ["science.ecology.impact-report"],
+          "prompt": "Why must a full statement look at doing nothing at all?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Because without that comparison, no effect of the project can be measured."
+            },
+            {
+              "id": "b",
+              "text": "Because the law prefers that nothing is built.",
+              "feedback": "It takes no side."
+            },
+            {
+              "id": "c",
+              "text": "Because a report with more alternatives in it is harder for a court to overturn.",
+              "feedback": "Pages are limited, and a court is not the point."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do you compare the plan with?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The no-action alternative is the baseline that the others are compared with.",
+          "difficulty": 3.4,
+          "sources": ["doi-nepa"]
+        }
+      ]
+    },
+    {
+      "id": "try-rules",
+      "type": "check",
+      "title": "The rules",
+      "item": {
+        "id": "pages-left",
+        "type": "numeric",
+        "skills": ["science.ecology.impact-report"],
+        "prompt": "A full statement may be 150 pages. A draft has 96 pages of text, 20 pages of citations and 60 pages of appendices. How many pages of text may still be added?",
+        "answer": 54,
+        "unit": "pages",
+        "hints": [
+          {
+            "text": "Which pages count toward the limit?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only text counts: 150 − 96 = 54. Citations and appendices do not count.",
+        "difficulty": 2.9,
+        "sources": ["usc-4336a"],
+        "mistakes": [
+          {
+            "answer": -26,
+            "feedback": "Citations and appendices do not count."
+          },
+          {
+            "answer": 34,
+            "feedback": "Appendices do not count either."
+          },
+          {
+            "answer": 150,
+            "feedback": "96 pages are already written."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "who-answers",
+          "type": "choice",
+          "skills": ["science.ecology.impact-report"],
+          "prompt": "A company writes the draft of a statement for the agency. Who answers for what is in it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the company, because it wrote the pages",
+              "feedback": "It may prepare the document, but it does not carry the responsibility."
+            },
+            {
+              "id": "b",
+              "text": "the lead agency, which must check it on its own"
+            },
+            {
+              "id": "c",
+              "text": "nobody in particular, as long as the deadline in the law is kept",
+              "feedback": "The law names a responsibility."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Whose decision is the report for?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The law lets a sponsor prepare the document, and leaves the responsibility with the agency.",
+          "difficulty": 2.4,
+          "sources": ["usc-4336a"]
+        },
+        {
+          "id": "border",
+          "type": "choice",
+          "skills": ["science.ecology.impact-report"],
+          "prompt": "A plant on a river is planned 3 kilometers from a border. Dust and warm water would reach the other side. What does the Espoo Convention ask of the planning country?",
+          "options": [
+            {
+              "id": "a",
+              "text": "nothing at all, as long as the planning country follows its own environmental law",
+              "feedback": "The convention adds a duty toward the neighbor."
+            },
+            {
+              "id": "b",
+              "text": "that it pay for the damage afterwards",
+              "feedback": "It is about the assessment, not about payment."
+            },
+            {
+              "id": "c",
+              "text": "that it tell the neighbor early and let the people there comment"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who is affected besides the people at home?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The neighbor is told as early as possible, and its public gets the same chance to comment.",
+          "difficulty": 3.4,
+          "sources": ["espoo"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Writing what you found”. The hardest part is the sentence that says what it means."
+    }
+  ]
+}

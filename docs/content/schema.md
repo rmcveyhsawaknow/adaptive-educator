@@ -26,6 +26,7 @@ content/
   models/media/<model>/           its shapes and pictures, made by `npm run assets`
   pathways/<pathway>.json         a route toward a trade, technical field or advanced study
   fields/<field>.json             fields of study (docs/content/fields.md)
+  fields/courses/<course>.json    the fields of one course
   industries/<industry>.json      industries that fields lead to
   need/<id>.json                  numbers about the need for people, with sources
   standards/                      reference lists of standards codes, with their own format (#44)
@@ -64,7 +65,7 @@ A **source** has an `id`, `title`, `publisher`, `https` link in `url`, and the d
 
 ## Text
 
-Longer text fields, such as `body`, `prompt` and `explanation`, take Markdown (paragraphs, lists, `###` headings, `>` quotes, bold, italics and code), with inline math between dollar signs: `$\\frac{1}{4}$` in JSON. Write a dollar sign for money as `\\$5` in JSON. HTML is refused. Titles, labels and `alt` text are one plain line. Images and audio are files in the `media/` folder. Links and inline images are refused in text. Cite a page in `sources`, where the app can list it for the learner.
+Longer text fields, such as `body`, `prompt` and `explanation`, take Markdown (paragraphs, lists, `###` headings, `>` quotes, bold, italics and code), with inline math between dollar signs: `$\\frac{1}{4}$` in JSON. For a new line within a paragraph, as in a poem, end the line with a backslash: `\\\n` in JSON. Write a dollar sign for money as `\\$5` in JSON. HTML is refused. Titles, labels and `alt` text are one plain line. Images and audio are files in the `media/` folder. Links and inline images are refused in text. Cite a page in `sources`, where the app can list it for the learner.
 
 Images and recordings that are not original name their `source`, which must be one marked `adapted`. Audio is written as `{ "src": "media/say-it.mp3" }`.
 
@@ -96,7 +97,7 @@ A lesson has `skills`, `modalities`, `minutes`, an optional `place` (`room`, `va
 | `guidance` | Levels offered: `guided`, `hinted`, `independent` |
 | `rubric` | `weights` for `accuracy`, `order`, `safety` and `time` that add up to 1, `targetMinutes`, `passScore` |
 
-Each **step** has an `instruction`, an `action`, a `target` material, and a `check`. Optional are the tool it is done `with` and the material it is placed on or connected `to`. Add a `hint` and `feedback` that explains what to do differently. A `use`, `mark`, `measure` or `inspect` step can also say what must be true of other things, in [`given`](../environments/labs.md#what-must-be-true-first). With `"find": true`, finding the right thing is the task, so the room does not point at the target. See [How steps are checked](../environments/labs.md#how-steps-are-checked).
+Each **step** has an `instruction`, an `action`, a `target` material, and a `check`. Optional are the tool it is done `with` and the material it is placed on or connected `to`. Add a `hint` and `feedback` that explains what to do differently. A `use`, `mark`, `measure` or `inspect` step can also say what must be true of other things, in [`given`](../environments/labs.md#what-must-be-true-first). With `"find": true`, finding the right thing is the task, so the room does not point at the target. `also` lists other things that are right too in such an `inspect` step. With `"stays": true`, what the step put in place, put on, switched or set is [looked at again at the end](../environments/labs.md#what-has-to-stay-as-it-is). What is set on a drawing, such as a bar chart, or on a row of cards is so without it. `until` lists the things that [end what the step showed](../environments/labs.md#a-proof-that-ends) when they are changed, such as the breaker after a zero test. In a practical task, `"critical": true` marks a step [without which the assessment is not passed](../environments/assessments.md#critical-steps-and-dangers). See [How steps are checked](../environments/labs.md#how-steps-are-checked).
 
 | Check | Passes when |
 | --- | --- |
@@ -106,17 +107,17 @@ Each **step** has an `instruction`, an `action`, a `target` material, and a `che
 
 | Hazard rule | Detects |
 | --- | --- |
-| `{ "type": "require-before", "step": "helmet-down", "before": "strike-arc" }` | `before` was done without `step` being done first |
+| `{ "type": "require-before", "step": "helmet-down", "before": "strike-arc" }` | `before` was done without `step` being done first. With `"exact": true`, only [a value that meets the check](../environments/labs.md#hazards) of `before` counts |
 | `{ "type": "forbid", "action": "pick-up", "target": "hot-metal" }` | An action that is never safe |
 | `{ "type": "limit", "target": "welder", "property": "amperage", "max": 140 }` | A setting above its limit |
 
-The start screen lists the materials under "You need". A material that a `forbid` rule names and no step uses, such as a machine for trained people, is not in that list. A lab names it under "Leave alone", and a test task does not name it. The steps must never ask for something a hazard rule forbids. Labs and hazards can list `sources`, and safety facts should.
+The start screen lists the materials under "You need". A material that a `forbid` rule names and no step uses, such as a machine for trained people, is not in that list. A lab names it under "Leave alone", and a test task does not name it. The steps must never ask for something a hazard rule forbids. In a practical task, `"critical": true` on a hazard means that [whom it stops does not pass](../environments/assessments.md#critical-steps-and-dangers). Labs and hazards can list `sources`, and safety facts should.
 
 ## Assessment and items
 
 An assessment has `minutes`, `passScore` from 0 to 1, `items`, and a `delivery` of `{ "mode": "fixed" }` or `{ "mode": "adaptive", "minItems": 5, "maxItems": 12, "standardError": 0.4 }`.
 
-An assessment across several disciplines, such as the engineering capstone, also has `parts`. Each is `{ "id": "fluids", "title": "Fluids", "domains": ["engineering.fluids"], "floor": 0.6 }`. An item counts for a part when its skills need that part and no other. To pass, the learner needs `passScore` in all and the `floor` in each part. Parts need `fixed` delivery and at least 4 points each that are about them alone. See [how it is scored](../adaptive/parts.md).
+An assessment across several disciplines, such as the engineering capstone, or with a floor for each skill, also has `parts`. Each is `{ "id": "fluids", "title": "Fluids", "domains": ["engineering.fluids"], "floor": 0.6 }`. An item counts for a part when its skills need that part and no other. To pass, the learner needs `passScore` in all and the `floor` in each part. A whole skill id works in `domains` too. Parts need `fixed` delivery and at least 4 points each that are about them alone, or 3 with a floor up to 0.33. See [how it is scored](../adaptive/parts.md).
 
 Every item has an `id`, `skills`, `prompt`, `explanation` and `difficulty`. Difficulty is the author's estimate on the scale in the [learning model](../adaptive/model.md#1-the-common-scale). Take the value for the grade, for example -1.3 for grade 3, then subtract 0.5 for an easier item or add 0.5 for a harder one. Optional fields are `standards`, `sources`, `narration` (audio), `image`, `points` (1 unless set) and `hints`, each with a `cost` as a share of the points.
 
@@ -164,6 +165,7 @@ A study model is the thing a course teaches, such as an engine or a heart. It st
 | `id`, `name`, `summary` | `summary` says what it is and how large |
 | `kind` | `machine`, `living` or `other`. It decides the color of the cut faces |
 | `cut` | Where the cut runs: the `axis`, the place `at` in meters, the side that it `keeps` (1 or -1), and what it `removes` in words, such as "the front half" |
+| `tilt` | Optional. From how far above the learner looks at it at first, in radians: 0 is level, 1.2 almost straight down, 0.2 unless set. A learner can still turn it |
 | `parts` | `id`, `name`, `about` (what a person would see and what it does), a `layer`, and optional `group` and `sources`. `shell` is what the views open, `inside` is what they show, and `outside` stands beside the shell, such as a pipe. `"cut": true` cuts an inside or outside part together with the shell, such as oil in a case. Give `sources` when `about` says more than what can be seen |
 | `groups` | Optional. Parts that do one job together, shown as a legend |
 | `layers` | Optional. More views for a model with more than one shell, from the outside in. Each has a `name`, such as "muscles", and lists the parts it `hides` |
@@ -205,7 +207,7 @@ A pathway leads from the baseline to a kind of work or study. The [recommender](
 | `project` | Optional capstone: `title`, `summary` and 2 to 8 `parts` in working order, each `{ "course": "...", "lab": "..." }`. Each part is a lab for one sitting, and it is done when the learner reaches its `passScore` once. What one part makes should be used in the next. Left out of the app until every course in it is published |
 | `careers` | `{ "code": "51-4121.00", "title": "..." }` with the code and title from O*NET. List O*NET in the sources. Its license also asks for the credit line in `public/licenses/onet.txt`, which the pathway screen has to show or link to |
 | `nextSteps` | Real steps such as an apprenticeship: `id`, `kind`, `title`, `body`, and `sources` for every fact. `region` is a two-letter country code, left out when the step holds anywhere |
-| `sources` | As in a course. The app links to them, so add each new host to `links` in `scripts/outbound-hosts.json` |
+| `sources` | As in a course. The app links to them, so add each new host to a file in `scripts/outbound-hosts/` |
 
 `kind` is `school-course`, `training`, `apprenticeship`, `certification`, `license`, `college` or `job`. Give every pathway at least one step without a `region`, so a learner outside the US has somewhere to start.
 

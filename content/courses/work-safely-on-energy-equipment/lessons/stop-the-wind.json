@@ -1,0 +1,314 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "stop-the-wind",
+  "title": "Stop the wind",
+  "summary": "Put the service of a wind turbine in a safe order, up the tower and back down.",
+  "skills": ["practical.energy-work.solar-and-turbine-service", "practical.energy-work.height-and-weather"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-ac",
+        "type": "choice",
+        "skills": ["practical.energy-work.solar-and-turbine-service"],
+        "prompt": "You swap an inverter that works. Its manual gives the usual order from the last lesson. Which switch do you open first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the DC switch",
+            "feedback": "In this manual, it comes second. It would have to break the full current."
+          },
+          {
+            "id": "b",
+            "text": "the AC switch"
+          },
+          {
+            "id": "c",
+            "text": "both at the same moment",
+            "feedback": "One after the other, so that you can see what happens."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one stops the inverter?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The AC switch stops the inverter, and with it the current in the DC wires.",
+        "difficulty": 2.7,
+        "sources": ["sma-order"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Several tons, and a light wind",
+      "body": "A solar panel holds still while you work on it. A blade of a wind turbine weighs several tons, and a light wind is enough to turn it. The person who starts the machine may sit in an office 500 miles away. What has to happen before Ana can reach into the hub?"
+    },
+    {
+      "id": "storm",
+      "type": "scene",
+      "title": "How it stops",
+      "cue": "show",
+      "target": "wind-turbine",
+      "model": "wind-turbine",
+      "view": "cutaway",
+      "step": "storm",
+      "body": "A turbine stops by turning the edges of its blades into the wind. The air then flows past without pushing. Then the **brake** holds the machine. But a brake is not a lock. Nobody goes into the hub on the word of a brake alone.",
+      "sources": ["doe-parts", "ttu"]
+    },
+    {
+      "id": "turbine",
+      "type": "image",
+      "title": "Seven steps for a turbine",
+      "image": {
+        "src": "media/turbine.svg",
+        "alt": "1 stop it. 2 remote control off. 3 climb, tied in. 4 locks on power, oil and brake. 5 lock the rotor. 6 try, test, work. 7 out, tools, locks off, down."
+      },
+      "body": "This is what the order looks like in most plans. The steps in the manual of the turbine count.\n\n- **Remote control off.** Nobody far away can start it then.\n- **Rotor lock.** A steel pin or bolt goes through a disk on the shaft. Then the blades cannot turn. Nobody goes into the hub without it.\n- **All kinds of energy.** Electric, oil under pressure, springs, and heavy parts that can drop.",
+      "sources": ["woolnorth", "ttu", "osha-wind"]
+    },
+    {
+      "id": "company",
+      "type": "text",
+      "title": "“Lock and climb”",
+      "body": "In 2010, OSHA cited a company that services turbines, because it did not use proper steps to control dangerous energy at a wind farm in New York. The company agreed to pay \\$378,000. It also had to train its people again. Until the new steps were in place, each worker had to climb up and hang their own lock on the machine. The company did not admit a violation.",
+      "sources": ["outland"]
+    },
+    {
+      "id": "tools",
+      "type": "text",
+      "title": "What falls down",
+      "body": "A wrench that falls from the nacelle can kill. So every tool is tied to the person or to the turbine. Nobody stands below. One wind farm keeps everyone at least 20 meters away from the tower during such work, and stops all work if somebody comes closer. In more wind, the distance grows.",
+      "sources": ["ttu", "woolnorth"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Six steps, all mixed up. (a) Lock the rotor. (b) Switch off the remote control. (c) Go into the hub. (d) Stop the turbine. (e) Climb the tower. (f) Lock and tag the power and the oil pressure. What is the right order?",
+      "work": [
+        "On the ground: d, then b. It is stopped, and nobody can start it from far away.",
+        "Then up: e.",
+        "At the top: f, then a, and only then c."
+      ],
+      "answer": "d, b, e, f, a, c.",
+      "sources": ["woolnorth", "ttu"]
+    },
+    {
+      "id": "try-hub",
+      "type": "check",
+      "title": "Into the hub",
+      "item": {
+        "id": "before-hub",
+        "type": "choice",
+        "skills": ["practical.energy-work.solar-and-turbine-service"],
+        "prompt": "The turbine stands still. The remote control is off, the power and the oil pressure are locked, and the brake is on. Ana wants to go into the hub to change a sensor. What is missing?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the rotor lock"
+          },
+          {
+            "id": "b",
+            "text": "nothing, because the brake holds the blades",
+            "feedback": "A brake can slip."
+          },
+          {
+            "id": "c",
+            "text": "a test run, to see if the brake holds",
+            "feedback": "Not with a person near the hub."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What holds when the brake lets go?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only the pin through the disk makes sure that the blades cannot turn.",
+        "difficulty": 3.2,
+        "sources": ["ttu", "woolnorth"]
+      },
+      "others": [
+        {
+          "id": "why-remote",
+          "type": "choice",
+          "skills": ["practical.energy-work.solar-and-turbine-service"],
+          "prompt": "Why is the remote control switched off before anyone climbs?",
+          "options": [
+            {
+              "id": "a",
+              "text": "to save power during the work",
+              "feedback": "It is not about power."
+            },
+            {
+              "id": "b",
+              "text": "so that the turbine sends no wrong data to the office",
+              "feedback": "Data hurt nobody."
+            },
+            {
+              "id": "c",
+              "text": "so that nobody far away can start the turbine"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who else can start this machine?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The person in the control room cannot see who is in the turbine.",
+          "difficulty": 2.7,
+          "sources": ["woolnorth"]
+        },
+        {
+          "id": "wind-rises",
+          "type": "choice",
+          "skills": ["practical.energy-work.solar-and-turbine-service"],
+          "prompt": "Ana is in the hub. The rotor is locked. The average wind rises from 11 to 16 m/s, and the limit for the hub is 15. What do they do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Finish the work quickly, because the rotor lock holds the blades.",
+              "feedback": "The lock has a limit, too."
+            },
+            {
+              "id": "b",
+              "text": "Leave the hub now, and wait inside the nacelle or climb down."
+            },
+            {
+              "id": "c",
+              "text": "Open the rotor lock, so that the blades can turn away.",
+              "feedback": "Never with a person in the hub."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who has to be out before anything else happens?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The limit is there because of the forces on the lock and the blades. First the person comes out.",
+          "difficulty": 3.7,
+          "sources": ["woolnorth"]
+        }
+      ]
+    },
+    {
+      "id": "try-back",
+      "type": "check",
+      "title": "And back again",
+      "item": {
+        "id": "restart",
+        "type": "choice",
+        "skills": ["practical.energy-work.solar-and-turbine-service"],
+        "prompt": "The work in the hub is done. What is the right order now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "rotor lock off, people out of the hub, tools counted, people down, start",
+            "feedback": "People come first."
+          },
+          {
+            "id": "b",
+            "text": "people out of the hub, tools counted, rotor lock off, people down, start"
+          },
+          {
+            "id": "c",
+            "text": "people down, start, tools counted, rotor lock off",
+            "feedback": "It must not start with people in it or with the lock in."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does the rotor lock protect?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Go back in the opposite order: what protects people stays until the people are out.",
+        "difficulty": 3.2,
+        "sources": ["cfr-147a", "ttu"]
+      },
+      "others": [
+        {
+          "id": "whose-off",
+          "type": "choice",
+          "skills": ["practical.energy-work.solar-and-turbine-service"],
+          "prompt": "Kofi’s lock is still on the switch. He is already in the truck. Ana wants to start. Who takes the lock off?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Kofi, after he has checked that all is clear"
+            },
+            {
+              "id": "b",
+              "text": "Ana, because she can see that he is safe in the truck",
+              "feedback": "The rule is there for the day when she is wrong."
+            },
+            {
+              "id": "c",
+              "text": "the person in the control room",
+              "feedback": "They cannot see anything."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Whose lock is it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The person who hung it takes it off. If this is not possible, the company has a strict procedure for it.",
+          "difficulty": 2.7,
+          "sources": ["cfr-333", "cfr-147a"]
+        },
+        {
+          "id": "lost-wrench",
+          "type": "choice",
+          "skills": ["practical.energy-work.solar-and-turbine-service"],
+          "prompt": "Before the start, one wrench is missing. Nobody knows if it is in the hub or in the truck. It is late. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Start slowly, and listen for a noise.",
+              "feedback": "It can jam a drive or fly out."
+            },
+            {
+              "id": "b",
+              "text": "Start, and look for it at the next service.",
+              "feedback": "By then it can have done harm."
+            },
+            {
+              "id": "c",
+              "text": "Lock everything out again, also the rotor, and look in the hub."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What can a loose wrench do in a hub that turns?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A loose wrench can jam the drive of a blade or fall out. The count is there for this case.",
+          "difficulty": 3.7,
+          "sources": ["ttu"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now it is your turn. In the lab, you look into a solar system, put a ladder up, and change a part that keeps its charge."
+    }
+  ]
+}

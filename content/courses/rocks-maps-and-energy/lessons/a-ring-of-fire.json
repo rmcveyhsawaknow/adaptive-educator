@@ -1,0 +1,345 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-ring-of-fire",
+  "title": "A ring of fire",
+  "summary": "Find patterns on maps of mountains, trenches, earthquakes and volcanoes.",
+  "skills": ["science.earth.map-patterns"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 9,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-key",
+        "type": "choice",
+        "skills": ["science.earth.maps-landforms"],
+        "prompt": "A map has small red triangles on it. How do you find out what they mean?",
+        "options": [
+          {
+            "id": "a",
+            "text": "look at the map key"
+          },
+          {
+            "id": "b",
+            "text": "ask how old the map is",
+            "feedback": "This does not explain the triangles."
+          },
+          {
+            "id": "c",
+            "text": "count all the triangles",
+            "feedback": "Then you know how many, but not what."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which part of a map explains the signs?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The key tells what each sign on a map means.",
+        "difficulty": -1.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two places, one pattern",
+      "body": "In 1980, a volcano in the state of Washington lost its top. In 1960, the ground in Chile shook. It was the strongest earthquake in the world since 1900. These places are far apart. But a map shows what they share.",
+      "sources": ["usgs-largest", "usgs-helens"]
+    },
+    {
+      "id": "ring",
+      "type": "image",
+      "title": "Read the map",
+      "image": {
+        "src": "media/ring-map.svg",
+        "alt": "Map of an ocean between two lands. Trenches run along both coasts. Volcanoes stand in rows beside them, with earthquakes. One volcano is alone in the ocean."
+      },
+      "body": "This map is simple, but the pattern is real. A **trench** is a long, deep valley in the sea floor. An **earthquake** is a sudden shaking of the ground. Follow the signs with your finger. What do you see?",
+      "sources": ["usgs-ring"]
+    },
+    {
+      "id": "pattern",
+      "type": "text",
+      "title": "They stand in rows",
+      "body": "The volcanoes are not just anywhere. They stand in rows, beside a trench. Most earthquakes are there, too. Around the Pacific Ocean, these rows make a huge ring. People call it the **Ring of Fire**. About 8 of 10 of the largest earthquakes happen there.",
+      "sources": ["usgs-ring", "usgs-quakes"]
+    },
+    {
+      "id": "below",
+      "type": "scene",
+      "title": "What is below?",
+      "cue": "focus",
+      "target": "moving-plates",
+      "model": "moving-plates",
+      "view": "cutaway",
+      "step": "trench",
+      "body": "Here is one part of the ring, cut open. The hard shell of the Earth is in large pieces, called **plates**. At the trench, one plate goes down below another. The plates get stuck, and then they slip. The ground shakes.",
+      "sources": ["usgs-understand", "usgs-quakes"]
+    },
+    {
+      "id": "erupts",
+      "type": "scene",
+      "title": "Side by side",
+      "cue": "focus",
+      "target": "moving-plates",
+      "model": "moving-plates",
+      "view": "cutaway",
+      "step": "erupt",
+      "body": "The plate that sinks also helps rock to melt. So the volcano stands not far from the trench. Volcanoes, earthquakes and trenches are found together. Long chains of mountains, such as the Andes, rise there, too.",
+      "sources": ["usgs-understand", "nps-sub"]
+    },
+    {
+      "id": "exception",
+      "type": "text",
+      "title": "Most, but not all",
+      "body": "A pattern does not have to fit *every* time. Hawaii has volcanoes. But it is in the middle of a plate, over 3,200 kilometers from the nearest edge. So say “most volcanoes,” and not “all volcanoes.”",
+      "sources": ["usgs-hotspots"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Is this claim right? “Volcanoes are found near trenches.” Use the map.",
+      "work": [
+        "Find the trenches on the map.",
+        "Look for the volcanoes. Nine stand in rows beside a trench.",
+        "One is alone in the ocean."
+      ],
+      "answer": "It is right for most of them: 9 of the 10 volcanoes on this map. A better claim is “*Most* volcanoes are found near trenches.”",
+      "sources": ["usgs-ring", "usgs-hotspots"]
+    },
+    {
+      "id": "try-map",
+      "type": "check",
+      "title": "Find the pattern",
+      "item": {
+        "id": "town-risk",
+        "type": "choice",
+        "skills": ["science.earth.map-patterns"],
+        "prompt": "Look at this map of a made-up land. Which town should plan the *least* for volcanoes?",
+        "image": {
+          "src": "media/island-map.svg",
+          "alt": "Map. Ocean on the left. Along the coast, five earthquakes and a row of four volcanoes. Towns A and C are close to them. Town B is far away on the right."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "town A",
+            "feedback": "It is close to the row of volcanoes."
+          },
+          {
+            "id": "b",
+            "text": "town B"
+          },
+          {
+            "id": "c",
+            "text": "town C",
+            "feedback": "It is close to the row of volcanoes."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one is far from the row?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Town B is far away from the row of volcanoes and earthquakes.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "where-row",
+          "type": "choice",
+          "skills": ["science.earth.map-patterns"],
+          "prompt": "Where are the volcanoes on this map?",
+          "image": {
+            "src": "media/island-map.svg",
+            "alt": "Map. Ocean on the left. Along the coast, five earthquakes and a row of four volcanoes. Towns A and C are close to them. Town B is far away on the right."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "in a row along the coast"
+            },
+            {
+              "id": "b",
+              "text": "spread out all over the land",
+              "feedback": "Look at the right side of the land."
+            },
+            {
+              "id": "c",
+              "text": "only in the ocean",
+              "feedback": "They stand on the land."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Follow them from top to bottom.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The four volcanoes make a line beside the ocean.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "sixth-quake",
+          "type": "choice",
+          "skills": ["science.earth.map-patterns"],
+          "prompt": "This made-up land had five earthquakes. Where will the next one be, most likely?",
+          "image": {
+            "src": "media/island-map.svg",
+            "alt": "Map. Ocean on the left. Along the coast, five earthquakes and a row of four volcanoes. Towns A and C are close to them. Town B is far away on the right."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "close to town B",
+              "feedback": "There was no earthquake near it."
+            },
+            {
+              "id": "b",
+              "text": "No one can say anything about it.",
+              "feedback": "No one knows the day. But look at the pattern."
+            },
+            {
+              "id": "c",
+              "text": "near the coast, by the volcanoes"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where were the others?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All five were in a line along the coast. No one can tell *when* the next one comes.",
+          "difficulty": -0.1,
+          "sources": ["usgs-quakes"]
+        }
+      ]
+    },
+    {
+      "id": "try-claim",
+      "type": "check",
+      "title": "Say it well",
+      "item": {
+        "id": "best-claim",
+        "type": "choice",
+        "skills": ["science.earth.map-patterns"],
+        "prompt": "You look at a world map of 500 volcanoes. Most are close to the edge of a plate, and a few are not. Which claim fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "All volcanoes are at an edge.",
+            "feedback": "What about the few?"
+          },
+          {
+            "id": "b",
+            "text": "Volcanoes can be anywhere, with no pattern at all.",
+            "feedback": "Most of them do follow a pattern."
+          },
+          {
+            "id": "c",
+            "text": "Most volcanoes are near an edge."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look for a word that leaves room for a few.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The word “most” leaves room for places such as Hawaii.",
+        "difficulty": -0.6,
+        "sources": ["usgs-hotspots"]
+      },
+      "others": [
+        {
+          "id": "trench-is",
+          "type": "choice",
+          "skills": ["science.earth.map-patterns"],
+          "prompt": "What is a trench?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a tall mountain below the sea",
+              "feedback": "It goes down, and not up."
+            },
+            {
+              "id": "b",
+              "text": "a deep valley in the sea floor"
+            },
+            {
+              "id": "c",
+              "text": "a river on dry land",
+              "feedback": "It is under the sea."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is it high or low?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Trenches are the deepest places of the sea floor.",
+          "difficulty": -1.1,
+          "sources": ["usgs-understand"]
+        },
+        {
+          "id": "new-trench",
+          "type": "choice",
+          "skills": ["science.earth.map-patterns"],
+          "prompt": "A ship finds a long, deep trench close to a coast. What will you look for on the land beside it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a row of volcanoes"
+            },
+            {
+              "id": "b",
+              "text": "a wide, flat desert",
+              "feedback": "This is not part of the pattern."
+            },
+            {
+              "id": "c",
+              "text": "a very old forest",
+              "feedback": "Trees do not need a trench."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What stands beside the trenches on the map?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Trenches and rows of volcanoes are often side by side.",
+          "difficulty": -0.1,
+          "sources": ["usgs-ring"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Pick a place",
+      "problem": "Look at the map with the ring again. Where would you want to live, and what would you plan for there? Use the word “pattern.”\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Is your place near a trench or a volcano?", "What does the pattern tell you?"],
+      "answer": "One answer: “I want to live by the coast on the left. The pattern shows many earthquakes there. So I want a strong house, and I will learn what to do when the ground shakes.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you turn a globe and test the pattern at six real places."
+    }
+  ]
+}

@@ -44,22 +44,48 @@ export function createTaskView({ item, before, openRoom, onChange }: TaskViewOpt
     return goal
   }
 
-  const say = () => {
-    if (alarmed) status.textContent = ''
-    else if (session?.warning)
-      status.textContent = `${session.warning} That was not safe${session.warningCosts ? ', so this part of the task does not count any more' : ''}.`
-    else if (session && ready)
-      status.textContent =
-        'Work in the room. You can correct what you did until you go on. How you did is shown at the end.'
-    else status.textContent = 'Getting the room ready…'
+  /** Which parts of a study model the learner has looked at, as far as they count. */
+  const looked = () => {
+    const { names = [], count = 0 } = session?.looked ?? {}
+    if (!names.length) return undefined
+    const parts = names.map((name) => `“${name}”`).join(' and ')
+    if (count === 1)
+      return `The part you looked at last counts as your answer: ${parts}. You can still look at another one.`
+    if (names.length < count)
+      return `The last ${count} parts you look at count as your answer. So far: ${parts}.`
+    return `The last ${count} parts you looked at count as your answer: ${parts}. To change it, look at ${count === 2 ? 'both' : `all ${count}`} again.`
   }
 
-  const drawAlarm = ({ name, teaching }: NonNullable<TaskSession['alarm']>) => {
+  const words = () => {
+    if (alarmed) return ''
+    if (session?.warning)
+      return `${session.warning} That was not safe${session.warningCosts ? ', so this part of the task does not count any more' : ''}.`
+    if (session && ready)
+      return (
+        looked() ??
+        'Work in the room. You can correct what you did until you go on. How you did is shown at the end.'
+      )
+    return 'Getting the room ready…'
+  }
+
+  const say = () => {
+    const text = words()
+    // Writing the same words again could make a screen reader say them again.
+    if (status.textContent !== text) status.textContent = text
+  }
+
+  const drawAlarm = ({ name, teaching, critical }: NonNullable<TaskSession['alarm']>) => {
     const box = note('stop', el('b', {}, `Stop. ${name}. `), ...inlineMarkdown(teaching))
     box.tabIndex = -1
     body.replaceChildren(
       box,
-      el('p', {}, 'Nothing happened here, but this part of the task does not count any more.'),
+      el(
+        'p',
+        {},
+        critical
+          ? 'Nothing happened here, but nobody passes with this danger. You can still go on and practice.'
+          : 'Nothing happened here, but this part of the task does not count any more.',
+      ),
       button('I understand', { kind: 'main', onPress: () => session!.goOn() }),
     )
     box.focus()
@@ -76,9 +102,16 @@ export function createTaskView({ item, before, openRoom, onChange }: TaskViewOpt
         const work = new TaskSession(world, {
           procedure: item,
           unsafe: before?.unsafe,
+          dangers: before?.dangers,
           onChange() {
-            const { alarm, passed, unsafe } = work
-            if (work.touched) onChange({ type: 'task', passed, ...(unsafe.length && { unsafe }) })
+            const { alarm, passed, unsafe, dangers } = work
+            if (work.touched)
+              onChange({
+                type: 'task',
+                passed,
+                ...(unsafe.length && { unsafe }),
+                ...(dangers.length && { dangers }),
+              })
             if (!!alarm !== alarmed) {
               alarmed = !!alarm
               if (alarm) drawAlarm(alarm)
@@ -116,7 +149,9 @@ export function createTaskView({ item, before, openRoom, onChange }: TaskViewOpt
   if (before) {
     drawGoal(button('Do the task again', { onPress: () => begin().focus() }))
     status.textContent = `Your work on this task is saved. You can go on.${
-      before.unsafe?.length ? ' What was not safe does not count, also when you do the task again.' : ''
+      before.unsafe?.length || before.dangers?.length
+        ? ' What was not safe does not count, also when you do the task again.'
+        : ''
     }`
   } else begin()
 

@@ -1,0 +1,301 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "find-a-rule",
+  "title": "Find a rule",
+  "summary": "Look up a rule in the electrical code, and apply it.",
+  "skills": ["practical.electrical.code-rule"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-fill",
+        "type": "choice",
+        "skills": ["practical.electrical.fill-conduit"],
+        "prompt": "Six wires of gauge 10 have to go through one tube. A 1/2 inch tube takes 5 of them, and a 3/4 inch tube takes 10. What do you take?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1/2 inch, because one more hardly matters",
+            "feedback": "The limit is 5."
+          },
+          {
+            "id": "b",
+            "text": "3/4 inch"
+          },
+          {
+            "id": "c",
+            "text": "two tubes of 1/2 inch, always",
+            "feedback": "It would work, but one larger tube does it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Compare 6 with each limit.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Six is more than five. So you need the next size.",
+        "difficulty": 1.7,
+        "sources": ["fill-table"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Who is right?",
+      "body": "“How big does this box have to be?” Two workers give two answers. A third one opens a book, and shows a page. Now nobody has to argue."
+    },
+    {
+      "id": "what",
+      "type": "text",
+      "title": "A book that becomes law",
+      "body": "In the US, most rules for wiring stand in the **National Electrical Code**. It is a thick book, and a new edition comes out every three years.\n\nThe book alone is *not* a law. A state or a city makes it one, and often changes some rules. So the first question is always: *which edition counts here, and what did we change?* The local inspector knows.",
+      "sources": ["law"]
+    },
+    {
+      "id": "rule",
+      "type": "image",
+      "title": "Five places to look",
+      "image": {
+        "src": "media/rule.svg",
+        "alt": "Five places in a code. Contents: which part? Definitions: what is meant? The rule: what must be done? Exception: when is it different? Table: what number?"
+      },
+      "body": "Do not read it from front to back. Start with the contents or the index. For the index, you need the right word: electricians call tubes and channels for wires “raceways”.\n\nThen read the *whole* rule, with its exceptions. Many mistakes come from half a rule.",
+      "sources": ["use-code", "shall", "raceway"]
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Must, or may?",
+      "body": "Small words decide:\n\n- **Shall** means that you must do it.\n- *Shall not* means that you must not.\n- *Permitted* means that you may do it, but you do not have to. *Not required* means that you may leave it out.\n- *Notes for information* explain, but they are no rules.\n\nA word such as “overload” has a meaning of its own in the code. Look in the definitions.",
+      "sources": ["shall", "use-code"]
+    },
+    {
+      "id": "box",
+      "type": "text",
+      "title": "Space in a box",
+      "body": "Try one rule. Wires in a box need space, or they get damaged or too hot. Each wire that ends in the box, or runs through it, needs a share: 2 cubic inches for gauge 14, and 2.25 for gauge 12. That is about 33 and 37 cubic centimeters.\n\nAnd then the special cases:\n- A switch or an outlet counts as *two* wires.\n- Up to four green wires count as *one*. Each one more adds a quarter.\n- All clamps inside the box count as *one*.",
+      "sources": ["boxes", "green-wires"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A box holds one switch, four wires of gauge 14, two green wires, and clamps inside. How many cubic inches does it need?",
+      "work": [
+        "Four wires: 4 shares.",
+        "The switch: 2 shares. The green wires: 1 share. The clamps: 1 share.",
+        "4 + 2 + 1 + 1 = 8 shares, and 8 × 2 = 16."
+      ],
+      "answer": "16 cubic inches.",
+      "sources": ["boxes"]
+    },
+    {
+      "id": "try-box",
+      "type": "check",
+      "title": "Space in a box",
+      "item": {
+        "id": "box-12",
+        "type": "numeric",
+        "skills": ["practical.electrical.code-rule"],
+        "prompt": "A box holds one outlet, six wires of gauge 12, three green wires, and clamps inside. How many cubic inches does it need?",
+        "answer": 22.5,
+        "unit": "in³",
+        "hints": [
+          {
+            "text": "Count the shares first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 + 2 + 1 + 1 = 10 shares, and 10 × 2.25 = 22.5.",
+        "difficulty": 2.0,
+        "sources": ["boxes"],
+        "mistakes": [
+          {
+            "answer": 20,
+            "feedback": "This is for gauge 14."
+          },
+          {
+            "answer": 27,
+            "feedback": "All three green wires together count as one."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "box-14",
+          "type": "numeric",
+          "skills": ["practical.electrical.code-rule"],
+          "prompt": "A box has 18 cubic inches. It holds one switch, three green wires and clamps inside. All wires have gauge 14. How many black and white wires may it hold?",
+          "answer": 5,
+          "hints": [
+            {
+              "text": "How many shares does the box have?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "18 ÷ 2 = 9 shares. The switch takes 2, the green wires 1, and the clamps 1. So 5 are left.",
+          "difficulty": 2.5,
+          "sources": ["boxes"],
+          "mistakes": [
+            {
+              "answer": 9,
+              "feedback": "Take off the switch, the green wires and the clamps."
+            }
+          ]
+        },
+        {
+          "id": "note",
+          "type": "choice",
+          "skills": ["practical.electrical.code-rule"],
+          "prompt": "A line in the code begins with “Informational note”. Do you have to follow it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, it stands in the code.",
+              "feedback": "Notes explain. They are no rules."
+            },
+            {
+              "id": "b",
+              "text": "No, it only explains."
+            },
+            {
+              "id": "c",
+              "text": "Yes, but only in homes.",
+              "feedback": "It is no rule anywhere."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is it a rule or an explanation?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Notes explain. The rules stand in the text of the code itself.",
+          "difficulty": 1.5,
+          "sources": ["shall", "use-code"]
+        }
+      ]
+    },
+    {
+      "id": "try-find",
+      "type": "check",
+      "title": "Find it",
+      "item": {
+        "id": "edition",
+        "type": "choice",
+        "skills": ["practical.electrical.code-rule"],
+        "prompt": "You move to another state and find your old code book in a box. What do you ask first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "which edition counts there"
+          },
+          {
+            "id": "b",
+            "text": "how many pages it has",
+            "feedback": "This does not tell you which rules count."
+          },
+          {
+            "id": "c",
+            "text": "if the book is still in print",
+            "feedback": "Your state may use an older one."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Is the code the same everywhere?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "States use different editions, and change some rules.",
+        "difficulty": 1.5,
+        "sources": ["law"]
+      },
+      "others": [
+        {
+          "id": "half-rule",
+          "type": "choice",
+          "skills": ["practical.electrical.code-rule"],
+          "prompt": "You find a rule that fits your case. Below stands an exception. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Leave it out. The rule always comes first.",
+              "feedback": "The exception can change your answer."
+            },
+            {
+              "id": "b",
+              "text": "Take whichever is easier.",
+              "feedback": "You have to see which one fits your case."
+            },
+            {
+              "id": "c",
+              "text": "See if it fits your case."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Could the exception be about you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A rule and its exceptions belong together.",
+          "difficulty": 2.0,
+          "sources": ["shall"]
+        },
+        {
+          "id": "index-word",
+          "type": "choice",
+          "skills": ["practical.electrical.code-rule"],
+          "prompt": "You look for “pipe for wires” in the index and find nothing. What is the best next step?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Then there is no rule for it, and you may choose.",
+              "feedback": "The word is wrong, not the book."
+            },
+            {
+              "id": "b",
+              "text": "Read all pages from the start.",
+              "feedback": "It takes days."
+            },
+            {
+              "id": "c",
+              "text": "Find out which word the code uses."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do electricians call this pipe?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The index only knows the words of the code, such as “raceway” or “conduit”.",
+          "difficulty": 2.5,
+          "sources": ["use-code", "raceways"]
+        }
+      ]
+    },
+    {
+      "id": "trade",
+      "type": "text",
+      "title": "How people get in",
+      "body": "Who does this work? In Texas, you need a license for electrical work. A **journeyman** there has 8,000 hours of work under a master electrician, and has passed a test. Some states, such as Pennsylvania, have no license for the whole state. There, a city can ask for one.\n\nIn Western Australia, only people with a license may do electrical work, too.\n\nMany people start as **apprentices**. They earn money while they learn. Ask your state, or a union or a company near you, about the way in.",
+      "sources": ["texas", "licenses", "australia", "apprentice"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "One part of the code is about a wire that does nothing on a good day. In “The way back”, you see what the green wire is for."
+    }
+  ]
+}

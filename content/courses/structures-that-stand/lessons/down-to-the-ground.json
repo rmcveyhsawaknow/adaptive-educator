@@ -1,0 +1,376 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "down-to-the-ground",
+  "title": "Down to the ground",
+  "summary": "Bring a load safely into the soil, find the path of the wind, and spot a weak link.",
+  "skills": ["engineering.civil.load-paths"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 23,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-strip",
+        "type": "numeric",
+        "skills": ["engineering.civil.load-paths"],
+        "prompt": "A roof carries 2 kN/m² of snow. Its beams are 9 m long and lie 4 m apart. How many kilonewtons does each beam in the middle press on each of its two supports?",
+        "answer": 36,
+        "unit": "kN",
+        "hints": [
+          {
+            "text": "Strip times length, then share it.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$2 \\times 4 \\times 9 = 72$ kN, and half of it is 36 kN.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 72,
+            "feedback": "Each beam has two supports."
+          },
+          {
+            "answer": 9,
+            "feedback": "You left out the width of the strip."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One link",
+      "body": "On July 17, 1981, guests danced and watched in the hall of a hotel in Kansas City. Two walkways hung above them. Then both fell. More than a hundred people died. The steel was good, and the walkways were not overfull. One link in the load path had been drawn in one way, and built in another.",
+      "sources": ["nbs"]
+    },
+    {
+      "id": "ground-scene",
+      "type": "scene",
+      "title": "The last link",
+      "cue": "show",
+      "target": "truss-bridge",
+      "model": "truss-bridge",
+      "view": "transparent",
+      "step": "ground-answers",
+      "body": "First, a path that works. At the ends of the bridge, four **bearings** press on the **abutments**, with 100 kN each from the truck. The ground pushes back. At one end, the bearings roll, so the bridge can grow on a hot day.",
+      "sources": ["steel", "statics"]
+    },
+    {
+      "id": "footing",
+      "type": "math",
+      "title": "Spread it out",
+      "tex": "p = \\frac{F}{A}",
+      "spoken": "The pressure p equals the force F divided by the area A.",
+      "body": "Soil is much softer than steel. So below a column sits a **footing**, a wide block of concrete. It spreads the force until the pressure on the soil is low enough. $p$ is in kilopascals, and 1 kPa is 1 kN on a square meter. How much a soil can take is tested on the site."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A column brings down 720 kN. The soil may take 200 kPa. How wide must a square footing be?",
+      "work": ["$A = 720 \\div 200 = 3.6$ m².", "$\\sqrt{3.6} = 1.9$ m."],
+      "answer": "1.9 m on each side. The weight of the footing itself is left out here. A real design adds it."
+    },
+    {
+      "id": "try-footing",
+      "type": "check",
+      "title": "On soft soil",
+      "item": {
+        "id": "footing-pressure",
+        "type": "numeric",
+        "skills": ["engineering.civil.load-paths"],
+        "prompt": "A column brings 540 kN to a square footing, 1.5 m on each side. With how many kilopascals does it press on the soil? Leave out the weight of the footing.",
+        "answer": 240,
+        "unit": "kPa",
+        "hints": [
+          {
+            "text": "First find the area.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$A = 1.5 \\times 1.5 = 2.25$ m². $540 \\div 2.25 = 240$ kPa.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 360,
+            "feedback": "You divided by 1.5. The area is 1.5 squared."
+          },
+          {
+            "answer": 180,
+            "feedback": "The area is $1.5 \\times 1.5$, not $1.5 + 1.5$."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "footing-area",
+          "type": "numeric",
+          "skills": ["engineering.civil.load-paths"],
+          "prompt": "A wall post brings 300 kN down. The soil may take 150 kPa. How many square meters must its footing have at least?",
+          "answer": 2,
+          "unit": "m²",
+          "hints": [
+            {
+              "text": "How many kilonewtons may press on each square meter?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$300 \\div 150 = 2$ m².",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 0.5,
+              "feedback": "Divide the force by the pressure."
+            }
+          ]
+        },
+        {
+          "id": "footing-double",
+          "type": "numeric",
+          "skills": ["engineering.civil.load-paths"],
+          "prompt": "A house gets a second floor, and the load on each square footing doubles. By which factor must the *side* of the footings grow to keep the same pressure? Round to two decimal places.",
+          "answer": 1.41,
+          "hints": [
+            {
+              "text": "The area goes with the square of the side.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The area must double. So the side grows by $\\sqrt{2} = 1.41$.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "Then the area would be four times as large."
+            },
+            {
+              "answer": 4,
+              "feedback": "The area must only double."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wind-scene",
+      "type": "scene",
+      "title": "The other path",
+      "cue": "show",
+      "target": "truss-bridge",
+      "model": "truss-bridge",
+      "view": "transparent",
+      "step": "wind-blows",
+      "body": "Weight goes down. Wind pushes from the side, and needs a path of its own. In a bridge like this, the **bracing** at the top carries it to both ends. There, stiff frames, the **portals**, bring it down to the bearings. In a house, stiff walls do the same.",
+      "sources": ["txdot", "steel"]
+    },
+    {
+      "id": "try-wind",
+      "type": "check",
+      "title": "When the wind blows",
+      "item": {
+        "id": "wind-garage",
+        "type": "choice",
+        "skills": ["engineering.civil.load-paths"],
+        "prompt": "A garage has four slim posts and a heavy roof. It stands well in calm air. In a storm, it leans over and falls flat. What did it need?",
+        "options": [
+          {
+            "id": "a",
+            "text": "thicker footings",
+            "feedback": "The posts did not sink. They leaned."
+          },
+          {
+            "id": "b",
+            "text": "diagonal braces or a stiff wall"
+          },
+          {
+            "id": "c",
+            "text": "a heavier roof",
+            "feedback": "More weight does not stop a post from leaning."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What stops a square from folding flat?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The load path for the weight was fine. There was none for a push from the side.",
+        "difficulty": 3.2
+      },
+      "others": [
+        {
+          "id": "wind-portal",
+          "type": "choice",
+          "skills": ["engineering.civil.load-paths"],
+          "prompt": "Why do the slanted end posts of the bridge need a stiff frame between them?",
+          "options": [
+            {
+              "id": "a",
+              "text": "to carry the road",
+              "feedback": "The floor beams do this."
+            },
+            {
+              "id": "b",
+              "text": "to keep trucks from driving too fast",
+              "feedback": "It has nothing to do with speed."
+            },
+            {
+              "id": "c",
+              "text": "to bring the push of the wind from the top down to the bearings"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where does the wind go, once it is at the end of the bracing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The bracing carries the wind to the ends. There it must get down.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "wind-frame",
+          "type": "numeric",
+          "skills": ["engineering.civil.load-paths"],
+          "prompt": "Wind pushes on a wall, 12 m wide and 6 m high, with 1.0 kN/m². The roof takes the upper half of this push. It hands it to two side walls, half each. How many kilonewtons does each side wall get?",
+          "answer": 18,
+          "unit": "kN",
+          "hints": [
+            {
+              "text": "Which part of the wall belongs to the roof?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The upper half is $12 \\times 3 = 36$ m², so 36 kN. Half of it is 18 kN.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 36,
+              "feedback": "Take only the upper half of the wall. Then share it between two side walls."
+            },
+            {
+              "answer": 72,
+              "feedback": "The lower half goes straight into the ground."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rods-pic",
+      "type": "image",
+      "title": "Drawn and built",
+      "image": {
+        "src": "media/rods.svg",
+        "alt": "Two walkways on rods. As drawn: one long rod runs through both. As built: one rod holds the upper walkway, and the lower one hangs from the upper one."
+      },
+      "body": "Back to the hotel. In the drawing, long rods ran from the roof through both walkways. Each beam rested on its own nut, marked red here. Then this was changed. The lower walkway now hung on rods from the *upper* one. The rods carried no more than before. But the upper nut now had to hold *both* walkways. The change “essentially doubled the load” on this connection, says the report. It was too weak even before.",
+      "sources": ["nbs"]
+    },
+    {
+      "id": "try-rods",
+      "type": "check",
+      "title": "Which nut holds what?",
+      "item": {
+        "id": "rods-nut",
+        "type": "numeric",
+        "skills": ["engineering.civil.load-paths"],
+        "prompt": "Each of two walkways pulls with 45 kN at one rod. The lower one hangs from the upper one, as in the right picture. How many kilonewtons press on the nut under the *upper* walkway?",
+        "image": {
+          "src": "media/rods.svg",
+          "alt": "Two walkways on rods. As drawn: one long rod runs through both. As built: one rod holds the upper walkway, and the lower one hangs from the upper one."
+        },
+        "answer": 90,
+        "unit": "kN",
+        "hints": [
+          {
+            "text": "What hangs below this nut?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Its own 45 kN, and the 45 kN of the lower walkway that hangs from it.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 45,
+            "feedback": "This would be so with one long rod."
+          },
+          {
+            "answer": 135,
+            "feedback": "Only two walkways hang there."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "rods-one",
+          "type": "numeric",
+          "skills": ["engineering.civil.load-paths"],
+          "prompt": "Two walkways pull with 45 kN each at *one long rod*, as in the left picture. How many kilonewtons press on the nut under the upper walkway?",
+          "image": {
+            "src": "media/rods.svg",
+            "alt": "Two walkways on rods. As drawn: one long rod runs through both. As built: one rod holds the upper walkway, and the lower one hangs from the upper one."
+          },
+          "answer": 45,
+          "unit": "kN",
+          "hints": [
+            {
+              "text": "What rests on this nut?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The rod carries both. But each nut holds only its own walkway.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 90,
+              "feedback": "This is the force in the top of the *rod*."
+            }
+          ]
+        },
+        {
+          "id": "rods-three",
+          "type": "numeric",
+          "skills": ["engineering.civil.load-paths"],
+          "prompt": "Three signs of 2 kN each hang one below the other. Each hangs from the one above it by a hook. How many kilonewtons does the hook between the first and the second sign carry?",
+          "answer": 4,
+          "unit": "kN",
+          "hints": [
+            {
+              "text": "Cut through this hook. What hangs below the cut?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Below this hook hang the second and the third sign: 4 kN.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 6,
+              "feedback": "The first sign hangs above this hook."
+            },
+            {
+              "answer": 2,
+              "feedback": "Two signs hang below it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second-path",
+      "type": "text",
+      "title": "Is there a second path?",
+      "body": "Ask one more question: “And if this part breaks?” In some structures, the load finds another way. They have **redundancy**. In others, one broken part can bring down everything. The bridge in Minneapolis that fell in 2007 was of this kind. Plates at some joints had been designed too thin, by mistake. Later, the bridge got heavier. No second path was there.",
+      "sources": ["ntsb"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Strong enough”. You choose a beam from a table."
+    }
+  ]
+}

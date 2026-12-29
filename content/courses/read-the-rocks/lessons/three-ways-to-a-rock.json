@@ -1,0 +1,302 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "three-ways-to-a-rock",
+  "title": "Three ways to a rock",
+  "summary": "Tell from the look of a rock how it was made.",
+  "skills": ["science.geology.rocks-outcrop"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-mineral",
+        "type": "choice",
+        "skills": ["science.geology.rocks-outcrop"],
+        "prompt": "A gray stone fizzes with acid. A knife scratches it easily. What is it most likely made of?",
+        "options": [
+          {
+            "id": "a",
+            "text": "calcite"
+          },
+          {
+            "id": "b",
+            "text": "quartz",
+            "feedback": "A knife cannot scratch quartz."
+          },
+          {
+            "id": "c",
+            "text": "diamond",
+            "feedback": "Nothing scratches it but diamond."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which mineral fizzes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is soft, and it fizzes.",
+        "difficulty": 1.9,
+        "sources": ["hardness", "key"]
+      },
+      "others": [
+        {
+          "id": "recall-mineral-easy",
+          "type": "choice",
+          "skills": ["science.geology.rocks-outcrop"],
+          "prompt": "What does the Mohs scale tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "how heavy a mineral is",
+              "feedback": "This is its density."
+            },
+            {
+              "id": "b",
+              "text": "what scratches what"
+            },
+            {
+              "id": "c",
+              "text": "how old a mineral is",
+              "feedback": "It says nothing on age."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do you do with two stones to test it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It puts minerals in order of hardness.",
+          "difficulty": 1.4,
+          "sources": ["hardness"]
+        },
+        {
+          "id": "recall-mineral-hard",
+          "type": "choice",
+          "skills": ["science.geology.rocks-outcrop"],
+          "prompt": "A stone does not scratch glass. A fingernail does not scratch the stone. Which hardness is possible?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1",
+              "feedback": "A fingernail would scratch it."
+            },
+            {
+              "id": "b",
+              "text": "6",
+              "feedback": "It would scratch glass."
+            },
+            {
+              "id": "c",
+              "text": "4"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Find both ends first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It must lie between 2 and 5.5.",
+          "difficulty": 2.4,
+          "sources": ["hardness"]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Soup, beach and mud",
+      "body": "The stone step in front of a door was once red-hot soup. The wall beside it was a beach. And the roof was mud, until a mountain sat on it. Each of them still shows how it was made."
+    },
+    {
+      "id": "kinds-pic",
+      "type": "image",
+      "title": "Three families",
+      "image": {
+        "src": "media/three-kinds.svg",
+        "alt": "Left: crystals that lock together. Middle: round grains stuck together. Right: wavy bands."
+      },
+      "body": "**Igneous** rock was melted, and turned solid. Its crystals *lock together*. **Sedimentary** rock is made of pieces that settled, layer by layer, and were *stuck together*. Some of it is made of shells. **Metamorphic** rock was changed by heat and pressure, without melting. Often its minerals lie in *bands or sheets*.",
+      "sources": ["classes", "sediment"]
+    },
+    {
+      "id": "cooling",
+      "type": "text",
+      "title": "Slow and large, fast and tiny",
+      "body": "The size of the crystals in igneous rock tells how fast it cooled. Deep down, melt cools slowly, and crystals have time to grow large. This is how **granite** forms. At the surface, melt cools fast, and the crystals stay tiny. This is how **basalt** forms, which is nearly black.",
+      "sources": ["classes", "key"]
+    },
+    {
+      "id": "change",
+      "type": "text",
+      "title": "No rock is forever",
+      "body": "Every rock can turn into another. Mud becomes **shale**. Under pressure, shale becomes **slate**, which splits into thin, flat sheets. Limestone becomes **marble**. Sandstone becomes **quartzite**. And whatever comes up to the surface breaks into pieces again.",
+      "sources": ["classes", "key"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A gray rock has crystals as large as rice grains, in three colors. They lock together, and lie in no order. How was it made?",
+      "work": [
+        "*Locked crystals of three minerals:* no stuck grains, so probably not sedimentary.",
+        "*No bands:* no sign of pressure, so probably not metamorphic.",
+        "*Large crystals:* it cooled slowly."
+      ],
+      "answer": "It is an igneous rock from deep down, such as granite.",
+      "sources": ["classes"]
+    },
+    {
+      "id": "kind-check",
+      "type": "check",
+      "item": {
+        "id": "kind-now",
+        "type": "choice",
+        "skills": ["science.geology.rocks-outcrop"],
+        "prompt": "A rock is black and hard. Under the lens, tiny crystals lock together. What is it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "granite",
+            "feedback": "Its crystals are large, because it cooled slowly."
+          },
+          {
+            "id": "b",
+            "text": "sandstone",
+            "feedback": "It has grains that are stuck together."
+          },
+          {
+            "id": "c",
+            "text": "basalt"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How fast did it cool?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Tiny crystals tell that it cooled fast.",
+        "difficulty": 1.9,
+        "sources": ["classes", "key"]
+      },
+      "others": [
+        {
+          "id": "kind-easy",
+          "type": "choice",
+          "skills": ["science.geology.rocks-outcrop"],
+          "prompt": "You find a shell inside a rock. To which family does the rock most likely belong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "sedimentary"
+            },
+            {
+              "id": "b",
+              "text": "igneous",
+              "feedback": "Melted rock would destroy the shell."
+            },
+            {
+              "id": "c",
+              "text": "metamorphic",
+              "feedback": "Heat and pressure mostly wipe out shells."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where does a dead shell end up?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Shells sink to the ground, and get covered layer by layer.",
+          "difficulty": 1.4,
+          "sources": ["classes"]
+        },
+        {
+          "id": "kind-hard",
+          "type": "choice",
+          "skills": ["science.geology.rocks-outcrop"],
+          "prompt": "Two dark dikes cut through the same cliff. One is 20 m wide, the other 20 cm. In which one do you expect the larger crystals?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in the narrow one",
+              "feedback": "It loses its heat fast."
+            },
+            {
+              "id": "b",
+              "text": "in the wide one"
+            },
+            {
+              "id": "c",
+              "text": "in both the same, as it is the same melt",
+              "feedback": "The melt is not all that counts."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one stays hot longer?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The middle of a wide dike stays hot for much longer.",
+          "difficulty": 2.4,
+          "sources": ["classes"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-marble",
+        "type": "choice",
+        "skills": ["science.geology.rocks-outcrop"],
+        "prompt": "*Why* does marble fizz with acid, just as limestone does?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Marble soaks up acid like a sponge.",
+            "feedback": "The gas comes from the mineral."
+          },
+          {
+            "id": "b",
+            "text": "Both are made of the same mineral."
+          },
+          {
+            "id": "c",
+            "text": "All rocks changed by heat do this.",
+            "feedback": "Slate and quartzite do not."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is limestone made of?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Heat and pressure made new, larger crystals, but they are still calcite.",
+        "difficulty": 1.9,
+        "sources": ["key", "classes"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Locked crystals of several minerals: mostly once melted. Stuck grains or shells: settled. Bands and sheets: changed.\n- Marble and quartzite lock, too, but are mostly one mineral.\n- Large crystals cooled slowly.\n- Limestone turns into marble, shale into slate."
+    }
+  ]
+}

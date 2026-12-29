@@ -1,0 +1,67 @@
+# Arizona
+
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Arizona. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+
+Department of education: [Arizona Department of Education](https://www.azed.gov/), checked 2026-12-28.
+
+## What our courses cover
+
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
+
+| Subject        | Grades | Today           | With all courses |
+| -------------- | ------ | --------------- | ---------------- |
+| Math           | K-2    | 18 + 45 of 79   | 18 + 45 of 79    |
+| Math           | 3-5    | 53 + 61 of 122  | 53 + 61 of 122   |
+| Math           | 6-8    | 60 + 63 of 129  | 60 + 63 of 129   |
+| Math           | 9-12   | 25 + 82 of 282  | 25 + 82 of 282   |
+| English        | K-2    | 27 + 55 of 292  | 27 + 55 of 292   |
+| English        | 3-5    | 43 + 113 of 286 | 43 + 113 of 286  |
+| English        | 6-8    | 61 + 88 of 232  | 61 + 88 of 232   |
+| English        | 9-12   | 6 + 43 of 149   | 13 + 50 of 149   |
+| Social studies | K-2    | 6 + 19 of 87    | 6 + 19 of 87     |
+| Social studies | 3-5    | 13 + 30 of 87   | 13 + 30 of 87    |
+| Social studies | 6-8    | 5 + 49 of 159   | 5 + 49 of 159    |
+| Social studies | 9-12   | 5 + 17 of 94    | 5 + 18 of 94     |
+
+Not compared: Science, Arts, Computing and Career and technical education. No course was compared with a test of Arizona itself.
+
+## Standards
+
+| Subject                        | Document                                                                                                                                                                   | Checked    |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Math                           | [Arizona Mathematics Standards](https://www.azed.gov/standards-practices).                                                                                                 | 2026-12-28 |
+| English                        | [English Language Arts Standards](https://www.azed.gov/sites/default/files/2016/12/ELA%20Introduction%202016%20Final.pdf).                                                 | 2026-12-28 |
+| Science                        | We looked and found no answer.                                                                                                                                             | 2026-12-28 |
+| Social studies                 | [Arizona History and Social Science Standards](https://www.azed.gov/sites/default/files/2023/03/2018%20History%20and%20Social%20Science%20Standards%20_Update8.23.19.pdf). | 2026-12-28 |
+| Arts                           | We looked and found no answer.                                                                                                                                             | 2026-12-28 |
+| Computing                      | [Computer Science Standards](https://www.azed.gov/standards-practices/standards-computer-science).                                                                         | 2026-12-28 |
+| Computing                      | [Educational Technology Standards](https://www.azed.gov/sites/default/files/2023/04/Arizona%20Educational%20Technology%20Standards.pdf).                                   | 2026-12-28 |
+| Career and technical education | We looked and found no answer.                                                                                                                                             | 2026-12-28 |
+
+## Tests
+
+| Test                                                                                                                                      | Who takes it                    | School year | Checked    |
+| ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- | ----------- | ---------- |
+| [Arizona's Academic Standards Assessment (AASA)](https://www.azed.gov/sites/default/files/2024/04/Assessments%20Overview%202024-2025.pdf) | English and Math: grades 3 to 8 | 2024-25     | 2026-12-28 |
+| [AzSCI](https://www.azed.gov/sites/default/files/2024/04/Assessments%20Overview%202024-2025.pdf)                                          | Science: grades 5, 8 and 11     | 2024-25     | 2026-12-28 |
+| [ACT Aspire](https://www.azed.gov/sites/default/files/2024/04/Assessments%20Overview%202024-2025.pdf)                                     | English and Math: grade 9       | 2024-25     | 2026-12-28 |
+| [ACT with writing](https://www.azed.gov/sites/default/files/2024/04/Assessments%20Overview%202024-2025.pdf)                               | English and Math: grade 11      | 2024-25     | 2026-12-28 |
+
+## Diploma
+
+### High school diploma
+
+Read on [the state’s page](https://www.azleg.gov/legtext/55leg/1R/summary/S.1400ED.pdf), 2026-12-28. First class: 2026. Total: 22 credits. A test has to be passed. Students have to answer at least 70 of 100 civics questions correctly. They come from the U.S. naturalization test. Up to the class of 2025 it was 60. Students can repeat the test and can already take it in grade 7 or 8. Most students with disabilities do not have to pass it.
+
+| Subject                                | Amount in credits | Note                                                                                                                                      |
+| -------------------------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| English                                | 4                 | English, or English as a second language.                                                                                                 |
+| Math                                   | 4                 | Algebra I, Geometry, Algebra II and a fourth credit with significant mathematics. The district can let another course replace Algebra II. |
+| Science                                | 3                 |                                                                                                                                           |
+| Social studies                         | 3                 | American and Arizona history 1, world history or geography 1, American and Arizona government 0.5, economics 0.5.                         |
+| Arts or Career and technical education | 1                 |                                                                                                                                           |
+| Courses the student chooses            | 7                 | Further courses set by the local board.                                                                                                   |
+
+- The half credit in economics has to include financial literacy and managing personal money.
+- Lessons on the Holocaust and other genocides at least twice in grades 7 to 12.
+- Districts may ask for more.

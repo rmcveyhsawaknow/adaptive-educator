@@ -1,0 +1,1129 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "line-check",
+  "minutes": 42,
+  "title": "Show what you can do",
+  "summary": "Eighteen questions about lines, switching and storms, and two tasks with your hands.",
+  "passScore": 0.7,
+  "parts": [
+    {
+      "id": "poles",
+      "title": "Poles, cables and transformers",
+      "domains": ["practical.line-work.poles-and-cables"],
+      "floor": 0.3
+    },
+    {
+      "id": "switching",
+      "title": "Switching and grounding",
+      "domains": ["practical.line-work.switching-and-grounding"],
+      "floor": 0.3
+    },
+    {
+      "id": "storm",
+      "title": "Repair after a storm",
+      "domains": ["practical.line-work.storm-repair"],
+      "floor": 0.3
+    }
+  ],
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-why",
+      "type": "choice",
+      "skills": ["practical.line-work.poles-and-cables"],
+      "prompt": "Why do long lines have such a high voltage?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The power gets there faster.",
+          "feedback": "The speed is not the reason."
+        },
+        {
+          "id": "b",
+          "text": "Then the current is small, and little is lost."
+        },
+        {
+          "id": "c",
+          "text": "Then people are afraid, and nobody dares to touch them.",
+          "feedback": "This is not the reason."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does a high voltage do to the current?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The same power needs less current at a high voltage. So the wires lose less.",
+      "difficulty": 2.4,
+      "sources": ["eia", "wiki-trans"]
+    },
+    {
+      "id": "check-current",
+      "type": "numeric",
+      "skills": ["practical.line-work.poles-and-cables"],
+      "prompt": "A line at 7,200 volts brings 288 kilowatts to a street. How many amperes flow, by the simple rule?",
+      "answer": 40,
+      "unit": "A",
+      "hints": [
+        {
+          "text": "Turn kilowatts into watts first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "288,000 ÷ 7,200 = 40 amperes.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 0.04,
+          "feedback": "288 kilowatts are 288,000 watts."
+        },
+        {
+          "answer": 25,
+          "feedback": "Divide the power by the voltage."
+        }
+      ]
+    },
+    {
+      "id": "check-loss",
+      "type": "numeric",
+      "skills": ["practical.line-work.poles-and-cables"],
+      "prompt": "A line runs at 34.5 kV. A new one with the same wire carries the same power at 138 kV. The old one lost 80 kilowatts. How many does the new one lose?",
+      "answer": 5,
+      "unit": "kW",
+      "hints": [
+        {
+          "text": "The loss follows the square of the current.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 times the voltage, a quarter of the current, a sixteenth of the loss: 80 ÷ 16 = 5.",
+      "difficulty": 3.4,
+      "sources": ["wiki-trans"],
+      "mistakes": [
+        {
+          "answer": 20,
+          "feedback": "This follows the current. Take its square."
+        },
+        {
+          "answer": 10,
+          "feedback": "138 ÷ 34.5 = 4, and 4 × 4 = 16."
+        }
+      ]
+    },
+    {
+      "id": "check-parts",
+      "type": "choice",
+      "skills": ["practical.line-work.poles-and-cables"],
+      "prompt": "Look at the picture. A fuse has melted. Which part has dropped open?",
+      "image": {
+        "src": "media/pole.svg",
+        "alt": "A pole. Wire A at the top. B hangs in the wire down from it. Gray can C hangs beside the pole. Wire D runs below it. Thick cable E runs lowest of all."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A",
+          "feedback": "This is the power line."
+        },
+        {
+          "id": "b",
+          "text": "C",
+          "feedback": "This is the transformer."
+        },
+        {
+          "id": "c",
+          "text": "B"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "It hangs in the wire on the way to the can.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "B is the cutout, a fuse that drops open.",
+      "difficulty": 2.4,
+      "sources": ["wiki-fuse"]
+    },
+    {
+      "id": "check-ratio",
+      "type": "numeric",
+      "skills": ["practical.line-work.poles-and-cables"],
+      "prompt": "A transformer turns 14,400 volts into 240. Its outer coil has 2,400 turns. How many turns has the inner coil?",
+      "answer": 40,
+      "unit": "turns",
+      "hints": [
+        {
+          "text": "How many times more volts are there outside?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "14,400 ÷ 240 = 60. 2,400 ÷ 60 = 40 turns.",
+      "difficulty": 2.9,
+      "sources": ["wiki"],
+      "mistakes": [
+        {
+          "answer": 60,
+          "feedback": "This is how many times more. Divide 2,400 by it."
+        },
+        {
+          "answer": 144000,
+          "feedback": "The inner coil has fewer turns."
+        },
+        {
+          "answer": 10,
+          "feedback": "Compare the volts first."
+        }
+      ]
+    },
+    {
+      "id": "check-pole",
+      "type": "numeric",
+      "skills": ["practical.line-work.poles-and-cables"],
+      "prompt": "A crew sets a pole of 35 feet. How many feet deep is its hole, by the common rule? You may write a decimal.",
+      "answer": 5.5,
+      "unit": "ft",
+      "hints": [
+        {
+          "text": "A tenth of its length, and two more feet.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3.5 + 2 = 5.5 feet.",
+      "difficulty": 2.9,
+      "sources": ["midwest"],
+      "mistakes": [
+        {
+          "answer": 3.5,
+          "feedback": "Two more feet are missing."
+        },
+        {
+          "answer": 29.5,
+          "feedback": "This is the part above the ground."
+        },
+        {
+          "answer": 2,
+          "feedback": "A tenth of its length is missing."
+        }
+      ]
+    },
+    {
+      "id": "check-first",
+      "type": "choice",
+      "skills": ["practical.line-work.switching-and-grounding"],
+      "prompt": "A line is live. Which one do you open first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the breaker"
+        },
+        {
+          "id": "b",
+          "text": "the isolators",
+          "feedback": "They cannot cut a large current."
+        },
+        {
+          "id": "c",
+          "text": "the ground switch",
+          "feedback": "It is open, and it has to stay open now."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one can cut a current?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only the breaker can cut a large current.",
+      "difficulty": 2.7,
+      "sources": ["bpa"]
+    },
+    {
+      "id": "check-gap",
+      "type": "choice",
+      "skills": ["practical.line-work.switching-and-grounding"],
+      "prompt": "The breaker is open. Why do you open the isolators as well?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They cut the rest of the current.",
+          "feedback": "The breaker has cut all of it."
+        },
+        {
+          "id": "b",
+          "text": "They join the line to the ground, so it is safe.",
+          "feedback": "This is the ground switch."
+        },
+        {
+          "id": "c",
+          "text": "You can see their gap, and lock it."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What can you see from the outside?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Nobody can look into a breaker. The gap of an isolator can be seen by all.",
+      "difficulty": 3.2,
+      "sources": ["bpa"]
+    },
+    {
+      "id": "check-safe",
+      "type": "choice",
+      "skills": ["practical.line-work.switching-and-grounding"],
+      "prompt": "Look at the picture. Which work has to be done before D may be closed?",
+      "image": {
+        "src": "media/bay-safe.svg",
+        "alt": "From station to line in a row: switch A, box B, switch C. All are open. Switch D joins the line to the ground."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing. D can be closed at any time.",
+          "feedback": "On a live line, this makes a short circuit."
+        },
+        {
+          "id": "b",
+          "text": "Locks, tags, and a test of the line."
+        },
+        {
+          "id": "c",
+          "text": "Only a call on the radio.",
+          "feedback": "A call proves nothing."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What comes between open and ground?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Open, lock, tag, and test. Only a line that has been proved dead is grounded.",
+      "difficulty": 3.2,
+      "sources": ["cfr-961", "cfr-962"]
+    },
+    {
+      "id": "check-clamp",
+      "type": "choice",
+      "skills": ["practical.line-work.switching-and-grounding"],
+      "prompt": "You put on a ground cable. Where does the first clamp go?",
+      "options": [
+        {
+          "id": "a",
+          "text": "on the line, with the stick",
+          "feedback": "Then the free end could be live in your hand."
+        },
+        {
+          "id": "b",
+          "text": "on both at the same time",
+          "feedback": "One end always comes first."
+        },
+        {
+          "id": "c",
+          "text": "on the ground rod"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which end makes the cable safe?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The ground end goes on first, and it comes off last.",
+      "difficulty": 3.2,
+      "sources": ["cfr-962"]
+    },
+    {
+      "id": "check-radio",
+      "type": "choice",
+      "skills": ["practical.line-work.switching-and-grounding"],
+      "prompt": "The operator says: “Close isolator 35.” The crew says: “Close isolator 39.” What happens next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The operator says that it is wrong, and says it again."
+        },
+        {
+          "id": "b",
+          "text": "The crew closes 39.",
+          "feedback": "Nobody has said that this is right."
+        },
+        {
+          "id": "c",
+          "text": "The crew closes both of them, 35 and 39, so that it is right.",
+          "feedback": "One of them could kill somebody."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is saying it back for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "This is why it is said back. The mistake is found before anybody touches a switch.",
+      "difficulty": 2.7,
+      "sources": ["snopud"]
+    },
+    {
+      "id": "check-backfeed",
+      "type": "choice",
+      "skills": ["practical.line-work.switching-and-grounding"],
+      "prompt": "A line is open and locked at the station. A crew tests it at the place of work: 7,200 volts! What is the most likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The locks at the station are too old.",
+          "feedback": "A lock makes no voltage."
+        },
+        {
+          "id": "b",
+          "text": "Somebody’s generator feeds the line."
+        },
+        {
+          "id": "c",
+          "text": "Some voltage always stays in a wire for days.",
+          "feedback": "It would not stay at 7,200 volts."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where else can power come from?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A generator without a transfer switch sends its power backward through the transformer. The line stays alive until it is found.",
+      "difficulty": 3.7,
+      "sources": ["eversource", "cdc"]
+    },
+    {
+      "id": "check-car",
+      "type": "choice",
+      "skills": ["practical.line-work.storm-repair"],
+      "prompt": "A live wire falls on a car, and nothing burns. What do the people inside do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Get out fast, one by one.",
+          "feedback": "Then they touch the car and the ground."
+        },
+        {
+          "id": "b",
+          "text": "Open the door, and push the wire off.",
+          "feedback": "This can kill."
+        },
+        {
+          "id": "c",
+          "text": "Stay in the car, and call for help."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What must they never touch at the same time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "As long as they touch only the car, they are safest inside.",
+      "difficulty": 2.7,
+      "sources": ["osha-down"]
+    },
+    {
+      "id": "check-chain",
+      "type": "choice",
+      "skills": ["practical.line-work.storm-repair"],
+      "prompt": "A storm has damaged all of these. Which one is repaired first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the long line that feeds the town"
+        },
+        {
+          "id": "b",
+          "text": "the lines of a street with 40 homes",
+          "feedback": "They wait for the long line."
+        },
+        {
+          "id": "c",
+          "text": "the wire to the mayor’s home",
+          "feedback": "It is a single home."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who needs whom?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without the long line, nothing in the town gets power.",
+      "difficulty": 2.7,
+      "sources": ["doe-storm"]
+    },
+    {
+      "id": "check-hours",
+      "type": "numeric",
+      "skills": ["practical.line-work.storm-repair"],
+      "prompt": "One crew has two jobs. The first one takes 2 hours, and brings back 500 homes. The second one takes 3 hours, and brings back 100 homes. How many home-hours is this?",
+      "answer": 1500,
+      "unit": "home-hours",
+      "hints": [
+        {
+          "text": "The second group waits for both jobs.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "500 × 2 + 100 × 5 = 1,500.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 1300,
+          "feedback": "The second group also waits while the crew is at the first job."
+        },
+        {
+          "answer": 3000,
+          "feedback": "The first group waits only 2 hours."
+        }
+      ]
+    },
+    {
+      "id": "check-better",
+      "type": "choice",
+      "skills": ["practical.line-work.storm-repair"],
+      "prompt": "One crew has three jobs that do not depend on each other. P: 300 homes, 3 hours. Q: 160 homes, 1 hour. R: 240 homes, 2 hours. Which order has the fewest home-hours?",
+      "image": {
+        "src": "media/three-jobs.svg",
+        "alt": "Repair jobs. P: 300 homes, 3 hours. Q: 160 homes, 1 hour. R: 240 homes, 2 hours."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "P, R, Q",
+          "feedback": "P has the most homes, but it also takes the longest."
+        },
+        {
+          "id": "b",
+          "text": "Q, R, P"
+        },
+        {
+          "id": "c",
+          "text": "R, Q, P",
+          "feedback": "Q brings back more homes in each hour than R."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many homes does each job bring back in an hour?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Homes for each hour of work: Q 160, R 120, P 100. The job that brings back the most in an hour comes first.",
+      "difficulty": 3.7
+    },
+    {
+      "id": "check-crews",
+      "type": "numeric",
+      "skills": ["practical.line-work.storm-repair"],
+      "prompt": "A substation takes 5 hours. After that, 6 lines wait, 2 hours each, and 3 crews share them. After how many hours do all have power?",
+      "answer": 9,
+      "unit": "hours",
+      "hints": [
+        {
+          "text": "The lines have to wait for the substation.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6 ÷ 3 = 2 lines for each crew, which is 4 hours. 5 + 4 = 9.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 17,
+          "feedback": "The crews share the lines."
+        },
+        {
+          "answer": 4,
+          "feedback": "The substation comes first."
+        },
+        {
+          "answer": 7,
+          "feedback": "Each crew has two lines."
+        }
+      ]
+    },
+    {
+      "id": "check-brief",
+      "type": "choice",
+      "skills": ["practical.line-work.storm-repair"],
+      "prompt": "Which of these belongs in every job briefing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the price of the repair",
+          "feedback": "It does not keep anybody safe."
+        },
+        {
+          "id": "b",
+          "text": "the names of all dark homes",
+          "feedback": "The crew does not need them."
+        },
+        {
+          "id": "c",
+          "text": "how the energy is kept off"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What keeps the crew safe?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Dangers, way of working, special care, energy and gear: these five belong in it.",
+      "difficulty": 3.2,
+      "sources": ["cfr-952"]
+    },
+    {
+      "id": "check-line-task",
+      "type": "task",
+      "skills": ["practical.line-work.switching-and-grounding", "practical.line-work.storm-repair"],
+      "prompt": "Make a line safe, give it back, and plan the repairs. There are no hints.",
+      "explanation": "Gear first. Test the detector, open the breaker and then the isolators, lock and tag, test, ground. On a real job, the detector is tried again right after the test. On the way back: people, ground, tags, isolators, breaker. After a storm, the substation comes first, then the hospital, the branch, and the single home.",
+      "difficulty": 3.2,
+      "points": 10,
+      "sources": ["bpa", "cfr-960", "cfr-961", "cfr-962", "osha-dead", "doe-storm"],
+      "goal": "*The job card:* A crew has to change an insulator on line 7. Protect yourself. Show that your detector works, and make the line safe. When all is done, put the right card on the chart “Before the ground comes off”, and bring the line back into service.\n\nTo pass, wear all three things. Ground the line before the crew starts, and take off the ground, your locks and your tags only when all are clear.\n\nHere, nothing live is left to try the detector on after the test. On a real job, you try it right before *and* right after.\n\nAfter that, sort the four repairs from first to last.",
+      "materials": [
+        {
+          "id": "hat",
+          "name": "Hard hat",
+          "equipment": "hard-hat"
+        },
+        {
+          "id": "shield",
+          "name": "Face shield",
+          "equipment": "face-shield"
+        },
+        {
+          "id": "gloves",
+          "name": "Insulating gloves",
+          "equipment": "insulating-gloves"
+        },
+        {
+          "id": "stick",
+          "name": "Voltage detector",
+          "equipment": "voltage-detector"
+        },
+        {
+          "id": "line",
+          "name": "Line 7 with its switches",
+          "equipment": "line-bay"
+        },
+        {
+          "id": "before-ground-off",
+          "name": "Chart “Before the ground comes off”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "k-clear",
+          "name": "Card “All workers told, and all are clear”",
+          "equipment": "card"
+        },
+        {
+          "id": "k-lunch",
+          "name": "Card “The crew is at lunch”",
+          "equipment": "card"
+        },
+        {
+          "id": "k-radio",
+          "name": "Card “Somebody said okay”",
+          "equipment": "card"
+        },
+        {
+          "id": "first",
+          "name": "Chart “First”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "second",
+          "name": "Chart “Second”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "third",
+          "name": "Chart “Third”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "last",
+          "name": "Chart “Last”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "k-station",
+          "name": "Card “Substation without power”",
+          "equipment": "card"
+        },
+        {
+          "id": "k-hospital",
+          "name": "Card “Main line to the hospital”",
+          "equipment": "card"
+        },
+        {
+          "id": "k-branch",
+          "name": "Card “Branch line to 90 homes”",
+          "equipment": "card"
+        },
+        {
+          "id": "k-porch",
+          "name": "Card “Wire to one home”",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-gear",
+          "title": "Protect yourself",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-hat",
+              "instruction": "Put on the hard hat.",
+              "action": "wear",
+              "target": "hat",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-shield",
+              "instruction": "Put on the face shield.",
+              "action": "wear",
+              "target": "shield",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-gloves",
+              "instruction": "Put on the insulating gloves.",
+              "action": "wear",
+              "target": "gloves",
+              "check": {
+                "type": "done"
+              }
+            }
+          ]
+        },
+        {
+          "id": "t-safe",
+          "title": "Make it safe",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-live",
+              "instruction": "Show that your detector works.",
+              "action": "measure",
+              "target": "line",
+              "with": "stick",
+              "check": {
+                "type": "equals",
+                "property": "line-voltage",
+                "value": 138
+              },
+              "feedback": "The line has to be live for this test."
+            },
+            {
+              "id": "t-open-breaker",
+              "instruction": "Open the breaker.",
+              "action": "set",
+              "target": "line",
+              "check": {
+                "type": "equals",
+                "property": "breaker",
+                "value": "open"
+              },
+              "feedback": "The breaker is still closed."
+            },
+            {
+              "id": "t-open-isolators",
+              "instruction": "Open the isolators.",
+              "action": "set",
+              "target": "line",
+              "check": {
+                "type": "equals",
+                "property": "isolators",
+                "value": "open"
+              },
+              "feedback": "No gap can be seen yet."
+            },
+            {
+              "id": "t-lock",
+              "instruction": "Put on locks and tags.",
+              "action": "set",
+              "target": "line",
+              "check": {
+                "type": "equals",
+                "property": "tags",
+                "value": "on"
+              },
+              "feedback": "Anybody could still close the switches."
+            },
+            {
+              "id": "t-test",
+              "instruction": "Prove that the line is dead.",
+              "action": "measure",
+              "target": "line",
+              "with": "stick",
+              "check": {
+                "type": "equals",
+                "property": "line-voltage",
+                "value": 0
+              },
+              "feedback": "It has to show 0 kV, with locks and tags on."
+            },
+            {
+              "id": "t-earth",
+              "instruction": "Close the ground switch.",
+              "action": "set",
+              "target": "line",
+              "check": {
+                "type": "equals",
+                "property": "ground",
+                "value": "closed"
+              },
+              "feedback": "The line has no ground yet.",
+              "critical": true
+            },
+            {
+              "id": "t-look",
+              "instruction": "Check that the line is safe to work on.",
+              "action": "inspect",
+              "target": "line",
+              "check": {
+                "type": "equals",
+                "property": "safe-to-work",
+                "value": true
+              },
+              "feedback": "Go through the four steps again."
+            }
+          ]
+        },
+        {
+          "id": "t-back",
+          "title": "Give it back",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-people",
+              "instruction": "What has to be sure before the ground comes off? Put this card on its chart.",
+              "action": "place",
+              "target": "k-clear",
+              "to": "before-ground-off",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Only one card may lie on this chart: the one that says that everybody is safe.",
+              "critical": true
+            },
+            {
+              "id": "t-unground",
+              "instruction": "Open the ground switch.",
+              "action": "set",
+              "target": "line",
+              "check": {
+                "type": "equals",
+                "property": "ground",
+                "value": "open"
+              },
+              "feedback": "The line is still joined to the ground.",
+              "stays": true
+            },
+            {
+              "id": "t-unlock",
+              "instruction": "Take off locks and tags.",
+              "action": "set",
+              "target": "line",
+              "check": {
+                "type": "equals",
+                "property": "tags",
+                "value": "off"
+              },
+              "feedback": "The tags are still on.",
+              "stays": true
+            },
+            {
+              "id": "t-close-isolators",
+              "instruction": "Close the isolators.",
+              "action": "set",
+              "target": "line",
+              "check": {
+                "type": "equals",
+                "property": "isolators",
+                "value": "closed"
+              },
+              "feedback": "The gap is still there.",
+              "stays": true
+            },
+            {
+              "id": "t-close-breaker",
+              "instruction": "Close the breaker.",
+              "action": "set",
+              "target": "line",
+              "check": {
+                "type": "equals",
+                "property": "breaker",
+                "value": "closed"
+              },
+              "feedback": "The breaker is still open.",
+              "stays": true
+            },
+            {
+              "id": "t-again",
+              "instruction": "Show that the line is back.",
+              "action": "measure",
+              "target": "line",
+              "with": "stick",
+              "check": {
+                "type": "equals",
+                "property": "line-voltage",
+                "value": 138
+              },
+              "feedback": "The line should have 138 kV again."
+            }
+          ]
+        },
+        {
+          "id": "t-storm",
+          "title": "The repairs",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-sort-station",
+              "instruction": "Put the card “Substation without power” on its chart.",
+              "action": "place",
+              "target": "k-station",
+              "to": "first",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Who gets power through whom?"
+            },
+            {
+              "id": "t-sort-hospital",
+              "instruction": "Put the card “Main line to the hospital” on its chart.",
+              "action": "place",
+              "target": "k-hospital",
+              "to": "second",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Who gets power through whom?"
+            },
+            {
+              "id": "t-sort-branch",
+              "instruction": "Put the card “Branch line to 90 homes” on its chart.",
+              "action": "place",
+              "target": "k-branch",
+              "to": "third",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Who gets power through whom?"
+            },
+            {
+              "id": "t-sort-porch",
+              "instruction": "Put the card “Wire to one home” on its chart.",
+              "action": "place",
+              "target": "k-porch",
+              "to": "last",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Who gets power through whom?"
+            }
+          ]
+        }
+      ],
+      "hazards": [
+        {
+          "id": "no-gear-1",
+          "name": "No protection in the yard",
+          "severity": "danger",
+          "critical": true,
+          "teaching": "A line of 138 kV can kill, and an arc can burn. Put on the hard hat, the face shield and the insulating gloves first, and keep them on. Gloves do not make it safe to touch this line.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-hat",
+            "before": "t-live"
+          },
+          "sources": ["cfr-960"]
+        },
+        {
+          "id": "no-gear-2",
+          "name": "No protection in the yard",
+          "severity": "danger",
+          "critical": true,
+          "teaching": "A line of 138 kV can kill, and an arc can burn. Put on the hard hat, the face shield and the insulating gloves first, and keep them on. Gloves do not make it safe to touch this line.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-shield",
+            "before": "t-live"
+          },
+          "sources": ["cfr-960"]
+        },
+        {
+          "id": "no-gear-3",
+          "name": "No protection in the yard",
+          "severity": "danger",
+          "critical": true,
+          "teaching": "A line of 138 kV can kill, and an arc can burn. Put on the hard hat, the face shield and the insulating gloves first, and keep them on. Gloves do not make it safe to touch this line.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-gloves",
+            "before": "t-live"
+          },
+          "sources": ["cfr-960"]
+        },
+        {
+          "id": "no-gear-4",
+          "name": "No protection in the yard",
+          "severity": "danger",
+          "critical": true,
+          "teaching": "A line of 138 kV can kill, and an arc can burn. Put on the hard hat, the face shield and the insulating gloves first, and keep them on. Gloves do not make it safe to touch this line.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-hat",
+            "before": "t-open-breaker"
+          },
+          "sources": ["cfr-960"]
+        },
+        {
+          "id": "no-gear-5",
+          "name": "No protection in the yard",
+          "severity": "danger",
+          "critical": true,
+          "teaching": "A line of 138 kV can kill, and an arc can burn. Put on the hard hat, the face shield and the insulating gloves first, and keep them on. Gloves do not make it safe to touch this line.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-shield",
+            "before": "t-open-breaker"
+          },
+          "sources": ["cfr-960"]
+        },
+        {
+          "id": "no-gear-6",
+          "name": "No protection in the yard",
+          "severity": "danger",
+          "critical": true,
+          "teaching": "A line of 138 kV can kill, and an arc can burn. Put on the hard hat, the face shield and the insulating gloves first, and keep them on. Gloves do not make it safe to touch this line.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-gloves",
+            "before": "t-open-breaker"
+          },
+          "sources": ["cfr-960"]
+        },
+        {
+          "id": "people-first",
+          "name": "Taking off the ground before all are clear",
+          "severity": "danger",
+          "critical": true,
+          "teaching": "The way back starts with people. As long as somebody is at work on the line, the ground protects them. See that all are clear before you open it.",
+          "rule": { "type": "require-before", "step": "t-people", "before": "t-unground", "exact": true },
+          "sources": ["cfr-961"]
+        },
+        {
+          "id": "people-first-2",
+          "name": "Taking off your lock before all are clear",
+          "severity": "danger",
+          "critical": true,
+          "teaching": "Your lock and tag keep the line off for the people at work on it. See that all are clear before you take them off.",
+          "rule": { "type": "require-before", "step": "t-people", "before": "t-unlock", "exact": true },
+          "sources": ["cfr-961"]
+        }
+      ]
+    },
+    {
+      "id": "check-model-task",
+      "type": "task",
+      "skills": ["practical.line-work.poles-and-cables"],
+      "prompt": "Show why a street corner is dark, with no hints.",
+      "explanation": "The fuse tube has dropped and hangs on its lower end. The way to the transformer is open.",
+      "difficulty": 2.9,
+      "points": 3,
+      "sources": ["wiki-fuse", "wiki"],
+      "goal": "Set the view of the model to cut open. Look closely at the coil that gives the house its 240 volts. Last, set the step in which the house is dark, but the line is still live.",
+      "materials": [
+        {
+          "id": "show",
+          "name": "Transformer on a pole",
+          "equipment": "study-model",
+          "model": "pole-top-transformer"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-dark",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "p-view",
+              "instruction": "Set the view to cut open.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of the settings."
+            },
+            {
+              "id": "p-coil",
+              "instruction": "Look closely at the coil that gives 240 volts.",
+              "action": "inspect",
+              "target": "show-low-coil",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which coil has only a few turns of thick wire?",
+              "find": true
+            },
+            {
+              "id": "p-fuse",
+              "instruction": "Set the step in which the house is dark.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "In which step does the tube hang down?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

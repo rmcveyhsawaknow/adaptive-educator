@@ -4,7 +4,7 @@
   "minutes": 22,
   "title": "A wall for the shed",
   "summary": "Look into a real wall. Then choose the spacing for a small one, make it square, and fasten it.",
-  "sources": ["mound", "jlc-basic", "bc-h3", "ccohs-drills", "stfx-drill", "clover-12"],
+  "sources": ["mound", "jlc-basic", "bc-h3", "ccohs-drills", "stfx-drill", "clover-12", "jlc-screws"],
   "guidance": ["guided", "hinted", "independent"],
   "skills": [
     "practical.working.building-codes",
@@ -12,7 +12,7 @@
     "practical.drawings.read-plan"
   ],
   "difficulty": 1.7,
-  "goal": "You build one wall for the back of a shed. It is 4 feet high and carries only a roof. The large wall with a doorway stands on its own stand. The small frame is at the woodworking bench.\n\n*The rules:* Under a roof only, studs stand up to 24 inches apart. Under a floor and a roof, up to 16 inches. Panels are 48 inches wide, and their edge must land on a stud.\n\n1. *Look.* Cut the large wall open. Look closely at the parts that hold up the ends of the header. Then set the step in which the load comes down.\n2. *Lay out.* You have four studs, and the wall should be as long as the rules allow. Set the spacing, and place all four.\n3. *Make it square.* Measure the diagonals. Set the lean so that they are the same, and measure again. Check the corner with the framing square.\n4. *Fasten.* Put on safety glasses, look closely at the drill, and drive the screws.",
+  "goal": "You build one wall for the back of a shed. It is 4 feet high and carries only a roof. The large wall with a doorway stands on its own stand. The small frame is at the woodworking bench.\n\n*The rules:* Under a roof only, studs stand up to 24 inches apart. Under a floor and a roof, up to 16 inches. Panels are 48 inches wide, and their edge must land on a stud. Here, the first panel starts at the middle of the first stud, as if the wall went on.\n\n1. *Look.* Cut the large wall open. Look closely at the parts that hold up the ends of the header. Then set the step in which the load comes down.\n2. *Lay out.* You have four studs, and the wall should be as long as the rules allow. Set the spacing, and place all four.\n3. *Make it square.* Measure the diagonals. Set the lean so that they are the same, and measure again. Check the corner with the framing square.\n4. *Fasten.* Put on safety glasses, look closely at the drill, and drive the screws.\n\nThis small frame is held with screws, so that you can take it apart. A real wall is mostly nailed. The building code says which nails, how many, and where. Other fasteners, such as screws, need a look at the code first. Many common screws are hard and brittle, and they can snap under a load.",
   "materials": [
     {
       "id": "model",
@@ -114,7 +114,8 @@
             "value": 24
           },
           "hint": "What does this wall carry?",
-          "feedback": "It carries only a roof. How far apart may the studs stand? And does the edge of a panel land on a stud?"
+          "feedback": "It carries only a roof. How far apart may the studs stand? And does the edge of a panel land on a stud?",
+          "stays": true
         },
         {
           "id": "fill",
@@ -128,7 +129,8 @@
             "value": 4
           },
           "hint": "Pick up one stud after the other.",
-          "feedback": "The frame needs four studs."
+          "feedback": "The frame needs four studs.",
+          "stays": true
         }
       ]
     },
@@ -159,7 +161,8 @@
             "value": 0
           },
           "hint": "A square frame leans to no side.",
-          "feedback": "The diagonals still differ."
+          "feedback": "The diagonals still differ.",
+          "stays": true
         },
         {
           "id": "second-look",
@@ -175,7 +178,18 @@
             "unit": "in"
           },
           "hint": "Use the tape once more.",
-          "feedback": "The diagonals have changed, but they are not the same yet."
+          "feedback": "The diagonals have changed, but they are not the same yet.",
+          "given": [
+            {
+              "target": "frame",
+              "check": {
+                "type": "equals",
+                "property": "spacing",
+                "value": 24
+              },
+              "feedback": "The studs have moved to another spacing. Set it again, and measure once more."
+            }
+          ]
         },
         {
           "id": "corner",
@@ -208,7 +222,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "They hang at the gear wall."
+          "hint": "They hang at the gear wall.",
+          "stays": true
         },
         {
           "id": "look-drill",
@@ -232,7 +247,27 @@
             "value": true
           },
           "hint": "Take the drill, and use it on the frame.",
-          "feedback": "All four studs must be in the frame first."
+          "feedback": "All four studs must be in the frame first.",
+          "given": [
+            {
+              "target": "frame",
+              "check": {
+                "type": "equals",
+                "property": "lean",
+                "value": 0
+              },
+              "feedback": "The frame leans. If the screws are in, take them out with the drill. Set the lean to 0, and then drive them."
+            },
+            {
+              "target": "frame",
+              "check": {
+                "type": "equals",
+                "property": "spacing",
+                "value": 24
+              },
+              "feedback": "The studs have moved to another spacing. If the screws are in, take them out with the drill. Set the spacing, and then drive them."
+            }
+          ]
         }
       ]
     }

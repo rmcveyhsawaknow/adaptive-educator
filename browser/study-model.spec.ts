@@ -4,6 +4,24 @@ import { expect, openFixture, test } from './helpers'
 
 // A build machine draws a detailed model without a graphics card, which takes most of the usual 30 seconds.
 test.describe.configure({ timeout: 90_000 })
+// For the same reason one picture can take more than a second, so a comparison waits for the picture it expects.
+const pictures = expect.configure({ timeout: 20_000 })
+
+/** A picture that is the same again a moment later. */
+async function settled(picture: () => Promise<Buffer>): Promise<Buffer> {
+  let last = await picture()
+  await pictures
+    .poll(
+      async () => {
+        const before = last
+        last = await picture()
+        return last.equals(before)
+      },
+      { intervals: [1000] },
+    )
+    .toBe(true)
+  return last
+}
 
 const open = async (page: Parameters<typeof openFixture>[0], query: string) => {
   await openFixture(page, `study.html?${query}`)
@@ -22,6 +40,8 @@ for (const room of [
   'research-lab',
   'grid-control',
   'cleanroom',
+  'clinic',
+  'hydro-station',
 ] satisfies EnvironmentId[])
   test(`a study model opens in the ${room}`, async ({ page }) => {
     const warnings: string[] = []
@@ -34,7 +54,7 @@ for (const room of [
       null,
     ])
     await page.getByRole('button', { name: 'Set the view to cut open' }).click()
-    await expect(page.getByText(/The front half of the cylinder.* is cut away/).first()).toBeVisible()
+    await expect(page.getByText(/Cut away: the front half of the cylinder/).first()).toBeVisible()
     expect(warnings).toEqual([])
   })
 
@@ -98,6 +118,28 @@ test('the detailed copy stands in the same place when the light one is missing',
     await page.locator('#stage').click({ position: { x: width / 2, y: height * 0.46 } })
     expect(await page.evaluate(() => window.study.world.value('thing', 'part'))).toBe('barrel')
   }).toPass()
+})
+
+test('the skin of a person can have another color, with the keyboard too', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page, 'room=clinic&model=human-body')
+  const button = page.getByRole('button', { name: /^Change the color of the skin/ })
+  await expect(button).toHaveAccessibleName(/medium brown now$/)
+  const picture = () => page.locator('#stage').screenshot()
+  const before = await settled(picture)
+  await button.focus()
+  for (const name of ['brown', 'dark brown']) {
+    await page.keyboard.press('Enter')
+    await expect(button).toHaveAccessibleName(new RegExp(`is ${name} now$`))
+    await expect(page.getByRole('status').filter({ hasText: `The skin is ${name} now.` })).toHaveCount(1)
+  }
+  await pictures.poll(async () => (await picture()).equals(before)).toBe(false)
+})
+
+test('a model that is no person has no button for the skin', async ({ page }) => {
+  await open(page, 'room=workshop')
+  await expect(page.getByRole('button', { name: 'Turn the model to the left' })).toBeVisible()
+  await expect(page.getByRole('button', { name: /color of the skin/ })).toHaveCount(0)
 })
 
 test('the model turns and comes closer with buttons, keys, the wheel and a drag', async ({ page }) => {
@@ -191,6 +233,99 @@ test('a label picks its part, and a step has a close-up', async ({ page }) => {
   await page.locator('.study-steps').getByText('Run').click()
   await expect(page.locator('.study-steps')).toContainText('Moving')
   await expect(page.locator('.study-close-up')).toBeHidden()
+})
+
+test('the close-up goes away with the model, and comes back with it', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page, 'room=workshop')
+  const stage = page.locator('#stage')
+  const go = (to: string) => page.evaluate((to) => window.study.world.perform(`travel:${to}`), to)
+  const [stand, other] = await page.evaluate(() => {
+    const { station, stations } = window.study.world
+    return [station, stations.find(({ id }) => id !== station)!.id]
+  })
+  await go(other)
+  await expect(page.locator('.study-cover')).toBeHidden()
+  const before = await settled(() => stage.screenshot())
+  await go(stand)
+  await page.evaluate(() => {
+    window.study.world.perform('choose.view.cutaway:thing')
+    window.study.world.set('thing', 'step', 1)
+  })
+  const copy = page.locator('.study-close-up canvas:not([hidden])')
+  await expect(copy).toBeVisible()
+  // The learner leaves right after a change, while the close-up is still drawn in each frame.
+  await page.evaluate(async (to) => {
+    const frame = () => new Promise(requestAnimationFrame)
+    window.study.world.set('thing', 'step', 0)
+    await frame()
+    await frame()
+    window.study.world.set('thing', 'step', 1)
+    await frame()
+    await frame()
+    window.study.world.perform(`travel:${to}`)
+  }, other)
+  await expect(page.locator('.study-close-up')).toBeHidden()
+  // The square was in the picture of the room itself, not in the page over it.
+  await pictures.poll(async () => (await stage.screenshot()).equals(before)).toBe(true)
+  await go(stand)
+  await expect(copy).toBeVisible()
+})
+
+test('the buttons look at the model from higher up and lower down', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page, 'room=workshop')
+  // A label may stay on the side where it was.
+  await page.addStyleTag({ content: '.study-labels { visibility: hidden }' })
+  const picture = () => page.locator('#stage').screenshot()
+  const press = async (name: string) => {
+    await page.getByRole('button', { name }).click()
+    // Without the outline of the button, which the picture would show.
+    await page.evaluate(() => (document.activeElement as HTMLElement).blur())
+    await page.mouse.move(5, 5)
+  }
+  await press('Turn the model back to the front')
+  const first = await settled(picture)
+  await press('Look at the model from higher up')
+  await pictures.poll(async () => (await picture()).equals(first)).toBe(false)
+  await press('Look at the model from lower down')
+  await pictures.poll(async () => (await picture()).equals(first)).toBe(true)
+})
+
+test('a model can be seen from higher up at first', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  let first: Buffer | undefined
+  for (const tilt of [0.2, 0.2 + Math.PI / 12]) {
+    await open(page, `room=workshop&tilt=${tilt}`)
+    await page.addStyleTag({ content: '.study-labels { visibility: hidden }' })
+    // One press down from the second place is the first.
+    if (first) {
+      await page.getByRole('button', { name: 'Look at the model from lower down' }).click()
+      await page.evaluate(() => (document.activeElement as HTMLElement).blur())
+    }
+    await page.mouse.move(5, 5)
+    const picture = () => page.locator('#stage').screenshot()
+    if (first) await pictures.poll(async () => (await picture()).equals(first!)).toBe(true)
+    else first = await settled(picture)
+  }
+})
+
+test('the lamp in front of a model goes back to its room, and new lamps are taken too', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page, 'room=study-nook')
+  const stage = page.locator('#stage')
+  const go = async (to: string) => {
+    await page.evaluate((to) => window.study.world.perform(`travel:${to}`), to)
+    await page.evaluate(() => new Promise((done) => setTimeout(done, 1000)))
+    return stage.screenshot()
+  }
+  await page.addStyleTag({ content: '.study-labels { visibility: hidden }' })
+  const stand = await page.evaluate(() => window.study.world.station)
+  const [chair, model] = [await go('chair'), await go(stand)]
+  expect((await go('chair')).equals(chair)).toBe(true)
+  expect((await go(stand)).equals(model)).toBe(true)
 })
 
 test('the 2D mode has a picture for the view and the step', async ({ page }) => {

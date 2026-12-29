@@ -1,0 +1,353 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "test-it-before-you-trust-it",
+  "title": "Test it before you trust it",
+  "summary": "Plan the tests of a new station, and decide from the measured numbers whether to go on.",
+  "skills": ["engineering.capstone.control-protect"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 25,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Cut the line on purpose",
+      "body": "The station is built. All the numbers are right, on paper. Tomorrow, you will cut the line on purpose, at full power, and see whether the pipe holds. Would you do this first thing in the morning? Or is there a wiser way to begin?"
+    },
+    {
+      "id": "plan-text",
+      "type": "text",
+      "title": "Forecast, measure, compare",
+      "body": "The Bureau of Reclamation asks for “a full series” of such tests before a unit goes to work. The results are compared with what was calculated. So a good test has three parts. You write down a **forecast**. You measure. Then you compare, *before* you take the next step. In this course, we go from a quarter of the load to the full load.",
+      "sources": ["penstock"]
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "item": {
+        "id": "test-order",
+        "type": "order",
+        "skills": ["engineering.capstone.control-protect"],
+        "prompt": "You test a new station. Put the steps in order.",
+        "entries": [
+          {
+            "id": "dry",
+            "text": "Close the gates with no water in the pipe, and take the time."
+          },
+          {
+            "id": "forecast",
+            "text": "Use this time to write a forecast for a quarter of the load."
+          },
+          {
+            "id": "quarter",
+            "text": "Cut the line at a quarter of the load."
+          },
+          {
+            "id": "compare",
+            "text": "Compare what you measured with the forecast."
+          },
+          {
+            "id": "half",
+            "text": "Cut the line at half of the load."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which step is safe even if the plan is wrong?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You begin where the least can go wrong. The forecast comes before the test. And you compare before you raise the load.",
+        "difficulty": 3.5,
+        "sources": ["penstock"]
+      },
+      "others": [
+        {
+          "id": "test-first",
+          "type": "choice",
+          "skills": ["engineering.capstone.control-protect"],
+          "prompt": "Why do you write the forecast *before* the test?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Then you cannot bend it to fit the result."
+            },
+            {
+              "id": "b",
+              "text": "Then the test runs faster.",
+              "feedback": "It does not change the time of the test."
+            },
+            {
+              "id": "c",
+              "text": "Then you do not have to measure.",
+              "feedback": "A forecast does not replace the test."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What could happen if you write it down later?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "After the test, it is easy to say: “I thought so.” A number that you wrote down before keeps you honest.",
+          "difficulty": 3.0
+        },
+        {
+          "id": "test-skip",
+          "type": "choice",
+          "skills": ["engineering.capstone.control-protect"],
+          "prompt": "At a quarter of the load, all went as forecast. The town is waiting, and a manager wants to jump to the full load. What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes. One good test proves the plan.",
+              "feedback": "It proves it for a quarter of the load only."
+            },
+            {
+              "id": "b",
+              "text": "No. Tests at the full load are never allowed.",
+              "feedback": "They are part of the plan, at the end."
+            },
+            {
+              "id": "c",
+              "text": "Yes, if the manager signs for it.",
+              "feedback": "A name on paper does not hold a pipe."
+            },
+            {
+              "id": "d",
+              "text": "No. The steps between show whether the forecast still holds."
+            }
+          ],
+          "answer": "d",
+          "hints": [
+            {
+              "text": "What do you not know yet?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Some things grow faster than the load. The steps between tell you in time, while the numbers are still small.",
+          "difficulty": 4.0
+        }
+      ]
+    },
+    {
+      "id": "steps-pic",
+      "type": "image",
+      "title": "Three tests, and a decision",
+      "image": {
+        "src": "media/load-steps.svg",
+        "alt": "Extra head when the gates close. At 25% load: forecast 17 m, measured 19 m. At 50%: 35 and 38. At 75%: 52 and 57. At 100%: forecast 69, not measured yet."
+      },
+      "body": "Here are three tests of our station. In all of them, the gates were set to take 10 s, however far they stood open. Each time, the water pushed a little harder than forecast: 19 for 17, 38 for 35, 57 for 52. This is about 10% more each time. (Gates that always move at the same speed shut sooner at a small load. Then even this small load pushes hard.) Now you have to decide on the last step."
+    },
+    {
+      "id": "decide-ex",
+      "type": "example",
+      "problem": "The forecast for the full load is 69 m of extra head. The tests gave about 10% more than forecast. Without the push, the head at the machine is at most 234 m. The pipe wall may carry a head of up to 370 m. Do you go on?",
+      "work": [
+        "New forecast: $69 \\times 1.10 = 76$ m.",
+        "Highest head: $234 + 76 = 310$ m.",
+        "This is below 370 m, with room to spare."
+      ],
+      "answer": "Yes, and you write down that the real push is 10% larger"
+    },
+    {
+      "id": "try-forecast",
+      "type": "check",
+      "item": {
+        "id": "new-forecast",
+        "type": "numeric",
+        "skills": ["engineering.capstone.control-protect"],
+        "prompt": "For three tests, the forecast was 20, 40 and 60 m. Measured were 23, 46 and 69 m. For the full load, the forecast was 80 m. Which value do you expect now, in meters?",
+        "answer": 92,
+        "unit": "m",
+        "hints": [
+          {
+            "text": "How many times the forecast did you measure?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each time, it was 15% more: $23 \\div 20 = 1.15$. $80 \\times 1.15 = 92$ m.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 80,
+            "feedback": "All three tests were above their forecast."
+          },
+          {
+            "answer": 83,
+            "feedback": "The gap grows with the load. It is a share, not 3 m each time."
+          },
+          {
+            "answer": 89,
+            "feedback": "The gap keeps growing with the load."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "more-percent",
+          "type": "numeric",
+          "skills": ["engineering.capstone.control-protect"],
+          "prompt": "A forecast was 50 m, and 55 m were measured. By how many percent was it more?",
+          "answer": 10,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Compare the gap with the forecast.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5 m of 50 m is 10%.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "This is the gap in meters."
+            },
+            {
+              "answer": 110,
+              "feedback": "This is what was measured, as a share of the forecast."
+            }
+          ]
+        },
+        {
+          "id": "share-allowed",
+          "type": "numeric",
+          "skills": ["engineering.capstone.control-protect"],
+          "prompt": "For the full load, the forecast was 80 m of extra head. But all tests gave 1.2 times the forecast. Only 72 m are allowed. The push grows in step with the load. Up to how many percent of the load may the station run?",
+          "answer": 75,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Which push do you now expect at the full load?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At full load: $80 \\times 1.2 = 96$ m. $72 \\div 96 = 0.75$, or 75%.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 90,
+              "feedback": "The tests gave more than the forecast."
+            },
+            {
+              "answer": 60,
+              "feedback": "Compare 72 m with the push at full load."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-outlier",
+      "type": "check",
+      "item": {
+        "id": "outlier-run",
+        "type": "choice",
+        "skills": ["engineering.capstone.control-protect"],
+        "prompt": "You run the same test three times. The extra head is 38 m, 39 m and 57 m. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Take the average, 45 m, and go on.",
+            "feedback": "The average hides that something odd has happened."
+          },
+          {
+            "id": "b",
+            "text": "Leave out the 57 m. It is a mistake.",
+            "feedback": "You do not know this yet."
+          },
+          {
+            "id": "c",
+            "text": "Stop, and find out what was different the third time."
+          },
+          {
+            "id": "d",
+            "text": "Run it until two results agree again.",
+            "feedback": "Two did agree already. The third one is still unexplained."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What if the 57 m were true?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A value that far off is either a fault in the measurement or a fault in the station. Both must be found before the load goes up.",
+        "difficulty": 3.5
+      },
+      "others": [
+        {
+          "id": "outlier-spread",
+          "type": "choice",
+          "skills": ["engineering.capstone.control-protect"],
+          "prompt": "Three runs of one test gave 41, 42 and 41 m. What do these numbers tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The test gives nearly the same each time."
+            },
+            {
+              "id": "b",
+              "text": "The forecast was right.",
+              "feedback": "You would have to compare it with the forecast."
+            },
+            {
+              "id": "c",
+              "text": "The sensor shows the true value.",
+              "feedback": "It could be wrong by the same amount each time."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What did you compare here?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The runs agree with each other. Whether they agree with the forecast is another question.",
+          "difficulty": 3.0
+        },
+        {
+          "id": "outlier-bias",
+          "type": "choice",
+          "skills": ["engineering.capstone.control-protect"],
+          "prompt": "In all tests, the sensor for the pressure read exactly 12 m too much. Even with the pipe empty, it shows 12 m. What was wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The forecast for the push was too low.",
+              "feedback": "Then the error would grow with the load."
+            },
+            {
+              "id": "b",
+              "text": "The gates closed too fast each time.",
+              "feedback": "With the pipe empty, no water pushes."
+            },
+            {
+              "id": "c",
+              "text": "The sensor does not start at zero."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does an empty pipe tell you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "An error that is the same at every load, even at none, sits in the sensor. You can correct it, and then judge the tests again.",
+          "difficulty": 4.0
+        }
+      ]
+    },
+    {
+      "id": "so",
+      "type": "text",
+      "title": "What to remember",
+      "body": "- Forecast, measure, compare. Then take the next step.\n- Begin small, and end with the full load.\n- A gap that grows with the load changes your forecast.\n- An odd value is a question, not a mistake to delete.\n\nNow it is your turn. In the lab, the whole station is yours."
+    }
+  ]
+}

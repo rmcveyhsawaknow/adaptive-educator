@@ -171,7 +171,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "They hang at the gear wall."
+          "hint": "They hang at the gear wall.",
+          "stays": true
         },
         {
           "id": "check-saw",
@@ -237,8 +238,8 @@
     },
     {
       "id": "fix-stage",
-      "title": "Cut the wrong end to size",
-      "ordered": true,
+      "title": "Mark and hold the end",
+      "ordered": false,
       "steps": [
         {
           "id": "hold-end",
@@ -267,7 +268,14 @@
           },
           "hint": "Set the place for the line first. Then use the pencil.",
           "feedback": "The plan says 11 inches. Set the place again, and draw a new line."
-        },
+        }
+      ]
+    },
+    {
+      "id": "fix-cut",
+      "title": "Cut the wrong end to size",
+      "ordered": true,
+      "steps": [
         {
           "id": "saw-end",
           "instruction": "Saw along the line.",
@@ -282,7 +290,7 @@
             "unit": "in"
           },
           "hint": "Take the hand saw, and use it on the board in the vise.",
-          "feedback": "The end should be 11 inches long. Check the line before you saw."
+          "feedback": "The end should be 11 inches long. Check the line before you saw. A board that is cut too short stays too short. Then take a new board, mark it, and cut it again."
         },
         {
           "id": "free-end",
@@ -297,8 +305,8 @@
     },
     {
       "id": "back-stage",
-      "title": "Cut the back",
-      "ordered": true,
+      "title": "Mark and hold the back",
+      "ordered": false,
       "steps": [
         {
           "id": "hold-back",
@@ -326,7 +334,14 @@
           },
           "hint": "How many inches are 1 ft 8 in? Set the place first. Then use the pencil.",
           "feedback": "1 foot is 12 inches. Add 8, and draw a new line."
-        },
+        }
+      ]
+    },
+    {
+      "id": "back-cut",
+      "title": "Cut the back",
+      "ordered": true,
+      "steps": [
         {
           "id": "saw-back",
           "instruction": "Saw along the line.",
@@ -341,7 +356,7 @@
             "unit": "in"
           },
           "hint": "Take the hand saw, and use it on the board in the vise.",
-          "feedback": "The back should be as long as the front. Check the line before you saw."
+          "feedback": "The back should be as long as the front. Check the line before you saw. A board that is cut too short stays too short. Then take a new board, mark it, and cut it again."
         },
         {
           "id": "check-back",
@@ -372,8 +387,8 @@
     },
     {
       "id": "build-stage",
-      "title": "Build the box",
-      "ordered": true,
+      "title": "Set the boards",
+      "ordered": false,
       "steps": [
         {
           "id": "set-front",
@@ -418,7 +433,14 @@
             "type": "done"
           },
           "hint": "This is the end that you cut."
-        },
+        }
+      ]
+    },
+    {
+      "id": "nail-stage",
+      "title": "Check and nail",
+      "ordered": true,
+      "steps": [
         {
           "id": "check-corners",
           "instruction": "Check the corners with the square before you nail.",
@@ -433,11 +455,21 @@
             "unit": "°"
           },
           "hint": "Take the combination square, and use it on the base.",
-          "feedback": "The corners are not square. Boards across from each other must have the same length."
+          "feedback": "The corners are not square. Boards across from each other must have the same length. If one was cut too short, take it off the base. Take a new board, and cut it again."
+        },
+        {
+          "id": "check-hammer",
+          "instruction": "Look at the hammer. Check the head and the handle.",
+          "action": "inspect",
+          "target": "hammer-tool",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is the head tight? Is the handle free of cracks?"
         },
         {
           "id": "nail-box",
-          "instruction": "Nail the sides to the base.",
+          "instruction": "The base lies firm on the bench. Nail the sides to it. Keep your fingers away from the nail after the first light taps.",
           "action": "use",
           "target": "base",
           "with": "hammer-tool",
@@ -447,7 +479,29 @@
             "value": true
           },
           "hint": "Take the hammer, and use it on the base.",
-          "feedback": "All four boards must stand on the base first."
+          "feedback": "All four boards must stand on the base first.",
+          "given": [
+            {
+              "target": "front",
+              "check": { "type": "range", "property": "length", "min": 19.93, "max": 20.07, "unit": "in" },
+              "feedback": "The front does not have the length of the plan any more. Take the nailed boards off the base. Take a new board for it, and check each cut."
+            },
+            {
+              "target": "new-board",
+              "check": { "type": "range", "property": "length", "min": 19.93, "max": 20.07, "unit": "in" },
+              "feedback": "The back does not have the length of the plan any more. Take the nailed boards off the base. Take a new board for it, and check each cut."
+            },
+            {
+              "target": "left-end",
+              "check": { "type": "range", "property": "length", "min": 10.93, "max": 11.07, "unit": "in" },
+              "feedback": "The left end does not have the length of the plan any more. Take the nailed boards off the base. Take a new board for it, and check each cut."
+            },
+            {
+              "target": "right-end",
+              "check": { "type": "range", "property": "length", "min": 10.93, "max": 11.07, "unit": "in" },
+              "feedback": "The right end does not have the length of the plan any more. Take the nailed boards off the base. Take a new board for it, and check each cut."
+            }
+          ]
         }
       ]
     }
@@ -538,6 +592,18 @@
       "sources": ["osha-3080"]
     },
     {
+      "id": "hammer-not-checked",
+      "name": "Using a hammer that you did not check",
+      "severity": "caution",
+      "teaching": "If the handle is loose or cracked, the head can fly off and hit someone. Look at the head and the handle before the first swing. Give a damaged one to your teacher.",
+      "rule": {
+        "type": "require-before",
+        "step": "check-hammer",
+        "before": "nail-box"
+      },
+      "sources": ["osha-3080"]
+    },
+    {
       "id": "band-saw-on",
       "name": "Switching on the band saw",
       "severity": "danger",
@@ -553,7 +619,7 @@
       "id": "breaker-on",
       "name": "Switching the breaker",
       "severity": "danger",
-      "teaching": "This switch feeds power to the shop. Only an adult works with it. Leave it alone. If the power must go off fast, call an adult.",
+      "teaching": "This switch feeds power to the practice board at the electrical bench. Only an adult works with it. Leave it alone. If the power must go off fast, call an adult.",
       "rule": {
         "type": "forbid",
         "action": "switch-on",

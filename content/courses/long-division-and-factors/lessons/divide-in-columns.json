@@ -1,0 +1,203 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "divide-in-columns",
+  "title": "One digit at a time",
+  "summary": "Divide large numbers in columns, also when a 0 is in the answer.",
+  "skills": ["math.place-value.divide-in-columns"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-parts",
+        "type": "numeric",
+        "skills": ["math.place-value.divide-in-columns"],
+        "prompt": "What is 672 ÷ 21?",
+        "answer": 32,
+        "hints": [
+          {
+            "text": "What is 21 × 30? How much is left then?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "21 × 30 = 630. 672 − 630 = 42, and 21 × 2 = 42. So 30 + 2 = 32.",
+        "difficulty": -0.1,
+        "mistakes": [
+          {
+            "answer": 30,
+            "feedback": "21 × 30 = 630. 42 are left, and that is 2 more groups."
+          },
+          {
+            "answer": 302,
+            "feedback": "21 × 300 is more than 6,000. Add 30 and 2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Programs for 28 schools",
+      "body": "A print shop has made 4,368 programs for a sports day. 28 schools share them equally. How many does each school get? You can take away large parts, as before. **Long division** does the same thing, but it finds the answer one digit at a time."
+    },
+    {
+      "id": "layout",
+      "type": "image",
+      "title": "How it looks",
+      "image": {
+        "src": "media/long-division.svg",
+        "alt": "Long division of 4,368 by 28. Above the line: 156. Below: 43 minus 28, then 156 minus 140, then 168 minus 168, and 0 is left."
+      },
+      "body": "The answer grows above the line, digit by digit. Each digit stands above the last digit that you have used so far."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Digit by digit",
+      "problem": "How do the three digits of 4,368 ÷ 28 come about?",
+      "work": [
+        "28 does not fit into 4. It fits into 43 once. Write 1 above the 3. 43 − 28 = 15.",
+        "Bring down the 6. Now you have 156. 28 × 5 = 140 fits. Write 5. 156 − 140 = 16.",
+        "Bring down the 8. Now you have 168. 28 × 6 = 168. Write 6. Nothing is left."
+      ],
+      "answer": "4,368 ÷ 28 = 156. Each school gets 156 programs.",
+      "sources": ["im-base-ten"]
+    },
+    {
+      "id": "reason",
+      "type": "text",
+      "title": "Why it works",
+      "body": "Why may you look at 43 alone? The 43 stands for 43 hundreds. 28 schools get 1 hundred each, and 15 hundreds are left. With the 6 tens, that makes 156 tens. So you never lose anything: what is left moves on to the next place."
+    },
+    {
+      "id": "zero",
+      "type": "example",
+      "title": "A 0 in the answer",
+      "problem": "What is 7,344 ÷ 36?",
+      "work": [
+        "36 fits into 73 two times. Write 2. 73 − 72 = 1.",
+        "Bring down the 4. 36 does not fit into 14. Write **0**.",
+        "Bring down the next 4. 36 × 4 = 144. Write 4."
+      ],
+      "answer": "7,344 ÷ 36 = 204. Without the 0, it would be 24, and 36 × 24 is far too small."
+    },
+    {
+      "id": "left",
+      "type": "example",
+      "title": "When something is left",
+      "problem": "1,000 bottles go into crates of 36. How many crates do you need for all of them?",
+      "work": [
+        "36 fits into 100 two times. 100 − 72 = 28.",
+        "Bring down the 0: 280. 36 × 7 = 252. 280 − 252 = 28.",
+        "27 crates are full, and 28 bottles are left. They need a crate, too."
+      ],
+      "answer": "You need 28 crates."
+    },
+    {
+      "id": "try-divide",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "seats-in-rows",
+        "type": "numeric",
+        "skills": ["math.place-value.divide-in-columns"],
+        "prompt": "A stadium has 9,135 seats in 45 equal blocks. How many seats are in each block?",
+        "answer": 203,
+        "hints": [
+          {
+            "text": "What do you write when 45 does not fit into 13?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "45 fits into 91 two times, and 1 is left. 45 does not fit into 13, so write 0. 45 × 3 = 135.",
+        "difficulty": 0.4,
+        "mistakes": [
+          {
+            "answer": 23,
+            "feedback": "45 does not fit into 13. This needs a 0 in the answer."
+          },
+          {
+            "answer": 230,
+            "feedback": "The 0 belongs in the middle. 45 does not fit into 13, but it fits into 135."
+          },
+          {
+            "answer": 200,
+            "feedback": "45 × 200 = 9,000. 135 seats are left."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "labels-on-rolls",
+          "type": "numeric",
+          "skills": ["math.place-value.divide-in-columns"],
+          "prompt": "What is 3,625 ÷ 25?",
+          "answer": 145,
+          "hints": [
+            {
+              "text": "Start with 36. How many times does 25 fit?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "25 fits into 36 once, and 11 is left. 25 × 4 = 100, and 12 is left. 25 × 5 = 125.",
+          "difficulty": -0.1,
+          "mistakes": [
+            {
+              "answer": 100,
+              "feedback": "25 × 100 = 2,500. 1,125 are left."
+            },
+            {
+              "answer": 140,
+              "feedback": "25 × 140 = 3,500. 125 are left."
+            }
+          ]
+        },
+        {
+          "id": "five-digits",
+          "type": "numeric",
+          "skills": ["math.place-value.divide-in-columns"],
+          "prompt": "What is 26,048 ÷ 64?",
+          "answer": 407,
+          "hints": [
+            {
+              "text": "64 does not fit into 26. Start with 260.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "64 fits into 260 four times, and 4 is left. 64 does not fit into 44, so write 0. 64 × 7 = 448.",
+          "difficulty": 0.9,
+          "mistakes": [
+            {
+              "answer": 47,
+              "feedback": "64 does not fit into 44. This needs a 0 in the answer."
+            },
+            {
+              "answer": 470,
+              "feedback": "The 0 belongs in the middle. 64 does not fit into 44, but it fits into 448."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Jo works out 14,688 ÷ 36 and gets 48. How can Jo see that this can’t be right, without dividing again?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Multiply back with easy numbers: 40 × 50 = 2,000.", "How far is that from 14,688?"],
+      "answer": "48 groups of 36 make only about 2,000. That is far less than 14,688. Jo has left out a 0: the answer is 408. Multiplying back shows such a mistake at once."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you use columns for numbers with a decimal point."
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "where-oil-and-gas-come-from",
+  "title": "Where oil and gas come from",
+  "summary": "Follow tiny sea life on its way to oil and gas, and find where it gets caught.",
+  "skills": ["science.energy-systems.fossil-fuels"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A sea in your tank",
+      "body": "A drop of gasoline once was alive. Not as a dinosaur: most of it comes from tiny things that floated in a sea long ago, such as algae and diatoms. How do they get from there into a tank? And why is oil found under one hill, and none under the next?",
+      "sources": ["eia-oil"]
+    },
+    {
+      "id": "k",
+      "type": "text",
+      "title": "Mud, heat, a way and a trap",
+      "body": "It takes four things, in this order:\n\n1. **Life and mud.** Dead algae sink to the bottom of the sea. Mud covers them before they can rot away. The mud turns into dark rock, the *source rock*.\n2. **Heat.** More layers press the rock down, and it gets warmer. Between about 60 and 120 degrees Celsius, oil forms. This range is called the **oil window**. If it gets hotter, most of it turns into gas.\n3. **A way up.** Oil and gas are lighter than water. They creep up through rock with pores, such as sandstone.\n4. **A trap.** A dense layer stops them. Under an arch of such rock, they collect.",
+      "sources": ["earle-fossil"]
+    },
+    {
+      "id": "trap",
+      "type": "image",
+      "title": "A trap under an arch",
+      "image": {
+        "src": "media/trap.svg",
+        "alt": "Rock layers bent like an arch. From the top: rock, dense rock, sandstone with gas at the top of the arch, oil below it, then water, and last source rock."
+      },
+      "body": "Here all four came together. Notice the order in the sandstone: gas is lightest and lies on top, then oil, then water. There is no lake of oil down there. Oil sits in the pores of the rock, as water sits in a sponge.",
+      "sources": ["earle-fossil"]
+    },
+    {
+      "id": "shale",
+      "type": "text",
+      "title": "What stayed behind",
+      "body": "Not all oil and gas finds a way up. A lot of it is still in the source rock, often shale, whose pores are so small that hardly anything can flow. Companies now drill sideways through shale and press in water with sand and some chemicals, so that it cracks. This is called *fracking*. It has opened up large amounts of oil and gas. It also needs a lot of water, and the water that comes back has to be put somewhere safe. People worry that it could spoil the groundwater.",
+      "sources": ["eia-gas", "earle-fossil"]
+    },
+    {
+      "id": "time",
+      "type": "text",
+      "title": "Slowly made, quickly burned",
+      "body": "All this took millions of years. We burn it within a few hundred. So oil and gas are called **fossil fuels**, and they don’t grow back in a time that matters to us. Burning them also sets free carbon that had been out of the air for all that time."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "In a region, the ground is 10 °C at the surface. It gets 25 °C warmer with each kilometer. How deep does rock have to lie so that oil forms in it?",
+      "work": [
+        "The oil window begins at 60 °C: (60 − 10) ÷ 25 = 2 kilometers.",
+        "It ends at 120 °C: (120 − 10) ÷ 25 = 4.4 kilometers."
+      ],
+      "answer": "Between about 2 and 4.4 kilometers. Rock that lies deeper gives mostly gas."
+    },
+    {
+      "id": "try-window",
+      "type": "check",
+      "title": "How deep, how hot",
+      "item": {
+        "id": "depth-temp",
+        "type": "numeric",
+        "skills": ["science.energy-systems.fossil-fuels"],
+        "prompt": "In another region, the surface is 15 °C, and it gets 30 °C warmer with each kilometer. How deep, in kilometers, does the oil window begin? It begins at 60 °C.",
+        "answer": 1.5,
+        "unit": "km",
+        "hints": [
+          {
+            "text": "How many degrees are missing at the surface?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "(60 − 15) ÷ 30 = 1.5.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 2,
+            "feedback": "Take away the 15 °C of the surface first."
+          },
+          {
+            "answer": 2.5,
+            "feedback": "Take the 15 °C away. Do not add it."
+          },
+          {
+            "answer": 45,
+            "feedback": "These are degrees. Divide by 30."
+          },
+          {
+            "answer": 3.5,
+            "feedback": "This is where the window ends."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "which-lies",
+          "type": "choice",
+          "skills": ["science.energy-systems.fossil-fuels"],
+          "prompt": "Gas, oil and water have collected in the same trap. Which lies at the top?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the water, because there is most of it",
+              "feedback": "The amount does not matter here."
+            },
+            {
+              "id": "b",
+              "text": "the oil, because it floats on water",
+              "feedback": "It does, but something is lighter still."
+            },
+            {
+              "id": "c",
+              "text": "the gas"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which of the three is lightest?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The lightest lies on top.",
+          "difficulty": 2.4,
+          "sources": ["earle-fossil"]
+        },
+        {
+          "id": "too-deep",
+          "type": "choice",
+          "skills": ["science.energy-systems.fossil-fuels"],
+          "prompt": "A company drills into source rock that has been at 180 °C for a long time. What can it hope for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "gas, but hardly any oil"
+            },
+            {
+              "id": "b",
+              "text": "more oil than usual, because heat makes oil",
+              "feedback": "Up to a point. Then the oil breaks down."
+            },
+            {
+              "id": "c",
+              "text": "nothing at all, because all of it burned up in the heat",
+              "feedback": "Without oxygen, nothing burns down there."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What happens to oil above the window?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Above about 120 °C, long molecules break into short ones. In the end, methane is left.",
+          "difficulty": 3.4,
+          "sources": ["earle-fossil"]
+        }
+      ]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "All four steps",
+      "item": {
+        "id": "order-oil",
+        "type": "order",
+        "skills": ["science.energy-systems.fossil-fuels"],
+        "prompt": "Put the way of the oil in order.",
+        "entries": [
+          {
+            "id": "mud",
+            "text": "Mud covers dead algae on the sea floor."
+          },
+          {
+            "id": "cook",
+            "text": "The rock sinks deeper and warms up, and oil forms."
+          },
+          {
+            "id": "rise",
+            "text": "Oil creeps up through the pores of sandstone."
+          },
+          {
+            "id": "stop",
+            "text": "A dense layer stops it, and it collects."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What must be there before oil can move?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without the last step, it would seep out at the surface.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "dry-hill",
+          "type": "choice",
+          "skills": ["science.energy-systems.fossil-fuels"],
+          "prompt": "A hill has source rock, the right heat and a sandstone layer. But the wells find only water. What may be missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a river nearby that could have brought the oil",
+              "feedback": "Oil does not come from rivers."
+            },
+            {
+              "id": "b",
+              "text": "a dense layer on top of the sandstone"
+            },
+            {
+              "id": "c",
+              "text": "more sand between the layers",
+              "feedback": "There is a sandstone layer already."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What holds oil in its place?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Then oil and gas went on up and were lost long ago.",
+          "difficulty": 2.9,
+          "sources": ["earle-fossil"]
+        },
+        {
+          "id": "match-rocks",
+          "type": "match",
+          "skills": ["science.energy-systems.fossil-fuels"],
+          "prompt": "Match each rock with its job.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "source rock",
+              "right": "oil and gas form in it"
+            },
+            {
+              "id": "p2",
+              "left": "sandstone",
+              "right": "it holds them in its pores"
+            },
+            {
+              "id": "p3",
+              "left": "dense rock",
+              "right": "it stops them on their way up"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which one lies on top?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All three must be there, one above the other.",
+          "difficulty": 2.4,
+          "sources": ["earle-fossil"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Sort and split”. What comes out of the ground is of little use. A refinery turns it into something you can sell."
+    }
+  ]
+}

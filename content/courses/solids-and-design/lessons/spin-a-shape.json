@@ -1,0 +1,192 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "spin-a-shape",
+  "title": "Spin a flat shape",
+  "summary": "Say which solid you get when a flat shape turns around a line.",
+  "skills": ["math.geometry.cuts-and-spins"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-cut",
+        "type": "choice",
+        "skills": ["math.geometry.cuts-and-spins"],
+        "prompt": "A cone is cut from its tip straight down. Which shape do you see?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A circle",
+            "feedback": "That is a level cut."
+          },
+          {
+            "id": "b",
+            "text": "A triangle"
+          },
+          {
+            "id": "c",
+            "text": "A rectangle",
+            "feedback": "That fits a cylinder."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Trace the edge of the cut from the tip.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two sides lead from the tip to the base.",
+        "difficulty": 1.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One hand, one bowl",
+      "body": "A potter holds one hand still against wet clay. The wheel turns. After a few seconds, a round bowl stands there. The hand made only one line. Where did the rest come from?"
+    },
+    {
+      "id": "spin",
+      "type": "image",
+      "title": "A shape makes a solid",
+      "image": {
+        "src": "media/spin-it.svg",
+        "alt": "A rectangle beside a dashed line turns into a cylinder. A right triangle beside a dashed line turns into a cone."
+      },
+      "body": "Turn a flat shape once around a line. Each point draws a circle. Together they make a **solid of revolution**.",
+      "sources": ["im-g-5-1"]
+    },
+    {
+      "id": "which",
+      "type": "text",
+      "title": "What comes out",
+      "body": "- A **rectangle** around one of its sides makes a cylinder.\n\n- A **right triangle** around one of its short sides makes a cone.\n\n- **Half of a circle** around its straight side makes a ball.\n\n- A rectangle that does **not** touch the line makes a pipe: there is a hole in the middle."
+    },
+    {
+      "id": "two-ways",
+      "type": "example",
+      "title": "Two ways to turn",
+      "problem": "A rectangle has the sides 2 and 5. Does it matter around which side it turns?",
+      "work": [
+        "Around the side 5: the radius is 2, and the height is 5. $\\pi  \\cdot  4 \\cdot  5 = 20\\pi $.",
+        "Around the side 2: the radius is 5, and the height is 2. $\\pi  \\cdot  25 \\cdot  2 = 50\\pi $."
+      ],
+      "answer": "Yes. The second cylinder has 2.5 times the volume. The radius counts twice."
+    },
+    {
+      "id": "tank",
+      "type": "text",
+      "title": "The tank as one line",
+      "body": "Think of the water tank again. All its walls come from one line: up along the cone, straight up, and in a quarter of a circle to the top. People who shape metal or wood on a turning machine think in this way."
+    },
+    {
+      "id": "try-spin",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "spin-volume",
+        "type": "numeric",
+        "skills": ["math.geometry.cuts-and-spins"],
+        "prompt": "A right triangle has the short sides 3 and 4. It turns around the side with the length 4. The volume of the solid is n · π. What is n?",
+        "answer": 12,
+        "hints": [
+          {
+            "text": "The side on the line is the height. Which side is the radius?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A cone with the radius 3 and the height 4: $\\frac{1}{3} \\cdot  9 \\cdot  4 = 12$.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 16,
+            "feedback": "Then it turned around the side 3."
+          },
+          {
+            "answer": 36,
+            "feedback": "That is the cylinder. A triangle makes a cone."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "spin-half-circle",
+          "type": "choice",
+          "skills": ["math.geometry.cuts-and-spins"],
+          "prompt": "Half of a circle turns around its straight side. What do you get?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A ball"
+            },
+            {
+              "id": "b",
+              "text": "A cylinder",
+              "feedback": "That comes from a rectangle."
+            },
+            {
+              "id": "c",
+              "text": "A cone",
+              "feedback": "That comes from a right triangle."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Think of a coin that you spin on the table.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each point of the curve draws a circle.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "spin-pipe",
+          "type": "numeric",
+          "skills": ["math.geometry.cuts-and-spins"],
+          "prompt": "A rectangle is 1 wide and 6 high. It turns around a line that is 2 away from its near side. The volume of the pipe is n · π. What is n?",
+          "answer": 30,
+          "hints": [
+            {
+              "text": "Work out the outer cylinder, and take the hole away.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Outside, the radius is 3. Inside, it is 2. $(9 - 4) \\cdot  6 = 30$.",
+          "difficulty": 2.5,
+          "mistakes": [
+            {
+              "answer": 6,
+              "feedback": "That is without the space of 2 in the middle."
+            },
+            {
+              "answer": 54,
+              "feedback": "That is the outer cylinder. Take the hole away."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A flat shape turns once around a line. Why is each level cut through the solid a circle or a ring?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Follow one point of the shape.", "When is there a hole?"],
+      "answer": "Each point stays equally far from the line and stays at the same height, so it draws a circle. All points at one height fill a circle if the shape touches the line there. If it does not, there is a hole, and you see a ring."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you ask how much matter is packed into a volume."
+    }
+  ]
+}

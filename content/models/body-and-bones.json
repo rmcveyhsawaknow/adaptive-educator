@@ -1,0 +1,321 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "body-and-bones",
+  "name": "Body and bones",
+  "kind": "living",
+  "person": true,
+  "summary": "A grown man, about 1.7 meters tall and shown at a smaller size. Look through his skin, or take it off, to see his bones.",
+  "cut": {
+    "axis": "z",
+    "at": 0.029,
+    "keeps": -1,
+    "removes": "the front half of the skin and the clothes"
+  },
+  "tilt": 0.05,
+  "layers": [
+    {
+      "id": "bones",
+      "name": "Bones",
+      "hides": ["skin", "clothes", "hair", "eyes"]
+    }
+  ],
+  "groups": [
+    {
+      "id": "outside",
+      "name": "Outside"
+    },
+    {
+      "id": "bone",
+      "name": "Bones"
+    }
+  ],
+  "parts": [
+    {
+      "id": "skin",
+      "name": "Skin",
+      "about": "It covers the whole body. Under the clothes it is left out here.",
+      "layer": "shell",
+      "group": "outside",
+      "sources": ["bodyparts3d"]
+    },
+    {
+      "id": "clothes",
+      "name": "Sportswear",
+      "about": "A blue top without sleeves, and shorts.",
+      "layer": "shell",
+      "group": "outside"
+    },
+    {
+      "id": "hair",
+      "name": "Hair",
+      "about": "Short dark hair and eyebrows.",
+      "layer": "shell",
+      "group": "outside"
+    },
+    {
+      "id": "eyes",
+      "name": "Eyes",
+      "about": "Two white balls. The colored ring is called the iris.",
+      "layer": "shell",
+      "group": "outside"
+    },
+    {
+      "id": "skull",
+      "name": "Skull",
+      "about": "The bones of the head, with the upper teeth. The bones around the brain are joined tightly and protect it.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-intro", "s-joints"]
+    },
+    {
+      "id": "jaw",
+      "name": "Lower jaw",
+      "about": "It holds the lower teeth. Strong muscles move it when you chew.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["m-head"]
+    },
+    {
+      "id": "spine",
+      "name": "Spine",
+      "about": "Many small bones in a row, with softer disks between them. Each joint can move a little.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-axial", "s-joints"]
+    },
+    {
+      "id": "ribs",
+      "name": "Ribs",
+      "about": "Long curved bones, 12 on each side. They help to protect the heart and the lungs.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-axial", "s-intro"]
+    },
+    {
+      "id": "breastbone",
+      "name": "Breastbone and cartilage",
+      "about": "The breastbone is flat and lies in the middle of the chest. The strips beside it are cartilage, not bone. They tie ribs to it.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-axial", "s-joints"]
+    },
+    {
+      "id": "collarbones",
+      "name": "Collarbones",
+      "about": "Two thin bones between the breastbone and the shoulders. You can feel them below your neck.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-app"]
+    },
+    {
+      "id": "shoulder-blades",
+      "name": "Shoulder blades",
+      "about": "Two flat bones on the back. Each one has a shallow socket for the upper arm.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-app"]
+    },
+    {
+      "id": "upper-arm-bones",
+      "name": "Upper arm bones",
+      "about": "One in each arm, from the shoulder to the elbow.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-app"]
+    },
+    {
+      "id": "forearm-bones",
+      "name": "Forearm bones",
+      "about": "Two in each arm, side by side, from the elbow to the wrist.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-app"]
+    },
+    {
+      "id": "hand-bones",
+      "name": "Hand bones",
+      "about": "27 small bones in each hand: in the wrist, the palm and the fingers.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-app"]
+    },
+    {
+      "id": "pelvis",
+      "name": "Pelvis",
+      "about": "Two hip bones and the lowest part of the spine make a strong ring. It joins the legs to the body.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-app", "s-axial"]
+    },
+    {
+      "id": "thigh-bones",
+      "name": "Thighbones",
+      "about": "One in each leg, from the hip to the knee. They are the longest bones you can see here.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-app"]
+    },
+    {
+      "id": "kneecaps",
+      "name": "Kneecaps",
+      "about": "A small round bone in front of each knee.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-legs"]
+    },
+    {
+      "id": "lower-leg-bones",
+      "name": "Lower leg bones",
+      "about": "Two in each leg, a thick one and a thin one. The thick one is the shin bone.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-legs"]
+    },
+    {
+      "id": "foot-bones",
+      "name": "Foot bones",
+      "about": "26 in each foot, and a few tiny ones below the big toe. The heel bone is the largest one here.",
+      "layer": "inside",
+      "group": "bone",
+      "sources": ["s-legs"]
+    }
+  ],
+  "facts": [
+    {
+      "text": "All the bones together are called the skeleton. It holds the body up and protects the soft parts inside.",
+      "sources": ["s-intro"]
+    },
+    {
+      "text": "A grown-up usually has 206 bones that have a name. This model leaves out a few small ones.",
+      "sources": ["s-div"]
+    },
+    {
+      "text": "Bones do not move by themselves. Muscles pull on them, and then you move.",
+      "sources": ["s-intro", "m-intro"]
+    }
+  ],
+  "simplifies": [
+    "This is one man with a made-up face. People have different sizes, shapes and skin, and their bones differ a little too.",
+    "A child's skeleton is not just a small copy of this one. Some bones are still in several pieces. They grow together later.",
+    "The muscles, the heart, the lungs and other soft parts are left out. In a real body they fill the space around the bones. The skin under the clothes is left out too.",
+    "Teeth, cartilage and the disks of the spine have the same color as bone here. They are not bones.",
+    "At the joints, smooth cartilage covers the ends of real bones. It is left out here, so you see small gaps.",
+    "Count the ribs from the top. Ribs 8, 9 and 10 seem to end in the air here. In a real body cartilage ties them to the ribs above. Only the last two pairs end free.",
+    "A few small bones are left out: those in the ears, one in the throat, and the tailbone.",
+    "Nothing moves here."
+  ],
+  "sources": [
+    {
+      "id": "s-intro",
+      "title": "Introduction to the Skeletal System",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/skeletal/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Bones provide a rigid framework, known as the skeleton, that support and protect the soft organs of the body.",
+        "The fused bones of the cranium surround the brain to make it less vulnerable to injury.",
+        "Vertebrae surround and protect the spinal cord and bones of the rib cage help protect the heart and lungs of the thorax.",
+        "Bones work together with muscles as simple mechanical lever systems to produce body movement."
+      ]
+    },
+    {
+      "id": "s-div",
+      "title": "Divisions of the Skeleton",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/skeletal/divisions/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["The adult human skeleton usually consists of 206 named bones."]
+    },
+    {
+      "id": "s-axial",
+      "title": "Axial Skeleton (80 bones)",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/skeletal/divisions/axial.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Thoracic vertebrae (12)", "Sacrum (1)", "Sternum (1)", "Ribs (24)"]
+    },
+    {
+      "id": "s-app",
+      "title": "Appendicular Skeleton (126 bones)",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/skeletal/divisions/appendicular.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Clavicle (2)",
+        "Scapula (2)",
+        "Humerus (2)",
+        "Radius (2)",
+        "Carpals (16)",
+        "Metacarpals (10)",
+        "Phalanges (28)",
+        "Femur (2)"
+      ]
+    },
+    {
+      "id": "s-legs",
+      "title": "Appendicular Skeleton (126 bones)",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/skeletal/divisions/appendicular.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Tibia (2)",
+        "Fibula (2)",
+        "Patella (2)",
+        "Tarsals (14)",
+        "Metatarsals (10)",
+        "Phalanges (28)"
+      ]
+    },
+    {
+      "id": "s-joints",
+      "title": "Articulations",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/skeletal/articulations.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The sutures in the skull are examples of immovable joints.",
+        "The ribs connected to the sternum by costal cartilages are slightly movable joints connected by hyaline cartilage.",
+        "The joints between the vertebrae and the intervertebral disks are also of this type."
+      ]
+    },
+    {
+      "id": "m-intro",
+      "title": "Introduction to the Muscular System",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/muscular/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Nearly all movement in the body is the result of muscle contraction."]
+    },
+    {
+      "id": "m-head",
+      "title": "Muscles of the Head and Neck",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://training.seer.cancer.gov/anatomy/muscular/groups/head_neck.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "There are four pairs of muscles that are responsible for chewing movements or mastication.",
+        "All of these muscles connect to the mandible and they are some of the strongest muscles in the body."
+      ]
+    },
+    {
+      "id": "bodyparts3d",
+      "title": "BodyParts3D",
+      "publisher": "The Database Center for Life Science",
+      "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/",
+      "accessed": "2026-12-29",
+      "use": "adapted",
+      "license": "cc-by",
+      "quotes": [
+        "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International"
+      ]
+    }
+  ]
+}

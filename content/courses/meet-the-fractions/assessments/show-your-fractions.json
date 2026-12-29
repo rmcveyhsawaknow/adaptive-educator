@@ -1,13 +1,39 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-your-fractions",
-  "minutes": 14,
+  "minutes": 19,
   "title": "Show your fractions",
-  "summary": "Thirteen questions on parts, number lines, equal amounts and rulers.",
+  "summary": "Eighteen questions on parts, number lines, equal amounts, rulers and line plots.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "unit-fractions",
+      "title": "Parts of a whole",
+      "domains": ["math.fractions.unit-fractions"],
+      "floor": 0.15
+    },
+    {
+      "id": "number-line",
+      "title": "Fractions on a line",
+      "domains": ["math.fractions.number-line"],
+      "floor": 0.25
+    },
+    {
+      "id": "equivalence",
+      "title": "Same amount",
+      "domains": ["math.fractions.equivalence"],
+      "floor": 0.15
+    },
+    {
+      "id": "fraction-ruler",
+      "title": "Rulers and line plots",
+      "domains": ["math.measurement.fraction-ruler"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "name-five-sixths",
@@ -99,6 +125,66 @@
       ],
       "explanation": "The last fold cuts each of the 3 parts into 2. Now there are 6 equal parts.",
       "difficulty": -0.8
+    },
+    {
+      "id": "equal-rooms",
+      "type": "choice",
+      "skills": ["math.fractions.unit-fractions"],
+      "prompt": "In which drawing is one part $\\frac{1}{3}$ of the area of the rectangle?",
+      "image": {
+        "src": "media/three-rooms.svg",
+        "alt": "Three rectangles. A: three equal strips. B: one part is half, and the other half is cut in two. C: four equal strips."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A"
+        },
+        {
+          "id": "b",
+          "text": "B",
+          "feedback": "There are 3 parts, but one is much larger."
+        },
+        {
+          "id": "c",
+          "text": "C",
+          "feedback": "There are 4 equal parts here."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Are there 3 parts, and are they all the same size?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In A, there are 3 parts with the same area. So each one is $\\frac{1}{3}$.",
+      "difficulty": -0.8
+    },
+    {
+      "id": "garden-beds",
+      "type": "numeric",
+      "skills": ["math.fractions.unit-fractions"],
+      "prompt": "A garden is a rectangle. It is cut into 8 beds, and each bed has the same area. Nothing is left over. What fraction of the area of the garden is one bed?",
+      "answer": "1/8",
+      "hints": [
+        {
+          "text": "How many equal parts make the whole garden?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "8 equal beds make the whole garden. So one bed is $\\frac{1}{8}$ of its area.",
+      "difficulty": -1.3,
+      "mistakes": [
+        {
+          "answer": "8/1",
+          "feedback": "That is how many beds there are. What *part* of the garden is one bed?"
+        },
+        {
+          "answer": "1/7",
+          "feedback": "You left out one bed. Count all 8."
+        }
+      ]
     },
     {
       "id": "read-eighths",
@@ -265,6 +351,41 @@
       "difficulty": -1.3
     },
     {
+      "id": "names-for-half",
+      "type": "multi",
+      "skills": ["math.fractions.equivalence"],
+      "prompt": "Which fractions are the same amount as $\\frac{1}{2}$? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{2}{3}$",
+          "feedback": "2 of 3 parts is more than half."
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{4}{8}$"
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{1}{4}$",
+          "feedback": "One fourth is only half of a half."
+        },
+        {
+          "id": "d",
+          "text": "$\\frac{3}{6}$"
+        }
+      ],
+      "answers": ["b", "d"],
+      "hints": [
+        {
+          "text": "What is half of the bottom number?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 is half of 8, and 3 is half of 6.",
+      "difficulty": -1.3
+    },
+    {
       "id": "sort-three",
       "type": "choice",
       "skills": ["math.fractions.equivalence"],
@@ -387,6 +508,66 @@
           "feedback": "You found the shells of $1\\frac{3}{4}$ inches. There is one more to the right."
         }
       ]
+    },
+    {
+      "id": "dots-over-length",
+      "type": "numeric",
+      "skills": ["math.measurement.fraction-ruler"],
+      "prompt": "You measure 6 shells, in inches: 2, $1\\frac{3}{4}$, $1\\frac{1}{2}$, $1\\frac{3}{4}$, 2, $1\\frac{3}{4}$. You make a line plot. How many dots go over $1\\frac{3}{4}$?",
+      "answer": 3,
+      "hints": [
+        {
+          "text": "Go through the list, and count each $1\\frac{3}{4}$.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$1\\frac{3}{4}$ is in the list 3 times.",
+      "difficulty": -1.3,
+      "mistakes": [
+        {
+          "answer": 2,
+          "feedback": "That is the number for 2 inches. Count each $1\\frac{3}{4}$."
+        },
+        {
+          "answer": 6,
+          "feedback": "That is the number of all shells."
+        }
+      ]
+    },
+    {
+      "id": "make-the-plot",
+      "type": "choice",
+      "skills": ["math.measurement.fraction-ruler"],
+      "prompt": "Four pencils are $2\\frac{1}{4}$, 2, $2\\frac{3}{4}$ and $2\\frac{1}{4}$ inches long. Someone made this line plot. Is it right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, a dot is missing.",
+          "feedback": "There are 4 pencils and 4 dots. Go through the list."
+        },
+        {
+          "id": "b",
+          "text": "No, a dot is in the wrong place.",
+          "feedback": "Check each length once more. Is there a dot for it?"
+        },
+        {
+          "id": "c",
+          "text": "Yes, each pencil has its dot."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Go through the list, and find a dot for each pencil.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There is 1 dot at 2, 2 dots at $2\\frac{1}{4}$ and 1 dot at $2\\frac{3}{4}$. That is right.",
+      "difficulty": -1.3,
+      "image": {
+        "src": "media/half-plot.svg",
+        "alt": "A line plot from 2 to 3 inches in fourths. 1 dot at 2, 2 at 2 1/4, none at 2 1/2, 1 at 2 3/4 and none at 3."
+      }
     },
     {
       "id": "nearest-fourth",

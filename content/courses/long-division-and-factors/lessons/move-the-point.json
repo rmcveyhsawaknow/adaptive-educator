@@ -1,0 +1,213 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "move-the-point",
+  "title": "Divide by a decimal",
+  "summary": "Turn the divisor into a whole number, and go on after the point.",
+  "skills": ["math.place-value.decimals-any-length"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-times",
+        "type": "numeric",
+        "skills": ["math.place-value.decimals-any-length"],
+        "prompt": "What is 0.6 × 0.07?",
+        "answer": 0.042,
+        "hints": [
+          {
+            "text": "What is 6 × 7? How many digits come after the point?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 × 7 = 42. There are three digits after the points, one and two. So it is 0.042.",
+        "difficulty": 0.1,
+        "mistakes": [
+          {
+            "answer": 0.42,
+            "feedback": "Count the digits after both points: one and two make three."
+          },
+          {
+            "answer": 4.2,
+            "feedback": "Both numbers are less than 1. So the answer is less than 1, too."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Pieces of rope",
+      "body": "A rope is 3.6 m long. You cut it into pieces of 0.45 m. How many pieces do you get? Dividing by 0.45 looks hard. But think of centimeters for a moment."
+    },
+    {
+      "id": "same",
+      "type": "image",
+      "title": "The same rope, two units",
+      "image": {
+        "src": "media/same-cuts.svg",
+        "alt": "The same bar with 8 pieces, two times. First 3.6 m with pieces of 0.45 m, then 360 cm with pieces of 45 cm."
+      },
+      "body": "It is the same rope with the same pieces, only in another unit. 3.6 ÷ 0.45 must give the same as 360 ÷ 45. That is 8."
+    },
+    {
+      "id": "rule",
+      "type": "text",
+      "title": "Move both points",
+      "body": "This works without a rope, too. **Multiply both numbers by the same power of ten**, until the number that you divide by is whole. The answer does not change.\n\n- 3.6 ÷ 0.45: two places. So 360 ÷ 45.\n\n- 0.952 ÷ 0.28: two places. So 95.2 ÷ 28."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What is 8.64 ÷ 0.36?",
+      "work": [
+        "Move both points two places: 864 ÷ 36.",
+        "36 fits into 86 two times. 86 − 72 = 14.",
+        "Bring down the 4: 144. 36 × 4 = 144."
+      ],
+      "answer": "8.64 ÷ 0.36 = 24."
+    },
+    {
+      "id": "point-left",
+      "type": "example",
+      "title": "When a point is left",
+      "problem": "What is 0.952 ÷ 0.28?",
+      "work": [
+        "Move both points two places: 95.2 ÷ 28.",
+        "28 fits into 95 three times. 95 − 84 = 11.",
+        "Now you pass the point in 95.2. So write a point in the answer, too.",
+        "Bring down the 2: 112 tenths. 28 × 4 = 112."
+      ],
+      "answer": "0.952 ÷ 0.28 = 3.4."
+    },
+    {
+      "id": "go-on",
+      "type": "example",
+      "title": "Go on after the point",
+      "problem": "What is 7 ÷ 16?",
+      "work": [
+        "16 does not fit into 7. Write 0 and a point. Now think of 7 as 7.0000.",
+        "70 tenths: 16 × 4 = 64. Write 4. 6 are left.",
+        "60 hundredths: 16 × 3 = 48. Write 3. 12 are left.",
+        "120 thousandths: 16 × 7 = 112. Write 7. 8 are left.",
+        "80 ten-thousandths: 16 × 5 = 80. Write 5. Nothing is left."
+      ],
+      "answer": "7 ÷ 16 = 0.4375.",
+      "sources": ["im-base-ten"]
+    },
+    {
+      "id": "try-divide",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "ribbon-pieces",
+        "type": "numeric",
+        "skills": ["math.place-value.decimals-any-length"],
+        "prompt": "What is 1.701 ÷ 0.27?",
+        "answer": 6.3,
+        "hints": [
+          {
+            "text": "Move both points two places first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Move both points two places: 170.1 ÷ 27. 27 × 6 = 162, and 8.1 is left. 27 × 0.3 = 8.1.",
+        "difficulty": 0.6,
+        "mistakes": [
+          {
+            "answer": 63,
+            "feedback": "170.1 still has a point. The point in the answer stands above it."
+          },
+          {
+            "answer": 0.063,
+            "feedback": "You moved only the point in 0.27. Move both by the same number of places."
+          },
+          {
+            "answer": 0.63,
+            "feedback": "170.1 ÷ 27 is about 6. Check where the point goes."
+          },
+          {
+            "answer": 630,
+            "feedback": "Move the points two places, and not more. 170.1 ÷ 27 is about 6."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "glasses",
+          "type": "numeric",
+          "skills": ["math.place-value.decimals-any-length"],
+          "prompt": "A bottle holds 8.4 deciliters. A small glass holds 0.3 deciliters. How many glasses can you fill?",
+          "answer": 28,
+          "hints": [
+            {
+              "text": "What do you multiply both numbers by, so that 0.3 is whole?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Move both points one place: 84 ÷ 3 = 28.",
+          "difficulty": 0.1,
+          "mistakes": [
+            {
+              "answer": 2.8,
+              "feedback": "Move both points, and not only the one in 0.3."
+            },
+            {
+              "answer": 280,
+              "feedback": "Move both points by one place, not two for one of them."
+            }
+          ]
+        },
+        {
+          "id": "thin-sheets",
+          "type": "numeric",
+          "skills": ["math.place-value.decimals-any-length"],
+          "prompt": "What is 13 ÷ 0.08?",
+          "answer": 162.5,
+          "hints": [
+            {
+              "text": "13 is the same as 13.00. Move both points two places.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Move both points two places: 1300 ÷ 8. That is 162, and 4 is left. 4 ÷ 8 = 0.5.",
+          "difficulty": 1,
+          "mistakes": [
+            {
+              "answer": 1.625,
+              "feedback": "You did 13 ÷ 8. Move the point in 13, too."
+            },
+            {
+              "answer": 16.25,
+              "feedback": "13 with the point moved two places is 1,300."
+            },
+            {
+              "answer": 162,
+              "feedback": "4 is left. Go on after the point."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "5 ÷ 0.2 = 25. How can the answer be larger than 5?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What does 5 ÷ 0.2 ask? How often does 0.2 fit into 5?", "How often does 0.2 fit into 1?"],
+      "answer": "Dividing by 0.2 asks how many pieces of 0.2 fit into 5. The pieces are small, and 5 of them fit into each whole. So there are 5 × 5 = 25 pieces. When you divide by a number less than 1, you get more than you had."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you make packs with nothing left over."
+    }
+  ]
+}

@@ -221,8 +221,8 @@
             "goal": { "$ref": "#/definitions/__schema19" },
             "materials": { "$ref": "#/definitions/__schema51" },
             "stages": { "$ref": "#/definitions/__schema56" },
-            "hazards": { "$ref": "#/definitions/__schema72" },
-            "type": { "$ref": "#/definitions/__schema78" }
+            "hazards": { "$ref": "#/definitions/__schema76" },
+            "type": { "$ref": "#/definitions/__schema85" }
           },
           "required": [
             "id",
@@ -540,6 +540,22 @@
         "find": {
           "description": "Finding the right thing is the task, so the room never points at the target",
           "allOf": [{ "$ref": "#/definitions/__schema71" }]
+        },
+        "also": {
+          "description": "Other things that are right as well when a look finds the target, such as the trees in a park",
+          "allOf": [{ "$ref": "#/definitions/__schema72" }]
+        },
+        "stays": {
+          "description": "What the step put in place, put on, switched or set has to be so at the end, too, such as the number of counters in a box or a breaker that is off. With until, what it showed has to count at the end. What is set on a bar chart, a graph board, a tile grid, a grid board, a row, a timeline or a gallery wall stays by itself, unless a later step changes it or this is false",
+          "allOf": [{ "$ref": "#/definitions/__schema73" }]
+        },
+        "until": {
+          "description": "What the step showed counts only until one of these things is changed, such as a zero test until the breaker is switched. For measure, inspect and use. It works together with stays, or with a require-before hazard that asks for the step",
+          "allOf": [{ "$ref": "#/definitions/__schema74" }]
+        },
+        "critical": {
+          "description": "Only in a practical task of an assessment. Without this step the assessment is not passed, whatever the points",
+          "allOf": [{ "$ref": "#/definitions/__schema75" }]
         }
       },
       "required": ["id", "instruction", "action", "target", "check"],
@@ -610,8 +626,12 @@
       "additionalProperties": false
     },
     "__schema71": { "type": "boolean" },
-    "__schema72": { "type": "array", "items": { "$ref": "#/definitions/__schema73" } },
-    "__schema73": {
+    "__schema72": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema2" } },
+    "__schema73": { "type": "boolean" },
+    "__schema74": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema2" } },
+    "__schema75": { "type": "boolean" },
+    "__schema76": { "type": "array", "items": { "$ref": "#/definitions/__schema77" } },
+    "__schema77": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema2" },
@@ -621,15 +641,20 @@
           "description": "Why it is dangerous and what to do instead",
           "allOf": [{ "$ref": "#/definitions/__schema19" }]
         },
+        "critical": {
+          "description": "Only in a practical task of an assessment. Whom this danger stops does not pass the assessment, whatever the points",
+          "allOf": [{ "$ref": "#/definitions/__schema78" }]
+        },
         "sources": { "$ref": "#/definitions/__schema17" },
         "rule": {
           "oneOf": [
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema74" },
+                "type": { "$ref": "#/definitions/__schema79" },
                 "step": { "$ref": "#/definitions/__schema2" },
-                "before": { "$ref": "#/definitions/__schema2" }
+                "before": { "$ref": "#/definitions/__schema2" },
+                "exact": { "$ref": "#/definitions/__schema80" }
               },
               "required": ["type", "step", "before"],
               "additionalProperties": false,
@@ -638,7 +663,7 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema75" },
+                "type": { "$ref": "#/definitions/__schema82" },
                 "action": { "$ref": "#/definitions/__schema59" },
                 "target": { "$ref": "#/definitions/__schema2" }
               },
@@ -649,10 +674,10 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema76" },
+                "type": { "$ref": "#/definitions/__schema83" },
                 "target": { "$ref": "#/definitions/__schema2" },
                 "property": { "$ref": "#/definitions/__schema2" },
-                "max": { "$ref": "#/definitions/__schema77" }
+                "max": { "$ref": "#/definitions/__schema84" }
               },
               "required": ["type", "target", "property", "max"],
               "additionalProperties": false,
@@ -664,10 +689,16 @@
       "required": ["id", "name", "severity", "teaching", "rule"],
       "additionalProperties": false
     },
-    "__schema74": { "type": "string", "const": "require-before" },
-    "__schema75": { "type": "string", "const": "forbid" },
-    "__schema76": { "type": "string", "const": "limit" },
-    "__schema77": { "type": "number" },
-    "__schema78": { "type": "string", "const": "task" }
+    "__schema78": { "type": "boolean" },
+    "__schema79": { "type": "string", "const": "require-before" },
+    "__schema80": {
+      "description": "Only a value that meets the check of the step in before counts, such as opening a switch and not closing it. For a set step with a check",
+      "allOf": [{ "$ref": "#/definitions/__schema81" }]
+    },
+    "__schema81": { "type": "boolean" },
+    "__schema82": { "type": "string", "const": "forbid" },
+    "__schema83": { "type": "string", "const": "limit" },
+    "__schema84": { "type": "number" },
+    "__schema85": { "type": "string", "const": "task" }
   }
 }

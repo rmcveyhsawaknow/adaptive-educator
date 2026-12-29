@@ -1,0 +1,76 @@
+# New Jersey
+
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of New Jersey. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+
+Department of education: [New Jersey Department of Education](https://www.nj.gov/education/), checked 2026-12-28.
+
+## What our courses cover
+
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
+
+| Subject        | Grades | Today           | With all courses |
+| -------------- | ------ | --------------- | ---------------- |
+| Math           | K-2    | 21 + 43 of 82   | 21 + 43 of 82    |
+| Math           | 3-5    | 58 + 55 of 124  | 58 + 55 of 124   |
+| Math           | 6-8    | 73 + 53 of 129  | 73 + 53 of 129   |
+| Math           | 9-12   | 23 + 75 of 193  | 23 + 75 of 193   |
+| English        | K-2    | 13 + 58 of 287  | 13 + 58 of 287   |
+| English        | 3-5    | 20 + 117 of 253 | 20 + 117 of 253  |
+| English        | 6-8    | 33 + 113 of 211 | 33 + 113 of 211  |
+| English        | 9-12   | 7 + 41 of 135   | 10 + 53 of 135   |
+| Science        | K-2    | 0 + 9 of 33     | 0 + 9 of 33      |
+| Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
+| Science        | 6-8    | 21 + 34 of 59   | 28 + 31 of 59    |
+| Science        | 9-12   | 10 + 38 of 71   | 10 + 39 of 71    |
+| Social studies | K-2    | 4 + 18 of 54    | 4 + 18 of 54     |
+| Social studies | 3-5    | 4 + 29 of 100   | 4 + 29 of 100    |
+| Social studies | 6-8    | 0 + 33 of 109   | 0 + 33 of 109    |
+| Social studies | 9-12   | 1 + 31 of 266   | 1 + 31 of 266    |
+
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 16 of our courses with tests or program standards of New Jersey. What they found stands in the result of each course.
+
+## Standards
+
+| Subject                        | Document                                                                                                                                                                                                                                                                              | Checked    |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Math                           | [2023 New Jersey Student Learning Standards for Mathematics](https://www.nj.gov/education/standards/math/index.shtml). Kindergarten to grade 12. Adopted in 2023. Schools have used it since fall 2024. A code looks like this: K.M.B.3                                               | 2026-12-28 |
+| English                        | [2023 New Jersey Student Learning Standards for English Language Arts](https://www.nj.gov/education/standards/ela/index.shtml). Kindergarten to grade 12. Adopted in 2023. Schools have used it since fall 2024. A code looks like this: RL.CR.4.1                                    | 2026-12-28 |
+| Science                        | [2026 New Jersey Student Learning Standards for Science](https://www.nj.gov/education/standards/science/index.shtml). Kindergarten to grade 12. Based on: ngss. The state made changes. Adopted in 2026. Schools have used it since fall 2026. A code looks like this: K-LS1-1        | 2026-12-28 |
+| Social studies                 | [2020 New Jersey Student Learning Standards for Social Studies](https://www.nj.gov/education/standards/socst/index.shtml). Kindergarten to grade 12. Adopted in 2020. Schools have used it since fall 2022. A code looks like this: 6.1.5.CivicsPI.1                                  | 2026-12-28 |
+| Arts                           | [2020 New Jersey Student Learning Standards for Visual and Performing Arts](https://www.nj.gov/education/standards/vpa/index.shtml). Kindergarten to grade 12. Adopted in 2020. Schools have used it since fall 2022. Its use ends in spring 2028. A code looks like this: 1.5.5.Cr1a | 2026-12-28 |
+| Arts                           | [2026 New Jersey Student Learning Standards for Visual and Performing Arts](https://www.nj.gov/education/standards/vpa/index.shtml). Kindergarten to grade 12. Adopted in 2026. Schools start to use it in fall 2028. A code looks like this: 1.1.5.Cr1a                              | 2026-12-28 |
+| Computing                      | [2020 New Jersey Student Learning Standards for Computer Science and Design Thinking](https://www.nj.gov/education/standards/compsci/index.shtml). Kindergarten to grade 12. Adopted in 2020. Schools have used it since fall 2022. A code looks like this: 8.1.5.CS.1                | 2026-12-28 |
+| Career and technical education | [2020 New Jersey Student Learning Standards for Career Readiness, Life Literacies, and Key Skills](https://www.nj.gov/education/standards/clicks/index.shtml). Kindergarten to grade 12. Adopted in 2020. Schools have used it since fall 2022. A code looks like this: 9.4.5.CI.1    | 2026-12-28 |
+| Career and technical education | [Standard 9.3: Career and Technical Education](https://www.nj.gov/education/standards/clicks/index.shtml). A code looks like this: 9.3.12.AC.1                                                                                                                                        | 2026-12-28 |
+
+## Tests
+
+| Test                                                                                                                                            | Who takes it                                          | School year | Checked    |
+| ----------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ----------- | ---------- |
+| [New Jersey Student Learning Assessment-Adaptive (NJSLA-A) English Language Arts](https://www.nj.gov/education/assessment/adaptive/)            | English: grades 3 to 9                                | 2026-27     | 2026-12-28 |
+| [New Jersey Student Learning Assessment-Adaptive (NJSLA-A) Mathematics](https://www.nj.gov/education/assessment/adaptive/)                      | Math: grades 3 to 8                                   | 2026-27     | 2026-12-28 |
+| [New Jersey Student Learning Assessment-Adaptive (NJSLA-A) Mathematics, high school courses](https://www.nj.gov/education/assessment/adaptive/) | Math: at the end of Algebra I, Geometry or Algebra II | 2026-27     | 2026-12-28 |
+| [New Jersey Student Learning Assessment-Science (NJSLA-S)](https://www.nj.gov/education/assessment/adaptive/)                                   | Science: grades 5, 8 and 11                           | 2026-27     | 2026-12-28 |
+| [New Jersey Graduation Proficiency Assessment-Adaptive (NJGPA-A)](https://www.nj.gov/education/assessment/adaptive/)                            | English and Math: grade 11                            | 2026-27     | 2026-12-28 |
+
+## Diploma
+
+### State-endorsed high school diploma
+
+Read on [the state’s page](https://www.nj.gov/education/code/current/title6a/chap8.pdf), 2026-12-28. Total: 120 credits. A test is one of several ways. Students must take the state graduation test (NJGPA-A) in grade 11. Those who do not pass English or mathematics can take it again, reach a set score on another test, such as the SAT, ACT or PSAT, or hand in a portfolio in grade 12.
+
+| Subject                        | Amount in credits | Note                                                                                        |
+| ------------------------------ | ----------------- | ------------------------------------------------------------------------------------------- |
+| English                        | 20                |                                                                                             |
+| Math                           | 15                | Algebra I, geometry and a third year that builds on them, or courses with the same content. |
+| Science                        | 15                | Covers physical, life, and Earth and space science, and engineering and technology.         |
+| Social studies                 | 15                | Including 5 credits in world history.                                                       |
+| Health and physical education  | 15                | 3.75 credits in each of four years.                                                         |
+| Arts                           | 5                 |                                                                                             |
+| Languages                      | 5                 | Or show the language level that the state asks for.                                         |
+| Career and technical education | 5                 | Career readiness, or career and technical education.                                        |
+| Personal finance               | 2.5               | Financial, economic, business and entrepreneurial literacy.                                 |
+
+- Technology skills are taught within all courses.
+- The classes of 2025, 2026 and 2027 must fill in a financial aid application, unless they are excused.
+- Local rules on attendance and any further local requirements.

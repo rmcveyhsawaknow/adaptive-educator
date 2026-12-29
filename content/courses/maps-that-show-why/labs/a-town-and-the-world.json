@@ -1,0 +1,437 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-town-and-the-world",
+  "minutes": 15,
+  "title": "A town and the world",
+  "summary": "Make a map, let a town grow, and find out where many people live, and why.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "geography.maps.make-a-map",
+    "geography.regions.places-over-time",
+    "geography.movement.where-people-live",
+    "geography.movement.work-and-links"
+  ],
+  "difficulty": 0,
+  "goal": "From a small town to the whole Earth.\n\n1. *Make a map.* North is at the top. The house goes to B3. The school goes straight **north** of the house, in the same column. The factory goes to column E, straight **east** of the house, on the other side of the river.\n2. *The town grows.* The model shows a street with a park. Set the covered ground to 80 percent, and read what happens to the rain.\n3. *Many or few?* Set the globe to show large cities. Look closely at pin A and pin B. Put the **card** of the pin with more large cities near it on the tray “Many cities.” Then put the best reason for it on the same tray.\n4. *A link.* The mills in Lowell needed cotton from the South. Lay the thread from New Orleans to Lowell, and read how long it is.",
+  "materials": [
+    {
+      "id": "town",
+      "name": "Town map",
+      "equipment": "town-map",
+      "values": {
+        "river": 4
+      }
+    },
+    {
+      "id": "home",
+      "name": "House",
+      "equipment": "town-house"
+    },
+    {
+      "id": "school",
+      "name": "School",
+      "equipment": "town-school"
+    },
+    {
+      "id": "mill",
+      "name": "Factory",
+      "equipment": "town-factory"
+    },
+    {
+      "id": "street-model",
+      "name": "Street model",
+      "equipment": "study-model",
+      "model": "city-street"
+    },
+    {
+      "id": "globe",
+      "name": "Globe",
+      "equipment": "globe",
+      "values": {
+        "layers": 1
+      }
+    },
+    {
+      "id": "pin-a",
+      "name": "Pin A",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": 29,
+        "longitude": 31
+      }
+    },
+    {
+      "id": "pin-b",
+      "name": "Pin B",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": -25,
+        "longitude": 133
+      }
+    },
+    {
+      "id": "orleans",
+      "name": "New Orleans",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": 30,
+        "longitude": -90.1
+      }
+    },
+    {
+      "id": "lowell",
+      "name": "Lowell",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": 42.6,
+        "longitude": -71.3
+      }
+    },
+    {
+      "id": "thread",
+      "name": "Thread",
+      "equipment": "route"
+    },
+    {
+      "id": "many",
+      "name": "Tray “Many cities”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "card-a",
+      "name": "Card: Pin A",
+      "equipment": "word-card"
+    },
+    {
+      "id": "card-b",
+      "name": "Card: Pin B",
+      "equipment": "word-card"
+    },
+    {
+      "id": "why-river",
+      "name": "Reason: “A great river brings water to dry land.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "why-cold",
+      "name": "Reason: “It is frozen all year.”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "map",
+      "title": "Make a map",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "place-home",
+          "instruction": "Put the house on the map.",
+          "action": "place",
+          "target": "home",
+          "to": "town",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Pick it up from the table. Then put it on the map.",
+          "feedback": "It belongs on the map."
+        },
+        {
+          "id": "home-across",
+          "instruction": "Move the house to column B. Then check.",
+          "action": "set",
+          "target": "home",
+          "check": {
+            "type": "equals",
+            "property": "across",
+            "value": 2
+          },
+          "hint": "B is the second letter. So set “across” to 2.",
+          "feedback": "The house should be in column B.",
+          "stays": true
+        },
+        {
+          "id": "home-down",
+          "instruction": "Move the house to row 3. Then check.",
+          "action": "set",
+          "target": "home",
+          "check": {
+            "type": "equals",
+            "property": "down",
+            "value": 3
+          },
+          "hint": "Row 1 is at the top. Set “down” to 3.",
+          "feedback": "The house should be in row 3.",
+          "stays": true
+        },
+        {
+          "id": "place-mill",
+          "instruction": "Put the factory on the map.",
+          "action": "place",
+          "target": "mill",
+          "to": "town",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Pick it up from the table. Then put it on the map.",
+          "feedback": "It belongs on the map."
+        },
+        {
+          "id": "mill-across",
+          "instruction": "The river is in column D. The factory goes to column E, on the other side. Move it. Then check.",
+          "action": "set",
+          "target": "mill",
+          "check": {
+            "type": "equals",
+            "property": "across",
+            "value": 5
+          },
+          "hint": "E is the fifth letter.",
+          "feedback": "The factory should be in column E, just past the river.",
+          "stays": true
+        },
+        {
+          "id": "mill-down",
+          "instruction": "The factory goes straight **east** of the house, so it needs the same row. Move it. Then check.",
+          "action": "set",
+          "target": "mill",
+          "check": {
+            "type": "equals",
+            "property": "down",
+            "value": 3
+          },
+          "hint": "The house is in row 3.",
+          "feedback": "The factory needs the same row as the house: 3.",
+          "stays": true
+        },
+        {
+          "id": "place-school",
+          "instruction": "Put the school on the map.",
+          "action": "place",
+          "target": "school",
+          "to": "town",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Pick it up from the table. Then put it on the map.",
+          "feedback": "It belongs on the map."
+        },
+        {
+          "id": "school-across",
+          "instruction": "The school goes straight **north** of the house, so it needs the same column. Move it. Then check.",
+          "action": "set",
+          "target": "school",
+          "check": {
+            "type": "equals",
+            "property": "across",
+            "value": 2
+          },
+          "hint": "The house is in column B.",
+          "feedback": "The school needs the same column as the house: B.",
+          "stays": true
+        },
+        {
+          "id": "look-school",
+          "instruction": "Look closely at the map. Is the school straight **north** of the house?",
+          "action": "inspect",
+          "target": "town",
+          "check": {
+            "type": "equals",
+            "property": "school-from-house",
+            "value": "north"
+          },
+          "hint": "North is up. Give the school and the house the same letter. The school needs the smaller number.",
+          "feedback": "The school is not straight up from the house. It needs the same letter and a smaller number."
+        },
+        {
+          "id": "look-mill",
+          "instruction": "Look at the map once more. Is the factory straight **east** of the house, and is the school still north of it?",
+          "action": "inspect",
+          "target": "town",
+          "check": {
+            "type": "equals",
+            "property": "factory-from-house",
+            "value": "east"
+          },
+          "hint": "East is to the right. Give the factory and the house the same number.",
+          "feedback": "The factory is not straight to the right of the house. The number has to be the same.",
+          "given": [
+            {
+              "target": "town",
+              "check": {
+                "type": "equals",
+                "property": "school-from-house",
+                "value": "north"
+              },
+              "feedback": "The school has to stay straight north of the house."
+            },
+            {
+              "target": "town",
+              "check": {
+                "type": "equals",
+                "property": "pieces",
+                "value": 3
+              },
+              "feedback": "The house, the school, and the factory all have to be on the map."
+            }
+          ],
+          "until": ["home", "school", "mill"],
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "grow",
+      "title": "The town grows",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "cover",
+          "instruction": "The town builds on its meadow. Set the covered ground to 80 percent. Then check.",
+          "action": "set",
+          "target": "street-model",
+          "check": {
+            "type": "equals",
+            "property": "paved",
+            "value": 80
+          },
+          "hint": "Look for the setting “share of the ground that is covered.”",
+          "feedback": "Set the share of covered ground to 80 percent, and read how much rain runs off.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "many-few",
+      "title": "Many or few?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "layer",
+          "instruction": "Set the globe to show large cities. Then check.",
+          "action": "set",
+          "target": "globe",
+          "check": {
+            "type": "equals",
+            "property": "layer",
+            "value": "population"
+          },
+          "hint": "The globe has a setting for what it shows.",
+          "feedback": "The globe should show large cities.",
+          "stays": true
+        },
+        {
+          "id": "put-card-a",
+          "instruction": "Look closely at pin A and pin B on the globe. Which one has more large cities near it? Put its card on the tray.",
+          "action": "place",
+          "target": "card-a",
+          "to": "many",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "One pin is in Egypt, and the other is in the middle of Australia.",
+          "feedback": "Read the number of large cities at each pin, and compare.",
+          "stays": true
+        },
+        {
+          "id": "put-why-river",
+          "instruction": "Why do so many people live there? Put the best reason on the tray, too.",
+          "action": "place",
+          "target": "why-river",
+          "to": "many",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What runs through Egypt?",
+          "feedback": "Think of the country on the pin. Is it frozen there?",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "link",
+      "title": "A link",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "from",
+          "instruction": "Start the thread in New Orleans. Then check.",
+          "action": "set",
+          "target": "thread",
+          "check": {
+            "type": "equals",
+            "property": "from",
+            "value": "orleans"
+          },
+          "hint": "Choose the thread, and set its start.",
+          "feedback": "The thread starts in New Orleans, in the South."
+        },
+        {
+          "id": "to",
+          "instruction": "End the thread in Lowell. Then check.",
+          "action": "set",
+          "target": "thread",
+          "check": {
+            "type": "equals",
+            "property": "to",
+            "value": "lowell"
+          },
+          "hint": "Set the end of the thread.",
+          "feedback": "The thread ends in Lowell, in the Northeast."
+        },
+        {
+          "id": "read",
+          "instruction": "Look closely at the thread. How many kilometers is it? A real trip by ship was much longer.",
+          "action": "inspect",
+          "target": "thread",
+          "check": {
+            "type": "equals",
+            "property": "to",
+            "value": "lowell"
+          },
+          "hint": "Choose the thread, and look closely at it.",
+          "feedback": "The thread should go from New Orleans to Lowell.",
+          "given": [
+            {
+              "target": "thread",
+              "check": {
+                "type": "equals",
+                "property": "from",
+                "value": "orleans"
+              },
+              "feedback": "The thread has to start in New Orleans."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "passScore": 0.7,
+    "targetMinutes": 15
+  },
+  "sources": ["nasa-nile", "nps-south", "usgs-paved"]
+}

@@ -1,7 +1,7 @@
 # Review of Time, mass and units
 
 - Verdict: passed
-- Fingerprint: 7f5577448c495f78
+- Fingerprint: 64d43f92749a64b3
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -10,11 +10,11 @@
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/216#issuecomment-8133885287)
 - [x] Every answer, wrong option, number and lab range was worked out again. All 18 pictures were compared with their numbers
-- [x] Every standard named is taught and tested, and quoted only where its license allows. 3.MD.A.1, 3.MD.A.2, 4.MD.A.1, 4.MD.A.2, 4.NBT.A.3 and 4.OA.A.3
-- [x] Reading level, text length and new words fit the age band. Grade 0.6 to 2.4 by Flesch-Kincaid
+- [x] Every standard named is taught and tested, and quoted only where its license allows. 3.MD.A.1, 3.MD.A.2, 4.MD.A.1, 4.MD.A.2 and 4.OA.A.3
+- [x] Reading level, text length and new words fit the age band. Grade -0.1 to 2.4 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
-- [x] Assessment items cover every skill at three difficulties, and none gives away another. Three questions for each skill
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. Three questions for each skill, and a task with the clock
 - [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
 - [x] The whole course was finished in 3D
 - [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
@@ -22,10 +22,10 @@
 
 ## Found and fixed
 
-| Place | What was wrong | Level | Fixed in |
-| --- | --- | --- | --- |
+| Place                | What was wrong                                                                                               | Level     | Fixed in                                                              |
+| -------------------- | ------------------------------------------------------------------------------------------------------------ | --------- | --------------------------------------------------------------------- |
 | Lab "Weigh and pour" | Nothing said that the scale holds one thing at a time, so the next rod and the beaker could not be put on it | Fix first | [#379](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/379) |
-| Same lab, a hint | It asked which rod feels heavy, which nobody can feel on a screen | Can wait | [#379](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/379) |
+| Same lab, a hint     | It asked which rod feels heavy, which nobody can feel on a screen                                            | Can wait  | [#379](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/379) |
 
 ## Not checked
 
@@ -37,3 +37,10 @@
 
 - None. Verdict after the recheck in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/216#issuecomment-8134360789).
 - 2026-12-28: `course.json` now names two people who use what the course teaches. Both fit the course, and nothing else has changed.
+- 2026-12-29: recheck of everything added since the first review. Reviewer: [Review health, energy and economics courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author.
+  - What was checked: the clock scene in "How long did it take?", the lab "Inside a clock", the clock task in the test, the new last step of "Change the unit" and the two new sources. No fault was found.
+  - The numbers are right: 60 ticks are 1 minute, 30 are half a minute, 15 are a quarter, and the minute hand needs an hour to go around.
+  - The whole course was played again in 3D, and in flat view with the keyboard only. All three labs and the task were finished. The clock scene was looked at in 3D.
+  - Both new sources back what the course says about the clock. See the [review of the model](models/pendulum-clock.md). The other sources were not opened again, because nothing that cites them changed.
+- 2026-12-29: The test now needs at least one right answer in each skill. New: a question with two right answers on 2 meters. “Think about it” now shows a model answer in several lessons. Every lesson and the test were played to the end in 3D, and in flat view with the keyboard. The labs did not change. Every new number and answer was worked out again. Rechecked by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/216#issuecomment-8174176568).
+- 2026-12-29: Rechecked after [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person. Changed: the lab “Weigh and pour”, and the list of standards. 4.NBT.A.3 is gone from the list, and `big-numbers` teaches it. The beaker now has to stay on the scale. Tried in the flat view: when the beaker is taken off after its step, the lab says that something is gone from the scale, and it ends once the beaker is back. Each changed lab was played to the end in 3D, and in flat view with the keyboard. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/216#issuecomment-8180503524).

@@ -1,0 +1,321 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-step-after-the-other",
+  "title": "One step after the other",
+  "summary": "Follow the start of a furnace, and see where the fumes go.",
+  "skills": ["practical.heating.furnace"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A hum, and nothing more",
+      "body": "It is five in the morning, and the house is cold. You hear a hum, a click and a soft “whoosh”. Then warm air comes. But today there is only the hum. The furnace has stopped in the middle of its start. *Where* it stopped tells you a lot."
+    },
+    {
+      "id": "simulation",
+      "type": "text",
+      "title": "Before you start",
+      "body": "This simulation teaches ideas, steps and safety. It does not replace hands-on training with a qualified teacher.\n\n**Gas and fumes can kill.** Do not open the gas side of a furnace because you took this course. A licensed person does this work, and you may learn it beside one.",
+      "sources": ["co-basics", "smell"]
+    },
+    {
+      "id": "two-ways",
+      "type": "image",
+      "title": "Two kinds of air",
+      "image": {
+        "src": "media/two-ways.svg",
+        "alt": "A metal box with red arrows inside, marked fumes, and a vent open at the top. Blue arrows of house air come from below and touch the box only from outside."
+      },
+      "body": "A gas furnace burns gas to warm air. But the fire makes **fumes**, and nobody may breathe them.\n\nSo there is a wall of metal between them, the **heat exchanger**. The fumes run inside. The air of the house blows around the outside. The heat goes through the metal. The fumes do not.",
+      "sources": ["works"]
+    },
+    {
+      "id": "draft",
+      "type": "scene",
+      "title": "First the draft",
+      "cue": "show",
+      "target": "gas-furnace",
+      "model": "gas-furnace",
+      "view": "cutaway",
+      "step": "draft",
+      "body": "The thermostat calls for heat. First a small fan starts. It cleans out the old fumes and pulls fresh air through. A **draft switch** feels this pull. If it does not close, nothing else happens.",
+      "sources": ["start", "steps"]
+    },
+    {
+      "id": "flame",
+      "type": "scene",
+      "title": "Then the flame",
+      "cue": "show",
+      "target": "gas-furnace",
+      "model": "gas-furnace",
+      "view": "cutaway",
+      "step": "flame",
+      "body": "Now the igniter glows orange. The gas valve opens, and blue flames run into the tube. A **flame sensor** has a few seconds to feel the flame. If it feels nothing, the gas valve closes again.",
+      "sources": ["start", "steps"]
+    },
+    {
+      "id": "air",
+      "type": "scene",
+      "title": "Last the big fan",
+      "cue": "show",
+      "target": "gas-furnace",
+      "model": "gas-furnace",
+      "view": "cutaway",
+      "step": "air",
+      "body": "The big fan waits until the metal is hot. Then it blows the air of the house around it, and on into the ducts.",
+      "sources": ["start", "steps"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Each step waits",
+      "body": "Why this order? Think what could go wrong. Gas without a flame could fill the furnace. A flame without a draft would send its fumes into the house. So each step has to prove itself before the next one may start.",
+      "sources": ["works", "start"]
+    },
+    {
+      "id": "filter",
+      "type": "scene",
+      "title": "When the filter is full",
+      "cue": "show",
+      "target": "gas-furnace",
+      "model": "gas-furnace",
+      "view": "cutaway",
+      "step": "filter",
+      "body": "A filter full of dust lets little air through. The metal gets too hot. Then a **heat switch** opens, and the flame goes out. The big fan may go on running.",
+      "sources": ["start", "limit"]
+    },
+    {
+      "id": "table",
+      "type": "text",
+      "title": "Where did it stop?",
+      "body": "So the place where it stops is a clue:\n\n- Only the small fan hums: look first at the end of the vent.\n- Flames for a few seconds, then out: look first at the flame sensor.\n- It heats, but switches off again and again: look first at the filter.\n\nThese are common causes, not proofs. Other parts can fail, too.\n\nNever bridge a switch that stopped the furnace. It did its work. Find out *why* it opened.",
+      "sources": ["start", "steps"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A furnace hums, glows and lights. After six seconds the flames go out. This happens three times. Then it waits. What has worked, and what comes next to check?",
+      "work": [
+        "The small fan ran, and the draft switch closed. Otherwise there would be no gas.",
+        "The igniter glowed, and the gas valve opened. Otherwise there would be no flame.",
+        "The next step is the flame sensor."
+      ],
+      "answer": "All steps up to the flame have worked. The flame sensor did not tell the board about the flame. It sits on the gas side, so a licensed person checks it.",
+      "sources": ["start", "steps"]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "Read the clues",
+      "item": {
+        "id": "no-glow",
+        "type": "choice",
+        "skills": ["practical.heating.furnace"],
+        "prompt": "You hear the small fan, and see the igniter glow. No gas lights. Which part has surely done its work?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the gas valve",
+            "feedback": "You do not know this. It may be closed."
+          },
+          {
+            "id": "b",
+            "text": "the draft switch"
+          },
+          {
+            "id": "c",
+            "text": "the heat exchanger",
+            "feedback": "It has not had a turn yet."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What has to happen before the glow?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The board waits for the draft switch. Only then does the igniter glow.",
+        "difficulty": 2.0,
+        "sources": ["start"]
+      },
+      "others": [
+        {
+          "id": "fan-last",
+          "type": "choice",
+          "skills": ["practical.heating.furnace"],
+          "prompt": "Why does the big fan start last?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The air would be cold."
+            },
+            {
+              "id": "b",
+              "text": "The small fan needs all the power.",
+              "feedback": "They can run together."
+            },
+            {
+              "id": "c",
+              "text": "The gas would blow out of the pipe.",
+              "feedback": "House air never touches the gas."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What would you feel at the duct?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The metal has to get hot first.",
+          "difficulty": 1.5,
+          "sources": ["steps"]
+        },
+        {
+          "id": "ten-minutes",
+          "type": "choice",
+          "skills": ["practical.heating.furnace"],
+          "prompt": "A furnace heats well for ten minutes. Then the flames go out, and the big fan runs on. Later it starts again. What do you check first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the end of the vent",
+              "feedback": "A blocked vent most often stops it at the start."
+            },
+            {
+              "id": "b",
+              "text": "the flame sensor",
+              "feedback": "It would stop after seconds."
+            },
+            {
+              "id": "c",
+              "text": "the filter"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What gets slowly worse while it runs?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It gets too hot after a while, because too little air comes through.",
+          "difficulty": 2.5,
+          "sources": ["start"]
+        }
+      ]
+    },
+    {
+      "id": "try-wall",
+      "type": "check",
+      "title": "The wall and the guards",
+      "item": {
+        "id": "smell-wall",
+        "type": "choice",
+        "skills": ["practical.heating.furnace"],
+        "prompt": "What do the fumes do in a sound furnace?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They warm the rooms.",
+            "feedback": "Only their heat does."
+          },
+          {
+            "id": "b",
+            "text": "They leave through the vent."
+          },
+          {
+            "id": "c",
+            "text": "They go through the filter.",
+            "feedback": "The filter is for the air of the house."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where does the small fan push them?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The metal wall keeps them apart from the air of the house.",
+        "difficulty": 1.5,
+        "sources": ["works"]
+      },
+      "others": [
+        {
+          "id": "crack",
+          "type": "choice",
+          "skills": ["practical.heating.furnace"],
+          "prompt": "A technician finds a crack in the heat exchanger. The rooms are still warm. Why may the furnace not go on running?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Fumes can get into the house air."
+            },
+            {
+              "id": "b",
+              "text": "The gas bill gets too high.",
+              "feedback": "This is not the main danger."
+            },
+            {
+              "id": "c",
+              "text": "The filter would get dirty faster.",
+              "feedback": "It has nothing to do with the crack."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does this wall keep apart?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The wall between fumes and house air is broken.",
+          "difficulty": 2.0,
+          "sources": ["works"]
+        },
+        {
+          "id": "bridge",
+          "type": "choice",
+          "skills": ["practical.heating.furnace"],
+          "prompt": "The draft switch keeps a furnace off. A helper joins its two wires, and the furnace runs. What has the helper done?",
+          "options": [
+            {
+              "id": "a",
+              "text": "repaired the furnace",
+              "feedback": "The reason is still there."
+            },
+            {
+              "id": "b",
+              "text": "saved energy",
+              "feedback": "Nothing was saved."
+            },
+            {
+              "id": "c",
+              "text": "taken away a guard"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What did the switch feel?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The furnace may now burn with a blocked vent.",
+          "difficulty": 2.5,
+          "sources": ["start"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Fumes belong outside. In “The gas that nobody smells”, you find out what happens when they stay in."
+    }
+  ]
+}

@@ -1,0 +1,1049 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "maintenance-check",
+  "minutes": 45,
+  "title": "Show what you can do",
+  "summary": "Eighteen questions about faults, parts and plans, and two tasks with your hands.",
+  "passScore": 0.7,
+  "parts": [
+    {
+      "id": "method",
+      "title": "Finding the fault",
+      "domains": ["practical.machine-care.fault-method"],
+      "floor": 0.3
+    },
+    {
+      "id": "machine-parts",
+      "title": "Bearings, belts and seals",
+      "domains": ["practical.machine-care.bearings-belts-seals"],
+      "floor": 0.3
+    },
+    {
+      "id": "records",
+      "title": "Plans and records",
+      "domains": ["practical.machine-care.plan-and-record"],
+      "floor": 0.3
+    }
+  ],
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-say",
+      "type": "choice",
+      "skills": ["practical.machine-care.fault-method"],
+      "prompt": "Which one is a clear report?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“The oven is weird today.”",
+          "feedback": "What does it do?"
+        },
+        {
+          "id": "b",
+          "text": "“Somebody has to repair the oven soon, or we cannot work.”",
+          "feedback": "What is wrong with it?"
+        },
+        {
+          "id": "c",
+          "text": "“Oven 1 stays at 300 °F. It should reach 425.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look for three parts.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says which machine, what it does and what it should do.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-sign",
+      "type": "choice",
+      "skills": ["practical.machine-care.fault-method"],
+      "prompt": "A warehouse truck leaves a wet trail. A hose has a crack. What is the wet trail?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the sign"
+        },
+        {
+          "id": "b",
+          "text": "the cause",
+          "feedback": "The crack makes the trail."
+        },
+        {
+          "id": "c",
+          "text": "the proof of the repair",
+          "feedback": "Nothing has been repaired."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do people notice?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is what people notice. The crack is the cause.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-list",
+      "type": "choice",
+      "skills": ["practical.machine-care.fault-method"],
+      "prompt": "Three causes are possible. Loose plug: 4 of 10 cases, 1 minute to look. Bad switch: 5 of 10 cases, 30 minutes. Bad motor: 1 of 10 cases, 90 minutes. Where do you look first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "at the switch, because it is the most common",
+          "feedback": "It takes 30 times as long as the plug."
+        },
+        {
+          "id": "b",
+          "text": "at the plug, because it is quick and common"
+        },
+        {
+          "id": "c",
+          "text": "at the motor, because it costs the most",
+          "feedback": "The price does not make it likely."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Quick and likely first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One minute can settle 4 of 10 cases. After that, the switch is next.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-half",
+      "type": "choice",
+      "skills": ["practical.machine-care.fault-method"],
+      "prompt": "Water goes through a filter, a pump, a valve and a nozzle, in this order. Nothing comes out. Between pump and valve, the pressure is good. Where is the fault?",
+      "options": [
+        {
+          "id": "a",
+          "text": "at the valve or the nozzle"
+        },
+        {
+          "id": "b",
+          "text": "at the filter or the pump",
+          "feedback": "They bring good pressure."
+        },
+        {
+          "id": "c",
+          "text": "nowhere, because the pressure is good",
+          "feedback": "Nothing comes out."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which half is good?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Up to the middle, all is good. So the fault lies behind it.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-one",
+      "type": "choice",
+      "skills": ["practical.machine-care.fault-method"],
+      "prompt": "You changed a sensor and a cable at the same time. The machine runs. Why put the old sensor back and test again?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to save the new one for the next repair",
+          "feedback": "This is not the main point."
+        },
+        {
+          "id": "b",
+          "text": "because old sensors are better",
+          "feedback": "There is no reason to think so."
+        },
+        {
+          "id": "c",
+          "text": "to learn which of the two was bad"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do you not know yet?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With two changes, you do not know the cause. A test with only one change shows it.",
+      "difficulty": 3.4,
+      "sources": ["maintainx"]
+    },
+    {
+      "id": "check-start",
+      "type": "choice",
+      "skills": ["practical.machine-care.fault-method"],
+      "prompt": "A machine is switched off, with your lock and tag on. Before you reach in, you press the start button. Nothing moves. What comes next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Put the start button back to off."
+        },
+        {
+          "id": "b",
+          "text": "Take the lock off, because it is safe now.",
+          "feedback": "The lock is what makes it safe."
+        },
+        {
+          "id": "c",
+          "text": "Let a helper hold the button down.",
+          "feedback": "Then it would start when the power comes back."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happens when the power comes back?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If the button stayed on, the machine could start as soon as the power comes back.",
+      "difficulty": 3.4,
+      "sources": ["cfr-147a"]
+    },
+    {
+      "id": "check-ratio",
+      "type": "numeric",
+      "skills": ["practical.machine-care.bearings-belts-seals"],
+      "prompt": "A small wheel has 20 teeth, and the large wheel that it drives has 100. How many times does the small wheel turn while the large one turns once?",
+      "answer": 5,
+      "unit": "times",
+      "hints": [
+        {
+          "text": "Compare the teeth.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "100 ÷ 20 = 5 times.",
+      "difficulty": 2.4,
+      "sources": ["wiki-gear"],
+      "mistakes": [
+        {
+          "answer": 80,
+          "feedback": "Divide, do not subtract."
+        },
+        {
+          "answer": 0.2,
+          "feedback": "The small wheel turns more often."
+        }
+      ]
+    },
+    {
+      "id": "check-oil",
+      "type": "choice",
+      "skills": ["practical.machine-care.bearings-belts-seals"],
+      "prompt": "Somebody fills a gearbox to the top, “so that it lasts longer”. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It runs cooler and more quietly.",
+          "feedback": "The wheels have to beat through all that oil."
+        },
+        {
+          "id": "b",
+          "text": "The oil foams, gets hot, and can leak."
+        },
+        {
+          "id": "c",
+          "text": "Nothing, because more oil never hurts.",
+          "feedback": "There is a right level."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do the wheels do to the oil?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Too much oil is as wrong as too little.",
+      "difficulty": 2.4,
+      "sources": ["oil-level", "sew-table"]
+    },
+    {
+      "id": "check-deflect",
+      "type": "numeric",
+      "skills": ["practical.machine-care.bearings-belts-seals"],
+      "prompt": "The shafts of a belt drive are 40 inches apart. By how many inches should the belt give way?",
+      "answer": 0.625,
+      "unit": "in",
+      "hints": [
+        {
+          "text": "Divide the span by 64.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "40 ÷ 64 = 0.625, or 5/8 inch.",
+      "difficulty": 2.9,
+      "sources": ["belts"],
+      "mistakes": [
+        {
+          "answer": 1.6,
+          "feedback": "Divide 40 by 64, not the other way around."
+        }
+      ],
+      "tolerance": 0.005
+    },
+    {
+      "id": "check-set",
+      "type": "choice",
+      "skills": ["practical.machine-care.bearings-belts-seals"],
+      "prompt": "A drive has three belts side by side. One of them is torn. What do you change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "only the torn one",
+          "feedback": "The two old ones have stretched."
+        },
+        {
+          "id": "b",
+          "text": "the torn one and the one beside it",
+          "feedback": "The third one has stretched, too."
+        },
+        {
+          "id": "c",
+          "text": "all three"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What has happened to the old belts?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Old belts are longer. The new one would carry most of the load, and fail soon.",
+      "difficulty": 2.9,
+      "sources": ["belts"]
+    },
+    {
+      "id": "check-heat",
+      "type": "choice",
+      "skills": ["practical.machine-care.bearings-belts-seals"],
+      "prompt": "Four bearings do the same work. On Monday they show 128, 131, 127 and 164 °F. A month ago, all were near 130. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing. The mean is only about 138 °F.",
+          "feedback": "The mean hides the one that matters."
+        },
+        {
+          "id": "b",
+          "text": "Look at the fourth one soon, and plan a new bearing."
+        },
+        {
+          "id": "c",
+          "text": "Change all four at once.",
+          "feedback": "Three of them have not changed."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one has changed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One bearing has changed, and the others have not. Look for its cause while there is still time.",
+      "difficulty": 3.4,
+      "sources": ["hot"]
+    },
+    {
+      "id": "check-chips",
+      "type": "choice",
+      "skills": ["practical.machine-care.bearings-belts-seals"],
+      "prompt": "At an oil change, the magnet holds steel chips. The gearbox still runs quietly. What is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Do not run it on. Find out where they come from."
+        },
+        {
+          "id": "b",
+          "text": "Wipe the magnet, fill in new oil, and let it go on.",
+          "feedback": "The chips are pieces of a wheel or a bearing."
+        },
+        {
+          "id": "c",
+          "text": "Leave them on, so that no new ones fit.",
+          "feedback": "They tell you something."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Paste or chips?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Chips that you can pick up are broken pieces. The noise may come later than the chips.",
+      "difficulty": 3.4,
+      "sources": ["cat"]
+    },
+    {
+      "id": "check-way",
+      "type": "choice",
+      "skills": ["practical.machine-care.plan-and-record"],
+      "prompt": "A filter is changed on the first Monday of each month, dirty or not. Which kind of care is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "run it until it breaks",
+          "feedback": "It is changed before that."
+        },
+        {
+          "id": "b",
+          "text": "care by signs",
+          "feedback": "Nobody looks at how dirty it is."
+        },
+        {
+          "id": "c",
+          "text": "care by the clock"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What decides?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The date decides, and not the state of the filter.",
+      "difficulty": 2.7,
+      "sources": ["pnnl"]
+    },
+    {
+      "id": "check-due",
+      "type": "numeric",
+      "skills": ["practical.machine-care.plan-and-record"],
+      "prompt": "Oil is due after 2,500 hours or 26 weeks, whichever comes first. A machine runs 100 hours a week. After how many weeks is it due?",
+      "answer": 25,
+      "unit": "weeks",
+      "hints": [
+        {
+          "text": "Work out both.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2,500 ÷ 100 = 25 weeks. This is earlier than 26.",
+      "difficulty": 2.7,
+      "sources": ["automation"],
+      "mistakes": [
+        {
+          "answer": 26,
+          "feedback": "The hours come first."
+        }
+      ]
+    },
+    {
+      "id": "check-mtbf",
+      "type": "numeric",
+      "skills": ["practical.machine-care.plan-and-record"],
+      "prompt": "A packing machine runs 16 hours a day, 5 days a week, for 50 weeks. It fails 8 times. What is its mean time between failures, in hours?",
+      "answer": 500,
+      "unit": "hours",
+      "hints": [
+        {
+          "text": "First work out the hours.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "16 × 5 × 50 = 4,000 hours. 4,000 ÷ 8 = 500 hours.",
+      "difficulty": 3.2,
+      "sources": ["mtbf"],
+      "mistakes": [
+        {
+          "answer": 4000,
+          "feedback": "Now divide by the failures."
+        },
+        {
+          "answer": 31.25,
+          "feedback": "This is in days, or a part is missing."
+        }
+      ]
+    },
+    {
+      "id": "check-record",
+      "type": "choice",
+      "skills": ["practical.machine-care.plan-and-record"],
+      "prompt": "“June 6, conveyor 4: oil at the slow shaft. New seal. 4 hours. Ran empty for 5 minutes.” What is the weak point of this record?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No cause, and the test run proves little."
+        },
+        {
+          "id": "b",
+          "text": "No date and no machine.",
+          "feedback": "Both are there."
+        },
+        {
+          "id": "c",
+          "text": "It is far too long.",
+          "feedback": "It is only one line."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the next person need?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Why did the seal leak? And an empty run of 5 minutes does not show that it stays dry.",
+      "difficulty": 3.2,
+      "sources": ["record"]
+    },
+    {
+      "id": "check-again",
+      "type": "choice",
+      "skills": ["practical.machine-care.plan-and-record"],
+      "prompt": "In a year, a pump got five new bearings. Each one failed after about two months. What is the best next step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Order ten bearings, so that there is always one.",
+          "feedback": "Then you pay for the same fault again."
+        },
+        {
+          "id": "b",
+          "text": "Change the bearing every single month from now on, just to be safe.",
+          "feedback": "This only hides the cause."
+        },
+        {
+          "id": "c",
+          "text": "Find out what kills them: dirt, load, oil or fitting."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Is the bearing the cause?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A repair that comes back did not meet the cause. Look at what the five cases have in common.",
+      "difficulty": 3.7,
+      "sources": ["whys", "timken"]
+    },
+    {
+      "id": "check-care",
+      "type": "choice",
+      "skills": ["practical.machine-care.plan-and-record"],
+      "prompt": "Two machines cost the same. Machine A failed twice this year, and each time somebody could have been hurt. Machine B failed ten times, for five minutes each. Which one comes first in your plan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "B, because it failed more often",
+          "feedback": "Fifty minutes in all, and nobody was in danger."
+        },
+        {
+          "id": "b",
+          "text": "A, because people are in danger"
+        },
+        {
+          "id": "c",
+          "text": "Both the same, because they cost the same",
+          "feedback": "The price does not decide."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens when each one fails?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Safety comes first. Then come work and money.",
+      "difficulty": 3.7,
+      "sources": ["pnnl-order"]
+    },
+    {
+      "id": "check-bearing-task",
+      "type": "task",
+      "skills": ["practical.machine-care.fault-method", "practical.machine-care.bearings-belts-seals"],
+      "prompt": "Find the bad part of a conveyor, change it safely, and prove your repair. There are no hints.",
+      "explanation": "The speed is right, so the belt is good. The bearing is at 210 °F instead of 130, and the motor takes 7.6 A instead of 6.4. With a new bearing, both numbers go back.",
+      "difficulty": 2.9,
+      "points": 10,
+      "sources": ["cfr-147", "cfr-147a", "cfr-333"],
+      "goal": "*The report:* “Conveyor 4 growls.” On a good day, it runs at 100 feet a minute, its bearing is at 130 °F, and the motor takes 6.4 A.\n\nLook at its speed, and measure the heat of the bearing and the current. Then lock it out: glasses, stop, power, lock, start button, meter. Try the meter before and after. Look if it is safe to work. Open the guard, change the bad part, and go back in the right order. Last, prove your repair: see that the speed is right, and measure the heat.\n\nTo pass, change the bad part. Before you reach in, your lock is on, the start button is tried, and the meter shows that the wires are dead.\n\n*Here it is simpler than in life.* The test points are in the door, and one lock stands for all energy. The heat shows at once. In life, run the machine under its normal load for an hour or more before you measure. You also tell everybody before you stop it and before you start it, and see that all are clear. Only a qualified person tests for voltage. A new bearing goes in at once here. In life, the motor is taken apart for this. A part at 210 °F burns you, so wait until it has cooled before you touch it.",
+      "materials": [
+        {
+          "id": "conveyor",
+          "name": "Conveyor",
+          "equipment": "conveyor-motor",
+          "values": {
+            "bad-bearing": 1,
+            "running": 1
+          }
+        },
+        {
+          "id": "glasses",
+          "name": "Safety glasses",
+          "equipment": "safety-glasses"
+        },
+        {
+          "id": "lock",
+          "name": "Personal lock and tag",
+          "equipment": "personal-lock"
+        },
+        {
+          "id": "meter",
+          "name": "Meter",
+          "equipment": "multimeter"
+        },
+        {
+          "id": "prover",
+          "name": "Proving unit",
+          "equipment": "proving-unit"
+        },
+        {
+          "id": "heat-gun",
+          "name": "Heat meter",
+          "equipment": "infrared-thermometer"
+        },
+        {
+          "id": "clamp",
+          "name": "Clamp meter",
+          "equipment": "clamp-meter"
+        },
+        {
+          "id": "bearing",
+          "name": "New bearing",
+          "equipment": "motor-bearing"
+        },
+        {
+          "id": "belt",
+          "name": "New belt",
+          "equipment": "drive-belt"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-look",
+          "title": "Look and measure",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-speed",
+              "instruction": "See how fast it is.",
+              "action": "inspect",
+              "target": "conveyor",
+              "check": {
+                "type": "range",
+                "property": "belt-speed",
+                "min": 100,
+                "max": 100,
+                "unit": "ft/min"
+              },
+              "feedback": "Look while it runs."
+            },
+            {
+              "id": "t-heat",
+              "instruction": "Measure the bearing.",
+              "action": "measure",
+              "target": "conveyor",
+              "with": "heat-gun",
+              "check": {
+                "type": "range",
+                "property": "bearing",
+                "min": 210,
+                "max": 210,
+                "unit": "°F"
+              },
+              "feedback": "Measure while it runs."
+            },
+            {
+              "id": "t-current",
+              "instruction": "Measure the current.",
+              "action": "measure",
+              "target": "conveyor",
+              "with": "clamp",
+              "check": {
+                "type": "range",
+                "property": "current",
+                "min": 7.2,
+                "max": 8,
+                "unit": "A"
+              },
+              "feedback": "Measure while it runs."
+            }
+          ]
+        },
+        {
+          "id": "t-lock",
+          "title": "Make it safe",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-glasses",
+              "instruction": "Protect your eyes.",
+              "action": "wear",
+              "target": "glasses",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-stop",
+              "instruction": "Stop the conveyor.",
+              "action": "switch-off",
+              "target": "conveyor",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-power",
+              "instruction": "Cut the power with the disconnect switch.",
+              "action": "set",
+              "target": "conveyor",
+              "check": {
+                "type": "equals",
+                "property": "disconnect",
+                "value": "off"
+              },
+              "feedback": "The disconnect switch has to be off."
+            },
+            {
+              "id": "t-lock",
+              "instruction": "Make sure that nobody can switch it on.",
+              "action": "place",
+              "target": "lock",
+              "to": "conveyor",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-try",
+              "instruction": "Try if it is really off.",
+              "action": "switch-on",
+              "target": "conveyor",
+              "check": {
+                "type": "equals",
+                "property": "tried",
+                "value": true
+              },
+              "feedback": "The switch has to be off and locked first."
+            },
+            {
+              "id": "t-still",
+              "instruction": "Look closely if anything moved.",
+              "action": "inspect",
+              "target": "conveyor",
+              "check": {
+                "type": "equals",
+                "property": "tried",
+                "value": true
+              },
+              "feedback": "Press the start button first."
+            },
+            {
+              "id": "t-meter-works",
+              "instruction": "Try your meter on the proving unit.",
+              "action": "measure",
+              "target": "prover",
+              "with": "meter",
+              "check": {
+                "type": "equals",
+                "property": "voltage",
+                "value": 240
+              },
+              "feedback": "It should show 240 volts."
+            },
+            {
+              "id": "t-dead",
+              "instruction": "Test that the wires are dead.",
+              "action": "measure",
+              "target": "conveyor",
+              "with": "meter",
+              "check": {
+                "type": "equals",
+                "property": "voltage-ab",
+                "value": 0
+              },
+              "feedback": "It should show 0 volts."
+            },
+            {
+              "id": "t-meter-again",
+              "instruction": "Try your meter once more.",
+              "action": "measure",
+              "target": "prover",
+              "with": "meter",
+              "check": {
+                "type": "equals",
+                "property": "voltage",
+                "value": 240
+              },
+              "feedback": "It should show 240 volts."
+            },
+            {
+              "id": "t-safe",
+              "instruction": "Look closely: is it safe to work?",
+              "action": "inspect",
+              "target": "conveyor",
+              "check": {
+                "type": "equals",
+                "property": "safe-to-work",
+                "value": true
+              },
+              "feedback": "Something is missing: the switch, the lock or the test."
+            }
+          ]
+        },
+        {
+          "id": "t-repair",
+          "title": "Repair and prove",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-open",
+              "instruction": "Open the guard.",
+              "action": "set",
+              "target": "conveyor",
+              "check": {
+                "type": "equals",
+                "property": "cover",
+                "value": "open"
+              },
+              "feedback": "The guard is still closed."
+            },
+            {
+              "id": "t-change",
+              "instruction": "Change the bad part.",
+              "action": "place",
+              "target": "bearing",
+              "to": "conveyor",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which number was wrong?",
+              "stays": true,
+              "critical": true
+            },
+            {
+              "id": "t-close",
+              "instruction": "Close the guard and the door.",
+              "action": "set",
+              "target": "conveyor",
+              "check": {
+                "type": "equals",
+                "property": "cover",
+                "value": "closed"
+              },
+              "feedback": "The guard is still open."
+            },
+            {
+              "id": "t-unlock",
+              "instruction": "Take off your lock.",
+              "action": "pick-up",
+              "target": "lock",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-power-on",
+              "instruction": "Switch the power on again.",
+              "action": "set",
+              "target": "conveyor",
+              "check": {
+                "type": "equals",
+                "property": "disconnect",
+                "value": "on"
+              },
+              "feedback": "The disconnect switch is still off."
+            },
+            {
+              "id": "t-start",
+              "instruction": "Start the conveyor.",
+              "action": "switch-on",
+              "target": "conveyor",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": true
+              },
+              "feedback": "It does not run yet."
+            },
+            {
+              "id": "t-full",
+              "instruction": "See that the speed is right.",
+              "action": "inspect",
+              "target": "conveyor",
+              "check": {
+                "type": "range",
+                "property": "belt-speed",
+                "min": 100,
+                "max": 100,
+                "unit": "ft/min"
+              },
+              "feedback": "It should run at 100 feet a minute. Look at the belt."
+            },
+            {
+              "id": "t-proof",
+              "instruction": "Prove that the bearing is good.",
+              "action": "measure",
+              "target": "conveyor",
+              "with": "heat-gun",
+              "check": {
+                "type": "range",
+                "property": "bearing",
+                "min": 130,
+                "max": 130,
+                "unit": "°F"
+              },
+              "feedback": "Measure while it runs."
+            }
+          ]
+        }
+      ],
+      "hazards": [
+        {
+          "id": "no-lock-1",
+          "name": "Reaching in without your own lock",
+          "severity": "danger",
+          "critical": true,
+          "teaching": "Anybody could switch the power on while your hand is inside. Put on your own lock and tag before you change a part.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-lock",
+            "before": "t-change"
+          },
+          "sources": ["cfr-147", "cfr-147a"]
+        },
+        {
+          "id": "not-tried-1",
+          "name": "Reaching in without trying the start button",
+          "severity": "danger",
+          "critical": true,
+          "teaching": "Perhaps you switched off the wrong machine. Press start before you reach in. If nothing moves, you know that it is the right one.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-still",
+            "before": "t-change"
+          },
+          "sources": ["cfr-147a"]
+        },
+        {
+          "id": "not-tested-1",
+          "name": "Reaching in without a test",
+          "severity": "danger",
+          "critical": true,
+          "teaching": "A switch can fail, and still look as if it is off. Test with a meter that the wires are dead before you change a part.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-dead",
+            "before": "t-change"
+          },
+          "sources": ["cfr-333"]
+        },
+        {
+          "id": "meter-not-tried-1",
+          "name": "Trusting a meter that you did not try",
+          "severity": "caution",
+          "teaching": "A broken meter shows 0 at a live wire, too. Try it on the proving unit right before you use it.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-meter-works",
+            "before": "t-dead"
+          },
+          "sources": ["cfr-333"]
+        }
+      ]
+    },
+    {
+      "id": "check-model-task",
+      "type": "task",
+      "skills": ["practical.machine-care.bearings-belts-seals"],
+      "prompt": "Show the signs of a worn bearing in a gearbox, with no hints.",
+      "explanation": "Pits in the track make noise and heat. The bits that break out stick to the magnet of the drain plug.",
+      "difficulty": 2.9,
+      "points": 3,
+      "sources": ["nsk", "cat"],
+      "goal": "Set the view of the model to cut open. Then set the step in which a bearing wears out. Look closely at the place where bits of steel are caught, and last at the place that they come from.",
+      "materials": [
+        {
+          "id": "show",
+          "name": "Gearbox",
+          "equipment": "study-model",
+          "model": "gear-reducer"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-wear",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "p-view",
+              "instruction": "Set the view to cut open.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of the settings."
+            },
+            {
+              "id": "p-worn",
+              "instruction": "Set the step in which a bearing wears out.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "In which step does the box grind?"
+            },
+            {
+              "id": "p-plug",
+              "instruction": "Look closely at the place that catches bits of steel.",
+              "action": "inspect",
+              "target": "show-drain-plug",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "What pulls steel?",
+              "find": true
+            },
+            {
+              "id": "p-pits",
+              "instruction": "Look closely at the place that they come from.",
+              "action": "inspect",
+              "target": "show-pits",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Where have pieces broken out?",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

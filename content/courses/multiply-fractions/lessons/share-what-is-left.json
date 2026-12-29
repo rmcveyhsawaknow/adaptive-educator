@@ -3,9 +3,9 @@
   "id": "share-what-is-left",
   "title": "Share it all",
   "summary": "A fraction is a division.",
-  "skills": ["math.fractions.as-division"],
+  "skills": ["math.fractions.as-division", "math.data.line-plots"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 12,
   "steps": [
     {
       "id": "recall",
@@ -15,12 +15,12 @@
         "id": "recall-ribbons",
         "type": "numeric",
         "skills": ["math.data.line-plots"],
-        "prompt": "Look at the ribbons. How many feet long are the two ribbons of $2\\frac{1}{4}$ feet, end to end? Type a number such as 3.5.",
+        "prompt": "Look at the ribbons. How many feet long are the two ribbons of $2\\frac{1}{4}$ feet, end to end? Type a fraction, or a mixed number with a space after the whole number.",
         "image": {
           "src": "media/ribbons.svg",
           "alt": "A line plot of ribbon length in feet. 2: 1 mark. 2 and 1 fourth: 2 marks. 2 and 1 half: 3 marks. 2 and 3 fourths: 1 mark. 3: none."
         },
-        "answer": 4.5,
+        "answer": "9/2",
         "hints": [
           {
             "text": "Add the whole feet first. Then add the fourths.",
@@ -31,11 +31,11 @@
         "difficulty": -0.6,
         "mistakes": [
           {
-            "answer": 4.25,
+            "answer": "17/4",
             "feedback": "You added only one of the fourths."
           },
           {
-            "answer": 2.25,
+            "answer": "9/4",
             "feedback": "That is one ribbon. There are two."
           }
         ]
@@ -174,6 +174,101 @@
           ],
           "explanation": "23 ÷ 4 = $\\frac{23}{4}$ = $5\\frac{3}{4}$. That is between 5 and 6 feet.",
           "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "even-out",
+      "type": "text",
+      "title": "Share it out evenly",
+      "body": "A line plot can show who has how much. What if all had the same? Say a line plot of juice in 3 glasses has 2 marks at $\\frac{1}{4}$ of a quart and 1 mark at $\\frac{1}{2}$. So two glasses hold $\\frac{1}{4}$ each.\n\nPour all of it into a pitcher: $\\frac{1}{4}$ + $\\frac{1}{4}$ + $\\frac{1}{2}$ = 1 quart. Now fill the 3 glasses again, the same in each: 1 ÷ 3 = $\\frac{1}{3}$. Each glass gets $\\frac{1}{3}$ of a quart."
+    },
+    {
+      "id": "try-even-out",
+      "type": "check",
+      "item": {
+        "id": "even-buckets",
+        "type": "numeric",
+        "skills": ["math.data.line-plots"],
+        "prompt": "Each X is one bucket of water. All the water is shared out so that each bucket has the same. How many gallons are in each one? Type a fraction.",
+        "image": {
+          "src": "media/water-buckets.svg",
+          "alt": "A line plot of water in buckets, in gallons. 0: none. 1 fourth: none. 1 half: 2 marks. 3 fourths: none. 1: 2 marks."
+        },
+        "answer": "3/4",
+        "hints": [
+          {
+            "text": "How much water is there in all? How many buckets share it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 × $\\frac{1}{2}$ = 1 and 2 × 1 = 2. That is 3 gallons in all. 3 ÷ 4 = $\\frac{3}{4}$.",
+        "difficulty": 0.1,
+        "mistakes": [
+          {
+            "answer": "3/1",
+            "feedback": "That is all the water. Now share it among 4 buckets."
+          },
+          {
+            "answer": "3/2",
+            "feedback": "You added only $\\frac{1}{2}$ and 1. There are 2 buckets of each."
+          },
+          {
+            "answer": "3/8",
+            "feedback": "You shared $\\frac{1}{2}$ + 1 among 4. But there are 2 buckets of each."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "even-cups",
+          "type": "numeric",
+          "skills": ["math.data.line-plots"],
+          "prompt": "A line plot of the milk in 2 cups has one mark at $\\frac{1}{4}$ of a quart and one at $\\frac{3}{4}$. The milk is shared out so that both cups have the same. How many quarts are in each one? Type a fraction.",
+          "answer": "1/2",
+          "hints": [
+            {
+              "text": "How much milk is there in all? How many cups share it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$\\frac{1}{4}$ + $\\frac{3}{4}$ = 1 quart. 1 ÷ 2 = $\\frac{1}{2}$.",
+          "difficulty": -0.4,
+          "mistakes": [
+            {
+              "answer": "1/1",
+              "feedback": "That is all the milk. Now share it between 2 cups."
+            }
+          ]
+        },
+        {
+          "id": "even-bags",
+          "type": "numeric",
+          "skills": ["math.data.line-plots"],
+          "prompt": "A line plot of the rice in 6 bags has 4 marks at $\\frac{1}{4}$ of a pound and 2 marks at $\\frac{1}{2}$ of a pound. The rice is shared out so that each bag has the same. How many pounds are in each one? Type a fraction.",
+          "answer": "1/3",
+          "hints": [
+            {
+              "text": "Find the rice in each stack first. Then add, and share.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4 × $\\frac{1}{4}$ = 1 and 2 × $\\frac{1}{2}$ = 1. That is 2 pounds in all. 2 ÷ 6 = $\\frac{2}{6}$ = $\\frac{1}{3}$.",
+          "difficulty": 0.6,
+          "mistakes": [
+            {
+              "answer": "2/1",
+              "feedback": "That is all the rice. Now share it among 6 bags."
+            },
+            {
+              "answer": "3/4",
+              "feedback": "You added only $\\frac{1}{4}$ and $\\frac{1}{2}$. There are 4 bags of one kind and 2 of the other."
+            },
+            {
+              "answer": "1/8",
+              "feedback": "You shared $\\frac{1}{4}$ + $\\frac{1}{2}$ among 6. But there are 4 bags of one kind and 2 of the other."
+            }
+          ]
         }
       ]
     },

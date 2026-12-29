@@ -1,0 +1,272 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "finch-head",
+  "name": "Head of a ground finch",
+  "kind": "living",
+  "summary": "A medium ground finch from the Galápagos Islands. Watch how its beak and its muscles crack a hard seed.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the near half of the head"
+  },
+  "groups": [
+    {
+      "id": "beak",
+      "name": "The beak"
+    },
+    {
+      "id": "power",
+      "name": "Moves the beak"
+    },
+    {
+      "id": "head",
+      "name": "The rest of the head"
+    },
+    {
+      "id": "food",
+      "name": "Food"
+    }
+  ],
+  "parts": [
+    {
+      "id": "feathers",
+      "name": "Feathers and skin",
+      "about": "The dark cover of the head and neck.",
+      "layer": "shell",
+      "group": "head",
+      "sources": ["beaks"]
+    },
+    {
+      "id": "beak-horn",
+      "name": "Horn of the beak",
+      "about": "The dark, hard cover of both halves of the beak. It is made of the same stuff as your fingernails.",
+      "layer": "inside",
+      "group": "beak",
+      "sources": ["beaks"],
+      "cut": true
+    },
+    {
+      "id": "beak-bone",
+      "name": "Bone of the beak",
+      "about": "The pale bone inside the horn. It carries the load when the bird bites.",
+      "layer": "inside",
+      "group": "beak",
+      "sources": ["beaks"],
+      "cut": true
+    },
+    {
+      "id": "jaw",
+      "name": "Lower jaw and joint",
+      "about": "Two pale bars of bone, one on each side. Each ends in a round joint at the back.",
+      "layer": "inside",
+      "group": "beak",
+      "sources": ["anatomy"],
+      "cut": true
+    },
+    {
+      "id": "muscle",
+      "name": "Closing muscle",
+      "about": "Red muscles on both sides. They run from the skull to the lower jaw and pull it up.",
+      "layer": "inside",
+      "group": "power",
+      "sources": ["anatomy", "stress"],
+      "cut": true
+    },
+    {
+      "id": "skull",
+      "name": "Skull",
+      "about": "The thin bone around the brain. The closing muscles hold on to it.",
+      "layer": "inside",
+      "group": "head",
+      "sources": ["anatomy"],
+      "cut": true
+    },
+    {
+      "id": "brain",
+      "name": "Brain",
+      "about": "Pink, inside the skull.",
+      "layer": "inside",
+      "group": "head",
+      "sources": ["anatomy"],
+      "cut": true
+    },
+    {
+      "id": "eye",
+      "name": "Eyes",
+      "about": "One dark eye on each side.",
+      "layer": "shell",
+      "group": "head",
+      "sources": ["anatomy"]
+    },
+    {
+      "id": "tongue",
+      "name": "Tongue",
+      "about": "It lies on the lower beak. A bird turns and holds a seed with it.",
+      "layer": "inside",
+      "group": "head",
+      "sources": ["tongue"]
+    },
+    {
+      "id": "shell",
+      "name": "Shell of the seed",
+      "about": "Brown, hard and with sharp spines. It breaks into two halves.",
+      "layer": "inside",
+      "group": "food",
+      "sources": ["spines"]
+    },
+    {
+      "id": "kernel",
+      "name": "Soft part of the seed",
+      "about": "Pale yellow. This is the food in the shell.",
+      "layer": "inside",
+      "group": "food",
+      "sources": ["grants"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "closed",
+      "name": "Beak closed",
+      "body": "The beak is deep and short. The lower half hangs on two joints at the back.",
+      "parts": ["beak-horn", "beak-bone", "jaw"],
+      "at": 0,
+      "sources": ["anatomy"]
+    },
+    {
+      "id": "open",
+      "name": "Beak open",
+      "body": "The lower beak turns around its joints. The upper one lifts a little, too. A hard seed with spines comes in.",
+      "parts": ["beak-horn", "jaw", "shell", "muscle"],
+      "at": 0.25,
+      "sources": ["anatomy", "spines"]
+    },
+    {
+      "id": "hold",
+      "name": "The seed is held",
+      "body": "Both halves touch the seed. It lies twice as far from the joint as the place where the muscle pulls.",
+      "parts": ["beak-horn", "shell", "jaw", "muscle"],
+      "at": 0.4,
+      "sources": ["beaks"]
+    },
+    {
+      "id": "bite",
+      "name": "The bite",
+      "body": "The closing muscles get thick and pull. The force goes through the bone of the beak into the shell.",
+      "parts": ["muscle", "jaw", "beak-bone", "shell"],
+      "at": 0.57,
+      "sources": ["stress", "anatomy"]
+    },
+    {
+      "id": "crack",
+      "name": "The shell breaks",
+      "body": "The shell breaks in two. The soft food is free. A bird with a weaker bite would get nothing from this seed.",
+      "parts": ["shell", "kernel", "beak-horn"],
+      "at": 0.65,
+      "sources": ["grants"]
+    }
+  ],
+  "settings": [
+    {
+      "property": "pull",
+      "name": "pull of the muscles",
+      "unit": "N",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "value": 0
+    }
+  ],
+  "speed": {
+    "from": 0.06,
+    "to": 0.06
+  },
+  "readings": [
+    {
+      "property": "bite",
+      "name": "force on the seed",
+      "setting": "pull",
+      "unit": "N",
+      "from": 0,
+      "to": 40
+    }
+  ],
+  "facts": [
+    {
+      "text": "In one study, the bite of a medium ground finch was measured at about 27 newtons, and that of a small ground finch at about 5.",
+      "sources": ["stress"]
+    },
+    {
+      "text": "A large ground finch reaches about 65 newtons.",
+      "sources": ["beaks"]
+    }
+  ],
+  "simplifies": [
+    "The head is drawn about ten times as large as in life.",
+    "A finch has several closing muscles on each side, and some pull on the upper beak. Here there is one on each side.",
+    "The force follows a simple rule here: twice as far from the joint, half the force. That is only right for a muscle that pulls straight up. Here, as in life, it pulls at a slant, so less would reach the seed.",
+    "The setting changes only the numbers, not the picture.",
+    "The shape of the beak, the skull and the muscles is simplified. The windpipe, the bones of the neck, the ears and the nostrils are left out.",
+    "The seed stands for one with a hard, spiny shell. Real ones come as parts of a fruit and hold more than one kernel. Most have four spines. A finch turns such a seed until it finds a weak spot.",
+    "A bird holds and turns the seed with its tongue. Here the seed comes in by itself, and the food vanishes at the end.",
+    "The bone in the beak is drawn as one pale area.",
+    "The skin at the corners of the mouth is left out, so you can see in there.",
+    "The muscle runs through a bar of the skull here. In life, it passes beside it."
+  ],
+  "sources": [
+    {
+      "id": "beaks",
+      "title": "Is Beak Morphology in Darwin’s Finches Tuned to Loading Demands?",
+      "publisher": "PLOS ONE, copy at PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4466803/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["rhamphotheca"]
+    },
+    {
+      "id": "stress",
+      "title": "Mechanical stress, fracture risk and beak evolution in Darwin’s ground finches (Geospiza)",
+      "publisher": "Philosophical Transactions of the Royal Society B, copy at PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2830229/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["may thus allow for higher bite forces"]
+    },
+    {
+      "id": "grants",
+      "title": "Evolution of Character Displacement in Darwin’s Finches",
+      "publisher": "Science, 2006, copy at Texas A&M University",
+      "url": "https://eeb.tamu.edu/wp-content/uploads/sites/141/2015/01/Science-2006-Grant-224-6.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Tribulus cistoides"]
+    },
+    {
+      "id": "anatomy",
+      "title": "The head of the finch: the anatomy of the feeding system in two species of finches (Geospiza fortis and Padda oryzivora)",
+      "publisher": "Journal of Anatomy, copy at PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3237877/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["pivots about the frontonasal hinge"]
+    },
+    {
+      "id": "spines",
+      "title": "The role of spines in anthropogenic seed dispersal on the Galápagos Islands",
+      "publisher": "Ecology and Evolution, 2020, copy at PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7029089/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Mericarps are very hard and difficult to open"]
+    },
+    {
+      "id": "tongue",
+      "title": "Coordinated beak–tongue mechanics enable dexterous seed manipulation in songbirds",
+      "publisher": "eLife, reviewed preprint",
+      "url": "https://elifesciences.org/reviewed-preprints/111607",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["the tongue serves as the main tool for seed rotation"]
+    }
+  ]
+}

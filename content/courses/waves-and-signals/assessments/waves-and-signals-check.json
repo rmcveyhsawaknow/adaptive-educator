@@ -338,16 +338,16 @@
       "options": [
         {
           "id": "a",
-          "text": "only the red one"
+          "text": "the red stripe, and no other one"
         },
         {
           "id": "b",
-          "text": "the red and the green one",
+          "text": "the red and the green",
           "feedback": "The green stripe reflects green light."
         },
         {
           "id": "c",
-          "text": "the red and the white one",
+          "text": "the red and the white",
           "feedback": "White reflects every color, so it reflects the green light."
         }
       ],
@@ -431,7 +431,7 @@
       "options": [
         {
           "id": "a",
-          "text": "hard metal inside and out, with nothing in between",
+          "text": "hard metal inside, and hard metal outside",
           "feedback": "Metal reflects the sound, but the box itself would shake and ring."
         },
         {
@@ -440,7 +440,7 @@
         },
         {
           "id": "c",
-          "text": "one thin sheet of plastic that is easy to see through",
+          "text": "one thin sheet of clear plastic",
           "feedback": "Thin sheets let a lot of sound through."
         }
       ],
@@ -549,65 +549,38 @@
     },
     {
       "id": "check-analog",
-      "type": "choice",
+      "type": "multi",
       "skills": ["science.waves.digital-signals"],
-      "prompt": "Which of these is an *analog* signal?",
+      "prompt": "Which of these are *digital* signals? Pick every right answer.",
       "options": [
         {
           "id": "a",
-          "text": "a file with 0s and 1s",
-          "feedback": "It has only two levels."
+          "text": "a file with 0s and 1s"
         },
         {
           "id": "b",
-          "text": "a line that follows a voice smoothly"
+          "text": "a line that follows a voice smoothly",
+          "feedback": "It can have any height in between. That is analog."
         },
         {
           "id": "c",
-          "text": "a lamp that flashes on and off in a code",
-          "feedback": "It has only two levels."
+          "text": "a lamp that flashes on and off in a code"
+        },
+        {
+          "id": "d",
+          "text": "the needle of an old scale that turns smoothly",
+          "feedback": "It can stop anywhere. That is analog."
         }
       ],
-      "answer": "b",
       "hints": [
         {
-          "text": "Which one can have any value in between?",
+          "text": "Which ones have only certain levels?",
           "cost": 0.25
         }
       ],
-      "explanation": "It can have any height, like the wave itself.",
-      "difficulty": 0.9
-    },
-    {
-      "id": "check-both",
-      "type": "choice",
-      "skills": ["science.waves.digital-signals"],
-      "prompt": "An article says: “A digital receiver only has to tell a 1 from a 0.” In a made-up test, 100 words were sent through the same noise. Analog: 21 words were wrong. Digital: 1 word was wrong. Which sentence uses *both* the article and the test?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Digital had fewer errors, because 1 and 0 are easy to tell apart."
-        },
-        {
-          "id": "b",
-          "text": "Digital had only 1 wrong word in this test, and analog had 21 wrong words.",
-          "feedback": "That uses only the test. Why did digital do better?"
-        },
-        {
-          "id": "c",
-          "text": "A digital receiver only has to tell a 1 from a 0, so it is a simple machine.",
-          "feedback": "That uses only the article. What did the test show?"
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "Which one has a result *and* a reason?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The test shows *that* digital is more reliable, and the article tells *why*. Together, they make a strong argument.",
-      "difficulty": 1.2
+      "explanation": "A digital signal has only certain levels, such as 0 and 1, or on and off. An analog signal can have any value in between.",
+      "difficulty": 0.9,
+      "answers": ["a", "c"]
     },
     {
       "id": "check-read",
@@ -683,7 +656,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Digital signals travel faster than light does.",
+          "text": "Digital signals travel faster.",
           "feedback": "Nothing is faster than light."
         },
         {
@@ -831,6 +804,57 @@
       ],
       "explanation": "Wave, samples, bits, wave.",
       "difficulty": 1
+    },
+    {
+      "id": "check-both",
+      "type": "choice",
+      "skills": ["science.waves.digital-signals"],
+      "prompt": "An article says: “A digital receiver only has to tell a 1 from a 0.” In a made-up test, 100 words were sent through the same noise. Analog: 21 words were wrong. Digital: 1 word was wrong. Which sentence uses *both* the article and the test?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Digital had fewer errors, because 1 and 0 are easy to tell apart."
+        },
+        {
+          "id": "b",
+          "text": "Digital had only 1 wrong word in this test, and analog had 21 wrong words.",
+          "feedback": "That uses only the test. Why did digital do better?"
+        },
+        {
+          "id": "c",
+          "text": "A digital receiver only has to tell a 1 from a 0, so it is a simple machine.",
+          "feedback": "That uses only the article. What did the test show?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one has a result *and* a reason?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The test shows *that* digital is more reliable, and the article tells *why*. Together, they make a strong argument.",
+      "difficulty": 1.2
+    }
+  ],
+  "parts": [
+    {
+      "id": "wave-model",
+      "title": "Waves",
+      "domains": ["science.waves.wave-model"],
+      "floor": 0.15
+    },
+    {
+      "id": "wave-materials",
+      "title": "Waves and materials",
+      "domains": ["science.waves.wave-materials"],
+      "floor": 0.15
+    },
+    {
+      "id": "digital-signals",
+      "title": "Signals",
+      "domains": ["science.waves.digital-signals"],
+      "floor": 0.15
     }
   ]
 }

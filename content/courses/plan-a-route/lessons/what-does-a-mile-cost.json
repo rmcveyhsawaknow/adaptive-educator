@@ -1,0 +1,268 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-does-a-mile-cost",
+  "title": "What does a mile cost?",
+  "summary": "Compare plans by miles, hours, fuel and price for each stop.",
+  "skills": ["practical.logistics.compare-plans"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-clocks",
+        "type": "choice",
+        "skills": ["practical.logistics.times-and-limits"],
+        "prompt": "United States, truck with goods. Which clock doesn’t stop during a lunch break?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the 11 hours at the wheel",
+            "feedback": "Lunch is no driving."
+          },
+          {
+            "id": "b",
+            "text": "the 14 hours since the start of work"
+          },
+          {
+            "id": "c",
+            "text": "neither of the two",
+            "feedback": "One of them goes on."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one counts everything?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It runs from the start of work, whatever happens.",
+        "difficulty": 2.4,
+        "sources": ["fmcsa"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The shorter one, of course",
+      "body": "Plan A is 90 miles long, and plan B 120 miles. “A, of course,” you say. But A goes through the center of the city, and takes an hour longer. Who is paid for this hour?"
+    },
+    {
+      "id": "atri",
+      "type": "text",
+      "title": "$2.34 for a mile",
+      "body": "What does a mile in a large truck cost? A research institute of the US trucking industry asks companies every year. For 2025, it found **\\$2.34 a mile** on average. Of this, about \\$1.03 went to the driver, with benefits, and \\$0.48 to fuel. So *people* are the largest part, and not fuel. That is why time matters so much.",
+      "sources": ["atri"]
+    },
+    {
+      "id": "model",
+      "type": "text",
+      "title": "Miles and hours",
+      "body": "For your own plan, two numbers are enough to start with:\n\n- *for each mile:* fuel, tires, repairs, wear\n- *for each hour:* the driver, and what the van costs while it is out\n\n$\\text{cost} = \\text{miles} \\times a + \\text{hours} \\times b$\n\nAnd divide by the number of stops. “\\$4 for each stop” says more than “\\$240 a day”, because you can compare it with last week."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A van costs \\$0.60 a mile and \\$30 an hour. Plan A: 90 miles, 6 hours, 30 stops. Plan B: 120 miles, 5 hours, 30 stops. Which one is cheaper, and what does a stop cost?",
+      "work": [
+        "A: 90 × 0.60 + 6 × 30 = 54 + 180 = \\$234.",
+        "B: 120 × 0.60 + 5 × 30 = 72 + 150 = \\$222.",
+        "For each stop: 234 ÷ 30 = \\$7.80 and 222 ÷ 30 = \\$7.40."
+      ],
+      "answer": "B is cheaper by \\$12, although it is 30 miles longer. If drivers cost only \\$15 an hour, A would win: \\$144 against \\$147."
+    },
+    {
+      "id": "climate",
+      "type": "text",
+      "title": "What the climate pays",
+      "body": "Put the fuel next to it as well. A gallon of diesel gives off about *10.2 kg* of CO₂ when it burns. If the van goes 20 miles on a gallon, 30 miles more are 1.5 gallons, or about 15 kg. So B is cheaper, but A is better for the climate. Which one counts more is a decision, not a sum. But it should be a decision that someone makes, and not one that nobody sees.",
+      "sources": ["epa-factors"]
+    },
+    {
+      "id": "try-cost",
+      "type": "check",
+      "title": "What does it cost?",
+      "item": {
+        "id": "plan-cost",
+        "type": "numeric",
+        "skills": ["practical.logistics.compare-plans"],
+        "prompt": "A van costs \\$0.50 a mile and \\$28 an hour. A plan has 140 miles, 7 hours and 38 stops. What does each stop cost, in dollars?",
+        "answer": 7,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "First the whole day, and then divide by the stops.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "70 + 196 = 266. 266 ÷ 38 = 7.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 266,
+            "feedback": "This is the whole day."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "mile-part",
+          "type": "numeric",
+          "skills": ["practical.logistics.compare-plans"],
+          "prompt": "A van costs \\$0.40 a mile. What do 150 miles cost, in dollars?",
+          "answer": 60,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "Miles times cost of a mile.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "150 × 0.40 = 60.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 600,
+              "feedback": "Check the place of the point."
+            }
+          ]
+        },
+        {
+          "id": "even-hour",
+          "type": "numeric",
+          "skills": ["practical.logistics.compare-plans"],
+          "prompt": "Plan A is 40 miles shorter, but takes 1.25 hours longer than plan B. A mile costs \\$0.75. At which cost of an hour are both equally dear, in dollars?",
+          "answer": 24,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "What does A save on miles? Over how many hours is this spread?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "40 × 0.75 = 30 dollars less for miles. 30 ÷ 1.25 = 24.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 30,
+              "feedback": "Divide by the hours."
+            },
+            {
+              "answer": 37.5,
+              "feedback": "Divide, do not multiply."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "Which plan?",
+      "item": {
+        "id": "what-largest",
+        "type": "choice",
+        "skills": ["practical.logistics.compare-plans"],
+        "prompt": "A company wants to cut the cost of its trucks. By the numbers for 2025, where is the most to gain?",
+        "options": [
+          {
+            "id": "a",
+            "text": "cheaper fuel for all trucks",
+            "feedback": "About \\$0.48 of \\$2.34."
+          },
+          {
+            "id": "b",
+            "text": "cheaper tires",
+            "feedback": "Only a few cents."
+          },
+          {
+            "id": "c",
+            "text": "fewer hours of waiting"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is the largest part of the \\$2.34?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The drivers are the largest part. An hour at a closed gate costs as much as an hour on the road.",
+        "difficulty": 3.2,
+        "sources": ["atri"]
+      },
+      "others": [
+        {
+          "id": "per-stop",
+          "type": "choice",
+          "skills": ["practical.logistics.compare-plans"],
+          "prompt": "Monday: \\$240 for 40 stops. Tuesday: \\$250 for 50 stops. Which day went better?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tuesday, with \\$5 a stop"
+            },
+            {
+              "id": "b",
+              "text": "Monday, with \\$240 in all",
+              "feedback": "It had fewer stops."
+            },
+            {
+              "id": "c",
+              "text": "both the same, with 90 stops",
+              "feedback": "Divide the cost by the stops."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does one stop cost?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Monday cost \\$6 a stop.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "climate-choice",
+          "type": "choice",
+          "skills": ["practical.logistics.compare-plans"],
+          "prompt": "Plan B saves \\$12 a day, and gives off 15 kg of CO₂ more. What should you write in your report?",
+          "options": [
+            {
+              "id": "a",
+              "text": "B is better, because it is cheaper.",
+              "feedback": "And the CO₂?"
+            },
+            {
+              "id": "b",
+              "text": "both numbers, and what you suggest"
+            },
+            {
+              "id": "c",
+              "text": "A is better, and nothing about the money.",
+              "feedback": "The boss will ask."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does someone need to be able to decide?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Those who decide should see what they give up. \\$12 for 15 kg would be \\$800 for a ton.",
+          "difficulty": 3.7
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "B is cheaper, on a normal day. But what if the bridge is closed? Next is “When the day goes wrong”."
+    }
+  ]
+}

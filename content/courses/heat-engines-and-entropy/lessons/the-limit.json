@@ -1,0 +1,379 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-limit",
+  "title": "The limit",
+  "summary": "Find the highest efficiency that any engine can have, and compare real ones with it.",
+  "skills": ["science.physics.heat-engines"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-engine",
+        "type": "numeric",
+        "skills": ["science.physics.heat-engines"],
+        "prompt": "In each turn, an engine takes in 800 J and gives off 600 J. How large is its efficiency, in percent?",
+        "answer": 25,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "How much work does it do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "W = 200 J. 200 ÷ 800 = 0.25.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 75,
+            "feedback": "This part goes out on the cool side."
+          },
+          {
+            "answer": 33,
+            "feedback": "Divide by the heat that goes *in*."
+          },
+          {
+            "answer": 33.3,
+            "feedback": "Divide by the heat that goes *in*."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-engine-easy",
+          "type": "choice",
+          "skills": ["science.physics.heat-engines"],
+          "prompt": "What is the area inside the loop of an engine, on a graph of pressure over volume?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the work of one turn"
+            },
+            {
+              "id": "b",
+              "text": "the heat that goes in",
+              "feedback": "A part of this goes out again."
+            },
+            {
+              "id": "c",
+              "text": "the efficiency",
+              "feedback": "For this, divide the work by the heat."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is pressure times volume?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The upper side gives more work than the lower side costs.",
+          "difficulty": 2.4,
+          "sources": ["engines"]
+        },
+        {
+          "id": "recall-engine-hard",
+          "type": "numeric",
+          "skills": ["science.physics.heat-engines"],
+          "prompt": "An engine has an efficiency of 40%. In each turn, it gives off 90 J on its cool side. How much work does it do in a turn, in J?",
+          "answer": 60,
+          "unit": "J",
+          "hints": [
+            {
+              "text": "Which part of the heat goes out?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "90 J are 60% of the heat that goes in. So this is 150 J, and 40% of it is 60 J.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 36,
+              "feedback": "The 40% belong to the heat that goes *in*."
+            },
+            {
+              "answer": 150,
+              "feedback": "This is the heat that goes in."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "An offer you can turn down",
+      "body": "An inventor shows you an engine with no friction at all. It takes heat from steam at 230 °C and gives the rest to a river at 20 °C. “It turns 60% of the heat into work,” they say. You can turn them down in half a minute, without looking inside. How?"
+    },
+    {
+      "id": "derive",
+      "type": "text",
+      "title": "Entropy sets the price",
+      "body": "Follow the entropy. In each turn, the hot side *loses* $\\frac{Q_{\\text{hot}}}{T_{\\text{hot}}}$, and the cool side *gains* $\\frac{Q_{\\text{cool}}}{T_{\\text{cool}}}$. The engine itself is back at its start. By the second law, the gain has to be at least as large as the loss. So $\\frac{Q_{\\text{cool}}}{Q_{\\text{hot}}}$ is at least $\\frac{T_{\\text{cool}}}{T_{\\text{hot}}}$. *Some* heat must go out, and we know how much at least. The efficiency is 1 minus this ratio of heats.",
+      "sources": ["entropy"]
+    },
+    {
+      "id": "carnot",
+      "type": "math",
+      "title": "The Carnot limit",
+      "tex": "\\eta \\le 1 - \\frac{T_{\\text{cool}}}{T_{\\text{hot}}}",
+      "spoken": "Eta is at most 1 minus T cool over T hot.",
+      "body": "This is the **Carnot limit**, named after the French engineer Sadi Carnot. It holds for *every* engine, with any gas and any trick. Only an engine that runs fully reversibly would reach it. An ideal Stirling engine is one, if it has a perfect **regenerator**. This part stores the heat of the air that cools down, and gives it back when the air warms up again. The temperatures must be in kelvins.",
+      "sources": ["entropy", "engines"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Now judge the inventor’s engine: 230 °C and 20 °C.",
+      "work": ["*Kelvins:* 503 K and 293 K.", "293 ÷ 503 = 0.583.", "1 − 0.583 = 0.417."],
+      "answer": "At most 42%. So 60% are impossible, however well it is built."
+    },
+    {
+      "id": "limit-picture",
+      "type": "image",
+      "title": "Hotter is better",
+      "image": {
+        "src": "media/limit.svg",
+        "alt": "The limit in percent over the temperature of the hot side, with a cool side of 20 °C. It rises fast, then more slowly. At 550 °C, it is 64 percent."
+      },
+      "body": "The hotter the hot side, the higher the limit. That is why builders of power stations look for metals that stand more heat. A cooler cool side helps as well. Many steam stations take cooling water from a river, a lake or the sea.",
+      "sources": ["turbines", "cooling"]
+    },
+    {
+      "id": "limit-check",
+      "type": "check",
+      "item": {
+        "id": "limit-now",
+        "type": "numeric",
+        "skills": ["science.physics.heat-engines"],
+        "prompt": "Hot water from the ground has 400 K, and the air 300 K. How high is the limit for an engine between them, in percent?",
+        "answer": 25,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Divide the cool temperature by the hot one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1 − 300 ÷ 400 = 0.25.",
+        "difficulty": 2.9,
+        "sources": ["entropy"],
+        "mistakes": [
+          {
+            "answer": 75,
+            "feedback": "This is the part that must go out."
+          },
+          {
+            "answer": 33,
+            "feedback": "Divide by the *hot* temperature."
+          },
+          {
+            "answer": 33.3,
+            "feedback": "Divide by the *hot* temperature."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "limit-easy",
+          "type": "choice",
+          "skills": ["science.physics.heat-engines"],
+          "prompt": "What makes the limit of an engine higher?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a larger engine between the same two temperatures",
+              "feedback": "The size is not in the formula."
+            },
+            {
+              "id": "b",
+              "text": "a hotter hot side"
+            },
+            {
+              "id": "c",
+              "text": "a warmer cool side",
+              "feedback": "Then less is left between the two."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which numbers stand in the formula?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The ratio of cool to hot gets smaller, so the limit rises.",
+          "difficulty": 2.4,
+          "sources": ["entropy"]
+        },
+        {
+          "id": "limit-hard",
+          "type": "numeric",
+          "skills": ["science.physics.heat-engines"],
+          "prompt": "An engine takes in 1,000 J at 500 K. Its cool side is at 300 K. How much heat must go out there *at least*, in J?",
+          "answer": 600,
+          "unit": "J",
+          "hints": [
+            {
+              "text": "How much entropy does the hot side lose?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The hot side loses 1,000 ÷ 500 = 2 J/K. The cool side must gain at least 2 J/K: 2 × 300 = 600 J.",
+          "difficulty": 3.4,
+          "sources": ["entropy"],
+          "mistakes": [
+            {
+              "answer": 400,
+              "feedback": "This is the most work it can do. What is left?"
+            },
+            {
+              "answer": 1000,
+              "feedback": "Some of it may turn into work."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "real",
+      "type": "text",
+      "title": "What real engines reach",
+      "body": "No real engine reaches the limit. Heat has to flow into the gas and out of it, and it flows fast only when there is a difference in temperature. That makes entropy. Friction, swirls and leaks make more.\n\nPower stations in the USA tell how many Btu of fuel they need for one kilowatt-hour. This is the **heat rate**. One kilowatt-hour is 3,412 Btu. With a heat rate of 10,500, the efficiency is 3,412 ÷ 10,500 = 32.5%. Some stations use the hot exhaust of a gas turbine to make steam for a second engine. So they turn more of the fuel into electricity.",
+      "sources": ["heat-rate", "turbines"]
+    },
+    {
+      "id": "real-check",
+      "type": "check",
+      "item": {
+        "id": "real-now",
+        "type": "numeric",
+        "skills": ["science.physics.heat-engines"],
+        "prompt": "Steam at 600 K drives an engine, with a cool side of 300 K. Its real efficiency is 35%. What part of its limit does it reach, in percent?",
+        "answer": 70,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Find the limit first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The limit is 1 − 300 ÷ 600 = 50%. 35 ÷ 50 = 0.70.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 15,
+            "feedback": "Divide the two. Do not subtract."
+          },
+          {
+            "answer": 50,
+            "feedback": "This is the limit."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "real-easy",
+          "type": "numeric",
+          "skills": ["science.physics.heat-engines"],
+          "prompt": "A power station needs 7,500 Btu of fuel for one kilowatt-hour. One kilowatt-hour is 3,412 Btu. How large is its efficiency, in percent? Round to a whole number.",
+          "answer": 45,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "What comes out, divided by what goes in.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3,412 ÷ 7,500 = 0.455, about 45%.",
+          "difficulty": 2.4,
+          "sources": ["heat-rate"],
+          "mistakes": [
+            {
+              "answer": 220,
+              "feedback": "Turn the division around."
+            }
+          ],
+          "tolerance": 1
+        },
+        {
+          "id": "real-hard",
+          "type": "choice",
+          "skills": ["science.physics.heat-engines"],
+          "prompt": "An engineer can make the hot side of an engine 50 K hotter, or the cool side 50 K cooler. It runs between 600 K and 300 K. What raises the limit more?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the cooler cool side"
+            },
+            {
+              "id": "b",
+              "text": "the hotter hot side",
+              "feedback": "1 − 300 ÷ 650 = 54%. Now try the other one."
+            },
+            {
+              "id": "c",
+              "text": "Both do the same, because 50 K are 50 K.",
+              "feedback": "The formula has a ratio in it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Work out both limits.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1 − 250 ÷ 600 = 58%, but 1 − 300 ÷ 650 = 54%.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-not-all",
+        "type": "choice",
+        "skills": ["science.physics.heat-engines"],
+        "prompt": "*Why* can no engine that runs in turns change *all* its heat into work?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Friction always eats up a part.",
+            "feedback": "Even without friction, it is not possible."
+          },
+          {
+            "id": "b",
+            "text": "Energy would be lost.",
+            "feedback": "No energy would be lost. The first law would be fine."
+          },
+          {
+            "id": "c",
+            "text": "Then entropy would vanish."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does the hot side lose, besides heat?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The hot side loses entropy. If no heat went out on the cool side, nothing would gain any. The second law forbids it.",
+        "difficulty": 2.9,
+        "sources": ["entropy"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- The limit of every engine is $1 - \\frac{T_{\\text{cool}}}{T_{\\text{hot}}}$, in kelvins.\n- It comes from the second law, and not from friction.\n- Real engines reach only a part of it.\n- A hotter hot side or a cooler cool side raises it."
+    }
+  ]
+}

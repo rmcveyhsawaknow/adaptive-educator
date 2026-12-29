@@ -16,7 +16,7 @@ import { createWorld as science } from '../../src/env/rooms/science-lab.world'
 import { createWorld as workshop } from '../../src/env/rooms/workshop.world'
 import { studyIn } from '../content/play'
 import { follow } from './follow'
-import type { Lab } from '../../src/schema/content'
+import type { Assessment, Lab } from '../../src/schema/content'
 
 const SAMPLE = sample as unknown as Lab
 
@@ -184,6 +184,38 @@ describe('a lab from a content file', () => {
       const { createWorld } = await room.room.world()
       expect(() => createWorld(request), `${file} in ${room.id}`).not.toThrow()
     }
+  })
+
+  it('starts every lab and task with the values that its file gives', async () => {
+    const tasks = globSync('content/courses/*/assessments/*.json').flatMap((file) => {
+      const { items = [], place }: Assessment = JSON.parse(readFileSync(file, 'utf8'))
+      const course = JSON.parse(readFileSync(join(dirname(file), '../course.json'), 'utf8'))
+      return items.flatMap((item) => {
+        if (item.type !== 'task') return []
+        const { materials } = item
+        const setting = { course, place, materials, study: studyIn(materials) }
+        const { environment, ...request } = placeFor(setting, { space: 'shared' })
+        return [{ file: `${file}#${item.id}`, lab: item, room: roomFor(environment), request }]
+      })
+    })
+    const wrong: string[] = []
+    let compared = 0
+    for (const { file, lab, room, request } of [...LABS, ...tasks]) {
+      const world = await openWorld(room.room, request)
+      for (const { id, values = {} } of lab.materials)
+        for (const piece of world.things.filter(({ material }) => material === id))
+          for (const control of piece.controls ?? []) {
+            // Rooms read other values by themselves, such as the place of a pin or the number of a choice.
+            const asked = values[control.property]
+            if (control.type !== 'number' || asked === undefined) continue
+            const start = world.value(piece.id, control.property)
+            compared++
+            if (start !== asked)
+              wrong.push(`${file} in ${room.id}: ${piece.id}.${control.property} is ${start}, not ${asked}`)
+          }
+    }
+    expect(wrong).toEqual([])
+    expect(compared).toBeGreaterThan(20)
   })
 
   // The sample puts several pieces in one place, and has its own test above. tests/content/courses.test.ts plays
@@ -550,11 +582,47 @@ describe('steps', () => {
     expect(session.feedback).toEqual({ kind: 'miss', text: 'That is what someone thinks.' })
     expect(world.value('opinion', 'marked')).toBe(true)
     const off = world.perform('mark:opinion')
-    expect(off.message).toContain('You took the mark off the opinion.')
+    expect(off.message).toContain('You took the mark off the card “Opinion”.')
     expect(world.value('opinion', 'marked')).toBe(false)
     expect(session.feedback).toBeUndefined()
     world.perform('mark:fact')
     expect(session.result).toMatchObject({ accuracy: 0.5, missed: [{ misses: 1 }] })
+  })
+
+  it('does not give away the tool that the learner has to choose', () => {
+    const materials = [
+      { id: 'battery', name: 'Car battery', equipment: 'car-battery' },
+      { id: 'brush', name: 'Wire brush', equipment: 'wire-brush' },
+      { id: 'charger', name: 'Battery charger', equipment: 'battery-charger' },
+    ]
+    const show = (instruction: string, others: typeof materials = []) => {
+      const world = workshop({ bay: 'automotive-bay', materials: [...materials, ...others] })
+      const mend: Step = {
+        id: 'mend',
+        instruction,
+        action: 'use',
+        target: 'battery',
+        with: 'brush',
+        check: { type: 'done' },
+        find: true,
+      }
+      const stages = [{ id: 'a', title: 'A', ordered: true, steps: [mend] }]
+      const all = [...materials, ...others]
+      const { session } = start({ ...WELD, materials: all, hazards: [], stages }, world)
+      const first = world.focus
+      session.showMe()
+      return { first, focus: world.focus, text: session.feedback?.text }
+    }
+    expect(show('Choose the tool that mends the battery.')).toEqual({
+      first: null,
+      focus: 'battery',
+      text: 'Finding the right tool is your task. You need it for the car battery.',
+    })
+    // A tool that the step names is no secret.
+    expect(show('Take the wire brush. Find out what to use it on.').focus).toBe('brush')
+    // With two of a kind, the right one stays a secret.
+    const second = { id: 'old', name: 'Old battery', equipment: 'car-battery' }
+    expect(show('Choose the tool that mends the battery.', [second]).focus).toBe('brush')
   })
 
   describe('with two cards to mark', () => {
@@ -656,6 +724,48 @@ describe('steps', () => {
       }
       return { world, put, ...start({ ...WELD, materials: set, hazards: [], stages }, world) }
     }
+
+    it('speaks about the card in the hand, and not about the first one that is left', () => {
+      const told = steps.map((step) => ({ ...step, feedback: `Think about the ${step.target}.` }))
+      const { session, put, of } = sorting(false, [{ id: 'a', title: 'A', ordered: false, steps: told }])
+      put('oak', 'animals')
+      expect(session.feedback).toEqual({ kind: 'miss', text: 'Think about the oak.' })
+      expect(of('performed')).toMatchObject([{ object: 'oak-on', score: 0 }])
+      // Also once that card was right.
+      put('oak', 'plants')
+      put('oak', 'animals')
+      expect(session.feedback).toEqual({ kind: 'miss', text: 'Think about the oak.' })
+    })
+
+    it('says that a card without a place does not belong there, also when one step is left for that chart', () => {
+      const told = [...steps, { ...steps[0]!, id: 'cat-on', target: 'oak' }].map((step) => ({
+        ...step,
+        feedback: `Think about the ${step.id}.`,
+      }))
+      const { session, put } = sorting(false, [{ id: 'a', title: 'A', ordered: false, steps: told }])
+      put('dog', 'animals')
+      put('spoon', 'animals')
+      expect(session.feedback?.text).toBe('The card spoon does not belong on the animals.')
+      // One thing belongs on this chart, so the words can be about the chart.
+      put('spoon', 'plants')
+      expect(session.feedback?.text).toBe('Think about the oak-on.')
+    })
+
+    it.each([true, false])(
+      'counts a wrong card for the open step, not for an old one (ordered: %s)',
+      (ordered) => {
+        const told = steps.map((step) => ({ ...step, feedback: `Think about the ${step.target}.` }))
+        const sort = (id: string, some: typeof told) => ({ id, title: id, ordered, steps: some })
+        const { put, session, of } = sorting(
+          false,
+          ordered ? [sort('a', told)] : [sort('a', [told[0]!]), sort('b', [told[1]!])],
+        )
+        put('dog', 'animals')
+        put('dog', 'plants')
+        expect(session.feedback?.text).toBe('Think about the oak.')
+        expect(of('performed').at(-1)).toMatchObject({ object: 'oak-on', score: 0 })
+      },
+    )
 
     it('says so when a wrong card comes to a chart whose steps are done, and counts it', () => {
       const { session, put, of } = sorting()
@@ -810,6 +920,388 @@ describe('steps', () => {
       put('dog', 'plants')
       expect(session.result?.accuracy).toBe(1)
     })
+  })
+
+  describe('with steps whose result has to stay', () => {
+    const equals = (property: string, value: number | boolean) => ({
+      type: 'equals' as const,
+      property,
+      value,
+    })
+    const step = (id: string, action: Step['action'], target: string, more: Partial<Step> = {}): Step => ({
+      id,
+      instruction: 'Do it.',
+      action,
+      target,
+      check: { type: 'done' },
+      stays: true,
+      ...more,
+    })
+    const LAST = step('look', 'inspect', 'end', { stays: undefined })
+    const play = (materials: Procedure['materials'], steps: Step[]) => {
+      const set = [...materials, { id: 'end', name: 'End card', equipment: 'card' }]
+      const world = nook({ materials: set })
+      const stages = [
+        { id: 'a', title: 'A', ordered: false, steps },
+        { id: 'z', title: 'Z', ordered: true, steps: [LAST] },
+      ]
+      const { session, of } = start({ ...WELD, materials: set, hazards: [], stages }, world)
+      const run = (...ids: string[]) => {
+        for (const id of ids) expect(world.perform(id).done, id).toBe(true)
+        return session.feedback?.text
+      }
+      const move = (id: string, to: string) => run(`pick-up:${id}`, `receive:${to}`)
+      return { session, world, run, move, of }
+    }
+
+    it('looks at a drawing again at the end without being asked to', () => {
+      const materials: Procedure['materials'] = [
+        { id: 'bars', name: 'Bar chart', equipment: 'bar-chart', values: { bars: 2, to: 10 } },
+        { id: 'tiles', name: 'Tiles', equipment: 'tile-grid' },
+        { id: 'line', name: 'Number line', equipment: 'number-line', values: { from: 0, to: 10, step: 1 } },
+      ]
+      const set = (id: string, target: string, property: string, value: number, stays?: boolean) =>
+        step(id, 'set', target, { check: equals(property, value), stays })
+      const { session, world, run } = play(materials, [
+        set('one', 'bars', 'bar-1', 4),
+        set('trial', 'bars', 'bar-2', 6, false),
+        set('few', 'tiles', 'rows', 2),
+        set('many', 'tiles', 'rows', 5),
+        // Worked out from the rows, so the rows of the step before cannot stay.
+        set('area', 'tiles', 'area', 12),
+        set('at', 'line', 'at', 3),
+      ])
+      const go = (target: string, property: string, value: number) => {
+        world.set(target, property, value)
+        session.check()
+      }
+      go('bars', 'bar-1', 4)
+      go('bars', 'bar-2', 6)
+      go('tiles', 'rows', 2)
+      go('tiles', 'rows', 5)
+      world.set('tiles', 'columns', 6)
+      go('tiles', 'rows', 2)
+      go('line', 'at', 3)
+      // The trial and the marker may move on. The first bar may not.
+      world.set('bars', 'bar-1', 5)
+      world.set('bars', 'bar-2', 1)
+      world.set('line', 'at', 9)
+      const words = 'Look at “Bar chart” again. The setting “bar 1” is not right any more.'
+      expect(run('inspect:end')).toBe(words)
+      expect(session.step?.id).toBe('one')
+      // Nothing was changed since, so this is no wrong try.
+      session.check()
+      expect(session.feedback?.text).toBe(words)
+      world.set('bars', 'bar-1', 4)
+      expect(session.result).toBeUndefined()
+      session.check()
+      expect(session.result).toMatchObject({ passed: true, accuracy: 1 })
+    })
+
+    it('counts no press of Check without a change when two bars are wrong', () => {
+      const chart = {
+        id: 'bars',
+        name: 'Chart “Output”',
+        equipment: 'bar-chart',
+        values: { bars: 2, to: 10 },
+      }
+      const bar = (id: string, property: string, value: number) =>
+        step(id, 'set', 'bars', { check: equals(property, value), stays: undefined })
+      const { session, world, run } = play([chart], [bar('one', 'bar-1', 4), bar('two', 'bar-2', 6)])
+      const go = (property: string, value: number) => {
+        world.set('bars', property, value)
+        session.check()
+      }
+      go('bar-1', 4)
+      go('bar-2', 6)
+      world.set('bars', 'bar-1', 0)
+      world.set('bars', 'bar-2', 0)
+      expect(run('inspect:end')).toBe(
+        'Look at Chart “Output” again. The setting “bar 1” is not right any more.',
+      )
+      go('bar-1', 4)
+      session.check()
+      expect(session.feedback?.text).toMatch(/“bar 2” is not right any more/)
+      go('bar-2', 6)
+      expect(session.result).toMatchObject({ passed: true, accuracy: 1 })
+    })
+
+    it('takes moving a card in a row that opened again for a new try', () => {
+      const cards = ['tree', 'seed', 'sprout']
+      const materials = [
+        { id: 'row', name: 'Story', equipment: 'row' },
+        ...cards.map((name) => ({ id: name, name, equipment: `picture-${name}` })),
+      ]
+      const check = { type: 'equals' as const, property: 'order', value: 'seed-sprout-tree' }
+      const { session, world, run, move } = play(materials, [
+        step('order', 'set', 'row', { check, stays: undefined, feedback: 'First the seed.' }),
+      ])
+      for (const name of ['seed', 'sprout', 'tree']) move(name, 'row')
+      session.check()
+      world.set('tree', 'position', 1)
+      const words = 'Look at “Story” again. Something there is not right any more.'
+      expect(run('inspect:end')).toBe(words)
+      session.check()
+      expect(session.feedback?.text).toBe(words)
+      world.set('tree', 'position', 2)
+      session.check()
+      expect(session.feedback?.text).toBe('First the seed.')
+      world.set('tree', 'position', 3)
+      session.check()
+      expect(session.result).toMatchObject({ passed: true })
+    })
+
+    it('does not end while a box has too many or too few', () => {
+      const boxes = ['box-1', 'box-2', 'box-3']
+      const { session, move, run } = play(
+        [
+          ...boxes.map((id) => ({ id, name: `Box ${id.at(-1)}`, equipment: 'tray' })),
+          { id: 'button', name: 'Button', equipment: 'counter', quantity: 6 },
+        ],
+        boxes.map((to) => step(`in-${to}`, 'place', 'button', { to, check: equals('placed', 2) })),
+      )
+      const buttons = ['button', 'button-2', 'button-3', 'button-4', 'button-5', 'button-6']
+      buttons.forEach((id, i) => move(id, boxes[Math.floor(i / 2)]!))
+      expect(session.step?.id).toBe('look')
+      expect(move('button-3', 'box-3')).toBe('There is too much on the box 3. Count again.')
+      expect(session.step?.id).toBe('look')
+      expect(run('inspect:end')).toBe('Something that belongs on the box 2 is gone.')
+      expect(session.result).toBeUndefined()
+      expect(session.step?.id).toBe('in-box-2')
+      move('button-5', 'box-2')
+      expect(session.result).toMatchObject({ accuracy: 1, passed: true })
+    })
+
+    it('says nothing while a box is emptied and filled again', () => {
+      const { session, move, run } = play(
+        [
+          { id: 'box', name: 'Box', equipment: 'tray' },
+          { id: 'button', name: 'Button', equipment: 'counter', quantity: 3 },
+        ],
+        [step('in', 'place', 'button', { to: 'box', check: equals('placed', 3) })],
+      )
+      const buttons = ['button', 'button-2', 'button-3']
+      for (const id of buttons) move(id, 'box')
+      for (const id of buttons) expect(run(`pick-up:${id}`, `put-back:${id}`)).toBeUndefined()
+      for (const id of buttons) expect(move(id, 'box')).toBeUndefined()
+      run('inspect:end')
+      expect(session.result).toMatchObject({ accuracy: 1 })
+    })
+
+    it('tells at once that a strip was one too many', () => {
+      const { session, move, run } = play(
+        [
+          { id: 'cup', name: 'Cup strip', equipment: 'fraction-strip', values: { share: 1 } },
+          { id: 'part', name: 'Fourth', equipment: 'fraction-strip', quantity: 3, values: { share: 0.25 } },
+        ],
+        [
+          step('half', 'place', 'part', {
+            to: 'cup',
+            check: { type: 'range', property: 'covered', min: 0.49, max: 0.51 },
+          }),
+        ],
+      )
+      move('part', 'cup')
+      move('part-2', 'cup')
+      expect(session.step?.id).toBe('look')
+      expect(move('part-3', 'cup')).toBe('The cup strip is not right any more. Look at it again.')
+      run('inspect:end')
+      expect(session.result).toBeUndefined()
+      run('pick-up:part-3')
+      expect(session.result).toMatchObject({ accuracy: 1 })
+    })
+
+    it('looks at cards that say whether they are right, and waits for Check', () => {
+      const card = (id: string, number: number) => ({
+        id,
+        name: `Card with ${number}`,
+        equipment: 'number-card',
+        values: { number },
+      })
+      const { session, move, run } = play(
+        [card('two', 2), card('one', 1), { id: 'dot', name: 'Counter', equipment: 'counter', quantity: 3 }],
+        ['two', 'one'].map((id) => step(id, 'set', id, { check: equals('matches', true) })),
+      )
+      move('dot', 'two')
+      move('dot-2', 'two')
+      session.check()
+      move('dot-3', 'one')
+      session.check()
+      expect(session.step?.id).toBe('look')
+      expect(move('dot', 'one')).toBe('The card with 1 is not right any more. Look at it again.')
+      expect(run('inspect:end')).toBe('The card with 2 is not right any more. Look at it again.')
+      expect(session.result).toBeUndefined()
+      expect(move('dot', 'two')).toBe('That is right again. Press Check.')
+      expect(session.needsCheck).toBe(true)
+      session.check()
+      session.check()
+      expect(session.result).toMatchObject({ accuracy: 1 })
+    })
+  })
+
+  describe('asked to check settings that can come in any order', () => {
+    const play = (
+      materials: Procedure['materials'],
+      settings: [string, string, number | boolean][],
+      world: World,
+    ) => {
+      const steps = settings.map(([target, property, value]) => ({
+        id: `${target}-${property}`,
+        instruction: 'Set it.',
+        action: 'set' as const,
+        target,
+        check: { type: 'equals' as const, property, value },
+        feedback: `Look at the ${property} of ${target}.`,
+      }))
+      const stages = [{ id: 'a', title: 'A', ordered: false, steps }]
+      const { session } = start({ ...WELD, materials, hazards: [], stages }, world)
+      return () => {
+        session.check()
+        return session.feedback?.text
+      }
+    }
+
+    it('speaks about the card from which a counter was taken', () => {
+      const materials: Procedure['materials'] = [
+        { id: 'one', name: 'Card 1', equipment: 'number-card', values: { number: 1 } },
+        { id: 'two', name: 'Card 2', equipment: 'number-card', values: { number: 2 } },
+        { id: 'dots', name: 'Counter', equipment: 'counter', quantity: 5 },
+      ]
+      const world = nook({ materials })
+      const check = play(
+        materials,
+        [
+          ['one', 'matches', true],
+          ['two', 'matches', true],
+        ],
+        world,
+      )
+      const put = (id: string, to: string) => {
+        world.perform(`pick-up:${id}`)
+        expect(world.perform(`receive:${to}`).done).toBe(true)
+      }
+      for (const id of ['dots', 'dots-2', 'dots-3']) put(id, 'two')
+      for (const id of ['dots-4', 'dots-5']) put(id, 'one')
+      expect(check()).toBe('Look at the matches of one.')
+      for (const id of ['dots', 'dots-2']) {
+        world.perform(`pick-up:${id}`)
+        world.perform(`put-back:${id}`)
+      }
+      expect(check()).toBe('Look at the matches of two.')
+    })
+
+    it('speaks about the setting that was changed, when one thing has several', () => {
+      const materials: Procedure['materials'] = [
+        { id: 'strings', name: 'String box', equipment: 'string-box', quantity: 1 },
+      ]
+      const world = science({ materials })
+      const check = play(
+        materials,
+        [
+          ['strings', 'length', 20],
+          ['strings', 'pull', 9],
+        ],
+        world,
+      )
+      world.set('strings', 'pull', 5)
+      expect(check()).toBe('Look at the pull of strings.')
+      world.set('strings', 'length', 30)
+      expect(check()).toBe('Look at the length of strings.')
+    })
+  })
+
+  describe('asked where something goes, in a stage without an order', () => {
+    const sorting = (
+      find: boolean,
+      ordered = false,
+      says = (target: string, _: string) => `Where does the ${target} go?`,
+    ) => {
+      const materials = [
+        ...['trick', 'dentist', 'spare'].map((id) => ({ id, name: id, equipment: 'card' })),
+        ...['tricks', 'fine'].map((id) => ({ id, name: `Chart ${id}`, equipment: 'chart' })),
+      ]
+      const steps = [
+        ['trick', 'tricks'],
+        ['dentist', 'fine'],
+      ].map(([target, to]) => ({
+        id: target!,
+        instruction: says(target!, to!),
+        action: 'place' as const,
+        target: target!,
+        to: to!,
+        check: { type: 'done' as const },
+        find,
+      }))
+      const world = nook({ materials })
+      const stages = [{ id: 'a', title: 'A', ordered, steps }]
+      return { world, ...start({ ...WELD, materials, hazards: [], stages }, world) }
+    }
+
+    it('points for the card in the hand, and not for the first one that is left', () => {
+      const { world, session } = sorting(false)
+      world.perform('pick-up:dentist')
+      session.showMe()
+      expect(world.focus).toBe('fine')
+    })
+
+    it('does not give the place away when that is what has to be found', () => {
+      const { world, session } = sorting(true)
+      world.perform('pick-up:dentist')
+      session.showMe()
+      expect(['fine', 'tricks']).not.toContain(world.focus)
+      expect(session.feedback).toEqual({
+        kind: 'find',
+        text: 'It is your task to find out what goes where.',
+      })
+      world.perform('receive:fine')
+      expect(session.isDone('dentist')).toBe(true)
+    })
+
+    it('says the same for a card that belongs nowhere', () => {
+      const { world, session } = sorting(true)
+      world.perform('pick-up:spare')
+      session.showMe()
+      expect(session.feedback?.text).toBe('It is your task to find out what goes where.')
+    })
+
+    it('points at the place when the step names it, or when the stage has an order', () => {
+      const named = sorting(true, false, (_, to) => `Find the one for the chart ${to}.`)
+      named.world.perform('pick-up:dentist')
+      named.session.showMe()
+      expect(named.world.focus).toBe('fine')
+      const inOrder = sorting(true, true)
+      inOrder.world.perform('pick-up:trick')
+      inOrder.session.showMe()
+      expect(inOrder.world.focus).toBe('tricks')
+    })
+  })
+
+  it('does not count an early look at what a later step wants found, unless the learner works alone', () => {
+    const materials = [
+      { id: 'a', name: 'Card A', equipment: 'card' },
+      { id: 'b', name: 'Card B', equipment: 'card' },
+    ]
+    const look = (target: string, find: boolean): Step => ({
+      id: target,
+      instruction: 'Look.',
+      action: 'inspect',
+      target,
+      check: { type: 'done' },
+      find,
+    })
+    const stages = [{ id: 's', title: 'S', ordered: true, steps: [look('a', false), look('b', true)] }]
+    const play = (guidance: 'guided' | 'independent') => {
+      const world = nook({ materials })
+      const { session } = start({ ...WELD, materials, hazards: [], stages }, world, { guidance })
+      world.perform('inspect:b')
+      world.perform('inspect:a')
+      return { world, session }
+    }
+    expect(play('independent').session.result).toBeDefined()
+    const { world, session } = play('guided')
+    expect(session.step?.id).toBe('b')
+    world.perform('inspect:b')
+    expect(session.result).toBeDefined()
   })
 
   it('points at the tool and the place of a step, but not at what has to be found', () => {
@@ -1001,6 +1493,45 @@ describe('real work, which is not always straight', () => {
       covering.perform('receive:whole')
       expect(lab.session.feedback?.kind).toBe(i < 2 ? undefined : 'miss')
     }
+  })
+
+  it('tells apart which of two strips is measured with the other', () => {
+    const strip = (id: string, share: number) => ({
+      id,
+      name: id,
+      equipment: 'fraction-strip',
+      values: { share },
+    })
+    const play = (steps: Step[], hazards: Procedure['hazards'] = []) => {
+      const world = nook({
+        materials: [strip('thirds', 2 / 3), strip('half', 1 / 2), strip('sixth', 1 / 6)],
+      })
+      const stages = [{ id: 's', title: 'S', ordered: true, steps }]
+      const { session } = start({ ...SAMPLE, materials: [], hazards, stages }, world)
+      world.perform('pick-up:thirds')
+      world.perform('measure:half')
+      return { world, session }
+    }
+    const gap = (more = {}) => step('gap', 'measure', 'thirds', { with: 'half', ...more })
+    expect(play([gap()]).session.feedback?.text).toBe(
+      'Now do it the other way around. Pick up the half, and compare the thirds with it.',
+    )
+    // It would give away what the learner has to find.
+    expect(play([gap({ find: true })]).session.feedback?.text ?? '').not.toContain('half')
+
+    // The other way around is a later step here, so it was done early.
+    const { world, session } = play(
+      [
+        gap(),
+        step('back', 'measure', 'half', { with: 'thirds' }),
+        step('lay', 'place', 'sixth', { to: 'half' }),
+      ],
+      [{ ...WELD.hazards[0]!, rule: { type: 'require-before', step: 'back', before: 'lay' } }],
+    )
+    world.perform('put-back:thirds')
+    world.perform('pick-up:sixth')
+    world.perform('receive:half')
+    expect(session.alarm).toBeUndefined()
   })
 
   it('ticks the step that a result belongs to, in any order', () => {

@@ -11,7 +11,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["practical.safety.electrical-safety", "practical.working.teamwork"],
   "difficulty": 0.8,
-  "goal": "The shop car only clicks when someone turns the key. You are the hands today. Mei gives the instructions. Mr. Adeyemi, the teacher, does what only a trained adult may do on a real car. He has set the parking brake, put the car in park, and made sure that the engine can’t start by itself. He has also clipped the test leads on, so you never reach into the engine. Rings are off. On a real battery, the gloves must be rubber ones that keep acid out.\n\n*Mei’s plan:*\n1. Glasses and gloves on. The key stays off.\n2. Key on. Read the volts at the battery, and then at the starter motor. The starter should be *within 1 volt* of the battery. Then key off.\n3. Look closely at the battery. White crust on its posts holds back the current. Mr. Adeyemi takes the cables off, the negative one first. Then you brush the posts. The brush never touches both posts at once. After that, he puts the cables back, the positive one first.\n4. Key on. Read both again. Then key off.\n\nDo only the step that Mei names, and say it back to her before you do it.",
+  "goal": "The shop car only clicks when someone turns the key. You are the hands today. Mei gives the instructions. Mr. Adeyemi, the teacher, does what only a trained adult may do on a real car. He has set the parking brake, put the car in park, and made sure that the engine can’t start by itself. He has also clipped the test leads on, so you never reach into the engine. Rings are off. On a real battery, the gloves must be rubber ones that keep acid out.\n\n*Mei’s plan:*\n1. Glasses and gloves on. The key stays off.\n2. Key on. Read the volts at the battery, and then at the starter motor. The starter should be *within 1 volt* of the battery. Then key off.\n3. Look closely at the battery. White crust on its posts holds back the current. Mr. Adeyemi takes the cables off, the negative one first. Then you brush the posts. The brush never touches both posts at once. After that, he puts the cables back, the positive one first.\n4. Key on. Read both again. Then key off.\n\nDo only the step that Mei names, and say it back to her before you do it.\n\nThe key in this lab holds the engine at the start for as long as you need. A real starter must rest after 10 seconds. At the end, the battery may show less than before. That is no new fault. Nothing holds the current back any more, so the starter draws far more of it.",
   "materials": [
     {
       "id": "glasses",
@@ -66,7 +66,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "The safety glasses hang at the gear wall."
+          "hint": "The safety glasses hang at the gear wall.",
+          "stays": true
         },
         {
           "id": "gloves-on",
@@ -222,7 +223,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "Leave the car as safe as you found it."
+          "hint": "Leave the car as safe as you found it.",
+          "stays": true
         }
       ]
     }
@@ -237,6 +239,30 @@
         "type": "require-before",
         "step": "glasses-on",
         "before": "battery-volts"
+      },
+      "sources": ["battery", "kbb"]
+    },
+    {
+      "id": "no-glasses-starter",
+      "name": "Measuring at the starter without safety glasses",
+      "severity": "danger",
+      "teaching": "A battery holds acid, and it can burst. It can hurt your eyes for good. Put on your glasses before you go near it.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "starter-volts"
+      },
+      "sources": ["battery", "kbb"]
+    },
+    {
+      "id": "no-glasses-key",
+      "name": "Turning the key without safety glasses",
+      "severity": "danger",
+      "teaching": "A battery holds acid, and it can burst. It can hurt your eyes for good. Put on your glasses before you go near it.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "key-on"
       },
       "sources": ["battery", "kbb"]
     },

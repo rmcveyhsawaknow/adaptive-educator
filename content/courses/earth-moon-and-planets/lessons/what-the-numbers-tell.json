@@ -5,7 +5,7 @@
   "summary": "Read data about the planets, and find patterns.",
   "skills": ["science.earth.solar-system"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 16,
   "steps": [
     {
       "id": "recall",
@@ -91,7 +91,19 @@
         "src": "media/layers.svg",
         "alt": "A table. Radius and crust in kilometers. Earth: 6,371 and about 30. Mars: 3,390 and 10 to 50. Moon: 1,740 and 40 to 60."
       },
-      "body": "Data also show what a world is like inside and outside. The **crust** is its hard outer layer of rock. The **atmosphere** is the layer of gas around it. Earth has a thick one, Mars a thin one, and the Moon almost none. The **radius** goes from the center to the surface. Now compare: which world has the thickest crust *for its size*?",
+      "body": "Data also show what a world is like inside and outside. The **crust** is its hard outer layer of rock. The **atmosphere** is the layer of gas around it. Earth has a thick one, Mars a thin one, and the Moon almost none. The **radius** goes from the center to the surface.",
+      "sources": ["nasa-earth", "nasa-mars", "nasa-moon", "nasa-moon-in"]
+    },
+    {
+      "id": "for-its-size",
+      "type": "example",
+      "title": "Thick for its size",
+      "problem": "Which has the thicker crust *for its size*, Earth or the Moon? Take 30 kilometers for the Earth and 50 for the Moon.",
+      "work": [
+        "Divide the crust by the radius. For Earth: 30 ÷ 6,371 is about 0.005. That is half a percent.",
+        "For the Moon: 50 ÷ 1,740 is about 0.029. That is almost 3 percent."
+      ],
+      "answer": "The Moon. Its crust takes up a much larger part of its radius.",
       "sources": ["nasa-earth", "nasa-mars", "nasa-moon", "nasa-moon-in"]
     },
     {
@@ -125,6 +137,42 @@
       "work": ["Gravity on the Moon is one sixth of Earth’s.", "30 ÷ 6 = 5."],
       "answer": "5 pounds. The *mass* of the rock is still the same.",
       "sources": ["nssdc-ratio"]
+    },
+    {
+      "id": "try-crust",
+      "type": "check",
+      "title": "Your turn: a crust",
+      "item": {
+        "id": "crust-for-size",
+        "type": "choice",
+        "skills": ["science.earth.solar-system"],
+        "prompt": "World P has a radius of 5,000 km and a crust 50 km thick. World R has a radius of 1,000 km and a crust 20 km thick. Which one has the thicker crust *for its size*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "P",
+            "feedback": "Its crust has more kilometers. But P is also much larger."
+          },
+          {
+            "id": "b",
+            "text": "R"
+          },
+          {
+            "id": "c",
+            "text": "They are the same.",
+            "feedback": "Divide the crust by the radius for each one."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Divide the crust by the radius for each world.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "P: 50 ÷ 5,000 = 1%. R: 20 ÷ 1,000 = 2%.",
+        "difficulty": 0.9
+      }
     },
     {
       "id": "try-data",

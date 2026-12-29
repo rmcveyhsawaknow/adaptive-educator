@@ -1,0 +1,34 @@
+# Review of Water and soil
+
+- Verdict: passed
+- Fingerprint: 0e1d253d746930a7
+- Reviewed: 2026-12-29
+- Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
+- Owner sign-off: Ryan McVey, 2026-12-29, "approved", for the [safety sentences](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/631#issuecomment-8172415313) with the fingerprint 0e1d253d746930a7. See the [sign-off comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/631#issuecomment-8187088478)
+
+## Points
+
+- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/631#issuecomment-8179680684)
+- [x] Every answer, wrong option, number and lab range was worked out again
+- [x] Every standard named is taught and tested, and quoted only where its license allows. 19-4042.00, HS-ESS2-5
+- [x] Reading level, text length and new words fit the age band. Grade 1.4 to 2.9 by Flesch-Kincaid
+- [x] People, places, jobs and examples are fair and varied, taken together
+- [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The only work is testing a stream. The lab starts with the boots and names the gloves before the dirty water
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. Five questions about watersheds, six about water tests, and four about soil with a task at the soil profile
+- [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
+- [x] The whole course was finished in 3D
+- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
+- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All pictures are our own
+
+## Found and fixed
+
+Nothing had to be fixed before release.
+
+## Not checked
+
+- Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
+- No teacher has read the course, and no learner has tried it yet.
+
+## Later changes
+
+- 2026-12-29: Rechecked after [#1121](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1121) by the same Claude session. Only `"stays": true` was added to steps in the two labs. No text changed, and the safety sentences are the same. Tried in the flat view: the stream set back to the first place, the kit set to oxygen, the soil auger at 20 centimeters and the soil block closed again. Each is named, and the labs end once it is put right. Both labs were played to the end in 3D, and in the flat view with the keyboard. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/631#issuecomment-8181979040).

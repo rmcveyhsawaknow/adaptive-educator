@@ -1,0 +1,199 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-ways-to-put-a-price-on-carbon",
+  "title": "Two ways to put a price on carbon",
+  "summary": "Compare a carbon tax with a cap and trade program, and say what each one fixes and what each one leaves open.",
+  "skills": ["social-studies.economics.climate-policy-tools"],
+  "modalities": ["read", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall-pv",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-discount",
+        "type": "choice",
+        "skills": ["social-studies.economics.cost-benefit-over-time"],
+        "prompt": "What does discounting do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "it says what a cost that lands later is worth today"
+          },
+          {
+            "id": "b",
+            "text": "it takes inflation out of a price",
+            "feedback": "That is a different correction."
+          },
+          {
+            "id": "c",
+            "text": "it spreads a cost evenly over the years it covers",
+            "feedback": "That is not what the arithmetic does."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What did the hundred-year row show?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A later cost is divided by (1 + r) to the power of the years.",
+        "difficulty": 3.2
+      }
+    },
+    {
+      "id": "two",
+      "type": "text",
+      "title": "The two tools",
+      "body": "If a ton of carbon dioxide does harm that nobody pays for, one answer is to make somebody pay for it. There are two usual ways. One is a charge. A carbon tax or fee “is a policy tool that provides a financial incentive to reduce GHG emissions”, levied on each ton. The other is a limit. A cap and trade system “is a policy tool that creates a cap on GHG emissions from selected emission sources”. Under that cap, the right to put out a ton can be bought and sold.",
+      "sources": ["crs-compare"]
+    },
+    {
+      "id": "tools",
+      "type": "image",
+      "title": "What each one fixes",
+      "image": {
+        "src": "media/two-tools.svg",
+        "alt": "A table: a carbon tax fixes the price, leaves the tons open and takes its money from the tax; a cap fixes the tons, leaves the price open and sells allowances."
+      },
+      "body": "The difference is which of two numbers is nailed down. A tax fixes the price of a ton and leaves the number of tons to come out as it will. A cap fixes the number of tons and leaves the price to come out as it will. Whichever you prefer depends on what you would rather be uncertain about: how much comes out, or what it costs.",
+      "sources": ["crs-compare"]
+    },
+    {
+      "id": "rggi",
+      "type": "text",
+      "title": "A cap that runs",
+      "body": "A cap is not a thought experiment. Eleven states in the Northeast and mid-Atlantic run one for power plants. Virginia came back into it on July 1, 2026, which is why there were ten in the auction below. In its 72nd auction, in June 2026, allowances “sold for \\$35” each, and 18,349,699 of them were sold. The auction “generated \\$642 million for states to reinvest in strategic programs”. Those programs include efficiency, renewable energy and help with bills. The price was not set by anyone: it came out of the bidding.",
+      "sources": ["rggi-72", "rggi-new"]
+    },
+    {
+      "id": "blend",
+      "type": "text",
+      "title": "Each can borrow from the other",
+      "body": "In practice the two blend. A cap can be given a lowest price, below which allowances are held back. It can be given a highest price too, above which more are released. Both borrow the price certainty of a tax. A tax can be written so that the rate rises faster if emissions fall too slowly. That borrows the certainty of a cap. The sharp line in the table is a starting point, not the end of the story.",
+      "sources": ["crs-compare"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A cap lets out 10 million tons, and the plants under it want 12 million. Plant A can cut a ton for \\$20 and has plenty of cheap cuts left. Plant B would pay \\$60 a ton to cut. Who does the cutting, and what does it cost in all? (The numbers in this example are made up.)",
+      "work": [
+        "The cut needed is 12 million − 10 million = 2 million tons.",
+        "Plant A cuts them, because \\$20 a ton is the cheaper way, and it buys no allowances for those tons.",
+        "2,000,000 × \\$20 = \\$40,000,000, so the cut costs \\$40 million."
+      ],
+      "answer": "Had plant B been ordered to cut the same 2 million tons, it would have cost \\$120 million. Trading sends the cutting to whoever can do it cheapest."
+    },
+    {
+      "id": "try-tools",
+      "type": "check",
+      "title": "Think it through",
+      "item": {
+        "id": "what-fixed",
+        "type": "choice",
+        "skills": ["social-studies.economics.climate-policy-tools"],
+        "prompt": "A state wants to be sure how many tons its power plants put out next year. Which tool fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a carbon tax, because the price is known in advance",
+            "feedback": "The price is known; the tons are not."
+          },
+          {
+            "id": "b",
+            "text": "either, because both fix the tons",
+            "feedback": "Only one of them does."
+          },
+          {
+            "id": "c",
+            "text": "a cap and trade program, because the cap is the number of tons"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which number does each one nail down?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A cap fixes the tons; a tax fixes the price.",
+        "difficulty": 3.2,
+        "sources": ["crs-compare"]
+      },
+      "others": [
+        {
+          "id": "who-sets-price",
+          "type": "choice",
+          "skills": ["social-studies.economics.climate-policy-tools"],
+          "prompt": "In a cap and trade program, who decides the price of an allowance?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the state, when it writes the rule",
+              "feedback": "The state sets the cap, not the price."
+            },
+            {
+              "id": "b",
+              "text": "the bidding, because the allowances are bought and sold"
+            },
+            {
+              "id": "c",
+              "text": "the power plants, each for its own allowances",
+              "feedback": "No single plant sets it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What came out of the auction?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Under a cap the price comes out of the market, as the \\$35 did.",
+          "difficulty": 2.7,
+          "sources": ["rggi-72"]
+        },
+        {
+          "id": "blend-why",
+          "type": "choice",
+          "skills": ["social-studies.economics.climate-policy-tools"],
+          "prompt": "Why might a state add a lowest price to its cap and trade program?",
+          "options": [
+            {
+              "id": "a",
+              "text": "to make sure the cap is never reached",
+              "feedback": "A lowest price does not change the cap."
+            },
+            {
+              "id": "b",
+              "text": "to raise more money whatever happens",
+              "feedback": "It is a floor on the price, not on the revenue."
+            },
+            {
+              "id": "c",
+              "text": "to keep the price from collapsing if emissions fall for other reasons"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What happens to the price if the tons fall anyway?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A floor borrows the price certainty of a tax.",
+          "difficulty": 3.7,
+          "sources": ["crs-compare"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Who pays”."
+    }
+  ]
+}

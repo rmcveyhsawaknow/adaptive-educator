@@ -1,0 +1,283 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-a-count-means",
+  "title": "What a count tells",
+  "summary": "Judge a count against a limit, and choose the right germ to look for.",
+  "skills": ["science.biology.count-microbes"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-count",
+        "type": "numeric",
+        "skills": ["science.biology.count-microbes"],
+        "prompt": "You spread 0.1 mL of the 1/100 dilution, and count 120 colonies. How many CFU are in 1 mL of the sample?",
+        "answer": 120000,
+        "hints": [
+          {
+            "text": "First to 1 mL, then undo the thinning.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "120 ÷ 0.1 = 1,200. 1,200 × 100 = 120,000.",
+        "difficulty": 2.4,
+        "sources": ["meat-lab"],
+        "mistakes": [
+          {
+            "answer": 12000,
+            "feedback": "You spread only 0.1 mL."
+          },
+          {
+            "answer": 1200,
+            "feedback": "Undo the thinning, too."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-count-easy",
+          "type": "choice",
+          "skills": ["science.biology.count-microbes"],
+          "prompt": "What is a colony?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one very large cell that you can see",
+              "feedback": "A single cell cannot be seen with the eye."
+            },
+            {
+              "id": "b",
+              "text": "a drop of the sample",
+              "feedback": "It has dried into the jelly long ago."
+            },
+            {
+              "id": "c",
+              "text": "a heap of cells that came from one"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What did the cell do for a whole day?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It grew on the spot where one cell, or a small clump, landed.",
+          "difficulty": 1.9,
+          "sources": ["plating"]
+        },
+        {
+          "id": "recall-count-hard",
+          "type": "choice",
+          "skills": ["science.biology.count-microbes"],
+          "prompt": "All your plates show too many colonies, even the thinnest one, 1/1,000. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Start again, and thin further."
+            },
+            {
+              "id": "b",
+              "text": "Count a quarter of the plate, and multiply by four.",
+              "feedback": "Crowded colonies melt together, so this count is too low."
+            },
+            {
+              "id": "c",
+              "text": "Give the plates less time, and count them early.",
+              "feedback": "Small colonies are easily missed."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What would bring fewer cells onto the plate?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two more steps of ten may bring you into the range.",
+          "difficulty": 2.9,
+          "sources": ["plating"]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Here plenty is fine, there one is not",
+      "body": "Yogurt is full of living bacteria. Nobody minds. A glass of tap water with a single *E. coli* in it sets off an alarm. A number alone says little. You also need to know *which* germ, and *where*.",
+      "sources": ["tap-water"]
+    },
+    {
+      "id": "indicator",
+      "type": "text",
+      "title": "A germ that points to others",
+      "body": "Water can carry many germs that make people ill. To test for each one would be too much work. So labs look for one that shows the way: *E. coli* lives in the gut of warm-blooded animals. If it is in the water, then so is feces, and other germs may have come along. Such a germ is an **indicator**. For drinking water in the U.S., the goal is zero.",
+      "sources": ["swim", "tap-water"]
+    },
+    {
+      "id": "filter",
+      "type": "text",
+      "title": "When there are too few",
+      "body": "Clean water holds so few germs that thinning makes no sense. You do the opposite. You pour 100 mL through a fine filter that holds the bacteria back, and lay the filter on the agar. Each colony then counts for 100 mL. For lakes, the U.S. Environmental Protection Agency advises an average over 30 days of at most 126 *E. coli* in 100 mL.",
+      "sources": ["swim"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A lab pours only 10 mL of lake water through a filter. It counts 19 colonies of *E. coli*. Is the lake above 126 in 100 mL on this day?",
+      "work": ["*In 100 mL:* 19 × 10 = 190.", "*Chance:* 19 varies by about 4. So 150 to 230 is likely."],
+      "answer": "Very likely, since even the low end is above 126. But the limit is for the average of 30 days. So the lab tests again.",
+      "sources": ["swim"]
+    },
+    {
+      "id": "limit-check",
+      "type": "check",
+      "item": {
+        "id": "limit-now",
+        "type": "numeric",
+        "skills": ["science.biology.count-microbes"],
+        "prompt": "You pour 25 mL of river water through a filter, and find 12 colonies. How many are there in 100 mL?",
+        "answer": 48,
+        "hints": [
+          {
+            "text": "How many times do 25 mL fit into 100 mL?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "100 ÷ 25 = 4. 12 × 4 = 48.",
+        "difficulty": 2.4,
+        "sources": ["swim"],
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "100 mL hold more than 25 mL, not fewer."
+          },
+          {
+            "answer": 300,
+            "feedback": "Do not multiply by 25."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "limit-easy",
+          "type": "choice",
+          "skills": ["science.biology.count-microbes"],
+          "prompt": "Why does the lab look for *E. coli* in drinking water?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Every kind of it makes people ill.",
+              "feedback": "Most kinds are harmless."
+            },
+            {
+              "id": "b",
+              "text": "It shows that feces got into the water."
+            },
+            {
+              "id": "c",
+              "text": "It is the only germ that lives in water.",
+              "feedback": "Many live there."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where does it live?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It points to other germs from the gut.",
+          "difficulty": 1.9,
+          "sources": ["swim", "tap-water"]
+        },
+        {
+          "id": "limit-hard",
+          "type": "choice",
+          "skills": ["science.biology.count-microbes"],
+          "prompt": "Lake A: 126 is the limit, and one sample has 130. Lake B: the average of ten samples is 180. Which lake is worse?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A, as it is just over the limit",
+              "feedback": "130 and 120 differ by less than chance."
+            },
+            {
+              "id": "b",
+              "text": "Both are the same, as both are over the limit",
+              "feedback": "How sure are you of each?"
+            },
+            {
+              "id": "c",
+              "text": "B, as ten samples are clearly over it"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How much can one count vary?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One sample can be high by chance. An average of ten rarely is, and 180 is far above.",
+          "difficulty": 2.9,
+          "sources": ["swim"]
+        }
+      ]
+    },
+    {
+      "id": "blind",
+      "type": "text",
+      "title": "What a plate does not see",
+      "body": "A count also misses things. It finds only what grows on *this* jelly, at *this* temperature, in *this* time. Viruses never show up. Dead cells do not either, although the poison they left in food may still be there. So “no colonies” means “none that we can grow here”.",
+      "sources": ["danger-zone", "viruses"]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-zero",
+        "type": "choice",
+        "skills": ["science.biology.count-microbes"],
+        "prompt": "*Why* does a plate without colonies not prove that a soup is safe?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Poison from dead germs may be left in it."
+          },
+          {
+            "id": "b",
+            "text": "Colonies on a plate are always too small to see.",
+            "feedback": "After a day or two, you can see them well."
+          },
+          {
+            "id": "c",
+            "text": "A soup has no bacteria from the start.",
+            "feedback": "It may have had plenty before it was boiled."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What could be left after the germs have died?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Some germs leave poison that stands heat. And others do not grow on this jelly.",
+        "difficulty": 2.4,
+        "sources": ["danger-zone"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Ask which germ, how many, and where.\n- An indicator shows the way that germs could have taken.\n- Few germs: filter a large volume. Many: thin.\n- A plate shows only what can grow on it."
+    }
+  ]
+}

@@ -8,7 +8,7 @@ How to write lessons, labs and assessments so that many authors sound like one g
 
 ## Start a course
 
-1. Pick the skills from `content/skills/`. A course teaches a few skills well. Two to six is usual. `npm run content:coverage` shows what has no course yet. Add `-- --subject math --band 3-5` or `-- --pathway welding` for a list.
+1. Pick the skills from `content/skills/`. A course teaches a few skills well. Two to six is usual. `npm run content:coverage` shows what has no course yet. Add `-- --subject math --band 3-5` or `-- --pathway welding` for a list. `-- --table` prints every subject and domain.
 2. Make the course from the [templates](templates/):
 
    ```sh
@@ -27,6 +27,15 @@ How to write lessons, labs and assessments so that many authors sound like one g
    - `npm test` passes once all template text is replaced
 7. See it: run `npm run dev` and open `http://localhost:5173/#course=<course-id>`. Drafts are listed there. The page reloads when you save a file, so keep one activity open while you write it: `#course=<course-id>&lesson=<id>`, `&lab=<id>` or `&assessment=<id>`. When a file has a mistake, the page shows which file, where and why. Fix it and the page comes back. Take the whole course yourself, in 3D and in the flat view. In a lab, also do a step wrong on purpose and break each safety rule once, to see what the learner is told.
 8. Keep `status` at `draft` until the course has been reviewed (see [Review](#review)).
+
+### Files of your own
+
+Several teams merge at the same time. Put what is new into a file of its own, so that two pull requests never change the same lines:
+
+- Hosts of your sources: `scripts/outbound-hosts/<course-id>.json` ([how](../privacy.md#adding-a-host)).
+- The fields of study it belongs to: `content/fields/courses/<course-id>.json` ([how](fields.md#how-they-are-joined)).
+- The license of a study model: `art/manifest/study/<id>.json`.
+- Tests that play one course: `tests/content/<course-id>.test.ts`, with the helpers of `tests/content/play.ts`. `courses.test.ts` is for rules that hold for every course.
 
 ## Voice
 
@@ -209,6 +218,8 @@ The banks `content/banks/placement-<subject>-<band>.json` find a learner's start
 - From grade 3 up, give four options where a fourth honest mistake exists. Fewer guesses mean a surer result from 15 questions. Three are enough before grade 3, because the learner has to hold them in mind while listening.
 - Keep the right answer from being the longest. A test checks this.
 - Prompts for kindergarten to grade 2 are read aloud by the app, so they need no recording. Say what a picture shows in words, and never rely on spelling or punctuation that cannot be heard. The exceptions measure reading itself and must not be read aloud: the skills `ela.foundations.decode-short`, `decode-long`, `spelling`, `multisyllable` and `fluency`, and items that say "Look at".
+- A child can fail an item of `decode-short` or `decode-long` because the question is harder to read than the word. So the app says what to do and leaves out the words to read. For this, begin the prompt with "Read this word:", "Read “rope”.", "Read the words." or "Read this:", and end it with one question. "Read this word: rope. Which one has the same middle sound?" is heard as "Read this word. Which one has the same middle sound?" If the question holds a word of the text or of an option, the child hears "Then read the question." in its place. A single word in quotation marks is heard as "the word in the question". Hearing this does not count as read aloud.
+- Write a gap as `___` and a number to find as □. They are heard as "blank" and "an empty box".
 - Cite a source for every date, number, quotation, law and safety rule, and for claims about the past or a place that a reader could doubt. An item that is answered by reasoning or by a plain definition needs none.
 - Practical items ask with a picture and one or two short sentences. Their options are the letters in the picture. Put what a learner needs to answer into `alt`, in 160 characters.
 

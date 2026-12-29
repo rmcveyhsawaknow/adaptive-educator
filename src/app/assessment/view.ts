@@ -1,8 +1,8 @@
 // The screens of an assessment: start, questions, blanks, result and review (docs/design/flows.md, 10).
 import type { Item } from '../../schema/content.ts'
-import { button, el, loading, progress, type Child } from '../../ui'
+import { button, el, loading, note, progress, type Child } from '../../ui'
 import type { Narrator } from '../narrator.ts'
-import { aloudOf, itemWords, type Aloud } from '../text/item-words.ts'
+import { aloudOf, givesPrompt, itemWords, type Aloud } from '../text/item-words.ts'
 import { inlineMarkdown, markdown } from '../text/markdown.ts'
 import { speakable } from '../text/speakable.ts'
 import { createItemView, type ItemView, type ItemViewOptions } from './item-view.ts'
@@ -68,6 +68,42 @@ function defaultResult(result: AssessmentResult): ResultScreen {
   return {
     title: passed ? 'You can do this' : 'Not there yet',
     body: [el('p', {}, `${points(earned)} of ${points(possible)} points`)],
+    words: `${passed ? 'You can do this.' : 'Not there yet.'} ${points(earned)} of ${points(possible)} points.`,
+  }
+}
+
+/** Says which critical steps are missing and which dangers decided, whatever else the result says. */
+export function withCritical(
+  { critical = [], dangers = [] }: Pick<AssessmentResult, 'critical' | 'dangers'>,
+  screen: ResultScreen,
+): ResultScreen {
+  const reasons = [
+    {
+      lead:
+        dangers.length > 1
+          ? 'You did not pass because of these dangers:'
+          : 'You did not pass because of this danger:',
+      entries: dangers.map(({ name }) => name),
+    },
+    {
+      lead:
+        critical.length > 1
+          ? 'You need these steps to pass. They were missing or not safe:'
+          : 'You need this step to pass. It was missing or not safe:',
+      entries: critical.map(({ instruction }) => instruction),
+    },
+  ].filter(({ entries }) => entries.length)
+  if (!reasons.length) return screen
+  const words = reasons.flatMap(({ lead, entries }) => [lead, ...entries.map(speakable)])
+  return {
+    ...screen,
+    ...(screen.words && { words: [screen.words, ...words].join(' ') }),
+    body: [
+      ...screen.body,
+      ...reasons.map(({ lead, entries }) =>
+        note('info', lead, el('ul', {}, ...entries.map((one) => el('li', {}, ...inlineMarkdown(one))))),
+      ),
+    ],
   }
 }
 
@@ -165,6 +201,7 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
     if (total === undefined)
       view.element.addEventListener('error', () => view === drawn[0] && !session.result && broken(), true)
 
+    const level = aloud(item)
     const opened = () =>
       (item.hints ?? [])
         .slice(0, session.answer.hints)
@@ -178,29 +215,33 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
         // The focus goes to the new hint, which also reads it out.
         ;(hints.lastElementChild as HTMLElement).focus()
         hintButton.hidden = session.answer.hints >= item.hints!.length
+        const hint = item.hints![session.answer.hints - 1]!
+        if (narrate() && level !== 'none')
+          narrator?.play({ words: `Here is a hint: ${speakable(hint.text)}` })
         onProgress?.()
       },
     })
     allowNext()
     const sound = item.narration && media(item.narration.src)
     const heard = () => {
+      if (!givesPrompt(level)) return
       session.markReadAloud()
       onProgress?.()
     }
-    if (narrator?.can({ sound }) && aloud(item) !== 'none') {
+    if (narrator?.can({ sound }) && level !== 'none') {
       const narration = () => {
         // A recording has only the prompt, so it is used where there are no hints to add.
         const hints = (item.hints ?? []).slice(0, session.answer.hints).map(({ text }) => speakable(text))
         return {
           words: [itemWords(item, session.seed), ...hints].join(' '),
-          sound: hints.length ? undefined : sound,
+          sound: hints.length || level === 'direction' ? undefined : sound,
           recorded: speakable(item.prompt),
         }
       }
       listen = narrator.button(narration, heard)
       if (narrate()) narrator.playByItself(narration(), heard)
     }
-    if (hasReader() && aloud(item) !== 'none') session.markReadAloud()
+    if (hasReader() && givesPrompt(level)) session.markReadAloud()
     const { delivery } = assessment
     const title = `Question ${position + 1}${total === undefined ? '' : ` of ${total}`}`
     onQuestion?.({ item, title })
@@ -210,7 +251,7 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
         progress('How far you are', position / delivery.maxItems, {
           text: `${delivery.maxItems} questions at most`,
         }),
-      narrate() && !listen && narrator?.can() && el('p', {}, 'Read this one by yourself.'),
+      narrate() && !givesPrompt(level) && narrator?.can() && el('p', {}, 'Read this one by yourself.'),
       listen?.element,
       view.element,
       hints,
@@ -335,13 +376,15 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
       body,
       words,
       actions: more = [],
-    } = await Promise.resolve(made).catch((error: unknown): ResultScreen => {
-      console.error(error)
-      return {
-        title: 'All done',
-        body: [el('p', {}, 'We could not show your result. Your answers are saved.')],
-      }
-    })
+    } = await Promise.resolve(made)
+      .then((screen) => withCritical(result, screen))
+      .catch((error: unknown): ResultScreen => {
+        console.error(error)
+        return {
+          title: 'All done',
+          body: [el('p', {}, 'We could not show your result. Your answers are saved.')],
+        }
+      })
     if (closed) return
     if (words && narrate()) narrator?.play({ words })
     show(

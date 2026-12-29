@@ -1,0 +1,802 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "healthy-places-check",
+  "minutes": 30,
+  "title": "Show what you can do",
+  "summary": "Twenty-four questions about patterns, matter, energy and plans for healthy places.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "bay": "discovery-table"
+  },
+  "parts": [
+    {
+      "id": "patterns",
+      "title": "Patterns between living things",
+      "domains": ["science.life.interactions"],
+      "floor": 0.09
+    },
+    {
+      "id": "flow",
+      "title": "Matter and energy",
+      "domains": ["science.life.matter-energy-flow"],
+      "floor": 0.09
+    },
+    {
+      "id": "plans",
+      "title": "Healthy places",
+      "domains": ["science.life.protect-ecosystems"],
+      "floor": 0.09
+    }
+  ],
+  "items": [
+    {
+      "id": "check-patterns",
+      "type": "match",
+      "skills": ["science.life.interactions"],
+      "prompt": "Match each pair with its pattern.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "An ant guards tiny bugs and drinks their sweet juice.",
+          "right": "both gain"
+        },
+        {
+          "id": "p2",
+          "left": "Corn and weeds grow in the same dry field.",
+          "right": "both lose something"
+        },
+        {
+          "id": "p3",
+          "left": "A snake swallows a mouse.",
+          "right": "one gains, one loses"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who is better off, and who is worse off?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The bugs are guarded, and the ant is fed. Corn and weeds compete for water. The snake is a predator.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-same-pattern",
+      "type": "choice",
+      "skills": ["science.life.interactions"],
+      "prompt": "A lion hunts a zebra on dry grassland. Which pair in a *pond* follows the same pattern?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Two kinds of ducks eat the same few water plants.",
+          "feedback": "They are rivals."
+        },
+        {
+          "id": "b",
+          "text": "An insect carries the pollen of a water lily.",
+          "feedback": "Both gain here."
+        },
+        {
+          "id": "c",
+          "text": "A dragonfly catches a mosquito."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who hunts whom?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In both pairs, one eats the other: one gains, and one loses.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-compete",
+      "type": "choice",
+      "skills": ["science.life.interactions"],
+      "prompt": "Which two living things *compete*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "two kinds of crabs that need the same few empty shells"
+        },
+        {
+          "id": "b",
+          "text": "a bee and the flower that it visits to drink sweet juice",
+          "feedback": "Both gain."
+        },
+        {
+          "id": "c",
+          "text": "a fish and the bird that catches it and eats it",
+          "feedback": "One gains, and one loses."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who needs the same thing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both need the shells, and there are too few.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-predator-late",
+      "type": "choice",
+      "skills": ["science.life.interactions"],
+      "prompt": "In a bay, there are very many crabs in 2030. (This is made up.) Octopuses eat crabs. When do you expect the *most* octopuses?",
+      "options": [
+        {
+          "id": "a",
+          "text": "some years before 2030",
+          "feedback": "What would they have eaten then?"
+        },
+        {
+          "id": "b",
+          "text": "a while after 2030"
+        },
+        {
+          "id": "c",
+          "text": "in no special year, because octopuses do not depend on crabs",
+          "feedback": "They feed on them here."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does a predator need before its number can grow?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "More food first helps the octopuses to raise more young. So their peak comes after the peak of the crabs.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-bays",
+      "type": "choice",
+      "skills": ["science.life.interactions"],
+      "prompt": "Starfish eat mussels. Mussels take up the space on the rocks. Look at the table. (The numbers are made up.) Why does bay 1 have *more kinds* of sea life?",
+      "image": {
+        "src": "media/bays.svg",
+        "alt": "Table of two bays. Bay 1: 40 starfish, few mussels, 15 kinds of sea life. Bay 2: no starfish, very many mussels, 8 kinds."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The starfish are partners of the mussels and help them to grow.",
+          "feedback": "They eat them."
+        },
+        {
+          "id": "b",
+          "text": "More mussels always make room for more kinds.",
+          "feedback": "Bay 2 has very many mussels, but only 8 kinds."
+        },
+        {
+          "id": "c",
+          "text": "The starfish hold the mussels down, so others find space."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What happens to the space when mussels are eaten?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Mussels compete with others for space. A predator that eats mussels leaves room for the others.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-partner-gone",
+      "type": "choice",
+      "skills": ["science.life.interactions"],
+      "prompt": "A tree makes large fruits. Only one kind of bird swallows them and drops the seeds far away. The birds die out. What do you predict?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The tree gets more young, and most of them stand far away.",
+          "feedback": "Who carried the seeds there?"
+        },
+        {
+          "id": "b",
+          "text": "Young trees will grow only close to old ones, if at all."
+        },
+        {
+          "id": "c",
+          "text": "The tree turns into food for other birds.",
+          "feedback": "No other bird swallows the fruits."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What did the bird do for the tree?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Tree and bird were partners. Without the bird, the seeds stay under the tree.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-rival-or-prey",
+      "type": "choice",
+      "skills": ["science.life.interactions"],
+      "prompt": "A new kind of beetle comes to a field. A year later, there are far fewer native beetles. Which finding would show that they *compete*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both kinds eat the same seeds, and there are too few."
+        },
+        {
+          "id": "b",
+          "text": "The new beetles eat the native beetles.",
+          "feedback": "Then they are predator and prey."
+        },
+        {
+          "id": "c",
+          "text": "The native beetles do better when the new ones are there.",
+          "feedback": "They have become fewer."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do rivals share?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Competition means that both need the same scarce thing.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-prey-limits",
+      "type": "choice",
+      "skills": ["science.life.interactions"],
+      "prompt": "Ladybugs in a greenhouse live mostly on aphids, which are tiny insects. The number of aphids drops. What most likely happens to the ladybugs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Their number grows, because they have more space.",
+          "feedback": "What will they eat?"
+        },
+        {
+          "id": "b",
+          "text": "Their number drops, because food runs short."
+        },
+        {
+          "id": "c",
+          "text": "Nothing changes, because ladybugs are strong.",
+          "feedback": "Even strong animals need food."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does a ladybug need to raise young?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The prey limits the number of predators.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-forest-floor",
+      "type": "task",
+      "skills": ["science.life.matter-energy-flow"],
+      "prompt": "Show where most of what a forest stores in new growth ends up, with no hints.",
+      "explanation": "The trees give off a large part of the energy as heat. Most of what they store in new leaves and wood is never eaten alive. It falls to the ground, and feeds decomposers.",
+      "difficulty": 0.95,
+      "points": 1,
+      "sources": ["hb-soil-life"],
+      "goal": "Make the model of the forest transparent. Set the step in which matter and energy from the crowns reach the ground, and press Check. Then look closely at the thin layer on top of the soil where they land.",
+      "materials": [
+        {
+          "id": "test-wood",
+          "name": "Piece of a forest",
+          "equipment": "study-model",
+          "model": "forest-plot"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the model transparent.",
+              "action": "set",
+              "target": "test-wood",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of the settings.",
+              "stays": true
+            },
+            {
+              "id": "t-fall",
+              "instruction": "Set the step in which matter and energy from the crowns reach the ground.",
+              "action": "set",
+              "target": "test-wood",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "What brings them down from the crowns?",
+              "stays": true
+            },
+            {
+              "id": "t-litter",
+              "instruction": "Look closely at the thin layer on top of the soil where they land.",
+              "action": "inspect",
+              "target": "test-wood-litter",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "What has fallen from the trees? Look on top of the soil."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-lake-web",
+      "type": "choice",
+      "skills": ["science.life.matter-energy-flow"],
+      "prompt": "Look at the food web. Which living thing gets matter *both* from living algae and from dead plants?",
+      "image": {
+        "src": "media/lake-web.svg",
+        "alt": "Food web of a lake. Algae to water flea to minnow to trout. Dead plants to bacteria to worm. The minnow also eats the worm."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "the water flea",
+          "feedback": "It eats only algae here."
+        },
+        {
+          "id": "b",
+          "text": "the worm",
+          "feedback": "It is on the side of the dead plants."
+        },
+        {
+          "id": "c",
+          "text": "the minnow"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Follow the arrows back from each one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The minnow eats water fleas and worms. So both ways meet in it.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-tenth",
+      "type": "numeric",
+      "skills": ["science.life.matter-energy-flow"],
+      "prompt": "The grass on a plain holds 90,000 units of energy. Antelopes eat the grass, and cheetahs eat the antelopes. How many units reach the cheetahs, with one tenth for each step?",
+      "answer": 900,
+      "unit": "units",
+      "hints": [
+        {
+          "text": "How many steps are there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "90,000 to 9,000, and 9,000 to 900.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-energy-heat",
+      "type": "choice",
+      "skills": ["science.life.matter-energy-flow"],
+      "prompt": "Why does an ecosystem need *new* energy from the sun each day?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Living things give off energy as heat."
+        },
+        {
+          "id": "b",
+          "text": "Animals eat the energy, and then it is destroyed.",
+          "feedback": "Energy is never destroyed."
+        },
+        {
+          "id": "c",
+          "text": "Decomposers send the energy back to the sun.",
+          "feedback": "No living thing can do this."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happens to the energy that a mouse burns?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Heat spreads out, and plants can’t use it again.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-atom",
+      "type": "choice",
+      "skills": ["science.life.matter-energy-flow"],
+      "prompt": "A nitrogen atom is in a dead leaf on the forest floor. Some years later, it is in a new leaf of a tree. How did it most likely get there?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It jumped from the old leaf to the new one.",
+          "feedback": "The old leaf lies on the ground."
+        },
+        {
+          "id": "b",
+          "text": "The old leaf rotted, and roots took it up."
+        },
+        {
+          "id": "c",
+          "text": "The sun made a new atom in its place.",
+          "feedback": "Light does not make matter."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens to a dead leaf?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Decomposers set it free in the soil. The roots took it up again.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-missing-arrow",
+      "type": "choice",
+      "skills": ["science.life.matter-energy-flow"],
+      "prompt": "A model of a pond has four parts: water, algae, snails and bacteria. Its arrows for *matter* go from water to algae, from algae to snails, and from snails to bacteria. Which arrow is missing to show that matter goes around?",
+      "options": [
+        {
+          "id": "a",
+          "text": "from the bacteria to the water"
+        },
+        {
+          "id": "b",
+          "text": "from the bacteria to the sun",
+          "feedback": "The sun gives energy. No matter goes there."
+        },
+        {
+          "id": "c",
+          "text": "from the snails to the sun",
+          "feedback": "No matter goes from a pond to the sun."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where do algae get their matter from?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Bacteria break down dead matter and set it free in the water. There, algae can take it up again. The water is a nonliving part of the pond.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-more-prey",
+      "type": "choice",
+      "skills": ["science.life.matter-energy-flow"],
+      "prompt": "One field can feed only one of these groups. Which group can be the largest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "eagles that eat snakes",
+          "feedback": "The snakes had to eat something first."
+        },
+        {
+          "id": "b",
+          "text": "snakes that eat mice",
+          "feedback": "The mice had to eat something first."
+        },
+        {
+          "id": "c",
+          "text": "mice that eat seeds"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who is closest to the plants?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The mice are closest to the plants. At each step up, only about a tenth is passed on.",
+      "difficulty": 1.45,
+      "sources": ["leeds-te"]
+    },
+    {
+      "id": "check-sealed",
+      "type": "choice",
+      "skills": ["science.life.matter-energy-flow"],
+      "prompt": "A closed tank holds water plants, snails and bacteria. No matter gets in or out. Now the light is switched off for good. What does life in the tank lack from now on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a supply of new energy"
+        },
+        {
+          "id": "b",
+          "text": "a supply of new matter from outside",
+          "feedback": "It had none before, and life went on."
+        },
+        {
+          "id": "c",
+          "text": "enough space for the plants",
+          "feedback": "The tank does not shrink."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What came in before the light was switched off?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The matter stays in the tank. But without light, no new energy comes in, and the old energy leaves as heat.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-service-lost",
+      "type": "choice",
+      "skills": ["science.life.protect-ecosystems"],
+      "prompt": "A town cuts down the bushes and trees along a river. After the next storm, the river is brown. Which service has been lost?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The plants made the rain stop.",
+          "feedback": "They did not."
+        },
+        {
+          "id": "b",
+          "text": "The roots held the soil in place."
+        },
+        {
+          "id": "c",
+          "text": "The plants kept the river warm in winter.",
+          "feedback": "Shade keeps it cool."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What makes the water brown?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without roots, the rain washes soil into the river.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-goal-limit",
+      "type": "match",
+      "skills": ["science.life.protect-ecosystems"],
+      "prompt": "A school plans a wild garden. Match each sentence with what it is.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "“It should feed many kinds of insects.”",
+          "right": "a goal"
+        },
+        {
+          "id": "p2",
+          "left": "“It may not cost more than \\$700.”",
+          "right": "a limit"
+        },
+        {
+          "id": "p3",
+          "left": "“The wall beside it is red.”",
+          "right": "neither"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one is yes or no?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A goal can be reached more or less. A limit is kept or not. The color of the wall does not help you to choose.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-park-choice",
+      "type": "choice",
+      "skills": ["science.life.protect-ecosystems"],
+      "prompt": "Look at the table. Points go from 0 (poor) to 3 (good). The park has \\$3,000. Which plan should it choose?",
+      "image": {
+        "src": "media/park-plans.svg",
+        "alt": "Table of plans for a park, with points for cause and life, then cost. H: 3, 2, $7,000. I: 2, 2, $2,500. J: 0, 1, $300."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "plan I"
+        },
+        {
+          "id": "b",
+          "text": "plan H",
+          "feedback": "Look at the cost."
+        },
+        {
+          "id": "c",
+          "text": "plan J",
+          "feedback": "It has 1 point. Is there a better one within the limit?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Check the limit first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Plan H is over the limit. Of the other two, I has 4 points and J has 1.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-real-cause",
+      "type": "choice",
+      "skills": ["science.life.protect-ecosystems"],
+      "prompt": "A beach is full of plastic after each storm. The plastic comes down the river from a dump upstream. Which plan works on the *cause*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "pick up the plastic after each storm",
+          "feedback": "The next storm brings more."
+        },
+        {
+          "id": "b",
+          "text": "build a new beach in another place, far away from the river",
+          "feedback": "The river still carries plastic."
+        },
+        {
+          "id": "c",
+          "text": "close off the dump so that nothing falls into the river"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where does the plastic come from?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The dump is where it starts.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-variety",
+      "type": "multi",
+      "skills": ["science.life.protect-ecosystems"],
+      "prompt": "A farm has only one kind of bee for its fruit trees. Why is this a risk? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "A disease of this bee could leave the trees without pollen."
+        },
+        {
+          "id": "b",
+          "text": "One kind of bee makes too much noise.",
+          "feedback": "This has nothing to do with the fruit."
+        },
+        {
+          "id": "c",
+          "text": "If a cold spring harms this bee, no other kind can take its place."
+        },
+        {
+          "id": "d",
+          "text": "Trees do not need bees to make fruit.",
+          "feedback": "Fruit trees like these do."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What happens if something goes wrong with this one kind?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With several kinds, others can take over. Biodiversity is a safety net.",
+      "difficulty": 0.95,
+      "sources": ["fs-pollinators"]
+    },
+    {
+      "id": "check-side-effect",
+      "type": "choice",
+      "skills": ["science.life.protect-ecosystems"],
+      "prompt": "A plan kills all mosquitoes in a marsh with a spray. Swallows and dragonflies eat mosquitoes, and the marsh cleans the town’s water. What should the town ask *first*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“How soon can we start?”",
+          "feedback": "This does not help to choose."
+        },
+        {
+          "id": "b",
+          "text": "“What else lives on the mosquitoes, and what else does the spray kill?”"
+        },
+        {
+          "id": "c",
+          "text": "“Can we use the spray twice as often, so that no mosquito is left next year?”",
+          "feedback": "First find out what it does."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who else is part of this food web?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In a food web, one change spreads. A plan can harm a service that the town needs.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-weight",
+      "type": "numeric",
+      "skills": ["science.life.protect-ecosystems"],
+      "prompt": "A plan gets 2 points for “works on the cause,” 3 points for “helps many kinds” and 3 points for “easy to do.” “Helps many kinds” counts *twice*. How many points does it get in all?",
+      "answer": 11,
+      "unit": "points",
+      "hints": [
+        {
+          "text": "Take the points for “helps many kinds” two times.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2 + 3 × 2 + 3 = 11.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-best-argument",
+      "type": "choice",
+      "skills": ["science.life.protect-ecosystems"],
+      "prompt": "Three people speak about a plan to bring beavers back to a stream. Who gives the best argument?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ari: “Beavers are cute, and children love them.”",
+          "feedback": "What do they do for the stream?"
+        },
+        {
+          "id": "b",
+          "text": "Bo: “My uncle has seen many beavers, and he says that they are always good for all streams.”",
+          "feedback": "One person and “always” are weak evidence."
+        },
+        {
+          "id": "c",
+          "text": "Cy: “In four streams like ours, ponds held more water in summer. But some fields got wet.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who gives evidence, and also names a weak side?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Cy gives data from streams that are alike, and names a weak side. (The data are made up.)",
+      "difficulty": 1.45
+    }
+  ]
+}

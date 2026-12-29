@@ -1,0 +1,178 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "say-it-and-prove-it",
+  "title": "Say it and prove it",
+  "summary": "Answer a question about a story, and show the words that prove it.",
+  "skills": ["ela.literature.quote-evidence"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Who is right?",
+      "body": "Two friends talk about a story. One says: “The girl was scared.” The other one says: “No, she was not.” How can they find out who is right?"
+    },
+    {
+      "id": "part-one",
+      "type": "text",
+      "title": "The Lamp Boat, part 1",
+      "body": "Tala lived on Reed Island. There was no bridge. Only Joss, the ferryman, crossed the river, by day and by night. A lamp hung at the front of his boat.\n\nOne evening, Joss sat on the dock with a cloth around his hand. “I cut it on a rope,” he said. “I cannot row tonight.”\n\n“But the doctor is on the other side!” said Tala. “She has to get home to her baby.”\n\nJoss looked at the dark water. Then he looked at Tala. “You have rowed with me a hundred times,” he said.\n\n“By day,” said Tala. Her mouth was dry."
+    },
+    {
+      "id": "part-two",
+      "type": "text",
+      "title": "The Lamp Boat, part 2",
+      "body": "“The river is the same at night,” said Joss. “I will hold the lamp. You hold the oars.”\n\nTala climbed in. She did not look at the black water. She looked at the lamp. She counted each pull, one to ten, and then again. After two hundred and ten, the boat bumped the far dock.\n\n“At last!” said the doctor, and jumped in.\n\nOn the way back, Tala looked over the side. The stars lay in the water. She had never seen them from there before.\n\n“Were you afraid?” asked Joss.\n\n“Yes,” said Tala. “The whole way over.”"
+    },
+    {
+      "id": "proof",
+      "type": "image",
+      "title": "Answer and proof",
+      "image": {
+        "src": "media/answer-plus-words.svg",
+        "alt": "Two boxes with a plus between them: your answer, and the exact words. An arrow leads down to: an answer with proof."
+      },
+      "body": "First say your answer. Then show the words in the story that prove it. When you copy the exact words, you quote them. Put them in quotation marks, and do not change a word."
+    },
+    {
+      "id": "two-kinds",
+      "type": "text",
+      "title": "Said or hinted at",
+      "body": "Ask a question about the story, and look for the answer. Some answers stand right there. Why can Joss not row? “I cut it on a rope,” he says. Other answers are only hinted at. Is Tala afraid at the start? The story says: “Her mouth was dry.” That can happen when you are afraid. For both kinds, you can point at a line.",
+      "sources": ["nidcr-dry"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Is the river beautiful to Tala at the end? Prove it.",
+      "work": [
+        "Look at the end: she looks over the side now.",
+        "Which line shows what she sees? “The stars lay in the water.”",
+        "Does it fit? On the way over, she did not want to look at the water at all."
+      ],
+      "answer": "Yes. On the way back she looks at the river, and she sees something new: “The stars lay in the water.”"
+    },
+    {
+      "id": "try-proof",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "tala-calms",
+        "type": "choice",
+        "skills": ["ela.literature.quote-evidence"],
+        "prompt": "On the way over, Tala does something to keep calm. Which answer has the right proof?",
+        "options": [
+          {
+            "id": "a",
+            "text": "She sings. “She had never seen them from there before.”",
+            "feedback": "Nobody sings in the story. And does this line tell what she does?"
+          },
+          {
+            "id": "b",
+            "text": "She counts. “She counted each pull, one to ten, and then again.”"
+          },
+          {
+            "id": "c",
+            "text": "She counts. “The boat bumped the far dock.”",
+            "feedback": "The answer fits. But does this line show that she counts?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Check both parts: the answer and the line.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The answer is right, and the line shows just that.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "which-question",
+          "type": "choice",
+          "skills": ["ela.literature.quote-evidence"],
+          "prompt": "“Joss sat on the dock with a cloth around his hand. ‘I cut it on a rope,’ he said.” Which question can these lines answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "How old is Joss?",
+              "feedback": "Do the lines say anything about his age?"
+            },
+            {
+              "id": "b",
+              "text": "Why can Joss not use his hand?"
+            },
+            {
+              "id": "c",
+              "text": "What color is the cloth?",
+              "feedback": "The lines name the cloth. Do they tell its color?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Try to point at the words that answer each question.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "He says it himself: he cut his hand on a rope. The other two questions have no answer in these lines.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "quote-exactly",
+          "type": "choice",
+          "skills": ["ela.literature.quote-evidence"],
+          "prompt": "The story says: “She did not look at the black water. She looked at the lamp.” Who quotes it **exactly**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ana: Tala “did not look at the dark water.”",
+              "feedback": "One word is changed. Compare each word."
+            },
+            {
+              "id": "b",
+              "text": "Li: Tala “looked at the lamp and not the water.”",
+              "feedback": "The story does not use these words in this order."
+            },
+            {
+              "id": "c",
+              "text": "Omar: Tala “did not look at the black water.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Compare word by word.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Omar uses only words from the story, in the same order. Between quotation marks, nothing may change.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Kim says: “The doctor is in a hurry.” Which words prove it?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "What does the doctor say? “At last!”",
+        "What does she do? She “jumped in”.",
+        "And before that, Tala says: “She has to get home to her baby.”"
+      ],
+      "answer": "All three lines work. A strong answer names at least one of them and says why it fits: people who jump into a boat want to go at once."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, two winters have passed. Tala has changed. Or has she?"
+    }
+  ]
+}

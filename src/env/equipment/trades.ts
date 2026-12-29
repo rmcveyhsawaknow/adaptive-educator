@@ -198,7 +198,7 @@ export const TRADES = {
     movable: true,
     needs: {
       gear: ['safety-glasses', 'work-gloves'],
-      why: 'Refrigerant that sprays out freezes skin and eyes.',
+      why: 'Refrigerant that sprays out can freeze your eyes, and the fins have sharp edges. Work gloves do not protect you from refrigerant.',
     },
   },
   'air-thermometer': {
@@ -221,7 +221,7 @@ export const TRADES = {
   'wall-frame': {
     name: 'wall frame',
     about:
-      'A model of a wall that is 4 feet high, a fifth of its real size. It has a plate along the bottom and one along the top, and room for four studs. All measurements are those of the real wall.',
+      'A model of a wall that is 4 feet high, a fifth of its real size. It has a plate along the bottom and one along the top, and room for four studs. Its panels start at the middle of the first stud, as if the wall went on to the left. All measurements are those of the real wall.',
     holds: { action: 'place', only: ['stud'], capacity: 4 },
     controls: [
       number('spacing', 'distance from stud to stud', { min: 12, max: 24, step: 0.5, value: 19, ...inch }),
@@ -310,7 +310,7 @@ export const lengthOfPipe = (values: Values | undefined) => values?.length ?? PI
 export const MAIN = 60
 /** A pipe has to go this deep, in inches. */
 export const SOCKET = 1
-/** Inches of fall on each foot that carry both the water and what is in it. */
+/** Inches of fall on each foot. Less leaves scraps behind. More carries them too, and takes height that a house may not have. */
 export const FALL = { least: 0.25, most: 0.5 }
 export const flowAt = (fall: number) =>
   fall < FALL.least ? 'too-slow' : fall > FALL.most ? 'too-fast' : 'clears'
@@ -670,7 +670,7 @@ export function simulateTrades(world: World): void {
         {
           'too-slow': 'the water stands in the pipe, and scraps settle at the bottom',
           clears: 'the water runs through and takes the scraps along',
-          'too-fast': 'the water runs ahead and leaves the scraps behind',
+          'too-fast': 'the water takes the scraps along, but the pipe falls more than it needs to',
         }[flow],
       )
     }
@@ -734,11 +734,12 @@ export function simulateTrades(world: World): void {
           [
             studs ? `${studs} of ${STUDS} studs in place` : 'no studs in it yet',
             ...(is('fastened') ? ['screwed together'] : []),
-            `the edge of a 4-foot panel would lie ${panelFits(spacing) ? 'on the middle of a stud' : spacing < 16 ? 'past the last stud' : 'between two studs'}`,
+            // Whether the edge of a panel has a stud behind it is for the learner to find out.
+            `counted from the middle of the first stud, the marks for the middles are at ${listed(Array.from({ length: STUDS }, (_, i) => rounded(i * spacing)))} inches, and a 4-foot panel that starts there reaches from 0 to 48`,
           ].join(', '),
         )
       } else if (equipment === 'car-battery') {
-        world.setNote(id, has(id, 'corroded') ? 'a white crust covers the posts' : 'the posts are clean')
+        world.setNote(id, has(id, 'corroded') ? 'something white sits on the posts' : 'the posts are clean')
       } else if (equipment === 'ignition-key') {
         const { crank } = start()
         world.setValue(id, 'crank', crank)
@@ -750,6 +751,9 @@ export function simulateTrades(world: World): void {
   showWork()
   world.addEffect(() => void showWork())
 }
+
+const rounded = (value: number) => Math.round(value * 10) / 10
+const listed = (items: number[]) => `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`
 
 /** As a person reads it off a tape. */
 const sixteenth = (value: number) => inches(Math.round(value * 16) / 16)
