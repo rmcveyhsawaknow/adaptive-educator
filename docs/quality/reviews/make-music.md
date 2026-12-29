@@ -1,6 +1,6 @@
 # Review of Make music
 
-- Verdict: passed
+- Verdict: changes needed
 - Fingerprint: feed577f9be9109e
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
@@ -9,7 +9,7 @@
 ## Points
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. All nine pages were read, among them the Delaware music standards guide, the Cleveland Orchestra and the Eastman School of Music on Beethoven's Ninth, the University of Texas and the University of Maryland, Baltimore County on practice, and the practice guide of the Institute of Education Sciences. More is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/285#issuecomment-8171038983)
-- [x] Every answer, wrong option, number and lab range was worked out again
+- [ ] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. MU:Cr2.1.8a, MU:Cr3.1.8a, MU:Cr3.1.8b and MU:Pr5.1.8a
 - [x] Reading level, text length and new words fit the age band. Grade 0.8 to 2.9 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
@@ -32,4 +32,4 @@ Nothing had to be fixed before release.
 
 ## Later changes
 
-None.
+- 2026-12-29: verdict withdrawn. The state evaluation found faults that this review missed. They are in [#986](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/986). They have to be fixed and checked before the course can pass again.

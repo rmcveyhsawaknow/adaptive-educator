@@ -1,6 +1,6 @@
 # Review of Proportions at work
 
-- Verdict: passed
+- Verdict: changes needed
 - Fingerprint: 4a573bd4911e65fa
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
@@ -9,7 +9,7 @@
 ## Points
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. All ten pages were read: Illustrative Mathematics, LibreTexts, the USGS on map scale, and Wikipedia (floor plan, markup, interest, commission and sales taxes). More is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/260#issuecomment-8170385451)
-- [x] Every answer, wrong option, number and lab range was worked out again
+- [ ] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. 7.RP.A.1 to 7.RP.A.3 and 7.G.A.1
 - [x] Reading level, text length and new words fit the age band. Grade 0.2 to 1.8 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
@@ -32,4 +32,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: verdict withdrawn. The state evaluation found faults that this review missed. They are in [#983](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/983). They have to be fixed and checked before the course can pass again.
