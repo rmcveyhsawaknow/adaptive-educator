@@ -1,0 +1,324 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-oxygen-runs-out",
+  "title": "When oxygen runs out",
+  "summary": "Explain with evidence how living things get energy with oxygen and without it.",
+  "skills": ["science.life.energy-and-oxygen"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-atp",
+        "type": "choice",
+        "skills": ["science.life.energy-and-oxygen"],
+        "prompt": "What is ATP good for in a cell?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It stores the recipes for proteins.",
+            "feedback": "DNA does this."
+          },
+          {
+            "id": "b",
+            "text": "It carries energy to where it is needed."
+          },
+          {
+            "id": "c",
+            "text": "It keeps water out of the cell.",
+            "feedback": "The cell membrane controls what gets in."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of small change.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "ATP brings small amounts of energy to the parts that move or build.",
+        "difficulty": 1.55
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Alive in the dough",
+      "body": "A baker mixes flour, water and yeast, and covers the bowl. There is hardly any air in the dough. An hour later, it is twice as large. Something in there is alive, and it makes gas. How does it live without air?"
+    },
+    {
+      "id": "aerobic",
+      "type": "text",
+      "title": "Two ways",
+      "body": "Breaking down sugar *with* oxygen is called **aerobic**. Without oxygen, it is called **anaerobic**. Many cells can do both. The first steps are the same: sugar is split in the fluid of the cell, and this gives 2 ATP. These steps need no oxygen and no mitochondria.",
+      "sources": ["mbc-energy", "sp-anaerobic"]
+    },
+    {
+      "id": "atp-bars",
+      "type": "image",
+      "title": "30 or 2",
+      "image": {
+        "src": "media/atp-bars.svg",
+        "alt": "Two bars. With oxygen, one glucose gives about 30 ATP. Without oxygen, it gives 2."
+      },
+      "body": "Then the ways part. With oxygen, the pieces go into the mitochondria, and in the end there are about 30 ATP. Without oxygen, the cell stops after the 2 ATP. Compare the bars. Most of the energy is still in what is left over.",
+      "sources": ["mbc-energy", "sp-anaerobic"]
+    },
+    {
+      "id": "leftovers",
+      "type": "text",
+      "title": "What is left",
+      "body": "What is left over? In your muscles, it is *lactate*, a molecule with three carbon atoms. In yeast, it is alcohol and carbon dioxide. The gas makes the bubbles in the dough. In both cases, only a little energy was set free, because the sugar was not broken down all the way.",
+      "sources": ["mbc-energy"]
+    },
+    {
+      "id": "why-do-it",
+      "type": "text",
+      "title": "Poor, but fast",
+      "body": "Why would a muscle use such a poor way? Because it is fast. The first steps can run about 100 times as fast as the way through the mitochondria. In a sprint, the blood can’t bring enough oxygen for all the ATP that you need. So the muscle uses both ways at the same time. It costs a lot of sugar, and you can’t do it for long.",
+      "sources": ["sp-anaerobic"]
+    },
+    {
+      "id": "piles",
+      "type": "image",
+      "title": "Two heaps",
+      "image": {
+        "src": "media/piles.svg",
+        "alt": "Made-up graph of two heaps over 8 days, both 20 °C at first. Turned: 45, 60, 58, 52 °C. Left alone: 38, 36, 32, 30 °C."
+      },
+      "body": "The same happens outside of bodies. Tiny living things break down leaves and food scraps in a heap. This graph shows two heaps. (The numbers are made up, but real heaps act in this way.) One is turned over, so that air gets in. The other one is left alone. Which one gets hotter?",
+      "sources": ["epa-compost"]
+    },
+    {
+      "id": "mud",
+      "type": "text",
+      "title": "Down in the mud",
+      "body": "In wet mud, oxygen is soon used up, because it moves through water about 10,000 times more slowly than through air. Then living things take over that need no oxygen. In the end, some of them give off *methane*, a gas that burns. So a part of the energy leaves the mud in this gas. Matter goes around with oxygen and without it, but by other ways.",
+      "sources": ["conrad-mud"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "The hot heap",
+      "problem": "Look at the graph of the two heaps. A student claims: “Heap 1 got hotter because the sun was on it.” The heaps stood side by side. What is a better explanation?",
+      "work": [
+        "What was different? Only the turning, which brings in air.",
+        "With oxygen, much more energy is set free from the same food.",
+        "Part of this energy becomes heat."
+      ],
+      "answer": "Both heaps had the same sun. In the turned heap, aerobic living things broke down the scraps with oxygen. This sets free more energy and more heat. In the other heap, oxygen ran out, and the slower way took over."
+    },
+    {
+      "id": "try-yield",
+      "type": "check",
+      "title": "30 or 2",
+      "item": {
+        "id": "same-atp",
+        "type": "choice",
+        "skills": ["science.life.energy-and-oxygen"],
+        "prompt": "A muscle cell gets 30 ATP from 1 glucose with oxygen. About how many glucose molecules does it need for the same amount *without* oxygen?",
+        "image": {
+          "src": "media/atp-bars.svg",
+          "alt": "Two bars. With oxygen, one glucose gives about 30 ATP. Without oxygen, it gives 2."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "2",
+            "feedback": "Without oxygen, one glucose gives 2 ATP. How many for 30?"
+          },
+          {
+            "id": "b",
+            "text": "60",
+            "feedback": "You multiplied. Divide 30 by 2."
+          },
+          {
+            "id": "c",
+            "text": "15"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "One glucose gives 2 ATP without oxygen.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "30 ÷ 2 = 15. So without oxygen, a cell uses up its sugar very fast.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "no-oxygen-left",
+          "type": "choice",
+          "skills": ["science.life.energy-and-oxygen"],
+          "prompt": "Yeast breaks down sugar without oxygen. What makes the *bubbles* in the dough?",
+          "options": [
+            {
+              "id": "a",
+              "text": "carbon dioxide"
+            },
+            {
+              "id": "b",
+              "text": "oxygen",
+              "feedback": "There is hardly any, and yeast does not make it."
+            },
+            {
+              "id": "c",
+              "text": "lactate",
+              "feedback": "Muscles make this, and it is not a gas."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which leftover of yeast is a gas?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Yeast makes alcohol and carbon dioxide. The gas fills the bubbles.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "mixed-atp",
+          "type": "numeric",
+          "skills": ["science.life.energy-and-oxygen"],
+          "prompt": "In a sprint, a muscle cell breaks down 20 glucose molecules without oxygen and 3 with oxygen. How many ATP does it get, about? Use 2 and 30.",
+          "answer": 130,
+          "unit": "ATP",
+          "hints": [
+            {
+              "text": "Work out both parts and add them.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "20 × 2 = 40, and 3 × 30 = 90. Together, that is 130.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-evidence-air",
+      "type": "check",
+      "title": "Look at the evidence",
+      "item": {
+        "id": "sealed-heap",
+        "type": "choice",
+        "skills": ["science.life.energy-and-oxygen"],
+        "prompt": "A gardener finds that a heap of leaves is cold, wet and smells bad. What will help most, and why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Water it, because living things need water.",
+            "feedback": "It is wet already, and water keeps the air out."
+          },
+          {
+            "id": "b",
+            "text": "Turn it, because this lets in oxygen."
+          },
+          {
+            "id": "c",
+            "text": "Cover it with plastic, because this keeps the heat in.",
+            "feedback": "Then even less air gets in."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is missing in a wet heap?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without oxygen, breaking down is slow and gives little heat, and smelly gases form. Air changes this.",
+        "difficulty": 2.0,
+        "sources": ["epa-compost"]
+      },
+      "others": [
+        {
+          "id": "heap-read",
+          "type": "choice",
+          "skills": ["science.life.energy-and-oxygen"],
+          "prompt": "Look at the graph. How hot is the *turned* heap on day 4?",
+          "image": {
+            "src": "media/piles.svg",
+            "alt": "Made-up graph of two heaps over 8 days, both 20 °C at first. Turned: 45, 60, 58, 52 °C. Left alone: 38, 36, 32, 30 °C."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "60 °C"
+            },
+            {
+              "id": "b",
+              "text": "36 °C",
+              "feedback": "This is the heap that was left alone."
+            },
+            {
+              "id": "c",
+              "text": "45 °C",
+              "feedback": "This was on day 2."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Find day 4, and go up to the red line.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The upper line has its highest point on day 4, at 60 °C.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "red-cells",
+          "type": "choice",
+          "skills": ["science.life.energy-and-oxygen"],
+          "prompt": "Grown red blood cells carry oxygen, but have no mitochondria. How do they get their ATP?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They use up a part of the oxygen that they carry around.",
+              "feedback": "Without mitochondria, they can’t use it for ATP."
+            },
+            {
+              "id": "b",
+              "text": "They need no ATP, because the blood pushes them along.",
+              "feedback": "All living cells need ATP, for example for pumps in their skin."
+            },
+            {
+              "id": "c",
+              "text": "They split sugar without oxygen, and leave lactate."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which steps work without mitochondria?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The first steps need no mitochondria. So these cells do not eat up the oxygen that they deliver.",
+          "difficulty": 2.45,
+          "sources": ["sp-anaerobic"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "The last 200 meters",
+      "problem": "A runner says: “In the last 200 meters, I switch off my lungs and run on lactate.” What is right, and what is wrong? Explain in your own words.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which way still runs in a sprint?", "What is lactate: the fuel for this, or what is left?"],
+      "answer": "One answer: “It is right that the muscles then also get energy without oxygen. But the way with oxygen still runs at full speed. And lactate is not the fuel in the sprint. It is what is left when sugar is split without oxygen.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now you have all the pieces. Can you put them into one model?"
+    }
+  ]
+}
