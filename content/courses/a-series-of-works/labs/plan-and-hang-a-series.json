@@ -7,7 +7,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["arts.visual.plan-series"],
   "difficulty": 2,
-  "goal": "Jun wants to make a series about waiting. (Jun and the series are made up.) On the table are charts, cards, four pictures and a wall. A painting stands on its own stand. Do the four parts in order.\n\n1. **First moves.** Put each of the three cards with a start on the chart with the right first move.\n2. **The plan.** Put one card on each of the charts “Question”, “Way of working” and “Frame”. The question must be open, so one card stays on the table.\n3. **The trail.** Cut the painting open. Set the step in which the painter draws the first plan. Then look closely at the layer that will cover the sketch first.\n4. **The series.** The plan says: “The stop fills up.” Hang the four pictures in the upper row, level 1, from the fewest people on the left to the most on the right. The pictures in the frames only stand in for the photos, so go by the names. Then press Check.",
+  "goal": "Jun wants to make a series about waiting. (Jun and the series are made up.) On the table are charts, cards, four pictures and a wall. A painting stands on its own stand. Do the four parts in order.\n\n1. **First moves.** Three cards tell Jun to draw at every seventh stop, to keep tickets, or to draw a seat ten times. Put each one on the chart with the right first move.\n2. **The plan.** Put one card on each of the charts “Question”, “Way of working” and “Frame”. The question must be open, so one card stays on the table.\n3. **The trail.** Cut the painting open. Set the step in which the painter draws the first plan, and see what it looks like. Then set the step in which the painter works in layers of color. Look closely at the quiet layer that covers the sketch first.\n4. **The series.** The plan asks how the stop fills up. Hang the four pictures in the upper row, level 1, from the fewest people on the left to the most on the right. The pictures in the frames only stand in for the photos, so go by the names. Then press Check.",
   "materials": [
     {
       "id": "m-rule",
@@ -29,17 +29,17 @@
     },
     {
       "id": "s-rule",
-      "name": "Card: A photo of the bus stop each time the clock shows :00",
+      "name": "Card: At every seventh stop, draw the first thing you see",
       "equipment": "card"
     },
     {
       "id": "s-collect",
-      "name": "Card: All tickets that people drop, in a box",
+      "name": "Card: Keep all tickets that people drop",
       "equipment": "card"
     },
     {
       "id": "s-look",
-      "name": "Card: Ten drawings of the same empty seat",
+      "name": "Card: Draw the same empty seat ten times",
       "equipment": "card"
     },
     {
@@ -62,12 +62,12 @@
     },
     {
       "id": "c-question",
-      "name": "Card: What do people do with their hands while they wait?",
+      "name": "Card: How does a bus stop change as it fills up?",
       "equipment": "card"
     },
     {
       "id": "c-way",
-      "name": "Card: Photos of hands, always from one meter away",
+      "name": "Card: Photos of the whole stop, always from the same spot",
       "equipment": "card"
     },
     {
@@ -123,7 +123,7 @@
       "steps": [
         {
           "id": "put-s-rule",
-          "instruction": "“A photo of the bus stop each time the clock shows :00.” Put the card on the chart with its first move.",
+          "instruction": "“At every seventh stop, draw the first thing you see.” Put the card on the chart with its first move.",
           "action": "place",
           "target": "s-rule",
           "to": "m-rule",
@@ -132,12 +132,12 @@
             "property": "placed",
             "value": 1
           },
-          "hint": "What decides when the next photo is taken?",
-          "feedback": "Is it Jun or the clock that decides?"
+          "hint": "What decides where Jun draws next?",
+          "feedback": "Is it Jun or the number seven that decides?"
         },
         {
           "id": "put-s-collect",
-          "instruction": "“All tickets that people drop, in a box.” Put the card on its chart.",
+          "instruction": "“Keep all tickets that people drop.” Put the card on its chart.",
           "action": "place",
           "target": "s-collect",
           "to": "m-collect",
@@ -146,12 +146,12 @@
             "property": "placed",
             "value": 1
           },
-          "hint": "What happens to the box from day to day?",
+          "hint": "What does Jun have after a week?",
           "feedback": "A pile of things grows here."
         },
         {
           "id": "put-s-look",
-          "instruction": "“Ten drawings of the same empty seat.” Put the card on its chart.",
+          "instruction": "“Draw the same empty seat ten times.” Put the card on its chart.",
           "action": "place",
           "target": "s-look",
           "to": "m-look",
@@ -247,12 +247,25 @@
             "value": 3
           },
           "hint": "When are there only thin lines on a pale ground?",
-          "feedback": "Look for the step with thin lines and no color.",
+          "feedback": "Look for the step with thin lines and no color."
+        },
+        {
+          "id": "t-colors",
+          "instruction": "Now set the step in which the painter works in layers of color.",
+          "action": "set",
+          "target": "painting",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "It comes right after the sketch.",
+          "feedback": "The sketch gets covered in this step.",
           "stays": true
         },
         {
           "id": "t-cover",
-          "instruction": "Which layer will cover the sketch first? Look closely at it.",
+          "instruction": "Which layer covers the sketch first? Look closely at it.",
           "action": "inspect",
           "target": "painting-first-paint",
           "check": {

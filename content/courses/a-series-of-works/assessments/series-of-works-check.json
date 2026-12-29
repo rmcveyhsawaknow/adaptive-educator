@@ -6,7 +6,7 @@
     "bay": "message"
   },
   "title": "Show what you can do",
-  "summary": "Seventeen questions about planning, proposing and interpreting works, and one task at a painting.",
+  "summary": "Seventeen questions about planning, proposing and interpreting works, and two tasks: a plan for a new series, and the trail inside a painting.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -189,14 +189,113 @@
       "difficulty": 2.5
     },
     {
+      "id": "check-plan",
+      "type": "task",
+      "skills": ["arts.visual.plan-series"],
+      "prompt": "Plan a new series with no hints.",
+      "explanation": "The question is open, the way says how the works are made, and the frame says where, how many and until when. “Markets are wonderful” is an answer, not a question.",
+      "difficulty": 2.5,
+      "points": 2,
+      "goal": "Dana wants to make a series about a night market. Put one card on each of the charts “Question”, “Way of working” and “Frame”. One card does not belong in the plan. Leave it on the table.",
+      "materials": [
+        {
+          "id": "d-question",
+          "name": "Chart “Question”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "d-way",
+          "name": "Chart “Way of working”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "d-frame",
+          "name": "Chart “Frame”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "k-frame",
+          "name": "Card: One market, six evenings, until the end of June",
+          "equipment": "card"
+        },
+        {
+          "id": "k-opinion",
+          "name": "Card: Markets are wonderful",
+          "equipment": "card"
+        },
+        {
+          "id": "k-way",
+          "name": "Card: Drawings of sellers, each with a sentence that they say",
+          "equipment": "card"
+        },
+        {
+          "id": "k-question",
+          "name": "Card: What do sellers do when no customer comes?",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Plan it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-question",
+              "instruction": "Put the card with the question on its chart.",
+              "action": "place",
+              "target": "k-question",
+              "to": "d-question",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "A question for a series is open."
+            },
+            {
+              "id": "t-way",
+              "instruction": "Put the card with the way of working on its chart.",
+              "action": "place",
+              "target": "k-way",
+              "to": "d-way",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "It says how the works are made."
+            },
+            {
+              "id": "t-frame",
+              "instruction": "Put the card with the frame on its chart.",
+              "action": "place",
+              "target": "k-frame",
+              "to": "d-frame",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "It says where, how many and until when."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
       "id": "check-painting",
       "type": "task",
       "skills": ["arts.visual.plan-series"],
-      "prompt": "Show what you know about the trail inside a painting, with no hints.",
-      "explanation": "The sketch is the first plan. The first, quiet colors cover it, and later nobody sees it from outside.",
-      "difficulty": 2.5,
-      "points": 2,
-      "goal": "A painting stands in front of you. You want to show a friend how its idea grew. Set the view to transparent. Set the step in which the painter works in layers of color. Then look closely at the layer that shows the painter’s **first plan**.",
+      "prompt": "Find the early stages of an idea inside a painting, with no hints.",
+      "explanation": "The sketch is the first plan. It lies under all colors, and from outside nobody sees it. In a journal, such an early stage stays visible.",
+      "difficulty": 2.0,
+      "points": 1,
+      "goal": "A friend asks how the idea of this painting grew. Set the view to transparent. Set the step in which the painter works in layers of color. Then look closely at the layer that proves what the painter wanted **before** there was any color.",
       "materials": [
         {
           "id": "canvas",
@@ -207,8 +306,8 @@
       ],
       "stages": [
         {
-          "id": "show-stage",
-          "title": "Show it",
+          "id": "trail-task",
+          "title": "Show the trail",
           "ordered": true,
           "steps": [
             {
@@ -237,13 +336,13 @@
             },
             {
               "id": "t-plan",
-              "instruction": "Look closely at the layer that shows the painter’s first plan.",
+              "instruction": "Look closely at the layer that proves what the painter wanted before there was any color.",
               "action": "inspect",
               "target": "canvas-sketch",
               "check": {
                 "type": "done"
               },
-              "feedback": "It was there before any color."
+              "feedback": "Look for thin lines."
             }
           ]
         }
@@ -285,22 +384,32 @@
       "id": "check-sum",
       "type": "numeric",
       "skills": ["arts.visual.propose-for-a-place"],
-      "prompt": "A group compares a swing with a statue. The swing fits the place better, moves people more, is harder to care for, costs the same, and more children can use it. What is the sum for the swing?",
-      "answer": 2,
+      "prompt": "A group compares a swing with a statue. The swing fits the place better, moves people more, is harder to care for, costs more, and more children can use it. What is the sum for the swing?",
+      "answer": 1,
       "hints": [
         {
           "text": "Write +1, 0 or −1 for each point.",
           "cost": 0.25
         }
       ],
-      "explanation": "+1, +1, −1, 0, +1. Together, this is 2.",
-      "difficulty": 2.0
+      "explanation": "+1, +1, −1, −1, +1. Together, this is 1.",
+      "difficulty": 2.0,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "Two points are worse. Take them away."
+        },
+        {
+          "answer": 2,
+          "feedback": "Costing more is worse, so it is −1."
+        }
+      ]
     },
     {
       "id": "check-proposal",
       "type": "choice",
       "skills": ["arts.visual.propose-for-a-place"],
-      "prompt": "“At the river path, nobody knows the names of the birds. We want to paint ten birds on the ten posts, each where it can really be seen. The city and the bird club have agreed. It costs 150 dollars, and the club will touch up the paint.” What is missing?",
+      "prompt": "“At the river path, nobody knows the names of the birds. We want to paint ten birds on the ten posts, each where it can really be seen. Then people can name what flies by. The city and the bird club have agreed. It costs 150 dollars, and the club will touch up the paint.” What is missing?",
       "options": [
         {
           "id": "a",
@@ -459,7 +568,7 @@
       "id": "check-frame",
       "type": "choice",
       "skills": ["arts.responding.interpret-in-context"],
-      "prompt": "A photo shows a long table with food, and nobody is there. The next photo, taken one step further back, shows a line of hungry people behind a fence. What did the first one do?",
+      "prompt": "A photo shows a long table with food, and nobody is there. A second photo of the same moment, from further back, shows a line of hungry people behind a fence. What did the first one do?",
       "options": [
         {
           "id": "a",
@@ -521,7 +630,7 @@
       "id": "check-reading",
       "type": "choice",
       "skills": ["arts.responding.interpret-in-context"],
-      "prompt": "Which interpretation of the boat of steel without a floor has the best support?",
+      "prompt": "A memorial for sailors who drowned is a steel boat without a floor. It stands over the water. Which interpretation has the best support?",
       "options": [
         {
           "id": "a",
@@ -530,8 +639,8 @@
         },
         {
           "id": "b",
-          "text": "The sailors should have learned to swim better.",
-          "feedback": "Nothing in the work or its history says so."
+          "text": "The builders ran out of steel, so they stopped early.",
+          "feedback": "It was made in this way on purpose. What could it mean?"
         },
         {
           "id": "c",
@@ -552,31 +661,31 @@
       "id": "check-response",
       "type": "choice",
       "skills": ["arts.responding.interpret-in-context"],
-      "prompt": "Two visitors look at a painting of a crow. For Lin, crows stand for bad luck. For Sam, they are clever tricksters from stories of his people. What explains this best?",
+      "prompt": "Lin and Sam look at a painting of a crow on an empty field. Lin finds it peaceful. Sam’s grandfather lost his farm in a war, and Sam gets sad. What explains Sam’s response best?",
       "options": [
         {
           "id": "a",
-          "text": "One of them does not understand art.",
-          "feedback": "Both see the crow, and both have a reason."
+          "text": "The dark colors that the painter chose",
+          "feedback": "Lin sees the same colors, and she finds them peaceful."
         },
         {
           "id": "b",
-          "text": "They grew up with different stories."
+          "text": "The history of his family"
         },
         {
           "id": "c",
-          "text": "The painter was not able to decide.",
-          "feedback": "The painting is the same for both."
+          "text": "The title on the label of the painting",
+          "feedback": "Both could read it. Does the text say that it matters?"
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "What does each of them bring along?",
+          "text": "What does Sam bring along that Lin does not?",
           "cost": 0.25
         }
       ],
-      "explanation": "Stories that we grow up with shape how we respond.",
+      "explanation": "What happened to our family can shape how we respond to a work.",
       "difficulty": 2.0
     },
     {
