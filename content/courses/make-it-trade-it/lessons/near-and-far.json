@@ -1,0 +1,216 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "near-and-far",
+  "title": "From near and far",
+  "summary": "Find out where things come from, and why people trade.",
+  "skills": ["social-studies.economics.near-and-far"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-price",
+        "type": "choice",
+        "skills": ["social-studies.economics.make-and-sell"],
+        "prompt": "It is very cold. All the people want a hat. The store has just a few. What may happen to the price?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It may go down.",
+            "feedback": "That is for when there are many hats."
+          },
+          {
+            "id": "b",
+            "text": "Hats are now free.",
+            "feedback": "Then the store gets no money."
+          },
+          {
+            "id": "c",
+            "text": "It may go up."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Are there many hats or few?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Many people want a hat, and there are few.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "A long trip",
+      "transcript": "It is snowing outside. In the store there are bananas! They came on a ship. From how far?"
+    },
+    {
+      "id": "near",
+      "type": "image",
+      "title": "Near and far",
+      "image": {
+        "src": "media/near-far.svg",
+        "alt": "Near: an apple, an egg and bread. From far away: a banana and a ship."
+      },
+      "body": "Some food comes from a farm near you. Some comes from far away. Most bananas in the United States come from Central and South America. It is hot there.",
+      "sources": ["usitc"]
+    },
+    {
+      "id": "ship",
+      "type": "scene",
+      "title": "A big ship",
+      "cue": "show",
+      "target": "container-ship",
+      "model": "container-ship",
+      "view": "complete",
+      "step": "load",
+      "body": "This ship has big steel boxes. In them are shoes, toys, TVs and more. People load them in one land and take them out in the next."
+    },
+    {
+      "id": "trade",
+      "type": "text",
+      "title": "Trade",
+      "body": "When you give one thing to get another, you **trade**. The United States sells airplanes and soybeans. It buys TVs and bananas. Both sides get what they need.",
+      "sources": ["frbsl", "usitc"]
+    },
+    {
+      "id": "city",
+      "type": "text",
+      "title": "City and farm",
+      "body": "People in a city have no room for cows. Their milk comes from a farm. A farm family goes to town for shoes and a doctor. They need each other.",
+      "sources": ["c3"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Why do people in a cold land not grow bananas?",
+      "work": ["Banana plants need it hot all year.", "A cold land has snow and ice."],
+      "answer": "It is better to buy them from a hot land."
+    },
+    {
+      "id": "try-trade",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "why-trade",
+        "type": "choice",
+        "skills": ["social-studies.economics.near-and-far"],
+        "prompt": "Snow Land has a lot of fish. Sun Land has a lot of oranges. Why do they trade?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Each one gets what it does not have."
+          },
+          {
+            "id": "b",
+            "text": "They want to give all their food away for free.",
+            "feedback": "Trade is not a gift. Each side gets something."
+          },
+          {
+            "id": "c",
+            "text": "Fish and oranges look the same on a plate.",
+            "feedback": "They do not. Why would you want both?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does Snow Land not have?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Snow Land gets oranges. Sun Land gets fish.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "comes-near",
+          "type": "choice",
+          "skills": ["social-studies.economics.near-and-far"],
+          "prompt": "You live next to an egg farm. Which food comes from near you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "bananas from a ship",
+              "feedback": "The ship came from far away."
+            },
+            {
+              "id": "b",
+              "text": "eggs from the farm"
+            },
+            {
+              "id": "c",
+              "text": "rice from a far land",
+              "feedback": "Far is not near."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is next to your home?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The farm is next to you.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "sell-away",
+          "type": "choice",
+          "skills": ["social-studies.economics.near-and-far"],
+          "prompt": "A factory here makes airplanes. A far land buys ten. What do people here get?",
+          "options": [
+            {
+              "id": "a",
+              "text": "ten more airplanes",
+              "feedback": "They go away to the far land."
+            },
+            {
+              "id": "b",
+              "text": "nothing at all",
+              "feedback": "The far land pays for them."
+            },
+            {
+              "id": "c",
+              "text": "money and work"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do you get when you sell a thing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The far land pays. And people here have work.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A storm stops all the ships for a week. What can you still buy? Say your own answer first. Then read on.",
+      "work": ["Bananas may run out.", "Eggs from the farm next door are still there."],
+      "answer": "You can buy what comes from near."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Look at the tag in your shirt. It says where it was made. Was it near or far?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you meet people who lead a town."
+    }
+  ]
+}
