@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "count-the-trees",
+  "title": "How much wood is in the forest?",
+  "industry": "government",
+  "skills": ["science.fieldwork.fair-sample", "science.fieldwork.transects-maps"],
+  "scenario": "The forest service of Finland has to report how much wood its forests hold. It can measure plots at fixed steps over the whole land, or ask each forest owner for a number.",
+  "input": {
+    "ask": "What is the number for?",
+    "options": [
+      {
+        "label": "A quick overview of one small district",
+        "result": 12,
+        "familiar": 9,
+        "says": "There are few plots in it, and the owners know their woods. So asking wins here."
+      },
+      {
+        "label": "The wood of the whole country",
+        "result": 1,
+        "familiar": 14,
+        "says": "Thousands of plots even out chance. Owners all tend to guess too low."
+      },
+      {
+        "label": "The change in ten years",
+        "result": 2,
+        "familiar": 21,
+        "says": "The same plots are measured again. Owners change, and so does the way they guess."
+      },
+      {
+        "label": "Rare old trees",
+        "result": 17,
+        "familiar": 46,
+        "says": "Even many plots hit only a few of them. But most owners do not know them at all."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "How far the number is off",
+    "unit": "%",
+    "better": "less"
+  },
+  "method": {
+    "name": "Measure plots at fixed steps",
+    "about": "Start at a random place, lay a grid over the land, and measure each tree in the plots."
+  },
+  "familiar": {
+    "name": "Ask the owners",
+    "about": "Send a letter, and add up the numbers that come back."
+  },
+  "leavesOut": [
+    "What the plots cost each year.",
+    "What the wood is worth.",
+    "Animals and plants that need old forests."
+  ],
+  "numbers": "made-up"
+}

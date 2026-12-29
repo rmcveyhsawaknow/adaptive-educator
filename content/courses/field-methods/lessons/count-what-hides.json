@@ -1,0 +1,279 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "count-what-hides",
+  "title": "Count what hides",
+  "summary": "Estimate animals with marks, and know when it fails.",
+  "skills": ["science.fieldwork.fair-sample"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-error",
+        "type": "numeric",
+        "skills": ["science.fieldwork.fair-sample"],
+        "prompt": "The standard deviation is 10, and you have 25 frames. What is the standard error?",
+        "answer": 2,
+        "hints": [
+          {
+            "text": "Divide by the root of the number of frames.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "√25 = 5. 10 ÷ 5 = 2.",
+        "difficulty": 2.4,
+        "sources": ["sampling"],
+        "mistakes": [
+          {
+            "answer": 0.4,
+            "feedback": "Take the root of 25 first."
+          },
+          {
+            "answer": 10,
+            "feedback": "This is the spread of single frames."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-error-easy",
+          "type": "choice",
+          "skills": ["science.fieldwork.fair-sample"],
+          "prompt": "What is a pilot survey for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It replaces the real survey later.",
+              "feedback": "It is too small for this."
+            },
+            {
+              "id": "b",
+              "text": "It shows how much the frames differ."
+            },
+            {
+              "id": "c",
+              "text": "It proves that there is no bias.",
+              "feedback": "It cannot show this."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What must you know to plan?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With this, you can plan how many frames you need.",
+          "difficulty": 1.9,
+          "sources": ["sampling"]
+        },
+        {
+          "id": "recall-error-hard",
+          "type": "numeric",
+          "skills": ["science.fieldwork.fair-sample"],
+          "prompt": "The mean is 8, and the standard error is 1.5. What is the *upper* end of the likely range?",
+          "answer": 11,
+          "hints": [
+            {
+              "text": "Take twice the standard error.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "8 + 2 × 1.5 = 11.",
+          "difficulty": 2.9,
+          "sources": ["sampling"],
+          "mistakes": [
+            {
+              "answer": 9.5,
+              "feedback": "Take twice the standard error."
+            },
+            {
+              "answer": 3,
+              "feedback": "This is only the distance from the mean."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "They will not wait for you",
+      "body": "Plants stand still. Beetles do not. They hide, run off, and look all the same. How many live in a hedge? You will never see them all. But you can make use of the ones you see *twice*."
+    },
+    {
+      "id": "idea",
+      "type": "text",
+      "title": "A dot of paint",
+      "body": "Catch some, give each a small dot of paint, and let them go. Wait until they have mixed with the others. Then catch again. If a third of the second catch has a dot, then you marked about a third of all. This is **mark and recapture**: $N=\\frac{M\\times C}{R}$. *M* is how many you marked, *C* is the second catch, and *R* is how many of these have a dot.",
+      "sources": ["marking"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You mark 60 beetles. Two days later, you catch 50, and 12 of them have a dot. How many live there?",
+      "work": ["*Share with a dot:* 12 of 50.", "*Put it in:* 60 × 50 ÷ 12 = 3,000 ÷ 12."],
+      "answer": "About 250.",
+      "sources": ["marking"]
+    },
+    {
+      "id": "mark-check",
+      "type": "check",
+      "item": {
+        "id": "mark-now",
+        "type": "numeric",
+        "skills": ["science.fieldwork.fair-sample"],
+        "prompt": "You mark 80 newts. Later you catch 60, and 16 of them have a mark. How many live in the pond?",
+        "answer": 300,
+        "hints": [
+          {
+            "text": "Marked × second catch ÷ marked again.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "80 × 60 ÷ 16 = 4,800 ÷ 16 = 300.",
+        "difficulty": 2.4,
+        "sources": ["marking"],
+        "mistakes": [
+          {
+            "answer": 4800,
+            "feedback": "Now divide by those that had a mark."
+          },
+          {
+            "answer": 124,
+            "feedback": "Do not add and subtract. Compare shares."
+          },
+          {
+            "answer": 21.3,
+            "feedback": "This is 80 × 16 ÷ 60. What do you divide by?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "mark-easy",
+          "type": "choice",
+          "skills": ["science.fieldwork.fair-sample"],
+          "prompt": "Half of your second catch has a mark. You had marked 40. About how many are there?",
+          "options": [
+            {
+              "id": "a",
+              "text": "40",
+              "feedback": "You marked only half of them."
+            },
+            {
+              "id": "b",
+              "text": "20",
+              "feedback": "There are more than you marked."
+            },
+            {
+              "id": "c",
+              "text": "80"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What share did you mark?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If half have a mark, then 40 is about half of all.",
+          "difficulty": 1.9,
+          "sources": ["marking"]
+        },
+        {
+          "id": "mark-hard",
+          "type": "choice",
+          "skills": ["science.fieldwork.fair-sample"],
+          "prompt": "The paint washes off half of the beetles. What does this do to your result?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is too high."
+            },
+            {
+              "id": "b",
+              "text": "It is too low.",
+              "feedback": "Fewer marked ones come back. What do you divide by?"
+            },
+            {
+              "id": "c",
+              "text": "It does not change.",
+              "feedback": "The number of marks found changes."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which number in the formula gets smaller?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Too few marks are found. You divide by a number that is too small.",
+          "difficulty": 2.9,
+          "sources": ["marking"]
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "type": "text",
+      "title": "When it works",
+      "body": "It works only under some conditions. Nobody moves in or out, is born or dies in between. A mark neither harms the animal nor makes it easier to see or catch. All are as easy to catch as others. And marks stay on. If one of these fails, the result is off, and more traps do not repair it.",
+      "sources": ["marking"]
+    },
+    {
+      "id": "care",
+      "type": "text",
+      "title": "Handle with care",
+      "body": "You are a guest. Often you need a permit to catch wild animals, and many are protected. Check the traps early each day, and set all free at the same place. If you can get the answer without catching any, do that."
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-mix",
+        "type": "choice",
+        "skills": ["science.fieldwork.fair-sample"],
+        "prompt": "*Why* do you wait before the second catch?",
+        "options": [
+          {
+            "id": "a",
+            "text": "so that the paint can dry",
+            "feedback": "This takes only minutes."
+          },
+          {
+            "id": "b",
+            "text": "so that marked and unmarked ones mix again"
+          },
+          {
+            "id": "c",
+            "text": "so that the animals can have some young in between",
+            "feedback": "This would make the result wrong."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where are the marked ones right after you let them go?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If you catch at once in the same spot, you get mostly those that you have just set free.",
+        "difficulty": 2.4,
+        "sources": ["marking"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Marked × second catch ÷ marked again.\n- Lost marks make the result too high.\n- Nobody in, nobody out, and all as easy to catch.\n- Handle animals as little as you can, and with a permit."
+    }
+  ]
+}

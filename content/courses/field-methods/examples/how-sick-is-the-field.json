@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "how-sick-is-the-field",
+  "title": "How sick is the field?",
+  "industry": "agriculture-forestry",
+  "skills": ["science.fieldwork.fair-sample"],
+  "scenario": "A farmer in Kenya grows beans. A disease makes spots on the leaves. She can check 30 plants at random places, or walk along the edge and look into the field.",
+  "input": {
+    "ask": "Where does the disease sit?",
+    "options": [
+      {
+        "label": "Spread evenly over the field",
+        "result": 4,
+        "familiar": 5,
+        "says": "The edge is like the rest. So a short walk is enough, and saves an hour."
+      },
+      {
+        "label": "In a few patches in the middle",
+        "result": 9,
+        "familiar": 31,
+        "says": "From the edge, she cannot see them."
+      },
+      {
+        "label": "Only at the edge, blown in by the wind",
+        "result": 6,
+        "familiar": 38,
+        "says": "The edge looks terrible, and the rest is healthy. She would spray for nothing."
+      },
+      {
+        "label": "In the wet corner",
+        "result": 10,
+        "familiar": 24,
+        "says": "Random places find it, but only a few of them lie there."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "How far the estimate is from the truth",
+    "unit": "percentage points",
+    "better": "less"
+  },
+  "method": {
+    "name": "Go by random numbers",
+    "about": "Draw 30 places, go to each one, and look at the plant that stands there."
+  },
+  "familiar": {
+    "name": "Walk along the edge",
+    "about": "Walk once along the field, and judge by what you see."
+  },
+  "leavesOut": [
+    "What the spray costs, and whom it harms.",
+    "How fast the disease grows until the next visit.",
+    "How sure she is that the spots are this disease."
+  ],
+  "numbers": "made-up"
+}

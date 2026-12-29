@@ -1,0 +1,319 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-safe-day",
+  "title": "Home by evening",
+  "summary": "Plan a day outdoors, and know when to stop.",
+  "skills": ["science.fieldwork.notebook-safety"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-note",
+        "type": "choice",
+        "skills": ["science.fieldwork.notebook-safety"],
+        "prompt": "What belongs at the top of each new entry?",
+        "options": [
+          {
+            "id": "a",
+            "text": "date, time, place, weather and who is there"
+          },
+          {
+            "id": "b",
+            "text": "what you expect to find there today, and why",
+            "feedback": "This is an idea. It comes later, and is marked as one."
+          },
+          {
+            "id": "c",
+            "text": "the result of the last visit",
+            "feedback": "It is already in the book."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does a stranger need first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without them, no count can be compared.",
+        "difficulty": 1.9,
+        "sources": ["bird-notes", "journal"]
+      },
+      "others": [
+        {
+          "id": "recall-note-easy",
+          "type": "choice",
+          "skills": ["science.fieldwork.notebook-safety"],
+          "prompt": "You looked, and there was no frog. What do you write?",
+          "options": [
+            {
+              "id": "a",
+              "text": "nothing, as there was none",
+              "feedback": "Later, nobody knows whether you looked."
+            },
+            {
+              "id": "b",
+              "text": "frogs: 0"
+            },
+            {
+              "id": "c",
+              "text": "frogs: a few",
+              "feedback": "You saw none."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How would you tell “none” from “not looked”?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A zero is a result.",
+          "difficulty": 1.4
+        },
+        {
+          "id": "recall-note-hard",
+          "type": "choice",
+          "skills": ["science.fieldwork.notebook-safety"],
+          "prompt": "“The deer fled because it smelled us.” How do you split this note?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Saw: the deer smelled us. Idea: it fled.",
+              "feedback": "You saw it run. The reason is the guess."
+            },
+            {
+              "id": "b",
+              "text": "Saw: all of it, since you were there.",
+              "feedback": "You cannot see what a deer smells."
+            },
+            {
+              "id": "c",
+              "text": "Saw: the deer fled. Idea: it smelled us."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What could a camera have recorded?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You can see it flee. The cause is a guess.",
+          "difficulty": 2.4
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "At the kitchen table",
+      "body": "No count is worth a life. People get hurt outdoors by quite ordinary things: heat, a slippery stone, a storm that came faster than planned. Most of it can be planned for, at the kitchen table."
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "A plan on one page",
+      "body": "Write a **safety plan** before you go. *Where:* the places, and the way there. *Who:* names, phone numbers, and who needs which medicine. *When:* the hour you will be back. *What if:* the nearest hospital, and where a phone works. Leave a copy with someone who stays at home, and agree on when you check in. If you do not, they start to look for you. Do not go alone. Ask whoever owns the land first.",
+      "sources": ["plan", "field-guide"]
+    },
+    {
+      "id": "storm",
+      "type": "text",
+      "title": "When you hear thunder",
+      "body": "**Thunder.** If you can hear it, you are close enough to be struck. Stop at once, and go into a real house or a car with a metal roof. A hut that is open at the sides, a tent or a tree does not protect you. Wait until 30 minutes after the *last* thunder. No place outside is safe in a thunderstorm. So look at the forecast in the morning, and plan where you would go.",
+      "sources": ["lightning"]
+    },
+    {
+      "id": "heat",
+      "type": "text",
+      "title": "When it gets hot",
+      "body": "**Heat.** Drink a cup of water every 15 to 20 minutes, also before you are thirsty. But do not drink more than 6 cups in an hour. Rest in the shade, and do the hard work early in the day. Wear a hat with a wide brim. Let new people start with short days. Watch each other: a person who is *confused*, speaks unclearly or passes out is in danger of life. Call the emergency number, cool them with ice or cold water at once, and stay with them.",
+      "sources": ["heat", "heat-aid", "field-guide"]
+    },
+    {
+      "id": "water",
+      "type": "text",
+      "title": "In and near water",
+      "body": "**Water.** Do not step into water if you cannot see or feel how deep it is. Never wade without someone on the bank. Feel the ground ahead with a stick. Stones are slippery. Wear a life jacket near rivers and lakes. If the water rises or pulls at your legs, go back.",
+      "sources": ["field-rules", "field-guide"]
+    },
+    {
+      "id": "ticks",
+      "type": "text",
+      "title": "Small things that bite",
+      "body": "**Ticks and plants.** Wear long sleeves, and tuck your trousers into your socks. Use a spray against insects as the label says. Each evening, look for ticks all over your skin, also in your hair. Pull one out straight with fine tweezers, close to the skin, and wash the place. If you get ill afterward, see a doctor, and say that you work outdoors. Do not touch or eat plants that you do not know.",
+      "sources": ["ticks", "field-rules"]
+    },
+    {
+      "id": "boots",
+      "type": "text",
+      "title": "Leave it as it was",
+      "body": "You can harm the place, too. Seeds and germs travel in the mud on your boots. So brush your boots *before and after* each visit. Do not walk through the plot more than you must, and take your trash home.",
+      "sources": ["clean-boots"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "It is 14:20. You heard thunder at 14:00 and at 14:12, and since then nothing. There are three frames left. When can you go on?",
+      "work": ["*Last thunder:* 14:12.", "*Plus 30 minutes:* 14:42."],
+      "answer": "At 14:42 at the earliest, if there is no more thunder. Until then, stay in the car.",
+      "sources": ["lightning"]
+    },
+    {
+      "id": "safe-check",
+      "type": "check",
+      "item": {
+        "id": "safe-now",
+        "type": "choice",
+        "skills": ["science.fieldwork.notebook-safety"],
+        "prompt": "You hear thunder far away. The sky above you is blue. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Finish this frame, and then see.",
+            "feedback": "If you can hear it, it can reach you."
+          },
+          {
+            "id": "b",
+            "text": "Stand under the large tree at the edge.",
+            "feedback": "A tree draws lightning, and does not protect you."
+          },
+          {
+            "id": "c",
+            "text": "Stop, and go to the car or a house."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does it mean if you can hear thunder?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Lightning can strike far from the rain.",
+        "difficulty": 1.9,
+        "sources": ["lightning"]
+      },
+      "others": [
+        {
+          "id": "safe-easy",
+          "type": "choice",
+          "skills": ["science.fieldwork.notebook-safety"],
+          "prompt": "Who should have a copy of your safety plan?",
+          "options": [
+            {
+              "id": "a",
+              "text": "someone who stays at home"
+            },
+            {
+              "id": "b",
+              "text": "only you, in your jacket",
+              "feedback": "If you fall, nobody knows where to look."
+            },
+            {
+              "id": "c",
+              "text": "nobody, as it is private",
+              "feedback": "It is there to help others find you."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who will notice if you do not return?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They notice when you do not come back.",
+          "difficulty": 1.4,
+          "sources": ["plan"]
+        },
+        {
+          "id": "safe-hard",
+          "type": "choice",
+          "skills": ["science.fieldwork.notebook-safety"],
+          "prompt": "On a hot day, your partner has a red face, stumbles, and gives strange answers. They say: “I am fine. Just let me finish.” What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Let them finish, and then have a rest in the shade together.",
+              "feedback": "Confused speech is a sign of danger to life."
+            },
+            {
+              "id": "b",
+              "text": "Call for help, cool them with water at once, and stay."
+            },
+            {
+              "id": "c",
+              "text": "Give them a cup of water, and go on counting.",
+              "feedback": "They need cooling and help, right now."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which sign shows that the brain is in trouble?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A person with heat stroke often does not notice it.",
+          "difficulty": 2.4,
+          "sources": ["heat-aid"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-rule",
+        "type": "choice",
+        "skills": ["science.fieldwork.notebook-safety"],
+        "prompt": "*Why* do you fix *before* the trip when you will turn back?",
+        "options": [
+          {
+            "id": "a",
+            "text": "because the rules of each park ask you to write it down",
+            "feedback": "Some do. But this is not the main reason."
+          },
+          {
+            "id": "b",
+            "text": "because it is hard to stop when the work is nearly done"
+          },
+          {
+            "id": "c",
+            "text": "because the weather keeps to the plan",
+            "feedback": "It does not."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do you feel like when three frames are left?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Just one more frame” has led many people into a storm. A rule made in peace is easier to follow.",
+        "difficulty": 1.9
+      }
+    },
+    {
+      "id": "job",
+      "type": "text",
+      "title": "Who does this work",
+      "body": "Work like this is part of many jobs. An **environmental technician** collects samples of water, soil and air, labels them, and tests them. They are outdoors in all kinds of weather.",
+      "sources": ["job"]
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- A plan on one page, with a copy at home. Never alone.\n- Thunder: stop, go into a house or car, and wait 30 minutes after the last one.\n- Heat: water, shade, rest. A confused person needs help at once.\n- Water: not without someone on the bank.\n- Clean boots, before and after."
+    }
+  ]
+}
