@@ -6,7 +6,7 @@ Department of education: [Texas Education Agency](https://tea.texas.gov/), check
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 147 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -17,11 +17,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 3 + 27 of 274   | 6 + 38 of 274    |
 | English        | 3-5    | 14 + 74 of 279  | 16 + 90 of 279   |
 | English        | 6-8    | 12 + 81 of 325  | 12 + 85 of 325   |
-| English        | 9-12   | 2 + 65 of 811   | 17 + 89 of 811   |
+| English        | 9-12   | 17 + 89 of 811  | 17 + 89 of 811   |
 | Science        | K-2    | 0 + 12 of 166   | 0 + 24 of 166    |
 | Science        | 3-5    | 2 + 35 of 169   | 2 + 36 of 169    |
 | Science        | 6-8    | 3 + 45 of 193   | 3 + 45 of 193    |
-| Science        | 9-12   | 5 + 39 of 568   | 6 + 41 of 568    |
+| Science        | 9-12   | 6 + 41 of 568   | 6 + 41 of 568    |
 | Social studies | K-2    | 6 + 30 of 130   | 10 + 35 of 130   |
 | Social studies | 3-5    | 8 + 41 of 195   | 13 + 47 of 195   |
 | Social studies | 6-8    | 8 + 39 of 240   | 10 + 47 of 240   |

@@ -6,7 +6,7 @@ Department of education: [Colorado Department of Education](https://ed.cde.state
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 147 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -17,11 +17,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 27 + 60 of 347  | 42 + 103 of 347  |
 | English        | 3-5    | 43 + 117 of 352 | 53 + 166 of 352  |
 | English        | 6-8    | 68 + 84 of 290  | 68 + 89 of 290   |
-| English        | 9-12   | 8 + 43 of 198   | 29 + 61 of 198   |
+| English        | 9-12   | 29 + 61 of 198  | 29 + 61 of 198   |
 | Science        | K-2    | 0 + 9 of 73     | 7 + 18 of 73     |
 | Science        | 3-5    | 23 + 19 of 86   | 23 + 19 of 86    |
-| Science        | 6-8    | 24 + 41 of 105  | 31 + 37 of 105   |
-| Science        | 9-12   | 10 + 41 of 116  | 15 + 41 of 116   |
+| Science        | 6-8    | 31 + 37 of 105  | 31 + 37 of 105   |
+| Science        | 9-12   | 15 + 41 of 116  | 15 + 41 of 116   |
 | Social studies | K-2    | 2 + 16 of 24    | 3 + 16 of 24     |
 | Social studies | 3-5    | 1 + 20 of 24    | 1 + 21 of 24     |
 | Social studies | 6-8    | 0 + 19 of 24    | 0 + 21 of 24     |

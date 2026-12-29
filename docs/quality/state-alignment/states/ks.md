@@ -6,7 +6,7 @@ Department of education: [Kansas State Department of Education](https://www.ksde
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 147 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -17,11 +17,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 24 + 80 of 293  | 35 + 113 of 293  |
 | English        | 3-5    | 43 + 126 of 321 | 59 + 188 of 321  |
 | English        | 6-8    | 70 + 99 of 276  | 70 + 105 of 276  |
-| English        | 9-12   | 6 + 48 of 172   | 37 + 72 of 172   |
+| English        | 9-12   | 37 + 72 of 172  | 37 + 72 of 172   |
 | Science        | K-2    | 0 + 9 of 33     | 7 + 19 of 33     |
 | Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
-| Science        | 6-8    | 21 + 34 of 59   | 28 + 31 of 59    |
-| Science        | 9-12   | 10 + 38 of 71   | 15 + 38 of 71    |
+| Science        | 6-8    | 28 + 31 of 59   | 28 + 31 of 59    |
+| Science        | 9-12   | 15 + 38 of 71   | 15 + 38 of 71    |
 | Social studies | K-2    | 0 + 2 of 15     | 0 + 3 of 15      |
 | Social studies | 3-5    | 0 + 3 of 30     | 0 + 3 of 30      |
 | Social studies | 6-8    | 0 + 14 of 100   | 0 + 14 of 100    |

@@ -6,7 +6,7 @@ Department of education: [Nebraska Department of Education](https://www.educatio
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 147 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today          | With all courses |
 | -------------- | ------ | -------------- | ---------------- |
@@ -17,11 +17,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 3 + 43 of 264  | 8 + 74 of 264    |
 | English        | 3-5    | 19 + 97 of 233 | 22 + 119 of 233  |
 | English        | 6-8    | 31 + 89 of 215 | 31 + 89 of 215   |
-| English        | 9-12   | 2 + 37 of 139  | 13 + 56 of 139   |
+| English        | 9-12   | 13 + 56 of 139 | 13 + 56 of 139   |
 | Science        | K-2    | 0 + 9 of 42    | 6 + 20 of 42     |
 | Science        | 3-5    | 21 + 24 of 58  | 21 + 24 of 58    |
-| Science        | 6-8    | 17 + 37 of 77  | 22 + 36 of 77    |
-| Science        | 9-12   | 12 + 61 of 225 | 21 + 58 of 225   |
+| Science        | 6-8    | 22 + 36 of 77  | 22 + 36 of 77    |
+| Science        | 9-12   | 21 + 58 of 225 | 21 + 58 of 225   |
 | Social studies | K-2    | 8 + 18 of 142  | 12 + 30 of 142   |
 | Social studies | 3-5    | 1 + 60 of 164  | 3 + 64 of 164    |
 | Social studies | 6-8    | 3 + 39 of 145  | 5 + 43 of 145    |

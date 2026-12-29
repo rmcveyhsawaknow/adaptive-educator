@@ -6,7 +6,7 @@ Department of education: [Louisiana Department of Education](https://doe.louisia
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 147 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -17,11 +17,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 29 + 60 of 225  | 40 + 90 of 225   |
 | English        | 3-5    | 43 + 117 of 262 | 56 + 167 of 262  |
 | English        | 6-8    | 80 + 88 of 272  | 80 + 94 of 272   |
-| English        | 9-12   | 10 + 45 of 228  | 45 + 73 of 228   |
+| English        | 9-12   | 45 + 73 of 228  | 45 + 73 of 228   |
 | Science        | K-2    | 0 + 9 of 33     | 6 + 20 of 33     |
 | Science        | 3-5    | 19 + 24 of 44   | 19 + 24 of 44    |
-| Science        | 6-8    | 17 + 37 of 58   | 23 + 35 of 58    |
-| Science        | 9-12   | 9 + 36 of 73    | 12 + 36 of 73    |
+| Science        | 6-8    | 23 + 35 of 58   | 23 + 35 of 58    |
+| Science        | 9-12   | 12 + 36 of 73   | 12 + 36 of 73    |
 | Social studies | K-2    | 5 + 30 of 85    | 8 + 37 of 85     |
 | Social studies | 3-5    | 4 + 23 of 64    | 4 + 24 of 64     |
 | Social studies | 6-8    | 3 + 19 of 46    | 3 + 23 of 46     |

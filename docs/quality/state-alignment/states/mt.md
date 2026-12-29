@@ -6,7 +6,7 @@ Department of education: [Montana Office of Public Instruction](https://opi.mt.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 147 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -17,11 +17,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 29 + 63 of 224  | 40 + 93 of 224   |
 | English        | 3-5    | 44 + 117 of 262 | 57 + 167 of 262  |
 | English        | 6-8    | 70 + 101 of 274 | 70 + 105 of 274  |
-| English        | 9-12   | 8 + 47 of 228   | 39 + 78 of 228   |
+| English        | 9-12   | 39 + 78 of 228  | 39 + 78 of 228   |
 | Science        | K-2    | 0 + 9 of 30     | 3 + 22 of 30     |
 | Science        | 3-5    | 11 + 31 of 42   | 11 + 31 of 42    |
-| Science        | 6-8    | 15 + 34 of 52   | 21 + 31 of 52    |
-| Science        | 9-12   | 7 + 33 of 61    | 9 + 33 of 61     |
+| Science        | 6-8    | 21 + 31 of 52   | 21 + 31 of 52    |
+| Science        | 9-12   | 9 + 33 of 61    | 9 + 33 of 61     |
 | Social studies | K-2    | 1 + 17 of 35    | 7 + 13 of 35     |
 | Social studies | 3-5    | 4 + 25 of 59    | 4 + 27 of 59     |
 | Social studies | 6-8    | 2 + 21 of 33    | 2 + 22 of 33     |

@@ -6,7 +6,7 @@ Department of education: [Massachusetts Department of Elementary and Secondary E
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 147 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -17,11 +17,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 26 + 57 of 235  | 38 + 85 of 235   |
 | English        | 3-5    | 41 + 117 of 275 | 50 + 165 of 275  |
 | English        | 6-8    | 51 + 110 of 282 | 51 + 116 of 282  |
-| English        | 9-12   | 8 + 55 of 252   | 44 + 75 of 252   |
+| English        | 9-12   | 44 + 75 of 252  | 44 + 75 of 252   |
 | Science        | K-2    | 0 + 8 of 32     | 3 + 16 of 32     |
 | Science        | 3-5    | 13 + 28 of 49   | 13 + 28 of 49    |
-| Science        | 6-8    | 12 + 35 of 73   | 17 + 34 of 73    |
-| Science        | 9-12   | 5 + 24 of 84    | 6 + 25 of 84     |
+| Science        | 6-8    | 17 + 34 of 73   | 17 + 34 of 73    |
+| Science        | 9-12   | 6 + 25 of 84    | 6 + 25 of 84     |
 | Social studies | K-2    | 5 + 25 of 154   | 12 + 28 of 154   |
 | Social studies | 3-5    | 0 + 46 of 234   | 0 + 53 of 234    |
 | Social studies | 6-8    | 0 + 42 of 176   | 0 + 54 of 176    |

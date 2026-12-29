@@ -6,7 +6,7 @@ Department of education: [Mississippi Department of Education](https://mdek12.or
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 147 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -17,11 +17,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 26 + 55 of 220  | 37 + 85 of 220   |
 | English        | 3-5    | 46 + 115 of 272 | 59 + 165 of 272  |
 | English        | 6-8    | 70 + 97 of 276  | 70 + 103 of 276  |
-| English        | 9-12   | 19 + 57 of 548  | 64 + 89 of 548   |
+| English        | 9-12   | 64 + 89 of 548  | 64 + 89 of 548   |
 | Science        | K-2    | 0 + 8 of 81     | 1 + 17 of 81     |
 | Science        | 3-5    | 6 + 33 of 98    | 6 + 33 of 98     |
-| Science        | 6-8    | 9 + 34 of 109   | 9 + 35 of 109    |
-| Science        | 9-12   | 3 + 43 of 608   | 7 + 44 of 608    |
+| Science        | 6-8    | 9 + 35 of 109   | 9 + 35 of 109    |
+| Science        | 9-12   | 7 + 44 of 608   | 7 + 44 of 608    |
 | Social studies | K-2    | 5 + 23 of 133   | 7 + 27 of 133    |
 | Social studies | 3-5    | 2 + 30 of 122   | 2 + 32 of 122    |
 | Social studies | 6-8    | 1 + 26 of 245   | 2 + 31 of 245    |

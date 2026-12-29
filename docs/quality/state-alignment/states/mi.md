@@ -6,7 +6,7 @@ Department of education: [Michigan Department of Education](https://www.michigan
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 147 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -17,11 +17,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 30 + 62 of 224  | 43 + 90 of 224   |
 | English        | 3-5    | 47 + 114 of 262 | 60 + 164 of 262  |
 | English        | 6-8    | 81 + 87 of 273  | 81 + 93 of 273   |
-| English        | 9-12   | 11 + 44 of 228  | 52 + 66 of 228   |
+| English        | 9-12   | 52 + 66 of 228  | 52 + 66 of 228   |
 | Science        | K-2    | 0 + 9 of 35     | 5 + 21 of 35     |
 | Science        | 3-5    | 22 + 24 of 49   | 22 + 24 of 49    |
-| Science        | 6-8    | 21 + 34 of 60   | 28 + 31 of 60    |
-| Science        | 9-12   | 10 + 38 of 71   | 15 + 38 of 71    |
+| Science        | 6-8    | 28 + 31 of 60   | 28 + 31 of 60    |
+| Science        | 9-12   | 15 + 38 of 71   | 15 + 38 of 71    |
 | Social studies | K-2    | 10 + 33 of 105  | 11 + 42 of 105   |
 | Social studies | 3-5    | 3 + 42 of 139   | 3 + 47 of 139    |
 | Social studies | 6-8    | 0 + 31 of 154   | 0 + 42 of 154    |

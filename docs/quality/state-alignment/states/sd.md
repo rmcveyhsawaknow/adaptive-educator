@@ -6,7 +6,7 @@ Department of education: [South Dakota Department of Education](https://doe.sd.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 147 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -17,11 +17,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 6 + 52 of 305   | 10 + 94 of 305   |
 | English        | 3-5    | 25 + 128 of 309 | 35 + 177 of 309  |
 | English        | 6-8    | 66 + 108 of 369 | 66 + 113 of 369  |
-| English        | 9-12   | 3 + 61 of 280   | 30 + 93 of 280   |
+| English        | 9-12   | 30 + 93 of 280  | 30 + 93 of 280   |
 | Science        | K-2    | 0 + 9 of 33     | 3 + 23 of 33     |
 | Science        | 3-5    | 15 + 30 of 45   | 15 + 30 of 45    |
-| Science        | 6-8    | 15 + 38 of 57   | 19 + 38 of 57    |
-| Science        | 9-12   | 7 + 38 of 69    | 12 + 38 of 69    |
+| Science        | 6-8    | 19 + 38 of 57   | 19 + 38 of 57    |
+| Science        | 9-12   | 12 + 38 of 69   | 12 + 38 of 69    |
 | Social studies | K-2    | 1 + 20 of 183   | 1 + 26 of 183    |
 | Social studies | 3-5    | 0 + 35 of 229   | 0 + 39 of 229    |
 | Social studies | 6-8    | 0 + 40 of 304   | 0 + 42 of 304    |

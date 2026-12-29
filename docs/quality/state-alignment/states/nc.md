@@ -6,7 +6,7 @@ Department of education: [North Carolina Department of Public Instruction](https
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 147 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -17,11 +17,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 19 + 47 of 186  | 34 + 78 of 186   |
 | English        | 3-5    | 32 + 110 of 215 | 36 + 147 of 215  |
 | English        | 6-8    | 57 + 79 of 196  | 57 + 82 of 196   |
-| English        | 9-12   | 3 + 43 of 131   | 23 + 59 of 131   |
+| English        | 9-12   | 23 + 59 of 131  | 23 + 59 of 131   |
 | Science        | K-2    | 0 + 13 of 49    | 0 + 17 of 49     |
 | Science        | 3-5    | 1 + 22 of 77    | 1 + 22 of 77     |
-| Science        | 6-8    | 11 + 33 of 94   | 12 + 32 of 94    |
-| Science        | 9-12   | 1 + 40 of 166   | 3 + 41 of 166    |
+| Science        | 6-8    | 12 + 32 of 94   | 12 + 32 of 94    |
+| Science        | 9-12   | 3 + 41 of 166   | 3 + 41 of 166    |
 | Social studies | K-2    | 6 + 24 of 75    | 10 + 27 of 75    |
 | Social studies | 3-5    | 0 + 28 of 76    | 0 + 31 of 76     |
 | Social studies | 6-8    | 0 + 27 of 80    | 0 + 32 of 80     |

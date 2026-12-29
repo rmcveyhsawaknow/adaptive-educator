@@ -6,7 +6,7 @@ Department of education: [Alabama State Department of Education](https://www.ala
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 147 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -17,11 +17,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 7 + 36 of 356   | 9 + 64 of 356    |
 | English        | 3-5    | 19 + 92 of 279  | 27 + 120 of 279  |
 | English        | 6-8    | 1 + 65 of 148   | 1 + 66 of 148    |
-| English        | 9-12   | 4 + 47 of 161   | 8 + 55 of 161    |
+| English        | 9-12   | 8 + 55 of 161   | 8 + 55 of 161    |
 | Science        | K-2    | 0 + 9 of 31     | 6 + 19 of 31     |
 | Science        | 3-5    | 12 + 29 of 47   | 12 + 29 of 47    |
-| Science        | 6-8    | 9 + 36 of 78    | 11 + 38 of 78    |
-| Science        | 9-12   | 5 + 36 of 242   | 6 + 36 of 242    |
+| Science        | 6-8    | 11 + 38 of 78   | 11 + 38 of 78    |
+| Science        | 9-12   | 6 + 36 of 242   | 6 + 36 of 242    |
 | Social studies | K-2    | 5 + 22 of 67    | 5 + 27 of 67     |
 | Social studies | 3-5    | 0 + 17 of 129   | 0 + 18 of 129    |
 | Social studies | 6-8    | 0 + 39 of 202   | 0 + 41 of 202    |

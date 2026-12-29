@@ -6,7 +6,7 @@ Department of education: [Oregon Department of Education](https://www.oregon.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 147 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -17,11 +17,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 27 + 65 of 255  | 38 + 95 of 255   |
 | English        | 3-5    | 45 + 110 of 267 | 57 + 161 of 267  |
 | English        | 6-8    | 61 + 115 of 271 | 61 + 121 of 271  |
-| English        | 9-12   | 8 + 57 of 229   | 37 + 93 of 229   |
+| English        | 9-12   | 37 + 93 of 229  | 37 + 93 of 229   |
 | Science        | K-2    | 0 + 9 of 39     | 7 + 21 of 39     |
 | Science        | 3-5    | 24 + 26 of 50   | 24 + 26 of 50    |
-| Science        | 6-8    | 17 + 38 of 60   | 23 + 36 of 60    |
-| Science        | 9-12   | 10 + 23 of 71   | 14 + 23 of 71    |
+| Science        | 6-8    | 23 + 36 of 60   | 23 + 36 of 60    |
+| Science        | 9-12   | 14 + 23 of 71   | 14 + 23 of 71    |
 | Social studies | K-2    | 4 + 20 of 70    | 5 + 26 of 70     |
 | Social studies | 3-5    | 2 + 36 of 94    | 2 + 40 of 94     |
 | Social studies | 6-8    | 0 + 25 of 84    | 0 + 31 of 84     |

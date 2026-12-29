@@ -6,7 +6,7 @@ Department of education: [Iowa Department of Education](https://educate.iowa.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 147 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -17,11 +17,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 22 + 58 of 242  | 31 + 87 of 242   |
 | English        | 3-5    | 43 + 112 of 267 | 55 + 161 of 267  |
 | English        | 6-8    | 70 + 97 of 289  | 70 + 102 of 289  |
-| English        | 9-12   | 10 + 46 of 232  | 48 + 72 of 232   |
+| English        | 9-12   | 48 + 72 of 232  | 48 + 72 of 232   |
 | Science        | K-2    | 0 + 9 of 39     | 7 + 21 of 39     |
 | Science        | 3-5    | 25 + 26 of 51   | 25 + 26 of 51    |
-| Science        | 6-8    | 22 + 41 of 67   | 31 + 36 of 67    |
-| Science        | 9-12   | 9 + 39 of 71    | 14 + 39 of 71    |
+| Science        | 6-8    | 31 + 36 of 67   | 31 + 36 of 67    |
+| Science        | 9-12   | 14 + 39 of 71   | 14 + 39 of 71    |
 | Social studies | K-2    | 3 + 23 of 64    | 8 + 31 of 64     |
 | Social studies | 3-5    | 0 + 37 of 71    | 0 + 40 of 71     |
 | Social studies | 6-8    | 3 + 36 of 142   | 3 + 46 of 142    |
