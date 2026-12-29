@@ -1,5 +1,5 @@
 // The layers of a window that come off and go on again, in the order of the work. No three.js. The parts, steps and
-// texts are in content/models/slab-and-window.json. Lengths in inches of the real house. The outside is toward x.
+// texts are in content/models/footing-to-window.json. Lengths in inches of the real house. The outside is toward x.
 const { max, min } = Math
 
 export const ease = (from: number, to: number, at: number) => {

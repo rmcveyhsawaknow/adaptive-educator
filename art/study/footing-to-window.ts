@@ -1,7 +1,7 @@
 // A house wall, cut from the footing up to the window, with the slab beside it. It is
 // built with the outside toward x and the inside toward -x, and then turned, so that the outside faces the learner. The
 // floor of the slab is at 0. One inch of the real house is 0.0022 m here. The order in which the
-// layers come off is in slab-and-window-motion.ts.
+// layers come off is in footing-to-window-motion.ts.
 import { BoxGeometry, CylinderGeometry, SphereGeometry, Vector3, type BufferGeometry } from 'three'
 import type { Surface } from '../../src/env/study/finish.ts'
 import type { Pose, StudySource, Tier } from './kit.ts'
@@ -15,7 +15,7 @@ import {
   topAt,
   windowAt,
   type Shown,
-} from './slab-and-window-motion.ts'
+} from './footing-to-window-motion.ts'
 
 /** Meters for one inch. */
 const S = 0.0022

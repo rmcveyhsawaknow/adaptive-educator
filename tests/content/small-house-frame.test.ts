@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import model from '../../content/models/house-frame.json'
+import model from '../../content/models/small-house-frame.json'
 import {
   coverAt,
   deckAt,
@@ -12,7 +12,7 @@ import {
   roofAt,
   RUN,
   wallsAt,
-} from '../../art/study/house-frame-motion'
+} from '../../art/study/small-house-frame-motion'
 
 const at = (id: string) => model.steps.find((step) => step.id === id)!.at
 const layers = [panelsAt, roofAt, wallsAt, deckAt]

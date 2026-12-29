@@ -470,3 +470,39 @@ describe('a board that was cut too short', () => {
     expect(session.feedback?.text).toMatch(/not 10 inches long/)
   })
 })
+
+describe('the metal shop', () => {
+  it.each([
+    ['a-plate-with-two-threads', ''],
+    ['check-plate-task', 't-'],
+  ])('sees a grinder that runs on in %s', async (id, p) => {
+    const { session, to, attempt } = await start('shape-metal', id)
+    to(`${p}grinder-off`)
+    attempt(`${p}smooth`)
+    expect(session.isDone(`${p}grinder-off`)).toBe(false)
+    if (!p) expect(session.alarm?.name).toMatch(/grinder still runs/)
+  })
+
+  it.each(['mill-on', 'press-on', 'grinder-on'])('does not let %s begin without glasses', async (step) => {
+    const { world, to, attempt, act } = await start('shape-metal', 'a-plate-with-two-threads')
+    to(step)
+    act('glasses', 'place')
+    attempt(step)
+    const machine = { 'mill-on': 'mill', 'press-on': 'press', 'grinder-on': 'grinder' }[step]!
+    expect(world.value(machine, 'on')).not.toBe(true)
+  })
+
+  it('warns when the tap only goes forward', async () => {
+    const { session, to, attempt } = await start('shape-metal', 'a-plate-with-two-threads')
+    to('turn-back')
+    attempt('thread-one')
+    expect(session.alarm?.name).toMatch(/without turning back/)
+  })
+
+  it.each(['clamp', 'hold'])('does not start a machine over a loose plate: %s', async (step) => {
+    const { world, to, attempt } = await start('shape-metal', 'a-plate-with-two-threads')
+    to(step)
+    attempt(step === 'clamp' ? 'mill-on' : 'press-on')
+    expect(world.value(step === 'clamp' ? 'mill' : 'press', 'on')).not.toBe(true)
+  })
+})

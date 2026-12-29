@@ -1,5 +1,5 @@
 // A small house frame that opens from the roof down to the floor. No three.js. The parts, steps and texts are in
-// content/models/house-frame.json. Lengths in inches of the real house. The ridge runs along z, and the front is at z = 60.
+// content/models/small-house-frame.json. Lengths in inches of the real house. The ridge runs along z, and the front is at z = 60.
 const { max, min } = Math
 
 export const ease = (from: number, to: number, at: number) => {

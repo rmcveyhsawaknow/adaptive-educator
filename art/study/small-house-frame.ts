@@ -1,5 +1,5 @@
 // The wooden frame of a small house, 16 by 10 feet. The cut takes away its front half. One inch of the real house is
-// 0.0025 m here. How it opens is in house-frame-motion.ts.
+// 0.0025 m here. How it opens is in small-house-frame-motion.ts.
 import { BoxGeometry, ExtrudeGeometry, Shape, Vector3, type BufferGeometry } from 'three'
 import type { Surface } from '../../src/env/study/finish.ts'
 import {
@@ -18,7 +18,7 @@ import {
   TREAD,
   wallsAt,
   type Shown,
-} from './house-frame-motion.ts'
+} from './small-house-frame-motion.ts'
 import type { Pose, StudySource, Tier } from './kit.ts'
 import { HIDDEN, workshop } from './parts.ts'
 

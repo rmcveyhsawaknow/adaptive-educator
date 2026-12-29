@@ -542,11 +542,11 @@
         "practical.machining.mill"
       ],
       "prompt": "Make another plate, with no hints.",
-      "explanation": "The cutter turns 600 to 900 times a minute, and the table goes 5 to 7 inches a minute. One cut of 0.04 inch leaves 0.21 inch. Hole A gets the bit of 0.201 inch and a thread. Hole B gets the bit of 1/4 inch, and no thread. The grinder needs a gap of 1/8 inch or less at the rest, and 1/4 inch or less at the tongue. It is off before you go on. The file takes the burrs off the holes.",
+      "explanation": "The cutter turns 600 to 900 times a minute, and the table goes 5 to 7 inches a minute. One cut of 0.04 inch leaves 0.21 inch. Hole B gets the bit of 1/4 inch, at about 1,600 turns. Hole A gets the bit of 0.201 inch, and a thread. The grinder needs a gap of 1/8 inch or less at the rest, and 1/4 inch or less at the tongue. It is off before you go on. The file takes the burrs off the holes.",
       "difficulty": 1.8,
       "points": 10,
       "sources": ["layout", "feeds", "or-speed", "tapping", "tap-sizes", "grinder", "files", "mill-safe"],
-      "goal": "The plate is 0.25 inch thick, and it gets two different holes.\n\n- *Mill it* to 0.21 inch, in one cut. The cutter is 1/2 inch wide and has 4 edges. Each edge should bite off about 0.002 inch. Measure the plate afterwards.\n- *Hole A*, to be marked first: 1 1/4 inches from the left edge and 3/4 inch from the lower edge. It gets a thread for a 1/4-20 screw.\n- *Hole B:* 3 inches from the left edge and 2 inches from the lower edge. It is a plain hole, 1/4 inch wide.\n- Drill both at a speed that fits the bit.\n- *Smooth* the outer edges on the grinder and the holes with the file. Then look closely at the plate.\n\nYou can take a new plate and begin again at any time. *Do not leave the grinder running behind you. If you do, you do not pass.*",
+      "goal": "The plate is 0.25 inch thick, and it gets two different holes. Work in this order:\n\n1. *Mill it* to 0.21 inch, in one cut. The cutter is 1/2 inch wide and has 4 edges. Each edge should bite off about 0.002 inch. Measure the plate afterwards.\n2. *Mark both holes.* First hole A: 1 1/4 inches from the left edge and 3/4 inch from the lower edge. Then hole B: 3 inches from the left edge and 2 inches from the lower edge.\n3. *Drill hole B*, 1/4 inch wide. *Then drill hole A.* It gets a thread for a 1/4-20 screw. Use one speed for both, the one that fits the *wider* bit. After each hole, look closely at the plate, and then bring the bit up.\n4. *Cut the thread* into hole A only.\n5. *Smooth* the outer edges on the grinder, and the holes with the file. Then look closely at the plate.\n\nIf something goes wrong, you can take a new plate and begin again. *Do not leave the grinder running behind you. If you do, you do not pass.*",
       "materials": [
         {
           "id": "glasses",
@@ -608,8 +608,30 @@
         {
           "id": "t-mill",
           "title": "Mill",
-          "ordered": false,
+          "ordered": true,
           "steps": [
+            {
+              "id": "t-glasses-on",
+              "instruction": "Protect your eyes.",
+              "action": "wear",
+              "target": "glasses",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "All these machines throw chips.",
+              "stays": true
+            },
+            {
+              "id": "t-on-mill",
+              "instruction": "Put the plate on the mill.",
+              "action": "place",
+              "target": "plate",
+              "to": "mill",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The plate was not on the mill."
+            },
             {
               "id": "t-clamp",
               "instruction": "Hold the plate for the cut.",
@@ -653,6 +675,31 @@
               "stays": true
             },
             {
+              "id": "t-mill-depth",
+              "instruction": "Set the depth.",
+              "action": "set",
+              "target": "mill",
+              "check": {
+                "type": "range",
+                "property": "depth",
+                "min": 0.04,
+                "max": 0.04,
+                "unit": "in"
+              },
+              "feedback": "0.25 − 0.21 is 0.04 inch.",
+              "stays": true
+            },
+            {
+              "id": "t-mill-on",
+              "instruction": "Switch on the mill.",
+              "action": "switch-on",
+              "target": "mill",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The mill did not run."
+            },
+            {
               "id": "t-pass",
               "instruction": "Take the cut.",
               "action": "set",
@@ -672,8 +719,7 @@
               "check": {
                 "type": "done"
               },
-              "feedback": "The mill still ran.",
-              "stays": true
+              "feedback": "The mill still ran."
             },
             {
               "id": "t-thin",
@@ -693,50 +739,54 @@
           ]
         },
         {
-          "id": "t-holes",
-          "title": "Two holes",
-          "ordered": false,
+          "id": "t-marks",
+          "title": "Mark",
+          "ordered": true,
           "steps": [
             {
-              "id": "t-dent-a",
-              "instruction": "Mark hole A.",
-              "action": "use",
+              "id": "t-a-x",
+              "instruction": "Set hole A from the left edge.",
+              "action": "set",
               "target": "plate",
-              "with": "punch",
               "check": {
-                "type": "equals",
-                "property": "punched",
-                "value": true
+                "type": "range",
+                "property": "mark-x",
+                "min": 1.25,
+                "max": 1.25,
+                "unit": "in"
               },
-              "feedback": "Hole A was not marked in its place.",
-              "given": [
-                {
-                  "target": "plate",
-                  "check": {
-                    "type": "range",
-                    "property": "mark-x",
-                    "min": 1.25,
-                    "max": 1.25,
-                    "unit": "in"
-                  },
-                  "feedback": "Hole A is 1 1/4 inches from the left edge."
-                },
-                {
-                  "target": "plate",
-                  "check": {
-                    "type": "range",
-                    "property": "mark-y",
-                    "min": 0.75,
-                    "max": 0.75,
-                    "unit": "in"
-                  },
-                  "feedback": "Hole A is 3/4 inch from the lower edge."
-                }
-              ]
+              "feedback": "Hole A is 1 1/4 inches from the left edge."
             },
             {
-              "id": "t-dent-b",
-              "instruction": "Mark hole B.",
+              "id": "t-a-y",
+              "instruction": "Set hole A from the lower edge.",
+              "action": "set",
+              "target": "plate",
+              "check": {
+                "type": "range",
+                "property": "mark-y",
+                "min": 0.75,
+                "max": 0.75,
+                "unit": "in"
+              },
+              "feedback": "Hole A is 3/4 inch from the lower edge."
+            },
+            {
+              "id": "t-a-lines",
+              "instruction": "Scratch the lines for hole A.",
+              "action": "use",
+              "target": "plate",
+              "with": "scriber",
+              "check": {
+                "type": "equals",
+                "property": "marked",
+                "value": true
+              },
+              "feedback": "Hole A had no lines."
+            },
+            {
+              "id": "t-a-dent",
+              "instruction": "Make the dent for hole A.",
               "action": "use",
               "target": "plate",
               "with": "punch",
@@ -745,31 +795,79 @@
                 "property": "punched",
                 "value": true
               },
-              "feedback": "Hole B was not marked in its place.",
-              "given": [
-                {
-                  "target": "plate",
-                  "check": {
-                    "type": "range",
-                    "property": "mark-x",
-                    "min": 3,
-                    "max": 3,
-                    "unit": "in"
-                  },
-                  "feedback": "Hole B is 3 inches from the left edge."
-                },
-                {
-                  "target": "plate",
-                  "check": {
-                    "type": "range",
-                    "property": "mark-y",
-                    "min": 2,
-                    "max": 2,
-                    "unit": "in"
-                  },
-                  "feedback": "Hole B is 2 inches from the lower edge."
-                }
-              ]
+              "feedback": "Without a dent, the bit walks away."
+            },
+            {
+              "id": "t-b-x",
+              "instruction": "Set hole B from the left edge.",
+              "action": "set",
+              "target": "plate",
+              "check": {
+                "type": "range",
+                "property": "mark-x",
+                "min": 3,
+                "max": 3,
+                "unit": "in"
+              },
+              "feedback": "Hole B is 3 inches from the left edge."
+            },
+            {
+              "id": "t-b-y",
+              "instruction": "Set hole B from the lower edge.",
+              "action": "set",
+              "target": "plate",
+              "check": {
+                "type": "range",
+                "property": "mark-y",
+                "min": 2,
+                "max": 2,
+                "unit": "in"
+              },
+              "feedback": "Hole B is 2 inches from the lower edge."
+            },
+            {
+              "id": "t-b-lines",
+              "instruction": "Scratch the lines for hole B.",
+              "action": "use",
+              "target": "plate",
+              "with": "scriber",
+              "check": {
+                "type": "equals",
+                "property": "marked",
+                "value": true
+              },
+              "feedback": "Hole B had no lines."
+            },
+            {
+              "id": "t-b-dent",
+              "instruction": "Make the dent for hole B.",
+              "action": "use",
+              "target": "plate",
+              "with": "punch",
+              "check": {
+                "type": "equals",
+                "property": "punched",
+                "value": true
+              },
+              "feedback": "Without a dent, the bit walks away."
+            }
+          ]
+        },
+        {
+          "id": "t-holes",
+          "title": "Drill",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-on-press",
+              "instruction": "Put the plate on the drill press.",
+              "action": "place",
+              "target": "plate",
+              "to": "press",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The plate was not on the drill press."
             },
             {
               "id": "t-hold",
@@ -784,16 +882,212 @@
               "feedback": "The bit can grab the plate and spin it."
             },
             {
+              "id": "t-guard",
+              "instruction": "Set the guard.",
+              "action": "set",
+              "target": "press",
+              "check": {
+                "type": "equals",
+                "property": "guard",
+                "value": "down"
+              },
+              "feedback": "It has to be down.",
+              "stays": true
+            },
+            {
+              "id": "t-press-speed",
+              "instruction": "Set the speed.",
+              "action": "set",
+              "target": "press",
+              "check": {
+                "type": "range",
+                "property": "speed",
+                "min": 1400,
+                "max": 1900,
+                "unit": "turns/min"
+              },
+              "feedback": "4 × 100 ÷ 0.25 is 1,600. The narrower bit runs well at this speed, too.",
+              "stays": true
+            },
+            {
+              "id": "t-press-on",
+              "instruction": "Switch on the drill press.",
+              "action": "switch-on",
+              "target": "press",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The drill press did not run."
+            },
+            {
+              "id": "t-b-hole",
+              "instruction": "Drill hole B.",
+              "action": "set",
+              "target": "press",
+              "check": {
+                "type": "equals",
+                "property": "lever",
+                "value": "down"
+              },
+              "feedback": "Hole B was not drilled."
+            },
+            {
+              "id": "t-b-look",
+              "instruction": "Look at the first hole.",
+              "action": "inspect",
+              "target": "plate",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "There was no hole yet.",
+              "given": [
+                {
+                  "target": "plate",
+                  "check": {
+                    "type": "range",
+                    "property": "holes",
+                    "min": 1,
+                    "max": 1
+                  },
+                  "feedback": "There was no hole yet."
+                }
+              ]
+            },
+            {
+              "id": "t-up",
+              "instruction": "Bring the bit up.",
+              "action": "set",
+              "target": "press",
+              "check": {
+                "type": "equals",
+                "property": "lever",
+                "value": "up"
+              },
+              "feedback": "The bit was still down."
+            },
+            {
               "id": "t-press-off",
+              "instruction": "Switch off before you change anything.",
+              "action": "switch-off",
+              "target": "press",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The drill press still ran."
+            },
+            {
+              "id": "t-bit",
+              "instruction": "Change the bit.",
+              "action": "set",
+              "target": "press",
+              "check": {
+                "type": "equals",
+                "property": "bit",
+                "value": "for-thread"
+              },
+              "feedback": "The hole for a thread is narrower than the screw."
+            },
+            {
+              "id": "t-back-x",
+              "instruction": "Go back to hole A, from the left edge.",
+              "action": "set",
+              "target": "plate",
+              "check": {
+                "type": "range",
+                "property": "mark-x",
+                "min": 1.25,
+                "max": 1.25,
+                "unit": "in"
+              },
+              "feedback": "Hole A is 1 1/4 inches from the left edge."
+            },
+            {
+              "id": "t-back-y",
+              "instruction": "Go back to hole A, from the lower edge.",
+              "action": "set",
+              "target": "plate",
+              "check": {
+                "type": "range",
+                "property": "mark-y",
+                "min": 0.75,
+                "max": 0.75,
+                "unit": "in"
+              },
+              "feedback": "Hole A is 3/4 inch from the lower edge."
+            },
+            {
+              "id": "t-press-again",
+              "instruction": "Switch on the drill press again.",
+              "action": "switch-on",
+              "target": "press",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The drill press did not run."
+            },
+            {
+              "id": "t-a-hole",
+              "instruction": "Drill hole A.",
+              "action": "set",
+              "target": "press",
+              "check": {
+                "type": "equals",
+                "property": "lever",
+                "value": "down"
+              },
+              "feedback": "Hole A was not drilled."
+            },
+            {
+              "id": "t-a-look",
+              "instruction": "Look at the second hole.",
+              "action": "inspect",
+              "target": "plate",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "There was only one hole.",
+              "given": [
+                {
+                  "target": "plate",
+                  "check": {
+                    "type": "range",
+                    "property": "holes",
+                    "min": 2,
+                    "max": 2
+                  },
+                  "feedback": "There was only one hole."
+                }
+              ]
+            },
+            {
+              "id": "t-up-again",
+              "instruction": "Bring the bit up.",
+              "action": "set",
+              "target": "press",
+              "check": {
+                "type": "equals",
+                "property": "lever",
+                "value": "up"
+              },
+              "feedback": "The bit was still down."
+            },
+            {
+              "id": "t-press-end",
               "instruction": "Switch off the drill press at the end.",
               "action": "switch-off",
               "target": "press",
               "check": {
                 "type": "done"
               },
-              "feedback": "The drill press still ran.",
-              "stays": true
-            },
+              "feedback": "The drill press still ran."
+            }
+          ]
+        },
+        {
+          "id": "t-edges",
+          "title": "Thread and edges",
+          "ordered": true,
+          "steps": [
             {
               "id": "t-turn-back",
               "instruction": "Set how you turn the tap.",
@@ -819,28 +1113,8 @@
                 "min": 1,
                 "max": 1
               },
-              "feedback": "Hole A had no thread.",
-              "given": [
-                {
-                  "target": "plate",
-                  "check": {
-                    "type": "range",
-                    "property": "mark-x",
-                    "min": 1.25,
-                    "max": 1.25,
-                    "unit": "in"
-                  },
-                  "feedback": "The thread belongs into hole A."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "t-edges",
-          "title": "Nothing sharp",
-          "ordered": false,
-          "steps": [
+              "feedback": "Hole A had no thread."
+            },
             {
               "id": "t-rest",
               "instruction": "Set the rest.",
@@ -872,6 +1146,16 @@
               "stays": true
             },
             {
+              "id": "t-grinder-on",
+              "instruction": "Switch on the grinder.",
+              "action": "switch-on",
+              "target": "grinder",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The grinder did not run."
+            },
+            {
               "id": "t-outer",
               "instruction": "Grind the outer edges.",
               "action": "use",
@@ -891,7 +1175,6 @@
                 "type": "done"
               },
               "feedback": "The grinder still ran when you went on.",
-              "stays": true,
               "critical": true
             },
             {
@@ -1027,7 +1310,7 @@
       "difficulty": 2.0,
       "points": 3,
       "sources": ["mill-parts"],
-      "goal": "Set the step in which the work comes toward you. Then set the step in which chips would fly. Last, look closely at the part that grips the cutter.",
+      "goal": "Set the step in which the work comes toward you. Then look closely at the part that grips the cutter. Last, set the step in which chips would fly.",
       "materials": [
         {
           "id": "show",
@@ -1055,6 +1338,17 @@
               "feedback": "In this step, the saddle moves."
             },
             {
+              "id": "t-holder",
+              "instruction": "Look closely at the part that grips the cutter.",
+              "action": "inspect",
+              "target": "show-holder",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It sits at the lower end of the spindle.",
+              "find": true
+            },
+            {
               "id": "t-cut",
               "instruction": "Set the step in which metal comes off.",
               "action": "set",
@@ -1065,17 +1359,6 @@
                 "value": 5
               },
               "feedback": "It is the step in which a slot grows."
-            },
-            {
-              "id": "t-holder",
-              "instruction": "Look closely at the part that grips the cutter.",
-              "action": "inspect",
-              "target": "show-holder",
-              "check": {
-                "type": "done"
-              },
-              "feedback": "It sits at the lower end of the spindle.",
-              "find": true
             }
           ]
         }

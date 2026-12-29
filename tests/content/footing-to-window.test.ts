@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import model from '../../content/models/slab-and-window.json'
+import model from '../../content/models/footing-to-window.json'
 import {
   flapAt,
   rainAt,
@@ -8,7 +8,7 @@ import {
   sillAt,
   topAt,
   windowAt,
-} from '../../art/study/slab-and-window-motion'
+} from '../../art/study/footing-to-window-motion'
 
 const at = (id: string) => model.steps.find((step) => step.id === id)!.at
 /** From the inside out, in the order of the work. */

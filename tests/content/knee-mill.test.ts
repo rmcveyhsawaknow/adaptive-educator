@@ -1,14 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import model from '../../content/models/knee-mill.json'
-import {
-  CUTTER,
-  kneeAt,
-  RISE,
-  saddleAt,
-  stripAt,
-  tableAt,
-  WORK,
-} from '../../art/study/knee-mill-motion'
+import { CUTTER, kneeAt, RISE, saddleAt, stripAt, tableAt, WORK } from '../../art/study/knee-mill-motion'
 
 const at = (id: string) => model.steps.find((step) => step.id === id)!.at
 
