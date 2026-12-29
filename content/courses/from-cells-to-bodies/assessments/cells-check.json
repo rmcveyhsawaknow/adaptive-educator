@@ -44,7 +44,7 @@
       "id": "check-plan",
       "type": "choice",
       "skills": ["science.life.cells"],
-      "prompt": "You want to find out if a green film on a pond is alive. Which plan gives the best evidence?",
+      "prompt": "You want to find out if a green film on a pond is a living thing. Which plan gives the best evidence?",
       "options": [
         {
           "id": "a",
@@ -68,39 +68,43 @@
           "cost": 0.25
         }
       ],
-      "explanation": "Cells are the best sign of life.",
+      "explanation": "All living things are made of cells. So cells in the film show that it is, or was, part of a living thing.",
       "difficulty": 0.6
     },
     {
       "id": "check-many",
-      "type": "choice",
+      "type": "multi",
       "skills": ["science.life.cells"],
-      "prompt": "Pond life A is one single cell. Pond life B is made of 900 cells. Which sentence is true?",
+      "prompt": "Pond life A is one single cell. Pond life B is made of 900 cells. Which sentences are true? Pick every right answer.",
       "options": [
         {
           "id": "a",
+          "text": "Both are alive."
+        },
+        {
+          "id": "b",
           "text": "Only B is alive.",
           "feedback": "One cell is enough to be alive."
         },
         {
-          "id": "b",
-          "text": "Both are alive, and B is multicellular."
+          "id": "c",
+          "text": "B is multicellular."
         },
         {
-          "id": "c",
-          "text": "Both are alive, and A is multicellular.",
-          "feedback": "“Multi” means many."
+          "id": "d",
+          "text": "A is multicellular.",
+          "feedback": "“Multi” means many, and A has only one cell."
         }
       ],
-      "answer": "b",
       "hints": [
         {
           "text": "What do “uni” and “multi” mean?",
           "cost": 0.25
         }
       ],
-      "explanation": "A is unicellular, and B is multicellular.",
-      "difficulty": 0.3
+      "explanation": "One cell is enough to be alive. A is unicellular, and B is multicellular.",
+      "difficulty": 0.3,
+      "answers": ["a", "c"]
     },
     {
       "id": "check-crystal",
@@ -762,6 +766,32 @@
       ],
       "explanation": "The sugar has 6 carbon atoms. Each CO₂ takes one of them.",
       "difficulty": 1.4
+    }
+  ],
+  "parts": [
+    {
+      "id": "cells",
+      "title": "Cells",
+      "domains": ["science.life.cells"],
+      "floor": 0.15
+    },
+    {
+      "id": "body-systems",
+      "title": "Bodies",
+      "domains": ["science.life.body-systems"],
+      "floor": 0.15
+    },
+    {
+      "id": "photosynthesis",
+      "title": "Food from light",
+      "domains": ["science.life.photosynthesis"],
+      "floor": 0.15
+    },
+    {
+      "id": "cell-energy",
+      "title": "Energy from food",
+      "domains": ["science.life.cell-energy"],
+      "floor": 0.15
     }
   ]
 }

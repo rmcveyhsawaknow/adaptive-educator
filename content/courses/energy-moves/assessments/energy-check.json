@@ -191,9 +191,9 @@
     },
     {
       "id": "check-lunch-soup",
-      "type": "choice",
+      "type": "multi",
       "skills": ["science.energy.heat-transfer"],
-      "prompt": "You want to carry hot soup to school and have it still hot at noon. Which plan slows the heat best?",
+      "prompt": "You want to carry hot soup to school and have it still hot at noon. Which plans slow the heat well? Pick every right answer.",
       "options": [
         {
           "id": "a",
@@ -206,19 +206,23 @@
         },
         {
           "id": "c",
-          "text": "A wide metal bowl under a cloth",
-          "feedback": "A wide metal bowl gives heat a large way out."
+          "text": "A wide metal bowl under a thin cloth",
+          "feedback": "Metal leads heat well, and a wide bowl gives heat a large way out."
+        },
+        {
+          "id": "d",
+          "text": "A closed bottle with two walls and almost no air between them"
         }
       ],
-      "answer": "b",
       "hints": [
         {
           "text": "Go through the ways out: the walls and the top.",
           "cost": 0.25
         }
       ],
-      "explanation": "The foam holds still air in tiny pockets, and the lid stops the rising air.",
-      "difficulty": 0.45
+      "explanation": "The foam holds still air in tiny pockets. Between the two walls of the bottle there is almost nothing that could lead heat. Both are closed, so no warm air can rise out.",
+      "difficulty": 0.45,
+      "answers": ["b", "d"]
     },
     {
       "id": "check-window",
@@ -463,6 +467,38 @@
       ],
       "explanation": "Version 2 shows that a larger sheet helps. Version 3 shows that thin plastic helps. So go on with both, and test again.",
       "difficulty": 1.85
+    }
+  ],
+  "parts": [
+    {
+      "id": "stored-energy",
+      "title": "Stored energy",
+      "domains": ["science.energy.stored-energy"],
+      "floor": 0.25
+    },
+    {
+      "id": "energy-types",
+      "title": "Energy chains",
+      "domains": ["science.energy.energy-types"],
+      "floor": 0.25
+    },
+    {
+      "id": "heat-transfer",
+      "title": "Heat",
+      "domains": ["science.energy.heat-transfer"],
+      "floor": 0.25
+    },
+    {
+      "id": "read-data",
+      "title": "Data",
+      "domains": ["science.practices.read-data"],
+      "floor": 0.25
+    },
+    {
+      "id": "prototype",
+      "title": "Design",
+      "domains": ["science.practices.prototype"],
+      "floor": 0.25
     }
   ]
 }
