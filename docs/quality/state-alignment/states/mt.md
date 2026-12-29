@@ -6,26 +6,26 @@ Department of education: [Montana Office of Public Instruction](https://opi.mt.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 30 published courses. "With all courses" counts the 124 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today         | With all courses |
-| -------------- | ------ | ------------- | ---------------- |
-| Math           | K-2    | 0 + 2 of 81   | 12 + 32 of 81    |
-| Math           | 3-5    | 6 + 27 of 118 | 31 + 82 of 118   |
-| Math           | 6-8    | 1 + 7 of 101  | 34 + 67 of 101   |
-| Math           | 9-12   | 0 + 4 of 145  | 5 + 40 of 145    |
-| English        | K-2    | 0 + 0 of 224  | 29 + 63 of 224   |
-| English        | 3-5    | 1 + 8 of 262  | 42 + 121 of 262  |
-| English        | 6-8    | 3 + 5 of 274  | 70 + 101 of 274  |
-| English        | 9-12   | 1 + 2 of 228  | 8 + 46 of 228    |
-| Science        | K-2    | 0 + 1 of 30   | 0 + 8 of 30      |
-| Science        | 3-5    | 2 + 15 of 42  | 11 + 30 of 42    |
-| Science        | 6-8    | 4 + 22 of 52  | 14 + 34 of 52    |
-| Science        | 9-12   | 7 + 20 of 61  | 7 + 32 of 61     |
-| Social studies | K-2    | 0 + 0 of 35   | 1 + 5 of 35      |
-| Social studies | 3-5    | 0 + 0 of 59   | 2 + 16 of 59     |
-| Social studies | 6-8    | 0 + 0 of 33   | 2 + 17 of 33     |
-| Social studies | 9-12   | 1 + 12 of 47  | 1 + 21 of 47     |
+| Subject        | Grades | Today           | With all courses |
+| -------------- | ------ | --------------- | ---------------- |
+| Math           | K-2    | 12 + 32 of 81   | 12 + 32 of 81    |
+| Math           | 3-5    | 31 + 82 of 118  | 31 + 82 of 118   |
+| Math           | 6-8    | 34 + 67 of 101  | 34 + 67 of 101   |
+| Math           | 9-12   | 5 + 40 of 145   | 5 + 40 of 145    |
+| English        | K-2    | 29 + 63 of 224  | 29 + 63 of 224   |
+| English        | 3-5    | 44 + 117 of 262 | 44 + 117 of 262  |
+| English        | 6-8    | 70 + 101 of 274 | 70 + 101 of 274  |
+| English        | 9-12   | 8 + 47 of 228   | 8 + 47 of 228    |
+| Science        | K-2    | 0 + 8 of 30     | 0 + 8 of 30      |
+| Science        | 3-5    | 11 + 31 of 42   | 11 + 31 of 42    |
+| Science        | 6-8    | 15 + 34 of 52   | 17 + 32 of 52    |
+| Science        | 9-12   | 7 + 32 of 61    | 7 + 33 of 61     |
+| Social studies | K-2    | 1 + 10 of 35    | 1 + 10 of 35     |
+| Social studies | 3-5    | 4 + 22 of 59    | 4 + 22 of 59     |
+| Social studies | 6-8    | 2 + 18 of 33    | 2 + 18 of 33     |
+| Social studies | 9-12   | 1 + 21 of 47    | 1 + 21 of 47     |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Montana itself.
 

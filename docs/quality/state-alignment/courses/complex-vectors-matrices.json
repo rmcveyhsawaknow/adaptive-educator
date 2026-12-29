@@ -1,6 +1,6 @@
 {
   "course": "complex-vectors-matrices",
-  "fingerprint": "41dcd446efbce59d",
+  "fingerprint": "55d7018ed785cd2f",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -30,12 +30,12 @@
       "rating": 1,
       "evidence": [
         {
-          "place": "labs/move-a-figure-with-a-matrix#c-across",
-          "note": "The lab is wrong. Corner C is right from the start, and the stage has no order. So the first two presses of Check are answered with “Done.”, even when corner A was just set to a wrong place."
+          "place": "labs/move-a-figure-with-a-matrix#sail-look",
+          "note": "The lab is wrong. The look checks corner C only once. C can be moved after it, and the lab still passes with a wrong triangle, although the goal says that C stays at (0, 0)."
         },
         {
           "place": "labs/move-a-figure-with-a-matrix#a-across",
-          "note": "The mistake of before is gone: a point or card made wrong before the last step is noticed at both levels, and the lab ends only after the repair."
+          "note": "Fixed: a wrong place for A or B is now answered with the right row times the corner, at the first press of Check. A or B moved later opens its step again."
         },
         {
           "place": "assessments/complex-vectors-matrices-check#check-minus-nine",
@@ -46,7 +46,7 @@
           "note": "The new model answer is right: the sum is the zero vector, and each force is the opposite of the sum of the two others."
         }
       ],
-      "improve": "Take out the steps c-across and c-up, or put them in an ordered stage of their own after A and B."
+      "improve": "Give the step sail-look `stays` and `until` for the graph “Sail”, as the course First calculus does."
     },
     {
       "question": "S2",
@@ -168,15 +168,15 @@
           "note": "The angle in the wrong quadrant, the missing 180° and the turned fraction are each named."
         },
         {
-          "place": "labs/move-a-figure-with-a-matrix#c-across",
-          "note": "A wrong corner A is answered with “Done.” twice, because corner C, which has not moved, is ticked off in its place. Only the third press says what is wrong."
+          "place": "labs/move-a-figure-with-a-matrix#sail-look",
+          "note": "Better: a wrong corner A now gets its own feedback at each press of Check. But a learner who looks closely at the graph while a corner is wrong hears nothing at all, although the goal says to look."
         },
         {
           "place": "labs/move-a-figure-with-a-matrix#a-across",
           "note": "The first miss shows the whole calculation. Nothing is left to find."
         }
       ],
-      "improve": "Answer a wrong corner with its own feedback, and point to the right row before the calculation is shown."
+      "improve": "Point to the right row before the calculation is shown, and answer the look at the sail when A or B is still wrong."
     },
     {
       "question": "T4",
@@ -187,15 +187,15 @@
           "note": "Moving corners and seeing the sail turn and grow fits the topic well."
         },
         {
-          "place": "labs/move-a-figure-with-a-matrix#c-across",
-          "note": "Two steps ask for corner C at (0, 0), where it already is. Played in code: with A at 8 across, which is wrong, the first press of Check says “Done.” and the second one, too."
+          "place": "labs/move-a-figure-with-a-matrix#sail-look",
+          "note": "The look checks corner C once and then forgets it. Played at guided and independent: C moved to (−3, 5) afterwards, and the lab passed with full marks. The goal says that C stays at (0, 0)."
         },
         {
           "place": "labs/move-a-figure-with-a-matrix#b-up",
-          "note": "The rest works. Corners go in any order, each coordinate changed later opens its step again, also for C, and “Show me where” no longer gives the chart away."
+          "note": "Corners A and B go in any order, no wrong value is answered with “Done.” any more, and each of the two changed later opens its step again."
         }
       ],
-      "improve": "Take out the two steps for corner C and guard it in another way, such as a look at the finished sail with C as “given”."
+      "improve": "Let the look at the sail count until the end and end when the sail is changed, as the looks in the lab of the calculus course do."
     },
     {
       "question": "T5",
@@ -215,7 +215,7 @@
         },
         {
           "place": "labs/move-a-figure-with-a-matrix",
-          "note": "15 short steps in 24 minutes. 15 to 20 is more likely."
+          "note": "14 short steps in 24 minutes. 15 to 20 is more likely."
         }
       ],
       "improve": "Use the free minutes for a whole matrix product and one more sum of forces."
@@ -243,6 +243,10 @@
         {
           "place": "lessons/move-every-corner#determinant",
           "note": "Matrices as moves of the plane and the area factor are complete, through the lab and check-area."
+        },
+        {
+          "place": "labs/move-a-figure-with-a-matrix#sail-look",
+          "note": "Corner C is now only looked at, because it stays at (0, 0). Four settings for A and B still practice the matrix as a move."
         }
       ],
       "improve": "Move those extra items into the main steps. Add practice that draws a sum, a difference and a scaled vector on the grid, a use of the parallelogram, and a task that turns a list of data into a matrix."
@@ -728,19 +732,19 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "labs/move-a-figure-with-a-matrix#c-across",
-      "what": "A wrong place for corner A or B is answered with “Done.”, because the new steps for corner C are already right at the start.",
-      "evidence": "Played in code at guided and independent. First move: A across set to 2 in place of −4, then Check. The answer is “Done.”, and again “Done.” for the second press. Only the third press gives the feedback for A. The presses ticked off c-across and c-up. The same happens with wrong values for a-up, b-across and b-up. A single wrong try is also not counted: accuracy stays 1.",
+      "place": "labs/move-a-figure-with-a-matrix#sail-look",
+      "what": "The lab passes with corner C in a wrong place when it is moved after the look at the graph.",
+      "evidence": "Played in code at guided and independent: after this look, C was set to 5 across, and then all other parts were done right. The lab ends as passed with accuracy 1, and C is at (5, 0). No step sets C, so nothing looks at it again at the end. The goal says “C stays at (0, 0)”.",
       "serious": "fix first"
     },
     {
       "role": "teacher",
-      "place": "labs/move-a-figure-with-a-matrix#c-across",
-      "what": "The lab answers a wrong corner with “Done.” The new steps for corner C are true from the start, so a press of Check with a wrong value for A or B ticks off one of them.",
-      "evidence": "Played in code at guided and independent. A set to 8 across (right is −4), Check: “Done.”, while the step on the page is still A across. Check again, nothing moved: “Done.” The third press gives “Row 1 times the corner: 0 × 4 + (−2) × 2.” The same happens with any other wrong coordinate of A or B until both steps for C are used up. The wrong tries are not counted either.",
+      "place": "labs/move-a-figure-with-a-matrix#sail-look",
+      "what": "The lab passes with a wrong sail when corner C is moved after the look at the graph. The goal says that C stays at (0, 0).",
+      "evidence": "Played in code at guided and independent: all steps up to the last card done right, then C set to (−3, 5), then the last card. Result: passed, 100%, no word about it. The same with C moved up right after the look. The old steps for C guarded it until the end. The new look has no “stays” and no “until”.",
       "serious": "fix first"
     }
   ],
   "disagreements": [],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1148"]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226"]
 }
