@@ -15,6 +15,7 @@ const ROOMS = {
     'motor-bay',
     'pump-bay',
     'heat-pump-bay',
+    'site-corner',
   ],
   'science-lab': [
     'safety-station',
