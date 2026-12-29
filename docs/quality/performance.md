@@ -16,6 +16,8 @@ Learners use phones and low-cost school laptops, often on slow networks. These l
 | `image`     | 200   | None yet | One picture                                                                                       |
 | `audio`     | 500   | None yet | One recording                                                                                     |
 
+The workshop is larger than one part. Its bays for the building trades and for metal are downloads of their own, which start together with the room. Opening it adds about 85 KB in all.
+
 Models have their own limits in `scripts/asset-budgets.json`, checked by `npm run check:assets`. See [Limits](../design/art-direction.md#limits).
 
 On a 3 Mbps connection, the first load at its limit plus two fonts takes about 0.4 seconds to download. A first 3D room at every limit, 1,720 KB, takes about 4.7 seconds. The words and buttons do not wait for it.
