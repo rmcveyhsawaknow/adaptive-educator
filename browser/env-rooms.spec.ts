@@ -1,4 +1,6 @@
 import budgets from '../scripts/asset-budgets.json' with { type: 'json' }
+import type { Page } from '@playwright/test'
+import type { Mesh } from 'three'
 import type {} from './fixtures/room'
 import { countColors, expect, keepFrames, openFixture, test } from './helpers'
 
@@ -929,4 +931,87 @@ test('a town is laid out with the keyboard', async ({ page }) => {
       ]
     }),
   ).toEqual([3, true])
+})
+
+/** How many dots of the 3D picture have the yellow of the highlight. Call keepFrames before opening the page. */
+const highlighted = (page: Page) =>
+  page.locator('#stage').evaluate((source: HTMLCanvasElement) => {
+    const copy = document.createElement('canvas')
+    copy.width = 600
+    copy.height = Math.round((600 * source.height) / source.width)
+    const context = copy.getContext('2d')!
+    context.drawImage(source, 0, 0, copy.width, copy.height)
+    const { data } = context.getImageData(0, 0, copy.width, copy.height)
+    let count = 0
+    for (let i = 0; i < data.length; i += 4)
+      if (data[i] > 235 && data[i + 1] > 190 && data[i + 1] < 225 && data[i + 2] < 90) count++
+    return count
+  })
+
+test('blocks on a highlighted mat stay in sight', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await keepFrames(page)
+  await openFixture(page, 'room.html?room=classroom&bay=work-table&materials=math')
+  await page.waitForFunction(() => window.room)
+  /** The inner part of the mat on the page, away from the rim. */
+  const clip = await page.evaluate(() => {
+    const { world, stage, environment } = window.room
+    for (const id of ['flat', 'rod', 'rod-2', 'cube-of-one']) {
+      world.perform(`pick-up:my-${id}`)
+      world.perform('receive:my-mat')
+    }
+    world.setFocus(null)
+    stage.pause()
+    for (let i = 0; i < 40; i++) stage.step(100)
+    const mat = environment.interaction.objects['my-mat']
+    const { min, max } = (mat.children[0] as Mesh).geometry.boundingBox!
+    const canvas = document.getElementById('stage')!.getBoundingClientRect()
+    const corners = [min.x, max.x].flatMap((x) =>
+      [min.z, max.z].map((z) => {
+        const at = mat.localToWorld(min.clone().set(x * 0.9, max.y, z * 0.9)).project(environment.camera)
+        return [canvas.x + ((at.x + 1) / 2) * canvas.width, canvas.y + ((1 - at.y) / 2) * canvas.height]
+      }),
+    )
+    // The mat leans on the picture, so take the box between its sides.
+    const [x1, x2] = corners
+      .map(([x]) => x)
+      .sort((a, b) => a - b)
+      .slice(1, 3)
+    const [y1, y2] = corners
+      .map(([, y]) => y)
+      .sort((a, b) => a - b)
+      .slice(1, 3)
+    return { x: x1, y: y1, width: x2 - x1, height: y2 - y1 }
+  })
+  const picture = () => page.screenshot({ clip })
+  const before = await picture()
+  const yellow = await highlighted(page)
+  const on = await page.evaluate(() =>
+    ['flat', 'rod', 'rod-2', 'cube-of-one'].map((id) => window.room.world.placeOf(`my-${id}`)),
+  )
+  for (const place of on) expect(place).toMatchObject({ at: 'on', id: 'my-mat' })
+  await page.evaluate(() => {
+    window.room.world.setFocus('my-mat')
+    window.room.stage.step(16)
+  })
+  await expect(page.locator('.env-bubble')).toContainText('Lab mat')
+  expect((await picture()).equals(before)).toBe(true)
+  expect(await highlighted(page)).toBeGreaterThan(yellow + 150)
+})
+
+test('a thin thing far away on a bench can be seen when it is highlighted', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await keepFrames(page)
+  await openFixture(page, 'room.html?room=workshop&bay=conduit-bench')
+  await page.waitForFunction(() => window.room)
+  const counts: number[] = []
+  for (const id of [null, 'conduit']) {
+    await page.evaluate((id) => {
+      window.room.stage.pause()
+      window.room.world.setFocus(id)
+      for (let i = 0; i < 20; i++) window.room.stage.step(100)
+    }, id)
+    counts.push(await highlighted(page))
+  }
+  expect(counts[1]).toBeGreaterThan(counts[0] + 100)
 })
