@@ -1,0 +1,232 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "draw-the-energy",
+  "title": "Draw the energy of a reaction",
+  "summary": "Read and draw the energy hill of a reaction.",
+  "skills": ["science.matter.reaction-energy"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-balance",
+        "type": "numeric",
+        "skills": ["science.matter.reaction-energy"],
+        "prompt": "Breaking the old bonds takes 500 kilojoules. The new bonds give out 620. How many kilojoules come out in total?",
+        "answer": 120,
+        "unit": "kJ",
+        "hints": [
+          {
+            "text": "Take what goes in away from what comes out.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "620 − 500.",
+        "difficulty": 1.5,
+        "mistakes": [
+          {
+            "answer": 1120,
+            "feedback": "What goes in must be taken away."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Why doesn’t your desk burn?",
+      "body": "Paper and air have been lying side by side on your desk for weeks. If they reacted, a lot of heat would come out. Yet nothing happens until somebody strikes a match. What does the match do?"
+    },
+    {
+      "id": "hills",
+      "type": "image",
+      "title": "Two hills",
+      "image": {
+        "src": "media/two-hills.svg",
+        "alt": "Two energy lines over a hill. The left one ends lower than it starts, and heat comes out. The right one ends higher than it starts, and energy goes in."
+      },
+      "body": "The line shows the energy of the atoms during the reaction. First it goes **up**, because old bonds have to be loosened. The top of the hill is called the **activation energy**. Then it goes down, when new bonds form. Compare only the start and the end: that shows whether heat comes out."
+    },
+    {
+      "id": "match",
+      "type": "text",
+      "title": "What the match does",
+      "body": "The match gives the first few molecules enough energy to get over the hill. On the way down, they give out more than that. This pushes their neighbors over the hill, and so on. The fire keeps itself going."
+    },
+    {
+      "id": "read",
+      "type": "example",
+      "title": "Read a drawing",
+      "problem": "A line starts at 100, climbs to 180 and ends at 40. What does it tell you?",
+      "work": ["The hill is 180 − 100 = 80 high.", "The end is 100 − 40 = 60 lower than the start."],
+      "answer": "The reaction needs 80 to get going, and it gives out 60 more than it takes in all. It is exothermic."
+    },
+    {
+      "id": "catalyst",
+      "type": "text",
+      "title": "A lower hill",
+      "body": "A **catalyst** offers another way with a **lower** hill. So more molecules get over it at the same temperature. The start and the end stay where they are. So a catalyst does not change how much heat comes out.",
+      "sources": ["haber"]
+    },
+    {
+      "id": "backward",
+      "type": "text",
+      "title": "Read it backward",
+      "body": "You can also read the line from right to left. Then it shows the same reaction going **backward**. If the way there gives out 60, the way back takes in 60. And its hill is higher. Keep this in mind for the next unit.",
+      "sources": ["lechatelier"]
+    },
+    {
+      "id": "try-hill",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "hill-height",
+        "type": "numeric",
+        "skills": ["science.matter.reaction-energy"],
+        "prompt": "A line starts at 50, climbs to 170 and ends at 20. How high is the hill that the molecules have to get over?",
+        "answer": 120,
+        "hints": [
+          {
+            "text": "Measure from the start to the top.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "170 − 50.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 170,
+            "feedback": "Measure from the start, not from 0."
+          },
+          {
+            "answer": 150,
+            "feedback": "That is the way back, from the end to the top."
+          },
+          {
+            "answer": 30,
+            "feedback": "That is how much comes out in all."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "read-end",
+          "type": "choice",
+          "skills": ["science.matter.reaction-energy"],
+          "prompt": "In an energy drawing, the end is **higher** than the start. What does that mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "More energy comes out than goes in.",
+              "feedback": "Then the end would be lower."
+            },
+            {
+              "id": "b",
+              "text": "The reaction can’t happen.",
+              "feedback": "It can, if energy is put in."
+            },
+            {
+              "id": "c",
+              "text": "More energy goes in than comes out."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where did the extra energy come from?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The products have more energy than what you started with. It had to come from somewhere.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "hill-backward",
+          "type": "numeric",
+          "skills": ["science.matter.reaction-energy"],
+          "prompt": "A line starts at 90, climbs to 160 and ends at 30. The reaction now goes **backward**. How high is the hill for the way back?",
+          "answer": 130,
+          "hints": [
+            {
+              "text": "Where does the way back start?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Measure from 30 up to 160.",
+          "difficulty": 2.5,
+          "mistakes": [
+            {
+              "answer": 70,
+              "feedback": "That is the hill for the way there."
+            },
+            {
+              "answer": 60,
+              "feedback": "That is the difference between start and end."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "several",
+      "type": "check",
+      "title": "What does a catalyst change?",
+      "item": {
+        "id": "catalyst-true",
+        "type": "multi",
+        "skills": ["science.matter.reaction-energy"],
+        "prompt": "You add a catalyst to a reaction that gives out heat. What is true? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "The hill gets lower."
+          },
+          {
+            "id": "b",
+            "text": "More heat comes out in all.",
+            "feedback": "Start and end stay where they are."
+          },
+          {
+            "id": "c",
+            "text": "More molecules get over the hill each second."
+          },
+          {
+            "id": "d",
+            "text": "The end lies lower than before.",
+            "feedback": "The products are the same, so they have the same energy."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Draw the line with and without a catalyst.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A catalyst changes only the way between start and end.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A hand warmer holds iron powder in a sealed pack. Once you open the pack, it gets warm for hours. Explain this with bonds and a hill.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What gets into the pack when you open it?", "Why does it take hours, and not one second?"],
+      "answer": "Oxygen from the air gets in and reacts with the iron. The new bonds in the rust give out more energy than breaking the old ones takes, so heat comes out. It takes hours because oxygen gets in only slowly, and because only some of the particles have enough energy to get over the hill at each moment.",
+      "sources": ["rust", "bonds"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Some reactions go forward and backward at the same time. Next, you see how that ends."
+    }
+  ]
+}

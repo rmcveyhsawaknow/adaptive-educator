@@ -1,0 +1,241 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "share-and-burn",
+  "title": "Share and burn",
+  "summary": "Predict molecules of nonmetals, and predict what burning makes.",
+  "skills": ["science.matter.predict-products"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-salt",
+        "type": "choice",
+        "skills": ["science.matter.predict-products"],
+        "prompt": "Sodium is in column 1, and sulfur is in column 16. What do they make?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Na₂S"
+          },
+          {
+            "id": "b",
+            "text": "NaS",
+            "feedback": "Sulfur is short of two electrons. One sodium atom gives only one."
+          },
+          {
+            "id": "c",
+            "text": "NaS₂",
+            "feedback": "Sodium gives one electron, and sulfur takes two."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How many electrons does each atom give or take?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two sodium atoms give one electron each. One sulfur atom takes both.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Water from a flame?",
+      "body": "Somebody cooks with gas on a cold day. The pot has a lid, and no water boils over. Yet the kitchen window fogs up. That fog is water. Some of it came out of the flame. How can that be?"
+    },
+    {
+      "id": "share",
+      "type": "text",
+      "title": "Sharing in pairs",
+      "body": "When two **nonmetals** meet, neither gives its electrons away. They **share** them in pairs. A shared pair counts for both atoms. This is a **covalent bond**. Each atom usually makes as many bonds as it is short of electrons: hydrogen 1, oxygen 2, nitrogen 3, carbon 4.",
+      "sources": ["covalent"]
+    },
+    {
+      "id": "four",
+      "type": "image",
+      "title": "Count the lines",
+      "image": {
+        "src": "media/shared-pairs.svg",
+        "alt": "Four molecules. Water: O with 2 H. Ammonia: N with 3 H. Methane: C with 4 H. Carbon dioxide: C with 2 O, each held by two lines."
+      },
+      "body": "Each line is one shared pair. Count the lines at each atom: 1 for H, 2 for O, 3 for N, 4 for C. In carbon dioxide, each oxygen shares **two** pairs with the carbon atom.",
+      "sources": ["covalent", "double"]
+    },
+    {
+      "id": "burn",
+      "type": "example",
+      "title": "What does burning make?",
+      "problem": "Methane, CH₄, burns in plenty of air. What does it make?",
+      "work": [
+        "Burning is a reaction with oxygen.",
+        "Carbon needs 4 bonds. With oxygen, that is CO₂.",
+        "Hydrogen needs 1 bond. With oxygen, that is H₂O."
+      ],
+      "answer": "CH₄ + 2 O₂ → CO₂ + 2 H₂O. That is where some of the water on the window comes from.",
+      "sources": ["bonds"]
+    },
+    {
+      "id": "check",
+      "type": "text",
+      "title": "Test your prediction",
+      "body": "A prediction needs two tests. First, does each atom have the right number of bonds? Second, are there as many atoms of each kind after the reaction as before? If there is too little air, carbon can’t find enough oxygen. Then carbon monoxide, CO, and soot can form. So say what you assumed."
+    },
+    {
+      "id": "try-share",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "nitrogen-chlorine",
+        "type": "choice",
+        "skills": ["science.matter.predict-products"],
+        "prompt": "Nitrogen is short of 3 electrons, and chlorine is short of 1. Both are nonmetals. Which molecule do you expect?",
+        "options": [
+          {
+            "id": "a",
+            "text": "NCl",
+            "feedback": "Then nitrogen has only one bond."
+          },
+          {
+            "id": "b",
+            "text": "N₃Cl",
+            "feedback": "Chlorine makes only one bond."
+          },
+          {
+            "id": "c",
+            "text": "NCl₃"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How many bonds does each atom make?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Nitrogen makes three bonds, one to each chlorine atom.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "hydrogen-sulfur",
+          "type": "choice",
+          "skills": ["science.matter.predict-products"],
+          "prompt": "Sulfur is short of 2 electrons, and hydrogen is short of 1. Which molecule do you expect?",
+          "options": [
+            {
+              "id": "a",
+              "text": "HS",
+              "feedback": "Then sulfur has only one bond."
+            },
+            {
+              "id": "b",
+              "text": "H₂S"
+            },
+            {
+              "id": "c",
+              "text": "HS₂",
+              "feedback": "Hydrogen makes only one bond."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which molecule do you know from the element above sulfur?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is built like water, H₂O. Oxygen and sulfur stand in the same column.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "propane-water",
+          "type": "numeric",
+          "skills": ["science.matter.predict-products"],
+          "prompt": "Propane, C₃H₈, burns in plenty of air. How many molecules of **water** does one molecule of propane make?",
+          "answer": 4,
+          "hints": [
+            {
+              "text": "Each molecule of water takes two hydrogen atoms.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The 8 hydrogen atoms fill 4 molecules of H₂O.",
+          "difficulty": 2.5,
+          "mistakes": [
+            {
+              "answer": 8,
+              "feedback": "Each molecule of water takes **two** hydrogen atoms."
+            },
+            {
+              "answer": 3,
+              "feedback": "That is the number of CO₂ molecules."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "type": "check",
+      "title": "Share, or give and take?",
+      "item": {
+        "id": "which-share",
+        "type": "multi",
+        "skills": ["science.matter.predict-products"],
+        "prompt": "Which of these pairs hold together by **sharing** electrons? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Carbon and chlorine"
+          },
+          {
+            "id": "b",
+            "text": "Potassium and fluorine",
+            "feedback": "Potassium is a metal. It gives its electron away."
+          },
+          {
+            "id": "c",
+            "text": "Hydrogen and bromine"
+          },
+          {
+            "id": "d",
+            "text": "Calcium and oxygen",
+            "feedback": "Calcium is a metal. It gives two electrons away."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Look for the metals. Metals stand on the left of the table. Hydrogen is no metal.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two nonmetals share. A metal and a nonmetal give and take.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A burner in a factory gets too little air. Its smoke turns black, and a meter shows carbon monoxide, CO. Use the atoms to explain both.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What does each carbon atom need?", "What happens when there is not enough of it?"],
+      "answer": "Each carbon atom needs two oxygen atoms to become CO₂. With too little oxygen, some carbon atoms get only one, and CO forms. Others get none at all. They stay behind as carbon, and that is the black soot."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You can now say **what** forms. Next, you ask why some reactions give heat."
+    }
+  ]
+}

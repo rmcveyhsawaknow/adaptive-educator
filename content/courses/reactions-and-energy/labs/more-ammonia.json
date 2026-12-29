@@ -1,0 +1,406 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "more-ammonia",
+  "minutes": 24,
+  "title": "Get more ammonia",
+  "summary": "Draw the energy of a reaction, test one condition at a time, and find the best temperature for a plant.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "science.matter.reaction-energy",
+    "science.matter.reversible-reactions",
+    "science.matter.predict-products"
+  ],
+  "difficulty": 2,
+  "goal": "On its own stand, there is a model of an ammonia plant. On the work table are two bar charts, a number line, two charts and cards. The numbers are rounded examples. Do the parts in order.\n\n1. **Predict.** Phosphorus stands right below nitrogen in the periodic table. What does it make with hydrogen? Put the card on the chart “My prediction”.\n2. **Look inside.** Cut the plant open. Look closely at the part that makes the reaction faster and is not used up. Then set the step in which the ammonia turns into a liquid.\n3. **Draw the energy.** Use the chart “Energy”. Bar 1 is the nitrogen and hydrogen, bar 2 is the loose atoms, and bar 3 is the ammonia. Each unit stands for 50 kilojoules. Set bar 3 to 1. When the atoms join to ammonia, 47 units come **out**. When nitrogen and hydrogen break up, 45 units go **in**. Set bar 2, and then bar 1.\n4. **Fair tests.** Use the chart “Ammonia”. Read the plant at 425 °C, and set bar 1 to its percent at 200 atmospheres. Do the same at 475 °C with bar 2. Then read it at 150 atmospheres, and set bar 3 to its percent at 450 °C. Do the same at 300 atmospheres with bar 4. Put the two cards that give a **larger share** of ammonia on the chart “Larger share”.\n5. **Best temperature.** The pressure of the plant is 200 atmospheres. Each batch has 100 tons of gas. Read the percent and the batches at each temperature. Set the plant to the temperature that gives the most tons in a **day**. Then show these tons on the number line.",
+  "materials": [
+    {
+      "id": "plant",
+      "name": "Ammonia plant",
+      "equipment": "study-model",
+      "model": "ammonia-plant"
+    },
+    {
+      "id": "guess",
+      "name": "Chart “My prediction”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "ph-one",
+      "name": "Card: PH",
+      "equipment": "card"
+    },
+    {
+      "id": "ph-three",
+      "name": "Card: PH₃",
+      "equipment": "card"
+    },
+    {
+      "id": "ph-five",
+      "name": "Card: PH₅",
+      "equipment": "card"
+    },
+    {
+      "id": "energy",
+      "name": "Energy",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 50,
+        "step": 1
+      }
+    },
+    {
+      "id": "ammonia",
+      "name": "Ammonia",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 4,
+        "most": 50,
+        "step": 1
+      }
+    },
+    {
+      "id": "larger",
+      "name": "Chart “Larger share”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "hotter",
+      "name": "Card: Higher temperature",
+      "equipment": "card"
+    },
+    {
+      "id": "cooler",
+      "name": "Card: Lower temperature",
+      "equipment": "card"
+    },
+    {
+      "id": "more-press",
+      "name": "Card: Higher pressure",
+      "equipment": "card"
+    },
+    {
+      "id": "less-press",
+      "name": "Card: Lower pressure",
+      "equipment": "card"
+    },
+    {
+      "id": "tons",
+      "name": "Tons in a day",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 400,
+        "step": 4,
+        "start": 0,
+        "label-every": 25
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "predict",
+      "title": "Predict",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-guess",
+          "instruction": "Phosphorus stands right below nitrogen. What does it make with hydrogen? Put the card on the chart “My prediction”.",
+          "action": "place",
+          "target": "ph-three",
+          "to": "guess",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How many outer electrons does nitrogen have? What does it make with hydrogen?",
+          "feedback": "Hydrogen makes one bond. How many does an atom make that is short of three electrons?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "inside",
+      "title": "Look inside",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Cut the plant open.",
+          "action": "set",
+          "target": "plant",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the model.",
+          "feedback": "This is not the cut view yet."
+        },
+        {
+          "id": "find-catalyst",
+          "instruction": "Which part makes the reaction faster and is not used up? Look closely at it.",
+          "action": "inspect",
+          "target": "plant-iron",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The gas has to touch it.",
+          "feedback": "Look in the vessel where the gases react.",
+          "find": true
+        },
+        {
+          "id": "go-cool",
+          "instruction": "Set the step in which the ammonia turns into a liquid.",
+          "action": "set",
+          "target": "plant",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "A gas turns into a liquid when it loses heat.",
+          "feedback": "Not this step. Read what happens to the ammonia."
+        }
+      ]
+    },
+    {
+      "id": "draw",
+      "title": "Draw the energy",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "bar-product",
+          "instruction": "On the chart “Energy”, set bar 3, the ammonia, to 1.",
+          "action": "set",
+          "target": "energy",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 1
+          },
+          "hint": "Each unit stands for 50 kilojoules.",
+          "feedback": "Bar 3 is the ammonia. It starts at 1."
+        },
+        {
+          "id": "bar-atoms",
+          "instruction": "When the loose atoms join to ammonia, 47 units come out. Set bar 2, the loose atoms.",
+          "action": "set",
+          "target": "energy",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 48
+          },
+          "hint": "The atoms lie higher than the ammonia. By how much?",
+          "feedback": "Go up from the ammonia by what came out."
+        },
+        {
+          "id": "bar-start",
+          "instruction": "When nitrogen and hydrogen break up into loose atoms, 45 units go in. Set bar 1, the nitrogen and hydrogen.",
+          "action": "set",
+          "target": "energy",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 3
+          },
+          "hint": "They lie lower than the loose atoms. By how much?",
+          "feedback": "Go down from the loose atoms by what went in."
+        }
+      ]
+    },
+    {
+      "id": "fair",
+      "title": "Fair tests",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "t-425",
+          "instruction": "Set the plant to 425 °C.",
+          "action": "set",
+          "target": "plant",
+          "check": {
+            "type": "equals",
+            "property": "temperature",
+            "value": 425
+          },
+          "hint": "The temperature is a setting of the plant.",
+          "feedback": "Not this temperature yet."
+        },
+        {
+          "id": "b-425",
+          "instruction": "Read the percent of ammonia at 200 atmospheres. On the chart “Ammonia”, set bar 1 to it.",
+          "action": "set",
+          "target": "ammonia",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 33
+          },
+          "hint": "Read the line of the plant that was tested at 200 atmospheres.",
+          "feedback": "Read the plant again. Two lines are about ammonia. Take the one for 200 atmospheres."
+        },
+        {
+          "id": "t-475",
+          "instruction": "Set the plant to 475 °C.",
+          "action": "set",
+          "target": "plant",
+          "check": {
+            "type": "equals",
+            "property": "temperature",
+            "value": 475
+          },
+          "hint": "The temperature is a setting of the plant.",
+          "feedback": "Not this temperature yet."
+        },
+        {
+          "id": "b-475",
+          "instruction": "Set bar 2 to the percent at 200 atmospheres.",
+          "action": "set",
+          "target": "ammonia",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 23
+          },
+          "hint": "Read the same line as before.",
+          "feedback": "Read the plant again, on the line for 200 atmospheres."
+        },
+        {
+          "id": "p-150",
+          "instruction": "Now change only the pressure. Set it to 150 atmospheres.",
+          "action": "set",
+          "target": "plant",
+          "check": {
+            "type": "equals",
+            "property": "pressure",
+            "value": 150
+          },
+          "hint": "The pressure is a setting of the plant.",
+          "feedback": "Not this pressure yet."
+        },
+        {
+          "id": "b-150",
+          "instruction": "Set bar 3 to the percent at 450 °C.",
+          "action": "set",
+          "target": "ammonia",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 23
+          },
+          "hint": "Now read the line of the plant that was tested at 450 °C.",
+          "feedback": "Read the plant again. Take the line for 450 °C this time."
+        },
+        {
+          "id": "p-300",
+          "instruction": "Set the pressure to 300 atmospheres.",
+          "action": "set",
+          "target": "plant",
+          "check": {
+            "type": "equals",
+            "property": "pressure",
+            "value": 300
+          },
+          "hint": "The pressure is a setting of the plant.",
+          "feedback": "Not this pressure yet."
+        },
+        {
+          "id": "b-300",
+          "instruction": "Set bar 4 to the percent at 450 °C.",
+          "action": "set",
+          "target": "ammonia",
+          "check": {
+            "type": "equals",
+            "property": "bar-4",
+            "value": 38
+          },
+          "hint": "Read the same line as for bar 3.",
+          "feedback": "Read the plant again, on the line for 450 °C."
+        },
+        {
+          "id": "put-cooler",
+          "instruction": "Compare bars 1 and 2. Which change of temperature gives a larger share? Put its card on the chart “Larger share”.",
+          "action": "place",
+          "target": "cooler",
+          "to": "larger",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Bar 1 was at 425 °C, and bar 2 was at 475 °C.",
+          "feedback": "Look at which of the two bars is higher, and how warm it was.",
+          "find": true
+        },
+        {
+          "id": "put-press",
+          "instruction": "Compare bars 3 and 4. Which change of pressure gives a larger share? Put its card there, too.",
+          "action": "place",
+          "target": "more-press",
+          "to": "larger",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Bar 3 was at 150 atmospheres, and bar 4 was at 300.",
+          "feedback": "Look at which of the two bars is higher, and how high the pressure was.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "best",
+      "title": "The best temperature",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "t-best",
+          "instruction": "The pressure is 200 atmospheres now, and each batch has 100 tons. Which temperature gives the most tons of ammonia in a day? Set the plant to it.",
+          "action": "set",
+          "target": "plant",
+          "check": {
+            "type": "equals",
+            "property": "temperature",
+            "value": 450
+          },
+          "hint": "Read the percent and the batches at each of the five temperatures. Multiply them.",
+          "feedback": "Compare it with its neighbors: percent times batches. One of the others gives more."
+        },
+        {
+          "id": "show-tons",
+          "instruction": "How many tons of ammonia is that in a day? Show it on the number line.",
+          "action": "set",
+          "target": "tons",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 280
+          },
+          "hint": "A percent of 100 tons is the same number of tons.",
+          "feedback": "Multiply the tons from one batch by the number of batches."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 24,
+    "passScore": 0.7
+  },
+  "sources": ["haber", "bonds"],
+  "place": {
+    "bay": "discovery-table"
+  }
+}

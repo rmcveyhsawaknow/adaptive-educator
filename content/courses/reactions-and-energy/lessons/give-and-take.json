@@ -1,0 +1,208 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "give-and-take",
+  "title": "Give and take",
+  "summary": "Predict the formula when a metal gives electrons to a nonmetal.",
+  "skills": ["science.matter.predict-products"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-outer",
+        "type": "numeric",
+        "skills": ["science.matter.predict-products"],
+        "prompt": "Fluorine is in column 17. How many electrons is an atom of fluorine short of eight?",
+        "answer": 1,
+        "hints": [
+          {
+            "text": "Take 10 away from the column number first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It has 7 outer electrons.",
+        "difficulty": 1.5,
+        "mistakes": [
+          {
+            "answer": 7,
+            "feedback": "That is how many it has."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Why one, and why two?",
+      "body": "Salt is NaCl: one sodium for each chlorine. But the salt that melts ice on roads is often CaCl₂: one calcium for **two** chlorines. Who decides that?"
+    },
+    {
+      "id": "sodium",
+      "type": "image",
+      "title": "One gives, one takes",
+      "image": {
+        "src": "media/sodium-gives.svg",
+        "alt": "A sodium atom gives its 1 outer electron to a chlorine atom with 7. Then there is a sodium ion, plus, and a chloride ion with 8 outer electrons, minus."
+      },
+      "body": "A sodium atom gives its one outer electron away. A chlorine atom takes it. Now both have a charge. Such charged atoms are called **ions**. Plus and minus pull on each other, and that holds the salt together.",
+      "sources": ["ionic"]
+    },
+    {
+      "id": "balance",
+      "type": "text",
+      "title": "No electron is left over",
+      "body": "Here is the key: every electron that is given must be taken. No electron may be left over, and none may be missing. Then the charges cancel out, and the salt as a whole has no charge.",
+      "sources": ["ionic"]
+    },
+    {
+      "id": "calcium",
+      "type": "example",
+      "title": "Two takers for one giver",
+      "problem": "What do calcium and chlorine make?",
+      "work": [
+        "Calcium has 2 outer electrons to give.",
+        "Each chlorine takes only 1. So two chlorine atoms are needed."
+      ],
+      "answer": "CaCl₂, calcium chloride. Balanced: Ca + Cl₂ → CaCl₂.",
+      "sources": ["ionic"]
+    },
+    {
+      "id": "potassium",
+      "type": "example",
+      "title": "Two givers for one taker",
+      "problem": "What do potassium and oxygen make?",
+      "work": [
+        "Potassium, from column 1, gives 1.",
+        "Oxygen, from column 16, takes 2. So two potassium atoms are needed."
+      ],
+      "answer": "K₂O, potassium oxide.",
+      "sources": ["ionic"]
+    },
+    {
+      "id": "try-formula",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "magnesium-fluorine",
+        "type": "choice",
+        "skills": ["science.matter.predict-products"],
+        "prompt": "Magnesium is in column 2, and fluorine is in column 17. What do they make?",
+        "options": [
+          {
+            "id": "a",
+            "text": "MgF",
+            "feedback": "Then one electron of magnesium would be left over."
+          },
+          {
+            "id": "b",
+            "text": "MgF₂"
+          },
+          {
+            "id": "c",
+            "text": "Mg₂F",
+            "feedback": "One fluorine atom takes only one electron."
+          },
+          {
+            "id": "d",
+            "text": "MgF₇",
+            "feedback": "7 is the number of outer electrons of fluorine. How many does it take?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many electrons does each atom give or take?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Magnesium gives 2, and each fluorine takes 1.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "magnesium-oxygen",
+          "type": "choice",
+          "skills": ["science.matter.predict-products"],
+          "prompt": "Magnesium gives 2 electrons, and oxygen takes 2. What do they make?",
+          "options": [
+            {
+              "id": "a",
+              "text": "MgO"
+            },
+            {
+              "id": "b",
+              "text": "Mg₂O₂",
+              "feedback": "Write the smallest whole numbers."
+            },
+            {
+              "id": "c",
+              "text": "MgO₂",
+              "feedback": "One oxygen atom already takes both electrons."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How many oxygen atoms does it take to use up 2 electrons?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One gives 2, and one takes 2. So one of each is enough.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "aluminum-oxygen",
+          "type": "choice",
+          "skills": ["science.matter.predict-products"],
+          "prompt": "Each aluminum atom gives 3 electrons. Oxygen is in column 16. What do they make?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AlO",
+              "feedback": "Then one electron of aluminum is left over."
+            },
+            {
+              "id": "b",
+              "text": "Al₃O₂",
+              "feedback": "Count again: 9 given, but only 4 taken."
+            },
+            {
+              "id": "c",
+              "text": "Al₂O₃"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Find a number of electrons that both 3 and 2 go into.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two aluminum atoms give 6, and three oxygen atoms take 6.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Somebody writes the formula NaCl₂ for table salt. Explain with electrons what is wrong with it.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["How many electrons can one sodium atom give?", "What would the second chlorine atom do?"],
+      "answer": "A sodium atom has only one outer electron to give. One chlorine atom takes it, and then it has eight. A second chlorine atom would get nothing. So the ratio must be one to one: NaCl.",
+      "sources": ["ionic"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Metals give, and nonmetals take. But what happens when both want electrons?"
+    }
+  ]
+}
