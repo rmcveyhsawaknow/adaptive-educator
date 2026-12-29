@@ -1,0 +1,78 @@
+# Washington
+
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Washington. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+
+Department of education: [Office of Superintendent of Public Instruction](https://ospi.k12.wa.us/), checked 2026-12-28.
+
+## What our courses cover
+
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 30 published courses. "With all courses" counts the 124 evaluated courses, drafts included, as if they were published.
+
+| Subject        | Grades | Today          | With all courses |
+| -------------- | ------ | -------------- | ---------------- |
+| Math           | K-2    | 0 + 3 of 77    | 19 + 45 of 77    |
+| Math           | 3-5    | 12 + 20 of 114 | 61 + 52 of 114   |
+| Math           | 6-8    | 3 + 8 of 126   | 73 + 53 of 126   |
+| Math           | 9-12   | 1 + 3 of 192   | 23 + 74 of 192   |
+| English        | K-2    | 0 + 0 of 224   | 30 + 62 of 224   |
+| English        | 3-5    | 1 + 8 of 262   | 45 + 118 of 262  |
+| English        | 6-8    | 3 + 5 of 273   | 81 + 87 of 273   |
+| English        | 9-12   | 1 + 2 of 228   | 11 + 43 of 228   |
+| Science        | K-2    | 0 + 1 of 33    | 0 + 9 of 33      |
+| Science        | 3-5    | 4 + 13 of 45   | 22 + 22 of 45    |
+| Science        | 6-8    | 6 + 23 of 59   | 19 + 34 of 59    |
+| Science        | 9-12   | 9 + 21 of 71   | 10 + 37 of 71    |
+| Social studies | K-2    | 0 + 0 of 141   | 5 + 9 of 141     |
+| Social studies | 3-5    | 0 + 0 of 194   | 10 + 29 of 194   |
+| Social studies | 6-8    | 0 + 0 of 72    | 0 + 28 of 72     |
+| Social studies | 9-12   | 5 + 16 of 132  | 8 + 26 of 132    |
+
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 16 of our courses with tests or program standards of Washington. What they found stands in the result of each course.
+
+## Standards
+
+| Subject                        | Document                                                                                                                                                                                                                                                                                                                                                                         | Checked    |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Math                           | [Washington State K–12 Learning Standards for Mathematics (WA Math 2026)](https://ospi.k12.wa.us/student-success/resources-subject-area/mathematics/mathematics-k-12-learning-standards). Kindergarten to grade 12. Based on: ccss-math. The state made changes. Adopted in 2026. Schools start to use it in fall 2027. A code looks like this: M.5.DA.MD.2                      | 2026-12-28 |
+| Math                           | [Common Core State Standards for Mathematics](https://ospi.k12.wa.us/student-success/resources-subject-area/mathematics/mathematics-k-12-learning-standards). Kindergarten to grade 12. The same as: ccss-math. Adopted in 2011. Its use ends in spring 2027. A code looks like this: 5.MD.B.2                                                                                   | 2026-12-28 |
+| English                        | [Washington State K–12 Learning Standards for English Language Arts (WA ELA 2026)](https://ospi.k12.wa.us/student-success/resources-subject-area/english-language-arts/english-language-arts-learning-standards). Kindergarten to grade 12. Based on: ccss-ela. The state made changes. Adopted in 2026. Schools start to use it in fall 2027. A code looks like this: ELA.1.R.2 | 2026-12-28 |
+| English                        | [Common Core State Standards for English Language Arts](https://ospi.k12.wa.us/student-success/resources-subject-area/english-language-arts/english-language-arts-learning-standards). Kindergarten to grade 12. The same as: ccss-ela. Adopted in 2011. Its use ends in spring 2027.                                                                                            | 2026-12-28 |
+| Science                        | [Washington State K–12 Science Learning Standards](https://ospi.k12.wa.us/student-success/resources-subject-area/science/science-k-12-learning-standards). Kindergarten to grade 12. The same as: ngss. Adopted in 2013. Its use ends in spring 2028.                                                                                                                            | 2026-12-28 |
+| Science                        | [Washington State K–12 Learning Standards for Science (WA Science 2026)](https://ospi.k12.wa.us/student-success/learning-standards-instructional-materials/washington-state-learning-standards-review). Kindergarten to grade 12. Based on: ngss. The state made changes. Adopted in 2026. Schools start to use it in fall 2028. A code looks like this: S.5.PS1.3               | 2026-12-28 |
+| Social studies                 | [K–12 Social Studies Learning Standards](https://ospi.k12.wa.us/student-success/resources-subject-area/social-studies/social-studies-learning-standards-graduation-requirements). Kindergarten to grade 12. Written by the state itself. Adopted in 2019. A code looks like this: H1.6-8.1                                                                                       | 2026-12-28 |
+| Arts                           | [Arts K–12 Learning Standards](https://ospi.k12.wa.us/student-success/resources-subject-area/arts/arts-k-12-learning-standards). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2017. A code looks like this: MU:Cr1.1.K                                                                                                                           | 2026-12-28 |
+| Computing                      | [Computer Science K–12 Learning Standards](https://ospi.k12.wa.us/student-success/resources-subject-area/computer-science/computer-science-k-12-learning-standards). Kindergarten to grade 12. The same as: csta. Adopted in 2018. A code looks like this: 1A-CS-01                                                                                                              | 2026-12-28 |
+| Computing                      | [Educational Technology K–12 Learning Standards](https://ospi.k12.wa.us/student-success/resources-subject-area/educational-technology-edtech/educational-technology-learning-standards). Kindergarten to grade 12. Based on: ISTE Standards for Students. The state made changes. Adopted in 2018. A code looks like this: 1.a.                                                  | 2026-12-28 |
+| Career and technical education | [Career and Technical Education Program Standards](https://ospi.k12.wa.us/student-success/career-technical-education-cte/cte-course-and-program-approval).                                                                                                                                                                                                                       | 2026-12-28 |
+
+## Tests
+
+| Test                                                                                                                                                                                       | Who takes it                   | School year | Checked    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------ | ----------- | ---------- |
+| [Washington Kindergarten Inventory of Developing Skills (WaKIDS)](https://ospi.k12.wa.us/student-success/testing/state-testing/washington-kindergarten-inventory-developing-skills-wakids) | Math and English: kindergarten | 2025-26     | 2026-12-28 |
+| [Smarter Balanced Assessment, English language arts](https://ospi.k12.wa.us/student-success/testing/state-testing/washington-state-smarter-balanced-assessment-consortium/ela-assessment)  | English: grades 3 to 8 and 10  | 2026-27     | 2026-12-28 |
+| [Smarter Balanced Assessment, Mathematics](https://ospi.k12.wa.us/student-success/testing/state-testing/washington-state-smarter-balanced-assessment-consortium/mathematics-assessment)    | Math: grades 3 to 8 and 10     | 2026-27     | 2026-12-28 |
+| [Washington Comprehensive Assessment of Science](https://ospi.k12.wa.us/student-success/testing/state-testing/washington-comprehensive-assessment-science)                                 | Science: grades 5, 8 and 11    | 2026-27     | 2026-12-28 |
+
+## Diploma
+
+### High school diploma
+
+Read on [the state’s page](https://ospi.k12.wa.us/student-success/graduation/credit-requirements), 2026-12-28. First class: 2019. Total: 24 credits. A test is one of several ways. Since the class of 2020, students show in one of several ways that they are ready for their next step. State test scores are one way. Others are college admission tests, college-level courses, a sequence of career courses, a performance project or the military entrance test.
+
+| Subject                        | Amount in credits | Note                                                                                                                                  |
+| ------------------------------ | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| English                        | 4                 |                                                                                                                                       |
+| Math                           | 3                 | Algebra 1 and Geometry, or Integrated Math 1 and 2, and a third credit the student chooses to fit their plan.                         |
+| Science                        | 3                 | At least two with laboratory work. A computer science course can replace the third credit of science or of mathematics, but not both. |
+| Social studies                 | 3                 | 1 of U.S. history and government, 0.5 of contemporary world history, 0.5 of civics and 1 elective.                                    |
+| Arts                           | 2                 | One credit may be replaced by a course that fits the student’s plan for after high school.                                            |
+| Languages                      | 2                 | Both credits may be replaced by courses that fit the student’s plan for after high school.                                            |
+| Health and physical education  | 2                 | 0.5 of health and 1.5 of fitness.                                                                                                     |
+| Career and technical education | 1                 | Career and technical education.                                                                                                       |
+| Courses the student chooses    | 4                 |                                                                                                                                       |
+
+- A High School and Beyond Plan, started in grade 7 and updated each year.
+- A graduation pathway that fits this plan.
+- A course in Pacific Northwest history, usually taken in middle school.
+- Many districts ask for more credits than the state minimum.

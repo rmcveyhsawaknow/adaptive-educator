@@ -1495,6 +1495,45 @@ describe('real work, which is not always straight', () => {
     }
   })
 
+  it('tells apart which of two strips is measured with the other', () => {
+    const strip = (id: string, share: number) => ({
+      id,
+      name: id,
+      equipment: 'fraction-strip',
+      values: { share },
+    })
+    const play = (steps: Step[], hazards: Procedure['hazards'] = []) => {
+      const world = nook({
+        materials: [strip('thirds', 2 / 3), strip('half', 1 / 2), strip('sixth', 1 / 6)],
+      })
+      const stages = [{ id: 's', title: 'S', ordered: true, steps }]
+      const { session } = start({ ...SAMPLE, materials: [], hazards, stages }, world)
+      world.perform('pick-up:thirds')
+      world.perform('measure:half')
+      return { world, session }
+    }
+    const gap = (more = {}) => step('gap', 'measure', 'thirds', { with: 'half', ...more })
+    expect(play([gap()]).session.feedback?.text).toBe(
+      'Now do it the other way around. Pick up the half, and compare the thirds with it.',
+    )
+    // It would give away what the learner has to find.
+    expect(play([gap({ find: true })]).session.feedback?.text ?? '').not.toContain('half')
+
+    // The other way around is a later step here, so it was done early.
+    const { world, session } = play(
+      [
+        gap(),
+        step('back', 'measure', 'half', { with: 'thirds' }),
+        step('lay', 'place', 'sixth', { to: 'half' }),
+      ],
+      [{ ...WELD.hazards[0]!, rule: { type: 'require-before', step: 'back', before: 'lay' } }],
+    )
+    world.perform('put-back:thirds')
+    world.perform('pick-up:sixth')
+    world.perform('receive:half')
+    expect(session.alarm).toBeUndefined()
+  })
+
   it('ticks the step that a result belongs to, in any order', () => {
     const at = (id: string, volts: number) =>
       step(id, 'measure', 'circuit-board', {

@@ -338,6 +338,8 @@ describe('a critical danger in a task', () => {
     })
     // What follows from a deed, and not the deed itself.
     world.addEffect(({ action }) => void (action === 'inspect' && world.setValue('plate', property, max)))
+    const { station } = world.thing('plate')
+    if (station !== world.station) world.perform(`travel:${station}`)
     world.perform('inspect:plate')
     expect(session.alarm?.id).toBe('hot')
     expect(session.dangers).toEqual(['hot'])

@@ -341,6 +341,21 @@ describe('the Fractions course', () => {
     expect(session.result).toBeTruthy()
   })
 
+  it('says what to swap when two strips are compared the other way around', async () => {
+    const { session, upTo, attempt, act } = await startLab('fractions', 'match-the-strips')
+    upTo('measure-gap')
+    act('one-half', 'measure', 'two-thirds')
+    expect(session.isDone('measure-gap')).toBe(false)
+    expect(session.feedback).toEqual({
+      kind: 'find',
+      text: 'Now do it the other way around. Pick up the one-half strip, and compare the two-thirds strip with it.',
+    })
+    attempt('measure-gap')
+    expect(session.isDone('measure-gap')).toBe(true)
+    // It was no miss.
+    expect(session.result!.missed).toEqual([])
+  })
+
   it('cannot be passed without any question on parts of different sizes', () => {
     const { items, passScore } = content.assessments.get('show-what-you-know')!
     const points = (some: typeof items) => some.reduce((sum, item) => sum + (item.points ?? 1), 0)
@@ -1350,6 +1365,36 @@ describe('the lab of My place', () => {
       act(part, 'inspect')
       expect(session.isDone('find-park'), part).toBe(true)
     }
+  })
+})
+
+describe('the lab of Tens and ones', () => {
+  it('does not end with a block too many on the first mat', async () => {
+    const { session, world, upTo, attempt, act } = await startLab('tens-and-ones', 'build-numbers')
+    upTo('answer-ones')
+    const spare = world.things.find(
+      ({ id, equipment, values }) =>
+        equipment === 'base-ten' && values?.cubes === 1 && world.placeOf(id).at === 'home',
+    )!.id
+    act(spare, 'pick-up')
+    act('first-mat', 'place', spare)
+    attempt('answer-ones')
+    expect(session.result).toBeFalsy()
+    act(spare, 'pick-up')
+    if (world.held) world.perform(`put-back:${spare}`)
+    expect(session.result).toBeTruthy()
+  })
+})
+
+describe('the lab of Tell me a story', () => {
+  it('takes the animals in any order, and nothing else', async () => {
+    const { session, upTo, act } = await startLab('tell-me-a-story', 'stories-in-order')
+    upTo('fit-pig')
+    act('animal-book', 'place', 'key')
+    expect(session.feedback?.kind).toBe('miss')
+    act('key', 'pick-up')
+    for (const animal of ['snake', 'pig', 'duck']) act('animal-book', 'place', animal)
+    expect(session.result).toBeTruthy()
   })
 })
 
