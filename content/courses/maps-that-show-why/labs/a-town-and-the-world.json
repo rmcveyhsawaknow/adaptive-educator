@@ -151,7 +151,8 @@
             "value": 2
           },
           "hint": "B is the second letter. So set “across” to 2.",
-          "feedback": "The house should be in column B."
+          "feedback": "The house should be in column B.",
+          "stays": true
         },
         {
           "id": "home-down",
@@ -164,7 +165,51 @@
             "value": 3
           },
           "hint": "Row 1 is at the top. Set “down” to 3.",
-          "feedback": "The house should be in row 3."
+          "feedback": "The house should be in row 3.",
+          "stays": true
+        },
+        {
+          "id": "place-mill",
+          "instruction": "Put the factory on the map.",
+          "action": "place",
+          "target": "mill",
+          "to": "town",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Pick it up from the table. Then put it on the map.",
+          "feedback": "It belongs on the map."
+        },
+        {
+          "id": "mill-across",
+          "instruction": "The river is in column D. The factory goes to column E, on the other side. Move it. Then check.",
+          "action": "set",
+          "target": "mill",
+          "check": {
+            "type": "equals",
+            "property": "across",
+            "value": 5
+          },
+          "hint": "E is the fifth letter.",
+          "feedback": "The factory should be in column E, just past the river.",
+          "stays": true
+        },
+        {
+          "id": "mill-down",
+          "instruction": "The factory goes straight **east** of the house, so it needs the same row. Move it. Then check.",
+          "action": "set",
+          "target": "mill",
+          "check": {
+            "type": "equals",
+            "property": "down",
+            "value": 3
+          },
+          "hint": "The house is in row 3.",
+          "feedback": "The factory needs the same row as the house: 3.",
+          "stays": true
         },
         {
           "id": "place-school",
@@ -192,48 +237,8 @@
             "value": 2
           },
           "hint": "The house is in column B.",
-          "feedback": "The school needs the same column as the house: B."
-        },
-        {
-          "id": "place-mill",
-          "instruction": "Put the factory on the map.",
-          "action": "place",
-          "target": "mill",
-          "to": "town",
-          "check": {
-            "type": "range",
-            "property": "placed",
-            "min": 1,
-            "max": 1
-          },
-          "hint": "Pick it up from the table. Then put it on the map.",
-          "feedback": "It belongs on the map."
-        },
-        {
-          "id": "mill-down",
-          "instruction": "The factory goes straight **east** of the house, so it needs the same row. Move it. Then check.",
-          "action": "set",
-          "target": "mill",
-          "check": {
-            "type": "equals",
-            "property": "down",
-            "value": 3
-          },
-          "hint": "The house is in row 3.",
-          "feedback": "The factory needs the same row as the house: 3."
-        },
-        {
-          "id": "mill-across",
-          "instruction": "The river is in column D. Move the factory to column E, on the other side. Then check.",
-          "action": "set",
-          "target": "mill",
-          "check": {
-            "type": "equals",
-            "property": "across",
-            "value": 5
-          },
-          "hint": "E is the fifth letter.",
-          "feedback": "The factory should be in column E, just past the river."
+          "feedback": "The school needs the same column as the house: B.",
+          "stays": true
         },
         {
           "id": "look-school",
@@ -279,7 +284,9 @@
               },
               "feedback": "The house, the school, and the factory all have to be on the map."
             }
-          ]
+          ],
+          "until": ["home", "school", "mill"],
+          "stays": true
         }
       ]
     },
@@ -299,7 +306,8 @@
             "value": 80
           },
           "hint": "Look for the setting “share of the ground that is covered.”",
-          "feedback": "Set the share of covered ground to 80 percent, and read how much rain runs off."
+          "feedback": "Set the share of covered ground to 80 percent, and read how much rain runs off.",
+          "stays": true
         }
       ]
     },
@@ -319,7 +327,8 @@
             "value": "population"
           },
           "hint": "The globe has a setting for what it shows.",
-          "feedback": "The globe should show large cities."
+          "feedback": "The globe should show large cities.",
+          "stays": true
         },
         {
           "id": "put-card-a",
