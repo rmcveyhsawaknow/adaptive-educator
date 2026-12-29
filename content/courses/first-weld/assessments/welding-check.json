@@ -8,6 +8,26 @@
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "safety",
+      "title": "Safety before the arc",
+      "domains": ["practical.welding.safety"],
+      "floor": 0.25
+    },
+    {
+      "id": "joints",
+      "title": "Joints and processes",
+      "domains": ["practical.welding.joints"],
+      "floor": 0.25
+    },
+    {
+      "id": "bead",
+      "title": "Reading and setting a bead",
+      "domains": ["practical.welding.bead"],
+      "floor": 0.25
+    }
+  ],
   "place": {
     "bay": "welding-booth"
   },
@@ -43,6 +63,46 @@
       "explanation": "The rays reach everyone who can see the arc. You are responsible for the people around you.",
       "difficulty": 1.2,
       "sources": ["tdi-welding", "cfr-1910-252"]
+    },
+    {
+      "id": "check-before-arc",
+      "type": "multi",
+      "skills": ["practical.welding.safety"],
+      "prompt": "Someone wants to strike an arc in the booth. What must be so *before* that? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The helmet is down over the face."
+        },
+        {
+          "id": "b",
+          "text": "The fume extractor is running."
+        },
+        {
+          "id": "c",
+          "text": "The gloves are off, to hold the gun better.",
+          "feedback": "What protects the hands from heat and current?"
+        },
+        {
+          "id": "d",
+          "text": "The screen around the booth is closed."
+        },
+        {
+          "id": "e",
+          "text": "The gas bottle lies flat on the floor.",
+          "feedback": "What happens to a bottle that can roll?"
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "Think of light, smoke, current, fire and the gas bottle.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The helmet and the screen stop the rays, and the extractor takes away the smoke. Dry gloves stay on, and the bottle stands chained.",
+      "difficulty": 1.5,
+      "sources": ["cfr-1910-252", "osha-3647", "cfr-1926-350"]
     },
     {
       "id": "check-distance",
@@ -210,33 +270,33 @@
       "skills": ["practical.welding.bead"],
       "prompt": "Look at the three beads. Which one was made by a gun that moved too **slowly**?",
       "image": {
-        "src": "media/beads.svg",
-        "alt": "Three beads. A is even, with ripples close together. B is thin, with gaps between its ripples. C is very wide and piled up."
+        "src": "media/t-beads.svg",
+        "alt": "Three beads. A is thin, with gaps between its ripples. B is very wide and piled up. C is even, with ripples close together."
       },
       "options": [
         {
           "id": "a",
           "text": "A",
-          "feedback": "A is even. Its speed was right."
+          "feedback": "A is thin. The gun moved too fast."
         },
         {
           "id": "b",
-          "text": "B",
-          "feedback": "B is thin. The gun moved too fast."
+          "text": "B"
         },
         {
           "id": "c",
-          "text": "C"
+          "text": "C",
+          "feedback": "C is even. Its speed was right."
         }
       ],
-      "answer": "c",
+      "answer": "b",
       "hints": [
         {
           "text": "What happens to the metal when the gun hardly moves?",
           "cost": 0.25
         }
       ],
-      "explanation": "At a slow speed the metal piles up, and the bead gets wide, as in C.",
+      "explanation": "At a slow speed the metal piles up, and the bead gets wide, as in B.",
       "difficulty": 1.5,
       "sources": ["miller-tips"]
     },
@@ -356,7 +416,7 @@
       "id": "weld-to-plan",
       "type": "task",
       "skills": ["practical.welding.bead", "practical.welding.safety"],
-      "prompt": "Get ready and set the machine for steel that is 0.100 inch thick. Then run one good bead at 15 inches a minute, with the gun leaning 10 to 15 degrees and $\\frac{3}{8}$ inch of wire showing.",
+      "prompt": "Get ready and set the machine for steel that is 0.100 inch thick. Then run one good bead at 15 inches a minute, with the gun leaning 10 to 15 degrees and $\\frac{3}{8}$ inch of wire showing. At the end, leave the machine off, and look around for smoke and sparks near the fire extinguisher.",
       "explanation": "At 1 amp for each thousandth of an inch, 0.100 inch steel starts at 100 amps. The gear and the extractor come before the arc. A steady 15 inches a minute gives an even bead.",
       "difficulty": 2.4,
       "points": 6,
@@ -517,7 +577,8 @@
                 "type": "equals",
                 "property": "amperage",
                 "value": 100
-              }
+              },
+              "stays": true
             },
             {
               "id": "hood-on",
@@ -552,7 +613,8 @@
                 "min": 13,
                 "max": 17,
                 "unit": "in/min"
-              }
+              },
+              "stays": true
             },
             {
               "id": "set-angle",
@@ -565,7 +627,8 @@
                 "min": 8,
                 "max": 17,
                 "unit": "degrees"
-              }
+              },
+              "stays": true
             },
             {
               "id": "set-distance",
@@ -578,7 +641,8 @@
                 "min": 0.375,
                 "max": 0.5,
                 "unit": "in"
-              }
+              },
+              "stays": true
             },
             {
               "id": "run-bead",
@@ -603,6 +667,37 @@
                 "property": "on",
                 "value": false
               }
+            },
+            {
+              "id": "last-look",
+              "instruction": "Look for smoke and sparks.",
+              "action": "inspect",
+              "target": "extinguisher",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "At the end, the welder is off. Then look around for smoke and sparks.",
+              "given": [
+                {
+                  "target": "mig-welder",
+                  "check": {
+                    "type": "equals",
+                    "property": "on",
+                    "value": false
+                  },
+                  "feedback": "At the end, the welder is off. Then look around for smoke and sparks."
+                },
+                {
+                  "target": "test-plates",
+                  "check": {
+                    "type": "range",
+                    "property": "bead-score",
+                    "min": 0.8,
+                    "max": 1
+                  },
+                  "feedback": "The last bead on the plates has to be a good one."
+                }
+              ]
             }
           ]
         }

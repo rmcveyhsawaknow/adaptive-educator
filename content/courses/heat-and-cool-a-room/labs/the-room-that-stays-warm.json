@@ -6,7 +6,7 @@
   "summary": "Follow the heat through a cooling system. Then find two faults, one after the other, and prove that it cools again.",
   "sources": ["psu", "lowes", "handyman", "epa-cert", "achr-coil", "achr-filter"],
   "guidance": ["guided", "hinted", "independent"],
-  "skills": ["science.matter.states", "practical.safety.lockout", "practical.tools.troubleshoot"],
+  "skills": ["science.matter.states", "practical.tools.troubleshoot"],
   "difficulty": 1,
   "goal": "The room is at 80 °F, and the cooling does not keep up. *Two* things are wrong. The numbers for this bench are:\n\n- *No fault:* 120 and 340 psi, air out at 60 °F.\n- *Dirty outdoor coil:* 135 and 460 psi, 66 °F.\n- *Full filter:* 95 and 300 psi, 52 °F.\n- *Low refrigerant:* 85 and 260 psi, 70 °F.\n\nWhen two faults come together, the numbers fit no row. The large cooling system on its own stand is there to be looked at.\n\n1. *Look.* Cut the large model open, and find where the pressure drops. Then set the step in which heat leaves the house.\n2. *Measure.* Glasses and gloves on. Set the thermostat to 70. Measure the air, and then both pressures.\n3. *Outdoors.* Cut off the power, look if the unit stands still, clean the fins, and measure again.\n4. *Indoors.* Stop the fan, put in the new filter, and measure again.\n\nOn a real unit, you first shut it down at the thermostat. Then you cut it off, lock it, and try to start it. Only a certified technician puts gauges on. After you switch the cooling off, it stays off for at least five minutes. This bench skips all that.",
   "materials": [
@@ -216,7 +216,19 @@
           "check": {
             "type": "done"
           },
-          "hint": "Look at the fan on top."
+          "hint": "Look at the fan on top.",
+          "given": [
+            {
+              "target": "power-box",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": false
+              },
+              "feedback": "The cut-off is on, and the fan of the outdoor unit can turn. Switch the cut-off off, and look again."
+            }
+          ],
+          "feedback": "The cut-off is on, and the fan of the outdoor unit can turn. Switch the cut-off off, and look again."
         },
         {
           "id": "brush-fins",

@@ -114,7 +114,7 @@
         },
         {
           "id": "hoist-turns",
-          "instruction": "Test it. Turn the crank as many times as order 1 says.",
+          "instruction": "The teeth are clear. Test it: turn the crank as many times as order 1 says.",
           "action": "set",
           "target": "gears",
           "check": {
@@ -133,7 +133,46 @@
           "check": {
             "type": "done"
           },
-          "hint": "The gear set shows the turns of the right gear."
+          "hint": "The gear set shows the turns of the right gear.",
+          "given": [
+            {
+              "target": "gears",
+              "check": {
+                "type": "equals",
+                "property": "driver",
+                "value": 8
+              },
+              "feedback": "Look at the left gear again. Does it have the teeth that the order asks for?"
+            },
+            {
+              "target": "gears",
+              "check": {
+                "type": "equals",
+                "property": "driven",
+                "value": 48
+              },
+              "feedback": "Look at the right gear again. Does it turn as often as the order asks for?"
+            },
+            {
+              "target": "gears",
+              "check": {
+                "type": "equals",
+                "property": "between",
+                "value": "none"
+              },
+              "feedback": "Look at the direction again. Should there be a gear between them?"
+            },
+            {
+              "target": "gears",
+              "check": {
+                "type": "equals",
+                "property": "turns",
+                "value": 6
+              },
+              "feedback": "Test it with the turns of the crank that the order names."
+            }
+          ],
+          "feedback": "Compare the set with the order again: teeth, direction and turns."
         }
       ]
     },
@@ -163,7 +202,46 @@
           "check": {
             "type": "done"
           },
-          "hint": "The gear set tells you the direction, too."
+          "hint": "The gear set tells you the direction, too.",
+          "given": [
+            {
+              "target": "gears",
+              "check": {
+                "type": "equals",
+                "property": "driver",
+                "value": 8
+              },
+              "feedback": "Look at the left gear again. Does it have the teeth that the order asks for?"
+            },
+            {
+              "target": "gears",
+              "check": {
+                "type": "equals",
+                "property": "driven",
+                "value": 48
+              },
+              "feedback": "Look at the right gear again. Does it turn as often as the order asks for?"
+            },
+            {
+              "target": "gears",
+              "check": {
+                "type": "equals",
+                "property": "between",
+                "value": "one"
+              },
+              "feedback": "Look at the direction again. Should there be a gear between them?"
+            },
+            {
+              "target": "gears",
+              "check": {
+                "type": "equals",
+                "property": "turns",
+                "value": 6
+              },
+              "feedback": "Test it with the turns of the crank that the order names."
+            }
+          ],
+          "feedback": "Compare the set with the order again: teeth, direction and turns."
         }
       ]
     },
@@ -223,7 +301,7 @@
         },
         {
           "id": "fan-turns",
-          "instruction": "Test it with 2 turns of the crank.",
+          "instruction": "The teeth are clear. Test it with 2 turns of the crank.",
           "action": "set",
           "target": "gears",
           "check": {
@@ -242,7 +320,46 @@
           "check": {
             "type": "done"
           },
-          "hint": "2 turns of the crank should make 2 × 5 turns."
+          "hint": "2 turns of the crank should make 2 × 5 turns.",
+          "given": [
+            {
+              "target": "gears",
+              "check": {
+                "type": "equals",
+                "property": "driver",
+                "value": 40
+              },
+              "feedback": "Look at the left gear again. Does it have the teeth that the order asks for?"
+            },
+            {
+              "target": "gears",
+              "check": {
+                "type": "equals",
+                "property": "driven",
+                "value": 8
+              },
+              "feedback": "Look at the right gear again. Does it turn as often as the order asks for?"
+            },
+            {
+              "target": "gears",
+              "check": {
+                "type": "equals",
+                "property": "between",
+                "value": "none"
+              },
+              "feedback": "Look at the direction again. Should there be a gear between them?"
+            },
+            {
+              "target": "gears",
+              "check": {
+                "type": "equals",
+                "property": "turns",
+                "value": 2
+              },
+              "feedback": "Test it with the turns of the crank that the order names."
+            }
+          ],
+          "feedback": "Compare the set with the order again: teeth, direction and turns."
         }
       ]
     }

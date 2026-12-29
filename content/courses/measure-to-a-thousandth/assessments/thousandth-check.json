@@ -8,6 +8,38 @@
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "caliper",
+      "title": "Reading a caliper",
+      "domains": ["practical.measuring.calipers"],
+      "floor": 0.25
+    },
+    {
+      "id": "limits",
+      "title": "Limits for a part",
+      "domains": ["practical.measuring.tolerance"],
+      "floor": 0.25
+    },
+    {
+      "id": "lathe",
+      "title": "Safety at the lathe",
+      "domains": ["practical.safety.spot-hazards"],
+      "floor": 0.33
+    },
+    {
+      "id": "drawing",
+      "title": "Reading a drawing",
+      "domains": ["practical.drawings.shop-drawing"],
+      "floor": 0.25
+    },
+    {
+      "id": "cad",
+      "title": "Drawing on a computer",
+      "domains": ["computing.design.cad-drawing"],
+      "floor": 0.25
+    }
+  ],
   "items": [
     {
       "id": "check-read",
@@ -163,6 +195,45 @@
           "feedback": "0.004 is 4 thousandths, not 4 hundredths."
         }
       ]
+    },
+    {
+      "id": "check-good-pins",
+      "type": "multi",
+      "skills": ["practical.measuring.tolerance"],
+      "prompt": "A drawing says 0.750 ± 0.003 inch. Which pins are good? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.747 inch"
+        },
+        {
+          "id": "b",
+          "text": "0.754 inch",
+          "feedback": "What is the largest good size?"
+        },
+        {
+          "id": "c",
+          "text": "0.7525 inch"
+        },
+        {
+          "id": "d",
+          "text": "0.7465 inch",
+          "feedback": "What is the smallest good size?"
+        },
+        {
+          "id": "e",
+          "text": "0.753 inch"
+        }
+      ],
+      "answers": ["a", "c", "e"],
+      "hints": [
+        {
+          "text": "Work out both limits first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The limits are 0.747 and 0.753 inch. A pin that is just on a limit is still good.",
+      "difficulty": 1.35
     },
     {
       "id": "check-one-way",

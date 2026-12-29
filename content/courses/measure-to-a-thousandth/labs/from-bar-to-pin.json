@@ -12,7 +12,7 @@
     "practical.safety.spot-hazards"
   ],
   "difficulty": 1.5,
-  "goal": "Three jobs. The large dial caliper stands on its own stand. All else is at the machining bench.\n\n1. *The caliper.* Cut the model open. Look closely at the gear that rolls along the straight row of teeth. Then set the step in which the jaws just touch the pin.\n2. *Four pins.* The drawing says 0.625 ± 0.005 inch. Measure each pin with the caliper.\n3. *Save one.* Three of the pins are finished: they are good, or they are scrap. One can still be saved with a cut. Put on safety glasses, and place that pin in the lathe. Close the guard. Set the speed by the rule 100 × 4 ÷ width. Then work out the depth that brings the pin to 0.625. Switch on, take one cut, and switch off. Check the pin with the micrometer.\n\nA pin that gets too thin stays too thin. Then start the lab again, as a shop would start with new steel.",
+  "goal": "Three jobs. The large dial caliper stands on its own stand. All else is at the machining bench.\n\n1. *The caliper.* Cut the model open. Look closely at the gear that rolls along the straight row of teeth. Then set the step in which the jaws just touch the pin.\n2. *Four pins.* The drawing says 0.625 ± 0.005 inch. Measure each pin with the caliper.\n3. *Save one.* Three of the pins are finished: they are good, or they are scrap. One can still be saved with a cut. Put on safety glasses, and place that pin in the lathe. In this lab, the chuck key is already out. At a real lathe, take it out as soon as the pin is tight. Close the guard. Set the speed by the rule 100 × 4 ÷ width. Then work out the depth that brings the pin to 0.625. Switch on, take one cut, and switch off. Check the pin with the micrometer.\n\nA pin that gets too thin stays too thin. Then start the lab again, as a shop would start with new steel.",
   "materials": [
     {
       "id": "model",
@@ -225,7 +225,7 @@
         },
         {
           "id": "guard-down",
-          "instruction": "Set the guard to down.",
+          "instruction": "The chuck key is out, as it must be before every start. Set the guard to down.",
           "action": "set",
           "target": "machine",
           "check": {
@@ -234,7 +234,8 @@
             "value": "down"
           },
           "hint": "The guard is a setting of the lathe.",
-          "feedback": "The guard has to cover the jaws."
+          "feedback": "The guard has to cover the jaws.",
+          "stays": true
         },
         {
           "id": "set-speed",
@@ -249,7 +250,8 @@
             "unit": "turns a minute"
           },
           "hint": "100 × 4 ÷ the width in inches. Take the setting that comes close.",
-          "feedback": "Divide 400 by the width of the pin in inches. A setting close to that is fine."
+          "feedback": "Divide 400 by the width of the pin in inches. A setting close to that is fine.",
+          "stays": true
         },
         {
           "id": "set-depth",
@@ -259,12 +261,13 @@
           "check": {
             "type": "range",
             "property": "depth",
-            "min": 0.003,
-            "max": 0.007,
+            "min": 0.0045,
+            "max": 0.0055,
             "unit": "in"
           },
           "hint": "How much too wide is the pin? The tool cuts on all sides.",
-          "feedback": "Take the size you want from the size now. Then divide by 2."
+          "feedback": "Take the size you want from the size now. Then divide by 2.",
+          "stays": true
         }
       ]
     },
@@ -300,7 +303,20 @@
             "unit": "in"
           },
           "hint": "One cut is enough.",
-          "feedback": "The pin is outside its limits now. If it is too thin, it is scrap. Start the lab again, and check the depth."
+          "feedback": "The pin is outside its limits now. If it is too thin, it is scrap. Start the lab again, and check the depth.",
+          "given": [
+            {
+              "target": "machine",
+              "check": {
+                "type": "range",
+                "property": "spindle-speed",
+                "min": 600,
+                "max": 650,
+                "unit": "turns a minute"
+              },
+              "feedback": "The speed did not fit this pin. The chips turn blue, and the tool gets too hot. Start the lab again with new steel, and check the speed before you switch on."
+            }
+          ]
         },
         {
           "id": "lathe-off",

@@ -53,7 +53,7 @@ async function start(courseId: string, id: string) {
   }
   /** Does something that no step asks for now. */
   const act = (target: string, action: string, property?: string, value?: string) => {
-    free()
+    if (action !== 'use') free()
     world.pointAt(target)
     const next = world
       .actionsFor(target)
@@ -284,6 +284,170 @@ describe('an outdoor unit that still runs', () => {
     expect(session.result).toBeFalsy()
     if (task) expect(task.passed).not.toContain(last)
     act('power-box', 'switch-off')
+    attempt(last)
+    expect(session.result?.passed).toBe(true)
+  })
+})
+
+type Setting = [thing: string, property: string, value: string | number]
+
+describe('a setting that was changed to a wrong one', () => {
+  // The change comes just before the last look, so the look has to notice it.
+  it.each<[string, string, string, ...Setting]>([
+    ['draw-it', 'draw-a-door-wedge', 'look-front', 'front-board', 'x1', 3],
+    ['draw-it', 'draw-a-door-wedge', 'look-top', 'top-board', 'x3', 5],
+    ['draw-it', 'draw-a-door-wedge', 'look-side', 'side-board', 'x4', 2],
+    ['draw-it', 'check-draw', 'r-look', 'ramp-board', 'x1', 3],
+    ['draw-it', 'check-draw', 'r-look', 'ramp-board', 'y1', 2],
+    ['gears-and-machines', 'gears-for-a-hoist', 'hoist-check', 'gears', 'driven', 20],
+    ['gears-and-machines', 'gears-for-a-hoist', 'same-check', 'gears', 'driven', 20],
+    ['gears-and-machines', 'gears-for-a-hoist', 'fan-check', 'gears', 'driven', 60],
+    ['gears-and-machines', 'gears-for-a-hoist', 'fan-check', 'gears', 'between', 'one'],
+    ['gears-and-machines', 't-gears', 't-result', 'gate-gears', 'driven', 40],
+    ['measure-to-a-thousandth', 'from-bar-to-pin', 'take-cut', 'machine', 'spindle-speed', 2000],
+    ['first-weld', 'three-beads', 'distance-bead', 'gun', 'travel-speed', 30],
+    ['frame-a-wall', 'a-wall-for-the-shed', 'drive', 'frame', 'lean', 1.5],
+    ['frame-a-wall', 'a-wall-for-the-shed', 'drive', 'frame', 'spacing', 19],
+    ['frame-a-wall', 'check-frame-task', 't-drive', 'garage-wall', 'lean', 2],
+    ['frame-a-wall', 'check-frame-task', 't-drive', 'garage-wall', 'spacing', 24],
+  ])('is noticed in %s, %s, at %s: %s %s %s', async (course, lab, look, thing, property, value) => {
+    const { session, world, task, to, act, attempt, last } = await start(course, lab)
+    to(look)
+    const right = world.value(thing, property)!
+    if (typeof value === 'number') world.set(thing, property, value)
+    else act(thing, 'set', property, value)
+    attempt(look)
+    expect(session.isDone(look)).toBe(false)
+    if (task) expect(task.passed).not.toContain(look)
+    if (look === 'take-cut') return // The pin is burned, and the lab says to start again.
+    if (['drive', 't-drive'].includes(look)) attempt(look) // Takes the screws out first.
+    if (typeof right === 'number') world.set(thing, property, right)
+    else act(thing, 'set', property, right as string)
+    attempt(look)
+    expect(session.isDone(look)).toBe(true)
+    if (!task) return
+    to(last)
+    if (!session.isDone(last)) attempt(last)
+    expect(session.result?.passed).toBe(true)
+  })
+
+  it('is noticed at the end of getting ready to weld', async () => {
+    const { session, world, to, attempt, last } = await start('first-weld', 'ready-to-weld')
+    to(last)
+    world.set('mig-welder', 'amperage', 40)
+    attempt(last)
+    expect(session.result).toBeFalsy()
+    expect(session.isDone('set-current')).toBe(false)
+  })
+})
+
+describe('a good bead that is burned through later', () => {
+  it.each([
+    ['first-weld', 'three-beads', 'angle-plate', 'look-at-beads'],
+    ['first-weld', 'weld-to-plan', 'test-plates', 'last-look'],
+    ['weld-a-square-frame', 'four-corners', 'corner-a', 'look-weld'],
+    ['weld-a-square-frame', 'four-corners', 'corner-c', 'look-weld'],
+    ['weld-a-square-frame', 'check-weld-task', 'corner-1', 'last-look'],
+  ])('is noticed in %s, %s, after %s', async (course, lab, plate, look) => {
+    const { session, world, task, to, act, attempt, free, last } = await start(course, lab)
+    to('machine-off')
+    const amps = Number(world.value('mig-welder', 'amperage'))
+    const weld = (current: number) => {
+      free()
+      world.set('mig-welder', 'amperage', current)
+      world.perform('pick-up:gun')
+      act(plate, 'use')
+    }
+    weld(200)
+    expect(world.value(plate, 'bead-score')).toBeLessThan(0.8)
+    attempt('machine-off')
+    to(look)
+    attempt(look)
+    expect(session.isDone(look)).toBe(false)
+    if (task) expect(task.passed).not.toContain(look)
+    act('mig-welder', 'switch-on')
+    weld(amps)
+    act('mig-welder', 'switch-off')
+    attempt(look)
+    to(last)
+    if (!session.isDone(last)) attempt(last)
+    expect(session.result?.passed).toBe(true)
+  })
+})
+
+describe('a machine that is on again at the end', () => {
+  it.each([
+    ['first-weld', 'three-beads', 'last-look', 'mig-welder'],
+    ['first-weld', 'weld-to-plan', 'last-look', 'mig-welder'],
+    ['weld-a-square-frame', 'four-corners', 'last-look', 'mig-welder'],
+    ['weld-a-square-frame', 'check-weld-task', 'last-look', 'mig-welder'],
+    ['heat-and-cool-a-room', 'check-cooling-task', 't-see-still', 'power-box'],
+  ])('is noticed in %s, %s', async (course, lab, last, machine) => {
+    const { session, task, to, act, attempt } = await start(course, lab)
+    to(last)
+    act(machine, 'switch-on')
+    attempt(last)
+    expect(session.result).toBeFalsy()
+    if (task) expect(task.passed).not.toContain(last)
+    act(machine, 'switch-off')
+    attempt(last)
+    expect(session.result?.passed).toBe(true)
+  })
+})
+
+describe('gear in the shop', () => {
+  it.each([
+    ['workshop-start', 'walk-the-shop', 'find-pinch', /without safety glasses/],
+    ['cut-drill-join', 'frame-for-a-playhouse', 'set-studs', /without safety glasses/],
+    ['gears-and-machines', 'wake-up-a-tired-car', 'starter-volts', /without safety glasses/],
+    ['gears-and-machines', 'wake-up-a-tired-car', 'key-on', /without safety glasses/],
+  ])('has to stay on in %s, %s, at %s', async (course, lab, step, name) => {
+    const { session, to, act, attempt } = await start(course, lab)
+    to(step)
+    act('glasses', 'place')
+    attempt(step)
+    expect(session.alarm?.name).toMatch(name)
+  })
+
+  it.each([
+    ['build-a-planter-box', 'check-hammer', 'nail-box', /hammer that you did not check/],
+    ['check-a-cut', 't-saw', 't-saw-it', /saw that you did not check/],
+  ])('is looked at before its use in %s', async (lab, look, use, name) => {
+    const { session, world, task, attempt } = await start('cut-drill-join', lab)
+    const steps = (library.courses.get('cut-drill-join')!.labs.get(lab) ??
+      library.courses
+        .get('cut-drill-join')!
+        .assessments.get('cut-drill-join-check')!
+        .items.find((item) => item.id === lab && item.type === 'task')) as {
+      stages: { steps: { id: string }[] }[]
+    }
+    for (const { id } of steps.stages.flatMap(({ steps }) => steps)) {
+      if (id === look) continue
+      attempt(id)
+      if (id === use) break
+    }
+    expect((task ?? session).alarm?.name).toMatch(name)
+    expect(world).toBeDefined()
+  })
+})
+
+describe('work in another good order', () => {
+  it('lets a board be marked before it goes into the vise', async () => {
+    const { session, attempt, last, to } = await start('workshop-start', 'cut-in-order')
+    to('hold-board')
+    attempt('mark-line')
+    expect(session.isDone('mark-line')).toBe(true)
+    attempt('hold-board')
+    to(last)
+    attempt(last)
+    expect(session.result?.passed).toBe(true)
+  })
+
+  it('lets the boards of a planter box go on in any order', async () => {
+    const { session, attempt, last, to } = await start('cut-drill-join', 'build-a-planter-box')
+    to('set-front')
+    for (const step of ['set-right', 'set-back', 'set-left', 'set-front']) attempt(step)
+    to(last)
     attempt(last)
     expect(session.result?.passed).toBe(true)
   })

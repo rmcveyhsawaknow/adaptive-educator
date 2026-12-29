@@ -307,7 +307,8 @@
             "value": 125
           },
           "hint": "1 amp for each thousandth of an inch.",
-          "feedback": "$\\frac{1}{8}$ inch is 0.125 inch, or 125 thousandths."
+          "feedback": "$\\frac{1}{8}$ inch is 0.125 inch, or 125 thousandths.",
+          "stays": true
         },
         {
           "id": "hood-on",
@@ -351,7 +352,8 @@
             "unit": "in/min"
           },
           "hint": "Travel speed is how fast the gun moves along the joint.",
-          "feedback": "The plan asks for 15 inches a minute. Too fast makes a thin bead. Too slow piles it up."
+          "feedback": "The plan asks for 15 inches a minute. Too fast makes a thin bead. Too slow piles it up.",
+          "stays": true
         },
         {
           "id": "speed-bead",
@@ -363,7 +365,28 @@
             "type": "done"
           },
           "hint": "Read the message about the bead. It names what to change first.",
-          "feedback": "Use the plates for the speed bead."
+          "feedback": "Use the plates for the speed bead.",
+          "given": [
+            {
+              "target": "mig-welder",
+              "check": {
+                "type": "equals",
+                "property": "amperage",
+                "value": 125
+              },
+              "feedback": "The current does not fit this steel any more. Set it to 125 amps, and run the bead again."
+            },
+            {
+              "target": "gun",
+              "check": {
+                "type": "range",
+                "property": "travel-speed",
+                "min": 13,
+                "max": 17
+              },
+              "feedback": "The gun does not move at 15 inches a minute any more. Set the speed, and run the bead again."
+            }
+          ]
         },
         {
           "id": "set-distance",
@@ -378,7 +401,8 @@
             "unit": "in"
           },
           "hint": "The tip should stay as far from the steel as a pencil is thick, and a little more.",
-          "feedback": "Too far away, the weld loses heat and gas. Too close, the tip can touch the puddle."
+          "feedback": "Too far away, the weld loses heat and gas. Too close, the tip can touch the puddle.",
+          "stays": true
         },
         {
           "id": "distance-bead",
@@ -390,7 +414,38 @@
             "type": "done"
           },
           "hint": "Read the message about the bead. One thing is still wrong.",
-          "feedback": "Use the plates for the distance bead."
+          "feedback": "Use the plates for the distance bead.",
+          "given": [
+            {
+              "target": "mig-welder",
+              "check": {
+                "type": "equals",
+                "property": "amperage",
+                "value": 125
+              },
+              "feedback": "The current does not fit this steel any more. Set it to 125 amps, and run the bead again."
+            },
+            {
+              "target": "gun",
+              "check": {
+                "type": "range",
+                "property": "travel-speed",
+                "min": 13,
+                "max": 17
+              },
+              "feedback": "The gun does not move at 15 inches a minute any more. Set the speed, and run the bead again."
+            },
+            {
+              "target": "gun",
+              "check": {
+                "type": "range",
+                "property": "stick-out",
+                "min": 0.375,
+                "max": 0.5
+              },
+              "feedback": "Too much or too little wire shows. Set it to 3/8 inch, and run the bead again."
+            }
+          ]
         },
         {
           "id": "set-angle",
@@ -405,7 +460,8 @@
             "unit": "degrees"
           },
           "hint": "Straight up is 0 degrees.",
-          "feedback": "Aim for 10 or 15 degrees from straight up."
+          "feedback": "Aim for 10 or 15 degrees from straight up.",
+          "stays": true
         },
         {
           "id": "angle-bead",
@@ -447,7 +503,20 @@
           "target": "angle-plate",
           "check": {
             "type": "done"
-          }
+          },
+          "given": [
+            {
+              "target": "angle-plate",
+              "check": {
+                "type": "range",
+                "property": "bead-score",
+                "min": 0.8,
+                "max": 1
+              },
+              "feedback": "This bead is not good any more. Switch the welder on, set the gun, and run a good one."
+            }
+          ],
+          "feedback": "Is this still the good bead?"
         },
         {
           "id": "last-look",
@@ -457,7 +526,19 @@
           "check": {
             "type": "done"
           },
-          "hint": "Keep watching for as long as your shop asks, at least 30 minutes where a fire could start."
+          "hint": "Keep watching for as long as your shop asks, at least 30 minutes where a fire could start.",
+          "given": [
+            {
+              "target": "mig-welder",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": false
+              },
+              "feedback": "The welder is on. Switch it off, and look around once more."
+            }
+          ],
+          "feedback": "The welder is on. Switch it off, and look around once more."
         }
       ]
     }

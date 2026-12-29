@@ -8,6 +8,44 @@
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "plan",
+      "title": "Reading a framing plan",
+      "domains": ["practical.drawings.read-plan"],
+      "floor": 0.25
+    },
+    {
+      "id": "lengths",
+      "title": "Adding lengths",
+      "domains": ["practical.measuring.add-measurements"],
+      "floor": 0.25
+    },
+    {
+      "id": "list",
+      "title": "A list of materials",
+      "domains": ["practical.estimating.materials-list"],
+      "floor": 0.25
+    },
+    {
+      "id": "code",
+      "title": "Building rules",
+      "domains": ["practical.working.building-codes"],
+      "floor": 0.2
+    },
+    {
+      "id": "square",
+      "title": "Square and level",
+      "domains": ["practical.measuring.square-level"],
+      "floor": 0.25
+    },
+    {
+      "id": "hazards",
+      "title": "Hazards on the site",
+      "domains": ["practical.safety.spot-hazards"],
+      "floor": 0.33
+    }
+  ],
   "items": [
     {
       "id": "check-part",
@@ -315,6 +353,42 @@
       "explanation": "The rules mean the real width of the wood.",
       "difficulty": 1.2,
       "sources": ["minneapolis", "spib"]
+    },
+    {
+      "id": "check-which-pass",
+      "type": "multi",
+      "skills": ["practical.working.building-codes"],
+      "prompt": "These are single 2 by 4 studs in a wall that carries a load. Holes may be up to 40% of the width, and notches up to 25%. Holes are in the middle. Which studs pass? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "a hole of 1 1/4 inches"
+        },
+        {
+          "id": "b",
+          "text": "a notch of 1 inch",
+          "feedback": "25% of 3 1/2 inches is 7/8 inch."
+        },
+        {
+          "id": "c",
+          "text": "a notch of 3/4 inch"
+        },
+        {
+          "id": "d",
+          "text": "a hole of 1 1/2 inches",
+          "feedback": "40% of 3 1/2 inches is 1.4 inches."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Work out both shares of the real width first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "40% of 3.5 inches is 1.4 inches, and 25% is 0.875 inch. 1 1/4 is 1.25, and 3/4 is 0.75, so these two pass.",
+      "difficulty": 1.7,
+      "sources": ["minneapolis"]
     },
     {
       "id": "check-two-holes",
@@ -633,7 +707,8 @@
                 "property": "spacing",
                 "value": 16
               },
-              "feedback": "What rests on this wall?"
+              "feedback": "What rests on this wall?",
+              "stays": true
             },
             {
               "id": "t-fill",
@@ -646,7 +721,8 @@
                 "property": "placed",
                 "value": 4
               },
-              "feedback": "The frame needs four studs."
+              "feedback": "The frame needs four studs.",
+              "stays": true
             },
             {
               "id": "t-square",
@@ -658,7 +734,8 @@
                 "property": "lean",
                 "value": 0
               },
-              "feedback": "It still leans."
+              "feedback": "It still leans.",
+              "stays": true
             },
             {
               "id": "t-prove",
@@ -711,7 +788,27 @@
                 "property": "fastened",
                 "value": true
               },
-              "feedback": "All four studs must be in the frame first."
+              "feedback": "All four studs must be in the frame first.",
+              "given": [
+                {
+                  "target": "garage-wall",
+                  "check": {
+                    "type": "equals",
+                    "property": "lean",
+                    "value": 0
+                  },
+                  "feedback": "The frame leans, and now it is screwed together that way. Take the screws out with the drill, make it square, and drive them again."
+                },
+                {
+                  "target": "garage-wall",
+                  "check": {
+                    "type": "equals",
+                    "property": "spacing",
+                    "value": 16
+                  },
+                  "feedback": "The studs have moved to another spacing. Take the screws out with the drill, set the spacing, and drive them again."
+                }
+              ]
             }
           ]
         }
