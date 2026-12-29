@@ -1,0 +1,378 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "beyond-one-gene",
+  "title": "Beyond the simple square",
+  "summary": "Predict inheritance with codominance, the X chromosome and two genes.",
+  "skills": ["science.biology.inheritance"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-carrier",
+        "type": "choice",
+        "skills": ["science.biology.inheritance"],
+        "prompt": "A man has a recessive disease, *SS*. His wife is *AA*. What will their children be?",
+        "options": [
+          {
+            "id": "a",
+            "text": "half of them ill, half of them healthy",
+            "feedback": "For this, she would have to be a carrier."
+          },
+          {
+            "id": "b",
+            "text": "all of them carriers, and healthy"
+          },
+          {
+            "id": "c",
+            "text": "all ill",
+            "feedback": "They get only one S."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which letter can each parent give?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each child gets S from him and A from her.",
+        "difficulty": 2.4,
+        "sources": ["risk"]
+      },
+      "others": [
+        {
+          "id": "recall-carrier-easy",
+          "type": "choice",
+          "skills": ["science.biology.inheritance"],
+          "prompt": "What is a carrier?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a healthy person who can pass the allele on"
+            },
+            {
+              "id": "b",
+              "text": "a person who has the disease in a mild form only",
+              "feedback": "As a rule, a carrier is healthy."
+            },
+            {
+              "id": "c",
+              "text": "a person with no allele for the disease",
+              "feedback": "A carrier has one."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How many changed copies do they have?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They have one changed and one usual copy.",
+          "difficulty": 1.9,
+          "sources": ["patterns"]
+        },
+        {
+          "id": "recall-carrier-hard",
+          "type": "numeric",
+          "skills": ["science.biology.inheritance"],
+          "prompt": "Two carriers have two children. What is the chance that *both* have the disease, in %?",
+          "answer": 6.25,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Multiply the chances of the two children.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1/4 × 1/4 = 1/16 = 6.25 %.",
+          "difficulty": 2.9,
+          "sources": ["risk"],
+          "mistakes": [
+            {
+              "answer": 50,
+              "feedback": "Multiply. Do not add."
+            },
+            {
+              "answer": 25,
+              "feedback": "This is for one child."
+            },
+            {
+              "answer": 56.25,
+              "feedback": "This is the chance that both are healthy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Blood that surprises",
+      "body": "A mother has blood group A, and the father has B. Their first child has group O, and the second one AB. The neighbors whisper. But the blood tells no story at all. It only follows its rules."
+    },
+    {
+      "id": "codominant",
+      "type": "text",
+      "title": "When both show",
+      "body": "The gene for these blood groups has three common alleles: A, B and O. Whoever has A and B shows *both*. This is **codominance**. O is recessive: group O needs two copies of it. So a mother with *AO* and a father with *BO* can have children with all four groups. There are rare exceptions, so blood groups do not prove who the parents are.",
+      "sources": ["codominance", "blood"]
+    },
+    {
+      "id": "sex",
+      "type": "text",
+      "title": "Carried on the X",
+      "body": "Women have two **X chromosomes**, and most men have one X and one Y. A recessive allele on the X shows in a man at once, because he has no second copy. **Hemophilia**, a disease in which blood does not clot well, runs in this way. A carrier mother passes the allele to each son with a chance of 1/2. A father passes his X to *all* his daughters, and to none of his sons. Some carrier women bleed more easily, too. They should talk to a doctor.",
+      "sources": ["risk", "patterns", "women"]
+    },
+    {
+      "id": "x-check",
+      "type": "check",
+      "item": {
+        "id": "x-now",
+        "type": "choice",
+        "skills": ["science.biology.inheritance"],
+        "prompt": "A man has hemophilia. His wife does not carry the allele. What will their children be?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Half of the sons are ill, and the daughters are free of it.",
+            "feedback": "The sons get his Y, not his X."
+          },
+          {
+            "id": "b",
+            "text": "Nobody has the allele.",
+            "feedback": "He gives his only X to each daughter."
+          },
+          {
+            "id": "c",
+            "text": "All daughters are carriers, and all sons are free of it."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which chromosome does a son get from his father?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Daughters get his X. Sons get his Y.",
+        "difficulty": 2.4,
+        "sources": ["risk"]
+      },
+      "others": [
+        {
+          "id": "x-easy",
+          "type": "choice",
+          "skills": ["science.biology.inheritance"],
+          "prompt": "A child has blood group O. Which alleles does it have?",
+          "options": [
+            {
+              "id": "a",
+              "text": "O and O"
+            },
+            {
+              "id": "b",
+              "text": "A and O",
+              "feedback": "This gives group A."
+            },
+            {
+              "id": "c",
+              "text": "A and B",
+              "feedback": "This gives group AB."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is O dominant or recessive?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "O is recessive, so it takes two.",
+          "difficulty": 1.9,
+          "sources": ["blood"]
+        },
+        {
+          "id": "x-hard",
+          "type": "numeric",
+          "skills": ["science.biology.inheritance"],
+          "prompt": "A woman carries hemophilia, and her husband does not have it. They expect a child, and do not know whether it is a boy or a girl. What is the chance that it has hemophilia, in %?",
+          "answer": 25,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Two things have to come together.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1/2 for a boy, times 1/2 for the allele.",
+          "difficulty": 2.9,
+          "sources": ["risk"],
+          "mistakes": [
+            {
+              "answer": 50,
+              "feedback": "This is the chance for a *son*."
+            },
+            {
+              "answer": 12.5,
+              "feedback": "Only two things have to come together here."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A plant breeder crosses two tomato plants. Both are *Rr* for red fruit and *Tt* for tall plants. The genes lie on different chromosomes. What share of the seeds gives short plants with yellow fruit, *rr tt*?",
+      "work": ["*Color:* 1/4 for *rr*.", "*Height:* 1/4 for *tt*.", "*Both:* 1/4 × 1/4 = 1/16."],
+      "answer": "About 6 %. So the breeder needs many seeds. Out of 160, about 10 will be of this kind."
+    },
+    {
+      "id": "many",
+      "type": "text",
+      "title": "Many genes, and a life",
+      "body": "Most of what we see in people does not depend on one gene. Height, skin color and the risk of heart disease depend on many genes, and on food, sun, sport and luck. No square can predict them. That a trait “runs in the family” does not prove that it is in the genes.",
+      "sources": ["patterns"]
+    },
+    {
+      "id": "two-check",
+      "type": "check",
+      "item": {
+        "id": "two-now",
+        "type": "numeric",
+        "skills": ["science.biology.inheritance"],
+        "prompt": "Both parent plants are *Rr Tt*. The two genes are on different chromosomes. Out of 320 seeds, how many do you expect to be *rr tt*?",
+        "answer": 20,
+        "hints": [
+          {
+            "text": "What is the chance of each of the two?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1/4 × 1/4 = 1/16. 320 ÷ 16 = 20.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 80,
+            "feedback": "This is for one of the genes only."
+          },
+          {
+            "answer": 160,
+            "feedback": "Multiply the two chances. Do not add them."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "two-easy",
+          "type": "choice",
+          "skills": ["science.biology.inheritance"],
+          "prompt": "Two genes lie on different chromosomes. How do you get the chance for both results together?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Add the two chances together.",
+              "feedback": "Then two sure things would give 200 %."
+            },
+            {
+              "id": "b",
+              "text": "Multiply the two chances."
+            },
+            {
+              "id": "c",
+              "text": "Take the larger one.",
+              "feedback": "Both have to happen."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is it easier or harder to get both?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only a share of a share has both.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "two-hard",
+          "type": "numeric",
+          "skills": ["science.biology.inheritance"],
+          "prompt": "Both parent plants are *Rr Tt*. *R* and *T* are dominant. Out of 160 seeds, how many do you expect to be red *and* tall?",
+          "answer": 90,
+          "hints": [
+            {
+              "text": "What share is red? What share is tall?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3/4 × 3/4 = 9/16. 160 ÷ 16 × 9 = 90.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 120,
+              "feedback": "This is for one of the genes only."
+            },
+            {
+              "answer": 10,
+              "feedback": "These are the ones with neither."
+            },
+            {
+              "answer": 40,
+              "feedback": "This is 1/4 of all. Which share is red?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-men",
+        "type": "choice",
+        "skills": ["science.biology.inheritance"],
+        "prompt": "*Why* do far more men than women have hemophilia?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Men bleed more often, as they get hurt more.",
+            "feedback": "It is about the gene, not about cuts."
+          },
+          {
+            "id": "b",
+            "text": "A man has only one X."
+          },
+          {
+            "id": "c",
+            "text": "The allele sits on the Y.",
+            "feedback": "Then every son of an ill father would have it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many copies of this gene does a man have?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In a woman, the second X makes up for it in most cases, but not in all.",
+        "difficulty": 2.4,
+        "sources": ["patterns"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Codominant alleles both show.\n- On the X, one recessive copy is enough in a man.\n- Two genes on different chromosomes: multiply the chances.\n- Most traits depend on many genes and on how we live."
+    }
+  ]
+}
