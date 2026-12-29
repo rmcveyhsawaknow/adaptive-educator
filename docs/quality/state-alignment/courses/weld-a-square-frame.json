@@ -1,6 +1,6 @@
 {
   "course": "weld-a-square-frame",
-  "fingerprint": "b4cb9c1137a7eb20",
+  "fingerprint": "fde33290a5a118ff",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -27,7 +27,7 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 2,
+      "rating": 3,
       "evidence": [
         {
           "place": "labs/four-corners#last-look",
@@ -39,7 +39,7 @@
         },
         {
           "place": "assessments/frame-check#check-weld-task",
-          "note": "A corner welded before the test piece now raises an alarm and costs steps, and a welder left on costs a critical step. What keeps it from a 3: corner 3 before corner 1 still gets all 20 steps."
+          "note": "Corrected: the goal now leaves the order of corners 1 and 3 free, and both orders get all 20 steps. A corner before the test piece raises an alarm, and a bad corner or a welder left on holds the check."
         },
         {
           "place": "lessons/joint-and-size#not-bigger",
@@ -54,7 +54,7 @@
           "note": "The weld symbol is drawn right: upright leg on the left, size left, length right, below the line for the arrow side."
         }
       ],
-      "improve": "Check in the test task that corner 1 comes before corner 3, or leave the order of these two free in the goal."
+      "improve": "Let the explanation of the task say too that either of the two corners may come first. It still names only corner 1."
     },
     {
       "question": "S2",
@@ -147,6 +147,10 @@
         {
           "place": "lessons/good-enough#try-fault",
           "note": "Undercut and overlap get one picture item. The test uses the same three welds in another order. Cracks and holes are named and never shown."
+        },
+        {
+          "place": "assessments/frame-check#check-weld-task",
+          "note": "The goal now leaves the order of the two corners open, and says before the start what is needed to pass. Played with corner 3 first: all 20 steps count, as the goal promises."
         }
       ],
       "improve": "Show more real-looking faults, and let the learner sort several welds before the test."
@@ -226,7 +230,7 @@
         },
         {
           "place": "assessments/frame-check#check-weld-task",
-          "note": "The learner finishes a frame from the text of the goal, with no hints. The text tells what to do after two corners are done already, but no rule has an exception."
+          "note": "The learner finishes a frame from the text of the goal, with no hints. The text tells what to do after two corners are done already, but no rule has an exception. Corners 1 and 3 may now come in either order."
         }
       ],
       "improve": "Put the exception, a shop plan with another order, into a practice item and a check item."
@@ -301,7 +305,7 @@
     },
     {
       "question": "X3",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "assessments/frame-check",
@@ -309,22 +313,22 @@
         },
         {
           "place": "assessments/frame-check#check-weld-task",
-          "note": "Played in code: without the fire check, the glasses, the helmet or the extractor nobody passes any more, whatever the points, and neither does someone who leaves the welder on."
+          "note": "Played in code: without the fire check, the glasses, the helmet, the extractor or the right settings nobody passes, whatever the points, and neither does someone who leaves the welder on."
         },
         {
           "place": "assessments/frame-check#check-tests",
-          "note": "The floor for beads can still be reached without one right answer and without one bead: getting ready alone earns 16 of 20 steps. All three bead questions wrong and no bead run gives 84% and a pass."
+          "note": "The last look is critical now and needs a good bead on both corners. All bead questions wrong and no bead run is 84%, but no pass any more."
         },
         {
           "place": "assessments/frame-check#check-weld-task",
-          "note": "With the glasses taken off after the welder is on, all beads are refused, and the learner still passes with 94%."
+          "note": "The tasks alone still reach the floors for beads and for joints. With all three questions on one of them wrong and good beads in the task, a learner passes with 91%."
         },
         {
           "place": "assessments/frame-check#check-hidden",
           "note": "The questions themselves are good: each skill has three or four, with new pictures and hard cases."
         }
       ],
-      "improve": "Mark the bead steps with `\"critical\": true`, or raise the floor for beads so that preparing alone does not reach it."
+      "improve": "Raise the floor for beads and for joints above what the tasks give alone, so that one question on each has to be right."
     }
   ],
   "coverage": [
@@ -457,30 +461,16 @@
   ],
   "mistakes": [
     {
-      "role": "subject",
-      "place": "assessments/frame-check#check-weld-task",
-      "what": "The task gives full points for corner 3 before corner 1, although the goal names corner 1 first.",
-      "evidence": "Played in code: 20 of 20 steps. The two corners lie opposite each other and the other two are done and cold, so the frame takes no harm.",
-      "serious": "fix first"
-    },
-    {
       "role": "teacher",
       "place": "assessments/frame-check#check-weld-task",
-      "what": "The practical task gives full marks when corner 3 is welded before corner 1.",
-      "evidence": "Played in code: test piece, then corner 3, then corner 1. 20 of 20 steps count, although the goal names corner 1 first and then the one across from it. The heat is spread either way, so no wrong habit is learned.",
-      "serious": "fix first"
-    },
-    {
-      "role": "tests",
-      "place": "assessments/frame-check#check-weld-task",
-      "what": "The final can be passed without welding one bead and with every bead question wrong.",
-      "evidence": "Played in code: everything done except the three beads gives 16 of 20 steps, 8 of 10 points. With check-lean, check-tests and check-sequence wrong as well it is 27 of 32, 84%, a pass. The bead part has 8 of 13 points against a floor of 20%. The missing helmet and the welder left on are caught now.",
-      "serious": "fix first"
+      "what": "The explanation still says that the corner across comes after corner 1, while the goal now lets the learner choose the order.",
+      "evidence": "Whoever welds corner 3 first gets all 20 steps, and then reads “After corner 1 comes the corner across.” It sounds like a mistake that was not made.",
+      "serious": "can wait"
     }
   ],
   "disagreements": [],
   "issues": [
     "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1071",
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226"
+    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1294"
   ]
 }

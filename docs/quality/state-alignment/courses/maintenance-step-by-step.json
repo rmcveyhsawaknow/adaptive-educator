@@ -1,6 +1,6 @@
 {
   "course": "maintenance-step-by-step",
-  "fingerprint": "4d500302edfbf0b3",
+  "fingerprint": "e7fbad9ed863953e",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -27,22 +27,30 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 3,
+      "rating": 1,
       "evidence": [
         {
           "place": "labs/conveyor-four#tension",
-          "note": "Played in code: a belt left slack or too tight does not pass, because speed and heat are measured again at the end."
+          "note": "Played in code: a belt left slack or too tight does not pass, because speed and heat are measured again and the setting has to stay."
         },
         {
           "place": "labs/conveyor-four#change",
-          "note": "Belt change without lock, start try or test is stopped. Glasses off, lock off and power back on do not get through either."
+          "note": "A belt change without lock, start try or test is stopped. Taking off glasses or lock, or switching on again while the guard is open, is refused."
+        },
+        {
+          "place": "assessments/maintenance-check#t-change",
+          "note": "In the test, reaching in too early is a critical danger, and a new belt in place of the bearing does not pass."
         },
         {
           "place": "lessons/test-do-not-guess#lockout",
           "note": "The order fits 29 CFR 1910.147, read at Cornell LII. All sums and options in the lessons and the test were worked out again, with no wrong key."
+        },
+        {
+          "place": "labs/conveyor-four#not-tried-1",
+          "note": "Played again at independent: lock, press start (nothing moves), test, open. The work is stopped with “without trying the start button”, which is untrue. Pressing start again does not help; only a close look at the conveyor does."
         }
       ],
-      "improve": "Nothing has to change."
+      "improve": "Let the stop “not tried” ask for the press of the start button, not for the close look after it, in the lab and in the test."
     },
     {
       "question": "S2",
@@ -125,7 +133,7 @@
     },
     {
       "question": "T3",
-      "rating": 3,
+      "rating": 2,
       "evidence": [
         {
           "place": "lessons/what-do-you-know#best-sentence",
@@ -134,24 +142,32 @@
         {
           "place": "lessons/test-do-not-guess#one-change",
           "note": "The answer explains why two changes at once hide the cause, which is the real habit to break."
+        },
+        {
+          "place": "labs/conveyor-four#not-tried-1",
+          "note": "In the lab without hints, the alarm says that the start button was not tried, although it was."
         }
       ],
-      "improve": ""
+      "improve": "Let the alarm depend on the press of the start button, not on the look after it."
     },
     {
       "question": "T4",
-      "rating": 3,
+      "rating": 1,
       "evidence": [
         {
+          "place": "labs/conveyor-four#not-tried-1",
+          "note": "Without hints, a learner who locks, presses start and tests is stopped at the new belt, with a reason that is not true. The meter tests then have to be done again."
+        },
+        {
           "place": "labs/conveyor-four#see-again",
-          "note": "The learner measures, repairs, and proves the repair by the same numbers. A belt that is too tight or slack shows up as heat or low speed."
+          "note": "The learner measures, repairs, and proves the repair by the same numbers. A belt that is too tight shows up as heat, and the lab notices it at the end, too."
         },
         {
           "place": "labs/conveyor-four#dead",
-          "note": "I played it with the lock off, the power on again and no new test. The work was refused each time until the test was done again, and then went on."
+          "note": "Played: without a lock or without the meter, the new belt is refused."
         }
       ],
-      "improve": ""
+      "improve": "Let the press of the start button count, or ask for the look in the job card."
     },
     {
       "question": "T5",
@@ -253,18 +269,18 @@
     },
     {
       "question": "X3",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "assessments/maintenance-check",
-          "note": "31 points, 21.7 are needed, no floor for a skill. With all six questions on plan and record wrong, 25 points (81 percent) pass. No task asks for this skill."
+          "note": "Each skill has a floor of 0.3 now. With all six questions on the method, or all six on plan and record, wrong, nobody passes. With all six on bearings, belts and seals wrong, 25 of 31 points remain, and the small task reaches that floor."
         },
         {
           "place": "assessments/maintenance-check#check-bearing-task",
-          "note": "No step is critical. Played in code: with no lock and no test, the task gives 2.4 of 10 points; without the lock 6.7. The final can be passed both times."
+          "note": "Played in code: without glasses, lock, try or meter test, the bearing cannot be changed, and the final is not passed. A new belt in place of the bearing, a lock taken off too early, or a test before the lock end the same way."
         }
       ],
-      "improve": "Give each skill a floor with `parts`, as other courses do, mark the safety steps as critical, and say so in the goal."
+      "improve": "Raise the floor for bearings, belts and seals to 0.4, so that the small task alone is not enough."
     }
   ],
   "coverage": [
@@ -414,34 +430,47 @@
   ],
   "mistakes": [
     {
+      "role": "subject",
+      "place": "labs/conveyor-four#not-tried-1",
+      "what": "A right order of work is stopped with an untrue message. The close look that is wanted is not named in the goal or the message.",
+      "evidence": "Played at independent: lock, press start, meter tests, open, then the new belt or the bearing: stopped as not tried. After start is pressed again, the same stop. After a close look the stop is gone.",
+      "serious": "fix first"
+    },
+    {
+      "role": "subject",
+      "place": "assessments/maintenance-check#not-tried-1",
+      "what": "The same stop is a critical danger in the test, so a learner who did try the start button does not pass.",
+      "evidence": "Played: start pressed and all meter tests done, no close look before the part is changed: critical danger not-tried-1. With a close look anywhere before that, no danger. The goal does say “Look if it is safe to work”.",
+      "serious": "fix first"
+    },
+    {
       "role": "teacher",
-      "place": "assessments/maintenance-check#check-deflect",
-      "what": "A rounded answer of 0.63 is refused, though nobody reads a belt gauge finer than that.",
-      "evidence": "The answer is 0.625. The item only says that it was almost right. The lesson item gap-48 does the same with 0.13.",
+      "place": "labs/conveyor-four#not-tried-1",
+      "what": "Without hints, the lab stops a learner who did press the start button, and says that it was not tried. It means a close look at the conveyor, which the job card does not ask for.",
+      "evidence": "Played in code, independent: glasses, stop, power off, lock, start button (accepted), meter on prover, conveyor and prover, guard open, belt slack, new belt. The alarm not-tried-1 came. After a close look, the lab still wanted all three meter tests again.",
+      "serious": "fix first"
+    },
+    {
+      "role": "teacher",
+      "place": "lessons/belts-and-heat#gap-48",
+      "what": "A rounded answer of 0.13 is refused, though the check now accepts such rounding.",
+      "evidence": "The item answers “Almost. 1/8 is 0.125.” Nobody reads a belt gauge finer than that.",
       "serious": "can wait"
     },
     {
       "role": "tests",
-      "place": "assessments/maintenance-check#check-bearing-task",
-      "what": "The lock and the dead test are not critical, so a learner can pass the final without them.",
-      "evidence": "Played in code: without the lock the task gives 6.7 of 10 points, without lock and test 2.4, and 21.7 of 31 are enough. OSHA 1910.147 asks for the lock and for proof before work.",
-      "serious": "fix first"
-    },
-    {
-      "role": "tests",
-      "place": "assessments/maintenance-check",
-      "what": "Someone can pass without any right answer on plan and record.",
-      "evidence": "6 of 31 points are lost, 25 remain, and 21.7 are enough. The assessment has no `parts`.",
-      "serious": "fix first"
-    },
-    {
-      "role": "tests",
-      "place": "assessments/maintenance-check#check-deflect",
-      "what": "The item asks for all decimals only after a wrong try.",
-      "evidence": "0.63 is refused with a note to write all decimals, but the question does not say so.",
+      "place": "assessments/maintenance-check#check-model-task",
+      "what": "The floor for bearings, belts and seals is reached with the small task alone, so a learner can pass with all 6 questions on it wrong.",
+      "evidence": "The task gives 3 of the 9 points of this part, a share of 0.33, and the floor is 0.3. 25 of 31 points remain, and 21.7 are enough. The large task counts for two skills, so it is in no floor.",
       "serious": "can wait"
     }
   ],
-  "disagreements": [],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1221"]
+  "disagreements": [
+    {
+      "about": "labs/conveyor-four#not-tried-1, third evaluation of 29 December: is the alarm untrue?",
+      "views": ["teacher: yes, the start button was pressed, T4 is 1", "subject: not seen, S1 is 3"],
+      "ended": "The subject expert played it, saw the same, and changed S1 from 3 to 1."
+    }
+  ],
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1294"]
 }

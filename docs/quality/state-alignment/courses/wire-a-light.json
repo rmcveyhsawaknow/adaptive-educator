@@ -1,6 +1,6 @@
 {
   "course": "wire-a-light",
-  "fingerprint": "4a1d808d572e92b6",
+  "fingerprint": "72a8ec8fb99ee85f",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -43,7 +43,7 @@
         },
         {
           "place": "assessments/wiring-check#wire-to-plan",
-          "note": "Corrected: a live board at the end gives 17 of 19 steps with a critical one missing, and a pulled cable is noticed too."
+          "note": "Corrected: the switch in the neutral now gives 17 of 19 steps and holds the check, as the goal says. After a repair it passes. A live board at the end also holds it."
         },
         {
           "place": "media/t-two-lamps.svg",
@@ -159,6 +159,10 @@
         {
           "place": "assessments/wiring-check#check-before-hands",
           "note": "The new question on what must be true before hands go in reaches everybody, and the lesson and all three labs have prepared it."
+        },
+        {
+          "place": "assessments/wiring-check#wire-to-plan",
+          "note": "The goal says before the start that the lamp and the switch have to be connected in the right wire to pass. Played: a switch in the neutral wire fails, and a learner who finds it, locks, tests and repairs still gets all 19 steps."
         }
       ],
       "improve": "Add one item for everybody on the lock of another person."
@@ -333,11 +337,11 @@
     },
     {
       "question": "X3",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "assessments/wiring-check#wire-to-plan",
-          "note": "Played in code: without the lock, the glasses, the dead test or tight screws nobody passes any more, whatever the points. Neither does someone who leaves the breaker on. The goal says so."
+          "note": "Played in code: without the lock, the glasses, the dead test or tight screws nobody passes, whatever the points. Neither does someone who leaves the breaker on. The goal says so."
         },
         {
           "place": "assessments/wiring-check",
@@ -345,18 +349,18 @@
         },
         {
           "place": "assessments/wiring-check#wire-to-plan",
-          "note": "Wiring itself is not needed to pass. With the switch in the neutral wire, 17 of 19 steps count and the learner passes with 97%. With no lamp and no switch on the board it is 92%."
+          "note": "The right wire for the switch and both connections are critical now. With the switch in the neutral wire it is 97% and no pass, and with nothing wired it is no pass either."
         },
         {
           "place": "assessments/wiring-check#check-open-neutral",
-          "note": "Switches and outlets have no floor: both questions wrong and nothing wired is still 83%, a pass."
+          "note": "Switches and outlets have no floor: with both questions wrong and a right task a learner passes with 90%. All four lockout questions wrong is 81% and a pass, because the task reaches that floor."
         },
         {
           "place": "lessons/switch-and-outlet#gfci",
           "note": "GFCI and the outlet screws are taught, but the final does not test them."
         }
       ],
-      "improve": "Mark the choice of the wire and the dead lamp holder with `\"critical\": true`, give switches and outlets a floor, and ask one question each on outlet screws and GFCI."
+      "improve": "Give switches and outlets a floor, and ask one question each on outlet screws and GFCI. Raise the floor for lockout above what the task gives alone."
     }
   ],
   "coverage": [
@@ -486,7 +490,7 @@
       "role": "subject",
       "place": "labs/prove-it-dead#meter-still-works",
       "what": "A new test for zero is asked for, but not a new test of the meter after it.",
-      "evidence": "Played in code, guided and independent: after the meter test the lock comes off and the breaker goes on. Off, lock and a new zero are asked for, and then the lab ends with a score of 0.98. The lesson make-it-dead tests the meter before and after the zero. The other two labs do the same when the breaker goes on and off after the last zero.",
+      "evidence": "Played in code, guided and independent: after the meter test the lock comes off and the breaker goes on. Off, lock and a new zero are asked for, and then the lab ends with a score of 1. The lesson make-it-dead tests the meter before and after the zero. The other two labs do the same when the breaker goes on and off after the last zero.",
       "serious": "can wait"
     },
     {
@@ -495,13 +499,6 @@
       "what": "At the end, a wire can be taken off with no lock on the breaker, and no alarm comes.",
       "evidence": "Played in code: after leave-dead the breaker is off, the board is proved dead and the lock is off. The cable to the lamp can be taken out. Only putting it back raises the alarm for a missing lock. The next message does tell the learner to lock first.",
       "serious": "can wait"
-    },
-    {
-      "role": "tests",
-      "place": "assessments/wiring-check#wire-to-plan",
-      "what": "The final can be passed with the switch in the neutral wire, or with nothing wired at all.",
-      "evidence": "Played in code: with the switch in the neutral only choose-wire and holder-dead are missing, 20.4 of 21 points, 97%, a pass. The goal asks for the switch in the right wire and a dead lamp holder, and the course teaches that the holder stays live otherwise. Without lamp and switch on the board 14 of 19 steps count, and with both questions on switches and outlets wrong too it is 83%, a pass. This skill has no floor.",
-      "serious": "fix first"
     }
   ],
   "disagreements": [
@@ -518,6 +515,6 @@
   ],
   "issues": [
     "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1071",
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226"
+    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1294"
   ]
 }

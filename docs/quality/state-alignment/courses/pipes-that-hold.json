@@ -1,6 +1,6 @@
 {
   "course": "pipes-that-hold",
-  "fingerprint": "f159522bda195da2",
+  "fingerprint": "278b09c7b3c3c024",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -27,11 +27,11 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 1,
+      "rating": 3,
       "evidence": [
         {
           "place": "labs/a-line-that-holds#read-gauge",
-          "note": "Untrue feedback: with the water valve closed, the gauge shows 0 psi, and the step says that the pressure falls, that a joint leaks and that the valve should be closed."
+          "note": "Corrected: with the valve closed, the step now says so and asks to open it and measure again. Played in all three levels, also after the coupling was off and on again."
         },
         {
           "place": "labs/a-line-that-holds#close-valve",
@@ -39,7 +39,7 @@
         },
         {
           "place": "assessments/pipe-check#check-line-task",
-          "note": "Corrected: with the valve open at the end the task gives 14 of 15 steps, and the missing one is critical. A pipe cut again loses its test as well."
+          "note": "Played: a pipe that is too short, or a coupling taken off after the test, leaves the critical test open and holds the check. Closing and opening the valve again passes with 15 of 15."
         },
         {
           "place": "labs/a-line-that-holds#smooth-pipe",
@@ -54,7 +54,7 @@
           "note": "The sums and size facts hold, such as 0.23 and 0.48 square inches, 51.4 psi, and in the check 28, 5.625, 19.625, 5.71 and 52.1."
         }
       ],
-      "improve": "Give the closed valve its own message at the gauge: open the valve, then measure."
+      "improve": "Nothing important."
     },
     {
       "question": "S2",
@@ -153,7 +153,7 @@
     },
     {
       "question": "T3",
-      "rating": 2,
+      "rating": 3,
       "evidence": [
         {
           "place": "lessons/twice-as-wide#try-area",
@@ -164,19 +164,19 @@
           "note": "One end forgotten, both forgotten and taken away are told apart."
         },
         {
-          "place": "labs/a-line-that-holds#open-valve",
-          "note": "A drip now sends the learner to both possible causes, the edge of the long pipe and the depth of both pipes. Played in code."
-        },
-        {
-          "place": "labs/a-line-that-holds#cut-pipe",
-          "note": "A pipe that was cut too short is told at once that it stays too short and that the lab has to start again. Played in code."
-        },
-        {
           "place": "labs/a-line-that-holds#read-gauge",
-          "note": "Measured with the valve closed, the bench shows 0 psi because the valve is closed. The feedback says that a joint leaks and sends the learner to look for a sharp edge."
+          "note": "Played at all three levels. Measured with the valve closed, the learner now reads that no water presses on the pipes, and to open the valve and measure again. After a repair the same words lead to a new test and to the end."
+        },
+        {
+          "place": "labs/a-line-that-holds#open-valve",
+          "note": "A drip sends the learner to both possible causes, the edge of the long pipe and the depth of both pipes."
+        },
+        {
+          "place": "labs/a-line-that-holds#set-cut",
+          "note": "A cut planned with one hidden end only is caught before the pipe is cut, also without Check, with the question how much is hidden at both ends."
         }
       ],
-      "improve": "For a reading with the valve closed, say: Open the valve first. After a cut that is too short, repeat at the next try that a new pipe is needed."
+      "improve": "After a cut that is too short, repeat at the next try that a new pipe is needed."
     },
     {
       "question": "T4",
@@ -196,7 +196,7 @@
         },
         {
           "place": "assessments/pipe-check#t-close",
-          "note": "Played again: a line left under pressure now fails this critical step."
+          "note": "Played again: a line left under pressure fails this critical step, and so does a pipe of the wrong length at the gauge."
         },
         {
           "place": "labs/a-line-that-holds#cut-pipe",
@@ -317,15 +317,15 @@
     },
     {
       "question": "X3",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "assessments/pipe-check#check-line-task",
-          "note": "Played in code: without the glasses, the smooth edge, both pipes at their stop or the closed valve nobody passes any more, whatever the points. The goal says so."
+          "note": "Played in code: without the glasses, the smooth edge, both pipes at their stop or the closed valve nobody passes, whatever the points. The goal says so. Glasses taken off before the 60 psi test cost nothing."
         },
         {
           "place": "assessments/pipe-check#check-line-task",
-          "note": "Its points count for lengths only, but most steps are about joining and testing. With all three questions on lengths wrong and the pipe never measured or cut, 12 of 15 steps still count, and 84% is a pass."
+          "note": "The pressure test is critical now and needs the right length. The uncut pipe is 82% and no pass, and a cut that is 1 inch too short does not pass either."
         },
         {
           "place": "assessments/pipe-check",
@@ -333,10 +333,10 @@
         },
         {
           "place": "assessments/pipe-check#check-model-task",
-          "note": "For pressure, this task on the trap alone reaches the floor. All three questions on pressure and traps can be wrong: 91%, a pass."
+          "note": "The tasks alone still reach two floors. With all three questions on pressure and traps wrong, or all three on lengths, a learner passes with 91%. The pipe still has to be cut right."
         }
       ],
-      "improve": "Mark the cut to the right length with `\"critical\": true`, tag the long task with slope and checking as well so that lengths rests on its questions, and raise the floor for pressure above half."
+      "improve": "Raise the floors for lengths and for pressure above what the tasks give alone, and ask for the glasses until the pressure test is over."
     }
   ],
   "coverage": [
@@ -467,29 +467,7 @@
       "note": "The published Idaho results are for Construction Trades. No results for a plumbing test were found."
     }
   ],
-  "mistakes": [
-    {
-      "role": "subject",
-      "place": "labs/a-line-that-holds#read-gauge",
-      "what": "With the valve closed, the feedback says that a joint leaks and tells the learner to close the valve. It should say to open it.",
-      "evidence": "Played in code, guided and independent, on a sound line. Way 1: close the valve after open-valve, then measure. Way 2: take the coupling off and put it back after close-valve. The lab asks for a new measurement, and the valve is closed. Each time the room says 0 psi because the valve is closed, but the step says that the pressure falls. Opening the valve ends it.",
-      "serious": "fix first"
-    },
-    {
-      "role": "teacher",
-      "place": "labs/a-line-that-holds#read-gauge",
-      "what": "When the learner measures with the water valve closed, the feedback says that the pressure falls and a joint leaks. That is not true.",
-      "evidence": "Played in code, guided and independent, with a good joint: valve closed, gauge used. The bench says 0 psi, as the valve is closed. The feedback says a joint leaks, close the valve, look for a sharp edge. It happens easily when the test has to be repeated after a repair, because the valve is closed then.",
-      "serious": "fix first"
-    },
-    {
-      "role": "tests",
-      "place": "assessments/pipe-check#check-line-task",
-      "what": "A learner can pass while every length is wrong: all three questions on lengths, and the pipe in the task never cut.",
-      "evidence": "Played in code: without measuring, setting and cutting, the uncut pipe of 24 inches still goes on the wall, holds 60 psi and earns 12 of 15 steps. With check-cut, check-rest and check-short wrong as well this is 27 of 32 points, 84%, a pass. The part on lengths has 8 of 13 points against a floor of 20%. A cut that is 1 inch too short gives 86%. The lab asks for the right length at the pressure test, and the task does not.",
-      "serious": "fix first"
-    }
-  ],
+  "mistakes": [],
   "disagreements": [
     {
       "about": "labs/a-line-that-holds#smooth-pipe: how serious is smoothing without glasses?",
@@ -497,8 +475,5 @@
       "ended": "The guide says that an unsafe or missing safety step stops a release. The lead went by that rule."
     }
   ],
-  "issues": [
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1071",
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226"
-  ]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1071"]
 }
