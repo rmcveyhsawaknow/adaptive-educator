@@ -172,6 +172,17 @@ A place is written `<folder>/<file>#<id>`, such as `lessons/same-amount#two-stri
 | `disagreements`         | Both views, and how it ended                                                                                                                      |
 | `issues`                | Links to the issues that were filed                                                                                                               |
 
+## The report
+
+[How our courses fit the standards of each state](state-alignment/report.md) sums up all results and has a page for each state. A script writes it. Run it again after an evaluation, after courses were published, and after a change to the state facts:
+
+```sh
+node scripts/build-coverage.ts
+node scripts/build-state-report.ts
+```
+
+`npm test` fails when the pages do not say what the data says.
+
 ## Results by group
 
 | Group                   | Results                                     | Courses           |

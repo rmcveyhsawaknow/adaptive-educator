@@ -1,0 +1,89 @@
+# Kansas
+
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Kansas. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+
+Department of education: [Kansas State Department of Education](https://www.ksde.gov/home), checked 2026-12-28.
+
+## What our courses cover
+
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 30 published courses. "With all courses" counts the 124 evaluated courses, drafts included, as if they were published.
+
+| Subject        | Grades | Today          | With all courses |
+| -------------- | ------ | -------------- | ---------------- |
+| Math           | K-2    | 0 + 3 of 84    | 19 + 48 of 84    |
+| Math           | 3-5    | 12 + 20 of 109 | 57 + 51 of 109   |
+| Math           | 6-8    | 3 + 7 of 133   | 58 + 57 of 133   |
+| Math           | 9-12   | 1 + 4 of 201   | 23 + 82 of 201   |
+| English        | K-2    | 0 + 0 of 293   | 24 + 80 of 293   |
+| English        | 3-5    | 1 + 8 of 321   | 40 + 127 of 321  |
+| English        | 6-8    | 2 + 7 of 276   | 70 + 99 of 276   |
+| English        | 9-12   | 0 + 0 of 172   | 5 + 46 of 172    |
+| Science        | K-2    | 0 + 1 of 33    | 0 + 9 of 33      |
+| Science        | 3-5    | 4 + 13 of 45   | 22 + 22 of 45    |
+| Science        | 6-8    | 6 + 23 of 59   | 19 + 34 of 59    |
+| Science        | 9-12   | 9 + 21 of 71   | 10 + 37 of 71    |
+| Social studies | K-2    | 0 + 0 of 5     | 0 + 1 of 5       |
+| Social studies | 3-5    | 0 + 0 of 25    | 0 + 2 of 25      |
+| Social studies | 6-8    | 0 + 0 of 100   | 0 + 14 of 100    |
+| Social studies | 9-12   | 0 + 3 of 175   | 2 + 5 of 175     |
+
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 3 of our courses with tests or program standards of Kansas. What they found stands in the result of each course.
+
+## Standards
+
+| Subject                        | Document                                                                                                                                                                                                                                                | Checked    |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Math                           | [Kansas Mathematics Standards, Grades K-12](https://www.ksde.gov/student-success/resources-by-subject-area/mathematics/mathematics-standards). Kindergarten to grade 12. Adopted in 2017. A code looks like this: 1.OA.1                                | 2026-12-28 |
+| English                        | [2023 Kansas Standards for English Language Arts](https://www.ksde.gov/student-success/resources-by-subject-area/english-language-arts/english-language-arts-standards). Kindergarten to grade 12. A code looks like this: RF.1.1                       | 2026-12-28 |
+| Science                        | [Kansas Science Standards (Next Generation Science Standards)](https://www.ksde.gov/student-success/resources-by-subject-area/science/science-standards). Kindergarten to grade 12. The same as: ngss. Adopted in 2013. A code looks like this: 4-PS3-1 | 2026-12-28 |
+| Social studies                 | [Kansas History, Government, and Social Studies Standards](https://www.ksde.gov/student-success/resources-by-subject-area/history-government-and-social-studies/hgss-standards). Kindergarten to grade 12. A code looks like this: 1.1                  | 2026-12-28 |
+| Arts                           | [Kansas curricular standards for dance, media arts, music, theatre and visual arts](https://www.ksde.gov/student-success/resources-by-subject-area/fine-arts). A code looks like this: Cr1.1.4                                                          | 2026-12-28 |
+| Computing                      | [Kansas Computer Science Model Standards, Grades P-12](https://www.ksde.gov/student-success/resources-by-subject-area/computer-science). Kindergarten to grade 12. Adopted in 2019. A code looks like this: 3.CS.D.01                                   | 2026-12-28 |
+| Career and technical education | [Career Ready Practices and CTE Course Competencies](https://www.ksde.gov/student-success/cte/course-competencies-and-indicators).                                                                                                                      | 2026-12-28 |
+
+## Tests
+
+| Test                                                                                                                                                                                                                    | Who takes it                                | School year | Checked    |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | ----------- | ---------- |
+| [Kansas Assessment Program, English Language Arts](https://www.ksde.gov/student-success/assessments/kansas-assessment-program)                                                                                          | English: grades 3 to 8 and 10               | 2026-27     | 2026-12-28 |
+| [Kansas Assessment Program, Mathematics](https://www.ksde.gov/student-success/assessments/kansas-assessment-program)                                                                                                    | Math: grades 3 to 8 and 10                  | 2026-27     | 2026-12-28 |
+| [Kansas Assessment Program, Science](https://www.ksde.gov/student-success/assessments/kansas-assessment-program)                                                                                                        | Science: grades 5, 8 and 11                 | 2026-27     | 2026-12-28 |
+| [History, Government, and Social Studies Classroom-Based Assessment](https://www.ksde.gov/student-success/resources-by-subject-area/history-government-and-social-studies/hgss-classroom-based-assessment)              | Social studies: grades 4 and 7              | 2026-27     | 2026-12-28 |
+| [History, Government, and Social Studies Classroom-Based Assessment, high school](https://www.ksde.gov/student-success/resources-by-subject-area/history-government-and-social-studies/hgss-classroom-based-assessment) | Social studies: once, in grade 10, 11 or 12 | 2026-27     | 2026-12-28 |
+
+## Diploma
+
+### Kansas graduation requirements, class of 2028 and beyond
+
+Read on [the state’s page](https://www.ksde.gov/docs/default-source/csas/graduation-requirements-fact-sheet---class-of-2028-and-beyond.pdf?Status=Master&sfvrsn=fee11b5f_16), 2026-12-28. First class: 2028. Total: 21 credits. No test has to be passed. No test has to be passed. A score of level 3 or 4 in a state test can count as one of the two achievements described below.
+
+| Subject                                                    | Amount in credits | Note                                                                                                             |
+| ---------------------------------------------------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------- |
+| English                                                    | 4                 | At least half a credit is in communications.                                                                     |
+| Social studies                                             | 3                 | World history, United States history, United States government with the Constitution, economics and geography.   |
+| Science                                                    | 3                 | Physical, biological, and earth and space science, with at least one laboratory credit.                          |
+| Math                                                       | 3                 | With algebra and geometry.                                                                                       |
+| Health and physical education                              | 1                 | Half a credit of physical education and half a credit of health.                                                 |
+| Arts                                                       | 1                 | Art, music, dance, theatre, forensics (competitive speech) or a similar course.                                  |
+| Personal finance                                           | 0.5               |                                                                                                                  |
+| Math, Science, Computing or Career and technical education | 1                 | An advanced course in science, technology, engineering or mathematics. The district decides which courses count. |
+| Courses the student chooses                                | 4.5               |                                                                                                                  |
+
+- At least two achievements from a state list, called postsecondary assets. Examples are 9 college credit hours, an industry certification, 40 hours of community service or an ACT score of 21.
+- Local boards may ask for more than the state minimum.
+
+### Kansas graduation requirements, classes of 2025 to 2027
+
+Read on [the state’s page](https://www.ksde.gov/docs/default-source/csas/graduation-requirements-fact-sheet-before-class-of-2028.pdf?Status=Master&sfvrsn=85cfcd2a_5), 2026-12-28. Total: 21 credits. No test has to be passed. No test has to be passed.
+
+| Subject                       | Amount in credits | Note                                                                                                           |
+| ----------------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------- |
+| English                       | 4                 | A principal may replace up to one credit with another subject.                                                 |
+| Social studies                | 3                 | World history, United States history, United States government with the Constitution, economics and geography. |
+| Science                       | 3                 | Physical, biological, and earth and space science, with at least one laboratory credit.                        |
+| Math                          | 3                 | With algebra and geometry.                                                                                     |
+| Health and physical education | 1                 | Physical education that includes health.                                                                       |
+| Arts                          | 1                 | Art, music, dance, theatre, forensics (competitive speech) or a similar course.                                |
+| Courses the student chooses   | 6                 |                                                                                                                |
+
+- Local boards may ask for more than the state minimum.

@@ -1,17 +1,18 @@
 # What the evaluation of the trades courses found
 
-The 16 trades and workshop courses that had passed the content review, evaluated in December 2026 by the rules of [the guide](../state-alignment.md) (#355). **The reviewers are AI agents working in a role, not licensed teachers, tradespeople or state officials.** 8 of the courses are published, and the others are drafts. "Plan the job" is among [the courses for grades 6 to 8](6-8.md). Six more courses (#710, #711, #713 to #716) still wait for their safety sign-off and are not in here.
+The 16 trades and workshop courses that had passed the content review, evaluated in December 2026 by the rules of [the guide](../state-alignment.md) (#355). **The reviewers are AI agents working in a role, not licensed teachers, tradespeople or state officials.** 8 of the courses are published, and the others are drafts. All 16 were corrected after their first result and evaluated again. "Plan the job" is among [the courses for grades 6 to 8](6-8.md). Six more courses (#710, #711, #713 to #716) still wait for their safety sign-off and are not in here.
 
 ## In short
 
 - The courses explain well. 13 of 16 have a sound order of ideas without a weak spot, and no course is weak in it.
-- **Seven courses have a mistake that stops a release, and three of them are published:** "Find the fault", "Wire a light" and "Plan and wire a room". Mostly a lab passes although a safety step is missing or was taken back, such as a lock that is off the breaker again. The points are in [#1069](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1069) and come before all others.
-- In every course at least one statement, answer or lab is wrong. In 15 a lab refuses a right move or accepts a wrong result.
-- In every course a learner can pass the final check with every question on at least one skill wrong. In some of them that is a safety skill.
-- The courses name few coded standards, 10 of 27 lines of coverage are full. They teach more than they name: the reviewers found 69 further links to shared standards.
-- Next to the career and technical programs of four states the courses are introductions. Of 348 topics they cover 42 in full, 179 in part and 127 not at all. What no course teaches is listed in [#1071](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1071).
+- No course has a mistake that stops a release. The first round found seven, mostly labs that passed although a safety step was missing or was taken back. All are fixed.
+- **In seven final checks a learner can still pass without the key safety step of the practical task,** such as the lock on the breaker, the helmet, the safety glasses or the cut-off: "Your first weld", "Weld a square frame", "Wire a light", "Plan and wire a room", "Pipes that hold", "Heat and cool a room" and "Heating and cooling systems". The lessons and labs teach these steps, but the check does not insist on them.
+- In 14 courses at least one statement, answer or lab is still wrong. In ten a lab refuses a right move or accepts a wrong result. In the first round it was 16 and 15.
+- In 12 courses nobody can pass the final check with every question on one skill wrong. In the first round that was so in none.
+- The courses name few coded standards, 10 of 23 lines of coverage are full. They teach more than they name: the reviewers found 71 further links to shared standards.
+- Next to the career and technical programs of four states the courses are introductions. Of 348 topics they cover 39 in full, 182 in part and 127 not at all. What no course teaches is listed in [#1071](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1071).
 
-All other points are in [#1070](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1070).
+What is left to fix is in [#1165](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1165), the key safety steps first.
 
 ## Ratings
 
@@ -19,22 +20,22 @@ All other points are in [#1070](https://github.com/rmcveyhsawaknow/adaptive-educ
 
 | Course                                                                  | S1  | S2  | S3  | S4  | T1  | T2  | T3  | T4  | T5  | C1  | C2  | X1  | X2  | X3  | Fully covered |
 | ----------------------------------------------------------------------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ------------- |
-| [workshop-start](courses/workshop-start.json)                           | 1   | 3   | 2   | 2   | 3   | 2   | 2   | 1   | 3   | 2   | 3   | 1   | 1   | 1   | 0 of 1        |
-| [measure-and-build](courses/measure-and-build.json)                     | 1   | 3   | 1   | 2   | 2   | 2   | 1   | 1   | 2   | 1   | 3   | 2   | 1   | 1   | 0 of 1        |
-| [draw-it](courses/draw-it.json)                                         | 1   | 3   | 3   | 3   | 3   | 2   | 2   | 1   | 2   | 3   | 3   | 3   | 1   | 1   | 1 of 1        |
-| [cut-drill-join](courses/cut-drill-join.json)                           | 1   | 3   | 2   | 2   | 3   | 2   | 2   | 1   | 2   | 2   | 2   | 2   | 1   | 1   | 1 of 2        |
-| [gears-and-machines](courses/gears-and-machines.json)                   | 1   | 3   | 2   | 3   | 3   | 2   | 2   | 1   | 2   | 3   | 3   | 2   | 1   | 1   | 1 of 1        |
-| [measure-to-a-thousandth](courses/measure-to-a-thousandth.json)         | 1   | 2   | 1   | 2   | 3   | 2   | 3   | 1   | 2   | 3   | 3   | 2   | 2   | 1   | 1 of 1        |
-| [look-after-a-car](courses/look-after-a-car.json)                       | 1   | 3   | 2   | 3   | 2   | 2   | 2   | 1   | 2   | 2   | 3   | 2   | 2   | 1   | 0 of 1        |
-| [find-the-fault](courses/find-the-fault.json)                           | 1   | 2   | 2   | 2   | 2   | 3   | 3   | 2   | 2   | 3   | 3   | 2   | 2   | 1   | 1 of 1        |
-| [first-weld](courses/first-weld.json)                                   | 1   | 2   | 2   | 2   | 3   | 2   | 2   | 1   | 2   | 2   | 3   | 2   | 2   | 1   | 0 of 1        |
+| [workshop-start](courses/workshop-start.json)                           | 2   | 3   | 2   | 3   | 3   | 2   | 2   | 2   | 3   | 2   | 3   | 1   | 1   | 2   | 0 of 1        |
+| [measure-and-build](courses/measure-and-build.json)                     | 1   | 3   | 1   | 2   | 2   | 2   | 1   | 1   | 2   | 1   | 3   | 2   | 1   | 2   | 0 of 1        |
+| [draw-it](courses/draw-it.json)                                         | 1   | 3   | 3   | 3   | 3   | 2   | 2   | 1   | 2   | 3   | 3   | 3   | 2   | 2   | 1 of 1        |
+| [cut-drill-join](courses/cut-drill-join.json)                           | 1   | 3   | 2   | 3   | 3   | 2   | 2   | 1   | 2   | 2   | 2   | 2   | 2   | 2   | 1 of 2        |
+| [gears-and-machines](courses/gears-and-machines.json)                   | 1   | 3   | 2   | 3   | 3   | 2   | 3   | 1   | 2   | 3   | 3   | 2   | 2   | 2   | 1 of 1        |
+| [measure-to-a-thousandth](courses/measure-to-a-thousandth.json)         | 1   | 2   | 1   | 2   | 3   | 2   | 3   | 1   | 2   | 3   | 3   | 2   | 2   | 2   | 1 of 1        |
+| [look-after-a-car](courses/look-after-a-car.json)                       | 1   | 3   | 2   | 3   | 2   | 2   | 2   | 1   | 2   | 2   | 3   | 2   | 2   | 2   | 0 of 1        |
+| [find-the-fault](courses/find-the-fault.json)                           | 3   | 2   | 2   | 2   | 3   | 3   | 3   | 3   | 2   | 3   | 3   | 2   | 2   | 2   | 1 of 1        |
+| [first-weld](courses/first-weld.json)                                   | 1   | 2   | 2   | 2   | 3   | 2   | 2   | 1   | 2   | 2   | 3   | 2   | 2   | 2   | 0 of 1        |
 | [weld-a-square-frame](courses/weld-a-square-frame.json)                 | 1   | 3   | 2   | 3   | 2   | 2   | 2   | 1   | 2   | 2   | 3   | 2   | 2   | 1   | 0 of 1        |
-| [wire-a-light](courses/wire-a-light.json)                               | 1   | 3   | 3   | 3   | 3   | 2   | 2   | 1   | 2   | 3   | 3   | 2   | 2   | 1   | 1 of 1        |
-| [plan-and-wire-a-room](courses/plan-and-wire-a-room.json)               | 1   | 3   | 2   | 2   | 2   | 3   | 2   | 1   | 2   | 3   | 2   | 2   | 2   | 1   | 2 of 2        |
-| [frame-a-wall](courses/frame-a-wall.json)                               | 1   | 3   | 2   | 2   | 3   | 2   | 3   | 1   | 3   | 1   | 2   | 2   | 1   | 1   | 2 of 8        |
-| [pipes-that-hold](courses/pipes-that-hold.json)                         | 1   | 3   | 2   | 2   | 3   | 2   | 2   | 1   | 3   | 2   | 2   | 2   | 1   | 1   | 0 of 2        |
-| [heat-and-cool-a-room](courses/heat-and-cool-a-room.json)               | 1   | 3   | 2   | 2   | 3   | 2   | 3   | 1   | 3   | 1   | 2   | 2   | 1   | 1   | 0 of 2        |
-| [heating-and-cooling-systems](courses/heating-and-cooling-systems.json) | 1   | 3   | 2   | 1   | 2   | 2   | 2   | 1   | 2   | 1   | 3   | 2   | 1   | 1   | 0 of 1        |
+| [wire-a-light](courses/wire-a-light.json)                               | 1   | 3   | 3   | 3   | 3   | 2   | 2   | 2   | 2   | 3   | 3   | 2   | 1   | 1   | 1 of 1        |
+| [plan-and-wire-a-room](courses/plan-and-wire-a-room.json)               | 1   | 3   | 2   | 3   | 2   | 3   | 2   | 2   | 2   | 3   | 2   | 2   | 1   | 1   | 2 of 2        |
+| [frame-a-wall](courses/frame-a-wall.json)                               | 1   | 3   | 2   | 2   | 3   | 2   | 2   | 2   | 3   | 2   | 2   | 2   | 2   | 2   | 2 of 5        |
+| [pipes-that-hold](courses/pipes-that-hold.json)                         | 1   | 3   | 2   | 2   | 3   | 2   | 3   | 1   | 3   | 2   | 2   | 2   | 1   | 2   | 0 of 2        |
+| [heat-and-cool-a-room](courses/heat-and-cool-a-room.json)               | 1   | 3   | 2   | 2   | 3   | 2   | 3   | 1   | 3   | 1   | 2   | 2   | 2   | 2   | 0 of 1        |
+| [heating-and-cooling-systems](courses/heating-and-cooling-systems.json) | 1   | 3   | 2   | 1   | 2   | 2   | 2   | 2   | 2   | 1   | 3   | 2   | 1   | 1   | 0 of 1        |
 
 A 1 for `S1` means that at least one statement, answer or lab is wrong. It does not mean that most of the course is.
 
@@ -65,13 +66,13 @@ Most states have no academic test for a trade. They publish standards for career
 | Welding, electrical work             | California | [Residential and Commercial Construction, electrical part](https://www.cde.ca.gov/ci/ct/sf/documents/buildingconstruct.pdf)                                                                                                                                         | 2       | 5       | 4           |
 | Building, pipes, heating and cooling | Texas      | [Carpentry: Construction Technology I](https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127d.pdf)                                                                                                                                    | 1       | 5       | 6           |
 | Building, pipes, heating and cooling | Idaho      | [Carpentry: Construction Trades](https://cte.idaho.gov/wp-content/uploads/2026/07/fy26-ps-pq-ti-standards-construction-trades-format.pdf)                                                                                                                           | 2       | 5       | 6           |
-| Building, pipes, heating and cooling | Ohio       | [Carpentry: Structural Systems](https://education.ohio.gov/getattachment/Topics/Career-Tech/Career-Fields/Construction-Technologies-Career-Field/2019-Construction-Technologies-Career-Field-Technical-Content-Standards.pdf.aspx?lang=en-US)                       | 4       | 4       | 4           |
+| Building, pipes, heating and cooling | Ohio       | [Carpentry: Structural Systems](https://education.ohio.gov/getattachment/Topics/Career-Tech/Career-Fields/Construction-Technologies-Career-Field/2019-Construction-Technologies-Career-Field-Technical-Content-Standards.pdf.aspx?lang=en-US)                       | 3       | 5       | 4           |
 | Building, pipes, heating and cooling | Texas      | [Plumbing I and II](https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127d.pdf)                                                                                                                                                       | 2       | 7       | 6           |
 | Building, pipes, heating and cooling | Idaho      | [Plumbing](https://cte.idaho.gov/wp-content/uploads/2026/07/fy22-ps-pq-ti-standards-program-plumbing.pdf)                                                                                                                                                           | 1       | 9       | 3           |
 | Building, pipes, heating and cooling | Ohio       | [Pipefitting and Plumbing](https://education.ohio.gov/getattachment/Topics/Career-Tech/Career-Fields/Construction-Technologies-Career-Field/2019-Construction-Technologies-Career-Field-Technical-Content-Standards.pdf.aspx?lang=en-US)                            | 5       | 4       | 5           |
-| Building, pipes, heating and cooling | Texas      | [HVAC and Sheet Metal I and II](https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127d.pdf)                                                                                                                                           | 6       | 6       | 2           |
+| Building, pipes, heating and cooling | Texas      | [HVAC and Sheet Metal I and II](https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127d.pdf)                                                                                                                                           | 5       | 7       | 2           |
 | Building, pipes, heating and cooling | Idaho      | [HVAC](https://cte.idaho.gov/wp-content/uploads/2026/07/fy22-ps-pq-ti-standards-program-hvac.pdf)                                                                                                                                                                   | 4       | 3       | 5           |
-| Building, pipes, heating and cooling | Ohio       | [HVAC Refrigeration, and Heating and Cooling Systems](https://education.ohio.gov/getattachment/Topics/Career-Tech/Career-Fields/Construction-Technologies-Career-Field/2019-Construction-Technologies-Career-Field-Technical-Content-Standards.pdf.aspx?lang=en-US) | 7       | 2       | 3           |
+| Building, pipes, heating and cooling | Ohio       | [HVAC Refrigeration, and Heating and Cooling Systems](https://education.ohio.gov/getattachment/Topics/Career-Tech/Career-Fields/Construction-Technologies-Career-Field/2019-Construction-Technologies-Career-Field-Technical-Content-Standards.pdf.aspx?lang=en-US) | 6       | 3       | 3           |
 
 ## How far to trust this
 
@@ -80,5 +81,5 @@ Most states have no academic test for a trade. They publish standards for career
 - NCCER, AWS, ASE, NIMS and the electrical and building codes were not opened. Nothing here says that a course meets them.
 - Four states were read for careers, because their documents opened. Other states may ask for other things.
 - One reviewer chose the topics of each program. Another reader would cut them differently.
-- After the review, the rooms were changed so that points on a drawing are checked again at the end (#1040). "Draw it so others can build it" was judged again with that change. The others have no such drawings.
-- A change to a course makes its result out of date. The fixes above will do that, so those courses need a new evaluation before the report (#356).
+- The corrected courses were judged by new reviewers. Each saw the first result of the same role and every change since then, and read in full what had changed.
+- A change to a course makes its result out of date. The points left in [#1165](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1165) will do that once more.
