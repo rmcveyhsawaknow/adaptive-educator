@@ -1,0 +1,908 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "hall-check",
+  "minutes": 35,
+  "title": "Show what you can do",
+  "summary": "Twenty-five questions about lasting questions, views, sources, limits and causes.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "variant": "we-the-people",
+    "bay": "after"
+  },
+  "parts": [
+    {
+      "id": "questions",
+      "title": "Lasting questions",
+      "domains": ["social-studies.history.lasting-questions"],
+      "floor": 0.15
+    },
+    {
+      "id": "views",
+      "title": "Why they saw it so",
+      "domains": ["social-studies.history.why-they-saw-it"],
+      "floor": 0.15
+    },
+    {
+      "id": "weigh",
+      "title": "Choose and weigh sources",
+      "domains": ["social-studies.history.weigh-old-sources"],
+      "floor": 0.15
+    },
+    {
+      "id": "limits",
+      "title": "The limits of evidence",
+      "domains": ["social-studies.history.limits-of-evidence"],
+      "floor": 0.15
+    },
+    {
+      "id": "causes",
+      "title": "Many causes, many effects",
+      "domains": ["social-studies.history.tangled-causes"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "check-land-question",
+      "type": "choice",
+      "skills": ["social-studies.history.lasting-questions"],
+      "prompt": "A class asks: “Who may decide what a piece of land is used for?” Why is this a lasting question?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has one short answer.",
+          "feedback": "Then it would not last."
+        },
+        {
+          "id": "b",
+          "text": "People argue about it in many times and places."
+        },
+        {
+          "id": "c",
+          "text": "It was asked for the first time in the year 1742.",
+          "feedback": "The first time does not matter here."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Could it be asked in your town today?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Lasting questions come up again and again, and no single date can answer them.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-nurses",
+      "type": "choice",
+      "skills": ["social-studies.history.lasting-questions"],
+      "prompt": "In a made-up town, the nurses went on strike in 1920. For 80 years, no book named it. Today, a museum shows it. What is the most likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The strike has become longer since then.",
+          "feedback": "It is over."
+        },
+        {
+          "id": "b",
+          "text": "All other events have been forgotten.",
+          "feedback": "They have not."
+        },
+        {
+          "id": "c",
+          "text": "People now ask about the work of women."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do people ask today that few asked in 1920?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With new questions, other acts become significant.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-turn",
+      "type": "choice",
+      "skills": ["social-studies.history.lasting-questions"],
+      "prompt": "Turn this into a lasting question: “Why did Mississippi defend slavery in its declaration of 1861?”",
+      "options": [
+        {
+          "id": "a",
+          "text": "How do people defend a wrong from which they gain?"
+        },
+        {
+          "id": "b",
+          "text": "How long was the declaration of 1861?",
+          "feedback": "You can count its lines."
+        },
+        {
+          "id": "c",
+          "text": "Who carried the declaration of Mississippi to the printer?",
+          "feedback": "This has one answer, for one day."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Take away the place and the year. What is left?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The question fits 1861, and it fits other wrongs in other times.",
+      "difficulty": 2.0,
+      "sources": ["mississippi"]
+    },
+    {
+      "id": "check-freeman-fact",
+      "type": "choice",
+      "skills": ["social-studies.history.lasting-questions"],
+      "prompt": "A visitor says: “Elizabeth Freeman’s case was only about one woman.” Which fact answers this best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Her case was heard in 1781.",
+          "feedback": "A date shows no effect on others."
+        },
+        {
+          "id": "b",
+          "text": "She had been enslaved for nearly thirty years.",
+          "feedback": "This is about her own life."
+        },
+        {
+          "id": "c",
+          "text": "In 1790, no one in the state was counted as enslaved."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which fact is about everyone in the state?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Her case and others like it helped to end slavery in the whole state.",
+      "difficulty": 2.45,
+      "sources": ["mass-guide"]
+    },
+    {
+      "id": "check-titles",
+      "type": "choice",
+      "skills": ["social-studies.history.lasting-questions"],
+      "prompt": "A museum changes the title of a room from “Lincoln frees the slaves” to “How people won their freedom.” What does the new title do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It says that Lincoln did nothing at all to end slavery.",
+          "feedback": "He can still be a part of the room."
+        },
+        {
+          "id": "b",
+          "text": "It makes room for the acts of those who were enslaved."
+        },
+        {
+          "id": "c",
+          "text": "It changes what happened in 1863.",
+          "feedback": "A title can’t change the past."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who does something in the old title, and who in the new one?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The old title has one person who acts, and others who only receive. The new one asks about many.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-factory",
+      "type": "choice",
+      "skills": ["social-studies.history.why-they-saw-it"],
+      "prompt": "A made-up town gets a factory in 1905. A shop owner cheers. A fisher downstream writes an angry letter. What explains the two views best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only one of them can read.",
+          "feedback": "Both may be able to."
+        },
+        {
+          "id": "b",
+          "text": "They talk about two factories in two different towns.",
+          "feedback": "It is the same one."
+        },
+        {
+          "id": "c",
+          "text": "One gains by it, and the other may lose the fish."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does each of them live from?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What is at stake for someone shapes what they see.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-officer",
+      "type": "choice",
+      "skills": ["social-studies.history.why-they-saw-it"],
+      "prompt": "Read the table with the letter and the memoir of a made-up officer. What explains the difference best?",
+      "image": {
+        "src": "media/river-battle.svg",
+        "alt": "Made-up table on one officer. Letter to his wife, that night in 1863: “We ran.” Memoir for the public, in 1890: “We held on.”"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "On that night, he had not yet understood what had happened.",
+          "feedback": "He was there and wrote it down that night."
+        },
+        {
+          "id": "b",
+          "text": "In 1890, he wrote for the public and for his name."
+        },
+        {
+          "id": "c",
+          "text": "In 1890, another battle took place.",
+          "feedback": "He writes about the same battle."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "To whom does he speak each time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "To his wife, he could tell the truth. The book was to show him as a brave man.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-all-people",
+      "type": "choice",
+      "skills": ["social-studies.history.why-they-saw-it"],
+      "prompt": "Someone says: “In the 1770s, *everybody* thought that slavery was right.” Which source speaks most clearly against this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the petition of 1777 by eight Black men"
+        },
+        {
+          "id": "b",
+          "text": "the law of Virginia of 1662",
+          "feedback": "It is older, and it supports slavery."
+        },
+        {
+          "id": "c",
+          "text": "the price list of a trader in Boston from 1775",
+          "feedback": "It shows that the trade went on."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Whom does the word “everybody” leave out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Everybody” left out the very people who were enslaved, and those who stood with them.",
+      "difficulty": 2.0,
+      "sources": ["petition"]
+    },
+    {
+      "id": "check-adams-view",
+      "type": "choice",
+      "skills": ["social-studies.history.why-they-saw-it"],
+      "prompt": "John Adams fought for the rights of men against a king, but he laughed when his wife asked for limits to the power of husbands. What explains this best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He had not read her letter.",
+          "feedback": "He answered it."
+        },
+        {
+          "id": "b",
+          "text": "He did not believe in any rights at all.",
+          "feedback": "He risked much for them."
+        },
+        {
+          "id": "c",
+          "text": "He grew up in a world in which the rule of men seemed natural."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did most men of his time take for granted?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People can fight one unfair rule and not even see another one, because they have learned to take it for granted.",
+      "difficulty": 2.45,
+      "sources": ["abigail", "john"]
+    },
+    {
+      "id": "check-views-time",
+      "type": "match",
+      "skills": ["social-studies.history.why-they-saw-it"],
+      "prompt": "A dam was built in a made-up valley in 1930. Match each view with the time and group from which it most likely comes.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "“At last, we will have electric light!”",
+          "right": "a farm family, 1930"
+        },
+        {
+          "id": "p2",
+          "left": "“They flooded the graves of our parents.”",
+          "right": "people who had to move away, 1931"
+        },
+        {
+          "id": "p3",
+          "left": "“How could they build it without a way for the fish?”",
+          "right": "students who study rivers, 2020"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which view comes from today’s questions about nature?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The needs of the group and the questions of the time shape each view.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-children",
+      "type": "choice",
+      "skills": ["social-studies.history.weigh-old-sources"],
+      "prompt": "You ask what children on farms ate in 1850. Which source would help you most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the notebook of a farm cook from 1850"
+        },
+        {
+          "id": "b",
+          "text": "a novel about a farm from 1950",
+          "feedback": "It was written a hundred years later."
+        },
+        {
+          "id": "c",
+          "text": "a law about the taxes on farms from 1850",
+          "feedback": "It does not tell about meals."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one is about meals *and* from that time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It comes from the right time and place, and it is about food.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-ship",
+      "type": "multi",
+      "skills": ["social-studies.history.weigh-old-sources"],
+      "prompt": "You read a report about a shipwreck of 1840. Which facts make it a *stronger* source for what happened? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is very exciting to read.",
+          "feedback": "Excitement is not evidence."
+        },
+        {
+          "id": "b",
+          "text": "The writer was on the ship."
+        },
+        {
+          "id": "c",
+          "text": "It was written on the next day."
+        },
+        {
+          "id": "d",
+          "text": "It is the longest report of all.",
+          "feedback": "Length says little."
+        },
+        {
+          "id": "e",
+          "text": "A report from another ship says the same."
+        }
+      ],
+      "answers": ["b", "c", "e"],
+      "hints": [
+        {
+          "text": "Ask who, when, and whether others agree.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Being there, writing soon and being backed up by others all help.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-enslaver",
+      "type": "choice",
+      "skills": ["social-studies.history.weigh-old-sources"],
+      "prompt": "In a made-up letter to a newspaper of 1840, a man who holds people in slavery writes: “My workers are happy.” For which question is this a *good* source?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How did the enslaved people feel?",
+          "feedback": "He had a reason not to tell this."
+        },
+        {
+          "id": "b",
+          "text": "How did slaveholders defend slavery?"
+        },
+        {
+          "id": "c",
+          "text": "How many people were enslaved in 1840?",
+          "feedback": "He gives no number."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the letter show about the writer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "No source is simply good or bad. It depends on what you ask.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-one-root",
+      "type": "choice",
+      "skills": ["social-studies.history.weigh-old-sources"],
+      "prompt": "Three books say that a made-up fire was caused by a lamp. All three name the same newspaper as their only source. How many sources speak for the lamp?",
+      "options": [
+        {
+          "id": "a",
+          "text": "in truth, only one"
+        },
+        {
+          "id": "b",
+          "text": "three, because there are three books",
+          "feedback": "They all lean on the same paper."
+        },
+        {
+          "id": "c",
+          "text": "none, because newspapers are always wrong",
+          "feedback": "A newspaper can be right."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where did each book get this from?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Sources back each other up only if they do not depend on each other.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-expert-use",
+      "type": "choice",
+      "skills": ["social-studies.history.weigh-old-sources"],
+      "prompt": "Two experts have studied a made-up diary for years. Both use it for the weather and for prices. Neither uses it for what the writer’s enemies said. What do you learn from this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The diary is false from the first page to the last.",
+          "feedback": "They do use parts of it."
+        },
+        {
+          "id": "b",
+          "text": "The experts have not read all of it.",
+          "feedback": "They have studied it for years."
+        },
+        {
+          "id": "c",
+          "text": "It is trusted for some questions, but not for others."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What could make the writer unfair to enemies?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "How experts use a source shows what it is good for.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-grave",
+      "type": "choice",
+      "skills": ["social-studies.history.limits-of-evidence"],
+      "prompt": "In a grave without any writing lies a woman with a fine blue bead. What can the grave *not* tell?",
+      "options": [
+        {
+          "id": "a",
+          "text": "that someone laid the bead there",
+          "feedback": "The bead did not walk there."
+        },
+        {
+          "id": "b",
+          "text": "that the bead was blue",
+          "feedback": "You can see it."
+        },
+        {
+          "id": "c",
+          "text": "what her friends called her"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "For which answer would you need words?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without writing, a name is lost.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-one-side",
+      "type": "choice",
+      "skills": ["social-studies.history.limits-of-evidence"],
+      "prompt": "Two groups met in 1750 to talk about a border. Only the notes of one group are left. What is the limit of these notes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They may leave out or twist what the others said."
+        },
+        {
+          "id": "b",
+          "text": "They can’t tell on which day the group met.",
+          "feedback": "They may well tell this."
+        },
+        {
+          "id": "c",
+          "text": "They are useless, because they are from one side.",
+          "feedback": "They still tell what this side heard and wanted."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Whose words might be missing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is like the speech of Canasatego: we read it through the hands of the other side.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-same-lists",
+      "type": "choice",
+      "skills": ["social-studies.history.limits-of-evidence"],
+      "prompt": "Two historians use the same farm lists of 1860. One writes that the farms did well. The other one writes that they were close to ruin. What should you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take the middle between the two of them.",
+          "feedback": "The middle may be wrong, too."
+        },
+        {
+          "id": "b",
+          "text": "Look at how each one read the lists."
+        },
+        {
+          "id": "c",
+          "text": "Believe the one who wrote first.",
+          "feedback": "Being first does not make it right."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "If the lists are the same, where does the difference come from?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The source is the same, so the difference must lie in what each one counted, and in what they made of it.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-letters-left",
+      "type": "choice",
+      "skills": ["social-studies.history.limits-of-evidence"],
+      "prompt": "A made-up regiment wrote 1,000 letters. 300 are left, and 280 of these are by officers. Which claim can they carry best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Most soldiers of the regiment were officers.",
+          "feedback": "Only most of the *kept* letters are by officers."
+        },
+        {
+          "id": "b",
+          "text": "The common soldiers had nothing to say.",
+          "feedback": "Their letters may be lost."
+        },
+        {
+          "id": "c",
+          "text": "They tell us much about what officers wrote."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Whose letters are missing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What is left is not always a fair sample. Families of officers may have kept more letters.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-old-history",
+      "type": "choice",
+      "skills": ["social-studies.history.limits-of-evidence"],
+      "prompt": "A history of 1910 says that a made-up mill had no Black workers. In 1990, pay lists turn up that name forty. Was the writer of 1910 a liar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, because the sentence is wrong.",
+          "feedback": "Someone can be wrong without lying."
+        },
+        {
+          "id": "b",
+          "text": "We can’t tell. The writer may not have known the lists."
+        },
+        {
+          "id": "c",
+          "text": "No, because no one who wrote a history in 1910 could make a mistake.",
+          "feedback": "People could make mistakes then, too."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What would you have to know to call it a lie?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The history has to be corrected. Whether the writer knew better is another question, and it needs evidence of its own.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-gin-task",
+      "type": "task",
+      "skills": ["social-studies.history.tangled-causes"],
+      "prompt": "Show what the gin does, and say what this meant for the work in the fields.",
+      "explanation": "The wire teeth pull the fiber off the seeds. So cleaning was fast, and picking by hand became the slow step.",
+      "difficulty": 1.55,
+      "points": 1,
+      "sources": ["gin-prologue", "gin-lesson"],
+      "goal": "Cut the gin open, and set the step “Teeth pull the fiber.” Press Check. Then look closely at the part that *pulls the fiber* through the slots. Last, put the card with the work that was *still slow* on the chart “Still done by hand.”",
+      "materials": [
+        {
+          "id": "testgin",
+          "name": "Cotton gin, cut open",
+          "equipment": "study-model",
+          "model": "cotton-gin"
+        },
+        {
+          "id": "t-hand",
+          "name": "Chart “Still done by hand”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-pick",
+          "name": "Card “Picking cotton in the field”",
+          "equipment": "card"
+        },
+        {
+          "id": "t-seeds",
+          "name": "Card “Pulling fiber off the seeds”",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the gin open.",
+              "action": "set",
+              "target": "testgin",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings.",
+              "stays": true
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step “Teeth pull the fiber.”",
+              "action": "set",
+              "target": "testgin",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "Read the names of the steps.",
+              "stays": true
+            },
+            {
+              "id": "t-part",
+              "instruction": "Look closely at the part that pulls the fiber through the slots.",
+              "action": "inspect",
+              "target": "testgin-teeth",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "This is another part. What reaches through the slots?",
+              "find": true
+            },
+            {
+              "id": "t-card",
+              "instruction": "Put the card with the work that was still slow on the chart.",
+              "action": "place",
+              "target": "t-pick",
+              "to": "t-hand",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which of the two does the machine do?",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-fifths",
+      "type": "numeric",
+      "skills": ["social-studies.history.tangled-causes"],
+      "prompt": "A made-up state has 90,000 free people and 60,000 enslaved people. How many does it count for seats under the three-fifths rule?",
+      "answer": 126000,
+      "unit": "people",
+      "hints": [
+        {
+          "text": "Divide by 5, and then multiply by 3.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Three fifths of 60,000 are 36,000. 90,000 + 36,000 = 126,000.",
+      "difficulty": 2.0,
+      "mistakes": [
+        {
+          "answer": 150000,
+          "feedback": "You counted everyone in full."
+        },
+        {
+          "answer": 90000,
+          "feedback": "You left out the three fifths."
+        },
+        {
+          "answer": 36000,
+          "feedback": "This is only the three fifths. Add the free people."
+        }
+      ]
+    },
+    {
+      "id": "check-strike",
+      "type": "match",
+      "skills": ["social-studies.history.tangled-causes"],
+      "prompt": "In a made-up town, workers rise up in 1890. Match each fact with its place in the story.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Wages had been low for twenty years.",
+          "right": "a deep cause"
+        },
+        {
+          "id": "p2",
+          "left": "On Monday, a well-liked worker was fired.",
+          "right": "the spark"
+        },
+        {
+          "id": "p3",
+          "left": "Two weeks later, the shops ran out of bread.",
+          "right": "an effect"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one came long before? Which one came last?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A spark needs something that can burn. Effects come after it.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-both-ways",
+      "type": "choice",
+      "skills": ["social-studies.history.tangled-causes"],
+      "prompt": "Cotton brought money, and so owners wanted the land of Native nations. When the nations had been driven out, even more cotton was grown there. What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The driving out was both an effect and a cause."
+        },
+        {
+          "id": "b",
+          "text": "It had nothing to do with cotton or with money.",
+          "feedback": "Read the first sentence again."
+        },
+        {
+          "id": "c",
+          "text": "An effect can come before its cause.",
+          "feedback": "A cause always comes first."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What came before it, and what came after it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It came out of the first spread of cotton, and it led to the next one.",
+      "difficulty": 2.45,
+      "sources": ["gin-hidden"]
+    },
+    {
+      "id": "check-dust-road",
+      "type": "order",
+      "skills": ["social-studies.history.tangled-causes"],
+      "prompt": "A made-up island gets a new road in 1870. Put the chain in order.",
+      "entries": [
+        {
+          "id": "road",
+          "text": "The road makes it cheap to carry wood to the harbor."
+        },
+        {
+          "id": "cut",
+          "text": "The owners cut the forest on the hills."
+        },
+        {
+          "id": "soil",
+          "text": "Rain washes the bare soil into the bay."
+        },
+        {
+          "id": "fish",
+          "text": "The fish leave the muddy bay."
+        },
+        {
+          "id": "leave",
+          "text": "Families who lived from fishing move away."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What did the road change first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "No one built the road to drive the families away. Effects of effects can go far beyond the plan.",
+      "difficulty": 2.45
+    }
+  ]
+}

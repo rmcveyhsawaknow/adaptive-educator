@@ -1,0 +1,349 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-machine-and-its-price",
+  "title": "A machine and its price",
+  "summary": "Find out how a machine that saves work can lead to more forced work.",
+  "skills": ["social-studies.history.tangled-causes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "place": {
+    "variant": "we-the-people",
+    "bay": "cotton"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-slavery",
+        "type": "choice",
+        "skills": ["social-studies.history.conquest-slavery"],
+        "prompt": "What was the *slave trade* across the Atlantic?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a business in which people were captured, shipped and sold"
+          },
+          {
+            "id": "b",
+            "text": "a trade in cotton and sugar between free farmers",
+            "feedback": "People themselves were sold."
+          },
+          {
+            "id": "c",
+            "text": "a way for sailors to pay for their trip",
+            "feedback": "The people below deck had not chosen to travel."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who was bought and sold?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "About 12 million Africans were forced across the ocean.",
+        "difficulty": 1.25,
+        "sources": ["passage"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Room three: a box with a crank",
+      "body": "You stand in the third room. In front of you is a box with a crank. In 1790, six states had slavery. In 1860, there were fifteen. This box is one of the reasons. How can a machine that *saves* work lead to *more* forced work?",
+      "sources": ["gin-lesson"]
+    },
+    {
+      "id": "see-gin",
+      "type": "scene",
+      "title": "How it works: the drive",
+      "cue": "focus",
+      "target": "cotton-gin",
+      "model": "cotton-gin",
+      "view": "transparent",
+      "step": "turn",
+      "body": "Cotton is a soft fiber that grows around seeds. By hand, it takes a long time to pull the fiber off. A person turns the **crank**. The cylinder with its wire teeth turns, and a crossed band turns the brush the other way.",
+      "sources": ["gin-prologue"]
+    },
+    {
+      "id": "see-ribs",
+      "type": "scene",
+      "title": "How it works: the ribs",
+      "cue": "focus",
+      "target": "cotton-gin",
+      "model": "cotton-gin",
+      "view": "cutaway",
+      "step": "stop",
+      "body": "Now look inside. The teeth reach through narrow slots between iron **ribs** and pull the fiber with them. The seeds are too large for the slots, so they stay behind. Then the brush sweeps the fiber off the teeth.",
+      "sources": ["gin-prologue"]
+    },
+    {
+      "id": "fast",
+      "type": "text",
+      "title": "Cheap to clean",
+      "body": "With such a gin, one person could clean about 50 pounds of cotton a day. Eli Whitney was not the first or the only one: there were gins before his, and others built on the idea. But from now on, a kind of cotton that grows far from the sea could be sold at a profit.",
+      "sources": ["gin-prologue", "gin-hidden"]
+    },
+    {
+      "id": "slow",
+      "type": "text",
+      "title": "What did not get faster",
+      "body": "Cleaning was fast now. *Picking was not.* It had to be done by hand, from morning to night. Those who wanted to sell more cotton needed more land and more hands, and they took both by force. **Solomon Northup**, a free man who was kidnapped and sold, had to pick. He was new and ill, and brought in 95 pounds: “not half the quantity required of the poorest picker,” he was told. He was threatened with the whip.",
+      "sources": ["northup", "gin-lesson"]
+    },
+    {
+      "id": "grow",
+      "type": "image",
+      "title": "In numbers",
+      "image": {
+        "src": "media/held-in-slavery.svg",
+        "alt": "Bar chart: enslaved people in the United States, in millions. 1790: about 0.7. 1810: about 1.2. 1860: nearly 4.0."
+      },
+      "body": "In 1790, nearly 700,000 people were held in slavery in the United States. In 1860, there were nearly four million. By then, about one in three people in the South was enslaved. Up to the war, about one million of them were moved from the upper to the lower South. Many were sold away from their families.",
+      "sources": ["gin-prologue", "gin-lesson", "sold-south"]
+    },
+    {
+      "id": "many",
+      "type": "text",
+      "title": "More than one cause",
+      "body": "Was the gin *the* cause? No single thing was. Mills with new machines wanted more and more cotton. Steamboats carried it. The land of Native nations was taken for new fields. And at every step, people *decided* to use force. A machine does not hold anyone in slavery. People do.",
+      "sources": ["gin-lesson", "gin-hidden"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Look for the slow step",
+      "problem": "In a made-up town, a new oven bakes bread ten times as fast as before. Soon, the bakery needs *more* workers. Why?",
+      "work": [
+        "What got faster? Baking.",
+        "What stayed slow? Mixing and shaping by hand.",
+        "What do owners do when bread gets cheaper to bake? They make more of it."
+      ],
+      "answer": "More dough is needed, and this work is still done by hand. So a machine for one step can make more work at the other steps. In the bakery, the workers can say no. In the cotton fields, they could not."
+    },
+    {
+      "id": "try-gin",
+      "type": "check",
+      "title": "Cause and effect",
+      "item": {
+        "id": "gin-why",
+        "type": "choice",
+        "skills": ["social-studies.history.tangled-causes"],
+        "prompt": "The gin made cleaning cotton much faster. Why did owners force *more* people to work in the fields after that?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The gin needed hundreds of people to turn the crank.",
+            "feedback": "A small one was turned by one person."
+          },
+          {
+            "id": "b",
+            "text": "Cotton now paid well, and it still had to be picked by hand."
+          },
+          {
+            "id": "c",
+            "text": "The seeds still had to be picked out of the cotton by hand after the gin.",
+            "feedback": "The gin held the seeds back."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which work did the gin *not* do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The slow step had moved from cleaning to picking. More fields meant more picking.",
+        "difficulty": 2.0,
+        "sources": ["gin-lesson"]
+      },
+      "others": [
+        {
+          "id": "gin-chart",
+          "type": "choice",
+          "skills": ["social-studies.history.tangled-causes"],
+          "prompt": "Look at the chart. What happened between 1810 and 1860?",
+          "image": {
+            "src": "media/held-in-slavery.svg",
+            "alt": "Bar chart: enslaved people in the United States, in millions. 1790: about 0.7. 1810: about 1.2. 1860: nearly 4.0."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "The number of enslaved people fell by half.",
+              "feedback": "Read the bars from left to right."
+            },
+            {
+              "id": "b",
+              "text": "The number stayed about the same.",
+              "feedback": "Compare the last two bars."
+            },
+            {
+              "id": "c",
+              "text": "The number grew to more than three times as many."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many times does 1.2 fit into 4?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1.2 × 3 = 3.6, and it was nearly 4 million.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "gin-weaken",
+          "type": "choice",
+          "skills": ["social-studies.history.tangled-causes"],
+          "prompt": "Someone says: “The gin *alone* made slavery grow.” Which (made-up) finding would weaken this claim most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Slavery grew just as fast where no cotton was grown."
+            },
+            {
+              "id": "b",
+              "text": "Many farms bought a gin before 1810.",
+              "feedback": "This fits the claim."
+            },
+            {
+              "id": "c",
+              "text": "Later gins were larger, and were driven by horses or by water.",
+              "feedback": "This says nothing about slavery."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Look for a place without the cause but with the effect.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Then something else must have been at work, too.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-chain",
+      "type": "check",
+      "title": "A chain and its links",
+      "item": {
+        "id": "chain-cotton",
+        "type": "order",
+        "skills": ["social-studies.history.tangled-causes"],
+        "prompt": "Put the chain in order.",
+        "entries": [
+          {
+            "id": "clean",
+            "text": "The gin makes it cheap to clean cotton."
+          },
+          {
+            "id": "profit",
+            "text": "Cotton that grows far from the sea brings a profit."
+          },
+          {
+            "id": "fields",
+            "text": "Owners want more fields and more hands."
+          },
+          {
+            "id": "taken",
+            "text": "Land is taken, and people are sold to the new fields."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What did the machine change first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each link needs the one before it. At each link, people chose what to do.",
+        "difficulty": 2.0,
+        "sources": ["gin-prologue", "gin-hidden"]
+      },
+      "others": [
+        {
+          "id": "chain-meant",
+          "type": "choice",
+          "skills": ["social-studies.history.tangled-causes"],
+          "prompt": "Which effect of the gin did *not* come from what it was built to do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Fiber came off the seeds.",
+              "feedback": "This is just what it was built for."
+            },
+            {
+              "id": "b",
+              "text": "More people were sold away from their families."
+            },
+            {
+              "id": "c",
+              "text": "One person could clean much more cotton in a day.",
+              "feedback": "This was the plan."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What did the gin have to do as a machine?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Effects can go far beyond what a machine was made for.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "chain-other",
+          "type": "choice",
+          "skills": ["social-studies.history.tangled-causes"],
+          "prompt": "A made-up island gets the same gin in 1800. But no one buys its cotton, and there is no free land for new fields. What would you expect?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cotton farms spread fast, because the gin is there.",
+              "feedback": "The other causes are missing."
+            },
+            {
+              "id": "b",
+              "text": "The gin does not work there.",
+              "feedback": "It works, but this is not the question."
+            },
+            {
+              "id": "c",
+              "text": "The gin changes little there."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which other causes were there in the South?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The gin needed buyers and land beside it to have such large effects. Causes often work only together.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your answer",
+      "problem": "How could a machine that saves work lead to more slavery? Explain it to someone who has never heard of the gin. Think first. Then open the answer and compare.",
+      "work": ["Which step got faster, and which one did not?", "What else was needed?", "Who decided?"],
+      "answer": "One answer: “The gin cleaned cotton fast, so cotton brought a profit. But it still had to be picked by hand. Mills wanted more and more of it. So owners took more land and forced more people to work there. The gin was not the only cause. People chose to use it with slavery.”",
+      "sources": ["gin-lesson", "gin-prologue"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The new fields had to come from somewhere. Next, you read two letters about whose land it was."
+    }
+  ]
+}
