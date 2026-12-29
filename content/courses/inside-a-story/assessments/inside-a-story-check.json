@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "inside-a-story-check",
-  "minutes": 24,
+  "minutes": 25,
   "title": "Show what you can do",
-  "summary": "Twenty questions on characters, hints, themes, word pictures, poems, plays and narrators.",
+  "summary": "Twenty-one questions on characters, hints, themes, word pictures, poems, plays and narrators.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -11,6 +11,44 @@
   "place": {
     "bay": "desk"
   },
+  "parts": [
+    {
+      "id": "characters",
+      "title": "People in a story",
+      "domains": ["ela.literature.characters"],
+      "floor": 0.25
+    },
+    {
+      "id": "infer",
+      "title": "Read the hints",
+      "domains": ["ela.literature.infer"],
+      "floor": 0.15
+    },
+    {
+      "id": "theme",
+      "title": "What a story teaches",
+      "domains": ["ela.literature.theme"],
+      "floor": 0.25
+    },
+    {
+      "id": "figurative",
+      "title": "Words that paint",
+      "domains": ["ela.vocabulary.figurative"],
+      "floor": 0.15
+    },
+    {
+      "id": "poetry",
+      "title": "Poems and plays",
+      "domains": ["ela.literature.poetry"],
+      "floor": 0.25
+    },
+    {
+      "id": "point-of-view",
+      "title": "Who tells it",
+      "domains": ["ela.literature.point-of-view"],
+      "floor": 0.25
+    }
+  ],
   "items": [
     {
       "id": "check-lin-list",
@@ -228,6 +266,41 @@
       ],
       "explanation": "Here you do not have to guess. The story says it: there was fog, and the captain would not sail in it.",
       "difficulty": -0.6
+    },
+    {
+      "id": "check-two-clues",
+      "type": "multi",
+      "skills": ["ela.literature.infer"],
+      "prompt": "“Pia looked at the clock again. The soup was cold. ‘They said six,’ she whispered. It was half past eight. The blue plates stood on the table.”\n\nWhich words show that Pia is waiting for someone? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "looked at the clock again"
+        },
+        {
+          "id": "b",
+          "text": "The blue plates",
+          "feedback": "The color tells you nothing about waiting."
+        },
+        {
+          "id": "c",
+          "text": "“They said six”"
+        },
+        {
+          "id": "d",
+          "text": "she whispered",
+          "feedback": "That tells how she talks. It does not say that someone is late."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Which words are about time, or about other people?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She checks the time again and again, and others said that they would come at six.",
+      "difficulty": 0
     },
     {
       "id": "check-stone-theme",

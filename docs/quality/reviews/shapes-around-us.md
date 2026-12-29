@@ -1,7 +1,7 @@
 # Review of Shapes around us
 
 - Verdict: passed
-- Fingerprint: 60458b8caa204cbe
+- Fingerprint: 45e7e21648a437b3
 - Reviewed: 2026-12-29
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -33,3 +33,4 @@ Nothing had to be fixed before release.
 ## Later changes
 
 - 2026-12-29: changed in [#899](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/899) after the state evaluation ([#883](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/883)): the lab `the-shape-table`, what a square and a hexagon are, and a new question on solid shapes. The changed lesson, the test and the lab were played again. A cube on the tray for flat shapes now stops the end of the lab, and the lab says which tray to look at, by keyboard in flat view and in 3D. Facts, answers and pictures of the changed parts were checked again. Can wait: In `the-shape-table`, a wrong cube at the very start gets the words for the triangle ("A triangle is flat"). They are true, but not about the cube.
+- 2026-12-29: changed in [#934](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/934). The test now has a floor for each skill, so nobody passes with every question on one skill wrong. Every question counts for exactly one skill, and one right answer reaches each floor. The test was played with none, one and all questions of one skill right, in flat view on a phone screen. The result and the titles fit each time.

@@ -1,13 +1,51 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "writer-check",
-  "minutes": 25,
+  "minutes": 26,
   "title": "Show what you can do",
-  "summary": "Eighteen questions on what makes writing good. They cannot show how you write. For that, let someone read your texts.",
+  "summary": "Nineteen questions on what makes writing good. They cannot show how you write. For that, let someone read your texts.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "sentence-building",
+      "title": "Whole sentences",
+      "domains": ["ela.language.sentence-building"],
+      "floor": 0.25
+    },
+    {
+      "id": "paragraph",
+      "title": "Paragraphs",
+      "domains": ["ela.writing.paragraph"],
+      "floor": 0.15
+    },
+    {
+      "id": "opinion",
+      "title": "Opinions",
+      "domains": ["ela.writing.opinion"],
+      "floor": 0.25
+    },
+    {
+      "id": "narrative",
+      "title": "Stories",
+      "domains": ["ela.writing.narrative"],
+      "floor": 0.25
+    },
+    {
+      "id": "revise",
+      "title": "Make it better",
+      "domains": ["ela.writing.revise"],
+      "floor": 0.25
+    },
+    {
+      "id": "explain-topic",
+      "title": "Explain a topic",
+      "domains": ["ela.writing.explain-topic"],
+      "floor": 0.25
+    }
+  ],
   "items": [
     {
       "id": "check-whole",
@@ -209,6 +247,41 @@
       ],
       "explanation": "All three facts tell how a sound helps people to know what to do.",
       "difficulty": -0.8
+    },
+    {
+      "id": "check-two-strays",
+      "type": "multi",
+      "skills": ["ela.writing.paragraph"],
+      "prompt": "The main idea is: **Bikes are good for our town.** Which two sentences do **not** belong in the paragraph? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "They make no smoke and little noise.",
+          "feedback": "This is a good thing that bikes do for the town."
+        },
+        {
+          "id": "b",
+          "text": "My cousin has a red kite."
+        },
+        {
+          "id": "c",
+          "text": "Ten bikes fit where one car parks.",
+          "feedback": "This tells how bikes save space in the town."
+        },
+        {
+          "id": "d",
+          "text": "Trains were built long before cars."
+        }
+      ],
+      "answers": ["b", "d"],
+      "hints": [
+        {
+          "text": "Which sentences say something good about bikes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The kite and the trains do not help the main idea.",
+      "difficulty": -0.3
     },
     {
       "id": "check-opinion",

@@ -1,0 +1,293 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "tools-of-the-cell",
+  "title": "The tools of the cell",
+  "summary": "Explain what an enzyme does, and what makes it work well or fail.",
+  "skills": ["science.biology.enzymes"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-pump",
+        "type": "choice",
+        "skills": ["science.biology.membrane-transport"],
+        "prompt": "A poison stops the ATP of a cell. What happens to its sodium after a while?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is pumped out faster.",
+            "feedback": "The pump needs ATP."
+          },
+          {
+            "id": "b",
+            "text": "It leaks in, and nothing pushes it out."
+          },
+          {
+            "id": "c",
+            "text": "Nothing changes, since channels need no ATP.",
+            "feedback": "The channels still let sodium in, but only the pump gets it out."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which way does sodium run by itself?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without ATP, the pump stands still, and the gradient runs down.",
+        "difficulty": 1.9,
+        "sources": ["pump", "transport"]
+      },
+      "others": [
+        {
+          "id": "recall-pump-easy",
+          "type": "choice",
+          "skills": ["science.biology.membrane-transport"],
+          "prompt": "How does a finished protein leave a cell?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in a vesicle that melts into the membrane"
+            },
+            {
+              "id": "b",
+              "text": "through a channel for ions",
+              "feedback": "It is far too large for this."
+            },
+            {
+              "id": "c",
+              "text": "by plain diffusion",
+              "feedback": "It is too large for the oily film."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What carries large loads?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "This is exocytosis.",
+          "difficulty": 1.4,
+          "sources": ["booklet"]
+        },
+        {
+          "id": "recall-pump-hard",
+          "type": "numeric",
+          "skills": ["science.biology.membrane-transport"],
+          "prompt": "A pump works for 60 s and uses 50 ATP in each second. How many ions does it move in all, in both directions?",
+          "answer": 15000,
+          "hints": [
+            {
+              "text": "How many ions does it move for one ATP?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5 ions for each ATP: 60 × 50 × 5 = 15,000.",
+          "difficulty": 2.4,
+          "sources": ["pump"],
+          "mistakes": [
+            {
+              "answer": 9000,
+              "feedback": "Count the potassium, too."
+            },
+            {
+              "answer": 3000,
+              "feedback": "This is the ATP."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Sugar in a jar",
+      "body": "Sugar can stand in your kitchen for years. Nothing happens. In your body, the same sugar is taken apart within minutes, at only 37 °C. No fire, no acid. What do cells have that a kitchen does not?"
+    },
+    {
+      "id": "hill-pic",
+      "type": "image",
+      "title": "A lower hill",
+      "image": {
+        "src": "media/hill.svg",
+        "alt": "Energy on the way from start to product. Without the enzyme, there is a high hill. With it, the hill is much lower. Start and end stay the same."
+      },
+      "body": "Even a reaction that runs downhill needs a push to start, the **activation energy**. It is like a hill in the way. An **enzyme** is a protein that makes the hill lower. So far more molecules get over it in each second. The enzyme is *not* used up. And it does not change where the reaction ends.",
+      "sources": ["catalysis", "booklet"]
+    },
+    {
+      "id": "site",
+      "type": "text",
+      "title": "A pocket that fits",
+      "body": "How does it do this? An enzyme has a pocket, the **active site**. The molecule it works on, its **substrate**, fits into it. There, it is held in just the right way, and bent toward the product. Since the pocket fits only certain molecules, each enzyme does only one kind of job.",
+      "sources": ["catalysis"]
+    },
+    {
+      "id": "warm",
+      "type": "image",
+      "title": "Warm, but not too warm",
+      "image": {
+        "src": "media/warm-curve.svg",
+        "alt": "A graph of the rate over the temperature. It rises to a peak a little below 40 °C, and then falls steeply to zero before 60 °C."
+      },
+      "body": "Warmth makes molecules faster. For many reactions, 10 degrees more double the rate. But an enzyme is a folded chain. If it gets too hot, it loses its shape, it is **denatured**, and the pocket is gone. Most human enzymes work best at about 37 °C. The wrong acidity, or **pH**, also bends them out of shape.",
+      "sources": ["conditions", "ten-degrees"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "An enzyme makes 12 µmol of product in a minute at 17 °C. How much does it make at 37 °C, if the rate doubles every 10 degrees?",
+      "work": ["*Steps:* 20 degrees are two steps of 10.", "12 × 2 × 2 = 48."],
+      "answer": "48 µmol in a minute. The numbers are made up. This works only as long as the enzyme keeps its shape."
+    },
+    {
+      "id": "warm-check",
+      "type": "check",
+      "item": {
+        "id": "warm-now",
+        "type": "numeric",
+        "skills": ["science.biology.enzymes"],
+        "prompt": "At 37 °C, an enzyme makes 80 µmol in a minute. You keep it in a fridge at 7 °C. How much does it make there in a minute, in µmol? The rate halves every 10 degrees.",
+        "answer": 10,
+        "unit": "µmol",
+        "hints": [
+          {
+            "text": "How many steps of 10 degrees are there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "30 degrees are three steps: 80 ÷ 2 ÷ 2 ÷ 2 = 10.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 26.7,
+            "feedback": "Halve it three times. Do not divide by 3."
+          },
+          {
+            "answer": 27,
+            "feedback": "Halve it three times. Do not divide by 3."
+          },
+          {
+            "answer": 20,
+            "feedback": "There are three steps."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "warm-easy",
+          "type": "choice",
+          "skills": ["science.biology.enzymes"],
+          "prompt": "What does an enzyme change?",
+          "options": [
+            {
+              "id": "a",
+              "text": "how much energy the reaction gives off in the end",
+              "feedback": "Start and end stay the same."
+            },
+            {
+              "id": "b",
+              "text": "how high the hill is that has to be crossed"
+            },
+            {
+              "id": "c",
+              "text": "which substances come out of it",
+              "feedback": "It makes one reaction faster."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What did the picture show?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It lowers the activation energy.",
+          "difficulty": 1.9,
+          "sources": ["catalysis"]
+        },
+        {
+          "id": "warm-hard",
+          "type": "choice",
+          "skills": ["science.biology.enzymes"],
+          "prompt": "Enzyme A was kept at 4 °C, and enzyme B at 80 °C, each for an hour. Now both are at 37 °C. What do you expect?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A works, and B does not."
+            },
+            {
+              "id": "b",
+              "text": "Both work, as both are at 37 °C now.",
+              "feedback": "B has lost its shape, and it rarely comes back."
+            },
+            {
+              "id": "c",
+              "text": "Neither works.",
+              "feedback": "Cold only slows an enzyme down."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does heat do to a folded chain?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Cold slows an enzyme. Heat destroys its shape.",
+          "difficulty": 2.9,
+          "sources": ["conditions"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-one-job",
+        "type": "choice",
+        "skills": ["science.biology.enzymes"],
+        "prompt": "*Why* does an enzyme that splits starch leave proteins alone?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Proteins are too small.",
+            "feedback": "They are large."
+          },
+          {
+            "id": "b",
+            "text": "It is used up by the starch.",
+            "feedback": "An enzyme is not used up."
+          },
+          {
+            "id": "c",
+            "text": "A protein does not fit into its active site."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What decides on which molecule it works?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The pocket has a shape that fits starch.",
+        "difficulty": 2.4,
+        "sources": ["catalysis"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- An enzyme lowers the activation energy, and is not used up.\n- Its active site fits only certain substrates.\n- Warmth speeds it up, until it loses its shape.\n- Cold slows it, and heat destroys it."
+    }
+  ]
+}

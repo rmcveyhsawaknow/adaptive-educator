@@ -230,6 +230,10 @@ export function gradesNotCompared(
     (grade) => asked.has(grade) && !compared.has(grade) && fitsGrades([grade], choice),
   )
 }
+/** Leaves out groups that only say how many standards were not compared. */
+export const comparedOnly = <T extends Pick<CoverageCount, 'covered' | 'part' | 'missing'>>(
+  entries: readonly T[],
+): T[] => entries.filter(({ covered, part, missing }) => covered + part + missing.length > 0)
 /** Whether some standards are for grades on both sides of the choice. They count in full on each side. */
 export const reachesBeyond = (entries: readonly Pick<CoverageCount, 'grades'>[], choice: GradeChoice) =>
   choice !== 'all' && entries.some(({ grades }) => grades.some((grade) => !fitsGrades([grade], choice)))

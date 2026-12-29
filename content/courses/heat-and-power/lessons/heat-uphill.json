@@ -1,0 +1,367 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "heat-uphill",
+  "title": "Heat uphill",
+  "summary": "Follow the refrigerant around its loop, and rate a refrigerator.",
+  "skills": ["engineering.mechanical.refrigeration"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 23,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-size",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.heat-exchangers"],
+        "prompt": "A heat exchanger must pass on 450 kW. $U$ is 900 W for each square meter and kelvin, and the mean difference is 20 K. How many square meters does it need?",
+        "answer": 25,
+        "unit": "m²",
+        "hints": [
+          {
+            "text": "Solve for the area.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$450{,}000 \\div (900 \\times 20) = 25$ m².",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 0.025,
+            "feedback": "450 kW are 450,000 W."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Warm behind the cold",
+      "body": "Stand beside a refrigerator that has been running for a while. The air that comes out below or behind it is warm! Inside, it is 4 °C, and in the kitchen it is 22 °C. Yet heat goes from the cold inside to the warm outside. By itself, heat never does this. Something must push it uphill."
+    },
+    {
+      "id": "trick",
+      "type": "text",
+      "title": "The trick with boiling",
+      "body": "The trick is *boiling*. A liquid that boils takes in a lot of heat. And at which temperature it boils depends on the pressure. At low pressure, a **refrigerant** boils below 0 °C. At high pressure, it turns back into a liquid at a temperature that is hotter than the kitchen, and gives all this heat away again. So you let it boil where it should get cold, and let it condense where it may get warm.",
+      "sources": ["cold", "fridge"]
+    },
+    {
+      "id": "cold-pic",
+      "type": "image",
+      "title": "Four parts, again",
+      "image": {
+        "src": "media/cold-loop.svg",
+        "alt": "A loop: compressor, condenser, valve, evaporator. It carries 440 kJ/kg after the compressor, 260 after the condenser and valve, 400 after the evaporator."
+      },
+      "body": "Follow the loop. In the **evaporator**, the liquid boils, and takes heat from the food. The **compressor** squeezes the gas, so it gets hot. In the **condenser**, often behind or below the cabinet, it gives its heat to the kitchen, and turns back into a liquid. In the **valve**, the pressure drops. A part of the liquid boils at once, and this makes the rest cold. No work is done there, and almost no heat goes in or out. So $h$ stays the same: 260.",
+      "sources": ["fridge", "cold"]
+    },
+    {
+      "id": "cop",
+      "type": "math",
+      "title": "Rate it",
+      "tex": "\\text{COP} = \\frac{Q_{\\text{cold}}}{W}",
+      "spoken": "C O P equals Q cold over W.",
+      "body": "This number rates a refrigerator: how much heat it lifts for each unit of work. It is the **coefficient of performance**, or COP. It is mostly larger than 1. This is no miracle, because the machine *moves* the heat, and does not make it.",
+      "sources": ["cop"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How good is the refrigerator in the picture?",
+      "work": [
+        "Heat taken in: $400 - 260 = 140$ kJ for each kilogram.",
+        "Work of the compressor: $440 - 400 = 40$ kJ.",
+        "$140 \\div 40 = 3.5$."
+      ],
+      "answer": "A COP of 3.5. Each kilowatt-hour of electric energy lifts 3.5 kilowatt-hours of heat."
+    },
+    {
+      "id": "try-cop",
+      "type": "check",
+      "title": "How good is it?",
+      "item": {
+        "id": "cop-loop",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.refrigeration"],
+        "prompt": "In another loop, the refrigerant carries 395 kJ/kg after the evaporator, 445 after the compressor, and 245 after the condenser. How large is the COP?",
+        "answer": 3,
+        "hints": [
+          {
+            "text": "The valve does not change $h$.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Heat taken in: $395 - 245 = 150$ kJ. Work: $445 - 395 = 50$ kJ. $150 \\div 50 = 3$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 4,
+            "feedback": "You took the heat that the *condenser* gives away."
+          },
+          {
+            "answer": 0.33,
+            "feedback": "Divide the other way around."
+          },
+          {
+            "answer": 0.333,
+            "feedback": "Divide the other way around."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "cop-simple",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.refrigeration"],
+          "prompt": "A freezer lifts 120 kJ of heat, and its compressor needs 30 kJ of work for this. How large is the COP?",
+          "answer": 4,
+          "hints": [
+            {
+              "text": "Heat divided by work.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$120 \\div 30 = 4$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 0.25,
+              "feedback": "Divide the other way around."
+            }
+          ]
+        },
+        {
+          "id": "cop-flow",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.refrigeration"],
+          "prompt": "An air conditioner should take 7 kW of heat out of a room. In its evaporator, each kilogram of refrigerant takes in 140 kJ. How many grams must run around each second?",
+          "answer": 50,
+          "unit": "g",
+          "hints": [
+            {
+              "text": "How many kilojoules must it lift each second?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$7 \\div 140 = 0.05$ kg, or 50 g.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 0.05,
+              "feedback": "This is in kilograms."
+            },
+            {
+              "answer": 20,
+              "feedback": "Divide the other way around."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "both",
+      "type": "text",
+      "title": "Where does it all go?",
+      "body": "And where do the heat *and* the work end up? In the kitchen, both of them. So the condenser always gives away more than the evaporator takes in: $Q_{\\text{hot}} = Q_{\\text{cold}} + W$."
+    },
+    {
+      "id": "try-kitchen",
+      "type": "check",
+      "title": "Warm behind the cold",
+      "item": {
+        "id": "kitchen-heat",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.refrigeration"],
+        "prompt": "A refrigerator has a COP of 3. Its compressor takes 50 W of electric power. How many watts of heat does it give to the kitchen?",
+        "answer": 200,
+        "unit": "W",
+        "hints": [
+          {
+            "text": "The kitchen gets the work, too.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It lifts $3 \\times 50 = 150$ W. $150 + 50 = 200$ W.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 150,
+            "feedback": "This is what it lifts. The work goes into the kitchen as well."
+          },
+          {
+            "answer": 50,
+            "feedback": "It also gives off the heat from inside."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "kitchen-sum",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.refrigeration"],
+          "prompt": "A freezer takes 200 W of heat from the food. Its compressor uses 60 W. How many watts of heat does it give to the room?",
+          "answer": 260,
+          "unit": "W",
+          "hints": [
+            {
+              "text": "Both end up in the room.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$200 + 60 = 260$ W.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 140,
+              "feedback": "The work comes on top of the heat."
+            }
+          ]
+        },
+        {
+          "id": "kitchen-door",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.refrigeration"],
+          "prompt": "It is hot, and someone leaves the door of the refrigerator open to cool the kitchen. The machine lifts 300 W, with a COP of 3. How many watts *warmer* does it make the room?",
+          "answer": 100,
+          "unit": "W",
+          "hints": [
+            {
+              "text": "What does it take, and what does it give?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It takes 300 W out of the room and gives 400 W back. All that is left is its work: 100 W. An open refrigerator is a heater.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 400,
+              "feedback": "It also takes 300 W out of the same room."
+            },
+            {
+              "answer": 300,
+              "feedback": "What it lifts comes from the same room."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hands-off",
+      "type": "text",
+      "title": "Look, but do not open",
+      "body": "You may look at such a loop, but do not open it. The refrigerant is under pressure, and many kinds can harm the ozone layer if they get out. In the United States, only technicians with a certificate may work on equipment that could let it out.",
+      "sources": ["epa"]
+    },
+    {
+      "id": "try-valve",
+      "type": "check",
+      "title": "Why does it get cold?",
+      "item": {
+        "id": "valve-why",
+        "type": "choice",
+        "skills": ["engineering.mechanical.refrigeration"],
+        "prompt": "What makes the refrigerant cold when it goes through the valve?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The valve is cooled by a fan.",
+            "feedback": "The valve gives nothing away and takes nothing in."
+          },
+          {
+            "id": "b",
+            "text": "The compressor sucks the heat out of it.",
+            "feedback": "The compressor sits elsewhere, and makes the gas hot."
+          },
+          {
+            "id": "c",
+            "text": "The pressure drops, and a part of it boils."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does boiling need?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The boiling part takes its heat from the rest of the liquid. So all of it gets cold.",
+        "difficulty": 3.2,
+        "sources": ["cold"]
+      },
+      "others": [
+        {
+          "id": "valve-order",
+          "type": "choice",
+          "skills": ["engineering.mechanical.refrigeration"],
+          "prompt": "Where does the refrigerant pick up heat from the food?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in the evaporator"
+            },
+            {
+              "id": "b",
+              "text": "in the condenser",
+              "feedback": "There it gives its heat to the kitchen."
+            },
+            {
+              "id": "c",
+              "text": "in the compressor",
+              "feedback": "There it gets work, and becomes hot."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where does it boil?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It boils there, at a low pressure and a low temperature.",
+          "difficulty": 2.7,
+          "sources": ["cold"]
+        },
+        {
+          "id": "valve-ice",
+          "type": "choice",
+          "skills": ["engineering.mechanical.refrigeration"],
+          "prompt": "The coils behind a freezer are full of dust, so they get rid of the heat badly. What follows?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing, because the cold part is inside.",
+              "feedback": "All the heat must leave through these coils."
+            },
+            {
+              "id": "b",
+              "text": "The COP rises, because the coils stay warmer.",
+              "feedback": "A warmer hot side makes the hill higher."
+            },
+            {
+              "id": "c",
+              "text": "The hot side gets hotter, and the COP falls."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does fouling do to a heat exchanger?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "To push the same heat through the dust, the coils must be hotter. The compressor must then squeeze harder.",
+          "difficulty": 3.7
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “How high is the hill?”. Why some refrigerators work twice as hard as others."
+    }
+  ]
+}

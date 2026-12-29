@@ -154,9 +154,9 @@
       "id": "missing",
       "type": "example",
       "title": "The height is missing",
-      "problem": "A box has a volume of 140 cubic inches. It is 7 inches long and 5 inches wide. How high is it?",
-      "work": ["One layer has 7 × 5 = 35 cubes.", "How many layers make 140? 140 ÷ 35 = 4."],
-      "answer": "It is 4 inches high."
+      "problem": "A box has a volume of 48 cubic inches. It is 4 inches long and 2 inches wide. How high is it?",
+      "work": ["One layer has 4 × 2 = 8 cubes.", "How many layers make 48? 48 ÷ 8 = 6."],
+      "answer": "It is 6 inches high."
     },
     {
       "id": "try-height",
@@ -166,28 +166,28 @@
         "id": "soap-box",
         "type": "numeric",
         "skills": ["math.measurement.volume"],
-        "prompt": "A box holds 90 cubic centimeters. It is 9 centimeters long and 2 centimeters wide. How many centimeters high is it?",
-        "answer": 5,
+        "prompt": "A box holds 54 cubic centimeters. It is 3 centimeters long and 2 centimeters wide. How many centimeters high is it?",
+        "answer": 9,
         "hints": [
           {
             "text": "How many cubes are in one layer?",
             "cost": 0.25
           }
         ],
-        "explanation": "One layer has 9 × 2 = 18 cubes. 90 ÷ 18 = 5.",
+        "explanation": "One layer has 3 × 2 = 6 cubes. 54 ÷ 6 = 9.",
         "difficulty": 0,
         "mistakes": [
           {
-            "answer": 79,
-            "feedback": "You took the sides away from 90. Ask how many layers make 90."
+            "answer": 49,
+            "feedback": "You took the sides away from 54. Ask how many layers make 54."
+          },
+          {
+            "answer": 6,
+            "feedback": "That is one layer. How many layers make 54?"
           },
           {
             "answer": 18,
-            "feedback": "That is one layer. How many layers make 90?"
-          },
-          {
-            "answer": 10,
-            "feedback": "You divided by 9 only. The box is also 2 wide."
+            "feedback": "You divided by 3 only. The box is also 2 wide."
           }
         ]
       },
@@ -246,9 +246,15 @@
     },
     {
       "id": "why",
-      "type": "text",
+      "type": "example",
       "title": "Think about it",
-      "body": "Area is counted in squares, and volume in cubes. What do you count when you measure a perimeter?"
+      "problem": "A friend was not in class. Explain how to find the volume of two boxes that stand on each other.\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Cut the shape where the two boxes meet. Now each one has its own length, width and height.",
+        "Multiply the three sides of each box. That counts its cubes.",
+        "Add the two volumes. No cube is in both boxes, so nothing is counted twice."
+      ],
+      "answer": "Find the volume of each box. Then add."
     },
     {
       "id": "next",

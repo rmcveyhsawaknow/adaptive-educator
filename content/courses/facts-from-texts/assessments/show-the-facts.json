@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-the-facts",
-  "minutes": 12,
+  "minutes": 13,
   "title": "Show what you can do",
-  "summary": "Nine questions on charts, diagrams, reports and talks.",
+  "summary": "Ten questions on charts, diagrams, reports and talks.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -11,6 +11,26 @@
   "place": {
     "bay": "desk"
   },
+  "parts": [
+    {
+      "id": "diagrams-text",
+      "title": "Words and pictures",
+      "domains": ["ela.informational.diagrams-text"],
+      "floor": 0.25
+    },
+    {
+      "id": "two-accounts",
+      "title": "Two reports",
+      "domains": ["ela.informational.two-accounts"],
+      "floor": 0.15
+    },
+    {
+      "id": "present-topic",
+      "title": "Plan a talk",
+      "domains": ["ela.speaking.present-topic"],
+      "floor": 0.25
+    }
+  ],
   "items": [
     {
       "id": "check-soup-pots",
@@ -139,6 +159,41 @@
       ],
       "explanation": "Nadia writes “the lights went out”. The school paper writes “the lights were off”. That is the same fact.",
       "difficulty": 0
+    },
+    {
+      "id": "check-only-one",
+      "type": "multi",
+      "skills": ["ela.informational.two-accounts"],
+      "prompt": "**Ben writes:** “I held a rope of the big tent. The wind pulled so hard that my hands hurt.”\n\n**The town paper writes:** “The wind blew at 40 miles an hour. The big tent fell at noon.”\n\nWhat can you learn from only **one** of the reports? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "How fast the wind blew"
+        },
+        {
+          "id": "b",
+          "text": "That there was a big tent",
+          "feedback": "Both reports tell about the tent."
+        },
+        {
+          "id": "c",
+          "text": "That Ben’s hands hurt"
+        },
+        {
+          "id": "d",
+          "text": "That it was windy",
+          "feedback": "Ben felt the wind, and the paper gives its speed. So both tell it."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Look for each fact in both reports.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only the paper gives the speed of the wind. Only Ben tells about sore hands.",
+      "difficulty": -0.5
     },
     {
       "id": "check-firsthand",
