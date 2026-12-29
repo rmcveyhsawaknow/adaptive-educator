@@ -1,0 +1,300 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "inside-the-earth",
+  "name": "Earth, cut open",
+  "kind": "other",
+  "summary": "The Earth, cut open down to its inner core. Waves of an earthquake show what is inside, and then the mantle turns over slowly.",
+  "cut": {
+    "axis": "z",
+    "at": -0.0002,
+    "keeps": -1,
+    "removes": "the front half of the globe"
+  },
+  "groups": [
+    {
+      "id": "ground",
+      "name": "On the ground"
+    },
+    {
+      "id": "layers",
+      "name": "Layers"
+    },
+    {
+      "id": "waves",
+      "name": "Waves of an earthquake"
+    },
+    {
+      "id": "moves",
+      "name": "What moves"
+    }
+  ],
+  "parts": [
+    {
+      "id": "sea",
+      "name": "Sea",
+      "about": "Blue on the globe. It hides the ridge and the place where a plate sinks.",
+      "layer": "shell",
+      "group": "ground"
+    },
+    {
+      "id": "land",
+      "name": "Land",
+      "about": "Green on the globe. In the slice, the crust is thicker below land.",
+      "layer": "shell",
+      "group": "ground",
+      "sources": ["usgs-inside"]
+    },
+    {
+      "id": "stations",
+      "name": "Stations",
+      "about": "Eleven dark boxes around the slice. A seismometer in each one writes down how the ground shakes.",
+      "layer": "outside",
+      "group": "waves",
+      "sources": ["iris-inside"]
+    },
+    {
+      "id": "volcano",
+      "name": "Volcano",
+      "about": "A mountain above the plate that sinks. Water from that plate helps rock to melt, and the melted rock rises.",
+      "layer": "outside",
+      "group": "ground"
+    },
+    {
+      "id": "crust",
+      "name": "Crust",
+      "about": "The thin, dark brown skin. It is about 5 km thick below the sea, and about 30 km below land.",
+      "layer": "inside",
+      "group": "layers",
+      "sources": ["usgs-inside"]
+    },
+    {
+      "id": "plates",
+      "name": "Plates",
+      "about": "Gray. A plate is the crust together with the cool, stiff top of the mantle. It is thin and young beside the ridge.",
+      "layer": "inside",
+      "group": "layers",
+      "sources": ["usgs-inside"]
+    },
+    {
+      "id": "mantle",
+      "name": "Mantle",
+      "about": "The thick, reddish layer. It is hot rock, and it is solid. But over millions of years, it flows like very stiff putty.",
+      "layer": "inside",
+      "group": "layers",
+      "sources": ["usgs-inside", "usgs-forces"]
+    },
+    {
+      "id": "outer-core",
+      "name": "Outer core",
+      "about": "Orange. It is about 2,200 km of liquid metal.",
+      "layer": "inside",
+      "group": "layers",
+      "sources": ["usgs-inside"]
+    },
+    {
+      "id": "inner-core",
+      "name": "Inner core",
+      "about": "The pale ball in the middle. It is metal, too, and it is hot. But the pressure is so high that it is solid.",
+      "layer": "inside",
+      "group": "layers",
+      "sources": ["usgs-inside", "usgs-interior"]
+    },
+    {
+      "id": "quake",
+      "name": "Earthquake",
+      "about": "The bright spot beside the plate that sinks. Here, stuck rock breaks loose.",
+      "layer": "inside",
+      "group": "waves"
+    },
+    {
+      "id": "p-waves",
+      "name": "P waves",
+      "about": "Dark lines with arrows. They push and pull the rock, and they go through solids and liquids. You see them in the first half of the time.",
+      "layer": "inside",
+      "group": "waves",
+      "sources": ["usgs-interior", "iris-inside"]
+    },
+    {
+      "id": "s-waves",
+      "name": "S waves",
+      "about": "White lines with arrows. They shake the rock from side to side, and liquids can’t pass that on. You see them in the first half of the time.",
+      "layer": "inside",
+      "group": "waves",
+      "sources": ["usgs-interior", "iris-inside"]
+    },
+    {
+      "id": "shadow",
+      "name": "Shadow zone",
+      "about": "A purple band outside the globe. It marks where no direct P waves arrive, about 104 to 140 degrees away from the earthquake.",
+      "layer": "outside",
+      "group": "waves",
+      "sources": ["iris-inside"]
+    },
+    {
+      "id": "mantle-flow",
+      "name": "Flow in the mantle",
+      "about": "Dark red loops with arrows. Hot rock rises, moves along below the plates, cools, and sinks. You see it in the second half of the time.",
+      "layer": "inside",
+      "group": "moves",
+      "sources": ["usgs-forces"]
+    },
+    {
+      "id": "ridge",
+      "name": "Ridge",
+      "about": "The yellow wedge on the right. Two plates move apart here. Melted rock fills the gap and becomes new sea floor.",
+      "layer": "inside",
+      "group": "moves",
+      "sources": ["usgs-nutshell"]
+    },
+    {
+      "id": "slab",
+      "name": "Sinking plate",
+      "about": "A dark strip on the left that dives into the mantle. It is old, cool sea floor, and it is denser than the hot rock around it.",
+      "layer": "inside",
+      "group": "moves",
+      "sources": ["usgs-forces"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "quake",
+      "name": "The ground breaks",
+      "body": "A plate that sinks gets stuck, and then it suddenly slips. Waves run out from this place through the whole Earth. Stations on all sides write down which waves arrive, and when.",
+      "parts": ["quake", "slab", "plates", "stations"],
+      "at": 0.0604,
+      "sources": ["iris-inside"]
+    },
+    {
+      "id": "push",
+      "name": "P waves go through",
+      "body": "P waves reach the far side of the Earth. But at the edge of the core, they become slower and bend. So there is a band where no direct P wave arrives: the shadow zone.",
+      "parts": ["p-waves", "shadow", "outer-core", "inner-core"],
+      "at": 0.2271,
+      "sources": ["usgs-interior", "iris-inside"]
+    },
+    {
+      "id": "stop",
+      "name": "S waves stop",
+      "body": "S waves reach the stations nearby, but none come through the core. S waves can’t pass through a liquid. So the outer core has to be liquid.",
+      "parts": ["s-waves", "outer-core", "stations"],
+      "at": 0.3938,
+      "sources": ["usgs-interior", "iris-inside"]
+    },
+    {
+      "id": "rise",
+      "name": "Hot rock rises",
+      "body": "Deep in the mantle, rock is heated. Hot rock is less dense, so it slowly rises. The heat comes from radioactive atoms and from the time when the Earth formed.",
+      "parts": ["mantle-flow", "mantle", "outer-core"],
+      "at": 0.5604,
+      "sources": ["usgs-forces", "berkeley-heat"]
+    },
+    {
+      "id": "spread",
+      "name": "Plates move apart",
+      "body": "Below the ridge, rising rock melts in part and fills the gap between two plates. New sea floor cools and moves away, by a few centimeters each year.",
+      "parts": ["ridge", "plates", "mantle-flow"],
+      "at": 0.7271,
+      "sources": ["usgs-nutshell"]
+    },
+    {
+      "id": "sink",
+      "name": "A cool plate sinks",
+      "body": "Far from the ridge, the sea floor is old, cool and dense. It sinks into the mantle and pulls the rest of its plate along. Above it, volcanoes grow. In this way, the mantle turns over.",
+      "parts": ["slab", "plates", "volcano", "mantle-flow"],
+      "at": 0.8938,
+      "sources": ["usgs-forces"]
+    }
+  ],
+  "speed": {
+    "from": 0.04,
+    "to": 0.04
+  },
+  "facts": [
+    {
+      "text": "People have never drilled deeper than about 12 km. That is only a small scratch on a ball that is more than 6,000 km deep.",
+      "sources": ["usgs-interior"]
+    },
+    {
+      "text": "The plates move by less than 1 to more than 15 cm a year.",
+      "sources": ["usgs-nutshell"]
+    },
+    {
+      "text": "Radioactive atoms supply only about half of the heat that flows out of the Earth.",
+      "sources": ["berkeley-heat"]
+    }
+  ],
+  "simplifies": [
+    "The mantle and the core have their real proportions. The crust, the plates and the volcano are drawn far too thick. On a globe 20 cm wide, the crust below the sea would be thinner than a hair is wide.",
+    "The colors only tell the layers apart. Real rock and metal there glow, and nobody has seen them.",
+    "The layers are drawn as flat disks in the slice. Really they are balls inside each other.",
+    "Both kinds of waves go out on all sides. To keep the picture clear, P waves are drawn on the upper side only, and S waves on the lower side. Only a few of very many ways are shown.",
+    "Real P waves are faster than S waves. The arrows here all move at about the same speed. And the inner core bends P waves again, which is left out.",
+    "A few weak waves do reach the shadow zone, on detours.",
+    "The real flow in the mantle has many loops, and scientists still work out how they lie. Below most ridges, the rock that rises comes from not very deep.",
+    "The ridge is where the middle of the Atlantic really has one, and there are real trenches in the western Pacific. But the plates and the direction of the sinking plate are made simple.",
+    "Waves cross the Earth in about 20 minutes. The mantle needs many millions of years for a loop. Here, both look equally fast.",
+    "The deep trench above the sinking plate, the flow in the outer core and the magnetic field are not shown."
+  ],
+  "sources": [
+    {
+      "id": "usgs-inside",
+      "title": "This Dynamic Earth: Inside the Earth",
+      "publisher": "U.S. Geological Survey",
+      "url": "https://pubs.usgs.gov/gip/dynamic/inside.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "a 2,200 km-thick liquid outer core",
+        "a 1,250 km-thick solid inner core",
+        "approximately 2,900 km thick"
+      ]
+    },
+    {
+      "id": "usgs-interior",
+      "title": "The Interior of the Earth",
+      "publisher": "U.S. Geological Survey",
+      "url": "https://pubs.usgs.gov/gip/interior/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["S waves do not travel through the core.", "considered to be solid"]
+    },
+    {
+      "id": "iris-inside",
+      "title": "Exploring the Earth Using Seismology",
+      "publisher": "Incorporated Research Institutions for Seismology",
+      "url": "https://www.iris.edu/hq/inclass/fact-sheet/exploring_earth_using_seismology",
+      "accessed": "2026-12-29",
+      "use": "reference"
+    },
+    {
+      "id": "usgs-forces",
+      "title": "This Dynamic Earth: Some unanswered questions",
+      "publisher": "U.S. Geological Survey",
+      "url": "https://pubs.usgs.gov/gip/dynamic/unanswered.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Heat within the Earth comes from two main sources: radioactive decay and residual heat.",
+        "is now considered to be the driving force of plate tectonics."
+      ]
+    },
+    {
+      "id": "usgs-nutshell",
+      "title": "Plate tectonics in a nutshell",
+      "publisher": "U.S. Geological Survey",
+      "url": "https://volcanoes.usgs.gov/about/edu/dynamicplanet/nutshell.php",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["range from less than 1 to more than 15 centimeters per year"]
+    },
+    {
+      "id": "berkeley-heat",
+      "title": "Using neutrinos to probe Earth’s hot core",
+      "publisher": "University of California, Berkeley",
+      "url": "https://vcresearch.berkeley.edu/news/using-neutrinos-probe-earths-hot-core",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["radioactive decay supplies only about half the Earth's heat"]
+    }
+  ]
+}
