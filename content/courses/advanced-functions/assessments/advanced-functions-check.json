@@ -1,13 +1,39 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "advanced-functions-check",
-  "minutes": 38,
+  "minutes": 40,
   "title": "Show what you can do",
-  "summary": "Twenty-one questions about moved graphs, waves, logarithms and rational expressions.",
+  "summary": "Twenty-two questions about moved graphs, waves, logarithms and rational expressions.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "transform-functions",
+      "title": "Moved graphs",
+      "domains": ["math.functions.transform-functions"],
+      "floor": 0.12
+    },
+    {
+      "id": "trig-functions",
+      "title": "Waves",
+      "domains": ["math.functions.trig-functions"],
+      "floor": 0.12
+    },
+    {
+      "id": "logarithms",
+      "title": "Logarithms",
+      "domains": ["math.functions.logarithms"],
+      "floor": 0.15
+    },
+    {
+      "id": "rational-expressions",
+      "title": "Fractions with letters",
+      "domains": ["math.algebra.rational-expressions"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "check-graph",
@@ -342,6 +368,41 @@
       ],
       "explanation": "It goes up and down evenly, again and again.",
       "difficulty": 2.25
+    },
+    {
+      "id": "check-same-wave",
+      "type": "multi",
+      "skills": ["math.functions.trig-functions"],
+      "prompt": "Which rules give the *same* wave as y = sin(x), with x in degrees? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "y = sin(x + 360°)"
+        },
+        {
+          "id": "b",
+          "text": "y = −sin(x − 180°)"
+        },
+        {
+          "id": "c",
+          "text": "y = sin(x + 180°)",
+          "feedback": "Half a wave turns it upside down."
+        },
+        {
+          "id": "d",
+          "text": "y = 2 sin(x)",
+          "feedback": "This wave is twice as high."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "Test x = 90° in each rule. Then test a second angle.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A shift by 360° is one full wave. A shift by 180° turns the wave upside down, and the minus turns it back.",
+      "difficulty": 2.3
     },
     {
       "id": "check-log",

@@ -2,6 +2,7 @@ import { speakable } from '../../app/text/speakable'
 import type { LabAction } from '../../schema/content'
 import type { Deed, Guard, Outcome, World } from '../interaction/world'
 import { isSetting, StepChecks, type Hazard, type Procedure, type Step } from './checks'
+import { Proofs } from './proofs'
 
 const PREPARING: ReadonlySet<LabAction> = new Set(['inspect', 'pick-up', 'wear', 'travel'])
 /** Deeds that work with something, so what was made ready for them has served its purpose. */
@@ -36,6 +37,9 @@ export class TaskSession {
   readonly #stages: Procedure['stages']
   readonly #steps: readonly Step[]
   readonly #checks: StepChecks
+  readonly #proofs = new Proofs()
+  /** What each thing was on before its last deed. Taking one thing puts another back first, which is a deed too. */
+  readonly #from = new Map<string, string | undefined>()
   readonly #world: World
   readonly #passed = new Set<string>()
   /** When the deed of a step was last done, right or not, and when a measurement counted. */
@@ -61,7 +65,7 @@ export class TaskSession {
     this.#onChange = onChange
     this.#stages = procedure.stages
     this.#steps = procedure.stages.flatMap(({ steps }) => steps)
-    this.#checks = new StepChecks(world, this.#steps, procedure.materials)
+    this.#checks = new StepChecks(world, this.#steps, procedure.materials, this.#proofs.lapsed)
     this.#unsafe = new Set(unsafe)
     for (const hazard of this.#hazards) if (this.#checks.isBeyond(hazard)) this.#beyond.add(hazard.id)
     // Nobody has to touch what is right already.
@@ -135,9 +139,10 @@ export class TaskSession {
 
   readonly #guard: Guard = (deed) => {
     if (this.#alarm) return 'Read why the work stopped first.'
-    const hazard = this.#hazards.find((candidate) =>
-      this.#checks.isUnsafe(candidate, deed, (id) => this.#passed.has(id)),
-    )
+    const place = this.#world.placeOf(deed.target)
+    this.#from.set(deed.target, place.at === 'on' ? place.id : undefined)
+    const wasDone = (id: string) => this.#passed.has(id) && !this.#proofs.lapsed.has(id)
+    const hazard = this.#hazards.find((candidate) => this.#checks.isUnsafe(candidate, deed, wasDone))
     if (!hazard) return null
     const { rule } = hazard
     this.#stop(
@@ -195,8 +200,11 @@ export class TaskSession {
     this.#touched = true
     this.#alarm ??= hazard
     this.#warning = undefined
-    // Something dangerous that is no part of a step costs the one the learner was at.
-    const at = this.#steps.find(({ id }) => !this.#passed.has(id) && !this.#unsafe.has(id))
+    // Something dangerous that is no part of a step costs the one the learner was at. A critical step decides
+    // about the whole assessment, so it only pays for a danger of its own.
+    const at = this.#steps.find(
+      ({ id, critical }) => !critical && !this.#passed.has(id) && !this.#unsafe.has(id),
+    )
     for (const id of steps.length ? steps : at ? [at.id] : []) this.#unsafe.add(id)
   }
 
@@ -224,6 +232,7 @@ export class TaskSession {
       return
     }
     this.#warning = undefined
+    this.#proofs.follow(this.#checks, this.#steps, deed, this.#from.get(deed.target), readings)
     const { unit, property } = this.#setting ?? {}
     if (deed.action !== 'set' || deed.target !== unit || deed.property !== property) {
       this.#settle(this.#passed)
