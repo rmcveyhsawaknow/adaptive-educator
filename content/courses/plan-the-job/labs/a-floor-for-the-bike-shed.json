@@ -13,7 +13,7 @@
   ],
   "difficulty": 0.95,
   "sources": ["sweethome-symbols", "vila-flooring", "cr-renovation"],
-  "goal": "A school wants a new floor in its bike shed. You sit at the planning table. Do parts 1 to 5 in order.\n\n1. The plan of the shed is full of signs. Put each card on “A part of the building” or “Help for the reader”.\n2. Three paper strips show the long wall, the short wall and the door. They are as long as on the plan. Measure each one with the ruler. The scale is: 1/2 inch stands for 1 foot. Show each real length on the line “Numbers”.\n3. Work out the floor. Show each answer on the line “Numbers”: the area in square feet, then the area with 10 percent more for waste, then the number of boxes. One box is enough for 20 square feet.\n4. A wooden strip goes around the floor, but not across the door. Show its length in feet. The strips are sold in pieces of 8 feet. Here you may join leftover pieces. How many pieces do you buy?\n5. Now the money, on the line “Dollars”. A box costs \\$45, and a piece of strip costs \\$5. Show the subtotal. Then add 5 percent sales tax and show the new sum. Then add a cushion of 10 percent of that sum, and show the total.",
+  "goal": "A school wants a new floor in its bike shed. You sit at the planning table. Do parts 1 to 5 in order.\n\n1. The plan of the shed is full of signs. Put each card on “A part of the building” or “Help for the reader”.\n2. Three paper strips show the long wall, the short wall and the door. They are as long as on the plan. First measure all three with the ruler, and write the lengths down. The scale is: 1/2 inch stands for 1 foot. Then show the real lengths on the line “Numbers”: first the long wall, then the short wall, then the door.\n3. Work out the floor. Show each answer on the line “Numbers”: the area in square feet, then the area with 10 percent more for waste, then the number of boxes. One box is enough for 20 square feet.\n4. A wooden strip goes around the floor, but not across the door. Show its length in feet. The strips are sold in pieces of 8 feet. Here you may join leftover pieces. How many pieces do you buy?\n5. Now the money, on the line “Dollars”. A box costs \\$45, and a piece of strip costs \\$5. Show the subtotal. Then add 5 percent sales tax and show the new sum. Then add a cushion of 10 percent of that sum, and show the total.",
   "materials": [
     {
       "id": "house",
@@ -190,9 +190,9 @@
       ]
     },
     {
-      "id": "scale-stage",
-      "title": "From paper to real",
-      "ordered": true,
+      "id": "measure-stage",
+      "title": "Measure the plan",
+      "ordered": false,
       "steps": [
         {
           "id": "measure-long",
@@ -211,19 +211,6 @@
           "feedback": "Look at the end of the strip again."
         },
         {
-          "id": "real-long",
-          "instruction": "1/2 inch on the plan is 1 foot. How many feet long is the real long wall? Show it on the line “Numbers”.",
-          "action": "set",
-          "target": "numbers",
-          "check": {
-            "type": "equals",
-            "property": "at",
-            "value": 10
-          },
-          "hint": "How many halves of an inch are there?",
-          "feedback": "Count the halves of an inch: there are 2 in each inch."
-        },
-        {
           "id": "measure-short",
           "instruction": "Measure the strip for the short wall with the ruler.",
           "action": "measure",
@@ -240,19 +227,6 @@
           "feedback": "Look at the end of the strip again."
         },
         {
-          "id": "real-short",
-          "instruction": "1/2 inch on the plan is 1 foot. How many feet long is the real short wall? Show it on the line “Numbers”.",
-          "action": "set",
-          "target": "numbers",
-          "check": {
-            "type": "equals",
-            "property": "at",
-            "value": 6
-          },
-          "hint": "How many halves of an inch are there?",
-          "feedback": "Count the halves of an inch: there are 2 in each inch."
-        },
-        {
           "id": "measure-door",
           "instruction": "Measure the strip for the door with the ruler.",
           "action": "measure",
@@ -267,6 +241,39 @@
           },
           "hint": "Start at 0. The ruler is marked in eighths of an inch.",
           "feedback": "Look at the end of the strip again."
+        }
+      ]
+    },
+    {
+      "id": "scale-stage",
+      "title": "From paper to real",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "real-long",
+          "instruction": "1/2 inch on the plan is 1 foot. How many feet long is the real long wall? Show it on the line “Numbers”.",
+          "action": "set",
+          "target": "numbers",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 10
+          },
+          "hint": "How many halves of an inch are there?",
+          "feedback": "Count the halves of an inch: there are 2 in each inch."
+        },
+        {
+          "id": "real-short",
+          "instruction": "1/2 inch on the plan is 1 foot. How many feet long is the real short wall? Show it on the line “Numbers”.",
+          "action": "set",
+          "target": "numbers",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 6
+          },
+          "hint": "How many halves of an inch are there?",
+          "feedback": "Count the halves of an inch: there are 2 in each inch."
         },
         {
           "id": "real-door",
