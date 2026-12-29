@@ -208,9 +208,15 @@ export class World {
 
   /**
    * Adds a station with its things to a room that nobody has used yet, such as the stand of a study model. The learner
-   * starts there when `first` is set.
+   * starts there when `first` is set. A tool of the room with the same id makes room for it, but nothing
+   * that a lab brought does.
    */
   extend({ station, things, first }: { station: Station; things: Thing[]; first?: boolean }): void {
+    const ids = new Set(things.map(({ id }) => id))
+    this.#things = this.#things.filter(
+      ({ id, movable, material }) => !(movable && !material && ids.has(id)),
+    )
+    for (const id of ids) this.#notes.delete(id)
     this.#add([station], things)
     if (first) this.#start = this.#station = station.id
   }

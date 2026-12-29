@@ -138,6 +138,19 @@ describe('woodworking', () => {
     expect(world.perform('use:b0')).toMatchObject({ done: false })
   })
 
+  it('has boards whose corner is off', () => {
+    const materials = [
+      { id: 'good', name: 'Good', equipment: 'pine-board' },
+      { id: 'off', name: 'Off', equipment: 'pine-board', values: { angle: 88 } },
+      { id: 'square', name: 'Square', equipment: 'combination-square' },
+    ]
+    const world = createWorld({ bay: 'woodworking-bench', materials })
+    expect(pickUse(world, 'square', 'measure:good').readings).toMatchObject([{ value: 90 }])
+    const { message, readings } = world.perform('measure:off')
+    expect(message).toContain('The corner is 88°, not 90°. It is not square.')
+    expect(readings).toMatchObject([{ property: 'angle', value: 88 }])
+  })
+
   it('builds a box whose corners show if the sides match', () => {
     const build = (lengths: number[]) => {
       const world = shop(lengths)
