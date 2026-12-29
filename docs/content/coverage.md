@@ -15,7 +15,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Geography | 4 of 4 | 7 of 7 | 12 of 12 | 4 of 5 | 0 of 0 | 27 of 28 |
 | Health and care | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 21 | 0 of 21 |
 | Math | 31 of 31 | 43 of 43 | 38 of 38 | 47 of 57 | 0 of 3 | 159 of 172 |
-| Practical skills | 1 of 1 | 3 of 13 | 4 of 17 | 0 of 38 | 0 of 30 | 8 of 99 |
+| Practical skills | 1 of 1 | 3 of 13 | 4 of 17 | 0 of 28 | 0 of 30 | 8 of 89 |
 | Science | 24 of 24 | 37 of 37 | 51 of 54 | 16 of 22 | 0 of 144 | 128 of 281 |
 | Social studies | 19 of 19 | 21 of 21 | 30 of 30 | 10 of 12 | 0 of 18 | 80 of 100 |
 
@@ -74,11 +74,10 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Practical skills | drawings | 2 of 8 | 3 to 9 |
 | Practical skills | safety | 0 of 11 | 3 to 9 |
 | Practical skills | tools | 0 of 7 | 4 to 9 |
-| Practical skills | auto | 0 of 5 | 9 to 10 |
 | Practical skills | electrical | 0 of 2 | 9 to 10 |
 | Practical skills | framing | 0 of 4 | 9 to 10 |
 | Practical skills | concrete | 0 of 3 | 9 to 9 |
-| Practical skills | welding | 0 of 8 | 9 to 10 |
+| Practical skills | welding | 0 of 3 | 9 to 10 |
 | Practical skills | working | 0 of 5 | 4 to 9 |
 | Practical skills | energy-work | 0 of 3 | 13 to 14 |
 | Practical skills | pharma-work | 0 of 6 | 13 to 14 |
