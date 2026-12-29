@@ -420,7 +420,7 @@
       "explanation": "At 1 amp for each thousandth of an inch, 0.100 inch steel starts at 100 amps. The gear and the extractor come before the arc. A steady 15 inches a minute gives an even bead.",
       "difficulty": 2.4,
       "points": 6,
-      "goal": "One even bead on 0.100 inch steel, made at the right current and with no unsafe step. To pass, put on your glasses and the helmet, and start the fume extractor before you switch on the welder. Leave the welder off at the end.",
+      "goal": "One even bead on 0.100 inch steel, made at the right current and with no unsafe step. To pass, run a good bead, and look for smoke and sparks at the end. Put on your glasses and the helmet, and start the fume extractor before you switch on the welder. Leave the welder off at the end.",
       "materials": [
         {
           "id": "mig-welder",
@@ -672,7 +672,7 @@
             },
             {
               "id": "last-look",
-              "instruction": "Look for smoke and sparks.",
+              "instruction": "Leave one good bead, and look for smoke and sparks with the welder off.",
               "action": "inspect",
               "target": "extinguisher",
               "check": {
@@ -699,7 +699,10 @@
                   },
                   "feedback": "At the end, the welder is off, and the last bead is a good one. Then look around for smoke and sparks."
                 }
-              ]
+              ],
+              "critical": true,
+              "until": ["mig-welder", "test-plates"],
+              "stays": true
             }
           ]
         }
