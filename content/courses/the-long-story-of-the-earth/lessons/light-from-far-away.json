@@ -1,0 +1,299 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "light-from-far-away",
+  "title": "Light from far away",
+  "summary": "Use the light of galaxies to show that the universe is growing.",
+  "skills": ["science.earth.big-bang"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-bright",
+        "type": "choice",
+        "skills": ["science.earth.star-brightness"],
+        "prompt": "Two stars give off the same amount of light. One of them looks much fainter. Why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is colder than the other one.",
+            "feedback": "They give off the same amount of light."
+          },
+          {
+            "id": "b",
+            "text": "It is farther away."
+          },
+          {
+            "id": "c",
+            "text": "It is larger, so its light is spread over a wider surface.",
+            "feedback": "They give off the same amount of light in all."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What makes a street lamp look faint?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The farther away a star is, the fainter it looks.",
+        "difficulty": 1.25
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A story without a witness",
+      "body": "This course tells one long story: from the first light to the air that you breathe. Nobody was there to watch it. So each chapter rests on something that you can measure today: light, orbits, atoms in rocks, and shaking ground. We begin with the light of other galaxies. Each one is a huge group of stars, very far away."
+    },
+    {
+      "id": "shift",
+      "type": "image",
+      "title": "Lines in the wrong place",
+      "image": {
+        "src": "media/shifted.svg",
+        "alt": "Two strips from blue to red, with three dark lines each. In the galaxy’s strip, all three lines lie farther to the red side than in the lamp’s strip."
+      },
+      "body": "Gas in a star takes certain colors out of its light. This leaves dark lines, always in the same pattern. In a laboratory, a lamp shows where the lines of a gas belong. In the light of nearly all galaxies, the same pattern has moved toward *red*. This is called **redshift**.",
+      "sources": ["redshift"]
+    },
+    {
+      "id": "meaning",
+      "type": "text",
+      "title": "Stretched waves",
+      "body": "Red light has longer waves than blue light. So the waves have been *stretched* on their way. That happens when the distance between us and the galaxy grows while the light travels. The larger the redshift, the faster the galaxy moves away from us.",
+      "sources": ["hubble-rate", "redshift"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "The farther, the faster",
+      "image": {
+        "src": "media/galaxies.svg",
+        "alt": "Table of three galaxies. A: 20 Mpc away, 1,400 km/s. B: 50 Mpc, 3,500 km/s. C: 200 Mpc, 14,000 km/s."
+      },
+      "body": "Now compare speed and distance. (These galaxies are made up, but they follow the real rule.) An *Mpc* is a unit for very large distances: about 3.3 million light-years. Divide each speed by its distance: 1,400 ÷ 20 = 70. 3,500 ÷ 50 = 70. 14,000 ÷ 200 = 70.",
+      "sources": ["hubble-rate"]
+    },
+    {
+      "id": "rule",
+      "type": "text",
+      "title": "The universe grows",
+      "body": "The real number is close to that: measurements give between about 67 and 76 km/s for each Mpc. Twice as far away means twice as fast. This is what you see when *space itself grows everywhere*. Think of raisin bread dough that rises. Each raisin sees all of the others move away, and the far ones fastest. No raisin is the center.",
+      "sources": ["hubble-rate", "mather"]
+    },
+    {
+      "id": "back",
+      "type": "text",
+      "title": "Run the film backward",
+      "body": "Now run the film backward. Galaxy B is 10 times as far away as another one, but it is also 10 times as fast. So all of them need the *same* time to come back together. In the past, everything was packed closely. This is the first piece of evidence for the **Big Bang**: about 13.8 billion years ago, the whole universe was very dense and very hot, and it has been growing ever since.",
+      "sources": ["hubble-bang"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "From distance to speed",
+      "problem": "A galaxy is 30 Mpc away. How fast does it move away from us? Use 70 km/s for each Mpc.",
+      "work": ["The rule: speed = 70 × distance in Mpc.", "70 × 30 = 2,100"],
+      "answer": "It moves away at about 2,100 km/s. A galaxy at 60 Mpc would move away twice as fast, at 4,200 km/s.",
+      "sources": ["hubble-rate"]
+    },
+    {
+      "id": "try-speed",
+      "type": "check",
+      "title": "Speed and distance",
+      "item": {
+        "id": "galaxy-distance",
+        "type": "numeric",
+        "skills": ["science.earth.big-bang"],
+        "prompt": "The lines of a galaxy show that it moves away at 4,200 km/s. How far away is it? Use 70 km/s for each Mpc.",
+        "answer": 60,
+        "unit": "Mpc",
+        "hints": [
+          {
+            "text": "You know the speed. By what do you divide it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4,200 ÷ 70 = 60.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "galaxy-speed",
+          "type": "numeric",
+          "skills": ["science.earth.big-bang"],
+          "prompt": "A galaxy is 40 Mpc away. How fast does it move away? Use 70 km/s for each Mpc.",
+          "answer": 2800,
+          "unit": "km/s",
+          "hints": [
+            {
+              "text": "Each Mpc adds 70 km/s.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "70 × 40 = 2,800.",
+          "difficulty": 1.55,
+          "mistakes": [
+            {
+              "answer": 110,
+              "feedback": "Multiply. Do not add."
+            }
+          ]
+        },
+        {
+          "id": "galaxy-odd",
+          "type": "choice",
+          "skills": ["science.earth.big-bang"],
+          "prompt": "Three galaxies are 10, 20 and 40 Mpc away. They move away at 700, 1,400 and 2,000 km/s. Which one does *not* fit the rule of 70 km/s for each Mpc?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the first one",
+              "feedback": "10 × 70 = 700. It fits."
+            },
+            {
+              "id": "b",
+              "text": "the second one",
+              "feedback": "20 × 70 = 1,400. It fits."
+            },
+            {
+              "id": "c",
+              "text": "the third one"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Divide each speed by its distance.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "40 × 70 = 2,800, but it moves at 2,000 km/s. Single galaxies can differ, because the pull of their neighbors moves them, too.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-center",
+      "type": "check",
+      "title": "What does it mean?",
+      "item": {
+        "id": "center",
+        "type": "choice",
+        "skills": ["science.earth.big-bang"],
+        "prompt": "All far galaxies move away from us. A friend says: “So we are at the center of the universe.” What is the best answer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "That is right, because everything moves away from us.",
+            "feedback": "This is what anyone would see, from any galaxy."
+          },
+          {
+            "id": "b",
+            "text": "People in any other galaxy would see the same thing."
+          },
+          {
+            "id": "c",
+            "text": "That is wrong, because half of the far galaxies come toward us.",
+            "feedback": "Nearly all of them move away."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does each raisin in the dough see?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "When space grows everywhere, each place sees all of the others move away.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "redshift-means",
+          "type": "choice",
+          "skills": ["science.earth.big-bang"],
+          "prompt": "The dark lines in the light of a galaxy lie farther toward red than in the laboratory. What does this tell?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The galaxy moves away from us."
+            },
+            {
+              "id": "b",
+              "text": "The galaxy is very hot.",
+              "feedback": "The colors of the lines would then stay in place."
+            },
+            {
+              "id": "c",
+              "text": "The galaxy is made of red stars.",
+              "feedback": "This is about the place of the lines, and not about the color of the stars."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What has happened to the waves on their way?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The waves are stretched, because the distance grows.",
+          "difficulty": 1.55,
+          "sources": ["hubble-rate"]
+        },
+        {
+          "id": "same-time",
+          "type": "choice",
+          "skills": ["science.earth.big-bang"],
+          "prompt": "Galaxy X is 20 Mpc away and moves at 1,400 km/s. Galaxy Y is 100 Mpc away and moves at 7,000 km/s. If both had always had this speed, which one would have started from here first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "X, because it is closer.",
+              "feedback": "It is closer, but it is slower, too."
+            },
+            {
+              "id": "b",
+              "text": "Y, because it is farther away.",
+              "feedback": "It is farther away, but it is also faster."
+            },
+            {
+              "id": "c",
+              "text": "Both at the same time, because distance and speed grow alike."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many times as far is Y? How many times as fast?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Y is five times as far away and five times as fast. So the time is the same: distance ÷ speed.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Three knots",
+      "problem": "Explain to a younger friend, with a rubber band and three knots, why far galaxies move away faster than near ones. Think first. Then open the answer and compare.",
+      "work": [
+        "What happens to the distances between the knots when you pull?",
+        "Which distance grows more in the same time?"
+      ],
+      "answer": "One answer: “Make knots at 0, 1 and 2 cm. Pull until the band is twice as long. Now they are at 0, 2 and 4 cm. Seen from the first knot, the near one has moved by 1 cm, and the far one by 2 cm, in the same time. So the far one was twice as fast. Space between the galaxies grows in the same way.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "One piece of evidence is not enough for such a large claim. In the next lesson, you will meet two more."
+    }
+  ]
+}

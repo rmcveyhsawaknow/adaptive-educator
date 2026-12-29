@@ -1,0 +1,819 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "long-story-check",
+  "minutes": 35,
+  "title": "Show what you can do",
+  "summary": "Twenty-five questions about the Big Bang, orbits, the ages of rocks, the inside of the Earth, and life.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "bay": "discovery-table"
+  },
+  "parts": [
+    {
+      "id": "big-bang",
+      "title": "The beginning",
+      "domains": ["science.earth.big-bang"],
+      "floor": 0.15
+    },
+    {
+      "id": "orbits",
+      "title": "Orbits",
+      "domains": ["science.earth.orbit-rule"],
+      "floor": 0.15
+    },
+    {
+      "id": "ages",
+      "title": "The ages of rocks",
+      "domains": ["science.earth.rock-ages"],
+      "floor": 0.15
+    },
+    {
+      "id": "inside",
+      "title": "Inside and on top",
+      "domains": ["science.earth.inside-engine"],
+      "floor": 0.15
+    },
+    {
+      "id": "life",
+      "title": "Life and the Earth",
+      "domains": ["science.earth.life-and-air"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "check-galaxy-m",
+      "type": "numeric",
+      "skills": ["science.earth.big-bang"],
+      "prompt": "Look at the table. (Made-up numbers.) Galaxy M follows the same rule as the other two. How fast does it move away?",
+      "image": {
+        "src": "media/test-galaxies.svg",
+        "alt": "Made-up table of galaxies. K: 30 Mpc, 2,100 km/s. L: 80 Mpc, 5,600 km/s. M: 150 Mpc, and the speed is not given."
+      },
+      "answer": 10500,
+      "unit": "km/s",
+      "hints": [
+        {
+          "text": "How many km/s does each Mpc add?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2,100 ÷ 30 = 70, and 5,600 ÷ 80 = 70. So 150 × 70 = 10,500.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-lines",
+      "type": "choice",
+      "skills": ["science.earth.big-bang"],
+      "prompt": "In the light of galaxy 1, the dark lines have moved a little toward red. In the light of galaxy 2, they have moved a lot. What does this tell?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Galaxy 2 is hotter.",
+          "feedback": "The place of the lines is about movement."
+        },
+        {
+          "id": "b",
+          "text": "Galaxy 2 moves away faster."
+        },
+        {
+          "id": "c",
+          "text": "Galaxy 2 comes toward us.",
+          "feedback": "Then the lines would move toward blue."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What stretches the waves more?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The larger the shift toward red, the faster a galaxy moves away.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-three",
+      "type": "multi",
+      "skills": ["science.earth.big-bang"],
+      "prompt": "Which findings support the Big Bang idea? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "About a quarter of ordinary matter is helium."
+        },
+        {
+          "id": "b",
+          "text": "Our galaxy has more than one kind of star.",
+          "feedback": "This says nothing about the beginning."
+        },
+        {
+          "id": "c",
+          "text": "Far galaxies move away faster than near ones."
+        },
+        {
+          "id": "d",
+          "text": "A faint glow comes from all directions."
+        },
+        {
+          "id": "e",
+          "text": "The Moon has many craters.",
+          "feedback": "This is about our own neighborhood."
+        }
+      ],
+      "answers": ["a", "c", "d"],
+      "hints": [
+        {
+          "text": "Which ones are about the whole universe?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Matter, motion and light tell the same story.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-glow",
+      "type": "choice",
+      "skills": ["science.earth.big-bang"],
+      "prompt": "The first light of the universe came from gas that was thousands of degrees hot. Why does it look so cold today, only 2.7 degrees above absolute zero?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its waves have been stretched as space grew."
+        },
+        {
+          "id": "b",
+          "text": "It has lost its heat to the cold planets on its way.",
+          "feedback": "Most of space is empty."
+        },
+        {
+          "id": "c",
+          "text": "It comes from very old and cold stars.",
+          "feedback": "It is older than all stars."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What has happened to space since then?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Stretched waves carry less energy. So the glow looks like the light of something very cold.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-not-place",
+      "type": "choice",
+      "skills": ["science.earth.big-bang"],
+      "prompt": "A museum sign says: “Here you see the place in space where the Big Bang happened.” What is wrong with it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing is wrong, but the place is too far away to be seen.",
+          "feedback": "There is no such place."
+        },
+        {
+          "id": "b",
+          "text": "The Big Bang happened on the Earth.",
+          "feedback": "The Earth formed about 9 billion years later."
+        },
+        {
+          "id": "c",
+          "text": "It happened everywhere, so it has no single place."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Does the growing universe have a center?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All of space was dense and hot. Every place was a part of it.",
+      "difficulty": 2.45,
+      "sources": ["mather"]
+    },
+    {
+      "id": "check-year-25",
+      "type": "numeric",
+      "skills": ["science.earth.orbit-rule"],
+      "prompt": "A body circles the Sun at an average distance of 25 AU. 25 × 25 × 25 = 15,625. How many years does one trip take?",
+      "answer": 125,
+      "unit": "years",
+      "hints": [
+        {
+          "text": "Which number, multiplied by itself, gives 15,625? It lies between 120 and 130.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "125 × 125 = 15,625.",
+      "difficulty": 2.0,
+      "mistakes": [
+        {
+          "answer": 75,
+          "feedback": "This is three times 25. You need the number that gives 15,625 when multiplied by itself."
+        }
+      ]
+    },
+    {
+      "id": "check-slow",
+      "type": "choice",
+      "skills": ["science.earth.orbit-rule"],
+      "prompt": "On its long path, a comet needs 1 year for the half that is near the Sun, and 40 years for the half that is far away. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The far half is colder, and cold things move slowly.",
+          "feedback": "Cold does not slow down a comet."
+        },
+        {
+          "id": "b",
+          "text": "Far from the Sun, it moves much more slowly."
+        },
+        {
+          "id": "c",
+          "text": "The comet stops at the farthest point and waits there.",
+          "feedback": "It never stops."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the rule of equal areas say?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The line to the Sun is long there, so a small step sweeps the same area.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-comet-speed",
+      "type": "numeric",
+      "skills": ["science.earth.orbit-rule"],
+      "prompt": "At its nearest point, a comet is 1 AU from the Sun and moves at 40 km/s. At its farthest point, it is 25 AU away. How fast is it there?",
+      "answer": 1.6,
+      "unit": "km/s",
+      "hints": [
+        {
+          "text": "Distance × speed is the same at both points.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1 × 40 = 40, and 40 ÷ 25 = 1.6.",
+      "difficulty": 2.0,
+      "mistakes": [
+        {
+          "answer": 1000,
+          "feedback": "Farther away means slower. Divide by 25."
+        }
+      ]
+    },
+    {
+      "id": "check-moon-time",
+      "type": "numeric",
+      "skills": ["science.earth.orbit-rule"],
+      "prompt": "A planet has two moons. The inner one needs 9 hours for one trip. The outer one is 4 times as far from the center of the planet. How many hours does it need?",
+      "answer": 72,
+      "unit": "hours",
+      "hints": [
+        {
+          "text": "Cube the 4. Which number, multiplied by itself, gives this?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 × 4 × 4 = 64 = 8 × 8. So it needs 8 times as long: 8 × 9 = 72.",
+      "difficulty": 2.45,
+      "mistakes": [
+        {
+          "answer": 36,
+          "feedback": "Four times as far does not mean four times as long."
+        }
+      ]
+    },
+    {
+      "id": "check-limits",
+      "type": "choice",
+      "skills": ["science.earth.orbit-rule"],
+      "prompt": "A comet came back 200 days later than the simple rules had said. What is the best explanation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The rules are wrong and must be thrown away.",
+          "feedback": "They still work very well for most bodies."
+        },
+        {
+          "id": "b",
+          "text": "The comet was tired after its long trip.",
+          "feedback": "A comet needs no strength to move on."
+        },
+        {
+          "id": "c",
+          "text": "The pull of a large planet changed its path."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do the three rules leave out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The simple rules look only at the comet and the Sun. Large planets pull, too.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-k40",
+      "type": "numeric",
+      "skills": ["science.earth.rock-ages"],
+      "prompt": "The half-life of potassium-40 is 1.25 billion years. In a crystal, 1/8 of it is left. How old is the crystal, in billion years?",
+      "answer": 3.75,
+      "unit": "billion years",
+      "hints": [
+        {
+          "text": "How many times do you halve to get 1/8?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1/8 is three times half. 3 × 1.25 = 3.75.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-floor-speed",
+      "type": "numeric",
+      "skills": ["science.earth.rock-ages"],
+      "prompt": "Look at the strip of sea floor. (Made-up numbers.) How fast has it moved, in cm a year? 10 km in a million years is 1 cm a year.",
+      "image": {
+        "src": "media/test-floor.svg",
+        "alt": "Made-up strip of sea floor. Ridge: age 0. At 800 km: 20 million years. 1,600 km: 40. 2,400 km: 60. 3,200 km: 80."
+      },
+      "answer": 4,
+      "unit": "cm a year",
+      "hints": [
+        {
+          "text": "How many km in one million years?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "800 km in 20 million years is 40 km in a million years, or 4 cm a year.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-land-old",
+      "type": "choice",
+      "skills": ["science.earth.rock-ages"],
+      "prompt": "Why is some rock of the continents much older than any sea floor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is too light to sink into the mantle."
+        },
+        {
+          "id": "b",
+          "text": "Continents formed long before the first sea.",
+          "feedback": "There was water very early on."
+        },
+        {
+          "id": "c",
+          "text": "Rock on land is dried by the Sun, and dry rock lasts longer.",
+          "feedback": "Drying has nothing to do with it."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happens at a trench, and to which rock?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Light rock stays on top. Cold, dense sea floor goes down at the trenches.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-first-crust",
+      "type": "choice",
+      "skills": ["science.earth.rock-ages"],
+      "prompt": "Suppose we had no Moon rocks and no meteorites. What could we still say about the age of the Earth?",
+      "options": [
+        {
+          "id": "a",
+          "text": "nothing at all about its age, or whether it is older than the sea",
+          "feedback": "The oldest rocks and grains on Earth say something."
+        },
+        {
+          "id": "b",
+          "text": "that it is exactly 4.54 billion years old",
+          "feedback": "This number rests on meteorites."
+        },
+        {
+          "id": "c",
+          "text": "that it is at least as old as its oldest grain of zircon"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the oldest thing in a house tell about the age of the house?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The Earth can’t be younger than a grain that formed on it. But it could be older.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-crater-plain",
+      "type": "choice",
+      "skills": ["science.earth.rock-ages"],
+      "prompt": "A plain on Mars has very few craters. The land around it is full of them. A flat layer of dark rock covers the plain. What is the best explanation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rocks from space avoid flat land.",
+          "feedback": "They fall everywhere alike."
+        },
+        {
+          "id": "b",
+          "text": "Lava covered the old craters, and the new ground has been hit only a few times since."
+        },
+        {
+          "id": "c",
+          "text": "The plain is the oldest part, because its craters have closed by themselves.",
+          "feedback": "Craters do not close by themselves."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Does ground with few craters have to be young or old?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Few craters mean young ground. The dark layer shows how the ground was made new.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-inside-task",
+      "type": "task",
+      "skills": ["science.earth.inside-engine"],
+      "prompt": "Show what drives the plates, and explain it.",
+      "explanation": "The old sea floor is cold and dense. It sinks into the hot mantle and pulls the rest of its plate along. The heat inside the Earth keeps the whole mantle turning.",
+      "difficulty": 1.55,
+      "points": 1,
+      "sources": ["forces"],
+      "goal": "Cut the model open, and set the step “A cool plate sinks”. Press Check. Then look closely at the part that *pulls the rest of its plate along*. Last, put the card that tells *why it sinks* on the chart “Why does it sink?”.",
+      "materials": [
+        {
+          "id": "testglobe",
+          "name": "Earth, cut open",
+          "equipment": "study-model",
+          "model": "inside-the-earth"
+        },
+        {
+          "id": "t-why",
+          "name": "Chart “Why does it sink?”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-water",
+          "name": "Card “The weight of the sea water pushes it down”",
+          "equipment": "card"
+        },
+        {
+          "id": "t-dense",
+          "name": "Card “It is colder and denser than the rock around it”",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the model open.",
+              "action": "set",
+              "target": "testglobe",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of the settings.",
+              "stays": true
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step “A cool plate sinks”.",
+              "action": "set",
+              "target": "testglobe",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 6
+              },
+              "feedback": "Read the names of the steps.",
+              "stays": true
+            },
+            {
+              "id": "t-slab",
+              "instruction": "Look closely at the part that pulls the rest of its plate along.",
+              "action": "inspect",
+              "target": "testglobe-slab",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "This is another part. Which one dives into the mantle?"
+            },
+            {
+              "id": "t-card",
+              "instruction": "Put the card that tells why it sinks on the chart.",
+              "action": "place",
+              "target": "t-dense",
+              "to": "t-why",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "What makes one rock sink in another?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-moonquake",
+      "type": "choice",
+      "skills": ["science.earth.inside-engine"],
+      "prompt": "Stations on another planet record P waves on the far side after each quake, but never direct S waves. What follows?",
+      "options": [
+        {
+          "id": "a",
+          "text": "There is a liquid layer inside."
+        },
+        {
+          "id": "b",
+          "text": "The planet is hollow.",
+          "feedback": "P waves need matter to travel through."
+        },
+        {
+          "id": "c",
+          "text": "The planet is solid all the way through.",
+          "feedback": "Then S waves would arrive, too."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What stops only the S waves?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "P waves pass through liquids, and S waves do not.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-uplift",
+      "type": "numeric",
+      "skills": ["science.earth.inside-engine"],
+      "prompt": "A coast is lifted by 6 mm a year. The sea and rain take off 1.5 mm a year. By how many *meters* does it rise in 100,000 years? (Made-up numbers.)",
+      "answer": 450,
+      "unit": "m",
+      "hints": [
+        {
+          "text": "What is the change in one year? How many mm are in a meter?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6 − 1.5 = 4.5 mm a year. In 100,000 years, that is 450,000 mm, or 450 m.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-no-heat",
+      "type": "choice",
+      "skills": ["science.earth.inside-engine"],
+      "prompt": "Mars is much smaller than the Earth and has lost more of its inner heat. What would you expect to find there?",
+      "options": [
+        {
+          "id": "a",
+          "text": "faster plates and more earthquakes than on the Earth",
+          "feedback": "Less heat means less drive."
+        },
+        {
+          "id": "b",
+          "text": "no moving plates, and very old ground at many places"
+        },
+        {
+          "id": "c",
+          "text": "higher rain and wider rivers than here",
+          "feedback": "These get their energy from the Sun, and not from inside."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the inner heat drive?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without enough heat, the turning ends. Then nothing recycles the ground, and it gets old.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-both-forces",
+      "type": "choice",
+      "skills": ["science.earth.inside-engine"],
+      "prompt": "A mountain range has stopped growing, but its height hardly changes for a long time, although rivers carry rock away each day. What is a good reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rivers can’t wear down hard rock.",
+          "feedback": "They do, bit by bit."
+        },
+        {
+          "id": "b",
+          "text": "New rock falls from space and fills up what the rivers take.",
+          "feedback": "This is far too little."
+        },
+        {
+          "id": "c",
+          "text": "The light root of the range floats up as weight is taken off."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What happens below when rock is taken off the top?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is like a boat that rises when it is unloaded.",
+      "difficulty": 2.45,
+      "sources": ["collision"]
+    },
+    {
+      "id": "check-red-bands",
+      "type": "choice",
+      "skills": ["science.earth.life-and-air"],
+      "prompt": "Very old rocks from the sea have thick red bands of rusted iron. What do they tell?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The sea was as hot as a furnace at that time.",
+          "feedback": "Rust forms in cool water, too."
+        },
+        {
+          "id": "b",
+          "text": "Oxygen had reached water that was full of dissolved iron."
+        },
+        {
+          "id": "c",
+          "text": "People had thrown iron tools into the sea, and they rusted.",
+          "feedback": "These rocks are billions of years older than people."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does iron need so that it rusts?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Iron rusts when it meets oxygen, and the rust sinks.",
+      "difficulty": 2.0,
+      "sources": ["iron-record"]
+    },
+    {
+      "id": "check-ozone-order",
+      "type": "choice",
+      "skills": ["science.earth.life-and-air"],
+      "prompt": "What had to come first, so that an ozone layer could form?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a lot of oxygen in the air"
+        },
+        {
+          "id": "b",
+          "text": "large animals that live on land",
+          "feedback": "They came much later."
+        },
+        {
+          "id": "c",
+          "text": "thick soil",
+          "feedback": "Ozone forms high up in the air."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is ozone made of?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Ozone is made from oxygen, high up in sunlight.",
+      "difficulty": 1.55,
+      "sources": ["ozone"]
+    },
+    {
+      "id": "check-direction-two",
+      "type": "choice",
+      "skills": ["science.earth.life-and-air"],
+      "prompt": "Which example shows *life changing the Earth*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ice covered the land, and many plants died out.",
+          "feedback": "Here, the Earth changed life."
+        },
+        {
+          "id": "b",
+          "text": "After a volcano had erupted near a lake, only a few fish were left.",
+          "feedback": "Here, the Earth changed life."
+        },
+        {
+          "id": "c",
+          "text": "Corals built a wall of limestone that calms the waves behind it."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who is the cause in each sentence?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The corals are alive, and they change the coast.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-argument",
+      "type": "choice",
+      "skills": ["science.earth.life-and-air"],
+      "prompt": "Someone claims: “Trees put the first oxygen into the air.” Which evidence speaks *best* against this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trees also use up some oxygen at night, when there is no sunlight.",
+          "feedback": "They still make more than they use."
+        },
+        {
+          "id": "b",
+          "text": "Rocks show oxygen in the air about 2 billion years before the first trees."
+        },
+        {
+          "id": "c",
+          "text": "Not all places on Earth have trees today.",
+          "feedback": "This says nothing about the past."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What about the times?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A cause can’t come after its effect.",
+      "difficulty": 2.45,
+      "sources": ["oxygen-rise"]
+    },
+    {
+      "id": "check-coevolve",
+      "type": "choice",
+      "skills": ["science.earth.life-and-air"],
+      "prompt": "Put this chain in the right order: (1) Animals that need a lot of oxygen spread. (2) Plants spread on bare land. (3) Dead plants are buried, and oxygen in the air rises.",
+      "options": [
+        {
+          "id": "a",
+          "text": "2, 3, 1"
+        },
+        {
+          "id": "b",
+          "text": "1, 2, 3",
+          "feedback": "The animals need the oxygen first."
+        },
+        {
+          "id": "c",
+          "text": "3, 1, 2",
+          "feedback": "There must be plants before they can be buried."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which step has to be there before the others can happen?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Life changed the air, and then the changed air made new kinds of life possible.",
+      "difficulty": 2.45,
+      "sources": ["land-plants"]
+    }
+  ]
+}

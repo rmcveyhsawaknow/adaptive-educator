@@ -1,0 +1,450 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "rocks-from-three-worlds",
+  "minutes": 28,
+  "title": "Rocks from three worlds",
+  "summary": "Look into the Earth, date rocks from the Moon, the land and the sea floor, and put its story in order.",
+  "sources": ["half-lives", "earth-age", "pangaea", "zircon", "oxygen-rise", "land-plants", "seismology"],
+  "guidance": ["guided", "hinted", "independent"],
+  "place": {
+    "bay": "discovery-table"
+  },
+  "skills": ["science.earth.inside-engine", "science.earth.rock-ages", "science.earth.life-and-air"],
+  "difficulty": 2.0,
+  "goal": "The model of the Earth stands on its own stand. Everything else is on the work table. (The rocks and the sea in this lab are made up.)\n\n1. *What stops the S waves?* Cut the model open, set the step “S waves stop”, and press Check. Then look closely at the *layer* that stops them.\n2. *Date three rocks.* Uranium-235 has a half-life of *700 million years*. Work out each age, and set it on the first bar chart in *hundred million years* (7 stands for 700 million).\n - Bar 1: a rock from the *Moon*, with *1/64* of its uranium-235 left.\n - Bar 2: a rock from an *old land*, with *1/16* left.\n - Bar 3: a rock from a *young mountain range*, with *1/2* left.\n3. *Date the sea floor.* Your ship takes three rocks from the bottom of a sea. The floor moves away from the ridge at *3 cm a year*, so at *30 km in a million years*. Set each age on the second bar chart, in *million years*.\n - Bar 1: *450 km* from the ridge. Bar 2: *1,500 km*. Bar 3: *2,700 km*.\n4. *Why so old, why so young?* Put each card on “Old rock stays here” or “Old rock gets lost here”.\n5. *Who changes whom?* Put each card on “Life changes the Earth” or “The Earth changes life”.\n6. *The long story.* Lay the six cards on the timeline, from the earliest to the latest. The oldest zircon is about 4.4 billion years old, the oldest known rock of the land 4.03 billion, and the oldest sea floor 180 million. Oxygen built up in the air from 2.4 billion years ago. Plants on land brought it to today’s level about 410 million years ago.",
+  "materials": [
+    {
+      "id": "globe",
+      "name": "Earth, cut open",
+      "equipment": "study-model",
+      "model": "inside-the-earth"
+    },
+    {
+      "id": "rocks",
+      "name": "Bar chart of the three rocks",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 50,
+        "step": 1
+      }
+    },
+    {
+      "id": "floor",
+      "name": "Bar chart of the sea floor",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 100,
+        "step": 5
+      }
+    },
+    {
+      "id": "keeps",
+      "name": "Chart “Old rock stays here”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "loses",
+      "name": "Chart “Old rock gets lost here”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "w-trench",
+      "name": "Card “Cold sea floor sinks at a trench”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-moon",
+      "name": "Card “The Moon has no moving plates and no rain”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-river",
+      "name": "Card “Rivers wear the land down”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-light",
+      "name": "Card “The rock of the continents is too light to sink”",
+      "equipment": "card"
+    },
+    {
+      "id": "lifechange",
+      "name": "Chart “Life changes the Earth”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "earthchange",
+      "name": "Chart “The Earth changes life”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "l-ozone",
+      "name": "Card “A new ozone layer makes the land safer”",
+      "equipment": "card"
+    },
+    {
+      "id": "l-oxygen",
+      "name": "Card “Cells in the sea fill the air with oxygen”",
+      "equipment": "card"
+    },
+    {
+      "id": "l-poison",
+      "name": "Card “Oxygen kills many of the living things of that time”",
+      "equipment": "card"
+    },
+    {
+      "id": "l-soil",
+      "name": "Card “Small plants turn bare rock into soil”",
+      "equipment": "card"
+    },
+    {
+      "id": "line",
+      "name": "Timeline",
+      "equipment": "timeline"
+    },
+    {
+      "id": "breath",
+      "name": "Card “Oxygen builds up in the air”",
+      "equipment": "event-card",
+      "values": {
+        "year": -2400000000
+      }
+    },
+    {
+      "id": "form",
+      "name": "Card “The Earth forms”",
+      "equipment": "event-card",
+      "values": {
+        "year": -4540000000
+      }
+    },
+    {
+      "id": "seabed",
+      "name": "Card “The oldest sea floor of today forms”",
+      "equipment": "event-card",
+      "values": {
+        "year": -180000000
+      }
+    },
+    {
+      "id": "gneiss",
+      "name": "Card “The oldest known rock of the land forms”",
+      "equipment": "event-card",
+      "values": {
+        "year": -4030000000
+      }
+    },
+    {
+      "id": "moss",
+      "name": "Card “Plants on land bring oxygen to today’s level”",
+      "equipment": "event-card",
+      "values": {
+        "year": -410000000
+      }
+    },
+    {
+      "id": "grain",
+      "name": "Card “The oldest grain of zircon forms”",
+      "equipment": "event-card",
+      "values": {
+        "year": -4400000000
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "look",
+      "title": "What stops the S waves?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-earth",
+          "instruction": "Cut the model open.",
+          "action": "set",
+          "target": "globe",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open. Leave it so.",
+          "stays": true
+        },
+        {
+          "id": "stop-step",
+          "instruction": "Set the step “S waves stop”, and press Check.",
+          "action": "set",
+          "target": "globe",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "Read the names of the steps.",
+          "feedback": "In which step do the S waves end inside the Earth?",
+          "stays": true
+        },
+        {
+          "id": "see-core",
+          "instruction": "Look closely at the layer that stops them.",
+          "action": "inspect",
+          "target": "globe-outer-core",
+          "check": {
+            "type": "done"
+          },
+          "hint": "S waves can’t go through a liquid. Which layer is liquid?",
+          "feedback": "This is another part. Which layer is liquid?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "three-rocks",
+      "title": "Date three rocks",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "moon-age",
+          "instruction": "The Moon rock has 1/64 of its uranium-235 left. Set bar 1 to its age in hundred million years.",
+          "action": "set",
+          "target": "rocks",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 42
+          },
+          "hint": "How many times do you halve to get 1/64? Each time stands for 7.",
+          "feedback": "1/64 is 1/2 six times over."
+        },
+        {
+          "id": "land-age",
+          "instruction": "The rock from the old land has 1/16 left. Set bar 2.",
+          "action": "set",
+          "target": "rocks",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 28
+          },
+          "hint": "How many times do you halve to get 1/16?",
+          "feedback": "1/16 is 1/2 four times over."
+        },
+        {
+          "id": "range-age",
+          "instruction": "The rock from the young mountain range has 1/2 left. Set bar 3.",
+          "action": "set",
+          "target": "rocks",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 7
+          },
+          "hint": "How many half-lives is this?",
+          "feedback": "Half is left after one half-life."
+        }
+      ]
+    },
+    {
+      "id": "sea-rocks",
+      "title": "Date the sea floor",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "near-age",
+          "instruction": "The first rock lay 450 km from the ridge. Set bar 1 to its age in million years.",
+          "action": "set",
+          "target": "floor",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 15
+          },
+          "hint": "The floor moves 30 km in a million years.",
+          "feedback": "Divide the distance by 30."
+        },
+        {
+          "id": "mid-age",
+          "instruction": "The second rock lay 1,500 km from the ridge. Set bar 2.",
+          "action": "set",
+          "target": "floor",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 50
+          },
+          "hint": "The floor moves 30 km in a million years.",
+          "feedback": "Divide the distance by 30."
+        },
+        {
+          "id": "far-age",
+          "instruction": "The third rock lay 2,700 km from the ridge. Set bar 3.",
+          "action": "set",
+          "target": "floor",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 90
+          },
+          "hint": "The floor moves 30 km in a million years.",
+          "feedback": "Divide the distance by 30."
+        }
+      ]
+    },
+    {
+      "id": "reasons",
+      "title": "Why so old, why so young?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-w-moon",
+          "instruction": "Does this keep old rock, or does old rock get lost? Put the card on the right chart: “The Moon has no moving plates and no rain.”",
+          "action": "place",
+          "target": "w-moon",
+          "to": "keeps",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is the rock still there after a long time?",
+          "feedback": "Ask: after a billion years, is the old rock still at the surface?",
+          "find": true
+        },
+        {
+          "id": "put-w-light",
+          "instruction": "Does this keep old rock, or does old rock get lost? Put the card on the right chart: “The rock of the continents is too light to sink.”",
+          "action": "place",
+          "target": "w-light",
+          "to": "keeps",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is the rock still there after a long time?",
+          "feedback": "Ask: after a billion years, is the old rock still at the surface?",
+          "find": true
+        },
+        {
+          "id": "put-w-trench",
+          "instruction": "Does this keep old rock, or does old rock get lost? Put the card on the right chart: “Cold sea floor sinks at a trench.”",
+          "action": "place",
+          "target": "w-trench",
+          "to": "loses",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is the rock still there after a long time?",
+          "feedback": "Ask: after a billion years, is the old rock still at the surface?",
+          "find": true
+        },
+        {
+          "id": "put-w-river",
+          "instruction": "Does this keep old rock, or does old rock get lost? Put the card on the right chart: “Rivers wear the land down.”",
+          "action": "place",
+          "target": "w-river",
+          "to": "loses",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is the rock still there after a long time?",
+          "feedback": "Ask: after a billion years, is the old rock still at the surface?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "ways",
+      "title": "Who changes whom?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-l-oxygen",
+          "instruction": "Who is the cause here: life, or the Earth? Put the card on the right chart: “Cells in the sea fill the air with oxygen.”",
+          "action": "place",
+          "target": "l-oxygen",
+          "to": "lifechange",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What acts first in the sentence: something alive, or air, light and land?",
+          "feedback": "Look for the cause. Is it something alive?",
+          "find": true
+        },
+        {
+          "id": "put-l-poison",
+          "instruction": "Who is the cause here: life, or the Earth? Put the card on the right chart: “Oxygen kills many of the living things of that time.”",
+          "action": "place",
+          "target": "l-poison",
+          "to": "earthchange",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What acts first in the sentence: something alive, or air, light and land?",
+          "feedback": "Look for the cause. Is it something alive?",
+          "find": true
+        },
+        {
+          "id": "put-l-soil",
+          "instruction": "Who is the cause here: life, or the Earth? Put the card on the right chart: “Small plants turn bare rock into soil.”",
+          "action": "place",
+          "target": "l-soil",
+          "to": "lifechange",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What acts first in the sentence: something alive, or air, light and land?",
+          "feedback": "Look for the cause. Is it something alive?",
+          "find": true
+        },
+        {
+          "id": "put-l-ozone",
+          "instruction": "Who is the cause here: life, or the Earth? Put the card on the right chart: “A new ozone layer makes the land safer.”",
+          "action": "place",
+          "target": "l-ozone",
+          "to": "earthchange",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What acts first in the sentence: something alive, or air, light and land?",
+          "feedback": "Look for the cause. Is it something alive?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "story",
+      "title": "The long story",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "order-story",
+          "instruction": "Lay the six cards on the timeline, from the earliest to the latest. Then press Check.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "form-grain-gneiss-breath-moss-seabed"
+          },
+          "hint": "Billions of years come before hundreds of millions. The larger number is the earlier event.",
+          "feedback": "Compare the times in the goal. The larger the number of years ago, the earlier it was."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 28,
+    "passScore": 0.7
+  }
+}

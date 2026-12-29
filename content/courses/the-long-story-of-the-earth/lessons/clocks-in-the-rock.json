@@ -1,0 +1,307 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "clocks-in-the-rock",
+  "title": "Clocks in the rock",
+  "summary": "Work out the age of a rock from the atoms that are left in it.",
+  "skills": ["science.earth.rock-ages"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-layers",
+        "type": "choice",
+        "skills": ["science.earth.geologic-time"],
+        "prompt": "In a cliff, layer B lies below layer A. Nothing has been turned over. What do you know?",
+        "options": [
+          {
+            "id": "a",
+            "text": "B is younger than A.",
+            "feedback": "New layers are laid on top of old ones."
+          },
+          {
+            "id": "b",
+            "text": "B is exactly one million years older than A.",
+            "feedback": "Layers alone give an order, and no number."
+          },
+          {
+            "id": "c",
+            "text": "B is older than A."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which layer had to be there first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The layer below was there first. But the layers alone do not tell the age in years.",
+        "difficulty": 1.25
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A clock that you can’t stop",
+      "body": "Layers tell which rock is older. But *how* old is it? A few kinds of atoms can tell. They fall apart by themselves, at a steady pace that heat, pressure and water hardly change. They started to count when the rock became solid, and they are still counting."
+    },
+    {
+      "id": "half",
+      "type": "text",
+      "title": "Parent, daughter, half-life",
+      "body": "A **radioactive** atom, the *parent*, changes into another one, the *daughter*. Nobody can say when a single atom will do it. But in a large group, exactly half of the parent atoms are gone after a certain time. This time is the **half-life**. After another half-life, half of the *rest* is gone, and so on.",
+      "sources": ["half-lives"]
+    },
+    {
+      "id": "curve",
+      "type": "image",
+      "title": "Half, and half again",
+      "image": {
+        "src": "media/decay.svg",
+        "alt": "Falling curve. Percent of parent atoms left: 100 at the start, 50 after 1 half-life, 25 after 2, 12.5 after 3, about 6 after 4, about 3 after 5."
+      },
+      "body": "Look at the curve. It does not fall to zero after two half-lives. After one, 1/2 of the parent atoms are left. After two, 1/4. After three, 1/8. After four, 1/16."
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Slow clocks and fast clocks",
+      "image": {
+        "src": "media/clocks.svg",
+        "alt": "Table of half-lives. Uranium-238: 4.5 billion years. Potassium-40: 1.25 billion. Uranium-235: 0.7 billion. Carbon-14: 5,730 years."
+      },
+      "body": "Each clock runs at its own pace. Choose one that fits. In a rock that is billions of years old, all of the carbon-14 is long gone. In a young lava flow, hardly any uranium-238 has changed yet. Carbon-14 is only for things that once lived, such as wood or bone.",
+      "sources": ["half-lives"]
+    },
+    {
+      "id": "trust",
+      "type": "text",
+      "title": "Can you trust it?",
+      "body": "When can you trust such an age? The rock must have stayed *closed*, so that no parent or daughter atoms got in or out. And you must know how much of the daughter was there at the start. A good test is to use two clocks with different half-lives on the same rock, such as uranium-238 and uranium-235. If both give the same age, it is very likely right.",
+      "sources": ["half-lives", "earth-age"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Read the clock",
+      "problem": "In a crystal of a lava flow, 1/4 of the potassium-40 is left. How old is the rock?",
+      "work": [
+        "1/4 = half of a half. So two half-lives have gone by.",
+        "One half-life of potassium-40 is 1.25 billion years.",
+        "2 × 1.25 = 2.5"
+      ],
+      "answer": "The rock is about 2.5 billion years old.",
+      "sources": ["half-lives"]
+    },
+    {
+      "id": "try-age",
+      "type": "check",
+      "title": "How old is it?",
+      "item": {
+        "id": "age-u235",
+        "type": "numeric",
+        "skills": ["science.earth.rock-ages"],
+        "prompt": "In a crystal, 1/8 of the uranium-235 is left. How old is it, in billion years?",
+        "image": {
+          "src": "media/clocks.svg",
+          "alt": "Table of half-lives. Uranium-238: 4.5 billion years. Potassium-40: 1.25 billion. Uranium-235: 0.7 billion. Carbon-14: 5,730 years."
+        },
+        "answer": 2.1,
+        "unit": "billion years",
+        "hints": [
+          {
+            "text": "How many times do you have to halve? Then look up the half-life.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1/8 is three times half. 3 × 0.7 = 2.1.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 2.8,
+            "feedback": "How many times do you have to halve to get 1/16?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "left-after",
+          "type": "choice",
+          "skills": ["science.earth.rock-ages"],
+          "prompt": "How much of a parent atom is left after *two* half-lives?",
+          "image": {
+            "src": "media/decay.svg",
+            "alt": "Falling curve. Percent of parent atoms left: 100 at the start, 50 after 1 half-life, 25 after 2, 12.5 after 3, about 6 after 4, about 3 after 5."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "nothing, because two halves are a whole",
+              "feedback": "In the second half-life, only half of the rest goes."
+            },
+            {
+              "id": "b",
+              "text": "one quarter"
+            },
+            {
+              "id": "c",
+              "text": "one half",
+              "feedback": "That is after one half-life."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is half of the rest?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Half of a half is a quarter.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "age-ratio",
+          "type": "numeric",
+          "skills": ["science.earth.rock-ages"],
+          "prompt": "A rock holds 1 potassium-40 atom for every *7* daughter atoms that came from it. How old is it, in billion years?",
+          "image": {
+            "src": "media/clocks.svg",
+            "alt": "Table of half-lives. Uranium-238: 4.5 billion years. Potassium-40: 1.25 billion. Uranium-235: 0.7 billion. Carbon-14: 5,730 years."
+          },
+          "answer": 3.75,
+          "unit": "billion years",
+          "hints": [
+            {
+              "text": "How many parent atoms were there at the start? What share is left?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At the start, there were 8 parent atoms for each one that is left. 1/8 is three times half. 3 × 1.25 = 3.75.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-clock",
+      "type": "check",
+      "title": "The right clock",
+      "item": {
+        "id": "pick-clock",
+        "type": "choice",
+        "skills": ["science.earth.rock-ages"],
+        "prompt": "You want to date a piece of wood from an old boat. It is a few thousand years old. Which clock do you take?",
+        "image": {
+          "src": "media/clocks.svg",
+          "alt": "Table of half-lives. Uranium-238: 4.5 billion years. Potassium-40: 1.25 billion. Uranium-235: 0.7 billion. Carbon-14: 5,730 years."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "uranium-238, because it has the longest half-life and is the most exact",
+            "feedback": "In a few thousand years, almost nothing of it changes. And wood is not a crystal."
+          },
+          {
+            "id": "b",
+            "text": "potassium-40, because wood holds potassium",
+            "feedback": "In a few thousand years, almost nothing of it changes."
+          },
+          {
+            "id": "c",
+            "text": "carbon-14, because its half-life fits and the wood once lived"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which half-life is close to the age that you expect?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Its half-life is 5,730 years, and living things take in carbon.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "single-atom",
+          "type": "choice",
+          "skills": ["science.earth.rock-ages"],
+          "prompt": "What can you *not* know about radioactive atoms?",
+          "options": [
+            {
+              "id": "a",
+              "text": "when one single atom will change"
+            },
+            {
+              "id": "b",
+              "text": "how long it takes until half of a large group has changed",
+              "feedback": "This is the half-life, and it is well known."
+            },
+            {
+              "id": "c",
+              "text": "what they change into",
+              "feedback": "Each parent has a known daughter."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What did you read about a single atom?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only a large group of atoms keeps a steady pace.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "leaky",
+          "type": "choice",
+          "skills": ["science.earth.rock-ages"],
+          "prompt": "Hot water has washed some of the daughter atoms out of a crystal. What happens to the age that you work out?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It comes out too high.",
+              "feedback": "Fewer daughter atoms look like less time."
+            },
+            {
+              "id": "b",
+              "text": "It stays right, because the pace has not changed.",
+              "feedback": "The pace is the same, but the count is wrong now."
+            },
+            {
+              "id": "c",
+              "text": "It comes out too low."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Do few daughter atoms mean a long time or a short one?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With fewer daughter atoms, it looks as if less time had gone by.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Two clocks that disagree",
+      "problem": "A lab dates a rock with two clocks. One gives 2.1 billion years, and the other gives 1.3 billion years. What do you think, and what would you do next? Think first. Then open the answer and compare.",
+      "work": ["What should two good clocks show?", "What could have happened to the rock?"],
+      "answer": "One answer: “The two do not agree, so I would not trust either age yet. Perhaps the rock was heated, or water took some atoms away. I would date other crystals from the same rock, and check whether the layers above and below fit.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now you can date rocks. Next, carry your clock along the floor of the sea and across the land."
+    }
+  ]
+}
