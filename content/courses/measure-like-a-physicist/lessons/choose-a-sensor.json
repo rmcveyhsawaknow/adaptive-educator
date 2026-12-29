@@ -1,0 +1,391 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "choose-a-sensor",
+  "title": "Choose a sensor",
+  "summary": "Pick a sensor for a job, and turn its voltage into a value.",
+  "skills": ["science.physics.sensors-signals"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-budget",
+        "type": "numeric",
+        "skills": ["science.physics.error-budget"],
+        "prompt": "A budget for a flow has two lines: 0.5 % for the clock and 1.2 % for the volume. How large is the total, in %?",
+        "answer": 1.3,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Square, add, take the root.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "√(0.25 + 1.44) = √1.69 = 1.3.",
+        "difficulty": 2.4,
+        "sources": ["combine"],
+        "mistakes": [
+          {
+            "answer": 1.7,
+            "feedback": "Add the *squares*."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-budget-easy",
+          "type": "choice",
+          "skills": ["science.physics.error-budget"],
+          "prompt": "A budget has 2 % from the scale and 0.1 % from the clock. What do you improve?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the scale"
+            },
+            {
+              "id": "b",
+              "text": "the clock",
+              "feedback": "It gives hardly any of the total."
+            },
+            {
+              "id": "c",
+              "text": "both, as each counts the same",
+              "feedback": "Their squares are 4 and 0.01."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which line is larger?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The scale makes nearly all of the doubt.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "recall-budget-hard",
+          "type": "numeric",
+          "skills": ["science.physics.error-budget"],
+          "prompt": "A result of 250 N has 0.8 % from one source and 0.6 % from another. What is its *expanded* uncertainty with *k* = 2, in N?",
+          "answer": 5,
+          "unit": "N",
+          "hints": [
+            {
+              "text": "Combine first. Then turn percent into newtons, and double.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "√(0.64 + 0.36) = 1 %. This is 2.5 N, and twice this is 5 N.",
+          "difficulty": 2.9,
+          "sources": ["combine", "expand"],
+          "mistakes": [
+            {
+              "answer": 2.5,
+              "feedback": "Multiply by *k* = 2."
+            },
+            {
+              "answer": 7,
+              "feedback": "Add the *squares*."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Eyes and ears for a machine",
+      "body": "A computer cannot feel heat, hear sound or see light. It can only read numbers. Something has to turn the world into a voltage first, and then into numbers. This first part is the **sensor**. If it is the wrong one, no computer can save your data."
+    },
+    {
+      "id": "mic-sound",
+      "type": "scene",
+      "title": "A sensor, cut open",
+      "cue": "show",
+      "target": "sound-scope",
+      "model": "sound-scope",
+      "view": "cutaway",
+      "step": "sound-in",
+      "body": "This is a microphone, cut open. It is a sensor for sound. The air pushes the pale skin, the diaphragm. A small coil is fixed to it.",
+      "sources": ["mic"]
+    },
+    {
+      "id": "mic-coil",
+      "type": "scene",
+      "title": "From motion to voltage",
+      "cue": "show",
+      "target": "sound-scope",
+      "model": "sound-scope",
+      "view": "cutaway",
+      "step": "voltage",
+      "body": "The coil moves in the gap of a magnet, and this makes a voltage. The voltage goes with the *speed* of the diaphragm. So this sensor hears sound, but it cannot feel a steady pressure.",
+      "sources": ["mic"]
+    },
+    {
+      "id": "calibrate",
+      "type": "image",
+      "title": "Known values first",
+      "image": {
+        "src": "media/cal-line.svg",
+        "alt": "A straight line of voltage over temperature. It runs from 1.0 V at 0 °C to 9.0 V at 200 °C."
+      },
+      "body": "To use a sensor, you need its **calibration**. Give it known values, and write down the voltage. For many sensors, you get a line. Its slope is the **sensitivity** *S*. Here it is 8.0 V ÷ 200 °C = 0.040 V for each degree. The line starts at 1.0 V, and this is the **offset**."
+    },
+    {
+      "id": "line",
+      "type": "math",
+      "title": "From voltage to value",
+      "tex": "U = U_0 + S\\,x \\qquad x = \\frac{U - U_0}{S}",
+      "spoken": "U equals U zero plus S times x. So x equals U minus U zero, over S.",
+      "body": "*U* is the voltage, *U*₀ the offset, and *x* the value that you want. First take the offset off. Then divide by the sensitivity."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The sensor in the picture shows 4.2 V. What is the temperature? And how fine can you read it, if your meter shows steps of 0.01 V?",
+      "work": ["4.2 − 1.0 = 3.2 V.", "3.2 ÷ 0.040 = 80 °C.", "*One step:* 0.01 ÷ 0.040 = 0.25 °C."],
+      "answer": "80 °C. The meter can show changes of 0.25 °C. This is the **resolution**."
+    },
+    {
+      "id": "line-check",
+      "type": "check",
+      "item": {
+        "id": "line-now",
+        "type": "numeric",
+        "skills": ["science.physics.sensors-signals"],
+        "prompt": "A pressure sensor gives 0.5 V at 0 kPa and 4.5 V at 100 kPa, in a straight line. It shows 2.9 V. What is the pressure, in kPa?",
+        "answer": 60,
+        "unit": "kPa",
+        "hints": [
+          {
+            "text": "Take the offset off first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The sensitivity is 4.0 ÷ 100 = 0.040 V per kPa. (2.9 − 0.5) ÷ 0.040 = 60.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 72.5,
+            "feedback": "Take the offset of 0.5 V off first."
+          },
+          {
+            "answer": 64.4,
+            "feedback": "Take the offset off from *both* voltages."
+          },
+          {
+            "answer": 0.6,
+            "feedback": "This is the share of the range. The range is 100 kPa."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "line-easy",
+          "type": "numeric",
+          "skills": ["science.physics.sensors-signals"],
+          "prompt": "A sensor gives 40 µV for each degree, with no offset. It shows 2,400 µV. How many degrees is this?",
+          "answer": 60,
+          "unit": "°C",
+          "hints": [
+            {
+              "text": "Divide by the sensitivity.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2,400 ÷ 40 = 60.",
+          "difficulty": 1.9,
+          "mistakes": [
+            {
+              "answer": 96000,
+              "feedback": "Divide by the sensitivity."
+            }
+          ]
+        },
+        {
+          "id": "line-hard",
+          "type": "numeric",
+          "skills": ["science.physics.sensors-signals"],
+          "prompt": "A sensor gives 40 µV for each degree. Your meter shows steps of 0.1 mV. What is the smallest change in temperature that you can see, in °C?",
+          "answer": 2.5,
+          "unit": "°C",
+          "hints": [
+            {
+              "text": "Use the same unit for both.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.1 mV is 100 µV. 100 ÷ 40 = 2.5.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 0.0025,
+              "feedback": "0.1 mV is 100 µV."
+            },
+            {
+              "answer": 0.4,
+              "feedback": "Turn the division around."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three",
+      "type": "text",
+      "title": "Three ways to feel heat",
+      "body": "For temperature, there are three common kinds:\n\n- A **thermocouple** is two wires of different metals. It covers a very wide range, but gives only some tens of microvolts for each degree. Its accuracy is about 1 to 2 °C.\n- An **RTD** is a metal wire, often platinum, whose resistance grows with heat. It is closer to a straight line than most sensors.\n- A **thermistor** is a cheap bead whose resistance falls steeply. It can be as good as 0.1 °C, but its curve is far from a line.",
+      "sources": ["heat-sensors"]
+    },
+    {
+      "id": "slow",
+      "type": "text",
+      "title": "Every sensor needs time",
+      "body": "Sensors also need *time*. Put a cold probe into hot water, and it creeps up. After one **time constant** τ, it has done 63 % of the way. After two, it is 86 %, and after three 95 %. A thick probe is slow, and a thin wire is fast. To choose, ask four things: the *range*, the *sensitivity*, the *accuracy*, and the *speed*.",
+      "sources": ["slow-sensors", "heat-sensors"]
+    },
+    {
+      "id": "pick-check",
+      "type": "check",
+      "item": {
+        "id": "pick-now",
+        "type": "choice",
+        "skills": ["science.physics.sensors-signals"],
+        "prompt": "You want to follow the temperature inside a kiln at 1,000 °C, to about 5 °C. Which sensor fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a thermistor",
+            "feedback": "It is precise, but it reaches only to some 450 °C."
+          },
+          {
+            "id": "b",
+            "text": "an RTD of the simple kind, made for −100 to 200 °C",
+            "feedback": "The kiln is far too hot for it."
+          },
+          {
+            "id": "c",
+            "text": "a thermocouple"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which of the four questions rules out the others?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It covers a very wide range, and an accuracy of 1 to 2 °C is good enough.",
+        "difficulty": 2.4,
+        "sources": ["heat-sensors"]
+      },
+      "others": [
+        {
+          "id": "pick-easy",
+          "type": "numeric",
+          "skills": ["science.physics.sensors-signals"],
+          "prompt": "A probe goes from ice water at 0 °C into boiling water at 100 °C. Its time constant is 4 s. What does it show after 4 s, in °C? Round to a whole number.",
+          "answer": 63,
+          "unit": "°C",
+          "hints": [
+            {
+              "text": "How many time constants have passed?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "After one time constant, it has done 63 % of the way.",
+          "difficulty": 1.9,
+          "sources": ["slow-sensors"],
+          "mistakes": [
+            {
+              "answer": 37,
+              "feedback": "This is the part that is still missing."
+            },
+            {
+              "answer": 100,
+              "feedback": "It needs several time constants for this."
+            },
+            {
+              "answer": 50,
+              "feedback": "One time constant is 63 %, not one half."
+            }
+          ]
+        },
+        {
+          "id": "pick-hard",
+          "type": "numeric",
+          "skills": ["science.physics.sensors-signals"],
+          "prompt": "A probe has a time constant of 5 s. It goes from 20 °C into oil at 120 °C. After how many seconds has it done 95 % of the way?",
+          "answer": 15,
+          "unit": "s",
+          "hints": [
+            {
+              "text": "Count time constants, not degrees.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "95 % takes three time constants: 3 × 5 = 15.",
+          "difficulty": 2.9,
+          "sources": ["slow-sensors"],
+          "mistakes": [
+            {
+              "answer": 4.75,
+              "feedback": "The first 63 % take 5 s. The rest is slower."
+            },
+            {
+              "answer": 5,
+              "feedback": "This is 63 %."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-thick",
+        "type": "choice",
+        "skills": ["science.physics.sensors-signals"],
+        "prompt": "A thick probe says that an engine never got hotter than 90 °C. A thin one shows short peaks of 130 °C. *Why* did the thick one miss them?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is so slow that the peaks were over before it warmed up."
+          },
+          {
+            "id": "b",
+            "text": "It is less accurate than a thin one, so it rounds the peaks down.",
+            "feedback": "It would show steady 130 °C well."
+          },
+          {
+            "id": "c",
+            "text": "Thick metal does not conduct heat.",
+            "feedback": "It does, but it takes a lot of heat to warm it."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How long is a peak, compared with the time constant?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A sensor can only follow changes that are slower than itself.",
+        "difficulty": 2.4,
+        "sources": ["slow-sensors", "heat-sensors"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- A sensor turns a quantity into a voltage.\n- Value = (voltage − offset) ÷ sensitivity.\n- Choose by range, sensitivity, accuracy and speed.\n- After one time constant, a sensor has done 63 % of the way."
+    }
+  ]
+}

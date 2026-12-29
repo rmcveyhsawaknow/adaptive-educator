@@ -1,0 +1,510 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "weigh-the-earth-with-a-thread",
+  "minutes": 40,
+  "title": "Gravity on a thread",
+  "summary": "Measure gravity with a pendulum, write its error budget, fit a slope, and read an unknown tone from a sensor.",
+  "place": {
+    "bay": "fields"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "science.physics.error-budget",
+    "science.physics.sensors-signals",
+    "science.physics.fit-models"
+  ],
+  "difficulty": 2.5,
+  "goal": "Do parts 1 to 5 in order. The number lines, the charts and the cards are on the work table. Have paper and a calculator ready.\n\n1. *Twenty swings.* Set the pendulum to 160 cm and 20 swings. Read the time with the data logger on try 1, try 2 and try 3. Take the mean, and divide by 20. Set the line “One swing” to this time, in s.\n2. *Gravity and its budget.* Work out *g* = 4π²*L* ÷ *T*², with *L* in meters. Set the line “Gravity” to it, in m/s². Then write the budget. The length is good to 0.5 cm. A single try with the stopwatch is good to 0.1 s, and you have the mean of three. Remember what counts twice. Put the cards “Length” and “Stopwatch” on “Larger share” and “Smaller share”. Set the line “Doubt” to the combined standard uncertainty of *g*, in percent.\n3. *A slope.* Set the pendulum to 40 cm, on try 1, with 20 swings, and read the time. Work out *T*² for 40 cm and for 160 cm. Set the line “Slope” to the slope of *T*² over *L*, in s² per meter.\n4. *An unknown tone.* Connect the sensor to the oscilloscope. Choose the steps for volts and time so that one wave fills 8 squares across and 6.8 squares up. It starts too large in both. Read it with the data logger. Set the line “Frequency” to the frequency, in Hz.\n5. *The model.* Go to the microphone and the oscilloscope, and cut them open. Set the step in which points appear on the screen. Look closely at the part that measures. Then set the *lowest* rate at which a tone of 7.5 kHz still shows right.",
+  "materials": [
+    {
+      "id": "logger",
+      "name": "Data logger",
+      "equipment": "data-logger"
+    },
+    {
+      "id": "pendulum",
+      "name": "Pendulum",
+      "equipment": "pendulum-timer"
+    },
+    {
+      "id": "sensor",
+      "name": "Sensor",
+      "equipment": "sensor",
+      "values": {
+        "signal": 1,
+        "hertz": 625,
+        "millivolts": 340
+      }
+    },
+    {
+      "id": "scope",
+      "name": "Oscilloscope",
+      "equipment": "oscilloscope"
+    },
+    {
+      "id": "swing-line",
+      "name": "Line “One swing”",
+      "equipment": "number-line",
+      "values": {
+        "to": 3,
+        "step": 0.01,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "g-line",
+      "name": "Line “Gravity”",
+      "equipment": "number-line",
+      "values": {
+        "to": 12,
+        "step": 0.02,
+        "label-every": 2
+      }
+    },
+    {
+      "id": "doubt-line",
+      "name": "Line “Doubt”",
+      "equipment": "number-line",
+      "values": {
+        "to": 2,
+        "step": 0.02,
+        "label-every": 0.5
+      }
+    },
+    {
+      "id": "slope-line",
+      "name": "Line “Slope”",
+      "equipment": "number-line",
+      "values": {
+        "to": 6,
+        "step": 0.02,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "f-line",
+      "name": "Line “Frequency”",
+      "equipment": "number-line",
+      "values": {
+        "to": 1000,
+        "step": 5,
+        "label-every": 100
+      }
+    },
+    {
+      "id": "larger",
+      "name": "Chart “Larger share”",
+      "equipment": "chart"
+    },
+    {
+      "id": "smaller",
+      "name": "Chart “Smaller share”",
+      "equipment": "chart"
+    },
+    {
+      "id": "card-length",
+      "name": "Card “Length”",
+      "equipment": "card"
+    },
+    {
+      "id": "card-watch",
+      "name": "Card “Stopwatch”",
+      "equipment": "card"
+    },
+    {
+      "id": "model",
+      "name": "Microphone and oscilloscope",
+      "equipment": "study-model",
+      "model": "sound-scope"
+    }
+  ],
+  "stages": [
+    {
+      "id": "swing-stage",
+      "title": "Twenty swings",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "long",
+          "instruction": "Set the pendulum to 160 cm.",
+          "action": "set",
+          "target": "pendulum",
+          "check": {
+            "type": "equals",
+            "property": "length",
+            "value": 160
+          },
+          "hint": "The length is a setting of the pendulum.",
+          "feedback": "Set the length to 160 cm."
+        },
+        {
+          "id": "twenty",
+          "instruction": "Set it to 20 swings.",
+          "action": "set",
+          "target": "pendulum",
+          "check": {
+            "type": "equals",
+            "property": "swings",
+            "value": 20
+          },
+          "hint": "The number of swings is a setting.",
+          "feedback": "Set it to 20 swings."
+        },
+        {
+          "id": "read-one",
+          "instruction": "Read the time of try 1 with the data logger.",
+          "action": "measure",
+          "target": "pendulum",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "time",
+            "min": 50.67,
+            "max": 50.69
+          },
+          "hint": "Check the length, the swings and the try first.",
+          "feedback": "It should be 160 cm, 20 swings and try 1."
+        },
+        {
+          "id": "try-two",
+          "instruction": "Go to try 2.",
+          "action": "set",
+          "target": "pendulum",
+          "check": {
+            "type": "equals",
+            "property": "attempt",
+            "value": 2
+          },
+          "hint": "The try is a setting of the pendulum.",
+          "feedback": "Set it to try 2."
+        },
+        {
+          "id": "read-two",
+          "instruction": "Read the time of try 2.",
+          "action": "measure",
+          "target": "pendulum",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "time",
+            "min": 50.87,
+            "max": 50.89
+          },
+          "hint": "Leave the length and the swings as they were.",
+          "feedback": "It should be 160 cm, 20 swings and try 2."
+        },
+        {
+          "id": "try-three",
+          "instruction": "Go to try 3.",
+          "action": "set",
+          "target": "pendulum",
+          "check": {
+            "type": "equals",
+            "property": "attempt",
+            "value": 3
+          },
+          "hint": "The try is a setting of the pendulum.",
+          "feedback": "Set it to try 3."
+        },
+        {
+          "id": "read-three",
+          "instruction": "Read the time of try 3.",
+          "action": "measure",
+          "target": "pendulum",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "time",
+            "min": 50.8,
+            "max": 50.82
+          },
+          "hint": "Leave the length and the swings as they were.",
+          "feedback": "It should be 160 cm, 20 swings and try 3."
+        },
+        {
+          "id": "set-swing",
+          "instruction": "Set the line “One swing” to the time of one swing, in s.",
+          "action": "set",
+          "target": "swing-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 2.535,
+            "max": 2.545
+          },
+          "hint": "Take the mean of the three tries. Then divide by 20.",
+          "feedback": "Add the three times, divide by 3, and then by 20."
+        }
+      ]
+    },
+    {
+      "id": "budget-stage",
+      "title": "Gravity and its budget",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-g",
+          "instruction": "Set the line “Gravity” to your result, in m/s².",
+          "action": "set",
+          "target": "g-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 9.75,
+            "max": 9.84
+          },
+          "hint": "4π² is 39.48. Use 1.60 m for the length.",
+          "feedback": "Square the time of *one* swing. Take the length in meters."
+        },
+        {
+          "id": "put-length",
+          "instruction": "Put the card “Length” on the chart that fits.",
+          "action": "place",
+          "target": "card-length",
+          "to": "larger",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "0.5 cm of 160 cm. How many percent is this?",
+          "feedback": "Compare both shares in percent. The time counts twice."
+        },
+        {
+          "id": "put-watch",
+          "instruction": "Put the card “Stopwatch” on the chart that fits.",
+          "action": "place",
+          "target": "card-watch",
+          "to": "smaller",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The mean of three tries is better than one: divide 0.1 s by √3. Compare this with 50.8 s, and double it.",
+          "feedback": "Compare both shares in percent. The time counts twice."
+        },
+        {
+          "id": "set-doubt",
+          "instruction": "Set the line “Doubt” to the combined standard uncertainty of *g*, in percent.",
+          "action": "set",
+          "target": "doubt-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 0.36,
+            "max": 0.42
+          },
+          "hint": "Square both shares, add, and take the root.",
+          "feedback": "The shares are about 0.31 % and 0.23 %."
+        }
+      ]
+    },
+    {
+      "id": "slope-stage",
+      "title": "A slope",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "short",
+          "instruction": "Set the pendulum to 40 cm.",
+          "action": "set",
+          "target": "pendulum",
+          "check": {
+            "type": "equals",
+            "property": "length",
+            "value": 40
+          },
+          "hint": "The length is a setting of the pendulum.",
+          "feedback": "Set the length to 40 cm."
+        },
+        {
+          "id": "first-again",
+          "instruction": "Go back to try 1.",
+          "action": "set",
+          "target": "pendulum",
+          "check": {
+            "type": "equals",
+            "property": "attempt",
+            "value": 1
+          },
+          "hint": "The try is a setting of the pendulum.",
+          "feedback": "Set it to try 1."
+        },
+        {
+          "id": "read-short",
+          "instruction": "Read the time with the data logger.",
+          "action": "measure",
+          "target": "pendulum",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "time",
+            "min": 25.19,
+            "max": 25.21
+          },
+          "hint": "Check the length, the swings and the try first.",
+          "feedback": "It should be 40 cm, 20 swings and try 1."
+        },
+        {
+          "id": "set-slope",
+          "instruction": "Set the line “Slope” to the slope of *T*² over *L*, in s² per meter.",
+          "action": "set",
+          "target": "slope-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 4.0,
+            "max": 4.1
+          },
+          "hint": "Square the time of one swing for both lengths. Then divide the change in *T*² by the change in length, 1.20 m.",
+          "feedback": "The slope is a change divided by a change."
+        }
+      ]
+    },
+    {
+      "id": "tone-stage",
+      "title": "An unknown tone",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "plug-in",
+          "instruction": "Connect the sensor to the oscilloscope.",
+          "action": "connect",
+          "target": "sensor",
+          "to": "scope",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The sensor has a cable.",
+          "feedback": "The sensor has to be connected to the oscilloscope."
+        },
+        {
+          "id": "set-volts",
+          "instruction": "Choose the step for volts.",
+          "action": "set",
+          "target": "scope",
+          "check": {
+            "type": "equals",
+            "property": "volts",
+            "value": 2
+          },
+          "hint": "The wave is 0.34 V high. It should fill 6.8 squares.",
+          "feedback": "0.34 V ÷ 6.8 squares = 0.05 V for one square."
+        },
+        {
+          "id": "set-time",
+          "instruction": "Choose the step for time.",
+          "action": "set",
+          "target": "scope",
+          "check": {
+            "type": "equals",
+            "property": "time",
+            "value": 1
+          },
+          "hint": "Go down until one wave is 8 squares wide.",
+          "feedback": "If you see many waves, make a square stand for less time."
+        },
+        {
+          "id": "read-tone",
+          "instruction": "Read the wave with the data logger.",
+          "action": "measure",
+          "target": "scope",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "period",
+            "min": 1.58,
+            "max": 1.62
+          },
+          "hint": "Set volts and time first.",
+          "feedback": "One wave should be 8 squares wide."
+        },
+        {
+          "id": "set-tone",
+          "instruction": "Set the line “Frequency” to the frequency, in Hz.",
+          "action": "set",
+          "target": "f-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 615,
+            "max": 635
+          },
+          "hint": "Frequency = 1 ÷ period. Turn milliseconds into seconds first.",
+          "feedback": "1.6 ms is 0.0016 s."
+        }
+      ]
+    },
+    {
+      "id": "model-stage",
+      "title": "The model",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-model",
+          "instruction": "Go to the model, and cut it open.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cutaway."
+        },
+        {
+          "id": "points-step",
+          "instruction": "Set the step in which points appear on the screen.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "Go through the steps, and watch the screen.",
+          "feedback": "In this step, there are points, but no line yet."
+        },
+        {
+          "id": "find-converter",
+          "instruction": "Look closely at the part that measures.",
+          "action": "inspect",
+          "target": "model-converter",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is one of the chips on the green board.",
+          "feedback": "It is the blue chip.",
+          "find": true
+        },
+        {
+          "id": "set-rate",
+          "instruction": "Set the lowest rate at which a tone of 7.5 kHz still shows right.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "rate",
+            "value": 16
+          },
+          "hint": "The limit is half the rate. The rate goes in steps of 2.",
+          "feedback": "Half the rate must be 7.5 or a little more."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 40,
+    "passScore": 0.7
+  },
+  "sources": ["pendulum", "combine", "guide", "scope", "sampling"]
+}

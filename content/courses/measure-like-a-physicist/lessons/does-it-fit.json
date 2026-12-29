@@ -1,0 +1,399 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "does-it-fit",
+  "title": "Does it fit?",
+  "summary": "Judge a fit by its residuals, straighten curves with logarithms, and avoid three traps.",
+  "skills": ["science.physics.fit-models"],
+  "modalities": ["read", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-line",
+        "type": "numeric",
+        "skills": ["science.physics.fit-models"],
+        "prompt": "A spring is pulled with 2, 4 and 6 N. It stretches by 11, 19 and 33 mm. What is the slope of the best line, in mm per N?",
+        "answer": 5.5,
+        "unit": "mm/N",
+        "hints": [
+          {
+            "text": "Find both means first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The means are 4 and 21. (−2)(−10) + 0 + (2)(12) = 44. Below: 8. 44 ÷ 8 = 5.5.",
+        "difficulty": 2.9,
+        "sources": ["least-squares"],
+        "mistakes": [
+          {
+            "answer": 22,
+            "feedback": "The squares below add up to 8."
+          },
+          {
+            "answer": 5.25,
+            "feedback": "This is the mean stretch divided by the mean force."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-line-easy",
+          "type": "numeric",
+          "skills": ["science.physics.fit-models"],
+          "prompt": "A fit gives *y* = 1 + 2*x*. At *x* = 5, you measured 10.6. What is the residual?",
+          "answer": -0.4,
+          "hints": [
+            {
+              "text": "Measured minus model.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The model gives 11. 10.6 − 11 = −0.4.",
+          "difficulty": 2.4,
+          "sources": ["least-squares"],
+          "mistakes": [
+            {
+              "answer": 0.4,
+              "feedback": "The point lies *below* the line."
+            }
+          ]
+        },
+        {
+          "id": "recall-line-hard",
+          "type": "numeric",
+          "skills": ["science.physics.fit-models"],
+          "prompt": "In free fall, *s* = ½*gt*². You plot *s* over *t*² and get a slope of 4.90 m/s². How large is *g*, in m/s²?",
+          "answer": 9.8,
+          "unit": "m/s²",
+          "hints": [
+            {
+              "text": "What stands in front of *t*²?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The slope is ½*g*. 2 × 4.90 = 9.8.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 4.9,
+              "feedback": "The slope is *half* of *g*."
+            },
+            {
+              "answer": 2.45,
+              "feedback": "Multiply by 2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The computer never says no",
+      "body": "A computer fits a line to *anything*: to a circle, to a banana, to the phone numbers of your friends. It never says “This is silly”. That is your job."
+    },
+    {
+      "id": "residual-plots",
+      "type": "image",
+      "title": "Look at what is left",
+      "image": {
+        "src": "media/patterns.svg",
+        "alt": "Two plots of residuals around a dashed zero line. Left, the points jump up and down at random. Right, they form a bow: low, high, low."
+      },
+      "body": "Plot the residuals. If the model is right, only random errors are left, and the points show *no* pattern. If you see a bow, a slope or steps, the model misses something. This plot is the best check there is. It takes seconds.",
+      "sources": ["model-fit"]
+    },
+    {
+      "id": "r-squared",
+      "type": "text",
+      "title": "Do not trust one number",
+      "body": "Many programs print a number *R*². It tells how much of the ups and downs the model covers, and 1 is the most. But a high *R*² does *not* prove that the model is right. A gentle curve can give 0.99 with a straight line, and the bow is still there.",
+      "sources": ["model-fit"]
+    },
+    {
+      "id": "pattern-check",
+      "type": "check",
+      "item": {
+        "id": "pattern-now",
+        "type": "choice",
+        "skills": ["science.physics.fit-models"],
+        "prompt": "A line has an *R*² of 0.99. Its residuals are low at both ends and high in the middle. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Keep the line, since 0.99 is very good.",
+            "feedback": "A high *R*² does not make a model right."
+          },
+          {
+            "id": "b",
+            "text": "Leave out the points at both ends.",
+            "feedback": "You may not remove data because they do not fit."
+          },
+          {
+            "id": "c",
+            "text": "Try a model with a curve."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does a right model leave over?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The bow shows that the data bend, and the line does not.",
+        "difficulty": 2.9,
+        "sources": ["model-fit"]
+      },
+      "others": [
+        {
+          "id": "pattern-easy",
+          "type": "choice",
+          "skills": ["science.physics.fit-models"],
+          "prompt": "What do the residuals look like if the model fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They jump around zero with no pattern."
+            },
+            {
+              "id": "b",
+              "text": "They are all exactly zero.",
+              "feedback": "Real data always have random errors."
+            },
+            {
+              "id": "c",
+              "text": "They rise slowly from left to right.",
+              "feedback": "Then the slope of the model is wrong."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does a right model leave over?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only random errors are left over.",
+          "difficulty": 2.4,
+          "sources": ["model-fit"]
+        },
+        {
+          "id": "pattern-hard",
+          "type": "choice",
+          "skills": ["science.physics.fit-models"],
+          "prompt": "The residuals have no pattern, but their size grows from left to right. What does this tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The slope of the model is too large.",
+              "feedback": "Then they would rise or fall, not spread."
+            },
+            {
+              "id": "b",
+              "text": "The readings get less certain at larger values."
+            },
+            {
+              "id": "c",
+              "text": "The model needs a curve.",
+              "feedback": "Then you would see a bow."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What gets larger: the shift, or the scatter?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It may be that the instrument is good to so many *percent*. Then points with a large value should count less.",
+          "difficulty": 3.4,
+          "sources": ["model-fit"]
+        }
+      ]
+    },
+    {
+      "id": "exponential",
+      "type": "text",
+      "title": "Curves that fall by shares",
+      "body": "Two kinds of curves come up all the time, and logarithms make both straight. A capacitor that empties loses the same *share* in each second:\n\n$U = U_0\\,e^{-t/\\tau} \\quad\\Rightarrow\\quad \\ln U = \\ln U_0 - \\frac{t}{\\tau}$\n\nSo plot ln *U* over *t*. The slope is −1 ÷ τ. Here τ is the time in which it falls to 37 %."
+    },
+    {
+      "id": "log-picture",
+      "type": "image",
+      "title": "The same data, now straight",
+      "image": {
+        "src": "media/log-line.svg",
+        "alt": "Five points on a falling straight line. The logarithm of the voltage falls from 2.3 at 0 ms to 0.3 at 40 ms. The slope is –0.05 per ms."
+      },
+      "body": "These five voltages fall from 10 V to 1.35 V, in a bow. Their logarithms lie on a line. The slope is −0.05 for each millisecond. So τ = 1 ÷ 0.05 = 20 ms."
+    },
+    {
+      "id": "power-law",
+      "type": "text",
+      "title": "Curves with a power",
+      "body": "For a **power law** *y* = *cxⁿ*, take the logarithm on *both* axes. Then the slope is the power *n*. For a pendulum, a plot of log *T* over log *L* gives ½. This tells you the law, even if nobody told you the formula."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You make a pipe 10 times as wide, and 10,000 times as much water flows. What is the power in the law?",
+      "work": ["*Across:* log 10 = 1.", "*Up:* log 10,000 = 4.", "*Slope:* 4 ÷ 1 = 4."],
+      "answer": "The flow goes with the *fourth* power of the width. The numbers are for smooth, slow flow."
+    },
+    {
+      "id": "log-check",
+      "type": "check",
+      "item": {
+        "id": "log-now",
+        "type": "numeric",
+        "skills": ["science.physics.fit-models"],
+        "prompt": "A capacitor falls from 12.0 V to 1.62 V in 30 ms. What is τ, in ms? Round to a whole number.",
+        "answer": 15,
+        "unit": "ms",
+        "hints": [
+          {
+            "text": "How far does the logarithm fall in 30 ms?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "ln 12.0 = 2.485, and ln 1.62 = 0.482. The slope is −2.003 ÷ 30. So τ = 30 ÷ 2.003 = 15.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 34,
+            "feedback": "Take the logarithms first."
+          },
+          {
+            "answer": 35,
+            "feedback": "Take the logarithms first."
+          },
+          {
+            "answer": 0.067,
+            "feedback": "This is 1 ÷ τ."
+          },
+          {
+            "answer": 60,
+            "feedback": "Divide 30 by 2.003."
+          }
+        ],
+        "tolerance": 0.3
+      },
+      "others": [
+        {
+          "id": "log-easy",
+          "type": "choice",
+          "skills": ["science.physics.fit-models"],
+          "prompt": "Data follow *y* = $5\\,e^{-t/8}$. What do you plot to get a line?",
+          "options": [
+            {
+              "id": "a",
+              "text": "ln y over t"
+            },
+            {
+              "id": "b",
+              "text": "y over ln t",
+              "feedback": "The logarithm belongs to *y*."
+            },
+            {
+              "id": "c",
+              "text": "y² over t",
+              "feedback": "This is for a root."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which side holds the exponential?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "ln *y* = ln 5 − *t* ÷ 8 is a line.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "log-hard",
+          "type": "numeric",
+          "skills": ["science.physics.fit-models"],
+          "prompt": "You make *x* 100 times as large, and *y* grows 1,000 times. What is the power *n* in *y* = *cxⁿ*?",
+          "answer": 1.5,
+          "hints": [
+            {
+              "text": "Divide the logarithms.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "log 1,000 ÷ log 100 = 3 ÷ 2 = 1.5.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "Take the logarithms first."
+            },
+            {
+              "answer": 0.67,
+              "feedback": "Up divided by across."
+            },
+            {
+              "answer": 0.667,
+              "feedback": "Up divided by across."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traps",
+      "type": "text",
+      "title": "Three traps",
+      "body": "Three traps remain:\n\n- **A stray point.** Squares make large residuals very strong. So one bad point can pull the whole line. Look for a *reason* before you leave it out, and always say that you did.\n- **Going too far.** Outside the range that you measured, the model may fail. A spring breaks at some point.\n- **Too many free numbers.** A wild curve can run through *every* point. Then it fits the noise, and not the law. Take the simplest model that leaves no pattern.",
+      "sources": ["least-squares"]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-square",
+        "type": "choice",
+        "skills": ["science.physics.fit-models"],
+        "prompt": "*Why* does one bad point pull so hard on a least-squares line?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The computer starts with the last point, so it counts more than the others.",
+            "feedback": "The order does not matter."
+          },
+          {
+            "id": "b",
+            "text": "Its residual is squared, so it counts far more than small ones."
+          },
+          {
+            "id": "c",
+            "text": "It makes the number of points larger.",
+            "feedback": "One more good point would do no harm."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happens to a large number when you square it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A residual that is 10 times as large counts 100 times as much.",
+        "difficulty": 2.9,
+        "sources": ["least-squares"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Plot the residuals. No pattern means that the model fits.\n- A high *R*² proves nothing by itself.\n- Exponential: plot ln *y* over *x*. Power law: take logarithms on both axes.\n- Watch out for stray points, for going too far, and for too many free numbers."
+    }
+  ]
+}
