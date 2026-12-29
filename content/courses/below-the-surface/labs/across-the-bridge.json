@@ -1,0 +1,254 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "across-the-bridge",
+  "minutes": 15,
+  "title": "Across the bridge",
+  "summary": "Take a short scene apart, find its theme, and plan a film of it.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "ela.literature.infer-and-cite",
+    "ela.literature.characters-and-events",
+    "ela.literature.theme-development",
+    "ela.literature.page-and-screen"
+  ],
+  "difficulty": 1,
+  "goal": "Read this scene. “Yusuf had told everybody that he was not afraid of the rope bridge. Now he tied his left shoe for the third time. ‘You go first,’ he told Mina. ‘I’ll watch that nothing happens to you.’ Mina looked at his shoe, and then at his face. ‘My knees are shaking,’ she said loudly. ‘Can I hold your hand?’ He held it all the way over. On the other side, neither of them let go at once. ‘Your knees are fine,’ said Yusuf. ‘Yours, too,’ said Mina.” First, put the line that is the strongest proof that Yusuf is afraid on the chart “Proof.” On the rack “Yusuf,” lay the four small cards in order, from the start of the scene to its end. Put the best theme on the chart “Theme.” Last, plan the film. Two cards that begin with “Film” go on the chart “The bridge feels dangerous,” and one goes on the chart “Mina has understood.” One film card fits neither chart. Leave it on the table.",
+  "materials": [
+    {
+      "id": "proof",
+      "name": "Chart “Proof”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "yusuf",
+      "name": "Rack “Yusuf”",
+      "equipment": "row"
+    },
+    {
+      "id": "theme",
+      "name": "Chart “Theme”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "danger",
+      "name": "Chart “The bridge feels dangerous”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "mina",
+      "name": "Chart “Mina has understood”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "line-watch",
+      "name": "Line: “I’ll watch that nothing happens to you.”",
+      "equipment": "card"
+    },
+    {
+      "id": "line-shoe",
+      "name": "Line: He tied his left shoe for the third time.",
+      "equipment": "card"
+    },
+    {
+      "id": "line-hand",
+      "name": "Line: He held it all the way over.",
+      "equipment": "card"
+    },
+    {
+      "id": "holds",
+      "name": "Yusuf “holds on”: he takes Mina’s hand and crosses.",
+      "equipment": "word-card"
+    },
+    {
+      "id": "boasts",
+      "name": "Yusuf “boasts”: he tells everybody that he is not afraid.",
+      "equipment": "word-card"
+    },
+    {
+      "id": "sees",
+      "name": "Yusuf “sees it”: he finds out that Mina was not afraid.",
+      "equipment": "word-card"
+    },
+    {
+      "id": "stalls",
+      "name": "Yusuf “stalls”: he ties his shoe and lets Mina go first.",
+      "equipment": "word-card"
+    },
+    {
+      "id": "theme-brave",
+      "name": "Theme: Brave people are never afraid.",
+      "equipment": "card"
+    },
+    {
+      "id": "theme-help",
+      "name": "Theme: You can help someone and let them keep their pride.",
+      "equipment": "card"
+    },
+    {
+      "id": "theme-truth",
+      "name": "Theme: A lie always comes out in the end.",
+      "equipment": "card"
+    },
+    {
+      "id": "film-warm",
+      "name": "Film: Soft music plays, and the sun is warm and golden.",
+      "equipment": "card"
+    },
+    {
+      "id": "film-far",
+      "name": "Film: The camera is far away. Two tiny people, and a deep gorge below.",
+      "equipment": "card"
+    },
+    {
+      "id": "film-eyes",
+      "name": "Film: A close-up of Mina’s eyes. They go from the shoe to his face.",
+      "equipment": "card"
+    },
+    {
+      "id": "film-creak",
+      "name": "Film: There is no music. We hear the ropes creak.",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "evidence",
+      "title": "Proof",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-proof",
+          "instruction": "Three cards begin with “Line.” Which one is the strongest proof that Yusuf is afraid? Put it on the chart “Proof.”",
+          "action": "place",
+          "target": "line-shoe",
+          "to": "proof",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which one would nobody do without a reason?",
+          "feedback": "Look only at the cards that begin with “Line.” Could the line on this chart also mean something else? If it is not the strongest one, take it off.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "change",
+      "title": "What happens to Yusuf",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "order-yusuf",
+          "instruction": "Lay the four small cards on the rack “Yusuf,” in the order of the scene. Then check.",
+          "action": "set",
+          "target": "yusuf",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "boasts-stalls-holds-sees"
+          },
+          "hint": "What had he told everybody before the scene begins?",
+          "feedback": "Go through the scene from the start. What does Yusuf do first, and what does he do after that?"
+        }
+      ]
+    },
+    {
+      "id": "theme",
+      "title": "The theme",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-theme",
+          "instruction": "Three cards begin with “Theme.” Which one does the scene back up? Put it on the chart “Theme.”",
+          "action": "place",
+          "target": "theme-help",
+          "to": "theme",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Why does Mina say that *her* knees are shaking?",
+          "feedback": "Does your card fit what Mina does, and how the scene ends? If a wrong card is on this chart, take it off.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "film",
+      "title": "The film",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-far",
+          "instruction": "Where must the camera be to make the bridge look dangerous? Put that film card on the chart “The bridge feels dangerous.”",
+          "action": "place",
+          "target": "film-far",
+          "to": "danger",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 2
+          },
+          "hint": "What do you see from far away?",
+          "feedback": "Look only at the cards that begin with “Film.” Would this card make a viewer worry about the bridge? If not, take it off.",
+          "find": true
+        },
+        {
+          "id": "put-creak",
+          "instruction": "Which sound makes the bridge feel dangerous? Put that film card on the same chart.",
+          "action": "place",
+          "target": "film-creak",
+          "to": "danger",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 2,
+            "max": 2
+          },
+          "hint": "What could a rope bridge sound like?",
+          "feedback": "Look only at the cards that begin with “Film.” Would this card make a viewer worry about the bridge? If not, take it off.",
+          "find": true
+        },
+        {
+          "id": "put-eyes",
+          "instruction": "Which film card shows that Mina has understood? Put it on the chart “Mina has understood.”",
+          "action": "place",
+          "target": "film-eyes",
+          "to": "mina",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "How does the text show it?",
+          "feedback": "Look only at the cards that begin with “Film.” Would this card let a viewer see what Mina has understood? If not, take it off.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 15,
+    "passScore": 0.7
+  }
+}
