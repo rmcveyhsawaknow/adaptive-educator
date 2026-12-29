@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "grid-check",
-  "minutes": 25,
+  "minutes": 26,
   "title": "Show what you can do",
-  "summary": "Twenty questions about angles, lines, shapes and points on a grid.",
+  "summary": "Twenty-one questions about angles, lines, shapes and points on a grid.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -383,7 +383,7 @@
         },
         {
           "id": "b",
-          "text": "It is true for each rhombus."
+          "text": "It is true for every rhombus."
         },
         {
           "id": "c",
@@ -402,6 +402,37 @@
       "difficulty": 0.1
     },
     {
+      "id": "check-quad",
+      "type": "choice",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "What do a rhombus, a trapezoid and a square *all* have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "four equal sides",
+          "feedback": "The sides of a trapezoid are not all equal."
+        },
+        {
+          "id": "b",
+          "text": "four straight sides"
+        },
+        {
+          "id": "c",
+          "text": "a right angle",
+          "feedback": "A rhombus can be without any right angle."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Think of the top of the family tree.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All of them have four straight sides. So all of them are quadrilaterals.",
+      "difficulty": -0.6
+    },
+    {
       "id": "check-folds",
       "type": "numeric",
       "skills": ["math.geometry.classify-shapes"],
@@ -409,7 +440,7 @@
       "answer": 2,
       "hints": [
         {
-          "text": "Fold it up the middle. Then fold it across the middle.",
+          "text": "Write an H on paper. Which folds make the halves match?",
           "cost": 0.25
         }
       ],

@@ -5,7 +5,7 @@
   "summary": "Look at sides and angles, and give a shape its names.",
   "skills": ["math.geometry.classify-shapes"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 13,
   "steps": [
     {
       "id": "recall",
@@ -82,9 +82,9 @@
       "title": "A family of shapes",
       "image": {
         "src": "media/shape-family.svg",
-        "alt": "A tree. On top: four sides. Below it: parallelogram. Below that, side by side: rectangle and rhombus. Lines from both lead down to square."
+        "alt": "A tree. On top: quadrilateral. Below it: parallelogram. Below that, side by side: rectangle and rhombus. Lines from both lead down to square."
       },
-      "body": "A flat shape with four straight sides is a **quadrilateral**. Read the tree from the bottom up. Every square is a rectangle and a rhombus. Every rectangle and every rhombus is a parallelogram.\n\nSo what is true for *all* parallelograms is true for the shapes below them, too. It does not work the other way. Not every parallelogram is a square."
+      "body": "A flat shape with four straight sides is a **quadrilateral**. That is what all these shapes share. Read the tree from the bottom up. Every square is a rectangle and a rhombus. Every rectangle and every rhombus is a parallelogram.\n\nSo what is true for *all* parallelograms is true for the shapes below them, too. It does not work the other way. Not every parallelogram is a square."
     },
     {
       "id": "triangles",
@@ -277,7 +277,7 @@
           "id": "both-at-once",
           "type": "choice",
           "skills": ["math.geometry.classify-shapes"],
-          "prompt": "A shape is a rectangle and a rhombus at the same time. What is it?",
+          "prompt": "A shape is a rectangle and a rhombus at the same time. What is its best name?",
           "options": [
             {
               "id": "a",
@@ -285,8 +285,8 @@
             },
             {
               "id": "b",
-              "text": "a trapezoid",
-              "feedback": "A trapezoid is not a rectangle. It has only one pair of parallel sides here."
+              "text": "a parallelogram with no right angle",
+              "feedback": "A rectangle has four right angles."
             },
             {
               "id": "c",
@@ -303,6 +303,111 @@
           ],
           "explanation": "Four right angles and four equal sides make a square.",
           "difficulty": 0.4
+        }
+      ]
+    },
+    {
+      "id": "draw-one",
+      "type": "text",
+      "title": "Draw one that is different",
+      "body": "Draw a quadrilateral that is not a rectangle, not a rhombus and not a square. Count its sides. Then check: are there four right angles? Are all four sides equal? If you say no both times, you did it."
+    },
+    {
+      "id": "try-quadrilateral",
+      "type": "check",
+      "item": {
+        "id": "not-in-the-three",
+        "type": "choice",
+        "skills": ["math.geometry.classify-shapes"],
+        "prompt": "Which one is a quadrilateral, but not a rectangle, a rhombus or a square?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a shape with three straight sides",
+            "feedback": "A quadrilateral has four sides."
+          },
+          {
+            "id": "b",
+            "text": "a shape with sides of 3, 5, 4 and 6 centimeters"
+          },
+          {
+            "id": "c",
+            "text": "a shape with four sides of 5 centimeters",
+            "feedback": "Four equal sides make it a rhombus."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many sides does a quadrilateral have? What makes the other three special?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It has four sides, so it is a quadrilateral. The sides are all different, so it is none of the other three.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "what-is-quad",
+          "type": "choice",
+          "skills": ["math.geometry.classify-shapes"],
+          "prompt": "What must a shape have to be a quadrilateral?",
+          "options": [
+            {
+              "id": "a",
+              "text": "four right angles",
+              "feedback": "Many quadrilaterals have no right angle."
+            },
+            {
+              "id": "b",
+              "text": "four equal sides",
+              "feedback": "The sides can have different lengths."
+            },
+            {
+              "id": "c",
+              "text": "four straight sides"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Think of a kite and of a door. What do they share?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each flat shape with four straight sides is a quadrilateral.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "odd-shape-out",
+          "type": "choice",
+          "skills": ["math.geometry.classify-shapes"],
+          "prompt": "A parallelogram has sides of 4, 7, 4 and 7 centimeters. It has no right angle. Which name fits it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "quadrilateral"
+            },
+            {
+              "id": "b",
+              "text": "rhombus",
+              "feedback": "A rhombus has four equal sides."
+            },
+            {
+              "id": "c",
+              "text": "rectangle",
+              "feedback": "A rectangle has four right angles."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Go through the names. What does each one need?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It has four straight sides. It has no right angle, and its sides are not all equal.",
+          "difficulty": -0.1
         }
       ]
     },
