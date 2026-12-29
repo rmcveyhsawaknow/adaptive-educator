@@ -1,0 +1,282 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "mass-decides",
+  "title": "Mass decides",
+  "summary": "Work out how long a star lives, and how it ends.",
+  "skills": ["science.astronomy.star-lives"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-color",
+        "type": "numeric",
+        "skills": ["science.astronomy.star-lives"],
+        "prompt": "The light of a star peaks at 1,000 nm. How hot is its surface, in K?",
+        "answer": 2900,
+        "unit": "K",
+        "hints": [
+          {
+            "text": "Divide the fixed number by the peak.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2,900,000 ÷ 1,000 = 2,900. It is a red star.",
+        "difficulty": 2.4,
+        "sources": ["spectra"],
+        "mistakes": [
+          {
+            "answer": 29000,
+            "feedback": "Count the zeros again."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-color-easy",
+          "type": "choice",
+          "skills": ["science.astronomy.star-lives"],
+          "prompt": "Where on the map of stars is our Sun?",
+          "options": [
+            {
+              "id": "a",
+              "text": "among the giants",
+              "feedback": "It is far too small."
+            },
+            {
+              "id": "b",
+              "text": "on the main sequence"
+            },
+            {
+              "id": "c",
+              "text": "among the white dwarfs",
+              "feedback": "It is far too large."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where do most stars lie?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is a common, yellow star on the band.",
+          "difficulty": 1.9,
+          "sources": ["hr"]
+        },
+        {
+          "id": "recall-color-hard",
+          "type": "choice",
+          "skills": ["science.astronomy.star-lives"],
+          "prompt": "A star has the same temperature as the Sun, but only a ten-thousandth of its luminosity. What is it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a giant",
+              "feedback": "It would be brighter than the Sun."
+            },
+            {
+              "id": "b",
+              "text": "a star just like the Sun",
+              "feedback": "It would shine as bright."
+            },
+            {
+              "id": "c",
+              "text": "a very small star, a hundredth as wide"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What differs, if each square meter shines the same?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "100 × 100 = 10,000. Such a small star is a white dwarf.",
+          "difficulty": 2.9,
+          "sources": ["hr"]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The largest die first",
+      "body": "You would think that a star with more fuel lives longer. It is just the other way round. The largest stars die first, and by far."
+    },
+    {
+      "id": "fuel",
+      "type": "text",
+      "title": "The fuel",
+      "body": "A star shines because hydrogen in its center melts together into helium. This is **nuclear fusion**. As long as it lasts, the star stays on the main sequence. For the Sun, this takes about 10 billion years.",
+      "sources": ["lives"]
+    },
+    {
+      "id": "lifetime",
+      "type": "text",
+      "title": "Divide the tank by the use",
+      "body": "How long does the fuel last? As with any tank: divide what is in it by what is used per hour. The *mass* tells the fuel, the *luminosity* how fast it goes. Count both in Suns: $\\text{life} = 10 \\text{ billion years} \\times \\frac{\\text{mass}}{\\text{luminosity}}$.",
+      "sources": ["lives", "table"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A blue-white star has 6 times the mass of the Sun, and 830 times its luminosity. How long does it live?",
+      "work": ["*Fuel divided by use:* 6 ÷ 830 = 0.0072.", "*Times 10 billion years:* 72 million years."],
+      "answer": "About 70 million years. The Sun lives over 100 times as long.",
+      "sources": ["table"]
+    },
+    {
+      "id": "end-pic",
+      "type": "image",
+      "title": "Two ways to end",
+      "image": {
+        "src": "media/two-ways-to-end.svg",
+        "alt": "Two rows. A star like the Sun becomes a red giant, then a white dwarf. One of over 8 Suns ends as a supernova, then a neutron star or black hole."
+      },
+      "body": "When the hydrogen in the center is used up, the star swells and becomes a red giant. Then mass decides. Stars like the Sun lose their outer layers, and a **white dwarf** stays behind. Stars above about 8 Suns blow up in a **supernova**. A neutron star or a black hole is left.",
+      "sources": ["lives", "cycle"]
+    },
+    {
+      "id": "cluster",
+      "type": "text",
+      "title": "How old is a group?",
+      "body": "Many stars are born in groups, all at the same time. As the group gets older, its heavy stars leave the main sequence first, then lighter ones. So look for the *heaviest star still on the band*. Its lifetime is the age of the group. It is like a candle clock.",
+      "sources": ["table"]
+    },
+    {
+      "id": "life-check",
+      "type": "check",
+      "item": {
+        "id": "life-now",
+        "type": "numeric",
+        "skills": ["science.astronomy.star-lives"],
+        "prompt": "A white star has twice the mass of the Sun, and 40 times its luminosity. For how many million years does it live?",
+        "answer": 500,
+        "unit": "million years",
+        "hints": [
+          {
+            "text": "10 billion years are 10,000 million years.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 ÷ 40 = 0.05. 0.05 × 10,000 million years = 500.",
+        "difficulty": 2.4,
+        "sources": ["table"],
+        "mistakes": [
+          {
+            "answer": 200000,
+            "feedback": "Divide the mass by the luminosity, not the other way round."
+          },
+          {
+            "answer": 5000,
+            "feedback": "Divide by the luminosity, too: 2 ÷ 40."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "life-easy",
+          "type": "choice",
+          "skills": ["science.astronomy.star-lives"],
+          "prompt": "Which star lives the longest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a dim, red one with half the mass of the Sun"
+            },
+            {
+              "id": "b",
+              "text": "a yellow one like the Sun",
+              "feedback": "Lighter stars live even longer."
+            },
+            {
+              "id": "c",
+              "text": "a bright, blue one with 20 Suns",
+              "feedback": "It uses up its fuel very fast."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one uses its fuel most slowly?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It has less fuel, but uses it far more slowly.",
+          "difficulty": 1.9,
+          "sources": ["table"]
+        },
+        {
+          "id": "life-hard",
+          "type": "numeric",
+          "skills": ["science.astronomy.star-lives"],
+          "prompt": "The heaviest stars still on the main sequence of a group have 1.5 Suns of mass and 6 Suns of luminosity. How many billion years old is the group?",
+          "answer": 2.5,
+          "unit": "billion years",
+          "hints": [
+            {
+              "text": "Their lifetime is the age of the group.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1.5 ÷ 6 = 0.25. 0.25 × 10 = 2.5.",
+          "difficulty": 2.9,
+          "sources": ["table"],
+          "mistakes": [
+            {
+              "answer": 40,
+              "feedback": "Divide the mass by the luminosity, not the other way round."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-short",
+        "type": "choice",
+        "skills": ["science.astronomy.star-lives"],
+        "prompt": "*Why* do heavy stars live for a shorter time, though they have more fuel?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Their fuel is of a poorer kind.",
+            "feedback": "It is hydrogen in both."
+          },
+          {
+            "id": "b",
+            "text": "They use it up far faster than others."
+          },
+          {
+            "id": "c",
+            "text": "They are pulled apart by other stars.",
+            "feedback": "This is not what ends them."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Compare the two numbers of the blue-white star.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Six times the fuel, but 830 times the use: that cannot last.",
+        "difficulty": 2.4,
+        "sources": ["table"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Life in billion years = 10 × mass ÷ luminosity, counted in Suns.\n- Heavy stars are bright and short-lived.\n- Up to about 8 Suns: white dwarf. Above: supernova, then neutron star or black hole.\n- The heaviest star on the band tells the age of a group."
+    }
+  ]
+}

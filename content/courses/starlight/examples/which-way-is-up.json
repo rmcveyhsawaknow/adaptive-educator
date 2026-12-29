@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "which-way-is-up",
+  "title": "Which way is up?",
+  "industry": "aerospace",
+  "skills": ["science.astronomy.light-distance"],
+  "scenario": "A satellite must point its antenna at the ground station. It can read its direction from the Sun and the magnetic field of the Earth. Or a small camera compares the stars with a map.",
+  "input": {
+    "ask": "What happens in this orbit?",
+    "options": [
+      {
+        "label": "A calm orbit in full sunlight",
+        "result": 0.5,
+        "familiar": 0.01,
+        "says": "Both work. For a wide antenna beam, half a degree would do."
+      },
+      {
+        "label": "It flies in the shadow of the Earth",
+        "result": 4,
+        "familiar": 0.01,
+        "says": "Without the Sun, the simple sensor has only the magnetic field left."
+      },
+      {
+        "label": "A fast turn to a new target",
+        "result": 1,
+        "familiar": 6,
+        "says": "The stars turn into streaks. For a moment, the camera is lost."
+      },
+      {
+        "label": "The Moon shines into the camera",
+        "result": 0.5,
+        "familiar": 3,
+        "says": "Its light drowns the stars. Good plans use both sensors."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Error in direction",
+    "unit": "degrees",
+    "better": "less"
+  },
+  "method": {
+    "name": "Star camera",
+    "about": "Match the pattern of stars with a map on board."
+  },
+  "familiar": {
+    "name": "Sun and magnetic field",
+    "about": "Use two simple sensors, as many small satellites do."
+  },
+  "leavesOut": [
+    "Mass, power and price of the camera.",
+    "How narrow the beam of the antenna is.",
+    "Damage from radiation over the years."
+  ],
+  "numbers": "made-up"
+}

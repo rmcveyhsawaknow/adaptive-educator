@@ -1,0 +1,552 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "star-check",
+  "minutes": 45,
+  "title": "Show what you can do",
+  "summary": "Fifteen questions about light, stars and planets, and one task at the telescope.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "light-part",
+      "title": "Light and distance",
+      "domains": ["science.astronomy.light-distance"],
+      "floor": 0.15
+    },
+    {
+      "id": "star-part",
+      "title": "Lives of stars",
+      "domains": ["science.astronomy.star-lives"],
+      "floor": 0.15
+    },
+    {
+      "id": "planet-part",
+      "title": "Planets of other stars",
+      "domains": ["science.astronomy.exoplanets"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "check-mirror",
+      "type": "numeric",
+      "skills": ["science.astronomy.light-distance"],
+      "prompt": "The main mirror of an old telescope is 2 m wide. A new one is 8 m wide. How many times as much light does the new one gather?",
+      "answer": 16,
+      "hints": [
+        {
+          "text": "What counts is the area.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is 4 times as wide. 4 × 4 = 16.",
+      "difficulty": 1.9,
+      "sources": ["nasa-tel"],
+      "mistakes": [
+        {
+          "answer": 4,
+          "feedback": "This is the width. The light grows with the area."
+        }
+      ]
+    },
+    {
+      "id": "check-speed",
+      "type": "numeric",
+      "skills": ["science.astronomy.light-distance"],
+      "prompt": "A line belongs at 450.0 nm. In a star, it lies at 450.3 nm. How fast does the star move away, in km per second?",
+      "answer": 200,
+      "unit": "km per second",
+      "hints": [
+        {
+          "text": "What share did the line move?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.3 ÷ 450 × 300,000 = 200.",
+      "difficulty": 2.4,
+      "sources": ["spectra"],
+      "mistakes": [
+        {
+          "answer": 90000,
+          "feedback": "Divide by the wavelength at rest."
+        }
+      ]
+    },
+    {
+      "id": "check-parallax",
+      "type": "numeric",
+      "skills": ["science.astronomy.light-distance"],
+      "prompt": "From March to September, a star moves by 0.2 arcseconds in all. How many parsecs away is it?",
+      "answer": 10,
+      "unit": "parsecs",
+      "hints": [
+        {
+          "text": "Which part of the shift is the parallax?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The parallax is 0.1. 1 ÷ 0.1 = 10.",
+      "difficulty": 2.4,
+      "sources": ["parallax"],
+      "mistakes": [
+        {
+          "answer": 5,
+          "feedback": "You used the whole shift. The parallax is half of it."
+        }
+      ]
+    },
+    {
+      "id": "check-cepheid",
+      "type": "numeric",
+      "skills": ["science.astronomy.light-distance"],
+      "prompt": "Two Cepheids have the same beat. The near one is 300 parsecs away. The other looks 3,600 times fainter. How many parsecs away is it?",
+      "answer": 18000,
+      "unit": "parsecs",
+      "hints": [
+        {
+          "text": "What does the same beat tell you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The same beat means the same luminosity. √3,600 = 60. 60 × 300 = 18,000.",
+      "difficulty": 2.9,
+      "sources": ["cepheids", "brightness"],
+      "mistakes": [
+        {
+          "answer": 1080000,
+          "feedback": "Take the square root first."
+        }
+      ]
+    },
+    {
+      "id": "check-dust",
+      "type": "choice",
+      "skills": ["science.astronomy.light-distance"],
+      "prompt": "Dust takes away three quarters of the light of a star, and no one notices. Which distance do they get from its brightness?",
+      "options": [
+        {
+          "id": "a",
+          "text": "twice the true one"
+        },
+        {
+          "id": "b",
+          "text": "four times the true one",
+          "feedback": "Take the square root of four."
+        },
+        {
+          "id": "c",
+          "text": "half of the true one",
+          "feedback": "A fainter star seems farther away, and not nearer."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How many times fainter does it look?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It looks 4 times fainter. √4 = 2, so it seems twice as far.",
+      "difficulty": 2.9,
+      "sources": ["brightness"]
+    },
+    {
+      "id": "check-hot",
+      "type": "choice",
+      "skills": ["science.astronomy.star-lives"],
+      "prompt": "Rigel looks blue-white, Betelgeuse looks red. What follows?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Betelgeuse has the hotter surface.",
+          "feedback": "Red stars are cooler."
+        },
+        {
+          "id": "b",
+          "text": "Rigel has the hotter surface."
+        },
+        {
+          "id": "c",
+          "text": "Rigel is closer to us.",
+          "feedback": "Color says nothing about distance."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which color has the shorter wavelength?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The hotter a star, the bluer its light.",
+      "difficulty": 1.9,
+      "sources": ["classes"]
+    },
+    {
+      "id": "check-peak",
+      "type": "numeric",
+      "skills": ["science.astronomy.star-lives"],
+      "prompt": "The light of a star peaks at 725 nm. How hot is its surface, in K?",
+      "answer": 4000,
+      "unit": "K",
+      "hints": [
+        {
+          "text": "Divide the fixed number by the peak.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2,900,000 ÷ 725 = 4,000. It is an orange star.",
+      "difficulty": 2.4,
+      "sources": ["spectra"],
+      "mistakes": [
+        {
+          "answer": 40000,
+          "feedback": "Count the zeros again."
+        }
+      ]
+    },
+    {
+      "id": "check-life",
+      "type": "numeric",
+      "skills": ["science.astronomy.star-lives"],
+      "prompt": "A star has 4 times the mass of the Sun, and 200 times its luminosity. For how many million years does it live?",
+      "answer": 200,
+      "unit": "million years",
+      "hints": [
+        {
+          "text": "Fuel divided by use.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 ÷ 200 = 0.02. 0.02 × 10,000 = 200.",
+      "difficulty": 2.4,
+      "sources": ["table"],
+      "mistakes": [
+        {
+          "answer": 500000,
+          "feedback": "You divided the wrong way round."
+        }
+      ]
+    },
+    {
+      "id": "check-dim-hot",
+      "type": "choice",
+      "skills": ["science.astronomy.star-lives"],
+      "prompt": "A star is white-hot, but has only a thousandth of the luminosity of the Sun. What is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a red giant",
+          "feedback": "It is neither red nor bright."
+        },
+        {
+          "id": "b",
+          "text": "a young star of 10 Suns",
+          "feedback": "It would be very bright."
+        },
+        {
+          "id": "c",
+          "text": "the core of a star that has died"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How large can it be, if each square meter shines that much?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Hot but dim means small. It is a white dwarf, which stays behind when a star like the Sun ends.",
+      "difficulty": 2.9,
+      "sources": ["hr", "lives"]
+    },
+    {
+      "id": "check-group",
+      "type": "choice",
+      "skills": ["science.astronomy.star-lives"],
+      "prompt": "In a group of stars, there are many red giants, and no star above 1 Sun is left on the main sequence. How old is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "about 10 billion years"
+        },
+        {
+          "id": "b",
+          "text": "about 10 million years",
+          "feedback": "Then even heavy blue stars would still be there."
+        },
+        {
+          "id": "c",
+          "text": "its age cannot be told",
+          "feedback": "The heaviest star on the band tells it."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How long does a star of 1 Sun stay on the band?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A star of 1 Sun stays there for 10 billion years. All heavier ones have left.",
+      "difficulty": 2.9,
+      "sources": ["table", "lives"]
+    },
+    {
+      "id": "check-period",
+      "type": "numeric",
+      "skills": ["science.astronomy.exoplanets"],
+      "prompt": "A star dims on days 5, 9.5, 14 and 23. On one night in between, there were clouds. How many days does one orbit take?",
+      "answer": 4.5,
+      "unit": "days",
+      "hints": [
+        {
+          "text": "Look at the first three dips.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "9.5 − 5 = 4.5. The dip on day 18.5 was behind clouds.",
+      "difficulty": 2.4,
+      "sources": ["transit"],
+      "mistakes": [
+        {
+          "answer": 9,
+          "feedback": "Here, one dip is missing."
+        },
+        {
+          "answer": 6,
+          "feedback": "Do not take the mean. One dip is missing."
+        }
+      ]
+    },
+    {
+      "id": "check-size",
+      "type": "numeric",
+      "skills": ["science.astronomy.exoplanets"],
+      "prompt": "A star is 150 times as wide as the Earth. A planet dims it by 0.04 %, or 0.0004. How many times as wide as the Earth is the planet?",
+      "answer": 3,
+      "hints": [
+        {
+          "text": "Square root first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "√0.0004 = 0.02. 0.02 × 150 = 3.",
+      "difficulty": 2.9,
+      "sources": ["tutorial"],
+      "mistakes": [
+        {
+          "answer": 0.06,
+          "feedback": "Take the square root of the depth first."
+        }
+      ]
+    },
+    {
+      "id": "check-orbit",
+      "type": "numeric",
+      "skills": ["science.astronomy.exoplanets"],
+      "prompt": "A planet of a star like the Sun needs 27 years for one orbit. How many AU away is it?",
+      "answer": 9,
+      "unit": "AU",
+      "hints": [
+        {
+          "text": "Square the period, then take the third root.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "27 × 27 = 729. 9 × 9 × 9 = 729.",
+      "difficulty": 2.9,
+      "sources": ["kepler"],
+      "mistakes": [
+        {
+          "answer": 27,
+          "feedback": "Use the law: the square of the period is the third power of the distance."
+        },
+        {
+          "answer": 3,
+          "feedback": "This is the third root of 27. Square the period first."
+        }
+      ]
+    },
+    {
+      "id": "check-two-depths",
+      "type": "choice",
+      "skills": ["science.astronomy.exoplanets"],
+      "prompt": "Every 3 days, a star dims. The dips take turns: 9 %, 4 %, 9 %, 4 %. What is the best guess?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a planet that grows and shrinks",
+          "feedback": "Planets do not do this."
+        },
+        {
+          "id": "b",
+          "text": "two stars that circle each other"
+        },
+        {
+          "id": "c",
+          "text": "two planets of the same size",
+          "feedback": "They would make dips of the same depth."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What makes every second dip less deep?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "When the brighter star is covered, more light is missing. A planet always covers the same part.",
+      "difficulty": 3.4,
+      "sources": ["odd-even"]
+    },
+    {
+      "id": "check-density",
+      "type": "numeric",
+      "skills": ["science.astronomy.exoplanets"],
+      "prompt": "A planet has 5 times the mass of the Earth, and is 2.5 times as wide. What is its density, counted in Earths? Give two decimal places.",
+      "answer": 0.32,
+      "hints": [
+        {
+          "text": "Take the width three times.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2.5 × 2.5 × 2.5 = 15.6. 5 ÷ 15.6 = 0.32.",
+      "difficulty": 3.4,
+      "sources": ["density"],
+      "mistakes": [
+        {
+          "answer": 2,
+          "feedback": "Divide by the width three times."
+        },
+        {
+          "answer": 0.8,
+          "feedback": "You used the width only twice."
+        }
+      ]
+    },
+    {
+      "id": "check-model",
+      "type": "task",
+      "skills": ["science.astronomy.light-distance"],
+      "prompt": "Show that you can read a telescope, with no hints.",
+      "explanation": "The small, flat mirror turns the light. 1,800 ÷ 24 = 75. A mirror twice as wide gathers four times the light, because its area is four times as large.",
+      "difficulty": 2.4,
+      "points": 3,
+      "goal": "Cut the model open. Set the step in which the light is turned to the side. Then look closely at the part that turns it. A telescope has a focal length of 1,800 mm, and an eyepiece of 24 mm. Set the line “Larger” to how many times larger things look. Last, someone builds a telescope with a mirror twice as wide. Put the card “New mirror” on the right chart.",
+      "materials": [
+        {
+          "id": "test-model",
+          "name": "Reflecting telescope",
+          "equipment": "study-model",
+          "model": "reflecting-telescope"
+        },
+        {
+          "id": "larger-test",
+          "name": "Line “Larger”",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 150,
+            "step": 5,
+            "start": 0,
+            "label-every": 50
+          }
+        },
+        {
+          "id": "twice-light",
+          "name": "Chart “It gathers twice the light”",
+          "equipment": "chart"
+        },
+        {
+          "id": "four-light",
+          "name": "Chart “It gathers four times the light”",
+          "equipment": "chart"
+        },
+        {
+          "id": "same-light",
+          "name": "Chart “It gathers the same light”",
+          "equipment": "chart"
+        },
+        {
+          "id": "mirror-card",
+          "name": "Card “New mirror”",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the model open.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which the light is turned to the side.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "In this step, the light goes over to the eyepiece."
+            },
+            {
+              "id": "t-part",
+              "instruction": "Look closely at the part that turns the light.",
+              "action": "inspect",
+              "target": "test-model-small-mirror",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It is flat, and sits in the middle of the tube.",
+              "find": true
+            },
+            {
+              "id": "t-line",
+              "instruction": "Set the line “Larger” to the right number.",
+              "action": "set",
+              "target": "larger-test",
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 75
+              },
+              "feedback": "Main mirror divided by eyepiece."
+            },
+            {
+              "id": "t-card",
+              "instruction": "Put the card “New mirror” on the right chart.",
+              "action": "place",
+              "target": "mirror-card",
+              "to": "four-light",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What counts is the area of the mirror."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

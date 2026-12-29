@@ -1,0 +1,281 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-rainbow-with-gaps",
+  "title": "A rainbow with gaps",
+  "summary": "Read from the colors of a star what it is made of, and how fast it moves.",
+  "skills": ["science.astronomy.light-distance"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-larger",
+        "type": "numeric",
+        "skills": ["science.astronomy.light-distance"],
+        "prompt": "A main mirror has a focal length of 800 mm, the eyepiece 32 mm. How many times larger do things look?",
+        "answer": 25,
+        "hints": [
+          {
+            "text": "Which number do you divide by which?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "800 ÷ 32 = 25.",
+        "difficulty": 2.4,
+        "sources": ["guide"],
+        "mistakes": [
+          {
+            "answer": 0.04,
+            "feedback": "You divided the wrong way round."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-larger-easy",
+          "type": "choice",
+          "skills": ["science.astronomy.light-distance"],
+          "prompt": "What gathers the light in a reflecting telescope?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the main mirror"
+            },
+            {
+              "id": "b",
+              "text": "the eyepiece",
+              "feedback": "It only makes the image look larger."
+            },
+            {
+              "id": "c",
+              "text": "the tube",
+              "feedback": "It only holds the parts."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which part is the widest?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is the large, hollow mirror at the lower end.",
+          "difficulty": 1.9,
+          "sources": ["nasa-tel"]
+        },
+        {
+          "id": "recall-larger-hard",
+          "type": "numeric",
+          "skills": ["science.astronomy.light-distance"],
+          "prompt": "A telescope gathers 25 times as much light as one that is 20 cm wide. How many centimeters wide is it?",
+          "answer": 100,
+          "unit": "cm",
+          "hints": [
+            {
+              "text": "Which number, taken twice, gives 25?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5 × 5 = 25, so it is 5 times as wide: 100 cm.",
+          "difficulty": 2.9,
+          "sources": ["nasa-tel"],
+          "mistakes": [
+            {
+              "answer": 500,
+              "feedback": "The light grows with the area, and not with the width."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Gaps in the rainbow",
+      "body": "Spread the light of a star into a rainbow, and look closely. Thin dark gaps cross it, always in the same places. Each gap is a message."
+    },
+    {
+      "id": "lines",
+      "type": "text",
+      "title": "What a spectrum is",
+      "body": "Light spread out by color is a **spectrum**. We name each color by its **wavelength** in nanometers, or nm: about 400 is violet, 700 is red. Cooler gas around a star takes away certain wavelengths. They are missing when the light reaches us. These gaps are **absorption lines**.",
+      "sources": ["fingerprint", "spectra"]
+    },
+    {
+      "id": "elements",
+      "type": "text",
+      "title": "A fingerprint for each element",
+      "body": "Every element has its own set of lines, just as you have your own fingerprint. Hydrogen takes away light at 410, 434, 486 and 656 nm. Where you find *all four*, there is hydrogen. This is how we know what stars are made of.",
+      "sources": ["fingerprint"]
+    },
+    {
+      "id": "shift-pic",
+      "type": "image",
+      "title": "Coming or going",
+      "image": {
+        "src": "media/lines-that-moved.svg",
+        "alt": "Two rainbows with four dark lines. In the lower one, all four have moved toward red. Dashes mark the old places."
+      },
+      "body": "Sometimes the whole set has moved. If all lines lie at *longer* wavelengths, toward red, the star moves away from us. If they lie at shorter ones, toward blue, it comes closer. This is the **Doppler effect**. You know it from the siren of a car that drives past.",
+      "sources": ["spectra"]
+    },
+    {
+      "id": "formula",
+      "type": "text",
+      "title": "From shift to speed",
+      "body": "The share by which a line moves tells the speed: $v = c \\times \\frac{\\text{shift}}{\\text{wavelength at rest}}$. Here *c* is the speed of light, 300,000 km per second. It holds for speeds far below that of light.",
+      "sources": ["spectra"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A line of hydrogen belongs at 656.0 nm. In a star, it lies at 656.7 nm. How fast does the star move?",
+      "work": [
+        "*Shift:* 656.7 − 656.0 = 0.7 nm.",
+        "*Share:* 0.7 ÷ 656 = 0.00107.",
+        "*Speed:* 0.00107 × 300,000 = 320 km per second.",
+        "*Direction:* longer means away from us."
+      ],
+      "answer": "About 320 km per second, away from us.",
+      "sources": ["spectra"]
+    },
+    {
+      "id": "shift-check",
+      "type": "check",
+      "item": {
+        "id": "shift-now",
+        "type": "numeric",
+        "skills": ["science.astronomy.light-distance"],
+        "prompt": "A line belongs at 500.0 nm. In a star, it lies at 499.9 nm. How fast does the star come closer, in km per second?",
+        "answer": 60,
+        "unit": "km per second",
+        "hints": [
+          {
+            "text": "What share of its wavelength did the line move?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.1 ÷ 500 × 300,000 = 60.",
+        "difficulty": 2.4,
+        "sources": ["spectra"],
+        "mistakes": [
+          {
+            "answer": 30000,
+            "feedback": "Divide the shift by the wavelength first."
+          },
+          {
+            "answer": 600,
+            "feedback": "Check the shift. It is 0.1 nm."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "shift-easy",
+          "type": "choice",
+          "skills": ["science.astronomy.light-distance"],
+          "prompt": "All lines of a star lie a little too far toward red. What does the star do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It cools down.",
+              "feedback": "Then its colors change, but the lines stay in place."
+            },
+            {
+              "id": "b",
+              "text": "It moves away from us."
+            },
+            {
+              "id": "c",
+              "text": "It comes closer.",
+              "feedback": "Then the lines move toward blue."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does a siren do when the car has passed?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Longer wavelengths mean that it moves away.",
+          "difficulty": 1.9,
+          "sources": ["spectra"]
+        },
+        {
+          "id": "shift-hard",
+          "type": "numeric",
+          "skills": ["science.astronomy.light-distance"],
+          "prompt": "A star moves away at 150 km per second. A line belongs at 400.0 nm. At which wavelength do you find it, in nm? Give one decimal place.",
+          "answer": 400.2,
+          "unit": "nm",
+          "hints": [
+            {
+              "text": "First work out the share.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "150 ÷ 300,000 = 0.0005. 0.0005 × 400 = 0.2 nm longer.",
+          "difficulty": 2.9,
+          "sources": ["spectra"],
+          "mistakes": [
+            {
+              "answer": 399.8,
+              "feedback": "Away from us means *longer* wavelengths."
+            },
+            {
+              "answer": 0.2,
+              "feedback": "This is the shift. Add it to the wavelength at rest."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-pattern",
+        "type": "choice",
+        "skills": ["science.astronomy.light-distance"],
+        "prompt": "A set of lines lies at 412, 436, 488.5 and 659 nm. *Why* do we say “hydrogen that moves”, and not “a new element”?",
+        "options": [
+          {
+            "id": "a",
+            "text": "All four moved by the same share."
+          },
+          {
+            "id": "b",
+            "text": "New elements have no lines.",
+            "feedback": "Every element has its own set."
+          },
+          {
+            "id": "c",
+            "text": "Hydrogen is the only gas in stars.",
+            "feedback": "There is more in them."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Divide each number by the usual one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "412 ÷ 410 and 659 ÷ 656 give the same number. The pattern is still that of hydrogen.",
+        "difficulty": 2.4,
+        "sources": ["fingerprint", "spectra"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Gaps in the spectrum tell which elements are there.\n- Lines moved toward red: it moves away. Toward blue: it comes closer.\n- Speed = 300,000 km per second × shift ÷ wavelength at rest."
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "year-weight-and-world",
+  "title": "Its year, its mass, its world",
+  "summary": "Work out where a planet runs, and what it may be made of.",
+  "skills": ["science.astronomy.exoplanets"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-dip",
+        "type": "numeric",
+        "skills": ["science.astronomy.exoplanets"],
+        "prompt": "A star is 120 times as wide as the Earth. A planet dims it by 0.25 %, or 0.0025. How many times as wide as the Earth is the planet?",
+        "answer": 6,
+        "hints": [
+          {
+            "text": "Square root first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "√0.0025 = 0.05. 0.05 × 120 = 6.",
+        "difficulty": 2.9,
+        "sources": ["tutorial"],
+        "mistakes": [
+          {
+            "answer": 0.3,
+            "feedback": "Take the square root of the depth first."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-dip-easy",
+          "type": "choice",
+          "skills": ["science.astronomy.exoplanets"],
+          "prompt": "What does the depth of a dip tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "how long the year of the planet is",
+              "feedback": "This is the time between dips."
+            },
+            {
+              "id": "b",
+              "text": "how far away the star is",
+              "feedback": "This needs parallax or brightness."
+            },
+            {
+              "id": "c",
+              "text": "how much of the star the planet covers"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What takes away the light?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "So it tells the size of the planet, compared with the star.",
+          "difficulty": 2.4,
+          "sources": ["transit"]
+        },
+        {
+          "id": "recall-dip-hard",
+          "type": "choice",
+          "skills": ["science.astronomy.exoplanets"],
+          "prompt": "Two planets cross the same star. The dip of A is 4 times as deep as that of B. How do they compare?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A is twice as wide as B."
+            },
+            {
+              "id": "b",
+              "text": "A is 4 times as wide as B.",
+              "feedback": "The depth goes with the area."
+            },
+            {
+              "id": "c",
+              "text": "A is 16 times as wide as B.",
+              "feedback": "Take the square root, do not square."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Depth goes with the area of the disk.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "√4 = 2.",
+          "difficulty": 3.4,
+          "sources": ["tutorial"]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "What kind of world?",
+      "body": "You know how wide the planet is, and how long its year lasts. Is it a hot ball of gas, or a world of rock with mild days? Two more steps bring you closer to an answer."
+    },
+    {
+      "id": "kepler",
+      "type": "text",
+      "title": "From year to distance",
+      "body": "Planets far from their star take longer for one orbit. **Kepler’s third law** says how much longer: $P^2 = a^3$. *P* is the period in years. *a* is the mean distance in **astronomical units**, or AU. One AU is the distance from the Earth to the Sun. In this simple form, it works for stars with the mass of the Sun.",
+      "sources": ["kepler"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A planet of a star like the Sun has a period of 8 years. How far away is its orbit?",
+      "work": ["*Square the period:* 8 × 8 = 64.", "*Third root:* 4 × 4 × 4 = 64."],
+      "answer": "4 AU, four times as far as the Earth from the Sun.",
+      "sources": ["kepler"]
+    },
+    {
+      "id": "wobble",
+      "type": "text",
+      "title": "The star wobbles",
+      "body": "A planet pulls on its star, so the star **wobbles** a little. It comes closer, then moves away. You know how to see this: its lines move toward blue, then toward red. The heavier the planet, the stronger the wobble. So the wobble tells the *mass*.",
+      "sources": ["wobble", "spectra"]
+    },
+    {
+      "id": "density-pic",
+      "type": "image",
+      "title": "Rock or gas?",
+      "image": {
+        "src": "media/three-worlds.svg",
+        "alt": "A table with mass, width and density, for the Earth, planet A and planet B. The Earth has 1 for all of them."
+      },
+      "body": "Mass and width together give the **density**: mass ÷ (width × width × width), all counted in Earths. Planet A is as dense as the Earth, so it may be of rock and iron. Planet B has the same mass, but is far too light for its size. It must have a thick cover of gas. The numbers are made up.",
+      "sources": ["density"]
+    },
+    {
+      "id": "warmth",
+      "type": "text",
+      "title": "Not too hot, not too cold",
+      "body": "How warm is it there? You know the inverse-square law. Twice as far away, a planet gets a quarter of the light. But a star with 4 times the luminosity makes up for it. Where water could be liquid on the surface, we speak of the **habitable zone**. It only says that water is *possible*. It does not say that someone lives there.",
+      "sources": ["brightness", "wobble"]
+    },
+    {
+      "id": "orbit-check",
+      "type": "check",
+      "item": {
+        "id": "orbit-now",
+        "type": "numeric",
+        "skills": ["science.astronomy.exoplanets"],
+        "prompt": "A planet of a star like the Sun runs at 0.25 AU. How many days is its year? Take 365 days for a year, and round to whole days.",
+        "answer": 46,
+        "unit": "days",
+        "hints": [
+          {
+            "text": "Third power of the distance, then the square root.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.25 × 0.25 × 0.25 = 0.0156. The square root is 0.125 years. 0.125 × 365 = 46.",
+        "difficulty": 2.9,
+        "sources": ["kepler"],
+        "mistakes": [
+          {
+            "answer": 6,
+            "feedback": "Take the square root before you turn years into days."
+          },
+          {
+            "answer": 91,
+            "feedback": "A quarter of the distance is less than a quarter of a year."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "orbit-easy",
+          "type": "choice",
+          "skills": ["science.astronomy.exoplanets"],
+          "prompt": "Planet A is closer to its star than planet B. Which one has the longer year?",
+          "options": [
+            {
+              "id": "a",
+              "text": "planet A",
+              "feedback": "Close planets run fast on a short way."
+            },
+            {
+              "id": "b",
+              "text": "planet B"
+            },
+            {
+              "id": "c",
+              "text": "both the same",
+              "feedback": "The law says something else."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Think of Mercury and Jupiter.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It has a longer way, and also moves more slowly.",
+          "difficulty": 2.4,
+          "sources": ["kepler"]
+        },
+        {
+          "id": "orbit-hard",
+          "type": "numeric",
+          "skills": ["science.astronomy.exoplanets"],
+          "prompt": "A planet has 27 times the mass of the Earth, and is 6 times as wide. What is its density, counted in Earths? Give three decimal places.",
+          "answer": 0.125,
+          "hints": [
+            {
+              "text": "Take the width three times.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6 × 6 × 6 = 216. 27 ÷ 216 = 0.125. It must have a lot of gas.",
+          "difficulty": 3.4,
+          "sources": ["density"],
+          "mistakes": [
+            {
+              "answer": 4.5,
+              "feedback": "Divide by the width *three times*."
+            },
+            {
+              "answer": 0.75,
+              "feedback": "You used the width only twice."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-both",
+        "type": "choice",
+        "skills": ["science.astronomy.exoplanets"],
+        "prompt": "*Why* do astronomers want both the dip and the wobble of the same planet?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Size and mass together tell what it is made of."
+          },
+          {
+            "id": "b",
+            "text": "The wobble shows if the dip is deep enough.",
+            "feedback": "It tells the mass, and not the depth."
+          },
+          {
+            "id": "c",
+            "text": "The dip alone cannot tell its year.",
+            "feedback": "The time from dip to dip does."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does each of them tell?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The dip gives the width, the wobble the mass. From both follows the density.",
+        "difficulty": 2.9,
+        "sources": ["wobble", "density"]
+      }
+    },
+    {
+      "id": "job-text",
+      "type": "text",
+      "title": "People at work",
+      "body": "Who does this for a living? Most astronomers in the United States work in offices, and visit an observatory only now and then. They write programs that sort data and test models. The same skills help wherever a weak signal hides in noise.",
+      "sources": ["job"]
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- For a star like the Sun: *P*² = *a*³, in years and AU.\n- The wobble of the star tells the mass of the planet.\n- Density = mass ÷ width³. Low means a lot of gas.\n- Habitable zone: liquid water is possible, no more."
+    }
+  ]
+}
