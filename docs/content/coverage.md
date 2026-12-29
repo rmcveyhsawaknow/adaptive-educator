@@ -17,7 +17,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Math | 26 of 26 | 43 of 43 | 38 of 38 | 16 of 26 | 0 of 3 | 123 of 136 |
 | Practical skills | 1 of 1 | 3 of 13 | 4 of 17 | 0 of 9 | 0 of 30 | 8 of 70 |
 | Science | 10 of 10 | 37 of 37 | 47 of 50 | 16 of 22 | 0 of 144 | 110 of 263 |
-| Social studies | 8 of 8 | 21 of 21 | 24 of 24 | 10 of 12 | 0 of 18 | 63 of 83 |
+| Social studies | 8 of 8 | 21 of 21 | 30 of 30 | 10 of 12 | 0 of 18 | 69 of 89 |
 
 ## By domain
 
@@ -106,7 +106,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Science | pharma | 0 of 12 | 13 to 14 |
 | Science | ecology | 0 of 18 | 13 to 14 |
 | Social studies | civics | 21 of 21 | K to 11 |
-| Social studies | economics | 16 of 35 | 1 to 14 |
+| Social studies | economics | 22 of 41 | 1 to 14 |
 | Social studies | history | 17 of 18 | 2 to 12 |
 | Social studies | inquiry | 9 of 9 | 4 to 10 |
 
