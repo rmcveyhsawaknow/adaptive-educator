@@ -1,0 +1,307 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "catch-the-false-answer",
+  "minutes": 24,
+  "title": "Catch the false answer",
+  "summary": "Solve formulas for a pendulum and a boat, and sort out the answers that do not work.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "math.algebra.root-fraction-equations",
+    "math.algebra.polynomial-zeros",
+    "math.functions.undo-and-sum",
+    "math.functions.unit-circle"
+  ],
+  "difficulty": 2.3,
+  "goal": "You test the answers of a computer that never checks them. Do parts 1 to 5 in order. Press Check each time you have set something.\n\n1. **Pendulum.** A pendulum with the length L in meters needs about T = 2√L seconds to swing forth and back. Put the card with the formula that gives L from T on the chart “Undo”. Then: one swing should take 3 seconds. Show the length in meters on the number line “Small”.\n2. **Root.** Solve √(x + 6) = x. Squaring gives x² − x − 6 = 0. On the graph “Zeros”, set point A to the smaller zero and point B to the larger one. Then put the card with the answer that is **false** in the first equation on the chart “False”.\n3. **Boat.** A boat does 5 kilometers in an hour in still water. The river runs at c kilometers in an hour. The boat goes 12 kilometers up the river and 12 back, and needs 5 hours: 12 ÷ (5 − c) + 12 ÷ (5 + c) = 5. Show c on the number line “Small”. Then look at the equation x ÷ (x − 4) = 4 ÷ (x − 4) + 3. Put the card that is true on the chart “Fraction”.\n4. **Swings.** The first swing of a pendulum is 80 centimeters wide. Each next one is half as wide. How many centimeters are the first five together? Show it on the number line “Large”.\n5. **Circle.** A point on the unit circle is 0.8 up, and its angle is between 90° and 180°. On the graph “Circle”, set how far across it is.",
+  "materials": [
+    {
+      "id": "undo",
+      "name": "Chart “Undo”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "square-quarter",
+      "name": "Card: L = T² ÷ 4",
+      "equipment": "card"
+    },
+    {
+      "id": "square-half",
+      "name": "Card: L = T² ÷ 2",
+      "equipment": "card"
+    },
+    {
+      "id": "double-root",
+      "name": "Card: L = 2√T",
+      "equipment": "card"
+    },
+    {
+      "id": "small",
+      "name": "Number line “Small”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 10,
+        "step": 0.25,
+        "start": 0,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "zeros",
+      "name": "Graph “Zeros”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": -6,
+        "x-to": 6,
+        "y-from": -6,
+        "y-to": 6,
+        "points": 2,
+        "start-x1": 0,
+        "start-y1": 0,
+        "start-x2": 1,
+        "start-y2": 0
+      }
+    },
+    {
+      "id": "false",
+      "name": "Chart “False”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "minus-two",
+      "name": "Card: −2",
+      "equipment": "card"
+    },
+    {
+      "id": "three",
+      "name": "Card: 3",
+      "equipment": "card"
+    },
+    {
+      "id": "fraction",
+      "name": "Chart “Fraction”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "no-solution",
+      "name": "Card: It has no solution",
+      "equipment": "card"
+    },
+    {
+      "id": "four",
+      "name": "Card: The solution is 4",
+      "equipment": "card"
+    },
+    {
+      "id": "any-number",
+      "name": "Card: Every x is a solution",
+      "equipment": "card"
+    },
+    {
+      "id": "large",
+      "name": "Number line “Large”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 200,
+        "step": 5,
+        "start": 0,
+        "label-every": 20
+      }
+    },
+    {
+      "id": "round",
+      "name": "Graph “Circle”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": -1,
+        "x-to": 1,
+        "x-step": 0.1,
+        "y-from": -1,
+        "y-to": 1,
+        "y-step": 0.1,
+        "points": 1,
+        "start-x1": 0,
+        "start-y1": 0.8
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "pendulum",
+      "title": "A pendulum",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "turn-formula",
+          "instruction": "A pendulum with the length L in meters needs about T = 2√L seconds to swing forth and back. Which formula gives L from T? Put its card on the chart “Undo”.",
+          "action": "place",
+          "target": "square-quarter",
+          "to": "undo",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Undo the last step first. The root came first, then “times 2”.",
+          "feedback": "First divide T by 2. Then square the result. Watch what happens to the 2.",
+          "find": true
+        },
+        {
+          "id": "three-seconds",
+          "instruction": "One swing forth and back should take 3 seconds. How long must the pendulum be, in meters? Show it on the number line “Small”.",
+          "action": "set",
+          "target": "small",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 2.25
+          },
+          "hint": "Put 3 in for T.",
+          "feedback": "Half of 3, and then squared."
+        }
+      ]
+    },
+    {
+      "id": "root",
+      "title": "An equation with a root",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "zero-low",
+          "instruction": "Solve √(x + 6) = x. Squaring gives x² − x − 6 = 0. On the graph “Zeros”, set point A to the smaller zero.",
+          "action": "set",
+          "target": "zeros",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": -2
+          },
+          "hint": "Take x² − x − 6 apart. Which two numbers have the product −6 and the sum −1?",
+          "feedback": "x² − x − 6 is (x − 3)(x + 2). When is each factor 0?"
+        },
+        {
+          "id": "zero-high",
+          "instruction": "Set point B to the larger zero.",
+          "action": "set",
+          "target": "zeros",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 3
+          },
+          "hint": "When is the other factor 0?",
+          "feedback": "x² − x − 6 is (x − 3)(x + 2). When is each factor 0?"
+        },
+        {
+          "id": "false-one",
+          "instruction": "One of the two answers is false in √(x + 6) = x. Put its card on the chart “False”.",
+          "action": "place",
+          "target": "minus-two",
+          "to": "false",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Put both into the first equation. A root is never negative.",
+          "feedback": "Test both in the first equation, not in the one after squaring.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "fractions",
+      "title": "x at the bottom",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "river",
+          "instruction": "A boat does 5 kilometers in an hour in still water. It goes 12 kilometers up a river and 12 back in 5 hours: 12 ÷ (5 − c) + 12 ÷ (5 + c) = 5. How fast is the river? Show c on the number line “Small”.",
+          "action": "set",
+          "target": "small",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 1
+          },
+          "hint": "Multiply by (5 − c)(5 + c). On the left, 120 is left over.",
+          "feedback": "You get 120 = 5(25 − c²). What is c²? The river can’t have a negative speed here."
+        },
+        {
+          "id": "fraction-card",
+          "instruction": "Solve x ÷ (x − 4) = 4 ÷ (x − 4) + 3. Put the card that is true on the chart “Fraction”.",
+          "action": "place",
+          "target": "no-solution",
+          "to": "fraction",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which x is not allowed? Then multiply by x − 4.",
+          "feedback": "Multiply by x − 4, and solve. Then look at the bottom for your answer.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "sum",
+      "title": "Five swings",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "five-swings",
+          "instruction": "The first swing of a pendulum is 80 centimeters wide. Each next one is half as wide. How many centimeters are the first five together? Show it on the number line “Large”.",
+          "action": "set",
+          "target": "large",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 155
+          },
+          "hint": "The first number is 80, the factor is one half, and there are 5 numbers.",
+          "feedback": "80 + 40 + 20 + 10 + 5. Or use the formula for the sum."
+        }
+      ]
+    },
+    {
+      "id": "circle",
+      "title": "On the unit circle",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "across",
+          "instruction": "A point on the unit circle is 0.8 up. Its angle is between 90° and 180°. On the graph “Circle”, set how far across it is.",
+          "action": "set",
+          "target": "round",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": -0.6
+          },
+          "hint": "The squares of both numbers add up to 1. On which side is the point?",
+          "feedback": "1 − 0.64 is 0.36. Take the root, and think about the side."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 24,
+    "passScore": 0.7
+  },
+  "sources": ["wiki-pendulum", "im-a2-3"],
+  "place": {
+    "bay": "desk"
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "rules-that-undo",
+  "title": "Rules that undo each other",
+  "summary": "Find the rule that undoes a function, and read its graph.",
+  "skills": ["math.functions.undo-and-sum"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-kind",
+        "type": "choice",
+        "skills": ["math.algebra.root-fraction-equations"],
+        "prompt": "Which number is rational?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\sqrt{36}$"
+          },
+          {
+            "id": "b",
+            "text": "$\\sqrt6$",
+            "feedback": "6 is not the square of a rational number."
+          },
+          {
+            "id": "c",
+            "text": "$\\pi  + 1$",
+            "feedback": "Rational plus irrational is irrational."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one is a whole number in disguise?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is 6.",
+        "difficulty": 1.8
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Crack the code",
+      "body": "A code turns each number into another one: times 2, then plus 6. You get the message 20. Which number did the sender start with? You undo it, step by step. In which order?"
+    },
+    {
+      "id": "order",
+      "type": "example",
+      "title": "Backward, in turned order",
+      "problem": "Undo “times 2, then plus 6” for 20.",
+      "work": ["The last step comes off first: 20 − 6 = 14.", "Then the first one: 14 ÷ 2."],
+      "answer": "7. It is like shoes and socks: what went on last comes off first."
+    },
+    {
+      "id": "inverse",
+      "type": "text",
+      "title": "The inverse function",
+      "body": "The rule that undoes f is its **inverse function**, written $f^{-1}$. To find it, write y = f(x), and solve for x.\n\nThe −1 is no power here. $f^{-1}(x)$ is **not** 1 divided by f(x).",
+      "sources": ["im-a2-4"]
+    },
+    {
+      "id": "cube",
+      "type": "example",
+      "title": "Solve for x",
+      "problem": "Find the inverse of $f(x) = 2x^3$, and of $g(x) = \\frac{x + 1}{x - 1}$.",
+      "work": [
+        "$y = 2x^3$, so x is the cube root of y ÷ 2.",
+        "For g: y(x − 1) = x + 1, so yx − x = y + 1, and x(y − 1) = y + 1."
+      ],
+      "answer": "For f, take half, and then the cube root. For g, $x = \\frac{y + 1}{y - 1}$. So g undoes itself!"
+    },
+    {
+      "id": "mirror",
+      "type": "image",
+      "title": "A graph and its mirror image",
+      "image": {
+        "src": "media/mirror.svg",
+        "alt": "Two curves and a dashed slanted line. 2 to the x goes through (0, 1) and (3, 8). Its mirror image, the log, goes through (1, 0) and (8, 3)."
+      },
+      "body": "An inverse swaps input and output. So (3, 8) becomes (8, 3), and the graph is **mirrored** at the dashed line. The inverse of $2^x$ is $\\log_2 x$. It answers: “2 to which power is x?”"
+    },
+    {
+      "id": "graphs",
+      "type": "text",
+      "title": "Powers and logs",
+      "body": "Compare the two graphs. $2^x$ is always above 0, crosses the upright axis at 1, and comes close to 0 on the left. $\\log_2 x$ exists only for x above 0. It crosses the level axis at 1, and it climbs more and more slowly."
+    },
+    {
+      "id": "try-inverse",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "inverse-linear",
+        "type": "numeric",
+        "skills": ["math.functions.undo-and-sum"],
+        "prompt": "For f(x) = 4x − 7, what is $f^{-1}(13)$?",
+        "answer": 5,
+        "hints": [
+          {
+            "text": "For which x is f(x) = 13?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4x − 7 = 13, so 4x = 20.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 45,
+            "feedback": "That is f(13). Which input **gives** 13?"
+          },
+          {
+            "answer": 1.5,
+            "feedback": "Add 7 first. Then divide."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "undo-order",
+          "type": "choice",
+          "skills": ["math.functions.undo-and-sum"],
+          "prompt": "A rule says: plus 5, then times 3. How do you undo it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Minus 5, then divided by 3",
+              "feedback": "The last step comes off first."
+            },
+            {
+              "id": "b",
+              "text": "Divided by 3, then minus 5"
+            },
+            {
+              "id": "c",
+              "text": "Times 5, then plus 3",
+              "feedback": "You must undo each step."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What was done last?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The last step was “times 3”. It comes off first.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "inverse-cube",
+          "type": "numeric",
+          "skills": ["math.functions.undo-and-sum"],
+          "prompt": "For $f(x) = x^3 + 2$, what is $f^{-1}(29)$?",
+          "answer": 3,
+          "hints": [
+            {
+              "text": "For which x is f(x) = 29?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "x³ = 27.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 9,
+              "feedback": "You divided 27 by 3. Which number, three times as a factor, gives 27?"
+            },
+            {
+              "answer": 27,
+              "feedback": "That is x³."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Why has $f(x) = x^2$ no inverse for all numbers? What can you do about it?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which inputs give 9?", "Which part of the graph could you keep?"],
+      "answer": "Both 3 and −3 give 9. So for the output 9, the way back is not clear. If you allow only inputs from 0 on, each output has just one input. Then the inverse is the square root."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you add up a long sequence without adding each number."
+    }
+  ]
+}
