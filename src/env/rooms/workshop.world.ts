@@ -1,6 +1,7 @@
 import { BUILDING, simulateBuilding } from '../equipment/building'
 import { inches } from '../equipment/inches'
 import { outfit, type Catalog } from '../equipment/outfit'
+import { METAL, simulateMetal } from '../equipment/metal'
 import { simulateWork } from '../equipment/shop-work'
 import { simulateTrades, TRADES } from '../equipment/trades'
 import { simulateWiring } from '../equipment/wiring'
@@ -401,6 +402,7 @@ export const WORKSHOP_EQUIPMENT = {
   ...TRADES,
   ...SERVICE,
   ...BUILDING,
+  ...METAL,
 } satisfies Catalog
 
 export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', materials }) => {
@@ -420,6 +422,8 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', mat
       { id: 'pump-bay', name: 'pump bay' },
       { id: 'heat-pump-bay', name: 'heat pump bay' },
       { id: 'site-corner', name: 'building site' },
+      { id: 'metal-shop', name: 'metal shop' },
+      { id: 'cutting-bay', name: 'cutting bay' },
     ],
     fixed: {
       'gear-wall': [
@@ -442,6 +446,8 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', mat
       'pump-bay': ['water-pump'],
       'heat-pump-bay': ['heat-pump'],
       'site-corner': ['hard-hat', 'extension-ladder', 'scaffold', 'site-path'],
+      'metal-shop': ['drill-press', 'bench-grinder', 'mill'],
+      'cutting-bay': ['gas-cutting-set', 'plasma-cutter', 'cutting-goggles'],
     },
     tools: {
       'welding-booth': ['steel-plate', 'wire-brush', 'welding-gun'],
@@ -503,6 +509,8 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', mat
       'pump-bay': ['pump-seal', 'pump-strainer'],
       'heat-pump-bay': ['run-capacitor', 'bleed-resistor'],
       'site-corner': ['do-not-use-tag', 'data-sheet', 'spray-bottle', 'crate', 'floor-scale', 'hand-truck'],
+      'metal-shop': ['metal-plate', 'scriber', 'center-punch', 'hand-tap', 'metal-file'],
+      'cutting-bay': ['leak-spray', 'spark-lighter'],
     },
     // Another ladder leans on the same house, wherever the lab starts.
     materialsAt: (equipment) => (equipment === 'extension-ladder' ? 'site-corner' : undefined),
@@ -514,5 +522,6 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', mat
   simulateTrades(world)
   simulateService(world)
   simulateBuilding(world)
+  simulateMetal(world)
   return world
 }

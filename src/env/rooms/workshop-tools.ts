@@ -2,6 +2,7 @@
 import { gloves, ModelSet, type Model } from '../equipment/models'
 import { COLOR, SAFETY } from '../look'
 import { BUILDING_MODELS } from './workshop-building'
+import { METAL_MODELS } from './workshop-metal'
 import { SERVICE_MODELS } from './workshop-service'
 import { TRADE_MODELS } from './workshop-trades'
 import type { WORKSHOP_EQUIPMENT } from './workshop.world'
@@ -308,4 +309,5 @@ export const WORKSHOP_MODELS = new ModelSet({
   ...TRADE_MODELS,
   ...SERVICE_MODELS,
   ...BUILDING_MODELS,
+  ...METAL_MODELS,
 })
