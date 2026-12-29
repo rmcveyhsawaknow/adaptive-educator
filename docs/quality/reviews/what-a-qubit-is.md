@@ -1,7 +1,7 @@
 # Review of What a qubit is
 
 - Verdict: passed
-- Fingerprint: 732c03b7076e879c
+- Fingerprint: 1bd8231cefac35b1
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -34,3 +34,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 ## Later changes
 
 - 2026-12-29: the test task `check-sphere` asks for a look at the arrow between the two step settings, and its goal gives the order. Before, a learner who did everything in the order asked lost one step. Nothing else has changed. Checked by an agent that did not write the edit: every order was tried in the task code, and the task was finished in flat view with the keyboard and in 3D.
+- 2026-12-29: the test has a floor for each of its three skills, so nobody passes with nothing right on one of them. Nothing else has changed. Checked by an agent that did not write the edit, with the scoring code: one right answer on a skill reaches its floor, also with a hint, none does not, and everything right passes. In a simulation of learners who get 8 of 10 right, a floor held back fewer than 1 in 100 of those who had the pass score. The result page was looked at in another course with the same edit, not in this one.
