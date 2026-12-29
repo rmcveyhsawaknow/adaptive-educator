@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "the-quiet-server",
+  "title": "Move one rack, and calm the neutral",
+  "industry": "it-software",
+  "skills": ["practical.building-power.electrical-plan"],
+  "scenario": "A small office keeps its computers in one room. Bar A of the panel carries 34 A, and bar B carries 10 A. The technician may move some of the racks to bar B on Sunday.",
+  "input": {
+    "ask": "How much moves from bar A to bar B?",
+    "options": [
+      {
+        "label": "nothing",
+        "result": 24,
+        "familiar": 24,
+        "says": "The neutral carries the whole difference."
+      },
+      {
+        "label": "one rack, 6 A",
+        "result": 12,
+        "familiar": 24,
+        "says": "28 and 16. Half of the difference is gone."
+      },
+      {
+        "label": "two racks, 12 A",
+        "result": 0,
+        "familiar": 24,
+        "says": "22 and 22. The neutral carries nothing."
+      },
+      {
+        "label": "three racks, 18 A",
+        "result": 12,
+        "familiar": 24,
+        "says": "16 and 28. Now the other side carries more."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Current in the neutral",
+    "unit": "A",
+    "better": "less"
+  },
+  "method": {
+    "name": "Read the schedule",
+    "about": "Add up each bar, and move half of the difference."
+  },
+  "familiar": {
+    "name": "Leave it as it is",
+    "about": "Nothing trips, so nothing is changed."
+  },
+  "leavesOut": [
+    "The loads change through the day.",
+    "The current of some computers adds up in the neutral, even when both sides are equal.",
+    "To move a rack, it has to be switched off first."
+  ],
+  "numbers": "made-up"
+}

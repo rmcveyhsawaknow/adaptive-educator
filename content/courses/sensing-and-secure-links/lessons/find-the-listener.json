@@ -1,0 +1,313 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "find-the-listener",
+  "title": "Find the listener",
+  "summary": "Work out what a listener leaves behind, and decide if a key can be used.",
+  "skills": ["science.quantum.share-a-key"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 19,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-kept",
+        "type": "choice",
+        "skills": ["science.quantum.share-a-key"],
+        "prompt": "Which photons end up in the raw key?",
+        "options": [
+          {
+            "id": "a",
+            "text": "all photons that arrive at the receiver",
+            "feedback": "For half of them, the reading was pure chance."
+          },
+          {
+            "id": "b",
+            "text": "those that both sides handled in the same way"
+          },
+          {
+            "id": "c",
+            "text": "those that gave a 1",
+            "feedback": "Both digits are kept."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "For which photons do both know the digit?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only for these does the receiver know the right digit.",
+        "difficulty": 2.7,
+        "sources": ["quantum-keys"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The opened letter",
+      "body": "Someone opens your letter, reads it, and closes it again so well that you can’t see it. Can the same be done with a photon?"
+    },
+    {
+      "id": "tree",
+      "type": "image",
+      "title": "What a listener leaves",
+      "image": {
+        "src": "media/listener-tree.svg",
+        "alt": "100 kept digits. For 50, the listener read the right way, and they are fine. For 50, the wrong way: 25 are fine by chance, 25 are wrong."
+      },
+      "body": "A listener takes each photon, reads it, and sends a new one. But they must *guess* the way:\n\n- In half of the cases, the guess is right. Nobody notices.\n- In the other half, the new photon is written the wrong way. The receiver then gets the wrong digit in half of *these*.\n\nSo a quarter of the raw key is wrong. A copy to read later is no way out, because an unknown state can’t be copied.",
+      "sources": ["quantum-keys"]
+    },
+    {
+      "id": "test",
+      "type": "text",
+      "title": "Compare some digits",
+      "body": "So the two sides pick some digits of the raw key by chance and compare them in public. Then they throw these digits away. If someone has read every photon, about 25% are wrong. If the listener reads only *some* photons, the share is smaller, but it is still there.",
+      "sources": ["quantum-keys"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A listener reads each photon. How likely is it that 10 compared digits show *no* error?",
+      "work": [
+        "One digit is right with a chance of 75%.",
+        "All 10: 0.75 multiplied by itself 10 times.",
+        "This is about 0.056."
+      ],
+      "answer": "About 5.6%. With 40 digits, it is about 1 in 100,000.",
+      "sources": ["quantum-keys"]
+    },
+    {
+      "id": "limit",
+      "type": "text",
+      "title": "The limit",
+      "body": "Real links are never perfect. Fibers and detectors make errors, too, and you can’t tell them from the errors of a listener. So you take the worst case: *all* errors come from a listener. With few errors, both sides can repair them and shorten the key until a listener knows next to nothing. For the usual method, a proof shows that this works up to about **11%**. Above this, throw the key away.\n\nThis holds only if both sides choose their ways by chance. If a listener knows the way, they can read everything and leave no error.",
+      "sources": ["eleven-percent", "quantum-keys"]
+    },
+    {
+      "id": "far",
+      "type": "image",
+      "title": "What it can’t do",
+      "image": {
+        "src": "media/fiber.svg",
+        "alt": "Share of photons that arrive. After 10 km of good fiber 62%, after 50 km 8.9%, after 100 km 0.8%."
+      },
+      "body": "There are more limits:\n\n- **Distance.** Glass swallows photons. An ordinary amplifier would have to copy the photon, and an unknown state can’t be copied.\n- **Who is there?** The method does not tell you *who* is at the other end. For this, both need a small secret from before, or a signature.\n- **It can be blocked.** A listener can’t read the key, but can stop the link.",
+      "sources": ["quantum-keys", "nsa-view"]
+    },
+    {
+      "id": "try-rate",
+      "type": "check",
+      "title": "Traces",
+      "item": {
+        "id": "rate-part",
+        "type": "numeric",
+        "skills": ["science.quantum.share-a-key"],
+        "prompt": "A listener reads only 40% of the photons. Which error rate do the two sides see in their raw key, in percent?",
+        "answer": 10,
+        "tolerance": 0.1,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "What would the rate be if all photons were read?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If all are read, it is 25%. And 40% of 25% are 10%.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 25,
+            "feedback": "This holds if *all* photons are read."
+          },
+          {
+            "answer": 40,
+            "feedback": "The listener often guesses the right way."
+          },
+          {
+            "answer": 20,
+            "feedback": "Of the wrong guesses, only half give a wrong digit."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "rate-easy",
+          "type": "choice",
+          "skills": ["science.quantum.share-a-key"],
+          "prompt": "A listener guesses the *right* way for a photon. What do the two sides notice?",
+          "options": [
+            {
+              "id": "a",
+              "text": "nothing"
+            },
+            {
+              "id": "b",
+              "text": "a wrong digit",
+              "feedback": "The new photon is just like the old one."
+            },
+            {
+              "id": "c",
+              "text": "that the photon is missing",
+              "feedback": "The listener sends a new one."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Has the photon changed?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The digit is read and sent on without a change. Only wrong guesses leave a trace.",
+          "difficulty": 2.7,
+          "sources": ["quantum-keys"]
+        },
+        {
+          "id": "rate-hard",
+          "type": "numeric",
+          "skills": ["science.quantum.share-a-key"],
+          "prompt": "A listener reads each photon. The two sides compare 5 digits. How likely is it that they see no error, in percent?",
+          "answer": 23.7,
+          "tolerance": 0.8,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Each digit is right with a chance of 75%.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.75 · 0.75 · 0.75 · 0.75 · 0.75 is about 0.237.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 75,
+              "feedback": "This is for one digit."
+            },
+            {
+              "answer": 0.1,
+              "feedback": "You used 0.25. A digit is *right* with a chance of 0.75."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-decide",
+      "type": "check",
+      "title": "Use it, or not?",
+      "item": {
+        "id": "decide-eighteen",
+        "type": "choice",
+        "skills": ["science.quantum.share-a-key"],
+        "prompt": "Two sides compare 1,000 digits and find 180 wrong ones. What do they do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Use the key. Most digits are right.",
+            "feedback": "18% errors are more than the method can repair safely."
+          },
+          {
+            "id": "b",
+            "text": "Repair the 180 digits, and use the key.",
+            "feedback": "A listener may know too much of the rest."
+          },
+          {
+            "id": "c",
+            "text": "Throw the key away, and check the link."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Compare the rate with the limit.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "18% is above the limit of 11%. It does not matter if a listener or a poor fiber is the reason.",
+        "difficulty": 3.2,
+        "sources": ["eleven-percent"]
+      },
+      "others": [
+        {
+          "id": "decide-easy",
+          "type": "choice",
+          "skills": ["science.quantum.share-a-key"],
+          "prompt": "Why does nobody use an amplifier to send photons further?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It would be too expensive.",
+              "feedback": "The reason is one of physics."
+            },
+            {
+              "id": "b",
+              "text": "It can’t copy an unknown state."
+            },
+            {
+              "id": "c",
+              "text": "Photons are already fast enough.",
+              "feedback": "They get lost. Speed is not the problem."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What would it have to do with a single photon?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "An amplifier would have to make more photons of the same kind. This is not possible for an unknown state.",
+          "difficulty": 2.7,
+          "sources": ["quantum-keys"]
+        },
+        {
+          "id": "decide-hard",
+          "type": "choice",
+          "skills": ["science.quantum.share-a-key"],
+          "prompt": "Two sides compare 8 digits and find no error. One says: “So nobody has listened.” What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Too few: a listener stays unseen in 1 of 10 cases."
+            },
+            {
+              "id": "b",
+              "text": "Right: a listener always leaves at least one error.",
+              "feedback": "Each digit is still right with a chance of 75%."
+            },
+            {
+              "id": "c",
+              "text": "Wrong: there must have been a listener.",
+              "feedback": "No error is no sign of a listener."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How likely is it that a listener leaves no trace in 8 digits?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.75 multiplied by itself 8 times is about 0.10. So a listener would slip through in 10% of the cases.",
+          "difficulty": 3.7
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Two answers",
+      "body": "A bank can protect its link with photons, or with better mathematics on the computers it already has. What would you ask before you choose?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “New codes in time”. Most links will not use photons at all."
+    }
+  ]
+}

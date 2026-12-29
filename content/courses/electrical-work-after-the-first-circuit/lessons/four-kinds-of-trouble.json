@@ -1,0 +1,283 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "four-kinds-of-trouble",
+  "title": "Four kinds of trouble",
+  "summary": "Tell four faults apart, and choose the device that notices each one.",
+  "skills": ["practical.building-power.fault-protection"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The breaker that did its job",
+      "body": "A lamp cord is pinched behind a sofa. Tiny sparks jump inside it, for weeks. The breaker stays on, and it is in perfect order. One night, the sofa burns. Why did the breaker do nothing?"
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Four faults, four traces",
+      "image": {
+        "src": "media/faults.svg",
+        "alt": "Fault, current, noticed by. Overload: too much, breaker, heat. Short circuit: very large, breaker, magnet. Ground fault: very small, GFCI. Arc: normal, AFCI."
+      },
+      "body": "Each fault leaves another trace:\n\n- **Overload:** too many things run at once. The wire gets hot over minutes.\n- **Short circuit:** hot touches neutral. The current is hundreds of amps, at once.\n- **Ground fault:** current leaves its way, through metal, water or a person. Through a person, it is very small. Through a bare wire, it is so large that the breaker trips, too.\n- **Arc fault:** sparks jump where a wire is broken or a joint is loose.",
+      "sources": ["digikey", "osha-gfci", "cpsc-afci"]
+    },
+    {
+      "id": "look-fault",
+      "type": "scene",
+      "title": "What the bare wire is for",
+      "cue": "show",
+      "target": "breaker-panel",
+      "model": "breaker-panel",
+      "view": "cutaway",
+      "step": "fault",
+      "body": "Look at a hot wire that touches a metal box. The bare wire gives the current an easy way back: through the ground bar, the strap and the neutral bar. So the current gets very large, and the breaker trips at once. Without the bare wire, the box would just stay live, and wait for a hand.",
+      "sources": ["fhb-ground"]
+    },
+    {
+      "id": "gfci",
+      "type": "text",
+      "title": "GFCI: for people",
+      "body": "A **GFCI** compares the current that goes out with the current that comes back. When about 5 thousandths of an amp are missing, it cuts the power, in as little as 1/40 of a second. The missing part might be going through a person.\n\nIt does *not* help when you touch hot and neutral at the same time. Then nothing is missing. So it never takes the place of switching off and testing.\n\nIt belongs in wet places and outdoors: bathroom, kitchen, garage, basement, building site. Test it every month with its button.",
+      "sources": ["osha-gfci", "cpsc-gfci"]
+    },
+    {
+      "id": "afci",
+      "type": "text",
+      "title": "AFCI: against fire",
+      "body": "An **AFCI** has electronics that know the pattern of sparks. It protects a home from fire, not a person from a shock. Some breakers can do both jobs.\n\nSparks in *one* broken wire carry only as much current as the lamp takes. To a normal breaker, this looks like a lamp. But even an AFCI does not notice a loose joint that only glows. So tight screws are still the best protection.",
+      "sources": ["cpsc-afci"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A saw on a wet building site has a damaged cord. 30 thousandths of an amp run through the wet ground. The breaker is made for 20 A. What happens with a normal breaker, and what with a GFCI?",
+      "work": [
+        "0.03 A is far below 20 A. The normal breaker stays on.",
+        "The GFCI misses 0.03 A on the way back. Its limit is about 0.005 A.",
+        "0.03 is six times 0.005."
+      ],
+      "answer": "Only the GFCI cuts the power. Such a small current through a chest can kill.",
+      "sources": ["osha-gfci", "cpsc-gfci"]
+    },
+    {
+      "id": "try-device",
+      "type": "check",
+      "title": "Who notices what?",
+      "item": {
+        "id": "pair-device",
+        "type": "match",
+        "skills": ["practical.building-power.fault-protection"],
+        "prompt": "What notices each fault first?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Three heaters on one circuit",
+            "right": "breaker, by heat"
+          },
+          {
+            "id": "p2",
+            "left": "A bare hot wire against a bare neutral wire",
+            "right": "breaker, by its magnet"
+          },
+          {
+            "id": "p3",
+            "left": "A hand on a live metal case, feet on wet ground",
+            "right": "GFCI"
+          },
+          {
+            "id": "p4",
+            "left": "Sparks in a cord that is nearly broken",
+            "right": "AFCI"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How large is the current in each case?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Heat for a little too much, the magnet for far too much, the GFCI for what is missing, the AFCI for sparks.",
+        "difficulty": 2.9,
+        "sources": ["digikey", "osha-gfci", "cpsc-afci"]
+      },
+      "others": [
+        {
+          "id": "hot-neutral-hand",
+          "type": "choice",
+          "skills": ["practical.building-power.fault-protection"],
+          "prompt": "Someone stands on a dry wooden floor and touches hot with one hand and neutral with the other. The outlet has a GFCI. What does it do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing. All the current comes back."
+            },
+            {
+              "id": "b",
+              "text": "It trips, because it protects people.",
+              "feedback": "It only sees what is missing."
+            },
+            {
+              "id": "c",
+              "text": "It trips a second later.",
+              "feedback": "There is still nothing missing."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How much current is missing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "To the GFCI, the person looks like a lamp. This is why you switch off and test, even with a GFCI.",
+          "difficulty": 2.4,
+          "sources": ["osha-gfci"]
+        },
+        {
+          "id": "no-ground-box",
+          "type": "choice",
+          "skills": ["practical.building-power.fault-protection"],
+          "prompt": "In an old house, a hot wire touches a metal lamp. The lamp has no bare wire. What is the danger?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The breaker trips again and again, so nobody can use the lamp.",
+              "feedback": "There is no way back for the current."
+            },
+            {
+              "id": "b",
+              "text": "The metal stays live, and nothing trips."
+            },
+            {
+              "id": "c",
+              "text": "The wires get too hot and burn.",
+              "feedback": "Hardly any current flows yet."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which way could the current take?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Without a way back, there is no large current. The metal waits for the first person who touches it.",
+          "difficulty": 3.4,
+          "sources": ["fhb-ground"]
+        }
+      ]
+    },
+    {
+      "id": "try-afci",
+      "type": "check",
+      "title": "What protection misses",
+      "item": {
+        "id": "sofa-cord",
+        "type": "choice",
+        "skills": ["practical.building-power.fault-protection"],
+        "prompt": "Why did the breaker not trip because of the cord behind the sofa?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It was too small for this circuit, or too old.",
+            "feedback": "Then it would trip too early."
+          },
+          {
+            "id": "b",
+            "text": "Sparks have no current.",
+            "feedback": "They have as much as the lamp."
+          },
+          {
+            "id": "c",
+            "text": "No more current flowed than the lamp takes."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does a breaker measure?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A breaker looks at how much current flows. Sparks in one broken wire do not add any. An AFCI looks at the pattern.",
+        "difficulty": 2.9,
+        "sources": ["cpsc-afci"]
+      },
+      "others": [
+        {
+          "id": "trips-each-rain",
+          "type": "choice",
+          "skills": ["practical.building-power.fault-protection"],
+          "prompt": "A GFCI outlet in a garden trips each time it rains. A helper wants to put in a normal outlet. What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Good. The GFCI is broken.”",
+              "feedback": "It trips only when it rains. This is a clue."
+            },
+            {
+              "id": "b",
+              "text": "“Good, but take a larger breaker, too.”",
+              "feedback": "This makes it worse."
+            },
+            {
+              "id": "c",
+              "text": "“No. It shows us where water gets in.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is different when it rains?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The GFCI does its job: current leaks through the water. Find the wet place and close it. Never take away protection that keeps tripping.",
+          "difficulty": 2.4,
+          "sources": ["cpsc-gfci", "osha-gfci"]
+        },
+        {
+          "id": "glow-joint",
+          "type": "choice",
+          "skills": ["practical.building-power.fault-protection"],
+          "prompt": "An outlet is brown and warm. It is on an AFCI breaker that has never tripped. What is most likely?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A joint is loose and glows."
+            },
+            {
+              "id": "b",
+              "text": "The outlet is fine, or the AFCI would trip.",
+              "feedback": "It does not notice everything."
+            },
+            {
+              "id": "c",
+              "text": "Too little current flows.",
+              "feedback": "Warm and brown means a lot of heat in one place."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which fault does an AFCI miss?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A glowing joint makes no sparks that the AFCI knows. Switch it off, and let a trained person open it.",
+          "difficulty": 3.4,
+          "sources": ["cpsc-afci"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You know which device trips. In “Why does it trip?” you find the reason, one step at a time."
+    }
+  ]
+}

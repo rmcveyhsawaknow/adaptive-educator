@@ -1,0 +1,382 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-ways-at-once",
+  "title": "Two directions at once",
+  "summary": "Split a motion into directions, and find the acceleration on a curve.",
+  "skills": ["science.physics.motion-calculus"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-slope",
+        "type": "numeric",
+        "skills": ["science.physics.motion-calculus"],
+        "prompt": "A lift moves with $y = 2t^2$, in meters. What is its acceleration, in m/s²?",
+        "answer": 4,
+        "unit": "m/s²",
+        "hints": [
+          {
+            "text": "Take the derivative twice.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "v = 4t, and a = 4.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 2,
+            "feedback": "Take the derivative of 2t² step by step: first 4t, then?"
+          },
+          {
+            "answer": 8,
+            "feedback": "Do not put a time in. The acceleration is the same at any time."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-slope-easy",
+          "type": "choice",
+          "skills": ["science.physics.motion-calculus"],
+          "prompt": "What does the area under a graph of velocity over time give?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the acceleration",
+              "feedback": "That is the *slope* of this graph."
+            },
+            {
+              "id": "b",
+              "text": "the displacement"
+            },
+            {
+              "id": "c",
+              "text": "the top speed",
+              "feedback": "That is the highest point of this graph."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is speed times time?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each thin strip is speed × time, a short piece of the way.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "recall-slope-hard",
+          "type": "numeric",
+          "skills": ["science.physics.motion-calculus"],
+          "prompt": "A cart starts with 5 m/s. Its acceleration is $a = 4t$, in m/s². How fast is it after 3 s, in m/s?",
+          "answer": 23,
+          "unit": "m/s",
+          "hints": [
+            {
+              "text": "The integral gives the change. What was there at the start?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The change is 2t² = 18. 5 + 18 = 23.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 18,
+              "feedback": "Add the speed at the start."
+            },
+            {
+              "answer": 17,
+              "feedback": "Do not use 4 × 3. The acceleration grows, so take the integral."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Falling keys",
+      "body": "You run along a platform and drop your keys. Do they land behind you, below you or in front of you? If the air did nothing, they would land right below your hand, as it runs on. Falling does not care about running."
+    },
+    {
+      "id": "parts",
+      "type": "text",
+      "title": "One vector, two easy problems",
+      "body": "A position in a plane has two numbers, *x* and *y*. Put them together, and you have a **vector** that depends on time. The nice part: you can take the derivative of each number *on its own*. So one hard motion turns into two easy ones. The size of a vector comes from its parts: $v = \\sqrt{v_x^2 + v_y^2}$.",
+      "sources": ["two-directions"]
+    },
+    {
+      "id": "throw",
+      "type": "image",
+      "title": "A throw in two parts",
+      "image": {
+        "src": "media/throw.svg",
+        "alt": "The arch of a thrown ball. At the start, one arrow points across and one up. At the top there is only the one across. At the end, one points across, one down."
+      },
+      "body": "Without air, a thrown ball has only one acceleration: 9.8 m/s² *downward*. So the speed across never changes, and the speed up gets smaller by 9.8 m/s in each second.",
+      "sources": ["two-directions"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A ball leaves the ground with 12 m/s across and 9.8 m/s up. How high and how far does it fly, without air?",
+      "work": [
+        "*Up:* its speed up falls by 9.8 m/s in each second. So it is 0 after 1 s.",
+        "*Height:* the area under the speed is a triangle: 9.8 × 1 ÷ 2 = 4.9.",
+        "*Down:* this takes just as long, so 2 s in all.",
+        "*Across:* 12 × 2 = 24."
+      ],
+      "answer": "4.9 m high and 24 m far."
+    },
+    {
+      "id": "throw-check",
+      "type": "check",
+      "item": {
+        "id": "off-the-table",
+        "type": "numeric",
+        "skills": ["science.physics.motion-calculus"],
+        "prompt": "A ball rolls off a table with 3 m/s. It takes 0.5 s to fall to the floor. How far from the table does it land, in m? Leave out the air.",
+        "answer": 1.5,
+        "unit": "m",
+        "hints": [
+          {
+            "text": "What is the acceleration *across*?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Across, nothing changes the speed: 3 × 0.5 = 1.5.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 1.225,
+            "feedback": "This is how far it *falls*. The question asks how far it gets across."
+          },
+          {
+            "answer": 6,
+            "feedback": "Multiply. Do not divide."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "throw-easy",
+          "type": "choice",
+          "skills": ["science.physics.motion-calculus"],
+          "prompt": "A ball is thrown at a slant. What is its acceleration at the *highest* point, without air?",
+          "options": [
+            {
+              "id": "a",
+              "text": "0, because it stops there",
+              "feedback": "It does not stop. It still moves across."
+            },
+            {
+              "id": "b",
+              "text": "9.8 m/s², straight down"
+            },
+            {
+              "id": "c",
+              "text": "9.8 m/s², along its path",
+              "feedback": "Gravity pulls down, whatever the path does."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Does gravity stop at the top?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Gravity never pauses. Only the speed *up* is 0 for a moment.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "throw-hard",
+          "type": "numeric",
+          "skills": ["science.physics.motion-calculus"],
+          "prompt": "A drone has the position $x = 3t^2$ and $y = 4t^2$, in meters. How large is its acceleration, in m/s²?",
+          "answer": 10,
+          "unit": "m/s²",
+          "hints": [
+            {
+              "text": "Find the acceleration in each direction. Then put them together.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The parts are 6 and 8. √(36 + 64) = 10.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 14,
+              "feedback": "The two parts stand at a right angle. Do not just add them."
+            },
+            {
+              "answer": 5,
+              "feedback": "This would be with 3 and 4. Take the derivative twice first."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "curve",
+      "type": "image",
+      "title": "On a curve",
+      "image": {
+        "src": "media/circle.svg",
+        "alt": "A ball at four places of a circle. At each place, a blue arrow for the velocity runs along the circle, and a red one for the acceleration points to the middle."
+      },
+      "body": "Now let something go around a circle at a *steady* speed. Its velocity is a vector, and its direction keeps changing. So there is an acceleration, even though the speed stays the same. It points to the middle of the circle.",
+      "sources": ["circular"]
+    },
+    {
+      "id": "circle-math",
+      "type": "math",
+      "title": "Where the formula comes from",
+      "tex": "x = r\\cos(\\omega t) \\;\\Rightarrow\\; \\frac{d^2x}{dt^2} = -\\omega^2 x \\qquad a = \\omega^2 r = \\frac{v^2}{r}",
+      "spoken": "x is r times the cosine of omega t. Its second derivative is minus omega squared times x. So a is omega squared r, or v squared over r.",
+      "body": "ω, the small Greek letter omega, tells how many radians it turns in a second. A full turn is 2π radians, and $v = \\omega r$. Take the derivative of *x* twice, and of *y* as well. Both come out as −ω² times the position. The minus sign says: back to the middle.",
+      "sources": ["circular"]
+    },
+    {
+      "id": "curve-check",
+      "type": "check",
+      "item": {
+        "id": "curve-now",
+        "type": "numeric",
+        "skills": ["science.physics.motion-calculus"],
+        "prompt": "A tram takes a curve with a radius of 50 m at 10 m/s. How large is its acceleration, in m/s²?",
+        "answer": 2,
+        "unit": "m/s²",
+        "hints": [
+          {
+            "text": "Square the speed first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "10² ÷ 50 = 2.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 0.2,
+            "feedback": "Square the speed."
+          },
+          {
+            "answer": 5,
+            "feedback": "Divide the *square* of the speed by the radius."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "curve-easy",
+          "type": "choice",
+          "skills": ["science.physics.motion-calculus"],
+          "prompt": "A car drives through a curve at a steady speed. Where does its acceleration point?",
+          "options": [
+            {
+              "id": "a",
+              "text": "to the middle of the curve"
+            },
+            {
+              "id": "b",
+              "text": "forward, along the road",
+              "feedback": "Then it would get faster."
+            },
+            {
+              "id": "c",
+              "text": "away from the middle",
+              "feedback": "It *feels* like this in the car. But your body only wants to go straight on."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which way does the velocity change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The velocity turns toward the inside. So the acceleration points there.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "curve-hard",
+          "type": "choice",
+          "skills": ["science.physics.motion-calculus"],
+          "prompt": "A driver goes twice as fast, through a curve with *half* the radius. By how much does the acceleration grow?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is 4 times as large.",
+              "feedback": "This is only from the speed. The radius counts, too."
+            },
+            {
+              "id": "b",
+              "text": "It is the same, because the two changes cancel.",
+              "feedback": "Both make it larger."
+            },
+            {
+              "id": "c",
+              "text": "It is 8 times as large."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look at each change on its own. Then multiply.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "a = v² ÷ r. The speed gives 2² = 4, and half the radius gives 2 more. 4 × 2 = 8.",
+          "difficulty": 2.9
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-parts",
+        "type": "choice",
+        "skills": ["science.physics.motion-calculus"],
+        "prompt": "*Why* may you work out the motion across and the motion up on their own?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The two speeds are always the same.",
+            "feedback": "They can be quite different."
+          },
+          {
+            "id": "b",
+            "text": "Gravity has no part across."
+          },
+          {
+            "id": "c",
+            "text": "A ball first flies across, and falls later.",
+            "feedback": "Both happen at the same time."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which acceleration does each part have?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each part has its own acceleration: 0 across, and 9.8 m/s² down.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Treat each direction on its own. Then put the parts together with a right triangle.\n- Without air, a thrown thing has only the acceleration of gravity, 9.8 m/s² downward.\n- On a circle, the acceleration points to the middle. Its size is $\\frac{v^2}{r}$."
+    }
+  ]
+}

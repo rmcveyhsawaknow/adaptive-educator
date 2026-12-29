@@ -1,0 +1,289 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "turning-into-moving",
+  "title": "Turning into moving",
+  "summary": "Work out how far a crank moves its piston, and which linkages can turn all the way around.",
+  "skills": ["engineering.mechanical.linkages-cams"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 24,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Back and forth",
+      "body": "A windshield wiper swings back and forth all day. Yet its motor only ever turns one way. A saw, a pump and a car engine play the same trick, some of them backward. Between the two motions, there are a few stiff bars and some pins. How do you choose their lengths?"
+    },
+    {
+      "id": "licence",
+      "type": "text",
+      "title": "What this course can do",
+      "body": "This course prepares you for study and for exams. It does not make anyone a licensed engineer. For real work that people depend on, a qualified engineer checks and signs."
+    },
+    {
+      "id": "meet",
+      "type": "scene",
+      "title": "Slide and turn",
+      "cue": "show",
+      "target": "petrol-engine",
+      "model": "petrol-engine",
+      "view": "cutaway",
+      "step": "bang",
+      "body": "Here is a small gasoline engine, cut open. The piston can only slide. The crankshaft can only turn. The **connecting rod** joins them, and it does a bit of both. Such a set is called a **slider-crank**. Here, burning gas pushes the slider, and the slider drives the crank. In a pump it is the other way around: the crank drives, and the piston follows.",
+      "sources": ["nasa"]
+    },
+    {
+      "id": "slider-pic",
+      "type": "image",
+      "title": "Only two lengths",
+      "image": {
+        "src": "media/slider.svg",
+        "alt": "A crank of length r turns about a fixed point. A rod of length L joins it to a piston in a straight guide. The angle θ lies between crank and guide."
+      },
+      "body": "Here is the same thing as lines. The crank is $r$ long, and the rod $L$. When the crank points at the piston, the piston is farthest out: $r + L$. Half a turn later, it is at $L - r$. The way between is the **stroke**: $2r$. The length of the rod does not matter for it."
+    },
+    {
+      "id": "where",
+      "type": "math",
+      "title": "Where is the piston?",
+      "tex": "s = r \\cos\\theta + \\sqrt{L^2 - r^2 \\sin^2\\theta}",
+      "spoken": "The distance s equals r times the cosine of theta, plus the square root of L squared minus r squared times the sine squared of theta.",
+      "body": "This is the distance from the shaft to the piston pin at any angle. The first part is the crank along the guide. The second part is the rod: Pythagoras, with the tip of the crank $r \\sin\\theta$ away from the guide.",
+      "sources": ["ohio"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A crank is 40 mm long, and the rod 120 mm. The crank has turned 90 degrees from the outermost point. How far has the piston moved?",
+      "work": [
+        "Outermost: $s = 40 + 120 = 160$ mm.",
+        "At 90 degrees: $s = 0 + \\sqrt{120^2 - 40^2} = 113.1$ mm.",
+        "Moved: $160 - 113.1 = 46.9$ mm.",
+        "The stroke is 80 mm, and half of it is 40 mm."
+      ],
+      "answer": "46.9 mm. After a quarter turn, the piston is already *past* the middle, because the rod leans. So the piston is faster in the outer half than in the inner half."
+    },
+    {
+      "id": "try-slider",
+      "type": "check",
+      "title": "How far has it moved?",
+      "item": {
+        "id": "slider-quarter",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.linkages-cams"],
+        "prompt": "A pump has a crank of 50 mm and a rod of 130 mm. How far has the piston moved, in mm, when the crank has turned 90 degrees from the outermost point?",
+        "answer": 60,
+        "unit": "mm",
+        "hints": [
+          {
+            "text": "Find the distance at both moments.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Outermost: 180 mm. Now: $\\sqrt{130^2 - 50^2} = 120$ mm. Moved: 60 mm.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 50,
+            "feedback": "This would be half the stroke. The rod leans, so it is more."
+          },
+          {
+            "answer": 120,
+            "feedback": "This is how far the piston is from the shaft now."
+          },
+          {
+            "answer": 100,
+            "feedback": "This is the whole stroke."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "stroke-find",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.linkages-cams"],
+          "prompt": "A saw blade must move 70 mm back and forth. How long must the crank be, in mm?",
+          "answer": 35,
+          "unit": "mm",
+          "hints": [
+            {
+              "text": "How far apart are the two ends of the motion?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The stroke is twice the crank: $70 \\div 2 = 35$ mm.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 70,
+              "feedback": "The crank reaches out to both sides of the shaft."
+            },
+            {
+              "answer": 140,
+              "feedback": "The crank is shorter than the stroke."
+            }
+          ]
+        },
+        {
+          "id": "longer-rod",
+          "type": "choice",
+          "skills": ["engineering.mechanical.linkages-cams"],
+          "prompt": "You make the rod of a slider-crank much longer. The crank stays the same. What changes?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The stroke gets longer.",
+              "feedback": "The stroke is twice the crank."
+            },
+            {
+              "id": "b",
+              "text": "Nothing changes, because the rod only joins the two.",
+              "feedback": "The stroke stays, but the way between the ends changes."
+            },
+            {
+              "id": "c",
+              "text": "After a quarter turn, the piston is closer to the middle of its stroke."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the leaning rod do to the motion?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A long rod hardly leans. So the motion becomes more even, and the piston passes the middle close to 90 degrees.",
+          "difficulty": 3.7
+        }
+      ]
+    },
+    {
+      "id": "four-pic",
+      "type": "image",
+      "title": "Four bars in a ring",
+      "image": {
+        "src": "media/four-bar.svg",
+        "alt": "Four bars in a ring. The frame of 90 stands still. A crank of 30 turns fully at its left end. A bar of 100 joins it to an arm of 70, which only swings."
+      },
+      "body": "Now replace the slider with an arm that swings. This is a **four-bar linkage**: three moving bars, and the frame as the fourth. Can the crank turn all the way around? There is a simple rule. Add the shortest and the longest bar. If this is *less* than the sum of the other two, then at least one bar can turn fully. If the shortest one is joined to the frame, it is this one.",
+      "sources": ["ohio"]
+    },
+    {
+      "id": "worked-four",
+      "type": "example",
+      "problem": "The bars in the picture are 30, 70, 90 and 100. Can the crank of 30 turn fully?",
+      "work": [
+        "Shortest and longest: $30 + 100 = 130$.",
+        "The other two: $70 + 90 = 160$.",
+        "130 is less than 160."
+      ],
+      "answer": "Yes. The motor can turn on and on, and the arm of 70 swings back and forth. This is how one kind of wiper works."
+    },
+    {
+      "id": "try-four",
+      "type": "check",
+      "title": "Will it turn?",
+      "item": {
+        "id": "four-turn",
+        "type": "choice",
+        "skills": ["engineering.mechanical.linkages-cams"],
+        "prompt": "Four bars are 40, 60, 90 and 100 long. The 40 is joined to the frame. Can it turn fully?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes."
+          },
+          {
+            "id": "b",
+            "text": "No, because 40 is much shorter than 100.",
+            "feedback": "A short crank is a help, not a problem."
+          },
+          {
+            "id": "c",
+            "text": "Only if the 100 is the frame.",
+            "feedback": "The rule asks for the lengths. The shortest bar next to the frame can turn."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Add the shortest and the longest.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$40 + 100 = 140$, and $60 + 90 = 150$. 140 is less, so it can.",
+        "difficulty": 3.2,
+        "sources": ["ohio"]
+      },
+      "others": [
+        {
+          "id": "four-which",
+          "type": "choice",
+          "skills": ["engineering.mechanical.linkages-cams"],
+          "prompt": "In a four-bar linkage that fits the rule, the frame is not the shortest bar. A motor must turn one bar round and round. Which bar do you join to it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the shortest one"
+            },
+            {
+              "id": "b",
+              "text": "the longest one",
+              "feedback": "It would hit its limits and could only swing."
+            },
+            {
+              "id": "c",
+              "text": "the frame",
+              "feedback": "The frame stands still."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Look at the picture. Which bar has a full circle around it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The shortest bar, next to the frame, can turn fully.",
+          "difficulty": 2.7,
+          "sources": ["ohio"]
+        },
+        {
+          "id": "four-limit",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.linkages-cams"],
+          "prompt": "A crank of 25 mm must turn fully. The other two moving bars are 60 mm and 70 mm. The frame is the longest bar. It must be shorter than how many millimeters?",
+          "answer": 105,
+          "unit": "mm",
+          "hints": [
+            {
+              "text": "Write the rule with the unknown frame.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$25 + \\text{frame}$ must be less than $60 + 70 = 130$. So the frame must be less than 105 mm.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 130,
+              "feedback": "Take the shortest bar away from this."
+            },
+            {
+              "answer": 155,
+              "feedback": "The 25 belongs to the side of the frame."
+            },
+            {
+              "answer": 95,
+              "feedback": "You added 25 and 70. Shortest and longest go together."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Follow the bump”. What if the motion must stop, wait, and go back?"
+    }
+  ]
+}
