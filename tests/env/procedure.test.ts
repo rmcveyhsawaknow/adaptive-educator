@@ -886,6 +886,126 @@ describe('steps', () => {
     })
   })
 
+  describe('with steps whose result has to stay', () => {
+    const equals = (property: string, value: number | boolean) => ({
+      type: 'equals' as const,
+      property,
+      value,
+    })
+    const step = (id: string, action: Step['action'], target: string, more: Partial<Step> = {}): Step => ({
+      id,
+      instruction: 'Do it.',
+      action,
+      target,
+      check: { type: 'done' },
+      stays: true,
+      ...more,
+    })
+    const LAST = step('look', 'inspect', 'end', { stays: undefined })
+    const play = (materials: Procedure['materials'], steps: Step[]) => {
+      const set = [...materials, { id: 'end', name: 'End card', equipment: 'card' }]
+      const world = nook({ materials: set })
+      const stages = [
+        { id: 'a', title: 'A', ordered: false, steps },
+        { id: 'z', title: 'Z', ordered: true, steps: [LAST] },
+      ]
+      const { session, of } = start({ ...WELD, materials: set, hazards: [], stages }, world)
+      const run = (...ids: string[]) => {
+        for (const id of ids) expect(world.perform(id).done, id).toBe(true)
+        return session.feedback?.text
+      }
+      const move = (id: string, to: string) => run(`pick-up:${id}`, `receive:${to}`)
+      return { session, world, run, move, of }
+    }
+
+    it('does not end while a box has too many or too few', () => {
+      const boxes = ['box-1', 'box-2', 'box-3']
+      const { session, move, run } = play(
+        [
+          ...boxes.map((id) => ({ id, name: `Box ${id.at(-1)}`, equipment: 'tray' })),
+          { id: 'button', name: 'Button', equipment: 'counter', quantity: 6 },
+        ],
+        boxes.map((to) => step(`in-${to}`, 'place', 'button', { to, check: equals('placed', 2) })),
+      )
+      const buttons = ['button', 'button-2', 'button-3', 'button-4', 'button-5', 'button-6']
+      buttons.forEach((id, i) => move(id, boxes[Math.floor(i / 2)]!))
+      expect(session.step?.id).toBe('look')
+      expect(move('button-3', 'box-3')).toBe('There is too much on the box 3. Count again.')
+      expect(session.step?.id).toBe('look')
+      expect(run('inspect:end')).toBe('Something that belongs on the box 2 is gone.')
+      expect(session.result).toBeUndefined()
+      expect(session.step?.id).toBe('in-box-2')
+      move('button-5', 'box-2')
+      expect(session.result).toMatchObject({ accuracy: 1, passed: true })
+    })
+
+    it('says nothing while a box is emptied and filled again', () => {
+      const { session, move, run } = play(
+        [
+          { id: 'box', name: 'Box', equipment: 'tray' },
+          { id: 'button', name: 'Button', equipment: 'counter', quantity: 3 },
+        ],
+        [step('in', 'place', 'button', { to: 'box', check: equals('placed', 3) })],
+      )
+      const buttons = ['button', 'button-2', 'button-3']
+      for (const id of buttons) move(id, 'box')
+      for (const id of buttons) expect(run(`pick-up:${id}`, `put-back:${id}`)).toBeUndefined()
+      for (const id of buttons) expect(move(id, 'box')).toBeUndefined()
+      run('inspect:end')
+      expect(session.result).toMatchObject({ accuracy: 1 })
+    })
+
+    it('tells at once that a strip was one too many', () => {
+      const { session, move, run } = play(
+        [
+          { id: 'cup', name: 'Cup strip', equipment: 'fraction-strip', values: { share: 1 } },
+          { id: 'part', name: 'Fourth', equipment: 'fraction-strip', quantity: 3, values: { share: 0.25 } },
+        ],
+        [
+          step('half', 'place', 'part', {
+            to: 'cup',
+            check: { type: 'range', property: 'covered', min: 0.49, max: 0.51 },
+          }),
+        ],
+      )
+      move('part', 'cup')
+      move('part-2', 'cup')
+      expect(session.step?.id).toBe('look')
+      expect(move('part-3', 'cup')).toBe('The cup strip is not right any more. Look at it again.')
+      run('inspect:end')
+      expect(session.result).toBeUndefined()
+      run('pick-up:part-3')
+      expect(session.result).toMatchObject({ accuracy: 1 })
+    })
+
+    it('looks at cards that say whether they are right, and waits for Check', () => {
+      const card = (id: string, number: number) => ({
+        id,
+        name: `Card with ${number}`,
+        equipment: 'number-card',
+        values: { number },
+      })
+      const { session, move, run } = play(
+        [card('two', 2), card('one', 1), { id: 'dot', name: 'Counter', equipment: 'counter', quantity: 3 }],
+        ['two', 'one'].map((id) => step(id, 'set', id, { check: equals('matches', true) })),
+      )
+      move('dot', 'two')
+      move('dot-2', 'two')
+      session.check()
+      move('dot-3', 'one')
+      session.check()
+      expect(session.step?.id).toBe('look')
+      expect(move('dot', 'one')).toBe('The card with 1 is not right any more. Look at it again.')
+      expect(run('inspect:end')).toBe('The card with 2 is not right any more. Look at it again.')
+      expect(session.result).toBeUndefined()
+      expect(move('dot', 'two')).toBe('That is right again. Press Check.')
+      expect(session.needsCheck).toBe(true)
+      session.check()
+      session.check()
+      expect(session.result).toMatchObject({ accuracy: 1 })
+    })
+  })
+
   describe('asked to check settings that can come in any order', () => {
     const play = (
       materials: Procedure['materials'],

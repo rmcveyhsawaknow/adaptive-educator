@@ -408,6 +408,29 @@ A `place` step looks at its own card, so a wrong card on the same chart does not
 - One piece of each material is enough. When the number matters, check `placed` in the step. It is looked at again at the end, and other checks are not. The learner is told whether something is gone or there is too much.
 - Leave it out where things may stay, such as spare parts on a bench.
 
+## What has to stay as it is
+
+Counters come from one pile, so a learner can take one from a box that was right already. Say `"stays": true` on a `place`, `connect` or `set` step when its result must be so at the end, too:
+
+```json
+{
+  "id": "pack-two",
+  "instruction": "Put 4 buttons into box 2.",
+  "action": "place",
+  "target": "button",
+  "to": "box-2",
+  "check": { "type": "equals", "property": "placed", "value": 4 },
+  "stays": true
+}
+```
+
+- Use it when the same pieces go to several places, when more pieces could be added after the step was done, or when a card says that its number is right (`matches`).
+- When something is put on a thing that was right and is not any more, the learner reads it at once. This is no wrong try. What was taken away is told at the end, because the learner may be on the way with it.
+- The lab ends only when all these steps are right at the same time. A step that is not opens again, and a setting then waits for Check.
+- A look at the end with `given` for the same boxes is not needed then. It would count a wrong try for each look.
+- Leave it out when a later step changes the same thing, such as one more counter on the same card. Say it on the later step.
+- Test it: follow the lab, then undo an early step before the last one.
+
 ## What must be true first
 
 A check looks at one thing. When a step only means something while another thing is in a certain state, say so in `given`. Here, 0 volts shows that the switch cuts the right wire only while the breaker is on:

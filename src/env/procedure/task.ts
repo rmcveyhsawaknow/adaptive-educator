@@ -109,6 +109,7 @@ export class TaskSession {
   get passed(): string[] {
     const passed = new Set(this.#passed)
     this.#settle(passed)
+    for (const step of this.#steps) if (step.stays && !this.#checks.isAsLeft(step)) passed.delete(step.id)
     // Each thing that lies where it does not belong costs a step there, or putting everything on it would do.
     for (const surface of this.#checks.strays()) {
       const cost = this.#checks.stepsOn(surface).findLast((step) => passed.has(step.id))
