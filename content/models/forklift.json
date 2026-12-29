@@ -1,0 +1,359 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "forklift",
+  "name": "Forklift",
+  "kind": "machine",
+  "summary": "A sit-down counterbalance forklift that takes a load, carries it low, raises it and sets it down. Colored balls show where the weight acts, and a triangle on the floor shows where it has to stay.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the near half of body, counterweight, battery, roof and load"
+  },
+  "tilt": 0.18,
+  "groups": [
+    {
+      "id": "lift",
+      "name": "What lifts"
+    },
+    {
+      "id": "carry",
+      "name": "What stands on the floor"
+    },
+    {
+      "id": "weigh",
+      "name": "What keeps the balance"
+    },
+    {
+      "id": "driver",
+      "name": "Around the driver"
+    }
+  ],
+  "settings": [
+    {
+      "property": "load-weight",
+      "name": "weight of the load, 24 inches out",
+      "min": 0,
+      "max": 5000,
+      "step": 500,
+      "value": 0,
+      "unit": "pounds"
+    }
+  ],
+  "readings": [
+    {
+      "property": "rear-weight",
+      "name": "weight on the rear wheels",
+      "setting": "load-weight",
+      "from": 6000,
+      "to": 2250,
+      "unit": "pounds"
+    },
+    {
+      "property": "front-weight",
+      "name": "weight on the front wheels",
+      "setting": "load-weight",
+      "from": 3000,
+      "to": 11750,
+      "unit": "pounds"
+    }
+  ],
+  "speed": {
+    "from": 0.045,
+    "to": 0.045
+  },
+  "parts": [
+    {
+      "id": "forks",
+      "name": "Forks",
+      "about": "Two flat steel arms. They go under the load as far as they can and carry it.",
+      "layer": "outside",
+      "group": "lift",
+      "sources": ["osha-178"]
+    },
+    {
+      "id": "carriage",
+      "name": "Carriage and backrest",
+      "about": "The forks hang on it. It runs up and down in the mast. The bars at the top keep the load from falling back toward the driver.",
+      "layer": "outside",
+      "group": "lift",
+      "sources": ["etool-handling"]
+    },
+    {
+      "id": "mast",
+      "name": "Mast",
+      "about": "Upright rails, one pair inside the other. The inner pair slides up, and the carriage climbs in it. The whole mast can lean forward and back.",
+      "layer": "outside",
+      "group": "lift",
+      "sources": ["etool-handling"]
+    },
+    {
+      "id": "lift-cylinder",
+      "name": "Lift cylinder and chains",
+      "about": "Oil pushes the rod up, and the rod lifts the inner rails. Two chains run over wheels at the top. They pull the carriage up twice as far as the rod moves.",
+      "layer": "inside",
+      "group": "lift",
+      "sources": ["chains"]
+    },
+    {
+      "id": "tilt-cylinder",
+      "name": "Tilt cylinders",
+      "about": "Two short cylinders between the body and the mast. They pull the mast back or push it forward by a few degrees.",
+      "layer": "inside",
+      "group": "lift",
+      "sources": ["etool-handling"]
+    },
+    {
+      "id": "load",
+      "name": "Load",
+      "about": "A pallet with cartons. Half of its length is the load center: here, 24 inches from the front face of the forks.",
+      "layer": "outside",
+      "group": "weigh",
+      "cut": true,
+      "sources": ["app-a"]
+    },
+    {
+      "id": "counterweight",
+      "name": "Counterweight",
+      "about": "A heavy block of iron at the back. It is built into the truck to balance the weight of the load.",
+      "layer": "shell",
+      "group": "weigh",
+      "sources": ["app-a"]
+    },
+    {
+      "id": "battery",
+      "name": "Battery",
+      "about": "It drives the motors and the oil pump. It is very heavy, and so it also helps to balance the load.",
+      "layer": "inside",
+      "group": "weigh",
+      "cut": true,
+      "sources": ["anatomy"]
+    },
+    {
+      "id": "balance-point",
+      "name": "Balance points",
+      "about": "Three balls show where the weight acts: blue for the truck, orange for the load, red for both together. You see the orange one when the model is cut open. Without a load on the forks, the red one covers the blue one. A line runs from the red one straight down to the floor.",
+      "layer": "inside",
+      "group": "weigh",
+      "sources": ["app-a"]
+    },
+    {
+      "id": "front-wheels",
+      "name": "Front wheels",
+      "about": "They drive the truck. With a heavy load, they carry most of the weight. If the load is too heavy, the truck tips forward over them.",
+      "layer": "outside",
+      "group": "carry",
+      "sources": ["app-a"]
+    },
+    {
+      "id": "rear-axle",
+      "name": "Rear wheels and axle",
+      "about": "The rear wheels steer. Their axle hangs on a pin in the middle and can rock from side to side.",
+      "layer": "inside",
+      "group": "carry",
+      "sources": ["app-a"]
+    },
+    {
+      "id": "support-triangle",
+      "name": "Support triangle",
+      "about": "A green triangle on the floor. Its corners are the two front wheels and the pin of the rear axle. The truck stands on these three points.",
+      "layer": "outside",
+      "group": "carry",
+      "sources": ["app-a"]
+    },
+    {
+      "id": "body",
+      "name": "Body",
+      "about": "Frame, side panels, hood and dashboard. It holds everything together.",
+      "layer": "shell",
+      "group": "driver"
+    },
+    {
+      "id": "seat",
+      "name": "Seat with belt",
+      "about": "The driver sits here with the red belt closed. The steering wheel is in front of the seat.",
+      "layer": "outside",
+      "group": "driver",
+      "sources": ["niosh"]
+    },
+    {
+      "id": "overhead-guard",
+      "name": "Overhead guard",
+      "about": "A strong roof of bars. It protects the driver from small things that fall. It does not hold a whole load.",
+      "layer": "shell",
+      "group": "driver",
+      "sources": ["osha-178"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "take",
+      "name": "Take the load",
+      "body": "The forks are all the way under the pallet and lift it off the floor by about 5 inches. Now the truck carries the weight. The red ball has moved forward, from the blue one toward the load.",
+      "parts": [
+        "forks",
+        "load",
+        "carriage",
+        "mast",
+        "lift-cylinder",
+        "balance-point",
+        "support-triangle",
+        "front-wheels",
+        "rear-axle"
+      ],
+      "at": 0.14,
+      "sources": ["osha-178", "app-a"]
+    },
+    {
+      "id": "lean",
+      "name": "Lean it back",
+      "body": "The tilt cylinders pull the mast back a little. The load rests against the backrest and can’t slide off the forks.",
+      "parts": [
+        "tilt-cylinder",
+        "mast",
+        "carriage",
+        "forks",
+        "load",
+        "support-triangle",
+        "front-wheels",
+        "rear-axle"
+      ],
+      "at": 0.23,
+      "sources": ["osha-178"]
+    },
+    {
+      "id": "carry",
+      "name": "Carry it low",
+      "body": "The truck drives with the load low and leaning back. The front wheels push, and the rear wheels steer, so the back swings out in a curve. The red ball is low, and its line meets the floor inside the triangle.",
+      "parts": [
+        "front-wheels",
+        "rear-axle",
+        "load",
+        "forks",
+        "carriage",
+        "mast",
+        "balance-point",
+        "support-triangle"
+      ],
+      "at": 0.345,
+      "sources": ["osha-178", "app-a"]
+    },
+    {
+      "id": "raise",
+      "name": "Raise it",
+      "body": "The truck stands still, and the mast is upright. The load goes up, and the red ball goes up with it. The triangle on the floor has not grown. So now a small lean to the side or a jerk is enough to bring the line out of it. Nobody stands or walks under the forks.",
+      "parts": [
+        "lift-cylinder",
+        "mast",
+        "carriage",
+        "forks",
+        "load",
+        "balance-point",
+        "support-triangle",
+        "front-wheels",
+        "rear-axle"
+      ],
+      "at": 0.7,
+      "sources": ["app-a", "osha-178"]
+    },
+    {
+      "id": "set-down",
+      "name": "Set it down",
+      "body": "The load is on the floor again, and the forks are all the way down. The truck carries only itself. The red ball is back at the blue one.",
+      "parts": [
+        "forks",
+        "load",
+        "carriage",
+        "mast",
+        "lift-cylinder",
+        "balance-point",
+        "support-triangle",
+        "front-wheels",
+        "rear-axle"
+      ],
+      "at": 0.975,
+      "sources": ["app-a"]
+    }
+  ],
+  "simplifies": [
+    "The model is one tenth of the size of a real truck. The truck drives on the spot, and the floor does not move.",
+    "The weights and distances are made up. The truck weighs 9,000 pounds here, and a load of 5,000 pounds is its limit at 24 inches. For a real truck, only its own data plate counts.",
+    "The balls are drawn for a load of 4,000 pounds. They do not move when you change the weight of the load. The numbers do.",
+    "The weight on the rear wheels shows how much is left before the truck tips forward. It says nothing about tipping to the side, which can also happen with an empty truck.",
+    "The driver is left out, and so are the motors, the oil pump, the hoses, the levers, the lights, the horn and the data plate.",
+    "The cartons are always shown. The number for the load starts at 0 until you set it.",
+    "The forks rise about 4 feet here. Many real masts go much higher.",
+    "Real loads are wrapped or strapped to the pallet. This is left out, too.",
+    "This is a forklift with a battery and a seat. There are others, with an engine, with three wheels, or on which the driver stands.",
+    "The colors only help you to tell the parts apart."
+  ],
+  "facts": [
+    {
+      "text": "A load acts like a child on a seesaw. What counts is its weight times its distance from the front wheels. If the same load sits further out, it pulls the truck over more strongly.",
+      "sources": ["app-a"]
+    },
+    {
+      "text": "In the United States, nobody may drive a forklift at work without training and an evaluation by the employer. This model does not replace them.",
+      "sources": ["osha-178"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "app-a",
+      "title": "29 CFR 1910.178 Appendix A, Stability of Powered Industrial Trucks",
+      "publisher": "Occupational Safety and Health Administration",
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.178AppA",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["this three-point support forms a triangle called the stability triangle"]
+    },
+    {
+      "id": "osha-178",
+      "title": "29 CFR 1910.178, Powered industrial trucks",
+      "publisher": "Occupational Safety and Health Administration",
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.178",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "No person shall be allowed to stand or pass under the elevated portion of any truck, whether loaded or empty.",
+        "An overhead guard shall be used as protection against falling objects."
+      ]
+    },
+    {
+      "id": "etool-handling",
+      "title": "Powered Industrial Trucks eTool, Operating the Forklift: Load Handling",
+      "publisher": "Occupational Safety and Health Administration",
+      "url": "https://www.osha.gov/etools/powered-industrial-trucks/operating-forklift/load-handling",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Never travel with the load tilted forward."]
+    },
+    {
+      "id": "chains",
+      "title": "Mast Lift Cylinder Operation",
+      "publisher": "Fork Lift Training UK",
+      "url": "https://www.fork-lift-training.co.uk/m/forklifttechnical/lift-cylinder-and-chains.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["exactly double that of the lift cylinder"]
+    },
+    {
+      "id": "anatomy",
+      "title": "Anatomy of a Forklift",
+      "publisher": "Mitsubishi Logisnext Americas",
+      "url": "https://www.logisnextamericas.com/en/cat/blogs/anatomy-of-a-forklift",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["For electric lift trucks, the battery acts as a counterweight."]
+    },
+    {
+      "id": "niosh",
+      "title": "Preventing Injuries and Deaths of Workers Who Operate or Work Near Forklifts (2001-109)",
+      "publisher": "National Institute for Occupational Safety and Health",
+      "url": "https://www.cdc.gov/niosh/docs/2001-109/pdfs/2001-109.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Use seatbelts if they are available."]
+    }
+  ]
+}

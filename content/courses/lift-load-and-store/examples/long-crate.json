@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "long-crate",
+  "title": "How much is left on the rear wheels?",
+  "industry": "logistics",
+  "skills": ["practical.logistics.keep-it-stable"],
+  "scenario": "A forklift weighs 9,000 pounds, and its balance point is 40 inches behind the front wheels. The rear wheels are 60 inches behind them. The face of the forks is 21 inches in front. All crates today weigh 4,000 pounds, but they are not equally long. “I know what 4,000 pounds feel like,” says the driver.",
+  "input": {
+    "ask": "How far is the middle of the crate from the face of the forks?",
+    "options": [
+      {
+        "label": "24 inches",
+        "result": 3000,
+        "familiar": 3000,
+        "says": "A normal pallet. The rear wheels stand firmly."
+      },
+      {
+        "label": "36 inches",
+        "result": 2200,
+        "familiar": 3000,
+        "says": "It weighs the same, and yet more than a quarter is gone."
+      },
+      {
+        "label": "48 inches",
+        "result": 1400,
+        "familiar": 3000,
+        "says": "The steering gets light."
+      },
+      {
+        "label": "60 inches",
+        "result": 600,
+        "familiar": 3000,
+        "says": "Braking a little harder would be enough now."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Pounds on the rear wheels",
+    "unit": "pounds",
+    "better": "more"
+  },
+  "method": {
+    "name": "Weight times distance",
+    "about": "What the moment of the crate leaves over."
+  },
+  "familiar": {
+    "name": "Look at the weight only",
+    "about": "Always 4,000 pounds, so always the same."
+  },
+  "leavesOut": [
+    "The data plate decides what a real truck may lift, not this sum.",
+    "Braking and slopes take away even more.",
+    "A high load can also tip the truck to the side."
+  ],
+  "numbers": "made-up"
+}
