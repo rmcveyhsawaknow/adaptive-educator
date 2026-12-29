@@ -12,7 +12,7 @@
     "social-studies.economics.borrowing"
   ],
   "difficulty": 1.1,
-  "goal": "You sell fruit cups at a market for a week. Everything here is made up. Do parts 1 to 4 in order.\n\n1. The graph shows the market for fruit cups. The price in dollars goes across, and the number of cups goes up. Line 1 is demand, and line 2 is supply. On Monday, how many dollars do all stands take in together at the price where the lines cross? Set the number line, and press Check. On Thursday, a heat wave begins: at each price, people want 40 more cups. Decide which line has to move, and which way. Change its height at 0, and press Check. Look closely at the graph. How many dollars do the stands take in now? On Saturday, fruit gets expensive: at each price, stands offer 40 fewer cups. Do the same again: move the right line, press Check, look closely, and set the number line. Do not change the slopes.\n2. Read six pieces of news. Put each card on the chart “Price goes up” or “Price goes down”.\n3. Four groups work at the market. Put each card on the chart with its kind.\n4. You need a cooler for \\$600. Loan A: \\$55 a month for 12 months. Loan B: \\$33 a month for 24 months. You can pay up to \\$60 a month. Set the total of loan A on the number line, and press Check. Then do the same with loan B. Then put the card of the loan with the lower total on the chart “My loan”.",
+  "goal": "You sell fruit cups at a market for a week. Everything here is made up. Do parts 1 to 4 in order.\n\n1. The graph shows the market for fruit cups. The price in dollars goes across, and the number of cups goes up. Line 1 is demand, and line 2 is supply. On Monday, look closely at the graph. How many dollars do all stands take in together at the price where the lines cross? Set the number line, and press Check. On Thursday, a heat wave begins: at each price, people want 40 more cups. Decide which line has to move, and which way. Change its height at 0, and press Check. Look closely at the graph. How many dollars do the stands take in now? On Saturday, fruit gets expensive: at each price, stands offer 40 fewer cups. Do the same again: move the right line, press Check, look closely, and set the number line. Do not change the slopes.\n2. Read six pieces of news. Put each card on the chart “Price goes up” or “Price goes down”.\n3. Four groups work at the market. Put each card on the chart with its kind.\n4. You need a cooler for \\$600. Loan A: \\$55 a month for 12 months. Loan B: \\$33 a month for 24 months. You can pay up to \\$60 a month. Set the total of loan A on the number line, and press Check. Then do the same with loan B. Then put the card of the loan with the lower total on the chart “My loan”.",
   "materials": [
     {
       "id": "graph",
@@ -155,8 +155,50 @@
       "ordered": true,
       "steps": [
         {
+          "id": "look-monday",
+          "instruction": "Monday: look closely at the graph. Where do the two lines cross?",
+          "action": "inspect",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "start",
+            "value": 120
+          },
+          "given": [
+            {
+              "target": "graph",
+              "check": {
+                "type": "equals",
+                "property": "start-2",
+                "value": 0
+              },
+              "feedback": "The graph has changed. Set line 1 back to a height of 120 and a slope of −20, and line 2 to a height of 0 and a slope of 20. Then look again."
+            },
+            {
+              "target": "graph",
+              "check": {
+                "type": "equals",
+                "property": "slope",
+                "value": -20
+              },
+              "feedback": "The graph has changed. Set line 1 back to a height of 120 and a slope of −20, and line 2 to a height of 0 and a slope of 20. Then look again."
+            },
+            {
+              "target": "graph",
+              "check": {
+                "type": "equals",
+                "property": "slope-2",
+                "value": 20
+              },
+              "feedback": "The graph has changed. Set line 1 back to a height of 120 and a slope of −20, and line 2 to a height of 0 and a slope of 20. Then look again."
+            }
+          ],
+          "hint": "Use “Look closely” on the graph. It tells where the lines cross.",
+          "feedback": "The graph has changed. Set line 1 back to a height of 120 and a slope of −20, and line 2 to a height of 0 and a slope of 20. Then look again."
+        },
+        {
           "id": "monday-money",
-          "instruction": "Monday: find the point where the two lines cross. How many dollars do all stands take in together at this price? Set the number line and press Check.",
+          "instruction": "Use the point where the two lines cross. How many dollars do all stands take in together at this price? Set the number line and press Check.",
           "action": "set",
           "target": "line",
           "check": {
