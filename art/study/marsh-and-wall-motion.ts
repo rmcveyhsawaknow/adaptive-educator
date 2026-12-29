@@ -39,7 +39,7 @@ export const levelAt = (phase: number) =>
 export const wavesAt = (phase: number) =>
   0.0012 + 0.0108 * during(phase, 0.43, 0.47, 0.55, 0.59) + 0.0058 * during(phase, 0.76, 0.82, 0.93, 0.97)
 /** What is left of a wave at a place: a green marsh takes much of it, a drowned one takes little. */
-export const leftAt = (x: number, green: boolean) => exp(-Math.max(x - EDGE, 0) / (green ? 0.11 : 1.4))
+export const leftAt = (x: number, green: boolean) => exp(-Math.max(x - EDGE, 0) / (green ? 0.11 : 0.45))
 
 const [LENGTH, RUNS] = [0.055, 20]
 /** The two halves of a wave that runs: its height is the sum of both, each with its own weight. */

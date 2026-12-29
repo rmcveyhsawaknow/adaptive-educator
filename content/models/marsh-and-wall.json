@@ -43,11 +43,11 @@
     {
       "id": "grass",
       "name": "Marsh grass",
-      "about": "Tough grass that can live in salt water. Its many stems slow the water down. When the water stands too high for too long, it dies.",
+      "about": "Tough grass that can live in salt water. Its many stems slow the water down. When the water stands too high for too long, it grows badly and dies.",
       "layer": "outside",
       "group": "marsh",
       "cut": true,
-      "sources": ["cambridge"]
+      "sources": ["cambridge", "usgs-survival"]
     },
     {
       "id": "mud",
@@ -55,7 +55,7 @@
       "about": "Fine, light brown grains. The high tide carries them in. Between the stems, the water is calm, and they settle.",
       "layer": "outside",
       "group": "marsh",
-      "sources": ["noaa-marsh"]
+      "sources": ["noaa-marsh", "usgs-survival"]
     },
     {
       "id": "roots",
@@ -68,7 +68,7 @@
     {
       "id": "peat",
       "name": "Peat",
-      "about": "Dark brown and wet. It is made of roots and stems that are only partly rotted, with mud between them. Here, it is one of the places where a coast stores carbon.",
+      "about": "Dark brown and wet. It is made of roots and stems that are only partly rotted, with mud between them. Most of the carbon of the marsh is stored here.",
       "layer": "shell",
       "group": "marsh",
       "sources": ["noaa-marsh", "noaa-carbon"]
@@ -110,7 +110,8 @@
       "about": "Thin sheets of steel, driven deep into the sand below the wall. They keep water from digging a way under it.",
       "layer": "inside",
       "group": "built",
-      "cut": true
+      "cut": true,
+      "sources": ["galveston"]
     },
     {
       "id": "stones",
@@ -119,7 +120,7 @@
       "layer": "outside",
       "group": "built",
       "cut": true,
-      "sources": ["nps-walls"]
+      "sources": ["nps-walls", "galveston"]
     },
     {
       "id": "land",
@@ -158,7 +159,7 @@
       "body": "At high tide, shallow water covers the marsh. The stems slow it down, and mud settles between them. So each tide can add a little to the ground.",
       "parts": ["water", "mud", "grass"],
       "at": 0.2021,
-      "sources": ["noaa-marsh"]
+      "sources": ["noaa-marsh", "usgs-survival"]
     },
     {
       "id": "store",
@@ -180,17 +181,17 @@
       "id": "slow",
       "name": "The sea rises slowly",
       "body": "New roots and new mud lift the surface. As long as the sea rises slowly, the marsh rises with it. The wall can’t do that.",
-      "parts": ["new-layer", "grass", "water", "wall"],
+      "parts": ["new-layer", "roots", "grass", "water", "wall"],
       "at": 0.7271,
-      "sources": ["morris"]
+      "sources": ["morris", "usgs-survival"]
     },
     {
       "id": "fast",
       "name": "The sea rises fast",
-      "body": "Now the sea rises faster than the marsh can grow. The grass stands too deep, and it dies. The waves reach the wall almost as large as they are at sea.",
+      "body": "Now the sea rises faster than the marsh can grow. The grass stands too deep, and it dies. When a storm comes now, much larger waves reach the wall than before.",
       "parts": ["water", "grass", "new-layer", "wall"],
       "at": 0.8854,
-      "sources": ["morris", "nps-dieback"]
+      "sources": ["morris", "usgs-survival", "cambridge"]
     }
   ],
   "speed": {
@@ -203,22 +204,26 @@
       "sources": ["cambridge"]
     },
     {
-      "text": "For one place in Massachusetts, a study found that a healthy marsh can do the work of 1.7 meters of extra wall.",
+      "text": "A computer model of a place in Massachusetts shows that a healthy marsh can do the work of 1.7 meters of wall.",
       "sources": ["mit"]
     },
     {
-      "text": "Along most of the East Coast of the US, a marsh can grow upward by about 5 millimeters a year at most, one study says.",
+      "text": "On most of the US East Coast, a marsh can grow upward by about 5 millimeters a year at most. With very muddy water, it can be more.",
       "sources": ["morris"]
     }
   ],
   "simplifies": [
-    "The model is not to scale. A real marsh is often hundreds of meters wide, and its grass is only about knee-high to chest-high. Heights are drawn much too large next to lengths.",
+    "The model is not to scale. Real marshes are much wider. Heights are drawn much too large next to lengths.",
+    "The rise of the sea is drawn far too large. In the last step, the water stands higher than in the storm before. Large waves come from storms, and not from a higher sea.",
+    "Nobody has measured how much a dead marsh slows waves in just this case. The model lets it take about a third of their height.",
+    "Carbon does not fall down like the dots. It enters the leaves as part of a gas, and it reaches the peat when parts of the plant die.",
     "The waves lose about four fifths of their height on the short way here. In reality that takes a wide marsh, and it depends on the plants, the depth of the water and the size of the waves.",
     "All of this happens within seconds. Real tides take hours, storms take days, and the rise of the sea takes many years.",
     "There are no creeks, no animals and only one kind of grass. Real marshes have zones with different plants.",
     "Mud and carbon are drawn as a few large dots. Really they are much too small to see.",
     "A marsh can also move inland when the sea rises, if nothing stands in its way. Here, the wall stands in its way.",
     "The wall is one of many kinds. Its foot, the steel and the ground behind it are drawn simply.",
+    "New ground also covers the lowest stones.",
     "When the grass has died, the peat would wash away over time. This is not shown."
   ],
   "sources": [
@@ -278,6 +283,28 @@
       "accessed": "2026-12-29",
       "use": "reference",
       "quotes": ["should not be greater than 0.5 cm yr−1"]
+    },
+    {
+      "id": "usgs-survival",
+      "title": "Global Warming, Sea-level Rise, and Coastal Marsh Survival",
+      "publisher": "U.S. Geological Survey",
+      "url": "https://pubs.usgs.gov/fs/0091-97/report.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "A coastal wetland becomes submerged and disappears if sea level rises faster than the marsh surface builds up.",
+        "vegetation enhances sedimentation by trapping sediments suspended in flood waters",
+        "plant growth is reduced because of excessive flooding"
+      ]
+    },
+    {
+      "id": "galveston",
+      "title": "Coastal Engineering Manual, part V, chapter 3: the Galveston seawall",
+      "publisher": "U.S. Army Corps of Engineers, copy at tpub.com",
+      "url": "https://coastalengineeringmanual.tpub.com/PartV-Chap3/PartV-Chap30025.htm",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["a sheet-pile cut-off wall, riprap toe protection"]
     },
     {
       "id": "nps-walls",

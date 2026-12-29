@@ -47,7 +47,7 @@ describe('the coast with a marsh and a wall', () => {
     const storm = at('storm')
     for (const phase of phases) expect(wavesAt(phase)).toBeLessThanOrEqual(wavesAt(storm) + 1e-9)
     expect(leftAt(WALL, true)).toBeLessThan(0.25)
-    expect(leftAt(WALL, false)).toBeGreaterThan(0.8)
+    expect(leftAt(WALL, false)).toBeGreaterThan(3 * leftAt(WALL, true))
     expect(levelAt(storm)).toBeGreaterThan(LAND)
   })
 

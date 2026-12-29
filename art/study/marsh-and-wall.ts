@@ -45,7 +45,7 @@ const COLORS = {
   fresh: 0xb98d5c,
   grass: 0x5d9a3a,
   young: 0x9cbf52,
-  dead: 0xc9a868,
+  dead: 0x7a5a26,
   root: 0xe6d5ae,
   water: 0x3d8fc4,
   wall: 0xb9bcbc,
@@ -136,15 +136,15 @@ export function build(tier: Tier): StudySource {
     const added = body('new-layer', named('new-layer', side), true)
     bodies.at(-1)!.morphs = [
       (point) => {
-        if (point.y > MARSH - 0.0011) point.y += GROWN
+        if (point.y > MARSH + 0.0007) point.y += GROWN - 0.0008
         return point
       },
     ]
     added(
       layer(
         side,
-        () => MARSH - 0.0014,
-        () => MARSH - 0.0008,
+        () => MARSH + 0.0005,
+        () => MARSH + 0.0009,
         EDGE + 0.006,
         WALL - 0.0004,
         by(4, 8, 12),
@@ -178,32 +178,38 @@ export function build(tier: Tier): StudySource {
         n % 2 ? COLORS.grass : COLORS.young,
       )
     }
-    if (i % 3 === 0)
+    for (let n = 0; n < by(2, 2, 3); n++)
       dead(
-        new ConeGeometry(0.0015, 0.012, 3, 1, true)
+        new ConeGeometry(0.0021, 0.011 + 0.006 * chance(), 3, 1, true)
           .translate(0, 0.006, 0)
           .rotateZ((chance() - 0.5) * 1.6)
-          .translate(x, -0.0006, z),
+          .translate(x + (chance() - 0.5) * 0.008, -0.0006, z + (chance() - 0.5) * 0.004),
         'bone',
         COLORS.dead,
       )
   }
-  const roots = body('roots')
-  const plants = by(14, 26, 38)
-  for (let i = 0; i < plants; i++) {
-    const x = EDGE + 0.012 + (i / (plants - 1)) * (WALL - EDGE - 0.036)
-    // They lie in the face of the cut, where they can be seen
-    const z = 0.0002
+  /** Short roots of one plant. Each has its top at 0. */
+  const plant = (add: typeof grass, x: number, z: number, deep: number, thick: number) => {
     for (let n = 0; n < 3; n++) {
-      const [way, deep] = [(n - 1) * 0.004 + (chance() - 0.5) * 0.003, 0.009 + 0.007 * chance()]
+      const [way, end] = [(n - 1) * 0.004 + (chance() - 0.5) * 0.003, deep * (0.6 + 0.4 * chance())]
       const points: Point[] = [
         [x, -0.0004, z],
-        [x + way * 0.6, -deep * 0.4, z],
-        [x + way, -deep, z],
+        [x + way * 0.6, -end * 0.4, z],
+        [x + way, -end, z],
       ]
-      roots(tube(smoothPath(points), 0.0007, by(2, 6, 10), by(3, 5, 7)), 'bone', COLORS.root)
+      add(tube(smoothPath(points), thick, by(2, 5, 8), by(3, 4, 6)), 'bone', COLORS.root)
     }
   }
+  // The first row lies in the face of the cut, where it can be seen. The others show in the transparent view
+  const roots = body('roots')
+  const newRoots = body('roots', 'new-roots')
+  const plants = by(14, 26, 34)
+  for (const z of [0.0002, -0.025, -0.05].slice(0, by(2, 3, 3)))
+    for (let i = 0; i < plants; i++) {
+      const x = EDGE + 0.012 + (i / (plants - 1)) * (WALL - EDGE - 0.036)
+      plant(roots, x, z, 0.018, 0.0008)
+      if (z > 0) plant(newRoots, x + 0.002, z, 0.0095, 0.0006)
+    }
 
   // --- The wall with its foot, the steel below it, and stones in front ---
   const outline = new Shape()
@@ -223,10 +229,10 @@ export function build(tier: Tier): StudySource {
     )
     const piles = body('piles', named('piles', side))
     piles(
-      new BoxGeometry(0.004, 0.036, deep).translate(
+      new BoxGeometry(0.004, 0.036, deep - 0.002).translate(
         WALL + 0.006,
         0.0275,
-        side * (FACE - 0.0002 + deep / 2),
+        side * (deep / 2 - 0.0008),
       ),
       'dark-steel',
       COLORS.steel,
@@ -248,13 +254,13 @@ export function build(tier: Tier): StudySource {
     )
   }
   const stones = body('stones')
-  const count = by(7, 10, 14)
+  const count = by(6, 8, 8)
   for (const row of [0, 1])
     for (let i = 0; i < count - row; i++) {
       const z = -HALF + 0.006 + ((i + row / 2) / (count - 1)) * (2 * HALF - 0.012)
-      const r = 0.0052 + 0.0012 * chance()
+      const r = 0.0052 + 0.0032 * chance()
       stones(
-        new IcosahedronGeometry(r, by(0, 1, 1))
+        new IcosahedronGeometry(r, 0)
           .rotateY(chance() * 6)
           .rotateX(chance() * 6)
           .scale(1.1, 0.85, 1)
@@ -372,7 +378,8 @@ export function build(tier: Tier): StudySource {
         position: surface,
         scale: alive > 0.98 ? HIDDEN.scale! : new Vector3(1, 1 - alive, 1),
       },
-      roots: { position: surface },
+      roots: { position: new Vector3(0, MARSH, 0) },
+      'new-roots': grown < 1e-4 ? HIDDEN : { position: surface, scale: new Vector3(1, grown / GROWN, 1) },
     }
     for (let i = 0; i < GRAINS; i++) {
       const end = -0.06 + 0.016 * i
