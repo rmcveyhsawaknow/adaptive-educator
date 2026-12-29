@@ -1,0 +1,281 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-in-a-crowd",
+  "title": "One in a crowd",
+  "summary": "Follow medicines through the phases, and see why a good sign is not enough.",
+  "skills": ["science.pharma.trial-phases"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-phase",
+        "type": "choice",
+        "skills": ["science.pharma.trial-phases"],
+        "prompt": "A company compares its new inhaler with the best one on sale, in 2,000 patients. Which phase is this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "phase 1",
+            "feedback": "2,000 patients are far more than phase 1 has."
+          },
+          {
+            "id": "b",
+            "text": "phase 2",
+            "feedback": "This is a first look with fewer patients."
+          },
+          {
+            "id": "c",
+            "text": "phase 3"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How many patients are there, and what is compared?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A large group, and a comparison: is it better, and is it safe?",
+        "difficulty": 2.9
+      }
+    },
+    {
+      "id": "funnel",
+      "type": "image",
+      "title": "Of a hundred, about six",
+      "image": {
+        "src": "media/funnel.svg",
+        "alt": "Bars: of 100 medicines that start, about 70 are left after phase 1, about 23 after phase 2 and about 6 after phase 3."
+      },
+      "body": "The US Food and Drug Administration (FDA) gives rough numbers. About 70% of medicines get past phase 1. Of these, about 33% get past phase 2. Of those, about 25% to 30% get past phase 3. The rest do too little, do harm, or are given up for other reasons, such as money.",
+      "sources": ["fda-phases"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "200 medicines enter phase 1. How many get past phase 3? Use 70%, 33% and 27%.",
+      "work": [
+        "After phase 1: 200 × 0.70 = 140.",
+        "After phase 2: 140 × 0.33 = 46.",
+        "After phase 3: 46 × 0.27 = 12."
+      ],
+      "answer": "About 12 of 200, or 6%. Multiply the parts, one after the other. Do not add or average them."
+    },
+    {
+      "id": "try-funnel",
+      "type": "check",
+      "title": "How many are left?",
+      "item": {
+        "id": "funnel-three",
+        "type": "numeric",
+        "skills": ["science.pharma.trial-phases"],
+        "prompt": "Of 60 medicines for one illness, 50% get past phase 1, 40% of these past phase 2, and 25% of those past phase 3. How many are left? (The numbers are made up.)",
+        "answer": 3,
+        "unit": "medicines",
+        "hints": [
+          {
+            "text": "Work out each phase from the number that is left.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "60 × 0.5 = 30, 30 × 0.4 = 12, and 12 × 0.25 = 3.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 15,
+            "feedback": "Each part is taken from what is left, and not from 60."
+          },
+          {
+            "answer": 12,
+            "feedback": "This is after phase 2."
+          },
+          {
+            "answer": 69,
+            "feedback": "Do not add the parts."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "funnel-one",
+          "type": "numeric",
+          "skills": ["science.pharma.trial-phases"],
+          "prompt": "50 medicines enter phase 1, and 70% get past it. How many is that?",
+          "answer": 35,
+          "unit": "medicines",
+          "hints": [
+            {
+              "text": "70% of 50.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "50 × 0.7 = 35.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 15,
+              "feedback": "These are the ones that do not get past it."
+            },
+            {
+              "answer": 70,
+              "feedback": "This is the percentage."
+            }
+          ]
+        },
+        {
+          "id": "funnel-back",
+          "type": "numeric",
+          "skills": ["science.pharma.trial-phases"],
+          "prompt": "A company wants two approved medicines. In its field, 10% of those that enter phase 1 make it. With how many must it start, so that it can expect two?",
+          "answer": 20,
+          "unit": "medicines",
+          "hints": [
+            {
+              "text": "How many does it need for one?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 ÷ 0.1 = 20.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "This is for one medicine."
+            },
+            {
+              "answer": 0.2,
+              "feedback": "Divide 2 by 0.1."
+            },
+            {
+              "answer": 2,
+              "feedback": "Only one in ten makes it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "surrogate",
+      "type": "text",
+      "title": "A stand-in for the real thing",
+      "body": "Why do so many fail so late? Often, an early trial measures something that is quick to see, such as blood pressure or the size of a tumor. This is a **surrogate**: a stand-in for what patients care about, such as living longer or feeling better. A stand-in can mislead."
+    },
+    {
+      "id": "cast",
+      "type": "text",
+      "title": "The sign got better",
+      "body": "In the 1980s, doctors knew that extra heartbeats after a heart attack are a bad sign. Two medicines made these beats disappear. It seemed clear that they must save lives. Then a large trial counted deaths. Of 755 patients on the medicines, 63 died. Of 743 on a placebo, 26 died. The trial was stopped. The medicines had made the sign better and the patients worse.",
+      "sources": ["cast"]
+    },
+    {
+      "id": "try-surrogate",
+      "type": "check",
+      "title": "What do you measure?",
+      "item": {
+        "id": "real-outcome",
+        "type": "choice",
+        "skills": ["science.pharma.trial-phases"],
+        "prompt": "A medicine for weak bones is tested. Which result matters most to patients?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Their bones look denser on a scan than before.",
+            "feedback": "This is a stand-in. It may or may not mean fewer breaks."
+          },
+          {
+            "id": "b",
+            "text": "They break fewer bones."
+          },
+          {
+            "id": "c",
+            "text": "A substance in their blood that has to do with bones goes up.",
+            "feedback": "This is even further from what they feel."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What would you notice in your own life?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A break is what hurts. A scan is quicker to do, but it is a stand-in.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "stand-in",
+          "type": "choice",
+          "skills": ["science.pharma.trial-phases"],
+          "prompt": "Which of these is a surrogate, a stand-in?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a lower number on a blood test"
+            },
+            {
+              "id": "b",
+              "text": "a longer life",
+              "feedback": "This is the real thing."
+            },
+            {
+              "id": "c",
+              "text": "less pain when walking",
+              "feedback": "A patient feels this directly."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one would a patient not notice?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is quick to measure, and it stands for something else.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "cast-risk",
+          "type": "numeric",
+          "skills": ["science.pharma.trial-phases"],
+          "prompt": "In the heart trial, 63 of 755 patients on the medicines died, and 26 of 743 on a placebo. How many times as high was the risk on the medicines? Round to one decimal.",
+          "answer": 2.4,
+          "unit": "times",
+          "hints": [
+            {
+              "text": "Work out each risk first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "63 ÷ 755 = 8.3%, and 26 ÷ 743 = 3.5%. And 8.34 ÷ 3.50 = 2.4. The groups are nearly the same size. If they were not, 63 ÷ 26 would mislead.",
+          "difficulty": 3.4,
+          "sources": ["cast"],
+          "mistakes": [
+            {
+              "answer": 0.4,
+              "feedback": "Divide the risk on the medicines by the other one."
+            },
+            {
+              "answer": 4.8,
+              "feedback": "This is the difference in points. How many times as high?"
+            },
+            {
+              "answer": 4.9,
+              "feedback": "This is the difference in points. How many times as high?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Chance decides”. How do you make two groups that differ in one thing only?"
+    }
+  ]
+}

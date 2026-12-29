@@ -1,0 +1,318 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "marks-and-mirrors",
+  "title": "Search with marks and mirrors",
+  "summary": "Follow the two steps of a quantum search.",
+  "skills": ["science.quantum.quantum-search"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-phase",
+        "type": "choice",
+        "skills": ["science.quantum.ask-many-inputs"],
+        "prompt": "How does the box write its answers into a mix of inputs?",
+        "options": [
+          {
+            "id": "a",
+            "text": "into the phases"
+          },
+          {
+            "id": "b",
+            "text": "into the chances",
+            "feedback": "The chances stay the same at first."
+          },
+          {
+            "id": "c",
+            "text": "onto a screen, one after another",
+            "feedback": "One query reaches the whole mix."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What can change without any change in the counts?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If the answer is 1, the phase of this input turns by 180 degrees.",
+        "difficulty": 2.7,
+        "sources": ["deutsch-jozsa"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The wrong order",
+      "body": "You have a phone number and a paper phone book. You want the *name*. The book is sorted by name, so it does not help you. How many entries do you have to read, if the book has a million? This is only a picture. You will see later that a real phone book is a bad case for a quantum computer."
+    },
+    {
+      "id": "amount",
+      "type": "text",
+      "title": "Amounts, not chances",
+      "body": "In a mix, each result has an **amount**, or amplitude. Square it, and you have the chance. With 8 equal results, each amount is about 0.35, because 0.35 squared is about 1 ÷ 8. An amount can also be negative. This is what a phase of 180 degrees means.",
+      "sources": ["grover"]
+    },
+    {
+      "id": "two-steps",
+      "type": "image",
+      "title": "Mark and spread",
+      "image": {
+        "src": "media/mark-spread.svg",
+        "alt": "Three charts of 8 bars. First all are equal. Then the sixth points down, and a dashed line shows the average. At last the sixth is by far the tallest."
+      },
+      "body": "A round of the search has two steps. The red bar is the result that we look for.\n\n1. **Mark**: the box turns the amount of the right result to the negative. The chances do not change yet.\n2. **Spread**: every amount is mirrored at the *average* of all amounts, the dashed line.\n\nThe marked one is far below the average. So the mirror throws it far above. The others are a little above the average and drop a little below it.",
+      "sources": ["grover-paper"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "There are 8 results, each with the amount 0.354. One is marked. What is its amount after one round?",
+      "work": [
+        "After the mark: −0.354 for one, and 0.354 for seven.",
+        "The average is (7 · 0.354 − 0.354) ÷ 8 = 0.265.",
+        "Mirror: 2 · 0.265 − (−0.354) = 0.884."
+      ],
+      "answer": "The amount is 0.884. The chance is 0.884 squared, or 78%. Before, it was 12.5%.",
+      "sources": ["grover-paper"]
+    },
+    {
+      "id": "more",
+      "type": "image",
+      "title": "Stop in time",
+      "image": {
+        "src": "media/rounds.svg",
+        "alt": "Chance of the right result among 8. After 0 rounds 12.5%, 1 round 78%, 2 rounds 95%, 3 rounds 33%, 4 rounds 1%."
+      },
+      "body": "Now repeat the round. After two rounds, the chance is 95%. But look at the third: it falls back to 33%. The rounds *turn* the state step by step toward the right result. If you don’t stop in time, it turns past the goal. More is not better here.",
+      "sources": ["grover-module"]
+    },
+    {
+      "id": "check",
+      "type": "text",
+      "title": "Check the result",
+      "body": "And if the wrong result comes up? You notice it at once. Ask the box about this one result, as an ordinary computer would. If it is wrong, start again. So 95% is good enough. This search was found by Lov Grover, and it is called **Grover’s algorithm**.",
+      "sources": ["grover", "grover-module"]
+    },
+    {
+      "id": "try-mirror",
+      "type": "check",
+      "title": "Use the mirror",
+      "item": {
+        "id": "mirror-new",
+        "type": "numeric",
+        "skills": ["science.quantum.quantum-search"],
+        "prompt": "There are 16 results. After the mark, one amount is −0.25, and the average is 0.22. What is the marked amount after the spread?",
+        "answer": 0.69,
+        "tolerance": 0.005,
+        "hints": [
+          {
+            "text": "Take twice the average, and subtract the old amount.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 · 0.22 − (−0.25) = 0.44 + 0.25 = 0.69.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 0.19,
+            "feedback": "Subtracting a negative number means adding."
+          },
+          {
+            "answer": 0.47,
+            "feedback": "This is the distance to the average. Add it to the average."
+          },
+          {
+            "answer": 0.48,
+            "feedback": "This is the chance. The question is about the amount."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "mirror-easy",
+          "type": "choice",
+          "skills": ["science.quantum.quantum-search"],
+          "prompt": "Which step of a round changes the chances?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the mark",
+              "feedback": "It changes only the sign of one amount."
+            },
+            {
+              "id": "b",
+              "text": "the spread"
+            },
+            {
+              "id": "c",
+              "text": "both",
+              "feedback": "The square of a negative amount is the same as before."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What happens to a chance if only the sign of the amount changes?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The mark changes a sign. The spread then makes the marked amount larger.",
+          "difficulty": 2.7,
+          "sources": ["grover-paper"]
+        },
+        {
+          "id": "mirror-hard",
+          "type": "choice",
+          "skills": ["science.quantum.quantum-search"],
+          "prompt": "By mistake, the box marks *no* result. You run several rounds. What happens to the chances?",
+          "options": [
+            {
+              "id": "a",
+              "text": "One result grows, chosen by chance.",
+              "feedback": "All amounts are equal. Where is the average?"
+            },
+            {
+              "id": "b",
+              "text": "All of them shrink to zero.",
+              "feedback": "The chances always add up to 1."
+            },
+            {
+              "id": "c",
+              "text": "Nothing: all stay equal."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where is the average if all amounts are the same?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All amounts are equal, so each one *is* the average. A mirror at the average changes nothing.",
+          "difficulty": 3.7,
+          "sources": ["grover-paper"]
+        }
+      ]
+    },
+    {
+      "id": "try-stop",
+      "type": "check",
+      "title": "When to stop",
+      "item": {
+        "id": "stop-check",
+        "type": "choice",
+        "skills": ["science.quantum.quantum-search"],
+        "prompt": "You stop after the best number of rounds, and measure. The result is 010. How can you be sure that it is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ask the box about 010."
+          },
+          {
+            "id": "b",
+            "text": "Do one more round, and measure again.",
+            "feedback": "After the measurement, the mix is gone."
+          },
+          {
+            "id": "c",
+            "text": "You can’t, because it is only 95% likely.",
+            "feedback": "There is a cheap way to check one result."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which question can an ordinary computer ask the box?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Checking a single result takes one query. If it is wrong, you start again.",
+        "difficulty": 3.2,
+        "sources": ["grover-module"]
+      },
+      "others": [
+        {
+          "id": "stop-easy",
+          "type": "choice",
+          "skills": ["science.quantum.quantum-search"],
+          "prompt": "You search among 8 results. After how many rounds should you measure?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1",
+              "feedback": "78% is good, but one more round is better."
+            },
+            {
+              "id": "b",
+              "text": "4, to be safe",
+              "feedback": "The chance falls to 1%."
+            },
+            {
+              "id": "c",
+              "text": "2"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look at the bars. Which one is longest?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "After two rounds, the chance is highest, with about 95%.",
+          "difficulty": 2.7,
+          "sources": ["grover-module"]
+        },
+        {
+          "id": "stop-hard",
+          "type": "choice",
+          "skills": ["science.quantum.quantum-search"],
+          "prompt": "Why does the chance fall after too many rounds?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The gates make more and more errors.",
+              "feedback": "This happens on real machines, too. But it falls even with perfect gates."
+            },
+            {
+              "id": "b",
+              "text": "Each round turns the state on, past the goal."
+            },
+            {
+              "id": "c",
+              "text": "The box marks another result each time.",
+              "feedback": "It marks the same one in every round."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does each round do to the state?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A round is a turn by a fixed angle. Beyond the goal, the right amount shrinks again.",
+          "difficulty": 3.7,
+          "sources": ["grover-module"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Not too much",
+      "body": "You add sugar to tea, a little at a time. When is “more” worse here? Find another example where you have to stop at the right moment."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “When does it pay?”. A smart method on a slow machine can still lose."
+    }
+  ]
+}

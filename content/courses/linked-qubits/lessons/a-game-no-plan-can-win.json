@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-game-no-plan-can-win",
+  "title": "A game that no plan can win",
+  "summary": "Explain why the CHSH game shows that no hidden plan is at work.",
+  "skills": ["science.quantum.test-entanglement"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-rule",
+        "type": "choice",
+        "skills": ["science.quantum.test-entanglement"],
+        "prompt": "Which sum proves that pairs are entangled, if the margins are tiny?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1.62"
+          },
+          {
+            "id": "b",
+            "text": "1.50",
+            "feedback": "A pair without a link can just reach this."
+          },
+          {
+            "id": "c",
+            "text": "0.98",
+            "feedback": "This is below the limit."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is the most that pairs without a link can reach?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The sum has to be above 1.5.",
+        "difficulty": 2.7,
+        "sources": ["witness"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Secret notes?",
+      "body": "Perhaps each qubit carries a tiny secret note, with an answer for Z and an answer for X. With equal notes, even the sum rule would be fooled. The pair would be just a clever pair of gloves. How could you ever rule this out?"
+    },
+    {
+      "id": "rules",
+      "type": "text",
+      "title": "The rules",
+      "body": "A game can do it. Anna and Ben sit far apart and can’t talk. In each round, each of them gets a question, **0** or **1**, by chance. Each answers with 0 or 1.\n\n- If *both* questions are 1, they win if their answers are *different*.\n- In the other three cases, they win if their answers are *equal*.\n\nThis is the **CHSH game**, named after the four physicists who came up with it. Before the game, they may agree on any plan.",
+      "sources": ["chsh"]
+    },
+    {
+      "id": "plan",
+      "type": "example",
+      "title": "A simple plan",
+      "problem": "Anna and Ben agree: “We both always say 0.” How often do they win?",
+      "work": [
+        "Questions 0 and 0: equal answers are needed. Won.",
+        "Questions 0 and 1, or 1 and 0: equal answers are needed. Won.",
+        "Questions 1 and 1: different answers are needed. Lost."
+      ],
+      "answer": "In three of four cases, or 75%.",
+      "sources": ["chsh"]
+    },
+    {
+      "id": "limit",
+      "type": "text",
+      "title": "No plan beats 75%",
+      "body": "Can a better plan win all four? Try it. Ben’s answer to 0 must equal both of Anna’s answers. So Anna’s two answers are equal. Ben’s answer to 1 must equal Anna’s answer to 0, but not her answer to 1. This can’t be, because these are the same. So each plan loses at least one case. Secret notes are only plans, too. The limit is **75%**.",
+      "sources": ["chsh"]
+    },
+    {
+      "id": "quantum",
+      "type": "image",
+      "title": "Four directions",
+      "image": {
+        "src": "media/four-directions.svg",
+        "alt": "A circle through Z and X. Anna 0 points up, Anna 1 right. Ben 0 lies halfway between them. Ben 1 points to the upper left, 45 degrees from the top."
+      },
+      "body": "Now each has one half of a Bell pair. The question tells them in which direction to measure. The circle goes through Z, which is up, and X, which is to the right. For directions in this circle, only the angle between them decides how often the results are equal. At 45 degrees, it is about 85%. The angle is 45 degrees in three cases. If both questions are 1, it is 135 degrees. Then the results are *different* in about 85%.",
+      "sources": ["chsh"]
+    },
+    {
+      "id": "proof",
+      "type": "text",
+      "title": "It has been done",
+      "body": "So with entangled pairs they win about **85%** of the rounds. No plan can do this. Tests of this kind are called **Bell tests**, and real teams have run them. In 2015, a team at NIST put two detectors 184 meters apart. Each pair was measured so fast that no signal could have run from one to the other in time, even at the speed of light. The results did not fit any plan with secret notes.",
+      "sources": ["chsh", "nist-bell"]
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Plans and chance",
+      "item": {
+        "id": "plan-wins",
+        "type": "numeric",
+        "skills": ["science.quantum.test-entanglement"],
+        "prompt": "A plan: Anna always says 0. Ben answers with the number of his question. In how many of the four cases do they win?",
+        "answer": 3,
+        "unit": "cases",
+        "hints": [
+          {
+            "text": "Go through the four pairs of questions one by one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Questions 0,0: equal, won. 0,1: different, lost. 1,0: equal, won. 1,1: different, and this wins here.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 4,
+            "feedback": "Look at the questions 0 for Anna and 1 for Ben again."
+          },
+          {
+            "answer": 2,
+            "feedback": "If both questions are 1, different answers win."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "plan-easy",
+          "type": "choice",
+          "skills": ["science.quantum.test-entanglement"],
+          "prompt": "Both questions are 1. Anna says 1. What must Ben say to win?",
+          "options": [
+            {
+              "id": "a",
+              "text": "0"
+            },
+            {
+              "id": "b",
+              "text": "1",
+              "feedback": "If both questions are 1, equal answers lose."
+            },
+            {
+              "id": "c",
+              "text": "It does not matter.",
+              "feedback": "In each case, one of the two answers loses."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which rule holds when both questions are 1?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If both questions are 1, the answers have to be different.",
+          "difficulty": 2.7,
+          "sources": ["chsh"]
+        },
+        {
+          "id": "plan-hard",
+          "type": "choice",
+          "skills": ["science.quantum.test-entanglement"],
+          "prompt": "A team played 900 rounds and won 77% of them. Does this rule out a plan?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, because 77% is above 75%.",
+              "feedback": "Work out the margin first."
+            },
+            {
+              "id": "b",
+              "text": "Not yet: too few rounds."
+            },
+            {
+              "id": "c",
+              "text": "No, because entangled pairs win 85%.",
+              "feedback": "Noise can lower the share. Everything clearly above 75% rules out a plan."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How far off can 900 rounds be?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1 ÷ √900 = 0.033. So the true share could still be 75%. With 10,000 rounds, 77% would be clear.",
+          "difficulty": 3.7,
+          "sources": ["chsh", "proportion"]
+        }
+      ]
+    },
+    {
+      "id": "try-proof",
+      "type": "check",
+      "title": "What is proven?",
+      "item": {
+        "id": "proof-noise",
+        "type": "choice",
+        "skills": ["science.quantum.test-entanglement"],
+        "prompt": "With a noisy source, Anna and Ben win 80% in 40,000 rounds. What does this show?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing, because 85% was expected.",
+            "feedback": "The limit for plans counts here, and it is 75%."
+          },
+          {
+            "id": "b",
+            "text": "There must have been a plan.",
+            "feedback": "What is the best that a plan can do?"
+          },
+          {
+            "id": "c",
+            "text": "No plan can explain it."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Compare with the limit of 75%. How large is the margin?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "80% is far above 75%, and the margin is only half a point. Noise makes the pairs worse, but they still beat every plan.",
+        "difficulty": 3.2,
+        "sources": ["chsh"]
+      },
+      "others": [
+        {
+          "id": "proof-easy",
+          "type": "choice",
+          "skills": ["science.quantum.test-entanglement"],
+          "prompt": "Why did the team at NIST put the detectors so far apart?",
+          "options": [
+            {
+              "id": "a",
+              "text": "so that the qubits do not touch",
+              "feedback": "Contact is not the point. Think of a signal."
+            },
+            {
+              "id": "b",
+              "text": "so that no signal could arrive in time"
+            },
+            {
+              "id": "c",
+              "text": "because entanglement needs a long distance",
+              "feedback": "It also works over a short distance."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is forbidden in the game?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If a signal could run from one side to the other, the two sides could “talk” during the game.",
+          "difficulty": 2.7,
+          "sources": ["nist-bell"]
+        },
+        {
+          "id": "proof-hard",
+          "type": "choice",
+          "skills": ["science.quantum.test-entanglement"],
+          "prompt": "A new team reports that it won 99% of 10,000 rounds. What do you suspect?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The two sides could exchange signals."
+            },
+            {
+              "id": "b",
+              "text": "It has better entangled pairs than anyone before.",
+              "feedback": "Even perfect pairs reach only about 85%."
+            },
+            {
+              "id": "c",
+              "text": "It has found a better plan.",
+              "feedback": "Plans reach at most 75%."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is the best that perfect pairs can do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Perfect entangled pairs win about 85%, and not more. So something in the test must be leaking.",
+          "difficulty": 3.7,
+          "sources": ["chsh"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Play it yourselves",
+      "body": "Play the game with a friend, back to back. A third person flips two coins for the questions. Play 20 rounds with a plan. Can you beat 15? What would chance have to do with it?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Send a state”. Now you put a pair to work."
+    }
+  ]
+}

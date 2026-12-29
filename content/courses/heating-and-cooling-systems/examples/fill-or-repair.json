@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "fill-or-repair",
+  "title": "Fill it up again, or repair the leak?",
+  "industry": "real-estate",
+  "skills": ["practical.climate-systems.refrigerant-rules"],
+  "scenario": "The air conditioning of an apartment house loses refrigerant. Each visit to fill it up costs \\$900, and there are two a year. To find and repair the leak costs \\$3,000 once. The manager has to explain the bill to the owners.",
+  "input": {
+    "ask": "How many years do you look ahead?",
+    "options": [
+      {
+        "label": "1 year",
+        "result": 3000,
+        "familiar": 1800,
+        "says": "In the first year, filling up looks cheaper."
+      },
+      {
+        "label": "2 years",
+        "result": 3000,
+        "familiar": 3600,
+        "says": "Now the repair has paid for itself."
+      },
+      {
+        "label": "3 years",
+        "result": 3000,
+        "familiar": 5400,
+        "says": "The gap grows with each visit."
+      },
+      {
+        "label": "5 years",
+        "result": 3000,
+        "familiar": 9000,
+        "says": "Three times the price, and the system still leaks."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Cost so far",
+    "unit": "$",
+    "better": "less"
+  },
+  "method": {
+    "name": "Repair the leak",
+    "about": "Find it, close it, and prove it with a test."
+  },
+  "familiar": {
+    "name": "Fill it up",
+    "about": "Call someone each time when it gets warm."
+  },
+  "leavesOut": [
+    "The law can demand a repair, whatever it costs.",
+    "A leak grows, so later visits cost more.",
+    "A unit that runs low uses more power and can break."
+  ],
+  "numbers": "made-up"
+}

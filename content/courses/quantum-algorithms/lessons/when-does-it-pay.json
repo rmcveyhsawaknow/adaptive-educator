@@ -1,0 +1,300 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-does-it-pay",
+  "title": "When does it pay?",
+  "summary": "Count the rounds of a search, and judge if a quantum computer would be faster.",
+  "skills": ["science.quantum.quantum-search"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-order",
+        "type": "choice",
+        "skills": ["science.quantum.quantum-search"],
+        "prompt": "What does one round of the search consist of?",
+        "options": [
+          {
+            "id": "a",
+            "text": "measure, then mark",
+            "feedback": "Measuring would end the search."
+          },
+          {
+            "id": "b",
+            "text": "mark, then spread"
+          },
+          {
+            "id": "c",
+            "text": "spread, then measure, then mark",
+            "feedback": "You measure only once, at the end."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which step needs the box?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The box marks the right result. The spread makes its amount larger.",
+        "difficulty": 2.7,
+        "sources": ["grover"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Shortcut or speed?",
+      "body": "A courier on a bicycle knows a shortcut. A truck takes the long way, but it is a hundred times faster. Who arrives first? What does it depend on?"
+    },
+    {
+      "id": "rule",
+      "type": "text",
+      "title": "The number of rounds",
+      "body": "How many rounds are best? For a list with N entries and one right one, it is about **0.8 · √N**. The exact number is π ÷ 4 times the root, less a half. An ordinary computer has to try about half of the list on average, and all of it in the worst case.",
+      "sources": ["grover", "grover-module"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A list has 1,000,000 entries. Compare the two ways.",
+      "work": [
+        "Ordinary: 500,000 checks on average.",
+        "√1,000,000 = 1,000.",
+        "Quantum: 0.8 · 1,000 = 800 rounds."
+      ],
+      "answer": "About 800 rounds in place of 500,000 checks. A list that is 100 times longer takes only 10 times as many rounds.",
+      "sources": ["grover"]
+    },
+    {
+      "id": "many",
+      "type": "text",
+      "title": "More than one right entry",
+      "body": "If several entries are right, you need fewer rounds. With M right entries, take 0.8 · √(N ÷ M). So you should know about how many there are. Otherwise, you do not know when to stop.",
+      "sources": ["grover"]
+    },
+    {
+      "id": "slow",
+      "type": "text",
+      "title": "A slow machine",
+      "body": "Now for the time. An ordinary chip does a check in a tiny part of a second. A quantum computer is much slower for each step. So on short lists, the ordinary computer wins, and the quantum computer catches up only when the list is very long. Many experts doubt that a square root is enough to pay off in practice.\n\nThere is one more catch. If the list is *stored* somewhere, the quantum computer has to load all of it first. This takes as long as reading it. So the search fits only if the box can *work out* each answer, such as “does this setting crash the program?”",
+      "sources": ["small-problems", "grover-intro"]
+    },
+    {
+      "id": "sorted",
+      "type": "text",
+      "title": "Is there an order?",
+      "body": "And sometimes there is a better way without any quantum computer. In a *sorted* list, open the middle, and drop the half that can’t be right. A list of a million takes only 20 steps. So Grover’s search is for problems without any order that you could use."
+    },
+    {
+      "id": "try-rounds",
+      "type": "check",
+      "title": "Count the rounds",
+      "item": {
+        "id": "rounds-times",
+        "type": "numeric",
+        "skills": ["science.quantum.quantum-search"],
+        "prompt": "A search takes 60 rounds. Now the list becomes 9 times as long. About how many rounds does it take?",
+        "answer": 180,
+        "tolerance": 2,
+        "unit": "rounds",
+        "hints": [
+          {
+            "text": "The rounds grow with the root of the length.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "√9 = 3, so there are three times as many rounds.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 540,
+            "feedback": "The rounds grow more slowly than the list."
+          },
+          {
+            "answer": 63,
+            "feedback": "Multiply by the root of 9."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "rounds-easy",
+          "type": "numeric",
+          "skills": ["science.quantum.quantum-search"],
+          "prompt": "A list has 40,000 entries, and one is right. About how many rounds are best? Use 0.8 · √N.",
+          "answer": 160,
+          "tolerance": 5,
+          "unit": "rounds",
+          "hints": [
+            {
+              "text": "Take the root first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "√40,000 = 200, and 0.8 · 200 = 160.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 200,
+              "feedback": "Now multiply by 0.8."
+            },
+            {
+              "answer": 32000,
+              "feedback": "Take the root of 40,000 first."
+            },
+            {
+              "answer": 20000,
+              "feedback": "This is what an ordinary computer needs on average."
+            }
+          ]
+        },
+        {
+          "id": "rounds-hard",
+          "type": "numeric",
+          "skills": ["science.quantum.quantum-search"],
+          "prompt": "A list has 10,000 entries, and 25 of them are right. About how many rounds are best? Use 0.8 · √(N ÷ M).",
+          "answer": 16,
+          "tolerance": 1.2,
+          "unit": "rounds",
+          "hints": [
+            {
+              "text": "Divide the length by the number of right entries first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10,000 ÷ 25 = 400. The root is 20, and 0.8 · 20 = 16.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 80,
+              "feedback": "This is for one right entry."
+            },
+            {
+              "answer": 3.2,
+              "feedback": "Take the root after you divide."
+            },
+            {
+              "answer": 400,
+              "feedback": "You divided correctly. Now take the root, and multiply by 0.8."
+            },
+            {
+              "answer": 20,
+              "feedback": "Now multiply by 0.8."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-time",
+      "type": "check",
+      "title": "Compare the time",
+      "item": {
+        "id": "time-small",
+        "type": "choice",
+        "skills": ["science.quantum.quantum-search"],
+        "prompt": "Suppose that an ordinary check takes 1 microsecond, and a quantum round takes 1,000. A list has 10,000 entries. Which is faster on average?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the ordinary computer"
+          },
+          {
+            "id": "b",
+            "text": "the quantum computer, because 80 is less than 5,000",
+            "feedback": "Compare times, not steps."
+          },
+          {
+            "id": "c",
+            "text": "both take the same time",
+            "feedback": "Multiply the steps by the time for each."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Multiply the number of steps by the time for each step.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Ordinary: 5,000 checks take 5,000 microseconds. Quantum: 80 rounds take 80,000 microseconds.",
+        "difficulty": 3.2,
+        "sources": ["small-problems"]
+      },
+      "others": [
+        {
+          "id": "time-easy",
+          "type": "choice",
+          "skills": ["science.quantum.quantum-search"],
+          "prompt": "For which task does Grover’s search make sense, if the machine is fast enough?",
+          "options": [
+            {
+              "id": "a",
+              "text": "finding a name in a sorted list",
+              "feedback": "Halving the list again and again takes far fewer steps."
+            },
+            {
+              "id": "b",
+              "text": "adding up a column of numbers",
+              "feedback": "Here, every number counts. Nothing is being searched."
+            },
+            {
+              "id": "c",
+              "text": "finding a password with no other clue"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where do you have no clue where to look?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There is no order to use. You can only try, and check each try.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "time-hard",
+          "type": "numeric",
+          "skills": ["science.quantum.quantum-search"],
+          "prompt": "A quantum round takes 1,000 times as long as an ordinary check. Ordinary: half of N checks. Quantum: 0.8 · √N rounds. At which value of √N do both take the same time?",
+          "answer": 1600,
+          "hints": [
+            {
+              "text": "Write both times as an equation, and divide by √N.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.5 · N = 1,000 · 0.8 · √N. Divide by √N: 0.5 · √N = 800. So √N = 1,600, and N is about 2.6 million.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 800,
+              "feedback": "Do not forget the half on the ordinary side."
+            },
+            {
+              "answer": 2560000,
+              "feedback": "This is N. The question asks for its root."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Ask the seller",
+      "body": "A company offers you a “quantum search” for your customer list, sorted by number, with 5,000 entries. Which two questions do you ask?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now the lab: you ask one question about all inputs, and find a secret result."
+    }
+  ]
+}

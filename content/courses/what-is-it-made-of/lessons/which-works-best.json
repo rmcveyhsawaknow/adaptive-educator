@@ -1,0 +1,220 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "which-works-best",
+  "title": "Which one works best?",
+  "summary": "Use a test to pick the best material for a job.",
+  "skills": ["science.matter.describe-materials"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 6,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-material",
+        "type": "choice",
+        "skills": ["science.matter.describe-materials"],
+        "prompt": "What is a material?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a thing you play with",
+            "feedback": "That is a toy. What is the toy made of?"
+          },
+          {
+            "id": "b",
+            "text": "the stuff a thing is made of"
+          },
+          {
+            "id": "c",
+            "text": "how big or small a thing is",
+            "feedback": "That is its size."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "A spoon can be wood or metal.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Wood, glass and cloth are materials. Things are made of them.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "water",
+      "type": "image",
+      "title": "A rain test",
+      "image": {
+        "src": "media/water-test.svg",
+        "alt": "A drop of water falls on cloth, on plastic and on wood. Cloth and wood get a wet spot. On plastic the water stays on top."
+      },
+      "body": "You need a coat for the rain. Which material is best? We test it. We put one drop of water on each. Look! On plastic, the water stays on top.",
+      "sources": ["ngss-2ps1"]
+    },
+    {
+      "id": "fair",
+      "type": "text",
+      "title": "Is it fair?",
+      "body": "We took the same drop for each one. That makes it a fair test.",
+      "sources": ["ngss-2ps1"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "A table helps",
+      "image": {
+        "src": "media/test-table.svg",
+        "alt": "A table. Cloth: bends yes, lets water in yes. Plastic: bends yes, lets water in no. Wood: bends no, lets water in yes."
+      },
+      "body": "We write down what we saw. A coat must bend. It must not let water in. Find the row with yes, and then no.",
+      "sources": ["ngss-2ps1"]
+    },
+    {
+      "id": "ger",
+      "type": "image",
+      "title": "A home you can move",
+      "image": {
+        "src": "media/ger.svg",
+        "alt": "A round white tent with a low round roof and a red door, on grass."
+      },
+      "body": "In Mongolia, some families live in a round tent called a ger. It has a wood frame. Thick white felt goes over it. The family can fold it up and take it along.",
+      "sources": ["unesco-ger"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Which material is best for a coat for the rain?",
+      "work": [
+        "Cloth bends, but it lets water in.",
+        "Wood does not bend.",
+        "Plastic bends, and it does not let water in."
+      ],
+      "answer": "Plastic is best."
+    },
+    {
+      "id": "try-best",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "towel-stuff",
+        "type": "choice",
+        "skills": ["science.matter.describe-materials"],
+        "prompt": "You want to dry a wet dog. Which material is best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "soft cloth that soaks up water"
+          },
+          {
+            "id": "b",
+            "text": "smooth plastic",
+            "feedback": "Water stays on top of plastic. The dog stays wet."
+          },
+          {
+            "id": "c",
+            "text": "hard wood that you can not bend",
+            "feedback": "Wood is hard. Would the dog like that?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Where does the water have to go?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Cloth takes in the water. It is soft, too.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "read-table",
+          "type": "choice",
+          "skills": ["science.matter.describe-materials"],
+          "prompt": "Look at the table. Which material does not let water in?",
+          "image": {
+            "src": "media/test-table.svg",
+            "alt": "A table. Cloth: bends yes, lets water in yes. Plastic: bends yes, lets water in no. Wood: bends no, lets water in yes."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "cloth",
+              "feedback": "Look at the last box in the row for cloth."
+            },
+            {
+              "id": "b",
+              "text": "plastic"
+            },
+            {
+              "id": "c",
+              "text": "wood",
+              "feedback": "Look at the last box in the row for wood."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look down the last part of the table. Find the word no.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In the row for plastic, the last box says no.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "pan-handle",
+          "type": "choice",
+          "skills": ["science.matter.describe-materials"],
+          "prompt": "A pan is metal. The handle is often wood. Why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wood is prettier than metal.",
+              "feedback": "That may be. But think of your hand."
+            },
+            {
+              "id": "b",
+              "text": "Metal is too soft.",
+              "feedback": "Metal is hard."
+            },
+            {
+              "id": "c",
+              "text": "Metal gets hot fast."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What happens to the pan on the stove?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The pan gets hot. The wood handle does not get hot so fast.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why do we not make shoes out of glass?"
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Put one drop of water on a paper towel, on foil and on a leaf. What do you see?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you look at a thing with many materials: a pencil."
+    }
+  ]
+}

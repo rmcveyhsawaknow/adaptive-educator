@@ -1,0 +1,379 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "count-the-signs",
+  "title": "Temperature, pulse and breathing",
+  "summary": "Measure three signs so that somebody else would get the same numbers.",
+  "skills": ["health.vital-signs.temperature-pulse-breathing"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Not feeling right",
+      "body": "A person comes into the clinic and says: “I just don’t feel right.” There is no wound to be seen. Which questions can you ask the body, and how does it answer?"
+    },
+    {
+      "id": "signs",
+      "type": "image",
+      "title": "Five questions to the body",
+      "image": {
+        "src": "media/signs.svg",
+        "alt": "Temperature: how warm. Pulse: how often the heart beats. Breathing: breaths in one minute. Blood pressure: the push of the blood. Oxygen: how full the blood is."
+      },
+      "body": "These are the **vital signs**. *Vital* comes from the Latin word for life. They are measured again and again, by assistants, nurses and paramedics. On their numbers, others decide what happens next. So the numbers have to be right.\n\nOften, somebody new in the job is the first to see that something is wrong.",
+      "sources": ["vital-signs", "na-data"]
+    },
+    {
+      "id": "temperature",
+      "type": "text",
+      "title": "How warm?",
+      "body": "**Temperature.** The place matters. In the mouth, 35.8 to 37.3 °C (96.4 to 99.1 °F) is usual. Under the arm, it is up to a degree lower. So always write down *where* you measured.\n\nSomething hot or cold in the mouth changes the number. Wait 15 to 25 minutes after food or a drink, and 5 minutes after gum or smoking. Do not measure in an ear that may be infected. A thermometer for the forehead needs dry skin, with no hair or hat over it.",
+      "sources": ["vital-signs"]
+    },
+    {
+      "id": "try-temp",
+      "type": "check",
+      "title": "Coffee and other traps",
+      "item": {
+        "id": "after-coffee",
+        "type": "choice",
+        "skills": ["health.vital-signs.temperature-pulse-breathing"],
+        "prompt": "Mr. Hale feels well and has just finished a hot coffee. You are going to measure in his mouth. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Measure now, and take off half a degree for the coffee.",
+            "feedback": "Nobody knows how much the coffee adds."
+          },
+          {
+            "id": "b",
+            "text": "Measure now, and write “hot coffee” next to the number.",
+            "feedback": "The number would still be wrong."
+          },
+          {
+            "id": "c",
+            "text": "Come back in about 20 minutes, or measure in another place."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What would the thermometer measure right now?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Then the thermometer measures him, and not the coffee.",
+        "difficulty": 2.9,
+        "sources": ["vital-signs"]
+      },
+      "others": [
+        {
+          "id": "write-place",
+          "type": "choice",
+          "skills": ["health.vital-signs.temperature-pulse-breathing"],
+          "prompt": "Which entry can the next person use best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“37.0 °C, mouth”"
+            },
+            {
+              "id": "b",
+              "text": "“37.0 °C, a little while ago”",
+              "feedback": "When exactly? And measured where?"
+            },
+            {
+              "id": "c",
+              "text": "“temperature is normal today”",
+              "feedback": "How warm was it, and where was it measured?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where was it measured?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The number, the unit and the place belong together. The time comes with the entry.",
+          "difficulty": 2.4,
+          "sources": ["vital-signs"]
+        },
+        {
+          "id": "two-places",
+          "type": "choice",
+          "skills": ["health.vital-signs.temperature-pulse-breathing"],
+          "prompt": "At 0800, it was 36.4 °C under the arm. At 1200, it is 37.0 °C in the mouth. Did the temperature rise?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, it rose by exactly 0.6 °C in four hours.",
+              "feedback": "Only if both places show the same."
+            },
+            {
+              "id": "b",
+              "text": "You can’t tell, because the places differ."
+            },
+            {
+              "id": "c",
+              "text": "No, it fell, because the mouth always shows more.",
+              "feedback": "You can’t tell that either."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How much do the two places differ in a healthy person?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Under the arm, it is up to a degree lower. Measure in the same place each time, and you can compare.",
+          "difficulty": 3.4,
+          "sources": ["vital-signs"]
+        }
+      ]
+    },
+    {
+      "id": "pulse",
+      "type": "text",
+      "title": "How often does the heart beat?",
+      "body": "**Pulse.** Each beat of the heart sends a wave through the arteries. You can feel it at the wrist, on the side of the thumb.\n\n1. Let the person rest. After stairs, the pulse is faster.\n2. Lay the tips of your index and middle finger on it. Never use your thumb. It has a pulse of its own.\n3. Best is to count for a full 60 seconds. Some workplaces allow 30 seconds, and then you double the number. If the beats don’t come evenly, always count for the full 60 seconds, and tell the nurse.\n\nFor most adults at rest, 60 to 100 beats a minute are normal.",
+      "sources": ["pulse", "na-data"]
+    },
+    {
+      "id": "breaths",
+      "type": "text",
+      "title": "How often does air go in?",
+      "body": "**Breathing.** In and out is *one* breath. Watch the chest rise and fall for a full minute. Adults at rest take 12 to 20 breaths a minute. Look also at *how* the person breathes: quietly, or with effort?\n\nPeople breathe differently as soon as they know that someone is counting. So keep your fingers on the wrist after the pulse, as if you were still counting it, and count the breaths.\n\nIf somebody struggles for air, do not count to the end. Call the nurse at once.",
+      "sources": ["vital-signs", "ranges", "na-data"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You feel 38 even beats in 30 seconds. Then you count 16 breaths in a full minute. What do you write down?",
+      "work": [
+        "Pulse: 38 × 2 = 76 beats a minute.",
+        "Breaths: you counted for a whole minute, so 16 stays 16.",
+        "Compare: 76 is between 60 and 100, and 16 is between 12 and 20."
+      ],
+      "answer": "“Pulse 76, even, at the wrist. 16 breaths a minute, quiet.”",
+      "sources": ["pulse", "ranges"]
+    },
+    {
+      "id": "try-count",
+      "type": "check",
+      "title": "Count and work it out",
+      "item": {
+        "id": "pulse-30",
+        "type": "numeric",
+        "skills": ["health.vital-signs.temperature-pulse-breathing"],
+        "prompt": "You count 47 even beats in 30 seconds. How many beats a minute is that?",
+        "answer": 94,
+        "unit": "beats a minute",
+        "hints": [
+          {
+            "text": "How many times does 30 seconds fit into a minute?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "47 × 2 = 94.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 47,
+            "feedback": "These are the beats in half a minute."
+          },
+          {
+            "answer": 188,
+            "feedback": "Double it only once."
+          },
+          {
+            "answer": 84,
+            "feedback": "2 × 40 is 80, and 2 × 7 is 14."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "pulse-15",
+          "type": "numeric",
+          "skills": ["health.vital-signs.temperature-pulse-breathing"],
+          "prompt": "In a hurry, somebody counts 19 even beats in 15 seconds. How many beats a minute is that?",
+          "answer": 76,
+          "unit": "beats a minute",
+          "hints": [
+            {
+              "text": "How many times does 15 seconds fit into a minute?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "19 × 4 = 76.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 46,
+              "feedback": "Multiply the tens and the ones by 4, and carry the 3."
+            },
+            {
+              "answer": 38,
+              "feedback": "That is for 30 seconds."
+            },
+            {
+              "answer": 19,
+              "feedback": "These are the beats in 15 seconds."
+            }
+          ]
+        },
+        {
+          "id": "miscount",
+          "type": "numeric",
+          "skills": ["health.vital-signs.temperature-pulse-breathing"],
+          "prompt": "You count for 15 seconds, and miss one single beat. By how many beats a minute is your result wrong?",
+          "answer": 4,
+          "unit": "beats a minute",
+          "hints": [
+            {
+              "text": "What happens to the mistake when you multiply?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The missing beat is multiplied by 4 as well. This is why counting for longer is more exact.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 1,
+              "feedback": "You multiply by 4, and the mistake, too."
+            },
+            {
+              "answer": 2,
+              "feedback": "That is so if you count for 30 seconds."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-breath",
+      "type": "check",
+      "title": "Breath by breath",
+      "item": {
+        "id": "one-breath",
+        "type": "choice",
+        "skills": ["health.vital-signs.temperature-pulse-breathing"],
+        "prompt": "In one minute, the chest rises 14 times and falls 14 times. How many breaths a minute are that?",
+        "options": [
+          {
+            "id": "a",
+            "text": "14"
+          },
+          {
+            "id": "b",
+            "text": "28",
+            "feedback": "You counted in and out separately."
+          },
+          {
+            "id": "c",
+            "text": "7",
+            "feedback": "Nothing has to be cut in half here."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What belongs to one breath?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Rising and falling once is one breath.",
+        "difficulty": 2.9,
+        "sources": ["vital-signs"]
+      },
+      "others": [
+        {
+          "id": "thumb",
+          "type": "choice",
+          "skills": ["health.vital-signs.temperature-pulse-breathing"],
+          "prompt": "Why do you not feel the pulse with your thumb?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The thumb is too strong and would press off the vessel.",
+              "feedback": "Any finger can press too hard. What is special about the thumb?"
+            },
+            {
+              "id": "b",
+              "text": "You might count your own pulse."
+            },
+            {
+              "id": "c",
+              "text": "The thumb is too short to reach the right place at the wrist.",
+              "feedback": "It could reach it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What could you feel in your thumb itself?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A thumb has a strong pulse of its own.",
+          "difficulty": 2.4,
+          "sources": ["na-data"]
+        },
+        {
+          "id": "tell-or-not",
+          "type": "choice",
+          "skills": ["health.vital-signs.temperature-pulse-breathing"],
+          "prompt": "A colleague says: “Now I’ll count your breathing. Just breathe normally.” What is likely to happen?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing changes, because the body breathes by itself.",
+              "feedback": "Try it on yourself: think about your breathing now."
+            },
+            {
+              "id": "b",
+              "text": "The person stops talking, so the number is more exact.",
+              "feedback": "Being quiet helps. But what else happens?"
+            },
+            {
+              "id": "c",
+              "text": "The person breathes differently, and the number is off."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do you do when somebody watches you breathe?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Breathing changes when we think about it. The person has agreed to have the vital signs taken, so you don’t have to announce the moment.",
+          "difficulty": 3.4,
+          "sources": ["na-data"]
+        }
+      ]
+    },
+    {
+      "id": "oxygen",
+      "type": "text",
+      "title": "A light on the finger",
+      "body": "**Oxygen.** A clip on the finger shines light through it, and shows a percentage. For most adults, 94% or more is normal. For some people with a lung disease, the doctor sets a lower goal.\n\nIt is an *estimate*. Cold fingers, nail polish or moving can spoil it. On darker skin, it can show more oxygen than there is. So never calm yourself with a good number if the person is short of breath. Call the nurse.",
+      "sources": ["oximeter", "oximeter-skin", "vital-signs"]
+    },
+    {
+      "id": "task",
+      "type": "text",
+      "title": "Try it on yourself",
+      "body": "Sit still for ten minutes, and count your own pulse for 30 seconds, twice. Then climb some stairs if that is easy for you, and count once more. Stop if anything hurts, or if you feel dizzy or short of breath. How far apart were the two readings at rest? This is for practice, and not to judge your health."
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "Next",
+      "body": "The fourth sign has two numbers. To understand them, you will look into an arm."
+    }
+  ]
+}

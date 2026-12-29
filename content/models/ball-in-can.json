@@ -1,0 +1,269 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "ball-in-can",
+  "name": "Ball in a can",
+  "kind": "other",
+  "summary": "A can full of water, and a ball that fits exactly into it. Cut the can open, and see how much of it the ball takes up.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the can and the dish"
+  },
+  "groups": [
+    {
+      "id": "solids",
+      "name": "The three solids"
+    },
+    {
+      "id": "waters",
+      "name": "The water"
+    },
+    {
+      "id": "around",
+      "name": "Around them"
+    }
+  ],
+  "parts": [
+    {
+      "id": "can",
+      "name": "Can",
+      "about": "A white can without a lid. Inside, it is 8 centimeters wide and 8 centimeters high.",
+      "layer": "shell",
+      "group": "solids"
+    },
+    {
+      "id": "ball",
+      "name": "Ball",
+      "about": "A yellow ball, 8 centimeters wide. It is as wide and as high as the space in the can.",
+      "layer": "inside",
+      "group": "solids",
+      "sources": ["wiki-sphere"]
+    },
+    {
+      "id": "cone",
+      "name": "Cone",
+      "about": "A glass cone with its point down. Inside, it is as wide and as high as the can.",
+      "layer": "outside",
+      "group": "solids",
+      "sources": ["wiki-cone"]
+    },
+    {
+      "id": "water",
+      "name": "Water in the can",
+      "about": "Blue water. At the start, the can is full to the rim.",
+      "layer": "inside",
+      "group": "waters",
+      "cut": true
+    },
+    {
+      "id": "spill",
+      "name": "Water that ran over",
+      "about": "The water that the ball has pushed out of the can. It runs down on the outside, and the dish catches it.",
+      "layer": "inside",
+      "group": "waters",
+      "cut": true,
+      "sources": ["wiki-displacement"]
+    },
+    {
+      "id": "cone-water",
+      "name": "Water in the cone",
+      "about": "At first the cone is empty. At the end, the water that was left in the can is in here.",
+      "layer": "inside",
+      "group": "waters"
+    },
+    {
+      "id": "marks",
+      "name": "Marks",
+      "about": "Two dark rings on the inside of the can. They divide its height into three equal parts.",
+      "layer": "inside",
+      "group": "around",
+      "cut": true
+    },
+    {
+      "id": "rod",
+      "name": "Rod",
+      "about": "A thin steel rod with a ring at its end. It lets the ball down and pulls it up again.",
+      "layer": "outside",
+      "group": "around"
+    },
+    {
+      "id": "dish",
+      "name": "Dish",
+      "about": "A wide glass dish below the can. No water gets lost in it.",
+      "layer": "shell",
+      "group": "around"
+    },
+    {
+      "id": "stand",
+      "name": "Stand",
+      "about": "A steel ring on three legs. It holds the cone.",
+      "layer": "outside",
+      "group": "around"
+    },
+    {
+      "id": "board",
+      "name": "Board",
+      "about": "A wooden board under everything.",
+      "layer": "outside",
+      "group": "around"
+    }
+  ],
+  "steps": [
+    {
+      "id": "full",
+      "name": "Full to the rim",
+      "body": "The can is full of water. The ball hangs above it. The cone and the dish are empty.",
+      "parts": [
+        "board",
+        "dish",
+        "can",
+        "marks",
+        "water",
+        "spill",
+        "ball",
+        "rod",
+        "cone",
+        "cone-water",
+        "stand"
+      ],
+      "at": 0.04,
+      "sources": ["wiki-sphere"]
+    },
+    {
+      "id": "in",
+      "name": "The ball goes in",
+      "body": "The ball goes down into the water. It needs space, so it pushes water out. The water runs over the rim and into the dish.",
+      "parts": [
+        "board",
+        "dish",
+        "can",
+        "marks",
+        "water",
+        "spill",
+        "ball",
+        "rod",
+        "cone",
+        "cone-water",
+        "stand"
+      ],
+      "at": 0.205,
+      "sources": ["wiki-displacement"]
+    },
+    {
+      "id": "fits",
+      "name": "A tight fit",
+      "body": "The ball lies on the bottom. It touches the wall all the way around, and its top is as high as the rim. All the water that it pushed out is in the dish.",
+      "parts": [
+        "board",
+        "dish",
+        "can",
+        "marks",
+        "water",
+        "spill",
+        "ball",
+        "rod",
+        "cone",
+        "cone-water",
+        "stand"
+      ],
+      "at": 0.4,
+      "sources": ["wiki-displacement"]
+    },
+    {
+      "id": "out",
+      "name": "The ball comes out",
+      "body": "The ball is out again. Cut the can open to see that the water that is left stands at the lower mark. That is one third of the can. So the ball took up the other two thirds.",
+      "parts": [
+        "board",
+        "dish",
+        "can",
+        "marks",
+        "water",
+        "spill",
+        "ball",
+        "rod",
+        "cone",
+        "cone-water",
+        "stand"
+      ],
+      "at": 0.64,
+      "sources": ["wiki-sphere"]
+    },
+    {
+      "id": "cone",
+      "name": "Into the cone",
+      "body": "The water that was left is in the cone now, and it fills the cone to the rim. So a cone holds one third of a can that is just as wide and as high.",
+      "parts": [
+        "board",
+        "dish",
+        "can",
+        "marks",
+        "water",
+        "spill",
+        "ball",
+        "rod",
+        "cone",
+        "cone-water",
+        "stand"
+      ],
+      "at": 0.85,
+      "sources": ["wiki-cone"]
+    }
+  ],
+  "speed": {
+    "from": 0.06,
+    "to": 0.06
+  },
+  "facts": [
+    {
+      "text": "A ball in a can that just fits around it takes up two thirds of the can. Archimedes proved this more than 2,200 years ago.",
+      "sources": ["wiki-sphere"]
+    },
+    {
+      "text": "With water, you can measure the volume of any solid thing that sinks, even if there is no rule for its shape.",
+      "sources": ["wiki-displacement"]
+    }
+  ],
+  "simplifies": [
+    "In a real test, a few drops stick to the ball, the can and the rod. So you would measure a little more or a little less.",
+    "You do not see how the water gets from the can into the cone. Somebody pours it.",
+    "In a real test, water that stands at the rim bulges up a little before it runs over.",
+    "The ball stays whole when the can is cut open. A real ball that floats, such as a light one of rubber, has to be pushed down.",
+    "At the end, the dish and the cone get empty and the can gets full again all at once. Then everything starts over.",
+    "When the can is cut open, the missing front half still casts a shadow. That is why you see darker bands on the ball.",
+    "The colors are our own choice. Where the can is cut, it is red."
+  ],
+  "sources": [
+    {
+      "id": "wiki-sphere",
+      "title": "On the Sphere and Cylinder",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/On_the_Sphere_and_Cylinder",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["the volume of the contained ball is two-thirds the volume of a circumscribed cylinder"]
+    },
+    {
+      "id": "wiki-cone",
+      "title": "Cone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cone",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["is one third of the product of the area of the base"]
+    },
+    {
+      "id": "wiki-displacement",
+      "title": "Displacement (fluid)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Displacement_(fluid)",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "the volume of the immersed object will be exactly equal to the volume of the displaced fluid",
+        "This method can be used to measure the volume of a solid object, even if its form is not regular."
+      ]
+    }
+  ]
+}

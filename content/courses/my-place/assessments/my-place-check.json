@@ -1,0 +1,453 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "my-place-check",
+  "minutes": 13,
+  "title": "Show what you know about places",
+  "summary": "Thirteen questions, and one of them is with a street.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "a-pot-above",
+      "type": "choice",
+      "skills": ["geography.maps.map-familiar"],
+      "prompt": "You look at a round pot from above. What do you see?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a circle"
+        },
+        {
+          "id": "b",
+          "text": "the bottom",
+          "feedback": "The bottom is under the pot."
+        },
+        {
+          "id": "c",
+          "text": "the side with its long handle and the feet of the stove",
+          "feedback": "That is from the side."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "You look down on it.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From above you see the round rim.",
+      "difficulty": -3.6
+    },
+    {
+      "id": "a-kitchen",
+      "type": "choice",
+      "skills": ["geography.maps.map-familiar"],
+      "prompt": "Look at this map of a kitchen. Where is the table?",
+      "image": {
+        "src": "media/test-room.svg",
+        "alt": "A map of a kitchen. Top left: the sink. In the middle: a round table. Bottom right: the stove."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "next to the sink, in the corner",
+          "feedback": "Find the round thing."
+        },
+        {
+          "id": "b",
+          "text": "in the middle"
+        },
+        {
+          "id": "c",
+          "text": "next to the door",
+          "feedback": "This map shows no door."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Find the word table on the map.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The round table is in the middle of the room.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "a-fix-map",
+      "type": "choice",
+      "skills": ["geography.maps.map-familiar"],
+      "prompt": "Sami draws his room. The lamp stands next to the bed. On his map, the lamp is far from the bed. What must he do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Draw a bigger lamp.",
+          "feedback": "Big or small, it is still in the wrong place."
+        },
+        {
+          "id": "b",
+          "text": "Take the bed off the map.",
+          "feedback": "The bed is in his room."
+        },
+        {
+          "id": "c",
+          "text": "Move the lamp next to the bed."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is wrong: the size or the place?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What is close in the room must be close on the map.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "a-key-park",
+      "type": "choice",
+      "skills": ["geography.maps.map-symbols"],
+      "prompt": "Look at the map and the key. Which symbol means park?",
+      "image": {
+        "src": "media/test-map.svg",
+        "alt": "Top left: a school. Top right: a house. A river goes across. Bottom left: a park. Bottom right: a shop. The key names them all."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "the trees"
+        },
+        {
+          "id": "b",
+          "text": "the flag",
+          "feedback": "The flag means school."
+        },
+        {
+          "id": "c",
+          "text": "the red roof",
+          "feedback": "That is a house."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Find the word park in the key.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In the key, the trees stand next to the word park.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "a-cross-river",
+      "type": "choice",
+      "skills": ["geography.maps.map-symbols"],
+      "prompt": "You go from the house to the shop on this map. What must you cross?",
+      "image": {
+        "src": "media/test-map.svg",
+        "alt": "Top left: a school. Top right: a house. A river goes across. Bottom left: a park. Bottom right: a shop. The key names them all."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "the park",
+          "feedback": "The park is on the other side of the road."
+        },
+        {
+          "id": "b",
+          "text": "the river"
+        },
+        {
+          "id": "c",
+          "text": "a big hill",
+          "feedback": "There is no hill on this map."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Put your finger on the house. Go down to the shop.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The house is above the river. The shop is under it.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "a-globe-map",
+      "type": "choice",
+      "skills": ["geography.maps.map-symbols"],
+      "prompt": "Rosa wants to see the true, round shape of the Earth. Leo wants to see all lands at once. What do they need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rosa needs a map. Leo needs a globe.",
+          "feedback": "Which one is round?"
+        },
+        {
+          "id": "b",
+          "text": "They both need a globe.",
+          "feedback": "On a globe, Leo sees just one side at a time."
+        },
+        {
+          "id": "c",
+          "text": "Rosa needs a globe. Leo needs a map."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one is round? Which one is flat?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A globe is round, like the Earth. A flat map shows all sides at once.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "a-home-lake",
+      "type": "choice",
+      "skills": ["geography.environment.place-weather"],
+      "prompt": "Which home fits a place with water all around?",
+      "image": {
+        "src": "media/three-homes.svg",
+        "alt": "1: a home on tall poles in water. 2: a home with thick mud walls in the sun. 3: a home in the snow."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "home 1"
+        },
+        {
+          "id": "b",
+          "text": "home 2",
+          "feedback": "That home fits a hot, dry place."
+        },
+        {
+          "id": "c",
+          "text": "home 3",
+          "feedback": "That home stands on snow."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What keeps the floor dry?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Home 1 stands on poles, over the water.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "a-snow-town",
+      "type": "choice",
+      "skills": ["geography.environment.place-weather"],
+      "prompt": "In Nina’s town, the snow is deep for many months. What do people there do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They swim in the lake each day.",
+          "feedback": "In deep snow, the lake is icy."
+        },
+        {
+          "id": "b",
+          "text": "They clear the snow off the roads."
+        },
+        {
+          "id": "c",
+          "text": "They wear thin shirts outside all winter long.",
+          "feedback": "They would get very cold."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How can a bus get to school?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Cars and feet need a clear road. The weather gives people work to do.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "a-rain-place",
+      "type": "choice",
+      "skills": ["geography.environment.place-weather"],
+      "prompt": "It rains so much in a town that the river often comes over the road. People build new homes. What is a good plan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Build them of paper.",
+          "feedback": "Paper falls apart in the rain."
+        },
+        {
+          "id": "b",
+          "text": "Dig them deep into the ground.",
+          "feedback": "Water would run in."
+        },
+        {
+          "id": "c",
+          "text": "Build them up high."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where does the water not go?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "High up, the homes stay dry when the river comes.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "a-people-why",
+      "type": "choice",
+      "skills": ["geography.movement.why-move"],
+      "prompt": "Why do people move to a new home?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to live close to family"
+        },
+        {
+          "id": "b",
+          "text": "to buy one apple",
+          "feedback": "You do not need a new home for that."
+        },
+        {
+          "id": "c",
+          "text": "because it is lunch time",
+          "feedback": "That is no reason to move."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What would be a good reason?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Some people want to live close to family. Some move for a job or a bigger home.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "a-goods-why",
+      "type": "choice",
+      "skills": ["geography.movement.why-move"],
+      "prompt": "No one can grow oranges in Per’s cold town. His shop has oranges. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The shop makes them.",
+          "feedback": "Oranges grow on trees."
+        },
+        {
+          "id": "b",
+          "text": "They came from a warm place."
+        },
+        {
+          "id": "c",
+          "text": "Per drew them.",
+          "feedback": "You can not eat a drawing."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where do oranges grow?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Goods go from places that have them to places that want them.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "a-news-fast",
+      "type": "choice",
+      "skills": ["geography.movement.why-move"],
+      "prompt": "Mia has good news for Grandpa. He lives far away. She wants him to know right now. What is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She writes a letter.",
+          "feedback": "It takes days to get there."
+        },
+        {
+          "id": "b",
+          "text": "She goes to him by bus.",
+          "feedback": "That takes long, too."
+        },
+        {
+          "id": "c",
+          "text": "She calls him."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What gets there first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A call is there right away.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "a-street-task",
+      "type": "task",
+      "skills": ["geography.maps.map-familiar"],
+      "prompt": "Now look at the street again.",
+      "explanation": "The house stands at one end. Then come the road, the park and the river.",
+      "difficulty": -3.1,
+      "points": 2,
+      "goal": "Find the part with the sidewalks. Then find the part you would draw in blue on a map.",
+      "materials": [
+        {
+          "id": "test-street",
+          "name": "Street",
+          "equipment": "study-model",
+          "model": "city-street"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-road",
+              "instruction": "Where can a bus drive? Look closely at that part.",
+              "action": "inspect",
+              "target": "test-street-street",
+              "check": {
+                "type": "done"
+              },
+              "hint": "It is gray and flat.",
+              "feedback": "A bus can not drive there. Look for a flat gray part.",
+              "find": true
+            },
+            {
+              "id": "t-blue",
+              "instruction": "What would you draw in blue on a map? Look closely at that part.",
+              "action": "inspect",
+              "target": "test-street-river",
+              "check": {
+                "type": "done"
+              },
+              "hint": "It is wet.",
+              "feedback": "That is not water. Look at the end of the park.",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

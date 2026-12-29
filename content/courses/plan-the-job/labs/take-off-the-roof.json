@@ -1,0 +1,129 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "take-off-the-roof",
+  "minutes": 8,
+  "title": "Take off the roof",
+  "summary": "Cut a clubhouse open and find out what a floor plan shows, and what it leaves out.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["practical.drawings.read-plan"],
+  "difficulty": 0.9,
+  "sources": ["wiki-plan", "sweethome-symbols"],
+  "goal": "The model of a clubhouse stands on its stand. First make it transparent, and find the thing in the kitchen that this plan leaves out. Then cut it open, and find the walls that divide the space into rooms. Stop at the step “Add symbols and sizes”. Last, find the line on the floor that shows how far a door swings.",
+  "materials": [
+    {
+      "id": "house",
+      "name": "Clubhouse",
+      "equipment": "study-model",
+      "model": "clubhouse"
+    }
+  ],
+  "stages": [
+    {
+      "id": "above-stage",
+      "title": "Above the cut",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "see-through",
+          "instruction": "Make the house transparent.",
+          "action": "set",
+          "target": "house",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "transparent"
+          },
+          "hint": "The view is a setting of the house.",
+          "feedback": "You cannot look through the walls yet. Choose the transparent view."
+        },
+        {
+          "id": "find-high",
+          "instruction": "This plan leaves out what is higher than the cut. Which thing in the kitchen will be missing? Find it, and look closely at it.",
+          "action": "inspect",
+          "target": "house-cupboard",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The kitchen is the room in the back on the right. Look at what hangs and what stands.",
+          "feedback": "This has to be in the kitchen, and more than 4 feet above the floor.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "cut-stage",
+      "title": "At the cut",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Now set the view to cut open.",
+          "action": "set",
+          "target": "house",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "It is the same setting as before.",
+          "feedback": "The roof is still there. Choose the view that is cut open."
+        },
+        {
+          "id": "find-walls",
+          "instruction": "Which walls divide the space into three rooms? Find them, and look closely at them.",
+          "action": "inspect",
+          "target": "house-inner-walls",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They stand inside the house and meet.",
+          "feedback": "These walls should have a room on both sides.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "draw-stage",
+      "title": "Onto the plan",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "step-signs",
+          "instruction": "Go through the steps and read them. Stop at “Add symbols and sizes”.",
+          "action": "set",
+          "target": "house",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "It is the last step.",
+          "feedback": "Read the names of the steps again."
+        },
+        {
+          "id": "find-swing",
+          "instruction": "On the floor, something shows how much room a door needs. Find it, and look closely at it.",
+          "action": "inspect",
+          "target": "house-door-swing",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It has the same shape as a sign on the plan.",
+          "feedback": "It should lie on the floor and curve from one side of a doorway to the open door.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.7
+  }
+}

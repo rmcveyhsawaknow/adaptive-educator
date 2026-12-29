@@ -1,0 +1,459 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "computer-check",
+  "minutes": 35,
+  "title": "Show what you can do",
+  "summary": "Nine questions about gates, memory and processors, and one task at the model and the logic board.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-gate",
+      "type": "choice",
+      "skills": ["engineering.computer.logic-numbers"],
+      "prompt": "The rows are 00, 01, 10, 11. A gate gives 0110. Which one is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "OR",
+          "feedback": "OR gives 0111."
+        },
+        {
+          "id": "b",
+          "text": "XOR"
+        },
+        {
+          "id": "c",
+          "text": "NAND",
+          "feedback": "NAND gives 1110."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does it give for 11?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It gives 1 when exactly one input is 1.",
+      "difficulty": 2.4,
+      "sources": ["gates"]
+    },
+    {
+      "id": "check-binary",
+      "type": "numeric",
+      "skills": ["engineering.computer.logic-numbers"],
+      "prompt": "A color on a screen is written in hex. Its red part is C8. Which number is it? C stands for 12.",
+      "answer": 200,
+      "hints": [
+        {
+          "text": "Each hex sign stands for four bits.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "C is 1100, and 8 is 1000. $128 + 64 + 8 = 200$. Or: $12 \\times 16 + 8 = 200$.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 128,
+          "feedback": "You multiplied 12 by 10 and added 8. The left place is worth 16."
+        },
+        {
+          "answer": 20,
+          "feedback": "You added 12 and 8."
+        },
+        {
+          "answer": 140,
+          "feedback": "You read it from the wrong end."
+        }
+      ]
+    },
+    {
+      "id": "check-fit",
+      "type": "numeric",
+      "skills": ["engineering.computer.logic-numbers"],
+      "prompt": "A scale counts in steps of 5 grams, with a number of 10 bits. It starts at 0. What is the largest weight that it can show, in grams?",
+      "answer": 5115,
+      "unit": "g",
+      "hints": [
+        {
+          "text": "Which is the largest number with 10 bits?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The largest number is $2^{10} - 1 = 1023$. $1023 \\times 5 = 5115$ g.",
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 5120,
+          "feedback": "There are 1,024 numbers, but the first one is 0."
+        },
+        {
+          "answer": 1023,
+          "feedback": "Each step stands for 5 grams."
+        }
+      ]
+    },
+    {
+      "id": "check-memory",
+      "type": "choice",
+      "skills": ["engineering.computer.memory-state"],
+      "prompt": "Which part of a car needs a circuit with memory?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a counter for the miles that it has gone"
+        },
+        {
+          "id": "b",
+          "text": "a lamp that is lit while the door is open",
+          "feedback": "The door alone decides."
+        },
+        {
+          "id": "c",
+          "text": "a beep while the belt is open and the car moves",
+          "feedback": "Two signals now decide. An AND gate is enough."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one depends on the past?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The number of miles depends on all that happened before.",
+      "difficulty": 2.4,
+      "sources": ["seq"]
+    },
+    {
+      "id": "check-counter",
+      "type": "numeric",
+      "skills": ["engineering.computer.memory-state"],
+      "prompt": "A counter shows its number with lamps, one for each flip-flop. After 0, 1, 2 and so on, it shows 63. At the next pulse, all lamps go dark. How many flip-flops does it have?",
+      "answer": 6,
+      "unit": "flip-flops",
+      "hints": [
+        {
+          "text": "How many numbers does it show before it starts again?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has 64 states, from 0 to 63. $2^6 = 64$.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 64,
+          "feedback": "These are the states. Each flip-flop doubles them."
+        },
+        {
+          "answer": 63,
+          "feedback": "This is the largest number."
+        },
+        {
+          "answer": 5,
+          "feedback": "Five flip-flops end at 31."
+        }
+      ]
+    },
+    {
+      "id": "check-bounce",
+      "type": "choice",
+      "skills": ["engineering.computer.memory-state"],
+      "prompt": "Two flip-flops share one clock. The output of the first leads to the input of the second. Both show 0. Now the input of the first becomes 1 and stays 1. What do the two show after *one* rise of the clock?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 and 1",
+          "feedback": "At the rise, the second one still saw the old 0 of the first."
+        },
+        {
+          "id": "b",
+          "text": "1 and 0"
+        },
+        {
+          "id": "c",
+          "text": "0 and 1",
+          "feedback": "The 1 reaches the first one first."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What did each one see at its input at the moment of the rise?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both listen at the same moment. The first sees 1, and the second sees what the first showed *before*: 0. After the next rise, both show 1.",
+      "difficulty": 3.4,
+      "sources": ["latch"]
+    },
+    {
+      "id": "check-register",
+      "type": "choice",
+      "skills": ["engineering.computer.processor"],
+      "prompt": "A processor has just fetched an order. Where is the order now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "in the program counter",
+          "feedback": "It holds only an address."
+        },
+        {
+          "id": "b",
+          "text": "in the instruction register"
+        },
+        {
+          "id": "c",
+          "text": "in the arithmetic unit",
+          "feedback": "It gets the numbers, not the order."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which chip holds the order, and which one its address?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The instruction register holds the order while it is carried out.",
+      "difficulty": 2.4,
+      "sources": ["cycle"]
+    },
+    {
+      "id": "check-trace",
+      "type": "numeric",
+      "skills": ["engineering.computer.processor"],
+      "prompt": "A processor carries out these orders: put 3 into R0. Put 7 into R1. R2 becomes R0 plus R1. R0 becomes R2 minus R0. R1 becomes R2 plus R0. The registers have 8 bits. Which number is in R1 at the end?",
+      "answer": 17,
+      "hints": [
+        {
+          "text": "Keep a list with three numbers, and change one at a time.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "R2 is 10. R0 is $10 - 3 = 7$. R1 is $10 + 7 = 17$.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 10,
+          "feedback": "This is R2."
+        },
+        {
+          "answer": 13,
+          "feedback": "You used the old R0. It is 7 now."
+        },
+        {
+          "answer": 7,
+          "feedback": "This is R0, or R1 before the last order."
+        },
+        {
+          "answer": 1,
+          "feedback": "With 8 bits, 17 fits."
+        }
+      ]
+    },
+    {
+      "id": "check-time",
+      "type": "numeric",
+      "skills": ["engineering.computer.processor"],
+      "prompt": "A program carries out 3 orders once, and then a loop of 5 orders 200 times. Each order needs 2 beats. The clock beats 1 million times a second. How long does it take, in *millionths* of a second?",
+      "answer": 2006,
+      "unit": "millionths",
+      "hints": [
+        {
+          "text": "Count the orders first, and then the beats.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$3 + 5 \\times 200 = 1003$ orders. $1003 \\times 2 = 2006$ beats, and each takes a millionth of a second.",
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 1003,
+          "feedback": "These are the orders. Each needs 2 beats."
+        },
+        {
+          "answer": 3200,
+          "feedback": "The first 3 orders run only once."
+        },
+        {
+          "answer": 2000,
+          "feedback": "You left out the first 3 orders."
+        }
+      ]
+    },
+    {
+      "id": "check-build",
+      "type": "task",
+      "skills": ["engineering.computer.processor", "engineering.computer.memory-state"],
+      "prompt": "Show what you know at the processor and at the logic board, with no hints.",
+      "explanation": "The program counter points to the next order. In the fourth step, two numbers meet in the arithmetic unit. 5 orders of 6 ticks need 30 ticks a second. A flip-flop whose output leads through a NOT back to its input changes at each clock pulse: 01010101.",
+      "difficulty": 3.2,
+      "points": 4,
+      "goal": "*At the model.* Make the processor transparent. Look closely at the chip that points to the next order. Stop at the step in which the two numbers are added. Set the clock so that it carries out 5 orders a second.\n\n*At the logic board.* Connect a flip-flop as chip 1, and a NOT as chip 2. Join them so that the flip-flop changes at each clock pulse: its input to chip 2, and the input of chip 2 to chip 1. Join lamp X to chip 1. Look closely at the board, and check that X shows 01010101 over time.",
+      "materials": [
+        {
+          "id": "test-processor",
+          "name": "Processor board model",
+          "equipment": "study-model",
+          "model": "processor-board"
+        },
+        {
+          "id": "test-board",
+          "name": "Logic board",
+          "equipment": "logic-board",
+          "values": {
+            "inputs": 1
+          }
+        },
+        {
+          "id": "flip",
+          "name": "Flip-flop",
+          "equipment": "chip-flip-flop"
+        },
+        {
+          "id": "turn",
+          "name": "NOT chip",
+          "equipment": "chip-not"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "At the model",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the processor transparent.",
+              "action": "set",
+              "target": "test-processor",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of the settings of the model."
+            },
+            {
+              "id": "t-find",
+              "instruction": "Look closely at the chip that points to the next order.",
+              "action": "inspect",
+              "target": "test-processor-program-counter",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It goes up by 1 after each order.",
+              "find": true
+            },
+            {
+              "id": "t-step",
+              "instruction": "Stop at the step in which the two numbers are added.",
+              "action": "set",
+              "target": "test-processor",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "Watch the arithmetic unit."
+            },
+            {
+              "id": "t-clock",
+              "instruction": "Set the clock so that it carries out 5 orders a second.",
+              "action": "set",
+              "target": "test-processor",
+              "check": {
+                "type": "equals",
+                "property": "clock",
+                "value": 30
+              },
+              "feedback": "Each order needs 6 ticks."
+            }
+          ]
+        },
+        {
+          "id": "build-stage",
+          "title": "At the logic board",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-flip-in",
+              "instruction": "Connect the flip-flop to the board. It becomes chip 1.",
+              "action": "connect",
+              "target": "flip",
+              "to": "test-board",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Chip 1 is a flip-flop."
+            },
+            {
+              "id": "t-flip-a",
+              "instruction": "Join the first input of chip 1 to chip 2.",
+              "action": "set",
+              "target": "flip",
+              "check": {
+                "type": "equals",
+                "property": "in-1",
+                "value": 6
+              },
+              "feedback": "The first input must lead to chip 2."
+            },
+            {
+              "id": "t-turn-in",
+              "instruction": "Connect the NOT chip to the board. It becomes chip 2.",
+              "action": "connect",
+              "target": "turn",
+              "to": "test-board",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Chip 2 is a NOT."
+            },
+            {
+              "id": "t-turn-a",
+              "instruction": "Join the first input of chip 2 to chip 1.",
+              "action": "set",
+              "target": "turn",
+              "check": {
+                "type": "equals",
+                "property": "in-1",
+                "value": 5
+              },
+              "feedback": "The first input must lead to chip 1."
+            },
+            {
+              "id": "t-lamp",
+              "instruction": "Join lamp X to chip 1.",
+              "action": "set",
+              "target": "test-board",
+              "check": {
+                "type": "equals",
+                "property": "x",
+                "value": 1
+              },
+              "feedback": "The flip-flop is chip 1."
+            },
+            {
+              "id": "t-see",
+              "instruction": "Look closely at the board. Lamp X must show 01010101 over time.",
+              "action": "inspect",
+              "target": "test-board",
+              "check": {
+                "type": "equals",
+                "property": "x-steps",
+                "value": "01010101"
+              },
+              "feedback": "The two chips must lead to each other."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

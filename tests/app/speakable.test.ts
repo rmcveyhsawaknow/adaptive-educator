@@ -87,3 +87,7 @@ it('reads Markdown without its marks', () => {
     'One bold word. first. is 1 over 2. Done!',
   )
 })
+
+it('says a mixed number with its whole number', () => {
+  expect(speakable('Cut 1$\\frac{1}{2}$ inches.')).toBe('Cut 1 and 1 over 2 inches.')
+})

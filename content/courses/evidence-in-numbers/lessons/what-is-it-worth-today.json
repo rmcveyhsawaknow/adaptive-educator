@@ -1,0 +1,286 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-is-it-worth-today",
+  "title": "What is it worth today?",
+  "summary": "Move money through time, and choose a fair average.",
+  "skills": ["social-studies.economics.index-numbers"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-index",
+        "type": "numeric",
+        "skills": ["social-studies.economics.index-numbers"],
+        "prompt": "A ticket cost \\$25 in the base year, and costs \\$34 now. What is the index?",
+        "answer": 136,
+        "hints": [
+          {
+            "text": "Divide by the base year.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "34 ÷ 25 × 100 = 136.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 36,
+            "feedback": "This is the rise in percent. The base year counts as 100."
+          },
+          {
+            "answer": 109,
+            "feedback": "You added dollars to 100. Divide first."
+          },
+          {
+            "answer": 9,
+            "feedback": "This is the change in dollars."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Up or down?",
+      "body": "“The minimum wage has gone up again and again,” says one person. “It has never been lower in my working life,” says another. Both read from the same official table. How can that be?"
+    },
+    {
+      "id": "real",
+      "type": "image",
+      "title": "Same table, two stories",
+      "image": {
+        "src": "media/wage.svg",
+        "alt": "Table of the federal minimum wage. 1997: $5.15, worth $10.33 in dollars of 2025. 2007: $5.85, worth $9.08. 2025: $7.25."
+      },
+      "body": "In dollars, the federal minimum wage in the US went up. But a dollar buys less each year. To move money from one year to another, multiply by the price index of the new year, and divide by the one of the old year:\n\n*new dollars = old dollars × new index ÷ old index*\n\nMeasured in what it buys, the federal minimum wage was higher in 1997 than in 2025. (Many states have a higher one of their own.) This tells you what happened. It does not tell you how high the wage *should* be. On that, people disagree.",
+      "sources": ["dol-wage", "cpi-years"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "In 1997, the federal minimum wage was \\$5.15. The price index was 160.5 in 1997 and 321.9 in 2025. How much is that in dollars of 2025?",
+      "work": [
+        "Prices: 321.9 ÷ 160.5 = 2.006. So prices doubled.",
+        "5.15 × 2.006 = 10.33.",
+        "In 2025, the wage was \\$7.25."
+      ],
+      "answer": "\\$10.33. To buy as much as in 1997, the wage would have had to be about \\$3 higher than it was.",
+      "sources": ["dol-wage", "cpi-years"]
+    },
+    {
+      "id": "try-move",
+      "type": "check",
+      "title": "Move it through time",
+      "item": {
+        "id": "move-money",
+        "type": "numeric",
+        "skills": ["social-studies.economics.index-numbers"],
+        "prompt": "A salary of \\$30,000 was paid when the index was 180. Now the index is 300. How many dollars would buy as much today?",
+        "answer": 50000,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "New index on top, old index below.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "30,000 × 300 ÷ 180 = 50,000.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 18000,
+            "feedback": "You went backward in time."
+          },
+          {
+            "answer": 66000,
+            "feedback": "Do not add the points as percent. Divide the two indexes."
+          },
+          {
+            "answer": 90000,
+            "feedback": "Divide by the old index, and not by 100."
+          },
+          {
+            "answer": 20000,
+            "feedback": "This is what must be added."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "deflate-back",
+          "type": "numeric",
+          "skills": ["social-studies.economics.index-numbers"],
+          "prompt": "A lunch costs \\$12 today. The index is 300 today and was 100 in 1983. What would the same lunch have cost in dollars of 1983?",
+          "answer": 4,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "This time, you go back in time.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "12 × 100 ÷ 300 = 4.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 36,
+              "feedback": "You went forward in time."
+            },
+            {
+              "answer": 0.04,
+              "feedback": "Divide by 3, because prices have tripled."
+            }
+          ]
+        },
+        {
+          "id": "real-growth",
+          "type": "numeric",
+          "skills": ["social-studies.economics.index-numbers"],
+          "prompt": "A town’s school budget rises from \\$20 million to \\$27 million. In the same time, the index rises from 200 to 240. By how many percent does the budget rise in what it can buy?",
+          "answer": 12.5,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "What would the old budget be in new dollars?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "20 × 1.2 = 24 million would only keep up. 27 ÷ 24 = 1.125.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 35,
+              "feedback": "Take the rise in prices out."
+            },
+            {
+              "answer": 15,
+              "feedback": "You subtracted 20 from 35. Divide 27 by 24 instead."
+            },
+            {
+              "answer": 20,
+              "feedback": "This is the rise in prices."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "median",
+      "type": "image",
+      "title": "Which average?",
+      "image": {
+        "src": "media/median.svg",
+        "alt": "Five bars: $30, $35, $40, $45 and $250. The one in the middle, $40, is marked as the median. The mean is $80."
+      },
+      "body": "One more trap is the average. Five people earn these amounts an hour. The **mean** is the sum divided by five: \\$80. Nobody but one earns that much. The **median** is the one in the middle: \\$40. For incomes, offices often report the median, because a few very high ones pull the mean up. (The numbers are made up.)"
+    },
+    {
+      "id": "try-average",
+      "type": "check",
+      "title": "Two averages",
+      "item": {
+        "id": "median-or-mean",
+        "type": "choice",
+        "skills": ["social-studies.economics.index-numbers"],
+        "prompt": "In a town of 1,000 people, one person’s yearly income jumps from \\$1 million to \\$50 million. Nobody else’s changes. What happens to the two averages?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Both rise by a lot.",
+            "feedback": "Who is in the middle of the row? Did they change?"
+          },
+          {
+            "id": "b",
+            "text": "The median rises, and the mean stays the same.",
+            "feedback": "The mean uses the sum of all incomes."
+          },
+          {
+            "id": "c",
+            "text": "The mean rises, and the median stays the same."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Line all people up by income. Who stands in the middle?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The mean rises by \\$49,000 for each person. The one in the middle earns what they did before.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "find-median",
+          "type": "numeric",
+          "skills": ["social-studies.economics.index-numbers"],
+          "prompt": "Seven homes sell for 210, 230, 240, 260, 300, 340 and 1,200 thousand dollars. What is the median, in thousand dollars?",
+          "answer": 260,
+          "unit": "thousand dollars",
+          "hints": [
+            {
+              "text": "Which one stands in the middle?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Three are lower, and three are higher.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 397.14,
+              "feedback": "This is the mean."
+            },
+            {
+              "answer": 397,
+              "feedback": "This is the mean."
+            },
+            {
+              "answer": 705,
+              "feedback": "This is the middle between the lowest and the highest."
+            }
+          ]
+        },
+        {
+          "id": "fair-average",
+          "type": "choice",
+          "skills": ["social-studies.economics.index-numbers"],
+          "prompt": "A city wants to know how much money a tax of 1% on all incomes would bring. Which average does it need, together with the number of people?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the mean, as it gives back the sum"
+            },
+            {
+              "id": "b",
+              "text": "the median, because it is fairer",
+              "feedback": "Multiply the median by the number of people. Do you get the sum?"
+            },
+            {
+              "id": "c",
+              "text": "either one, because both are averages",
+              "feedback": "Only one of them, times the people, gives the sum."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which average, times the number of people, gives all income?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Neither average is better in itself. It depends on the question.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Before and after is not enough”. Now you know what changed. But what made it change?"
+    }
+  ]
+}

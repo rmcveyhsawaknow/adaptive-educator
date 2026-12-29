@@ -1,0 +1,292 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "pressure-tells-temperature",
+  "title": "Pressure tells temperature",
+  "summary": "Use a gauge, a chart and a thermometer to find the superheat.",
+  "skills": ["practical.climate-systems.cycle-readings"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One number is not enough",
+      "body": "Two technicians stand at the same unit. The low side shows 120 psi. “Looks fine,” says one of them. The other one asks: “How warm is the pipe?” She needs one more number before she says anything. Why?"
+    },
+    {
+      "id": "simulation",
+      "type": "text",
+      "title": "Before you start",
+      "body": "This course prepares you for an apprenticeship or a technical program. It does not give you a license or a certificate. This simulation teaches ideas, steps and safety. It does not replace hands-on training with a qualified teacher.\n\n**On a real unit, only a certified technician may connect gauges or open the system.** A registered apprentice may do it with a certified technician close by, all the time. Many states also ask for a license.\n\nThe course leaves out furnaces that burn gas or oil. They have dangers of their own, such as poisonous gas in the air.",
+      "sources": ["bls", "epa-cert", "cfr-tech"]
+    },
+    {
+      "id": "look-boil",
+      "type": "scene",
+      "title": "Where it boils",
+      "cue": "show",
+      "target": "cooling-loop",
+      "model": "cooling-loop",
+      "view": "cutaway",
+      "step": "absorb",
+      "body": "You know this loop. In the cold coil, the refrigerant boils at low pressure and takes heat from the air. In the first part of the coil, liquid and gas are mixed. At the end, there should be only gas.",
+      "sources": ["psu"]
+    },
+    {
+      "id": "chart-read",
+      "type": "image",
+      "title": "A gauge is a thermometer",
+      "image": {
+        "src": "media/chart.svg",
+        "alt": "Chart for R-410A. 85 psi: 24 °F. 100: 32. 120: 41. 140: 49. 260: 87. 320: 100. 340: 105. 390: 115."
+      },
+      "body": "As long as liquid and gas are together, pressure and temperature belong together. This is the **saturation temperature**. So a pressure gauge is also a thermometer for the inside of the coil.\n\nEach refrigerant has its own chart. This one is for R-410A, which is in many units from before 2025. The numbers are rounded. At 120 psi, it boils at 41 °F.",
+      "sources": ["pt", "pt-high", "doe-a2l"]
+    },
+    {
+      "id": "superheat",
+      "type": "image",
+      "title": "Warmer than the chart",
+      "image": {
+        "src": "media/probes.svg",
+        "alt": "Loop at 120 psi low, 340 psi high. Place 1: pipe from the coil indoors to the compressor, 53 °F. Place 2: pipe from the coil outdoors to the valve."
+      },
+      "body": "When the last drop has boiled, the gas can get warmer than the chart says. How many degrees warmer is called **superheat**. Clamp a thermometer to pipe 1, and subtract:\n\n*superheat = temperature of pipe 1 − saturation temperature of the low side*\n\nSuperheat is proof that no liquid is left. Liquid that reaches the compressor can destroy it. Often 10 to 15 degrees are right, but the manual of the unit has the last word. Let the unit run for at least 10 minutes before you read.",
+      "sources": ["ferguson", "nci"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The low side is at 120 psi, and pipe 1 is at 53 °F. How large is the superheat? What does it tell you?",
+      "work": [
+        "The chart says: at 120 psi, R-410A boils at 41 °F.",
+        "53 − 41 = 12 degrees.",
+        "12 lies between 10 and 15."
+      ],
+      "answer": "The superheat is 12 °F. Only gas goes to the compressor, and the coil is well filled.",
+      "sources": ["pt", "ferguson"]
+    },
+    {
+      "id": "try-superheat",
+      "type": "check",
+      "title": "Work it out",
+      "item": {
+        "id": "superheat-100",
+        "type": "numeric",
+        "skills": ["practical.climate-systems.cycle-readings"],
+        "prompt": "The low side is at 100 psi, and pipe 1 is at 56 °F. How large is the superheat, in °F?",
+        "image": {
+          "src": "media/chart.svg",
+          "alt": "Chart for R-410A. 85 psi: 24 °F. 100: 32. 120: 41. 140: 49. 260: 87. 320: 100. 340: 105. 390: 115."
+        },
+        "answer": 24,
+        "unit": "°F",
+        "hints": [
+          {
+            "text": "Find 100 psi in the chart. Then subtract.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "At 100 psi, it boils at 32 °F. 56 − 32 = 24. This is high: the last drop boils too early, and a part of the coil has nothing to do.",
+        "difficulty": 2.9,
+        "sources": ["pt"],
+        "mistakes": [
+          {
+            "answer": 44,
+            "feedback": "You subtracted a temperature from a pressure. Use the chart first."
+          },
+          {
+            "answer": 15,
+            "feedback": "This is for 120 psi. Look at the row for 100 psi."
+          },
+          {
+            "answer": -24,
+            "feedback": "The pipe is warmer than the chart says. Turn it around."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "chart-low",
+          "type": "choice",
+          "skills": ["practical.climate-systems.cycle-readings"],
+          "prompt": "The coil holds liquid and gas at 140 psi. How cold is it inside?",
+          "image": {
+            "src": "media/chart.svg",
+            "alt": "Chart for R-410A. 85 psi: 24 °F. 100: 32. 120: 41. 140: 49. 260: 87. 320: 100. 340: 105. 390: 115."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "24 °F",
+              "feedback": "This belongs to 85 psi."
+            },
+            {
+              "id": "b",
+              "text": "It depends on the air in the room.",
+              "feedback": "The room changes the pressure. Then the chart gives the temperature."
+            },
+            {
+              "id": "c",
+              "text": "49 °F"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Find 140 psi on the low side.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Liquid and gas are together, so the chart is right: 49 °F at 140 psi.",
+          "difficulty": 2.4,
+          "sources": ["pt"]
+        },
+        {
+          "id": "zero-heat",
+          "type": "choice",
+          "skills": ["practical.climate-systems.cycle-readings"],
+          "prompt": "The low side is at 120 psi, and pipe 1 is at 41 °F. What should worry you?",
+          "image": {
+            "src": "media/chart.svg",
+            "alt": "Chart for R-410A. 85 psi: 24 °F. 100: 32. 120: 41. 140: 49. 260: 87. 320: 100. 340: 105. 390: 115."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Liquid may be on its way to the compressor."
+            },
+            {
+              "id": "b",
+              "text": "The coil has too little refrigerant.",
+              "feedback": "Then the gas would be much warmer than the chart says."
+            },
+            {
+              "id": "c",
+              "text": "Nothing. The pipe is just as cold as the coil.",
+              "feedback": "This is the problem."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How large is the superheat?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The superheat is 0. The pipe is just at the boiling point, so there may be drops in the gas. A compressor cannot squeeze a liquid.",
+          "difficulty": 3.4,
+          "sources": ["ferguson", "achr-pillars"]
+        }
+      ]
+    },
+    {
+      "id": "try-gauge",
+      "type": "check",
+      "title": "Trust your numbers",
+      "item": {
+        "id": "wrong-chart",
+        "type": "choice",
+        "skills": ["practical.climate-systems.cycle-readings"],
+        "prompt": "The label says R-32. The technician only has the chart for R-410A with her. What does she do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "She uses it, because pressure is pressure.",
+            "feedback": "Each refrigerant boils at another temperature."
+          },
+          {
+            "id": "b",
+            "text": "She gets the chart for R-32."
+          },
+          {
+            "id": "c",
+            "text": "She adds ten degrees to each number.",
+            "feedback": "There is no such rule."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does the chart belong to?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The chart is different for each refrigerant. So read the label of the unit first.",
+        "difficulty": 2.9,
+        "sources": ["ferguson"]
+      },
+      "others": [
+        {
+          "id": "settle",
+          "type": "choice",
+          "skills": ["practical.climate-systems.cycle-readings"],
+          "prompt": "The unit started one minute ago. You read a superheat of 30 °F. What is the best next step?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Add refrigerant, because 30 is too high.",
+              "feedback": "The numbers still move."
+            },
+            {
+              "id": "b",
+              "text": "Write down 30, and go home.",
+              "feedback": "You don’t know yet if this number stays."
+            },
+            {
+              "id": "c",
+              "text": "Wait, and read again later."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What has to settle first?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Pressures and temperatures need time to settle. Let the unit run for at least 10 minutes.",
+          "difficulty": 2.4,
+          "sources": ["ferguson", "nci"]
+        },
+        {
+          "id": "loose-clamp",
+          "type": "choice",
+          "skills": ["practical.climate-systems.cycle-readings"],
+          "prompt": "The clamp of the thermometer sits loose on pipe 1, in hot air. What does this do to your result?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The superheat looks larger than it is."
+            },
+            {
+              "id": "b",
+              "text": "The superheat looks smaller than it is.",
+              "feedback": "Hot air makes the reading higher."
+            },
+            {
+              "id": "c",
+              "text": "It changes nothing, because the pressure is right.",
+              "feedback": "You need both numbers."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is the reading too high or too low?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The thermometer also feels the hot air, and shows too much. So the difference gets too large. You might think that refrigerant is missing.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Two small numbers”, you add a second difference. Together they point to the fault."
+    }
+  ]
+}

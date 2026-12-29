@@ -26,6 +26,14 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      # A link named node_modules once came in this way. It broke every copy that merged it, but not these checks.
+      - name: Refuse files that .gitignore leaves out
+        run: |
+          files=$(git ls-files --cached --ignored --exclude-standard)
+          if [ -n "$files" ]; then
+            echo "::error::These files are in the repository but .gitignore leaves them out. Remove each with git rm --cached: ${files//$'\n'/, }"
+            exit 1
+          fi
       - run: npm ci
       - run: npm run check
       - run: npm run content:check

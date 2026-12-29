@@ -1,0 +1,158 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-storm-in-the-rain-garden",
+  "minutes": 9,
+  "title": "A storm in the rain garden",
+  "summary": "Follow a storm through a rain garden, and check if the garden does its job.",
+  "place": {
+    "bay": "discovery-table"
+  },
+  "sources": ["epa-garden", "wsu-garden", "vt-garden"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.earth.human-impact", "science.earth.water-cycle"],
+  "difficulty": 1.1,
+  "goal": "You have a large model of a rain garden. It has its own stand. The number line lies on the work table. Work from 1 to 3.\n\n1. Cut the garden open. Go through the steps until the hollow is as full as it gets. Look closely at the part that makes the water slow down before it gets to the plants.\n2. In another garden, the pool is 24 centimeters deep after a storm. It sinks 1.5 centimeters each hour. After how many hours is the pool gone? Set the number on the number line. Is that soon enough? It should be gone within 48 hours.\n3. Go on until the rain is over and the pool sinks in. Look closely at the layer that keeps the soil damp in dry weeks. Then go on until the garden is ready for the next storm.",
+  "materials": [
+    {
+      "id": "garden",
+      "name": "Rain garden",
+      "equipment": "study-model",
+      "model": "rain-garden"
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 48,
+        "step": 1,
+        "start": 0,
+        "label-every": 6
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "fill-stage",
+      "title": "The storm",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-garden",
+          "instruction": "Set the view to cut open.",
+          "action": "set",
+          "target": "garden",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the garden.",
+          "feedback": "The garden is still closed. Set the view to cut open."
+        },
+        {
+          "id": "stop-full",
+          "instruction": "Go through the steps. Stop when the hollow is as full as it gets.",
+          "action": "set",
+          "target": "garden",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 2
+          },
+          "hint": "It still rains, and the water is high.",
+          "feedback": "The water does not stand at its highest here. Try another step."
+        },
+        {
+          "id": "find-stones",
+          "instruction": "Look closely at the part that makes the water slow down before it gets to the plants.",
+          "action": "inspect",
+          "target": "garden-stones",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The water runs over it on its way from the pipe.",
+          "feedback": "That is another part. What lies between the pipe and the hollow?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "time-stage",
+      "title": "How long does the pool stay?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "how-long",
+          "instruction": "The pool is 24 centimeters deep. It sinks 1.5 centimeters each hour. After how many hours is it gone? Set the number on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 16
+          },
+          "hint": "How many times does 1.5 go into 24?",
+          "feedback": "Divide the depth by how far the water sinks in one hour."
+        }
+      ]
+    },
+    {
+      "id": "sink-stage",
+      "title": "After the storm",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "stop-sink",
+          "instruction": "16 hours is soon enough. Go on until the rain is over and the pool sinks in.",
+          "action": "set",
+          "target": "garden",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "It is the next step.",
+          "feedback": "Look for the step without rain, in which there is still a pool."
+        },
+        {
+          "id": "find-mulch",
+          "instruction": "Look closely at the layer that keeps the soil damp in dry weeks.",
+          "action": "inspect",
+          "target": "garden-mulch",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It lies on top of the soil.",
+          "feedback": "That is another part. Which layer covers the soil like a blanket?",
+          "find": true
+        },
+        {
+          "id": "go-dry",
+          "instruction": "Go on until the garden is ready for the next storm.",
+          "action": "set",
+          "target": "garden",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "The pool must be gone.",
+          "feedback": "The garden is not ready here. Go on until the pool is gone."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 9,
+    "passScore": 0.7
+  }
+}
