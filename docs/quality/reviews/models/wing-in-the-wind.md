@@ -1,6 +1,6 @@
 # Review of the study model A wing in the wind tunnel
 
-- Verdict: changes needed
+- Verdict: passed
 - Fingerprint: 5a1dc9447520e8c0
 - Reviewed: 2026-12-29
 - Reviewer: a second agent that did not make the model, for the course of #659
@@ -13,7 +13,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - [x] The text of every step matches its source, and the picture shows what the text says
 - [x] Every fact, number, setting and reading was checked. There are no settings or readings
 - [x] Every quote is on its page, word for word, as far as a reader that gives extracts can show
-- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. No photo or drawing could be opened, only text
+- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. The owner was shown pictures of the model, whole and cut open, with links to the pictures named below, and answered on 2026-12-29 that they match. The agents compared written descriptions only.
 - [x] Each part moves the right way, and in the right order. From the script, its tests and still pictures
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see
@@ -23,6 +23,8 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 | Picture or drawing                                                                                                                                   | What was compared                   |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| [Photo of air around a wing in a tunnel](https://commons.wikimedia.org/wiki/File:Airstreams_around_an_airfoil_in_a_wind_tunnel.jpg), by the owner    | Shape and place of the parts        |
+| [Drawing of a wing in a tunnel](https://commons.wikimedia.org/wiki/File:Airfoil_in_a_wind_tunnel.svg), by the owner                                  | Shape and place of the parts        |
 | [Wind Tunnel Testing, NASA](https://www.nasa.gov/aeronautics/aeronautics-stem/bga/wind-tunnel-testing/), text only                                   | The balance and the smoke           |
 | [Effects of Inclination on Lift, NASA](https://www.nasa.gov/aeronautics/aeronautics-stem/bga/effects-of-inclination-on-lift-interactive/), text only | Lift, angle and where the air parts |
 
@@ -40,6 +42,6 @@ The last edits, one quote and one sentence, were made to the reviewer's wording 
 
 ## Not checked
 
-- A photo or a drawing of a real model of this kind on its balance. A person who can open one should compare it.
+- No agent has opened the pictures. That comparison is the owner's alone.
 - The model in motion.
 - A look by a person who works at a wind tunnel.

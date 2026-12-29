@@ -1,6 +1,6 @@
 # Review of the study model Centrifugal pump
 
-- Verdict: changes needed
+- Verdict: passed
 - Fingerprint: 68954cfe482127ef
 - Reviewed: 2026-12-29
 - Reviewer: a second agent that did not make the model, for the course of #658
@@ -13,7 +13,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - [x] The text of every step matches its source, and the picture shows what the text says. The gap at the wear ring is too narrow to see, and `simplifies` says so
 - [x] Every fact, number, setting and reading was checked
 - [x] Every quote is on its page, word for word. Through a reader that gives extracts. The quote on wearing rings was looked up later by the author, not by the reviewer
-- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. No drawing could be opened, only the text of the handbook
+- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. The owner was shown pictures of the model, whole and cut open, with links to the pictures named below, and answered on 2026-12-29 that they match. The agents compared written descriptions only.
 - [x] Each part moves the right way, and in the right order. From the script, its tests and still pictures
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see
@@ -23,6 +23,8 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 | Picture or drawing                                                                                                                                                                 | What was compared                                                     |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| [Drawing on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Centrifugal_Pump.svg), by the owner                                                                         | Shape and place of the parts                                          |
+| [Page with an exploded view](https://hardhatengineer.com/centrifugal-pump-parts/), by the owner                                                                                    | Shape and place of the parts                                          |
 | [DOE Fundamentals Handbook, Mechanical Science, module 3](https://sites.ntc.doe.gov/partners/tr/Training%20Textbooks/09-Mechanical%20Science/3-MS-Module%203-Pumps.pdf), text only | Volute, impeller, wearing rings, shaft seal, and the way of the water |
 
 ## Found and fixed
@@ -37,5 +39,5 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 ## Not checked
 
-- Any drawing or photo of a pump. A person who can open one, or a pump mechanic, should compare it.
+- No agent has opened the pictures. That comparison is the owner's alone.
 - The last wording change in `simplifies` after the second look.
