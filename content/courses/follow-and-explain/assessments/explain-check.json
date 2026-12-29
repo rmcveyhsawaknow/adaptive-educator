@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "explain-check",
-  "minutes": 16,
+  "minutes": 19,
   "title": "Follow and explain check",
-  "summary": "Twelve questions on technical words, steps, diagrams and shades of meaning.",
+  "summary": "Thirteen questions on technical words, steps, diagrams and shades of meaning. In one of them you work with a model.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -292,6 +292,69 @@
       ],
       "explanation": "The drawing shows where the parts are. Only the text says that warm water rises and cooler water sinks.",
       "difficulty": 1.85
+    },
+    {
+      "id": "check-manual",
+      "type": "task",
+      "skills": ["ela.informational.technical-diagrams"],
+      "prompt": "Find two sentences from a manual in a model, with no hints.",
+      "explanation": "The pipe with holes lies at the bottom, under the bed, and the water runs into it. A drain that lies under something is an underdrain. When the top is plugged, little water gets through. So the water above it rises.",
+      "difficulty": 1.35,
+      "points": 2,
+      "sources": ["nesc-sand", "epa-sand"],
+      "goal": "Cut the filter open. Then find two sentences from its manual in the model. “The **underdrain** gathers the water that has passed the bed.” Look closely at this part. “As the surface plugs up, the water level climbs.” Set the step in which the water stands highest.",
+      "materials": [
+        {
+          "id": "test-filter",
+          "name": "Sand filter",
+          "equipment": "study-model",
+          "model": "sand-filter"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-cut",
+              "instruction": "Cut the filter open.",
+              "action": "set",
+              "target": "test-filter",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-drain",
+              "instruction": "“The **underdrain** gathers the water that has passed the bed.” Look closely at this part.",
+              "action": "inspect",
+              "target": "test-filter-drain",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which part lies under the sand and takes the water in?"
+            },
+            {
+              "id": "t-climb",
+              "instruction": "“As the surface plugs up, the water level climbs.” Set the step in which the water stands highest.",
+              "action": "set",
+              "target": "test-filter",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "Compare how high the water stands in each step."
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-strongest",
