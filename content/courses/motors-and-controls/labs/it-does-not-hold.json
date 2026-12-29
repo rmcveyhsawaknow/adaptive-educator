@@ -8,7 +8,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["practical.motor-control.starters-and-sensors", "practical.motor-control.control-diagram"],
   "difficulty": 2.9,
-  "goal": "*The report:* “The new conveyor stops as soon as I let go of the button.” It was wired yesterday, in a hurry.\n\n1. *Try it*, and see for yourself.\n2. *Think.* Use the large model of a starter on its own stand. Find the part that should hold the motor on.\n3. *Lock it out*, and prove that it is dead.\n4. *Wire it right.* The holding contact belongs across the start button. Also check the dial of the overload relay. The plate of the motor says 7.6 A, and the dial of this relay shows plate amps.\n5. *Prove it.* Start it, let go, and measure the current. With this belt, a good motor takes about 6.4 A. Last, see that Stop stops it.\n\n*Here it is simpler than in life.* The test points are in the door, and one lock stands for all energy. In life, you also tell everybody before you stop it and before you start it, and see that all are clear. Only a qualified person tests for voltage and works on the wires.",
+  "goal": "*The report:* “The new conveyor stops as soon as I let go of the button.” It was wired yesterday, in a hurry.\n\n1. *Try it*, and see for yourself.\n2. *Think.* Use the large model of a starter on its own stand. Find the part that should hold the motor on.\n3. *Lock it out*, and prove that it is dead: power, lock, start button, meter. Try the meter before and after.\n4. *Wire it right.* The holding contact belongs across the start button. Also check the dial of the overload relay. The plate of the motor says 7.6 A, and the dial of this relay shows plate amps.\n5. *Prove it.* Start it, let go, and measure the current. With this belt, a good motor takes about 6.4 A. Last, see that Stop stops it.\n\n*Here it is simpler than in life.* The test points are in the door, and one lock stands for all energy. In life, you also tell everybody before you stop it and before you start it, and see that all are clear. Only a qualified person tests for voltage and works on the wires.",
   "materials": [
     {
       "id": "conveyor",
@@ -166,19 +166,6 @@
           },
           "hint": "With the power off and locked, you test it like this.",
           "feedback": "The switch has to be off and locked first."
-        },
-        {
-          "id": "still",
-          "instruction": "Look closely: did anything move?",
-          "action": "inspect",
-          "target": "conveyor",
-          "check": {
-            "type": "equals",
-            "property": "tried",
-            "value": true
-          },
-          "hint": "Look at the conveyor.",
-          "feedback": "Press the start button first."
         },
         {
           "id": "meter-works",
@@ -417,7 +404,7 @@
       "teaching": "Perhaps you switched off the wrong machine. Press start before you reach in. If nothing moves, you know that it is the right one.",
       "rule": {
         "type": "require-before",
-        "step": "still",
+        "step": "try",
         "before": "wires"
       },
       "sources": ["cfr-147a"]
@@ -427,7 +414,11 @@
       "name": "Reaching in without trying the start button",
       "severity": "danger",
       "teaching": "Perhaps you switched off the wrong machine. Press start before you reach in. If nothing moves, you know that it is the right one.",
-      "rule": { "type": "require-before", "step": "still", "before": "dial" },
+      "rule": {
+        "type": "require-before",
+        "step": "try",
+        "before": "dial"
+      },
       "sources": ["cfr-147a"]
     },
     {

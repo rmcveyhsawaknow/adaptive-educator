@@ -1654,3 +1654,116 @@ describe('a house with an alarm, a furnace and a duct', () => {
     }
   })
 })
+
+describe('what was still untrue or unnoticed (#1294)', () => {
+  const lines = [
+    ['motors-and-controls', 'it-does-not-hold', '', 'wires'],
+    ['motors-and-controls', 'check-contact-task', 't-', 't-change'],
+    ['maintenance-step-by-step', 'conveyor-four', '', 'change'],
+    ['maintenance-step-by-step', 'check-bearing-task', 't-', 't-change'],
+  ] as const
+
+  it.each(lines)(
+    'believes in %s, %s that the start button was pressed',
+    async (course, id, prefix, work) => {
+      const { session, task, steps, attempt } = await start(course, id)
+      if (task) session.leave()
+      // Every look that nobody asks for by name is left out.
+      for (const step of steps.slice(0, steps.findIndex((step) => step.id === work) + 1))
+        if (step.id !== `${prefix}safe` && step.id !== `${prefix}look-in`) attempt(step.id)
+      expect((task ?? session).alarm).toBeFalsy()
+    },
+  )
+
+  it.each(lines)('stops in %s, %s when nobody pressed it', async (course, id, prefix, work) => {
+    const { session, task, steps, attempt } = await start(course, id)
+    if (task) session.leave()
+    for (const step of steps.slice(0, steps.findIndex((step) => step.id === work) + 1))
+      if (step.id !== `${prefix}try`) attempt(step.id)
+    expect((task ?? session).alarm?.name).toBe('Reaching in without trying the start button')
+  })
+
+  it('does not count a press from before the power was on again', async () => {
+    const { session, task, to, act, redo, attempt } = await start(
+      'motors-and-controls',
+      'check-contact-task',
+    )
+    to('t-open')
+    session.leave()
+    act('lock', 'pick-up')
+    act('conveyor', 'set', 'disconnect', 'on')
+    act('conveyor', 'set', 'disconnect', 'off')
+    redo('t-lock')
+    attempt('t-open')
+    attempt('t-change')
+    expect(task!.dangers).toContain('not-tried-1')
+  })
+
+  it('asks for the detector before the breaker opens', async () => {
+    const { session, task, to, act } = await start('line-work-and-substations', 'check-line-task')
+    to('t-live')
+    session.leave()
+    act('line', 'set', 'breaker', 'open')
+    expect(task!.alarm?.name).toBe('Trusting a detector that you did not try')
+    expect(task!.dangers).toEqual([])
+  })
+
+  it('asks for the lock before the test, in both rounds', async () => {
+    const first = await start(...PANEL)
+    first.to('t-lock')
+    first.session.leave()
+    first.attempt('t-meter')
+    first.attempt('t-dead')
+    expect(first.task!.alarm?.name).toBe('Testing the board without your lock on the breaker')
+
+    const second = await start(...PANEL)
+    second.to('t-lock-two')
+    second.session.leave()
+    second.attempt('t-meter-two')
+    second.attempt('t-dead-two')
+    expect(second.task!.alarm?.name).toBe('Testing the board without your lock on the breaker')
+  })
+
+  it('asks for a new pressure test after a change', async () => {
+    const cut = await start('pipes-and-water-systems', 'a-line-for-the-preventer')
+    cut.to('found-fall')
+    cut.act('street-piece', 'disconnect')
+    cut.redo('join-street')
+    for (const id of ['found-fall', 'set-fall', 'check-fall']) cut.attempt(id)
+    expect(cut.session.result).toBeFalsy()
+    expect(cut.session.isDone('read-gauge')).toBe(false)
+  })
+
+  it.each([
+    ['driver', 40],
+    ['driven', 8],
+    ['between', 'none'],
+  ])('notices the first gear set with another %s at the end', async (property, value) => {
+    const { session, world, to, act, attempt, last } = await start(
+      'gears-and-machines',
+      'gears-for-a-hoist',
+    )
+    to(last)
+    if (typeof value === 'number') world.set('gears', property, value)
+    else act('gears', 'set', property, value)
+    attempt(last)
+    expect(session.isDone(last)).toBe(true)
+    expect(session.result).toBeFalsy()
+  })
+
+  it('says where the hammer belongs', async () => {
+    const { session, task, to, attempt, free, world } = await start('measure-and-build', 'nail-a-joint')
+    to('drive-nails')
+    session.leave()
+    free()
+    world.perform('pick-up:hammer-tool')
+    world.pointAt('test-side')
+    const hit = world.actionsFor('test-side').find(({ deed }) => deed.action === 'use')!
+    world.perform(hit.id)
+    expect(task!.alarm?.name).toBe('Using the hammer on the wrong board')
+    task!.goOn()
+    attempt('drive-nails')
+    expect(task!.dangers).toEqual([])
+    expect(task!.passed).toContain('drive-nails')
+  })
+})
