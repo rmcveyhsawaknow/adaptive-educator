@@ -322,7 +322,8 @@
             "value": "open"
           },
           "hint": "What was done last comes off first.",
-          "feedback": "The line is still joined to the ground."
+          "feedback": "The line is still joined to the ground.",
+          "stays": true
         },
         {
           "id": "unlock",
@@ -335,7 +336,8 @@
             "value": "off"
           },
           "hint": "The ground is off, so now you may.",
-          "feedback": "The tags are still on."
+          "feedback": "The tags are still on.",
+          "stays": true
         },
         {
           "id": "close-isolators",
@@ -348,7 +350,8 @@
             "value": "closed"
           },
           "hint": "They close before the breaker, without a current.",
-          "feedback": "The gap is still there."
+          "feedback": "The gap is still there.",
+          "stays": true
         },
         {
           "id": "close-breaker",
@@ -361,7 +364,8 @@
             "value": "closed"
           },
           "hint": "It comes last.",
-          "feedback": "The breaker is still open."
+          "feedback": "The breaker is still open.",
+          "stays": true
         },
         {
           "id": "again",
@@ -507,6 +511,22 @@
         "before": "open-breaker"
       },
       "sources": ["cfr-960"]
+    },
+    {
+      "id": "people-first",
+      "name": "Taking off the ground before all are clear",
+      "severity": "danger",
+      "teaching": "The way back starts with people. As long as somebody is at work on the line, the ground protects them. See that all are clear before you open it.",
+      "rule": { "type": "require-before", "step": "people", "before": "unground", "exact": true },
+      "sources": ["cfr-961"]
+    },
+    {
+      "id": "people-first-2",
+      "name": "Taking off your lock before all are clear",
+      "severity": "danger",
+      "teaching": "Your lock and tag keep the line off for the people at work on it. See that all are clear before you take them off.",
+      "rule": { "type": "require-before", "step": "people", "before": "unlock", "exact": true },
+      "sources": ["cfr-961"]
     }
   ],
   "rubric": {

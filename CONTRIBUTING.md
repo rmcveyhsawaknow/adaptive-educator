@@ -30,6 +30,7 @@ To apply or update it, the owner opens Settings, Rules, Rulesets, New ruleset, I
 - Target `develop`, and name the issue with `Closes #<issue>`. A workflow closes the issue when the pull request merges, because GitHub only does that by itself for the default branch.
 - Run `npm run check`, `npm run content:check`, `npm test`, `npm run build`, `npm run check:hosts` and `npm run e2e` before asking for review. CI runs the same.
 - One issue per pull request.
+- Merge into `develop` with `npm run merge -- <number>`, not with the button. Two pull requests can each pass their checks and still break `develop` together, for example when both add the same skill. The command tries the branch with the newest `develop` first and merges only if that works. It takes about 15 seconds and refuses a pull request whose checks have not all passed. `npm run merge -- <number> --try` does the same without merging.
 
 ## Privacy
 

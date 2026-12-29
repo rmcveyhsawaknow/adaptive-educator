@@ -1,0 +1,330 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "look-but-do-not-turn",
+  "title": "Look, but do not turn",
+  "summary": "Know what you may look at on a gas pipe, and who may open it.",
+  "skills": ["practical.heating.gas-limits"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-out",
+        "type": "choice",
+        "skills": ["practical.heating.carbon-monoxide"],
+        "prompt": "The CO alarm sounds. What is the first thing to do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Open the furnace.",
+            "feedback": "You would stay in the gas."
+          },
+          {
+            "id": "b",
+            "text": "Open all windows.",
+            "feedback": "You would stay in the gas."
+          },
+          {
+            "id": "c",
+            "text": "Go outside."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where is the air good?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Everybody goes out first.",
+        "difficulty": 1.2,
+        "sources": ["co-questions"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Eyes only",
+      "body": "Mia learns with a heating technician. On her first day she sees a small gas valve with a loose label. She reaches out to straighten it. “Stop,” says her boss. “Eyes only. You may look at all of it. You may turn nothing.”"
+    },
+    {
+      "id": "two-gases",
+      "type": "text",
+      "title": "Two gases, two dangers",
+      "body": "Two gases are easy to mix up:\n\n| | Natural gas | Carbon monoxide |\n| --- | --- | --- |\n| Where | in the pipe | in bad fumes |\n| Smell | like rotten eggs | none |\n| Danger | fire and explosion | poison |\n\nNatural gas has no smell of its own. The gas company *adds* one, so that people notice a leak.",
+      "sources": ["meter", "co-questions", "smell"]
+    },
+    {
+      "id": "smell",
+      "type": "text",
+      "title": "Smell it, and leave",
+      "body": "You smell gas. Then:\n\n- *Leave at once*, and take everybody with you.\n- Touch *no switch*, no doorbell, no thermostat. A spark can light the gas.\n- No flame, no phone, no car near the smell.\n- Call the gas company or 911 from a place far away.\n- Do not look for the leak.\n\nSomebody shut the gas off? Never turn it on again yourself.",
+      "sources": ["smell", "meter"]
+    },
+    {
+      "id": "handle",
+      "type": "image",
+      "title": "What the handle says",
+      "image": {
+        "src": "media/handle.svg",
+        "alt": "Two gas pipes, each with a valve and a red handle. A: the handle lies along the pipe. B: the handle stands across the pipe."
+      },
+      "body": "Near each machine that burns gas, there is a **shutoff valve**. On many of them, the handle tells you how it stands:\n\n- Along the pipe (A): *open*.\n- Across the pipe (B): *closed*.\n\nIt is good to know this, so that you can tell a technician or a firefighter. If you are not sure, do not guess. Ask.",
+      "sources": ["valve", "valve-utility"]
+    },
+    {
+      "id": "look",
+      "type": "text",
+      "title": "Your side of the line",
+      "body": "So what may you do as a learner?\n\n| You may | You leave it alone |\n| --- | --- |\n| look at the pipe, the vent and the flame | any joint in the gas pipe |\n| read the label and the handle | the gas valve and the burners |\n| change the air filter, with the power off | switches that keep the furnace off |\n| test the CO alarm | the heat exchanger |\n\nOn a job, your boss tells you more. Until then, this is your line.",
+      "sources": ["meter", "start"]
+    },
+    {
+      "id": "owner",
+      "type": "text",
+      "title": "Whose pipe is it?",
+      "body": "In Wisconsin, the pipes up to the meter belong to the gas company, and the meter does, too. The pipes *behind* the meter are the job of the people in the house. This does not mean that they repair them. The safe way is to call a qualified person. Other places may have other rules.",
+      "sources": ["meter"]
+    },
+    {
+      "id": "who",
+      "type": "text",
+      "title": "Who may open it",
+      "body": "Who may work on gas? This depends on the place.\n\n- In many parts of the US, work on a gas line needs a *permit*. Who needs a license differs from state to state.\n- In Great Britain, anybody who is paid for work on gas in a home must be on the *Gas Safe Register*. They carry a card, and you may ask to see it.",
+      "sources": ["valve", "britain"]
+    },
+    {
+      "id": "trade",
+      "type": "text",
+      "title": "How people get in",
+      "body": "How do people get in? In Texas, you can register as a heating and cooling technician from the age of 16. You need no test for this, but you work under a licensed contractor. Until you are 18, a supervisor is with you at all times. The state also looks for a criminal record. After a training program, or after 24 months of work, you can take a test and become a *certified* technician. You have to be 18.\n\nOther states have other rules. Many people start as an **apprentice**. In Oregon, for example, you have to be 18 for this. Apprentices earn money while they learn.",
+      "sources": ["texas", "apprentice"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A furnace does not start. Beside it, the handle of the gas valve stands across the pipe. A note says: “Shut off by the gas company, March 3.” The house is cold. What may you do?",
+      "work": [
+        "Across the pipe means closed.",
+        "The gas company closed it for a reason. You do not know if the reason is gone.",
+        "So nobody in the house turns it."
+      ],
+      "answer": "Read the note, leave the handle alone, and call the gas company.",
+      "sources": ["valve", "smell"]
+    },
+    {
+      "id": "try-gas",
+      "type": "check",
+      "title": "It smells of gas",
+      "item": {
+        "id": "light-switch",
+        "type": "choice",
+        "skills": ["practical.heating.gas-limits"],
+        "prompt": "You come home in the dark, and it smells like rotten eggs. What do you do with the light?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Leave the switch as it is."
+          },
+          {
+            "id": "b",
+            "text": "Switch it on, to see better.",
+            "feedback": "A spark in the switch can light the gas."
+          },
+          {
+            "id": "c",
+            "text": "Switch it off again quickly.",
+            "feedback": "Each touch can make a spark."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What can happen inside a switch?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Go out without touching anything, and call from far away.",
+        "difficulty": 1.7,
+        "sources": ["smell"]
+      },
+      "others": [
+        {
+          "id": "eggs",
+          "type": "choice",
+          "skills": ["practical.heating.gas-limits"],
+          "prompt": "Why does natural gas smell like rotten eggs?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is old gas.",
+              "feedback": "Its age does not matter."
+            },
+            {
+              "id": "b",
+              "text": "The smell is added on purpose."
+            },
+            {
+              "id": "c",
+              "text": "It has CO in it.",
+              "feedback": "CO has no smell."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who wants you to notice it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Without it, nobody would notice a leak.",
+          "difficulty": 1.2,
+          "sources": ["meter"]
+        },
+        {
+          "id": "phone-where",
+          "type": "choice",
+          "skills": ["practical.heating.gas-limits"],
+          "prompt": "You smell gas in the kitchen. Your phone is in your pocket. Where do you call from?",
+          "options": [
+            {
+              "id": "a",
+              "text": "from the kitchen, so that you can describe the smell",
+              "feedback": "A phone near the gas can be a danger."
+            },
+            {
+              "id": "b",
+              "text": "from the basement, next to the meter",
+              "feedback": "Gas may be there as well."
+            },
+            {
+              "id": "c",
+              "text": "from outside, far from the house"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where is there no gas?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "First you leave. Then you call.",
+          "difficulty": 2.2,
+          "sources": ["meter"]
+        }
+      ]
+    },
+    {
+      "id": "try-line",
+      "type": "check",
+      "title": "Which side of the line?",
+      "item": {
+        "id": "filter-ok",
+        "type": "choice",
+        "skills": ["practical.heating.gas-limits"],
+        "prompt": "Which job at a gas furnace is on your side of the line?",
+        "options": [
+          {
+            "id": "a",
+            "text": "cleaning the burners",
+            "feedback": "They belong to the gas side."
+          },
+          {
+            "id": "b",
+            "text": "a new air filter"
+          },
+          {
+            "id": "c",
+            "text": "a new gas valve",
+            "feedback": "It belongs to the gas side."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which part never touches gas?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The filter sits in the air of the house. The power is off while you change it.",
+        "difficulty": 1.2,
+        "sources": ["start"]
+      },
+      "others": [
+        {
+          "id": "handle-across",
+          "type": "choice",
+          "skills": ["practical.heating.gas-limits"],
+          "prompt": "A shutoff valve has a lever as its handle. The lever stands across the pipe. What do you know?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is closed."
+            },
+            {
+              "id": "b",
+              "text": "It is open.",
+              "feedback": "Then it would lie along the pipe."
+            },
+            {
+              "id": "c",
+              "text": "It is broken.",
+              "feedback": "The position alone does not say this."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Would gas like to go through a handle that blocks the way?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Along the pipe is open. Across is closed.",
+          "difficulty": 1.7,
+          "sources": ["valve"]
+        },
+        {
+          "id": "uncle",
+          "type": "choice",
+          "skills": ["practical.heating.gas-limits"],
+          "prompt": "Your uncle is good with tools. He wants to move a gas pipe in his house, to save money. What is the best answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Do it, but check it with a match.”",
+              "feedback": "A flame can light the gas."
+            },
+            {
+              "id": "b",
+              "text": "“Do it on a day with little wind.”",
+              "feedback": "The wind does not make it safe."
+            },
+            {
+              "id": "c",
+              "text": "“Ask who may do it here.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who decides about such work?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Gas work often needs a permit, and in many places a license.",
+          "difficulty": 2.2,
+          "sources": ["valve", "britain"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now you know the side that you leave alone. In “Warm air on its way”, you work on the other side: the ducts."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "course": "complex-vectors-matrices",
-  "fingerprint": "55d7018ed785cd2f",
+  "fingerprint": "57c0591df9241ae5",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -27,11 +27,11 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 1,
+      "rating": 3,
       "evidence": [
         {
           "place": "labs/move-a-figure-with-a-matrix#sail-look",
-          "note": "The lab is wrong. The look checks corner C only once. C can be moved after it, and the lab still passes with a wrong triangle, although the goal says that C stays at (0, 0)."
+          "note": "Fixed. Played: C moved to (5, 0) after the look opens it again at the end, and the lab passes only with C back at (0, 0)."
         },
         {
           "place": "labs/move-a-figure-with-a-matrix#a-across",
@@ -46,7 +46,7 @@
           "note": "The new model answer is right: the sum is the zero vector, and each force is the opposite of the sum of the two others."
         }
       ],
-      "improve": "Give the step sail-look `stays` and `until` for the graph “Sail”, as the course First calculus does."
+      "improve": "None needed."
     },
     {
       "question": "S2",
@@ -180,7 +180,7 @@
     },
     {
       "question": "T4",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "labs/move-a-figure-with-a-matrix#a-across",
@@ -188,14 +188,18 @@
         },
         {
           "place": "labs/move-a-figure-with-a-matrix#sail-look",
-          "note": "The look checks corner C once and then forgets it. Played at guided and independent: C moved to (−3, 5) afterwards, and the lab passed with full marks. The goal says that C stays at (0, 0)."
+          "note": "Played: C moved to (−3, 5) after the look keeps the lab open and says that something was changed. It passes only after C is back and the sail is looked at again."
         },
         {
           "place": "labs/move-a-figure-with-a-matrix#b-up",
           "note": "Corners A and B go in any order, no wrong value is answered with “Done.” any more, and each of the two changed later opens its step again."
+        },
+        {
+          "place": "labs/move-a-figure-with-a-matrix#a-across",
+          "note": "The learner works out each corner on paper and sets it. The four cards at the end are a paper task."
         }
       ],
-      "improve": "Let the look at the sail count until the end and end when the sail is changed, as the looks in the lab of the calculus course do."
+      "improve": "Let the learner change the numbers of the matrix and see what the whole sail does."
     },
     {
       "question": "T5",
@@ -246,7 +250,7 @@
         },
         {
           "place": "labs/move-a-figure-with-a-matrix#sail-look",
-          "note": "Corner C is now only looked at, because it stays at (0, 0). Four settings for A and B still practice the matrix as a move."
+          "note": "Corner C is only looked at, because it stays at (0, 0). Four settings for A and B practice the matrix as a move, and the look now counts only as long as the graph stays right."
         }
       ],
       "improve": "Move those extra items into the main steps. Add practice that draws a sum, a difference and a scaled vector on the grid, a use of the parallelogram, and a task that turns a list of data into a matrix."
@@ -729,22 +733,7 @@
       "note": "The site refused the blueprint for Algebra II (403)."
     }
   ],
-  "mistakes": [
-    {
-      "role": "subject",
-      "place": "labs/move-a-figure-with-a-matrix#sail-look",
-      "what": "The lab passes with corner C in a wrong place when it is moved after the look at the graph.",
-      "evidence": "Played in code at guided and independent: after this look, C was set to 5 across, and then all other parts were done right. The lab ends as passed with accuracy 1, and C is at (5, 0). No step sets C, so nothing looks at it again at the end. The goal says “C stays at (0, 0)”.",
-      "serious": "fix first"
-    },
-    {
-      "role": "teacher",
-      "place": "labs/move-a-figure-with-a-matrix#sail-look",
-      "what": "The lab passes with a wrong sail when corner C is moved after the look at the graph. The goal says that C stays at (0, 0).",
-      "evidence": "Played in code at guided and independent: all steps up to the last card done right, then C set to (−3, 5), then the last card. Result: passed, 100%, no word about it. The same with C moved up right after the look. The old steps for C guarded it until the end. The new look has no “stays” and no “until”.",
-      "serious": "fix first"
-    }
-  ],
+  "mistakes": [],
   "disagreements": [],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226"]
+  "issues": []
 }
