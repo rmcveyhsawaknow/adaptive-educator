@@ -1,7 +1,7 @@
 # Review of Frame a wall
 
 - Verdict: passed
-- Fingerprint: d950300a98e3bbba
+- Fingerprint: 928f09b37268ca22
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: missing for the changes of #1226
@@ -32,7 +32,6 @@ The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow
 
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No carpenter or building inspector has read the course.
-- The room says that the marks of the small frame are at 0, 24, 48 and 72 inches, and that a panel reaches from 0 to 48. But 0 is the middle of the first stud, not its edge. That needs a change in the room, [#1076](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1076).
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 
 ## Later changes
@@ -41,3 +40,4 @@ The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow
 - 2026-12-29: the safety rule `stays` of [#1119](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1119) was added. In `a-wall-for-the-shed`, the safety glasses have to be on until the end. In the lab, each worn item was taken off before each later step and put on again, and the lab could always be finished. The test has not changed. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. No safety sentence has changed, so the sign-off of the owner still holds.
 - 2026-12-29: points of [#1165](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1165) were fixed. In `a-wall-for-the-shed`, the feedback on a frame that leans or has the wrong spacing is now also right after the screws were taken out. Both were played in both orders, and the lab ends. The summary of the check gives the right number of questions. The marks of the small frame are still those named under “Not checked”. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. No safety sentence has changed, so the sign-off of the owner still holds.
 - 2026-12-29: points of [#1226](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226) were fixed. In the task `check-frame-task`, screwing the frame together when it is square and has the right spacing now decides whether the test is passed. The room keeps the drill from bare eyes, so nobody passes without glasses. The goal says so. The task was played in order, without each of its steps, and with each pair of neighboring steps swapped. The right way costs nothing. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. Safety content changed, so the owner has to sign it.
+- 2026-12-29: the rooms of the workshop changed for [#1178](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1178). The room now says that the marks count from the middle of the first stud, and the goal of `a-wall-for-the-shed` says that the first panel starts there, as if the wall went on. Both agree with the numbers of the lab and the test. This closes the point about the marks. The lab and the tasks were played in order. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. Safety content changed under #1226, so the owner has to sign it. This edit changed none.

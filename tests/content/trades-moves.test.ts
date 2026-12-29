@@ -1121,12 +1121,12 @@ describe('the step that shows the skill decides (#1226)', () => {
   })
 
   it('does not take a crooked box', async () => {
-    const { session, world, to, attempt, redo } = await start('measure-and-build', 'build-a-box')
-    to('true-up')
+    const { session, world, to, redo } = await start('measure-and-build', 'build-a-box')
+    to('check-square')
     expect(world.value('side-two', 'angle')).toBe(87)
-    attempt('check-square')
+    redo('check-square')
     expect(session.isDone('check-square')).toBe(false)
-    attempt('true-up')
+    redo('nail-side-two')
     redo('check-square')
     expect(session.result?.passed).toBe(true)
   })
