@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "bad-setting",
+  "title": "Find the one bad setting",
+  "industry": "it-software",
+  "skills": ["science.quantum.quantum-search"],
+  "scenario": "A software firm looks for the one setting that crashes its program. The settings follow no order, so each has to be tried. An ordinary computer tries one in 10 billionths of a second. Suppose a later quantum computer does one round in a thousandth of a second.",
+  "input": {
+    "ask": "How many settings are there?",
+    "options": [
+      {
+        "label": "1 million",
+        "result": 0.8,
+        "familiar": 0.005,
+        "says": "The ordinary computer is done before you notice."
+      },
+      {
+        "label": "1 billion",
+        "result": 25,
+        "familiar": 5,
+        "says": "The quantum computer is still slower."
+      },
+      {
+        "label": "1 trillion",
+        "result": 800,
+        "familiar": 5000,
+        "says": "Now the quantum computer takes the lead."
+      },
+      {
+        "label": "1,000 trillion",
+        "result": 25000,
+        "familiar": 5000000,
+        "says": "Seven hours against two months."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Time for the search",
+    "unit": "seconds",
+    "better": "less"
+  },
+  "method": {
+    "name": "Quantum search",
+    "about": "0.8 times the root of the number, and each round is slow."
+  },
+  "familiar": {
+    "name": "Try one by one",
+    "about": "Half of the settings on average, and each try is fast."
+  },
+  "leavesOut": [
+    "This works because the program works out each answer. Stored data would have to be loaded first, and this takes longer than searching them.",
+    "The ordinary computer can share the work among many chips."
+  ],
+  "numbers": "made-up"
+}

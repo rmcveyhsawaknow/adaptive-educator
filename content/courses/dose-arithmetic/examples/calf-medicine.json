@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "calf-medicine",
+  "title": "How much medicine does this calf need?",
+  "industry": "agriculture-forestry",
+  "skills": ["health.dosage.by-weight-and-time"],
+  "scenario": "A farmer gives calves the medicine that the vet has ordered. The order in this made-up case says 2 mL for each 50 kg. The calves differ a lot in size.",
+  "input": {
+    "ask": "What does the calf weigh?",
+    "options": [
+      {
+        "label": "50 kg",
+        "result": 2,
+        "familiar": 4,
+        "says": "The small calf would get twice as much as ordered."
+      },
+      {
+        "label": "75 kg",
+        "result": 3,
+        "familiar": 4,
+        "says": "One and a half times 50 kg needs one and a half times the dose."
+      },
+      {
+        "label": "100 kg",
+        "result": 4,
+        "familiar": 4,
+        "says": "This is the calf that the usual dose was made for."
+      },
+      {
+        "label": "150 kg",
+        "result": 6,
+        "familiar": 4,
+        "says": "The large calf would get too little, and might stay ill."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Medicine for one calf",
+    "unit": "mL"
+  },
+  "method": {
+    "name": "Weigh, then multiply",
+    "about": "Put the calf on the scale, and work out its own dose."
+  },
+  "familiar": {
+    "name": "One dose for all",
+    "about": "Give each calf what a calf of 100 kg would need."
+  },
+  "leavesOut": [
+    "Only the vet decides on the medicine and the dose.",
+    "After medicine, meat and milk may not be sold for a time."
+  ],
+  "numbers": "made-up"
+}

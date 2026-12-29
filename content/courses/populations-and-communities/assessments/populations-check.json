@@ -1,0 +1,572 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "populations-check",
+  "minutes": 35,
+  "title": "Show what you can do",
+  "summary": "Eighteen questions about growth, links between species, and recovery.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-rate",
+      "type": "numeric",
+      "skills": ["science.ecology.population-growth"],
+      "prompt": "A herd of 250 bison has 60 calves in a year, and 35 bison die. None come or go. What is the growth rate, in percent?",
+      "answer": 10,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "What is added, what is lost, and compared with what?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "60 − 35 = 25, and 25 ÷ 250 = 10%.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 25,
+          "feedback": "This is the number of bison. Divide by 250."
+        },
+        {
+          "answer": 0.1,
+          "feedback": "Write it in percent."
+        },
+        {
+          "answer": 24,
+          "feedback": "Some died, too."
+        },
+        {
+          "answer": 38,
+          "feedback": "Subtract the deaths."
+        }
+      ]
+    },
+    {
+      "id": "check-double",
+      "type": "numeric",
+      "skills": ["science.ecology.population-growth"],
+      "prompt": "A population grows by 1.4% a year. After about how many years has it doubled, by the rule of 70?",
+      "answer": 50,
+      "unit": "years",
+      "hints": [
+        {
+          "text": "How does the rule of 70 go?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "70 ÷ 1.4 = 50.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 98,
+          "feedback": "Divide, and do not multiply."
+        },
+        {
+          "answer": 71.4,
+          "feedback": "Use 70, and not 100, because growth builds on growth."
+        }
+      ]
+    },
+    {
+      "id": "check-logistic",
+      "type": "numeric",
+      "skills": ["science.ecology.population-growth"],
+      "prompt": "A marsh supports 600 herons. The growth rate in an empty marsh is 0.3 a year. There are 200 herons. How many are added in a year?",
+      "answer": 40,
+      "unit": "herons",
+      "hints": [
+        {
+          "text": "First find the room that is left.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Room left: 1 − 200 ÷ 600 = 2/3. And 0.3 × 200 × 2/3 = 40.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 60,
+          "feedback": "You left out the room that is left."
+        },
+        {
+          "answer": 20,
+          "feedback": "This uses the part that is full."
+        },
+        {
+          "answer": 120,
+          "feedback": "Multiply by the 200 herons, and not by 600."
+        }
+      ]
+    },
+    {
+      "id": "check-s",
+      "type": "choice",
+      "skills": ["science.ecology.population-growth"],
+      "prompt": "An S-shaped curve levels off at 900. Where is the population growing by the *most* animals a year?",
+      "options": [
+        {
+          "id": "a",
+          "text": "at the start, near 50",
+          "feedback": "There are few parents."
+        },
+        {
+          "id": "b",
+          "text": "in the middle, near 450"
+        },
+        {
+          "id": "c",
+          "text": "at the very end, near 850",
+          "feedback": "There is hardly any room left."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where is the curve steepest?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At half of K, there are many parents and still much room.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-k",
+      "type": "choice",
+      "skills": ["science.ecology.population-growth"],
+      "prompt": "What can change the carrying capacity of a lake for trout?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a drought that leaves less water"
+        },
+        {
+          "id": "b",
+          "text": "the number of trout in it today",
+          "feedback": "This changes how much room is *left*, and not the capacity."
+        },
+        {
+          "id": "c",
+          "text": "the number of trout that are caught this year",
+          "feedback": "This changes how many live there, and not how many the lake can support."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What decides how many the lake can support?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "K depends on the place: water, food, oxygen and shelter.",
+      "difficulty": 2.4,
+      "sources": ["fao-stock"]
+    },
+    {
+      "id": "check-msy",
+      "type": "numeric",
+      "skills": ["science.ecology.population-growth"],
+      "prompt": "A stock of crabs has a K of 8,000 tons and a growth rate of 0.5 a year. By the logistic model, how many tons a year is the largest catch that can go on?",
+      "answer": 1000,
+      "unit": "tons",
+      "hints": [
+        {
+          "text": "Work at half of K.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At half of K: 0.5 × 4,000 × 0.5 = 1,000.",
+      "difficulty": 3.4,
+      "sources": ["fao-stock"],
+      "mistakes": [
+        {
+          "answer": 2000,
+          "feedback": "Two things are halved: the stock is half of K, and the room that is left is 0.5."
+        },
+        {
+          "answer": 4000,
+          "feedback": "This is the stock at half of K, and not the catch. At K itself, nothing is added."
+        }
+      ]
+    },
+    {
+      "id": "check-lag",
+      "type": "choice",
+      "skills": ["science.ecology.species-interactions"],
+      "prompt": "Two species on an island were counted every two years. Species A: 90, 60, 30, 50, 80. Species B: 10, 16, 12, 7, 9. One of them eats the other. Which one is the hunter, and how can you tell?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A, because there are more of them",
+          "feedback": "Hunters are usually fewer than their prey."
+        },
+        {
+          "id": "b",
+          "text": "B, because its numbers never change",
+          "feedback": "They go up and down as well."
+        },
+        {
+          "id": "c",
+          "text": "B, because its highs and lows come after those of A"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Whose high comes first, and whose follows?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A is highest in the first count, and B in the second. A is lowest in the third, and B in the fourth. The hunter follows behind.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-herd",
+      "type": "choice",
+      "skills": ["science.ecology.species-interactions"],
+      "prompt": "Birds eat caterpillars, and caterpillars eat the leaves of oaks. A cat colony kills most of the birds. What do you expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "caterpillars +, oak leaves −"
+        },
+        {
+          "id": "b",
+          "text": "caterpillars −, oak leaves +",
+          "feedback": "Who used to eat the caterpillars?"
+        },
+        {
+          "id": "c",
+          "text": "caterpillars +, oak leaves +",
+          "feedback": "More caterpillars eat more leaves."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Go one link at a time.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Fewer birds eat fewer caterpillars, and more caterpillars eat more leaves.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-isle",
+      "type": "choice",
+      "skills": ["science.ecology.species-interactions"],
+      "prompt": "On Isle Royale, the moose fell from almost 2,400 to about 500 in 1996. What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Weather and ticks can matter more than wolves."
+        },
+        {
+          "id": "b",
+          "text": "Wolves were far stronger than anyone had thought before.",
+          "feedback": "It was not the wolves."
+        },
+        {
+          "id": "c",
+          "text": "Moose can’t live on islands.",
+          "feedback": "They have lived there for about a century."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happened in that winter?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A hard winter and an outbreak of ticks came together.",
+      "difficulty": 2.9,
+      "sources": ["ir-study", "ir-story"]
+    },
+    {
+      "id": "check-compete",
+      "type": "choice",
+      "skills": ["science.ecology.species-interactions"],
+      "prompt": "Two plants need the same light and water. What is the most likely result when they grow close together?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both grow better than alone.",
+          "feedback": "That would be a partnership."
+        },
+        {
+          "id": "b",
+          "text": "Both grow worse than alone."
+        },
+        {
+          "id": "c",
+          "text": "One of them eats the other.",
+          "feedback": "They are rivals, and not predator and prey."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does each plant take away from the other?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "This is competition: each takes some of what the other needs.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-experiment",
+      "type": "choice",
+      "skills": ["science.ecology.species-interactions"],
+      "prompt": "Since a new fish came to a lake, the native one has become rare. Which study shows best whether the new fish is the cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Count both in the same lake for one more year.",
+          "feedback": "Something else may still be the cause."
+        },
+        {
+          "id": "b",
+          "text": "Ask many fishers in which year they first saw the new fish.",
+          "feedback": "This gives the order in time only."
+        },
+        {
+          "id": "c",
+          "text": "Remove the new fish from some lakes, and leave it in others."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which study has something to compare with?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If the native fish recovers only where the new one is gone, the case is strong.",
+      "difficulty": 3.4,
+      "sources": ["owls"]
+    },
+    {
+      "id": "check-keystone",
+      "type": "choice",
+      "skills": ["science.ecology.species-interactions"],
+      "prompt": "Which of these is the best sign of a keystone species?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is the most common species in the whole community.",
+          "feedback": "Then a large effect would be no surprise."
+        },
+        {
+          "id": "b",
+          "text": "It is rare, but without it, many others change."
+        },
+        {
+          "id": "c",
+          "text": "It is the largest animal there.",
+          "feedback": "Size alone does not decide."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Think of the otters and the kelp.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Its effect is far larger than its number.",
+      "difficulty": 2.9,
+      "sources": ["otters"]
+    },
+    {
+      "id": "check-primary",
+      "type": "choice",
+      "skills": ["science.ecology.succession"],
+      "prompt": "Why is primary succession slower than secondary succession?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Soil has to form first."
+        },
+        {
+          "id": "b",
+          "text": "It happens only in cold places.",
+          "feedback": "Lava in the tropics is an example, too."
+        },
+        {
+          "id": "c",
+          "text": "No plant can live on rock.",
+          "feedback": "Some mosses can."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is missing on bare rock?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without soil, there are few nutrients, no seeds and no fungi.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-help",
+      "type": "choice",
+      "skills": ["science.ecology.succession"],
+      "prompt": "What does alder do for the spruce in Glacier Bay?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It shades the spruce forever.",
+          "feedback": "Spruce grows taller in the end."
+        },
+        {
+          "id": "b",
+          "text": "It adds nitrogen to the soil."
+        },
+        {
+          "id": "c",
+          "text": "It brings the seeds of the spruce.",
+          "feedback": "It has its own seeds."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the rubble lack?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The young soil is short of nitrogen. Later, spruce shades the alder out.",
+      "difficulty": 2.9,
+      "sources": ["glacier"]
+    },
+    {
+      "id": "check-gulls",
+      "type": "choice",
+      "skills": ["science.ecology.succession"],
+      "prompt": "What did the gulls on Surtsey mainly change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They ate the plants that were too weak.",
+          "feedback": "The plants spread where the gulls were."
+        },
+        {
+          "id": "b",
+          "text": "They kept the wind away from the plants.",
+          "feedback": "That is not what the study found."
+        },
+        {
+          "id": "c",
+          "text": "They brought nutrients and seeds from outside."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did the bare rock lack?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "About 47 kilograms of nitrogen a year on each hectare, and seeds as well.",
+      "difficulty": 2.9,
+      "sources": ["surtsey-full"]
+    },
+    {
+      "id": "check-reburn",
+      "type": "choice",
+      "skills": ["science.ecology.succession"],
+      "prompt": "After the fire of 1988, pines came back in masses. After a second fire in 2016, there were far fewer seedlings. What is the best explanation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The young pines had made too few cones by then."
+        },
+        {
+          "id": "b",
+          "text": "The second fire was the first one that pines had ever met.",
+          "feedback": "They have met fires for thousands of years."
+        },
+        {
+          "id": "c",
+          "text": "Pines can sprout only once from the same ground.",
+          "feedback": "The ground was not used up."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How old were the trees that burned in 2016?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only 28 years lay between the fires, instead of 100 to 300.",
+      "difficulty": 3.4,
+      "sources": ["reburn", "reburn-paper"]
+    },
+    {
+      "id": "check-resilience",
+      "type": "choice",
+      "skills": ["science.ecology.succession"],
+      "prompt": "What does it mean that a coral reef is losing *resilience*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It changes less when it is hit.",
+          "feedback": "That would be more resistance."
+        },
+        {
+          "id": "b",
+          "text": "It recovers more slowly after each blow."
+        },
+        {
+          "id": "c",
+          "text": "It has more species than before.",
+          "feedback": "This would rather help it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is it about being hit, or about what comes after?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Resilience is the power to come back.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-forecast",
+      "type": "choice",
+      "skills": ["science.ecology.succession"],
+      "prompt": "Two pine forests burned equally hot. Which one is more likely to come back by itself?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the one that also burned 20 years ago, and whose trees have cones from 30 years on",
+          "feedback": "Its young trees burned before they had seeds."
+        },
+        {
+          "id": "b",
+          "text": "both equally, because the heat was the same",
+          "feedback": "The time since the last fire counts, too."
+        },
+        {
+          "id": "c",
+          "text": "the one that last burned 150 years ago, with sealed cones on its trees"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where are there seeds?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What is left decides: here, the seeds in the cones.",
+      "difficulty": 3.4,
+      "sources": ["fire", "reburn"]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "algae-in-the-reservoir",
+  "title": "How many days are left before the algae close the reservoir?",
+  "industry": "water-sanitation",
+  "skills": ["science.ecology.population-growth"],
+  "scenario": "Algae spread on a drinking water reservoir. The covered part has doubled every 3 days. At 80%, the waterworks must switch to another source. How long is that from now?",
+  "input": {
+    "ask": "What part is covered today?",
+    "options": [
+      {
+        "label": "5%",
+        "result": 12,
+        "familiar": 90,
+        "says": "It looks harmless. But four doublings are enough, and a straight line hides that."
+      },
+      {
+        "label": "10%",
+        "result": 9,
+        "familiar": 42,
+        "says": "Three more doublings. The straight line promises more than a month."
+      },
+      {
+        "label": "20%",
+        "result": 6,
+        "familiar": 18,
+        "says": "There is still time to act, but it is days and not weeks."
+      },
+      {
+        "label": "40%",
+        "result": 3,
+        "familiar": 6,
+        "says": "One doubling is left. Now even the straight line sounds the alarm."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Days left",
+    "unit": "days"
+  },
+  "method": {
+    "name": "Count the doublings",
+    "about": "Each doubling takes 3 days. How many are there until 80%?"
+  },
+  "familiar": {
+    "name": "Draw a straight line",
+    "about": "Assume that the same area is added every 3 days as in the last 3."
+  },
+  "leavesOut": [
+    "Wind can push the algae together on one side.",
+    "Cold or cloudy days slow them down.",
+    "When the lake fills up, the growth slows down as well."
+  ],
+  "numbers": "made-up"
+}

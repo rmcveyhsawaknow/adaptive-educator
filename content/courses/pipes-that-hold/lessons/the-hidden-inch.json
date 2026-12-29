@@ -1,0 +1,243 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-hidden-inch",
+  "title": "The hidden inch",
+  "summary": "Add up fractions of an inch to find how long a pipe has to be cut.",
+  "skills": ["practical.measuring.add-measurements"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Cut right, and still too short",
+      "body": "Rosa measures between two fittings: 14 1/4 inches. She cuts a pipe of 14 1/4 inches. It is perfect, and it falls right through the gap onto the floor. What did she forget?"
+    },
+    {
+      "id": "simulation",
+      "type": "text",
+      "title": "Before you start",
+      "body": "This simulation teaches ideas, steps and safety. It does not replace hands-on training with a qualified teacher.\n\n**Work on real water pipes only with a trained adult beside you.** In many towns, some of this work needs a permit, or a plumber with a license."
+    },
+    {
+      "id": "hidden",
+      "type": "image",
+      "title": "What you see, and what you don’t",
+      "image": {
+        "src": "media/gap.svg",
+        "alt": "A pipe goes into a fitting at each end. Between the fittings, 14 1/4 inches of it can be seen. In each fitting, 3/4 inch more is hidden."
+      },
+      "body": "A **fitting** is a short piece that joins pipes. The pipe goes into it up to a stop. This part is hidden later, but it has to be there. A pipe that is not in all the way can leak or slip out.\n\nSo the length to cut is what you *see*, plus what is hidden at *each* end.",
+      "sources": ["copper"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Rosa’s gap is 14 1/4 inches. Her fittings take 3/4 inch at each end. How long does she cut the pipe?",
+      "work": [
+        "Two ends are hidden: 3/4 + 3/4 = 6/4, which is 1 1/2.",
+        "Write both with the same bottom number: 14 1/4 and 1 2/4.",
+        "Add: 14 1/4 + 1 2/4 = 15 3/4."
+      ],
+      "answer": "She cuts 15 3/4 inches."
+    },
+    {
+      "id": "try-cut",
+      "type": "check",
+      "title": "How long is the pipe?",
+      "item": {
+        "id": "cut-length",
+        "type": "numeric",
+        "skills": ["practical.measuring.add-measurements"],
+        "prompt": "Between two fittings you measure 20 5/8 inches. The pipe goes 1/2 inch into each one. How long do you cut it, in inches? You may write a decimal.",
+        "answer": 21.625,
+        "unit": "in",
+        "hints": [
+          {
+            "text": "How much is hidden at both ends together?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1/2 + 1/2 = 1, and 20 5/8 + 1 = 21 5/8, or 21.625.",
+        "difficulty": 0,
+        "mistakes": [
+          {
+            "answer": 21.125,
+            "feedback": "You added only one end."
+          },
+          {
+            "answer": 20.625,
+            "feedback": "This is only what you see. Add both ends."
+          },
+          {
+            "answer": 19.625,
+            "feedback": "You took it away. The pipe has to be longer than the gap."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "cut-easy",
+          "type": "numeric",
+          "skills": ["practical.measuring.add-measurements"],
+          "prompt": "The gap is 10 inches. The pipe goes 3/4 inch into each fitting. How long do you cut it, in inches? You may write a decimal.",
+          "answer": 11.5,
+          "unit": "in",
+          "hints": [
+            {
+              "text": "Add 3/4 two times.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3/4 + 3/4 = 1 1/2, and 10 + 1 1/2 = 11 1/2.",
+          "difficulty": -0.5,
+          "mistakes": [
+            {
+              "answer": 10.75,
+              "feedback": "You added only one end."
+            },
+            {
+              "answer": 8.5,
+              "feedback": "You took it away. Add it."
+            }
+          ]
+        },
+        {
+          "id": "cut-rest",
+          "type": "numeric",
+          "skills": ["practical.measuring.add-measurements"],
+          "prompt": "You have a pipe of 36 inches. You need one piece of 15 3/8 inches and one of 17 7/8 inches. The cutter takes nothing away. How much is left over, in inches? You may write a decimal.",
+          "answer": 2.75,
+          "unit": "in",
+          "hints": [
+            {
+              "text": "Add the two pieces first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "15 3/8 + 17 7/8 = 33 1/4. And 36 − 33 1/4 = 2 3/4.",
+          "difficulty": 0.5,
+          "mistakes": [
+            {
+              "answer": 33.25,
+              "feedback": "This is what you use. How much is left?"
+            },
+            {
+              "answer": 3.75,
+              "feedback": "3/8 + 7/8 is more than 1. Did you carry it?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "type": "text",
+      "title": "Cut, smooth, mark, push",
+      "body": "Pipes for push-in fittings go together in this order:\n\n1. Measure, and mark the length.\n2. Cut the pipe *square*, straight across. A **pipe cutter** does this. It is a clamp with a sharp wheel that runs around the pipe.\n3. Take the sharp edge off, inside and outside. A tool with blades in a cone, the **reamer**, helps. A rubber ring in the fitting makes the joint tight, and a sharp edge can damage it.\n4. Mark on the pipe how deep it has to go in.\n5. Push and twist until the mark is at the fitting.\n\nWear safety glasses, and keep your fingers off a fresh cut. It can be as sharp as a knife.",
+      "sources": ["copper", "csuf", "cfr-133"]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "Is it in all the way?",
+      "item": {
+        "id": "why-mark",
+        "type": "choice",
+        "skills": ["practical.measuring.add-measurements"],
+        "prompt": "A fitting takes 3/4 inch of pipe. You put the depth mark 3/4 inch from the end, and push. The mark stops 1/4 inch before the fitting. How deep is the pipe in?",
+        "options": [
+          {
+            "id": "a",
+            "text": "3/4 inch",
+            "feedback": "The mark would be at the fitting then."
+          },
+          {
+            "id": "b",
+            "text": "1/2 inch"
+          },
+          {
+            "id": "c",
+            "text": "1 inch",
+            "feedback": "It can’t be deeper than the mark says."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How much is still missing?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3/4 − 1/4 = 2/4, or 1/2 inch. It is not at the stop yet. So push on.",
+        "difficulty": 0,
+        "sources": ["copper"]
+      },
+      "others": [
+        {
+          "id": "why-smooth",
+          "type": "choice",
+          "skills": ["practical.measuring.add-measurements"],
+          "prompt": "You cut 1/4 inch off a pipe of 12 inches. How long is it now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "11 3/4 inches"
+            },
+            {
+              "id": "b",
+              "text": "12 1/4 inches",
+              "feedback": "It got shorter."
+            },
+            {
+              "id": "c",
+              "text": "11 1/4 inches",
+              "feedback": "Then 3/4 inch would be gone."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Take one inch as four quarters.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "12 − 1/4 = 11 3/4.",
+          "difficulty": -0.5
+        },
+        {
+          "id": "gap-back",
+          "type": "numeric",
+          "skills": ["practical.measuring.add-measurements"],
+          "prompt": "A pipe of 19 1/2 inches is pushed 5/8 inch into each of two fittings. How much of it can you still see, in inches? You may write a decimal.",
+          "answer": 18.25,
+          "unit": "in",
+          "hints": [
+            {
+              "text": "Now you go the other way: from the pipe to the gap.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5/8 + 5/8 = 1 1/4. And 19 1/2 − 1 1/4 = 18 1/4.",
+          "difficulty": 0.5,
+          "mistakes": [
+            {
+              "answer": 20.75,
+              "feedback": "You added. The hidden part can’t be seen."
+            },
+            {
+              "answer": 18.875,
+              "feedback": "You took away only one end."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “A little downhill”, you set pipes that have nothing to push the water."
+    }
+  ]
+}

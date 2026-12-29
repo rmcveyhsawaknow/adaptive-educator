@@ -1,0 +1,289 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "save-the-state",
+  "minutes": 30,
+  "title": "Save the state",
+  "summary": "Watch a state fade while it waits, protect it with three qubits, and find out where this fails.",
+  "place": {
+    "bay": "discovery-table"
+  },
+  "sources": ["repetition", "benchmark"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.quantum.measure-noise", "science.quantum.correct-errors"],
+  "difficulty": 3.5,
+  "goal": "Everything is on the work table. All qubits start as 0. On these boards, only the *wait* tiles are noisy. Each one flips its qubit with a chance of 10%. If a board is still on, switch it off first, and then on again.\n\n1. On board A, with one qubit, lay X and one wait tile, and switch on. How often is the result still 1?\n2. Add three more wait tiles, so that there are four, and switch on. Put the card that tells what each wait does on the chart “Each wait”.\n3. Board B has three qubits. Lay X on 1. Spread the state with a CNOT from 1 to 2 and one from 1 to 3. Lay a wait tile on each qubit. Lay the same two CNOT again, and then the Toffoli tile with the controls 2 and 3 and the target 1. Switch on. Now count all results that begin with 1.\n4. Set the “Chance of a bit flip” on board B to 40, and switch on again. How much does the code help now?\n5. Put each card on the chart that tells if the code saves the state. The board can’t show harm from a phase flip here, because it starts with a plain 1. Think of a mix.",
+  "materials": [
+    {
+      "id": "board-a",
+      "name": "Quantum board A",
+      "equipment": "quantum-board",
+      "values": {
+        "qubits": 1,
+        "seed": 6,
+        "flip-noise": 10,
+        "quiet-gates": 1
+      }
+    },
+    {
+      "id": "board-b",
+      "name": "Quantum board B",
+      "equipment": "quantum-board",
+      "values": {
+        "qubits": 3,
+        "seed": 11,
+        "flip-noise": 10,
+        "quiet-gates": 1,
+        "noise-controls": 1
+      }
+    },
+    {
+      "id": "each",
+      "name": "Chart “Each wait”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "w-10",
+      "name": "Card “takes 10 points from the share of 1”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-80",
+      "name": "Card “leaves 80% of the distance to one half”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-50",
+      "name": "Card “halves the share of 1”",
+      "equipment": "card"
+    },
+    {
+      "id": "good",
+      "name": "Chart “The code saves it”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "bad",
+      "name": "Chart “The code does not save it”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "c-one",
+      "name": "Card “one digit flip”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-two",
+      "name": "Card “two digit flips”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-phase",
+      "name": "Card “one phase flip”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-none",
+      "name": "Card “no error at all”",
+      "equipment": "card"
+    },
+    {
+      "id": "tile-x",
+      "name": "X tile",
+      "equipment": "gate-x",
+      "quantity": 2
+    },
+    {
+      "id": "tile-wait",
+      "name": "Wait tile",
+      "equipment": "gate-wait",
+      "quantity": 7
+    },
+    {
+      "id": "tile-cnot",
+      "name": "CNOT tile",
+      "equipment": "gate-cnot",
+      "quantity": 4
+    },
+    {
+      "id": "tile-toffoli",
+      "name": "Toffoli tile",
+      "equipment": "gate-toffoli"
+    }
+  ],
+  "stages": [
+    {
+      "id": "fade-stage",
+      "title": "Watch it fade",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "run-wait",
+          "instruction": "On board A, lay X and one wait tile. Switch board A on.",
+          "action": "switch-on",
+          "target": "board-a",
+          "check": {
+            "type": "range",
+            "property": "chance-1",
+            "min": 0.899,
+            "max": 0.901
+          },
+          "hint": "X first, and then the wait tile.",
+          "feedback": "Board A needs an X tile and then one wait tile."
+        },
+        {
+          "id": "run-waits",
+          "instruction": "Add three more wait tiles, and switch board A on again.",
+          "action": "switch-on",
+          "target": "board-a",
+          "check": {
+            "type": "range",
+            "property": "chance-1",
+            "min": 0.7,
+            "max": 0.71
+          },
+          "hint": "There should be four wait tiles after the X.",
+          "feedback": "Board A needs an X tile and then four wait tiles."
+        },
+        {
+          "id": "put-w-80",
+          "instruction": "After one wait, about 90% were 1, and after four, about 70%. Put the card that fits on the chart “Each wait”.",
+          "action": "place",
+          "target": "w-80",
+          "to": "each",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The distance to 50% was 50 points, and then 40. What comes next?",
+          "feedback": "Take this card off, and choose again. Try your rule four times in a row, from 100%."
+        }
+      ]
+    },
+    {
+      "id": "code-stage",
+      "title": "Three for one",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "run-code",
+          "instruction": "Build the code on board B, and switch board B on.",
+          "action": "switch-on",
+          "target": "board-b",
+          "check": {
+            "type": "range",
+            "property": "chance-111",
+            "min": 0.08,
+            "max": 0.082
+          },
+          "hint": "X on 1. CNOT 1 to 2, CNOT 1 to 3. A wait on each. CNOT 1 to 2, CNOT 1 to 3. Toffoli from 2 and 3 to 1.",
+          "feedback": "Go through the nine tiles from left to right. X on 1 comes first. Check each control and each target. The chance of a flip stays at 10."
+        },
+        {
+          "id": "noise-up",
+          "instruction": "Set the chance of a bit flip on board B to 40.",
+          "action": "set",
+          "target": "board-b",
+          "check": {
+            "type": "equals",
+            "property": "flip-noise",
+            "value": 40
+          },
+          "hint": "It is a setting of board B.",
+          "feedback": "Choose 40 for the chance of a flip."
+        },
+        {
+          "id": "run-code-noisy",
+          "instruction": "Switch board B on again. How often does the result begin with 1 now?",
+          "action": "switch-on",
+          "target": "board-b",
+          "check": {
+            "type": "range",
+            "property": "chance-111",
+            "min": 0.143,
+            "max": 0.145
+          },
+          "hint": "Leave the tiles as they are.",
+          "feedback": "Leave the nine tiles as they are, with the chance of a flip at 40."
+        }
+      ]
+    },
+    {
+      "id": "sort-stage",
+      "title": "Saved, or not?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-c-one",
+          "instruction": "Put “one digit flip” on the right chart.",
+          "action": "place",
+          "target": "c-one",
+          "to": "good",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which errors can three qubits outvote? Which errors do the checks not see? The board can’t show harm from a phase flip here, because it starts with a plain 1. Think of a mix.",
+          "feedback": "Take the last card off. What do the two checks see, and what does the vote do?"
+        },
+        {
+          "id": "put-c-two",
+          "instruction": "Put “two digit flips” on the right chart.",
+          "action": "place",
+          "target": "c-two",
+          "to": "bad",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which errors can three qubits outvote? Which errors do the checks not see? The board can’t show harm from a phase flip here, because it starts with a plain 1. Think of a mix.",
+          "feedback": "Take the last card off. What do the two checks see, and what does the vote do?"
+        },
+        {
+          "id": "put-c-phase",
+          "instruction": "Put “one phase flip” on the right chart.",
+          "action": "place",
+          "target": "c-phase",
+          "to": "bad",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which errors can three qubits outvote? Which errors do the checks not see? The board can’t show harm from a phase flip here, because it starts with a plain 1. Think of a mix.",
+          "feedback": "Take the last card off. What do the two checks see, and what does the vote do?"
+        },
+        {
+          "id": "put-c-none",
+          "instruction": "Put “no error at all” on the right chart.",
+          "action": "place",
+          "target": "c-none",
+          "to": "good",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which errors can three qubits outvote? Which errors do the checks not see? The board can’t show harm from a phase flip here, because it starts with a plain 1. Think of a mix.",
+          "feedback": "Take the last card off. What do the two checks see, and what does the vote do?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 30,
+    "passScore": 0.7
+  }
+}

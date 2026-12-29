@@ -114,6 +114,20 @@ const PLACES: Record<EnvironmentId, { wall: number; shapes: Shape[] }> = {
       ...room(COLOR.concrete, COLOR.slate),
     ],
   },
+  'grid-control': {
+    wall: COLOR.slate,
+    shapes: [
+      [COLOR.spruce, rect(70, 22, 260, 84)],
+      [COLOR.daylight, `M112 42h4l172 24-172 24h-4l160-24z` + rect(110, 42, 4, 48)],
+      [COLOR.brass, rect(98, 32, 30, 18) + rect(98, 82, 30, 18) + rect(272, 56, 34, 20)],
+      [COLOR.oak, rect(60, 122, 120, 6) + rect(220, 122, 120, 6)],
+      [
+        COLOR.rubber,
+        rect(80, 100, 34, 20) + rect(124, 100, 34, 20) + rect(240, 100, 34, 20) + rect(284, 100, 34, 20),
+      ],
+      ...room(COLOR.concrete, COLOR.iron),
+    ],
+  },
   museum: {
     wall: COLOR.aubergine,
     shapes: [

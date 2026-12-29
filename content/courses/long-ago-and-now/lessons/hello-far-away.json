@@ -1,0 +1,202 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "hello-far-away",
+  "title": "Hello, far away!",
+  "summary": "See how phones changed.",
+  "skills": ["social-studies.history.past-present", "social-studies.history.timeline"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "place": {
+    "variant": "long-ago-and-now",
+    "bay": "day-room"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-yoke",
+        "type": "choice",
+        "skills": ["social-studies.history.past-present"],
+        "prompt": "What was a yoke for?",
+        "options": [
+          {
+            "id": "a",
+            "text": "to write on",
+            "feedback": "That was the slate."
+          },
+          {
+            "id": "b",
+            "text": "to carry two buckets"
+          },
+          {
+            "id": "c",
+            "text": "to light a room",
+            "feedback": "That was the lamp."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "It has to do with water.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A yoke lay on the neck. One bucket was on each side.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "letter",
+      "type": "text",
+      "title": "A letter",
+      "body": "Long ago, you sent a letter to talk to someone far away. It took days or weeks."
+    },
+    {
+      "id": "phone",
+      "type": "scene",
+      "title": "A desk phone",
+      "cue": "focus",
+      "target": "desk-phone",
+      "body": "In 1876, people heard a voice on a phone for the first time. This phone is from about 1949. It stood on a desk. To call, you put a finger in the dial and turned it.",
+      "sources": ["si-phone"]
+    },
+    {
+      "id": "phones",
+      "type": "image",
+      "title": "Two phones",
+      "image": {
+        "src": "media/then-now-phone.svg",
+        "alt": "Two pictures. Long ago: a black desk phone with a dial. Now: a cell phone."
+      },
+      "body": "The old phone had to stay in one place. You take a cell phone with you. It can take pictures, too."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What is the same about the two phones?",
+      "work": ["One has a dial. One has a screen.", "You can talk to a friend with each one."],
+      "answer": "Both let you talk to someone far away."
+    },
+    {
+      "id": "try-phone",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "phone-diff",
+        "type": "choice",
+        "skills": ["social-studies.history.past-present"],
+        "prompt": "What can a cell phone do that the old desk phone could not?",
+        "options": [
+          {
+            "id": "a",
+            "text": "go with you on a walk"
+          },
+          {
+            "id": "b",
+            "text": "call your grandma",
+            "feedback": "The old phone could do that, too."
+          },
+          {
+            "id": "c",
+            "text": "ring",
+            "feedback": "The old phone could ring, too."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Where did the old phone stand?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The desk phone had to stay on the desk.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "which-old-phone",
+          "type": "choice",
+          "skills": ["social-studies.history.past-present"],
+          "prompt": "Which part did the old phone have?",
+          "image": {
+            "src": "media/then-now-phone.svg",
+            "alt": "Long ago: a black desk phone with a dial. Now: a cell phone."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "a screen",
+              "feedback": "That is on a cell phone."
+            },
+            {
+              "id": "b",
+              "text": "a camera",
+              "feedback": "That is on a cell phone."
+            },
+            {
+              "id": "c",
+              "text": "a dial"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "You turn it with a finger.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You put a finger in the dial and turned it.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "talk-order",
+          "type": "order",
+          "skills": ["social-studies.history.past-present", "social-studies.history.timeline"],
+          "prompt": "How did people talk to someone far away? Put it in order, old to new.",
+          "entries": [
+            {
+              "id": "letter",
+              "text": "by letter"
+            },
+            {
+              "id": "desk",
+              "text": "on a desk phone"
+            },
+            {
+              "id": "cell",
+              "text": "on a cell phone"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which one needs no power?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "First letters, then desk phones, then cell phones.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Which is better: a letter or a call? Can both be good?"
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Write a letter to someone. Then call them. What is different?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you put old things on a timeline."
+    }
+  ]
+}

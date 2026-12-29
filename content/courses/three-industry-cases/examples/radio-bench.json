@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "radio-bench",
+  "title": "Radios on the test bench",
+  "industry": "defense-security",
+  "skills": ["science.quantum.plan-schedules"],
+  "scenario": "A unit has two benches to test its radios before a trip. Five kinds of radios have to pass. On the list, the ship radio comes last. The other four take 3, 3, 2 and 2 hours, in this order.",
+  "input": {
+    "ask": "How long does the ship radio take?",
+    "options": [
+      {
+        "label": "1 hour",
+        "result": 6,
+        "familiar": 6,
+        "says": "The ship radio fits into a gap, so the order costs nothing."
+      },
+      {
+        "label": "3 hours",
+        "result": 7,
+        "familiar": 8,
+        "says": "In order, the ship radio starts last and runs on while the rest stands still."
+      },
+      {
+        "label": "5 hours",
+        "result": 8,
+        "familiar": 10,
+        "says": "The longer the ship radio takes, the more it pays to start it early."
+      },
+      {
+        "label": "7 hours",
+        "result": 9,
+        "familiar": 12,
+        "says": "The longer the ship radio takes, the more it pays to start it early."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Time until all is done",
+    "unit": "hours",
+    "better": "less"
+  },
+  "method": {
+    "name": "Compare all plans",
+    "about": "Try every way to share out the jobs, and keep the one that ends first. For a quantum method, this end time takes the place of the clashes."
+  },
+  "familiar": {
+    "name": "Follow the list",
+    "about": "Each job goes to whoever is free first."
+  },
+  "leavesOut": [
+    "A laptop compares all plans of this size at once. Taking the longest job first finds the best plan here, too.",
+    "Spare parts may arrive late."
+  ],
+  "numbers": "made-up"
+}

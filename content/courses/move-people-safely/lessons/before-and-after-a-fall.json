@@ -1,0 +1,319 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "before-and-after-a-fall",
+  "title": "Before and after a fall",
+  "summary": "Find what could make a person fall, and do the right thing in the first minutes after a fall.",
+  "skills": ["health.moving.prevent-falls"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Something small",
+      "body": "Each year, about 3 million older people in the US come to an emergency room after a fall. Many falls begin with something small: a slipper, a puddle, a full bladder at 3 in the morning. Small things can be changed.",
+      "sources": ["prevent"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "More than one reason",
+      "body": "Falls mostly have more than one reason.\n\n**In the person**: weak legs, poor sight, pain, confusion, low blood pressure, and medicines that make them sleepy or dizzy.\n\n**In the room**: a wet floor, cables, bad light, a bed that is too high, wheels that roll.\n\nYou can’t change the medicines. But tell the nurse *at once* about each new sign: somebody is more sleepy, more confused or less steady than yesterday.",
+      "sources": ["prevent"]
+    },
+    {
+      "id": "room",
+      "type": "image",
+      "title": "Look around",
+      "image": {
+        "src": "media/room.svg",
+        "alt": "A room from above. 1: a bed. 2: a puddle on the way to the bath. 3: two socks. 4: a call button on the floor. 5: glasses on a shelf, far from the bed."
+      },
+      "body": "Mrs. Kaya sees badly without her glasses, and gets up at night to go to the bathroom. The room shows five risks:\n\n1. The bed is still as high as you raised it for washing.\n2. There is water on the way.\n3. She has only socks to wear.\n4. The call button lies on the floor.\n5. The glasses are out of reach.",
+      "sources": ["prevent", "leaving"]
+    },
+    {
+      "id": "leave",
+      "type": "text",
+      "title": "Before you go",
+      "body": "**Each time you leave a room**\n\n- bed low, and wheels locked\n- call button, glasses, water and phone within reach\n- floor dry and clear, and a night light on\n- shoes that do not slip next to the bed\n- ask: “Do you need the bathroom before I go?”\n\nRails on the bed are *not* the answer to everything. Some people climb over them and fall from higher up. Use them only as the care plan says.",
+      "sources": ["leaving", "prevent", "fda-rails"]
+    },
+    {
+      "id": "try-room",
+      "type": "check",
+      "title": "Make it safe",
+      "item": {
+        "id": "room-fix",
+        "type": "choice",
+        "skills": ["health.moving.prevent-falls"],
+        "prompt": "You have washed Mrs. Kaya, wiped the floor and want to leave. What do you still have to do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Turn off all the lights, so that she sleeps better.",
+            "feedback": "She gets up at night, and needs a night light."
+          },
+          {
+            "id": "b",
+            "text": "Lower the bed, and put the call button and her glasses in reach."
+          },
+          {
+            "id": "c",
+            "text": "Tell her not to get up before the morning, because it is dangerous.",
+            "feedback": "She will need the bathroom. Give her a safe way to call you."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does she need when she wakes up at 3?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The bed is low, and she can see and call you. Her shoes belong next to the bed, too.",
+        "difficulty": 2.9,
+        "sources": ["leaving", "prevent"]
+      },
+      "others": [
+        {
+          "id": "spill",
+          "type": "choice",
+          "skills": ["health.moving.prevent-falls"],
+          "prompt": "You see a puddle in the hall. You are on your way to a patient who is waiting for water. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wipe it up, or keep people away until someone does."
+            },
+            {
+              "id": "b",
+              "text": "Bring the water first, and tell somebody about it later on.",
+              "feedback": "How many people walk past until then?"
+            },
+            {
+              "id": "c",
+              "text": "Walk around it, because cleaning is not your job.",
+              "feedback": "A safe floor is everybody’s job."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who could come along next?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It takes a minute, and a fall can cost months.",
+          "difficulty": 2.4,
+          "sources": ["prevent"]
+        },
+        {
+          "id": "new-sign",
+          "type": "choice",
+          "skills": ["health.moving.prevent-falls"],
+          "prompt": "Mr. Blum got a new sleeping pill yesterday. This morning he holds on to the wall when he walks. He says: “I’m only tired.” What matters most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "that he sleeps longer in the morning, until the pill has worn off",
+              "feedback": "That may be nice. But what has changed?"
+            },
+            {
+              "id": "b",
+              "text": "that he promises to be careful",
+              "feedback": "A promise does not make his legs steady."
+            },
+            {
+              "id": "c",
+              "text": "that the nurse hears about it now, before he walks again"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is new, and who can do something about it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A new medicine and a new sign belong together. Stay near him until the nurse has looked.",
+          "difficulty": 3.4,
+          "sources": ["prevent"]
+        }
+      ]
+    },
+    {
+      "id": "falling",
+      "type": "text",
+      "title": "If somebody falls next to you",
+      "body": "You walk next to a person, on their weaker side and a little behind, and hold the belt. Suddenly their knees give way. **Do not try to catch them or hold them up.** You would both be hurt.\n\nInstead, go down with them: stand wide, pull them close by the belt, let them slide down along your leg, and protect the *head*. Then leave them on the floor, and call the nurse at once. This needs practice with a teacher, too.",
+      "sources": ["walking"]
+    },
+    {
+      "id": "after",
+      "type": "text",
+      "title": "The first minutes",
+      "body": "**After a fall**, seen or not seen:\n\n1. Stay there, and call for help. Do *not* move the person, and do not help them up, even if they ask for it.\n2. Are they not responding, not breathing normally, or bleeding heavily? Then make the emergency call at once.\n3. Keep them calm and warm. The nurse checks them for injuries where they lie.\n4. Did they hit their head, or do they take a blood thinner? Tell the nurse at once, even if they feel fine.\n5. They get up only when the nurse says so, and mostly with a lift.\n6. Tell exactly what you saw and did, for the report. “I found her on the floor at 0310” is better than “she fell out of bed”, if you did not see it.\n\nFor at least the next 72 hours, the team watches closely. Some injuries, such as bleeding in the head, show only later. So tell the nurse at once about any headache, or if somebody is more sleepy than usual. Somebody has a bad headache, vomits, is suddenly confused or hard to wake? Call for help at once, and stay there.",
+      "sources": ["walking", "ahrq", "cdc-head"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "At 0310, you find Mr. Moss sitting on the floor next to his bed. He says: “I’m fine. Give me your hand.” What do you do?",
+      "work": [
+        "Stay with him, and press the call button. Do not give him your hand yet.",
+        "Say: “I’m glad that you feel fine. The nurse has a quick look first, and then we help you up.”",
+        "Look and ask: does something hurt? Did he hit his head? Is he as clear as usual?",
+        "Tell the nurse what you found, with the time. You did not see the fall, so say that."
+      ],
+      "answer": "He stays where he is until the nurse has checked him.",
+      "sources": ["walking", "ahrq"]
+    },
+    {
+      "id": "try-after",
+      "type": "check",
+      "title": "After a fall",
+      "item": {
+        "id": "why-not-up",
+        "type": "choice",
+        "skills": ["health.moving.prevent-falls"],
+        "prompt": "Why don’t you help a person up right after a fall?",
+        "options": [
+          {
+            "id": "a",
+            "text": "because the report has to be written first",
+            "feedback": "The person comes first, and the report later."
+          },
+          {
+            "id": "b",
+            "text": "because moving could make a hidden injury worse"
+          },
+          {
+            "id": "c",
+            "text": "because it would look to others as if you had caused it",
+            "feedback": "This is not about blame."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What can’t you see from outside?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A broken hip or an injured neck may not hurt much at first. The nurse checks before anybody moves.",
+        "difficulty": 2.9,
+        "sources": ["walking", "ahrq"]
+      },
+      "others": [
+        {
+          "id": "after-order",
+          "type": "order",
+          "skills": ["health.moving.prevent-falls"],
+          "prompt": "You find a person on the floor. They are awake and talk to you. Put the steps into the right order.",
+          "entries": [
+            {
+              "id": "a",
+              "text": "Stay there, and call for help."
+            },
+            {
+              "id": "b",
+              "text": "The nurse checks for injuries."
+            },
+            {
+              "id": "c",
+              "text": "The person is lifted with an aid."
+            },
+            {
+              "id": "d",
+              "text": "You give your statement for the written report."
+            }
+          ],
+          "hints": [
+            {
+              "text": "What comes before anybody moves?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Help first, then the check, then the move, then the report.",
+          "difficulty": 2.4,
+          "sources": ["walking", "ahrq"]
+        },
+        {
+          "id": "later-sign",
+          "type": "choice",
+          "skills": ["health.moving.prevent-falls"],
+          "prompt": "Mrs. Lang fell yesterday, and the nurse found nothing. Today she has a headache and is more sleepy than usual. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Let her sleep for a while, and look at her again after lunch.",
+              "feedback": "Bleeding in the head can get worse in a few hours."
+            },
+            {
+              "id": "b",
+              "text": "Write it down for the next shift.",
+              "feedback": "This can’t wait for a shift."
+            },
+            {
+              "id": "c",
+              "text": "Tell the nurse at once, and name yesterday’s fall."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What could both have to do with the fall?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Some injuries show only after hours or days. The two facts belong together.",
+          "difficulty": 3.4,
+          "sources": ["ahrq", "cdc-head"]
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "type": "check",
+      "item": {
+        "id": "back-dizzy",
+        "type": "choice",
+        "skills": ["health.moving.prevent-falls"],
+        "prompt": "From an earlier lesson: why does a person sit on the edge of the bed for a few minutes before standing up?",
+        "options": [
+          {
+            "id": "a",
+            "text": "so that you have time to clean up",
+            "feedback": "You could do that at another time."
+          },
+          {
+            "id": "b",
+            "text": "so that the bed can cool down before it is made",
+            "feedback": "That does not matter here."
+          },
+          {
+            "id": "c",
+            "text": "so that dizziness shows before they stand"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What can happen to the blood pressure?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The blood pressure can fall when we sit up. On the edge of the bed, they can still lie down again.",
+        "difficulty": 2.9,
+        "sources": ["prevent"]
+      }
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "Next, the lab",
+      "body": "In the lab, you will test your back in the model, plan a transfer, and make a room safe."
+    }
+  ]
+}

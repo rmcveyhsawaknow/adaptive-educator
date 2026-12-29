@@ -1,0 +1,291 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "in-a-row",
+  "title": "In a row, side by side",
+  "summary": "Tell why safety switches sit in one line, and motors side by side.",
+  "skills": ["science.electricity.series-parallel"],
+  "modalities": ["read", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-boil",
+        "type": "choice",
+        "skills": ["science.matter.states"],
+        "prompt": "In the coil outdoors, the hot gas turns into a liquid. What happens to the energy of its particles?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is destroyed.",
+            "feedback": "Energy does not disappear."
+          },
+          {
+            "id": "b",
+            "text": "It goes into the outdoor air."
+          },
+          {
+            "id": "c",
+            "text": "It stays in the liquid.",
+            "feedback": "Then it would still be a gas."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who gets warmer there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "When the particles come together, they give off the energy that once pulled them apart.",
+        "difficulty": 0.5,
+        "sources": ["psu"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The switch that says no",
+      "body": "The outdoor unit has a small switch that opens when the pressure gets too high. On a hot day, it stops the machine again and again. “I’ll just put a wire across it,” says Sam. Then the machine runs. Why is this the worst idea of the day?"
+    },
+    {
+      "id": "two-ways",
+      "type": "text",
+      "title": "Two ways to connect",
+      "body": "You know two ways to connect parts:\n\n- **In series:** in one line. The same current goes through all of them. One gap anywhere stops it all.\n- **In parallel:** side by side. Each part has its own path, and gets the full voltage. If one stops, the others go on. The currents add up in the shared wire.\n\nNeither is better. Each fits another job."
+    },
+    {
+      "id": "safety",
+      "type": "text",
+      "title": "Each one can say no",
+      "body": "*Switches that protect* sit in series with what they stop. In an air conditioner, the thermostat on the wall asks for cool air. Then come the switches that watch the pressure. **All** of them have to be closed, or the machine does not start.\n\nTake one away with a wire across it, and nobody says no any more. The pressure can rise until something breaks. When such a switch opens again and again, it is telling you about a fault. Find the fault.",
+      "sources": ["hvacr-lv", "hphvac-pressure"]
+    },
+    {
+      "id": "loads",
+      "type": "text",
+      "title": "Each one gets it all",
+      "body": "*Things that work*, the **loads**, sit in parallel. The compressor and the outdoor fan both need the full 240 volts. In series, they would have to share it, and neither would run right.\n\nThe thermostat works with only 24 volts. How can it start a machine with 240? A coil helps. When it gets 24 volts, it becomes a magnet and pulls a large switch closed. Coil and switch together are the **contactor**.",
+      "sources": ["hvacr-lv", "carrier"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A compressor takes 14 amps, and the fan beside it 1 amp. Both run on 240 volts, in parallel. How much current flows in the shared wire? What happens when the motor of the fan burns out and leaves a gap?",
+      "work": [
+        "In parallel, the currents add up: 14 + 1 = 15 amps.",
+        "The gap is only in the path of the fan.",
+        "The compressor still has its own path. It gets 240 volts and runs on."
+      ],
+      "answer": "15 amps. Without the fan, the heat cannot leave. The pressure rises, and now the safety switch has to open.",
+      "sources": ["hphvac-pressure"]
+    },
+    {
+      "id": "try-series",
+      "type": "check",
+      "title": "One gap",
+      "item": {
+        "id": "one-open",
+        "type": "choice",
+        "skills": ["science.electricity.series-parallel"],
+        "prompt": "A thermostat, two pressure switches and a coil are in series. The thermostat and one pressure switch are closed. The other one is open. What does the coil do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It pulls, because two of three are closed.",
+            "feedback": "There is only one path."
+          },
+          {
+            "id": "b",
+            "text": "Nothing, because the line has a gap."
+          },
+          {
+            "id": "c",
+            "text": "It pulls with a third of its force.",
+            "feedback": "No current flows at all."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many paths are there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In series, one gap stops the current in the whole line.",
+        "difficulty": 0.9,
+        "sources": ["hvacr-lv"]
+      },
+      "others": [
+        {
+          "id": "which-kind",
+          "type": "choice",
+          "skills": ["science.electricity.series-parallel"],
+          "prompt": "Two lamps are connected. You take one out, and the other one goes dark as well. How are they connected?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in series"
+            },
+            {
+              "id": "b",
+              "text": "in parallel",
+              "feedback": "Then the other one would have its own path."
+            },
+            {
+              "id": "c",
+              "text": "You can’t tell.",
+              "feedback": "Think of the gap that you made."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Does the other lamp have a path of its own?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The gap stopped both. So they share one path.",
+          "difficulty": 0.4
+        },
+        {
+          "id": "two-stops",
+          "type": "choice",
+          "skills": ["science.electricity.series-parallel"],
+          "prompt": "A machine has two emergency buttons. Each opens a switch when it is pressed. Pressing *either* one has to stop the machine. How do you connect the two switches?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in parallel with each other, and then to the motor",
+              "feedback": "Then the current could still take the other path."
+            },
+            {
+              "id": "b",
+              "text": "one before the motor, and one across it",
+              "feedback": "A switch across the motor does not cut it off safely."
+            },
+            {
+              "id": "c",
+              "text": "in series with each other and with the motor"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What has to happen when only one is pressed?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In one line, one gap is enough. In parallel, both would have to be pressed.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "try-parallel",
+      "type": "check",
+      "title": "Side by side",
+      "item": {
+        "id": "add-amps",
+        "type": "numeric",
+        "skills": ["science.electricity.series-parallel"],
+        "prompt": "Three things are in parallel: a compressor with 12 amps, a fan with 1.5 amps, and a heater with 4 amps. How much current flows in the shared wire, in amps?",
+        "answer": 17.5,
+        "unit": "amps",
+        "hints": [
+          {
+            "text": "In parallel, the currents add up.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "12 + 1.5 + 4 = 17.5 amps.",
+        "difficulty": 0.9,
+        "mistakes": [
+          {
+            "answer": 12,
+            "feedback": "This is only the largest one."
+          },
+          {
+            "answer": 5.833,
+            "feedback": "This is the average. Add them."
+          },
+          {
+            "answer": 5.83,
+            "feedback": "This is the average. Add them."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "fan-volts",
+          "type": "choice",
+          "skills": ["science.electricity.series-parallel"],
+          "prompt": "A pump and a lamp are in parallel on 120 volts. How many volts does the lamp get?",
+          "options": [
+            {
+              "id": "a",
+              "text": "60 volts",
+              "feedback": "They would share it only in series."
+            },
+            {
+              "id": "b",
+              "text": "240 volts",
+              "feedback": "No part gets more than the source gives."
+            },
+            {
+              "id": "c",
+              "text": "120 volts"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Do they share one path?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In parallel, each part gets the full voltage.",
+          "difficulty": 0.4
+        },
+        {
+          "id": "wrong-series",
+          "type": "choice",
+          "skills": ["science.electricity.series-parallel"],
+          "prompt": "By mistake, a compressor and its fan are connected in *series* on 240 volts. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Each of them gets only a part of the 240 volts."
+            },
+            {
+              "id": "b",
+              "text": "Both run as they should, because the wire is closed.",
+              "feedback": "They now share the voltage."
+            },
+            {
+              "id": "c",
+              "text": "Each of them gets the full 240 volts.",
+              "feedback": "This is so in parallel."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do parts in one line share?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In series, the parts share the voltage. Neither runs as it should. They belong side by side.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Read the ladder”, all of this fits into one drawing."
+    }
+  ]
+}

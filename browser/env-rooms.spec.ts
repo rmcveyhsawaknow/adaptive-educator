@@ -27,6 +27,7 @@ const ROOMS = {
     'electronics',
   ],
   'research-lab': ['entrance', 'chemistry', 'light', 'motion', 'fields', 'dna', 'microbes'],
+  'grid-control': ['planning-desk', 'control-room', 'relay-room', 'yard-door', 'substation-yard'],
 }
 
 // One test for each station, so that a room with many of them does not run out of time on a slow machine.
