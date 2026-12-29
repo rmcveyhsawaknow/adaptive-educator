@@ -1,11 +1,9 @@
 # Review of the study model Pencil
 
-- Verdict: changes needed
+- Verdict: passed
 - Fingerprint: cf966b15ff4c24b5
 - Reviewed: 2026-12-28
 - Reviewer: an agent that did not make the model, in [this session](https://claude.ai/code/session_012bX6k8VMvA6ntSTzxPXAXb)
-
-Only one point is open: the shape has not been compared with a photo or drawing. No other error is known.
 
 ## Points
 
@@ -13,7 +11,7 @@ Only one point is open: the shape has not been compared with a photo or drawing.
 - [x] The text of every step matches its source, and the picture shows what the text says. The step about the sharpener rests on a photo caption with sharpened pencils
 - [x] Every fact, number, setting and reading was checked. 6 to 9 pencils from one sandwich, 4 to 7 coats of paint
 - [x] Every quote is on its page, word for word. All 4, through a reader that works from copies of the pages
-- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. Not done. Only written descriptions were read
+- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. Compared with a photo by a second reviewer, see "Later changes"
 - [x] Each part moves the right way, and in the right order. Worked out from the code at 13 moments: core, top wood, paint, band with eraser, point
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see. Read in the panel texts and the flat view
@@ -21,10 +19,11 @@ Only one point is open: the shape has not been compared with a photo or drawing.
 
 ## Compared with
 
-All were compared as text, not with a photo side by side.
+The first row is a photo. The others were compared as text.
 
 | Picture or drawing | What was compared |
 | --- | --- |
+| [A broken pencil, photo on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_broken_pencil.jpg) | Six flat sides, core in the middle of the wood, bare wood at the sharpened point, ribbed round band, round eraser in the band |
 | [How Products Are Made, pencil](https://www.madehow.com/Volume-1/Pencil.html) | Grooves, core, second slat on top, band and eraser |
 | [Smithsonian Magazine](https://www.smithsonianmag.com/innovation/see-inside-one-americas-last-pencil-factories-180982344/) | Coats of paint |
 | [Ticonderoga](https://www.weareticonderoga.com/journey-of-a-pencil/) and [HowStuffWorks](https://science.howstuffworks.com/innovation/science-questions/question465.htm) | Grooves, second slat and coats |
@@ -40,8 +39,8 @@ All were compared as text, not with a photo side by side.
 
 ## Not checked
 
-A photo of a cut pencil. The live movement in the app. No pencil maker has looked at it.
+A photo of a pencil cut along its length, so the two slats and the glue rest on written descriptions. The live movement in the app. No pencil maker has looked at it.
 
 ## Later changes
 
-None.
+- 2026-12-29: the stills of the model were laid beside the photo in the [kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Every part has the right place and shape. The pencil in the photo has a silver band and orange wood, the model a golden band and green paint. The model itself did not change.

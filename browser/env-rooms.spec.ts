@@ -26,7 +26,7 @@ const ROOMS = {
     'control',
     'electronics',
   ],
-  'research-lab': ['entrance', 'chemistry', 'light', 'motion', 'fields', 'dna', 'microbes'],
+  'research-lab': ['entrance', 'chemistry', 'light', 'photons', 'motion', 'fields', 'dna', 'microbes'],
   cleanroom: ['gowning-room', 'production-room', 'quality-bench'],
   'grid-control': ['planning-desk', 'control-room', 'relay-room', 'yard-door', 'substation-yard'],
 }
