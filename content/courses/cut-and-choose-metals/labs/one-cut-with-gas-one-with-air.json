@@ -8,7 +8,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["practical.welding.gas-ready", "practical.welding.gas-cut", "practical.welding.plasma"],
   "difficulty": 1.9,
-  "goal": "Two strips have to be cut. Both are 1/4 inch thick. The large model on its own stand is there to be looked at.\n\n1. *Make the gas safe.* Check the bottles, loosen the screws of both regulators before you open a bottle, and test all joints, before anything burns. A screw is loose when its pressure is 0.\n2. *Cut the mild steel* with the gas torch. The chart of the tip says: oxygen 30 psi, acetylene 3 psi.\n3. *Shut the gas down.* Do this before you go to the next machine, and look closely that both bottles are closed.\n4. *Cut the stainless steel* with the plasma cutter. Its chart says: 45 amps, about 40 inches a minute, air at 80 to 100 psi.\n\nIf a cut is bad, change one thing, and try again.\n\nThis shop leaves some things out. In a real one:\n\n- You clear away what can burn, and clamp the metal.\n- You stand beside the gauges when you open a bottle.\n- You clear each hose before you light the torch, and empty each one at the end.\n- You heat the edge until it glows.\n- For plasma, you put the work clamp on clean metal, and wear ear protection.\n- A fan pulls the smoke away, and somebody watches for fire.\n- A trained person stands beside you.",
+  "goal": "Two strips have to be cut. Both are 1/4 inch thick. The large model on its own stand is there to be looked at.\n\n1. *Make the gas safe.* Check the bottles, and test all joints, before anything burns. Each time before you open the bottles, loosen the screws of both regulators. A screw is loose when its pressure is 0.\n2. *Cut the mild steel* with the gas torch. The chart of the tip says: oxygen 30 psi, acetylene 3 psi.\n3. *Shut the gas down.* Do this before you go to the next machine, and look closely that both bottles are closed.\n4. *Cut the stainless steel* with the plasma cutter. Its chart says: 45 amps, about 40 inches a minute, air at 80 to 100 psi.\n\nIf a cut is bad, change one thing, and try again.\n\nThis shop leaves some things out. In a real one:\n\n- You clear away what can burn, and clamp the metal.\n- You stand beside the gauges when you open a bottle.\n- You clear each hose before you light the torch. When a bottle is closed, you empty its hose before you loosen the screw. You do this at the end, too.\n- You heat the edge until it glows.\n- For plasma, you put the work clamp on clean metal, and wear ear protection.\n- A fan pulls the smoke away, and somebody watches for fire.\n- A trained person stands beside you.",
   "materials": [
     {
       "id": "model",
@@ -217,8 +217,7 @@
             "unit": "psi"
           },
           "hint": "The chart in the goal gives a number for this strip.",
-          "feedback": "The chart says 30 psi for this strip.",
-          "stays": true
+          "feedback": "The chart says 30 psi for this strip."
         },
         {
           "id": "fuel-push",
@@ -233,8 +232,7 @@
             "unit": "psi"
           },
           "hint": "The chart in the goal gives a number for this strip.",
-          "feedback": "The chart says 3 psi for this strip.",
-          "stays": true
+          "feedback": "The chart says 3 psi for this strip."
         },
         {
           "id": "bubbles",
@@ -291,6 +289,56 @@
           "stays": true
         },
         {
+          "id": "oxygen-loose-again",
+          "instruction": "Loosen the screw of the oxygen regulator again: set its pressure to 0.",
+          "action": "set",
+          "target": "torch",
+          "check": {
+            "type": "equals",
+            "property": "oxygen-pressure",
+            "value": 0
+          },
+          "feedback": "The screw of the oxygen regulator was not loosened.",
+          "hint": "It is the pressure of the oxygen."
+        },
+        {
+          "id": "fuel-loose-again",
+          "instruction": "Loosen the screw of the acetylene regulator again, too.",
+          "action": "set",
+          "target": "torch",
+          "check": {
+            "type": "equals",
+            "property": "fuel-pressure",
+            "value": 0
+          },
+          "feedback": "The screw of the acetylene regulator was not loosened.",
+          "hint": "It is the pressure of the acetylene."
+        },
+        {
+          "id": "loose-again",
+          "instruction": "Look closely at the cutting set, to see that both are loose again.",
+          "action": "inspect",
+          "target": "torch",
+          "check": {
+            "type": "equals",
+            "property": "oxygen-pressure",
+            "value": 0
+          },
+          "given": [
+            {
+              "target": "torch",
+              "check": {
+                "type": "equals",
+                "property": "fuel-pressure",
+                "value": 0
+              },
+              "feedback": "The screw of the acetylene regulator is not loose."
+            }
+          ],
+          "feedback": "Nobody looked, or the screw of the oxygen regulator is not loose.",
+          "hint": "Both pressures have to show 0."
+        },
+        {
           "id": "oxygen-again",
           "instruction": "Open the oxygen again.",
           "action": "set",
@@ -315,6 +363,38 @@
           },
           "hint": "The test needs gas in the hoses.",
           "feedback": "The acetylene is still closed."
+        },
+        {
+          "id": "oxygen-push-again",
+          "instruction": "Set the pressure of the oxygen again.",
+          "action": "set",
+          "target": "torch",
+          "check": {
+            "type": "range",
+            "property": "oxygen-pressure",
+            "min": 25,
+            "max": 40,
+            "unit": "psi"
+          },
+          "hint": "The chart in the goal gives a number for this strip.",
+          "feedback": "The chart says 30 psi for this strip.",
+          "stays": true
+        },
+        {
+          "id": "fuel-push-again",
+          "instruction": "Set the pressure of the acetylene again.",
+          "action": "set",
+          "target": "torch",
+          "check": {
+            "type": "range",
+            "property": "fuel-pressure",
+            "min": 3,
+            "max": 5,
+            "unit": "psi"
+          },
+          "hint": "The chart in the goal gives a number for this strip.",
+          "feedback": "The chart says 3 psi for this strip.",
+          "stays": true
         },
         {
           "id": "no-bubbles",
@@ -657,6 +737,32 @@
         "type": "require-before",
         "step": "loose",
         "before": "oxygen"
+      }
+    },
+    {
+      "id": "tight-oxygen-again",
+      "name": "A bottle opened with a tight regulator",
+      "severity": "caution",
+      "teaching": "The screws of both regulators have to be loose before a bottle opens. Set both pressures to 0, and look closely first.",
+      "sources": ["harris"],
+      "rule": {
+        "type": "require-before",
+        "step": "oxygen-loose",
+        "before": "oxygen",
+        "exact": true
+      }
+    },
+    {
+      "id": "tight-fuel-again",
+      "name": "A bottle opened with a tight regulator",
+      "severity": "caution",
+      "teaching": "The screws of both regulators have to be loose before a bottle opens. Set both pressures to 0, and look closely first.",
+      "sources": ["harris"],
+      "rule": {
+        "type": "require-before",
+        "step": "fuel-loose",
+        "before": "fuel",
+        "exact": true
       }
     },
     {

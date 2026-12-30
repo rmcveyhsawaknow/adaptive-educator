@@ -245,21 +245,27 @@ describe('gas and an arc', () => {
     ['one-cut-with-gas-one-with-air', ''],
     ['check-cut-task', 't-'],
   ] as const
+  /** Sets both pressures to 0, so that a bottle may be opened. */
+  const loosen = (world: World) => {
+    for (const gas of ['oxygen', 'fuel']) world.set('torch', `${gas}-pressure`, 0)
+  }
   it.each(PLACES)('do not go together after the machine was switched on in %s', async (id, p) => {
     for (const [valve, name] of [
       ['fuel-valve', 'Arc beside open acetylene'],
       ['oxygen-valve', 'Arc beside open oxygen'],
     ] as const) {
-      const { attempt, to, act, alarm } = await start('cut-and-choose-metals', id)
+      const { world, attempt, to, act, alarm } = await start('cut-and-choose-metals', id)
       to(`${p}pull`)
+      loosen(world)
       act('torch', 'set', valve, 'open')
       attempt(`${p}pull`)
       expect(alarm()).toBe(name)
     }
   })
   it.each(PLACES)('need a new look after a bottle was open during the cut in %s', async (id, p) => {
-    const { attempt, to, act, session } = await start('cut-and-choose-metals', id)
+    const { world, attempt, to, act, session } = await start('cut-and-choose-metals', id)
     to(`${p}see`)
+    loosen(world)
     act('torch', 'set', 'fuel-valve', 'open')
     act('torch', 'set', 'fuel-valve', 'closed')
     for (const step of ['see', 'let-go', 'plasma-off']) attempt(p + step)
@@ -270,6 +276,31 @@ describe('gas and an arc', () => {
     to(`${p}oxygen-loose`)
     attempt(`${p}oxygen`)
     expect(alarm()).toBe('A bottle opened with a tight regulator')
+  })
+  it.each(PLACES)('start with loose regulators after a repair, too, in %s', async (id, p) => {
+    for (const gas of ['oxygen', 'fuel']) {
+      const { world, attempt, to, act, alarm } = await start('cut-and-choose-metals', id)
+      to(`${p}tighten`)
+      attempt(`${p}tighten`)
+      act('torch', 'set', `${gas}-valve`, 'open')
+      expect(alarm(), gas).toBe('A bottle opened with a tight regulator')
+      expect(world.value('torch', `${gas}-valve`), gas).toBe('closed')
+    }
+  })
+  it.each(PLACES)('pass when all is done in order, without an alarm, in %s', async (id) => {
+    const { session, finish, alarm } = await start('cut-and-choose-metals', id)
+    finish()
+    expect(alarm()).toBeUndefined()
+    expect(session.result?.missed).toEqual([])
+    expect(session.result?.passed).toBe(true)
+  })
+  it.each(PLACES)('let the screws be loosened before the joint is tightened in %s', async (id, p) => {
+    const { session, to, attempt, finish, alarm } = await start('cut-and-choose-metals', id)
+    to(`${p}tighten`)
+    for (const step of ['oxygen-loose-again', 'fuel-loose-again', 'tighten']) attempt(p + step)
+    finish()
+    expect(alarm()).toBeUndefined()
+    expect(session.result?.missed).toEqual([])
   })
 })
 
