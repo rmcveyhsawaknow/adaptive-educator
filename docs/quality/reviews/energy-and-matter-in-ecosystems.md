@@ -1,8 +1,8 @@
 # Review of Energy and matter in ecosystems
 
 - Verdict: passed
-- Fingerprint: f5b6cd29c9ecb634
-- Reviewed: 2026-12-29
+- Fingerprint: 54bd8a18962e0095
+- Reviewed: 2026-12-30
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -33,4 +33,4 @@ The lines “Tons” and “Loss” could be moved after their steps, and the la
 
 ## Later changes
 
-None.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Only the final check changed. Each skill has a pass mark now: Energy in food webs 0.12, Cycles of matter 0.24, Biomes 0.25. The points of each skill were counted again, the names fit the skills, and no question or text changed. So nothing had to be played.

@@ -1,7 +1,7 @@
 # Review of Evidence in numbers
 
 - Verdict: passed
-- Fingerprint: 064b134b76891f80
+- Fingerprint: 2d476ba5e8dd0489
 - Reviewed: 2026-12-30
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -32,3 +32,4 @@ Nothing had to be fixed before release.
 ## Later changes
 
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `check-the-headline`, headlines go to a printing press, a wastebasket or foggy hills. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Only the final check changed. Each skill has a pass mark now: Index numbers 0.15, Cause or coincidence 0.12, Official statistics 0.12. The points of each skill were counted again, the names fit the skills, and no question or text changed. So nothing had to be played.

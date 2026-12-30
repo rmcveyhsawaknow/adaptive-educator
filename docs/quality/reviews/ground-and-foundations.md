@@ -1,8 +1,8 @@
 # Review of Ground and foundations
 
 - Verdict: passed
-- Fingerprint: fe1efd527e5813a6
-- Reviewed: 2026-12-29
+- Fingerprint: a0c72d64cf653800
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -33,4 +33,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Only the final check changed. Each skill has a pass mark now: Soil 0.25, Water in the ground 0.25, Foundations, walls and dams 0.25. The points of each skill were counted again, the names fit the skills, and no question or text changed. So nothing had to be played.

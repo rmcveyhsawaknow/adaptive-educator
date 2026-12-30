@@ -33,6 +33,7 @@ A course names its bay, and a lesson or lab can name another one:
 | `conduit-bench` | Long bench |
 | `bath-corner` | Bench, `wash-basin`, `toilet` |
 | `utility-room` | Small bench, `front-door`, `water-heater`, `furnace`, `furnace-filter`, `duct`, `co-alarm` |
+| `warehouse-corner` | Packing table, `pallet-rack` with `rack-bottom`, `rack-middle` and `rack-top`, `pallet`, `pallet-jack`, `walkway`, `barrier`, `loading-dock`, `dock-plate` |
 
 A lab's `materials` are its tool set. They replace the tools that usually lie there:
 
@@ -68,6 +69,7 @@ A lab's `materials` are its tool set. They replace the tools that usually lie th
 | Building site | `do-not-use-tag`, `data-sheet`, `spray-bottle`, `crate`, `floor-scale`, `hand-truck` |
 | Metal shop | `metal-plate`, `scriber`, `center-punch`, `hand-tap`, `metal-file`. The `caliper` measures the plate too |
 | Cutting | `leak-spray`, `spark-lighter` |
+| Warehouse | `carton` |
 
 The `multimeter`, the `personal-lock` and the meters work on all three machines. A lab lists the ones it needs.
 
@@ -531,6 +533,41 @@ Where the limits come from:
 
 The model leaves out how long cement cures before water may run, the gloves for it, closing the valve and emptying the tank before a toilet is lifted, shims under it, the germs that can grow in a tank that is only lukewarm, the heights that a state asks for, the retries and waiting times of a furnace, that a real alarm waits longer the less gas there is, and everything about gas pipes. A plumber and a heating technician have not checked it yet.
 
+## The warehouse
+
+A lab that runs here has `"bay": "warehouse-corner"`. Everything is drawn at about two thirds of its size, and the numbers are the real ones. There is no forklift, because nobody without training may drive one. The study model `forklift` shows how one works.
+
+| Equipment | What a learner does, with the start in bold | Results |
+| --- | --- | --- |
+| `pallet` | `place` a `carton` on it, up to four. `wrapped` **`no`** or `yes` | `weight` in pounds, with 40 for the pallet, and `cartons` |
+| `pallet-jack` | `use` it on the `pallet` to push its forks below. `forks` **`down`** or `up`. `place` it, with the pallet, on `rack-bottom`, `walkway` or at `loading-dock` | |
+| `carton` | `place` it on the pallet, on a level of the rack or on the walkway. `values`: `weight` in pounds, 25 unless set. Its label tells the weight | `weight` |
+| `rack-bottom`, `rack-middle`, `rack-top` | Hold cartons: two, three and three. A pallet fits only into `rack-bottom`. `values`: `limit` in pounds for the load sign, 400 unless set | `load`, `over-limit`, and `arrived` |
+| `pallet-rack` | `place` the `barrier` at it. `values` of `"bent-post": 1` bend a front post | `most-weight`, which is `bottom`, `middle`, `top`, `even` or `nowhere`, `over-limit` for any level, `closed-off` |
+| `walkway` | `cleared` **`no`** or `yes`. What is placed on it goes to the packing area at its end, with room for two | `arrived` |
+| `loading-dock` | `blocks` **`away`** or `set`, `door` **`open`** or `closed`. Holds the `dock-plate`, the `barrier` and one pallet. `values` of `"no-trailer": 1` leave the place behind the door empty | `ready` for loading, `closed-off` by the door or the barrier, `can-leave`, `arrived` |
+| `barrier`, `dock-plate` | `place` them | |
+
+- `arrived` tells about a pallet: `nothing`, `still-raised` while the forks are up, or `safe`. On the walkway, a carton counts too.
+- A pallet moves only like this: push the forks below it, raise them, bring the jack to its place, let the forks down, and pick up the jack again. The pallet stays there. A jack that is put back with its forks down leaves the pallet where it was.
+- The room refuses what cannot go well, and says why: raising a pallet with loose cartons, a carton over 50 lb that is carried to the rack, the trailer or the packing area, a way that is blocked, a trailer without blocks or without the plate, and every load at a bent post or behind the barrier. It allows too much weight on a level and heavy things at the top, because judging that is the task. The note then says so.
+- A lab has room for one pallet and one jack. Give it more cartons instead.
+- The bent post is told by the picture and by `inspect`, and by the refusal when a learner loads the rack anyway.
+- Taking the dock apart goes in one order: the plate, the door, the blocks. Give each of them a step.
+- Check `blocks` and `door` in steps of their own, and `ready` or `can-leave` with `given` or `inspect`.
+
+Where the rules come from:
+
+| Rule | Source |
+| --- | --- |
+| Blocks at the wheels before anyone goes into the trailer, a plate that cannot slip over the gap | [29 CFR 1910.26](https://www.law.cornell.edu/cfr/text/29/1910.26) and [Loading docks](https://www.osha.gov/etools/powered-industrial-trucks/workplace/loading-docks), OSHA |
+| An open door without a trailer is closed or blocked, and the edge is marked | [Warehousing](https://www.osha.gov/warehousing/hazards-solutions), OSHA |
+| Heavy things low, a clear way | [Warehousing](https://www.osha.gov/warehousing/hazards-solutions), OSHA, and [29 CFR 1910.176](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.176) (a) to (c) |
+| A load sign on each level, and nobody near a damaged rack | [Pallet racking guide](https://www.safework.nsw.gov.au/resource-library/pallet-racking-guide), SafeWork NSW |
+| 50 lb by hand | As at [the building site](#the-building-site) |
+
+The order at the end, with the blocks last, is the one the course `lift-load-and-store` teaches. The model leaves out ramps, wet floors, a dock hook that holds the trailer, how to stack a pallet and how to stand while lifting. Nobody who works in a warehouse has checked it yet.
+
 ## Starting and gears
 
 Faults come from `values`: `charge` in percent (100 unless set) and `"corroded": 1` on the `car-battery`, and `"worn": 1` on the `starter`.
@@ -577,10 +614,10 @@ The shop refuses an unsafe action, says why, and says what to do instead. Nothin
 
 Gear cannot come off while a tool that needs it is in hand or running. Switching off always works. The gear wall also has a `first-aid-kit`.
 
-The rules follow the US workplace rules in 29 CFR 1910: 133 (eyes and face), 138 (hands), 95 (hearing), 147 (lockout), 252 (welding), 212, 213 and 215 (machine guards, woodworking machines and grinders), 253 (gas for cutting) and 333 (work on circuits). Those of the building site are listed [there](#the-building-site). The workshop is practice. It does not replace training with a qualified person.
+The rules follow the US workplace rules in 29 CFR 1910: 133 (eyes and face), 138 (hands), 95 (hearing), 147 (lockout), 252 (welding), 212, 213 and 215 (machine guards, woodworking machines and grinders), 253 (gas for cutting) and 333 (work on circuits). Those of the building site are listed [there](#the-building-site), and those of the warehouse [there](#the-warehouse). The workshop is practice. It does not replace training with a qualified person.
 
 ## Adding equipment
 
-1. Describe it in `src/env/rooms/workshop-room.ts`, in `src/env/equipment/trades.ts` for the later trades, in `src/env/equipment/building.ts` or `metal.ts` for the building site and the metal shop, or in `src/env/rigs/service.ts` for the machines that are locked out: name, what a person would see, what it works with, and its safety rules.
-2. Draw it in `src/env/rooms/workshop-tools.ts`, or in `workshop-trades.ts`, `workshop-building.ts`, `workshop-metal.ts` or `workshop-service.ts` beside it. A fixture is drawn in its bay in `src/env/rooms/workshop.ts`.
+1. Describe it in `src/env/rooms/workshop-room.ts`, in `src/env/equipment/trades.ts` for the later trades, in `src/env/equipment/building.ts`, `metal.ts` or `warehouse.ts` for the building site, the metal shop and the warehouse, or in `src/env/rigs/service.ts` for the machines that are locked out: name, what a person would see, what it works with, and its safety rules.
+2. Draw it in `src/env/rooms/workshop-tools.ts`, or in `workshop-trades.ts`, `workshop-building.ts`, `workshop-metal.ts`, `workshop-warehouse.ts` or `workshop-service.ts` beside it. A fixture is drawn in its bay in `src/env/rooms/workshop.ts`.
 3. Add its id to this page. A test checks that all three agree.

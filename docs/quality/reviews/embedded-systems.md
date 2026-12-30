@@ -1,8 +1,8 @@
 # Review of Embedded systems
 
 - Verdict: passed
-- Fingerprint: ea45a1aefd465e7d
-- Reviewed: 2026-12-29
+- Fingerprint: f9694046e2e0fd54
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -33,4 +33,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Only the final check changed. Each skill has a pass mark now: Pins, timers and interrupts 0.25, Sensors and loads 0.25, Acting in time 0.25. The points of each skill were counted again, the names fit the skills, and no question or text changed. So nothing had to be played.
