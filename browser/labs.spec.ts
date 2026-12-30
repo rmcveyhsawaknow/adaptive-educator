@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import sample from '../content/courses/sample-fractions/labs/fraction-strips.json' with { type: 'json' }
-import { DEV_URL, expect, test } from './helpers'
+import { DEV_URL, expect, test, ON_A_BUSY_MACHINE } from './helpers'
 
 // The Labs page, the sorted list of courses, and what the end of a lab suggests (docs/design/flows.md, 7 and 16).
 const heading = (page: Page) => page.getByRole('heading', { level: 1 })
@@ -37,7 +37,7 @@ const events = (page: Page) =>
   })
 
 async function openStrips(page: Page) {
-  await expect(page.locator('[data-scene=ready], [data-scene=flat]')).toBeVisible()
+  await expect(page.locator('[data-scene=ready], [data-scene=flat]')).toBeVisible(ON_A_BUSY_MACHINE)
   await page.getByRole('button', { name: 'Start', exact: true }).click()
 }
 async function coverTheWhole(page: Page) {
