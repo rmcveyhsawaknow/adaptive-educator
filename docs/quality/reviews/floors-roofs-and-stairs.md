@@ -1,8 +1,8 @@
 # Review of Floors, roofs and stairs
 
 - Verdict: passed
-- Fingerprint: 3277fbb26401dc56
-- Reviewed: 2026-12-29
+- Fingerprint: 963d144caa5b7097
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1109#issuecomment-8193797765
 
@@ -23,6 +23,8 @@
 ## Found and fixed
 
 The right spacing of the joists in the task was also the value at the start, so a right answer was marked wrong. The author changed the start, and the test [was played again](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1109#issuecomment-8196716293). The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1109#issuecomment-8195446708).
+
+The drawings of the two houses disagreed, and a step height that left the last step uneven passed ([#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340)). The author corrected it in [#1347](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1347). The lab, the test and the tasks [were played again](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1109#issuecomment-8214732410). No safety sentence changed, so the sign-off still covers the course.
 
 ## Not checked
 
