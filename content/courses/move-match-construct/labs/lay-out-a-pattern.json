@@ -13,7 +13,7 @@
     "math.geometry.similar-figures"
   ],
   "difficulty": 2,
-  "goal": "You lay out a pattern of wooden tiles. Do parts 1 to 5 in order. Press Check each time you have set something.\n\n1. **Turn.** On the graph “Turn”, dots show the corners (2, 1), (6, 1) and (2, 4) of a tile. Turn the tile by 90° against the clock around (0, 0). Point A is already at the new place of (2, 1). Set point B for (6, 1) and point C for (2, 4).\n2. **Enlarge.** On the graph “Enlarge”, dots show the corners (1, 1), (3, 1) and (2, 3) of another tile. Enlarge it from (0, 0) with the factor 3. A and B are already there. Set point C for (2, 3).\n3. **Parallelogram.** On the graph “Fourth corner”, A, B and C are three corners of a parallelogram, in this order. Set the fourth corner D. Then show on the number line how far across the diagonals cross.\n4. **Enough facts?** Five cards name facts that two triangles share. Put each one on the chart “Must be congruent” or “May be different”.\n5. **Middle.** Put the three steps that construct the perpendicular bisector of a segment on the rack, in order from left to right. One card does not belong there.",
+  "goal": "You lay out a pattern of wooden tiles. Do parts 1 to 5 in order. Press Check each time you have set something.\n\n1. **Turn.** On the graph “Turn”, dots show the corners (2, 1), (6, 1) and (2, 4) of a tile. Turn the tile by 90° against the clock around (0, 0). Point A is already at (−1, 2), the new place of (2, 1). Leave it there. Set point B for (6, 1) and point C for (2, 4). Then look closely at the graph.\n2. **Enlarge.** On the graph “Enlarge”, dots show the corners (1, 1), (3, 1) and (2, 3) of another tile. Enlarge it from (0, 0) with the factor 3. A is already at (3, 3), and B at (9, 3). Leave them there. Set point C for (2, 3). Then look closely at the graph.\n3. **Parallelogram.** On the graph “Fourth corner”, A(0, 0), B(5, 1) and C(8, 6) are three corners of a parallelogram, in this order. Leave them there. Set the fourth corner D, and look closely at the graph. Then show on the number line how far across the diagonals cross.\n4. **Enough facts?** Five cards name facts that two triangles share. Put each one on the chart “Must be congruent” or “May be different”.\n5. **Middle.** Put the three steps that construct the perpendicular bisector of a segment on the rack, in order from left to right. One card does not belong there.",
   "materials": [
     {
       "id": "turn",
@@ -218,6 +218,32 @@
           },
           "hint": "Use the rule: (x, y) goes to (−y, x).",
           "feedback": "A quarter turn against the clock takes (x, y) to (−y, x). Its distance from (0, 0) stays the same."
+        },
+        {
+          "id": "turn-look",
+          "instruction": "Look closely at the graph “Turn”. Point A must still be at (−1, 2).",
+          "action": "inspect",
+          "target": "turn",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": -1
+          },
+          "hint": "Point A was right at the start.",
+          "feedback": "Point A has moved. It belongs at (−1, 2), the new place of (2, 1). Set it back, and look again.",
+          "given": [
+            {
+              "target": "turn",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 2
+              },
+              "feedback": "Point A has moved. It belongs at (−1, 2), the new place of (2, 1). Set it back, and look again."
+            }
+          ],
+          "stays": true,
+          "until": ["turn"]
         }
       ]
     },
@@ -251,13 +277,57 @@
           },
           "hint": "The factor 3 multiplies both numbers.",
           "feedback": "From (0, 0), each point moves to 3 times its distance. Multiply both of its numbers by 3."
+        },
+        {
+          "id": "grow-look",
+          "instruction": "Look closely at the graph “Enlarge”. A must still be at (3, 3), and B at (9, 3).",
+          "action": "inspect",
+          "target": "grow",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 3
+          },
+          "hint": "A and B were right at the start.",
+          "feedback": "A or B has moved. A belongs at (3, 3), and B at (9, 3). Set them back, and look again.",
+          "given": [
+            {
+              "target": "grow",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 3
+              },
+              "feedback": "A or B has moved. A belongs at (3, 3), and B at (9, 3). Set them back, and look again."
+            },
+            {
+              "target": "grow",
+              "check": {
+                "type": "equals",
+                "property": "x2",
+                "value": 9
+              },
+              "feedback": "A or B has moved. A belongs at (3, 3), and B at (9, 3). Set them back, and look again."
+            },
+            {
+              "target": "grow",
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": 3
+              },
+              "feedback": "A or B has moved. A belongs at (3, 3), and B at (9, 3). Set them back, and look again."
+            }
+          ],
+          "stays": true,
+          "until": ["grow"]
         }
       ]
     },
     {
       "id": "fourth-corner",
       "title": "The fourth corner",
-      "ordered": true,
+      "ordered": false,
       "steps": [
         {
           "id": "d-across",
@@ -284,6 +354,68 @@
           },
           "hint": "The way from A to D is the same as the way from B to C.",
           "feedback": "AD must be parallel to BC and equally long. How do you get from B to C?"
+        },
+        {
+          "id": "fourth-look",
+          "instruction": "Look closely at the graph “Fourth corner”. A must still be at (0, 0), B at (5, 1) and C at (8, 6).",
+          "action": "inspect",
+          "target": "fourth",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 0
+          },
+          "hint": "Only D was yours to set.",
+          "feedback": "A given corner has moved. A belongs at (0, 0), B at (5, 1) and C at (8, 6). Set them back, and look again.",
+          "given": [
+            {
+              "target": "fourth",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 0
+              },
+              "feedback": "A given corner has moved. A belongs at (0, 0), B at (5, 1) and C at (8, 6). Set them back, and look again."
+            },
+            {
+              "target": "fourth",
+              "check": {
+                "type": "equals",
+                "property": "x2",
+                "value": 5
+              },
+              "feedback": "A given corner has moved. A belongs at (0, 0), B at (5, 1) and C at (8, 6). Set them back, and look again."
+            },
+            {
+              "target": "fourth",
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": 1
+              },
+              "feedback": "A given corner has moved. A belongs at (0, 0), B at (5, 1) and C at (8, 6). Set them back, and look again."
+            },
+            {
+              "target": "fourth",
+              "check": {
+                "type": "equals",
+                "property": "x3",
+                "value": 8
+              },
+              "feedback": "A given corner has moved. A belongs at (0, 0), B at (5, 1) and C at (8, 6). Set them back, and look again."
+            },
+            {
+              "target": "fourth",
+              "check": {
+                "type": "equals",
+                "property": "y3",
+                "value": 6
+              },
+              "feedback": "A given corner has moved. A belongs at (0, 0), B at (5, 1) and C at (8, 6). Set them back, and look again."
+            }
+          ],
+          "stays": true,
+          "until": ["fourth"]
         },
         {
           "id": "crossing",

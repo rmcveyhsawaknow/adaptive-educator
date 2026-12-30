@@ -1,7 +1,7 @@
 # Review of Solids, volume and design
 
 - Verdict: passed
-- Fingerprint: 2c4eb6be3c750d3f
+- Fingerprint: 0514e27bc79d7cde
 - Reviewed: 2026-12-29
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
@@ -36,4 +36,4 @@
 
 ## Later changes
 
-None.
+- 2026-12-29, [#1337](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1337), rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for the points of the state evaluation in [#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340). Only words changed in three lessons: the weight of the tank itself, the word “sphere,” and 251,500 people in place of 251,000. The numbers were worked out again. The lab did not change.

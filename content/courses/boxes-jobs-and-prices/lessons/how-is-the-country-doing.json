@@ -210,6 +210,96 @@
       "answer": "Output grew by 3%, prices rose by 4%, and the unemployment rate is 7%. First find the part, then ask how much that is of each 100."
     },
     {
+      "id": "try-growth",
+      "type": "check",
+      "title": "Growth in percent",
+      "item": {
+        "id": "growth-count",
+        "type": "numeric",
+        "skills": ["social-studies.economics.read-the-economy"],
+        "prompt": "(Made up.) A country made 300 tons of goods last year and 327 tons this year. By how many percent did its output grow?",
+        "answer": 9,
+        "unit": "%",
+        "mistakes": [
+          {
+            "answer": 27,
+            "feedback": "That is the growth in tons. How much is it on each 100 of the old 300?"
+          },
+          {
+            "answer": 109,
+            "feedback": "That is the new amount, seen from the old one. How much was added?"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How many tons more is it? Then ask how much that is on each 100 of the old amount.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "327 − 300 = 27 tons more, on 300 tons. That is 9 on each 100, so 9%.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "inflation-count",
+          "type": "numeric",
+          "skills": ["social-studies.economics.read-the-economy"],
+          "prompt": "(Made up.) A basket of food cost \\$20 last year and \\$22 this year. What is the inflation, in percent?",
+          "answer": 10,
+          "unit": "%",
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "That is the change in dollars. It is \\$2 more on \\$20. How much would it be on \\$100?"
+            },
+            {
+              "answer": 110,
+              "feedback": "That is the new price, seen from the old one. How much was added?"
+            }
+          ],
+          "hints": [
+            {
+              "text": "How many times does \\$20 go into \\$100?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "\\$2 more on \\$20 is \\$10 more on \\$100, so 10%.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "compare-with",
+          "type": "choice",
+          "skills": ["social-studies.economics.read-the-economy"],
+          "prompt": "You want the inflation of this year in percent. With which number do you compare the rise in the price?",
+          "options": [
+            {
+              "id": "a",
+              "text": "with the price of last year"
+            },
+            {
+              "id": "b",
+              "text": "with the price of this year",
+              "feedback": "Which price was there before the rise?"
+            },
+            {
+              "id": "c",
+              "text": "with the output of the country",
+              "feedback": "Does inflation tell how much is made?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "The rise began at one of these numbers. Which one?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A rise is always seen from the old number, the one before the change.",
+          "difficulty": 0.45
+        }
+      ]
+    },
+    {
       "id": "try-rate",
       "type": "check",
       "title": "Work it out",
