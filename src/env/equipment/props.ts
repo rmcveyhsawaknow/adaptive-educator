@@ -44,7 +44,7 @@ export const PROPS = {
     places: {
       'place-shelf': ['shelf', 'One level of a steel rack with a wide board.'],
       'place-stop': ['stop', 'A barrier with red and white stripes across the way.'],
-      'place-go': ['go on', 'An open way with a white arrow on the floor.'],
+      'place-go': ['go on', 'An open lane with a white arrow on the floor.'],
       'place-cart': ['cart', 'A flat cart with four wheels and a handle.'],
       'place-door': ['door', 'A room with an open door right behind it.'],
       'place-corner': ['corner', 'The far corner of a room. A lamp hangs above it.'],
@@ -156,6 +156,9 @@ export const ON_PLACE = 6
 
 const THINGS = GROUPS.flatMap(({ things }) => Object.entries(things))
 const PLACES = GROUPS.flatMap(({ places }) => Object.entries(places))
+/** Things lie on these. At the others. */
+const FLAT = ['shelf', 'go', 'cart', 'basket', 'crate', 'burnt', 'dock', 'meadow', 'field', 'notice']
+const whereIn = (id: string) => (FLAT.includes(id.slice('place-'.length)) ? undefined : 'at')
 const BROUGHT = ['card', 'word-card', 'letter', ...THINGS.map(([id]) => id)]
 
 export const PROP_TABLE: Catalog = {
@@ -165,7 +168,7 @@ export const PROP_TABLE: Catalog = {
   ...Object.fromEntries(
     PLACES.map(([id, [name, about]]): [string, Equipment] => [
       id,
-      { name, about, holds: { action: 'place', only: BROUGHT, capacity: ON_PLACE } },
+      { name, about, holds: { action: 'place', only: BROUGHT, capacity: ON_PLACE, where: whereIn(id) } },
     ]),
   ),
 }
