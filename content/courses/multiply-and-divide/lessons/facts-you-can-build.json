@@ -5,7 +5,7 @@
   "summary": "Use facts you know to find the ones you do not know yet.",
   "skills": ["math.operations.times-tables"],
   "modalities": ["read", "watch", "interact", "hands-on"],
-  "minutes": 11,
+  "minutes": 12,
   "steps": [
     {
       "id": "hook",
@@ -41,6 +41,40 @@
       "type": "text",
       "title": "Choose what comes first",
       "body": "Three numbers, such as 7 × 5 × 2? You may choose which two to multiply first. 5 × 2 = 10 is easy, and 7 × 10 = 70. The other way, 7 × 5 = 35, and 35 × 2 = 70. It is the same product."
+    },
+    {
+      "id": "try-three",
+      "type": "check",
+      "title": "Three numbers",
+      "item": {
+        "id": "two-nine-five",
+        "type": "numeric",
+        "skills": ["math.operations.times-tables"],
+        "prompt": "What is 2 × 9 × 5? Choose which two you multiply first.",
+        "answer": 90,
+        "hints": [
+          {
+            "text": "Which two numbers make 10?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 × 5 = 10, and 9 × 10 = 90.",
+        "difficulty": -0.9,
+        "mistakes": [
+          {
+            "answer": 16,
+            "feedback": "You added. Multiply all three."
+          },
+          {
+            "answer": 45,
+            "feedback": "That is 9 × 5. Now take it 2 times."
+          },
+          {
+            "answer": 23,
+            "feedback": "2 × 9 is 18. Now multiply by 5. Do not add it."
+          }
+        ]
+      }
     },
     {
       "id": "nine",

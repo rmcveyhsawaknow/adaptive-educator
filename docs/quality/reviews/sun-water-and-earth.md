@@ -1,8 +1,8 @@
 # Review of Sun, water and Earth
 
 - Verdict: passed
-- Fingerprint: 54b0c9d968207fd6
-- Reviewed: 2026-12-29
+- Fingerprint: d68a24d01c1d40bd
+- Reviewed: 2026-12-30
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -31,4 +31,4 @@ Nothing had to be fixed before release.
 
 ## Later changes
 
-None.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The lab says what the percent means. That number was worked out again: 10 g at 20 °C is a little more than half full. Each card has its own reply. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

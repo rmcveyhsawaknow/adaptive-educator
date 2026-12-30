@@ -10,7 +10,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["arts.music.read-rhythm", "arts.music.melody", "arts.responding.expression-in-music"],
   "difficulty": 0,
-  "goal": "You build music with blocks and metal bars. The rhythm row takes beat blocks. A block is as long as its sound. *Ta* is one beat. *Ti-ti* is two quick sounds in one beat. *Too* is two beats, and *shh* is one beat of silence. The tune row takes tone bars, as on a glockenspiel. Each bar has its letter.\n\nDo the tasks in order. In tasks 2 to 5, press **Check my work** after each one. Then go on.\n\n1. Two groups ask how to play their music. One sings a baby to sleep in the **nursery**. The other marches in a **parade**. Bring each of the four cards to the group that it helps.\n2. Lay this rhythm on the rhythm row: first a sound of two beats, then two quick sounds, then a sound of one beat.\n3. Change it. The new measure has four beats. It starts with one beat of silence and ends with a sound of two beats. One beat is left in the middle. Fill it with two sounds of the same length.\n4. Lay this tune on the tune row. It starts on E and goes down by steps to C. Then it climbs back to E by steps. At the end, E comes two more times.\n5. Make your own tune with exactly five bars. End at home, on C. The lab only counts the bars. So look yourself: is the last letter C? Then sing your tune.",
+  "goal": "You build music with blocks and metal bars. The rhythm row takes beat blocks. A block is as long as its sound. *Ta* is one beat. *Ti-ti* is two quick sounds in one beat. *Too* is two beats, and *shh* is one beat of silence. The tune row takes tone bars, as on a glockenspiel. Each bar has its letter.\n\nDo the tasks in order. In tasks 2 to 5, press **Check my work** after each one. Then go on.\n\n1. Two groups ask how to play their music. One sings a baby to sleep in the **nursery**. The other marches in a **parade**. Bring each of the four cards to the group that it helps.\n2. Lay this rhythm on the rhythm row: first a sound of two beats, then two quick sounds, then a sound of one beat.\n3. Change it. The new measure has four beats. It starts with one beat of silence and ends with a sound of two beats. One beat is left in the middle. Fill it with two sounds of the same length.\n4. Lay this tune on the tune row. It starts on E and goes down by steps to C. Then it climbs back to E by steps. At the end, E comes two more times.\n5. Make your own tune with five notes. Leave exactly four bars on the tune row, in the order that you like. The fifth note is home, C. Lay that bar on the tray “Last note.” Then sing your tune.",
   "materials": [
     {
       "id": "night",
@@ -95,6 +95,12 @@
       "equipment": "row"
     },
     {
+      "id": "home",
+      "name": "Tray “Last note”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
       "id": "c",
       "name": "Tone bar C",
       "equipment": "tone-bar",
@@ -102,7 +108,7 @@
         "letter": 3,
         "capital": 1
       },
-      "quantity": 2
+      "quantity": 3
     },
     {
       "id": "d",
@@ -258,16 +264,30 @@
         },
         {
           "id": "own-tune",
-          "instruction": "Make your own tune with exactly five bars. End on C, so that it comes home. The lab only counts the bars. Before you press Check, look: is the last letter C? Then sing your tune.",
+          "instruction": "Now make your own tune with five notes. The first four are yours: leave exactly four bars on the tune row, in the order that you like.",
           "action": "set",
           "target": "tune-row",
           "check": {
             "type": "equals",
             "property": "pieces",
-            "value": 5
+            "value": 4
           },
-          "hint": "Take bars off until five are left. Change their order. Put C last.",
-          "feedback": "Count the bars on the row. There should be five."
+          "hint": "Take bars off until four are left. Change their order until you like it.",
+          "feedback": "Count the bars on the tune row. There should be four."
+        },
+        {
+          "id": "own-end",
+          "instruction": "The fifth note brings your tune home. Lay the bar for it on the tray “Last note.” Then sing your tune.",
+          "action": "place",
+          "target": "c",
+          "to": "home",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which note is home in this tune? The tune that you laid before goes down to it.",
+          "feedback": "A tune comes home when it ends on C. Which bar belongs there?"
         }
       ]
     }

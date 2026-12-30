@@ -1,8 +1,8 @@
 # Review of Angles, shapes and grids
 
 - Verdict: passed
-- Fingerprint: 761c3949ab6f9110
-- Reviewed: 2026-12-29
+- Fingerprint: 78ae33c7b6eff8ae
+- Reviewed: 2026-12-30
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -36,3 +36,4 @@ Nothing had to be fixed before release.
 - 2026-12-29: Rechecked after [#1037](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1037) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person. New: the lesson “Fold and match”, the family tree of shapes, two patterns as points on a grid, five pictures, and four more questions in the test. Every new number, answer, wrong option and picture was checked. The new parts teach and test 3.G.A.1, 4.G.A.3, 5.G.B.3, 5.G.B.4, 5.OA.B.3. Measured reading grade: 0.3 to 1.7, and the limit is 3. All lessons and the test were played to the end in 3D, and in flat view with the keyboard. No lab changed, so the labs were not played again. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/244#issuecomment-8178775156).
 - 2026-12-29: Rechecked after [#1161](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1161) by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not a person and not the author. The changed lab was finished in 3D, and in flat view with the keyboard. In flat view, Clock 1 was set to another hour after its step. The lab did not end until it was back at 3. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/244#issuecomment-8187643721).
 - 2026-12-29: Rechecked after the fixes for [#1226](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226) by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not a person and not the author: only the lab “Plan a garden” changed: it looks at the clocks again when they are turned after the look, and it ends with a close look at the garden. The lab was finished in 3D, and in flat view with the keyboard. In flat view, the minute hand of Clock 1 was set to 30 after the look, and corner A was moved to (2, 7). The lab named corner A, and it did not end until the corner and the clock were put right and Clock 1 was looked at again. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226#issuecomment-8190080565).
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Two new questions ask which drawing is right, and a new one uses a protractor with a mark for each degree. The three pictures and the numbers were checked. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.

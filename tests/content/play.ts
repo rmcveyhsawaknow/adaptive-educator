@@ -158,7 +158,8 @@ function layRow(world: World, row: string, check: ProcedureStep['check']) {
     // The kind that lay here comes first, and what lies on another row stays there.
     const free = fits.filter(({ id }) => world.placeOf(id).at !== 'on')
     const alike = free.filter(({ equipment }) => lay.some((piece) => piece.equipment === equipment))
-    const next = [...alike, ...free, ...fits].find(
+    // Any tone will do, so the ones from the end are taken: a later step needs the first one.
+    const next = [...(part || row !== 'tune-row' ? alike : alike.toReversed()), ...free, ...fits].find(
       ({ id, equipment, values, material }) =>
         !onRow(id) &&
         (part === '' ||
@@ -245,6 +246,15 @@ const SETTINGS: Record<string, Record<string, number>> = {
   'a-margin': { 'dial-a': 0.2 },
 }
 
+/** Parts of a test's model that lie inside. The goal asks to cut it open first, and no step gives a point for that. */
+const INSIDE = new Set([
+  'test-laptop-memory',
+  'test-pump-piston',
+  'test-light-batteries',
+  'test-eye-pupil',
+  'test-plant-root-hairs',
+])
+
 /** What a step asks for before the deed that ends it, as settings of the same thing in this order. */
 const DRILL: [string, string][] = [
   ['lever', 'down'],
@@ -283,6 +293,13 @@ export function doStep(world: World, session: ProcedureSession, step: ProcedureS
       .actionsFor(target)
       .find(({ deed }) => deed.action === 'set' && deed.property === property && deed.value === value)
     if (next) world.perform(next.id)
+  }
+  if (INSIDE.has(target)) {
+    const cut = world.things
+      .filter(({ id, equipment }) => equipment === STUDY_MODEL && target.startsWith(`${id}-`))
+      .flatMap(({ id }) => world.actionsFor(id))
+      .find(({ deed }) => deed.property === 'view' && deed.value === 'cutaway')
+    if (cut) world.perform(cut.id)
   }
   const inRange = (value: unknown) =>
     check.type === 'range' && Number(value) >= check.min && Number(value) <= check.max

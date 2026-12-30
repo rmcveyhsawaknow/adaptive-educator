@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "grid-check",
-  "minutes": 26,
+  "minutes": 27,
   "title": "Show what you can do",
-  "summary": "Twenty-one questions about angles, lines, shapes and points on a grid.",
+  "summary": "Twenty-two questions about angles, lines, shapes and points on a grid.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -272,6 +272,41 @@
         }
       ],
       "explanation": "The lines of pair C cross with a right angle.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-drawing",
+      "type": "choice",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "Which drawing shows a ray that is parallel to a line segment?",
+      "image": {
+        "src": "media/draw-parallel.svg",
+        "alt": "Above, always one dot and one arrow. Below, A: two arrows, side by side. B: two dots, coming closer. C: two dots, side by side."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "drawing A",
+          "feedback": "Look at the lower part. How many ends does it have?"
+        },
+        {
+          "id": "b",
+          "text": "drawing B",
+          "feedback": "Would these two meet if they went on?"
+        },
+        {
+          "id": "c",
+          "text": "drawing C"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "First look at the ends. Then ask: would they ever meet?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In C, the upper part has one end and an arrow: a ray. The lower part has two ends: a segment. They stay the same distance apart.",
       "difficulty": -0.6
     },
     {

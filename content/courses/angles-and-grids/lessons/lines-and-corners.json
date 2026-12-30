@@ -5,7 +5,7 @@
   "summary": "Name lines, and find parallel and perpendicular ones.",
   "skills": ["math.geometry.classify-shapes"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 11,
   "steps": [
     {
       "id": "recall",
@@ -73,7 +73,47 @@
       "id": "draw",
       "type": "text",
       "title": "Now you",
-      "body": "Draw a line segment on paper. Then draw a line that is parallel to it. Last, draw one that is perpendicular to it. The corner of a sheet of paper can help you."
+      "body": "Draw a line segment on paper. Then draw a line that is parallel to it. It needs an arrow at both ends. Last, draw a ray that starts on the segment and is perpendicular to it. The corner of a sheet of paper can help you."
+    },
+    {
+      "id": "try-drawing",
+      "type": "check",
+      "title": "Check a drawing",
+      "item": {
+        "id": "right-drawing",
+        "type": "choice",
+        "skills": ["math.geometry.classify-shapes"],
+        "prompt": "Someone wanted to draw a line segment, and a ray that starts on it and is perpendicular to it. Which drawing is right?",
+        "image": {
+          "src": "media/draw-perpendicular.svg",
+          "alt": "A: two dots; from it, a dot and arrow at a slant. B: two dots; a dot and arrow with a square corner. C: two arrows; two dots with a square corner."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "drawing A",
+            "feedback": "The ends are right. But look at the corner. Is it a right angle?"
+          },
+          {
+            "id": "b",
+            "text": "drawing B"
+          },
+          {
+            "id": "c",
+            "text": "drawing C",
+            "feedback": "The corner is right. But count the ends. What are these two?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look for two dots, for one dot and one arrow, and for a square corner.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In B, one part has two ends, so it is a segment. The other part has one end and an arrow, so it is a ray. They make a right angle.",
+        "difficulty": -0.6
+      }
     },
     {
       "id": "worked",

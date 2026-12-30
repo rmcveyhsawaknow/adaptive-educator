@@ -5,7 +5,7 @@
   "summary": "Stretch, join and trim sentences, and choose a style that fits.",
   "skills": ["ela.language.stretch-and-trim"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 14,
   "place": {
     "bay": "desk"
   },
@@ -67,6 +67,42 @@
       "sources": ["ccss-l4"]
     },
     {
+      "id": "try-mark",
+      "type": "check",
+      "title": "Which mark?",
+      "item": {
+        "id": "mark-voice",
+        "type": "choice",
+        "skills": ["ela.language.stretch-and-trim"],
+        "prompt": "Isla is not sure if the boat is back. Which one shows this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The boat is back?"
+          },
+          {
+            "id": "b",
+            "text": "The boat is back.",
+            "feedback": "That tells it as a fact."
+          },
+          {
+            "id": "c",
+            "text": "The boat is back!",
+            "feedback": "That sounds excited, and sure."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which mark asks?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The question mark makes it a question.",
+        "difficulty": -0.5
+      }
+    },
+    {
       "id": "style",
       "type": "text",
       "title": "For whom?",
@@ -74,11 +110,83 @@
       "sources": ["ccss-l4"]
     },
     {
+      "id": "try-formal",
+      "type": "check",
+      "title": "For an office",
+      "item": {
+        "id": "office-line",
+        "type": "choice",
+        "skills": ["ela.language.stretch-and-trim"],
+        "prompt": "Isla writes a letter to the office that takes care of the lighthouse. Which line fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "hey, the lamp thing is broken again!!",
+            "feedback": "That fits a note to a friend. And what is a “lamp thing”?"
+          },
+          {
+            "id": "b",
+            "text": "Something is wrong up there, I think.",
+            "feedback": "What is wrong, and where? Say it exactly."
+          },
+          {
+            "id": "c",
+            "text": "The lamp of the lighthouse has been dark since Monday."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look for a whole sentence with exact words.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is a whole sentence. It says exactly what is wrong, and since when.",
+        "difficulty": -0.3
+      }
+    },
+    {
       "id": "kinds",
       "type": "text",
       "title": "Many kinds of English",
       "body": "People speak English in many ways. In Scotland, people may say *wee* for *small*. *Wee* comes from Scots, a language that is close to English. In a story, a writer may let Grandpa say: “Mind the step, my wee one.” Isla’s report says: “Grandpa told the small child to be careful on the step.” Neither is wrong. Each tells you who speaks, and where.",
       "sources": ["ccss-l5", "scots-words"]
+    },
+    {
+      "id": "try-kind",
+      "type": "check",
+      "title": "Why like this?",
+      "item": {
+        "id": "why-dialect",
+        "type": "choice",
+        "skills": ["ela.language.stretch-and-trim"],
+        "prompt": "In a story, Grandpa says, “Come away in, my wee one.” The rest of the story is in school English. Why does the writer do this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The writer made a mistake.",
+            "feedback": "Would a writer make it only when Grandpa speaks?"
+          },
+          {
+            "id": "b",
+            "text": "Everyone in the story is small.",
+            "feedback": "“Wee” is just his word for “small.”"
+          },
+          {
+            "id": "c",
+            "text": "To let you hear where Grandpa is from."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do you learn about Grandpa?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "His own way of speaking tells you who he is and where he lives.",
+        "difficulty": 0.5
+      }
     },
     {
       "id": "worked",
@@ -129,66 +237,66 @@
       },
       "others": [
         {
-          "id": "mark-voice",
+          "id": "trim-it",
           "type": "choice",
           "skills": ["ela.language.stretch-and-trim"],
-          "prompt": "Isla is not sure if the boat is back. Which one shows this?",
+          "prompt": "Which sentence is trimmed best? “In my opinion, I think that the soup is very, very hot and has a high heat.”",
           "options": [
             {
               "id": "a",
-              "text": "The boat is back?"
+              "text": "I think the soup is very hot."
             },
             {
               "id": "b",
-              "text": "The boat is back.",
-              "feedback": "That tells it as a fact."
+              "text": "In my opinion, I think the soup is hot and has heat.",
+              "feedback": "“In my opinion” and “I think” say the same. So do “hot” and “has heat.”"
             },
             {
               "id": "c",
-              "text": "The boat is back!",
-              "feedback": "That sounds excited, and sure."
+              "text": "The soup.",
+              "feedback": "What about the soup?"
             }
           ],
           "answer": "a",
           "hints": [
             {
-              "text": "Which mark asks?",
+              "text": "Which words say the same thing twice?",
               "cost": 0.25
             }
           ],
-          "explanation": "The question mark makes it a question.",
-          "difficulty": -0.5
+          "explanation": "“I think” is enough, and so is “very hot.”",
+          "difficulty": -0.3
         },
         {
-          "id": "why-dialect",
+          "id": "join-reason",
           "type": "choice",
           "skills": ["ela.language.stretch-and-trim"],
-          "prompt": "In a story, Grandpa says, “Come away in, my wee one.” The rest of the story is in school English. Why does the writer do this?",
+          "prompt": "“The road was closed. The bus took the long way.” Which sentence joins these and shows the reason?",
           "options": [
             {
               "id": "a",
-              "text": "The writer made a mistake.",
-              "feedback": "Would a writer make it only when Grandpa speaks?"
+              "text": "The road was closed, the bus took the long way.",
+              "feedback": "A comma alone does not join two whole sentences."
             },
             {
               "id": "b",
-              "text": "Everyone in the story is small.",
-              "feedback": "“Wee” is just his word for “small.”"
+              "text": "The road was closed because the bus took the long way.",
+              "feedback": "What came first: the closed road or the long way?"
             },
             {
               "id": "c",
-              "text": "To let you hear where Grandpa is from."
+              "text": "The bus took the long way because the road was closed."
             }
           ],
           "answer": "c",
           "hints": [
             {
-              "text": "What do you learn about Grandpa?",
+              "text": "What is the reason, and what happened because of it?",
               "cost": 0.25
             }
           ],
-          "explanation": "His own way of speaking tells you who he is and where he lives.",
-          "difficulty": 0.5
+          "explanation": "The closed road is the reason. It stands after “because.”",
+          "difficulty": 0.3
         }
       ]
     },

@@ -5,7 +5,7 @@
   "summary": "Use tests to find out what something is made of.",
   "skills": ["science.matter.identify-materials"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 11,
   "steps": [
     {
       "id": "hook",
@@ -35,8 +35,44 @@
       "id": "juice",
       "type": "text",
       "title": "A juice that changes color",
-      "body": "Here is one more test. The juice of red cabbage is purple. Vinegar turns it red or pink. Baking soda turns it blue or green. In plain water it stays purple.",
+      "body": "Here is one more test. The juice of red cabbage is purple. Vinegar turns it red or pink. Baking soda turns it blue or green. In plain water it stays purple. Salt does not change its color, either.",
       "sources": ["ut-cabbage"]
+    },
+    {
+      "id": "try-juice",
+      "type": "check",
+      "title": "Read the juice",
+      "item": {
+        "id": "juice-blue",
+        "type": "choice",
+        "skills": ["science.matter.identify-materials"],
+        "prompt": "You stir a white powder into purple cabbage juice. The juice turns blue. Which powder could it be?",
+        "options": [
+          {
+            "id": "a",
+            "text": "salt",
+            "feedback": "Salt does not change the color. The juice stays purple."
+          },
+          {
+            "id": "b",
+            "text": "baking soda"
+          },
+          {
+            "id": "c",
+            "text": "sugar",
+            "feedback": "Sugar does not change the color. The juice stays purple."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which thing from the step above turns the juice blue or green?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Baking soda turns the juice blue or green.",
+        "difficulty": -0.6
+      }
     },
     {
       "id": "metals",

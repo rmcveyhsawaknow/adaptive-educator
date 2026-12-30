@@ -5,7 +5,7 @@
   "summary": "Find patterns on maps of mountains, trenches, earthquakes and volcanoes.",
   "skills": ["science.earth.map-patterns"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 9,
+  "minutes": 11,
   "steps": [
     {
       "id": "recall",
@@ -89,8 +89,59 @@
       "model": "moving-plates",
       "view": "cutaway",
       "step": "erupt",
-      "body": "The plate that sinks also helps rock to melt. So the volcano stands not far from the trench. Volcanoes, earthquakes and trenches are found together. Long chains of mountains, such as the Andes, rise there, too.",
+      "body": "The plate that sinks also helps rock to melt. So the volcano stands not far from the trench. Volcanoes, earthquakes and trenches are found together. Long chains of mountains rise there, too. The next map shows one.",
       "sources": ["usgs-understand", "nps-sub"]
+    },
+    {
+      "id": "chain",
+      "type": "image",
+      "title": "Mountains in a row",
+      "image": {
+        "src": "media/mountain-chain.svg",
+        "alt": "A simple map. A trench runs along a coast. On the land beside it, mountains stand in a long double row. Far from the coast the land is flat."
+      },
+      "body": "Mountains follow a pattern, too. This simple map shows a part of the west coast of South America. The Andes stand in a long row beside the trench. Far from the edge of the plate, the land is flat.",
+      "sources": ["usgs-understand"]
+    },
+    {
+      "id": "try-chain",
+      "type": "check",
+      "title": "Where are the mountains?",
+      "item": {
+        "id": "where-chain",
+        "type": "choice",
+        "skills": ["science.earth.map-patterns"],
+        "prompt": "Look at the map of the mountains. What pattern do you see?",
+        "image": {
+          "src": "media/mountain-chain.svg",
+          "alt": "A simple map. A trench runs along a coast. On the land beside it, mountains stand in a long double row. Far from the coast the land is flat."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "The mountains are spread out over all the land.",
+            "feedback": "Look at the right side of the land. Are there any?"
+          },
+          {
+            "id": "b",
+            "text": "The mountains stand in the ocean.",
+            "feedback": "Look at the key. What is the dark line in the ocean?"
+          },
+          {
+            "id": "c",
+            "text": "The mountains stand in a long row, side by side with the trench."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Follow the trench with your finger. What stands beside it on the land?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The row of mountains and the trench run side by side. Both are near the edge of a plate.",
+        "difficulty": -0.7
+      }
     },
     {
       "id": "exception",

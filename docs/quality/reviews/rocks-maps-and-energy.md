@@ -1,8 +1,8 @@
 # Review of Rocks, maps and energy
 
 - Verdict: passed
-- Fingerprint: 8fc86c38db9fc7aa
-- Reviewed: 2026-12-29
+- Fingerprint: 64858ff381c9daba
+- Reviewed: 2026-12-30
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -36,4 +36,4 @@ The changed places were checked again. See the [comment](https://github.com/rmcv
 
 ## Later changes
 
-None.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. A new map shows the Andes beside the trench, with a question. The keys of two maps stand in boxes. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.

@@ -5,7 +5,7 @@
   "summary": "Use commas in lists, after a beginning, and when you speak to someone.",
   "skills": ["ela.language.commas"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 14,
   "place": {
     "bay": "desk"
   },
@@ -60,10 +60,82 @@
       "sources": ["ccss-l5"]
     },
     {
+      "id": "try-name",
+      "type": "check",
+      "title": "Yes and no",
+      "item": {
+        "id": "yes-comma",
+        "type": "choice",
+        "skills": ["ela.language.commas"],
+        "prompt": "Which sentence is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No, the shop isn’t open, is it?"
+          },
+          {
+            "id": "b",
+            "text": "No the shop isn’t open, is it?",
+            "feedback": "What comes after “No”?"
+          },
+          {
+            "id": "c",
+            "text": "No, the shop isn’t open is it?",
+            "feedback": "Where does the short question begin?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Look for two places: after “No” and before the question.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A comma comes after “No,” and one comes before the short question.",
+        "difficulty": -0.6
+      }
+    },
+    {
       "id": "list",
       "type": "text",
       "title": "A list",
       "body": "In a list of three or more things, put a comma between them: “We need rope, water, and a map.” The last comma, before *and*, is part of this rule in many schools. Some newspapers leave it out."
+    },
+    {
+      "id": "try-list",
+      "type": "check",
+      "title": "A list",
+      "item": {
+        "id": "list-comma",
+        "type": "choice",
+        "skills": ["ela.language.commas"],
+        "prompt": "Which list is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "We saw, a goat a duck and a cow.",
+            "feedback": "Are the things in the list kept apart?"
+          },
+          {
+            "id": "b",
+            "text": "We saw a goat a duck, and, a cow.",
+            "feedback": "What is between the goat and the duck?"
+          },
+          {
+            "id": "c",
+            "text": "We saw a goat, a duck, and a cow."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Put a comma between the things.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There is a comma after each thing, up to the last one.",
+        "difficulty": -1.1
+      }
     },
     {
       "id": "start",
@@ -80,11 +152,83 @@
       "sources": ["ccss-l4"]
     },
     {
+      "id": "try-join",
+      "type": "check",
+      "title": "One sentence or two?",
+      "item": {
+        "id": "join-comma",
+        "type": "choice",
+        "skills": ["ela.language.commas"],
+        "prompt": "Which sentence needs a comma before **and**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The lights went out and we lit a candle."
+          },
+          {
+            "id": "b",
+            "text": "Ravi found his hat and put it on.",
+            "feedback": "“Put it on” is not a whole sentence. Who puts it on?"
+          },
+          {
+            "id": "c",
+            "text": "We bought bread and cheese.",
+            "feedback": "These are only two things, not two sentences."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Look at both sides of “and.” Which one has two whole sentences?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“The lights went out” and “we lit a candle” are both whole sentences: “The lights went out, and we lit a candle.”",
+        "difficulty": -0.1
+      }
+    },
+    {
       "id": "address",
       "type": "text",
       "title": "An address",
       "body": "Commas also keep the parts of an address apart: “I live at 12 Hill Street, Austin, Texas.”",
       "sources": ["ccss-l3"]
+    },
+    {
+      "id": "try-address",
+      "type": "check",
+      "title": "Street, city, state",
+      "item": {
+        "id": "address-comma",
+        "type": "choice",
+        "skills": ["ela.language.commas"],
+        "prompt": "Which address is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "We moved to 9, Mill Road Salem Oregon.",
+            "feedback": "The number and the street belong together."
+          },
+          {
+            "id": "b",
+            "text": "We moved to 9 Mill Road, Salem, Oregon."
+          },
+          {
+            "id": "c",
+            "text": "We moved to 9 Mill Road Salem, Oregon.",
+            "feedback": "What stands between the street and the city?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Find the street, the city, and the state.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A comma stands after the street and after the city.",
+        "difficulty": -0.6
+      }
     },
     {
       "id": "worked",
@@ -134,128 +278,66 @@
       },
       "others": [
         {
-          "id": "list-comma",
+          "id": "when-comma",
           "type": "choice",
           "skills": ["ela.language.commas"],
-          "prompt": "Which list is right?",
+          "prompt": "Which sentence has the comma in the right place?",
           "options": [
             {
               "id": "a",
-              "text": "We saw, a goat a duck and a cow.",
-              "feedback": "Are the things in the list kept apart?"
+              "text": "When the wind stops, the kite falls."
             },
             {
               "id": "b",
-              "text": "We saw a goat a duck, and, a cow.",
-              "feedback": "What is between the goat and the duck?"
+              "text": "When the wind, stops the kite falls.",
+              "feedback": "What is the whole beginning? Read up to the point where the main part starts."
             },
             {
               "id": "c",
-              "text": "We saw a goat, a duck, and a cow."
+              "text": "When the wind stops the kite, falls.",
+              "feedback": "The kite falls. Do not part the two."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Find the words that lead into the sentence.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“When the wind stops” is the beginning. The comma comes right after it.",
+          "difficulty": -1.0
+        },
+        {
+          "id": "name-and-list",
+          "type": "choice",
+          "skills": ["ela.language.commas"],
+          "prompt": "Someone speaks to Lena. Which sentence is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Lena bring the milk, the eggs, and the salt.",
+              "feedback": "Who is spoken to? Set the name off."
+            },
+            {
+              "id": "b",
+              "text": "Lena, bring the milk the eggs and the salt.",
+              "feedback": "What keeps the things in the list apart?"
+            },
+            {
+              "id": "c",
+              "text": "Lena, bring the milk, the eggs, and the salt."
             }
           ],
           "answer": "c",
           "hints": [
             {
-              "text": "Put a comma between the things.",
+              "text": "Look for two things: a name and a list.",
               "cost": 0.25
             }
           ],
-          "explanation": "There is a comma after each thing, up to the last one.",
-          "difficulty": -1.1
-        },
-        {
-          "id": "join-comma",
-          "type": "choice",
-          "skills": ["ela.language.commas"],
-          "prompt": "Which sentence needs a comma before **and**?",
-          "options": [
-            {
-              "id": "a",
-              "text": "The lights went out and we lit a candle."
-            },
-            {
-              "id": "b",
-              "text": "Ravi found his hat and put it on.",
-              "feedback": "“Put it on” is not a whole sentence. Who puts it on?"
-            },
-            {
-              "id": "c",
-              "text": "We bought bread and cheese.",
-              "feedback": "These are only two things, not two sentences."
-            }
-          ],
-          "answer": "a",
-          "hints": [
-            {
-              "text": "Look at both sides of “and.” Which one has two whole sentences?",
-              "cost": 0.25
-            }
-          ],
-          "explanation": "“The lights went out” and “we lit a candle” are both whole sentences: “The lights went out, and we lit a candle.”",
-          "difficulty": -0.1
-        },
-        {
-          "id": "address-comma",
-          "type": "choice",
-          "skills": ["ela.language.commas"],
-          "prompt": "Which address is right?",
-          "options": [
-            {
-              "id": "a",
-              "text": "We moved to 9, Mill Road Salem Oregon.",
-              "feedback": "The number and the street belong together."
-            },
-            {
-              "id": "b",
-              "text": "We moved to 9 Mill Road, Salem, Oregon."
-            },
-            {
-              "id": "c",
-              "text": "We moved to 9 Mill Road Salem, Oregon.",
-              "feedback": "What stands between the street and the city?"
-            }
-          ],
-          "answer": "b",
-          "hints": [
-            {
-              "text": "Find the street, the city, and the state.",
-              "cost": 0.25
-            }
-          ],
-          "explanation": "A comma stands after the street and after the city.",
-          "difficulty": -0.6
-        },
-        {
-          "id": "yes-comma",
-          "type": "choice",
-          "skills": ["ela.language.commas"],
-          "prompt": "Which sentence is right?",
-          "options": [
-            {
-              "id": "a",
-              "text": "No, the shop isn’t open, is it?"
-            },
-            {
-              "id": "b",
-              "text": "No the shop isn’t open, is it?",
-              "feedback": "What comes after “No”?"
-            },
-            {
-              "id": "c",
-              "text": "No, the shop isn’t open is it?",
-              "feedback": "Where does the short question begin?"
-            }
-          ],
-          "answer": "a",
-          "hints": [
-            {
-              "text": "Look for two places: after “No” and before the question.",
-              "cost": 0.25
-            }
-          ],
-          "explanation": "A comma comes after “No,” and one comes before the short question.",
-          "difficulty": -0.6
+          "explanation": "One comma sets off the name. The others keep the things in the list apart.",
+          "difficulty": -0.2
         }
       ]
     },

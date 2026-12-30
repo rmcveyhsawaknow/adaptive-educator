@@ -5,7 +5,7 @@
   "summary": "Read a protractor, and use it to draw an angle.",
   "skills": ["math.measurement.angles"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 12,
   "steps": [
     {
       "id": "recall",
@@ -209,6 +209,48 @@
           ]
         }
       ]
+    },
+    {
+      "id": "try-degree",
+      "type": "check",
+      "title": "One degree at a time",
+      "item": {
+        "id": "read-one-degree",
+        "type": "numeric",
+        "skills": ["math.measurement.angles"],
+        "prompt": "Many protractors have a small mark for *each* degree. Here is a small piece of one, much larger than it is. The first ray goes through the 0 of the *inner* row. The other ray is the orange line. How many degrees is the angle?",
+        "image": {
+          "src": "media/measure-57-close.svg",
+          "alt": "A mark for every degree. Inner 50 on the right, inner 60 on the left. The ray is two small marks after the longer mark in the middle, toward 60."
+        },
+        "answer": 57,
+        "hints": [
+          {
+            "text": "Find the inner 50 and the inner 60. In which direction do the numbers grow?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The inner row grows from 50 on the right to 60 on the left. The orange ray is 7 small marks after 50. So it is at 57.",
+        "difficulty": -0.2,
+        "mistakes": [
+          {
+            "answer": 53,
+            "feedback": "Count from 50 toward 60, not from 60."
+          },
+          {
+            "answer": 123,
+            "feedback": "That is the outer row. Read the inner one."
+          },
+          {
+            "answer": 127,
+            "feedback": "Read the inner row. And in which direction do its numbers grow?"
+          },
+          {
+            "answer": 85,
+            "feedback": "One small mark is 1 degree here, not 5."
+          }
+        ]
+      }
     },
     {
       "id": "draw",
