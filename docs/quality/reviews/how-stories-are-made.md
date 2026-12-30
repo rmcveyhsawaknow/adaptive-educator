@@ -1,8 +1,8 @@
 # Review of How stories are made
 
 - Verdict: passed
-- Fingerprint: 82ed0c18042a6847
-- Reviewed: 2026-12-29
+- Fingerprint: ecde2a1a99683866
+- Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -33,3 +33,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 ## Later changes
 
 - 2026-12-29, [#1005](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1005), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). The change was read in full. The check has a floor for each skill, and there are new open questions with a sample answer. Every lab was played in code at all levels of help, with the steps in another order, with wrong cards and with earlier settings undone. The lessons and the check were played in 3D and flat.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `move-the-scenes`, cards go on five stages, to an hourglass and a bell tower. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at. A yellow shape that covered the scene was fixed, and the lab was played again.

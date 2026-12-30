@@ -1,8 +1,8 @@
 # Review of The health team and its rules
 
 - Verdict: passed
-- Fingerprint: b7a0eb448abf5aeb
-- Reviewed: 2026-12-29
+- Fingerprint: 0260542e9a1ee726
+- Reviewed: 2026-12-30
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: Ryan McVey, 2026-12-28, "reviewed, approved", for the safety list with this fingerprint. See the [sign-off comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/722#issuecomment-8168698133)
 
@@ -33,3 +33,4 @@ Nothing had to be fixed before release.
 ## Later changes
 
 - 2026-12-29: The test now needs at least one right answer in each skill. The three parts name the right skills, and nothing else changed. Rechecked by the same reviewer, a Claude session and not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/722#issuecomment-8172710811).
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `one-evening`, cards go to the people of the team, two doors, stairs and a bedside. No safety sentence changed. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and at the size of a phone, and the pictures were looked at.

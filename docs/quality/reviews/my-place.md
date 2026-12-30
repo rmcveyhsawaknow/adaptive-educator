@@ -1,8 +1,8 @@
 # Review of My place and how it changes
 
 - Verdict: passed
-- Fingerprint: 34b4d905319c5824
-- Reviewed: 2026-12-29
+- Fingerprint: 63c6635fde6c0c75
+- Reviewed: 2026-12-30
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -38,3 +38,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29: changed in [#977](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/977) for [#971](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/971). In the lab `map-a-town`, the trees and the rain garden now count as the park too. All three were tried in flat view, and a wrong part is still not accepted.
 - 2026-12-29: changed in [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072) and [#1174](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1174). In the lab `map-a-town`, the last look now checks the place of every piece. A shop or a school that ends too far away is caught, and the lab can be finished after the piece is put back. The points of the last recheck are done, and the points of #1072 were checked then. The wrong moves were played in flat view, and the right way in 3D. Can wait: the house and the shop moved together to column B still pass, though the house should stay on the left side. After any wrong last look, the list "Worth another look" says that one thing is not on the map.
 - 2026-12-29: changed for [#1226](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226). In the lab `map-a-town`, the looks at the map now also check that the house and the shop stand in A. With both in B or in D, the look says what to move, and the lab does not go on until they are right. This was the first point that could wait in the last recheck. The wrong moves were played in flat view, and the right way in 3D. Can wait: Check still says "Done." for a house in the last row of another column. The next look catches it. After any wrong last look, the list "Worth another look" says that one thing is not on the map.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `place-and-move`, things go to small lands and places. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and at the size of a phone, and the pictures were looked at.
