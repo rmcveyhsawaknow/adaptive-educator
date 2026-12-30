@@ -179,6 +179,7 @@ it.each([
     'a-town-and-the-world',
     /look closely at the town map.*look closely at the thread/s,
   ],
+  ['ask-check-argue', 'the-case-of-the-flag', /look closely at the argument card/i],
 ])('%s names each close look in the goal of its lab', (course, lab, looks) => {
   expect(library.courses.get(course)!.labs.get(lab)!.goal).toMatch(looks)
 })
