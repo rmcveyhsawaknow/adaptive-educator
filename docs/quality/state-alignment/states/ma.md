@@ -6,13 +6,13 @@ Department of education: [Massachusetts Department of Elementary and Secondary E
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 201 published courses. "With all courses" counts the 201 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today            | With all courses |
 | -------------- | ------ | ---------------- | ---------------- |
 | Math           | K-2    | 25 + 51 of 79    | 25 + 51 of 79    |
 | Math           | 3-5    | 61 + 53 of 115   | 61 + 53 of 115   |
-| Math           | 6-8    | 74 + 55 of 135   | 74 + 55 of 135   |
+| Math           | 6-8    | 75 + 54 of 135   | 75 + 54 of 135   |
 | Math           | 9-12   | 164 + 357 of 672 | 164 + 357 of 672 |
 | English        | K-2    | 38 + 85 of 235   | 38 + 85 of 235   |
 | English        | 3-5    | 50 + 165 of 275  | 50 + 165 of 275  |

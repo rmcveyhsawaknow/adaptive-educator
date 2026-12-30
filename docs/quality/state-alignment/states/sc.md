@@ -6,7 +6,7 @@ Department of education: [South Carolina Department of Education](https://ed.sc.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 201 published courses. "With all courses" counts the 201 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -21,7 +21,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | K-2    | 4 + 23 of 115   | 4 + 23 of 115    |
 | Science        | 3-5    | 17 + 33 of 157  | 17 + 33 of 157   |
 | Science        | 6-8    | 24 + 36 of 201  | 24 + 36 of 201   |
-| Science        | 9-12   | 25 + 45 of 335  | 25 + 45 of 335   |
+| Science        | 9-12   | 26 + 44 of 335  | 26 + 44 of 335   |
 | Social studies | K-2    | 2 + 25 of 44    | 2 + 25 of 44     |
 | Social studies | 3-5    | 0 + 29 of 76    | 0 + 29 of 76     |
 | Social studies | 6-8    | 0 + 38 of 96    | 0 + 38 of 96     |

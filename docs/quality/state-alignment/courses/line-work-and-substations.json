@@ -1,33 +1,33 @@
 {
   "course": "line-work-and-substations",
-  "fingerprint": "6b9992bfbc158aac",
+  "fingerprint": "a374dd290e377575",
   "guide": "2026-12-28",
   "reviewers": [
     {
       "role": "subject",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "role": "teacher",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "role": "standards",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "role": "tests",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     }
   ],
   "ratings": [
     {
       "question": "S1",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "labs/a-line-to-make-safe#people",
@@ -47,10 +47,14 @@
         },
         {
           "place": "assessments/line-check#t-live",
-          "note": "Played again without the first try of the detector: 19 of 20. The last reading counts for t-live, and t-again is named as missing. The learner reads that the detector was shown to work, and that the line is not back."
+          "note": "Corrected and played: opening the breaker before the detector was tried is stopped, and the reason is true. The step that is lost is the one that was done too early, so the review no longer praises a detector that nobody tried."
+        },
+        {
+          "place": "assessments/line-check#t-people",
+          "note": "What keeps it from a 3: the card “all are clear” can be laid on its chart as the very first move, before anyone works. The test still gives 20 of 20."
         }
       ],
-      "improve": "Let the reading for t-live count only before the breaker is opened. Let the card “all are clear” count only after the line was grounded; it can be laid down at the very start now."
+      "improve": "In the test, let the card “all are clear” count only after the line was grounded."
     },
     {
       "question": "S2",
@@ -142,6 +146,10 @@
         {
           "place": "lessons/say-it-back#say-back",
           "note": "Each wrong reply is answered by what it leaves out."
+        },
+        {
+          "place": "assessments/line-check#t-live",
+          "note": "Played: whoever opens the breaker without trying the detector is stopped at once, with the true reason, and can still try it on the live line."
         }
       ],
       "improve": ""
@@ -190,7 +198,7 @@
         },
         {
           "place": "lessons/open-lock-test-ground#order",
-          "note": "Switching a line off, testing it and grounding it is a main duty. It is taught, practiced in the yard and tested by hand. The task now says that the detector is tried right before and right after the test on a real job."
+          "note": "Switching a line off, testing it and grounding it is a main duty. It is taught, practiced in the yard and tested by hand. The task now warns a learner who opens the breaker before trying the detector, and says that on a real job it is tried right before and right after the test."
         },
         {
           "place": "lessons/what-hangs-on-a-pole#read-pole",
@@ -265,22 +273,26 @@
     },
     {
       "question": "X3",
-      "rating": 2,
+      "rating": 3,
       "evidence": [
         {
           "place": "assessments/line-check",
-          "note": "Each skill has a floor of 0.3 now. With all six questions on switching, or all six on storm repair, wrong, nobody passes. With all six on poles and cables wrong, 25 of 31 points remain, and the small task reaches that floor."
+          "note": "Played with the scoring code: all six questions on any one of the three skills wrong gives 81 percent, but the floor is missed, so nobody passes. The floor for poles and cables is 0.4 now, and the small task gives only 3 of its 9 points."
+        },
+        {
+          "place": "assessments/line-check#detector-not-tried",
+          "note": "Played in code: opening the breaker without trying the detector is stopped, and the breaker stays closed until the try is done. That costs the step. Someone who never tries it cannot go on, and does not pass."
         },
         {
           "place": "assessments/line-check#t-earth",
-          "note": "Played in code: without a hat, shield or gloves, a lock, a test of the line, the ground or the card for the people, the final is not passed. A line without lock or test cannot be grounded."
+          "note": "Played in code: without a test of the line under lock and tag, the line cannot be grounded, and the final is not passed."
         },
         {
-          "place": "assessments/line-check#t-live",
-          "note": "Played in code: a learner who never tries the detector before the test of the line gets 9.5 of 10 points and passes, with no stop."
+          "place": "assessments/line-check#check-line-task",
+          "note": "The large task counts for two skills, so it hides no gap in either of them. Switching and storm repair each need two right answers of six."
         }
       ],
-      "improve": "Raise the floor for poles and cables to 0.4, so that the small task alone is not enough. Add a critical hazard that asks for the try of the detector before the test of the line, and say so in the goal."
+      "improve": "For poles and cables, one right question next to the small task is enough. A floor of 0.5 would ask for two."
     }
   ],
   "coverage": [
@@ -423,17 +435,10 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "assessments/line-check#t-live",
-      "what": "A learner who skips the first try of the detector gets untrue feedback about which step was missed.",
-      "evidence": "Played: all other steps right, 19 of 20, missing t-again. The review marks “Show that your detector works” as right and “Show that the line is back” as not yet. The number of points is right.",
-      "serious": "fix first"
-    },
-    {
-      "role": "teacher",
-      "place": "assessments/line-check#t-live",
-      "what": "A learner who never shows that the detector works gets this step counted, and hears that the last reading is missing. So a missed safety step stays hidden.",
-      "evidence": "Played in code: without the first try on the live line, 19 of 20 steps counted. The missing one was t-again, although it was done, and not t-live. The lesson says that a dark detector proves nothing until you know that it works. OSHA 29 CFR 1910.333(b)(2)(iv) asks for this check above 600 volts, too.",
-      "serious": "fix first"
+      "place": "assessments/line-check#t-people",
+      "what": "The test takes “all are clear” as shown although it was said before the work began.",
+      "evidence": "Played in code: the card is laid first, and then gear, switching, grounding and the way back follow. 20 of 20 steps, no danger. The goal says to put it there when all is done, and 29 CFR 1926.961(c) asks for clear crews before grounds come off. The lab refuses the same early move.",
+      "serious": "can wait"
     },
     {
       "role": "teacher",
@@ -448,20 +453,6 @@
       "what": "Without hints, the lab refuses the right card after the ground is closed, and does not say that a look at the bay is missing.",
       "evidence": "Played in code, independent: open, lock, test, ground, card. The answer was “Something else has to be done before that.” The job card does not name the look.",
       "serious": "can wait"
-    },
-    {
-      "role": "tests",
-      "place": "assessments/line-check#t-live",
-      "what": "The learner can take a dark detector as proof that the line is dead without ever having shown that it works, and passes.",
-      "evidence": "Played in code: without t-live there is no stop, nothing critical is missing, and the task gives 9.5 of 10 points. The review then names the last measurement as missed, not this one. The lesson open-lock-test-ground says that a dark detector proves something only when you know that it works. The finals on motors, maintenance and the panel stop a learner here.",
-      "serious": "fix first"
-    },
-    {
-      "role": "tests",
-      "place": "assessments/line-check#check-model-task",
-      "what": "The floor for poles and cables is reached with the small task alone, so a learner can pass with all 6 questions on it wrong.",
-      "evidence": "The task gives 3 of the 9 points of this part, a share of 0.33, and the floor is 0.3. 25 of 31 points remain, and 21.7 are enough. The large task is not about this skill.",
-      "serious": "can wait"
     }
   ],
   "disagreements": [
@@ -471,5 +462,5 @@
       "ended": "The subject expert played it, saw the same, and changed S1 from 3 to 1. T4 stays 2, because it is a task of the check and not a lab."
     }
   ],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1294"]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1405"]
 }
