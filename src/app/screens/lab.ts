@@ -6,7 +6,7 @@ import { Narrator } from '../narrator.ts'
 import { settingOf, studyOf } from '../place.ts'
 import { hrefTo, type ActivityRoute, type Route } from '../router.ts'
 import type { ShowScreen } from '../screen.ts'
-import { startsAtModel } from '../lab/start.ts'
+import { goToWork } from '../lab/start.ts'
 import { afterLab } from './labs/after.ts'
 import { findSpeaker } from '../speech.ts'
 
@@ -32,9 +32,8 @@ export const lab: ShowScreen<ActivityRoute> = async (context, { course: courseId
   const key = `${courseId}.${id}`
   let world: World | undefined
   let session: ProcedureSession | undefined
-  /** The room opens at the study model. A lab that begins with something else goes to where that is. */
   const begin = (room: World, sitting: ProcedureSession) => {
-    if (!startsAtModel(lab)) room.pointAt(room.workplace)
+    goToWork(room, lab, sitting.guidance)
     sitting.attach(room)
   }
   const view = createLabView({

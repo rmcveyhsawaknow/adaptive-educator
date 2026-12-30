@@ -28,9 +28,12 @@ export const aboutOf = (cards: LabCards, content: Content, course: string, id: s
   return { about: card?.summary ?? '', picture: card?.picture && content.labPicture(course, id) }
 }
 
+let made = 0
+
 export function labCard({ route, title, detail, about, picture, reason, mark, onOpen }: CardOptions) {
-  // The whole card can be pressed, and its name for a screen reader is only the title.
-  const link = el('a', { href: hrefTo(route) }, title)
+  // The whole card can be pressed. Its name for a screen reader is the title, and the rest follows as a description.
+  const id = `lab-card-${++made}`
+  const link = el('a', { href: hrefTo(route), 'aria-describedby': id }, title)
   if (onOpen) link.addEventListener('click', onOpen)
   const view = el('div', { class: 'lab-picture' }, icon('tool'))
   if (picture) {
@@ -48,10 +51,14 @@ export function labCard({ route, title, detail, about, picture, reason, mark, on
       'div',
       { class: 'lab-words' },
       el('b', {}, link),
-      el('small', {}, detail),
-      reason && el('p', { class: 'lab-reason' }, reason),
-      about && el('p', {}, ...inlineMarkdown(about)),
-      mark && el('span', { class: 'row-mark' }, icon(mark === 'Done' ? 'check' : 'path'), mark),
+      el(
+        'div',
+        { class: 'lab-about', id },
+        el('small', {}, detail, mark && '. '),
+        mark && el('span', { class: 'row-mark' }, icon(mark === 'Done' ? 'check' : 'path'), mark),
+        reason && el('p', { class: 'lab-reason' }, reason),
+        about && el('p', {}, ...inlineMarkdown(about)),
+      ),
     ),
   )
 }

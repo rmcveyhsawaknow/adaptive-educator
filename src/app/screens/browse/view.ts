@@ -21,6 +21,9 @@ import {
 } from './groups.ts'
 import './browse.css'
 
+/** How many found cards are shown before somebody asks for the rest. */
+const MOST = 24
+
 const SORTS: Record<Sort, string> = { subject: 'Subject', industry: 'Industry', interest: 'Interest' }
 
 /** One link in the list. */
@@ -214,7 +217,19 @@ export function createBrowser({
       status.textContent = found.length
         ? `${counted(found.length)} found ${where}.`
         : `Nothing found ${where}. Try another word${shown.grades === 'all' ? '' : ', or all grades'}.`
-      box.replaceChildren(listOf(found.map(({ row }) => row)))
+      const all = found.map(({ row }) => row)
+      // A single letter finds nearly everything, and hundreds of cards at each key would be slow.
+      const isLong = cards && all.length > MOST
+      box.replaceChildren(listOf(isLong ? all.slice(0, MOST) : all))
+      if (isLong)
+        box.append(
+          button(`Show all ${counted(all.length)}`, {
+            onPress() {
+              box.replaceChildren(listOf(all))
+              box.querySelectorAll('a')[MOST]?.focus()
+            },
+          }),
+        )
       return
     }
     const own = courses.filter(inGrades)

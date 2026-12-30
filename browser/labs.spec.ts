@@ -259,3 +259,12 @@ test('without the file about labs, the titles are still there', async ({ page })
   await expect(page.locator('.lab-card a').first()).toBeVisible()
   await expect(page.locator('.lab-card img')).toHaveCount(0)
 })
+
+test('a search that finds many labs shows some, and the rest when asked', async ({ page }) => {
+  await page.goto('/#labs')
+  await page.getByLabel('Search labs').fill('a')
+  const cards = page.locator('.lab-card')
+  await expect(cards).toHaveCount(24)
+  await page.getByRole('button', { name: /^Show all \d+ labs$/ }).click()
+  await expect(cards.nth(24).getByRole('link')).toBeFocused()
+})

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { startsAtModel } from '../../src/app/lab/start'
+import { goToWork } from '../../src/app/lab/start'
 import engine from '../../content/models/petrol-engine.json'
 import type { EnvironmentId } from '../../src/engine/environment'
 import { STUDY_STAND, WORK_TABLE } from '../../src/env/equipment/order'
@@ -248,29 +248,43 @@ it('takes the place of a tool with the same id, so that the room still opens', a
 
 describe('a lab with a study model and other things', () => {
   const card = { id: 'card', name: 'Card', equipment: 'card' }
-
-  it('opens at the model when it asks for that, and knows where the other things are', async () => {
-    const request = { materials: [material, card], study }
-    const usual = await openWorld(ROOMS.classroom!, request)
-    const world = await openWorld(ROOMS.classroom!, { ...request, modelFirst: true })
-    expect(usual.station).toBe(usual.workplace)
+  const first = (step: object) => ({
+    materials: [material, card],
+    stages: [{ steps: [step] }] as unknown as Lab['stages'],
+  })
+  const begin = async (step: object, guidance: 'guided' | 'independent' = 'guided') => {
+    const world = await openWorld(ROOMS.classroom!, { ...first(step), study, modelFirst: true })
     expect(world.station).toBe(STUDY_STAND)
-    expect(world.workplace).toBe(usual.workplace)
-    world.pointAt(world.workplace)
-    expect(world.reachable.map(({ id }) => id)).toContain('card')
+    goToWork(world, first(step), guidance)
+    return world
+  }
+
+  it('opens at the model only when it asks for that', async () => {
+    const world = await openWorld(ROOMS.classroom!, { ...first({}), study })
+    expect(world.station).not.toBe(STUDY_STAND)
   })
 
-  it.each([
-    ['engine', undefined, true],
-    ['engine-piston', undefined, true],
-    ['card', 'engine', true],
-    ['card', undefined, false],
-    ['engine-card', undefined, false],
-  ])('with a first step about %s and %s it starts there: %s', (target, to, expected) => {
-    const materials = [material, card, { ...card, id: 'engine-card' }]
-    const stages = [{ steps: [{ target, to }] }] as unknown as Lab['stages']
-    expect(startsAtModel({ materials, stages })).toBe(expected)
-    expect(startsAtModel({ materials: [card], stages })).toBe(false)
-    expect(startsAtModel({ materials: [material], stages })).toBe(true)
+  it('stays at the model when the work begins there', async () => {
+    for (const target of ['engine', 'engine-piston'])
+      expect((await begin({ target })).station).toBe(STUDY_STAND)
+  })
+
+  it('goes to what the first step needs, also when the learner works alone', async () => {
+    for (const guidance of ['guided', 'independent'] as const) {
+      const world = await begin({ target: 'card', to: 'engine' }, guidance)
+      expect(world.reachable.map(({ id }) => id)).toContain('card')
+    }
+  })
+
+  it('leaves a learner alone who has walked somewhere, and a lab without a model', async () => {
+    const world = await openWorld(ROOMS.classroom!, { ...first({}), study, modelFirst: true })
+    const elsewhere = world.stations.find(
+      ({ id }) => id !== STUDY_STAND && id !== world.stationOf('card'),
+    )!.id
+    world.pointAt(elsewhere)
+    goToWork(world, first({ target: 'card' }), 'guided')
+    expect(world.station).toBe(elsewhere)
+    goToWork(world, { ...first({ target: 'card' }), materials: [card] }, 'guided')
+    expect(world.station).toBe(elsewhere)
   })
 })
