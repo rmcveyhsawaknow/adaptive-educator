@@ -1,8 +1,8 @@
 # Review of Argue with care
 
 - Verdict: passed
-- Fingerprint: 92006683ba927ed1
-- Reviewed: 2026-12-29
+- Fingerprint: 407124fdfb531f7c
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -34,3 +34,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 - 2026-12-29: corrections after the state evaluation. Every change was read again and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/295#issuecomment-8183680179).
 - 2026-12-29, [#1337](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1337), the points of [#1105](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1105). The code D4.4.9-12 was added. The course already taught and tested it, and no text changed. Nothing was played again. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1105#issuecomment-8201747725).
+- 2026-12-30, [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371), rechecked by the Quality team, not the author. The lesson `give-the-other-side-its-best` has two more checks for everyone and two new extra questions. The lesson was played again in 3D and in flat view.

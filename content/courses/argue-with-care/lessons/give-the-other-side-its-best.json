@@ -5,7 +5,7 @@
   "summary": "Write a claim, treat the other side fairly, and answer it.",
   "skills": ["ela.writing.counterclaims"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 16,
   "steps": [
     {
       "id": "recall",
@@ -227,68 +227,140 @@
       },
       "others": [
         {
-          "id": "formal-tone",
+          "id": "bring-in",
           "type": "choice",
           "skills": ["ela.writing.counterclaims"],
-          "prompt": "Which sentence has the right tone for a letter to the mayor?",
+          "prompt": "You want to bring in the other side. Which words do this?",
           "options": [
             {
               "id": "a",
-              "text": "That plan is so dumb, and you all know it!",
-              "feedback": "Would the mayor read on?"
+              "text": "Even so,",
+              "feedback": "These words turn back to your own side."
             },
             {
               "id": "b",
-              "text": "This plan leaves out people in wheelchairs."
+              "text": "Critics say that"
             },
             {
               "id": "c",
-              "text": "Nobody in their right mind would ever vote for a plan like this one.",
-              "feedback": "This insults everyone who likes the plan."
+              "text": "For this reason,",
+              "feedback": "These words show what follows from something."
             }
           ],
           "answer": "b",
           "hints": [
             {
-              "text": "How would the mayor feel while reading each one?",
+              "text": "Which words say that someone else is speaking?",
               "cost": 0.25
             }
           ],
-          "explanation": "It says what the problem is, and it insults nobody.",
+          "explanation": "“Critics say that” tells the reader: this is not my own view.",
           "difficulty": 1.25
         },
         {
-          "id": "strong-ending",
+          "id": "grant-then-turn",
           "type": "choice",
           "skills": ["ela.writing.counterclaims"],
-          "prompt": "You argued for a bike lane: it is safer, and there is enough parking. Which ending is best?",
+          "prompt": "You are against a later start of school. “▢ students would sleep longer. ▢ the town would need twice as many buses.” Which words fit best?",
           "options": [
             {
               "id": "a",
-              "text": "A safe lane is worth 20 parking spaces. The council should vote for it in May."
+              "text": "However, … Admittedly, …",
+              "feedback": "Then you grant your own point and turn against yourself."
             },
             {
               "id": "b",
-              "text": "And by the way, the city should also repair the old bridge.",
-              "feedback": "This is a new claim."
+              "text": "For example, … As a result, …",
+              "feedback": "More sleep does not lead to more buses."
             },
             {
               "id": "c",
-              "text": "In conclusion, these were my reasons, and now you know them all.",
-              "feedback": "What follows from them?"
+              "text": "Admittedly, … However, …"
             }
           ],
-          "answer": "a",
+          "answer": "c",
           "hints": [
             {
-              "text": "Which one says what follows from your reasons?",
+              "text": "Which of the two sentences is a point for the other side?",
               "cost": 0.25
             }
           ],
-          "explanation": "It comes back to both sides, and it says what should happen now.",
+          "explanation": "More sleep is a point for the other side, so you grant it. Then you turn back to your own reason.",
           "difficulty": 2.15
         }
       ]
+    },
+    {
+      "id": "try-tone",
+      "type": "check",
+      "title": "A calm tone",
+      "item": {
+        "id": "formal-tone",
+        "type": "choice",
+        "skills": ["ela.writing.counterclaims"],
+        "prompt": "Which sentence has the right tone for a letter to the mayor?",
+        "options": [
+          {
+            "id": "a",
+            "text": "That plan is so dumb, and you all know it!",
+            "feedback": "Would the mayor read on?"
+          },
+          {
+            "id": "b",
+            "text": "This plan leaves out people in wheelchairs."
+          },
+          {
+            "id": "c",
+            "text": "Nobody in their right mind would ever vote for a plan like this one.",
+            "feedback": "This insults everyone who likes the plan."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How would the mayor feel while reading each one?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says what the problem is, and it insults nobody.",
+        "difficulty": 1.25
+      }
+    },
+    {
+      "id": "try-ending",
+      "type": "check",
+      "title": "A fitting end",
+      "item": {
+        "id": "strong-ending",
+        "type": "choice",
+        "skills": ["ela.writing.counterclaims"],
+        "prompt": "You argued for a bike lane: it is safer, and there is enough parking. Which ending is best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A safe lane is worth 20 parking spaces. The council should vote for it in May."
+          },
+          {
+            "id": "b",
+            "text": "And by the way, the city should also repair the old bridge.",
+            "feedback": "This is a new claim."
+          },
+          {
+            "id": "c",
+            "text": "In conclusion, these were my reasons, and now you know them all.",
+            "feedback": "What follows from them?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one says what follows from your reasons?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It comes back to both sides, and it says what should happen now.",
+        "difficulty": 2.15
+      }
     },
     {
       "id": "try",
