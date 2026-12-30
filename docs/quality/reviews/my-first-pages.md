@@ -1,7 +1,7 @@
 # Review of My first pages
 
 - Verdict: passed
-- Fingerprint: a1a272d7937e850f
+- Fingerprint: 9167d3cb8a72c946
 - Reviewed: 2026-12-29
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -32,3 +32,5 @@ Nothing had to be fixed before release. The verdict is in the [comment](https://
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 
 ## Later changes
+
+- 2026-12-29: changed in [#1338](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1338) after the state evaluation ([#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340)): small changes of words in two lessons, and a new title of the test. Every change was read, and the changed lessons and the test were played again, by keyboard in flat view and in 3D.

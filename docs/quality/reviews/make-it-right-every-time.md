@@ -4,7 +4,7 @@
 - Fingerprint: 1c104e4e1b56f41a
 - Reviewed: 2026-12-29
 - Reviewer: [Reviewer for field and industry courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
-- Owner sign-off: missing. The [safety list](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/625#issuecomment-8198169576) waits for the owner
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/625#issuecomment-8202072705
 
 ## Points
 
