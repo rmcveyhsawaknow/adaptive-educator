@@ -1,8 +1,8 @@
 # Review of Lines, systems and regions
 
 - Verdict: passed
-- Fingerprint: 13fea2b45dc4d2cd
-- Reviewed: 2026-12-29
+- Fingerprint: 8c5a5643413e6431
+- Reviewed: 2026-12-30
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
 
@@ -34,4 +34,4 @@ Nothing had to be fixed before release.
 
 ## Later changes
 
-None.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `food-truck-plan`, cards and plans go to a steel rack, an hourglass, a food truck, a barrier and a gas tank. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

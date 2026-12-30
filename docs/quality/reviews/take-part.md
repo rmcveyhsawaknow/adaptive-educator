@@ -1,8 +1,8 @@
 # Review of Take part
 
 - Verdict: passed
-- Fingerprint: d913653d5e19b54d
-- Reviewed: 2026-12-29
+- Fingerprint: 19c5a63f50ecbb64
+- Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -34,3 +34,4 @@ Nothing had to be fixed.
 ## Later changes
 
 - 2026-12-29, [#1349](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1349), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd): The [state evaluation](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340) found points that the first review had missed. The lesson “Ways to decide compared” now says that Congress needs two-thirds of the votes in each house to pass a law after a veto. The page of the National Archives says the same. The question on juries is about a trial for a serious crime. The course was played again in 3D and flat.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `the-crossing-on-mill-road`, cards, small models and letters go to a parade, a crowd, a newspaper, coins, a clock, a road and a mailbox, and the steps of a decision are blocks on a train. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
