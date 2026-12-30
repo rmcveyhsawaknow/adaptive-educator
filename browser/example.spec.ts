@@ -132,3 +132,16 @@ test('opens without the names of the industries, such as offline', async ({ page
   await page.goto(`${COURSE}&example=gone`)
   await expect(page.getByRole('heading', { level: 1 })).not.toHaveText(EXAMPLE.title)
 })
+
+test('a long list of examples goes by industry and is folded', async ({ page }) => {
+  await createLearner(page)
+  await page.goto(`${DEV_URL}/#course=three-industry-cases`)
+  const more = page.getByText(/^\d+ more examples$/)
+  await expect(more).toBeVisible()
+  const names = page.locator('.link-list a[href*="example="] small')
+  await expect(names.filter({ visible: true })).toHaveCount(6)
+  const all = await names.allTextContents()
+  expect(all).toEqual([...all].sort((a, b) => a.localeCompare(b, 'en')))
+  await more.press('Enter')
+  await expect(names.filter({ visible: true })).toHaveCount(all.length)
+})

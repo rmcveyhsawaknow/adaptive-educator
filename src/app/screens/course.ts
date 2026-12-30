@@ -4,6 +4,7 @@ import { NotFoundError } from '../content.ts'
 import { hrefTo, type Route } from '../router.ts'
 import type { AppContext, Screen, ShowScreen } from '../screen.ts'
 import { industriesOf } from '../example/industries.ts'
+import { EXAMPLES_SHOWN, orderExamples } from '../example/order.ts'
 import { Narrator } from '../narrator.ts'
 import { findSpeaker } from '../speech.ts'
 import { createBrowser, createMemory, loadPlaces } from './browse/view.ts'
@@ -60,6 +61,24 @@ export const course: ShowScreen<{ name: 'course'; course?: string }> = async (co
   const { people = [], examples = [] } = card
   const atWork = people.length + examples.length > 0
   const industries = atWork ? await industriesOf(content) : undefined
+  const { shown, folded } = orderExamples(
+    examples,
+    industries ?? new Map(),
+    examples.length > EXAMPLES_SHOWN ? await chosenFields(context) : [],
+  )
+  const exampleList = (some: typeof examples) =>
+    el(
+      'ul',
+      { class: 'link-list' },
+      ...some.map(({ id, title, industry }) =>
+        row(
+          { name: 'example', course: card.id, id },
+          'globe',
+          title,
+          industries?.get(industry)?.title ?? 'At work',
+        ),
+      ),
+    )
   const narrator = new Narrator(people.length ? await findSpeaker() : undefined)
   const listen = narrator.can()
     ? narrator.button(() => ({ words: people.map(({ who, does }) => `${who}. ${does}`).join(' ') }))
@@ -102,19 +121,9 @@ export const course: ShowScreen<{ name: 'course'; course?: string }> = async (co
       atWork && el('h2', {}, 'Where people use this'),
       listen && el('div', {}, listen.element),
       people.length > 0 && el('ul', { class: 'people-list' }, ...people.map(person)),
-      examples.length > 0 &&
-        el(
-          'ul',
-          { class: 'link-list' },
-          ...examples.map(({ id, title, industry }) =>
-            row(
-              { name: 'example', course: card.id, id },
-              'globe',
-              title,
-              industries?.get(industry)?.title ?? 'At work',
-            ),
-          ),
-        ),
+      shown.length > 0 && exampleList(shown),
+      folded.length > 0 &&
+        el('details', {}, el('summary', {}, `${folded.length} more examples`), exampleList(folded)),
       card.environment.kind === 'trade' &&
         note('stop', 'Practice here teaches steps and safety. It does not replace hands-on training.'),
     ],
@@ -124,6 +133,18 @@ export const course: ShowScreen<{ name: 'course'; course?: string }> = async (co
       narrator.stop()
       listen?.release()
     },
+  }
+}
+
+/** The fields the learner wants to learn toward. None when they cannot be read, because they only change the order. */
+async function chosenFields({ content, store, learner }: AppContext) {
+  if (!learner) return []
+  try {
+    const [{ fields }, records] = await Promise.all([content.fields(), store.records(learner.profile.id)])
+    return fields.filter(({ id }) => records.fields?.[id]?.choice === 'followed')
+  } catch (error) {
+    console.warn('The chosen fields did not load, so the examples go by name.', error)
+    return []
   }
 }
 
