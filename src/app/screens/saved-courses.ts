@@ -1,6 +1,12 @@
 import { button, el, note } from '../../ui'
 import { ChangedFileError, isFull } from '../../offline/files.ts'
-import { canWorkOffline, portableDownload, SavedCourses, type OfflineCourse } from '../offline.ts'
+import {
+  canWorkOffline,
+  isPreview,
+  portableDownload,
+  SavedCourses,
+  type OfflineCourse,
+} from '../offline.ts'
 import { hrefTo, type Route } from '../router.ts'
 import type { ShowScreen } from '../screen.ts'
 
@@ -39,7 +45,16 @@ export const savedCourses: ShowScreen = async ({ content }) => {
             button('Try again', { onPress: () => location.reload() }),
             ...drive,
           ]
-        : [el('p', {}, 'This browser cannot save courses at this address.'), ...drive],
+        : [
+            el(
+              'p',
+              {},
+              isPreview
+                ? 'The preview of a release does not work offline. The live site does.'
+                : 'This browser cannot save courses at this address.',
+            ),
+            ...drive,
+          ],
       back,
     }
   const { courses } = await content.index()

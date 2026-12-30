@@ -3,7 +3,7 @@
 import { applyLook, button, el, icon, iconButton, loading, mainNav, note, toast, type NavItem } from '../ui'
 import { Content, NotFoundError, OldVersionError } from './content.ts'
 import { describePlace, openContribute, openFeedback } from './feedback.ts'
-import { isPortable, startOffline } from './offline.ts'
+import { isPortable, isPreview, startOffline } from './offline.ts'
 import { hrefTo, parseRoute, type Route } from './router.ts'
 import { SceneHost } from './scene-host.ts'
 import type { AppContext, Screen, ShowScreen, TabId } from './screen.ts'
@@ -74,7 +74,9 @@ export async function startApp(root: HTMLElement): Promise<void> {
     back,
     el('a', { class: 'app-name', href: '#home' }, NAME),
     iconButton('help', 'Report a problem', () =>
-      openFeedback(describePlace(parseRoute(location.hash), shown?.step?.())),
+      openFeedback(
+        describePlace(parseRoute(location.hash), shown?.step?.()) + (isPreview ? ', release preview' : ''),
+      ),
     ),
     el(
       'a',
@@ -246,7 +248,14 @@ export async function startApp(root: HTMLElement): Promise<void> {
     },
     onReplaced: () => notice('The app was updated in another tab. Reload to go on.', reload()),
   })
+  if (isPreview) {
+    const close = notice(
+      `This is a preview of the next release (${import.meta.env.VITE_REVISION ?? 'made on this computer'}). Progress here is separate from the live site. `,
+      button('Hide', { kind: 'quiet', onPress: () => close() }),
+    )
+  }
   const store = await openStore({
+    name: isPreview ? 'adaptive-educator-preview' : undefined,
     onClosed: () => notice('The app was updated in another tab. Reload to go on.', reload()),
     onBlocked: () => notice('Close the other tabs that show this app, so it can finish its update.'),
   })
