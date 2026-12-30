@@ -430,6 +430,21 @@ export function simulateMetal(world: World): void {
         is(target, 'cutting-lever', 'pressed')
       )
         return 'Release the cutting lever first.'
+      if (property?.endsWith('-valve') && value === 'open') {
+        const arc = world.things.find(
+          ({ id, equipment }) =>
+            equipment === 'plasma-cutter' && is(id, 'on', true) && is(id, 'trigger', 'pressed'),
+        )
+        // The reasons are the owner's signed sentences from "Cut and choose metals".
+        if (arc)
+          return unsafe(
+            `${
+              property === 'fuel-valve'
+                ? 'Gas can run out of the hose and fill the room. The arc would light it.'
+                : 'In air with too much oxygen, clothes and hair burn very fast.'
+            } Switch off the ${arc.name} first.`,
+          )
+      }
       if (property === 'cylinders' && burns) return unsafe(BURNING)
       if (property === 'joints') {
         if (burns) return unsafe(BURNING)

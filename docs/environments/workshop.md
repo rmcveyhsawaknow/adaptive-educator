@@ -357,6 +357,8 @@ Both torches cut a strip of steel 1/4 inch thick that lies ready. `"stainless": 
 4. `set` `cutting-lever` to `pressed`. `cut-quality` is `clean` with a neutral flame, 25 to 40 psi of oxygen and 3 to 5 psi of acetylene. Otherwise it is `ragged`, `wide` or, when it does not cut at all, `no-cut`, and the message says why.
 5. `set` `flame` to `off` and close both valves. Closing a valve while the torch burns puts it out too.
 
+The valves cannot be opened while the arc of a `plasma-cutter` burns. The room refuses it as unsafe, because the arc would light the acetylene, and because clothes burn very fast in air with too much oxygen. It says so in the words of `cut-and-choose-metals`, which the owner signed. It does not refuse to start the arc beside an open cylinder: a lab that has both has to say so in a hazard.
+
 The `plasma-cutter` needs `welding-helmet`, `welding-gloves` and `welding-jacket`. `set` `amperage` (10 to 60 A, **20**), `travel-speed` (10 to 120 in/min, **100**) and `air-pressure` (40 to 120 psi, **50**), `switch-on`, then `set` `trigger` to `pressed`. `cut-quality` is `clean` at 40 to 50 A, 40 to 70 in/min and 80 to 100 psi. Otherwise it is `not-through`, `slag`, `wide` or `ragged`.
 
 `cut-quality` starts as `untried`. The lab goes on after a bad cut: release the lever or the trigger, change one thing and cut again.
