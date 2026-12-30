@@ -504,3 +504,36 @@ describe('a learner who went outside and came back at once', () => {
     expect(lost.some(({ critical }) => critical)).toBe(true)
   })
 })
+
+describe('the end of the work', () => {
+  it.each([
+    ['one-cut-with-gas-one-with-air', ''],
+    ['check-cut-task', 't-'],
+  ])('may have loose regulators in %s', async (id, p) => {
+    const { world, session, task, steps, to, finish, alarm } = await start('cut-and-choose-metals', id)
+    to(`${p}closed`)
+    for (const gas of ['oxygen', 'fuel']) world.set('torch', `${gas}-pressure`, 0)
+    finish()
+    expect(world.value('torch', 'oxygen-pressure')).toBe(0)
+    expect(world.value('torch', 'fuel-pressure')).toBe(0)
+    expect(alarm()).toBeUndefined()
+    expect(session.result?.missed).toEqual([])
+    expect(session.result?.passed).toBe(true)
+    if (task) expect(task.passed).toEqual(steps.map(({ id }) => id))
+  })
+  it.each([
+    ['grinder', 't-grinder-off'],
+    ['press', 't-drill-a'],
+    ['mill', 't-mill-off'],
+  ])('has no %s that runs', async (machine, step) => {
+    const { world, task, act, finish } = await start('shape-metal', 'check-plate-task')
+    finish()
+    expect(task!.passed).toContain(step)
+    if (world.held) world.perform(`put-back:${world.held}`)
+    // The mill only starts with its table at the start
+    if (machine === 'mill') act('mill', 'set', 'table', 'at-the-start')
+    act(machine, 'switch-on')
+    expect(world.value(machine, 'on')).toBe(true)
+    expect(task!.passed).not.toContain(step)
+  })
+})
