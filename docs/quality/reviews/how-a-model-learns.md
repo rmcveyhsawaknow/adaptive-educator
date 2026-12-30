@@ -1,8 +1,8 @@
 # Review of How a model learns, and how it fails
 
 - Verdict: passed
-- Fingerprint: 2dff062c30358ef0
-- Reviewed: 2026-12-29
+- Fingerprint: c48c9274516ccfc4
+- Reviewed: 2026-12-30
 - Reviewer: [Reviewer for field and industry courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -32,4 +32,4 @@ Nothing had to be fixed before release. One point that can wait is in the [comme
 
 ## Later changes
 
-None.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `the-camera-on-the-belt`, photos, tasks and dials go to a crate, a belt, a gate, a ladder, a lane and a magnifying glass. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
