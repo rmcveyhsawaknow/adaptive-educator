@@ -509,7 +509,7 @@ export default build<'nature'>({
               .box(1.6, 2.2, 0.3, 0x5f7a50, 2.6, -1.1),
           (part, t) => {
             const s = size > 1 ? 1.5 : 1
-            part.position.set(0.13 - t * 0.13, 0.02 + sin(t * PI * 0.72) * 0.13 * s, -0.02)
+            part.position.set(0.13 - t * 0.13, 0.02 + sin(t * PI * 0.9) * 0.13 * s, -0.02)
             part.rotation.z = t * 2.4
           },
         ),

@@ -186,7 +186,7 @@ When a card is about a thing that can be seen, use a small model in its place. I
 | `place-shaft`       | A motor on the left, a pump on the right, and one steel shaft between them                           |
 | `place-pipe`        | A pump on the left, and a wide pipe that goes from it to the right                                   |
 | `place-basket`      | A flat basket on a counter. It keeps what belongs to one order together                              |
-| `place-counter`     | The counter of a shop. A customer stands on the other side                                           |
+| `place-counter`     | A counter. A person stands on the other side                                                         |
 | `place-pharmacist`  | A desk with a lamp. A pharmacist in a white coat sits behind it                                      |
 | `place-ice-cave`    | A dark cave in a wall of blue ice                                                                    |
 | `place-ice-hut`     | A red hut on the ice, with snow on its roof                                                          |
@@ -231,9 +231,9 @@ When a card is about a thing that can be seen, use a small model in its place. I
 | `place-sieve`       | A round sieve on four legs                                                                           |
 | `place-mail-tray`   | A tray for letters, with two levels                                                                  |
 | `place-review-desk` | A person sits at a desk with a lamp and a pile of papers                                             |
-| `place-start`       | A start line with a green flag. A small red car stands at it                                         |
+| `place-start`       | A start line with a green flag, and a small red car                                                  |
 | `place-loop`        | A round track with a small red car on it                                                             |
-| `place-finish`      | A finish line with a black and white flag. A small red car comes toward it                           |
+| `place-finish`      | A finish line with a black and white flag, and a small red car                                       |
 | `place-podium`      | A stage with a wooden stand and a microphone                                                         |
 
 | `equipment`           | What the learner sees                                                           |
@@ -294,7 +294,7 @@ When a card is about a thing that can be seen, use a small model in its place. I
 | `thing-picture`       | A picture of a red bird in a wooden frame                                       |
 | `thing-phone`         | A cell phone in a stand. Its screen is on                                       |
 | `thing-price-tag`     | A price tag on a red string. No number stands on it                             |
-| `thing-calendar`      | A desk calendar with one square for each day                                    |
+| `thing-calendar`      | A desk calendar with rows of small squares                                      |
 | `thing-key`           | A brass key                                                                     |
 | `thing-hammer`        | A hammer with a wooden handle                                                   |
 | `thing-server`        | A black computer cabinet with small green lights                                |

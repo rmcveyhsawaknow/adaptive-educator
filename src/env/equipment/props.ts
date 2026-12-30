@@ -61,7 +61,7 @@ export const PROPS = {
         'basket',
         'A flat basket on a counter. It keeps what belongs to one order together.',
       ],
-      'place-counter': ['counter', 'The counter of a shop. A customer stands on the other side.'],
+      'place-counter': ['counter', 'A counter. A person stands on the other side.'],
       'place-pharmacist': [
         'pharmacist',
         'A desk with a lamp. A pharmacist in a white coat sits behind it.',
@@ -171,7 +171,7 @@ export const PROPS = {
     things: {
       'thing-phone': ['phone', 'A cell phone in a stand. Its screen is on.'],
       'thing-price-tag': ['price tag', 'A price tag on a red string. No number stands on it.'],
-      'thing-calendar': ['calendar', 'A desk calendar with one square for each day.'],
+      'thing-calendar': ['calendar', 'A desk calendar with rows of small squares.'],
       'thing-key': ['key', 'A brass key.'],
       'thing-hammer': ['hammer', 'A hammer with a wooden handle.'],
       'thing-server': ['server', 'A black computer cabinet with small green lights.'],
@@ -193,12 +193,9 @@ export const PROPS = {
       'place-sieve': ['sieve', 'A round sieve on four legs.'],
       'place-mail-tray': ['mail tray', 'A tray for letters, with two levels.'],
       'place-review-desk': ['desk', 'A person sits at a desk with a lamp and a pile of papers.'],
-      'place-start': ['start', 'A start line with a green flag. A small red car stands at it.'],
+      'place-start': ['start', 'A start line with a green flag, and a small red car.'],
       'place-loop': ['round track', 'A round track with a small red car on it.'],
-      'place-finish': [
-        'finish',
-        'A finish line with a black and white flag. A small red car comes toward it.',
-      ],
+      'place-finish': ['finish', 'A finish line with a black and white flag, and a small red car.'],
       'place-podium': ['podium', 'A stage with a wooden stand and a microphone.'],
     },
   },

@@ -64,7 +64,8 @@ export const ARRANGING: Catalog = {
   },
   'number-pond': {
     name: 'pond',
-    about: (values) => `A round pond with the number ${numberOn(values)} on a board at its side.`,
+    about: (values) =>
+      `A pond with stones around it. The number ${numberOn(values)} stands on a board at its side.`,
     holds: { action: 'place', only: ['duck'], capacity: 20 },
   },
   duck: { name: 'duck', about: 'A yellow toy duck.', movable: true },

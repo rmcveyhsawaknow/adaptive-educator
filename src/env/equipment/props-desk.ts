@@ -133,9 +133,15 @@ export default build<'desk'>({
     'place-desk': {
       ground: C.pine,
       draw: (p) =>
-        lines(table(p, 34).box(7, 0.2, 5.4, C.paper, -4, 6.9, -2), -4, -3.6, 5, 4, 7.1)
-          .post(0.35, 7, C.coral, 5, 3.6, -1.4, { turn: [0, 0.5, PI / 2] })
-          .box(2.6, 1, 1.4, C.plum, 11, 6.9, -2),
+        lines(table(p, 34).box(7, 0.2, 5.4, C.paper, -4, 6.9, -2), -4, -3.6, 5, 4, 7.1).box(
+          2.6,
+          1,
+          1.4,
+          C.plum,
+          11,
+          6.9,
+          -2,
+        ),
       moves: (add) =>
         add(
           (p) => p.post([0.35, 0.35], 6, C.brass, 0, 0.6).post([0.35, 0.02], 0.8, C.iron, 0, -0.2),
@@ -290,7 +296,12 @@ export default build<'desk'>({
       moves: (add) =>
         add(
           (p) => p.box(8, 5, 0.4, C.paper).box(1.4, 1.4, 0.2, C.coral, 2.6, 3, 0.3),
-          (part, t) => part.position.set(0.18, t * 0.06, -0.03),
+          (part, t) =>
+            part.position.set(
+              0.18 - Math.max(0, t * 2 - 1) * 0.14,
+              Math.min(1, t * 2) * 0.075 - Math.max(0, t * 2 - 1) * 0.015,
+              -0.03,
+            ),
         ),
     },
     'place-review-desk': {
