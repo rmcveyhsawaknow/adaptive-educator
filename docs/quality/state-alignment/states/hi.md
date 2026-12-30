@@ -6,7 +6,7 @@ Department of education: [Hawaiʻi State Department of Education](https://hawaii
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 199 published courses. "With all courses" counts the 199 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -17,7 +17,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 48 + 101 of 330 | 48 + 101 of 330  |
 | English        | 3-5    | 77 + 179 of 343 | 77 + 179 of 343  |
 | English        | 6-8    | 68 + 100 of 310 | 68 + 100 of 310  |
-| English        | 9-12   | 42 + 70 of 195  | 42 + 70 of 195   |
+| English        | 9-12   | 39 + 64 of 195  | 39 + 64 of 195   |
 | Science        | K-2    | 7 + 19 of 33    | 7 + 19 of 33     |
 | Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
 | Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |

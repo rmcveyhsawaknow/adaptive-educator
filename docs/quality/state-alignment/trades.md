@@ -5,19 +5,19 @@ The 31 trades and workshop courses that had passed the content review, evaluated
 ## In short
 
 - The courses explain well. In 28 of 31 the subject expert found no gap in how they explain why something works.
-- **Two of the nine new courses have a mistake that stops a release in this result** ([#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392)): in "Cut and choose metals" the learner opens the gas bottles a second time with the regulators still set, and in "Shape metal" the learner looks closely at a hole while the drill bit still turns in it. In five more of the nine a statement or a lab is wrong. All seven are corrected and back to drafts until their content review, so a star marks them.
+- **Two of the nine new courses have a mistake that stops a release** ([#1408](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1408)). The lab of "Cut and choose metals" refuses loose regulator screws at the end, although the lesson asks for them. The final check of "Shape metal" gives full points when a machine is left running. In "Sinks, toilets and water heaters" the lab refuses a right test. In the other six no statement, answer or lab is known to be wrong.
 - Of the other 22 courses none has such a mistake any more. The final check of "Measure, mark and build" now stops a hammer that nobody checked. The safety gaps of the earlier rounds, such as changing wires without a new test or switching a line on before the crew is clear, are closed.
 - **The key safety steps count in the final checks.** Without the lock, the helmet or the glasses nobody passes any more. Smaller gaps, such as a second test without testing the meter again, are in [#1405](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1405).
 - In one of the 22 a lab is still wrong: "Measure to a thousandth" tells a learner to throw away a part that can be saved. In the first round something was wrong in all of the first 16.
-- In four courses a learner can still pass the final check with every question on one skill wrong, because the practical task counts for that skill, too: "Maintenance step by step", "Motors and controls", "Pipes and water systems" and "Heat and cool a room".
+- In at least ten courses a learner can still pass the final check with every question on one skill wrong, because the practical task counts for that skill, too. "Motors and controls" and "Heat the house" are two of them.
 - The courses name few coded standards, 10 of 43 lines of coverage are full. They teach more than they name: the reviewers found 145 further links to shared standards.
 - Next to the career and technical programs of four states the courses are introductions. Of 498 topics they cover 81 in full, 348 in part and 69 not at all. What no course teaches is listed in [#1071](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1071).
 
-What is left to fix is in [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392) and [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371) for the nine new courses, and for the others in [#1405](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1405).
+What is left to fix is in [#1408](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1408) and [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371) for the nine new courses, and for the others in [#1405](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1405).
 
 ## Ratings
 
-3 strong, 2 sound, 1 weak, 0 fails, – cannot be judged. [The questions](../state-alignment.md#questions) explain S, T, C and X. "Fully covered" counts the named standards and their coded parts. Never add the ratings up. A star marks a course that was corrected after this result.
+3 strong, 2 sound, 1 weak, 0 fails, – cannot be judged. [The questions](../state-alignment.md#questions) explain S, T, C and X. "Fully covered" counts the named standards and their coded parts. Never add the ratings up.
 
 | Course                                                                                          | S1  | S2  | S3  | S4  | T1  | T2  | T3  | T4  | T5  | C1  | C2  | X1  | X2  | X3  | Fully covered |
 | ----------------------------------------------------------------------------------------------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ------------- |
@@ -43,15 +43,15 @@ What is left to fix is in [#1392](https://github.com/rmcveyhsawaknow/adaptive-ed
 | [maintenance-step-by-step](courses/maintenance-step-by-step.json)                               | 3   | 3   | 2   | 3   | 3   | 2   | 3   | 2   | 2   | 1   | 3   | 2   | 1   | 2   | 0 of 2        |
 | [line-work-and-substations](courses/line-work-and-substations.json)                             | 2   | 3   | 2   | 3   | 2   | 2   | 3   | 2   | 2   | 1   | 3   | 2   | 1   | 3   | 0 of 1        |
 | [run-a-job](courses/run-a-job.json)                                                             | 3   | 3   | 2   | 3   | 2   | 2   | 3   | 2   | 2   | 1   | 3   | 3   | 1   | 2   | 0 of 2        |
-| [safe-on-the-site](courses/safe-on-the-site.json) \*                                            | 1   | 3   | 2   | 3   | 3   | 2   | 3   | 2   | 2   | 1   | 2   | 2   | 1   | 2   | 0 of 1        |
+| [safe-on-the-site](courses/safe-on-the-site.json)                                               | 3   | 3   | 2   | 3   | 3   | 2   | 3   | 2   | 2   | 1   | 2   | 2   | 1   | 2   | 0 of 1        |
 | [concrete-windows-and-doors](courses/concrete-windows-and-doors.json)                           | 3   | 3   | 2   | 2   | 3   | 2   | 2   | 2   | 2   | 1   | 3   | 2   | 1   | 2   | 0 of 1        |
 | [floors-roofs-and-stairs](courses/floors-roofs-and-stairs.json)                                 | 3   | 3   | 2   | 3   | 3   | 2   | 2   | 2   | 2   | 1   | 2   | 3   | 1   | 2   | 0 of 2        |
-| [shape-metal](courses/shape-metal.json) \*                                                      | 1   | 3   | 2   | 2   | 2   | 2   | 2   | 1   | 2   | 2   | 3   | 3   | 1   | 2   | 0 of 1        |
-| [under-the-car](courses/under-the-car.json) \*                                                  | 1   | 3   | 2   | 3   | 3   | 2   | 2   | 2   | 2   | 1   | 2   | 2   | 1   | 2   | 0 of 2        |
-| [conduit-and-the-code](courses/conduit-and-the-code.json) \*                                    | 1   | 3   | 2   | 3   | 3   | 2   | 3   | 1   | 3   | 1   | 3   | 2   | 1   | 2   | 0 of 1        |
-| [cut-and-choose-metals](courses/cut-and-choose-metals.json) \*                                  | 1   | 3   | 2   | 2   | 2   | 2   | 2   | 1   | 2   | 1   | 2   | 2   | 1   | 2   | 0 of 1        |
-| [heat-the-house](courses/heat-the-house.json) \*                                                | 1   | 3   | 2   | 2   | 3   | 2   | 2   | 2   | 3   | 1   | 1   | 2   | 1   | 2   | 0 of 1        |
-| [sinks-toilets-water-heaters](courses/sinks-toilets-water-heaters.json) \*                      | 1   | 3   | 2   | 2   | 3   | 2   | 2   | 1   | 3   | 1   | 2   | 2   | 1   | 2   | 0 of 1        |
+| [shape-metal](courses/shape-metal.json)                                                         | 1   | 3   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 3   | 3   | 1   | 2   | 0 of 1        |
+| [under-the-car](courses/under-the-car.json)                                                     | 3   | 3   | 2   | 3   | 3   | 2   | 2   | 2   | 2   | 1   | 2   | 2   | 1   | 2   | 0 of 2        |
+| [conduit-and-the-code](courses/conduit-and-the-code.json)                                       | 2   | 3   | 2   | 3   | 3   | 2   | 3   | 2   | 3   | 1   | 3   | 2   | 1   | 2   | 0 of 1        |
+| [cut-and-choose-metals](courses/cut-and-choose-metals.json)                                     | 1   | 3   | 2   | 2   | 2   | 2   | 2   | 1   | 2   | 1   | 2   | 2   | 1   | 2   | 0 of 1        |
+| [heat-the-house](courses/heat-the-house.json)                                                   | 2   | 3   | 2   | 2   | 3   | 2   | 3   | 2   | 3   | 1   | 1   | 2   | 1   | 2   | 0 of 1        |
+| [sinks-toilets-water-heaters](courses/sinks-toilets-water-heaters.json)                         | 1   | 3   | 2   | 2   | 3   | 2   | 2   | 1   | 3   | 1   | 2   | 2   | 1   | 2   | 0 of 1        |
 
 A 1 for `S1` means that at least one statement, answer or lab is wrong. It does not mean that most of the course is.
 
