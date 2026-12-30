@@ -3,6 +3,7 @@ import { buildFields, buildIndex, readContentFolder } from '../../scripts/conten
 import {
   bandsOf,
   createSearch,
+  firstOf,
   industriesFor,
   sectionsOf,
   startGrades,
@@ -17,6 +18,19 @@ const list = buildFields(library)
 const all = (sort: Sort, courses = index.courses) => sectionsOf(courses, sort, index, list)
 const idsIn = (sections: ReturnType<typeof all>) =>
   new Set(sections.flatMap(({ groups }) => groups.flatMap(({ courses }) => courses.map(({ id }) => id))))
+
+describe('the first cards of a group', () => {
+  it('take turns between grades, and end when there are no more', () => {
+    const own = [
+      ['k-2', ['a', 'b', 'c']],
+      ['6-8', ['d']],
+      ['k-2', ['e']],
+    ] as const
+    expect(firstOf(own, 3)).toEqual(['a', 'd', 'b'])
+    expect(firstOf(own, 9)).toEqual(['a', 'd', 'b', 'c', 'e'])
+    expect(firstOf([], 3)).toEqual([])
+  })
+})
 
 describe('the groups of the course list', () => {
   it.each(['subject', 'industry', 'interest'] as const)('holds every published course by %s', (sort) => {

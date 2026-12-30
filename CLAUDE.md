@@ -23,6 +23,7 @@ npm run check:reviews # which courses and study models have passed their review,
 npm run check:hosts  # after a build: no new outbound hosts
 npm run check:size   # after a build: download budgets, see docs/quality/performance.md
 npm run wiki:pictures # take the pictures of the app for the wiki again (docs/wiki/)
+npm run labs:pictures -- <course>.<lab> # take the picture of a lab for the Labs page, after a change of the lab, its model or its room
 npm run board    # sort the issues on the community board, needs BOARD_TOKEN, see docs/community-board.md
 npm run format   # Prettier
 npm run merge -- <number> # merge a green pull request into develop, see CONTRIBUTING.md

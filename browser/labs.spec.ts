@@ -9,6 +9,9 @@ const act = (page: Page, id: string) => page.locator(`.env-actions [data-action=
 const group = (page: Page, name: string) =>
   page.locator('.browse-group').filter({ has: page.locator('summary b', { hasText: name }) })
 
+const labGroup = (page: Page, name: string) =>
+  page.locator('.lab-group').filter({ has: page.locator('h3', { hasText: name }) })
+
 async function withLearner(page: Page, ageBand: string, grade: number, records: object = {}) {
   await page.goto(`${DEV_URL}/browser/fixtures/empty.html`)
   await page.evaluate(
@@ -99,7 +102,7 @@ test('a guest can open a lab from the Labs page, and comes back to it', async ({
   await expect(heading(page)).toHaveText('Labs')
   await expect(page.getByRole('link', { name: 'Set up' })).toBeVisible()
   await page.getByLabel('Search labs').fill('strips')
-  await page.locator('.link-list a').first().click()
+  await page.locator('.lab-card a').first().click()
   await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Back', exact: true }).click()
   await expect(heading(page)).toHaveText('Labs')
@@ -112,10 +115,10 @@ test('a learner starts at their grades, sees labs with reasons, and a pick count
   await page.goto(`${DEV_URL}/#labs`)
   await expect(page.getByRole('radio', { name: '6-8' })).toBeChecked()
   await expect(page.getByRole('heading', { name: 'Labs for you' })).toBeVisible()
-  const suggested = page.locator('.lab-steps').getByRole('link')
+  const suggested = page.locator('.screen > .lab-cards .lab-card')
   await expect(suggested).toHaveCount(3)
-  for (const link of await suggested.all()) await expect(link).toContainText(/Lab, \d+ min.+\./)
-  await suggested.first().click()
+  for (const link of await suggested.all()) await expect(link).toContainText(/\d+ min.+\./)
+  await suggested.first().getByRole('link').click()
   await expect(page.locator('.lab h2')).toBeVisible()
   await expect
     .poll(async () => (await events(page)).find(({ verb }) => verb === 'chose')?.offered?.length)
@@ -123,10 +126,10 @@ test('a learner starts at their grades, sees labs with reasons, and a pick count
 
   // Going back to the same lab is not a second choice. Another lab is.
   await page.goBack()
-  await suggested.first().click()
+  await suggested.first().getByRole('link').click()
   await expect(page.locator('.lab h2')).toBeVisible()
   await page.goBack()
-  await suggested.nth(1).click()
+  await suggested.nth(1).getByRole('link').click()
   await expect.poll(async () => (await events(page)).filter(({ verb }) => verb === 'chose').length).toBe(2)
 })
 
@@ -134,7 +137,7 @@ test('the youngest see a few labs first and find the rest', async ({ page }) => 
   await withLearner(page, 'k-2', 1)
   await page.goto(`${DEV_URL}/#labs`)
   await expect(page.locator('.main-nav').getByRole('link')).toHaveText(['Today', 'Labs', 'Try', 'Me'])
-  await expect(page.locator('.lab-steps').getByRole('link')).toHaveCount(3)
+  await expect(page.locator('.screen > .lab-cards .lab-card')).toHaveCount(3)
   await expect(page.getByLabel('Search labs')).toBeHidden()
   await page.getByRole('button', { name: 'Show more' }).click()
   await expect(page.getByLabel('Search labs')).toBeVisible()
@@ -154,10 +157,8 @@ test('a lab that went well leads on to other labs', async ({ page }) => {
   await expect(title(page)).toBeFocused()
   await page.getByRole('button', { name: 'Back to the labs' }).click()
   await expect(heading(page)).toHaveText('Labs')
-  await group(page, 'Math').locator('summary').click()
-  await expect(
-    group(page, 'Math').getByRole('link', { name: /Build a whole from strips.*Done/ }),
-  ).toBeVisible()
+  const card = labGroup(page, 'Math').locator('.lab-card', { hasText: 'Build a whole from strips' })
+  await expect(card).toContainText('Done')
 })
 
 test('a lab that did not go well gives a way back, which stays until the lab is passed', async ({
@@ -224,6 +225,34 @@ test('once the steps are done, the Labs page says to try again', async ({ page }
 test('without fields and industries, the lists still work by subject', async ({ page }) => {
   await page.route('**/content/fields.json', (route) => route.fulfill({ status: 500 }))
   await page.goto('/#labs')
-  await expect(group(page, 'Math')).toBeVisible()
+  await expect(labGroup(page, 'Math')).toBeVisible()
   await expect(page.getByRole('radio', { name: 'Industry' })).toHaveCount(0)
+})
+
+test('every lab has its picture and what it is about, and a group shows the rest when asked', async ({
+  page,
+}) => {
+  await page.goto('/#labs')
+  const math = labGroup(page, 'Math')
+  const cards = math.locator('.lab-card')
+  await expect(cards).toHaveCount(6)
+  for (const card of await cards.all()) await expect(card.locator('p')).toHaveText(/\w+ \w+/)
+  const picture = cards.first().locator('img')
+  await picture.scrollIntoViewIfNeeded()
+  await expect.poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(480)
+
+  await math.getByRole('button', { name: /Show all \d+ labs in Math/ }).click()
+  await expect(cards.first().getByRole('link')).toBeFocused()
+  expect(await cards.count()).toBeGreaterThan(20)
+  // It stays open when the learner comes back from a lab.
+  await cards.nth(10).getByRole('link').click()
+  await page.goBack()
+  await expect.poll(() => cards.count()).toBeGreaterThan(20)
+})
+
+test('without the file about labs, the titles are still there', async ({ page }) => {
+  await page.route('**/content/labs.json', (route) => route.fulfill({ status: 500 }))
+  await page.goto('/#labs')
+  await expect(page.locator('.lab-card a').first()).toBeVisible()
+  await expect(page.locator('.lab-card img')).toHaveCount(0)
 })

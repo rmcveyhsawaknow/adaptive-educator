@@ -186,6 +186,7 @@ export class World {
   readonly #thingById = new Map<string, Thing>()
   #start: string
   #station: string
+  readonly #workplace: string
   #places = new Map<string, Place>()
   #values = new Map<string, number | boolean | string>()
   #hidden = new Set<string>()
@@ -202,7 +203,10 @@ export class World {
   /** Starts at `start` when there is such a station, and otherwise at the first one. */
   constructor({ stations, things, start }: { stations: Station[]; things: Thing[]; start?: string }) {
     if (!stations.length) throw new Error('A world needs at least one station')
-    this.#start = this.#station = (stations.find(({ id }) => id === start) ?? stations[0]).id
+    this.#workplace =
+      this.#start =
+      this.#station =
+        (stations.find(({ id }) => id === start) ?? stations[0]).id
     this.#add(stations, things)
   }
 
@@ -219,6 +223,11 @@ export class World {
     for (const id of ids) this.#notes.delete(id)
     this.#add([station], things)
     if (first) this.#start = this.#station = station.id
+  }
+
+  /** The station that the room itself starts at. Materials are set out there, also when a study model comes first. */
+  get workplace(): string {
+    return this.#workplace
   }
 
   #add(stations: Station[], things: Thing[]) {

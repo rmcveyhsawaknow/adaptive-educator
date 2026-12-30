@@ -17,6 +17,8 @@ export function listFiles(files: ReadonlyMap<string, Buffer>): OfflineManifest {
     manifest.files[file] = [hash.slice(0, 16), bytes.length]
     const course = /^content\/courses\/([^/]+)\//.exec(file)?.[1]
     if (course) (manifest.courses[course] ??= []).push(file)
+    // Hundreds of small pictures. Each is kept once seen, and those of a saved course with it.
+    else if (file.startsWith('lab-pictures/')) continue
     // Study models are large. Each is kept once seen, and the light copy with a saved course that shows it.
     else if (file.startsWith('content/models/')) continue
     else if (/^(assets\/models\/|content\/((wings|journeys)\/|states\.json$))/.test(file))
@@ -36,6 +38,7 @@ export function listFiles(files: ReadonlyMap<string, Buffer>): OfflineManifest {
             (file.startsWith(`content/models/media/${model}/`) && !/(medium|high)\.glbz$/.test(file)),
         ),
       )
+    list.push(...Object.keys(manifest.files).filter((file) => file.startsWith(`lab-pictures/${course}/`)))
     manifest.courses[course] = [...new Set(list)]
   }
   manifest.version = createHash('sha256').update(JSON.stringify(manifest)).digest('hex').slice(0, 16)

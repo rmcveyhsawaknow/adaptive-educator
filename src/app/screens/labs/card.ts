@@ -1,0 +1,57 @@
+// One lab with a picture of its room and what happens in it, as the Labs page shows it (docs/design/flows.md, 16).
+import type { LabCards } from '../../../schema/content-index.ts'
+import { el, icon } from '../../../ui'
+import type { Content } from '../../content.ts'
+import { hrefTo, type Route } from '../../router.ts'
+import { inlineMarkdown } from '../../text/markdown.ts'
+import './card.css'
+
+export interface CardOptions {
+  route: Route
+  title: string
+  /** Such as minutes and grades. */
+  detail: string
+  /** What the lab is about, in Markdown. */
+  about: string
+  /** The address of its picture. */
+  picture?: string | undefined
+  /** Why it is suggested. */
+  reason?: string
+  /** Such as "Done". */
+  mark?: string | undefined
+  onOpen?: () => void
+}
+
+/** The words and the picture of a lab. Without the file about labs, there is still the title. */
+export const aboutOf = (cards: LabCards, content: Content, course: string, id: string) => {
+  const card = cards[`${course}.${id}`]
+  return { about: card?.summary ?? '', picture: card?.picture && content.labPicture(course, id) }
+}
+
+export function labCard({ route, title, detail, about, picture, reason, mark, onOpen }: CardOptions) {
+  // The whole card can be pressed, and its name for a screen reader is only the title.
+  const link = el('a', { href: hrefTo(route) }, title)
+  if (onOpen) link.addEventListener('click', onOpen)
+  const view = el('div', { class: 'lab-picture' }, icon('tool'))
+  if (picture) {
+    // The words say what the lab is, so the picture has none of its own. Lazy, because there are hundreds.
+    const image = el('img', { alt: '', width: 480, height: 300, loading: 'lazy', decoding: 'async' })
+    image.addEventListener('error', () => image.remove())
+    image.src = picture
+    view.append(image)
+  }
+  return el(
+    'li',
+    { class: 'lab-card' },
+    view,
+    el(
+      'div',
+      { class: 'lab-words' },
+      el('b', {}, link),
+      el('small', {}, detail),
+      reason && el('p', { class: 'lab-reason' }, reason),
+      about && el('p', {}, ...inlineMarkdown(about)),
+      mark && el('span', { class: 'row-mark' }, icon(mark === 'Done' ? 'check' : 'path'), mark),
+    ),
+  )
+}

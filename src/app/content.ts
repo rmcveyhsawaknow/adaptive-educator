@@ -14,7 +14,7 @@ import type {
 } from '../schema/content.ts'
 import { CHANGED_STATUS } from '../offline/files.ts'
 import { portableAddress as findPortable } from './portable.ts'
-import type { ContentIndex, FieldList, StateList } from '../schema/content-index.ts'
+import type { ContentIndex, FieldList, LabCards, StateList } from '../schema/content-index.ts'
 import type { Example } from '../schema/fields.ts'
 
 /** In the portable edition, pictures are inside a script (src/app/portable.ts). */
@@ -37,6 +37,8 @@ export class Content {
   index = () => this.#read<ContentIndex>('index.json')
   /** Fields of study, industries and the need for people in them, each number with its sources. */
   fields = () => this.#read<FieldList>('fields.json')
+  /** What the Labs page says about each lab. */
+  labs = () => this.#read<LabCards>('labs.json')
   /** An industry example of a course. */
   example = (course: string, id: string) => this.#read<Example>(`courses/${course}/examples/${id}.json`)
   /** What each state asks for, all states at once. A state that was not read yet is not in it. */
@@ -59,6 +61,10 @@ export class Content {
 
   /** The address of a picture or sound named in a file of the course. */
   media = (course: string, src: string) => portableAddress(`${this.#base}courses/${course}/${src}`)
+
+  /** The address of the picture of a lab. In the portable edition it is a file, too. */
+  labPicture = (course: string, id: string) =>
+    new URL(`../lab-pictures/${course}/${id}.webp`, this.#base).href
 
   /** The address of a picture named in an item bank. */
   bankMedia = (src: string) => portableAddress(`${this.#base}banks/${src}`)

@@ -32,6 +32,8 @@ export interface RoomRequest {
   journey?: Journey
   /** The study model that stands in the room. */
   study?: StudyRequest
+  /** Opens at the study model, also when there are other things to work with. */
+  modelFirst?: boolean
   /** Turns the `src` of a picture in the wing or the journey into an address. */
   media?: (src: string) => string
   /** Makes a button that reads words aloud, when the device has a voice. The room never waits for it. */
@@ -205,6 +207,8 @@ export interface Setting {
   journey?: Journey
   media?: (src: string) => string
   study?: StudyRequest
+  /** Opens at the study model, as a lab does. Otherwise the learner starts at the other materials. */
+  modelFirst?: boolean
   visit?: VisitPlan
   /** Nothing moves by itself, for example during an assessment. */
   calm?: boolean
@@ -212,7 +216,7 @@ export interface Setting {
 
 /** Works out where an activity happens, from course data and the learner's choice of space. */
 export function placeFor(
-  { course, place, materials, wing, journey, media, study }: Setting,
+  { course, place, materials, wing, journey, media, study, modelFirst }: Setting,
   preference: LearnerSpacePreference,
 ): Place {
   const { kind, room: usual } = course.environment
@@ -229,6 +233,7 @@ export function placeFor(
     journey,
     media,
     study,
+    modelFirst,
   }
 }
 
@@ -253,8 +258,8 @@ export async function openWorld(room: Room, request: RoomRequest): Promise<World
   ])
   const others = withoutModel(request)
   const world = createWorld(others)
-  // With other things to work with, the learner starts where those are.
-  standIn(world, request.study, !others.materials?.length)
+  // With other things to work with, a task starts where those are.
+  standIn(world, request.study, !!request.modelFirst || !others.materials?.length)
   return world
 }
 

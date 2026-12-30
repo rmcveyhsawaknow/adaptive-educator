@@ -126,7 +126,9 @@ test('sources open with their quotes, and the panel fits a small phone', async (
   expect(wide).toEqual([])
 })
 
-test('a lab shows the panel, which leads to the stand', async ({ page }) => {
+test('a lab opens at the stand of its model, and goes to the work table when it starts there', async ({
+  page,
+}) => {
   await disableWebGL(page)
   await page.route('**/content/courses/sample-fractions/labs/*.json', async (route) => {
     const response = await route.fetch()
@@ -136,9 +138,14 @@ test('a lab shows the panel, which leads to the stand', async ({ page }) => {
   })
   await page.goto(`${DEV_URL}/#course=sample-fractions&lab=fraction-strips`)
   const panel = panelOf(page)
-  await panel.getByRole('button', { name: 'Go to the stand with the petrol engine' }).click()
+  const go = panel.getByRole('button', { name: 'Go to the stand with the petrol engine' })
   await panel.getByRole('button', { name: 'Next step' }).click()
   await expect(panel.getByRole('heading', { name: 'Step 1 of 6: Suck' })).toBeVisible()
+  await expect(go).toBeHidden()
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
+  await expect(page.getByRole('button', { name: /^Pick up the/ }).first()).toBeVisible()
+  await go.click()
+  await expect(panel.getByRole('button', { name: 'Next step' })).toBeVisible()
 })
 
 test('a task of an assessment shows the model without the panel, which could give answers away', async ({
