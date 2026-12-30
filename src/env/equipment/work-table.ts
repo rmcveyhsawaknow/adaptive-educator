@@ -2,11 +2,11 @@ import { Box3, Group, Object3D, Scene, Vector3 } from 'three'
 import type { World } from '../interaction/world'
 import { COLOR, contactShadows, Kit, type Vec3 } from '../look'
 import { table } from '../rooms/furniture'
-import { isMuseumPiece } from './museum-table-models'
-import { isTown } from './town-models'
+import { isMuseumPiece } from './museum-table'
+import { isTown } from './town'
 import { isArranged } from './arranging-models'
-import { buildBoard, isBoard, type Frame } from './board-models'
-import { buildMath, isMath, MAT } from './math-models'
+import { buildBoard, buildMath, isBoard, type Frame } from './board-models'
+import { isMath, MAT } from './math-table'
 import { buildPaper, CARD_SCALE, isPaper, layCards, ON_CHART } from './paper-models'
 import { pack } from './shop'
 import { WORK_TABLE } from './order'
@@ -86,7 +86,8 @@ export function addWorkTable(
   let scale = 1
   /** Cards are larger than the rest, as far as there is room. */
   let extra = CARD_SCALE
-  const sizeOf = (equipment?: string) => (equipment === 'card' ? Math.min(1, scale * extra) : scale)
+  const isRead = (equipment?: string) => equipment === 'card' || equipment === 'letter'
+  const sizeOf = (equipment?: string) => (isRead(equipment) ? Math.min(1, scale * extra) : scale)
   const arrange = () =>
     pack(
       items.map(({ equipment, box: { min, max } }) => ({

@@ -160,3 +160,5 @@ export function simulateTown(world: World): void {
     }
   })
 }
+
+export const isTown = (equipment = ''): boolean => equipment === TOWN_MAP || isTownPiece(equipment)

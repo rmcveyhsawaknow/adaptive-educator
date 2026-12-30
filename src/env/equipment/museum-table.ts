@@ -202,3 +202,5 @@ export function simulateMuseumTable(world: World): void {
     return { message: `${where}${other} ${message}` }
   })
 }
+
+export const isMuseumPiece = (equipment = ''): boolean => Object.hasOwn(MUSEUM_TABLE, equipment)
