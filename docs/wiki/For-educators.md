@@ -13,7 +13,7 @@ Courses written, of all that are planned.
 1. The files are compared with the [authoring guide](https://github.com/rmcveyhsawaknow/adaptive-educator/blob/develop/docs/content/authoring.md) by a script.
 2. A reviewer who did not write the course checks facts, answers, bias and reading level. Today writers and reviewers are AI agents. Checks by real teachers are planned ([#359](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/359)), and you can be one of them.
 3. The owner signs off safety in trades courses.
-4. Every course is then compared with the standards and tests of each US state ([#344](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/344)). This has not been done yet.
+4. Every course is then compared with the standards and tests of each US state ([#344](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/344)). The app sums up the result under [Standards and alignment](https://rmcveyhsawaknow.github.io/adaptive-educator/#standards), and the [full report](https://github.com/rmcveyhsawaknow/adaptive-educator/blob/develop/docs/quality/state-alignment/report.md) has a page for each state. AI reviewers did this. No state has endorsed the app.
 
 After grade 12 there is no national standard. Those courses name public frameworks instead, listed in the [research](https://github.com/rmcveyhsawaknow/adaptive-educator/blob/develop/docs/research/fields-and-workforce.md).
 

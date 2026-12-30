@@ -498,6 +498,7 @@ export const states: ShowScreen = ({ content }) => {
       results,
       note('info', 'No state has approved or endorsed this app.'),
       howWeChecked(),
+      el('a', { href: hrefTo({ name: 'standards' }) }, 'Standards and alignment for all states'),
     ],
     back: { name: 'settings' },
   }

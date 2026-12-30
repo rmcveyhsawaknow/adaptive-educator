@@ -257,7 +257,7 @@ Route: `settings`. Comfort settings first, then data. It opens from the avatar o
 
 Route: `settings`, page `states`. For parents and teachers. It shows how the courses fit the standards of one state, what is missing, and what the state tests. It covers issue #357, and #358 builds it.
 
-- **The way in** is a button on the page for grown-ups and a line in Settings, which also works before anyone is set up. Nothing on Today, Courses or Paths leads here.
+- **The way in** is a button on the page for grown-ups and a line in Settings, which also works before anyone is set up. Nothing on Today, Courses or Paths leads straight here. The page [Standards and alignment](#17-standards-and-alignment) does.
 - **Two lists** at the top: the state, and the grades. Both are native `select` elements with a visible label. The state starts empty and the grades start at All. They are not filled in from the learner.
 - **The order below them** is coverage by subject, what the state tests, what it asks to graduate, the links to its department of education, and how we checked.
 - **Four words** say how well something is covered: Covered, Partly, Not covered yet, Not checked. Each has its own icon shape. Not checked is never shown as zero. A subject whose standards we did not find on the state's pages says Not found instead. While any standard is not checked, a line above the subjects says that the comparison goes on.
@@ -359,6 +359,16 @@ Route: `labs`, a tab of its own in every band (#1400). It lets a learner go stra
 - **At the end of a lab** the result page shows labs to try next, or the way back. They stand below the buttons, because they arrive a moment later and must not move them. A status line tells screen readers. A lab opened from here leads back here.
 - **Kindergarten to grade 2** see their three labs and the groups of their own grades. "Show more" brings the switches and the search. The listen button reads the suggestions aloud.
 - **Words to keep:** "not there yet" and "a way to get there". Never "failed" or "weak".
+
+### 17. Standards and alignment
+
+Route: `standards`. For educators, and made to be shared: the owner asked for one page to send to people who work in education (#1457). It says which standards the courses use, how much of the state standards they cover, how that was compared, what it cannot tell, and how to help check it.
+
+- **The way in** is "For educators" in the footer, beside Contribute, and a link on State standards.
+- **What it is not** comes before any number: no state has endorsed the app, and AI reviewers made the comparison. The line about teachers changes only once real teachers have checked the results (#359).
+- **The main button** opens State standards, where one state is chosen. The table of all states here gives the same numbers for everyone, so it records no choice.
+- **Numbers** come from the report (`docs/quality/state-alignment/report.json`) through `content/alignment.json`. Never write one into the page. A share in percent is given only for the state in the middle and never for a single state, because it would look like an official score (decision 15).
+- **Offer to review a course** opens the contributor form after the usual warning (P9).
 
 ### Wide screens
 
@@ -488,6 +498,8 @@ This changes the first version of this page, which said the grade would not be k
 1. **In Settings, with a button on the page for grown-ups.** Parents of any learner can reach it, also before setup, and it stays out of a child's path.
 2. Only on the page for grown-ups. That page is linked for kindergarten to grade 5, so parents of older learners would not find it.
 3. A page of its own outside the app, like the privacy page. It is easy to link to, but it would repeat the app's look and code.
+
+The owner later asked for a page to share with educators. It is a screen of its own, `#standards`, with the summary for all states. The page about one state stays here.
 
 ### 17. What the map of fields looks like
 
