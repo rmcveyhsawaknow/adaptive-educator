@@ -88,3 +88,18 @@ describe('the lab Follow the carbon', () => {
     expect(session.result?.passed).toBe(true)
   })
 })
+
+describe('the lab Take a speech apart', () => {
+  it('ends for a learner who works alone', async () => {
+    const { session, steps, take } = await alone('words-that-shaped-a-nation', 'a-date-in-infamy')
+    for (const { id } of steps) take(id)
+    session.check()
+    expect(session.result?.passed).toBe(true)
+  })
+
+  it('shows the places of the speech that decide “suggests,” also without the steps', () => {
+    const lab = library.courses.get('words-that-shaped-a-nation')!.labs.get('a-date-in-infamy')!
+    expect(lab.goal).toContain('was still in conversation')
+    expect(lab.goal).toContain('deliberately planned many days or even weeks ago')
+  })
+})

@@ -1,8 +1,8 @@
 # Review of Read history, read science
 
 - Verdict: passed
-- Fingerprint: 622741669209d561
-- Reviewed: 2026-12-29
+- Fingerprint: 77fe4c6cbf7ff9c8
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -29,3 +29,7 @@ Three places were corrected during the review: what the National Park Service sa
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No teacher of history or English has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2026-12-30, [#1294](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1294), rechecked by the Quality team, not the author. In the lesson `two-stories-one-night`, the model answer on Preston now rests on the shouts of “fire” from the crowd, which both Preston and Prince report in the lesson, and no longer on who was on trial. A new text and a new question practice how to weaken the starting point of an argument. The lesson was played again in 3D and in flat view.
