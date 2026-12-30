@@ -31,6 +31,9 @@ const isThree = (file: string) => /^three-/.test(basename(file))
 /** KaTeX, which draws formulas. */
 const isMath = (file: string) => /^katex-.*\.js$/.test(basename(file))
 
+/** The workshop asks for its later bays as soon as it opens, so its parts are one download for the learner. */
+const isWorkshop = (file: string) => /^workshop[-.].*\.js$/.test(basename(file))
+
 /** What GitHub Pages sends for a text file, which it compresses with gzip. */
 const compressed = (build: Build, file: string) => gzipSync(build.get(file)!).length / 1024
 
@@ -137,6 +140,16 @@ export function measureBuild(build: Build, limits: Budgets): { lines: Line[]; pr
       }
     }
   }
+  const workshop = new Set(
+    [...build.keys()].filter(isWorkshop).flatMap((file) => [...closure(build, file)]),
+  )
+  if (workshop.size > 0)
+    add(
+      'the whole workshop',
+      sum([...workshop].filter((f) => !first.has(f) && !isThree(f))),
+      limits.workshop,
+    )
+
   for (const { what, kilobytes, limit } of lines) {
     if (kilobytes > limit)
       problems.push(`${what} is ${kilobytes.toFixed(1)} KB, and the limit is ${limit} KB`)

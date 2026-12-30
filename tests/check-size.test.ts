@@ -2,7 +2,7 @@ import { randomBytes } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import { askedForBy, loadedWith, measureBuild, type Build } from '../scripts/check-size'
 
-const LIMITS = { firstLoad: 10, part: 5, three: 20, math: 8, font: 4, image: 4, audio: 4 }
+const LIMITS = { firstLoad: 10, part: 5, workshop: 8, three: 20, math: 8, font: 4, image: 4, audio: 4 }
 /** Random text that is about this large after compression. */
 const filler = (kilobytes: number) => `/*${randomBytes(kilobytes * 1024).toString('base64')}*/`
 const build = (files: Record<string, string>): Build =>
@@ -95,6 +95,24 @@ describe('measureBuild', () => {
     const size = (part: string) => lines.find(({ what }) => what === `assets/${part}.js`)!.kilobytes
     expect(size('worker')).toBeGreaterThan(3)
     expect(size('one')).toBeGreaterThan(3)
+  })
+
+  it('counts the bays that open with the workshop together', () => {
+    const problems = (size: number) =>
+      measureBuild(
+        build({
+          'index.html': page,
+          'assets/index-a.js': 'import("./workshop-a.js")',
+          'assets/workshop-a.js':
+            'import"./shared.js";import("./workshop-metal-b.js");import("./workshop-sites-c.js")',
+          'assets/workshop-metal-b.js': `import"./shared.js";${filler(size)}`,
+          'assets/workshop-sites-c.js': `import"./shared.js";${filler(size)}`,
+          'assets/shared.js': filler(1),
+        }),
+        LIMITS,
+      ).problems
+    expect(problems(2)).toEqual([])
+    expect(problems(4)).toEqual([expect.stringContaining('the whole workshop is')])
   })
 
   it('names everything that is over its limit', () => {
