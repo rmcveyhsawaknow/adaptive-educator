@@ -2,7 +2,6 @@ import { Group, Object3D } from 'three'
 import type { World } from '../interaction/world'
 import { chamferBox, COLOR, Kit, type Finish, type Vec3 } from '../look'
 import type { BoardModel } from './board-models'
-import { CARD_SCALE } from './paper-models'
 import { plate } from './plate'
 import { isPropThing, ON_PLACE, type PlaceOf, type PropGroup, type ThingOf } from './props'
 import { nameFor, sign, SIGN_DEPTH } from './sign'
@@ -167,8 +166,8 @@ function place(world: World, id: string, { ground, draw, height, moves }: Place)
       if (now !== seen) {
         seen = now
         goal = on.some(({ right }) => right) ? 1 : 0
-        // Cards and things can be up to CARD_SCALE larger than the place they lie on.
-        const scale = on.length > 1 ? 2.15 / CARD_SCALE / on.length : 1
+        // Cards and things can be 1.3 times larger than the place they lie on: see CARD_SCALE.
+        const scale = on.length > 1 ? 1.65 / on.length : 1
         for (const [i, { slot, right }] of on.entries()) {
           // What a lab does not want here lies askew, a little higher, so that it does not cut into its neighbor.
           const isWrong = right === false
