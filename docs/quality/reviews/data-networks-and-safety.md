@@ -1,7 +1,7 @@
 # Review of Data, networks and safety
 
 - Verdict: passed
-- Fingerprint: 6ff0c48e518c3bd4
+- Fingerprint: 7e8538464a1f7ed5
 - Reviewed: 2026-12-30
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -38,3 +38,4 @@ The changed places were checked again. See the [comment](https://github.com/rmcv
 ## Later changes
 
 - 2026-12-30, the corrections of [#1360](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1360). In the lab, a network that was changed after the last look no longer passes. A new lesson step explains servers and many routers, and its sources were opened. The lab and the lesson were played again in 3D and in flat view.
+- 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. In the goal of the task of the check, “press Check” is gone, because a task has no such button. The goal still names everything that the task asks for. Nothing else has changed.

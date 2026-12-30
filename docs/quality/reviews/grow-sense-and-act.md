@@ -1,8 +1,8 @@
 # Review of Grow, sense and act
 
 - Verdict: passed
-- Fingerprint: 5241df17511e1e83
-- Reviewed: 2026-12-29
+- Fingerprint: c047a166a00abf22
+- Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -34,4 +34,4 @@ Nothing had to be fixed. One point can wait: the picture `monkeyflower.svg` says
 
 ## Later changes
 
-None.
+- 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. In the goal of the task of the check, “press Check” is gone, because a task has no such button. The goal still names everything that the task asks for. Nothing else has changed.

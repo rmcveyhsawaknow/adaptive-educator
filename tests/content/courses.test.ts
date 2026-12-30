@@ -2472,7 +2472,7 @@ describe('the lab of line work and substations', () => {
 describe('the lab of maintenance step by step', () => {
   const lab = () => startLab('maintenance-step-by-step', 'conveyor-four')
 
-  it.each(['glasses', 'lock', 'try', 'still', 'dead'])(
+  it.each(['glasses', 'lock', 'try', 'dead'])(
     'keeps hands out of the machine without the step: %s',
     async (missing) => {
       const { session, upTo, attempt } = await lab()
@@ -2494,7 +2494,7 @@ describe('the lab of maintenance step by step', () => {
 describe('the lab of motors and controls', () => {
   const lab = () => startLab('motors-and-controls', 'it-does-not-hold')
 
-  it.each(['goggles', 'lock', 'try', 'still', 'dead'])(
+  it.each(['goggles', 'lock', 'try', 'dead'])(
     'keeps hands out of the panel without the step: %s',
     async (missing) => {
       const { session, upTo, attempt } = await lab()

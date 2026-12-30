@@ -144,28 +144,90 @@
           ]
         },
         {
-          "id": "tank-edge",
+          "id": "tile-side",
           "type": "numeric",
           "skills": ["math.numbers.square-roots"],
-          "prompt": "A water tank has the shape of a cube. It holds 0.125 cubic meters. How many meters long is one edge?",
-          "answer": 0.5,
-          "unit": "meters",
+          "prompt": "A square tile has an area of 1.44 square feet. How many feet long is one side?",
+          "answer": 1.2,
+          "unit": "feet",
           "hints": [
             {
-              "text": "Which number, taken three times as a factor, gives 0.125?",
+              "text": "Which number times itself is 1.44? Think of 144 first.",
               "cost": 0.25
             }
           ],
-          "explanation": "0.5 × 0.5 × 0.5 = 0.125.",
+          "explanation": "1.2 × 1.2 = 1.44.",
           "difficulty": 1.6,
           "mistakes": [
             {
-              "answer": 0.05,
-              "feedback": "0.05 × 0.05 × 0.05 is far smaller. Count the places."
+              "answer": 0.72,
+              "feedback": "You took half."
             },
             {
-              "answer": 5,
-              "feedback": "5 × 5 × 5 = 125. Where does the point go?"
+              "answer": 12,
+              "feedback": "12 × 12 = 144. Where does the point go?"
+            },
+            {
+              "answer": 0.12,
+              "feedback": "0.12 × 0.12 is far smaller. Count the places."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-cube",
+      "type": "check",
+      "title": "The edge of a cube",
+      "item": {
+        "id": "tank-edge",
+        "type": "numeric",
+        "skills": ["math.numbers.square-roots"],
+        "prompt": "A water tank has the shape of a cube. It holds 0.125 cubic meters. How many meters long is one edge?",
+        "answer": 0.5,
+        "unit": "meters",
+        "hints": [
+          {
+            "text": "Which number, taken three times as a factor, gives 0.125?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.5 × 0.5 × 0.5 = 0.125.",
+        "difficulty": 1.5,
+        "mistakes": [
+          {
+            "answer": 0.05,
+            "feedback": "0.05 × 0.05 × 0.05 is far smaller. Count the places."
+          },
+          {
+            "answer": 5,
+            "feedback": "5 × 5 × 5 = 125. Where does the point go?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "cube-27",
+          "type": "numeric",
+          "skills": ["math.numbers.square-roots"],
+          "prompt": "What is ∛27?",
+          "answer": 3,
+          "hints": [
+            {
+              "text": "Which number, taken three times as a factor, gives 27?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3 × 3 × 3 = 27.",
+          "difficulty": 1.0,
+          "mistakes": [
+            {
+              "answer": 9,
+              "feedback": "You divided by 3. Which number, taken three times as a factor, gives 27?"
+            },
+            {
+              "answer": 81,
+              "feedback": "You multiplied by 3. Go the other way."
             }
           ]
         }
