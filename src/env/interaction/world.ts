@@ -221,6 +221,12 @@ export class World {
     if (first) this.#start = this.#station = station.id
   }
 
+  /** The learner starts at another station of a room that nobody has used yet. */
+  startAt(station: string): void {
+    if (!this.#stations.some(({ id }) => id === station)) throw new Error(`No station "${station}"`)
+    this.#start = this.#station = station
+  }
+
   #add(stations: Station[], things: Thing[]) {
     this.#stations = [...this.#stations, ...stations]
     this.#things = [...this.#things, ...things]

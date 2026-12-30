@@ -246,18 +246,35 @@ export function roomFor(
   return room ? { id: environment, room } : { id: 'study-nook', room: rooms['study-nook'] }
 }
 
+/** Nobody opens a lab at an empty bench. With nothing to work with there, it opens where most of the materials are. */
+function startAtMaterials(world: World, { materials = [] }: RoomRequest): void {
+  const ids = new Set(materials.map(({ id }) => id))
+  const counts = new Map<string, number>()
+  for (const { id, material } of world.things) {
+    const station = ids.has(material ?? id) ? world.stationOf(id) : null
+    if (station) counts.set(station, (counts.get(station) ?? 0) + 1)
+  }
+  if (!counts.size || counts.has(world.station)) return
+  world.startAt([...counts].reduce((most, next) => (next[1] > most[1] ? next : most))[0])
+}
+
 /**
  * What is in a room and what can be done there. With a study model, that has a stand of its own. Everything that opens
  * a room comes through here, so no room needs code for study models.
  */
 export async function openWorld(room: Room, request: RoomRequest): Promise<World> {
-  if (!request.study) return (await room.world()).createWorld(request)
+  if (!request.study) {
+    const world = (await room.world()).createWorld(request)
+    startAtMaterials(world, request)
+    return world
+  }
   const [{ createWorld }, { standIn, withoutModel }] = await Promise.all([
     room.world(),
     import('./study/world'),
   ])
   const others = withoutModel(request)
   const world = createWorld(others)
+  startAtMaterials(world, others)
   // With other things to work with, a task starts where those are.
   standIn(world, request.study, !!request.modelFirst || !others.materials?.length)
   return world

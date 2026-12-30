@@ -34,3 +34,18 @@ it('every lab with a model opens there, and Start leads to the first thing it ne
     }
   expect(labs).toBeGreaterThan(150)
 })
+
+it('no lab opens where there is nothing to work with', async () => {
+  for (const { course, labs } of library.courses.values())
+    for (const { id, place: at, materials } of labs.values()) {
+      if (materials.some(({ model }) => model !== undefined)) continue
+      const place = placeFor({ course, place: at, materials, modelFirst: true }, { space: 'shared' })
+      const world = await openWorld(roomFor(place.environment).room, place)
+      const own = world.things.filter((thing) =>
+        materials.some(({ id }) => id === (thing.material ?? thing.id)),
+      )
+      const stations = own.map(({ id }) => world.stationOf(id))
+      if (stations.some((station) => station !== null))
+        expect(stations, `${course.id}.${id}`).toContain(world.station)
+    }
+})
