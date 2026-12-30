@@ -1,6 +1,6 @@
 {
   "course": "electrical-work-after-the-first-circuit",
-  "fingerprint": "44111d49636337de",
+  "fingerprint": "b937eca4ae5cc300",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -27,8 +27,12 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 3,
+      "rating": 2,
       "evidence": [
+        {
+          "place": "assessments/panel-check#t-meter",
+          "note": "What keeps it from a 3: the first test of the meter now ends when the breaker is switched. Played: whoever measures the practice board at the end, when it is live and all is right, is stopped as if a zero were at stake, and loses the step t-dead. The check can still be passed."
+        },
         {
           "place": "labs/the-breaker-that-will-not-stay-on#fix-neutral",
           "note": "Played in code, also without the steps: moving a wire or tightening screws before the second or third test is stopped now. So is a wire moved while the breaker is on, and work after the power was back on for a moment."
@@ -47,10 +51,10 @@
         },
         {
           "place": "assessments/panel-check#t-lock-two",
-          "note": "New stop, played: in the second round, testing the board without the lock is stopped, and the reason given is true. The right order still earns all 21 steps, and a measurement of the live board at the end raises no alarm."
+          "note": "Played: testing the board without the lock, or without a new test of the meter, is stopped now in the second round, with true reasons. The right order earns all 21 steps."
         }
       ],
-      "improve": "Nothing has to change."
+      "improve": "Let the alarm for an untested meter come only while the breaker is off, or let the last test of the meter in the second round count for it."
     },
     {
       "question": "S2",
@@ -146,13 +150,17 @@
         {
           "place": "labs/the-breaker-that-will-not-stay-on#kitchen-good",
           "note": "With the white wire on the green screw, the lab says which wire is wrong, and the learner can repair it. Played: the alarms now say what is true."
+        },
+        {
+          "place": "assessments/panel-check#check-fault-task",
+          "note": "The new words on the meter are true: it has to be tried right before each test of the board. But the step that the stop costs can be the one of the other round."
         }
       ],
       "improve": ""
     },
     {
       "question": "T4",
-      "rating": 3,
+      "rating": 2,
       "evidence": [
         {
           "place": "labs/the-breaker-that-will-not-stay-on#kitchen-good",
@@ -161,9 +169,13 @@
         {
           "place": "labs/the-breaker-that-will-not-stay-on#fix-neutral",
           "note": "Played: a repair with the lock on but without a new test is stopped, and so is one after the breaker was switched on again."
+        },
+        {
+          "place": "labs/the-breaker-that-will-not-stay-on#power-three",
+          "note": "Played with the lock already off: the outlet comes off the board and nothing stops it. After locking, testing and wiring again the lab ends with 100 percent, also for safety. That is why this is not a 3."
         }
       ],
-      "improve": ""
+      "improve": "Stop the learner who takes the outlet off the board without a lock on the breaker, as the labs of “Wire a light” do now."
     },
     {
       "question": "T5",
@@ -194,7 +206,7 @@
         },
         {
           "place": "assessments/panel-check#check-fault-task",
-          "note": "Finding a fault with the power off and proving the repair is done by hand in the lab and again in the check. The check now also warns a learner who tests the board without a lock on the breaker."
+          "note": "Finding a fault with the power off and proving the repair is done by hand in the lab and again in the check. The check warns a learner who tests the board a second time without a lock on the breaker, or without a new test of the meter."
         },
         {
           "place": "assessments/panel-check",
@@ -276,11 +288,15 @@
           "note": "Played in code: testing the board before the lock is on is stopped in both rounds, and the test does not count. Without a new test under the lock, the final is not passed."
         },
         {
-          "place": "assessments/panel-check#t-meter-two",
-          "note": "Played in code: the second round without both tests of the meter gives 19 of 21 steps and a pass, with no stop."
+          "place": "assessments/panel-check#meter-not-checked",
+          "note": "Played in code: in the second round, testing the board without a new test of the meter is stopped now, and nobody can correct the wire or pass before both tests are done. It costs one step, also when the learner then does it right."
+        },
+        {
+          "place": "assessments/panel-check#t-again-two",
+          "note": "Played in code: leaving out only the last test of the meter in the second round costs one of 21 steps, with no stop. The learner passes with 98 percent."
         }
       ],
-      "improve": "Raise the floor for protection above what the task gives alone, or give the task fewer points. Add a hazard that asks for the test of the meter in the second round, too."
+      "improve": "Raise the floor for protection above what the task gives alone, or give the task fewer points. Make the last test of the meter in the second round count more than one step."
     }
   ],
   "coverage": [
@@ -423,18 +439,32 @@
   ],
   "mistakes": [
     {
-      "role": "teacher",
-      "place": "assessments/panel-check#check-fault-task",
-      "what": "A test without the lock in the first round costs the test of the second round.",
-      "evidence": "Played in code: board tested before the lock, alarm, then all in the right order. 20 of 21 steps count, and the missing one is “t-dead-two”, which was done right. The alarm itself is true, but the result points to the wrong place.",
+      "role": "subject",
+      "place": "assessments/panel-check#t-meter",
+      "what": "A harmless measurement of the live board at the end raises an alarm that does not fit, and costs a step.",
+      "evidence": "Played in code: after all 21 steps the learner measures the practice board instead of the outlet. The work stops with “Testing the board without a new test of the meter”, and t-dead is lost: 20 of 21. Nobody is proving a zero there, and the meter was tested twice in the second round. After one more test of the meter the same measurement is allowed.",
       "serious": "can wait"
     },
     {
-      "role": "tests",
-      "place": "assessments/panel-check#t-meter-two",
-      "what": "In the second round, the learner can leave out both tests of the meter and still pass, although the goal says that proving it dead always means three tests.",
-      "evidence": "Played in code: without t-meter-two and t-again-two the task gives 19 of 21 steps, 9.05 of 10 points, with no stop and nothing critical missing. The hazard on an untried meter only looks at the first round.",
+      "role": "teacher",
+      "place": "assessments/panel-check#check-fault-task",
+      "what": "A wrong test of the board in one round costs the right test of the other round.",
+      "evidence": "Played in code. Board tested before the lock in round 1: 20 of 21 steps, and “t-dead-two” is missing, although it was done right later. Board tested without a new meter test in round 2: 20 of 21, and now “t-dead” of round 1 is missing. The words of the stop are true, but the result points to the wrong place.",
       "serious": "can wait"
+    },
+    {
+      "role": "teacher",
+      "place": "labs/the-breaker-that-will-not-stay-on#connect-kitchen",
+      "what": "Nothing stops a learner who takes the outlet off the board with no lock on the breaker.",
+      "evidence": "Played: lock taken off before “power-one”, “power-two” or “power-three”, then the outlet disconnected. No stop and no word. Before “power-three”, the learner then locks, tests, wires again and ends with 100 percent, safety included. Putting the outlet on in the same state is stopped. OSHA 1910.333(b)(2) wants locks and tags to stay until the work is done. The hazard “no-lock-first-1” has no “apart”, which the labs of two sister courses now have.",
+      "serious": "fix first"
+    },
+    {
+      "role": "teacher",
+      "place": "assessments/panel-check#t-connect",
+      "what": "The outlet can be taken off the board without a lock, and the task still gives every point.",
+      "evidence": "Played: lock off before “t-power-two”, outlet disconnected, then locked, tested, wired and measured. No stop, 21 of 21 steps. The goal says that to pass, one works on the board only with the lock on.",
+      "serious": "fix first"
     },
     {
       "role": "tests",
@@ -445,5 +475,5 @@
     }
   ],
   "disagreements": [],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1405"]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1416"]
 }

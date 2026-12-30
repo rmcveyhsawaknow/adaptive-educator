@@ -1,6 +1,6 @@
 {
   "course": "plan-and-wire-a-room",
-  "fingerprint": "3128246d2a8d0317",
+  "fingerprint": "4cf726baaf3e6548",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -30,12 +30,16 @@
       "rating": 2,
       "evidence": [
         {
+          "place": "assessments/room-check#meter-last",
+          "note": "What keeps it from a 3: the practical task was not changed. After the breaker went on and off, a new zero alone gives all 23 steps, without a new test of the meter."
+        },
+        {
           "place": "labs/power-for-a-room#connect-lamp",
-          "note": "Corrected: a cable, switch or outlet pulled out at any point is found, and the lab does not end. Wrong wiring made after all tests is found too."
+          "note": "Corrected and played: taking off the cable, the switch or an outlet without the lock is stopped, at the end and while the board is live. With lock and a new zero it is allowed, and all has to be wired and tight again before the lab ends."
         },
         {
           "place": "labs/power-for-a-room#last-dead",
-          "note": "Corrected: when the breaker was on after the last zero, the zero has to be measured again. What keeps it from a 3: the meter is not tested again after it."
+          "note": "Corrected and played, guided and independent: when the breaker goes on and off after the last zero, the lab asks for a new zero, and then for a new test of the meter. A meter test before the zero does not count."
         },
         {
           "place": "assessments/room-check#check-outlets-task",
@@ -70,7 +74,7 @@
           "note": "The new step is right: 8,000 hours at 40 hours a week are 200 weeks, about 4 years. The Texas page could not be opened here; the hours, the master electrician and the test fit what I know."
         }
       ],
-      "improve": "Let the last test of the meter lapse as well when the board has to be proved dead again."
+      "improve": "Give the practical task the same two rules as the lab: a new test of the meter after a new zero, and an alarm for a wire that comes off without the lock."
     },
     {
       "question": "S2",
@@ -204,7 +208,7 @@
         },
         {
           "place": "labs/power-for-a-room#last-dead",
-          "note": "Played again. A lamp cable or an outlet taken off after this step, and a breaker that was on in between, are noticed. Each can be put right to the end."
+          "note": "Played again. A breaker that was on in between is noticed. A lamp cable, a switch or an outlet can no longer be taken off without the lock, at any point."
         },
         {
           "place": "labs/power-for-a-room#holder-dead",
@@ -217,6 +221,10 @@
         {
           "place": "labs/power-for-a-room#connect-window",
           "note": "What keeps this from a 3: plan, breaker and cable are the heart of the course, but here the wiring is laid out wire by wire. A part put back after the test need not be tested with power again."
+        },
+        {
+          "place": "labs/power-for-a-room#last-meter",
+          "note": "Played: after a new zero the meter has to be tried once more, and the lab says so."
         }
       ],
       "improve": "After any rewiring, ask for the test with power again. Let the learner decide more from the plan."
@@ -493,17 +501,24 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "labs/power-for-a-room#last-meter",
-      "what": "A new test for zero is asked for, but not a new test of the meter after it.",
-      "evidence": "Played in code, guided and independent: after last-dead the breaker goes on and off. The meter is tested, the lab asks for a new zero, and ends there with a score of 1. The course teaches to test the meter before and after.",
+      "place": "assessments/room-check#meter-last",
+      "what": "The practical task asks for a new zero, but not for a new test of the meter after it.",
+      "evidence": "Played in code: all steps done, then breaker on, off, and the board measured. 23 of 23 steps, although the meter was not tried after the new zero. The lab now asks for it, and the course teaches to test the meter before and after.",
       "serious": "can wait"
     },
     {
       "role": "subject",
-      "place": "labs/power-for-a-room#last-dead",
-      "what": "At the end, a wire can be taken off with no lock on the breaker, and no alarm comes.",
-      "evidence": "Played in code: after last-dead the cable, the switch or an outlet can be taken out with the lock off. The message that follows does say to lock first.",
+      "place": "assessments/room-check#connect-left",
+      "what": "In the practical task, a wire can be taken off with no lock on the breaker, and no alarm comes.",
+      "evidence": "Played in code: at the end, with the board dead and the lock off, the left outlet comes out without a word. Only putting it back raises the alarm. The missing outlet is found, and the check is held. The lab now stops the first move.",
       "serious": "can wait"
+    },
+    {
+      "role": "teacher",
+      "place": "assessments/room-check#check-outlets-task",
+      "what": "An outlet can be taken off the board without a lock, and the task still gives every point.",
+      "evidence": "Played: lock off, then the left outlet disconnected before the breaker is on. No stop. Then locked, tested, wired and measured: 23 of 23 steps. The goal says that to pass, one works on the board only with the lock on. OSHA 1910.333(b)(2) says the same. The lab of this course now stops this move, the task does not.",
+      "serious": "fix first"
     }
   ],
   "disagreements": [
@@ -516,10 +531,15 @@
       "about": "labs/power-for-a-room#last-dead, second evaluation: is an old proof a wrong end result?",
       "views": ["subject: yes, S1 is 1", "teacher: the board ends dead, as the goal asks, T4 is 2"],
       "ended": "Both kept their view. The mistake is listed as “fix first”."
+    },
+    {
+      "about": "assessments/room-check#check-outlets-task, third evaluation of the corrections of 30 December: how serious is an outlet that comes off without a lock?",
+      "views": ["teacher: it has to be fixed first", "subject: it can wait"],
+      "ended": "Not settled. The stricter level stands, because the goal promises that nobody passes who does this."
     }
   ],
   "issues": [
     "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1071",
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1405"
+    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1416"
   ]
 }
