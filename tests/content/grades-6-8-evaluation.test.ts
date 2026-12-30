@@ -25,4 +25,18 @@ describe('the courses for grades 6 to 8 after the state evaluation', () => {
     const floor = parts!.find(({ id }) => id === 'water-cycle')!.floor!
     expect((garden.points ?? 1) / total).toBeLessThan(floor)
   })
+
+  it('names the length of the right penguin in each step of the second test', () => {
+    const lab = library.courses.get('what-data-can-tell')!.labs.get('teach-a-machine')!
+    const steps = lab.stages.flatMap(({ steps }) => steps)
+    for (const [id, length] of [
+      ['test-again', '208 mm'],
+      ['test-late', '212 mm'],
+    ] as const) {
+      const step = steps.find((step) => step.id === id)!
+      expect(lab.materials.find(({ id }) => id === step.target)?.name, id).toContain(length)
+      expect(step.instruction, id).toContain(length)
+      expect(step.hint, id).toContain(length)
+    }
+  })
 })
