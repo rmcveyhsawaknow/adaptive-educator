@@ -5,7 +5,7 @@
   "summary": "See what makes an experiment fair, with a famous one.",
   "skills": ["math.data.study-design", "math.data.correlation"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 20,
   "steps": [
     {
       "id": "recall",
@@ -80,6 +80,113 @@
       "title": "Even doctors",
       "body": "Why did the doctors not know who had the vaccine? Mild polio is hard to tell from other illnesses. A doctor who knows that a child is vaccinated may think: “Then it is not polio.” Even a careful person can be led this way.",
       "sources": ["meier-polio"]
+    },
+    {
+      "id": "luck",
+      "type": "text",
+      "title": "Could it be luck?",
+      "body": "Twenty tomato plants are put into two groups by chance. Ten get a new plant food. In the end, they are 6 cm taller on average. (The numbers are made up.) Was it the food, or did chance put the strong plants together?\n\nTest it. *Suppose that the food does nothing.* Then it makes no difference which plant got it. So write the 20 heights on cards, shuffle them, and deal two new groups. Note the difference. A computer does this 1,000 times.\n\nSay that only 8 of the 1,000 shuffles give a difference of 6 cm or more. Then luck alone is a poor explanation. We call such a difference **statistically significant**.",
+      "sources": ["im-shuffle"]
+    },
+    {
+      "id": "try-luck",
+      "type": "check",
+      "title": "Luck or not?",
+      "item": {
+        "id": "many-shuffles",
+        "type": "choice",
+        "skills": ["math.data.study-design"],
+        "prompt": "An experiment finds that students who chew gum score 3 points higher. In 1,000 shuffles, 240 give a difference of 3 points or more. What follows?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Luck alone could easily give this difference."
+          },
+          {
+            "id": "b",
+            "text": "Gum raises the score.",
+            "feedback": "Without any effect, a difference like this comes up in about 1 of 4 shuffles."
+          },
+          {
+            "id": "c",
+            "text": "Gum lowers the score.",
+            "feedback": "The gum group scored higher."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How often does a difference like this come up when gum does nothing?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "24% of the shuffles do as well as the gum. So the experiment does not show an effect. It does not prove that there is none.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "what-shuffles-show",
+          "type": "choice",
+          "skills": ["math.data.study-design"],
+          "prompt": "Why do you shuffle the results of an experiment?",
+          "options": [
+            {
+              "id": "a",
+              "text": "to make the two groups fair",
+              "feedback": "The groups were made by chance before the experiment. This is about the results."
+            },
+            {
+              "id": "b",
+              "text": "to get more people into the study",
+              "feedback": "The results stay the same. Only the groups change."
+            },
+            {
+              "id": "c",
+              "text": "to see which differences chance alone can make"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does a shuffle take away from the groups?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "After a shuffle, the group has nothing to do with the treatment.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "far-too-much",
+          "type": "choice",
+          "skills": ["math.data.study-design"],
+          "prompt": "Twelve players of one team are put into two groups by a coin. The group with the new training jumps 5 cm higher. Only 6 of 1,000 shuffles give 5 cm or more. Which sentence is fair?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The training helps all people to jump higher.",
+              "feedback": "Who was in the study? Were they chosen at random from all people?"
+            },
+            {
+              "id": "b",
+              "text": "For these players, the training probably helped."
+            },
+            {
+              "id": "c",
+              "text": "It was luck, because 12 players are too few.",
+              "feedback": "The shuffles already count how few there are. Luck alone does it in only 6 of 1,000."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What was random here: who was in the study, or who got the training?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Random assignment and rare shuffles speak for a cause. But the players were not a random sample of all people.",
+          "difficulty": 2.8
+        }
+      ]
     },
     {
       "id": "worked",
