@@ -87,7 +87,16 @@ test('the header fits a narrow phone', async ({ page }) => {
 
 test('the footer leads to the discussions, after a warning, and stays out of lessons', async ({ page }) => {
   const contribute = page.getByRole('button', { name: 'Contribute' })
-  for (const hash of ['#home', '#plan', '#course', COURSE, '#strengths', '#pathway', '#settings']) {
+  for (const hash of [
+    '#home',
+    '#plan',
+    '#course',
+    COURSE,
+    '#strengths',
+    '#pathway',
+    '#standards',
+    '#settings',
+  ]) {
     await page.goto('about:blank')
     await page.goto(`${DEV_URL}/${hash}`)
     await expect(contribute, hash).toBeVisible()

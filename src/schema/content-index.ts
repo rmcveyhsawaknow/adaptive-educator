@@ -81,6 +81,25 @@ export interface StateCoverage {
 /** The facts about each state, by postal code, with the shared standards by name. */
 export type StateList = Partial<Record<StateCode, StateFacts & { coverage?: StateCoverage }>>
 
+/** Codes covered in full, codes covered in part, and all codes. */
+export type StandardsCount = [covered: number, part: number, total: number]
+
+/** The report on state standards in short (scripts/alignment.ts), for the page about it. */
+export interface AlignmentReport {
+  /** The day the report was made. */
+  written: string
+  /** Published courses that were compared. */
+  published: number
+  /** Career programs that the trades courses were compared with. */
+  programs: number
+  /** All compared courses, with the few that are not published. `codes` counts the standards they name, and `full` those taught, practiced and tested. */
+  groups: { name: string; courses: number; full: number; codes: number }[]
+  /** Percent of the codes that are covered in the state in the middle. */
+  middle: { subject: StateSubject; full: number; part: number }[]
+  /** The counts stand in the order of `middle`. Null when a state could not be compared. */
+  states: { id: StateCode; counts: (StandardsCount | null)[] }[]
+}
+
 /** All fields, industries and numbers in one file, which the page about them and the engine read. */
 export interface FieldList {
   /** Their courses and pathways are in the index, where each card names its fields. */

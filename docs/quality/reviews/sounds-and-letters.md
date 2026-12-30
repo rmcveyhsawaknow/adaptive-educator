@@ -1,8 +1,8 @@
 # Review of Sounds and letters
 
 - Verdict: passed
-- Fingerprint: 7ee2079aaeefdb8e
-- Reviewed: 2026-12-29
+- Fingerprint: 3bcf9b98f7112201
+- Reviewed: 2026-12-30
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -34,3 +34,5 @@ Nothing had to be fixed before release.
 
 - 2026-12-29: changed in [#899](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/899) after the state evaluation ([#884](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/884)): what a rhyme is (the middle and the end sound the same), and sounds for j, q, r, v, w, x, y and z. The changed lessons and the test were played again, by keyboard in flat view and in 3D. Facts, answers and pictures of the changed parts were checked again.
 - 2026-12-29: changed in [#934](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/934). The test now has a floor for each skill, so nobody passes with every question on one skill wrong. Every question counts for exactly one skill, and one right answer reaches each floor. The test was played with none, one and all questions of one skill right, in flat view on a phone screen. The result and the titles fit each time.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `sort-and-build`, toys go to a sun or a ball, and letters go on a train. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-30, [#1448](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448), rechecked by the Quality team, not the author. In the lab `sort-and-build`, a toy that is moved to the wrong sound is now told as wrong, and the lab does not end until it is back. This was tried in code with each of the six toys, right after its step and also later. The lesson `words-that-go-together` names toys instead of pictures. The change was read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop and at the size of a phone, and the pictures were looked at.

@@ -13,9 +13,11 @@ import {
   listed,
   whoTakes,
 } from '../src/app/screens/states/words.ts'
+import type { StandardsCount as Count } from '../src/schema/content-index.ts'
 import type { Coverage } from '../src/schema/coverage.ts'
 import { STATE_SUBJECTS, STATES, type StateCode, type StateSubject } from '../src/schema/state-names.ts'
 import type { StateFacts } from '../src/schema/states.ts'
+import { MAIN_SUBJECTS, middle, sum, within } from './alignment.ts'
 import { coverageFor, evaluatedCourses, readLinks } from './build-coverage.ts'
 
 const ROOT = join(import.meta.dirname, '..')
@@ -25,8 +27,6 @@ const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'))
 
 type Band = keyof typeof GRADE_BANDS
 const BANDS = Object.keys(GRADE_BANDS) as Band[]
-/** Codes covered, partly covered, and all codes of the state. */
-export type Count = [covered: number, part: number, total: number]
 type Counts = Partial<Record<StateSubject, Partial<Record<Band, Count>>>>
 interface Group {
   name: string
@@ -145,15 +145,6 @@ const link = (text: string, url: string) =>
   `[${cell(text).replaceAll('[', '\\[').replaceAll(']', '\\]')}](<${url}>)`
 const words = (count: Count | undefined) =>
   count ? `${count[0]} + ${count[1]} of ${count[2]}` : 'Not compared'
-const sum = (bands: Partial<Record<Band, Count>> | undefined): Count | undefined =>
-  bands &&
-  Object.values(bands).reduce<Count>(
-    (all, one) => [all[0] + one[0], all[1] + one[1], all[2] + one[2]],
-    [0, 0, 0],
-  )
-/** What is covered today, out of the same codes as with all courses. */
-const within = (some: Count | undefined, all: Count | undefined): Count | undefined =>
-  all && [some?.[0] ?? 0, some?.[1] ?? 0, all[2]]
 const issue = (number: number) => `[#${number}](${ISSUES}${number})`
 const HOW =
   'The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught.'
@@ -307,7 +298,7 @@ export function summary(report: Report, facts: readonly StateFacts[]): string {
     const known = state.standards[subject]
     return known.status === 'found' && known.documents.some((document) => document.relation === relation)
   }
-  const main = ['math', 'ela', 'science', 'social-studies'] as const
+  const main = MAIN_SUBJECTS
   const diploma = (test: string) =>
     count(({ graduation }) => graduation.status === 'found' && graduation.diplomas[0]!.test === test)
   const tested = (subject: StateSubject, grade: number) =>
@@ -324,17 +315,9 @@ export function summary(report: Report, facts: readonly StateFacts[]): string {
   days.sort()
   const total = (key: 'courses' | 'published' | 'wrong' | 'stops' | 'gap' | 'full' | 'codes') =>
     report.groups.reduce((all, group) => all + group[key], 0)
-  /** The share of codes in the state in the middle, so that no state's way of cutting its standards decides. */
-  const middle = (subject: StateSubject) => {
-    const shares = (index: 0 | 1) => {
-      const sorted = facts
-        .map(({ id }) => within(sum(report.states[id].today[subject]), sum(report.states[id].all[subject])))
-        .filter((one) => one !== undefined)
-        .map((one) => (100 * one[index]) / one[2])
-        .sort((a, b) => a - b)
-      return Math.round(sorted[Math.floor(sorted.length / 2)] ?? 0)
-    }
-    return `${shares(0)} percent of the codes for ${AREA_NAMES[subject]} in full and ${shares(1)} percent in part`
+  const shares = (subject: StateSubject) => {
+    const { full, part } = middle(report, subject)
+    return `${full} percent of the codes for ${AREA_NAMES[subject]} in full and ${part} percent in part`
   }
   const rows = (kind: 'today' | 'all') =>
     facts.map(({ id, name }) => [
@@ -350,10 +333,10 @@ Written on ${report.written} for the 50 states and Washington, D.C. (${issue(356
 ## In short
 
 - **Evaluated:** ${total('courses')} courses, each by four separate reviewers: a subject expert, a teacher, a reviewer of standards and a test specialist. ${total('published')} of them are published.
-- **Mistakes:** ${total('stops') === 0 ? 'No course has a mistake that stops a release.' : `${total('stops') === 1 ? 'One course has' : `${total('stops')} courses have`} a mistake that stops a release, and must not be published before it is fixed.`} In ${total('wrong')} at least one statement, answer or lab is still wrong. Most of these are labs that do not notice a late change.
+- **Mistakes:** ${total('stops') === 0 ? 'No course has a mistake that stops a release.' : `${total('stops') === 1 ? 'One course has' : `${total('stops')} courses have`} a mistake that stops a release, and must not be published before it is fixed.`} In ${total('wrong')} at least one statement, answer or lab is still wrong. Most of these are in a lab.
 - **Checks:** In ${total('courses') - total('gap')} courses nobody can pass the final check with every question on one skill wrong. In ${total('gap')} it is still possible.
-- **Standards:** Of ${total('codes')} standards and parts that the courses name, ${total('full')} are taught, practiced and tested in full. Most others lack one of the three, mostly the practice or the test of making something, such as a text, a drawing or a graph.
-- **States:** In the middle state the published courses cover ${main.map((subject) => middle(subject)).join(', ')}. A code that is covered in part still needs other teaching.
+- **Standards:** Of ${total('codes')} standards and parts that the courses name, ${total('full')} are taught, practiced and tested in full. Most others are covered in part: a course teaches, practices and tests some of what the standard asks, but not all of it.
+- **States:** In the middle state the published courses cover ${main.map((subject) => shares(subject)).join(', ')}. A code that is covered in part still needs other teaching.
 - **No course teaches everything.** A school or a family should use the app next to a full curriculum and not in place of it.
 
 ## What states ask for

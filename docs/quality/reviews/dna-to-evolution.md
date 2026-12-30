@@ -1,8 +1,8 @@
 # Review of From DNA to evolution
 
 - Verdict: passed
-- Fingerprint: ac600e954017578b
-- Reviewed: 2026-12-29
+- Fingerprint: b722348d7bcd1fcf
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -33,3 +33,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 ## Later changes
 
 - 2026-12-29: corrections after the state evaluation. Every change was read again and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/298#issuecomment-8183681108).
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `read-change-protect`, beads and cards go to two chains, a penguin, a double helix, a nest and a road. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

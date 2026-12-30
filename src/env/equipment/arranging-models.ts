@@ -2,13 +2,14 @@ import { Group, Object3D, type Vector3 } from 'three'
 import type { World } from '../interaction/world'
 import { line, text } from '../lab/drawing'
 import { COLOR, Kit } from '../look'
-import { ARRANGING, letterOf, numberOn, wordOf } from './arranging'
+import { isLarge, letterOf, numberOn, wordOf } from './arranging'
 import type { BoardModel } from './board-models'
 import { artOf, formOf } from './museum-table'
 import { IN_ROW } from './order'
 import { drawPicture } from './picture-models'
 import { pictureOf } from './pictures'
-import { plate } from './plate'
+import { card, plate } from './plate'
+import { LONG, press, train } from './row-models'
 import { nameFor, sign } from './sign'
 import { writing } from './writing'
 
@@ -41,21 +42,6 @@ function widthOf(world: World, id: string): number {
   if (equipment === 'event-card') return EVENT.width
   if (formOf(equipment)) return 0.12
   return equipment === 'word-card' ? wordWidth(wordOf(thing)) : PICTURE
-}
-
-/** A card or a tile, with something on its upper side. */
-export function card(
-  [width, depth, height]: [number, number, number],
-  color: number,
-  pixels: number,
-  draw: (context: CanvasRenderingContext2D, scale: number) => void,
-): Group {
-  const face = plate(width - 0.006, depth - 0.006, pixels, draw)
-  face.position.y = height + 0.0005
-  return new Group().add(
-    new Kit().box([width, height, depth], color, { at: [0, height / 2, 0] }).build(),
-    face,
-  )
 }
 
 /** Longer for a lower note, from C to B. */
@@ -135,14 +121,37 @@ function piece(world: World, id: string, equipment: string): Group {
   if (equipment === 'beat-block') return beatBlock(wordOf(thing), values)
   const word = wordOf(thing)
   const width = wordWidth(word)
-  return card([width, WORD.height, 0.006], COLOR.oak, 256, (context, scale) =>
-    writing(context, word, [width - 0.018, WORD.height - 0.012], scale, 0.03),
+  return card(
+    [width, WORD.height, values?.block ? 0.026 : 0.006],
+    values?.block ? COLOR.sandstone : COLOR.oak,
+    256,
+    (context, scale) => writing(context, word, [width - 0.018, WORD.height - 0.012], scale, 0.03),
   )
 }
 
 /** Things stand side by side, as wide as they are, in the order the learner gave them. */
 function row(world: World, id: string): BoardModel {
   const slots = Array.from({ length: IN_ROW }, () => new Object3D())
+  const { values } = world.thing(id)
+  if (values?.train || values?.press) {
+    const model = (values.train ? train : press)(world, id, slots, (y, z) =>
+      flow(world, id, slots, LONG - 0.04, [y, z]),
+    )
+    let larger = 1
+    return {
+      ...model,
+      settle: amongOthers(world, id, slots),
+      fit: (now) => (larger = now),
+      update(frame) {
+        model.update(frame)
+        for (const { id: one } of world.things) {
+          const at = world.placeOf(one)
+          if (at.at === 'on' && at.id === id)
+            slots[at.slot]!.scale.setScalar(isLarge(world.thing(one)) ? 1 / larger : 1)
+        }
+      },
+    }
+  }
   const kit = new Kit()
     .box([ROW.width, 0.01, ROW.depth], COLOR.walnut, { at: [0, 0.005, 0] })
     .box([ROW.width, 0.018, 0.012], COLOR.oak, { at: [0, 0.009, ROW.depth / 2] })
@@ -173,19 +182,21 @@ export function flow(
   slots: Object3D[],
   room: number,
   [y, z]: [number, number],
-): () => { id: string; slot: number }[] {
+): () => { id: string; slot: number; width: number }[] {
   let seen = ''
   return () => {
     const on = world.things
       .flatMap((thing) => {
         const at = world.placeOf(thing.id)
-        return at.at === 'on' && at.id === id ? [{ id: thing.id, slot: at.slot }] : []
+        return at.at === 'on' && at.id === id
+          ? [{ id: thing.id, slot: at.slot, width: widthOf(world, thing.id) }]
+          : []
       })
       .sort((a, b) => Number(world.value(a.id, 'position')) - Number(world.value(b.id, 'position')))
     const now = on.map((one) => `${one.id}:${one.slot}`).join()
     if (now === seen) return on
     seen = now
-    const widths = on.map((one) => widthOf(world, one.id) + GAP)
+    const widths = on.map(({ width }) => width + GAP)
     // Many wide things overlap a little.
     const total = widths.reduce((sum, width) => sum + width, 0)
     const last = widths.at(-1) ?? 0
@@ -199,8 +210,36 @@ export function flow(
   }
 }
 
+/** Water with a rim of stones, where a number card has its field. */
+function pond(): Object3D {
+  const kit = new Kit().box([0.285, 0.002, 0.232], 0x6fa6b5, { at: [0.07, 0.0068, 0] })
+  const [wide, deep] = [0.142, 0.115]
+  for (let i = 0; i < 26; i++) {
+    const at = (i / 26) * 4
+    const side = Math.floor(at)
+    const along = (at - side) * 2 - 1
+    const [x, z] = [
+      [along, -1],
+      [1, along],
+      [-along, 1],
+      [-1, -along],
+    ][side]!
+    kit.ball(0.013, i % 3 ? COLOR.concrete : COLOR.steel, { at: [0.07 + x! * wide, 0.009, z! * deep] }, 1)
+  }
+  return kit.build()
+}
+const duck = () =>
+  new Kit()
+    .ball(0.017, COLOR.brass, { at: [-0.003, 0.012, 0] }, 2)
+    .ball(0.0105, COLOR.brass, { at: [0.008, 0.032, 0] }, 2)
+    .cone(0.0045, 0.011, COLOR.coral, { at: [0.02, 0.031, 0], turn: [0, 0, -Math.PI / 2] }, 6)
+    .cone(0.008, 0.016, COLOR.brass, { at: [-0.02, 0.018, 0], turn: [0, 0, 0.9] }, 6)
+    .build()
+
 function numberCard(world: World, id: string): BoardModel {
-  const number = numberOn(world.thing(id).values)
+  const { values, equipment } = world.thing(id)
+  const number = numberOn(values)
+  const isPond = equipment === 'number-pond'
   const object = card([NUMBER.width, NUMBER.depth, 0.006], COLOR.teal, 512, (context, scale) => {
     text(
       context,
@@ -210,6 +249,7 @@ function numberCard(world: World, id: string): BoardModel {
       (number > 9 ? 0.095 : 0.13) * scale,
       COLOR.iron,
     )
+    if (isPond) return
     line(
       context,
       [
@@ -220,6 +260,7 @@ function numberCard(world: World, id: string): BoardModel {
       0.002 * scale,
     )
   })
+  if (isPond) object.add(pond())
   // Rows of five, so the learner can see how many there are without counting each.
   const slots = Array.from({ length: 20 }, (_, i) => {
     const slot = new Object3D()
@@ -230,10 +271,9 @@ function numberCard(world: World, id: string): BoardModel {
   return { object, slots, update() {} }
 }
 
-export const isArranged = (equipment = ''): boolean => Object.hasOwn(ARRANGING, equipment)
-
 export function buildArranged(world: World, id: string, equipment: string): BoardModel {
   if (equipment === 'row') return row(world, id)
-  if (equipment === 'number-card') return numberCard(world, id)
+  if (equipment === 'number-card' || equipment === 'number-pond') return numberCard(world, id)
+  if (equipment === 'duck') return { object: duck(), update() {} }
   return { object: piece(world, id, equipment), update() {} }
 }

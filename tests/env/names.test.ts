@@ -50,6 +50,13 @@ describe('the names of what a lab brings', () => {
     )
   })
 
+  it('calls a wooden block a block', () => {
+    expect(pieceName('Report “Then …”: more drops hit the ice', 'word-card', undefined, true)).toBe(
+      'block “Report ‘Then …’: more drops hit the ice”',
+    )
+    expect(pieceName('Word “small”', 'word-card', undefined, true)).toBe('Word “small”')
+  })
+
   it('uses one pair of quotation marks', () => {
     expect(pieceName('“The library closes at noon”', 'card')).toBe('card “The library closes at noon”')
     expect(pieceName('4 of 5 did not find “Pay”', 'card')).toBe('card “4 of 5 did not find ‘Pay’”')

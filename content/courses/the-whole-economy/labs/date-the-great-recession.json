@@ -21,7 +21,7 @@
     "cbo-multi",
     "fed-goals"
   ],
-  "goal": "These are real US numbers, as shown in December 2026. For each quarter, you see the change of real GDP in percent, at an annual rate, and then the unemployment rate in its last month.\n\n- 1 (mid 2007): +2.3, 4.7%\n- 2 (end of 2007): +2.5, 5.0%\n- 3 (early 2008): −1.7, 5.1%\n- 4: +2.4, 5.6%\n- 5: −2.1, 6.1%\n- 6 (end of 2008): −8.5, 7.3%\n- 7 (early 2009): −4.5, 8.7%\n- 8: −0.7, 9.5%\n- 9: +1.4, 9.8%\n- 10 (end of 2009): +4.4, 9.9%\n- 11 (early 2010): +1.9, 9.9%\n- 12: +3.9, 9.4%\n\nDo parts 1 to 3 in order.\n\n1. *GDP.* Set the line “Quarter” to the start of the recession by the rule “GDP falls two quarters in a row”, and check. Then set it to the last quarter in which GDP falls.\n2. *Jobs.* Set “Quarter” to the first quarter in which unemployment is higher than in the one before, and check. Then set it to the first one in which it is lower.\n3. *The official dates.* A committee put the peak in December 2007, which is quarter 2, and the trough in June 2009. On the line “Months”, set how long the recession was, and check. The peak was announced on December 1, 2008. Set how many months after the peak that was, and check. Then set “Quarter” to the number of quarters from the official peak to your start in part 1.\n4. *Is it one?* Put each case on a chart.\n5. *Who acts?* Put each step against a slump on its chart. Then set bar 1 to what a purchase of \\$40 billion adds to output with a multiplier of 0.5, and bar 2 with 2.5.",
+  "goal": "These are real US numbers, as shown in December 2026. For each quarter, you see the change of real GDP in percent, at an annual rate, and then the unemployment rate in its last month.\n\n- 1 (mid 2007): +2.3, 4.7%\n- 2 (end of 2007): +2.5, 5.0%\n- 3 (early 2008): −1.7, 5.1%\n- 4: +2.4, 5.6%\n- 5: −2.1, 6.1%\n- 6 (end of 2008): −8.5, 7.3%\n- 7 (early 2009): −4.5, 8.7%\n- 8: −0.7, 9.5%\n- 9: +1.4, 9.8%\n- 10 (end of 2009): +4.4, 9.9%\n- 11 (early 2010): +1.9, 9.9%\n- 12: +3.9, 9.4%\n\nDo parts 1 to 3 in order.\n\n1. *GDP.* Set the line “Quarter” to the start of the recession by the rule “GDP falls two quarters in a row”, and check. Then set it to the last quarter in which GDP falls.\n2. *Jobs.* Set “Quarter” to the first quarter in which unemployment is higher than in the one before, and check. Then set it to the first one in which it is lower.\n3. *The official dates.* A committee put the peak in December 2007, which is quarter 2, and the trough in June 2009. On the line “Months”, set how long the recession was, and check. The peak was announced on December 1, 2008. Set how many months after the peak that was, and check. Then set “Quarter” to the number of quarters from the official peak to your start in part 1.\n4. *Is it one?* Bring each case to the factory “Recession” or to the factory “No recession”.\n5. *Who acts?* Bring each step against a slump to the gears, “Works by itself”, to the Capitol, “Congress votes”, or to the bank, “Central bank”. Then set bar 1 to what a purchase of \\$40 billion adds to output with a multiplier of 0.5, and bar 2 with 2.5.",
   "materials": [
     {
       "id": "quarter",
@@ -59,32 +59,32 @@
     },
     {
       "id": "yes",
-      "name": "Chart “Recession”",
-      "equipment": "chart",
+      "name": "Factory “Recession”",
+      "equipment": "place-factory",
       "only": true
     },
     {
       "id": "no",
-      "name": "Chart “No recession”",
-      "equipment": "chart",
+      "name": "Factory “No recession”",
+      "equipment": "place-factory",
       "only": true
     },
     {
       "id": "auto",
-      "name": "Chart “Works by itself”",
-      "equipment": "chart",
+      "name": "Gears “Works by itself”",
+      "equipment": "scene-gears",
       "only": true
     },
     {
       "id": "vote",
-      "name": "Chart “Congress votes”",
-      "equipment": "chart",
+      "name": "Country’s Capitol “Congress votes”",
+      "equipment": "scene-capitol",
       "only": true
     },
     {
       "id": "bank",
-      "name": "Chart “Central bank”",
-      "equipment": "chart",
+      "name": "Bank “Central bank”",
+      "equipment": "place-bank",
       "only": true
     },
     {
@@ -258,7 +258,7 @@
       "steps": [
         {
           "id": "put-e-covid",
-          "instruction": "Is this a recession in the whole country? “Early 2020: Within two months, unemployment goes from 3.5% to 14.8%, and activity falls in most of the economy”. Put the card on its chart.",
+          "instruction": "Is this a recession in the whole country? “Early 2020: Within two months, unemployment goes from 3.5% to 14.8%, and activity falls in most of the economy”. Bring the card to the factory “Recession” or to the factory “No recession”.",
           "action": "place",
           "target": "e-covid",
           "to": "yes",
@@ -272,7 +272,7 @@
         },
         {
           "id": "put-e-nine",
-          "instruction": "Is this a recession in the whole country? “For nine months, output, jobs, incomes and sales all fall (made up)”. Put the card on its chart.",
+          "instruction": "Is this a recession in the whole country? “For nine months, output, jobs, incomes and sales all fall (made up)”. Bring the card to the factory “Recession” or to the factory “No recession”.",
           "action": "place",
           "target": "e-nine",
           "to": "yes",
@@ -286,7 +286,7 @@
         },
         {
           "id": "put-e-2011",
-          "instruction": "Is this a recession in the whole country? “Early 2011: GDP falls at an annual rate of 0.9% in one quarter. Unemployment falls, too”. Put the card on its chart.",
+          "instruction": "Is this a recession in the whole country? “Early 2011: GDP falls at an annual rate of 0.9% in one quarter. Unemployment falls, too”. Bring the card to the factory “Recession” or to the factory “No recession”.",
           "action": "place",
           "target": "e-2011",
           "to": "no",
@@ -300,7 +300,7 @@
         },
         {
           "id": "put-e-plant",
-          "instruction": "Is this a recession in the whole country? “A carmaker leaves one state. The other 49 states grow (made up)”. Put the card on its chart.",
+          "instruction": "Is this a recession in the whole country? “A carmaker leaves one state. The other 49 states grow (made up)”. Bring the card to the factory “Recession” or to the factory “No recession”.",
           "action": "place",
           "target": "e-plant",
           "to": "no",
@@ -321,7 +321,7 @@
       "steps": [
         {
           "id": "put-p-tax",
-          "instruction": "Who does this? “People earn less, so they pay less income tax”. Put the card on its chart.",
+          "instruction": "Who does this? “People earn less, so they pay less income tax”. Bring the card to the gears, “Works by itself”, the Capitol, “Congress votes”, or the bank, “Central bank”.",
           "action": "place",
           "target": "p-tax",
           "to": "auto",
@@ -335,7 +335,7 @@
         },
         {
           "id": "put-p-claim",
-          "instruction": "Who does this? “More people claim unemployment insurance”. Put the card on its chart.",
+          "instruction": "Who does this? “More people claim unemployment insurance”. Bring the card to the gears, “Works by itself”, the Capitol, “Congress votes”, or the bank, “Central bank”.",
           "action": "place",
           "target": "p-claim",
           "to": "auto",
@@ -349,7 +349,7 @@
         },
         {
           "id": "put-p-road",
-          "instruction": "Who does this? “A new law pays for roads and bridges”. Put the card on its chart.",
+          "instruction": "Who does this? “A new law pays for roads and bridges”. Bring the card to the gears, “Works by itself”, the Capitol, “Congress votes”, or the bank, “Central bank”.",
           "action": "place",
           "target": "p-road",
           "to": "vote",
@@ -363,7 +363,7 @@
         },
         {
           "id": "put-p-once",
-          "instruction": "Who does this? “A new law sends each retired person one payment”. Put the card on its chart.",
+          "instruction": "Who does this? “A new law sends each retired person one payment”. Bring the card to the gears, “Works by itself”, the Capitol, “Congress votes”, or the bank, “Central bank”.",
           "action": "place",
           "target": "p-once",
           "to": "vote",
@@ -377,7 +377,7 @@
         },
         {
           "id": "put-p-rate",
-          "instruction": "Who does this? “The rate for loans between banks is cut”. Put the card on its chart.",
+          "instruction": "Who does this? “The rate for loans between banks is cut”. Bring the card to the gears, “Works by itself”, the Capitol, “Congress votes”, or the bank, “Central bank”.",
           "action": "place",
           "target": "p-rate",
           "to": "bank",
@@ -391,7 +391,7 @@
         },
         {
           "id": "put-p-bond",
-          "instruction": "Who does this? “Trillions of dollars of long-term bonds are bought to lower rates”. Put the card on its chart.",
+          "instruction": "Who does this? “Trillions of dollars of long-term bonds are bought to lower rates”. Bring the card to the gears, “Works by itself”, the Capitol, “Congress votes”, or the bank, “Central bank”.",
           "action": "place",
           "target": "p-bond",
           "to": "bank",

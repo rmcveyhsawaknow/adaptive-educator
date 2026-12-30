@@ -1,8 +1,8 @@
 # Review of Defend a network
 
 - Verdict: passed
-- Fingerprint: 03b64232fcd5db36
-- Reviewed: 2026-12-29
+- Fingerprint: 96afadb1ae2d6138
+- Reviewed: 2026-12-30
 - Reviewer: [Reviewer for field and industry courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -32,4 +32,4 @@ Nothing had to be fixed before release.
 
 ## Later changes
 
-None.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `monday-at-the-vet`, disks, fixes and small models go to a lane, computers, a desk, a waiting room, an X-ray machine, five stairs and a safe. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

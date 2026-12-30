@@ -1,8 +1,8 @@
 # Review of Circles and coordinates
 
 - Verdict: passed
-- Fingerprint: 89453c62575dc1b5
-- Reviewed: 2026-12-29
+- Fingerprint: e2691e5bbaa744b6
+- Reviewed: 2026-12-30
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
 
@@ -36,3 +36,5 @@
 ## Later changes
 
 - 2026-12-29, [#1337](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1337), rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for the points of the state evaluation in [#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340). In code, each point and line of the lab was moved after every step, also the given ones, and the lab no longer ends with a wrong graph. My first review had not moved the given points. The street has to keep its given points. The rules for slopes now name level and upright lines. The lab was played to 100% in 3D and in flat view.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `a-round-plaza`, cards go to a small plaza and a garden. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-30, [#1448](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448), rechecked by the Quality team, not the author. In the lab `a-round-plaza`, the goal no longer asks the learner to look at a flower bed that is not in the room. It now says what the bed will be. The right answers and the checks stayed the same. Every change was read, every loose piece was put on every wrong place in code, and the lab was finished in 3D and in flat view with the keyboard on a desktop. The pictures were looked at.

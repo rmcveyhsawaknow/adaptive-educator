@@ -1,9 +1,10 @@
-import { Object3D, Vector3 } from 'three'
+import { Mesh, Object3D, Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
 import { ARRANGING, letterOf, numberOn, wordOf } from '../../src/env/equipment/arranging'
 import { buildBoard, isBoard, loadBoards } from '../../src/env/equipment/board-models'
 import { CARD_SCALE, layCards, ON_CHART } from '../../src/env/equipment/paper-models'
-import { SCENES } from '../../src/env/equipment/scenes'
+import { CASE_SCENES, MAP_SCENES, MORE_SCENES, SCENES, STORY_SCENES } from '../../src/env/equipment/scenes'
+import { printedWords } from '../../src/env/equipment/row-models'
 import { wordsOn } from '../../src/env/equipment/sign'
 import { CELL } from '../../src/env/equipment/town-models'
 import { stateOf } from '../../src/env/interaction/describe'
@@ -86,6 +87,36 @@ describe('a row', () => {
     const cards = createWorld({ materials: [one('row', 'row'), one('i', 'word-card', undefined, 2, 'I')] })
     expect(put(cards, 'row', 'i', 'i-2').at(-1)!.message).toContain('It reads: I I.')
     expect(wordOf({ name: 'word “Sam” 2' })).toBe('Sam')
+    // An end mark is read as it is printed, without a space before it.
+    const asks = createWorld({
+      materials: [
+        one('row', 'row'),
+        ...['Where are you', '?'].map((word, i) => one(`q${i}`, 'word-card', undefined, 1, word)),
+      ],
+    })
+    expect(put(asks, 'row', 'q0', 'q1').at(-1)!.message).toContain('It reads: Where are you?')
+  })
+
+  it('is right from the check of the learner until something in it changes', () => {
+    const world = createWorld({ materials: [one('row', 'row', { train: 1 }), ...letters('cat')] })
+    put(world, 'row', 'c', 'a', 't')
+    expect(world.isRight('row')).toBe(false)
+    world.markRight('row')
+    expect(world.isRight('row')).toBe(true)
+    world.set('t', 'position', 1)
+    expect(world.isRight('row')).toBe(false)
+    world.set('t', 'position', 3)
+    expect(world.isRight('row')).toBe(true)
+  })
+
+  it('is printed with its marks close to the words, and with what a block has no room for', () => {
+    expect(printedWords(['Words “Come in”', 'Comma “,”', 'Word “Omar”', 'Exclamation point “!”'])).toBe(
+      'Come in, Omar!',
+    )
+    expect(printedWords(['Block “The”', 'Block “dog”', 'Block “.”'])).toBe('The dog.')
+    expect(
+      printedWords(['Report “How …?”: How does hail grow?', 'Report “Then …”: more drops hit the ice.']),
+    ).toBe('How does hail grow? Then more drops hit the ice.')
   })
 
   it('takes letters and numbers from the values of a lab', () => {
@@ -152,7 +183,13 @@ describe('their models', () => {
 
 describe('the scenes on the table', () => {
   it('have a model for every kind', async () => {
-    for (const equipment of Object.keys(SCENES)) {
+    for (const equipment of Object.keys({
+      ...SCENES,
+      ...MORE_SCENES,
+      ...MAP_SCENES,
+      ...STORY_SCENES,
+      ...CASE_SCENES,
+    })) {
       const world = createWorld({ materials: [one('it', equipment)] })
       await loadBoards(world)
       expect(buildBoard(world, 'it', equipment).object.name).toBe(equipment)
@@ -181,6 +218,120 @@ describe('the scenes on the table', () => {
     expect(letter!.x - card!.x).toBeGreaterThan(0.2)
   })
 
+  it('show a marker where its numbers say, counted from the equator and the prime meridian', async () => {
+    const city = one('city', 'map-marker', { latitude: -45, longitude: 90 })
+    const world = createWorld({
+      materials: [
+        one('right', 'world-quarter', { west: 0, south: 1 }),
+        one('wrong', 'world-quarter', { west: 1, south: 0 }),
+        city,
+      ],
+    })
+    await loadBoards(world)
+    const spot = (quarter: string) => {
+      const model = buildBoard(world, quarter, 'world-quarter')
+      put(world, quarter, 'city')
+      model.update({ delta: 0, reducedMotion: true })
+      const at = world.placeOf('city')
+      expect(at).toMatchObject({ at: 'on', id: quarter })
+      return model.slots![at.at === 'on' ? at.slot : -1]!.position.clone()
+    }
+    // Both numbers are half of the way, so it is in the middle of the map on each quarter.
+    const right = spot('right')
+    expect(spot('wrong').distanceTo(right)).toBeLessThan(0.001)
+    expect(right.x).toBeCloseTo(0)
+  })
+
+  it('react to what a lab wants there, and only to that', async () => {
+    const world = createWorld({
+      materials: [
+        one('desert', 'land-desert'),
+        one('door', 'scene-open-door'),
+        one('cactus', 'plant-cactus'),
+        one('moss', 'plant-moss'),
+        one('card', 'card'),
+        one('other', 'card'),
+      ],
+    })
+    world.expect(
+      new Map([
+        ['cactus', new Set(['desert'])],
+        ['card', new Set(['door'])],
+      ]),
+    )
+    await loadBoards(world)
+    const [desert, door] = [
+      buildBoard(world, 'desert', 'land-desert'),
+      buildBoard(world, 'door', 'scene-open-door'),
+    ]
+    const draw = () => [desert, door].forEach((model) => model.update({ delta: 0, reducedMotion: true }))
+    const pose = () => {
+      draw()
+      draw() // the first call sees what is there, the second one moves
+      const turns: number[] = []
+      door.object.traverse(({ userData, rotation }) => userData.act && turns.push(rotation.y))
+      return turns
+    }
+    const slotOf = (model: typeof desert, id: string) => {
+      const at = world.placeOf(id)
+      return model.slots![at.at === 'on' ? at.slot : -1]!
+    }
+    const before = pose()
+    put(world, 'door', 'other')
+    expect(pose()).toEqual(before)
+    expect(slotOf(door, 'other').rotation.y).toBeGreaterThan(0)
+    put(world, 'door', 'card')
+    expect(pose()).not.toEqual(before)
+    put(world, 'desert', 'cactus', 'moss')
+    draw()
+    expect(slotOf(desert, 'cactus').rotation.z).toBe(0)
+    expect(slotOf(desert, 'moss').rotation.z).toBeGreaterThan(1)
+  })
+
+  it('are outlined at the base, and never around a part that grows', async () => {
+    const all = Object.keys({ ...SCENES, ...MORE_SCENES, ...MAP_SCENES, ...STORY_SCENES, ...CASE_SCENES })
+    await Promise.all(all.map((id) => loadBoards(createWorld({ materials: [one('scene', id)] }))))
+    for (const id of all) {
+      const world = createWorld({ materials: [one('scene', id)] })
+      buildBoard(world, 'scene', id).object.traverse((part) => {
+        const act = part.userData.act as ((t: number) => void) | undefined
+        if (!act) return
+        const before = part.scale.clone()
+        act(1)
+        const grows = !part.scale.equals(before)
+        act(0)
+        part.traverse((node) => {
+          if (grows && node instanceof Mesh) expect(node.userData.resizes, id).toBe(true)
+        })
+      })
+    }
+  })
+
+  it('are read with the right small word', () => {
+    const world = createWorld({
+      materials: [
+        one('nurse', 'scene-nurse'),
+        one('market', 'scene-market'),
+        one('desert', 'land-desert'),
+        one('cactus', 'plant-cactus'),
+      ],
+    })
+    const said = ['nurse', 'market', 'desert'].map((place) => {
+      world.perform('pick-up:cactus')
+      return world.perform(`receive:${place}`)!.message
+    })
+    expect(said).toEqual([
+      'The cactus is with the nurse.',
+      'The cactus is at the market.',
+      'The cactus is on the desert.',
+    ])
+  })
+
+  it('stay as they are when no lab goes on', () => {
+    const world = createWorld({ materials: [one('desert', 'land-desert'), one('moss', 'plant-moss')] })
+    expect(world.belongs('moss', 'desert')).toBeUndefined()
+  })
+
   it('refuse what does not belong on them, and make each stair higher than the last', async () => {
     const stairs = [1, 2, 3, 4].map((step) => one(`s${step}`, 'scene-stair', { step }))
     const world = createWorld({ materials: [...stairs, one('card', 'card'), one('cat', 'picture-cat')] })
@@ -203,6 +354,7 @@ describe('words on cards and signs', () => {
   it('say what the lab wrote, without "chart" or "card" before it', () => {
     expect(wordsOn('Chart “For a sleepy baby”')).toBe('For a sleepy baby')
     expect(wordsOn('Card: Africa')).toBe('Africa')
+    expect(wordsOn('Marker “Lima: 12° S, 77° W”')).toBe('Lima: 12° S, 77° W')
     // Nothing is lost when more than the quote matters.
     expect(wordsOn('Scene: “Go!” says Mia.')).toBe('Scene: “Go!” says Mia.')
     expect(wordsOn('Card “a” and “b”')).toBe('Card “a” and “b”')

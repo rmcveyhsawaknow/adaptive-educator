@@ -10,7 +10,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["math.numbers.negative-numbers", "math.numbers.integer-operations", "math.fractions.divide"],
   "difficulty": 0.7,
-  "goal": "You work at a station on the ice.\n\nDo the tasks in order. The number line goes from −20 to 20.\n\n1. At 6 in the morning, it is −14 °C. By noon, it gets 9 degrees warmer. Show the temperature at noon on the number line. By evening, it is 8 degrees colder than at noon. Move the same marker to the evening temperature.\n2. The cards show five days. Put the coldest day on the chart “Coldest”. Put the day that was closest to 0 °C on the chart “Closest to zero”.\n3. On the map, the station is at (0, 0), and each step is 1 kilometer. East goes right, and north goes up. Point A is a mast, 4 kilometers west and 3 kilometers north. Point B is a second mast. It is the reflection of A across the x-axis. Set both points. Then show on the number line how many kilometers A and B are apart.\n4. The tip of a drill starts at 0, the surface of the ice. It goes down 3 meters each hour. Show where the tip is after 4 hours.\n5. A piece of ice is 4 3/8 meters long. You cut it into parts of 5/8 meter. Show on the number line how many parts you get.",
+  "goal": "You work at a station on the ice.\n\nDo the tasks in order. The number line goes from −20 to 20.\n\n1. At 6 in the morning, it is −14 °C. By noon, it gets 9 degrees warmer. Show the temperature at noon on the number line, and press Check. By evening, it is 8 degrees colder than at noon. Move the same marker to the evening temperature.\n2. The five thermometers show five days. Bring the one of the coldest day to the ice cave. Bring the one of the day that was closest to 0 °C to the hut.\n3. On the map, the station is at (0, 0), and each step is 1 kilometer. East goes right, and north goes up. Point A is a mast, 4 kilometers west and 3 kilometers north. Point B is a second mast. It is the reflection of A across the x-axis. Set both points. Then show on the number line how many kilometers A and B are apart.\n4. The tip of a drill starts at 0, the surface of the ice. It goes down 3 meters each hour. Show where the tip is after 4 hours.\n5. A piece of ice is 4 3/8 meters long. You cut it into parts of 5/8 meter. Show on the number line how many parts you get.",
   "materials": [
     {
       "id": "map",
@@ -38,40 +38,45 @@
     },
     {
       "id": "coldest",
-      "name": "Chart “Coldest”",
-      "equipment": "chart",
+      "name": "Ice cave “Coldest”",
+      "equipment": "place-ice-cave",
       "only": true
     },
     {
       "id": "near",
-      "name": "Chart “Closest to zero”",
-      "equipment": "chart",
+      "name": "Hut “Closest to zero”",
+      "equipment": "place-ice-hut",
       "only": true
     },
     {
       "id": "mon",
-      "name": "Monday: −12.5 °C",
-      "equipment": "card"
+      "name": "Thermometer “Monday: −12.5 °C”",
+      "equipment": "thing-thermometer",
+      "values": { "degrees": -12.5 }
     },
     {
       "id": "tue",
-      "name": "Tuesday: −12 3/4 °C",
-      "equipment": "card"
+      "name": "Thermometer “Tuesday: −12 3/4 °C”",
+      "equipment": "thing-thermometer",
+      "values": { "degrees": -12.75 }
     },
     {
       "id": "wed",
-      "name": "Wednesday: 3 °C",
-      "equipment": "card"
+      "name": "Thermometer “Wednesday: 3 °C”",
+      "equipment": "thing-thermometer",
+      "values": { "degrees": 3 }
     },
     {
       "id": "thu",
-      "name": "Thursday: −2 1/2 °C",
-      "equipment": "card"
+      "name": "Thermometer “Thursday: −2 1/2 °C”",
+      "equipment": "thing-thermometer",
+      "values": { "degrees": -2.5 }
     },
     {
       "id": "fri",
-      "name": "Friday: −2.9 °C",
-      "equipment": "card"
+      "name": "Thermometer “Friday: −2.9 °C”",
+      "equipment": "thing-thermometer",
+      "values": { "degrees": -2.9 }
     }
   ],
   "stages": [
@@ -115,7 +120,7 @@
       "steps": [
         {
           "id": "find-coldest",
-          "instruction": "Which day was the coldest? Put its card on the chart “Coldest”.",
+          "instruction": "Which day was the coldest? Bring its thermometer to the ice cave.",
           "action": "place",
           "target": "tue",
           "to": "coldest",
@@ -130,7 +135,7 @@
         },
         {
           "id": "find-near",
-          "instruction": "Which day was closest to 0 °C? Put its card on the chart “Closest to zero”.",
+          "instruction": "Which day was closest to 0 °C? Bring its thermometer to the hut.",
           "action": "place",
           "target": "thu",
           "to": "near",

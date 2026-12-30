@@ -1,6 +1,6 @@
 {
   "course": "sentences-that-say-more",
-  "fingerprint": "ebdefd3a563d00a1",
+  "fingerprint": "cd2da751ab4da97d",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -27,7 +27,7 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 3,
+      "rating": 2,
       "evidence": [
         {
           "place": "assessments/say-more-check",
@@ -39,10 +39,14 @@
         },
         {
           "place": "labs/the-lighthouse-book#build",
-          "note": "Played again in code at guided and independent, with wrong cards on the tray and wrong words on each rack. Only the right cards and sentences pass."
+          "note": "Played again with hourglass and presses, with every wrong block and several wrong orders. Only the right blocks and sentences pass, and the presses print correct English."
+        },
+        {
+          "place": "labs/the-lighthouse-book#put-was-raining",
+          "note": "The message after a right move is not correct English: The words “was raining” is at the hourglass “Going on”. This is unclear in a course about language, but it does not touch a task or an answer."
         }
       ],
-      "improve": "Keep the answers as they are."
+      "improve": "Let the room say “are” and “do not belong” after a name that begins with “Words,” or call each of them a block."
     },
     {
       "question": "S2",
@@ -85,7 +89,7 @@
         },
         {
           "place": "labs/the-lighthouse-book#build",
-          "note": "Learners build an adjective phrase, a “who” part and a neither/nor sentence themselves, which is more than choosing."
+          "note": "Learners build an adjective phrase, a “who” part and a neither/nor sentence themselves from blocks, which is more than choosing."
         }
       ],
       "improve": "Add practice for “whom,” for “will have” and for the verb form after “had,” and give style and kinds of English a lesson of their own."
@@ -169,7 +173,7 @@
         },
         {
           "place": "labs/the-lighthouse-book#lay-man",
-          "note": "A wrong rack is told where to begin, what comes last, and to look at the word for people. It fits both the wrong word and the wrong order."
+          "note": "A wrong line in the press is told where to begin, what comes last, and to look at the word for people. It fits both the wrong word and the wrong order."
         }
       ],
       "improve": "In the lab, let the answer for old before small differ from the one for a missing card."
@@ -180,18 +184,18 @@
       "evidence": [
         {
           "place": "labs/the-lighthouse-book#lay-boat",
-          "note": "Played in code at guided and independent. Moving four words into order and reading the result again is more than choosing a line. Wrong orders are refused."
+          "note": "Played in code at all levels. Moving four blocks into order and seeing the right line printed is more than choosing a line. Flat view reads the line out as well. Wrong orders are refused."
         },
         {
           "place": "labs/the-lighthouse-book#put-is-singing",
-          "note": "Wrong cards on the tray have to come off before the lab ends, a rack broken later is asked for again, and starting with the racks works."
+          "note": "Wrong blocks at the hourglass have to come off before the lab ends, and a press changed later is asked for again."
         },
         {
           "place": "labs/the-lighthouse-book",
-          "note": "Each rack has one answer that is given nearly whole by the goal. The learner makes no sentence of their own, and stretching or trimming is not in it."
+          "note": "Each press has one answer that is given nearly whole by the goal. The learner makes no sentence of their own, and stretching or trimming is not in it."
         }
       ],
-      "improve": "Add a rack that starts with a long sentence and lets the learner trim it."
+      "improve": "Add a press that starts with a long sentence and lets the learner trim it."
     },
     {
       "question": "T5",
@@ -207,7 +211,7 @@
         },
         {
           "place": "labs/the-lighthouse-book",
-          "note": "Five steps with 13 cards to place, about 10 minutes with reading, against 12."
+          "note": "Five steps with 13 blocks to place, about 10 minutes with reading, against 12."
         }
       ],
       "improve": "Nothing needed."
@@ -302,7 +306,7 @@
         },
         {
           "place": "labs/the-lighthouse-book#lay-boat",
-          "note": "Laying words in order is good preparation for dragging questions."
+          "note": "Putting word blocks in order in a press is good preparation for dragging questions."
         },
         {
           "place": "assessments/say-more-check#check-formal",
@@ -591,13 +595,27 @@
   ],
   "mistakes": [
     {
+      "role": "subject",
+      "place": "labs/the-lighthouse-book",
+      "what": "The room uses a singular verb after “The words …”, in a course about correct sentences.",
+      "evidence": "Played in code. After a right move the learner reads: The words “was raining” is at the hourglass “Going on”. After a wrong one: The words “had packed” does not belong at the hourglass. isPlural in src/env/interaction/words.ts cuts the name at the opening quotation mark and keeps the space before it, so “words ” does not end in s for it. It happens with every block that is called “Words”.",
+      "serious": "can wait"
+    },
+    {
       "role": "teacher",
       "place": "lessons/give-it-shape#try-shape",
       "what": "The check asks for exact words, a formal line, marks and kinds of English, and no learner is sure to have practiced one of them.",
       "evidence": "Marks and kinds of English are only under others. Exact words and the formal line come only in a text step and in the open task at the end, which gives no feedback. The check has check-exact, check-formal, check-mark and check-variety.",
       "serious": "can wait"
+    },
+    {
+      "role": "teacher",
+      "place": "labs/the-lighthouse-book#put-was-raining",
+      "what": "The lab answers with a sentence that has a grammar mistake, in a course about sentences.",
+      "evidence": "Played: after the right block is put down, the message is: The words “was raining” is at the hourglass. It has to be “are”. Every block named “Words …” gets this.",
+      "serious": "can wait"
     }
   ],
   "disagreements": [],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371"]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448"]
 }

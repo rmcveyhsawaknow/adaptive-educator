@@ -5,9 +5,9 @@ Written on 2026-12-30 for the 50 states and Washington, D.C. ([#356](https://git
 ## In short
 
 - **Evaluated:** 203 courses, each by four separate reviewers: a subject expert, a teacher, a reviewer of standards and a test specialist. 201 of them are published.
-- **Mistakes:** No course has a mistake that stops a release. In 5 at least one statement, answer or lab is still wrong. Most of these are labs that do not notice a late change.
+- **Mistakes:** No course has a mistake that stops a release. In 5 at least one statement, answer or lab is still wrong. Most of these are in a lab.
 - **Checks:** In 199 courses nobody can pass the final check with every question on one skill wrong. In 4 it is still possible.
-- **Standards:** Of 1653 standards and parts that the courses name, 686 are taught, practiced and tested in full. Most others lack one of the three, mostly the practice or the test of making something, such as a text, a drawing or a graph.
+- **Standards:** Of 1653 standards and parts that the courses name, 686 are taught, practiced and tested in full. Most others are covered in part: a course teaches, practices and tests some of what the standard asks, but not all of it.
 - **States:** In the middle state the published courses cover 31 percent of the codes for Math in full and 51 percent in part, 18 percent of the codes for English in full and 42 percent in part, 33 percent of the codes for Science in full and 50 percent in part, 3 percent of the codes for Social studies in full and 33 percent in part. A code that is covered in part still needs other teaching.
 - **No course teaches everything.** A school or a family should use the app next to a full curriculum and not in place of it.
 

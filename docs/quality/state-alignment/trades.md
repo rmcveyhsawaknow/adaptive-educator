@@ -12,7 +12,7 @@ The 31 trades and workshop courses that had passed the content review, evaluated
 - The courses name few coded standards, 10 of 43 lines of coverage are full. They teach more than they name: the reviewers found 145 further links to shared standards.
 - Next to the career and technical programs of four states the courses are introductions. Of 498 topics they cover 81 in full, 348 in part and 69 not at all. What no course teaches is listed in [#1071](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1071).
 
-What is left to fix is in [#1422](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1422), [#1416](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1416), [#1408](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1408) and [#1405](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1405).
+What is left to fix is in [#1453](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1453), [#1422](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1422), [#1416](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1416), [#1408](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1408) and [#1405](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1405).
 
 ## Ratings
 
@@ -41,7 +41,7 @@ What is left to fix is in [#1422](https://github.com/rmcveyhsawaknow/adaptive-ed
 | [pipes-and-water-systems](courses/pipes-and-water-systems.json)                                 | 2   | 3   | 2   | 2   | 2   | 2   | 3   | 2   | 2   | 1   | 3   | 2   | 1   | 2   | 0 of 1        |
 | [maintenance-step-by-step](courses/maintenance-step-by-step.json)                               | 3   | 3   | 2   | 3   | 3   | 2   | 3   | 2   | 2   | 1   | 3   | 2   | 1   | 2   | 0 of 2        |
 | [line-work-and-substations](courses/line-work-and-substations.json)                             | 3   | 3   | 2   | 3   | 2   | 2   | 3   | 3   | 2   | 1   | 3   | 2   | 1   | 3   | 0 of 1        |
-| [run-a-job](courses/run-a-job.json)                                                             | 3   | 3   | 2   | 3   | 2   | 2   | 3   | 2   | 2   | 1   | 3   | 3   | 1   | 2   | 0 of 2        |
+| [run-a-job](courses/run-a-job.json)                                                             | 2   | 3   | 2   | 3   | 2   | 2   | 2   | 1   | 2   | 1   | 3   | 3   | 1   | 2   | 0 of 2        |
 | [safe-on-the-site](courses/safe-on-the-site.json)                                               | 3   | 3   | 2   | 3   | 3   | 2   | 3   | 2   | 2   | 1   | 2   | 2   | 1   | 2   | 0 of 1        |
 | [concrete-windows-and-doors](courses/concrete-windows-and-doors.json)                           | 3   | 3   | 2   | 2   | 3   | 2   | 2   | 2   | 2   | 1   | 3   | 2   | 1   | 2   | 0 of 1        |
 | [floors-roofs-and-stairs](courses/floors-roofs-and-stairs.json)                                 | 3   | 3   | 2   | 3   | 3   | 2   | 2   | 2   | 2   | 1   | 2   | 3   | 1   | 2   | 0 of 2        |

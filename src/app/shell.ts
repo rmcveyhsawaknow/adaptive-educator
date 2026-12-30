@@ -37,11 +37,21 @@ function tabsFor(band: Preferences['look']): Partial<Record<TabId, NavItem>> {
   return band === '3-5' ? { ...TABS, paths: { ...TABS.paths, label: 'Try-outs' } } : TABS
 }
 
-const WITH_FOOTER: Route['name'][] = ['home', 'plan', 'course', 'labs', 'strengths', 'pathway', 'settings']
+const WITH_FOOTER: Route['name'][] = [
+  'home',
+  'plan',
+  'course',
+  'labs',
+  'strengths',
+  'pathway',
+  'standards',
+  'settings',
+]
 const footer = () =>
   el(
     'footer',
     { class: 'app-footer not-on-paper' },
+    el('a', { class: 'button quiet', href: hrefTo({ name: 'standards' }) }, 'For educators'),
     button('Contribute', { kind: 'quiet', onPress: openContribute }),
   )
 

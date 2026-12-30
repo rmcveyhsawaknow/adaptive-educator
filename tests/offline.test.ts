@@ -24,6 +24,7 @@ const build = (over: Record<string, string> = {}) =>
       'licenses/font.txt': 'license',
       'sw.js': 'old worker',
       'content/states.json': '{}',
+      'content/alignment.json': '{}',
       'offline.json': 'old list',
       ...over,
     }).map(([file, text]) => [file, Buffer.from(text)]),
@@ -39,12 +40,14 @@ it('sorts the files into what is kept from the start, places and courses', () =>
   ])
   expect(manifest.places).toEqual([
     'assets/models/saw.glb',
+    'content/alignment.json',
     'content/journeys/nile.json',
     'content/states.json',
     'content/wings/rivers.json',
   ])
   expect(filesOf(manifest, 'parts')).toEqual([
     'assets/models/saw.glb',
+    'content/alignment.json',
     'content/journeys/nile.json',
     'content/states.json',
     'content/wings/rivers.json',

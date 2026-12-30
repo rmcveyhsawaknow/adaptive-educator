@@ -8,7 +8,7 @@ Courses written, of all that are planned. An empty field means that nothing is p
 
 [See every course and study field](Courses-and-study-fields), or [take a look inside](A-look-inside).
 
-A course is open to learners after someone who did not write it has checked it, and after the first public release.
+A course is open to learners after someone who did not write it has checked it.
 
 ## What you get
 

@@ -15,61 +15,67 @@
   ],
   "difficulty": 1.8,
   "sources": ["na-declaration", "nps-lincoln"],
-  "goal": "The town of Arden talks about a dog park. (The town and its numbers are made up.) Do parts 1 to 3 in order.\n\n1. Five cards give reasons for or against the park. They are about the two calm dogs, the dogs on the road, the baker, the price of the fence, and the town survey. Put each one on a chart: “Too few cases”, “False choice”, “Attack on a person” or “Holds up”. Two cards hold up.\n2. Build a fair answer to a worry. Put one card each on “The other side”, “Concession” and “Rebuttal”. One card is left over.\n3. Two cards quote famous American texts. Put each one on the chart that names its purpose: “Explain a break” or “Heal after a war”.",
+  "goal": "The town of Arden talks about a dog park. (The town and its numbers are made up.) Do parts 1 to 3 in order.\n\n1. Five cards give reasons for or against the park. They are about the two calm dogs, the dogs on the road, the baker, the price of the fence, and the town survey. Bring each one to the place that fits it: the jar with very few marbles, “Too few cases”, the fork in the road, “False choice”, the megaphone, “Attack on a person”, or the strong chain, “Holds up”. Two cards hold up.\n2. Build a fair answer to a worry. Bring one card each to the people across the river, “The other side”, to the handshake, “Concession”, and to the shield, “Rebuttal”. One card is left over.\n3. Two cards quote famous American texts. Bring each one to the place that names its purpose: the rope, “Explain a break”, or the rope to mend, “Heal after a war”.",
   "materials": [
     {
       "id": "cases",
-      "name": "Chart “Too few cases”",
-      "equipment": "chart",
+      "name": "Jar “Too few cases”",
+      "equipment": "scene-jar",
       "only": true
     },
     {
       "id": "choice",
-      "name": "Chart “False choice”",
-      "equipment": "chart",
+      "name": "Fork in the road “False choice”",
+      "equipment": "scene-crossroad",
       "only": true
     },
     {
       "id": "person",
-      "name": "Chart “Attack on a person”",
-      "equipment": "chart",
-      "only": true
+      "name": "Megaphone “Attack on a person”",
+      "equipment": "scene-megaphone",
+      "only": true,
+      "values": {
+        "person": 1
+      }
     },
     {
       "id": "sound",
-      "name": "Chart “Holds up”",
-      "equipment": "chart",
+      "name": "Strong chain “Holds up”",
+      "equipment": "scene-chain",
       "only": true
     },
     {
       "id": "other",
-      "name": "Chart “The other side”",
-      "equipment": "chart",
+      "name": "People across the river “The other side”",
+      "equipment": "scene-other-side",
       "only": true
     },
     {
       "id": "grant",
-      "name": "Chart “Concession”",
-      "equipment": "chart",
+      "name": "Handshake “Concession”",
+      "equipment": "scene-handshake",
       "only": true
     },
     {
       "id": "answer",
-      "name": "Chart “Rebuttal”",
-      "equipment": "chart",
+      "name": "Shield “Rebuttal”",
+      "equipment": "scene-shield",
       "only": true
     },
     {
       "id": "break",
-      "name": "Chart “Explain a break”",
-      "equipment": "chart",
+      "name": "Rope “Explain a break”",
+      "equipment": "scene-rope",
       "only": true
     },
     {
       "id": "heal",
-      "name": "Chart “Heal after a war”",
-      "equipment": "chart",
-      "only": true
+      "name": "Rope to mend “Heal after a war”",
+      "equipment": "scene-rope",
+      "only": true,
+      "values": {
+        "mend": 1
+      }
     },
     {
       "id": "few-dogs",
@@ -135,7 +141,7 @@
       "steps": [
         {
           "id": "put-few-dogs",
-          "instruction": "Which chart fits this card? “I met two calm dogs there last week. So all dogs in the park are calm.”",
+          "instruction": "Where does this card belong? “I met two calm dogs there last week. So all dogs in the park are calm.”",
           "action": "place",
           "target": "few-dogs",
           "to": "cases",
@@ -150,7 +156,7 @@
         },
         {
           "id": "put-either-or",
-          "instruction": "Which chart fits this card? “Either we get a dog park, or dogs will run on the road.”",
+          "instruction": "Where does this card belong? “Either we get a dog park, or dogs will run on the road.”",
           "action": "place",
           "target": "either-or",
           "to": "choice",
@@ -165,7 +171,7 @@
         },
         {
           "id": "put-baker",
-          "instruction": "Which chart fits this card? “The baker is against it. But he burns his bread, so forget him.”",
+          "instruction": "Where does this card belong? “The baker is against it. But he burns his bread, so forget him.”",
           "action": "place",
           "target": "baker",
           "to": "person",
@@ -180,7 +186,7 @@
         },
         {
           "id": "put-fence-cost",
-          "instruction": "Which chart fits this card? “The city says that a fence costs \\$9,000. This is in its price list.”",
+          "instruction": "Where does this card belong? “The city says that a fence costs \\$9,000. This is in its price list.”",
           "action": "place",
           "target": "fence-cost",
           "to": "sound",
@@ -195,7 +201,7 @@
         },
         {
           "id": "put-survey-park",
-          "instruction": "Which chart fits this card? “In a town survey of 600 homes, 380 want a dog park.”",
+          "instruction": "Where does this card belong? “In a town survey of 600 homes, 380 want a dog park.”",
           "action": "place",
           "target": "survey-park",
           "to": "sound",
@@ -217,7 +223,7 @@
       "steps": [
         {
           "id": "put-worry",
-          "instruction": "Which card tells a worry of people who are against the park, in a fair way? Put it on “The other side”.",
+          "instruction": "Which card tells a worry of people who are against the park, in a fair way? Bring it to the people across the river, “The other side”.",
           "action": "place",
           "target": "noise",
           "to": "other",
@@ -232,7 +238,7 @@
         },
         {
           "id": "put-grant",
-          "instruction": "Which card grants that they have a point? Put it on “Concession”.",
+          "instruction": "Which card grants that they have a point? Bring it to the handshake, “Concession”.",
           "action": "place",
           "target": "true-noise",
           "to": "grant",
@@ -247,7 +253,7 @@
         },
         {
           "id": "put-answer",
-          "instruction": "Which card answers the worry? Put it on “Rebuttal”.",
+          "instruction": "Which card answers the worry? Bring it to the shield, “Rebuttal”.",
           "action": "place",
           "target": "close-early",
           "to": "answer",
@@ -269,7 +275,7 @@
       "steps": [
         {
           "id": "put-bands",
-          "instruction": "What is the purpose of this text? “… it becomes necessary for one people to dissolve the political bands which have connected them with another …” Put the card on “Explain a break” or “Heal after a war”.",
+          "instruction": "What is the purpose of this text? “… it becomes necessary for one people to dissolve the political bands which have connected them with another …” Bring the card to the rope “Explain a break” or to the rope to mend, “Heal after a war”.",
           "action": "place",
           "target": "bands",
           "to": "break",
@@ -284,7 +290,7 @@
         },
         {
           "id": "put-peace",
-          "instruction": "What is the purpose of this text? “… to do all which may achieve and cherish a just and lasting peace, among ourselves, and with all nations.” Put the card on “Explain a break” or “Heal after a war”.",
+          "instruction": "What is the purpose of this text? “… to do all which may achieve and cherish a just and lasting peace, among ourselves, and with all nations.” Bring the card to the rope “Explain a break” or to the rope to mend, “Heal after a war”.",
           "action": "place",
           "target": "peace",
           "to": "heal",

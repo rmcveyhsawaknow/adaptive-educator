@@ -1,7 +1,7 @@
 # Review of Make a series of works
 
 - Verdict: passed
-- Fingerprint: cb13e4c022239e1a
+- Fingerprint: 8d733549e3477d41
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -32,3 +32,7 @@ The state evaluation ([#1371](https://github.com/rmcveyhsawaknow/adaptive-educat
 - No art teacher has read the course.
 - No lawyer has read the lesson on copyright. It says itself that it is not legal advice.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `propose-it-for-a-place`, cards, models and pictures go to a corner, an armchair, a table, an easel, a gate, a telephone and a wall. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

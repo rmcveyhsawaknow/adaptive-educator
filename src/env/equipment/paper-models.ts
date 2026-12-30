@@ -1,7 +1,7 @@
 import { Group, Object3D } from 'three'
 import type { World } from '../interaction/world'
 import { COLOR, Kit } from '../look'
-import { card } from './arranging-models'
+import { card } from './plate'
 import { nameFor, sign } from './sign'
 import { TABLETOP_MODELS } from './tabletop-models'
 import { writing } from './writing'

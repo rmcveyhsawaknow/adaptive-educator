@@ -12,18 +12,21 @@
     "math.algebra.regions"
   ],
   "difficulty": 1.8,
-  "goal": "You plan one evening for a food truck. It sells tacos and noodles, and it cooks them in trays. Do parts 1 to 5 in order. Press Check each time you have set something.\n\nLet x be the trays of tacos and y the trays of noodles.\n\n1. **Limits.** The shelf holds at most 10 trays. A tray of tacos takes 20 minutes to cook, and a tray of noodles takes 10. There are 140 minutes. Put the right card on the chart “Shelf” and the right card on the chart “Time”.\n2. **Region.** On the graph “Trays”, tacos go across and noodles go up. Draw the border of each limit: line 1 is the shelf, and line 2 is the time.\n3. **Plans.** Five cards show plans. Put each one on the chart “Works” or “Breaks a limit”.\n4. **Best plan.** A tray of tacos brings \\$40, and a tray of noodles brings \\$30. Set the point to the plan that brings the most.\n5. **Gas and price.** The gas tank holds 30 pounds, and the stove uses 4 pounds an hour. At least 6 pounds must be left. Put the right card on the chart “Hours”.\n\nThe curve on the graph “Price” shows the income for each price of a plate, in tens of dollars. The costs start at 33 and fall by 2 for each dollar of the price. Draw the costs as a line. At which two prices are income and costs the same? Show the lower price on the number line, and then the higher one.",
+  "goal": "You plan one evening for a food truck. It sells tacos and noodles, and it cooks them in trays. Do parts 1 to 5 in order. Press Check each time you have set something.\n\nLet x be the trays of tacos and y the trays of noodles.\n\n1. **Limits.** The shelf holds at most 10 trays. A tray of tacos takes 20 minutes to cook, and a tray of noodles takes 10. There are 140 minutes. Bring the right card to the steel rack, “Shelf”, and the right card to the hourglass, “Time”.\n2. **Region.** On the graph “Trays”, tacos go across and noodles go up. Draw the border of each limit: line 1 is the shelf, and line 2 is the time.\n3. **Plans.** Five plans stand on the table. Bring each one to the food truck, “Works”, or to the barrier, “Breaks a limit”.\n4. **Best plan.** A tray of tacos brings \\$40, and a tray of noodles brings \\$30. Set the point to the plan that brings the most.\n5. **Gas and price.** The gas tank holds 30 pounds, and the stove uses 4 pounds an hour. At least 6 pounds must be left. Bring the right card to the gas tank, “Hours”.\n\nThe curve on the graph “Price” shows the income for each price of a plate, in tens of dollars. The costs start at 33 and fall by 2 for each dollar of the price. Draw the costs as a line. At which two prices are income and costs the same? Show the lower price on the number line, and then the higher one.",
   "materials": [
     {
       "id": "shelf",
-      "name": "Chart “Shelf”",
-      "equipment": "chart",
-      "only": true
+      "name": "Steel rack “Shelf”",
+      "equipment": "place-shelf",
+      "only": true,
+      "values": {
+        "level": 2
+      }
     },
     {
       "id": "cooking",
-      "name": "Chart “Time”",
-      "equipment": "chart",
+      "name": "Hourglass “Time”",
+      "equipment": "scene-hourglass",
       "only": true
     },
     {
@@ -66,45 +69,65 @@
     },
     {
       "id": "works",
-      "name": "Chart “Works”",
-      "equipment": "chart",
+      "name": "Food truck “Works”",
+      "equipment": "place-food-truck",
       "only": true
     },
     {
       "id": "breaks",
-      "name": "Chart “Breaks a limit”",
-      "equipment": "chart",
+      "name": "Barrier “Breaks a limit”",
+      "equipment": "place-stop",
       "only": true
     },
     {
       "id": "plan-a",
-      "name": "Card: 3 trays of tacos, 6 of noodles",
-      "equipment": "card"
+      "name": "Plan “3 trays of tacos, 6 of noodles”",
+      "equipment": "thing-food-trays",
+      "values": {
+        "tacos": 3,
+        "noodles": 6
+      }
     },
     {
       "id": "plan-b",
-      "name": "Card: 6 trays of tacos, 3 of noodles",
-      "equipment": "card"
+      "name": "Plan “6 trays of tacos, 3 of noodles”",
+      "equipment": "thing-food-trays",
+      "values": {
+        "tacos": 6,
+        "noodles": 3
+      }
     },
     {
       "id": "plan-c",
-      "name": "Card: 1 tray of tacos, 9 of noodles",
-      "equipment": "card"
+      "name": "Plan “1 tray of tacos, 9 of noodles”",
+      "equipment": "thing-food-trays",
+      "values": {
+        "tacos": 1,
+        "noodles": 9
+      }
     },
     {
       "id": "plan-d",
-      "name": "Card: 2 trays of tacos, 9 of noodles",
-      "equipment": "card"
+      "name": "Plan “2 trays of tacos, 9 of noodles”",
+      "equipment": "thing-food-trays",
+      "values": {
+        "tacos": 2,
+        "noodles": 9
+      }
     },
     {
       "id": "plan-e",
-      "name": "Card: 5 trays of tacos, 4 of noodles",
-      "equipment": "card"
+      "name": "Plan “5 trays of tacos, 4 of noodles”",
+      "equipment": "thing-food-trays",
+      "values": {
+        "tacos": 5,
+        "noodles": 4
+      }
     },
     {
       "id": "hours",
-      "name": "Chart “Hours”",
-      "equipment": "chart",
+      "name": "Gas tank “Hours”",
+      "equipment": "place-gas-tank",
       "only": true
     },
     {
@@ -160,7 +183,7 @@
       "steps": [
         {
           "id": "shelf-limit",
-          "instruction": "The shelf holds at most 10 trays. Put the card with this limit on the chart “Shelf”.",
+          "instruction": "The shelf holds at most 10 trays. Bring the card with this limit to the steel rack, “Shelf”.",
           "action": "place",
           "target": "at-most-ten",
           "to": "shelf",
@@ -175,7 +198,7 @@
         },
         {
           "id": "time-limit",
-          "instruction": "A tray of tacos takes 20 minutes, and a tray of noodles takes 10. There are 140 minutes. Put the card with this limit on the chart “Time”.",
+          "instruction": "A tray of tacos takes 20 minutes, and a tray of noodles takes 10. There are 140 minutes. Bring the card with this limit to the hourglass, “Time”.",
           "action": "place",
           "target": "twenty-ten",
           "to": "cooking",
@@ -256,7 +279,7 @@
       "steps": [
         {
           "id": "plan-a",
-          "instruction": "Put the card “3 trays of tacos, 6 of noodles” where it belongs: “Works” or “Breaks a limit”.",
+          "instruction": "Bring the plan “3 trays of tacos, 6 of noodles” where it belongs: to the food truck, “Works”, or to the barrier, “Breaks a limit”.",
           "action": "place",
           "target": "plan-a",
           "to": "works",
@@ -271,7 +294,7 @@
         },
         {
           "id": "plan-b",
-          "instruction": "Put the card “6 trays of tacos, 3 of noodles” where it belongs: “Works” or “Breaks a limit”.",
+          "instruction": "Bring the plan “6 trays of tacos, 3 of noodles” where it belongs: to the food truck, “Works”, or to the barrier, “Breaks a limit”.",
           "action": "place",
           "target": "plan-b",
           "to": "breaks",
@@ -286,7 +309,7 @@
         },
         {
           "id": "plan-c",
-          "instruction": "Put the card “1 tray of tacos, 9 of noodles” where it belongs: “Works” or “Breaks a limit”.",
+          "instruction": "Bring the plan “1 tray of tacos, 9 of noodles” where it belongs: to the food truck, “Works”, or to the barrier, “Breaks a limit”.",
           "action": "place",
           "target": "plan-c",
           "to": "works",
@@ -301,7 +324,7 @@
         },
         {
           "id": "plan-d",
-          "instruction": "Put the card “2 trays of tacos, 9 of noodles” where it belongs: “Works” or “Breaks a limit”.",
+          "instruction": "Bring the plan “2 trays of tacos, 9 of noodles” where it belongs: to the food truck, “Works”, or to the barrier, “Breaks a limit”.",
           "action": "place",
           "target": "plan-d",
           "to": "breaks",
@@ -316,7 +339,7 @@
         },
         {
           "id": "plan-e",
-          "instruction": "Put the card “5 trays of tacos, 4 of noodles” where it belongs: “Works” or “Breaks a limit”.",
+          "instruction": "Bring the plan “5 trays of tacos, 4 of noodles” where it belongs: to the food truck, “Works”, or to the barrier, “Breaks a limit”.",
           "action": "place",
           "target": "plan-e",
           "to": "works",
@@ -371,7 +394,7 @@
       "steps": [
         {
           "id": "gas-hours",
-          "instruction": "The tank holds 30 pounds of gas. The stove uses 4 pounds an hour, and at least 6 pounds must be left. So 30 − 4h ≥ 6. Put the card with the solution on the chart “Hours”.",
+          "instruction": "The tank holds 30 pounds of gas. The stove uses 4 pounds an hour, and at least 6 pounds must be left. So 30 − 4h ≥ 6. Bring the card with the solution to the gas tank, “Hours”.",
           "action": "place",
           "target": "six-or-less",
           "to": "hours",

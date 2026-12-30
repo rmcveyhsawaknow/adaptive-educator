@@ -12,7 +12,7 @@
   ],
   "difficulty": 2.9,
   "sources": ["ooh-aide", "ooh-lpn", "ooh-rn", "niosh-sleep", "niosh-driving"],
-  "goal": "The job data are real (United States, 2025). The three people and the costs in part 2 are made up. Do parts 1 to 5 in order.\n\n1. *Openings.* Care aides: 4,677,100 jobs, 760,500 openings a year. Practical nurses: 666,900 jobs, 51,800 openings. Registered nurses: 3,465,400 jobs, 180,800 openings. Set bars 1, 2 and 3 to the openings for each 100 jobs, rounded to whole numbers.\n2. *Pays off after.* A practical nurse (median pay \\$64,400) wants to become a registered nurse (\\$97,550). The program costs \\$30,000, and she earns \\$36,300 less in all while she studies. Set the line to the years until the training has paid for itself.\n3. *What each path asks for.* Put each card with a fact on the chart of its path.\n4. *Who fits where?* Put each person on the chart of the path that fits now.\n5. *After a night shift.* Put the two steps that protect you on the chart “After my night shift”.",
+  "goal": "The job data are real (United States, 2025). The three people and the costs in part 2 are made up. Do parts 1 to 5 in order.\n\n1. *Openings.* Care aides: 4,677,100 jobs, 760,500 openings a year. Practical nurses: 666,900 jobs, 51,800 openings. Registered nurses: 3,465,400 jobs, 180,800 openings. Set bars 1, 2 and 3 to the openings for each 100 jobs, rounded to whole numbers.\n2. *Pays off after.* A practical nurse (median pay \\$64,400) wants to become a registered nurse (\\$97,550). The program costs \\$30,000, and she earns \\$36,300 less in all while she studies. Set the line to the years until the training has paid for itself.\n3. *What each path asks for.* Three small care workers stand for the paths. Bring each card with a fact to its path.\n4. *Who fits where?* Bring the picture of each person to the path that fits now.\n5. *After a night shift.* Bring the two plans that protect you to the street “After my night shift”.",
   "materials": [
     {
       "id": "bars",
@@ -38,26 +38,35 @@
     },
     {
       "id": "p-aide",
-      "name": "Chart “Care aide”",
-      "equipment": "chart",
-      "only": true
+      "name": "Care worker “Care aide”",
+      "equipment": "place-carer",
+      "only": true,
+      "values": {
+        "uniform": 1
+      }
     },
     {
       "id": "p-lpn",
-      "name": "Chart “Practical nurse”",
-      "equipment": "chart",
-      "only": true
+      "name": "Care worker “Practical nurse”",
+      "equipment": "place-carer",
+      "only": true,
+      "values": {
+        "uniform": 2
+      }
     },
     {
       "id": "p-rn",
-      "name": "Chart “Registered nurse”",
-      "equipment": "chart",
-      "only": true
+      "name": "Care worker “Registered nurse”",
+      "equipment": "place-carer",
+      "only": true,
+      "values": {
+        "uniform": 3
+      }
     },
     {
       "id": "after",
-      "name": "Chart “After my night shift”",
-      "equipment": "chart",
+      "name": "Street “After my night shift”",
+      "equipment": "place-dawn",
       "only": true
     },
     {
@@ -92,38 +101,38 @@
     },
     {
       "id": "x-ama",
-      "name": "Card “Amara: needs pay by summer, likes to visit people”",
-      "equipment": "card"
+      "name": "Picture “Amara: needs pay by summer, likes to visit people”",
+      "equipment": "thing-portrait"
     },
     {
       "id": "x-luis",
-      "name": "Card “Luis: can study for a year, then has to earn”",
-      "equipment": "card"
+      "name": "Picture “Luis: can study for a year, then has to earn”",
+      "equipment": "thing-portrait"
     },
     {
       "id": "x-mei",
-      "name": "Card “Mei: has four years, wants to lead a ward”",
-      "equipment": "card"
+      "name": "Picture “Mei: has four years, wants to lead a ward”",
+      "equipment": "thing-portrait"
     },
     {
       "id": "n-ride",
-      "name": "Card “Get a ride home”",
-      "equipment": "card"
+      "name": "Plan “Get a ride home”",
+      "equipment": "thing-bus"
     },
     {
       "id": "n-sleep",
-      "name": "Card “Sleep as soon as I am home”",
-      "equipment": "card"
+      "name": "Plan “Sleep as soon as I am home”",
+      "equipment": "thing-bed"
     },
     {
       "id": "n-window",
-      "name": "Card “Drive with the window open”",
-      "equipment": "card"
+      "name": "Plan “Drive with the window open”",
+      "equipment": "thing-car"
     },
     {
       "id": "n-up",
-      "name": "Card “Stay up until the evening”",
-      "equipment": "card"
+      "name": "Plan “Stay up until the evening”",
+      "equipment": "thing-cup"
     }
   ],
   "stages": [
@@ -200,7 +209,7 @@
       "steps": [
         {
           "id": "put-t-job",
-          "instruction": "“Often learned on the job”: which path is this? Put the card on its chart.",
+          "instruction": "“Often learned on the job”: which path is this? Bring the card to its care worker.",
           "action": "place",
           "target": "t-job",
           "to": "p-aide",
@@ -214,7 +223,7 @@
         },
         {
           "id": "put-t-year",
-          "instruction": "“Program of about 1 year, exam, license”: which path is this? Put the card on its chart.",
+          "instruction": "“Program of about 1 year, exam, license”: which path is this? Bring the card to its care worker.",
           "action": "place",
           "target": "t-year",
           "to": "p-lpn",
@@ -228,7 +237,7 @@
         },
         {
           "id": "put-t-deg",
-          "instruction": "“Degree or diploma of 2 to 4 years, exam, license”: which path is this? Put the card on its chart.",
+          "instruction": "“Degree or diploma of 2 to 4 years, exam, license”: which path is this? Bring the card to its care worker.",
           "action": "place",
           "target": "t-deg",
           "to": "p-rn",
@@ -242,7 +251,7 @@
         },
         {
           "id": "put-w-home",
-          "instruction": "“Often works in people’s homes”: which path is this? Put the card on its chart.",
+          "instruction": "“Often works in people’s homes”: which path is this? Bring the card to its care worker.",
           "action": "place",
           "target": "w-home",
           "to": "p-aide",
@@ -256,7 +265,7 @@
         },
         {
           "id": "put-w-under",
-          "instruction": "“Usually works under a registered nurse or doctor”: which path is this? Put the card on its chart.",
+          "instruction": "“Usually works under a registered nurse or doctor”: which path is this? Bring the card to its care worker.",
           "action": "place",
           "target": "w-under",
           "to": "p-lpn",
@@ -270,7 +279,7 @@
         },
         {
           "id": "put-w-hosp",
-          "instruction": "“Most work in hospitals”: which path is this? Put the card on its chart.",
+          "instruction": "“Most work in hospitals”: which path is this? Bring the card to its care worker.",
           "action": "place",
           "target": "w-hosp",
           "to": "p-rn",
@@ -291,7 +300,7 @@
       "steps": [
         {
           "id": "put-x-ama",
-          "instruction": "“Amara: needs pay by summer, likes to visit people”: which path fits now? Put the card on its chart.",
+          "instruction": "“Amara: needs pay by summer, likes to visit people”: which path fits now? Bring the picture to its care worker.",
           "action": "place",
           "target": "x-ama",
           "to": "p-aide",
@@ -301,11 +310,11 @@
             "value": 1
           },
           "hint": "Compare the time that this person has with the training.",
-          "feedback": "Does the training on this chart fit the time and the wish of this person?"
+          "feedback": "Does the training on this path fit the time and the wish of this person?"
         },
         {
           "id": "put-x-luis",
-          "instruction": "“Luis: can study for a year, then has to earn”: which path fits now? Put the card on its chart.",
+          "instruction": "“Luis: can study for a year, then has to earn”: which path fits now? Bring the picture to its care worker.",
           "action": "place",
           "target": "x-luis",
           "to": "p-lpn",
@@ -315,11 +324,11 @@
             "value": 1
           },
           "hint": "Compare the time that this person has with the training.",
-          "feedback": "Does the training on this chart fit the time and the wish of this person?"
+          "feedback": "Does the training on this path fit the time and the wish of this person?"
         },
         {
           "id": "put-x-mei",
-          "instruction": "“Mei: has four years, wants to lead a ward”: which path fits now? Put the card on its chart.",
+          "instruction": "“Mei: has four years, wants to lead a ward”: which path fits now? Bring the picture to its care worker.",
           "action": "place",
           "target": "x-mei",
           "to": "p-rn",
@@ -329,7 +338,7 @@
             "value": 1
           },
           "hint": "Compare the time that this person has with the training.",
-          "feedback": "Does the training on this chart fit the time and the wish of this person?"
+          "feedback": "Does the training on this path fit the time and the wish of this person?"
         }
       ]
     },
@@ -340,7 +349,7 @@
       "steps": [
         {
           "id": "put-ride",
-          "instruction": "You are very sleepy. Put the safe way home on the chart.",
+          "instruction": "You are very sleepy. Bring the safe way home to the street.",
           "action": "place",
           "target": "n-ride",
           "to": "after",
@@ -354,7 +363,7 @@
         },
         {
           "id": "put-sleep",
-          "instruction": "Put the best plan for the day on the chart.",
+          "instruction": "Bring the best plan for the day to the street.",
           "action": "place",
           "target": "n-sleep",
           "to": "after",

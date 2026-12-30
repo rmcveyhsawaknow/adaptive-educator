@@ -14,7 +14,7 @@ export function writing(
     context.font = `600 ${size * scale}px sans-serif`
     const wide = (line: string) => context.measureText(line).width > width * scale
     const lines: string[] = []
-    for (const word of words.split(/\s+/)) {
+    for (const word of words.split(/[ \n]+/)) {
       const longer = lines.length ? `${lines.at(-1)} ${word}` : word
       if (lines.length && !wide(longer)) lines[lines.length - 1] = longer
       else lines.push(word)

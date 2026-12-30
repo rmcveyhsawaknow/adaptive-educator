@@ -4,6 +4,7 @@ import { tidyList } from './numbers'
 import { arrange, IN_ROW, PLACES } from './order'
 import type { Catalog, Equipment } from './outfit'
 import { PICTURE_CARDS, PICTURES } from './pictures'
+import { TOYS } from './toys'
 
 // Pictures, letters and words that a learner sorts or puts in a row. No three.js here. `arranging-models.ts` draws them.
 
@@ -18,6 +19,10 @@ export const letterOf = (values: Equipment | Record<string, number> = {}): strin
 /** What a word card says: what its name has in quotation marks, or else the whole name, as the lab wrote it. */
 export const wordOf = ({ name, label = name }: Pick<Thing, 'name' | 'label'>): string =>
   /["“]([^"”]+)["”]/.exec(label)?.[1] ?? label
+
+/** What a learner reads or looks at before it is put somewhere. It is larger on the table, as far as there is room. */
+export const isLarge = ({ equipment = '', values }: Pick<Thing, 'equipment' | 'values'>): boolean =>
+  values?.block === 1 || /^(card$|letter$|thing-|toy-|map-)/.test(equipment)
 
 /** What stands for a letter, and what stands for a word. */
 const LETTERS = ['letter-tile', 'tone-bar']
@@ -40,7 +45,12 @@ export const ARRANGING: Catalog = {
     about: (values) =>
       `A small wooden tile with the ${values?.capital ? 'capital ' : ''}letter ${letterOf(values)}.`,
   }),
-  'word-card': movable({ name: 'word card', about: 'A white card with a word on it.' }),
+  ...Object.fromEntries(Object.entries(TOYS).map(([id, toy]) => [id, movable(toy)])),
+  'word-card': movable({
+    name: 'word card',
+    about: (values) =>
+      values?.block ? 'A wooden block with a word on it.' : 'A white card with a word on it.',
+  }),
   'beat-block': movable({
     name: 'beat block',
     about: ({ beats = 1, sounds = 1 } = {}) =>
@@ -53,8 +63,13 @@ export const ARRANGING: Catalog = {
   }),
   row: {
     name: 'row',
-    about: `A long wooden rack. What is put on it stands in a row, from left to right. It has room for ${IN_ROW}.`,
-    holds: { action: 'place', only: [...PIECES, ...LETTERS, ...WORDS], capacity: IN_ROW },
+    about: (values) =>
+      `${values?.train ? 'A toy train on its track. What is put on it gets a wagon of its own' : values?.press ? 'A printing press with a roller and a sheet of paper. What is put in it lies side by side' : 'A long wooden rack. What is put on it stands in a row'}, from left to right. It has room for ${IN_ROW}.`,
+    holds: {
+      action: 'place',
+      only: [...PIECES, ...Object.keys(TOYS), ...LETTERS, ...WORDS],
+      capacity: IN_ROW,
+    },
   },
   'number-card': {
     name: 'number card',
@@ -62,11 +77,24 @@ export const ARRANGING: Catalog = {
       `A large card with the number ${numberOn(values)} and an empty field to put counters on.`,
     holds: { action: 'place', only: ['counter'], capacity: 20 },
   },
+  'number-pond': {
+    name: 'pond',
+    about: (values) =>
+      `A pond with stones around it. The number ${numberOn(values)} stands on a board at its side.`,
+    holds: { action: 'place', only: ['duck'], capacity: 20 },
+  },
+  duck: { name: 'duck', about: 'A yellow toy duck.', movable: true },
 }
+
+export const isArranged = (equipment = ''): boolean => Object.hasOwn(ARRANGING, equipment)
 
 /** From 0 to 20, because that many counters fit. */
 export const numberOn = ({ number: value = 1 }: Record<string, number> = {}) =>
   Math.min(20, Math.max(0, Math.round(value)))
+
+/** Words as they stand in a text, with no space before an end mark or a comma. */
+export const joinWords = (words: readonly string[]): string =>
+  words.join(' ').replace(/ (?=[,.!?]( |$))/g, '')
 
 /** What letters and words say together: "cat", or "the-dog-runs" for word cards. */
 export function spells(world: World, order: readonly string[]): string {
@@ -90,7 +118,8 @@ export function spells(world: World, order: readonly string[]): string {
 }
 
 export function simulateArranging(world: World): void {
-  runModels(world, { 'number-card': ARRANGING['number-card']! }, ({ id, show, say }) => {
+  const numbered = { 'number-card': ARRANGING['number-card']!, 'number-pond': ARRANGING['number-pond']! }
+  runModels(world, numbered, ({ id, show, say }) => {
     const many = world.things.filter((thing) => {
       const at = world.placeOf(thing.id)
       return at.at === 'on' && at.id === id
@@ -98,7 +127,8 @@ export function simulateArranging(world: World): void {
     const wanted = numberOn(world.thing(id).values)
     show({ pieces: many, matches: many === wanted })
     // Whether that is right is for the learner to see.
-    say(`it says ${wanted}, with ${many === 1 ? '1 counter' : `${many || 'no'} counters`} on it`)
+    const piece = world.thing(id).equipment === 'number-pond' ? 'duck' : 'counter'
+    say(`it says ${wanted}, with ${many === 1 ? `1 ${piece}` : `${many || 'no'} ${piece}s`} on it`)
   })
 
   const rows = world.things
@@ -119,7 +149,7 @@ export function simulateArranging(world: World): void {
       if (LETTERS.includes(thing.equipment ?? '')) return letterOf(thing.values)
       return WORDS.includes(thing.equipment ?? '') ? wordOf(thing) : `the ${thing.name}`
     })
-    const reads = letters ? said.join(', ') : sentence ? said.join(' ') : tidyList(said)
+    const reads = letters ? said.join(', ') : sentence ? joinWords(said) : tidyList(said)
     // What stands in it is read in order anyway. Letters and words are clearer without the names of their cards.
     world.setNote(id, letters || sentence ? `it reads: ${reads.replace(/\.$/, '')}` : '')
     if (!now.length) return 'Nothing is in the row now.'

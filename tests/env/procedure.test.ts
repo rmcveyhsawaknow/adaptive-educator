@@ -1217,10 +1217,11 @@ describe('steps', () => {
       find: boolean,
       ordered = false,
       says = (target: string, _: string) => `Where does the ${target} go?`,
+      names: Record<string, string> = {},
     ) => {
       const materials = [
         ...['trick', 'dentist', 'spare'].map((id) => ({ id, name: id, equipment: 'card' })),
-        ...['tricks', 'fine'].map((id) => ({ id, name: `Chart ${id}`, equipment: 'chart' })),
+        ...['tricks', 'fine'].map((id) => ({ id, name: names[id] ?? `Chart ${id}`, equipment: 'chart' })),
       ]
       const steps = [
         ['trick', 'tricks'],
@@ -1240,14 +1241,25 @@ describe('steps', () => {
     }
 
     it('points for the card in the hand, and not for the first one that is left', () => {
-      const { world, session } = sorting(false)
+      const { world, session } = sorting(
+        false,
+        false,
+        (target, to) => `Put the ${target} on the chart ${to}.`,
+      )
       world.perform('pick-up:dentist')
       session.showMe()
       expect(world.focus).toBe('fine')
     })
 
-    it('does not give the place away when that is what has to be found', () => {
-      const { world, session } = sorting(true)
+    it('shows what to pick up when the step names it', () => {
+      const { world, session } = sorting(false)
+      session.showMe()
+      expect(world.focus).toBe('trick')
+      expect(session.feedback).toBeUndefined()
+    })
+
+    it.each([true, false])('does not give the place away when that is the task (find: %s)', (find) => {
+      const { world, session } = sorting(find)
       world.perform('pick-up:dentist')
       session.showMe()
       expect(['fine', 'tricks']).not.toContain(world.focus)
@@ -1257,6 +1269,26 @@ describe('steps', () => {
       })
       world.perform('receive:fine')
       expect(session.isDone('dentist')).toBe(true)
+    })
+
+    it.each([
+      ['Is this fine? Put the card where it belongs.', false],
+      ['Bring it to the right chart, fine or not.', false],
+      ['Put it on the chart tricks, or leave it out, which is fine.', false],
+      ['What can you do now? Put the card on the chart fine.', true],
+    ])('sees in the words whether they lead to the place: %s', (words, isLed) => {
+      const { world, session } = sorting(false, false, () => words)
+      world.perform('pick-up:dentist')
+      session.showMe()
+      expect(world.focus === 'fine').toBe(isLed)
+    })
+
+    it('knows a place whose name holds a period', () => {
+      const words = 'Bring it to the dock “Mr. Ito, 2 hours”.'
+      const { world, session } = sorting(false, false, () => words, { fine: 'Dock “Mr. Ito, 2 hours”' })
+      world.perform('pick-up:dentist')
+      session.showMe()
+      expect(world.focus).toBe('fine')
     })
 
     it('says the same for a card that belongs nowhere', () => {
