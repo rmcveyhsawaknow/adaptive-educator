@@ -101,14 +101,10 @@ export function createLessonView(options: LessonViewOptions): LessonView {
   let title: HTMLElement
   /** Frees what the open step holds: its item, its sound. */
   let cleanUp: (() => void)[] = []
-  /** The prompt of the open check was read aloud. */
-  let readAloud = false
   /** The lesson is on the page, and the room beside it. */
   let entered = false
   /** Lines of the open worked example that are on the page. */
   let revealed = 0
-  /** The learner answered the offer to read aloud, for this lesson. */
-  let isOffered = false
   let narrate = options.narrate ?? false
   let offered: HTMLElement | undefined
 
@@ -116,13 +112,14 @@ export function createLessonView(options: LessonViewOptions): LessonView {
     narrator.stop()
     for (const undo of cleanUp) undo()
     cleanUp = []
-    readAloud = false
     revealed = 0
   }
 
   const heard = () => {
     offered?.remove()
-    if (session.step.type === 'check') readAloud = givesPrompt(aloudOf(session.item))
+    if (session.step.type !== 'check' || !givesPrompt(aloudOf(session.item))) return
+    session.markReadAloud()
+    onProgress?.()
   }
 
   /** What there is to hear on a step: what the page shows now, and nothing it still hides. */
@@ -190,9 +187,9 @@ export function createLessonView(options: LessonViewOptions): LessonView {
   const offer = (): HTMLElement | undefined => {
     offered = undefined
     const { step } = session
-    if (narrate || isOffered || !readingOffer || step.type !== 'check' || session.check.settled)
-      return undefined
-    const { item } = session
+    if (narrate || session.noOffers || !readingOffer || step.type !== 'check') return undefined
+    const { item, check } = session
+    if (check.settled || check.readAloud) return undefined
     if (!givesPrompt(aloudOf(item)) || !narrator.can(narrationOf(step)) || !readingOffer.fits(item.skills))
       return undefined
     const then = (go: () => void) => () => {
@@ -206,7 +203,10 @@ export function createLessonView(options: LessonViewOptions): LessonView {
         readingOffer.always()
         hear()
       }),
-      never: then(() => (isOffered = true)),
+      never: then(() => {
+        session.noOffers = true
+        onProgress?.()
+      }),
     }))
   }
   const autoRead = () => {
@@ -415,7 +415,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
 
     const tryIt = () => {
       offered?.remove()
-      const result = session.tryAnswer({ readAloud })
+      const result = session.tryAnswer()
       if (!result) return
       narrator.stop()
       const { response } = session.check

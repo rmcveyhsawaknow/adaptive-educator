@@ -127,8 +127,6 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
   let listen: ReturnType<Narrator['button']> | undefined
   /** On a break, or at a question that could not be shown. The clock stands still. */
   let resting = false
-  /** The learner answered the offer to read aloud, for this assessment. */
-  let isOffered = false
   let isAlways = false
   const narrate = () => isAlways || !!options.narrate?.()
   let closed = false
@@ -255,7 +253,7 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
     if (hasReader() && givesPrompt(level)) session.markReadAloud()
     if (
       readingOffer &&
-      !(isOffered || narrate() || hasReader() || session.answer.readAloud) &&
+      !(session.noOffers || narrate() || hasReader() || session.answer.readAloud) &&
       givesPrompt(level) &&
       narrator?.can({ sound }) &&
       readingOffer.fits(item.skills)
@@ -271,7 +269,10 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
           readingOffer.always()
           hear()
         }),
-        never: then(() => (isOffered = true)),
+        never: then(() => {
+          session.noOffers = true
+          onProgress?.()
+        }),
       })
     }
     const { delivery } = assessment

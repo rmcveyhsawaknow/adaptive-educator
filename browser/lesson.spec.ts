@@ -526,6 +526,28 @@ const toCheck = async (page: Page) => {
   return offer
 }
 
+/** The place on the open step is on the device. */
+const saved = async (page: Page) => {
+  const step = await page.evaluate(() => {
+    const words = document.querySelector('.lesson')!.textContent!.match(/Step (\d+) of/)!
+    return Number(words[1])
+  })
+  await expect
+    .poll(() =>
+      page.evaluate(async () => {
+        const path = '/src/app/storage/store.ts'
+        const { openStore } = await import(/* @vite-ignore */ path)
+        const store = await openStore()
+        const { id } = await store.activeProfile()
+        const [{ state, course, activity }] = await store.bookmarks(id)
+        store.close()
+        const lesson = await (await fetch(`/content/courses/${course}/lessons/${activity}.json`)).json()
+        return lesson.steps.findIndex((one: { id: string }) => one.id === state.step) + 1
+      }),
+    )
+    .toBe(step)
+}
+
 test('a weak reader is asked whether to hear a check, and can ask for it always', async ({ page }) => {
   await disableWebGL(page)
   await withVoices(page)
@@ -555,5 +577,31 @@ test('a no to hearing a check counts for the lesson, and other learners are not 
   await page.getByRole('button', { name: 'Next', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Check my answer' })).toBeVisible()
   await expect(offer).toHaveCount(0)
+  await saved(page)
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Check my answer' })).toBeVisible()
+  await expect(offer).toHaveCount(0)
   expect(await spoken(page)).toEqual([])
+})
+
+test('a check that was heard stays heard, and is not offered again', async ({ page }) => {
+  await disableWebGL(page)
+  await withVoices(page)
+  await withWeakReader(page)
+  const offer = await toCheck(page)
+  await offer.getByRole('button', { name: 'Yes' }).click()
+  await expect.poll(async () => (await spoken(page)).length).toBe(1)
+  await expect(title(page)).toBeFocused()
+  await page.locator('.lesson-actions').getByRole('button', { name: 'Back' }).click()
+  await page.getByRole('button', { name: 'Next', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Check my answer' })).toBeVisible()
+  await expect(offer).toHaveCount(0)
+})
+
+test('an assessment opens while the engine is still loading', async ({ page }) => {
+  await disableWebGL(page)
+  await withWeakReader(page)
+  await page.route('**/content/skills/**', () => {}) // never answers
+  await page.goto(`${DEV_URL}/#course=sample-fractions&assessment=unit-check`)
+  await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible()
 })

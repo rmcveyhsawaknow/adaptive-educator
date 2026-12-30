@@ -387,8 +387,10 @@ export const bookmarkSchema = z.strictObject({
           settled: z.boolean(),
           help: z.optional(z.enum(['example', 'review'])),
           review: z.optional(id),
+          readAloud: z.optional(z.boolean()),
         }),
       ),
+      noOffers: z.optional(z.boolean()),
       run: z.optional(z.strictObject({ misses: count, streak: count })),
     }),
     z.strictObject({
@@ -407,6 +409,7 @@ export const bookmarkSchema = z.strictObject({
           readAloud: z.boolean(),
         }),
       ),
+      noOffers: z.optional(z.boolean()),
       done: z.boolean(),
     }),
   ]),

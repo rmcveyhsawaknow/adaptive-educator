@@ -36,6 +36,8 @@ export interface SessionState {
   shown: string[]
   position: number
   answers: Record<string, Answer>
+  /** The learner does not want to be asked about hearing the questions. */
+  noOffers?: boolean
   /** The assessment is over. A finished state is never carried on, so nothing is recorded twice. */
   done: boolean
 }
@@ -111,6 +113,7 @@ export class AssessmentSession {
   readonly items: readonly Item[]
   /** Whether this carries on from a saved state. */
   readonly resumed: boolean
+  noOffers: boolean
   readonly #options: SessionOptions
   readonly #shown: Item[]
   readonly #answers: Map<string, Answer>
@@ -139,6 +142,7 @@ export class AssessmentSession {
     this.#answers = new Map()
     this.#position = 0
     this.resumed = !!state && this.#restore(state)
+    this.noOffers = this.resumed && !!state?.noOffers
     if (state && this.resumed) this.seed = state.seed
     else if (this.#adaptive && !this.#extend())
       throw new Error(`${assessment.id} has no item to start with`)
@@ -322,6 +326,7 @@ export class AssessmentSession {
       shown: this.#shown.map((item) => item.id),
       position: this.#position,
       answers: Object.fromEntries(this.#answers),
+      ...(this.noOffers && { noOffers: true }),
       done: !!this.#result,
     })
   }

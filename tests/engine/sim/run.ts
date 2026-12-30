@@ -170,6 +170,8 @@ export function simulate(traits: LearnerTraits, seed: number, weeks: number, opt
         longestGap = Math.max(longestGap, gap)
         if (track === 'stretch' && skill.grade > traits.grade) above++
         engine.begin(track)
+        /** A no lasts until the end of the activity. */
+        let declined = false
         for (let i = 0; i < ITEMS_PER_ACTIVITY; i++) {
           let item: Item
           if (options.itemsPerCheck) {
@@ -183,10 +185,11 @@ export function simulate(traits: LearnerTraits, seed: number, weeks: number, opt
           } else item = make(skill, (guess) => engine.itemLevel(skill.id, guess))
           if (options.offers && item.needsReading) {
             if (hearsAll) item.needsReading = false
-            else if (engine.offersReading(item)) {
+            else if (!declined && engine.offersReading(item)) {
               offered++
               hearsAll = rng.chance(options.offers.always)
-              item.needsReading = !hearsAll && !rng.chance(options.offers.once)
+              declined = !hearsAll && !rng.chance(options.offers.once)
+              item.needsReading = declined
             }
           }
           items++
