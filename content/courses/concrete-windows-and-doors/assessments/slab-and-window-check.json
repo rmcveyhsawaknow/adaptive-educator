@@ -555,7 +555,7 @@
       "difficulty": 1.7,
       "points": 10,
       "sources": ["steel", "volume", "cement", "curing", "window", "flash", "dig-walls", "dig-rules"],
-      "goal": "*First the trenches:* There are two, A and B. A trained person has looked at both today. Look at them from outside. One has all that a crew needs. The other one must stay closed for everybody. Close off this one *before* you do anything else, and leave the good one open.\n\n*The slab:* It is 12 feet long, 10 feet wide and 5 inches thick. Get the ground ready. Set the thickness, the height of the steel and the order. Add a tenth, and round up to a quarter yard. *Protect your hands and eyes before you pour.* Then do what new concrete needs for the next days.\n\n*The window:* The tape on the sill is on already. Seal the window, make it level by raising the low side only, make both diagonals the same, and tape it.\n\nIf you leave the wrong trench open, or pour without protection, you do not pass.",
+      "goal": "*First the trenches:* There are two, A and B. A trained person has looked at both today. Look at them from outside. One has all that a crew needs. The other one must stay closed for everybody. Close off this one *before* you do anything else, and leave the good one open.\n\n*The slab:* It is 12 feet long, 10 feet wide and 5 inches thick. Get the ground ready. Set the thickness, the height of the steel and the order. Add a tenth, and round up to a quarter yard. *Protect your hands and eyes before you pour.* Then do what new concrete needs for the next days.\n\n*The window:* The tape on the sill is on already. Seal the window, make it level by raising the low side only, make both diagonals the same, and tape it. At the very end, look over the window once more.\n\nIf you leave the wrong trench open, or pour without protection, you do not pass.",
       "materials": [
         {
           "id": "trench-a",
@@ -844,7 +844,7 @@
               "check": {
                 "type": "done"
               },
-              "feedback": "At the end, it has to be level and square.",
+              "feedback": "At the end, it has to be level and square, and somebody has to look after the last change.",
               "given": [
                 {
                   "target": "window",
@@ -866,7 +866,9 @@
                   },
                   "feedback": "The diagonals are not the same."
                 }
-              ]
+              ],
+              "stays": true,
+              "until": ["window"]
             }
           ]
         }
