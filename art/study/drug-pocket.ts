@@ -263,7 +263,7 @@ export function build(tier: Tier): StudySource {
   for (const turn of [-PI / 2 - 1.05, -PI / 2, -PI / 2 + 1.05]) {
     // A ring with five corners, one of them at the zinc
     const [cx, cy] = [ZINC[0] + 8 * cos(turn), ZINC[1] + 8 * sin(turn)]
-    const corner = (k: number): Place => [cx + 3.1 * cos(turn + PI + (k * 2 * PI) / 5), cy + 3.1 * sin(turn + PI + (k * 2 * PI) / 5), -1] // prettier-ignore
+    const corner = (k: number): Place => [cx + 3.1 * cos(turn + PI + (k * 2 * PI) / 5), cy + 3.1 * sin(turn + PI + (k * 2 * PI) / 5), 0] // prettier-ignore
     for (let k = 0; k < 5; k++) {
       holders(limb([m(corner(k)), m(corner(k + 1))], 0.75 * MM, by(5, 8, 14)), 'ceramic', COLORS.holder, {
         smooth: true,
@@ -272,7 +272,7 @@ export function build(tier: Tier): StudySource {
     }
     const to = corner(2.5)
     holders(
-      limb([m(to), m([to[0] + 4 * cos(turn), to[1] + 4 * sin(turn), -1.6])], 0.75 * MM, by(5, 8, 14)),
+      limb([m(to), m([to[0] + 4 * cos(turn), to[1] + 4 * sin(turn), -0.6])], 0.75 * MM, by(5, 8, 14)),
       'ceramic',
       COLORS.holder,
       { smooth: true },
