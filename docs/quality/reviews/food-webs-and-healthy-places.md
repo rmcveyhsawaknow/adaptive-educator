@@ -1,8 +1,8 @@
 # Review of Food webs and healthy places
 
 - Verdict: passed
-- Fingerprint: 42ef7bce86142fe0
-- Reviewed: 2026-12-29
+- Fingerprint: fb77e581c4311d55
+- Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -42,3 +42,4 @@
 ## Later changes
 
 - 2026-12-29, [#1237](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1237), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1226](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226). The first review missed a wrong sentence: about 80 percent of the energy that plants catch does not fall to the ground, because the trees use up about half themselves. The lesson and the check now say this rightly. The cited paper gives 645 of 1,230 grams of carbon for the trees' own use, and less than 2 percent of the new growth for animals that eat it alive. One pair of cards in the lab and one feedback are clearer, too. The whole course was played again in 3D and flat.
+- 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. In the goal of the task of the check, “press Check” is gone, because a task has no such button. The goal still names everything that the task asks for. Nothing else has changed.

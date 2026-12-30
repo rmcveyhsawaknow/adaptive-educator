@@ -11,7 +11,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["practical.tools.gears-mechanisms", "math.ratios.ratio-language"],
   "difficulty": 0.95,
-  "goal": "Three people need gears from you. First, look into the winch on its stand: cut it open, find the step in which the crate stays up, and look closely at the part that blocks the wheel. Then work with the two gear sets. The first one is for orders 1 and 2, and the second one is for order 3. You choose the teeth and the turns of the crank, which sits on the *left* gear. Each set shows what its right gear does. *Before each test, look closely at the gears: is anything between the teeth?*\n\n*Orders:*\n1. **Hoist for engines.** For every 6 turns of the crank, the right gear turns *once*. The left gear has 8 teeth.\n2. **The same hoist, new place.** Now the right gear must turn the *same* way as the crank. The turns stay the same.\n3. **Fan for a forge.** For every turn of the crank, the right gear turns *5 times*. The right gear has 8 teeth. Here, the right gear must turn the *opposite* way. Test it with 2 turns of the crank.",
+  "goal": "Three people need gears from you. First, look into the winch on its stand: cut it open, find the step in which the crate stays up, and look closely at the part that blocks the wheel. Then work with the two gear sets. The first one is for orders 1 and 2, and the second one is for order 3. Leave the first set as it is after order 2. You choose the teeth and the turns of the crank, which sits on the *left* gear. Each set shows what its right gear does. *Before each test, look closely at the gears: is anything between the teeth?*\n\n*Orders:*\n1. **Hoist for engines.** For every 6 turns of the crank, the right gear turns *once*. The left gear has 8 teeth.\n2. **The same hoist, new place.** Now the right gear must turn the *same* way as the crank. The turns stay the same.\n3. **Fan for a forge.** For every turn of the crank, the right gear turns *5 times*. The right gear has 8 teeth. Here, the right gear must turn the *opposite* way. Test it with 2 turns of the crank.",
   "materials": [
     {
       "id": "winch",
@@ -92,7 +92,8 @@
             "value": 8
           },
           "hint": "Read order 1 again.",
-          "feedback": "Order 1 names the teeth of the left gear."
+          "feedback": "Order 1 names the teeth of the left gear.",
+          "stays": true
         },
         {
           "id": "hoist-right",
@@ -105,7 +106,8 @@
             "value": 48
           },
           "hint": "In 6 turns, the left gear pushes 6 × 8 teeth.",
-          "feedback": "How many teeth does the left gear push in 6 turns?"
+          "feedback": "How many teeth does the left gear push in 6 turns?",
+          "stays": true
         },
         {
           "id": "look-clear",
@@ -197,7 +199,8 @@
             "value": "one"
           },
           "hint": "What did the gear in the middle do in the lesson?",
-          "feedback": "Two gears that touch turn in opposite directions. What can go between them?"
+          "feedback": "Two gears that touch turn in opposite directions. What can go between them?",
+          "stays": true
         },
         {
           "id": "same-check",
@@ -257,7 +260,7 @@
       "steps": [
         {
           "id": "fan-right",
-          "instruction": "Give the right gear the teeth that the order names.",
+          "instruction": "Go to the second gear set. Give its right gear the teeth that the order names.",
           "action": "set",
           "target": "fan-gears",
           "check": {
@@ -270,7 +273,7 @@
         },
         {
           "id": "fan-left",
-          "instruction": "Choose the teeth of the left gear.",
+          "instruction": "Choose the teeth of the left gear of the second set.",
           "action": "set",
           "target": "fan-gears",
           "check": {

@@ -1,7 +1,7 @@
 # Review of Reactions and energy
 
 - Verdict: passed
-- Fingerprint: 9121014ca8ee76e2
+- Fingerprint: e8d31f4e11782c7e
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -34,3 +34,7 @@ The first verdict is in this [comment](https://github.com/rmcveyhsawaknow/adapti
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No chemistry teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. The shares of ammonia are now given by weight, as the text says, and no longer as shares of molecules. The new shares were worked out again from the shares of molecules (17 for ammonia, 8.5 on average for the mixture of nitrogen and hydrogen), and from the equilibrium constant without the correction for real gases. They lie within about 3 percentage points of the rounded numbers up to 200 atmospheres. At 300 atmospheres, where that correction is large, the simple formula gives 47% and the course 54%. The tons for all five temperatures were multiplied again: 270, 288, 294, 288 and 270, so 450 °C is best. In the lab `more-ammonia`, the two cards for the larger share go in any order. The lesson `design-the-plant`, the lab, the check and its task were played again in 3D and in flat view.

@@ -1,7 +1,7 @@
 # Review of United States history: beginnings to Reconstruction
 
 - Verdict: passed
-- Fingerprint: 512bd3a947734588
+- Fingerprint: ab73e20be61c70d8
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -39,3 +39,4 @@ The first verdict is in this [comment](https://github.com/rmcveyhsawaknow/adapti
 ## Later changes
 
 - 2026-12-30, the corrections of [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371). A worked example went further than its find, and the law of 1830 is now quoted from its own title. The new source was opened. The changed lessons and the test were played again in 3D and in flat view.
+- 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. In the lesson `what-land-is-worth`, the sample answer no longer says that the Six Nations asked for a better price and knew that something was lost for good. It says that the price was too low for them, and that no price lasts as long as land. That agrees with the speech of 1742 in the lesson. The goal of the task no longer says “press Check”, because a task has no such button. The lesson was played again in 3D and in flat view.

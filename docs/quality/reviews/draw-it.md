@@ -1,7 +1,7 @@
 # Review of Draw it so others can build it
 
 - Verdict: passed
-- Fingerprint: 211b2899428ac2f7
+- Fingerprint: 73b27d8326077697
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -37,3 +37,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29: points of [#1165](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1165) were fixed. In the lab `draw-a-door-wedge` and the task `check-draw`, a look at a drawing now ends when a corner is moved. A corner was moved after the last look, in the front and the top view and in the task. Each time it was noticed, the lab named the corner, and after it was put back and looked at again the lab ended. The summary of the check gives the right number of questions. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser.
 - 2026-12-29, [#962](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/962), rechecked by the Quality team, not the author: the lesson on three views names the button that looks from higher up, and the glass box is tilted more. The lesson was played in 3D and flat, and its pictures were looked at. Nothing else changed.
 - 2026-12-30, [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371), rechecked by the Quality team, not the author. In the lab `draw-a-door-wedge`, finding the right chart for the sizes is part of the task now. The lab was played again in 3D and in flat view.
+- 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. Each of the two tasks of the check now counts one point instead of three, so a wrong task no longer outweighs three questions. The two floors went down with it, and still ask for one right answer in each part. The check and its task were played again in 3D and in flat view.

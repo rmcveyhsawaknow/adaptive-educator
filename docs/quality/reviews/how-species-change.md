@@ -1,7 +1,7 @@
 # Review of How species change
 
 - Verdict: passed
-- Fingerprint: de18df6fdb9e1b58
+- Fingerprint: ccb603204d831945
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -35,3 +35,4 @@ The definition of species, the two meanings of "group" and a coin game that took
 ## Later changes
 
 - 2026-12-30, the corrections of [#1360](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1360). One lesson says three plans, as the text shows. The test now needs more than the task alone on the four facts, and the floor was worked out again. The lesson and the test were played again in 3D and in flat view.
+- 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. In the goal of the task of the check, “press Check” is gone, because a task has no such button. The goal still names everything that the task asks for. Nothing else has changed.

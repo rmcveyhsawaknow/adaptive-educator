@@ -10,7 +10,7 @@
       "id": "load",
       "title": "Working out the load",
       "domains": ["practical.building-power.load-calculation"],
-      "floor": 0.3
+      "floor": 0.4
     },
     {
       "id": "protection",
@@ -1032,6 +1032,14 @@
             "before": "t-dead"
           },
           "sources": ["fluke-isolation"]
+        },
+        {
+          "id": "no-lock-test",
+          "name": "Testing the board without your lock on the breaker",
+          "severity": "caution",
+          "teaching": "A zero counts only while the breaker is locked. Without your lock, someone can switch it on right after your test. Lock it first, and then test.",
+          "rule": { "type": "require-before", "step": "t-lock-two", "before": "t-dead-two" },
+          "sources": ["cfr-333"]
         },
         {
           "id": "no-lock-first-1",
