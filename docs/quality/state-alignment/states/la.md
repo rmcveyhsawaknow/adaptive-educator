@@ -6,22 +6,22 @@ Department of education: [Louisiana Department of Education](https://doe.louisia
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 178 published courses. "With all courses" counts the 178 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 25 + 54 of 87   | 25 + 54 of 87    |
 | Math           | 3-5    | 57 + 61 of 129  | 57 + 61 of 129   |
-| Math           | 6-8    | 70 + 56 of 126  | 73 + 53 of 126   |
-| Math           | 9-12   | 24 + 64 of 159  | 52 + 90 of 159   |
+| Math           | 6-8    | 73 + 53 of 126  | 73 + 53 of 126   |
+| Math           | 9-12   | 52 + 90 of 159  | 52 + 90 of 159   |
 | English        | K-2    | 40 + 90 of 225  | 40 + 90 of 225   |
 | English        | 3-5    | 56 + 167 of 262 | 56 + 167 of 262  |
 | English        | 6-8    | 80 + 94 of 272  | 80 + 94 of 272   |
-| English        | 9-12   | 45 + 73 of 228  | 45 + 73 of 228   |
+| English        | 9-12   | 42 + 61 of 228  | 42 + 61 of 228   |
 | Science        | K-2    | 6 + 20 of 33    | 6 + 20 of 33     |
 | Science        | 3-5    | 19 + 24 of 44   | 19 + 24 of 44    |
 | Science        | 6-8    | 23 + 35 of 58   | 23 + 35 of 58    |
-| Science        | 9-12   | 19 + 36 of 73   | 19 + 36 of 73    |
+| Science        | 9-12   | 16 + 38 of 73   | 16 + 38 of 73    |
 | Social studies | K-2    | 8 + 37 of 85    | 8 + 37 of 85     |
 | Social studies | 3-5    | 4 + 24 of 64    | 4 + 24 of 64     |
 | Social studies | 6-8    | 3 + 26 of 46    | 3 + 26 of 46     |

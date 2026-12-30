@@ -6,22 +6,22 @@ Department of education: [Iowa Department of Education](https://educate.iowa.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 178 published courses. "With all courses" counts the 178 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 23 + 55 of 91   | 23 + 55 of 91    |
 | Math           | 3-5    | 58 + 56 of 114  | 58 + 56 of 114   |
-| Math           | 6-8    | 64 + 57 of 123  | 67 + 54 of 123   |
-| Math           | 9-12   | 34 + 83 of 284  | 65 + 116 of 284  |
+| Math           | 6-8    | 67 + 54 of 123  | 67 + 54 of 123   |
+| Math           | 9-12   | 65 + 116 of 284 | 65 + 116 of 284  |
 | English        | K-2    | 31 + 87 of 242  | 31 + 87 of 242   |
 | English        | 3-5    | 55 + 161 of 267 | 55 + 161 of 267  |
 | English        | 6-8    | 70 + 102 of 289 | 70 + 102 of 289  |
-| English        | 9-12   | 48 + 72 of 232  | 48 + 72 of 232   |
+| English        | 9-12   | 43 + 61 of 232  | 43 + 61 of 232   |
 | Science        | K-2    | 7 + 21 of 39    | 7 + 21 of 39     |
 | Science        | 3-5    | 25 + 26 of 51   | 25 + 26 of 51    |
 | Science        | 6-8    | 31 + 36 of 67   | 31 + 36 of 67    |
-| Science        | 9-12   | 18 + 42 of 71   | 18 + 42 of 71    |
+| Science        | 9-12   | 13 + 44 of 71   | 13 + 44 of 71    |
 | Social studies | K-2    | 8 + 31 of 64    | 8 + 31 of 64     |
 | Social studies | 3-5    | 0 + 40 of 71    | 0 + 40 of 71     |
 | Social studies | 6-8    | 3 + 48 of 142   | 3 + 48 of 142    |

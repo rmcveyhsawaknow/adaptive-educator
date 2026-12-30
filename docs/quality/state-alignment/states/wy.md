@@ -6,22 +6,22 @@ Department of education: [Wyoming Department of Education](https://edu.wyoming.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 178 published courses. "With all courses" counts the 178 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 9 + 46 of 78    | 9 + 46 of 78     |
 | Math           | 3-5    | 24 + 51 of 88   | 24 + 51 of 88    |
-| Math           | 6-8    | 32 + 58 of 132  | 33 + 57 of 132   |
-| Math           | 9-12   | 9 + 34 of 60    | 16 + 40 of 60    |
+| Math           | 6-8    | 33 + 57 of 132  | 33 + 57 of 132   |
+| Math           | 9-12   | 16 + 40 of 60   | 16 + 40 of 60    |
 | English        | K-2    | 43 + 90 of 224  | 43 + 90 of 224   |
 | English        | 3-5    | 60 + 164 of 262 | 60 + 164 of 262  |
 | English        | 6-8    | 81 + 93 of 273  | 81 + 93 of 273   |
-| English        | 9-12   | 52 + 66 of 228  | 52 + 66 of 228   |
+| English        | 9-12   | 47 + 56 of 228  | 47 + 56 of 228   |
 | Science        | K-2    | 1 + 8 of 13     | 1 + 8 of 13      |
 | Science        | 3-5    | 8 + 9 of 17     | 8 + 9 of 17      |
 | Science        | 6-8    | 10 + 18 of 28   | 10 + 18 of 28    |
-| Science        | 9-12   | 8 + 17 of 29    | 8 + 17 of 29     |
+| Science        | 9-12   | 7 + 17 of 29    | 7 + 17 of 29     |
 | Social studies | K-2    | 0 + 11 of 20    | 0 + 11 of 20     |
 | Social studies | 3-5    | 0 + 19 of 29    | 0 + 19 of 29     |
 | Social studies | 6-8    | 0 + 26 of 35    | 0 + 26 of 35     |

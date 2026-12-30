@@ -6,22 +6,22 @@ Department of education: [Missouri Department of Elementary and Secondary Educat
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 178 published courses. "With all courses" counts the 178 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 11 + 65 of 96   | 11 + 65 of 96    |
 | Math           | 3-5    | 17 + 91 of 136  | 17 + 91 of 136   |
-| Math           | 6-8    | 22 + 126 of 193 | 23 + 125 of 193  |
-| Math           | 9-12   | 9 + 78 of 142   | 13 + 112 of 142  |
+| Math           | 6-8    | 23 + 125 of 193 | 23 + 125 of 193  |
+| Math           | 9-12   | 13 + 112 of 142 | 13 + 112 of 142  |
 | English        | K-2    | 15 + 74 of 404  | 15 + 74 of 404   |
 | English        | 3-5    | 23 + 154 of 430 | 23 + 154 of 430  |
 | English        | 6-8    | 19 + 68 of 123  | 19 + 68 of 123   |
-| English        | 9-12   | 4 + 46 of 76    | 4 + 46 of 76     |
+| English        | 9-12   | 2 + 46 of 76    | 2 + 46 of 76     |
 | Science        | K-2    | 3 + 19 of 38    | 3 + 19 of 38     |
 | Science        | 3-5    | 14 + 31 of 51   | 14 + 31 of 51    |
 | Science        | 6-8    | 18 + 35 of 54   | 18 + 35 of 54    |
-| Science        | 9-12   | 13 + 44 of 71   | 13 + 44 of 71    |
+| Science        | 9-12   | 10 + 45 of 71   | 10 + 45 of 71    |
 | Social studies | K-2    | 9 + 28 of 98    | 9 + 28 of 98     |
 | Social studies | 3-5    | 4 + 54 of 158   | 4 + 54 of 158    |
 | Social studies | 6-8    | 6 + 47 of 176   | 6 + 47 of 176    |

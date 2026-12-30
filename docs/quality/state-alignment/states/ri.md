@@ -6,22 +6,22 @@ Department of education: [Rhode Island Department of Elementary and Secondary Ed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 178 published courses. "With all courses" counts the 178 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 25 + 51 of 79   | 25 + 51 of 79    |
 | Math           | 3-5    | 61 + 53 of 115  | 61 + 53 of 115   |
-| Math           | 6-8    | 71 + 55 of 135  | 74 + 52 of 135   |
-| Math           | 9-12   | 29 + 74 of 200  | 51 + 108 of 200  |
+| Math           | 6-8    | 74 + 52 of 135  | 74 + 52 of 135   |
+| Math           | 9-12   | 51 + 108 of 200 | 51 + 108 of 200  |
 | English        | K-2    | 37 + 84 of 241  | 37 + 84 of 241   |
 | English        | 3-5    | 48 + 165 of 279 | 48 + 165 of 279  |
 | English        | 6-8    | 52 + 112 of 285 | 52 + 112 of 285  |
-| English        | 9-12   | 48 + 71 of 254  | 48 + 71 of 254   |
+| English        | 9-12   | 43 + 62 of 254  | 43 + 62 of 254   |
 | Science        | K-2    | 7 + 19 of 33    | 7 + 19 of 33     |
 | Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
 | Science        | 6-8    | 28 + 31 of 59   | 28 + 31 of 59    |
-| Science        | 9-12   | 23 + 37 of 71   | 23 + 37 of 71    |
+| Science        | 9-12   | 18 + 39 of 71   | 18 + 39 of 71    |
 | Social studies | K-2    | 0 + 28 of 46    | 0 + 28 of 46     |
 | Social studies | 3-5    | 0 + 22 of 62    | 0 + 22 of 62     |
 | Social studies | 6-8    | 0 + 27 of 52    | 0 + 27 of 52     |

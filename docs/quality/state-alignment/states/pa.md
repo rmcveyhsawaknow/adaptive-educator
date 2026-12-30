@@ -6,22 +6,22 @@ Department of education: [Pennsylvania Department of Education](https://www.pa.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 178 published courses. "With all courses" counts the 178 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 1 + 31 of 32    | 1 + 31 of 32     |
 | Math           | 3-5    | 1 + 37 of 41    | 1 + 37 of 41     |
 | Math           | 6-8    | 2 + 29 of 31    | 2 + 29 of 31     |
-| Math           | 9-12   | 1 + 37 of 47    | 2 + 45 of 47     |
+| Math           | 9-12   | 2 + 45 of 47    | 2 + 45 of 47     |
 | English        | K-2    | 9 + 58 of 164   | 9 + 58 of 164    |
 | English        | 3-5    | 18 + 117 of 168 | 18 + 117 of 168  |
 | English        | 6-8    | 23 + 84 of 162  | 23 + 84 of 162   |
-| English        | 9-12   | 12 + 50 of 108  | 12 + 50 of 108   |
+| English        | 9-12   | 10 + 46 of 108  | 10 + 46 of 108   |
 | Science        | K-2    | 6 + 20 of 65    | 6 + 20 of 65     |
 | Science        | 3-5    | 18 + 27 of 84   | 18 + 27 of 84    |
 | Science        | 6-8    | 26 + 33 of 121  | 26 + 33 of 121   |
-| Science        | 9-12   | 20 + 40 of 157  | 20 + 40 of 157   |
+| Science        | 9-12   | 15 + 42 of 157  | 15 + 42 of 157   |
 | Social studies | K-2    | 10 + 25 of 222  | 10 + 25 of 222   |
 | Social studies | 3-5    | 3 + 51 of 222   | 3 + 51 of 222    |
 | Social studies | 6-8    | 6 + 57 of 252   | 6 + 57 of 252    |

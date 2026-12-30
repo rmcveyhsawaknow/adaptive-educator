@@ -1,8 +1,8 @@
 # Review of Under the car: steer, roll and read the codes
 
 - Verdict: passed
-- Fingerprint: ac2906c0b6aa3d88
-- Reviewed: 2026-12-29
+- Fingerprint: 2a9974296cf282e0
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1112#issuecomment-8193802024
 
@@ -22,7 +22,9 @@
 
 ## Found and fixed
 
-Nothing had to be corrected. The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1112#issuecomment-8195581184).
+Nothing had to be corrected in the first review. The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1112#issuecomment-8195581184).
+
+The checks took the wrong steps of the large model, one too low. The first review missed it ([#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340)). The author corrected it in [#1347](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1347). The lab, the test and the tasks [were played again](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1112#issuecomment-8214733076). No safety sentence changed, so the sign-off still covers the course.
 
 ## Not checked
 

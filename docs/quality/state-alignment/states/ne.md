@@ -6,22 +6,22 @@ Department of education: [Nebraska Department of Education](https://www.educatio
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 178 published courses. "With all courses" counts the 178 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 14 + 50 of 118  | 14 + 50 of 118   |
 | Math           | 3-5    | 21 + 57 of 115  | 21 + 57 of 115   |
-| Math           | 6-8    | 33 + 49 of 126  | 36 + 46 of 126   |
-| Math           | 9-12   | 4 + 52 of 141   | 7 + 67 of 141    |
+| Math           | 6-8    | 36 + 46 of 126  | 36 + 46 of 126   |
+| Math           | 9-12   | 7 + 67 of 141   | 7 + 67 of 141    |
 | English        | K-2    | 8 + 74 of 264   | 8 + 74 of 264    |
 | English        | 3-5    | 22 + 119 of 233 | 22 + 119 of 233  |
 | English        | 6-8    | 31 + 89 of 215  | 31 + 89 of 215   |
-| English        | 9-12   | 13 + 56 of 139  | 13 + 56 of 139   |
+| English        | 9-12   | 10 + 48 of 139  | 10 + 48 of 139   |
 | Science        | K-2    | 6 + 20 of 42    | 6 + 20 of 42     |
 | Science        | 3-5    | 21 + 24 of 58   | 21 + 24 of 58    |
 | Science        | 6-8    | 22 + 36 of 77   | 22 + 36 of 77    |
-| Science        | 9-12   | 24 + 62 of 225  | 24 + 62 of 225   |
+| Science        | 9-12   | 15 + 67 of 225  | 15 + 67 of 225   |
 | Social studies | K-2    | 12 + 30 of 142  | 12 + 30 of 142   |
 | Social studies | 3-5    | 3 + 64 of 164   | 3 + 64 of 164    |
 | Social studies | 6-8    | 8 + 44 of 145   | 8 + 44 of 145    |
