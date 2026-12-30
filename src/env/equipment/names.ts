@@ -25,8 +25,10 @@ function calledCard(name: string): string {
  * How a room calls one thing that a lab brings. The words on a card stand in quotation marks, as in: The card
  * “Monday: rain” is on the tray. `piece` is its number when there are several of them.
  */
-export function pieceName(name: string, equipment: string, piece?: number): string {
-  const called = CARDS.has(equipment) ? calledCard(name) : name
+export function pieceName(name: string, equipment: string, piece?: number, isBlock = false): string {
+  const paper = CARDS.has(equipment) ? calledCard(name) : name
+  // A wooden block with a word is no card.
+  const called = isBlock ? paper.replace(/^card (?=“)/, 'block ') : paper
   if (piece === undefined) return called
   // "Rod of 10 4" and "nickel, $0.05 1" would sound like other numbers.
   return /\d/.test(name) ? `${called}, piece ${piece}` : `${called} ${piece}`

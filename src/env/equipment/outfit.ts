@@ -73,7 +73,7 @@ export function outfit(plan: OutfitPlan): World {
   /** Each piece is a thing of its own. The first keeps the id of the material. */
   const open = materials.flatMap(({ id, name, equipment, quantity = 1, values }) =>
     Array.from({ length: quantity }, (_, i) => {
-      const called = pieceName(name, equipment, quantity > 1 ? i + 1 : undefined)
+      const called = pieceName(name, equipment, quantity > 1 ? i + 1 : undefined, Boolean(values?.block))
       if (i === 0) return { id, equipment, label: name, material: id, values, name: called }
       let own = `${id}-${i + 1}`
       while (taken.has(own)) own = `${own}-more`
