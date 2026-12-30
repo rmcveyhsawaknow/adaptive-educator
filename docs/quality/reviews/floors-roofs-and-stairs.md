@@ -1,10 +1,10 @@
 # Review of Floors, roofs and stairs
 
 - Verdict: passed
-- Fingerprint: 963d144caa5b7097
+- Fingerprint: a722141587f7d552
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1109#issuecomment-8193797765
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465#issuecomment-8237050266
 
 ## Points
 
@@ -31,3 +31,7 @@ The drawings of the two houses disagreed, and a step height that left the last s
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No carpenter has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. New required questions on the rule of Pythagoras and on the cut at the ridge, worked out again. The goal says that one joist is missing. This review asked for the words that nobody walks on this floor until then, and they are in. Points and floors were counted again: the task with the model cannot fill the part of its skill alone. The owner approved the changed safety sentences on 2026-12-30 at 22:45 UTC (https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465#issuecomment-8237050266). The rest of the list stands as signed before (https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1109#issuecomment-8193797765). Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

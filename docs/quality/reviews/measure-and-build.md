@@ -1,10 +1,10 @@
 # Review of Measurement and hand tools
 
 - Verdict: passed
-- Fingerprint: 23f0d2b44b1095b7
-- Reviewed: 2026-12-29
+- Fingerprint: b59db68c4d5c649c
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/53#issuecomment-8223882956
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465#issuecomment-8237050266
 
 ## Points
 
@@ -52,3 +52,4 @@
 - 2026-12-29: the edits for [#1294](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1294) and [#962](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/962) came together in one merge. The merged files were compared with both sides: they hold exactly both sets of edits, which touch different places. `nail-a-joint` was played again, the right way and with the hammer on the side board, and both give all steps. The new alarm of [#1294](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1294) still needs the sign-off of the owner. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author, in code and not in a browser.
 - 2026-12-30: small points of [#1407](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1407) were fixed. In the lab `build-a-box`, the hammer on side 1 is stopped with an alarm that says which board the vise holds and which one takes the hammer. It does not stop the lab from ending. Played: the right way, and the hammer on side 1 with the vise empty, at the last joints, and to tap the corner. Each time the alarm is true, and the lab can be finished and passed. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, not in a browser. What stops a learner has changed, so the owner has to sign it.
 - 2026-12-30: points of [#1416](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1416) were fixed. In the lab `build-a-box` and the task `nail-a-joint`, the alarm about the hammer on the side board now says that you do hit the nails there on a real box, and why this bench is different. Played: the hammer on the side board and then the right way, in both, and at the last joints of the lab. The words are true, the lab ends, and the task gives all steps. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, not in a browser. The cited pages were not opened again. A stop or a safety sentence has changed, so the owner has to sign it.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The goal of the task says to draw the line for the nails before taking the hammer. The owner approved the changed safety sentences on 2026-12-30 at 22:45 UTC (https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465#issuecomment-8237050266). The rest of the list stands as signed before (https://github.com/rmcveyhsawaknow/adaptive-educator/issues/53#issuecomment-8223882956). Every change was read. The changed task was played in 3D and in flat view with the keyboard on a desktop.
