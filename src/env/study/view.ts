@@ -145,7 +145,8 @@ export class StudyModelView {
           material.clipShadows = true
           // What fills the shell, such as oil, shows its own color where it is cut. So do clear shells, such as glass
           // and water, because red would hide that one can see through them, and things that glow, such as lava.
-          const plain = shell && !material.transparent && surface !== 'spark'
+          // Where a model has faces of its own at the cut, red would only show as thin lines along its edges.
+          const plain = shell && !cut.faces && !material.transparent && surface !== 'spark'
           const cap = new Mesh(
             child.geometry,
             new MeshBasicMaterial({
