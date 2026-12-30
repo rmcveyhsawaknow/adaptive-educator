@@ -615,7 +615,7 @@
       "difficulty": 2.9,
       "points": 10,
       "sources": ["cfr-333", "cfr-335", "fluke-isolation", "osha-group"],
-      "goal": "A breaker does not stay on. The note about its garage outlet says: *black on brass, white on silver, bare on brass.*\n\nProtect yourself, lock the breaker, and prove the board dead. Connect the outlet, wire it as in the note, tighten the screws, take off your lock, and switch on once. When it trips, make the board safe again and prove it. Correct the wire, tighten the screws, and take off your lock. Switch on, and measure the outlet.\n\nTo pass, keep your safety glasses on. Work on the board only when your lock is on and you have proved it dead, also the second time. At the end, every wire is where it belongs, and the outlet is measured.\n\n“Prove it dead” always means three tests: the test outlet, the board, and the test outlet again. Only this simulated bench lets you build a mistake on purpose. Never do it with real wires.",
+      "goal": "A breaker does not stay on. The note about its garage outlet says: *black on brass, white on silver, bare on brass.*\n\nProtect yourself, lock the breaker, and prove the board dead. Connect the outlet, wire it as in the note, tighten the screws, take off your lock, and switch on once. When it trips, make the board safe again and prove it. Correct the wire, tighten the screws, and take off your lock. Switch on, and measure the outlet.\n\nTo pass, keep your safety glasses on. Work on the board only when your lock is on and you have proved it dead, also the second time. At the end, every wire is where it belongs, and the outlet is measured.\n\n“Prove it dead” always means three tests: the test outlet, the board, and the test outlet again. Once the power is back on, measure only the garage outlet. Only this simulated bench lets you build a mistake on purpose. Never do it with real wires.",
       "materials": [
         {
           "id": "board",
@@ -1051,7 +1051,8 @@
           "rule": {
             "type": "require-before",
             "step": "t-lock",
-            "before": "t-connect"
+            "before": "t-connect",
+            "apart": true
           },
           "sources": ["cfr-333", "osha-group"]
         },

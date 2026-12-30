@@ -1,7 +1,7 @@
 # Review of Weld a square frame
 
 - Verdict: passed
-- Fingerprint: 2484941f635b5713
+- Fingerprint: 1b2db34c6934cb20
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/319#issuecomment-8193456954
@@ -41,3 +41,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29: one text step on how people get into this work was added to the last lesson, for [#1117](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1117). The age, the application, the interview and the test in Oregon are in the source. It says that not every program asks for a diploma, so “most” goes a little beyond it. This can wait. The advice for the interview is our own. Checked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only this step was read, and compared with the rest of the course. Its sources were read on this day through a tool that sums up pages, some from a copy that is a few days old. It was not looked at in a browser. It is no safety sentence, and nothing else has changed, so the sign-off of the owner still holds.
 - 2026-12-29: The step on how people get into this work now says “many programs” in place of “most”, as its source allows. No safety sentence has changed, so the sign-off of the owner still holds. Rechecked by the same [review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only this edit was read.
 - 2026-12-30: small points of [#1407](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1407) were fixed. The explanation of `check-weld-task` now says that corner 1 or corner 3 can come first, as the goal does. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, not in a browser. No safety sentence, goal or stop has changed, so the sign-off of the owner still holds.
+- 2026-12-30: points of [#1416](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1416) were fixed. The step on how people get into this work now says that most programs in Oregon ask for the age of 18, and not all. The page of the Oregon Bureau of Labor and Industries was opened again and says so. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The step was not looked at in a browser. No safety sentence, goal or stop has changed, so the sign-off of the owner still holds.
