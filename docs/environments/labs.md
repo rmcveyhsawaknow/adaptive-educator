@@ -266,11 +266,11 @@ When a card is about a thing that can be seen, use a small model in its place. I
 | `place-gas-tank`    | A gas tank with a hose to a stove                                                                    |
 | `place-stream`      | A stream with a bridge. With `broken` 1, the bridge is broken                                        |
 | `place-clock`       | A large clock on a post                                                                              |
-| `place-road`        | A road with two cars. Children wait at its side                                                      |
+| `place-road`        | A road with two cars, and children beside it                                                         |
 | `place-coins`       | Three high piles of coins                                                                            |
 | `place-mirror`      | A person who looks at a mirror                                                                       |
 | `place-ballot-box`  | A box with a slot for votes                                                                          |
-| `place-bus-bench`   | A bus stop with a sign and a bench. It has no roof                                                   |
+| `place-bus-bench`   | A bus stop with a sign and a bench                                                                   |
 | `place-lots`        | A round drum full of balls in two colors, with a handle                                              |
 | `place-two-cups`    | Two cups that look the same. They stand upside down                                                  |
 | `place-form`        | A form with a line for a name, and a pen                                                             |

@@ -164,7 +164,7 @@ const ABOUT: Record<ThingOf<PropGroup> | PlaceOf<PropGroup>, Equipment['about']>
       ? 'A stream between two banks. The bridge over it is broken in the middle.'
       : 'A stream between two banks, with a whole bridge over it.',
   'place-clock': 'A large clock on a post.',
-  'place-road': 'A road with two cars. Children wait at its side.',
+  'place-road': 'A road with two cars, and children beside it.',
   'place-coins': 'Three high piles of coins.',
   // civic
   'thing-councillor': 'A person with a red folder in front of a high door.',
@@ -179,7 +179,7 @@ const ABOUT: Record<ThingOf<PropGroup> | PlaceOf<PropGroup>, Equipment['about']>
   'thing-high-bridge': 'A bridge high over a road, with an elevator on one side.',
   'place-mirror': 'A person who looks at a mirror.',
   'place-ballot-box': 'A box with a slot for votes.',
-  'place-bus-bench': 'A bus stop with a sign and a bench. It has no roof.',
+  'place-bus-bench': 'A bus stop with a sign and a bench.',
   'place-lots': 'A round drum full of balls in two colors, with a handle.',
   'place-two-cups': 'Two cups that look the same. They stand upside down.',
   'place-form': 'A form with a line for a name, and a pen.',
