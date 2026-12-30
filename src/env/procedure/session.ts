@@ -83,15 +83,18 @@ const kindOf = (name: string) => name.split(/[“":]/)[0]!.trim().split(' ').at(
 /** "Bring it to the lane or to the barrier", "Put it on the right chart". */
 const CHOICE = /\bor (to|on|in|into|leave)\b|\b(to|on|in) (the|its) right \p{L}/iu
 /** Whether the words send the learner to this place: "Put it in the safe", and not "Is it safe?" */
-const leadsTo = (instruction: string, place: string) =>
-  [...instruction.matchAll(/\b(?:to|on|onto|in|into|at) ([^.?!:]+)/giu)].some(([, there = '']) =>
-    ` ${there.toLowerCase().replace(/[^\p{L}\p{N}-]+/gu, ' ')} `.includes(
-      ` ${place
-        .toLowerCase()
-        .replace(/[^\p{L}\p{N}-]+/gu, ' ')
-        .trim()} `,
-    ),
+const leadsTo = (instruction: string, place: string) => {
+  // A name can hold a period or a colon: "Mr. Ito, 2 hours".
+  const text = instruction.replaceAll(place, plain(place))
+  return [...text.matchAll(/\b(?:to|on|onto|in|into|at) ([^.?!:]+)/giu)].some(([, there = '']) =>
+    ` ${plain(there)} `.includes(` ${plain(place)} `),
   )
+}
+const plain = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}-]+/gu, ' ')
+    .trim()
 
 export class ProcedureSession {
   readonly procedure: Procedure

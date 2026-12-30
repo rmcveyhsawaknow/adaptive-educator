@@ -1217,10 +1217,11 @@ describe('steps', () => {
       find: boolean,
       ordered = false,
       says = (target: string, _: string) => `Where does the ${target} go?`,
+      names: Record<string, string> = {},
     ) => {
       const materials = [
         ...['trick', 'dentist', 'spare'].map((id) => ({ id, name: id, equipment: 'card' })),
-        ...['tricks', 'fine'].map((id) => ({ id, name: `Chart ${id}`, equipment: 'chart' })),
+        ...['tricks', 'fine'].map((id) => ({ id, name: names[id] ?? `Chart ${id}`, equipment: 'chart' })),
       ]
       const steps = [
         ['trick', 'tricks'],
@@ -1280,6 +1281,14 @@ describe('steps', () => {
       world.perform('pick-up:dentist')
       session.showMe()
       expect(world.focus === 'fine').toBe(isLed)
+    })
+
+    it('knows a place whose name holds a period', () => {
+      const words = 'Bring it to the dock “Mr. Ito, 2 hours”.'
+      const { world, session } = sorting(false, false, () => words, { fine: 'Dock “Mr. Ito, 2 hours”' })
+      world.perform('pick-up:dentist')
+      session.showMe()
+      expect(world.focus).toBe('fine')
     })
 
     it('says the same for a card that belongs nowhere', () => {
