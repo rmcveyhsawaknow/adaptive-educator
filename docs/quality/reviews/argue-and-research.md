@@ -1,7 +1,7 @@
 # Review of Argue and research
 
 - Verdict: passed
-- Fingerprint: 0e8c12e45e19d3f7
+- Fingerprint: bbc6a5f93bbca20e
 - Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -36,3 +36,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29, [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1041](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1041) and [#1042](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1042). What changed: only the dollar signs in one text, which were read as a formula before. The lesson was played in 3D and flat.
 - 2026-12-29, [#1161](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1161), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1148](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1148). What changed: in the lab, the card for the ending may now be placed at any time. The lab was played in code with all cards in the reverse order and with each wrong card on each chart, and in 3D and flat.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `build-the-case`, cards go to scenes such as a crowd, a river and a finish line. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The lesson says how long the written argument takes. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.
