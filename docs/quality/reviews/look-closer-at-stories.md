@@ -1,8 +1,8 @@
 # Review of A closer look at stories
 
 - Verdict: passed
-- Fingerprint: 76d5a6de65da2ad8
-- Reviewed: 2026-12-29
+- Fingerprint: 5c353cdb6cdb69d2
+- Reviewed: 2026-12-30
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -32,4 +32,4 @@ The first version let the lab end while a wrong line was still marked. That is f
 
 ## Later changes
 
-None.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `sort-two-tales`, cards go to scenes of both tales. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at. A yellow shape that covered the scene was fixed, and the lab was played again.
