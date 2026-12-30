@@ -9,7 +9,6 @@ import { buildBoard, buildMath, isBoard, type Frame } from './board-models'
 import { isMath, MAT } from './math-table'
 import { buildPaper, CARD_SCALE, isPaper, layCards, ON_CHART } from './paper-models'
 import { pack } from './shop'
-import { isPropThing } from './props'
 import { WORK_TABLE } from './order'
 import { lengthOf, stripsOn } from './tabletop'
 import { drawSized, isSized, TABLE, TABLETOP_MODELS, widthOf } from './tabletop-models'
@@ -85,10 +84,9 @@ export function addWorkTable(
     })
   // When there is too much for the table, everything becomes a little smaller.
   let scale = 1
-  /** Cards are larger than the rest, as far as there is room. */
+  /** Cards and the things for scenes are larger than the rest, as far as there is room. */
   let extra = CARD_SCALE
-  const isRead = (equipment?: string) =>
-    equipment === 'card' || equipment === 'letter' || isPropThing(equipment)
+  const isRead = (equipment = '') => /^(card$|letter$|thing-|map-)/.test(equipment)
   const sizeOf = (equipment?: string) => (isRead(equipment) ? Math.min(1, scale * extra) : scale)
   const arrange = () =>
     pack(

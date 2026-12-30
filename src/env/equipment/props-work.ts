@@ -242,6 +242,14 @@ export default build<'work'>({
           .rope(0.5, C.rubber, [-16, 2, 0], [-9, 0.6, 3], [0, 0.6, -2], [8, 1, 2], [14, 3, 0])
         motor(p, 19)
       },
+      moves: (add) =>
+        add(
+          (p) => p.ball(1.1, C.lamplight, 0, 0, 0, { finish: 'glow' }),
+          (part, t) => {
+            part.position.set(-0.15 + t * 0.3, 0.02, Math.sin(t * PI * 2) * 0.02)
+            part.scale.setScalar(Math.max(0.001, Math.sin(Math.min(1, t * 4) * (PI / 2))))
+          },
+        ),
     },
     'place-shaft': {
       ground: C.concrete,
@@ -249,6 +257,14 @@ export default build<'work'>({
         motor(p, -15)
         pump(p, 14).post(0.9, 22, C.steel, 1, -6, 0, LYING).post(1.8, 3, C.brass, 0, 3.5, 0, LYING)
       },
+      moves: (add) =>
+        add(
+          (p) => p.box(3.2, 0.8, 4.2, C.iron, 0, -0.4),
+          (part, t) => {
+            part.position.set(0, 0.05, 0)
+            part.rotation.x = t * PI * 4
+          },
+        ),
     },
     'place-pipe': {
       ground: C.concrete,
@@ -257,6 +273,14 @@ export default build<'work'>({
           .rope(1.3, C.steel, [-17.2, 10, 0], [-15, 12.6, 0], [-8, 12.8, 0], [8, 12.8, 0], [26, 12.8, 0])
           .box(1.4, 12, 2.4, C.iron, 2)
           .box(1.4, 12, 2.4, C.iron, 20),
+      moves: (add) =>
+        add(
+          (p) => p.post([0.9, 1.3], 12, C.sky, 0, -12),
+          (part, t) => {
+            part.position.set(0.258, 0.128, 0)
+            part.scale.set(1, Math.max(0.001, t), 1)
+          },
+        ),
     },
     'place-basket': {
       ground: C.pine,

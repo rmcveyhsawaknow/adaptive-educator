@@ -2,6 +2,7 @@ import { Group, Object3D } from 'three'
 import type { World } from '../interaction/world'
 import { chamferBox, COLOR, Kit, type Finish, type Vec3 } from '../look'
 import type { BoardModel } from './board-models'
+import { CARD_SCALE } from './paper-models'
 import { plate } from './plate'
 import { isPropThing, ON_PLACE, type PlaceOf, type PropGroup, type ThingOf } from './props'
 import { nameFor, sign, SIGN_DEPTH } from './sign'
@@ -69,7 +70,23 @@ interface Place {
   draw: (pen: Pen, values: Record<string, number>) => unknown
   /** How high above the ground the things lie. */
   height?: (values: Record<string, number>) => number
+  /** What happens when something right is put there. Without it, a small lamp lights up. */
+  moves?: (add: Move) => unknown
 }
+/** Adds a part that moves. `act` gets 0 for before and 1 for after. */
+type Move = (draw: (pen: Pen) => unknown, act: (part: Object3D, t: number) => void) => unknown
+/** Lets a part come out of nothing at each of these spots. */
+export const grow =
+  (draw: (pen: Pen) => unknown, ...spots: (readonly [x: number, y: number, z: number])[]) =>
+  (add: Move) => {
+    for (const [x, y, z] of spots)
+      add(draw, (part, t) => {
+        part.position.set(x / 100, y / 100, z / 100)
+        part.scale.setScalar(Math.max(0.001, t))
+      })
+  }
+const lamp = (add: Move) =>
+  grow((p) => p.ball(1.5, COLOR.lamplight, 0, 0, 0, { finish: 'glow' }), [-25.5, 7.6, -7])(add)
 export type Drawings<G extends PropGroup> = {
   things: Record<ThingOf<G>, Thing>
   places: Record<PlaceOf<G>, Place>
@@ -106,12 +123,22 @@ function thing(world: World, id: string, draw: Thing): BoardModel {
   return { object: new Group().add(board, model, face), update() {} }
 }
 
-function place(world: World, id: string, { ground, draw, height }: Place): BoardModel {
+function place(world: World, id: string, { ground, draw, height, moves }: Place): BoardModel {
   const { values = {} } = world.thing(id)
   const slots = Array.from({ length: ON_PLACE }, () => new Object3D())
   const pen = new Pen()
   draw(pen, values)
-  const scene = pen.kit.build()
+  if (!moves) pen.post(0.3, 6, COLOR.iron, -25.5, 0, -7).box(1.6, 0.5, 1.6, COLOR.iron, -25.5, 5.8, -7)
+  const scene = new Group().add(pen.kit.build())
+  const acts: ((t: number) => void)[] = []
+  ;(moves ?? lamp)((draw, act) => {
+    const part = new Pen()
+    draw(part)
+    const object = part.kit.build()
+    scene.add(object)
+    acts.push((t) => act(object, t))
+    act(object, 0)
+  })
   scene.position.set(0, BASE.height, BACK)
   scene.scale.setScalar(SCENE)
   const base = new Kit()
@@ -124,27 +151,41 @@ function place(world: World, id: string, { ground, draw, height }: Place): Board
   // The scene is high, so its sign is at the front.
   board.position.z = BASE.depth / 2 + SIGN_DEPTH / 2 + 0.012
   const floor = BASE.height + ((height?.(values) ?? 0) / 100) * SCENE
+  let [goal, at] = [0, 0]
   let seen: string | undefined
   return {
     object: new Group().add(base, scene, board, ...slots),
     slots,
-    update() {
+    update({ delta, reducedMotion }) {
       const on = world.things.flatMap(({ id: one }) => {
-        const at = world.placeOf(one)
-        return at.at === 'on' && at.id === id ? [at.slot] : []
+        const where = world.placeOf(one)
+        return where.at === 'on' && where.id === id
+          ? [{ slot: where.slot, right: world.belongs(one, id) }]
+          : []
       })
-      const now = on.join()
-      if (now === seen) return
-      seen = now
-      const scale = Math.min(1, 2 / Math.max(1, on.length))
-      for (const [i, slot] of on.entries()) {
-        slots[slot]!.position.set(
-          ((i + 0.5) / on.length - 0.5) * (BASE.width - 0.02),
-          floor + 0.001,
-          FRONT + (floor > 0.03 ? -0.04 : 0),
-        )
-        slots[slot]!.scale.setScalar(scale)
+      const now = JSON.stringify(on)
+      if (now !== seen) {
+        seen = now
+        goal = on.some(({ right }) => right) ? 1 : 0
+        // Cards and things can be up to CARD_SCALE larger than the place they lie on.
+        const scale = on.length > 1 ? 2.15 / CARD_SCALE / on.length : 1
+        for (const [i, { slot, right }] of on.entries()) {
+          // What a lab does not want here lies askew, a little higher, so that it does not cut into its neighbor.
+          const isWrong = right === false
+          slots[slot]!.rotation.y = isWrong ? 0.3 : 0
+          slots[slot]!.position.set(
+            ((i + 0.5) / on.length - 0.5) * (BASE.width - 0.02),
+            floor + (isWrong ? 0.004 : 0.001),
+            FRONT + (floor > 0.03 ? -0.04 : 0),
+          )
+          slots[slot]!.scale.setScalar(scale)
+        }
       }
+      if (at === goal) return
+      if (reducedMotion) at = goal
+      else at = goal > at ? Math.min(1, at + delta / 1.2) : Math.max(0, at - delta / 0.4)
+      // Slow at the start and at the end
+      for (const act of acts) act(at * at * (3 - 2 * at))
     },
   }
 }

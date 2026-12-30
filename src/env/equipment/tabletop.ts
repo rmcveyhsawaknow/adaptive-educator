@@ -6,7 +6,7 @@ import { MATH_TABLE, simulateMath } from './math-table'
 import { WORK_TABLE } from './order'
 import { MUSEUM_TABLE, simulateMuseumTable } from './museum-table'
 import { PROP_TABLE } from './props'
-import { SCENES } from './scenes'
+import { MAP_SCENES, MORE_SCENES, SCENES } from './scenes'
 import { simulateTown, TOWN_TABLE } from './town'
 import { NETWORK, simulateNetwork } from './network'
 import { PROGRAM, simulateProgram } from './program'
@@ -95,6 +95,8 @@ export const TABLETOP = {
   ...TOWN_TABLE,
   ...SCENES,
   ...PROP_TABLE,
+  ...MORE_SCENES,
+  ...MAP_SCENES,
   pencil: { name: 'pencil', about: 'A sharp pencil.', movable: true },
   highlighter: {
     name: 'highlighter',

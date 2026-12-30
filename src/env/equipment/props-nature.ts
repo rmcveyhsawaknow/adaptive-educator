@@ -1,5 +1,5 @@
 import { COLOR, SKIN } from '../look'
-import { build, type Pen } from './prop-models'
+import { build, grow, type Pen } from './prop-models'
 
 // Things and places from woods, water and ice.
 
@@ -232,6 +232,7 @@ export default build<'nature'>({
           .box(15, 9, 1, C.slate, 0, 0, -6)
           .post([0.05, 0.8], 3.4, SNOW, -4, 6, -1.4, { turn: [PI, 0, 0] })
           .post([0.05, 0.7], 2.4, SNOW, 1, 7, -1.4, { turn: [PI, 0, 0] }),
+      moves: grow((p) => p.ball(1.6, C.lamplight, 0, 0, 0, { finish: 'glow' }), [-2, 3, -3]),
     },
     'place-ice-hut': {
       ground: SNOW,
@@ -242,6 +243,7 @@ export default build<'nature'>({
           .box(18, 0.8, 6, SNOW, 0, 8.6, 0.2, { turn: [0.6, 0, 0] })
           .box(3, 5, 0.4, C.walnut, -3, 0.6, 2.1)
           .box(3.4, 2.4, 0.4, C.lamplight, 4, 3, 2.1),
+      moves: grow((p) => p.post(0.2, 9, C.steel).box(5, 2.6, 0.3, C.coral, 2.6, 6.2), [13, 0, -2]),
     },
     'place-hurt-woods': {
       ground: 0x8a7a5a,
@@ -256,6 +258,14 @@ export default build<'nature'>({
         ] as const)
           bareTree(p, x, z, h)
       },
+      moves: grow(
+        (p) => p.ball(3, C.leaf).ball(2, 0x6f9a45, 1.6, -1.6, 1),
+        [-22, 11, -6.6],
+        [-12, 8, -7],
+        [2, 12, -6.8],
+        [13, 9, -7],
+        [23, 11, -6.6],
+      ),
     },
     'place-new-woods': {
       ground: 0x5b4330,
@@ -264,6 +274,7 @@ export default build<'nature'>({
         for (const x of [-22, -14, -6, 2, 10, 18])
           p.post(0.25, 5, C.pine, x, 0, -6.4).box(1.4, 0.8, 0.2, C.coral, x + 0.7, 4, -6.4)
       },
+      moves: grow((p) => fir(p, 0, 0, 8, 2.6), [-19, 0, -5.6], [-8, 0, -5.6], [6, 0, -5.6], [21, 0, -5.6]),
     },
     'place-crate': {
       ground: C.leaf,
@@ -274,6 +285,14 @@ export default build<'nature'>({
           for (const x of [-12, 12]) p.box(0.6, 2.2, 8.4, C.oak, x, y, -2)
         }
       },
+      moves: (add) =>
+        add(
+          (p) => p.box(25, 0.8, 9.6, C.oak),
+          (part, t) => {
+            part.position.set(0, 0.04 + t * 0.05, -0.075 + t * 0.055)
+            part.rotation.x = (1 - t) * -1.4
+          },
+        ),
     },
     'place-den': {
       ground: 0x8a7a5a,
@@ -293,6 +312,13 @@ export default build<'nature'>({
         ] as const)
           p.post(0.35, 4, C.paper, x, -1.4, 3, { turn: [0, turn, PI / 2] })
       },
+      moves: grow(
+        (p) =>
+          p
+            .ball(0.5, C.lamplight, -1, 0, 0, { finish: 'glow' })
+            .ball(0.5, C.lamplight, 1, 0, 0, { finish: 'glow' }),
+        [0, 3.6, 1.2],
+      ),
     },
     'place-tug': {
       ground: C.sandstone,
@@ -304,6 +330,11 @@ export default build<'nature'>({
           .person(C.coral, SKIN[1], -9, 0, 1, 11)
           .person(C.denim, SKIN[3], 9, 0, 1, 11)
           .box(0.8, 2.6, 0.4, C.paper, 0, 2.8),
+      moves: (add) =>
+        add(
+          (p) => p.box(0.8, 2.6, 0.4, C.coral, 0, 2.8, 0.6),
+          (part, t) => void (part.position.x = Math.sin(t * PI * 3) * 0.05),
+        ),
     },
     'place-arch': {
       ground: C.leaf,
@@ -311,6 +342,13 @@ export default build<'nature'>({
         p
           .box(4.4, 14, 5, C.sandstone, -3.6, 0, -2, { turn: [0, 0, -0.45] })
           .box(4.4, 14, 5, C.concrete, 3.6, 0, -2, { turn: [0, 0, 0.45] }),
+      moves: grow(
+        (p) => p.post(0.15, 2.4, C.leaf).ball(0.8, C.lamplight, 0, 2.8),
+        [-14, 0, 0],
+        [-9, 0, 2],
+        [9, 0, 2],
+        [14, 0, 0],
+      ),
     },
     'place-burnt': {
       ground: 0x2e2a28,
@@ -326,6 +364,7 @@ export default build<'nature'>({
         p.rope(0.4, C.concrete, [13, 5, -3], [14, 8, -3], [12.6, 11, -3], [13.8, 14, -3])
         for (let i = 0; i < 9; i++) p.ball(0.7, 0x4a4340, i * 5 - 20, 0.2, 2 + (i % 3), { turn: [i, 0, i] })
       },
+      moves: grow((p) => tuft(p, 0, 0, 3.4, 0x6f9a45), [-20, 0, 0], [-9, 0, 1], [4, 0, 0], [19, 0, 1]),
     },
     'place-valley': {
       ground: 0x8d8570,
@@ -335,6 +374,7 @@ export default build<'nature'>({
         p.box(26 * size, 12 * size, 4, ICE, 0, 0, -5.6).box(22 * size, 3 * size, 5, 0xb5d8e6, 0, 0, -4)
         for (let i = 0; i < 6; i++) p.ball(0.9, C.concrete, i * 4 - 10, 0.4, 3.4, { turn: [i, 0, i] })
       },
+      moves: grow((p) => tuft(p, 0, 0, 3.4, 0x6f9a45), [-9, 0, 3], [-3, 0, 2], [4, 0, 3], [10, 0, 2]),
     },
     'place-dock': {
       ground: 0x6fa6b5,
@@ -345,6 +385,15 @@ export default build<'nature'>({
         for (let i = 0; i < Math.min(4, people); i++)
           p.person(colors[i]!, SKIN[i + 1]!, i * 5 - 6, 3, -3, i > 1 ? 7 : 10)
       },
+      moves: (add) =>
+        add(
+          (p) =>
+            p
+              .box(6, 1.4, 2.8, C.coral, 0, 0.2)
+              .post(0.2, 7, C.walnut, 0, 1.4)
+              .post([0.05, 1.8], 5, C.paper, 0, 2.6),
+          (part, t) => part.position.set(0.24 - t * 0.02, 0, 0.1 - t * 0.1),
+        ),
     },
     'place-buoy': {
       ground: 0x6fa6b5,
@@ -361,6 +410,14 @@ export default build<'nature'>({
         ] as const)
           p.box(5, 0.2, 0.6, C.paper, x, 0, z)
       },
+      moves: (add) =>
+        add(
+          (p) => p.ball(1.6, C.lamplight, 0, 0, 0, { finish: 'glow' }),
+          (part, t) => {
+            part.position.set(0, 0.112, -0.03)
+            part.scale.setScalar(Math.max(0.001, t))
+          },
+        ),
     },
   },
 })

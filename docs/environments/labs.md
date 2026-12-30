@@ -131,16 +131,29 @@ They work in every room but the workshop. The science lab has no strips and no `
 
 ### Scenes to bring things to
 
-A lab with only cards and charts gives the learner little to do and to see, so give the things a place that belongs to the subject. A scene takes up to 6 cards, letters and plants, as a `chart` takes cards, and `place` steps check them the same way. Its sign shows its name.
+A lab with only cards and charts gives the learner little to do and to see, so give the things a place that belongs to the subject. A scene takes up to 6 cards, letters, plants and things, as a `chart` takes cards, and `place` steps check them the same way. Its sign shows its name. For a name such as Chest “From that time”, the sign shows only the words in quotes.
 
-| `equipment`                                                         |                                                                                                     |
-| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `scene-nursery`, `scene-parade`                                     | A bedroom with a cradle, and a street with a drum and flags                                         |
-| `scene-town-hall`, `scene-state-house`, `scene-capitol`             | The buildings of a town, a state and the country                                                    |
-| `scene-stair`                                                       | One stair for each step of an order. `"values": { "step": 1 }` to 4 is its height, from low to high |
-| `land-rainforest`, `land-desert`, `land-grassland`, `land-tundra`   | Bare land without plants                                                                            |
-| `plant-moss`, `plant-cactus`, `plant-tall-grass`, `plant-tall-tree` | Plants. They stand up on the land                                                                   |
-| `letter`                                                            | An envelope. What stands on it is read as on a `card`                                               |
+| `equipment`                                                                                                      |                                                                                                                                                                                                        |
+| ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `scene-nursery`, `scene-parade`                                                                                  | A bedroom with a cradle, and a street with a drum and flags                                                                                                                                            |
+| `scene-town-hall`, `scene-state-house`, `scene-capitol`                                                          | The buildings of a town, a state and the country                                                                                                                                                       |
+| `scene-stair`                                                                                                    | One stair for each step of an order. `"values": { "step": 1 }` to 4 is its height, from low to high                                                                                                    |
+| `land-rainforest`, `land-desert`, `land-grassland`, `land-tundra`                                                | Bare land without plants                                                                                                                                                                               |
+| `plant-moss`, `plant-cactus`, `plant-tall-grass`, `plant-tall-tree`                                              | Plants. They stand up on the land                                                                                                                                                                      |
+| `letter`                                                                                                         | An envelope. What stands on it is read as on a `card`                                                                                                                                                  |
+| `world-quarter`                                                                                                  | A quarter of the world map. `"values": { "west": 1, "south": 0 }` for the one in the north-west                                                                                                        |
+| `map-marker`, `map-ship`                                                                                         | A pin and a ship with a label. `"values": { "latitude": 64, "longitude": -22 }`, south and west below 0. On any quarter they stand as far from the equator and the prime meridian as their numbers say |
+| `land-snow`, `land-lake`                                                                                         | A cold place, and a lake with land around it                                                                                                                                                           |
+| `scene-station`, `scene-market`, `scene-post-box`                                                                | Places for people, goods and news on the move                                                                                                                                                          |
+| `scene-old-town`, `scene-new-town`, `scene-old-and-new`                                                          | Long ago, today, and a bridge that joins both                                                                                                                                                          |
+| `thing-boots`, `thing-sun-clothes`, `thing-mud-house`, `thing-pole-house`, `thing-rowboat`                       | Clothes, homes and a boat for a kind of place                                                                                                                                                          |
+| `thing-family`, `thing-traveler`, `thing-banana-ship`, `thing-shoe-truck`                                        | Who and what is on the move                                                                                                                                                                            |
+| `thing-roman-house`, `thing-tag`, `thing-jump-rope`, `thing-cell-phone`, `thing-first-phone`, `thing-walk-phone` | Life long ago and today                                                                                                                                                                                |
+| `scene-crab-coast`, `scene-crab-danger`, `scene-crab-help`                                                       | Red crabs on a beach, beside a warning sign, and with people who look after them                                                                                                                       |
+| `scene-magnifier`, `scene-old-chest`, `scene-weak-wall`, `scene-writer`, `scene-dominoes`                        | For work with texts: what can be checked, what is old, what does not hold, what somebody thinks, and cause and effect                                                                                  |
+| `scene-nurse`, `scene-social-worker`, `scene-therapist`, `scene-bedside`                                         | People and a bed on a hospital ward                                                                                                                                                                    |
+| `scene-open-door`, `scene-closed-door`                                                                           | What is allowed and what is not                                                                                                                                                                        |
+| `scene-microphone`, `thing-photo`, `thing-recorder`, `thing-poster`                                              | A radio studio, and what could be used there                                                                                                                                                           |
 
 ![Letters at three buildings, and the steps of a law on four stairs](reference/work-table/scenes.webp)
 
@@ -148,6 +161,8 @@ A lab with only cards and charts gives the learner little to do and to see, so g
 - A sign should not give the answer away. The land for a biome shows its ground, and the learner brings what lives there.
 - The description of a thing is what a learner in flat view has instead of the picture. Facts that the task needs belong in the instruction too.
 - The description must stay true after something is placed on the thing. It also holds the facts that only a step names, because the steps are hidden at the level "On my own".
+- A scene reacts to what a `place` step wants there: a train comes in, dominoes fall, or a small lamp lights up. A plant in the wrong place falls over, other things lean, and a card lies askew. This needs nothing in the lab file. Words about right and wrong still belong in `feedback`, for learners in flat view.
+- Things are packed on the table in the order of `materials`, row after row. The four quarters of the world lie as on a map when three markers come after each pair.
 - Say in the goal what a building or a scene stands for, when it stands for more than itself.
 
 ### Small models with words on a plate
@@ -156,6 +171,7 @@ When a card is about a thing that can be seen, use a small model in its place. I
 
 - A model shows the subject, never a reading or an answer. A gauge and a thermometer have their value on the plate.
 - A place can stand for an idea, such as the arch for partners. Say in the goal which place stands for what.
+- A place reacts to what a `place` step wants there: leaves grow on the bare trees, a ball flies into the goal, or a small lamp lights up. What the lab does not want there lies askew. This needs nothing in the lab file.
 - `place-shelf` has `values`: `level` 1 to 3, from low to high. `place-valley` has `far` 1 to 3, for how far the ice has gone back. `place-dock` has `people` 1 to 4.
 
 | `equipment`        | What the learner sees                                                             |

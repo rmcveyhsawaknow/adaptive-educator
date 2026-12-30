@@ -196,6 +196,11 @@ export class ProcedureSession {
     this.#detach()
     this.#world = world
     this.#checks = new StepChecks(world, this.#steps, this.procedure.materials, this.#proofs.lapsed)
+    const homes = new Map<string, Set<string>>()
+    for (const { action, target, also = [], to } of this.#steps)
+      if (action === 'place' && to)
+        for (const one of [target, ...also]) homes.set(one, (homes.get(one) ?? new Set()).add(to))
+    world.expect(homes)
     const removeGuard = world.addGuard(this.#guard)
     const unsubscribe = world.subscribe((outcome) => outcome && this.#follow(outcome))
     this.#detach = () => {

@@ -55,6 +55,45 @@ describe('the small models of the work table', () => {
     expect(world.actionsFor('p-0').some(({ id }) => id === 'receive:p-0')).toBe(false)
   })
 
+  it('react to what a lab wants there, and lay the rest askew', async () => {
+    const world = createWorld({
+      materials: [
+        ...places.map((equipment, i) => ({ id: `p-${i}`, name: `Place “${i}”`, equipment })),
+        { id: 'right', name: 'Right', equipment: things[0]! },
+        { id: 'wrong', name: 'Wrong', equipment: things[1]! },
+      ],
+    })
+    world.expect(new Map([['right', new Set(places.map((_, i) => `p-${i}`))]]))
+    await loadBoards(world)
+    const poses = (model: ReturnType<typeof buildBoard>) =>
+      model.object.children[1]!.children.map(({ matrix }, i, all) => {
+        all[i]!.updateMatrix()
+        return matrix.toArray().join()
+      })
+    for (const [i, equipment] of places.entries()) {
+      const model = buildBoard(world, `p-${i}`, equipment)
+      const after = (id: string) => {
+        world.perform(`pick-up:${id}`)
+        world.perform(`receive:p-${i}`)
+        model.update(still)
+        const at = world.placeOf(id)
+        const turn = model.slots![at.at === 'on' ? at.slot : -1]!.rotation.y
+        const pose = poses(model)
+        world.perform(`pick-up:${id}`)
+        world.perform(`put-back:${id}`)
+        model.update(still)
+        return { turn, pose }
+      }
+      model.update(still)
+      const before = poses(model)
+      expect(after('wrong'), equipment).toEqual({ turn: 0.3, pose: before })
+      const { turn, pose } = after('right')
+      expect(turn).toBe(0)
+      expect(pose, equipment).not.toEqual(before)
+      expect(poses(model), equipment).toEqual(before)
+    }
+  })
+
   it('have a description that says nothing about being empty', () => {
     for (const [id, { about }] of Object.entries(PROP_TABLE)) {
       expect(isProp(id)).toBe(true)

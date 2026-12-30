@@ -1,5 +1,5 @@
 import { COLOR, SKIN } from '../look'
-import { build, type Pen } from './prop-models'
+import { build, grow, type Pen } from './prop-models'
 
 // Things and places from a park and a town.
 
@@ -66,6 +66,11 @@ export default build<'town'>({
           .person(C.plum, SKIN[0], 14, 1, -1, 5.4)
           .person(C.teal, SKIN[4], 2.6, 0, -1, 6.4)
       },
+      moves: (add) =>
+        add(
+          (p) => p.person(C.coral, SKIN[1], 0, 0, 0, 6),
+          (part, t) => part.position.set(-0.13, t * 0.1, -0.008 - t * 0.025),
+        ),
     },
     'place-meadow': {
       ground: 0x6da04a,
@@ -74,6 +79,13 @@ export default build<'town'>({
         for (let i = 0; i < 14; i++)
           p.ball(0.4, i % 2 ? C.paper : C.lamplight, ((i * 7.3) % 40) - 16, 0.4, -7 + (i % 4))
       },
+      moves: grow(
+        (p) => p.post(0.15, 2.2, C.leaf).ball(0.9, C.lamplight, 0, 2.6),
+        [-12, 0, -4],
+        [-5, 0, -5],
+        [3, 0, -4],
+        [11, 0, -5],
+      ),
     },
     'place-fence': {
       ground: C.leaf,
@@ -83,15 +95,20 @@ export default build<'town'>({
         for (const x of [-6, 6]) p.box(0.7, 3, 3, C.iron, x, 0, -3)
         p.tree(3.4, 7, TREE, 17, 0, -4)
       },
+      moves: grow((p) => p.person(C.plum, SKIN[2], 0, 0, 0, 8), [12, 0, -5]),
     },
     'place-field': {
       ground: 0x6da04a,
       draw(p) {
-        p.ball(1.8, C.coral, -8, 1.8, 0)
-          .post(0.4, 8, C.paper, 8, 0, -6)
+        p.post(0.4, 8, C.paper, 8, 0, -6)
           .post(0.4, 8, C.paper, 22, 0, -6)
           .box(14.6, 0.6, 0.6, C.paper, 15, 7.8, -6)
       },
+      moves: (add) =>
+        add(
+          (p) => p.ball(1.8, C.coral),
+          (part, t) => part.position.set(-0.08 + t * 0.23, 0.018 + Math.sin(t * PI) * 0.06, -t * 0.065),
+        ),
     },
     'place-open-gate': {
       ground: C.leaf,
@@ -110,6 +127,11 @@ export default build<'town'>({
             [9, 6, 10, 8][i],
           )
       },
+      moves: (add) =>
+        add(
+          (p) => p.person(C.paper, SKIN[0], 0, 0, 0, 9),
+          (part, t) => part.position.set(0.1 - t * 0.09, 0, 0.05 - t * 0.02),
+        ),
     },
     'place-shut-gate': {
       ground: C.leaf,

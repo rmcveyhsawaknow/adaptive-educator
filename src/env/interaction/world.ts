@@ -185,6 +185,7 @@ export class World {
   #stations: readonly Station[] = []
   #things: readonly Thing[] = []
   readonly #thingById = new Map<string, Thing>()
+  #homes: ReadonlyMap<string, ReadonlySet<string>> = new Map()
   #start: string
   #station: string
   #places = new Map<string, Place>()
@@ -231,6 +232,19 @@ export class World {
       if (station) counts.set(station, (counts.get(station) ?? 0) + 1)
     }
     return [...counts].reduce((most, next) => (next[1] > most[1] ? next : most), ['', 0])[0] || null
+  }
+
+  /** Tells the room where a lab wants its materials, so that a place can react to what is put there. */
+  expect(homes: ReadonlyMap<string, ReadonlySet<string>>): void {
+    this.#homes = homes
+  }
+
+  /** Whether a lab wants this thing on that one. Undefined when no lab goes on or it wants nothing there. */
+  belongs(id: string, holder: string): boolean | undefined {
+    const material = (one: string) => this.#thingById.get(one)?.material ?? one
+    const place = material(holder)
+    if (![...this.#homes.values()].some((places) => places.has(place))) return undefined
+    return this.#homes.get(material(id))?.has(place) ?? false
   }
 
   /** The learner starts at another station of a room that nobody has used yet. */
