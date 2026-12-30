@@ -3,7 +3,7 @@ import type { World } from '../interaction/world'
 import { arrow, blob, text } from '../lab/drawing'
 import { COLOR, Kit } from '../look'
 import type { BoardModel } from './board-models'
-import { TOWN, TOWN_MAP } from './order'
+import { TOWN } from './order'
 import { inCells } from './cells'
 import { hex, plate } from './plate'
 import { isTownPiece, riverOf, type TownPiece } from './town'
@@ -250,8 +250,6 @@ function townMap(world: World, id: string): BoardModel {
     },
   }
 }
-
-export const isTown = (equipment = ''): boolean => equipment === TOWN_MAP || isTownPiece(equipment)
 
 export const buildTown = (world: World, id: string, equipment: string): BoardModel =>
   isTownPiece(equipment) ? { object: DRAW[equipment]().build(), update() {} } : townMap(world, id)

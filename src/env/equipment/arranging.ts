@@ -19,6 +19,9 @@ export const letterOf = (values: Equipment | Record<string, number> = {}): strin
 export const wordOf = ({ name, label = name }: Pick<Thing, 'name' | 'label'>): string =>
   /["“]([^"”]+)["”]/.exec(label)?.[1] ?? label
 
+/** What stands for a letter, and what stands for a word. */
+const LETTERS = ['letter-tile', 'tone-bar']
+const WORDS = ['word-card', 'beat-block']
 const PIECES = Object.keys(PICTURES).map((name) => `picture-${name}`)
 
 export const ARRANGING: Catalog = {
@@ -38,10 +41,20 @@ export const ARRANGING: Catalog = {
       `A small wooden tile with the ${values?.capital ? 'capital ' : ''}letter ${letterOf(values)}.`,
   }),
   'word-card': movable({ name: 'word card', about: 'A white card with a word on it.' }),
+  'beat-block': movable({
+    name: 'beat block',
+    about: ({ beats = 1, sounds = 1 } = {}) =>
+      `A wooden block, ${beats === 1 ? '1 beat' : `${beats} beats`} long. ${['Its middle is empty, for silence.', 'It is one piece, for one sound.'][sounds] ?? `It has ${sounds} parts, for ${sounds} sounds.`}`,
+  }),
+  'tone-bar': movable({
+    name: 'tone bar',
+    about: (values) =>
+      `A metal bar with the letter ${letterOf(values)}, as on a glockenspiel. Lower notes have longer bars.`,
+  }),
   row: {
     name: 'row',
     about: `A long wooden rack. What is put on it stands in a row, from left to right. It has room for ${IN_ROW}.`,
-    holds: { action: 'place', only: [...PIECES, 'letter-tile', 'word-card'], capacity: IN_ROW },
+    holds: { action: 'place', only: [...PIECES, ...LETTERS, ...WORDS], capacity: IN_ROW },
   },
   'number-card': {
     name: 'number card',
@@ -62,16 +75,15 @@ export function spells(world: World, order: readonly string[]): string {
   for (const id of order) {
     const thing = world.thing(id)
     const { equipment = '' } = thing
-    const part =
-      equipment === 'letter-tile'
-        ? letterOf(thing.values).toLowerCase()
-        : equipment === 'word-card'
-          ? wordOf(thing)
-              .toLowerCase()
-              .replace(/[^a-z0-9]+/g, '-')
-              .replace(/^-|-$/g, '')
-          : ''
-    if (part) text += text && !(before === 'letter-tile' && equipment === before) ? `-${part}` : part
+    const part = LETTERS.includes(equipment)
+      ? letterOf(thing.values).toLowerCase()
+      : WORDS.includes(equipment)
+        ? wordOf(thing)
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-|-$/g, '')
+        : ''
+    if (part) text += text && !(LETTERS.includes(before) && equipment === before) ? `-${part}` : part
     before = equipment
   }
   return text || 'none'
@@ -99,12 +111,13 @@ export function simulateArranging(world: World): void {
     world.setValue(id, 'pieces', now.length)
     world.setValue(id, 'order', now.map((one) => world.thing(one).material ?? one).join('-') || 'none')
     world.setValue(id, 'spells', words)
-    const all = (kind: string) => now.length > 0 && now.every((one) => world.thing(one).equipment === kind)
-    const [letters, sentence] = [all('letter-tile'), all('word-card')]
+    const all = (kinds: string[]) =>
+      now.length > 0 && now.every((one) => kinds.includes(world.thing(one).equipment ?? ''))
+    const [letters, sentence] = [all(LETTERS), all(WORDS)]
     const said = now.map((one) => {
       const thing = world.thing(one)
-      if (thing.equipment === 'letter-tile') return letterOf(thing.values)
-      return thing.equipment === 'word-card' ? wordOf(thing) : `the ${thing.name}`
+      if (LETTERS.includes(thing.equipment ?? '')) return letterOf(thing.values)
+      return WORDS.includes(thing.equipment ?? '') ? wordOf(thing) : `the ${thing.name}`
     })
     const reads = letters ? said.join(', ') : sentence ? said.join(' ') : tidyList(said)
     // What stands in it is read in order anyway. Letters and words are clearer without the names of their cards.

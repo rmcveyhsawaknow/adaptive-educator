@@ -129,6 +129,25 @@ They work in every room but the workshop. The science lab has no strips and no `
 | `card`, `chart`         | Up to 12 cards go on a chart. Up to four stay as large as they are on the table                                                                                                                                                                                                                                      |
 | `pencil`, `highlighter` | Mark a card. `marked` is then true. Marking it again takes the mark off                                                                                                                                                                                                                                              |
 
+### Scenes to bring things to
+
+A lab with only cards and charts gives the learner little to do and to see, so give the things a place that belongs to the subject. A scene takes up to 6 cards, letters and plants, as a `chart` takes cards, and `place` steps check them the same way. Its sign shows its name.
+
+| `equipment`                                                         |                                                                                                     |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `scene-nursery`, `scene-parade`                                     | A bedroom with a cradle, and a street with a drum and flags                                         |
+| `scene-town-hall`, `scene-state-house`, `scene-capitol`             | The buildings of a town, a state and the country                                                    |
+| `scene-stair`                                                       | One stair for each step of an order. `"values": { "step": 1 }` to 4 is its height, from low to high |
+| `land-rainforest`, `land-desert`, `land-grassland`, `land-tundra`   | Bare land without plants                                                                            |
+| `plant-moss`, `plant-cactus`, `plant-tall-grass`, `plant-tall-tree` | Plants. They stand up on the land                                                                   |
+| `letter`                                                            | An envelope. What stands on it is read as on a `card`                                               |
+
+![Letters at three buildings, and the steps of a law on four stairs](reference/work-table/scenes.webp)
+
+- Keep numbers and sentences on cards. Turn what can be picked up in real life into a thing.
+- A sign should not give the answer away. The land for a biome shows its ground, and the learner brings what lives there.
+- The description of a thing is what a learner in flat view has instead of the picture. Facts that the task needs belong in the instruction too.
+
 ### For counting, measuring and algebra
 
 Each of these has a value that a check can read. The learner reads what a setting does in words too, such as "3 rows of 4", so a task also works without the picture.
@@ -195,14 +214,16 @@ A `bar-chart` has `bars` in its `values`, from 1 to 8 and 4 unless set, `most` f
 
 For learners who cannot read yet. The screen of a lab reads its goal, steps, hints and feedback aloud for them by itself (grades K to 2, or when it is switched on in the settings). The button Read aloud repeats the step with the feedback and the hints on the page.
 
-| `equipment`   |                                                                                                                          |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `picture-…`   | A card with a drawing, from the list below                                                                               |
-| `letter-tile` | A wooden tile. `"values": { "letter": 2 }` is a b, up to 26 for z. `"capital": 1` makes it a capital                     |
-| `word-card`   | A card that shows the part of its name in quotation marks, or else its whole name: `"name": "Word “dog”"` shows dog      |
-| `row`         | A long rack for up to 10 of these. A new one goes to the right end, and the learner moves it with its setting `position` |
-| `number-card` | A card with a `number` from 0 to 20, and a field for up to 20 pieces of `counter`                                        |
-| `tray`        | For sorting. Give each tray a name such as "Begins with b"                                                               |
+| `equipment`   |                                                                                                                                                                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `picture-…`   | A card with a drawing, from the list below                                                                                                                                            |
+| `letter-tile` | A wooden tile. `"values": { "letter": 2 }` is a b, up to 26 for z. `"capital": 1` makes it a capital                                                                                  |
+| `word-card`   | A card that shows the part of its name in quotation marks, or else its whole name: `"name": "Word “dog”"` shows dog                                                                   |
+| `beat-block`  | A block with a word for a sound, as long as the sound: `"values": { "beats": 1, "sounds": 2 }`. With 0 sounds it is an empty frame, for silence. It reads and checks as a `word-card` |
+| `tone-bar`    | A metal bar with a letter, longer for a lower note. `values` as for a `letter-tile`, and it checks as one                                                                             |
+| `row`         | A long rack for up to 10 of these. A new one goes to the right end, and the learner moves it with its setting `position`                                                              |
+| `number-card` | A card with a `number` from 0 to 20, and a field for up to 20 pieces of `counter`                                                                                                     |
+| `tray`        | For sorting. Give each tray a name such as "Begins with b"                                                                                                                            |
 
 Pictures: `picture-apple`, `picture-ball`, `picture-banana`, `picture-bed`, `picture-bee`, `picture-bell`, `picture-bird`, `picture-boat`, `picture-book`, `picture-box`, `picture-bread`, `picture-bus`, `picture-car`, `picture-carrot`, `picture-cat`, `picture-cloud`, `picture-cup`, `picture-dog`, `picture-drum`, `picture-duck`, `picture-egg`, `picture-fish`, `picture-flower`, `picture-frog`, `picture-hat`, `picture-house`, `picture-key`, `picture-kite`, `picture-leaf`, `picture-moon`, `picture-nest`, `picture-pig`, `picture-rain`, `picture-rainbow`, `picture-rock`, `picture-seed`, `picture-snake`, `picture-snow`, `picture-sock`, `picture-sprout`, `picture-star`, `picture-sun`, `picture-tree`, `picture-umbrella`.
 

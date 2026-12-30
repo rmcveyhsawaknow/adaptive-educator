@@ -7,7 +7,7 @@ import { buildForm } from '../museum/forms'
 import { amongOthers, ART_SIZE, card, EVENT, flow } from './arranging-models'
 import { wordOf } from './arranging'
 import type { BoardModel } from './board-models'
-import { artOf, formOf, MUSEUM_TABLE, ON_LINE, type Art } from './museum-table'
+import { artOf, formOf, ON_LINE, type Art } from './museum-table'
 import { ON_WALL, WALL } from './order'
 import { inCells } from './cells'
 import { hex, plate } from './plate'
@@ -269,8 +269,6 @@ function wall(world: World, id: string): BoardModel {
     },
   }
 }
-
-export const isMuseumPiece = (equipment = ''): boolean => Object.hasOwn(MUSEUM_TABLE, equipment)
 
 export function buildMuseumPiece(world: World, id: string, equipment: string): BoardModel {
   if (equipment === 'timeline') return timeline(world, id)

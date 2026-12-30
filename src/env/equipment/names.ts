@@ -4,12 +4,12 @@ export function midSentence(name: string): string {
 }
 
 /** Kinds of cards that a lab writes on. What is on them can be anything, such as a day, a job or a sentence. */
-const CARDS = new Set(['card', 'word-card', 'event-card'])
+const CARDS = new Set(['card', 'word-card', 'event-card', 'letter'])
 /** Names that say already what the thing is: "Picture of a dog", "Word card heat", "Pin A card", "Clue “Warm all year”". */
 const IS_PAPER =
   /^([\p{L}-]+ )?(cards?|labels?|pictures?|photos?|drawings?)\b|^(\S+ ){1,2}card$|^(\p{L}+ ){1,2}“[^“]*”$/iu
 /** "Card 5: Our school saves water." */
-const WITH_COLON = /^((?:\p{L}+ )?(?:card|label)(?: [^:“]{1,40})?): (?!“[^“]*”$)(.+)$/iu
+const WITH_COLON = /^((?:\p{L}+ )?(?:card|label|letter)(?: [^:“]{1,40})?): (?!“[^“]*”$)(.+)$/iu
 
 function quoted(words: string): string {
   return /^“[^“]*”$/.test(words) ? words : `“${words.replaceAll('“', '‘').replaceAll('”', '’')}”`
@@ -17,7 +17,7 @@ function quoted(words: string): string {
 
 function calledCard(name: string): string {
   const [, head, words] = WITH_COLON.exec(name) ?? []
-  if (head && words) return `${head}${/(card|label)$/i.test(head) ? '' : ','} ${quoted(words)}`
+  if (head && words) return `${head}${/(card|label|letter)$/i.test(head) ? '' : ','} ${quoted(words)}`
   return IS_PAPER.test(name) ? name : `card ${quoted(name)}`
 }
 
