@@ -97,7 +97,13 @@ export interface Thing {
     undoes?: boolean
   }[]
   /** Held things can be placed on, or connected to, this one. */
-  holds?: { action: 'place' | 'connect'; only?: string[]; capacity?: number }
+  holds?: {
+    action: 'place' | 'connect'
+    only?: string[]
+    capacity?: number
+    /** What a sentence says in place of "on": a letter is at the town hall and with the nurse. */
+    where?: 'at' | 'with'
+  }
   controls?: Control[]
   /** Another station that this one stands for, such as a marker on a map. */
   leadsTo?: string
@@ -432,7 +438,7 @@ export class World {
         const label =
           thing.holds!.action === 'connect'
             ? `Connect the ${tool} to ${the}`
-            : `Place the ${tool} on ${the}`
+            : `Place the ${tool} ${thing.holds!.where ?? 'on'} ${the}`
         add('receive', label, { action: thing.holds!.action, target: held, to: subject })
       }
     }
@@ -699,7 +705,7 @@ export class World {
       case 'connect': {
         if (to) {
           this.#places.set(target, { at: 'on', id: to, slot: this.#freeSlot(to) })
-          const joined = action === 'connect' ? 'connected to' : 'on'
+          const joined = action === 'connect' ? 'connected to' : (this.thing(to).holds?.where ?? 'on')
           return `The ${thing.name} ${isOrAre(thing.name)} ${joined} the ${this.thing(to).name}.`
         }
         // Home, and not onto what it was taken from, or that could never be freed for something else.

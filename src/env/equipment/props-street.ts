@@ -33,6 +33,8 @@ const house = (p: Pen, x: number, z: number, color: number, w = 6, h = 5) =>
     .box(w * 0.72, 0.7, 5.6, C.brick, x + w * 0.27, h + 1.2, z, { turn: [0, 0, -0.7] })
     .box(1.2, 2.2, 0.2, C.walnut, x, 0, z + 2.5)
 
+const banks = (p: Pen) => p.box(13, 6, 9, C.leaf, -20, 0, -3).box(13, 6, 9, C.leaf, 20, 0, -3)
+
 export default build<'street'>({
   things: {
     'thing-fence': (p) => {
@@ -75,7 +77,7 @@ export default build<'street'>({
       p.box(6, 6.4, 4, C.brick, -1.6).post(0.7, 9, C.brick, -3.6, 0, -1)
       p.ring(2.3, 0.35, C.walnut, 3.4, 2.4, 0.8)
       for (let i = 0; i < 6; i++) p.box(4.6, 0.3, 1.4, C.oak, 3.4, 2.3, 0.8, { turn: [0, 0, i * 0.52] })
-      p.box(14, 0.2, 2.2, WATER, 0, -0.1, 2.4)
+      p.box(14, 0.2, 2.2, WATER, 0, 0, 2.4)
     },
     'thing-truck': (p) =>
       wheels(
@@ -106,10 +108,10 @@ export default build<'street'>({
       house(p, 5.4, 0, C.paper, 2.6, 1.8)
     },
     'thing-beacon': (p) => {
-      p.ball(1.6, C.slate, -2, 0.6)
-        .ball(2, C.slate, 0.6, 0.6)
-        .ball(1.3, C.slate, 2.8, 0.4)
-        .box(13, 0.2, 5, WATER, 0, -0.1)
+      p.ball(1.6, C.slate, -2, 1.5)
+        .ball(2, C.slate, 0.6, 1.9)
+        .ball(1.3, C.slate, 2.8, 1.2)
+        .box(13, 0.2, 5, WATER)
       p.post([0.7, 1.1], 5, C.paper, 0.4, 1.6)
         .post(0.8, 1, C.lamplight, 0.4, 6.6, 0, GLOW)
         .post([0.1, 1], 0.8, C.coral, 0.4, 7.6)
@@ -261,6 +263,24 @@ export default build<'street'>({
             (part, t) => part.position.set((0.26 - i * 0.02) * (1 - t) + (i * 0.035 + 0.03) * t, 0, 0.02),
           )
       },
+    },
+    'place-bridge': {
+      ground: WATER,
+      draw: (p) => banks(p).box(28, 0.8, 5, C.sandstone, 0, 6, -3),
+      moves: (add) =>
+        add(
+          (p) => car(p, C.brass),
+          (part, t) => part.position.set(-0.2 + t * 0.4, 0.068, -0.03),
+        ),
+    },
+    'place-broken-bridge': {
+      ground: WATER,
+      draw: (p) => banks(p).box(10, 0.8, 5, C.sandstone, -9, 6, -3).box(10, 0.8, 5, C.sandstone, 9, 4, -3),
+      moves: grow(
+        (p) => p.box(1, 4, 5, C.brick).box(1.1, 1, 5.1, C.paper, 0, 1.4),
+        [-15, 6.8, -3],
+        [15, 6.8, -3],
+      ),
     },
   },
 })

@@ -1,8 +1,7 @@
-import { Group, Object3D } from 'three'
+import { BoxGeometry, Group, Mesh, Object3D } from 'three'
 import type { Thing, World } from '../interaction/world'
 import { COLOR, HAIR, Kit, SKIN, type Vec3 } from '../look'
 import type { BoardModel } from './board-models'
-import { isPlant, ON_SCENE } from './scenes'
 import { nameFor, sign, SIGN_DEPTH } from './sign'
 
 // What all small scenes on the work table are made with.
@@ -84,6 +83,8 @@ export function moving(kit: Kit, act: (part: Object3D, t: number) => void): Obje
   const part = kit.build()
   part.userData.act = (t: number) => act(part, t)
   act(part, 0)
+  // Its outline would grow with it.
+  part.traverse(({ userData }) => (userData.resizes = true))
   return part
 }
 /** For scenes in which nothing moves: a small lamp that lights up. */
@@ -99,20 +100,38 @@ const lantern = (): Object3D =>
     }),
   )
 
+/**
+ * The highlight goes around the base and the sign. Around the parts it would hide a leaning sheet of paper.
+ */
+export function outlineBase(drawn: Object3D, { width, height, depth } = BASE) {
+  const meshes: Mesh[] = []
+  drawn.traverse((node) => {
+    if (node instanceof Mesh) meshes.push(node)
+  })
+  for (const mesh of meshes) mesh.userData.resizes = true
+  const [first] = meshes
+  if (!first) return
+  first.userData.resizes = false
+  first.userData.rim = new BoxGeometry(width, height, depth).translate(0, height / 2, 0)
+}
+
 /** Where a thing stands on a scene that keeps a place for it, such as a town on a map. */
 export type Spot = (thing: Thing) => readonly [x: number, z: number] | undefined
 export type Draw = (values: Record<string, number>) => Object3D
 
 export function scene(world: World, id: string, draw: Draw, spotFor?: Spot): BoardModel {
-  const slots = Array.from({ length: ON_SCENE }, () => new Object3D())
-  const { values = {}, equipment = '' } = world.thing(id)
+  const { values = {}, equipment = '', holds } = world.thing(id)
+  const slots = Array.from({ length: holds?.capacity ?? 0 }, () => new Object3D())
   const isStair = equipment === 'scene-stair'
   const { width, depth } = isStair ? STAIR : BASE
   const [floor, front] = isStair ? [stairHeight(values.step), -0.012] : [FLOOR, FRONT]
-  const board = sign(nameFor(world, id), width, 0)
+  // A place such as Old chest “From that time” shows only what it stands for.
+  const name = nameFor(world, id)
+  const board = sign(/“([^“”]+)”$/u.exec(name)?.[1] ?? name, width, 0)
   // The scene is high, so its sign is at the front.
   board.position.z = depth / 2 + SIGN_DEPTH / 2 + 0.012
   const drawn = draw(values)
+  if (!isStair && !spotFor) outlineBase(drawn)
   const object = new Group().add(drawn, board, ...slots)
   // Bare land leaves room at the back for what stands on it.
   const isLand = equipment.startsWith('land-')
@@ -120,7 +139,9 @@ export function scene(world: World, id: string, draw: Draw, spotFor?: Spot): Boa
   const collect = () => object.traverse(({ userData }) => userData.act && acts.push(userData.act))
   collect()
   if (!acts.length && !isStair && !isLand && !spotFor) {
-    object.add(lantern())
+    const lamp = lantern()
+    lamp.traverse(({ userData }) => (userData.resizes = true))
+    object.add(lamp)
     collect()
   }
   let [goal, now] = [0, 0]
@@ -137,7 +158,7 @@ export function scene(world: World, id: string, draw: Draw, spotFor?: Spot): Boa
                 slot: at.slot,
                 spot: spotFor?.(thing),
                 paper: isPaper(thing.equipment),
-                plant: isPlant(thing.equipment),
+                plant: thing.equipment?.startsWith('plant-') ?? false,
                 right: world.belongs(thing.id, id),
               },
             ]

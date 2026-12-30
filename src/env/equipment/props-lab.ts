@@ -66,7 +66,7 @@ export default build<'lab'>({
     },
     'thing-panes': (p) => {
       for (let i = 0; i < 4; i++) p.box(0.3, 7, 4.4, C.daylight, i * 2.2 - 3.3)
-      p.post(0.3, 5, C.lamplight, -6, 1.2, 0, { ...LYING, ...GLOW }).box(10, 0.5, 5, C.iron, 0, -0.1)
+      p.post(0.3, 5, C.lamplight, -6, 1.2, 0, { ...LYING, ...GLOW }).box(10, 0.5, 5, C.iron)
     },
     'thing-snowman': (p) =>
       p

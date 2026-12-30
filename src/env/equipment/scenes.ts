@@ -1,4 +1,4 @@
-import type { Catalog } from './outfit'
+import type { Catalog, Equipment } from './outfit'
 
 // Small scenes on the work table that things are brought to, and the things for them. They do what a chart and its
 // cards do, with something to see and to build. No three.js here. `scene-models.ts` draws them.
@@ -22,7 +22,6 @@ const PLANTS = {
   ],
 } as const
 export type Plant = keyof typeof PLANTS
-export const isPlant = (equipment = ''): equipment is Plant => Object.hasOwn(PLANTS, equipment)
 
 const PLACES = {
   'scene-nursery': ['nursery', 'A small bedroom with a cradle. A baby lies in it, and a moon hangs above.'],
@@ -37,7 +36,6 @@ const PLACES = {
   'land-tundra': ['land', 'Flat ground with patches of snow and a frozen pond.'],
 } as const
 export type Scene = keyof typeof PLACES
-export const isScene = (equipment = ''): equipment is Scene => Object.hasOwn(PLACES, equipment)
 
 const ON_MAPS = {
   'map-marker': [
@@ -128,24 +126,36 @@ const MORE_PLACES = {
   ],
 } as const
 export type Place = keyof typeof MORE_PLACES
-export const isThing = (equipment = ''): equipment is Thing => Object.hasOwn(OBJECTS, equipment)
-export const isPlace = (equipment = ''): equipment is Place => Object.hasOwn(MORE_PLACES, equipment)
 
 /** Cards and letters on a scene. More would cover each other. */
-export const ON_SCENE = 6
+const ON_SCENE = 6
 
-type Words = Record<string, readonly [name: string, about: string]>
+type Words = Record<string, readonly [name: string, about: Equipment['about']]>
 const things = (words: Words): Catalog =>
   Object.fromEntries(
     Object.entries(words).map(([id, [name, about]]) => [id, { name, about, movable: true }]),
   )
 /** What a scene takes. */
 const FOR_SCENES = ['card', 'letter', 'word-card', ...Object.keys({ ...PLANTS, ...ON_MAPS, ...OBJECTS })]
+/** On these, things stand. At the others, or with the person who is there. */
+const FLAT = ['world-quarter', 'scene-stair', 'scene-stage']
+const PEOPLE = [
+  'scene-crab-help',
+  'scene-geese',
+  'scene-helper',
+  'scene-nurse',
+  'scene-social-worker',
+  'scene-therapist',
+  'scene-tortoise',
+  'scene-writer',
+]
+const whereIn = (id: string) =>
+  FLAT.includes(id) || id.startsWith('land-') ? undefined : PEOPLE.includes(id) ? 'with' : 'at'
 const places = (words: Words): Catalog =>
   Object.fromEntries(
     Object.entries(words).map(([id, [name, about]]) => [
       id,
-      { name, about, holds: { action: 'place', only: FOR_SCENES, capacity: ON_SCENE } },
+      { name, about, holds: { action: 'place', only: FOR_SCENES, capacity: ON_SCENE, where: whereIn(id) } },
     ]),
   )
 
@@ -170,3 +180,48 @@ export const MAP_SCENES: Catalog = {
   ...things(ON_MAPS),
   ...places(MAPS),
 }
+
+const STORY_PLACES = {
+  'scene-stage': [
+    'stage',
+    ({ dagger = 0, actor = 0 } = {}) =>
+      `A theater stage with a red curtain.${actor ? ' An actor stands on it.' : ''}${dagger ? ' A dagger of glass hangs in the air in front of him.' : ''}`,
+  ],
+  'scene-hourglass': ['hourglass', 'A large hourglass with sand in it.'],
+  'scene-bell-tower': ['bell tower', 'An old tower with a bell, between the houses of a town.'],
+  'scene-open-book': ['open book', 'A thick open book.'],
+  'scene-gorge': ['rope bridge', 'A narrow rope bridge. It hangs high over a river between two cliffs.'],
+  'scene-film-camera': ['film camera', 'A film camera on three legs, and a clapperboard.'],
+  'scene-checklist': ['checklist', 'A clipboard with three boxes to tick.'],
+  'scene-helper': ['helper', 'Somebody who carries a present to a smaller child.'],
+  'scene-masks': ['mask', 'A mask with a smile, and behind it a sad one.'],
+  'scene-shadow': ['vase and its shadow', 'A lamp shines on a vase in front of a white wall.'],
+  'scene-greece': [
+    'Greek temple',
+    'A white temple with columns and an olive tree. A tortoise walks past it.',
+  ],
+  'scene-india': [
+    'Indian pond',
+    'A pond with lotus flowers beside a house with round roofs. A turtle walks to the water.',
+  ],
+  'scene-tortoise': ['tortoise with a stick', 'A tortoise that bites on a long stick.'],
+  'scene-crown': ['crown', 'A golden crown on a cushion.'],
+  'scene-geese': ['two geese and a turtle', 'A turtle by the water, with a goose on each side.'],
+  'scene-chapel': [
+    'minister at a chapel',
+    'A minister in black, with a black veil in front of his face, walks to a white chapel.',
+  ],
+  'scene-window': ['room with a window', 'An armchair in front of an open window with light curtains.'],
+  'scene-two-books': [
+    'two books',
+    ({ open = 0 } = {}) =>
+      open
+        ? `Two books. Only the ${open === 1 ? 'left' : 'right'} one is open.`
+        : 'Two books. Both are open.',
+  ],
+  'scene-scales': ['scales', 'Brass scales with two pans.'],
+} as const
+export type StoryPlace = keyof typeof STORY_PLACES
+
+/** For stories, plays and films, drawn in `story-models.ts`. */
+export const STORY_SCENES: Catalog = places(STORY_PLACES)

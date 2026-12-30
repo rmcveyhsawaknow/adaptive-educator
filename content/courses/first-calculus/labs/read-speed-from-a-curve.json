@@ -10,11 +10,11 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["math.functions.derivatives", "math.functions.limits"],
   "difficulty": 2.6,
-  "goal": "You test a model rocket and look at the water in a harbor. Do parts 1 to 4 in order. The curves on the graphs are finished: only move the line that touches them.\n\n1. The graph “Rocket” shows its height in meters over 6 seconds. From 1 second on, the average speeds are: 3 meters per second up to second 2, 3.5 up to 1.5, 3.9 up to 1.1, and 3.99 up to 1.01. Show the speed at exactly 1 second on the number line.\n2. Move the touching line on “Rocket” to the moment when the velocity is 0, and look closely at the graph. Then move it to the moment when the velocity is −4, and look closely again.\n3. The graph “Harbor” shows the depth in feet over 12 hours. Move the touching line to the time when the water falls fastest, and look closely at the graph. Then move it to low tide, when the slope is 0, and look closely again.\n4. Four cards say what a function does near x = 2. Put each one on “There is a limit” or “There is no limit”. Three more cards show a story. Put each one on “f′ is positive”, “f′ is 0” or “f′ is negative”.",
+  "goal": "You test a model rocket and look at the water in a harbor. Do parts 1 to 4 in order. The curves on the graphs are finished: only move the line that touches them.\n\n1. The graph “Rocket” shows its height in meters over 6 seconds. From 1 second on, the average speeds are: 3 meters per second up to second 2, 3.5 up to 1.5, 3.9 up to 1.1, and 3.99 up to 1.01. Show the speed at exactly 1 second on the number line.\n2. Move the touching line on “Rocket” to the moment when the velocity is 0, and look closely at the graph. Then move it to the moment when the velocity is −4, and look closely again.\n3. The graph “Harbor” shows the depth in feet over 12 hours. Move the touching line to the time when the water falls fastest, and look closely at the graph. Then move it to low tide, when the slope is 0, and look closely again.\n4. Four cards say what a function does near x = 2. Bring each one to the whole bridge “There is a limit” or to the broken bridge “There is no limit”. Three small models show a story. Put each one on the path that goes up, “f′ is positive”, on the level path, “f′ is 0”, or on the path that goes down, “f′ is negative”.",
   "materials": [
     {
       "id": "rocket",
-      "name": "Rocket",
+      "name": "Graph “Rocket”",
       "equipment": "graph-board",
       "values": {
         "x-from": 0,
@@ -30,7 +30,7 @@
     },
     {
       "id": "harbor",
-      "name": "Harbor",
+      "name": "Graph “Harbor”",
       "equipment": "graph-board",
       "values": {
         "x-from": 0,
@@ -58,33 +58,42 @@
     },
     {
       "id": "has",
-      "name": "Chart “There is a limit”",
-      "equipment": "chart",
+      "name": "Bridge “There is a limit”",
+      "equipment": "place-bridge",
       "only": true
     },
     {
       "id": "none",
-      "name": "Chart “There is no limit”",
-      "equipment": "chart",
+      "name": "Broken bridge “There is no limit”",
+      "equipment": "place-broken-bridge",
       "only": true
     },
     {
       "id": "up",
-      "name": "Chart “f′ is positive”",
-      "equipment": "chart",
-      "only": true
+      "name": "Hill “f′ is positive”",
+      "equipment": "place-slope",
+      "only": true,
+      "values": {
+        "up": 1
+      }
     },
     {
       "id": "level",
-      "name": "Chart “f′ is 0”",
-      "equipment": "chart",
-      "only": true
+      "name": "Path “f′ is 0”",
+      "equipment": "place-slope",
+      "only": true,
+      "values": {
+        "up": 0
+      }
     },
     {
       "id": "down",
-      "name": "Chart “f′ is negative”",
-      "equipment": "chart",
-      "only": true
+      "name": "Hill “f′ is negative”",
+      "equipment": "place-slope",
+      "only": true,
+      "values": {
+        "up": -1
+      }
     },
     {
       "id": "gap-value",
@@ -108,18 +117,18 @@
     },
     {
       "id": "tank",
-      "name": "Card “A tank fills up”",
-      "equipment": "card"
+      "name": "Model “A tank fills up”",
+      "equipment": "thing-tank"
     },
     {
       "id": "soup",
-      "name": "Card “A bowl of soup cools down”",
-      "equipment": "card"
+      "name": "Model “A bowl of soup cools down”",
+      "equipment": "thing-bowl"
     },
     {
       "id": "swing-top",
-      "name": "Card “A swing is at its highest point”",
-      "equipment": "card"
+      "name": "Model “A swing is at its highest point”",
+      "equipment": "thing-swing"
     }
   ],
   "stages": [
@@ -389,7 +398,7 @@
       "steps": [
         {
           "id": "put-gap-value",
-          "instruction": "Near x = 2: put the card “Both sides come close to 5, but f(2) = 1” on “There is a limit” or “There is no limit”.",
+          "instruction": "Near x = 2: bring the card “Both sides come close to 5, but f(2) = 1” to the bridge “There is a limit” or to the broken bridge “There is no limit”.",
           "action": "place",
           "target": "gap-value",
           "to": "has",
@@ -404,7 +413,7 @@
         },
         {
           "id": "put-open-circle",
-          "instruction": "Near x = 2: put the card “There is an open circle at (2, 3), and no jump” on “There is a limit” or “There is no limit”.",
+          "instruction": "Near x = 2: bring the card “There is an open circle at (2, 3), and no jump” to the bridge “There is a limit” or to the broken bridge “There is no limit”.",
           "action": "place",
           "target": "open-circle",
           "to": "has",
@@ -419,7 +428,7 @@
         },
         {
           "id": "put-two-sides",
-          "instruction": "Near x = 2: put the card “From the left 4, from the right 6” on “There is a limit” or “There is no limit”.",
+          "instruction": "Near x = 2: bring the card “From the left 4, from the right 6” to the bridge “There is a limit” or to the broken bridge “There is no limit”.",
           "action": "place",
           "target": "two-sides",
           "to": "none",
@@ -434,7 +443,7 @@
         },
         {
           "id": "put-without-end",
-          "instruction": "Near x = 2: put the card “Near 2, the values grow without end” on “There is a limit” or “There is no limit”.",
+          "instruction": "Near x = 2: bring the card “Near 2, the values grow without end” to the bridge “There is a limit” or to the broken bridge “There is no limit”.",
           "action": "place",
           "target": "without-end",
           "to": "none",
@@ -456,7 +465,7 @@
       "steps": [
         {
           "id": "put-tank",
-          "instruction": "f is the level, the temperature or the height. Put the card “A tank fills up” on the chart that fits.",
+          "instruction": "f is the level, the temperature or the height. Put the model “A tank fills up” on the path that fits.",
           "action": "place",
           "target": "tank",
           "to": "up",
@@ -471,7 +480,7 @@
         },
         {
           "id": "put-soup",
-          "instruction": "f is the level, the temperature or the height. Put the card “A bowl of soup cools down” on the chart that fits.",
+          "instruction": "f is the level, the temperature or the height. Put the model “A bowl of soup cools down” on the path that fits.",
           "action": "place",
           "target": "soup",
           "to": "down",
@@ -486,7 +495,7 @@
         },
         {
           "id": "put-swing-top",
-          "instruction": "f is the level, the temperature or the height. Put the card “A swing is at its highest point” on the chart that fits.",
+          "instruction": "f is the level, the temperature or the height. Put the model “A swing is at its highest point” on the path that fits.",
           "action": "place",
           "target": "swing-top",
           "to": "level",
