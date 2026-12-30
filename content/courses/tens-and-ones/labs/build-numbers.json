@@ -1,11 +1,11 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "build-numbers",
-  "minutes": 8,
+  "minutes": 10,
   "title": "Build numbers with blocks",
   "summary": "Build 243. Then add with blocks.",
   "skills": ["math.place-value.tens-ones", "math.place-value.hundreds", "math.place-value.add-sub-100"],
-  "goal": "The first mat shows 243. The second mat shows the answer of $27 + 15$.",
+  "goal": "The first mat shows 243. The ones of 27 and 15 were on the trade mat. Ten of them were traded for a long block. The second mat shows the answer of $27 + 15$.",
   "difficulty": -2.1,
   "materials": [
     {
@@ -30,7 +30,7 @@
       "id": "one-block",
       "name": "Small block",
       "equipment": "base-ten",
-      "quantity": 15,
+      "quantity": 17,
       "values": {
         "cubes": 1
       }
@@ -40,6 +40,11 @@
       "name": "First mat",
       "equipment": "mat",
       "only": true
+    },
+    {
+      "id": "trade-mat",
+      "name": "Trade mat",
+      "equipment": "mat"
     },
     {
       "id": "second-mat",
@@ -107,8 +112,36 @@
       "ordered": true,
       "steps": [
         {
+          "id": "all-ones",
+          "instruction": "Now add $27 + 15$. Start with the ones: 7 and 5. Put them all on the trade mat.",
+          "action": "place",
+          "target": "one-block",
+          "to": "trade-mat",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 12
+          },
+          "hint": "Put on 7 small blocks. Then put on 5 more.",
+          "feedback": "Count the small blocks on the trade mat. 7 and 5 more is 12."
+        },
+        {
+          "id": "new-ten",
+          "instruction": "Ten small blocks are as much as one long block. Trade them: put one long block on the second mat.",
+          "action": "place",
+          "target": "ten-block",
+          "to": "second-mat",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The long block stands for ten of the small ones.",
+          "feedback": "Just one long block for now. It is the new ten."
+        },
+        {
           "id": "answer-tens",
-          "instruction": "Now add $27 + 15$, with the blocks or in your head. Put the tens of the answer on the second mat.",
+          "instruction": "Now put on the tens of 27 and of 15, too.",
           "action": "place",
           "target": "ten-block",
           "to": "second-mat",
@@ -117,13 +150,13 @@
             "property": "placed",
             "value": 4
           },
-          "hint": "Lay out 7 small blocks and 5 more. Trade ten of them for one long block.",
-          "feedback": "Count the tens: 2 tens, 1 ten and the new ten. Take off what is too much.",
+          "hint": "27 has 2 tens, and 15 has 1 ten.",
+          "feedback": "Count the tens: the new ten, 2 tens and 1 ten. Take off what is too much.",
           "stays": true
         },
         {
           "id": "answer-ones",
-          "instruction": "Now put on the ones of the answer.",
+          "instruction": "You had 12 small blocks, and you traded ten. How many are left? Move them to the second mat.",
           "action": "place",
           "target": "one-block",
           "to": "second-mat",
@@ -132,7 +165,7 @@
             "property": "placed",
             "value": 2
           },
-          "hint": "12 ones: you trade ten of them for the new ten. How many are left?",
+          "hint": "12 take away 10.",
           "feedback": "Ten of the 12 ones went into the new ten. Take off what is too much.",
           "stays": true
         }
@@ -148,7 +181,7 @@
       "safety": 0,
       "time": 0
     },
-    "targetMinutes": 8,
+    "targetMinutes": 10,
     "passScore": 0.6
   },
   "sources": ["ccss-2nbt"]

@@ -21,8 +21,9 @@ describe('the K-2 labs after the state evaluation', () => {
   it('has enough small blocks to trade ten of them for a long one', () => {
     const { materials } = read('tens-and-ones/labs/build-numbers') as { materials: Material[] }
     const many = (id: string) => materials.find((material) => material.id === id)?.quantity ?? 1
-    // 243 stays on the first mat. 27 + 15 needs 7 + 5 small blocks and 2 + 1 long ones, and one more for the trade.
-    expect(many('one-block')).toBeGreaterThanOrEqual(3 + 7 + 5)
+    // 243 stays on the first mat. 27 + 15 needs 7 + 5 small blocks, 2 + 1 long ones and one more for the trade. Two more small ones
+    // let a learner lay the answer without taking blocks from another mat.
+    expect(many('one-block')).toBeGreaterThanOrEqual(3 + 7 + 5 + 2)
     expect(many('ten-block')).toBeGreaterThanOrEqual(4 + 2 + 1 + 1)
   })
 

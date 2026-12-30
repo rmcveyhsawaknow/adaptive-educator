@@ -10,7 +10,7 @@
     "science.life.pollen-and-seeds",
     "science.life.compare-places"
   ],
-  "goal": "The bean plant is cut open. Two plants got the same light. Just one got water. 14 days went by. Each part, seed and animal lies on the right tray.",
+  "goal": "The bean plant is cut open. Two plants got the same light. Just one got water. 14 days went by. You looked closely at plant 2. Each part, seed and animal lies on the right tray.",
   "difficulty": -2.1,
   "materials": [
     {
@@ -227,7 +227,7 @@
         },
         {
           "id": "days-two",
-          "instruction": "Now let 14 days go by for plant 2, too. Look at both plants. What is different?",
+          "instruction": "Now let 14 days go by for plant 2, too.",
           "action": "set",
           "target": "plant-two",
           "check": {
@@ -237,7 +237,51 @@
             "max": 14
           },
           "hint": "Both plants must get the same days.",
-          "feedback": "Set the days of plant 2 to 14.",
+          "feedback": "Set the days of plant 2 to 14."
+        },
+        {
+          "id": "look-two",
+          "instruction": "Look closely at plant 2. Then look at plant 1. What is different?",
+          "action": "inspect",
+          "target": "plant-two",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look at the leaves. How tall is each plant?",
+          "feedback": "Look closely at plant 2.",
+          "given": [
+            {
+              "target": "plant-two",
+              "check": {
+                "type": "range",
+                "property": "light",
+                "min": 12,
+                "max": 12
+              },
+              "feedback": "Is the test fair? Plant 2 must get 12 hours of light, like plant 1. Set it back, and look again."
+            },
+            {
+              "target": "plant-two",
+              "check": {
+                "type": "range",
+                "property": "water",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "Plant 2 gets no water. Set it to 0, and look again."
+            },
+            {
+              "target": "plant-two",
+              "check": {
+                "type": "range",
+                "property": "days",
+                "min": 14,
+                "max": 14
+              },
+              "feedback": "Plant 2 needs 14 days, too. Set them, and look again."
+            }
+          ],
+          "until": ["plant-two"],
           "stays": true
         }
       ]
