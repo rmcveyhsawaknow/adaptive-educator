@@ -4,7 +4,7 @@ import { COLOR, contactShadows, Kit, type Vec3 } from '../look'
 import { table } from '../rooms/furniture'
 import { isMuseumPiece } from './museum-table'
 import { isTown } from './town'
-import { isArranged } from './arranging'
+import { isArranged, isLarge } from './arranging'
 import { buildBoard, buildMath, isBoard, type Frame } from './board-models'
 import { isMath, MAT } from './math-table'
 import { buildPaper, CARD_SCALE, isPaper, layCards, ON_CHART } from './paper-models'
@@ -80,19 +80,20 @@ export function addWorkTable(
       // A net is laid out with room to unfold, and goes on a mat as the closed solid.
       const closed = follow ? new Box3().setFromObject(object) : box
       const math = follow !== undefined || isMath(equipment)
-      return { id, equipment, object, box, closed, math, follow, board, mark, seen: '' }
+      // Read or looked at by the learner before it is put somewhere
+      const isRead = isLarge({ equipment, values })
+      return { id, equipment, isRead, object, box, closed, math, follow, board, mark, seen: '' }
     })
   // When there is too much for the table, everything becomes a little smaller.
   let scale = 1
   /** Cards and the things for scenes are larger than the rest, as far as there is room. */
   let extra = CARD_SCALE
-  const isRead = (equipment = '') => /^(card$|letter$|thing-|map-)/.test(equipment)
-  const sizeOf = (equipment?: string) => (isRead(equipment) ? Math.min(1, scale * extra) : scale)
+  const sizeOf = ({ isRead }: { isRead: boolean }) => (isRead ? Math.min(1, scale * extra) : scale)
   const arrange = () =>
     pack(
-      items.map(({ equipment, box: { min, max } }) => ({
-        w: (max.x - min.x) * sizeOf(equipment),
-        h: (max.z - min.z) * sizeOf(equipment),
+      items.map(({ isRead, box: { min, max } }) => ({
+        w: (max.x - min.x) * sizeOf({ isRead }),
+        h: (max.z - min.z) * sizeOf({ isRead }),
       })),
       TABLE.width - 0.2,
       TABLE.depth - 0.1,
@@ -103,9 +104,10 @@ export function addWorkTable(
     else [scale, extra] = [scale - 0.05, CARD_SCALE]
     places = arrange()
   }
-  const holders = items.map(({ id, equipment, object, box, board }, i) => {
+  const holders = items.map(({ id, equipment, isRead, object, box, board }, i) => {
     const place = places[i] ?? { x: 0, y: 0 }
-    object.scale.setScalar(sizeOf(equipment))
+    object.scale.setScalar(sizeOf({ isRead }))
+    board?.fit?.(sizeOf({ isRead: true }) / scale)
     // A sign stands behind its chart, so the middle is not where the model begins.
     const middle = box.getCenter(new Vector3()).multiplyScalar(object.scale.x)
     object.position.set(x + place.x - middle.x, top + 0.001, z + place.y - middle.z)

@@ -191,6 +191,7 @@ export class World {
   #stations: readonly Station[] = []
   #things: readonly Thing[] = []
   readonly #thingById = new Map<string, Thing>()
+  readonly #right = new Map<string, unknown>()
   #homes: ReadonlyMap<string, ReadonlySet<string>> = new Map()
   #start: string
   #station: string
@@ -251,6 +252,16 @@ export class World {
     const place = material(holder)
     if (![...this.#homes.values()].some((places) => places.has(place))) return undefined
     return this.#homes.get(material(id))?.has(place) ?? false
+  }
+
+  /** The lab has found this row right. It stays so until something in the row changes. */
+  markRight(id: string): void {
+    const order = this.#thingById.has(id) ? this.value(id, 'order') : undefined
+    if (order !== undefined) this.#right.set(id, order)
+  }
+
+  isRight(id: string): boolean {
+    return this.#right.has(id) && this.#right.get(id) === this.value(id, 'order')
   }
 
   /** The learner starts at another station of a room that nobody has used yet. */

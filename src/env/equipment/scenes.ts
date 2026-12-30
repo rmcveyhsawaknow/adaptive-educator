@@ -1,161 +1,141 @@
+import { TOYS } from './toys'
 import type { Catalog, Equipment } from './outfit'
 
 // Small scenes on the work table that things are brought to, and the things for them. They do what a chart and its
 // cards do, with something to see and to build. No three.js here. `scene-models.ts` draws them.
 
 const PLANTS = {
-  'plant-moss': [
-    'moss and low shrubs',
-    'Flat cushions of moss with two small shrubs, all lower than a hand. A little way down, the ground under them is frozen all year.',
-  ],
-  'plant-cactus': [
-    'cactus',
-    'A thick green stem with two arms. It stores water in the stem. Some seeds around it wait years for rain.',
-  ],
-  'plant-tall-grass': [
-    'tall grass',
-    'Many long stems, close together. In nature they grow taller than a person, and the roots go almost as deep.',
-  ],
-  'plant-tall-tree': [
-    'tall tree',
-    'A long bare trunk with a wide crown. In nature it is as tall as a 20-story building. Vines and orchids grow on it.',
-  ],
+  'plant-moss': 'moss and low shrubs',
+  'plant-cactus': 'cactus',
+  'plant-tall-grass': 'tall grass',
+  'plant-tall-tree': 'tall tree',
 } as const
 export type Plant = keyof typeof PLANTS
 
 const PLACES = {
-  'scene-nursery': ['nursery', 'A small bedroom with a cradle. A baby lies in it, and a moon hangs above.'],
-  'scene-parade': ['parade', 'A street with a large drum and a row of small flags.'],
-  'scene-town-hall': ['town hall', 'A small brick house with a clock tower and a park bench beside it.'],
-  'scene-state-house': ['state house', 'A wide building with columns and a low golden dome.'],
-  'scene-capitol': ['Capitol', 'A very large white building with a high dome and a flag.'],
-  'scene-stair': ['stair', 'One step of a stone stair. Each is higher than the one before it.'],
-  'land-rainforest': ['land', 'Dark wet soil with a brown river and a few fallen leaves.'],
-  'land-desert': ['land', 'Yellow sand in low dunes with a few dry stones.'],
-  'land-grassland': ['land', 'Wide flat brown soil under a large sky.'],
-  'land-tundra': ['land', 'Flat ground with patches of snow and a frozen pond.'],
+  'scene-nursery': 'nursery',
+  'scene-parade': 'parade',
+  'scene-town-hall': 'town hall',
+  'scene-state-house': 'state house',
+  'scene-capitol': 'Capitol',
+  'scene-stair': 'stair',
+  'land-rainforest': 'land',
+  'land-desert': 'land',
+  'land-grassland': 'land',
+  'land-tundra': 'land',
 } as const
 export type Scene = keyof typeof PLACES
 
 const ON_MAPS = {
-  'map-marker': [
-    'marker',
-    'A pin with a small label. It stands where its numbers say, on the quarter where you put it.',
-  ],
-  'map-ship': [
-    'ship',
-    'A small ship with a label. It stands where its numbers say, on the quarter where you put it.',
-  ],
+  'map-marker': 'marker',
+  'map-ship': 'ship',
 } as const
 const MAPS = {
-  'world-quarter': [
-    'quarter of the world',
-    'A map of one quarter of the world. A red line is the equator, and a blue line is the prime meridian.',
-  ],
+  'world-quarter': 'quarter of the world',
 } as const
 
 const OBJECTS = {
-  'thing-boots': ['boots', 'Two thick boots with fur at the top.'],
-  'thing-mud-house': [
-    'mud house',
-    'A round house with thick mud walls, one small door and a roof of straw.',
-  ],
-  'thing-pole-house': ['house on poles', 'A small house. It stands high up on four long poles.'],
-  'thing-sun-clothes': [
-    'sun hat and light clothes',
-    'A straw hat with a wide brim, and a thin white shirt.',
-  ],
-  'thing-rowboat': ['boat', 'A small boat with two children and their school bags in it.'],
-  'thing-family': ['family', 'A mother, a father and a child with two suitcases.'],
-  'thing-traveler': ['traveler', 'A girl with a backpack.'],
-  'thing-banana-ship': ['ship with bananas', 'A ship. Boxes full of bananas are on it.'],
-  'thing-shoe-truck': ['truck with shoes', 'A truck. Its back is full of shoe boxes.'],
-  'thing-roman-house': [
-    'old Roman house',
-    'A white house with columns and a red roof of clay tiles. A small oil lamp burns in front of it.',
-  ],
-  'thing-tag': ['game of tag', 'Three children run on the grass. One of them reaches for the others.'],
-  'thing-jump-rope': ['jump rope', 'A child jumps over a rope.'],
-  'thing-cell-phone': ['game on a cell phone', 'A flat phone with a bright screen. A game is on it.'],
-  'thing-first-phone': ['first telephone', 'A wooden box with a horn to speak into. A wire goes to it.'],
-  'thing-walk-phone': [
-    'phone on a walk',
-    'A woman walks and holds a small phone to her ear. No wire goes to it.',
-  ],
-  'thing-photo': ['photo', 'A photo in a frame. It shows a large room with tables.'],
-  'thing-recorder': ['recording', 'A small recorder with two wheels and a button to play it.'],
-  'thing-poster': ['bar chart', 'A poster with four bars in different colors.'],
+  'thing-boots': 'boots',
+  'thing-mud-house': 'mud house',
+  'thing-pole-house': 'house on poles',
+  'thing-sun-clothes': 'sun hat and light clothes',
+  'thing-rowboat': 'boat',
+  'thing-family': 'family',
+  'thing-traveler': 'traveler',
+  'thing-banana-ship': 'ship with bananas',
+  'thing-shoe-truck': 'truck with shoes',
+  'thing-roman-house': 'old Roman house',
+  'thing-tag': 'game of tag',
+  'thing-jump-rope': 'jump rope',
+  'thing-cell-phone': 'game on a cell phone',
+  'thing-first-phone': 'first telephone',
+  'thing-walk-phone': 'phone on a walk',
+  'thing-photo': 'photo',
+  'thing-recorder': 'recording',
+  'thing-poster': 'bar chart',
 } as const
 export type Thing = keyof typeof OBJECTS
 
 const MORE_PLACES = {
-  'land-snow': ['land', 'White snow and gray ice, with a few small dark trees.'],
-  'land-lake': ['land', 'A lake with blue water. Green plants grow at its edge.'],
-  'scene-station': ['station', 'A train platform with a bench and a clock, where people get on and off.'],
-  'scene-market': ['market', 'A market stand with a striped roof and boxes full of things to buy.'],
-  'scene-post-box': ['mailbox', 'A blue mailbox beside a stand with newspapers.'],
-  'scene-old-town': ['old town', 'A street with stones, a well, and a cart with wooden wheels.'],
-  'scene-new-town': ['town of today', 'Tall glass houses, a car and a street light.'],
-  'scene-old-and-new': [
-    'bridge between old and new',
-    'A bridge. An old well stands at one end, and a tall glass house at the other.',
-  ],
-  'scene-crab-coast': ['crab coast', 'A beach with many red crabs between the forest and the sea.'],
-  'scene-crab-danger': ['crabs and a warning sign', 'Red crabs in front of a yellow warning sign.'],
-  'scene-crab-help': [
-    'people with crabs',
-    'Two people stand beside a group of red crabs and look after them.',
-  ],
-  'scene-writer': ['writer at work', 'A person sits at a desk with paper and a pen.'],
-  'scene-dominoes': [
-    'row of dominoes',
-    'A row of dominoes. The first one was pushed, and it makes the next ones fall.',
-  ],
-  'scene-magnifier': ['magnifying glass', 'A large magnifying glass on a sheet of notes.'],
-  'scene-old-chest': ['old chest', 'An open wooden chest with metal bands. Old rolls of paper lie in it.'],
-  'scene-weak-wall': ['wall with a weak spot', 'A brick wall. One brick in it is loose and sticks out.'],
-  'scene-nurse': ['nurse', 'A nurse with a stethoscope beside a bed.'],
-  'scene-social-worker': ['social worker', 'A social worker at a desk with a telephone and forms.'],
-  'scene-therapist': ['therapist', 'A therapist beside a mat and two balls for exercises.'],
-  'scene-open-door': ['open door', 'A door that stands open.'],
-  'scene-closed-door': ['closed door', 'A door that is closed, with a lock on it.'],
-  'scene-bedside': ['bedside', 'A patient in a bed. The upper part of the bed can be raised.'],
-  'scene-microphone': [
-    'radio studio',
-    'A desk with a large microphone and headphones. A sign above it lights up when a show is on the air.',
-  ],
+  'land-snow': 'land',
+  'land-lake': 'land',
+  'scene-station': 'station',
+  'scene-market': 'market',
+  'scene-post-box': 'mailbox',
+  'scene-old-town': 'old town',
+  'scene-new-town': 'town of today',
+  'scene-old-and-new': 'bridge between old and new',
+  'scene-crab-coast': 'crab coast',
+  'scene-crab-danger': 'crabs and a warning sign',
+  'scene-crab-help': 'people with crabs',
+  'scene-writer': 'writer at work',
+  'scene-dominoes': 'row of dominoes',
+  'scene-magnifier': 'magnifying glass',
+  'scene-old-chest': 'old chest',
+  'scene-weak-wall': 'wall with a weak spot',
+  'scene-nurse': 'nurse',
+  'scene-social-worker': 'social worker',
+  'scene-therapist': 'therapist',
+  'scene-open-door': 'open door',
+  'scene-closed-door': 'closed door',
+  'scene-bedside': 'bedside',
+  'scene-microphone': 'radio studio',
 } as const
 export type Place = keyof typeof MORE_PLACES
 
 /** Cards and letters on a scene. More would cover each other. */
 const ON_SCENE = 6
 
-type Words = Record<string, readonly [name: string, about: Equipment['about']]>
+/**
+ * What a person would see. `scenes-words.ts` fills this in: each room has
+ * the catalog, and all of the words in it would be too much.
+ */
+export const SCENE_ABOUT: Record<string, Equipment['about']> = {}
+type Words = Record<string, string>
+const aboutOf =
+  (id: string, name: string): Equipment['about'] =>
+  (values) => {
+    const about = SCENE_ABOUT[id] ?? `${name}.`
+    return typeof about === 'function' ? about(values) : about
+  }
 const things = (words: Words): Catalog =>
   Object.fromEntries(
-    Object.entries(words).map(([id, [name, about]]) => [id, { name, about, movable: true }]),
+    Object.entries(words).map(([id, name]) => [id, { name, about: aboutOf(id, name), movable: true }]),
   )
 /** What a scene takes. */
-const FOR_SCENES = ['card', 'letter', 'word-card', ...Object.keys({ ...PLANTS, ...ON_MAPS, ...OBJECTS })]
+const FOR_SCENES = [
+  'card',
+  'letter',
+  'word-card',
+  ...Object.keys({ ...PLANTS, ...ON_MAPS, ...OBJECTS, ...TOYS }),
+]
 /** On these, things stand. At the others, or with the person who is there. */
 const FLAT = ['world-quarter', 'scene-stair', 'scene-stage']
 const PEOPLE = [
+  'scene-council',
   'scene-crab-help',
+  'scene-crowd',
   'scene-geese',
   'scene-helper',
   'scene-nurse',
+  'scene-other-side',
   'scene-social-worker',
   'scene-therapist',
   'scene-tortoise',
+  'scene-witness',
   'scene-writer',
 ]
 const whereIn = (id: string) =>
   FLAT.includes(id) || id.startsWith('land-') ? undefined : PEOPLE.includes(id) ? 'with' : 'at'
 const places = (words: Words): Catalog =>
   Object.fromEntries(
-    Object.entries(words).map(([id, [name, about]]) => [
+    Object.entries(words).map(([id, name]) => [
       id,
-      { name, about, holds: { action: 'place', only: FOR_SCENES, capacity: ON_SCENE, where: whereIn(id) } },
+      {
+        name,
+        about: aboutOf(id, name),
+        holds: { action: 'place', only: FOR_SCENES, capacity: ON_SCENE, where: whereIn(id) },
+      },
     ]),
   )
 
@@ -182,46 +162,77 @@ export const MAP_SCENES: Catalog = {
 }
 
 const STORY_PLACES = {
-  'scene-stage': [
-    'stage',
-    ({ dagger = 0, actor = 0 } = {}) =>
-      `A theater stage with a red curtain.${actor ? ' An actor stands on it.' : ''}${dagger ? ' A dagger of glass hangs in the air in front of him.' : ''}`,
-  ],
-  'scene-hourglass': ['hourglass', 'A large hourglass with sand in it.'],
-  'scene-bell-tower': ['bell tower', 'An old tower with a bell, between the houses of a town.'],
-  'scene-open-book': ['open book', 'A thick open book.'],
-  'scene-gorge': ['rope bridge', 'A narrow rope bridge. It hangs high over a river between two cliffs.'],
-  'scene-film-camera': ['film camera', 'A film camera on three legs, and a clapperboard.'],
-  'scene-checklist': ['checklist', 'A clipboard with three boxes to tick.'],
-  'scene-helper': ['helper', 'Somebody who carries a present to a smaller child.'],
-  'scene-masks': ['mask', 'A mask with a smile, and behind it a sad one.'],
-  'scene-shadow': ['vase and its shadow', 'A lamp shines on a vase in front of a white wall.'],
-  'scene-greece': [
-    'Greek temple',
-    'A white temple with columns and an olive tree. A tortoise walks past it.',
-  ],
-  'scene-india': [
-    'Indian pond',
-    'A pond with lotus flowers beside a house with round roofs. A turtle walks to the water.',
-  ],
-  'scene-tortoise': ['tortoise with a stick', 'A tortoise that bites on a long stick.'],
-  'scene-crown': ['crown', 'A golden crown on a cushion.'],
-  'scene-geese': ['two geese and a turtle', 'A turtle by the water, with a goose on each side.'],
-  'scene-chapel': [
-    'minister at a chapel',
-    'A minister in black, with a black veil in front of his face, walks to a white chapel.',
-  ],
-  'scene-window': ['room with a window', 'An armchair in front of an open window with light curtains.'],
-  'scene-two-books': [
-    'two books',
-    ({ open = 0 } = {}) =>
-      open
-        ? `Two books. Only the ${open === 1 ? 'left' : 'right'} one is open.`
-        : 'Two books. Both are open.',
-  ],
-  'scene-scales': ['scales', 'Brass scales with two pans.'],
+  'scene-stage': 'stage',
+  'scene-hourglass': 'hourglass',
+  'scene-bell-tower': 'bell tower',
+  'scene-open-book': 'open book',
+  'scene-gorge': 'rope bridge',
+  'scene-film-camera': 'film camera',
+  'scene-checklist': 'checklist',
+  'scene-helper': 'helper',
+  'scene-masks': 'mask',
+  'scene-shadow': 'vase and its shadow',
+  'scene-greece': 'Greek temple',
+  'scene-india': 'Indian pond',
+  'scene-tortoise': 'tortoise with a stick',
+  'scene-crown': 'crown',
+  'scene-geese': 'two geese and a turtle',
+  'scene-chapel': 'minister at a chapel',
+  'scene-window': 'room with a window',
+  'scene-two-books': 'two books',
+  'scene-scales': 'scales',
 } as const
 export type StoryPlace = keyof typeof STORY_PLACES
 
 /** For stories, plays and films, drawn in `story-models.ts`. */
 export const STORY_SCENES: Catalog = places(STORY_PLACES)
+
+const CASE_PLACES = {
+  'scene-weight': 'balance',
+  'scene-basket': 'paper basket',
+  'scene-bookshelf': 'bookshelf',
+  'scene-abacus': 'abacus',
+  'scene-gears': 'gears',
+  'scene-bubble': 'speech bubble',
+  'scene-milk-stand': 'milk stand',
+  'scene-target': 'target',
+  'scene-footprints': 'footprints',
+  'scene-megaphone': 'megaphone',
+  'scene-fence': 'fence with a gate',
+  'scene-council': 'council',
+  'scene-shield': 'shield',
+  'scene-torch': 'torch',
+  'scene-puzzle': 'puzzle',
+  'scene-question': 'question mark',
+  'scene-kelp': 'kelp forest',
+  'scene-old-ship': 'old ship',
+  'scene-otter': 'sea otter',
+  'scene-toolbox': 'toolbox',
+  'scene-crowd': 'crowd',
+  'scene-other-side': 'other side of the river',
+  'scene-handshake': 'two people',
+  'scene-finish': 'finish line',
+  'scene-jar': 'jar',
+  'scene-crossroad': 'fork in the road',
+  'scene-chain': 'strong chain',
+  'scene-rope': 'rope',
+  'scene-balloon': 'balloon',
+  'scene-witness': 'girl in a field',
+  'scene-newspaper': 'newspaper',
+  'scene-hailstone': 'piece of hail',
+  'scene-school': 'school',
+  'scene-rain-cloud': 'rain cloud',
+  'scene-tap': 'tap',
+  'scene-telescope': 'telescope',
+  'scene-ribbon': 'ribbon',
+  'scene-sun': 'sun',
+  'scene-ball': 'ball',
+} as const
+export type CasePlace = keyof typeof CASE_PLACES
+
+/** For evidence, arguments and reports, drawn in `case-models.ts`. */
+export const CASE_SCENES: Catalog = places(CASE_PLACES)
+
+/** Everything here that `scenes-words.ts` describes. */
+export type SceneId =
+  Plant | Scene | Thing | Place | StoryPlace | CasePlace | keyof typeof ON_MAPS | keyof typeof MAPS
