@@ -1,31 +1,31 @@
 # Wyoming
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Wyoming. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Wyoming. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Wyoming Department of Education](https://edu.wyoming.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 175 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 9 + 37 of 78    | 9 + 37 of 78     |
+| Math           | K-2    | 9 + 46 of 78    | 9 + 46 of 78     |
 | Math           | 3-5    | 24 + 51 of 88   | 24 + 51 of 88    |
-| Math           | 6-8    | 24 + 51 of 132  | 26 + 51 of 132   |
-| Math           | 9-12   | 8 + 35 of 60    | 15 + 41 of 60    |
-| English        | K-2    | 30 + 62 of 224  | 30 + 62 of 224   |
-| English        | 3-5    | 47 + 114 of 262 | 47 + 114 of 262  |
-| English        | 6-8    | 80 + 88 of 273  | 80 + 88 of 273   |
-| English        | 9-12   | 52 + 66 of 228  | 52 + 66 of 228   |
-| Science        | K-2    | 0 + 5 of 9      | 0 + 5 of 9       |
+| Math           | 6-8    | 32 + 58 of 132  | 33 + 57 of 132   |
+| Math           | 9-12   | 0 + 26 of 60    | 10 + 30 of 60    |
+| English        | K-2    | 43 + 90 of 224  | 43 + 90 of 224   |
+| English        | 3-5    | 60 + 164 of 262 | 60 + 164 of 262  |
+| English        | 6-8    | 80 + 94 of 273  | 80 + 94 of 273   |
+| English        | 9-12   | 52 + 59 of 228  | 52 + 59 of 228   |
+| Science        | K-2    | 1 + 8 of 13     | 1 + 8 of 13      |
 | Science        | 3-5    | 8 + 9 of 17     | 8 + 9 of 17      |
-| Science        | 6-8    | 8 + 18 of 28    | 8 + 18 of 28     |
-| Science        | 9-12   | 5 + 19 of 29    | 5 + 19 of 29     |
-| Social studies | K-2    | 0 + 9 of 20     | 0 + 9 of 20      |
-| Social studies | 3-5    | 0 + 17 of 29    | 0 + 17 of 29     |
-| Social studies | 6-8    | 1 + 23 of 35    | 1 + 23 of 35     |
-| Social studies | 9-12   | 0 + 14 of 41    | 0 + 14 of 41     |
+| Science        | 6-8    | 10 + 18 of 28   | 10 + 18 of 28    |
+| Science        | 9-12   | 8 + 17 of 29    | 8 + 17 of 29     |
+| Social studies | K-2    | 0 + 11 of 20    | 0 + 11 of 20     |
+| Social studies | 3-5    | 0 + 20 of 29    | 0 + 20 of 29     |
+| Social studies | 6-8    | 1 + 26 of 35    | 1 + 26 of 35     |
+| Social studies | 9-12   | 0 + 22 of 41    | 0 + 22 of 41     |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Wyoming. What they found stands in the result of each course.
 

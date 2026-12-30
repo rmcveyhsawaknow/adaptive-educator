@@ -1,31 +1,31 @@
 # West Virginia
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of West Virginia. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of West Virginia. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [West Virginia Department of Education](https://wvde.us/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 175 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 15 + 41 of 75   | 15 + 41 of 75    |
-| Math           | 3-5    | 33 + 45 of 81   | 33 + 46 of 81    |
-| Math           | 6-8    | 37 + 25 of 86   | 39 + 30 of 86    |
-| Math           | 9-12   | 31 + 123 of 482 | 58 + 154 of 482  |
-| English        | K-2    | 24 + 69 of 236  | 24 + 69 of 236   |
-| English        | 3-5    | 30 + 127 of 262 | 30 + 127 of 262  |
-| English        | 6-8    | 56 + 95 of 246  | 56 + 95 of 246   |
-| English        | 9-12   | 58 + 193 of 537 | 58 + 193 of 537  |
-| Science        | K-2    | 0 + 7 of 37     | 0 + 7 of 37      |
+| Math           | K-2    | 19 + 49 of 75   | 19 + 49 of 75    |
+| Math           | 3-5    | 33 + 46 of 81   | 33 + 46 of 81    |
+| Math           | 6-8    | 47 + 35 of 86   | 47 + 35 of 86    |
+| Math           | 9-12   | 4 + 81 of 482   | 12 + 98 of 482   |
+| English        | K-2    | 28 + 105 of 236 | 28 + 105 of 236  |
+| English        | 3-5    | 42 + 177 of 262 | 42 + 177 of 262  |
+| English        | 6-8    | 56 + 99 of 246  | 56 + 99 of 246   |
+| English        | 9-12   | 58 + 182 of 537 | 58 + 182 of 537  |
+| Science        | K-2    | 6 + 20 of 37    | 6 + 20 of 37     |
 | Science        | 3-5    | 15 + 21 of 38   | 15 + 21 of 38    |
-| Science        | 6-8    | 15 + 36 of 59   | 15 + 36 of 59    |
-| Science        | 9-12   | 14 + 57 of 231  | 14 + 57 of 231   |
-| Social studies | K-2    | 4 + 22 of 66    | 4 + 22 of 66     |
-| Social studies | 3-5    | 1 + 34 of 71    | 1 + 34 of 71     |
-| Social studies | 6-8    | 0 + 35 of 70    | 0 + 35 of 70     |
-| Social studies | 9-12   | 0 + 40 of 275   | 0 + 40 of 275    |
+| Science        | 6-8    | 18 + 39 of 59   | 18 + 39 of 59    |
+| Science        | 9-12   | 16 + 67 of 231  | 16 + 67 of 231   |
+| Social studies | K-2    | 4 + 27 of 66    | 4 + 27 of 66     |
+| Social studies | 3-5    | 1 + 37 of 71    | 1 + 37 of 71     |
+| Social studies | 6-8    | 0 + 38 of 70    | 0 + 38 of 70     |
+| Social studies | 9-12   | 0 + 60 of 275   | 0 + 60 of 275    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of West Virginia itself.
 

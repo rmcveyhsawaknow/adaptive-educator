@@ -1,31 +1,31 @@
 # Nebraska
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Nebraska. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Nebraska. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Nebraska Department of Education](https://www.education.ne.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 175 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today          | With all courses |
-| -------------- | ------ | -------------- | ---------------- |
-| Math           | K-2    | 11 + 44 of 118 | 11 + 44 of 118   |
-| Math           | 3-5    | 21 + 55 of 115 | 21 + 57 of 115   |
-| Math           | 6-8    | 26 + 39 of 126 | 30 + 41 of 126   |
-| Math           | 9-12   | 3 + 52 of 141  | 6 + 67 of 141    |
-| English        | K-2    | 3 + 43 of 264  | 3 + 43 of 264    |
-| English        | 3-5    | 19 + 97 of 233 | 19 + 97 of 233   |
-| English        | 6-8    | 30 + 90 of 215 | 30 + 90 of 215   |
-| English        | 9-12   | 13 + 56 of 139 | 13 + 56 of 139   |
-| Science        | K-2    | 0 + 9 of 42    | 0 + 9 of 42      |
-| Science        | 3-5    | 21 + 24 of 58  | 21 + 24 of 58    |
-| Science        | 6-8    | 18 + 34 of 77  | 18 + 34 of 77    |
-| Science        | 9-12   | 21 + 53 of 225 | 21 + 53 of 225   |
-| Social studies | K-2    | 8 + 18 of 142  | 8 + 18 of 142    |
-| Social studies | 3-5    | 1 + 62 of 164  | 1 + 62 of 164    |
-| Social studies | 6-8    | 8 + 52 of 145  | 8 + 52 of 145    |
-| Social studies | 9-12   | 2 + 27 of 91   | 2 + 27 of 91     |
+| Subject        | Grades | Today           | With all courses |
+| -------------- | ------ | --------------- | ---------------- |
+| Math           | K-2    | 14 + 50 of 118  | 14 + 50 of 118   |
+| Math           | 3-5    | 21 + 57 of 115  | 21 + 57 of 115   |
+| Math           | 6-8    | 33 + 49 of 126  | 35 + 47 of 126   |
+| Math           | 9-12   | 0 + 40 of 141   | 0 + 41 of 141    |
+| English        | K-2    | 8 + 74 of 264   | 8 + 74 of 264    |
+| English        | 3-5    | 22 + 119 of 233 | 22 + 119 of 233  |
+| English        | 6-8    | 31 + 89 of 215  | 31 + 89 of 215   |
+| English        | 9-12   | 13 + 52 of 139  | 13 + 52 of 139   |
+| Science        | K-2    | 6 + 20 of 42    | 6 + 20 of 42     |
+| Science        | 3-5    | 21 + 24 of 58   | 21 + 24 of 58    |
+| Science        | 6-8    | 22 + 36 of 77   | 22 + 36 of 77    |
+| Science        | 9-12   | 24 + 62 of 225  | 24 + 62 of 225   |
+| Social studies | K-2    | 12 + 30 of 142  | 12 + 30 of 142   |
+| Social studies | 3-5    | 3 + 66 of 164   | 3 + 66 of 164    |
+| Social studies | 6-8    | 10 + 54 of 145  | 10 + 54 of 145   |
+| Social studies | 9-12   | 2 + 35 of 91    | 2 + 35 of 91     |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Nebraska itself.
 

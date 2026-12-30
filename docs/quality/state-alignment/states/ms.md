@@ -1,31 +1,31 @@
 # Mississippi
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Mississippi. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Mississippi. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Mississippi Department of Education](https://mdek12.org/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 175 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 16 + 47 of 86   | 16 + 47 of 86    |
-| Math           | 3-5    | 51 + 60 of 113  | 51 + 61 of 113   |
-| Math           | 6-8    | 55 + 69 of 193  | 69 + 80 of 193   |
-| Math           | 9-12   | 14 + 43 of 290  | 27 + 76 of 290   |
-| English        | K-2    | 26 + 55 of 220  | 26 + 55 of 220   |
-| English        | 3-5    | 46 + 115 of 272 | 46 + 115 of 272  |
-| English        | 6-8    | 69 + 98 of 276  | 69 + 98 of 276   |
-| English        | 9-12   | 64 + 89 of 548  | 64 + 89 of 548   |
-| Science        | K-2    | 0 + 8 of 81     | 0 + 8 of 81      |
+| Math           | K-2    | 20 + 56 of 86   | 20 + 56 of 86    |
+| Math           | 3-5    | 51 + 61 of 113  | 51 + 61 of 113   |
+| Math           | 6-8    | 66 + 82 of 193  | 76 + 88 of 193   |
+| Math           | 9-12   | 3 + 24 of 290   | 5 + 28 of 290    |
+| English        | K-2    | 37 + 85 of 220  | 37 + 85 of 220   |
+| English        | 3-5    | 59 + 165 of 272 | 59 + 165 of 272  |
+| English        | 6-8    | 69 + 104 of 276 | 69 + 104 of 276  |
+| English        | 9-12   | 64 + 82 of 548  | 64 + 82 of 548   |
+| Science        | K-2    | 1 + 17 of 81    | 1 + 17 of 81     |
 | Science        | 3-5    | 6 + 33 of 98    | 6 + 33 of 98     |
-| Science        | 6-8    | 7 + 33 of 109   | 7 + 33 of 109    |
-| Science        | 9-12   | 7 + 44 of 608   | 7 + 44 of 608    |
-| Social studies | K-2    | 5 + 23 of 133   | 5 + 23 of 133    |
-| Social studies | 3-5    | 2 + 31 of 122   | 2 + 31 of 122    |
-| Social studies | 6-8    | 1 + 31 of 245   | 1 + 31 of 245    |
-| Social studies | 9-12   | 3 + 38 of 669   | 3 + 38 of 669    |
+| Science        | 6-8    | 9 + 37 of 109   | 9 + 37 of 109    |
+| Science        | 9-12   | 8 + 55 of 608   | 8 + 55 of 608    |
+| Social studies | K-2    | 7 + 27 of 133   | 7 + 27 of 133    |
+| Social studies | 3-5    | 2 + 32 of 122   | 2 + 32 of 122    |
+| Social studies | 6-8    | 2 + 33 of 245   | 2 + 33 of 245    |
+| Social studies | 9-12   | 3 + 49 of 669   | 3 + 49 of 669    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Mississippi itself.
 

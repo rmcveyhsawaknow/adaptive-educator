@@ -1,30 +1,30 @@
 # Ohio
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Ohio. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Ohio. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Ohio Department of Education and Workforce](https://education.ohio.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 175 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 17 + 46 of 79   | 17 + 46 of 79    |
-| Math           | 3-5    | 56 + 56 of 121  | 56 + 57 of 121   |
-| Math           | 6-8    | 51 + 37 of 143  | 55 + 39 of 143   |
-| Math           | 9-12   | 22 + 81 of 234  | 43 + 119 of 234  |
-| English        | K-2    | 26 + 63 of 232  | 26 + 63 of 232   |
-| English        | 3-5    | 40 + 119 of 272 | 40 + 119 of 272  |
-| English        | 6-8    | 77 + 115 of 299 | 77 + 115 of 299  |
-| English        | 9-12   | 20 + 66 of 126  | 20 + 66 of 126   |
-| Science        | K-2    | 0 + 4 of 18     | 0 + 4 of 18      |
+| Math           | K-2    | 21 + 54 of 79   | 21 + 54 of 79    |
+| Math           | 3-5    | 56 + 57 of 121  | 56 + 57 of 121   |
+| Math           | 6-8    | 68 + 59 of 143  | 70 + 57 of 143   |
+| Math           | 9-12   | 3 + 42 of 234   | 12 + 56 of 234   |
+| English        | K-2    | 39 + 91 of 232  | 39 + 91 of 232   |
+| English        | 3-5    | 52 + 168 of 272 | 52 + 168 of 272  |
+| English        | 6-8    | 77 + 120 of 299 | 77 + 120 of 299  |
+| English        | 9-12   | 20 + 58 of 126  | 20 + 58 of 126   |
+| Science        | K-2    | 0 + 7 of 18     | 0 + 7 of 18      |
 | Science        | 3-5    | 3 + 10 of 23    | 3 + 10 of 23     |
-| Science        | 6-8    | 1 + 18 of 33    | 1 + 18 of 33     |
-| Science        | 9-12   | 0 + 30 of 115   | 0 + 30 of 115    |
-| Social studies | K-2    | 4 + 21 of 43    | 4 + 21 of 43     |
-| Social studies | 3-5    | 3 + 26 of 58    | 3 + 26 of 58     |
-| Social studies | 6-8    | 4 + 28 of 63    | 4 + 28 of 63     |
+| Science        | 6-8    | 1 + 23 of 33    | 1 + 23 of 33     |
+| Science        | 9-12   | 0 + 38 of 115   | 0 + 38 of 115    |
+| Social studies | K-2    | 5 + 24 of 43    | 5 + 24 of 43     |
+| Social studies | 3-5    | 3 + 29 of 58    | 3 + 29 of 58     |
+| Social studies | 6-8    | 5 + 29 of 63    | 5 + 29 of 63     |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 13 of our courses with tests or program standards of Ohio. What they found stands in the result of each course.
 

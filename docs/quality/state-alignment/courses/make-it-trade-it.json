@@ -1,27 +1,27 @@
 {
   "course": "make-it-trade-it",
-  "fingerprint": "8455ca86f7cc6190",
+  "fingerprint": "907b6d2ba58e79d4",
   "guide": "2026-12-28",
   "reviewers": [
     {
       "role": "subject",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "role": "teacher",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "role": "standards",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "role": "tests",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     }
   ],
   "ratings": [
@@ -39,7 +39,7 @@
         },
         {
           "place": "labs/load-the-ship",
-          "note": "Played in code: a changed number of boxes or a card on a wrong tray does not pass."
+          "note": "Played again in code: a changed number of boxes, a ship set back to an earlier step or a card tried on any wrong tray does not pass. The new instructions name both trays and agree with the cards."
         }
       ],
       "improve": "Nothing that has to change."
@@ -119,10 +119,10 @@
         },
         {
           "place": "labs/load-the-ship#put-banana-card",
-          "note": "The trays are named only in print. The spoken step asks where the bananas come from and does not say the choices."
+          "note": "Each sorting step now names both choices aloud, such as from near or from far away."
         }
       ],
-      "improve": "Name both trays in the spoken steps, and split the bank into two steps with a picture."
+      "improve": "Split the bank into two steps with a picture."
     },
     {
       "question": "T2",
@@ -180,7 +180,11 @@
         },
         {
           "place": "labs/load-the-ship#put-get-money",
-          "note": "Eight cards with words go on trays, the same questions as in the lessons. Played in code: wrong trays and a changed ship are noticed."
+          "note": "Eight cards with words go on trays, the same questions as in the lessons. With many random wrong moves in code, no wrong tray and no changed ship ended as passed."
+        },
+        {
+          "place": "labs/load-the-ship#put-milk-card",
+          "note": "The step says that the milk is from the farm next door, and then asks if it is from near. The TV step does the same. Only the bananas need thinking."
         }
       ],
       "improve": "Let the child load what one land has and bring back what it needs, so that the trade itself is done."
@@ -305,7 +309,7 @@
       "evidence": [
         {
           "place": "assessments/make-it-trade-it-check",
-          "note": "Each of the six skills has a part of its own with a floor of 0.25. Worked out with src/engine/parts.ts: with every question on one skill wrong a child cannot pass."
+          "note": "Each of the six skills has a part of its own, five with a floor of 0.25 and “Who leads” with 0.15 for its 4 points. Worked out with src/app/assessment/session.ts: with every question on one skill wrong a child cannot pass, and one right answer reaches each floor, also with a hint."
         },
         {
           "place": "assessments/make-it-trade-it-check#a-price-corn",
@@ -454,7 +458,7 @@
         "labs/load-the-ship#put-ship-tv"
       ],
       "tested": ["assessments/make-it-trade-it-check#a-city-needs"],
-      "missing": "Only goods are sorted into near and far. Services appear in one sentence about a doctor, and what is made nearby is not tested."
+      "missing": "Only goods are sorted into near and far, and for milk and the TV the lab says itself where they are from. Services appear in one sentence about a doctor, and what is made nearby is not tested."
     },
     {
       "framework": "c3",
@@ -490,7 +494,7 @@
       "taught": ["lessons/near-and-far#near", "lessons/near-and-far#trade"],
       "practiced": ["labs/load-the-ship#put-banana-card", "labs/load-the-ship#put-ship-tv"],
       "tested": ["assessments/make-it-trade-it-check#a-far-corn"],
-      "missing": "Goods that are made here and sold far away are practiced only in an extra item, and goods that come from far away are not tested."
+      "missing": "Goods that are made here and sold far away are practiced only in an extra item. Of the goods from far away, the lab asks only for bananas without saying where they are from, and the check asks for none."
     },
     {
       "framework": "c3",
@@ -633,19 +637,12 @@
   "mistakes": [
     {
       "role": "teacher",
-      "place": "labs/load-the-ship#put-banana-card",
-      "what": "The spoken step does not say which trays there are, so a child who cannot read yet cannot do the sorting (six steps).",
-      "evidence": "The step says only to use the right tray. The choices \"From near\" and \"From far away\", \"The town does it\" and \"We do it at home\" stand only on the trays. The app reads only the step, hints and feedback aloud (src/app/lab/view.ts, aloud). Tray labels are printed words and are not read out by the app. Published K-2 labs name both choices in the step, such as living-things-need and push-pull-and-sound.",
-      "serious": "fix first"
-    },
-    {
-      "role": "tests",
-      "place": "assessments/make-it-trade-it-check",
-      "what": "The part “Who leads” has 4 points and a floor of 0.25, so it asks for more than the one right answer that is meant.",
-      "evidence": "docs/adaptive/parts.md asks for 0.15 with 4 or 5 points. Worked out with src/engine/parts.ts: one right answer with a hint is 0.19 of the part, below the floor. A child with every other question right still does not pass, although the total reaches 0.7.",
+      "place": "labs/load-the-ship#put-milk-card",
+      "what": "Two of the three cards about near and far tell the answer in the question.",
+      "evidence": "\"This milk is from the farm next door\" and, in put-ship-tv, \"This TV is from across the sea\" say where the thing is from before asking if it is near or far. The cards say it, too.",
       "serious": "can wait"
     }
   ],
   "disagreements": [],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340"]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371"]
 }

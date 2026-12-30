@@ -1,31 +1,31 @@
 # Alaska
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Alaska. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Alaska. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Alaska Department of Education & Early Development](https://education.alaska.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 175 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 17 + 47 of 94   | 17 + 47 of 94    |
-| Math           | 3-5    | 51 + 63 of 125  | 51 + 64 of 125   |
-| Math           | 6-8    | 40 + 48 of 134  | 43 + 51 of 134   |
-| Math           | 9-12   | 22 + 77 of 192  | 42 + 113 of 192  |
-| English        | K-2    | 27 + 63 of 224  | 27 + 63 of 224   |
-| English        | 3-5    | 35 + 115 of 262 | 35 + 115 of 262  |
-| English        | 6-8    | 67 + 98 of 273  | 67 + 98 of 273   |
-| English        | 9-12   | 40 + 75 of 228  | 40 + 75 of 228   |
-| Science        | K-2    | 0 + 9 of 33     | 0 + 9 of 33      |
+| Math           | K-2    | 21 + 55 of 94   | 21 + 55 of 94    |
+| Math           | 3-5    | 51 + 64 of 125  | 51 + 64 of 125   |
+| Math           | 6-8    | 57 + 69 of 134  | 58 + 68 of 134   |
+| Math           | 9-12   | 3 + 39 of 192   | 12 + 52 of 192   |
+| English        | K-2    | 36 + 94 of 224  | 36 + 94 of 224   |
+| English        | 3-5    | 47 + 165 of 262 | 47 + 165 of 262  |
+| English        | 6-8    | 67 + 103 of 273 | 67 + 103 of 273  |
+| English        | 9-12   | 40 + 68 of 228  | 40 + 68 of 228   |
+| Science        | K-2    | 6 + 20 of 33    | 6 + 20 of 33     |
 | Science        | 3-5    | 21 + 23 of 44   | 21 + 23 of 44    |
-| Science        | 6-8    | 20 + 33 of 60   | 20 + 33 of 60    |
-| Science        | 9-12   | 14 + 35 of 71   | 14 + 35 of 71    |
-| Social studies | K-2    | 15 + 20 of 227  | 15 + 20 of 227   |
-| Social studies | 3-5    | 24 + 54 of 258  | 24 + 54 of 258   |
-| Social studies | 6-8    | 3 + 36 of 205   | 3 + 36 of 205    |
-| Social studies | 9-12   | 3 + 29 of 301   | 3 + 29 of 301    |
+| Science        | 6-8    | 24 + 35 of 60   | 24 + 35 of 60    |
+| Science        | 9-12   | 22 + 37 of 71   | 22 + 37 of 71    |
+| Social studies | K-2    | 31 + 27 of 227  | 31 + 27 of 227   |
+| Social studies | 3-5    | 39 + 52 of 258  | 39 + 52 of 258   |
+| Social studies | 6-8    | 5 + 44 of 205   | 5 + 44 of 205    |
+| Social studies | 9-12   | 6 + 45 of 301   | 6 + 45 of 301    |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 4 of our courses with tests or program standards of Alaska. What they found stands in the result of each course.
 
