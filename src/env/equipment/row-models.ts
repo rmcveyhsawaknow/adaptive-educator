@@ -2,7 +2,7 @@ import { BoxGeometry, Group, Mesh, type Object3D } from 'three'
 import type { World } from '../interaction/world'
 import { COLOR, Kit } from '../look'
 import type { BoardModel, Frame } from './board-models'
-import { wordOf } from './arranging'
+import { joinWords, wordOf } from './arranging'
 import { plate } from './plate'
 import { nameFor, sign } from './sign'
 import { writing } from './writing'
@@ -49,7 +49,7 @@ export function printedWords(names: string[]): string {
     // “Then …”: more drops hit the ice. But “Since”: Since it closed.
     return /^\p{Ll}/u.test(rest) && short.endsWith('…') ? short.replace(/…$/, rest) : rest || short
   })
-  return text.join(' ').replace(/ (?=[,.!?]( |$))/g, '')
+  return joinWords(text)
 }
 
 type Flow = (y: number, z: number) => () => { id: string; slot: number; width: number }[]

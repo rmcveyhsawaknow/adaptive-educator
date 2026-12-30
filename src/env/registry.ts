@@ -256,11 +256,17 @@ function startAtMaterials(world: World, { materials = [] }: RoomRequest): void {
   if (most) world.startAt(most)
 }
 
+/** The descriptions of the scenes that this lab uses. Most labs use none. */
+const words = (materials: Lab['materials'] = []) =>
+  materials.some(({ equipment = '' }) => /^(?:scene|land|plant|map|world|thing)-/.test(equipment)) &&
+  import('./equipment/scenes-words')
+
 /**
  * What is in a room and what can be done there. With a study model, that has a stand of its own. Everything that opens
  * a room comes through here, so no room needs code for study models.
  */
 export async function openWorld(room: Room, request: RoomRequest): Promise<World> {
+  await words(request.materials)
   if (!request.study) {
     const world = (await room.world()).createWorld(request)
     startAtMaterials(world, request)
@@ -423,7 +429,7 @@ export class EnvironmentGuide {
     const { room } = roomFor(placeFor(setting, this.#preference()).environment, this.#rooms)
     // The scene is not needed in 2D, and it brings three.js with it.
     const flat = this.#view.state.flat
-    const parts: (Promise<unknown> | undefined)[] = [room.world()]
+    const parts: unknown[] = [room.world(), words(setting.materials)]
     if (setting.study) parts.push(import('./study/world'), flat ? undefined : import('./study/place'))
     if (!flat) parts.push(room.scene(), setting.materials && room.table?.(setting.materials))
     Promise.all(parts).catch(() => {})

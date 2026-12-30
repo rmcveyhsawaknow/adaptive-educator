@@ -87,6 +87,14 @@ describe('a row', () => {
     const cards = createWorld({ materials: [one('row', 'row'), one('i', 'word-card', undefined, 2, 'I')] })
     expect(put(cards, 'row', 'i', 'i-2').at(-1)!.message).toContain('It reads: I I.')
     expect(wordOf({ name: 'word “Sam” 2' })).toBe('Sam')
+    // An end mark is read as it is printed, without a space before it.
+    const asks = createWorld({
+      materials: [
+        one('row', 'row'),
+        ...['Where are you', '?'].map((word, i) => one(`q${i}`, 'word-card', undefined, 1, word)),
+      ],
+    })
+    expect(put(asks, 'row', 'q0', 'q1').at(-1)!.message).toContain('It reads: Where are you?')
   })
 
   it('is right from the check of the learner until something in it changes', () => {

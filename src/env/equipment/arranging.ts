@@ -83,6 +83,10 @@ export const ARRANGING: Catalog = {
 export const numberOn = ({ number: value = 1 }: Record<string, number> = {}) =>
   Math.min(20, Math.max(0, Math.round(value)))
 
+/** Words as they stand in a text, with no space before an end mark or a comma. */
+export const joinWords = (words: readonly string[]): string =>
+  words.join(' ').replace(/ (?=[,.!?]( |$))/g, '')
+
 /** What letters and words say together: "cat", or "the-dog-runs" for word cards. */
 export function spells(world: World, order: readonly string[]): string {
   let text = ''
@@ -134,7 +138,7 @@ export function simulateArranging(world: World): void {
       if (LETTERS.includes(thing.equipment ?? '')) return letterOf(thing.values)
       return WORDS.includes(thing.equipment ?? '') ? wordOf(thing) : `the ${thing.name}`
     })
-    const reads = letters ? said.join(', ') : sentence ? said.join(' ') : tidyList(said)
+    const reads = letters ? said.join(', ') : sentence ? joinWords(said) : tidyList(said)
     // What stands in it is read in order anyway. Letters and words are clearer without the names of their cards.
     world.setNote(id, letters || sentence ? `it reads: ${reads.replace(/\.$/, '')}` : '')
     if (!now.length) return 'Nothing is in the row now.'
