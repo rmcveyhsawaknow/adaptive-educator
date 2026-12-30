@@ -1,6 +1,6 @@
 {
   "course": "plan-and-wire-a-room",
-  "fingerprint": "4cf726baaf3e6548",
+  "fingerprint": "544f69e42675ccc8",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -30,8 +30,16 @@
       "rating": 2,
       "evidence": [
         {
+          "place": "assessments/room-check#meter-again",
+          "note": "What keeps it from a 3: who leaves out the test of the meter after the first zero reads at the end that the last test is missing, although it was done."
+        },
+        {
           "place": "assessments/room-check#meter-last",
-          "note": "What keeps it from a 3: the practical task was not changed. After the breaker went on and off, a new zero alone gives all 23 steps, without a new test of the meter."
+          "note": "Corrected and played: after a new zero, with or without the breaker switched in between, the meter has to be tested again. A meter test before the zero does not count."
+        },
+        {
+          "place": "assessments/room-check#connect-left",
+          "note": "Corrected and played: taking an outlet off without the lock is a critical danger now, with the board live or dead. With lock and zero it can be repaired, and all 23 steps count."
         },
         {
           "place": "labs/power-for-a-room#connect-lamp",
@@ -74,7 +82,7 @@
           "note": "The new step is right: 8,000 hours at 40 hours a week are 200 weeks, about 4 years. The Texas page could not be opened here; the hours, the master electrician and the test fit what I know."
         }
       ],
-      "improve": "Give the practical task the same two rules as the lab: a new test of the meter after a new zero, and an alarm for a wire that comes off without the lock."
+      "improve": "Let meter-again count only while the left outlet is not wired yet, so that the test that was left out is the one that is named."
     },
     {
       "question": "S2",
@@ -174,7 +182,7 @@
         },
         {
           "place": "assessments/room-check#check-outlets-task",
-          "note": "The goal now names the wires that decide, and each step names its outlet. Played: a ground left off fails, a ground that is found with the meter and repaired safely gets all 23 steps, and the outlets can be wired in any order."
+          "note": "The goal names the wires that decide, and each step names its outlet. Played: an outlet taken off without the lock is now stopped and fails, as the goal says. A ground that is found with the meter and repaired safely gets all 23 steps. After a second zero, the meter has to be tried once more."
         }
       ],
       "improve": "A second practice item on open ground and open neutral would help, because the readings are easy to mix up."
@@ -366,6 +374,14 @@
         {
           "place": "assessments/room-check#check-side",
           "note": "The questions are good: a new plan and a new diagram, and three or four questions for each skill."
+        },
+        {
+          "place": "assessments/room-check#meter-last",
+          "note": "New: a second zero on the board at the end needs a new test of the meter. Played in code, leaving it out costs one of 23 steps (99%, a pass), and doing it gives full points."
+        },
+        {
+          "place": "assessments/room-check#no-lock-1",
+          "note": "New: taking an outlet off the board without the lock is stopped and decides. Played in code, nobody passes after that, and with the lock on it costs nothing."
         }
       ],
       "improve": "Give devices a floor that the task alone does not reach, and raise the floor for cables above the 3 points of the breaker model."
@@ -501,24 +517,10 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "assessments/room-check#meter-last",
-      "what": "The practical task asks for a new zero, but not for a new test of the meter after it.",
-      "evidence": "Played in code: all steps done, then breaker on, off, and the board measured. 23 of 23 steps, although the meter was not tried after the new zero. The lab now asks for it, and the course teaches to test the meter before and after.",
+      "place": "assessments/room-check#meter-again",
+      "what": "When the test of the meter after the first zero is left out, the check says that the last one is missing.",
+      "evidence": "Played: all steps right, only meter-again left out: 22 of 23. The test at the very end counts for meter-again, and meter-last is shown as “Not yet” with “Test the meter last, with the breaker off”, which the learner did. Tried in code: with “the left outlet has no wire yet” as a “given” of meter-again, right play gives 23 of 23, and the right step is named. The step is not critical, and the advice itself is true.",
       "serious": "can wait"
-    },
-    {
-      "role": "subject",
-      "place": "assessments/room-check#connect-left",
-      "what": "In the practical task, a wire can be taken off with no lock on the breaker, and no alarm comes.",
-      "evidence": "Played in code: at the end, with the board dead and the lock off, the left outlet comes out without a word. Only putting it back raises the alarm. The missing outlet is found, and the check is held. The lab now stops the first move.",
-      "serious": "can wait"
-    },
-    {
-      "role": "teacher",
-      "place": "assessments/room-check#check-outlets-task",
-      "what": "An outlet can be taken off the board without a lock, and the task still gives every point.",
-      "evidence": "Played: lock off, then the left outlet disconnected before the breaker is on. No stop. Then locked, tested, wired and measured: 23 of 23 steps. The goal says that to pass, one works on the board only with the lock on. OSHA 1910.333(b)(2) says the same. The lab of this course now stops this move, the task does not.",
-      "serious": "fix first"
     }
   ],
   "disagreements": [
@@ -540,6 +542,6 @@
   ],
   "issues": [
     "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1071",
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1416"
+    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1422"
   ]
 }
