@@ -1,8 +1,8 @@
 # Review of United States history: beginnings to Reconstruction
 
 - Verdict: passed
-- Fingerprint: 2e7dd59c88985982
-- Reviewed: 2026-12-29
+- Fingerprint: 512bd3a947734588
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -35,3 +35,7 @@ The first verdict is in this [comment](https://github.com/rmcveyhsawaknow/adapti
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No historian has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2026-12-30, the corrections of [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371). A worked example went further than its find, and the law of 1830 is now quoted from its own title. The new source was opened. The changed lessons and the test were played again in 3D and in flat view.
