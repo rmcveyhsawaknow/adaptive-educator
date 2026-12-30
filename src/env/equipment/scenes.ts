@@ -140,7 +140,6 @@ const FOR_SCENES = ['card', 'letter', 'word-card', ...Object.keys({ ...PLANTS, .
 /** On these, things stand. At the others, or with the person who is there. */
 const FLAT = ['world-quarter', 'scene-stair', 'scene-stage']
 const PEOPLE = [
-  'scene-chapel',
   'scene-crab-help',
   'scene-geese',
   'scene-helper',

@@ -1,4 +1,4 @@
-import { Object3D, Vector3 } from 'three'
+import { Mesh, Object3D, Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
 import { ARRANGING, letterOf, numberOn, wordOf } from '../../src/env/equipment/arranging'
 import { buildBoard, isBoard, loadBoards } from '../../src/env/equipment/board-models'
@@ -249,6 +249,25 @@ describe('the scenes on the table', () => {
     draw()
     expect(slotOf(desert, 'cactus').rotation.z).toBe(0)
     expect(slotOf(desert, 'moss').rotation.z).toBeGreaterThan(1)
+  })
+
+  it('are outlined at the base, and never around a part that grows', async () => {
+    const all = Object.keys({ ...SCENES, ...MORE_SCENES, ...MAP_SCENES, ...STORY_SCENES })
+    await Promise.all(all.map((id) => loadBoards(createWorld({ materials: [one('scene', id)] }))))
+    for (const id of all) {
+      const world = createWorld({ materials: [one('scene', id)] })
+      buildBoard(world, 'scene', id).object.traverse((part) => {
+        const act = part.userData.act as ((t: number) => void) | undefined
+        if (!act) return
+        const before = part.scale.clone()
+        act(1)
+        const grows = !part.scale.equals(before)
+        act(0)
+        part.traverse((node) => {
+          if (grows && node instanceof Mesh) expect(node.userData.resizes, id).toBe(true)
+        })
+      })
+    }
   })
 
   it('are read with the right small word', () => {
