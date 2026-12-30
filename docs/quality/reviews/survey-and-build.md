@@ -1,8 +1,8 @@
 # Review of Survey and build
 
 - Verdict: passed
-- Fingerprint: 9473b16798f88c26
-- Reviewed: 2026-12-29
+- Fingerprint: d778ef23d7d47966
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/664#issuecomment-8168888020
 
@@ -33,4 +33,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Only the final check changed. Each skill has a pass mark now: Levels and angles 0.42, Setting out 0.25, Time, cost and safety 0.25. The task with the model counts 2 points instead of 3, so it cannot reach the pass mark of its skill alone. The points of each skill were counted again, the names fit the skills, and no question or text changed. So nothing had to be played.
