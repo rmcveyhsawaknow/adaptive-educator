@@ -1,7 +1,7 @@
 # Review of Shape metal
 
 - Verdict: passed
-- Fingerprint: ee6d23b793dbef88
+- Fingerprint: 5c8d3eaa353736c0
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1111#issuecomment-8219030494
@@ -27,6 +27,8 @@ Nothing had to be corrected in the first review. The points that can wait are in
 The state evaluation ([#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340)) found more, and the author corrected it in [#1347](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1347). The lab passed a burned plate, and nothing said that ear protection belongs at the grinder. The lab, the test and its tasks were played again. Ryan McVey signed off the two new sentences. The verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1111#issuecomment-8217679309).
 
 The state evaluation ([#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392)) found more, and the author corrected it in [#1393](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1393). The lab and the test asked for a close look at a hole while the bit still turned. The lab, the test and its tasks were played again. Ryan McVey signed off the new wording. The verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1111#issuecomment-8219417333).
+
+The next evaluation ([#1408](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1408)) found that a machine could be left running at the end of the test, and that a missing look got a wrong feedback. The author corrected both in [#1410](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1410) and [#1414](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1414). The task was played again, once right and once with the grinder left on. No safety sentence changed, so the sign-off still covers the course. The verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1111#issuecomment-8220584632).
 
 ## Not checked
 
