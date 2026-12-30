@@ -106,9 +106,11 @@ function translate(tex: string): string {
     [/\\mid(?![a-z])/g, ' given '],
     [/\\infty/g, ' infinity '],
     [/\\square(?![a-z])|□/g, ' an empty box '],
+    // A ket, the name of a state in quantum computing.
+    [/\|(\s*(?:\\[a-z]+)?[^|\\]*)\\rangle(?![a-z])/g, ' ket $1 '],
     [/\\langle/g, ' the vector '],
     [/\\rangle/g, ' '],
-    [/\\(pi|lambda|theta)(?![a-z])/g, ' $1 '],
+    [/\\(?:var)?(pi|lambda|theta|phi|psi)(?![a-z])/g, ' $1 '],
     [/\\%/g, ' percent '],
     [/\\\$/g, ' dollars '],
     [/=/g, ' equals '],
