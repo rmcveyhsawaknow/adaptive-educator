@@ -173,15 +173,16 @@ export default build<'lab'>({
       draw(p) {
         for (let i = 0; i < 26; i++) {
           const [a, x] = [i * 0.5, i * 1.7 - 21]
-          p.ball(0.9, C.denim, x, 7 + sin(a) * 4, -3 + cos(a) * 3).ball(
+          // DNA winds to the right: the strands turn from up to the learner on their way along x.
+          p.ball(0.9, C.denim, x, 7 + cos(a) * 4, -3 + sin(a) * 3).ball(
             0.9,
             C.coral,
             x,
-            7 - sin(a) * 4,
-            -3 - cos(a) * 3,
+            7 - cos(a) * 4,
+            -3 - sin(a) * 3,
           )
           if (i % 2)
-            p.rope(0.3, C.steel, [x, 7 + sin(a) * 4, -3 + cos(a) * 3], [x, 7 - sin(a) * 4, -3 - cos(a) * 3])
+            p.rope(0.3, C.steel, [x, 7 + cos(a) * 4, -3 + sin(a) * 3], [x, 7 - cos(a) * 4, -3 - sin(a) * 3])
         }
       },
     },

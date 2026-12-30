@@ -59,13 +59,19 @@ if (import.meta.main) {
     console.log(`Built ${file}`)
   }
   // A study model has a script that makes it at three levels of detail. Name some to build only those.
-  const wanted = process.argv.slice(2)
+  // With --pictures, the shapes stay as they are and only the pictures are drawn, such as after a change of the light.
+  const onlyPictures = process.argv.includes('--pictures')
+  const wanted = process.argv.slice(2).filter((option) => !option.startsWith('--'))
   const made: string[] = []
   for (const file of readdirSync(join(root, 'content/models')).filter((name) => name.endsWith('.json'))) {
     const id = basename(file, '.json')
     if (wanted.length && !wanted.includes(id)) continue
     if (!existsSync(join(root, 'art/study', `${id}.ts`))) {
       console.log(`The study model ${id} has no script in art/study/ yet`)
+      continue
+    }
+    if (onlyPictures) {
+      made.push(id)
       continue
     }
     const { build } = (await import(`../art/study/${id}.ts`)) as { build(tier: Tier): StudySource }
@@ -87,7 +93,12 @@ if (import.meta.main) {
 async function drawStills(root: string, ids: readonly string[]) {
   const { chromium } = await import('@playwright/test')
   const { createServer } = await import('vite')
-  const server = await createServer({ root, logLevel: 'error', server: { port: 0, host: '127.0.0.1' } })
+  // Without hmr, or the page would load again in the middle when a file changes.
+  const server = await createServer({
+    root,
+    logLevel: 'error',
+    server: { port: 0, host: '127.0.0.1', hmr: false },
+  })
   await server.listen()
   const browser = await chromium.launch({
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],

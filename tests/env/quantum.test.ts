@@ -215,7 +215,14 @@ describe('the quantum board', () => {
   })
 
   it('refuses gates that do not fit, and says why', () => {
-    const world = lab({ qubits: 2 })
+    // A second, larger board lets the tiles be set to its qubits.
+    const world = createWorld({
+      materials: [
+        material('quantum-board', { qubits: 2 }),
+        { id: 'large', name: 'Large board', equipment: 'quantum-board', values: { qubits: 4 } },
+        ...['gate-toffoli', 'gate-x', 'gate-cnot'].map((id) => material(id)),
+      ],
+    })
     expect(place(world, 'gate-toffoli')[0]).toMatchObject({ done: false })
     world.perform('put-back:gate-toffoli')
     world.set('gate-x', 'qubit', 4)
@@ -233,6 +240,46 @@ describe('the quantum board', () => {
     world.set('gate-cnot', 'qubit', 1)
     expect(world.perform('switch.on:quantum-board')).toMatchObject({ done: true })
     expect(read(world, 'chance-11')).toEqual([1])
+  })
+
+  it('offers only the qubits that a board has', () => {
+    const control = (qubits: number, id: string, property: string) =>
+      lab({ qubits })
+        .thing(id)
+        .controls!.find((one) => one.property === property)
+    expect(control(1, 'gate-h', 'qubit')).toBeUndefined()
+    expect(control(1, 'gate-h', 'position')).toBeDefined()
+    expect(control(3, 'gate-h', 'qubit')).toMatchObject({ max: 3 })
+    expect(control(3, 'gate-cnot', 'control')).toMatchObject({ max: 3 })
+    expect(control(3, 'gate-mark', 'result')).toMatchObject({ max: 7 })
+    const world = lab({ qubits: 1 })
+    place(world, 'gate-x')
+    expect(read(world, 'circuit')).toEqual(['x-1'])
+  })
+
+  it('shows how close the circuit is to the target, but not in a test or while covered', () => {
+    const bell = { 'target-00': 1, 'target-11': 1, 'target-11-phase': 180 }
+    const world = lab(bell)
+    place(world, 'gate-h', 'gate-cnot')
+    expect(world.noteOf('quantum-board')).toContain('the match with the target is 0 %')
+    world.startTest()
+    expect(world.noteOf('quantum-board')).not.toContain('match')
+    expect(read(world, 'match')).toEqual([0])
+    expect(lab().noteOf('quantum-board')).not.toContain('match')
+    const covered = lab({ ...bell, 'hide-chances': 1 })
+    expect(covered.noteOf('quantum-board')).not.toContain('match')
+    covered.perform('switch.on:quantum-board')
+    expect(covered.noteOf('quantum-board')).toContain('the match with the target is 50 %')
+  })
+
+  it('can keep the chances covered after the run, so that only the counts tell them', () => {
+    const world = lab({ qubits: 1, 'hide-chances': 2 })
+    place(world, 'gate-h')
+    world.perform('switch.on:quantum-board')
+    const note = world.noteOf('quantum-board')
+    expect(note).toContain('1000 shots gave')
+    expect(note).toMatch(/the chances are covered$/)
+    expect(note).not.toContain('%')
   })
 
   it('does not call equal chances less', () => {
