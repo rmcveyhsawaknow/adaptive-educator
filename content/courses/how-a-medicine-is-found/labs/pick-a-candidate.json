@@ -1,0 +1,443 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "pick-a-candidate",
+  "minutes": 32,
+  "title": "Which candidate goes on?",
+  "sources": ["krish", "tonge"],
+  "summary": "Look into the pocket, measure how much three candidates block the enzyme, and pick the one that goes forward.",
+  "place": {
+    "room": "research-lab",
+    "bay": "light"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.pharma.lead-optimization", "science.pharma.drug-targets"],
+  "difficulty": 2.9,
+  "goal": "All samples and numbers are made up. The spectrophotometer takes one cuvette at a time. The model stands on its own stand, and the cards, the chart and the line are on the work table.\n\nIn this run the enzyme turns a colorless substance into a yellow one, so more color means more work done. A candidate that blocks the enzyme leaves less color behind. Five candidates came out of the search. D was dropped last week: almost none of it got into cells. E was dropped as well: it blocked the look-alike protein as strongly as the target. A, B and C are in the three cuvettes in front of you, each tested at the same amount.\n\nDo parts 1 to 5 in order.\n\n1. *Get ready.* Put the safety goggles on. They stay on while you work at the bench.\n2. *Look into the pocket.* Cut the model open, look closely at the side of the pocket that attracts water, and set the step in which the drug has taken its place.\n3. *Zero.* The yellow product takes in most light at 427 nm. Set that wavelength, put the blank in, set the zero, and take the blank out.\n4. *Measure.* Read the run without any candidate first, then A, then B, then C. Put each cuvette in, measure it with the data logger, and take it out again.\n5. *Decide.* B dissolves at 95 micromoles in a liter and leaves the look-alike alone. C is the strongest of the three, but it dissolves at only 4 micromoles in a liter, which is too little to reach the target. Put the card of the candidate that goes forward on the chart, and set the line to the percentage of the work that this candidate blocked, to the nearest 5.",
+  "materials": [
+    {
+      "id": "model",
+      "name": "Drug in its pocket",
+      "equipment": "study-model",
+      "model": "drug-pocket"
+    },
+    {
+      "id": "goggles",
+      "name": "Safety goggles",
+      "equipment": "safety-goggles"
+    },
+    {
+      "id": "logger",
+      "name": "Data logger",
+      "equipment": "data-logger"
+    },
+    {
+      "id": "box",
+      "name": "Spectrophotometer",
+      "equipment": "spectrophotometer"
+    },
+    {
+      "id": "blank",
+      "name": "Blank",
+      "equipment": "cuvette"
+    },
+    {
+      "id": "control",
+      "name": "Run without a candidate",
+      "equipment": "cuvette",
+      "values": {
+        "dye": 4,
+        "concentration": 40
+      }
+    },
+    {
+      "id": "cand-a",
+      "name": "Candidate A",
+      "equipment": "cuvette",
+      "values": {
+        "dye": 4,
+        "concentration": 24
+      }
+    },
+    {
+      "id": "cand-b",
+      "name": "Candidate B",
+      "equipment": "cuvette",
+      "values": {
+        "dye": 4,
+        "concentration": 8
+      }
+    },
+    {
+      "id": "cand-c",
+      "name": "Candidate C",
+      "equipment": "cuvette",
+      "values": {
+        "dye": 4,
+        "concentration": 6
+      }
+    },
+    {
+      "id": "forward",
+      "name": "Chart “Goes forward”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "card-a",
+      "name": "Card “A”",
+      "equipment": "card"
+    },
+    {
+      "id": "card-b",
+      "name": "Card “B”",
+      "equipment": "card"
+    },
+    {
+      "id": "card-c",
+      "name": "Card “C”",
+      "equipment": "card"
+    },
+    {
+      "id": "blocked-line",
+      "name": "Line “Share blocked, in percent”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 100,
+        "step": 5,
+        "start": 0,
+        "label-every": 20
+      }
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.7,
+      "order": 0.1,
+      "safety": 0.2,
+      "time": 0
+    },
+    "targetMinutes": 32,
+    "passScore": 0.7
+  },
+  "stages": [
+    {
+      "id": "ready",
+      "title": "Get ready",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "wear-goggles",
+          "instruction": "Put the safety goggles on.",
+          "action": "wear",
+          "target": "goggles",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They are at the entrance of the room, with the other safety gear.",
+          "feedback": "The goggles go on before the work starts.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "model-stage",
+      "title": "Look into the pocket",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Cut the model open.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of the settings of the model.",
+          "feedback": "Choose the cut-open view.",
+          "stays": true
+        },
+        {
+          "id": "find-polar",
+          "instruction": "Look closely at the side of the pocket that attracts water.",
+          "action": "inspect",
+          "target": "model-polar-wall",
+          "check": {
+            "type": "done"
+          },
+          "hint": "One wall takes water, the other pushes it away.",
+          "feedback": "That is the other wall. This one attracts water and can form a hydrogen bond.",
+          "find": true
+        },
+        {
+          "id": "set-step",
+          "instruction": "Set the step in which the drug has taken its place.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "It comes after the step in which the drug drifts in.",
+          "feedback": "Look for the step in which the head sits on the zinc.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "zero-stage",
+      "title": "Zero",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-nm",
+          "instruction": "Set the wavelength to 425 nm.",
+          "action": "set",
+          "target": "box",
+          "check": {
+            "type": "equals",
+            "property": "wavelength",
+            "value": 425
+          },
+          "hint": "It is one of the settings of the spectrophotometer.",
+          "feedback": "The yellow product takes in most light near 427 nm, and the dial moves in steps of five."
+        },
+        {
+          "id": "in-blank",
+          "instruction": "Put the blank into the spectrophotometer.",
+          "action": "place",
+          "target": "blank",
+          "to": "box",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It is the cuvette without any product in it.",
+          "feedback": "Which cuvette has nothing in it?"
+        },
+        {
+          "id": "set-zero",
+          "instruction": "Set the zero.",
+          "action": "set",
+          "target": "box",
+          "check": {
+            "type": "equals",
+            "property": "zero",
+            "value": "set"
+          },
+          "hint": "Choose “what is in it now” for the zero.",
+          "feedback": "The blank has to be in the holder when the zero is set."
+        },
+        {
+          "id": "out-blank",
+          "instruction": "Take the blank out again.",
+          "action": "place",
+          "target": "blank",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 0
+          },
+          "hint": "Only one cuvette fits at a time.",
+          "feedback": "The holder has to be free for the next cuvette."
+        }
+      ]
+    },
+    {
+      "id": "measure-stage",
+      "title": "Measure",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "in-control",
+          "instruction": "Put the run without a candidate into the spectrophotometer.",
+          "action": "place",
+          "target": "control",
+          "to": "box",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It is the cuvette that had no candidate in it.",
+          "feedback": "Start with the run that had no candidate."
+        },
+        {
+          "id": "read-control",
+          "instruction": "Measure it with the data logger.",
+          "action": "measure",
+          "target": "box",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "absorbance",
+            "min": 1.0,
+            "max": 1.2
+          },
+          "hint": "The logger reads whatever is in the holder.",
+          "feedback": "Read the spectrophotometer, not the cuvette."
+        },
+        {
+          "id": "out-control",
+          "instruction": "Take it out again.",
+          "action": "place",
+          "target": "control",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 0
+          },
+          "feedback": "Make room for the next cuvette."
+        },
+        {
+          "id": "in-a",
+          "instruction": "Put candidate A in.",
+          "action": "place",
+          "target": "cand-a",
+          "to": "box",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Candidate A is next."
+        },
+        {
+          "id": "read-a",
+          "instruction": "Measure it with the data logger.",
+          "action": "measure",
+          "target": "box",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "absorbance",
+            "min": 0.6,
+            "max": 0.72
+          },
+          "feedback": "Read the spectrophotometer with A in it."
+        },
+        {
+          "id": "out-a",
+          "instruction": "Take it out again.",
+          "action": "place",
+          "target": "cand-a",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 0
+          },
+          "feedback": "Make room for the next cuvette."
+        },
+        {
+          "id": "in-b",
+          "instruction": "Put candidate B in.",
+          "action": "place",
+          "target": "cand-b",
+          "to": "box",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Candidate B is next."
+        },
+        {
+          "id": "read-b",
+          "instruction": "Measure it with the data logger.",
+          "action": "measure",
+          "target": "box",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "absorbance",
+            "min": 0.18,
+            "max": 0.26
+          },
+          "feedback": "Read the spectrophotometer with B in it."
+        },
+        {
+          "id": "out-b",
+          "instruction": "Take it out again.",
+          "action": "place",
+          "target": "cand-b",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 0
+          },
+          "feedback": "Make room for the last cuvette."
+        },
+        {
+          "id": "in-c",
+          "instruction": "Put candidate C in.",
+          "action": "place",
+          "target": "cand-c",
+          "to": "box",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Candidate C is the last one."
+        },
+        {
+          "id": "read-c",
+          "instruction": "Measure it with the data logger.",
+          "action": "measure",
+          "target": "box",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "absorbance",
+            "min": 0.13,
+            "max": 0.2
+          },
+          "feedback": "Read the spectrophotometer with C in it.",
+          "stays": true,
+          "until": ["box", "cand-c"]
+        }
+      ]
+    },
+    {
+      "id": "decide-stage",
+      "title": "Decide",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "place-card",
+          "instruction": "Put the card of the candidate that goes forward on the chart.",
+          "action": "place",
+          "target": "card-b",
+          "to": "forward",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "One of the three blocks well enough and still dissolves well enough.",
+          "feedback": "Read part 5 again: one of them cannot reach the target at all.",
+          "stays": true
+        },
+        {
+          "id": "set-share",
+          "instruction": "Set the line to the share of the work that this candidate blocked, to the nearest 5 percent.",
+          "action": "set",
+          "target": "blocked-line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 80
+          },
+          "hint": "Compare its reading with the run that had no candidate.",
+          "feedback": "Take the reading with the candidate away from the reading without one, and divide by the reading without one.",
+          "stays": true
+        }
+      ]
+    }
+  ]
+}

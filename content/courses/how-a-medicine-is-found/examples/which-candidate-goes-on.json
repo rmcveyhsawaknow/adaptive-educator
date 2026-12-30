@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "which-candidate-goes-on",
+  "title": "Which candidate goes on to the animal work?",
+  "industry": "pharma-life-sciences",
+  "skills": ["science.pharma.lead-optimization"],
+  "scenario": "Two candidates are left. B blocks half the target at 35 nanomoles per liter and dissolves up to 95 micromoles per liter. C blocks half at 9 nanomoles per liter, four times better, but dissolves only up to 4 micromoles per liter. A tablet has to put the molecule into the fluid of the gut before any of it can reach the target.",
+  "input": {
+    "ask": "How much has to dissolve in the fluid of the gut, in micromoles per liter?",
+    "options": [
+      {
+        "label": "2 µmol/L",
+        "result": 57.14,
+        "familiar": 222.22,
+        "says": "Little has to dissolve, so the harder candidate still gets there, and its strength tells."
+      },
+      {
+        "label": "10 µmol/L",
+        "result": 285.71,
+        "familiar": 444.44,
+        "says": "C has hit its ceiling and cannot go above it, but it is still ahead."
+      },
+      {
+        "label": "40 µmol/L",
+        "result": 1142.86,
+        "familiar": 444.44,
+        "says": "B has passed C, because B keeps dissolving and C stopped at its ceiling."
+      },
+      {
+        "label": "90 µmol/L",
+        "result": 2571.43,
+        "familiar": 444.44,
+        "says": "B is far ahead. A molecule that will not dissolve cannot be given at this level at all."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Times over the blocking concentration in the gut",
+    "unit": "times",
+    "better": "more"
+  },
+  "method": {
+    "name": "Count what dissolves as well",
+    "about": "Take the lower of the amount asked for and the ceiling of the molecule, and divide it by the concentration that blocks half."
+  },
+  "familiar": {
+    "name": "Go by the strength",
+    "about": "Take C, because it blocks half the target at the lowest concentration."
+  },
+  "leavesOut": [
+    "A better tablet, or a different salt of C, can raise a ceiling.",
+    "How much of what dissolves actually crosses the wall of the gut is another question.",
+    "Neither candidate has been through the animal tests yet."
+  ],
+  "numbers": "made-up"
+}
