@@ -17,7 +17,7 @@ export class EventLog {
   readonly #listeners = new Set<EventListener>()
 
   readonly #load: (() => Promise<Learn>) | undefined
-  #learn: Promise<Learn | undefined> | undefined
+  #learn: Promise<Learn> | undefined
 
   /** `load` gets the engine. It is called for the first event, and not before. */
   constructor(store: LearnerStore, load?: () => Promise<Learn>) {
@@ -25,28 +25,35 @@ export class EventLog {
     this.#load = load
   }
 
-  /** Saves the events, then tells the listeners. Rejects, and tells no one, if they cannot be saved. */
+  /** Saves the events, counts them, then tells the listeners. Rejects, and tells no one, if they cannot be saved. */
   async record(profile: string, ...events: readonly NewEvent[]): Promise<void> {
     const time = Date.now()
     const timed = events.map((event) => ({ ...event, time }) as LearningEvent)
     await this.#store.holdEvents(profile, timed)
-    await this.#settle(profile)
+    if (!(await this.#settle(profile))) throw new Error(`There is no profile ${profile}`)
   }
 
   /** Counts what was recorded right before a tab was closed, before the engine had loaded. */
   async recover(): Promise<void> {
-    const known = new Set((await this.#store.listProfiles()).map(({ id }) => id))
-    for (const profile of await this.#store.waitingFor()) {
-      // Of a learner who was erased in another tab. This removes what is left of them.
-      if (!known.has(profile)) await this.#store.settleEvents(profile).catch(() => {})
-      else await this.#settle(profile)
-    }
+    for (const profile of await this.#store.waitingFor()) await this.#settle(profile)
   }
 
-  async #settle(profile: string): Promise<void> {
-    const { events, kept } = await this.#store.settleEvents(profile, await this.#engine())
+  /** False when the learner was erased. */
+  async #settle(profile: string): Promise<boolean> {
+    let settled
+    try {
+      this.#learn ??= this.#load?.()
+      settled = await this.#store.settleEvents(profile, await this.#learn)
+    } catch (error) {
+      // The events are saved. The next event, or the next start of the app, tries again.
+      console.error('What the learner did is saved, and will count later.', error)
+      this.#learn = undefined
+      return true
+    }
+    if (!settled) return false
+    const { events, kept } = settled
     // Counted together with those recorded just before, or by another tab.
-    if (events.length === 0) return
+    if (events.length === 0) return true
     for (const listener of this.#listeners) {
       try {
         listener(profile, events)
@@ -57,15 +64,7 @@ export class EventLog {
     }
     // Rare and slower than a save, so the learner does not wait for it. A failure is tried again next time.
     if (kept > EVENTS_CEILING) this.#store.compactEvents(profile).catch(console.error)
-  }
-
-  #engine(): Promise<Learn | undefined> {
-    return (this.#learn ??= Promise.resolve(this.#load?.()).catch((error: unknown) => {
-      // What the learner did matters more than what the engine makes of it. The next event tries again.
-      console.error('The engine did not load, so this is saved without it.', error)
-      this.#learn = undefined
-      return undefined
-    }))
+    return true
   }
 
   /**

@@ -89,6 +89,8 @@ export async function startApp(root: HTMLElement): Promise<void> {
   let guestSound: Preferences['sound'] = 'off'
   /** Everything that is still being saved. */
   let saving: Promise<unknown> = Promise.resolve()
+  /** Apart from the events, which can wait for the engine to download. */
+  let choosing: Promise<unknown> = Promise.resolve()
   /** Keeps what a learner chose in or beside the scene. */
   const saveChoice = (id: string, choice: (now: Preferences) => Partial<Preferences>) => {
     // At once, because another screen can open before the choice is saved.
@@ -98,7 +100,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
       context.learner = { ...learner, preferences: { ...preferences, ...choice(preferences) } }
     }
     // One after the other, and from what is stored now, so quick changes or a second tab lose nothing.
-    saving = saving
+    choosing = choosing
       .then(async () => {
         await store.setPreferences(id, choice(await store.preferences(id)))
         await context.reloadLearner()
@@ -279,7 +281,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
       })
       saving = Promise.all([saving, save])
     },
-    saved: () => saving,
+    saved: () => Promise.all([saving, choosing]),
     cue: (cues) => void scene.cue(cues).catch(console.error),
     content,
     learner: undefined,

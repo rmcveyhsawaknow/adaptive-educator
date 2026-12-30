@@ -150,7 +150,7 @@ describe('before the engine has loaded', () => {
     const { store, id } = await open()
     void new EventLog(store, never).record(id, answered(), answered())
     await vi.waitFor(async () => expect(await store.waitingFor()).toEqual([id]))
-    expect(await store.events(id)).toEqual([])
+    expect(await store.events(id)).toHaveLength(2)
     expect((await store.exportProgress()).learners[0].events).toHaveLength(2)
 
     const learn = vi.fn(counted)
@@ -175,16 +175,20 @@ describe('before the engine has loaded', () => {
     expect(await store.waitingFor()).toEqual([])
   })
 
-  it('counts the answer without the engine when it cannot load, and tries again with the next', async () => {
+  it('keeps the answer when the engine cannot load, and learns from it with the next one', async () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {})
     const { store, id } = await open()
-    const load = vi.fn(async () => counted).mockRejectedValueOnce(new Error('offline'))
+    const learn = vi.fn(counted)
+    const load = vi.fn(async () => learn).mockRejectedValueOnce(new Error('offline'))
     const log = new EventLog(store, load)
     await log.record(id, answered())
+    expect(await store.events(id)).toHaveLength(1)
     await log.record(id, answered())
     await log.record(id, answered())
     expect(await store.events(id)).toHaveLength(3)
+    expect(await store.waitingFor()).toEqual([])
     expect(load).toHaveBeenCalledTimes(2)
+    expect(learn.mock.calls.map(([, events]) => events.length)).toEqual([2, 1])
     expect(error).toHaveBeenCalledOnce()
   })
 })

@@ -239,9 +239,12 @@ export class LearnerStore {
     })
   }
 
-  /** The most recent events, in the order they were added. Older ones are in the summaries. */
+  /** The most recent events, in the order they were added, also those the engine has yet to learn from. Older ones
+   * are in the summaries. */
   async events(profile: string): Promise<LearningEvent[]> {
-    return this.#database.run(['events'], 'readonly', (transaction) => readEvents(transaction, profile))
+    return this.#database.run(['events', 'waiting'], 'readonly', (transaction) =>
+      readEvents(transaction, profile),
+    )
   }
 
   /** Weekly totals of the events that are no longer kept one by one, oldest first. */
@@ -270,10 +273,13 @@ export class LearnerStore {
    */
   async holdEvents(profile: string, events: readonly LearningEvent[]): Promise<void> {
     const checked = events.map((event) => eventSchema.parse(event))
+    let failure: unknown
     await this.#database.run(['waiting'], 'readwrite', async (transaction) => {
-      // Not awaited, so that the browser can finish without the page. A failure ends the transaction.
-      for (const event of checked) transaction.put('waiting', { ...event, profile }).catch(() => {})
+      // Not awaited, so that the browser can finish without the page.
+      for (const event of checked)
+        transaction.put('waiting', { ...event, profile }).catch((error: unknown) => (failure ??= error))
     })
+    if (failure) throw failure
   }
 
   /** The learners with events that were held and never settled, for example because the tab was closed. */
@@ -283,20 +289,22 @@ export class LearnerStore {
 
   /**
    * Counts the held events of one learner, with what the engine learns from them. All of it happens or nothing, so
-   * no event counts twice, also with two tabs. Returns the events and how many are kept one by one.
+   * no event counts twice, also with two tabs. Returns the events and how many are kept one by one, or nothing
+   * when the learner was erased in the meantime.
    */
-  async settleEvents(profile: string, learn?: Learn): Promise<{ events: LearningEvent[]; kept: number }> {
+  async settleEvents(
+    profile: string,
+    learn?: Learn,
+  ): Promise<{ events: LearningEvent[]; kept: number } | undefined> {
     const tables = ['profiles', 'waiting', 'events', 'mastery', 'records'] as const
-    const settled = await this.#database.run(tables, 'readwrite', async (transaction) => {
+    return this.#database.run(tables, 'readwrite', async (transaction) => {
       const events = (await transaction.owned('waiting', profile)).map(withoutOwner)
       if (events.length > 0) await transaction.clear('waiting', profile)
-      // Erased in the meantime, so nothing about them may stay.
+      // Nothing about an erased learner may stay.
       if (!(await transaction.get('profiles', profile))) return undefined
       if (events.length === 0) return { events, kept: 0 }
       return { events, kept: await putEvents(transaction, profile, events, learn) }
     })
-    if (!settled) throw new Error(`There is no profile ${profile}`)
-    return settled
   }
 
   /** Folds the oldest events into weekly totals once there are more than the ceiling. */
@@ -346,12 +354,11 @@ export class LearnerStore {
         : await sortedProfiles(transaction)
       return Promise.all(
         profiles.map(async (profile): Promise<Learner> => {
-          const [preferences, mastery, records, events, waiting, summaries, bookmarks] = await Promise.all([
+          const [preferences, mastery, records, events, summaries, bookmarks] = await Promise.all([
             readPreferences(transaction, profile.id),
             readMastery(transaction, profile.id),
             readRecords(transaction, profile.id),
             readEvents(transaction, profile.id),
-            transaction.owned('waiting', profile.id),
             readSummaries(transaction, profile.id),
             readBookmarks(transaction, profile.id),
           ])
@@ -360,7 +367,7 @@ export class LearnerStore {
             preferences,
             mastery,
             records,
-            events: [...events, ...waiting.map(withoutOwner)],
+            events,
             summaries,
             bookmarks,
           }
@@ -490,7 +497,11 @@ async function putEvents(
 }
 
 async function readEvents(transaction: Transaction, profile: string): Promise<LearningEvent[]> {
-  return (await transaction.owned('events', profile)).map(withoutOwner)
+  const [counted, waiting] = await Promise.all([
+    transaction.owned('events', profile),
+    transaction.owned('waiting', profile),
+  ])
+  return [...counted, ...waiting].map(withoutOwner)
 }
 
 async function readSummaries(transaction: Transaction, profile: string): Promise<EventSummary[]> {
