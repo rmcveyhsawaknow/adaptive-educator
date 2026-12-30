@@ -1,8 +1,8 @@
 # Review of From one cell to a body at work
 
 - Verdict: passed
-- Fingerprint: 7e1cf8927d06f48e
-- Reviewed: 2026-12-29
+- Fingerprint: 97450bf2126d6d92
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -29,3 +29,7 @@ Nothing had to be corrected. The course shows `bending-arm`, whose own review is
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No teacher of biology has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. The lesson `sugar-from-air` now says that the leaf splits twelve water molecules for six oxygen molecules, and that six new ones form. That all the oxygen gas comes from water is on the cited page, and the two numbers follow from the short form. The check has a new question about energy and bonds, and asks how much water is used up. In the lab `follow-the-carbon`, the step in which the wall is built no longer has to stay set, because it is only a means. The goal of the task no longer says “press Check”. The lesson, the lab, the check and its task were played again in 3D and in flat view.
