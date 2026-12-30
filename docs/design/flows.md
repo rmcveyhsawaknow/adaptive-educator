@@ -355,7 +355,7 @@ Route: `labs`, a tab of its own in every band (#1400). It lets a learner go stra
 - **The order** is the way back to a lab that was hard, then "Labs for you", then all labs, sorted and searched like the courses.
 - **Labs for you** has three labs, each with its reason. A guest sees all labs and a link to set up.
 - **The way back** has up to three steps with reasons. It gets shorter as they are done, and then says that the learner is ready to try again. "Try the lab again" is there from the start, because nothing is locked.
-- **At the end of a lab** the result page shows labs to try next, or the way back. A lab opened from here leads back here.
+- **At the end of a lab** the result page shows labs to try next, or the way back. They stand below the buttons, because they arrive a moment later and must not move them. A status line tells screen readers. A lab opened from here leads back here.
 - **Kindergarten to grade 2** see their three labs and the groups of their own grades. "Show more" brings the switches and the search. The listen button reads the suggestions aloud.
 - **Words to keep:** "not there yet" and "a way to get there". Never "failed" or "weak".
 

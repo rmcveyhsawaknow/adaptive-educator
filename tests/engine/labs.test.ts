@@ -151,6 +151,13 @@ describe('labs to start with', () => {
 })
 
 describe('after a lab that went well', () => {
+  it('names the same field only for another subject', () => {
+    for (const key of ['ratios.mix', 'levers.seesaw'])
+      for (const { reason, subject } of guide(tried(true, key)).next(key))
+        if (reason.includes('same field'))
+          expect(subject).not.toBe(key === 'ratios.mix' ? 'math' : 'science')
+  })
+
   it('goes further, then uses the skill elsewhere, then stays in the field', () => {
     const steps = guide(tried(true, 'ratios.mix')).next('ratios.mix')
     expect(keys(steps)).toEqual(['slopes.ramp', 'scale.map', 'levers.seesaw'])
@@ -168,6 +175,33 @@ describe('after a lab that went well', () => {
 })
 
 describe('the way back', () => {
+  it('offers the safety a lesson needs before that lesson', () => {
+    const unsafe: Catalog = {
+      ...catalog,
+      courses: [
+        ...catalog.courses,
+        course('pipes', 'science', [
+          ['lesson', 'drain', 'science.force.push', 'practical.tools.saw'],
+          ['lab', 'sink', 'science.force.push'],
+        ]),
+      ],
+    }
+    const way = (state: EngineState) =>
+      new LabGuide(
+        graph,
+        unsafe,
+        new Planner(graph, unsafe),
+        state,
+        NOON,
+        tried(false, 'pipes.sink'),
+      ).wayBack('pipes.sink')
+    const before = way(learner())
+    expect(keys(before.steps)).toContain('shop.glasses')
+    expect(keys(before.steps)).not.toContain('pipes.drain')
+    expect(way(learner({ finished: { 'shop.glasses': NOON } })).done).toBe(1)
+    expect(keys(way(learner({}, shown('practical.safety.glasses'))).steps)).toContain('pipes.drain')
+  })
+
   const failed = tried(false, 'slopes.ramp')
 
   it('goes from a basic to the lesson to a smaller lab', () => {

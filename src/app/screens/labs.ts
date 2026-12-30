@@ -9,6 +9,8 @@ import { GRADE_BANDS } from './grade-bands.ts'
 import { guideOf, labRoute, stepList } from './labs/steps.ts'
 
 const memory = createMemory()
+/** Courses whose labs were picked since the app started. Going back to one is not a new choice. */
+const picked = new Set<string>()
 
 /** All labs: what to try, the way back to one that was hard, and the whole list (docs/design/flows.md, 16). */
 export const labs: ShowScreen = async (context) => {
@@ -26,8 +28,12 @@ export const labs: ShowScreen = async (context) => {
   const shown = memory(learner)
   const young = !!learner && bandOf(learner) === 'k-2'
   /** Picking a lab is a free choice, which tells the engine what the learner likes. */
-  const chose = (course: string, among: readonly { id: string; subject: string }[]) =>
+  const chose = (course: string, among: readonly { id: string; subject: string }[]) => {
+    const key = `${learner?.profile.id}.${course}`
+    if (picked.has(key)) return
+    picked.add(key)
     record({ verb: 'chose', among: 'course', object: course, offered: offeredBeside(course, among) })
+  }
   const beside = () =>
     index.courses.filter(
       ({ gradeBand, activities }) =>

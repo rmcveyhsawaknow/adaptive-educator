@@ -147,7 +147,9 @@ export class LabGuide {
       picks.add(this.#step(again, `This uses the same skill in a new way: ${this.#name(shared(again)!)}.`))
 
     const fieldOf = ({ course }: Offered) => course.fields?.find((id) => from.course.fields?.includes(id))
-    const beside = this.#best().find((lab) => fieldOf(lab) && !picks.has(lab) && !picks.hasSubjectOf(lab))
+    const beside = this.#best().find(
+      (lab) => fieldOf(lab) && lab.course.subject !== from.course.subject && !picks.hasSubjectOf(lab),
+    )
     const field = beside && this.#catalog.fields?.find(({ id }) => id === fieldOf(beside))
     if (field) picks.add(this.#step(beside, `This belongs to the same field: ${field.title}.`))
 
@@ -169,8 +171,16 @@ export class LabGuide {
     const beneath = new Set(
       own.flatMap((id) => this.#graph.prerequisites(id, true).map((skill) => skill.id)),
     )
+    const lessons = this.#lessonsFor(lab, own)
+    // The safety that a lesson of the way asks for is a part of the way too.
+    const nothing = new Mastery(this.#graph, { mastery: [], records: {} })
+    const safeties = new Set(
+      lessons.flatMap(({ offered }) =>
+        this.#planner.missingSafety(offered, nothing, this.#time).map(({ id }) => id),
+      ),
+    )
     const helps = ({ key: other, activity }: Offered) =>
-      other !== key && activity.skills.some((id) => own.includes(id) || beneath.has(id))
+      other !== key && activity.skills.some((id) => own.includes(id) || beneath.has(id) || safeties.has(id))
     const done = Object.keys(finished).filter((other) => {
       const offered = this.#find(other)
       return offered && helps(offered) && isDone(offered)
@@ -183,13 +193,16 @@ export class LabGuide {
       const offered = skill && this.#toLearn(skill.id, (other) => !isDone(other) && !picks.has(other))
       if (offered) picks.add(this.#step(offered, reason, skill.id))
     }
-    const safety = this.#planner
-      .missingSafety(lab, this.#mastery, this.#time)
-      .find(({ id }) => this.#toLearn(id, () => true))
+    const waiting = lessons.filter(({ offered }) => !isDone(offered))
+    const lesson = waiting.find(({ offered }) => this.#isSafe(offered))
+    // When every lesson still waits for safety, that safety is the way to the lesson.
+    const needsSafety = [lab, ...(lesson ? [] : waiting.slice(0, 1).map(({ offered }) => offered))]
+    const safety = needsSafety
+      .flatMap((offered) => this.#planner.missingSafety(offered, this.#mastery, this.#time))
+      .find(({ id }) => this.#toLearn(id, (other) => !isDone(other)))
     teach(safety, `Safety comes first: ${safety?.name}.`)
     const basic = this.#gap([...beneath])
     if (basic && basic !== safety) teach(basic, `The lab builds on this: ${basic.name}.`)
-    const lesson = this.#lessonFor(lab, own, isDone)
     if (lesson)
       picks.add(
         this.#step(lesson.offered, `This lesson is about: ${this.#name(lesson.skill)}.`, lesson.skill),
@@ -347,8 +360,8 @@ export class LabGuide {
       .sort((a, b) => order(a) - order(b))[0]
   }
 
-  /** The lesson of the same course about what the lab asks for. The least sure skill comes first. */
-  #lessonFor(lab: Offered, own: readonly string[], isDone: (offered: Offered) => boolean) {
+  /** The lessons of the same course about what the lab asks for. The least sure skill comes first. */
+  #lessonsFor(lab: Offered, own: readonly string[]): { offered: Offered; skill: string }[] {
     const weakest = [...own].sort((a, b) => this.#above(b) - this.#above(a))
     const { activities } = lab.course
     const at = activities.findIndex(({ id }) => id === lab.activity.id)
@@ -356,14 +369,14 @@ export class LabGuide {
     const lessons = [...activities.slice(0, at).reverse(), ...activities.slice(at + 1)]
       .filter(({ type }) => type === 'lesson')
       .flatMap(({ id }) => this.#planner.find(lab.course.id, id) ?? [])
-      .filter((lesson) => !isDone(lesson))
-    for (const skill of weakest) {
-      const offered =
-        lessons.find((lesson) => lesson.skill === skill) ??
-        lessons.find(({ activity }) => activity.skills.includes(skill))
-      if (offered) return { offered, skill }
-    }
-    return undefined
+    return weakest.flatMap((skill) => {
+      const about = lessons.filter(({ activity }) => activity.skills.includes(skill))
+      const main = about.filter((lesson) => lesson.skill === skill)
+      return [...main, ...about.filter((lesson) => lesson.skill !== skill)].map((offered) => ({
+        offered,
+        skill,
+      }))
+    })
   }
 
   // --- Words ---

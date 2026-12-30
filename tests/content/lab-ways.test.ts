@@ -34,11 +34,21 @@ describe.each([0, 2, 4, 7, 10, 12])('a new grade %i learner', (grade) => {
     }
   })
 
+  it('never calls a lab of the same subject one of the same field', () => {
+    const subjects = new Map(catalog.courses.map(({ id, subject }) => [id, subject]))
+    for (const key of labs)
+      for (const { reason, subject } of guide(grade, new Map([[key, { time: 1, passed: true }]])).next(key))
+        if (reason.includes('same field')) expect(subject, key).not.toBe(subjects.get(key.split('.')[0]!))
+  })
+
   it('has a way back from every lab, and never into the same lab', () => {
     for (const key of labs) {
       const { steps } = guide(grade, new Map([[key, { time: 1, passed: false }]])).wayBack(key)
       expect(steps.length, key).toBeGreaterThan(0)
       expect(steps.length, key).toBeLessThanOrEqual(LABS.count)
+      const mastery = new Mastery(graph, stateAt(grade))
+      for (const { course, activity } of steps)
+        expect(planner.missingSafety(planner.find(course, activity)!, mastery, NOW), key).toEqual([])
       expect(steps.map(({ course, activity }) => `${course}.${activity}`)).not.toContain(key)
     }
   })

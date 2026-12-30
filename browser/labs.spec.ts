@@ -120,6 +120,14 @@ test('a learner starts at their grades, sees labs with reasons, and a pick count
   await expect
     .poll(async () => (await events(page)).find(({ verb }) => verb === 'chose')?.offered?.length)
     .toBe(3)
+
+  // Going back to the same lab is not a second choice. Another lab is.
+  await page.goBack()
+  await suggested.first().click()
+  await expect(page.locator('.lab h2')).toBeVisible()
+  await page.goBack()
+  await suggested.nth(1).click()
+  await expect.poll(async () => (await events(page)).filter(({ verb }) => verb === 'chose').length).toBe(2)
 })
 
 test('the youngest see a few labs first and find the rest', async ({ page }) => {
