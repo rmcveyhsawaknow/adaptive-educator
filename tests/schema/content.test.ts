@@ -550,6 +550,32 @@ describe('rules across files', () => {
       'The step "filter-out" takes it apart while "off" does not hold',
     ],
     [
+      'a hazard about taking apart that glasses put away too early set off',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          l.materials.push({ ...l.materials[0], id: 'halves' })
+          const one = { ...step, target: 'whole', to: undefined, check: { type: 'done' } }
+          l.stages[0].steps = [
+            { ...one, id: 'off', action: 'wear', target: 'halves' },
+            { ...one, id: 'filter', action: 'connect', to: 'fourths' },
+            { ...one, id: 'on', action: 'place', target: 'halves' },
+            { ...one, id: 'filter-out', action: 'disconnect' },
+          ]
+          l.hazards = [
+            {
+              id: 'running',
+              name: 'Running',
+              severity: 'danger',
+              teaching: 'Switch it off first.',
+              rule: { type: 'require-before', step: 'off', before: 'filter', apart: true },
+            },
+          ]
+        },
+      },
+      'The step "filter-out" takes it apart while "off" does not hold',
+    ],
+    [
       'a hazard about taking apart that a setting which only overlaps sets off',
       {
         [labFile]: (l) => {
@@ -740,6 +766,47 @@ describe('rules across files', () => {
     expect(problems(files)).toEqual([
       'banks/math-3-5.json items[5].image.src: There is no banks/media/four-parts.svg',
     ])
+  })
+
+  it('lets a proof stand when a later zero asks for the breaker to be on', () => {
+    const found = (isOn: boolean) =>
+      problemsAfter({
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          const zero = { type: 'range', property: 'voltage', min: 0, max: 1 }
+          const one = { ...step, to: undefined, action: 'measure', with: 'whole', check: zero }
+          l.materials.push({ ...l.materials[0], id: 'halves' })
+          l.stages.length = 1
+          l.stages[0].steps = [
+            { ...one, id: 'dead', target: 'whole', until: ['fourths'] },
+            { ...one, id: 'meter', target: 'halves', until: ['dead'], stays: true },
+            {
+              ...one,
+              id: 'on',
+              with: undefined,
+              action: 'switch-on',
+              target: 'fourths',
+              check: { type: 'done' },
+            },
+            {
+              ...one,
+              id: 'holder',
+              target: 'whole',
+              check: { ...zero, property: 'voltage-to-ground' },
+              given: [
+                {
+                  target: 'fourths',
+                  check: { type: 'equals', property: 'on', value: isOn },
+                  feedback: 'No.',
+                },
+              ],
+            },
+          ]
+        },
+      })
+    const told = expect.stringContaining('The step "holder" changes it again')
+    expect(found(true)).not.toContainEqual(told)
+    expect(found(false)).toContainEqual(told)
   })
 })
 

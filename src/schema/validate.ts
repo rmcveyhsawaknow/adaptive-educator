@@ -1243,7 +1243,23 @@ function checkProcedure(
   /** The step changes one of these things, or shows one of these earlier proofs anew. */
   const ends = (one: ProcedureStep, i: number, until: readonly string[]) =>
     endsProof(one, originAt(i), until) ||
-    everyStep.some((proof) => proof.until && until.includes(proof.id) && canShowAgain(one, proof))
+    everyStep.some(
+      (proof) =>
+        proof.until && until.includes(proof.id) && canShowAgain(one, proof) && !isOtherwise(one, proof),
+    )
+  /** The step asks for a switch the other way round than it was at the proof, so it reads something else. */
+  const isOtherwise = (one: ProcedureStep, proof: ProcedureStep) =>
+    one.given?.some(({ target, check }) => {
+      if (check.type !== 'equals' || check.property !== 'on') return false
+      const isSwitched = (step: ProcedureStep) => step.target === target && SWITCHING.includes(step.action)
+      const at = everyStep.indexOf(proof)
+      const last = everyStep.slice(0, at).findLast(isSwitched)
+      // Never switched before the proof: it was the other way round than the first switching leaves it.
+      const next = last ? undefined : everyStep.slice(at).find(isSwitched)
+      if (!last && !next) return false
+      const wasOn = last ? last.action === 'switch-on' : next!.action === 'switch-off'
+      return check.value !== wasOn
+    }) ?? false
   const isSingle = (id: string) => (procedure.materials.find((one) => one.id === id)?.quantity ?? 1) === 1
   /** Of several pieces, the one that is fetched is probably a spare. */
   const originAt = (i: number) =>
@@ -1414,7 +1430,7 @@ function checkProcedure(
             ['wear', ...PUTTING].includes(first.action) &&
             isSingle(first.target) &&
             (['pick-up', 'disconnect'].includes(one.action) ||
-              (PUTTING.includes(one.action) && one.to !== first.to))
+              (PUTTING.includes(one.action) && (first.action === 'wear' || one.to !== first.to)))
           )
         }
         const start = all.indexOf(first)
