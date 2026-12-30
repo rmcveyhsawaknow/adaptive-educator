@@ -352,10 +352,18 @@ export function doStep(world: World, session: ProcedureSession, step: ProcedureS
   // Where the pencil draws is set on the board first.
   if (action === 'mark' && check.type === 'range')
     world.set(target, check.property, (check.min + check.max) / 2)
-  // A beaker that has to weigh more is filled before it goes on the balance.
+  // A beaker that has to weigh more is filled before it goes on the balance, and one is filled before a look at the amount.
   const water = world.things.find(({ equipment }) => equipment === 'water')?.id
-  if (action === 'place' && water && check.type === 'range' && check.property === 'mass')
-    while ((world.value(target, 'mass') as number) < check.min) {
+  const fill =
+    check.type !== 'range'
+      ? undefined
+      : action === 'place' && check.property === 'mass'
+        ? 'mass'
+        : action === 'inspect' && check.property === 'volume'
+          ? 'volume'
+          : undefined
+  if (fill && water && check.type === 'range')
+    while (Number(world.value(target, fill)) < check.min) {
       if (world.held !== water) {
         if (world.held) world.perform(`put-back:${world.held}`)
         world.perform(`pick-up:${water}`)
