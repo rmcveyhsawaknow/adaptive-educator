@@ -8,14 +8,17 @@ const PLANTS = {
     'moss and low shrubs',
     'Flat cushions of moss with two small shrubs, all lower than a hand. A little way down, the ground under them is frozen all year.',
   ],
-  'plant-cactus': ['cactus', 'A thick green stem with two arms. It stores water in the stem.'],
+  'plant-cactus': [
+    'cactus',
+    'A thick green stem with two arms. It stores water in the stem. Some seeds around it wait years for rain.',
+  ],
   'plant-tall-grass': [
     'tall grass',
     'Many long stems, close together. In nature they grow taller than a person, and the roots go almost as deep.',
   ],
   'plant-tall-tree': [
     'tall tree',
-    'A long bare trunk with a wide crown. In nature it is as tall as a 20-story building. Vines hang from it.',
+    'A long bare trunk with a wide crown. In nature it is as tall as a 20-story building. Vines and orchids grow on it.',
   ],
 } as const
 export type Plant = keyof typeof PLANTS
@@ -28,13 +31,10 @@ const PLACES = {
   'scene-state-house': ['state house', 'A wide building with columns and a low golden dome.'],
   'scene-capitol': ['Capitol', 'A very large white building with a high dome and a flag.'],
   'scene-stair': ['stair', 'One step of a stone stair. Each is higher than the one before it.'],
-  'land-rainforest': [
-    'land',
-    'Dark wet soil with a brown river and a few fallen leaves. Nothing grows on it yet.',
-  ],
-  'land-desert': ['land', 'Yellow sand in low dunes with a few dry stones. Nothing grows on it yet.'],
-  'land-grassland': ['land', 'Wide flat brown soil under a large sky. Nothing grows on it yet.'],
-  'land-tundra': ['land', 'Flat ground with patches of snow and a frozen pond. Nothing grows on it yet.'],
+  'land-rainforest': ['land', 'Dark wet soil with a brown river and a few fallen leaves.'],
+  'land-desert': ['land', 'Yellow sand in low dunes with a few dry stones.'],
+  'land-grassland': ['land', 'Wide flat brown soil under a large sky.'],
+  'land-tundra': ['land', 'Flat ground with patches of snow and a frozen pond.'],
 } as const
 export type Scene = keyof typeof PLACES
 export const isScene = (equipment = ''): equipment is Scene => Object.hasOwn(PLACES, equipment)
