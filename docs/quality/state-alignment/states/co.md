@@ -6,26 +6,26 @@ Department of education: [Colorado Department of Education](https://ed.cde.state
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 201 published courses. "With all courses" counts the 201 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 23 + 49 of 77   | 23 + 49 of 77    |
+| Math           | K-2    | 25 + 51 of 77   | 25 + 51 of 77    |
 | Math           | 3-5    | 61 + 53 of 114  | 61 + 53 of 114   |
 | Math           | 6-8    | 75 + 51 of 126  | 75 + 51 of 126   |
-| Math           | 9-12   | 51 + 108 of 193 | 51 + 108 of 193  |
-| English        | K-2    | 29 + 67 of 347  | 29 + 67 of 347   |
+| Math           | 9-12   | 51 + 109 of 193 | 51 + 109 of 193  |
+| English        | K-2    | 42 + 103 of 347 | 42 + 103 of 347  |
 | English        | 3-5    | 53 + 166 of 352 | 53 + 166 of 352  |
 | English        | 6-8    | 68 + 89 of 290  | 68 + 89 of 290   |
 | English        | 9-12   | 29 + 61 of 198  | 29 + 61 of 198   |
 | Science        | K-2    | 7 + 18 of 73    | 7 + 18 of 73     |
 | Science        | 3-5    | 23 + 19 of 86   | 23 + 19 of 86    |
-| Science        | 6-8    | 31 + 37 of 105  | 31 + 37 of 105   |
-| Science        | 9-12   | 15 + 41 of 116  | 15 + 41 of 116   |
+| Science        | 6-8    | 34 + 34 of 105  | 34 + 34 of 105   |
+| Science        | 9-12   | 34 + 41 of 116  | 34 + 41 of 116   |
 | Social studies | K-2    | 3 + 16 of 24    | 3 + 16 of 24     |
-| Social studies | 3-5    | 1 + 20 of 24    | 1 + 20 of 24     |
-| Social studies | 6-8    | 0 + 22 of 24    | 0 + 24 of 24     |
-| Social studies | 9-12   | 0 + 11 of 18    | 1 + 11 of 18     |
+| Social studies | 3-5    | 1 + 21 of 24    | 1 + 21 of 24     |
+| Social studies | 6-8    | 0 + 24 of 24    | 0 + 24 of 24     |
+| Social studies | 9-12   | 1 + 11 of 18    | 1 + 11 of 18     |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Colorado. What they found stands in the result of each course.
 

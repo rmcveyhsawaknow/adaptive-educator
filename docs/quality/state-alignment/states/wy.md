@@ -6,7 +6,7 @@ Department of education: [Wyoming Department of Education](https://edu.wyoming.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 201 published courses. "With all courses" counts the 201 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -14,18 +14,18 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 3-5    | 24 + 51 of 88   | 24 + 51 of 88    |
 | Math           | 6-8    | 33 + 57 of 132  | 33 + 57 of 132   |
 | Math           | 9-12   | 16 + 40 of 60   | 16 + 40 of 60    |
-| English        | K-2    | 32 + 68 of 224  | 32 + 68 of 224   |
+| English        | K-2    | 43 + 90 of 224  | 43 + 90 of 224   |
 | English        | 3-5    | 60 + 164 of 262 | 60 + 164 of 262  |
 | English        | 6-8    | 81 + 93 of 273  | 81 + 93 of 273   |
 | English        | 9-12   | 52 + 66 of 228  | 52 + 66 of 228   |
 | Science        | K-2    | 1 + 8 of 13     | 1 + 8 of 13      |
 | Science        | 3-5    | 8 + 9 of 17     | 8 + 9 of 17      |
-| Science        | 6-8    | 10 + 18 of 28   | 10 + 18 of 28    |
-| Science        | 9-12   | 5 + 19 of 29    | 5 + 19 of 29     |
+| Science        | 6-8    | 11 + 17 of 28   | 11 + 17 of 28    |
+| Science        | 9-12   | 9 + 20 of 29    | 9 + 20 of 29     |
 | Social studies | K-2    | 0 + 11 of 20    | 0 + 11 of 20     |
-| Social studies | 3-5    | 0 + 16 of 29    | 0 + 17 of 29     |
-| Social studies | 6-8    | 0 + 26 of 35    | 1 + 26 of 35     |
-| Social studies | 9-12   | 1 + 16 of 41    | 1 + 16 of 41     |
+| Social studies | 3-5    | 0 + 20 of 29    | 0 + 20 of 29     |
+| Social studies | 6-8    | 1 + 26 of 35    | 1 + 26 of 35     |
+| Social studies | 9-12   | 1 + 21 of 41    | 1 + 21 of 41     |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Wyoming. What they found stands in the result of each course.
 
