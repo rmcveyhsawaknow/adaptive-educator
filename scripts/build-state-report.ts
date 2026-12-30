@@ -350,7 +350,7 @@ Written on ${report.written} for the 50 states and Washington, D.C. (${issue(356
 ## In short
 
 - **Evaluated:** ${total('courses')} courses, each by four separate reviewers: a subject expert, a teacher, a reviewer of standards and a test specialist. ${total('published')} of them are published.
-- **Mistakes:** ${total('stops') === 0 ? 'No course has a mistake that stops a release.' : `${total('stops') === 1 ? 'One course has' : `${total('stops')} courses have`} a mistake that stops a release, and must not be published before it is fixed.`} In ${total('wrong')} at least one statement, answer or lab is still wrong. Most of these are labs that do not notice a late change.
+- **Mistakes:** ${total('stops') === 0 ? 'No course has a mistake that stops a release.' : `${total('stops') === 1 ? 'One course has' : `${total('stops')} courses have`} a mistake that stops a release, and must not be published before it is fixed.`} In ${total('wrong')} at least one statement, answer or lab is still wrong. Most of these are in a lab.
 - **Checks:** In ${total('courses') - total('gap')} courses nobody can pass the final check with every question on one skill wrong. In ${total('gap')} it is still possible.
 - **Standards:** Of ${total('codes')} standards and parts that the courses name, ${total('full')} are taught, practiced and tested in full. Most others lack one of the three, mostly the practice or the test of making something, such as a text, a drawing or a graph.
 - **States:** In the middle state the published courses cover ${main.map((subject) => middle(subject)).join(', ')}. A code that is covered in part still needs other teaching.
