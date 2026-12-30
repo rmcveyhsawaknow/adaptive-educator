@@ -391,10 +391,12 @@ describe('the yearly check', () => {
     expect(await answer(200)).toEqual({ url: PAGE, result: 'open' })
     expect((await answer(404)).result).toBe('gone')
     expect((await answer(200, 'https://education.example.gov/')).result).toBe('gone')
+    expect((await answer(200, 'https://education.example.gov/?page=7')).result).toBe('open')
+    expect((await answer(200, 'https://new.example.gov/')).result).toBe('unclear')
     expect((await answer(403)).result).toBe('unclear')
     const broken = (code: string) =>
       checkLink(PAGE, () => Promise.reject(new TypeError('fetch failed', { cause: { code } })))
-    expect((await broken('ENOTFOUND')).result).toBe('gone')
+    expect((await broken('ENOTFOUND')).result).toBe('unclear')
     expect((await broken('ECONNRESET')).result).toBe('unclear')
   })
 

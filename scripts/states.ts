@@ -107,12 +107,15 @@ export async function checkLink(
     if (status === 404 || status === 410) return { url, result: 'gone', why: `answer ${status}` }
     if (!ok) return { url, result: 'unclear', why: `answer ${status}` }
     // Many sites send a page that was removed to their front page.
-    if (end && new URL(url).pathname !== '/' && new URL(end).pathname === '/')
-      return { url, result: 'gone', why: `leads to ${end}` }
+    const [asked, led] = [new URL(url), new URL(end || url)]
+    if (asked.pathname !== '/' && led.pathname === '/' && !led.search) {
+      const site = ({ hostname }: URL) => hostname.replace(/^www\./, '')
+      return { url, result: site(asked) === site(led) ? 'gone' : 'unclear', why: `leads to ${end}` }
+    }
     return { url, result: 'open' }
   } catch (error) {
     const { cause, message } = error as Error & { cause?: { code?: string } }
-    if (cause?.code === 'ENOTFOUND') return { url, result: 'gone', why: 'the site is not there' }
+    // A site that is not found may also mean that this computer is offline.
     return { url, result: 'unclear', why: cause?.code ?? message }
   }
 }
