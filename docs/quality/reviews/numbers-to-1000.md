@@ -1,8 +1,8 @@
 # Review of Numbers to 1,000
 
 - Verdict: passed
-- Fingerprint: 5b6fb513b5f0f921
-- Reviewed: 2026-12-29
+- Fingerprint: 724e441bbe0ed9df
+- Reviewed: 2026-12-30
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -34,3 +34,4 @@ Nothing had to be fixed before release. The verdict is in the [comment](https://
 ## Later changes
 
 - 2026-12-29: changed in [#1338](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1338) after the state evaluation ([#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340)): a step and a question now show that ten more can make a new hundred, the jumps in the picture are drawn to scale, and there is one more easy question and a harder example of taking away. The floor of a skill with 4 or 5 points in the test is now 0.15. Every change was read, and the changed lessons and the test were played again, by keyboard in flat view and in 3D.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The question 5 - 2 is now one that every learner gets. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.

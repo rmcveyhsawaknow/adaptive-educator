@@ -6,7 +6,7 @@ Department of education: [Maryland State Department of Education](https://msde.m
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 201 published courses. "With all courses" counts the 201 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today            | With all courses |
 | -------------- | ------ | ---------------- | ---------------- |
@@ -18,7 +18,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 3-5    | 88 + 183 of 1287 | 88 + 183 of 1287 |
 | English        | 6-8    | 74 + 104 of 993  | 74 + 104 of 993  |
 | English        | 9-12   | 37 + 65 of 597   | 37 + 65 of 597   |
-| Science        | K-2    | 7 + 19 of 118    | 7 + 19 of 118    |
+| Science        | K-2    | 8 + 24 of 118    | 8 + 24 of 118    |
 | Science        | 3-5    | 24 + 21 of 162   | 24 + 21 of 162   |
 | Science        | 6-8    | 30 + 29 of 225   | 30 + 29 of 225   |
 | Science        | 9-12   | 33 + 35 of 250   | 33 + 35 of 250   |
