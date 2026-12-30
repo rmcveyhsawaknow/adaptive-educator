@@ -635,6 +635,15 @@ export class World {
     this.#notes.set(this.thing(id).id, note)
   }
 
+  /**
+   * Moves something along with what the learner does, such as a pallet that a jack lifts. Onto the thing `to`, or home.
+   * It is not a deed, so rules and labs do not see it. Call it in an effect.
+   */
+  carryAlong(id: string, to: string | null): void {
+    this.thing(id)
+    this.#places.set(id, to === null ? HOME : { at: 'on', id: to, slot: this.#freeSlot(to) })
+  }
+
   noteOf(id: string): string {
     return this.#notes.get(id) ?? ''
   }
