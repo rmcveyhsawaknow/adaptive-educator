@@ -6,7 +6,7 @@ Department of education: [Iowa Department of Education](https://educate.iowa.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 197 published courses. "With all courses" counts the 197 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 201 published courses. "With all courses" counts the 201 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -17,7 +17,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 31 + 87 of 242  | 31 + 87 of 242   |
 | English        | 3-5    | 55 + 161 of 267 | 55 + 161 of 267  |
 | English        | 6-8    | 70 + 102 of 289 | 70 + 102 of 289  |
-| English        | 9-12   | 28 + 64 of 232  | 28 + 64 of 232   |
+| English        | 9-12   | 49 + 71 of 232  | 49 + 71 of 232   |
 | Science        | K-2    | 7 + 21 of 39    | 7 + 21 of 39     |
 | Science        | 3-5    | 25 + 26 of 51   | 25 + 26 of 51    |
 | Science        | 6-8    | 33 + 34 of 67   | 33 + 34 of 67    |
