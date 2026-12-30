@@ -30,7 +30,7 @@ export interface PointerHandlers {
    * A drag starts at this point. When it answers true, the drag carries what is there until `drop`. When not, the drag
    * looks around. `release` ends it without a place, when the browser takes the pointer away.
    */
-  grab?(x: number, y: number): boolean
+  grab?(x: number, y: number, precise: boolean): boolean
   carry?(x: number, y: number): void
   drop?(x: number, y: number, precise: boolean): void
   release?(): void
@@ -126,7 +126,9 @@ export function listen(canvas: HTMLCanvasElement, handlers: PointerHandlers, sig
       if (pointerId !== press.id) return
       const [dx, dy] = [x - press.x, y - press.y]
       if (!press.dragging && Math.hypot(dx, dy) < DRAG_START_PX) return
-      const carries = press.dragging ? press.carries : handlers.grab?.(press.x, press.y)
+      const carries = press.dragging
+        ? press.carries
+        : handlers.grab?.(press.x, press.y, pointerType !== 'touch')
       press = { id: pointerId, x, y, dragging: true, carries }
       if (carries) return handlers.carry?.(x, y)
       // The scene follows the finger, so dragging left turns the head right.

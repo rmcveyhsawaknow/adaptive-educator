@@ -96,6 +96,7 @@ async function drag(page: Page, from: { x: number; y: number }, to: { x: number;
       for (let i = 0; i < 3; i++) window.interaction.stage.step(16)
     })
   await page.mouse.move(from.x, from.y)
+  await frames()
   await page.mouse.down()
   await page.mouse.move((from.x + to.x) / 2, (from.y + to.y) / 2, { steps: 4 })
   await frames()
@@ -138,6 +139,56 @@ test('a drag that is refused or cancelled leaves nothing half done', async ({ pa
   await page.mouse.up()
   // It stays in the hand, so that the reason can still be read.
   await expect(page.getByRole('status')).toHaveText('The tray is wet.')
+  expect(await page.evaluate(() => window.interaction.world.held)).toBe('screwdriver')
+})
+
+test('away from a table, a finger that drags beside or on a thing only looks around', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'phone', 'Needs a touch screen')
+  const swipe = (x: number, y: number) =>
+    page.locator('#stage').evaluate(
+      (canvas, [startX, startY]) => {
+        const area = canvas.getBoundingClientRect()
+        const send = (type: string, by: number) =>
+          canvas.dispatchEvent(
+            new PointerEvent(type, {
+              pointerId: 1,
+              pointerType: 'touch',
+              clientX: startX! + by,
+              clientY: startY!,
+              bubbles: true,
+            }),
+          )
+        // The browser only captures pointers that it made itself.
+        canvas.setPointerCapture = () => {}
+        send('pointerdown', 0)
+        for (const by of [10, 30, 60]) send('pointermove', by)
+        window.interaction.stage.step(16)
+        send('pointerup', 60)
+        return area.width
+      },
+      [x, y],
+    )
+  const { x, y } = await locate(page, 'screwdriver')
+  await swipe(x, y)
+  expect(await deeds(page)).toEqual([])
+  // Highlighted first, the same drag carries it.
+  const again = await locate(page, 'screwdriver')
+  await page.touchscreen.tap(again.x, again.y)
+  await swipe(again.x, again.y)
+  expect((await deeds(page))[0]).toEqual({ action: 'pick-up', target: 'screwdriver' })
+})
+
+test('what is in the hand stays there when it is dragged past its place', async ({ page }) => {
+  await actionButton(page, 'Pick up the screwdriver').click()
+  await page.evaluate(() => {
+    scrollTo(0, 0)
+    window.interaction.stage.step(16)
+  })
+  const area = (await page.locator('#stage').boundingBox())!
+  await drag(page, await locate(page, 'screwdriver'), { x: area.x + 8, y: area.y + 8 })
+  await page.mouse.up()
   expect(await page.evaluate(() => window.interaction.world.held)).toBe('screwdriver')
 })
 

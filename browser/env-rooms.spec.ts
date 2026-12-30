@@ -850,6 +850,42 @@ test('pictures and letters go into a row, and the learner moves them', async ({ 
   )
 })
 
+test('a picture dragged off its row and let go over nothing goes back to its place', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await openFixture(page, 'room.html?room=classroom&materials=pictures')
+  await page.waitForFunction(() => window.room)
+  const at = await page.evaluate(() => {
+    const { stage, world, environment } = window.room
+    stage.pause()
+    for (const id of ['picture-sprout', 'picture-seed', 'letter-tile']) {
+      world.perform(`pick-up:my-${id}`)
+      world.perform('receive:my-row')
+    }
+    for (let i = 0; i < 20; i++) stage.step(100)
+    const thing = environment.interaction.objects['my-picture-sprout']
+    const point = thing.getWorldPosition(environment.camera.position.clone()).project(environment.camera)
+    return { x: (point.x + 1) / 2, y: (1 - point.y) / 2 }
+  })
+  const box = (await page.locator('#stage').boundingBox())!
+  const [x, y] = [box.x + at.x * box.width, box.y + at.y * box.height]
+  const frames = () =>
+    page.evaluate(() => {
+      for (let i = 0; i < 3; i++) window.room.stage.step(16)
+    })
+  await page.mouse.move(x, y)
+  await frames()
+  await page.mouse.down()
+  await page.mouse.move((x + box.x) / 2, (y + box.y) / 2, { steps: 4 })
+  await frames()
+  expect(await page.evaluate(() => window.room.world.held)).toBe('my-picture-sprout')
+  await page.mouse.move(box.x + 8, box.y + 8, { steps: 4 })
+  await page.mouse.up()
+  expect(await page.evaluate(() => window.room.world.held)).toBeNull()
+  expect(await page.evaluate(() => window.room.world.value('my-row', 'order'))).toBe(
+    'my-picture-sprout-my-picture-seed-my-letter-tile',
+  )
+})
+
 test('objects go on a timeline and pictures on a wall, and the dates can be shown', async ({ page }) => {
   await openFixture(page, 'room.html?room=museum&materials=history')
   await page.waitForFunction(() => window.room)

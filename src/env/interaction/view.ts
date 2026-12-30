@@ -198,7 +198,14 @@ export class InteractionView {
   #spots: Mesh[] = []
   #spotted = ''
   /** What the learner drags, where it was before, and what is below the pointer. */
-  #carried: { id: string; from: Place; at: Vector2; over: string | null; distance: number } | null = null
+  #carried: {
+    id: string
+    from: Place
+    at: Vector2
+    over: string | null
+    distance: number
+    back: () => void
+  } | null = null
   /** The hint on dragging goes once somebody has done it. */
   #hasDragged = false
   /** Which of the highlighted thing's actions `act` does. */
@@ -281,7 +288,7 @@ export class InteractionView {
         command: (command) => this.command(command),
         hover: (x, y) => (this.#hoverAt = new Vector2(x, y)),
         tap: (x, y, precise) => this.#tap(x, y, precise),
-        grab: (x, y) => this.#grab(x, y),
+        grab: (x, y, precise) => this.#grab(x, y, precise),
         carry: (x, y) => void this.#carried?.at.set(x, y),
         drop: (x, y, precise) => this.#drop(x, y, precise),
         release: () => this.#release(),
@@ -359,7 +366,11 @@ export class InteractionView {
       this.#hoverAt = null
       // Leaving a thing keeps its highlight, so the mouse can reach the buttons beside it.
       if (subject) this.#world.setFocus(subject)
-      this.#canvas.style.cursor = subject ? (this.#canDrag(subject) ? 'grab' : 'pointer') : ''
+      this.#canvas.style.cursor = subject
+        ? this.#canDrag(subject) && !this.#world.held
+          ? 'grab'
+          : 'pointer'
+        : ''
     }
     this.#follow()
     this.#moveThings(delta, reducedMotion)
@@ -403,7 +414,7 @@ export class InteractionView {
 
   /** At a table the head turns less, so that a drag beside a card does not lose the table. */
   #lookBy(yaw: number, pitch: number) {
-    const part = this.#setup.steady?.includes(this.#world.station) ? STEADY : 1
+    const part = this.#isSteady ? STEADY : 1
     const turn = (now: number, by: number, most: number) =>
       MathUtils.clamp(now + by * part, -most * part, most * part)
     this.#lookGoal.yaw = turn(this.#lookGoal.yaw, yaw, LOOK_YAW)
@@ -414,12 +425,20 @@ export class InteractionView {
     return !!this.#world.things.find(({ id }) => id === subject)?.movable
   }
 
-  /** A drag on something that can be picked up picks it up. Any other drag looks around. */
-  #grab(x: number, y: number): boolean {
+  /**
+   * A drag on something that can be picked up picks it up. Any other drag looks around. Away from a table, looking
+   * around is what most drags are for and picking up can be a danger, such as hot steel. So the thing has to be
+   * highlighted there first.
+   */
+  #grab(x: number, y: number, precise: boolean): boolean {
     const world = this.#world
-    const id = this.#pick(x, y, true)
+    const id = this.#pick(x, y, this.#isSteady && !precise)
     if (id === null || !this.#canDrag(id) || this.#orbit?.owns(id)) return false
+    if (!this.#isSteady && world.focus !== id) return false
+    // Picking this up would put away what is in the hand.
+    if (world.held && world.held !== id) return false
     const from = world.placeOf(id)
+    const back = this.#wayBack(id)
     if (from.at !== 'hand') {
       const pickUp = world
         .actionsFor(id)
@@ -430,12 +449,40 @@ export class InteractionView {
       world.setFocus(id)
       // Refused, for example without safety glasses. The view stays still, so that the learner can read why.
       if (!world.perform(pickUp.id).done) return true
-      this.#carried = { id, from, at: new Vector2(x, y), over: null, distance }
-    } else this.#carried = { id, from: { at: 'home' }, at: new Vector2(x, y), over: null, distance: 1 }
+      this.#carried = { id, from, at: new Vector2(x, y), over: null, distance, back }
+    } else this.#carried = { id, from, at: new Vector2(x, y), over: null, distance: 1, back }
     this.#hasDragged = true
     this.#canvas.style.cursor = 'grabbing'
     this.#fillBubble()
     return true
+  }
+
+  get #isSteady(): boolean {
+    return this.#setup.steady?.includes(this.#world.station) ?? false
+  }
+
+  /** Brings a thing back to its place in a row, on a wall or on a map, once it is on its holder again. */
+  #wayBack(id: string): () => void {
+    const from = this.#world.placeOf(id)
+    const slot = from.at === 'on' ? this.#setup.slots?.[from.id]?.[from.slot] : undefined
+    if (from.at !== 'on' || !slot) return () => {}
+    const position = this.#world.value(id, 'position')
+    const point = slot.getWorldPosition(new Vector3())
+    return () => {
+      // The others in a row have moved together, so there the number counts and not the point.
+      const isRow = this.#world.actionsFor(id).some(({ adjusts }) => adjusts === 'position')
+      this.#settle(
+        id,
+        isRow ? [['position', Number(position)]] : this.#setup.settle?.[from.id]?.(id, point),
+      )
+    }
+  }
+
+  #settle(id: string, settings: [property: string, value: number][] = []) {
+    for (const [property, value] of settings) {
+      const isOffered = this.#world.actionsFor(id).some(({ adjusts }) => adjusts === property)
+      if (isOffered && this.#world.value(id, property) !== value) this.#world.set(id, property, value)
+    }
   }
 
   /** What letting go at this point would do: the thing there, or the one that it lies on, takes what is held. */
@@ -491,28 +538,22 @@ export class InteractionView {
     this.#carried = null
     this.#world.setFocus(target.action.subject)
     const { done, deed } = this.#world.perform(target.action.id)
-    if (done && deed.to) {
-      for (const [property, value] of this.#setup.settle?.[deed.to]?.(carried.id, target.point) ?? []) {
-        const isOffered = this.#world.actionsFor(carried.id).some(({ adjusts }) => adjusts === property)
-        if (isOffered && this.#world.value(carried.id, property) !== value)
-          this.#world.set(carried.id, property, value)
-      }
-    }
+    if (done && deed.to) this.#settle(carried.id, this.#setup.settle?.[deed.to]?.(carried.id, target.point))
     this.#letGo()
   }
 
-  /** Let go over nothing: it goes back to where it was. */
+  /** Let go over nothing: it goes back to where it was, and that can be the hand. */
   #release() {
     const carried = this.#carried
     this.#carried = null
-    if (carried && this.#world.held === carried.id) {
+    if (carried && carried.from.at !== 'hand' && this.#world.held === carried.id) {
       const back =
         carried.from.at === 'on'
           ? this.#world
               .actionsFor(carried.from.id)
               .find(({ deed }) => deed.target === carried.id && deed.to)
           : undefined
-      this.#world.perform(back?.id ?? `put-back:${carried.id}`)
+      if (this.#world.perform(back?.id ?? `put-back:${carried.id}`).done && back) carried.back()
     }
     this.#letGo()
   }
@@ -933,8 +974,10 @@ export class InteractionView {
     const toPitch = Math.atan2(direction.y, Math.hypot(direction.x, direction.z))
     // Half way is enough to see it, and keeps the picture calm.
     const turn = MathUtils.euclideanModulo(toYaw - yaw + Math.PI, Math.PI * 2) - Math.PI
-    this.#lookGoal.yaw = MathUtils.clamp(turn / 2, -LOOK_YAW, LOOK_YAW)
-    this.#lookGoal.pitch = MathUtils.clamp((toPitch - pitch) / 2, -LOOK_PITCH, LOOK_PITCH)
+    const part = this.#isSteady ? STEADY : 1
+    const within = (angle: number, most: number) => MathUtils.clamp(angle, -most * part, most * part)
+    this.#lookGoal.yaw = within(turn / 2, LOOK_YAW)
+    this.#lookGoal.pitch = within((toPitch - pitch) / 2, LOOK_PITCH)
   }
 
   #moveCamera(delta: number, reducedMotion: boolean) {
@@ -954,7 +997,7 @@ export class InteractionView {
       0,
       'YXZ',
     )
-    const least = this.#setup.steady?.includes(this.#world.station) ? TABLE_FOV : MIN_HORIZONTAL_FOV
+    const least = this.#isSteady ? TABLE_FOV : MIN_HORIZONTAL_FOV
     const wide = Math.tan(MathUtils.degToRad(least / 2)) / camera.aspect
     const fov = MathUtils.clamp(MathUtils.radToDeg(Math.atan(wide)) * 2, this.#baseFov, MAX_VERTICAL_FOV)
     if (Math.abs(fov - camera.fov) > 0.01) {
