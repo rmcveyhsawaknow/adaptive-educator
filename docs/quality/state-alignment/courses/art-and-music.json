@@ -1,6 +1,6 @@
 {
   "course": "art-and-music",
-  "fingerprint": "03f9a0e65637cdff",
+  "fingerprint": "b4440fbeafca731a",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -39,7 +39,7 @@
         },
         {
           "place": "labs/music-desk#rhythm",
-          "note": "The blocks are right: too is twice as long as ta, ti-ti has two parts in one beat and shh is an empty frame. Seven wrong rows were refused at each level, and a rhythm that is spoiled later opens its step again."
+          "note": "The blocks are right: too is twice as long as ta, ti-ti has two parts in one beat and shh is an empty frame. The new hint of the second rhythm is right as well: the block without a sound comes first. A rhythm that is spoiled later opens its step again."
         },
         {
           "place": "labs/music-desk#write-tune",
@@ -47,7 +47,7 @@
         },
         {
           "place": "lessons/make-your-own-tune#next",
-          "note": "Out of date: it promises cards and letters in the lab, which now has blocks and bars, and it says that the lab is next, although another lesson comes first."
+          "note": "The text now names blocks and bars, but it says that the bars sound. In the code a tone bar only knocks like any other thing, without a pitch. It still says that the lab is next, although another lesson comes first."
         },
         {
           "place": "assessments/art-music-check",
@@ -62,7 +62,7 @@
           "note": "The sound files were measured: the soft and the loud version have the same eleven notes, one slow and quiet, one fast and loud. In the third file the notes do get louder."
         }
       ],
-      "improve": "Give the last letter a check of its own, and correct the last step of the lesson on making a tune."
+      "improve": "Give the last letter a check of its own. In the lesson on making a tune, do not promise bars that sound, or give them their notes, and do not call the lab next."
     },
     {
       "question": "S2",
@@ -225,7 +225,11 @@
         },
         {
           "place": "labs/music-desk#own-tune",
-          "note": "Played: G, F, E, D, E is accepted and gets “Done.” The learner hears nothing about the end on E."
+          "note": "Played again: G, F, E, D, E is accepted and gets “Done.” The learner hears nothing about the end on E."
+        },
+        {
+          "place": "labs/music-desk#second-rhythm",
+          "note": "The hint now asks which block has no sound and says that it comes first. That fits the task, and the empty frame of the block shows it."
         }
       ],
       "improve": "Show two or three children’s drawings with a usual mistake and what to try next. Check the last letter of the tune."
@@ -244,11 +248,11 @@
         },
         {
           "place": "labs/music-desk#own-tune",
-          "note": "The learner is told to end on C, but the check only counts five pieces. Played at guided, hinted and independent: a tune that ends on E gets “Done.” Three beat blocks with C and D on the tune row pass as well."
+          "note": "The learner is told to end on C, but the check only counts five pieces. Played again at guided and independent: G, F, E, D, E gets “Done.” and ends the lab as passed with full score. This keeps the rating at 1."
         },
         {
           "place": "labs/music-desk",
-          "note": "The bars look like a glockenspiel, but nothing on the desk makes a sound. A child who cannot sing from letters never hears if the tune feels finished, which is the idea of the lessons before."
+          "note": "The bars look like a glockenspiel, but each one gives the same knock when it is laid down. A child who cannot sing from letters never hears if the tune feels finished, although the lesson make-your-own-tune now says that the bars sound."
         },
         {
           "place": "labs/music-desk#rhythm",
@@ -298,7 +302,7 @@
         },
         {
           "place": "labs/music-desk#put-night-soft",
-          "note": "The nursery and the parade took the place of the two charts. The four cards and the choice are the same, so tempo and loudness are still matched to what the music is for."
+          "note": "The learner reads four cards and brings each to the nursery or the parade, so tempo and loudness are matched to what the music is for."
         },
         {
           "place": "assessments/art-music-check#check-two-players",
@@ -393,7 +397,7 @@
         },
         {
           "place": "labs/music-desk",
-          "note": "The rebuilt lab still prepares for the check. Its blocks are as long as their sounds, which helps with check-count, and the tune of steps that ends on C leads to check-finish and check-compose. Written notes, as in check-read and check-read-note, are practiced only in the lessons."
+          "note": "The lab prepares for the check. Its blocks are as long as their sounds, which helps with check-count, and the tune of steps that ends on C leads to check-finish and check-compose. The hint for the second rhythm now says that the block without sound comes first. Written notes, as in check-read and check-read-note, are practiced only in the lessons."
         }
       ],
       "improve": "Give rhythm and signs a fourth question, and let the floors of parts with four questions ask for two right answers. Add a short checklist for an own drawing."
@@ -619,21 +623,21 @@
       "role": "subject",
       "place": "labs/music-desk#own-tune",
       "what": "The step counts as done with a tune that does not end on C.",
-      "evidence": "Played in code again with the new bars: C, D, E, F, G passes and ends the lab, at the levels guided, hinted and independent. So does E, D, C, D, E, which is left when two bars are taken off the tune before, and even a row with three beat blocks and two bars. The instruction asks for five bars and a last C, but the check is only that five pieces lie on the row. The text admits that only the bars are counted.",
+      "evidence": "Played in code again at the levels guided, hinted and independent: C, D, E, F, G and also E, D, C, D, E pass and end the lab. The instruction asks for five bars and a last C, but the check is only that five pieces lie on the row. The text admits that only the bars are counted.",
       "serious": "can wait"
     },
     {
       "role": "subject",
       "place": "lessons/make-your-own-tune#next",
-      "what": "The step describes a lab that is no longer there and comes too early.",
-      "evidence": "It says that the lab is next and that rhythms and tunes are laid with cards and letters. The lab now uses beat blocks and tone bars. In course.json the lesson one-tune-two-ways comes next, and the lab only after it.",
-      "serious": "can wait"
+      "what": "The step promises metal bars that sound, but they play no notes, and it comes one lesson too early.",
+      "evidence": "src/env/sound/recipes.ts gives every thing that is put down the same dull knock, and a tone bar has no pitch anywhere in the code. So nobody can hear the tune in the lab. In course.json the lesson one-tune-two-ways comes next, and the lab only after it. The old words about cards and letters are gone. It is a false statement to the learner, and more than style, in a course on hearing high and low.",
+      "serious": "fix first"
     },
     {
       "role": "teacher",
       "place": "labs/music-desk#own-tune",
       "what": "The lab accepts a tune that does not do what the step asks.",
-      "evidence": "The step says “End on C”, but its check is only that five pieces lie on the row. Played at guided, hinted and independent: G, F, E, D, E gets “Done.” and ends the lab. Two ta, one ti-ti, C and D also pass as a tune of five bars. The text says openly that only the bars are counted.",
+      "evidence": "The step says “End on C”, but its check is only that five pieces lie on the row. Played again at guided and independent: G, F, E, D, E gets “Done.” and ends the lab. Beat blocks count as pieces too. The text says openly that only the bars are counted.",
       "serious": "can wait"
     },
     {
@@ -660,9 +664,16 @@
     {
       "role": "teacher",
       "place": "lessons/make-your-own-tune#next",
-      "what": "The step says what comes next, and it is not so.",
-      "evidence": "It says: next comes the lab, with cards and letters. But the lesson “One tune, two ways” comes next in course.json, and the lab now has beat blocks and tone bars. The same words at the end of that later lesson are right.",
-      "serious": "can wait"
+      "what": "The step promises metal bars that sound. The bars of the lab make no tone.",
+      "evidence": "New sentence: “tunes from metal bars that sound.” In src/env/sound/recipes.ts, laying any thing on a row plays the same wooden knock (effectOf, place: knock), and only a string box has a pitch (stringOf). C and G sound alike, so a child waits for a tune that never comes.",
+      "serious": "fix first"
+    },
+    {
+      "role": "teacher",
+      "place": "lessons/make-your-own-tune#next",
+      "what": "The step says that the lab comes next, and it does not.",
+      "evidence": "In course.json the lesson “One tune, two ways” follows, and the lab only after it. The same words at the end of that later lesson are right.",
+      "serious": "fix first"
     },
     {
       "role": "standards",
@@ -674,23 +685,9 @@
     {
       "role": "standards",
       "place": "lessons/make-your-own-tune#next",
-      "what": "The last step announces the wrong activity, and describes the lab as it was before.",
-      "evidence": "It says that the lab comes next, with cards and letters. But one-tune-two-ways follows, and the lab comes after it. Rhythms and tunes are now laid with beat blocks and tone bars.",
-      "serious": "can wait"
-    },
-    {
-      "role": "tests",
-      "place": "lessons/make-your-own-tune#next",
-      "what": "The step announces a lab with cards and letters for rhythms and tunes, which the lab no longer has.",
-      "evidence": "It says that the learner lays rhythms and tunes with cards and letters. The lab now uses beat blocks and tone bars. Cards are left only for the nursery and the parade.",
-      "serious": "can wait"
-    },
-    {
-      "role": "tests",
-      "place": "labs/music-desk#second-rhythm",
-      "what": "The new hint can lead the learner to put the silent block in the wrong place.",
-      "evidence": "The step says that two quick sounds are in the middle and silence comes first. The hint asks which block is empty in the middle, meaning the shape of the block. A learner who reads it as the middle of the row puts shh there, and the lab refuses that order.",
-      "serious": "can wait"
+      "what": "The last step announces the wrong activity, and promises bars that sound.",
+      "evidence": "It says that the lab comes next, but in course.json one-tune-two-ways follows, and the lab comes after it. The new text also says that the metal bars sound. In src/env no code plays the note of a tone bar, so a learner lays the tune without hearing it.",
+      "serious": "fix first"
     }
   ],
   "disagreements": [
@@ -703,5 +700,5 @@
       "ended": "The subject expert looked again and changed S1 from 2 to 1, because the wrong tune still passes."
     }
   ],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1436"]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448"]
 }

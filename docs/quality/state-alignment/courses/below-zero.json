@@ -1,6 +1,6 @@
 {
   "course": "below-zero",
-  "fingerprint": "39364247fc6f0d44",
+  "fingerprint": "1ce7d3f999479061",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -27,8 +27,16 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 3,
+      "rating": 2,
       "evidence": [
+        {
+          "place": "labs/ice-station",
+          "note": "The picture of the thermometers does not fit their numbers: the red column is equally high for −12 3/4 °C and for 3 °C. The plates and the words in flat view are right."
+        },
+        {
+          "place": "labs/ice-station#find-coldest",
+          "note": "The two new places and the five thermometers were played with all wrong pairs at two levels. None passed, and the feedback is true: −12 3/4 is coldest, and −2 1/2 is closest to 0."
+        },
         {
           "place": "labs/ice-station#b-across",
           "note": "Played in code at independent: with mast A moved to −3 while B is being set, the lab does not end. It names the setting “point A across”, and ends once A is back at −4."
@@ -46,7 +54,7 @@
           "note": "The changed answer is right: for adding and subtracting, two minuses give a plus only when a negative number is subtracted. It says that the sentence comes back in a later lesson, where it is explained for times and divided by."
         }
       ],
-      "improve": "Only small ideas."
+      "improve": "Let the red column follow the number on the plate, or show a thermometer without a column."
     },
     {
       "question": "S2",
@@ -208,7 +216,7 @@
         },
         {
           "place": "labs/ice-station#find-coldest",
-          "note": "Played again, guided and independent: Monday on “Coldest” is refused, and a card taken off later opens its step again at the end."
+          "note": "Played again, guided and independent: the thermometer of Monday is refused at the ice cave, and one that is taken away later opens its step again at the end. The thermometers show their number only on the plate, so nothing gives the answer away, and it is still the comparison of five written numbers."
         }
       ],
       "improve": "Start the marker at the morning temperature, and let the learner lay pieces along the ice."
@@ -780,7 +788,29 @@
       "note": "The blueprint for grade 7 was not found. The answer key of 2026 was used instead."
     }
   ],
-  "mistakes": [],
+  "mistakes": [
+    {
+      "role": "subject",
+      "place": "labs/ice-station",
+      "what": "All five thermometers show the same height of the red column, although they stand for −12.5, −12 3/4, 3, −2 1/2 and −2.9 °C.",
+      "evidence": "src/env/equipment/props-nature.ts draws thing-thermometer with one fixed column and no scale. In a task about comparing temperatures, the picture says that all days were equally warm. Owner: Environments.",
+      "serious": "can wait"
+    },
+    {
+      "role": "subject",
+      "place": "labs/ice-station#find-coldest",
+      "what": "The plates break the mixed numbers in the middle.",
+      "evidence": "In the picture of the lab (public/lab-pictures/below-zero/ice-station.webp) Tuesday reads “−12” on one line and “3/4 °C” on the next, and Thursday “−2” and “1/2 °C”. These are the two right answers. A space that does not break, as on the markers of the world map, keeps the number together.",
+      "serious": "can wait"
+    },
+    {
+      "role": "standards",
+      "place": "labs/ice-station#find-coldest",
+      "what": "All five thermometers look the same, so their red columns do not fit the different temperatures on their labels.",
+      "evidence": "The model thing-thermometer in src/env/equipment/props-nature.ts always draws the same red column, for −12 3/4 °C as for 3 °C. The numbers on the plates are right and the task can be solved, but a learner who looks at the column sees a warm day and the coldest day at one height.",
+      "serious": "can wait"
+    }
+  ],
   "disagreements": [
     {
       "about": "examples/cold-truck: does the example show something wrong?",
@@ -791,5 +821,5 @@
       "ended": "The subject expert worked it out again, got −3 and −6, and changed S1 from 3 to 1. The mistake now stops a release."
     }
   ],
-  "issues": []
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448"]
 }
