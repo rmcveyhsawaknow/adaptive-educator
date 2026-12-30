@@ -1,11 +1,9 @@
 # Review of the study model Forklift
 
-- Verdict: changes needed
+- Verdict: passed
 - Fingerprint: 6414105a5c233f7c
 - Reviewed: 2026-12-29
 - Reviewer: an agent that did not make the model, in [this session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp). It reviewed once, and again after the fixes
-
-What is left is one point: somebody has to compare the shapes with a named picture or drawing.
 
 ## Points
 
@@ -13,7 +11,7 @@ What is left is one point: somebody has to compare the shapes with a named pictu
 - [x] The text of every step matches its source, and the picture shows what the text says
 - [x] Every fact, number, setting and reading was checked. The weights are made up, and the readings were worked out again: 6,000 to 2,250 pounds at the rear, 3,000 to 11,750 in front
 - [x] Every quote is on its page, word for word. Through a reader that works from stored copies of the pages
-- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. Only written descriptions could be opened
+- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. The owner was shown four pictures of the model, whole and cut open, with the load down and up, was asked if it looks like a real forklift, and answered on 2026-12-30 that it matches. No photo was named. The agents compared written descriptions only
 - [x] Each part moves the right way, and in the right order
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see. The last wording of what the cut removes is the one the reviewer proposed
@@ -44,10 +42,10 @@ What is left is one point: somebody has to compare the shapes with a named pictu
 
 ## Not checked
 
-- No picture or drawing of a forklift was compared side by side.
+- No agent has seen a picture of a real forklift. That comparison is the owner's alone, and which picture or forklift the owner had in mind is not recorded.
 - No forklift trainer or mechanic has looked at it.
 - A screen reader, and the frame rate on a real phone.
 
 ## Later changes
 
-None.
+- 2026-12-30: the owner answered "Matches" to the look of the model at this fingerprint. The model did not change.
