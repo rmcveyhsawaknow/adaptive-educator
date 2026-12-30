@@ -256,10 +256,14 @@ function startAtMaterials(world: World, { materials = [] }: RoomRequest): void {
   if (most) world.startAt(most)
 }
 
-/** The descriptions of the small models that this lab uses. Most labs use none. */
-const words = (materials: Lab['materials'] = []) =>
-  materials.some(({ equipment = '' }) => /^(?:thing|place)-/.test(equipment)) &&
-  import('./equipment/props-words')
+/** The descriptions of the small models and scenes that this lab uses. Most labs use none. */
+const words = (materials: Lab['materials'] = []) => {
+  const uses = (kind: RegExp) => materials.some(({ equipment = '' }) => kind.test(equipment))
+  return Promise.all([
+    uses(/^(?:thing|place)-/) && import('./equipment/props-words'),
+    uses(/^(?:scene|land|plant|map|world|thing)-/) && import('./equipment/scenes-words'),
+  ])
+}
 
 /**
  * What is in a room and what can be done there. With a study model, that has a stand of its own. Everything that opens

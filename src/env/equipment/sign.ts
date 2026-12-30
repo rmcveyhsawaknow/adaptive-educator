@@ -10,7 +10,8 @@ const SIGN = { height: 0.075, thick: 0.01, lean: 0.62 }
 /** How much of the table it takes from back to front. */
 export const SIGN_DEPTH = SIGN.height * Math.cos(SIGN.lean)
 
-const QUOTED = /^(?:card|chart|tray|row|sign|word|letter|stair|marker|ship)\s*:?\s*“([^“”]*)”$/iu
+const QUOTED =
+  /^(?:card|chart|tray|row|sign|word|letter|stair|marker|ship|train|press)\s*:?\s*“([^“”]*)”$/iu
 
 /**
  * The words that a lab wrote for a card or a chart, without saying what it is: Chart “Coldest” says Coldest. Other

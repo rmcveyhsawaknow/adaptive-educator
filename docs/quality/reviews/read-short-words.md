@@ -1,8 +1,8 @@
 # Review of Read short words
 
 - Verdict: passed
-- Fingerprint: 42c9d00ec8d6b0bb
-- Reviewed: 2026-12-29
+- Fingerprint: fb3a09579e220cea
+- Reviewed: 2026-12-30
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -34,3 +34,4 @@ Nothing had to be fixed before release.
 
 - 2026-12-29: changed in [#899](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/899) after the state evaluation ([#884](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/884)): the rule for ck, two consonants at the start of a word, and easier prompts in the test. The changed lessons, the test and the lab `build-words` were played again. The lab now gives the right reason after "shok", by keyboard in flat view and in 3D. Facts, answers and pictures of the changed parts were checked again. Can wait: After "shok" in `build-words`, the feedback still begins with "Take off the p", although the p is gone.
 - 2026-12-29: changed in [#934](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/934). The test now has a floor for each skill, so nobody passes with every question on one skill wrong. Every question counts for exactly one skill, and one right answer reaches each floor. The test was played with none, one and all questions of one skill right, in flat view on a phone screen. The result and the titles fit each time. The feedback of `build-shock` no longer speaks of the p. This text was read, and the lab was not played again.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `build-words`, letters and parts of words go on two trains. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and at the size of a phone, and the pictures were looked at.

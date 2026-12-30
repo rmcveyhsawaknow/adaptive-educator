@@ -739,6 +739,7 @@ export class ProcedureSession {
   #complete(step: Step, byLearner = true) {
     this.#tick()
     this.#done.add(step.id)
+    if (step.action === 'set') this.#world?.markRight(step.target)
     if (byLearner && !this.#counted.has(step.id))
       this.#recordTry(step, 1, (this.#misses.get(step.id) ?? 0) + 1)
     this.#onStep = 0
