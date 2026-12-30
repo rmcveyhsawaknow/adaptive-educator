@@ -225,12 +225,15 @@ const BROUGHT = ['card', 'word-card', 'letter', ...PROP_THINGS]
  * What a person would see. `props-words.ts` fills this in. It is a download of its own, which `openWorld` starts when a
  * lab uses one of these: each room has the catalog, and all of the words in it would be too much.
  */
-export const PROP_ABOUT: Record<string, string> = {}
+export const PROP_ABOUT: Record<string, Equipment['about']> = {}
 
 export const PROP_TABLE: Catalog = Object.fromEntries(
   ALL.map((id): [string, Equipment] => {
     const name = id.slice(id.indexOf('-') + 1).replaceAll('-', ' ')
-    const about = () => PROP_ABOUT[id] ?? `${name}.`
+    const about: Equipment['about'] = (values) => {
+      const words = PROP_ABOUT[id] ?? `${name}.`
+      return typeof words === 'function' ? words(values) : words
+    }
     return [
       id,
       isPropThing(id)

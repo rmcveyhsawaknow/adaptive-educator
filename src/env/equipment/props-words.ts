@@ -1,9 +1,10 @@
+import type { Equipment } from './outfit'
 import { PROP_ABOUT, type PlaceOf, type PropGroup, type ThingOf } from './props'
 
 // What a person would see of each small model on a plate and of each place. The flat view shows these words instead of a
 // picture, and `props.ts` says when they are downloaded.
 
-const ABOUT: Record<ThingOf<PropGroup> | PlaceOf<PropGroup>, string> = {
+const ABOUT: Record<ThingOf<PropGroup> | PlaceOf<PropGroup>, Equipment['about']> = {
   // work
   'thing-pumps': 'A strong wooden box with a pump in it.',
   'thing-filters': 'A cardboard box with three round filters.',
@@ -98,8 +99,8 @@ const ABOUT: Record<ThingOf<PropGroup> | PlaceOf<PropGroup>, string> = {
   'thing-rope-bridge': 'A bridge that hangs on ropes between two towers.',
   'thing-arch-bridge': 'A bridge with an arch below it.',
   'thing-truss-bridge': 'A bridge with a frame of triangles on its sides.',
-  'place-inspector':
-    'An inspector with a yellow helmet, beside a board with two boxes. A box is ticked after each inspection.',
+  'place-inspector': ({ ticks = 0 } = {}) =>
+    `An inspector with a yellow helmet, beside a board with two boxes, one for each inspection. ${['No box is', 'One box is', 'Both boxes are'][ticks]} ticked.`,
   'place-permit': 'A desk with a stack of forms and a large rubber stamp.',
   'place-saw': 'A table with a round saw. A board lies on it.',
   'place-computer': 'A computer with a program on its screen.',
@@ -107,7 +108,10 @@ const ABOUT: Record<ThingOf<PropGroup> | PlaceOf<PropGroup>, string> = {
   'place-canal-gate': 'A steel gate in a canal, between two walls.',
   'place-food-truck': 'A food truck with an open window and a striped roof.',
   'place-gas-tank': 'A gas tank with a hose to a stove.',
-  'place-stream': 'A stream between two banks, with a bridge.',
+  'place-stream': ({ broken = 0 } = {}) =>
+    broken
+      ? 'A stream between two banks. The bridge over it is broken in the middle.'
+      : 'A stream between two banks, with a whole bridge over it.',
   'place-clock': 'A large clock on a post.',
   'place-road': 'A road with two cars. Children wait at its side.',
   'place-coins': 'Three high piles of coins.',
@@ -184,7 +188,8 @@ const ABOUT: Record<ThingOf<PropGroup> | PlaceOf<PropGroup>, string> = {
   'thing-small-town': 'Four houses at a street.',
   'thing-trainees': 'Five people with yellow helmets.',
   'thing-hot-roof': 'A person on a roof, below a large sun.',
-  'place-price': 'A large price tag and an arrow.',
+  'place-price': ({ down = 0 } = {}) =>
+    `A large price tag and an arrow that points ${down ? 'down' : 'up'}.`,
   'place-tower': 'A high office tower of glass.',
   'place-heart': 'Two open hands that hold a heart.',
   'place-six-seats': 'A round table. Six people sit around it.',

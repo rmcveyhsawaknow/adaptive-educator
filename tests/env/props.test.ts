@@ -109,7 +109,29 @@ describe('the small models of the work table', () => {
     expect(Object.keys(PROP_ABOUT).sort()).toEqual([...things, ...places].sort())
     for (const id of Object.keys(PROP_TABLE)) {
       expect(isProp(id)).toBe(true)
-      expect(PROP_ABOUT[id], id).not.toMatch(/empty|nothing/i)
+      const about = PROP_ABOUT[id]
+      expect(typeof about === 'function' ? about() : about, id).not.toMatch(/empty|nothing/i)
     }
+  })
+
+  it('say in words what a setting changes in the picture', async () => {
+    const place = (id: string, equipment: string, values?: Record<string, number>) => ({
+      ...{ id, name: `Place “${id}”`, equipment },
+      ...(values && { values }),
+    })
+    const world = await openWorld(ROOMS['study-nook'], {
+      materials: [
+        place('whole', 'place-stream'),
+        place('broken', 'place-stream', { broken: 1 }),
+        place('up', 'place-price'),
+        place('down', 'place-price', { down: 1 }),
+        place('final', 'place-inspector', { ticks: 2 }),
+      ],
+    })
+    expect(world.thing('whole').about).toContain('whole bridge')
+    expect(world.thing('broken').about).toContain('is broken')
+    expect(world.thing('up').about).toContain('points up')
+    expect(world.thing('down').about).toContain('points down')
+    expect(world.thing('final').about).toContain('Both boxes are ticked')
   })
 })
