@@ -65,7 +65,7 @@ Where a rule needs right or wrong, a score of 0.7 or more is right.
 
 The **reading estimate** is today's mean over the skills with a verbal weight of 0.6 or more and direct evidence, weighted by their information. Until there is any, no text is held back. It moves as the learner improves.
 
-**Text in the way.** `R = 1 / (1 + e^-(reading estimate - L(grade of the skill) + 1))`. For a skill above grade 10, `L(10)` is used, because the text of our courses never asks for a higher reading grade, however hard the skill is. `R` is 0.73 for a reader on grade level and 0.5 for one who reads a logit below it (*assumed*). Right and wrong answers get the same weight. If only wrong answers counted less, estimates would lean upward, and a weak reader could pass a safety skill by guessing. Placement and the behavior signals leave out answers by the same limit, and count the rest in full. What a placement keeps as evidence for strengths is weighted by `R` like any other answer.
+**Text in the way.** `R = 1 / (1 + e^-(reading estimate - L(grade of the skill) + 1))`. For a skill above grade 10, `L(10)` is used, because the text of our courses never asks for a higher reading grade, however hard the skill is. `R` is 0.73 for a reader on grade level and 0.5 for one who reads a logit below it (*assumed*). Right and wrong answers get the same weight. If only wrong answers counted less, estimates would lean upward, and a weak reader could pass a safety skill by guessing. Placement and the behavior signals leave out answers by the same limit, and count the rest in full. What a placement keeps as evidence for strengths is weighted by `R` like any other answer. When `R` is under 0.73, which is below grade level, and nobody has read the question aloud, lessons and course assessments offer it (`Mastery.offersReading`). It does not ask someone who has turned reading aloud on or off in the settings.
 
 ## 3. Placement (#21)
 
@@ -331,6 +331,18 @@ Rules that weigh only wrong answers less had a smaller loss when all is silent, 
 
 **No fair rule keeps the loss within 0.3 when a learner with a severe reading difficulty reads everything alone.** The limit holds for the usual mix only, so reading aloud is the real protection.
 
+So the app offers it (#385). When text may be in the way, a lesson or an assessment asks "Would you like to hear this question?", with the answers Yes, Always and No. After a No it does not ask again until the end of the activity. The simulation starts with nothing read aloud, over 12 weeks (80 learners, 60 for the last column):
+
+| Offer when `R` is under | Learners say | Loss from a severe reading difficulty | Practice with an offer, learners without the difficulty |
+| --- | --- | --- | --- |
+| No offer taken | | 0.76 | |
+| **0.73, a reader on grade level** | Yes 3 times in 10, always 1 time in 20 | 0.19 | 1% |
+| 0.73 | Yes 1 time in 2, never always | 0.65 | 3% |
+| 0.5, where answers stop counting | Yes 3 times in 10, always 1 time in 20 | 0.37 | under 1% |
+| 0.5 | Yes 1 time in 2, never always | 0.68 | 1% |
+
+"Always" does nearly all of the work, because the engine only sees that text is in the way after many answers. How often real learners say yes is not known.
+
 Answers dropped by the first rule are not counted again from the event log, because no version with that rule was released.
 
 For work far below grade that a checked learner likely has (section 7), 200 learners over 12 weeks and 100 over 36:
@@ -387,7 +399,8 @@ Three items get most of the gain, so authors are asked for one easier and one ha
 | The same from choices alone, with random inventory answers | at least 0.30 | 0.48 |
 | Pathway ranked first from the true profile is in the top three (chance: 33%) | at least 80% | 90% |
 | Hands-on level lost to a severe reading difficulty, 3 in 10 practice items silent | within 0.3 logits | 0.18 |
-| The same with all practice silent. Not good enough, and limited only so that it cannot grow unnoticed | at most 0.8 logits | 0.69 |
+| The same with all practice silent and no offer taken. Not good enough, and limited only so that it cannot grow unnoticed | at most 0.8 logits | 0.76 |
+| The same when learners take 3 offers in 10 to hear a question, and ask for it always at 1 in 20 | within 0.3 logits | 0.19 |
 | Hands-on skills with 4 answers or more after 12 silent weeks, typical reader | at least 10 | 12.1 |
 | Proficient claims that are true, all practice silent | at least 90% | 99% |
 | Authors misjudge aptitude weights: rank correlation | at least 0.55 | 0.66 |

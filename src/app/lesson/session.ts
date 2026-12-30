@@ -23,12 +23,16 @@ export interface Check {
   help?: 'example' | 'review'
   /** The skill whose lesson was offered to go back to. */
   review?: string
+  /** The question was heard. */
+  readAloud?: boolean
 }
 
 export interface LessonState {
   kind: 'lesson'
   step: string
   checks: Record<string, Check>
+  /** The learner does not want to be asked about hearing the questions. */
+  noOffers?: boolean
   /** The last answers, for the coach. */
   run?: Run
 }
@@ -60,6 +64,7 @@ const newCheck = (): Check => ({ misses: 0, hints: 0, seconds: 0, settled: false
 export class LessonSession {
   readonly lesson: Lesson
   readonly resumed: boolean
+  noOffers: boolean
   readonly #options: LessonOptions
   readonly #now: () => number
   readonly #checks: Map<string, Check>
@@ -78,6 +83,7 @@ export class LessonSession {
     this.lesson = lesson
     this.#options = options
     this.#now = now
+    this.noOffers = !!state?.noOffers
     const position = lesson.steps.findIndex(({ id }) => id === state?.step)
     // A step that is gone starts the lesson again, but answers that still fit are kept.
     this.resumed = position >= 0
@@ -200,10 +206,14 @@ export class LessonSession {
     this.#change({ hints: Math.min(this.check.hints + 1, this.item.hints?.length ?? 0) })
   }
 
+  markReadAloud(): void {
+    this.#change({ readAloud: true })
+  }
+
   /** Checks the answer. Undefined when there is nothing to check. */
-  tryAnswer({ readAloud = false } = {}): { score: number; settled: boolean; hint?: string } | undefined {
+  tryAnswer(): { score: number; settled: boolean; hint?: string } | undefined {
     this.#tick()
-    const { response, misses, hints, given = 0, seconds, settled } = this.check
+    const { response, misses, hints, given = 0, seconds, settled, readAloud = false } = this.check
     const { item } = this
     if (settled || isEmpty(response)) return undefined
     // A hint the learner did not ask for makes the question easier. It is not a sign that they needed help.
@@ -246,6 +256,7 @@ export class LessonSession {
       kind: 'lesson',
       step: this.step.id,
       checks: Object.fromEntries(this.#checks),
+      ...(this.noOffers && { noOffers: true }),
       ...(this.#options.coach && { run: this.#options.coach.run }),
     })
   }

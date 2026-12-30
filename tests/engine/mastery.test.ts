@@ -292,6 +292,19 @@ describe('text the learner may not be able to read', () => {
     }
   })
 
+  it('offers to read aloud only when the text may be in the way', () => {
+    // Nothing is known about how they read.
+    expect(after(saw).offersReading(['w.a.saw'])).toBe(false)
+    const weak = after(...weakReader)
+    expect(weak.offersReading(['w.a.saw'])).toBe(true)
+    // There, reading is what is measured.
+    expect(weak.offersReading(['e.a.read'])).toBe(false)
+    expect(weak.offersReading(['w.a.saw', 'e.a.read'])).toBe(false)
+    expect(weak.offersReading(['not.in.graph'])).toBe(false)
+    const strong = after(...times(12, { skills: ['e.a.read'], score: 1, readAloud: false }))
+    expect(strong.offersReading(['w.a.saw'])).toBe(false)
+  })
+
   it('leads to the same estimate as what was heard, with more answers', () => {
     // Right 6 times in 10, which is under the bar.
     const work = (readAloud: boolean) =>

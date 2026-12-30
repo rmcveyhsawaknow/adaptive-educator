@@ -37,6 +37,8 @@ export const MASTERY = {
   readingGrade: 10,
   /** Below this chance of reading the text, an answer is not evidence. */
   readingLikely: 0.5,
+  /** Below this chance of reading the text, the app offers to read it aloud. It is that of a reader on grade level. */
+  readingOffer: 0.73,
 } as const
 
 const DAY = 86_400_000
@@ -159,7 +161,9 @@ export class Mastery {
   /** The skills an answer is evidence for: those in the graph whose text the learner could likely read. */
   countedSkills(event: ScoredTry, readingLevel = this.readingLevel()): string[] {
     return event.skills.filter(
-      (id) => this.#graph.has(id) && this.#readingChance(id, event, readingLevel) >= MASTERY.readingLikely,
+      (id) =>
+        this.#graph.has(id) &&
+        this.#readingChance(id, event.readAloud, readingLevel) >= MASTERY.readingLikely,
     )
   }
 
@@ -227,7 +231,7 @@ export class Mastery {
     const reading = this.readingLevel()
     const skills = this.countedSkills(event, reading).map((id) => ({
       id,
-      share: this.#readingChance(id, event, reading) / event.skills.length,
+      share: this.#readingChance(id, event.readAloud, reading) / event.skills.length,
     }))
     return { skills, score, guess }
   }
@@ -292,12 +296,24 @@ export class Mastery {
    * Chance that text about a skill was no obstacle. 1 when it was read aloud, and for skills that are about
    * language, because there reading is part of what is measured.
    */
-  #readingChance(id: string, { readAloud }: ScoredTry, readingLevel: number): number {
+  #readingChance(id: string, readAloud: boolean, readingLevel: number): number {
     const { aptitudes, grade } = this.#graph.get(id)
     if (readAloud || (aptitudes.verbal ?? 0) >= MASTERY.readingProtected) return 1
     return logistic(
       readingLevel - GRADE_LEVEL[Math.min(grade, MASTERY.readingGrade)]! + MASTERY.readingReach,
     )
+  }
+
+  /**
+   * Whether to offer to read the text of a question aloud, because the learner may not be able to read it. Never when
+   * reading is part of what it measures.
+   */
+  offersReading(skills: readonly string[]): boolean {
+    const known = skills.filter((id) => this.#graph.has(id))
+    if (known.some((id) => (this.#graph.get(id).aptitudes.verbal ?? 0) >= MASTERY.readingProtected))
+      return false
+    const reading = this.readingLevel()
+    return known.some((id) => this.#readingChance(id, false, reading) < MASTERY.readingOffer)
   }
 
   /** Today's estimate over the reading skills with answers. Unlimited until there are any. */

@@ -29,8 +29,13 @@ describe('simulated learners in harder conditions', { timeout: 60_000 }, () => {
       shown.reduce((a, b) => a + b, 0) / shown.length,
       { min: 10 },
     )
-    // Too much. Only reading aloud prevents it, and this keeps it from growing unnoticed.
+    // Too much, for learners who turn down every offer to hear a question. This keeps it from growing unnoticed.
     check('The same loss, nothing read aloud', readingPenalty(80, 12, { silent: 1 }), { max: 0.8 })
+    // "Yes" to 3 offers in 10, and "always" to 1 in 20.
+    const offers = { once: 0.3, always: 0.05 }
+    check('The same loss, with offers to read aloud', readingPenalty(80, 12, { silent: 1, offers }), {
+      max: 0.3,
+    })
     check('Proficient claims that are true, nothing read aloud', measure(readers).proficientClaimsTrue, {
       min: 0.9,
     })
