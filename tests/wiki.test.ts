@@ -5,6 +5,8 @@ import { readStatus, type Issue } from '../scripts/wiki-status.ts'
 
 const REPOSITORY = 'https://github.com/rmcveyhsawaknow/adaptive-educator'
 const BOARD = 'https://github.com/users/rmcveyhsawaknow/projects/13'
+/** Where people can give money. The same account as in .github/FUNDING.yml. */
+const SPONSORS = 'https://github.com/sponsors/rmcveyhsawaknow'
 /** The public app. */
 const SITE = 'https://rmcveyhsawaknow.github.io/adaptive-educator/'
 const PICTURES = 'https://raw.githubusercontent.com/wiki/rmcveyhsawaknow/adaptive-educator/'
@@ -42,6 +44,7 @@ describe('the wiki', () => {
       else if (
         !link!.startsWith(REPOSITORY) &&
         link !== BOARD &&
+        link !== SPONSORS &&
         // A screen of the app is its address and one of these names.
         !/^(#(course|labs|pathway|standards))?$/.test(link!.replace(SITE, '')) &&
         !link!.startsWith(PICTURES)

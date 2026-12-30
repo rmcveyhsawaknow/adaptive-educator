@@ -35,6 +35,6 @@ Code is under the MIT License and learning content under CC BY 4.0, so you may u
 
 ## Start a conversation
 
-There is no payment or sponsorship channel yet. [Write to the developer in Discussions](https://github.com/rmcveyhsawaknow/adaptive-educator/discussions) or [use the contributor form](Contribute). Both are public, so leave out anything confidential.
+To give money, use [GitHub Sponsors](https://github.com/sponsors/rmcveyhsawaknow). For anything else, [write to the developer in Discussions](https://github.com/rmcveyhsawaknow/adaptive-educator/discussions) or [use the contributor form](Contribute). Both are public, so leave out anything confidential.
 
 _Counted on <!-- today --> (UTC)._
