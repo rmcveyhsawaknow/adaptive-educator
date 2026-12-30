@@ -57,9 +57,11 @@ describe('the practical tasks of the trades courses', () => {
     const [main] = test.items
       .filter((item) => item.type === 'task')
       .sort((a, b) => (b.points ?? 1) - (a.points ?? 1))
-    // A critical step that is missing fails the whole test, whatever the score.
+    // A critical step that is missing fails the whole test, whatever the score. It has to prove the finished work,
+    // such as the last measurement. A critical step at the beginning would not be enough.
     const steps = main!.stages.flatMap(({ steps }) => steps)
-    if (!steps.some(({ critical }) => critical))
+    const proof = steps.slice(Math.ceil(steps.length / 2)).some(({ critical }) => critical)
+    if (!proof)
       expect((sum(test.items) - (main!.points ?? 1)) / sum(test.items)).toBeLessThan(test.passScore)
   })
 })
