@@ -53,6 +53,8 @@ export interface LearnerResult {
   /** Of the stretch activities, how many were above the learner's grade. */
   stretchAbove: number
   lastDay: number
+  /** Share of the practice that the app offered to read aloud. */
+  offered: number
 }
 
 /** Ways to make the simulated world harsher than the engine expects. */
@@ -72,6 +74,11 @@ export interface Conditions extends Options {
   itemsPerCheck?: number
   /** Share of the practice that nobody reads aloud. 0.3 unless given. */
   silent?: number
+  /**
+   * What learners do when the app offers to read an item aloud. Without it, nothing is offered. `once` is how often
+   * they take the offer for that item, and `always` how often they ask to hear every item from then on.
+   */
+  offers?: { once: number; always: number }
 }
 
 export function simulate(traits: LearnerTraits, seed: number, weeks: number, options: Conditions = {}) {
@@ -129,6 +136,9 @@ export function simulate(traits: LearnerTraits, seed: number, weeks: number, opt
   let secured = 0
   let securedBaseline = 0
   let gap = 0
+  let hearsAll = false
+  let offered = 0
+  let items = 0
   let longestGap = 0
   let above = 0
   let day = 0
@@ -160,6 +170,8 @@ export function simulate(traits: LearnerTraits, seed: number, weeks: number, opt
         longestGap = Math.max(longestGap, gap)
         if (track === 'stretch' && skill.grade > traits.grade) above++
         engine.begin(track)
+        /** A no lasts until the end of the activity. */
+        let declined = false
         for (let i = 0; i < ITEMS_PER_ACTIVITY; i++) {
           let item: Item
           if (options.itemsPerCheck) {
@@ -171,6 +183,16 @@ export function simulate(traits: LearnerTraits, seed: number, weeks: number, opt
               item.trueLevel -= COACH.givenHint
             }
           } else item = make(skill, (guess) => engine.itemLevel(skill.id, guess))
+          if (options.offers && item.needsReading) {
+            if (hearsAll) item.needsReading = false
+            else if (!declined && engine.offersReading(item)) {
+              offered++
+              hearsAll = rng.chance(options.offers.always)
+              declined = !hearsAll && !rng.chance(options.offers.once)
+              item.needsReading = declined
+            }
+          }
+          items++
           const score = learner.answer(item, day, true)
           engine.observe(item, score, day)
           // Lessons offer a second try. Success is measured on the first.
@@ -201,6 +223,7 @@ export function simulate(traits: LearnerTraits, seed: number, weeks: number, opt
     coverageEnd: engine.coverage(day),
     stretchAbove: tracks.stretch ? above / tracks.stretch : 0,
     lastDay: day,
+    offered: offered / items,
   }
   return result
 }

@@ -203,6 +203,7 @@ export class World {
   #pointed = 0
   #tidied = 0
   #isTidying = false
+  #isTest = false
   #guards = new Set<Guard>()
   #effects = new Set<Effect>()
   #readings: readonly Reading[] = []
@@ -352,6 +353,16 @@ export class World {
     this.#isTidying = false
     this.#focus = null
     this.#tidied++
+    this.#notify(null)
+  }
+
+  /** In a test the room does not show how close the learner is to what is asked for. */
+  get isTest(): boolean {
+    return this.#isTest
+  }
+
+  startTest(): void {
+    this.#isTest = true
     this.#notify(null)
   }
 
@@ -622,6 +633,15 @@ export class World {
    */
   setNote(id: string, note: string): void {
     this.#notes.set(this.thing(id).id, note)
+  }
+
+  /**
+   * Moves something along with what the learner does, such as a pallet that a jack lifts. Onto the thing `to`, or home.
+   * It is not a deed, so rules and labs do not see it. Call it in an effect.
+   */
+  carryAlong(id: string, to: string | null): void {
+    this.thing(id)
+    this.#places.set(id, to === null ? HOME : { at: 'on', id: to, slot: this.#freeSlot(to) })
   }
 
   noteOf(id: string): string {

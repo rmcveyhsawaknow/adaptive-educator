@@ -1,7 +1,7 @@
 # Review of Maps and biomes
 
 - Verdict: passed
-- Fingerprint: c255e4eac2c75bf2
+- Fingerprint: 1b2111d940c6b4d1
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -45,3 +45,4 @@
 - 2026-12-29, rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1283](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1283). What changed: the lab "Sort the biomes" has one part now, so each card can be laid at any time. Before, a number card on a wrong biome was sometimes told that something else comes first. In code, every card was laid on every wrong biome, on an empty board, after the number cards and at the end. Each time the learner reads why the card does not fit. The lab was played in 3D and flat.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `sort-the-biomes`, four plants are planted on bare land, in place of the cards “Signs of life”. The right answers and the checks stayed the same. The steps hold every fact of the old cards. Two faults were found and corrected in the descriptions of the things: a land still said that nothing grows on it after a plant was there, and two facts were missing at the level without steps. Every card and plant was put on every wrong biome in code. The lab was finished in 3D and in flat view with the keyboard, on a desktop and at the size of a phone.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `four-quarters`, markers go on pieces of a map. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and at the size of a phone, and the pictures were looked at.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. New required questions on a ratio scale and on degrees into kilometers, worked out again. The goal of the lab asks to look closely at each plant. Each piece was put on every wrong place in code, and the replies fit. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

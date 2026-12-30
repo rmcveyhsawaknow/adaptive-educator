@@ -1,8 +1,8 @@
 # Review of From gates to a computer
 
 - Verdict: passed
-- Fingerprint: 41b9d8784c8da53e
-- Reviewed: 2026-12-29
+- Fingerprint: 34f87c0f154c3e72
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -33,4 +33,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Only the final check changed. Each skill has a pass mark now: Logic and binary 0.25, Memory and states 0.25, The processor 0.25. The points of each skill were counted again, the names fit the skills, and no question or text changed. So nothing had to be played.

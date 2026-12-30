@@ -1,6 +1,9 @@
 import { shown as valueShown, type Action, type NumberControl, type World } from './world'
 import './interaction.css'
 
+/** More steps than a finger can tell apart on a slider */
+const FINE = 150
+
 function capitalized(text: string): string {
   return text[0].toUpperCase() + text.slice(1)
 }
@@ -115,21 +118,23 @@ export function mountActionList(
       const list = document.createElement('ul')
       group.append(heading, list)
       for (const action of actions) {
-        let id = action.id
-        let element: HTMLElement
-        if (action.adjusts) {
-          const control = world.thing(key).controls!.find(({ property }) => property === action.adjusts)
-          const made = slider(key, control as NumberControl)
-          if (next.has(made.key)) continue // one slider stands for both directions
-          id = made.key
-          element = made.element
-        } else {
-          element = button(action)
+        const add = (id: string, element: HTMLElement) => {
+          next.set(id, element)
+          const item = document.createElement('li')
+          item.append(element)
+          list.append(item)
         }
-        next.set(id, element)
-        const item = document.createElement('li')
-        item.append(element)
-        list.append(item)
+        if (!action.adjusts) {
+          add(action.id, button(action))
+          continue
+        }
+        const control = world
+          .thing(key)
+          .controls!.find(({ property }) => property === action.adjusts) as NumberControl
+        const made = slider(key, control)
+        // One slider stands for both directions. Where a finger can't meet each step on it, there are buttons, too.
+        if (!next.has(made.key)) add(made.key, made.element)
+        if ((control.max - control.min) / control.step > FINE) add(action.id, button(action))
       }
       return group
     })

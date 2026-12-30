@@ -1,7 +1,7 @@
 # Review of Materials and heat by design
 
 - Verdict: passed
-- Fingerprint: 21aaf9223eaef7f9
+- Fingerprint: da3e61d9cb78b19b
 - Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -38,3 +38,4 @@ Nothing had to be fixed. Two points can wait:
 
 - 2026-12-29, rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1283](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1283). The first review missed that the lab "The soup warmer" could end with covers that are too heavy. What changed: a last look at the beaker counts only with the lid and the foam wrap on it, 19 g together. In code, the foam wrap was changed for the wool wrap after the last measurement, the wool wrap was added, and the lid was taken off. The lab did not end until the covers were right again. The lab was played in 3D and flat.
 - 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. In the goal of the task of the check, “press Check” is gone, because a task has no such button. The goal still names everything that the task asks for. Nothing else has changed.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The lesson says that iron can rust only once, and no longer speaks of heat in store. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.

@@ -1,7 +1,7 @@
 # Review of Below zero
 
 - Verdict: passed
-- Fingerprint: 1a9c232b8a024080
+- Fingerprint: 951e4eaee58c5e51
 - Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -38,3 +38,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29, [#962](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/962), rechecked by the Quality team, not the author: the answer of the step that asks why was reworded. It was read, and the lesson was played in 3D and flat. Nothing else changed.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `ice-station`, thermometers go to an ice cave and a hut. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at. After the corrections, the changes were read and the lab was played again.
 - 2026-12-30, [#1448](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448), rechecked by the Quality team, not the author. In the lab `ice-station`, the column of each thermometer now stands at the temperature on its plate, the numbers on the plates no longer break in the middle, and the goal says to press Check before the number line is used again. The right answers and the checks stayed the same. Every change was read, every loose piece was put on every wrong place in code, and the lab was finished in 3D and in flat view with the keyboard on a desktop. The pictures were looked at.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The goal of the lab says to press Check after each answer, because all answers go on one line. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

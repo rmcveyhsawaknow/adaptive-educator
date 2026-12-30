@@ -1074,7 +1074,9 @@ export class InteractionView {
       if (slot) {
         slot.updateWorldMatrix(true, false)
         const position = slot.getWorldPosition(new Vector3())
-        return { position, quaternion: slot.getWorldQuaternion(new Quaternion()), scale: slot.scale.x }
+        // What is in the hand is drawn smaller, and so is what it carries.
+        const scale = slot.scale.x * (this.#movables.get(place.id)?.now.scale ?? 1)
+        return { position, quaternion: slot.getWorldQuaternion(new Quaternion()), scale }
       }
       const holder = this.#setup.objects[place.id]
       if (holder) {
@@ -1126,6 +1128,7 @@ export class InteractionView {
     let y = height - 16
     /** How far the thing reaches to the left and right on the screen. */
     let sides: [number, number] | undefined
+    let isRead = false
     const object = this.#setup.objects[focus]
     if (object && shown(object)) {
       const box = boundsOf(object)
@@ -1137,7 +1140,8 @@ export class InteractionView {
       x = ((point.x + 1) / 2) * width
       // What lies on a mat must stay in sight, so the list goes above its far edge and not above its middle.
       const tops = [point]
-      if (this.#world.thing(focus).holds)
+      isRead = object.userData.isRead === true
+      if (this.#world.thing(focus).holds || isRead)
         for (const edge of [box.min.x, box.max.x])
           for (const far of [box.min.z, box.max.z]) {
             const corner = new Vector3(edge, box.max.y, far).project(this.#camera)
@@ -1151,11 +1155,18 @@ export class InteractionView {
         }),
       )
       sides = [Math.min(...across) - 12, Math.max(...across) + 12]
+      const room = Math.max(sides[0], width - sides[1])
+      // The learner has to read what is on it. On a small screen the list beside the room has the same actions.
+      if (isRead) bubble.hidden = false // or it has no size
+      if (isRead && y < bubble.offsetHeight + 8 && room < bubble.offsetWidth + 8) {
+        bubble.hidden = true
+        return
+      }
     }
     bubble.hidden = false
     // A long list does not fit above the thing and would cover it, so it goes to the side with more room.
     // A short one goes below it instead.
-    if (bubble.classList.contains('is-short')) y = height - 8
+    if (bubble.classList.contains('is-short') && !isRead) y = height - 8
     else if (sides && y < bubble.offsetHeight + 8) {
       const [left, right] = sides
       x = width - right >= left ? right + bubble.offsetWidth / 2 : left - bubble.offsetWidth / 2

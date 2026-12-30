@@ -1,7 +1,7 @@
 # Review of Move, turn, measure
 
 - Verdict: passed
-- Fingerprint: adcbd61465d3c225
+- Fingerprint: e22fd48f835e3da0
 - Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -46,3 +46,4 @@ The state evaluation found these after the first review.
 - 2026-12-30, [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371), rechecked by the Quality team, not the author. One question asks for a new repeating decimal, and three questions on quarter turns are new. Every answer was worked out again. Both changed lessons were played again in 3D and in flat view.
 - 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. The question about irrational numbers now has a step of its own, so every learner meets it, and so does the edge of a cube. New questions: √40, the side of a tile of 1.44 square feet, and ∛27. Every answer and every reply to a wrong answer was worked out. Both lessons were played again in 3D and in flat view.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `survey-the-lake`, a rope goes to a dock. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. A new required question adds numbers with different powers of ten, and one multiplies them. The numbers were worked out again. The goal of the lab says to press Check after each answer. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

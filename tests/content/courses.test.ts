@@ -1496,7 +1496,7 @@ describe('the lab of Tens and ones', () => {
     upTo('answer-ones')
     const spare = world.things.find(
       ({ id, equipment, values }) =>
-        equipment === 'base-ten' && values?.cubes === 1 && world.placeOf(id).at === 'home',
+        equipment === 'base-ten' && values?.cubes === 10 && world.placeOf(id).at === 'home',
     )!.id
     act(spare, 'pick-up')
     act('first-mat', 'place', spare)
@@ -2802,9 +2802,10 @@ describe('the labs that were left after the state evaluation (#1148)', () => {
     ['store-it', 'through-the-evening', 'cell', 'current', 5],
     ['store-it', 'through-the-evening', 'cell', 'step', 5],
     ['made-for-living-there', 'test-and-sort', 'bean', 'view', 'complete'],
-    ['made-for-living-there', 'test-and-sort', 'test-plant', 'light', 0],
-    ['made-for-living-there', 'test-and-sort', 'test-plant', 'days', 0],
-    ['made-for-living-there', 'test-and-sort', 'test-plant', 'water', 60],
+    ['made-for-living-there', 'test-and-sort', 'plant-one', 'light', 0],
+    ['made-for-living-there', 'test-and-sort', 'plant-one', 'days', 0],
+    ['made-for-living-there', 'test-and-sort', 'plant-two', 'water', 60],
+    ['made-for-living-there', 'test-and-sort', 'plant-two', 'light', 6],
     ['our-days-our-land-our-earth', 'hill-light-water', 'hill', 'view', 'complete'],
     ['our-days-our-land-our-earth', 'hill-light-water', 'hill', 'step', 1],
     ['how-do-we-know', 'ask-the-past', 'clay-lamp', 'view', 'complete'],

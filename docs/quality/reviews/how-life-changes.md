@@ -1,8 +1,8 @@
 # Review of How life changes
 
 - Verdict: passed
-- Fingerprint: 21e93dec3d9dcc7a
-- Reviewed: 2026-12-29
+- Fingerprint: 6685b55ca070ba99
+- Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -41,3 +41,4 @@ The state evaluation found these after the first review.
 - 2026-12-29: verdict withdrawn. The state evaluation found faults that this review missed. They are in [#985](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/985). They have to be fixed and checked before the course can pass again.
 - 2026-12-29, [#1005](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1005), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). The change was read in full, with the points from [#985](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/985). The check has a floor for each skill, and there are new open questions with a sample answer. Every lab was played in code at all levels of help, with the steps in another order, with wrong cards and with earlier settings undone. The labs that changed, the lessons and the check were played in 3D and flat. The new pages of the National Human Genome Research Institute and the National Park Service were read.
 - 2026-12-29, [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1041](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1041) and [#1042](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1042). What changed: two worked examples. The small count of peas now fits the trait of the lesson. The other one now says why a cutting has the same genes: no egg cell and sperm cell joined, so one parent alone is not the reason. The lessons were played in 3D and flat.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The replies of the lab changed. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

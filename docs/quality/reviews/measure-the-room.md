@@ -1,8 +1,8 @@
 # Review of Area, perimeter and volume
 
 - Verdict: passed
-- Fingerprint: ffed6fcdb3075a5c
-- Reviewed: 2026-12-29
+- Fingerprint: ef226116543b023c
+- Reviewed: 2026-12-30
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -35,3 +35,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - The study model of a box of cubes has its own review.
 - 2026-12-29: The test now needs at least one right answer in each skill. New: a question with two right answers, one on an L that is cut twice, and model answers. The numbers in the volume questions are smaller now. Every new number and answer was worked out again. Every lesson, the lab and the test were played to the end in 3D, and in flat view with the keyboard. Rechecked by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/243#issuecomment-8173200633).
 - 2026-12-29: Rechecked after [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person. Only words in the lab “Plan a room” changed: leave the box as it is, and the second box is only in your head. 50 and 32 cubes make 82, as before. Each changed lab was played to the end in 3D, and in flat view with the keyboard. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/243#issuecomment-8180503855).
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The lab asks for the step with room for 20 more cubes. The task no longer asks to cut the box open as a step, and counts 1 point. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

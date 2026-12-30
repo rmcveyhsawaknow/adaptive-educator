@@ -1,7 +1,7 @@
 # Review of What data can tell
 
 - Verdict: passed
-- Fingerprint: 91353cdb74e30c73
+- Fingerprint: a4285096a5c9adb4
 - Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -46,3 +46,4 @@ The state evaluation found these after the first review.
 - 2026-12-30, [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371), rechecked by the Quality team, not the author. In the lab `teach-a-machine`, the feedback now names the cards and charts of the test. The lab was played again in 3D and in flat view.
 - 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. In the lab `teach-a-machine`, the reply to a wrong card in the second test now says which card the two charts are for. The lab was played again in 3D and in flat view.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `teach-a-machine`, cards and penguins go to a folder, a toolbox, a person with a speech bubble, an open lane, a barrier, computers and notice boards. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. A second penguin, 212 mm and Adélie, which the new model still gets wrong. So both computers are used. Its hint first named another length, and the author corrected it. Each piece was put on every wrong place in code, and the replies fit. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
