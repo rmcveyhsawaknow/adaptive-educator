@@ -1,7 +1,7 @@
 # Review of Long ago and now
 
 - Verdict: passed
-- Fingerprint: bb1980f6208f5ab2
+- Fingerprint: 6c597d132437ec72
 - Reviewed: 2026-12-30
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not a trades course. The home activities were [approved by Ryan](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/238#issuecomment-8168618840) with the [safety list for the home activities](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/232#issuecomment-8168594059)
@@ -42,3 +42,4 @@ The [first review](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/2
 
 - 2026-12-29: changed in [#899](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/899) after the state evaluation ([#886](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/886)): "years ago" next to year numbers, smaller numbers in the questions, and the card with the cell phone. The changed lessons, the test and the lab `then-and-now` were played again, by keyboard in flat view and in 3D. Facts, answers and pictures of the changed parts were checked again.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `then-and-now`, things go to an old town, a new town or a bridge. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The timeline has a gap between the oil lamp and the bulb, and the text says what it stands for. The task on the lamp names what gives light today and counts 1 point. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.

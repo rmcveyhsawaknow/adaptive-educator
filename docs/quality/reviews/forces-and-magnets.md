@@ -1,8 +1,8 @@
 # Review of Forces and magnets
 
 - Verdict: passed
-- Fingerprint: 9ae7e6d26cb49b94
-- Reviewed: 2026-12-29
+- Fingerprint: b0735d36c2fb7f78
+- Reviewed: 2026-12-30
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -35,3 +35,4 @@ The steps `to-the-right` and `fast-cart` ticked on a wrong result. Now a look af
 
 - 2026-12-29: The test now needs at least one right answer in each skill. New: a question with two right answers on balanced forces, and a sled at a steady speed. “Think about it” now shows a model answer in several lessons. The lab now explains mass and meters a second. Every lesson, the labs and the test were played to the end in 3D, and in flat view with the keyboard. Every new number and answer was worked out again. Rechecked by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/251#issuecomment-8174180021).
 - 2026-12-29: Rechecked after [#1037](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1037) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person. New: the lesson “What will it do next?” on motion that repeats, and one more question in the test. The made-up times and heights are possible for a real swing, tire, marble and ball. The home experiment swings a key gently on a string, away from people. Every new number, answer, wrong option and picture was checked. The new parts teach and test 3-PS2-2. Measured reading grade: 0.1 to 1.7, and the limit is 3. All lessons and the test were played to the end in 3D, and in flat view with the keyboard. No lab changed, so the labs were not played again. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/251#issuecomment-8178776911).
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The lab has a new look at the magnets, which counts only when they push at 2 cm. The task `check-compass` no longer gives a point for cutting the model open. The goal still asks for it. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

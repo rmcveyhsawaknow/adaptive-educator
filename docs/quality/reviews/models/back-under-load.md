@@ -1,8 +1,8 @@
 # Review of the study model Lower back under a load
 
 - Verdict: passed
-- Fingerprint: 62742b6b41fbf051
-- Reviewed: 2026-12-28
+- Fingerprint: 83725d8d048e1718
+- Reviewed: 2026-12-30
 - Reviewer: a second agent that did not make the model, for the pull request with the health courses (#718)
 
 ## Points
@@ -50,8 +50,8 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - No nurse, doctor or therapist has looked at it.
 - Not seen in the app, in a room or while it runs. The reviewer did not run the tests.
 - Safety texts, such as the limit of 35 pounds, wait for the sign-off of the owner together with the course Move people safely.
-- Known and left: on the low tier, some spikes of the bones have holes (#835).
+- The holes in some spikes on the low tier (#835) were closed on 2026-12-30.
 
 ## Later changes
 
-None.
+- 2026-12-30, [#835](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/835), rechecked by the Quality team, not the author. Only the light copy has changed: the spikes of the bones are closed plates, and the back muscles keep farther away from the bones. Every view and step was looked at, and the model was turned round. It was compared with the high copy, and at rest with the old light copy. The holes are gone, the spikes have the place and the slope of the high copy, and the arrow, the nerves and the discs are where they were. Between the spikes, narrow dark gaps show in the cut muscle. That is no wrong fact. It was also seen in its room in the lab `plan-the-move`. No text has changed.

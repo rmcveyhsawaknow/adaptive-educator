@@ -5,14 +5,14 @@ The 31 trades and workshop courses that had passed the content review, evaluated
 ## In short
 
 - The courses explain well. In 28 of 31 the subject expert found no gap in how they explain why something works.
-- **No course has a mistake that stops a release any more.** In one of the nine new courses a message is still wrong ([#1422](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1422)): when a learner of "Cut and choose metals" leaves out a certain look in the final check, the result names another look as missing.
+- **No course has a mistake that stops a release any more.** In "Cut and choose metals" the lab and the final check still take off points or stop a learner who worked rightly, for example one who lets go of the lever before looking at the cut ([#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465)).
 - In the other 22 courses no statement, answer or lab is known to be wrong. In the first round something was wrong in all of the first 16. The final check of "Measure, mark and build" now stops a hammer that nobody checked. The safety gaps of the earlier rounds, such as changing wires without a new test or switching a line on before the crew is clear, are closed.
 - **The key safety steps count in the final checks.** Without the helmet or the glasses nobody passes any more, and nobody connects a wire without the lock. In the three electrical courses where a wire or an outlet could still come off without the lock, this is stopped now, too.
 - In at least ten courses a learner can still pass the final check with every question on one skill wrong, because the practical task counts for that skill, too. "Motors and controls" and "Heat the house" are two of them.
 - The courses name few coded standards, 10 of 43 lines of coverage are full. They teach more than they name: the reviewers found 145 further links to shared standards.
 - Next to the career and technical programs of four states the courses are introductions. Of 498 topics they cover 81 in full, 348 in part and 69 not at all. What no course teaches is listed in [#1071](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1071).
 
-What is left to fix is in [#1453](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1453), [#1422](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1422), [#1416](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1416), [#1408](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1408) and [#1405](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1405).
+What is left to fix is in [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465).
 
 ## Ratings
 
@@ -48,7 +48,7 @@ What is left to fix is in [#1453](https://github.com/rmcveyhsawaknow/adaptive-ed
 | [shape-metal](courses/shape-metal.json)                                                         | 2   | 3   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 3   | 3   | 1   | 2   | 0 of 1        |
 | [under-the-car](courses/under-the-car.json)                                                     | 3   | 3   | 2   | 3   | 3   | 2   | 2   | 2   | 2   | 1   | 2   | 2   | 1   | 2   | 0 of 2        |
 | [conduit-and-the-code](courses/conduit-and-the-code.json)                                       | 2   | 3   | 2   | 3   | 3   | 2   | 3   | 2   | 3   | 1   | 3   | 2   | 1   | 2   | 0 of 1        |
-| [cut-and-choose-metals](courses/cut-and-choose-metals.json)                                     | 1   | 3   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 1   | 2   | 2   | 1   | 2   | 0 of 1        |
+| [cut-and-choose-metals](courses/cut-and-choose-metals.json)                                     | 1   | 3   | 2   | 2   | 2   | 2   | 2   | 1   | 2   | 1   | 2   | 2   | 1   | 2   | 0 of 1        |
 | [heat-the-house](courses/heat-the-house.json)                                                   | 2   | 3   | 2   | 2   | 3   | 2   | 3   | 2   | 3   | 1   | 1   | 2   | 1   | 2   | 0 of 1        |
 | [sinks-toilets-water-heaters](courses/sinks-toilets-water-heaters.json)                         | 2   | 3   | 2   | 2   | 3   | 2   | 2   | 2   | 3   | 1   | 2   | 2   | 1   | 2   | 0 of 1        |
 

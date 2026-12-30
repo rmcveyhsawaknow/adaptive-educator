@@ -632,15 +632,47 @@ export function readBoard(world: World, id: string, tiles: readonly string[]) {
   return { qubits, gates, problem, state, bases, chances, arrows }
 }
 
-/** Whether the chances and the spheres are covered until the machine has run */
-export const isCovered = (world: World, id: string): boolean =>
-  Boolean(world.thing(id).values?.['hide-chances']) && world.value(id, 'on') !== true
+/** Whether the chances and the spheres are covered: until the machine has run, or with 2 for good */
+export const isCovered = (world: World, id: string): boolean => {
+  const hides = world.thing(id).values?.['hide-chances'] ?? 0
+  return hides > 1 || (hides > 0 && world.value(id, 'on') !== true)
+}
+
+/** "50 %", when the board has a target and may show how close the circuit is to it */
+export function shownMatch(world: World, id: string): string | undefined {
+  const match = world.value(id, 'match')
+  if (typeof match !== 'number' || world.isTest || isCovered(world, id)) return undefined
+  // Only a circuit that is right may read as 100 %.
+  return percent(match > 0.999 ? 1 : Math.min(match, 0.998))
+}
+
+/** No tile can be set to a qubit that no board has. */
+function limitWires(world: World, most: number) {
+  for (const thing of world.things) {
+    if (!isQuantum(thing.equipment)) continue
+    for (const control of thing.controls ?? []) {
+      if (control.type !== 'number') continue
+      const value = Number(world.value(thing.id, control.property))
+      if (['qubit', 'control', 'second-control'].includes(control.property))
+        control.max = Math.max(most, value)
+      if (control.property === 'result') {
+        control.max = Math.max(2 ** most - 1, value)
+        control.show = (row) => `number ${row}, in digits ${nameOf(row, most)}`
+      }
+    }
+    // With one qubit there is nothing to choose.
+    thing.controls = thing.controls?.filter(
+      ({ property }) => property !== 'qubit' || most > 1 || world.value(thing.id, 'qubit') !== 1,
+    )
+  }
+}
 
 export function simulateQuantum(world: World): void {
   const boards = world.things
     .filter(isBoard)
     .map(({ id }) => ({ id, order: arrange(world, id, 'circuit'), seen: '', runs: 0 }))
   if (!boards.length) return
+  limitWires(world, Math.max(...boards.map(({ id }) => qubitsOf(world.thing(id).values))))
 
   const settle = (board: (typeof boards)[number]): { gates: string; result: string } => {
     const { id, order } = board
@@ -682,13 +714,14 @@ export function simulateQuantum(world: World): void {
     const measured = other.length ? `, measuring ${tidyList(other)}` : ''
     const covered = isCovered(world, id)
     const result = [
+      shownMatch(world, id) ? `the match with the target is ${shownMatch(world, id)}` : '',
       covered ? '' : `the chances${measured} are ${top(chances, qubits, percent)}`,
       running ? `${shots} ${shots === 1 ? 'shot' : 'shots'} gave ${top(counts, qubits, String)}` : '',
     ]
       .filter(Boolean)
       .join('; ')
     const spheres = covered
-      ? 'the chances are covered until the machine runs'
+      ? `the chances are covered${values!['hide-chances']! > 1 ? '' : ' until the machine runs'}`
       : `${qubits === 1 ? 'the arrow points' : 'the arrows point'}: ${arrows.map((arrow, i) => `qubit ${i + 1} ${direction(arrow)}`).join('; ')}`
     world.setNote(id, [words, problem?.replace(/\.$/, ''), result, spheres].filter(Boolean).join('; '))
     return {

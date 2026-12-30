@@ -315,6 +315,48 @@ describe('in a lab', () => {
   })
 })
 
+describe('a board that the learner reads', () => {
+  const board = (length: number) =>
+    createWorld({
+      bay: 'woodworking-bench',
+      materials: [
+        { id: 'board', name: 'Board', equipment: 'pine-board', values: { length, 'read-it': 1 } },
+        { id: 'tape', name: 'Tape measure', equipment: 'tape-measure' },
+        { id: 'saw', name: 'Saw', equipment: 'hand-saw' },
+      ],
+    })
+
+  it.each([
+    [4.9375, '7 small lines past the half-inch line after the 4.'],
+    [9, 'exactly at the long line with the 9.'],
+    [4.75, '4 small lines past the half-inch line after the 4.'],
+    [4.5, 'exactly at the half-inch line after the 4.'],
+    [2.0625, '1 small line past the long line with the 2.'],
+    [0.25, '4 small lines past the start of the tape.'],
+  ])('shows where a board of %d inches ends, and never its length', (length, words) => {
+    const world = board(length)
+    const { message, readings } = pickUse(world, 'tape', 'measure:board')
+    expect(message).toContain(words)
+    expect(readings).toBeUndefined()
+    expect(world.noteOf('board')).not.toContain('in long')
+  })
+
+  it('takes a reading only when the tape is on, and keeps it', () => {
+    const world = board(4.9375)
+    expect(world.set('board', 'reading', 5)).toMatchObject({ done: false })
+    pickUse(world, 'tape', 'measure:board')
+    expect(world.set('board', 'reading', 4.75)).toMatchObject({ done: true })
+    expect(world.value('board', 'reading')).toBe(4.75)
+
+    const reading = (length: number) =>
+      board(length)
+        .thing('board')
+        .controls!.find(({ property }) => property === 'reading')
+    expect(reading(4.9375)).toMatchObject({ max: 12, step: 0.0625 })
+    expect(reading(12)).toMatchObject({ max: 24 })
+  })
+})
+
 it('says what the work has changed, for learners who cannot see it', () => {
   const world = createWorld({ bay: 'woodworking-bench' })
   expect(world.perform('inspect:pine-board').message).not.toMatch(/Now/)
@@ -332,6 +374,7 @@ it('has every property a lab can check in the guide', () => {
   const guide = readFileSync('docs/environments/workshop.md', 'utf8')
   for (const property of [
     'length',
+    'reading',
     'mark-at',
     'marked',
     'nailed',

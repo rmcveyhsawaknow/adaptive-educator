@@ -118,7 +118,8 @@ describe('setting out', () => {
     async (bay) => {
       const kinds = ['pine-board', 'drain-pan', 'hand-saw', 'pencil', 'steel-plate', 'hammer', 'pine-board']
       const world = createWorld({ bay, materials: kinds.map((kind, i) => material(`item-${i}`, kind)) })
-      const tools = (await boxes(world)).filter(movable(world))
+      // Without what always stands in a bay and can be moved, such as the pallet
+      const tools = (await boxes(world)).filter(({ id }) => world.thing(id).material)
       expect(tools).toHaveLength(kinds.length)
       expect(overlaps(tools)).toEqual([])
       const [low, high] = bay === 'gear-wall' ? [0.47, 0.48] : [0.9, 0.905]

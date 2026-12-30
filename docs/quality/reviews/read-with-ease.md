@@ -1,7 +1,7 @@
 # Review of Read with ease
 
 - Verdict: passed
-- Fingerprint: 6ee97188f846cc32
+- Fingerprint: a0bd194e8365dc35
 - Reviewed: 2026-12-30
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -35,3 +35,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29: The test now needs at least one right answer in each skill. New: a question with two right answers, and model answers. In the lab “Build the word” the cards must now lie in the right order. The right cards in a wrong order were tried and refused. Every new number and answer was worked out again. Every lesson, the lab and the test were played to the end in 3D, and in flat view with the keyboard. Rechecked by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/246#issuecomment-8173202286).
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `build-the-word`, parts of words go on four trains. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-30, [#1448](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448), rechecked by the Quality team, not the author. The lesson `solve-a-word` and the reason for having no study model speak of blocks instead of cards, as in the lab. The change was read. The lab did not change.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The ending of "celebration", the whole main part of the long sentence, a question on a poem, and a test question on a letter that you do not hear. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.

@@ -1,7 +1,7 @@
 # Review of Make art and music
 
 - Verdict: passed
-- Fingerprint: bbaa4264c5b771f5
+- Fingerprint: 3420b12b4ab7ea02
 - Reviewed: 2026-12-30
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -37,3 +37,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `music-desk`, the cards go to a nursery or a parade, rhythms are built from beat blocks, and tunes from tone bars. The right answers and the checks stayed the same. All new texts were read, and every card was put on the wrong place in code. The lab was finished in 3D and in flat view with the keyboard, on a desktop and at the size of a phone, and the pictures were looked at.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `music-desk`, the hint for the second rhythm now fits the task, which starts with the beat of silence. In the lesson `make-your-own-tune`, one sentence names the wooden blocks and the metal bars that the lab has now. Both texts were read, and the lab was finished in 3D and in flat view with the keyboard on a desktop.
 - 2026-12-30, [#1448](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448), rechecked by the Quality team, not the author. The last step of the lesson `make-your-own-tune` names the lesson that really comes next, and promises no bars that sound. The change was read. The lab did not change.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. In the lab `music-desk`, the own tune is now four bars and the last note, C, on a tray. In code, a tune with other notes, one with all three C bars on the row and a wrong last note were tried. A tune that does not end on C never ends the lab, and the lab can always be finished. A new question is about the tool and the mood of a picture. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

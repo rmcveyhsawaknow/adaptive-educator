@@ -1,8 +1,8 @@
 # Review of Oil, gas and heat from the ground
 
 - Verdict: passed
-- Fingerprint: 2fdfef024e76c618
-- Reviewed: 2026-12-29
+- Fingerprint: eef615fa48e73640
+- Reviewed: 2026-12-30
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -31,4 +31,4 @@ Nothing had to be fixed before release. The point that can wait is in the [comme
 
 ## Later changes
 
-None.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Only the final check changed. Each skill has a pass mark now: Oil and gas 0.15, Gas turbines 0.27, Ground heat and carbon capture 0.15. The task with the model counts 2 points instead of 3, so it cannot reach the pass mark of its skill alone. The points of each skill were counted again, the names fit the skills, and no question or text changed. So nothing had to be played.

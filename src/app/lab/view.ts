@@ -200,7 +200,7 @@ export function createLabView(options: LabViewOptions): LabView {
   }
 
   const drawResult = () => {
-    const { score, passed, accuracy, order, safety, seconds, missed, hazards } = session!.result!
+    const { score, passed, accuracy, order, safety, seconds, missed, misplaced, hazards } = session!.result!
     const { weights } = lab.rubric
     const next = lab.guidance[lab.guidance.indexOf(guidance) + 1]
     const more = el('div', { class: 'lab-more' })
@@ -235,7 +235,7 @@ export function createLabView(options: LabViewOptions): LabView {
             ),
           ),
         ],
-        missed.length > 0 && [
+        missed.length + misplaced.length > 0 && [
           el('h3', {}, 'Worth another look'),
           el(
             'ul',
@@ -249,6 +249,7 @@ export function createLabView(options: LabViewOptions): LabView {
                 ...inlineMarkdown(step.feedback ?? ''),
               ),
             ),
+            ...misplaced.map((words) => el('li', {}, words)),
           ),
         ],
         actions(

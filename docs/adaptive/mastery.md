@@ -4,10 +4,10 @@
 
 ## Connecting it
 
-`createLearn(graph, catalog)` in `src/engine/learn.ts` is a `Learn` function. Pass it to the event log, and every counted answer updates mastery, behavior and the strength history in the same step as the save:
+`createLearn(graph, catalog)` in `src/engine/learn.ts` is a `Learn` function. Pass it to the event log, and every counted answer updates mastery, behavior and the strength history in the same step as the count. The log asks for it with the first event, and saves events at once, so none is lost while it downloads:
 
 ```ts
-const log = new EventLog(store, createLearn(graph, catalog))
+const log = new EventLog(store, async () => createLearn(graph, catalog))
 ```
 
 The [catalog](plan.md#the-catalog) lists what the app offers.
