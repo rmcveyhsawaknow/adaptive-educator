@@ -1,31 +1,31 @@
 # Michigan
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Michigan. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Michigan. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Michigan Department of Education](https://www.michigan.gov/mde), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 21 + 43 of 77   | 21 + 43 of 77    |
-| Math           | 3-5    | 61 + 52 of 114  | 61 + 53 of 114   |
-| Math           | 6-8    | 55 + 33 of 126  | 59 + 35 of 126   |
-| Math           | 9-12   | 23 + 75 of 192  | 45 + 110 of 192  |
-| English        | K-2    | 30 + 62 of 224  | 30 + 62 of 224   |
-| English        | 3-5    | 47 + 114 of 262 | 47 + 114 of 262  |
-| English        | 6-8    | 80 + 88 of 273  | 80 + 88 of 273   |
+| Math           | K-2    | 23 + 49 of 77   | 23 + 49 of 77    |
+| Math           | 3-5    | 61 + 53 of 114  | 61 + 53 of 114   |
+| Math           | 6-8    | 76 + 50 of 126  | 76 + 50 of 126   |
+| Math           | 9-12   | 52 + 106 of 192 | 52 + 106 of 192  |
+| English        | K-2    | 32 + 68 of 224  | 32 + 68 of 224   |
+| English        | 3-5    | 60 + 164 of 262 | 60 + 164 of 262  |
+| English        | 6-8    | 81 + 93 of 273  | 81 + 93 of 273   |
 | English        | 9-12   | 52 + 66 of 228  | 52 + 66 of 228   |
-| Science        | K-2    | 0 + 9 of 35     | 0 + 9 of 35      |
+| Science        | K-2    | 5 + 21 of 35    | 5 + 21 of 35     |
 | Science        | 3-5    | 22 + 24 of 49   | 22 + 24 of 49    |
-| Science        | 6-8    | 24 + 29 of 60   | 24 + 29 of 60    |
-| Science        | 9-12   | 15 + 35 of 71   | 15 + 35 of 71    |
-| Social studies | K-2    | 11 + 33 of 105  | 11 + 33 of 105   |
+| Science        | 6-8    | 28 + 31 of 60   | 28 + 31 of 60    |
+| Science        | 9-12   | 15 + 38 of 71   | 15 + 38 of 71    |
+| Social studies | K-2    | 12 + 41 of 105  | 13 + 40 of 105   |
 | Social studies | 3-5    | 3 + 42 of 139   | 3 + 42 of 139    |
-| Social studies | 6-8    | 0 + 35 of 154   | 0 + 35 of 154    |
-| Social studies | 9-12   | 3 + 19 of 138   | 3 + 19 of 138    |
+| Social studies | 6-8    | 0 + 43 of 154   | 0 + 44 of 154    |
+| Social studies | 9-12   | 3 + 27 of 138   | 3 + 29 of 138    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Michigan itself.
 

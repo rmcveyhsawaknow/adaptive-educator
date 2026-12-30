@@ -1,31 +1,31 @@
 # Iowa
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Iowa. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Iowa. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Iowa Department of Education](https://educate.iowa.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 19 + 47 of 91   | 19 + 47 of 91    |
-| Math           | 3-5    | 58 + 55 of 114  | 58 + 56 of 114   |
-| Math           | 6-8    | 47 + 36 of 123  | 51 + 38 of 123   |
-| Math           | 9-12   | 26 + 86 of 284  | 56 + 121 of 284  |
-| English        | K-2    | 22 + 58 of 242  | 22 + 58 of 242   |
-| English        | 3-5    | 43 + 112 of 267 | 43 + 112 of 267  |
-| English        | 6-8    | 69 + 98 of 289  | 69 + 98 of 289   |
+| Math           | K-2    | 21 + 53 of 91   | 21 + 53 of 91    |
+| Math           | 3-5    | 58 + 56 of 114  | 58 + 56 of 114   |
+| Math           | 6-8    | 67 + 54 of 123  | 67 + 54 of 123   |
+| Math           | 9-12   | 65 + 116 of 284 | 65 + 116 of 284  |
+| English        | K-2    | 24 + 63 of 242  | 24 + 63 of 242   |
+| English        | 3-5    | 55 + 161 of 267 | 55 + 161 of 267  |
+| English        | 6-8    | 70 + 102 of 289 | 70 + 102 of 289  |
 | English        | 9-12   | 48 + 72 of 232  | 48 + 72 of 232   |
-| Science        | K-2    | 0 + 9 of 39     | 0 + 9 of 39      |
+| Science        | K-2    | 7 + 21 of 39    | 7 + 21 of 39     |
 | Science        | 3-5    | 25 + 26 of 51   | 25 + 26 of 51    |
-| Science        | 6-8    | 25 + 36 of 67   | 25 + 36 of 67    |
-| Science        | 9-12   | 14 + 36 of 71   | 14 + 36 of 71    |
-| Social studies | K-2    | 3 + 23 of 64    | 3 + 23 of 64     |
+| Science        | 6-8    | 31 + 36 of 67   | 31 + 36 of 67    |
+| Science        | 9-12   | 14 + 39 of 71   | 14 + 39 of 71    |
+| Social studies | K-2    | 8 + 31 of 64    | 8 + 31 of 64     |
 | Social studies | 3-5    | 0 + 37 of 71    | 0 + 37 of 71     |
-| Social studies | 6-8    | 5 + 40 of 142   | 5 + 40 of 142    |
-| Social studies | 9-12   | 0 + 31 of 212   | 0 + 31 of 212    |
+| Social studies | 6-8    | 3 + 48 of 142   | 5 + 48 of 142    |
+| Social studies | 9-12   | 0 + 37 of 212   | 0 + 43 of 212    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Iowa itself.
 
