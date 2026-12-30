@@ -820,7 +820,9 @@
                   },
                   "feedback": "The breaker is on, so the board is live again. Switch it off, and prove the board dead once more."
                 }
-              ]
+              ],
+              "until": ["leave-dead"],
+              "stays": true
             }
           ]
         }
@@ -900,7 +902,8 @@
           "rule": {
             "type": "require-before",
             "step": "lock-off",
-            "before": "connect-lamp"
+            "before": "connect-lamp",
+            "apart": true
           }
         },
         {
@@ -926,7 +929,8 @@
           "rule": {
             "type": "require-before",
             "step": "lock-off",
-            "before": "connect-switch"
+            "before": "connect-switch",
+            "apart": true
           }
         },
         {

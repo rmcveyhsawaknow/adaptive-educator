@@ -173,10 +173,8 @@ describe('a board that was left live', () => {
     }[lab]
     attempt(proof ?? (task ? 'dead-again' : 'last-dead'))
     // The zero is new, so the meter has to show once more that it works.
-    if (['wire-an-outlet', 'switch-a-light', 'power-for-a-room'].includes(lab)) {
-      expect(session.result).toBeFalsy()
-      attempt(last)
-    }
+    expect(session.result).toBeFalsy()
+    attempt(last)
     expect(session.result?.passed).toBe(true)
     if (task) expect(task.passed).toHaveLength(steps.length)
   })
@@ -780,7 +778,9 @@ describe('what the second look at the courses found (#1165)', () => {
     to(last)
     if (task) {
       attempt(last)
+      redo(course === 'wire-a-light' ? 'lock-off' : 'lock-on')
       act(piece, 'disconnect')
+      expect(task.alarm).toBeFalsy()
       for (const step of again) expect(task.passed).not.toContain(step)
       return
     }
@@ -1909,7 +1909,7 @@ describe('small points that were left (#1407)', () => {
     attempt('lathe-on')
     redo('take-cut')
     expect(session.isDone('take-cut')).toBe(false)
-    expect(session.feedback?.text).toContain('a very thin cut can make it smooth')
+    expect(session.feedback?.text).toContain('Even the thinnest cut here takes 0.002 inch off the width')
     act('machine', 'switch-off')
     world.set('machine', 'spindle-speed', 640)
     world.set('tool', 'depth', 0.001)
@@ -1963,7 +1963,7 @@ describe('small points that were left (#1407)', () => {
     to('t-open-breaker')
     session.leave()
     attempt('t-people')
-    expect(task!.alarm?.name).toBe('Saying that all are clear before the work')
+    expect(task!.alarm?.name).toBe('Saying that all are clear while the ground is off')
     expect(task!.dangers).toEqual([])
     // It costs the step and does not decide about the test. Taking off the ground without the card does.
     expect(steps.filter(({ critical }) => critical).map(({ id }) => id)).not.toContain('t-people')
@@ -2025,4 +2025,119 @@ describe('small points that were left (#1407)', () => {
     expect(session.alarm).toBeFalsy()
     expect(session.isDone('change-filter')).toBe(true)
   })
+})
+
+describe('the last points of the trades courses (#1416)', () => {
+  const PLAN = ['plan-and-wire-a-room', 'check-outlets-task'] as const
+  const LIGHT = ['wire-a-light', 'wire-to-plan'] as const
+  it.each([
+    [...BREAKER, 'power-one', 'kitchen'],
+    [...BREAKER, 'power-two', 'kitchen'],
+    [...BREAKER, 'power-three', 'kitchen'],
+    [...PANEL, 't-power', 'garage'],
+    [...PANEL, 't-power-two', 'garage'],
+    [...PLAN, 'live', 'left-outlet'],
+    [...PLAN, 'live', 'right-outlet'],
+    [...LIGHT, 'power-on', 'switch'],
+    [...LIGHT, 'power-on', 'lamp-cable'],
+  ])('stops in %s, %s before %s when %s is taken off with no lock', async (course, id, step, piece) => {
+    const { session, task, to, act } = await start(course, id)
+    to(step)
+    if (task) session.leave()
+    act(piece, 'disconnect')
+    expect((task ?? session).alarm?.name).toMatch(/^Work(ing)? without your lock on the breaker$/)
+    if (task) expect(task.dangers).toHaveLength(1)
+  })
+
+  it.each([
+    [...BREAKER, 'unlock-one', 'kitchen'],
+    [...PANEL, 't-unlock', 'garage'],
+    [...PLAN, 'unlock', 'left-outlet'],
+    [...LIGHT, 'unlock', 'switch'],
+  ])(
+    'lets the learner in %s, %s before %s take %s off with the lock on',
+    async (course, id, step, piece) => {
+      const { session, task, to, act } = await start(course, id)
+      to(step)
+      if (task) session.leave()
+      act(piece, 'disconnect')
+      expect((task ?? session).alarm).toBeFalsy()
+    },
+  )
+
+  it.each([
+    [...PLAN, 'dead-again', 'meter-last'],
+    [...LIGHT, 'leave-dead', 'meter-last'],
+  ])('asks in the test of %s, %s for the meter after a second %s', async (course, id, zero, meter) => {
+    const { task, steps, to, attempt, redo } = await start(course, id)
+    to(meter)
+    attempt(meter)
+    expect(task!.passed).toHaveLength(steps.length)
+    redo(zero)
+    expect(task!.passed).not.toContain(meter)
+    redo(meter)
+    expect(task!.passed).toHaveLength(steps.length)
+  })
+
+  it('says after a second zero that a test was done again, and not that something was changed', async () => {
+    const { session, to, attempt, redo } = await start('wire-a-light', 'prove-it-dead')
+    to('last-look')
+    redo('see-dead')
+    attempt('last-look')
+    expect(session.result).toBeFalsy()
+    expect(session.feedback?.text).toContain('You did an earlier test again')
+    redo('meter-still-works')
+    attempt('last-look')
+    expect(session.result?.passed).toBe(true)
+  })
+
+  it('stops a hand at the filter while the fan runs in the test, too', async () => {
+    const { session, task, to, act } = await start('heating-and-cooling-systems', 'check-hidden-task')
+    to('t-last')
+    session.leave()
+    act('new-filter', 'pick-up')
+    expect(task!.alarm?.name).toBe('Opening the filter slot while the fan runs')
+    expect(task!.dangers).toEqual([])
+  })
+
+  it('says why the card “all are clear” does not count once the ground is off', async () => {
+    const { session, task, to, redo, act } = await start('line-work-and-substations', 'check-line-task')
+    to('t-unlock')
+    session.leave()
+    act('k-clear', 'pick-up')
+    redo('t-people')
+    expect(task!.alarm?.name).toBe('Saying that all are clear while the ground is off')
+    expect(task!.dangers).toEqual([])
+  })
+
+  it.each([
+    [0.623, true],
+    [0.621, false],
+  ])('can save a rough pin of %d inch: %s', async (width, saved) => {
+    const { session, world, to, act, attempt, redo } = await start(
+      'measure-to-a-thousandth',
+      'from-bar-to-pin',
+    )
+    to('lathe-on')
+    world.set('machine', 'spindle-speed', 2000)
+    world.set('tool', 'depth', (0.635 - width) / 2)
+    attempt('lathe-on')
+    redo('take-cut')
+    expect(session.isDone('take-cut')).toBe(false)
+    act('machine', 'switch-off')
+    world.set('machine', 'spindle-speed', 640)
+    world.set('tool', 'depth', 0.001)
+    act('machine', 'switch-on')
+    redo('take-cut')
+    expect(session.isDone('take-cut')).toBe(saved)
+  })
+
+  it.each(['frame-a-wall', 'weld-a-square-frame', 'wire-a-light'])(
+    'says in %s that most programs in Oregon ask for the age of 18, and not all',
+    (id) => {
+      const text = JSON.stringify([...library.courses.get(id)!.lessons.values()])
+      expect(text).toMatch(/[Mm]ost programs (there )?ask you to be (at least )?18/)
+      expect(text).not.toMatch(/[Yy]ou have to be (at least )?18/)
+    },
+  )
 })
