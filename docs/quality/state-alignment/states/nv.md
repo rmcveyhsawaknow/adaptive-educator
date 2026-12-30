@@ -6,26 +6,26 @@ Department of education: [Nevada Department of Education](https://doe.nv.gov/), 
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 201 published courses. "With all courses" counts the 201 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 23 + 49 of 77   | 23 + 49 of 77    |
+| Math           | K-2    | 25 + 51 of 77   | 25 + 51 of 77    |
 | Math           | 3-5    | 61 + 53 of 114  | 61 + 53 of 114   |
 | Math           | 6-8    | 76 + 50 of 126  | 76 + 50 of 126   |
-| Math           | 9-12   | 52 + 106 of 192 | 52 + 106 of 192  |
-| English        | K-2    | 32 + 68 of 224  | 32 + 68 of 224   |
+| Math           | 9-12   | 52 + 107 of 192 | 52 + 107 of 192  |
+| English        | K-2    | 43 + 90 of 224  | 43 + 90 of 224   |
 | English        | 3-5    | 60 + 164 of 262 | 60 + 164 of 262  |
 | English        | 6-8    | 81 + 93 of 273  | 81 + 93 of 273   |
 | English        | 9-12   | 52 + 66 of 228  | 52 + 66 of 228   |
 | Science        | K-2    | 7 + 19 of 33    | 7 + 19 of 33     |
 | Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
-| Science        | 6-8    | 28 + 31 of 59   | 28 + 31 of 59    |
-| Science        | 9-12   | 15 + 38 of 71   | 15 + 38 of 71    |
+| Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
+| Science        | 9-12   | 32 + 36 of 71   | 32 + 36 of 71    |
 | Social studies | K-2    | 3 + 31 of 66    | 3 + 31 of 66     |
-| Social studies | 3-5    | 3 + 42 of 100   | 3 + 43 of 100    |
-| Social studies | 6-8    | 2 + 50 of 121   | 6 + 53 of 121    |
-| Social studies | 9-12   | 1 + 47 of 138   | 1 + 54 of 138    |
+| Social studies | 3-5    | 3 + 50 of 100   | 3 + 50 of 100    |
+| Social studies | 6-8    | 6 + 57 of 121   | 6 + 57 of 121    |
+| Social studies | 9-12   | 9 + 63 of 138   | 9 + 63 of 138    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Nevada itself.
 

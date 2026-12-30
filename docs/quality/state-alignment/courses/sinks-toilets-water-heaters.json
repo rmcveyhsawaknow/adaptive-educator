@@ -1,27 +1,27 @@
 {
   "course": "sinks-toilets-water-heaters",
-  "fingerprint": "e2e6c029c88a258a",
+  "fingerprint": "7f5ef0050b252393",
   "guide": "2026-12-28",
   "reviewers": [
     {
       "role": "subject",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "role": "teacher",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "role": "standards",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "role": "tests",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     }
   ],
   "ratings": [
@@ -30,23 +30,27 @@
       "rating": 1,
       "evidence": [
         {
+          "place": "labs/drawing-to-dry-floor#close",
+          "note": "Played: water on, stopper closed, sink full, all let out, a look. The sink shows a passed test, but the lab stays at this step and says that an open stopper does not fill the sink."
+        },
+        {
           "place": "labs/drawing-to-dry-floor#sound",
-          "note": "Played: a new pipe is taken after the look at the joint, and glued without primer. The room calls this joint weak, and the lab still ends as passed with full marks."
+          "note": "Played: a new pipe taken after the look at the joint is stopped before the cement when it has no primer, and needs a new look before the lab ends."
         },
         {
           "place": "labs/drawing-to-dry-floor#dry",
-          "note": "Played: a trap that is taken off and set again after the test is never tested, and the lab passes, too."
+          "note": "Played: a trap that is taken off and set again after the test is not tested any more, and the lab still passes. The trap itself is right, only the proof is gone."
+        },
+        {
+          "place": "labs/drawing-to-dry-floor#open",
+          "note": "The dangerous moves are stopped: work with the power on, and power on with the cap still in place. The same holds in the task."
         },
         {
           "place": "lessons/the-valve-that-saves-the-house#burn",
           "note": "The texts are right. Burn times, 210 °F, 150 psi and the rules for the relief pipe agree with what is known, and all sums were worked out again."
-        },
-        {
-          "place": "labs/drawing-to-dry-floor#open",
-          "note": "The dangerous moves are stopped: work with the power on, and power on with the cap still in place."
         }
       ],
-      "improve": "Let the looks at the joint and at the sink count only until the pipe or the trap is changed."
+      "improve": "Let the look at the sink count only until the trap is changed, in the lab and in the task."
     },
     {
       "question": "S2",
@@ -157,7 +161,7 @@
     },
     {
       "question": "T3",
-      "rating": 3,
+      "rating": 2,
       "evidence": [
         {
           "place": "lessons/welded-without-fire#try-pipe",
@@ -174,9 +178,13 @@
         {
           "place": "labs/drawing-to-dry-floor#turn",
           "note": "Held without a turn, the pipe sets with stripes, and the learner is told to take a new one. Played in code, the lab can then be finished."
+        },
+        {
+          "place": "labs/drawing-to-dry-floor#close",
+          "note": "Played without steps: water on first, then the stopper closed. The room says that the sink is full, but once it was emptied, Check says that it does not fill with an open stopper. That is not true for this learner."
         }
       ],
-      "improve": "In the check, also name the answer 40 for the pipe between two fittings, where both ends were forgotten."
+      "improve": "Correct the feedback for a sink that was filled after the water was opened. In the check, also name the answer 40 for the pipe between two fittings, where both ends were forgotten."
     },
     {
       "question": "T4",
@@ -196,10 +204,14 @@
         },
         {
           "place": "labs/drawing-to-dry-floor#sound",
-          "note": "The lab accepts a wrong end result. Played in code: after this look, a new pipe was cemented without primer. The joint is weak at the end, and the lab passes with full accuracy and safety."
+          "note": "Played: a new pipe without primer is now refused, and a changed joint has to be looked at again."
+        },
+        {
+          "place": "labs/drawing-to-dry-floor#close",
+          "note": "Played without steps: opening the water, closing the stopper, filling, emptying and looking below is a right hard test, but the lab does not take it."
         }
       ],
-      "improve": "Let the learner set the height of the drain from the sheet, or find a pipe that sits at the wrong height. Keep the look at the joint true to the end, with `stays` and `until` on the pipe."
+      "improve": "Count a full sink no matter if the stopper or the water came first. Let the learner set the height of the drain from the sheet."
     },
     {
       "question": "T5",
@@ -456,16 +468,23 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "labs/drawing-to-dry-floor#sound",
-      "what": "The lab accepts a weak pipe joint at the end.",
-      "evidence": "Played in code: after `sound`, take a new pipe, smooth it, put on cement without primer, turn, hold. The joint reads “weak”, and the lab passes with score 1. The steps for primer, cement and the look do not open again. The goal asks for a joint that holds.",
+      "place": "labs/drawing-to-dry-floor#close",
+      "what": "The lab refuses a right test of the sink when the water was opened before the stopper was closed, and the feedback is not true.",
+      "evidence": "Played at guided and independent without pressing Check in between: the sink filled to the overflow, emptied at once and showed no leak. The lab still asks for the stopper, with “With an open stopper, the sink does not fill”. The learner has to test all over again. The goal only asks for a test with much water.",
+      "serious": "fix first"
+    },
+    {
+      "role": "subject",
+      "place": "assessments/bathroom-check#t-close",
+      "what": "The task takes a step away for the same right test.",
+      "evidence": "Played: water first, then stopper closed, full, let out, look: 14 of 15 steps, `t-close` lost, with the same untrue feedback.",
       "serious": "fix first"
     },
     {
       "role": "subject",
       "place": "labs/drawing-to-dry-floor#dry",
       "what": "The sink can be left with a trap that nobody tested.",
-      "evidence": "Played in code: after `dry`, close the supply, take the trap off, set it again and tighten the nuts. The sink reads “untested”, and the lab passes. The lesson and the goal ask for a test with much water.",
+      "evidence": "Played in code: after `dry`, close the supply, take the trap off, set it again and tighten the nuts. The sink reads “untested”, and the lab passes. The practical task gives 15 of 15 steps for the same, `t-dry` included. The goal asks for a test with much water.",
       "serious": "can wait"
     },
     {
@@ -477,9 +496,16 @@
     },
     {
       "role": "teacher",
-      "place": "labs/drawing-to-dry-floor#sound",
-      "what": "The lab passes with a weak pipe joint, although the goal asks for a joined pipe.",
-      "evidence": "Played in code, guided and independent: after `sound`, take a new pipe, smooth it, put on cement without primer, turn and hold. `joint` is weak at the end, and the lab passes with accuracy 1 and safety 1. `smooth`, `turn` and `hold` have `stays`, but `prime` and `sound` do not, and no hazard speaks because `prime` was done once.",
+      "place": "labs/drawing-to-dry-floor#close",
+      "what": "At the level without steps, the lab does not accept a right test of the sink when the water is opened before the stopper is closed.",
+      "evidence": "Played: valves open, stopper closed, sink full, stopper open, look below. The lab stays at `close`, and Check says that the sink does not fill with an open stopper. Doing it again does not help, unless Check is pressed while the stopper is closed. The goal names no order.",
+      "serious": "fix first"
+    },
+    {
+      "role": "teacher",
+      "place": "assessments/bathroom-check#t-close",
+      "what": "The task takes a point for the same right test and gives untrue feedback.",
+      "evidence": "Played: water first, then stopper, sink full, emptied, looked at. The result is 14 of 15, and the feedback says that the sink does not fill with an open stopper.",
       "serious": "fix first"
     },
     {
@@ -495,7 +521,12 @@
       "about": "labs/drawing-to-dry-floor#sound: does the lab accept a weak joint?",
       "views": ["subject: yes, S1 is 1", "teacher: not seen, T4 is 2"],
       "ended": "The teacher played it, saw the same, and changed T4 from 2 to 1."
+    },
+    {
+      "about": "labs/drawing-to-dry-floor#close, last round of 30 December: is a right test refused?",
+      "views": ["teacher: yes", "subject: not seen"],
+      "ended": "The other role played the place again in code, saw the same, and changed its rating. S1 changed from 2 to 1."
     }
   ],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1360"]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392"]
 }
