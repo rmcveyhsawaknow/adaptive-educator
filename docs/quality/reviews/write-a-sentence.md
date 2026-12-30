@@ -1,7 +1,7 @@
 # Review of Write a sentence
 
 - Verdict: passed
-- Fingerprint: bef4055ed3b48ce3
+- Fingerprint: c3047a513643d28e
 - Reviewed: 2026-12-30
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -41,3 +41,4 @@ The [first review](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/2
 - 2026-12-29: changed in [#934](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/934). The test now has a floor for each skill, so nobody passes with every question on one skill wrong. Every question counts for exactly one skill, and one right answer reaches each floor. The test was played with none, one and all questions of one skill right, in flat view on a phone screen. The result and the titles fit each time.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `build-a-sentence`, word blocks go into a printing press, which prints the sentence when it is right. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and at the size of a phone, and the pictures were looked at.
 - 2026-12-30, [#1448](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448), rechecked by the Quality team, not the author. The lesson `front-and-back` and the reason for having no study model speak of word blocks instead of word cards, as in the lab. The change was read. The lab did not change.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Two wrong options now start with a small letter. A new question and a changed one need the word without ly. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.

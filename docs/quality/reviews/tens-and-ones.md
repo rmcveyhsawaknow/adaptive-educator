@@ -1,8 +1,8 @@
 # Review of Tens, ones and hundreds
 
 - Verdict: passed
-- Fingerprint: e46e6c2f9509122f
-- Reviewed: 2026-12-29
+- Fingerprint: 2a13641f895b9780
+- Reviewed: 2026-12-30
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -36,3 +36,4 @@ Nothing had to be fixed before release.
 - 2026-12-29: changed in [#934](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/934). The test now has a floor for each skill, so nobody passes with every question on one skill wrong. Every question counts for exactly one skill, and one right answer reaches each floor. The test was played with none, one and all questions of one skill right, in flat view on a phone screen. The result and the titles fit each time. Can wait: the title "Sums to 100" also covers taking away, such as 64 - 37.
 - 2026-12-29: changed in [#977](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/977) for [#971](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/971). The question on the picture of 214 now asks "What number do the blocks show?" The answer, options and picture fit. The test was played again, in flat view and in 3D.
 - 2026-12-29: changed in [#1157](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1157) for [#1148](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1148). In the lab `build-numbers`, the look at the end is gone, because the lab now watches both mats by itself. A block too many is told at once, and with a block missing the lab does not end. The lesson `hundreds` has a new check on trading ten tens for a hundred. Its three questions, answers and feedback are right. The lab and the lesson were played again. The wrong moves were tried in flat view, the lessons in flat view and in 3D. Can wait: in 3D, the yellow highlight of a selected mat hides the blocks on it. This is a fault of the room, see #1171.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. In the lab `build-numbers`, the learner now lays out the ones of 27 + 15 and trades ten of them for a long block. The first version refused these blocks, so the author added a mat for them. Both ways to lay the last two blocks were tried in code. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

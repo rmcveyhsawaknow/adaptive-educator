@@ -725,18 +725,18 @@ A `quantum-board` has a line for each of 1 to 5 qubits. Every qubit starts as 0.
 
 Qubit 1 is the first digit of a result. `10` means that qubit 1 gave 1 and qubit 2 gave 0. Some software, such as Qiskit, writes the digits the other way round, so say so in a course that mentions it.
 
-| `values` of the board              |                                                                                                                                           |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `qubits`                           | From 1 to 5, and 2 unless set                                                                                                             |
-| `shots`                            | How many measurements the learner starts with: 1, 10, 100, 1000 or 4000. 1000 unless set                                                  |
-| `seed`                             | A whole number. Another one gives other counts                                                                                            |
-| `target-00`, `target-11` and so on | The state that `match` compares with, by the amount of each result. They need not add up to anything, so `1` and `1` are equal parts      |
-| `target-11-phase` and so on        | The phase of that part in degrees, 0 unless set                                                                                           |
-| `read-controls`                    | With 1 the learner can measure each qubit in the Z, X or Y direction, with the settings `read-1` to `read-5`: `z`, `x` or `y`             |
-| `flip-noise`, `phase-noise`        | The chance in percent, up to 50, that a step flips a qubit, or turns its phase by 180 degrees. It strikes each qubit that a tile works on |
-| `noise-controls`                   | With 1 the learner can change both                                                                                                        |
-| `quiet-gates`                      | With 1 only wait tiles are noisy, and gates are perfect                                                                                   |
-| `hide-chances`                     | With 1 the chances and the spheres are covered until the machine runs, so the learner can say first what will happen                      |
+| `values` of the board              |                                                                                                                                                                                            |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `qubits`                           | From 1 to 5, and 2 unless set                                                                                                                                                              |
+| `shots`                            | How many measurements the learner starts with: 1, 10, 100, 1000 or 4000. 1000 unless set                                                                                                   |
+| `seed`                             | A whole number. Another one gives other counts                                                                                                                                             |
+| `target-00`, `target-11` and so on | The state that `match` compares with, by the amount of each result. They need not add up to anything, so `1` and `1` are equal parts                                                       |
+| `target-11-phase` and so on        | The phase of that part in degrees, 0 unless set                                                                                                                                            |
+| `read-controls`                    | With 1 the learner can measure each qubit in the Z, X or Y direction, with the settings `read-1` to `read-5`: `z`, `x` or `y`                                                              |
+| `flip-noise`, `phase-noise`        | The chance in percent, up to 50, that a step flips a qubit, or turns its phase by 180 degrees. It strikes each qubit that a tile works on                                                  |
+| `noise-controls`                   | With 1 the learner can change both                                                                                                                                                         |
+| `quiet-gates`                      | With 1 only wait tiles are noisy, and gates are perfect                                                                                                                                    |
+| `hide-chances`                     | With 1 the chances and the spheres are covered until the machine runs, so the learner can say first what will happen. With 2 they stay covered, and only the counts tell about the chances |
 
 | Tiles                                            | What the learner sets, beside `position`                                                               |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
@@ -748,21 +748,23 @@ Qubit 1 is the first digit of a result. `10` means that qubit 1 gave 1 and qubit
 | `gate-mark`                                      | `result`, from 0 to 31, which it marks for a search by turning its phase by 180 degrees. 5 marks `101` |
 | `gate-spread`                                    | Nothing. It is the second half of a search and mirrors all amounts at their average                    |
 
+A tile can only be set to qubits that the board has. For a board with one qubit, tiles have no `qubit` setting.
+
 `values` of a tile with the same names say what it starts with. `angle-step` is how far one step turns, 15 degrees unless set. With `result` the learner can't change which result a mark tile marks, and with `"hidden": 1` as well, no text says which one it is.
 
 A check on the board can read these. All but the counts are there before the machine runs.
 
-| Property                               |                                                                                                                                                                                                                 |
-| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `chance-00`, `chance-01` and so on     | The exact chance of each result, from 0 to 1                                                                                                                                                                    |
-| `count-00`, `count-01` and so on       | How often it came up, 0 before the machine runs                                                                                                                                                                 |
-| `taken`                                | How many measurements were made, 0 before the machine runs                                                                                                                                                      |
-| `match`                                | How close the state is to the target, from 0 to 1, or `none` without a target. Measuring in another direction does not change it                                                                                |
-| `gates`, `depth`                       | How many gates there are without wait tiles, and how many steps all tiles take, wait tiles too, when those on different qubits work at the same time                                                            |
-| `circuit`                              | All tiles in order, such as `"h-1-cnot-1-2"`, with the angle before the qubits, as in `"ry-60-1"` or `"ry--60-1"`. A mark tile is only `mark`                                                                   |
-| `theta-1`, `phi-1` and so on           | Where the arrow of a qubit points, in degrees. `theta` is 0 for 0 and 180 for 1. `phi` is the phase, above -180 and up to 180, and 0 when the arrow is upright. Both are `none` when the qubit has no direction |
-| `length-1` and so on                   | How long the arrow is. It is 1 for a qubit with a state of its own, and 0 for one half of a Bell pair                                                                                                           |
-| `entangled-1-2` and so on, lower first | True when these two qubits alone are entangled. In a GHZ state of three qubits no two of them are, so check `match` there                                                                                       |
+| Property                               |                                                                                                                                                                                                                                       |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `chance-00`, `chance-01` and so on     | The exact chance of each result, from 0 to 1                                                                                                                                                                                          |
+| `count-00`, `count-01` and so on       | How often it came up, 0 before the machine runs                                                                                                                                                                                       |
+| `taken`                                | How many measurements were made, 0 before the machine runs                                                                                                                                                                            |
+| `match`                                | How close the state is to the target, from 0 to 1, or `none` without a target. Measuring in another direction does not change it. The board shows it to the learner in a lab, unless the chances are covered. It never does in a test |
+| `gates`, `depth`                       | How many gates there are without wait tiles, and how many steps all tiles take, wait tiles too, when those on different qubits work at the same time                                                                                  |
+| `circuit`                              | All tiles in order, such as `"h-1-cnot-1-2"`, with the angle before the qubits, as in `"ry-60-1"` or `"ry--60-1"`. A mark tile is only `mark`                                                                                         |
+| `theta-1`, `phi-1` and so on           | Where the arrow of a qubit points, in degrees. `theta` is 0 for 0 and 180 for 1. `phi` is the phase, above -180 and up to 180, and 0 when the arrow is upright. Both are `none` when the qubit has no direction                       |
+| `length-1` and so on                   | How long the arrow is. It is 1 for a qubit with a state of its own, and 0 for one half of a Bell pair                                                                                                                                 |
+| `entangled-1-2` and so on, lower first | True when these two qubits alone are entangled. In a GHZ state of three qubits no two of them are, so check `match` there                                                                                                             |
 
 - For a circuit that the learner designs, use one `switch-on` step on the board and check `match`, a chance or a count. In the content tests, add a circuit under the id of the step to `CIRCUITS` in `tests/content/play.ts`.
 - Give a range for a count, wide enough for chance: with 1000 shots, a chance of one half gives 450 to 550 nearly always.

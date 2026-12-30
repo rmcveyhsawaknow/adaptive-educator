@@ -1,8 +1,8 @@
 # Review of Light, warmth and a push
 
 - Verdict: passed
-- Fingerprint: 54bb695e3232e9e4
-- Reviewed: 2026-12-29
+- Fingerprint: 23130027eb78b86a
+- Reviewed: 2026-12-30
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not a trades course. The safety sentences were [approved by Ryan](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1210#issuecomment-8189294003) with their [list](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1210#issuecomment-8189241722)
 
@@ -38,3 +38,4 @@ The [first review](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1
 ## Later changes
 
 - 2026-12-29: changed in [#1338](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1338) after the state evaluation ([#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340)): each sorting step of the lab names both choices, and a last look checks that the box goes to the right. The floor of a skill with 4 or 5 points in the test is now 0.15. Every change was read, and the lab, also with late wrong moves, and the test were played again, by keyboard in flat view and in 3D. The safety sentences are unchanged.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. In the lab `light-and-push`, the steps and hints no longer use the word newton. The control in the room still shows it. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

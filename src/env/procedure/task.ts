@@ -64,6 +64,7 @@ export class TaskSession {
 
   constructor(world: World, { procedure, unsafe = [], dangers = [], onChange = () => {} }: TaskOptions) {
     this.#world = world
+    world.startTest()
     this.#hazards = procedure.hazards
     this.#onChange = onChange
     this.#stages = procedure.stages

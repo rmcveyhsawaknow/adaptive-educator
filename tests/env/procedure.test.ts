@@ -793,7 +793,11 @@ describe('steps', () => {
       expect(world.focus).not.toBe('spoon')
       expect(session.feedback?.kind).toBe('find')
       world.perform('pick-up:spoon')
-      expect(session.result).toMatchObject({ accuracy: 0.75, missed: [{ step: { id: 'dog-on' } }] })
+      expect(session.result).toMatchObject({
+        accuracy: 0.75,
+        missed: [],
+        misplaced: ['The card spoon does not belong on the animals.'],
+      })
       expect(of('completed')).toHaveLength(1)
     })
 
