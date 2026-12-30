@@ -848,7 +848,7 @@ describe('the lab of A closer look at facts', () => {
       act(chart, 'place', fact)
       expect(session.feedback).toMatchObject({
         kind: 'miss',
-        text: expect.stringMatching(/^The chart “.*” needs facts/),
+        text: expect.stringMatching(/^The point “.*” needs facts/),
       })
       act(fact, 'pick-up')
       world.perform(`put-back:${fact}`)

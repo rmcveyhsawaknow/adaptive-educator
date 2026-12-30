@@ -3,66 +3,106 @@
   "id": "four-quarters",
   "minutes": 10,
   "title": "Four quarters of the world",
-  "summary": "The equator and the prime meridian cut the world into four quarters. Put each place where it belongs.",
+  "summary": "The equator and the prime meridian cut the world into four quarters. Put markers and a ship on the right pieces of the world map.",
   "guidance": ["hinted", "independent"],
   "skills": ["geography.maps.lat-long"],
   "sources": ["cities"],
   "difficulty": 0,
-  "goal": "Put the cards of the five cities on the right quarters of the world. A ship calls for help, too. Put its card on the right quarter, so that the rescuers know where to go.",
+  "goal": "Four map pieces lie on the table. The red edge is the equator, and the blue edge is the prime meridian. Put the markers of the five cities on the right pieces. A ship calls for help, too. Put it on the right piece, so that the rescuers know where to go.",
   "materials": [
     {
       "id": "north-west",
-      "name": "North of the equator, west of the prime meridian",
-      "equipment": "chart",
-      "only": true
+      "name": "Map piece “North of the equator, west of the prime meridian”",
+      "equipment": "world-quarter",
+      "only": true,
+      "values": {
+        "west": 1,
+        "south": 0
+      }
     },
     {
       "id": "north-east",
-      "name": "North of the equator, east of the prime meridian",
-      "equipment": "chart",
-      "only": true
-    },
-    {
-      "id": "south-west",
-      "name": "South of the equator, west of the prime meridian",
-      "equipment": "chart",
-      "only": true
-    },
-    {
-      "id": "south-east",
-      "name": "South of the equator, east of the prime meridian",
-      "equipment": "chart",
-      "only": true
+      "name": "Map piece “North of the equator, east of the prime meridian”",
+      "equipment": "world-quarter",
+      "only": true,
+      "values": {
+        "west": 0,
+        "south": 0
+      }
     },
     {
       "id": "nairobi",
-      "name": "Nairobi: 1° S, 37° E",
-      "equipment": "card"
+      "name": "Marker “Nairobi: 1° S, 37° E”",
+      "equipment": "map-marker",
+      "values": {
+        "latitude": -1,
+        "longitude": 37
+      }
     },
     {
       "id": "reykjavik",
-      "name": "Reykjavik: 64° N, 22° W",
-      "equipment": "card"
+      "name": "Marker “Reykjavik: 64° N, 22° W”",
+      "equipment": "map-marker",
+      "values": {
+        "latitude": 64,
+        "longitude": -22
+      }
     },
     {
       "id": "cairo",
-      "name": "Cairo: 30° N, 31° E",
-      "equipment": "card"
+      "name": "Marker “Cairo: 30° N, 31° E”",
+      "equipment": "map-marker",
+      "values": {
+        "latitude": 30,
+        "longitude": 31
+      }
+    },
+    {
+      "id": "south-west",
+      "name": "Map piece “South of the equator, west of the prime meridian”",
+      "equipment": "world-quarter",
+      "only": true,
+      "values": {
+        "west": 1,
+        "south": 1
+      }
+    },
+    {
+      "id": "south-east",
+      "name": "Map piece “South of the equator, east of the prime meridian”",
+      "equipment": "world-quarter",
+      "only": true,
+      "values": {
+        "west": 0,
+        "south": 1
+      }
     },
     {
       "id": "lima",
-      "name": "Lima: 12° S, 77° W",
-      "equipment": "card"
+      "name": "Marker “Lima: 12° S, 77° W”",
+      "equipment": "map-marker",
+      "values": {
+        "latitude": -12,
+        "longitude": -77
+      }
     },
     {
       "id": "sydney",
-      "name": "Sydney: 34° S, 151° E",
-      "equipment": "card"
+      "name": "Marker “Sydney: 34° S, 151° E”",
+      "equipment": "map-marker",
+      "values": {
+        "latitude": -34,
+        "longitude": 151
+      }
     },
     {
       "id": "ship",
-      "name": "A ship in trouble: 40° N, 30° W",
-      "equipment": "card"
+      "name": "Ship “In trouble: 40° N, 30° W”",
+      "equipment": "map-ship",
+      "values": {
+        "latitude": 40,
+        "longitude": -30
+      }
     }
   ],
   "stages": [
@@ -73,7 +113,7 @@
       "steps": [
         {
           "id": "place-cairo",
-          "instruction": "Read the card for Cairo. Put it on its quarter.",
+          "instruction": "Read the marker for Cairo. Put it on its quarter.",
           "action": "place",
           "target": "cairo",
           "to": "north-east",
@@ -86,7 +126,7 @@
         },
         {
           "id": "place-nairobi",
-          "instruction": "Read the card for Nairobi. Put it on its quarter.",
+          "instruction": "Read the marker for Nairobi. Put it on its quarter.",
           "action": "place",
           "target": "nairobi",
           "to": "south-east",
@@ -99,7 +139,7 @@
         },
         {
           "id": "place-reykjavik",
-          "instruction": "Read the card for Reykjavik. Put it on its quarter.",
+          "instruction": "Read the marker for Reykjavik. Put it on its quarter.",
           "action": "place",
           "target": "reykjavik",
           "to": "north-west",
@@ -112,7 +152,7 @@
         },
         {
           "id": "place-lima",
-          "instruction": "Read the card for Lima. Put it on its quarter.",
+          "instruction": "Read the marker for Lima. Put it on its quarter.",
           "action": "place",
           "target": "lima",
           "to": "south-west",
@@ -125,7 +165,7 @@
         },
         {
           "id": "place-sydney",
-          "instruction": "Read the card for Sydney. Put it on its quarter.",
+          "instruction": "Read the marker for Sydney. Put it on its quarter.",
           "action": "place",
           "target": "sydney",
           "to": "south-east",
@@ -138,7 +178,7 @@
         },
         {
           "id": "place-ship",
-          "instruction": "A ship calls for help. Read its card. Put it on the right quarter, so that the rescuers know where to go.",
+          "instruction": "A ship calls for help. Read its label. Put it on the right quarter, so that the rescuers know where to go.",
           "action": "place",
           "target": "ship",
           "to": "north-west",

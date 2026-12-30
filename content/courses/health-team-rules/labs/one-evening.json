@@ -8,66 +8,78 @@
   "skills": ["health.team.roles-limits", "health.team.privacy-consent", "health.team.speak-up"],
   "difficulty": 2.9,
   "sources": ["na-team", "hhs-summary", "hhs-incidental", "pocket", "cus"],
-  "goal": "You are an assistant on the evening shift. All people here are made up. Do parts 1 to 5 in order.\n\n1. *Who to ask.* Put each of six questions on the chart of the person who can help.\n2. *May I?* Sort five things that you could do into “All right” and “Not all right”. All five are about Mr. Bauer, a patient.\n3. *Tell the nurse.* Mr. Bauer is worse. Put four cards on the charts of SBAR.\n4. *Say it back.* The nurse answers: “I’m coming now. Raise the head of his bed, and check his breathing every 15 minutes.” Choose the best reply.\n5. *Nobody reacts.* Later, you see a mistake, and nobody listens. Lay the four sentences on the rack from left to right, from the first hint to the last step.",
+  "goal": "You are an assistant on the evening shift. All people here are made up. Do parts 1 to 5 in order.\n\n1. *Who to ask.* Bring each of six questions to the person who can help: the nurse, the social worker or the therapist.\n2. *May I?* Bring five things that you could do to the open door, “All right”, or to the closed door, “Not all right”. All five are about Mr. Bauer, a patient.\n3. *Tell the nurse.* Mr. Bauer is worse. Put four cards on the four stairs of SBAR, from S up to R.\n4. *Say it back.* The nurse answers: “I’m coming now. Raise the head of his bed, and check his breathing every 15 minutes.” Bring the best reply to his bedside.\n5. *Nobody reacts.* Later, you see a mistake, and nobody listens. Lay the four sentences on the rack from left to right, from the first hint to the last step.",
   "materials": [
     {
       "id": "to-nurse",
-      "name": "Chart “Nurse”",
-      "equipment": "chart",
+      "name": "Nurse",
+      "equipment": "scene-nurse",
       "only": true
     },
     {
       "id": "to-social",
-      "name": "Chart “Social worker”",
-      "equipment": "chart",
+      "name": "Social worker",
+      "equipment": "scene-social-worker",
       "only": true
     },
     {
       "id": "to-therapy",
-      "name": "Chart “Therapist”",
-      "equipment": "chart",
+      "name": "Therapist",
+      "equipment": "scene-therapist",
       "only": true
     },
     {
       "id": "yes",
-      "name": "Chart “All right”",
-      "equipment": "chart",
+      "name": "Open door “All right”",
+      "equipment": "scene-open-door",
       "only": true
     },
     {
       "id": "no",
-      "name": "Chart “Not all right”",
-      "equipment": "chart",
+      "name": "Closed door “Not all right”",
+      "equipment": "scene-closed-door",
       "only": true
     },
     {
       "id": "cs",
-      "name": "Chart “S: situation”",
-      "equipment": "chart",
-      "only": true
+      "name": "Stair “S: situation”",
+      "equipment": "scene-stair",
+      "only": true,
+      "values": {
+        "step": 1
+      }
     },
     {
       "id": "cb",
-      "name": "Chart “B: background”",
-      "equipment": "chart",
-      "only": true
+      "name": "Stair “B: background”",
+      "equipment": "scene-stair",
+      "only": true,
+      "values": {
+        "step": 2
+      }
     },
     {
       "id": "ca",
-      "name": "Chart “A: assessment”",
-      "equipment": "chart",
-      "only": true
+      "name": "Stair “A: assessment”",
+      "equipment": "scene-stair",
+      "only": true,
+      "values": {
+        "step": 3
+      }
     },
     {
       "id": "cr",
-      "name": "Chart “R: request”",
-      "equipment": "chart",
-      "only": true
+      "name": "Stair “R: request”",
+      "equipment": "scene-stair",
+      "only": true,
+      "values": {
+        "step": 4
+      }
     },
     {
       "id": "reply",
-      "name": "Chart “My reply”",
-      "equipment": "chart",
+      "name": "Bedside “My reply”",
+      "equipment": "scene-bedside",
       "only": true
     },
     {
@@ -199,7 +211,7 @@
       "steps": [
         {
           "id": "put-q-pain",
-          "instruction": "“He asks for something for the pain.” Who can help? Put the card on the chart of that person.",
+          "instruction": "“He asks for something for the pain.” Who can help? Bring the card to that person.",
           "action": "place",
           "target": "q-pain",
           "to": "to-nurse",
@@ -213,7 +225,7 @@
         },
         {
           "id": "put-q-red",
-          "instruction": "“There is a red spot on her heel that was not there yesterday.” Who can help? Put the card on the chart of that person.",
+          "instruction": "“There is a red spot on her heel that was not there yesterday.” Who can help? Bring the card to that person.",
           "action": "place",
           "target": "q-red",
           "to": "to-nurse",
@@ -227,7 +239,7 @@
         },
         {
           "id": "put-q-rent",
-          "instruction": "“She does not know how to pay the rent.” Who can help? Put the card on the chart of that person.",
+          "instruction": "“She does not know how to pay the rent.” Who can help? Bring the card to that person.",
           "action": "place",
           "target": "q-rent",
           "to": "to-social",
@@ -241,7 +253,7 @@
         },
         {
           "id": "put-q-home",
-          "instruction": "“He lives alone. Who will help him at home?” Who can help? Put the card on the chart of that person.",
+          "instruction": "“He lives alone. Who will help him at home?” Who can help? Bring the card to that person.",
           "action": "place",
           "target": "q-home",
           "to": "to-social",
@@ -255,7 +267,7 @@
         },
         {
           "id": "put-q-stairs",
-          "instruction": "“She wants to practice climbing stairs again.” Who can help? Put the card on the chart of that person.",
+          "instruction": "“She wants to practice climbing stairs again.” Who can help? Bring the card to that person.",
           "action": "place",
           "target": "q-stairs",
           "to": "to-therapy",
@@ -269,7 +281,7 @@
         },
         {
           "id": "put-q-speech",
-          "instruction": "“He would like to train his speech.” Who can help? Put the card on the chart of that person.",
+          "instruction": "“He would like to train his speech.” Who can help? Bring the card to that person.",
           "action": "place",
           "target": "q-speech",
           "to": "to-therapy",
@@ -290,7 +302,7 @@
       "steps": [
         {
           "id": "put-t-nurse",
-          "instruction": "“Tell the nurse of the next shift that Mr. Bauer was confused”: is that all right? Put the card on a chart.",
+          "instruction": "“Tell the nurse of the next shift that Mr. Bauer was confused”: is that all right? Bring the card to the open door or to the closed door.",
           "action": "place",
           "target": "t-nurse",
           "to": "yes",
@@ -304,7 +316,7 @@
         },
         {
           "id": "put-t-sister",
-          "instruction": "“Tell his sister how he slept. He asked you to”: is that all right? Put the card on a chart.",
+          "instruction": "“Tell his sister how he slept. He asked you to”: is that all right? Bring the card to the open door or to the closed door.",
           "action": "place",
           "target": "t-sister",
           "to": "yes",
@@ -318,7 +330,7 @@
         },
         {
           "id": "put-t-caller",
-          "instruction": "“Tell a caller who says he is a cousin which room he is in and why”: is that all right? Put the card on a chart.",
+          "instruction": "“Tell a caller who says he is a cousin which room he is in and why”: is that all right? Bring the card to the open door or to the closed door.",
           "action": "place",
           "target": "t-caller",
           "to": "no",
@@ -332,7 +344,7 @@
         },
         {
           "id": "put-t-lift",
-          "instruction": "“Tell a colleague about him in the elevator”: is that all right? Put the card on a chart.",
+          "instruction": "“Tell a colleague about him in the elevator”: is that all right? Bring the card to the open door or to the closed door.",
           "action": "place",
           "target": "t-lift",
           "to": "no",
@@ -346,7 +358,7 @@
         },
         {
           "id": "put-t-look",
-          "instruction": "“Look up his old charts, because you are curious”: is that all right? Put the card on a chart.",
+          "instruction": "“Look up his old charts, because you are curious”: is that all right? Bring the card to the open door or to the closed door.",
           "action": "place",
           "target": "t-look",
           "to": "no",
@@ -367,7 +379,7 @@
       "steps": [
         {
           "id": "put-b-s",
-          "instruction": "“Mr. Bauer in room 4 breathes 28 times a minute and is confused.” Which part of SBAR is this? Put the card on its chart.",
+          "instruction": "“Mr. Bauer in room 4 breathes 28 times a minute and is confused.” Which part of SBAR is this? Put the card on its stair.",
           "action": "place",
           "target": "b-s",
           "to": "cs",
@@ -381,7 +393,7 @@
         },
         {
           "id": "put-b-b",
-          "instruction": "“His knee was operated on yesterday. At noon he was clear.” Which part of SBAR is this? Put the card on its chart.",
+          "instruction": "“His knee was operated on yesterday. At noon he was clear.” Which part of SBAR is this? Put the card on its stair.",
           "action": "place",
           "target": "b-b",
           "to": "cb",
@@ -395,7 +407,7 @@
         },
         {
           "id": "put-b-a",
-          "instruction": "“I don’t know what it is, but it is new, and it worries me.” Which part of SBAR is this? Put the card on its chart.",
+          "instruction": "“I don’t know what it is, but it is new, and it worries me.” Which part of SBAR is this? Put the card on its stair.",
           "action": "place",
           "target": "b-a",
           "to": "ca",
@@ -409,7 +421,7 @@
         },
         {
           "id": "put-b-r",
-          "instruction": "“Please come now. I’ll stay with him.” Which part of SBAR is this? Put the card on its chart.",
+          "instruction": "“Please come now. I’ll stay with him.” Which part of SBAR is this? Put the card on its stair.",
           "action": "place",
           "target": "b-r",
           "to": "cr",
@@ -430,7 +442,7 @@
       "steps": [
         {
           "id": "put-reply",
-          "instruction": "The nurse says: “I’m coming now. Raise the head of his bed, and check his breathing every 15 minutes.” Put the best reply on the chart.",
+          "instruction": "The nurse says: “I’m coming now. Raise the head of his bed, and check his breathing every 15 minutes.” Bring the best reply to the bedside.",
           "action": "place",
           "target": "r-back",
           "to": "reply",

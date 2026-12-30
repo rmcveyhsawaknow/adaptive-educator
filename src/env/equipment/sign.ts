@@ -10,12 +10,15 @@ const SIGN = { height: 0.075, thick: 0.01, lean: 0.62 }
 /** How much of the table it takes from back to front. */
 export const SIGN_DEPTH = SIGN.height * Math.cos(SIGN.lean)
 
+const QUOTED =
+  /^(?:card|chart|tray|row|sign|word|letter|stair|beach|warning sign|helpers|writer|dominoes|magnifying glass|chest|wall|(?:open|closed) door|bedside|microphone|station|market|mailbox|(?:old|new) town|bridge|map piece|marker|ship)\s*:?\s*“([^“”]*)”$/iu
+
 /**
  * The words that a lab wrote for a card or a chart, without saying what it is: Chart “Coldest” says Coldest. Other
  * names stay whole, so that no word is lost.
  */
 export function wordsOn(name: string): string {
-  const [, quoted] = /^(?:card|chart|tray|row|sign|word|letter|stair)\s*:?\s*“([^“”]*)”$/iu.exec(name) ?? []
+  const [, quoted] = QUOTED.exec(name) ?? []
   const [, rest] = /^(?:card|chart|tray|row|letter):\s*(.+)$/iu.exec(name) ?? []
   return quoted ?? rest ?? name
 }
