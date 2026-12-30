@@ -21,6 +21,8 @@ export interface Rows {
   records: Owned<{ [N in keyof EngineRecords]: { name: N; value: EngineRecords[N] } }[keyof EngineRecords]>
   /** The sequence is given on saving and keeps the order. */
   events: Owned<LearningEvent> & { sequence?: number }
+  /** Events that were just recorded. They stay until the engine has learned from them. */
+  waiting: Rows['events']
   summaries: Owned<EventSummary>
   /** One per activity. The key keeps placement, which has no course, in the same table. */
   bookmarks: Owned<Bookmark> & { key: string }
@@ -28,7 +30,8 @@ export interface Rows {
 }
 export type Table = keyof Rows
 /** Tables with rows that belong to one learner. */
-export type OwnedTable = 'preferences' | 'mastery' | 'records' | 'events' | 'summaries' | 'bookmarks'
+export type OwnedTable =
+  'preferences' | 'mastery' | 'records' | 'events' | 'waiting' | 'summaries' | 'bookmarks'
 /** Tables whose rows are read one at a time by a single key. */
 export type KeyedTable = 'profiles' | 'preferences' | 'settings'
 
@@ -36,6 +39,8 @@ export type KeyedTable = 'profiles' | 'preferences' | 'settings'
 export interface Transaction {
   get<T extends KeyedTable>(table: T, key: string): Promise<Rows[T] | undefined>
   profiles(): Promise<Profile[]>
+  /** The learners who have waiting events. */
+  waitingFor(): Promise<string[]>
   /** Rows of one learner. Events come oldest first, and `limit` keeps only the first ones. */
   owned<T extends OwnedTable>(table: T, profile: string, limit?: number): Promise<Rows[T][]>
   count(table: OwnedTable, profile: string): Promise<number>
@@ -69,6 +74,7 @@ interface Tables extends DBSchema {
   mastery: { key: [string, string]; value: Rows['mastery']; indexes: { profile: string } }
   records: { key: [string, string]; value: Rows['records']; indexes: { profile: string } }
   events: { key: number; value: Rows['events']; indexes: { profile: string } }
+  waiting: { key: number; value: Rows['waiting']; indexes: { profile: string } }
   summaries: {
     key: [string, number, string, string, string, string]
     value: Rows['summaries']
@@ -102,6 +108,11 @@ export const migrations: readonly Migration[] = [
   (database) => {
     database
       .createObjectStore('bookmarks', { keyPath: ['profile', 'key'] })
+      .createIndex('profile', 'profile')
+  },
+  (database) => {
+    database
+      .createObjectStore('waiting', { keyPath: 'sequence', autoIncrement: true })
       .createIndex('profile', 'profile')
   },
 ]
@@ -161,6 +172,9 @@ export async function openIndexedDatabase(
         const result = await work({
           get: (table, key) => open(table).get(key as never) as Promise<never>,
           profiles: () => open('profiles').getAll() as Promise<never>,
+          waitingFor: async () => [
+            ...new Set((await open('waiting').getAll()).map(({ profile }) => profile)),
+          ],
           owned: (table, profile, limit) =>
             open(table).index('profile').getAll(profile, limit) as Promise<never>,
           count: (table, profile) => open(table).index('profile').count(profile),
@@ -177,6 +191,15 @@ export async function openIndexedDatabase(
             for await (const cursor of open(table).index('profile').iterate(profile)) await cursor.delete()
           },
         })
+        // Without this, the browser saves only after it has told the page that every request is done. A tab that is
+        // closed in between loses them.
+        if (mode === 'readwrite') {
+          try {
+            transaction.commit()
+          } catch {
+            // It has ended already, or the browser is too old for this. The next line knows how it went.
+          }
+        }
         await transaction.done
         return result
       } catch (error) {
@@ -199,6 +222,7 @@ export function openMemoryDatabase(): Database {
     mastery: new Map(),
     records: new Map(),
     events: new Map(),
+    waiting: new Map(),
     summaries: new Map(),
     bookmarks: new Map(),
     settings: new Map(),
@@ -210,6 +234,7 @@ export function openMemoryDatabase(): Database {
     mastery: (row) => JSON.stringify([row.profile, row.skill]),
     records: (row) => JSON.stringify([row.profile, row.name]),
     events: (row) => String(row.sequence),
+    waiting: (row) => String(row.sequence),
     summaries: (row) =>
       JSON.stringify([row.profile, row.week, row.verb, row.course, row.skill, row.object]),
     bookmarks: (row) => JSON.stringify([row.profile, row.key]),
@@ -218,6 +243,7 @@ export function openMemoryDatabase(): Database {
   const transaction: Transaction = {
     get: async (table, key) => structuredClone(tables[table].get(key)) as never,
     profiles: async () => structuredClone([...tables.profiles.values()]),
+    waitingFor: async () => [...new Set([...tables.waiting.values()].map(({ profile }) => profile))],
     owned: async (table, profile, limit) =>
       structuredClone(
         [...tables[table].values()].filter((row) => row.profile === profile).slice(0, limit),
@@ -226,7 +252,7 @@ export function openMemoryDatabase(): Database {
       [...tables[table].values()].filter((row) => row.profile === profile).length,
     async put(table, row) {
       const saved = structuredClone(row)
-      if (table === 'events') (saved as Rows['events']).sequence = ++sequence
+      if (table === 'events' || table === 'waiting') (saved as Rows['events']).sequence = ++sequence
       tables[table].set(keys[table](saved), saved)
     },
     async removeEvents(profile, count) {
