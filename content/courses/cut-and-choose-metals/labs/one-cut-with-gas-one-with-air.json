@@ -8,7 +8,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["practical.welding.gas-ready", "practical.welding.gas-cut", "practical.welding.plasma"],
   "difficulty": 1.9,
-  "goal": "Two strips have to be cut. Both are 1/4 inch thick. The large model on its own stand is there to be looked at.\n\n1. *Make the gas safe.* Check the bottles, and test all joints, before anything burns. Each time before you open the bottles, loosen the screws of both regulators. A screw is loose when its pressure is 0.\n2. *Cut the mild steel* with the gas torch. The chart of the tip says: oxygen 30 psi, acetylene 3 psi.\n3. *Shut the gas down.* Do this before you go to the next machine, and look closely that both bottles are closed.\n4. *Cut the stainless steel* with the plasma cutter. Its chart says: 45 amps, about 40 inches a minute, air at 80 to 100 psi.\n\nIf a cut is bad, change one thing, and try again.\n\nThis shop leaves some things out. In a real one:\n\n- You clear away what can burn, and clamp the metal.\n- You stand beside the gauges when you open a bottle.\n- You clear each hose before you light the torch. When a bottle is closed, you empty its hose before you loosen the screw. You do this at the end, too.\n- You heat the edge until it glows.\n- For plasma, you put the work clamp on clean metal, and wear ear protection.\n- A fan pulls the smoke away, and somebody watches for fire.\n- A trained person stands beside you.",
+  "goal": "Two strips have to be cut. Both are 1/4 inch thick. The large model on its own stand is there to be looked at.\n\n1. *Make the gas safe.* Check the bottles, and test all joints, before anything burns. Each time before you open the bottles, loosen the screws of both regulators. A screw is loose when its pressure is 0.\n2. *Cut the mild steel* with the gas torch. The chart of the tip says: oxygen 30 psi, acetylene 3 psi.\n3. *Shut the gas down.* Do this before you go to the next machine. Close both bottles, and loosen both screws. Then look closely that both bottles are closed. If you change the cutting set after that, look again.\n4. *Cut the stainless steel* with the plasma cutter. Its chart says: 45 amps, about 40 inches a minute, air at 80 to 100 psi.\n\nIf a cut is bad, change one thing, and try again.\n\nThis shop leaves some things out. In a real one:\n\n- You clear away what can burn, and clamp the metal.\n- You stand beside the gauges when you open a bottle.\n- You clear each hose before you light the torch. When a bottle is closed, you empty its hose before you loosen the screw. You do this at the end, too.\n- You heat the edge until it glows.\n- For plasma, you put the work clamp on clean metal, and wear ear protection.\n- A fan pulls the smoke away, and somebody watches for fire.\n- A trained person stands beside you.",
   "materials": [
     {
       "id": "model",
@@ -216,7 +216,7 @@
             "max": 40,
             "unit": "psi"
           },
-          "hint": "The chart in the goal gives a number for this strip.",
+          "hint": "The chart of the tip says 30 psi of oxygen for this strip.",
           "feedback": "The chart says 30 psi for this strip."
         },
         {
@@ -231,7 +231,7 @@
             "max": 5,
             "unit": "psi"
           },
-          "hint": "The chart in the goal gives a number for this strip.",
+          "hint": "The chart of the tip says 3 psi of acetylene for this strip.",
           "feedback": "The chart says 3 psi for this strip."
         },
         {
@@ -376,7 +376,7 @@
             "max": 40,
             "unit": "psi"
           },
-          "hint": "The chart in the goal gives a number for this strip.",
+          "hint": "The chart of the tip says 30 psi of oxygen for this strip.",
           "feedback": "The chart says 30 psi for this strip."
         },
         {
@@ -391,7 +391,7 @@
             "max": 5,
             "unit": "psi"
           },
-          "hint": "The chart in the goal gives a number for this strip.",
+          "hint": "The chart of the tip says 3 psi of acetylene for this strip.",
           "feedback": "The chart says 3 psi for this strip."
         },
         {
@@ -512,7 +512,7 @@
             "value": "off"
           },
           "hint": "Let go of the lever, too.",
-          "feedback": "The torch still burns.",
+          "feedback": "The flame still burns, or nobody put it out at the torch.",
           "stays": true
         },
         {
@@ -542,6 +542,34 @@
           "hint": "It is the valve of the oxygen.",
           "feedback": "The oxygen was still open when you went on.",
           "stays": true
+        },
+        {
+          "id": "oxygen-loose-end",
+          "instruction": "Loosen the screw of the oxygen regulator: set its pressure to 0.",
+          "action": "set",
+          "target": "torch",
+          "check": {
+            "type": "equals",
+            "property": "oxygen-pressure",
+            "value": 0
+          },
+          "feedback": "The screw of the oxygen regulator was not loosened after the work.",
+          "stays": true,
+          "hint": "It is the pressure of the oxygen."
+        },
+        {
+          "id": "fuel-loose-end",
+          "instruction": "Loosen the screw of the acetylene regulator: set its pressure to 0.",
+          "action": "set",
+          "target": "torch",
+          "check": {
+            "type": "equals",
+            "property": "fuel-pressure",
+            "value": 0
+          },
+          "feedback": "The screw of the acetylene regulator was not loosened after the work.",
+          "stays": true,
+          "hint": "It is the pressure of the acetylene."
         },
         {
           "id": "closed",
@@ -599,7 +627,7 @@
             "max": 50,
             "unit": "A"
           },
-          "hint": "The chart in the goal gives it.",
+          "hint": "The chart of the plasma cutter says 45 amps.",
           "feedback": "The chart says 45 A.",
           "stays": true
         },
@@ -615,7 +643,7 @@
             "max": 45,
             "unit": "in/min"
           },
-          "hint": "The chart in the goal gives it.",
+          "hint": "The chart of the plasma cutter says about 40 inches a minute.",
           "feedback": "The chart says about 40 inches a minute for this strip.",
           "stays": true
         },
@@ -631,7 +659,7 @@
             "max": 100,
             "unit": "psi"
           },
-          "hint": "The chart in the goal gives it.",
+          "hint": "The chart of the plasma cutter says 80 to 100 psi.",
           "feedback": "The air has to blow the melted metal away. It needs 80 to 100 psi.",
           "stays": true
         },
@@ -808,19 +836,6 @@
       "rule": {
         "type": "require-before",
         "step": "close-oxygen",
-        "before": "pull",
-        "exact": true
-      },
-      "sources": ["gas-rules", "set-up"]
-    },
-    {
-      "id": "arc-unseen",
-      "name": "Arc without a last look at the bottles",
-      "severity": "danger",
-      "teaching": "Gas can run out of the hose and fill the room. The arc would light it. Look closely that both bottles are closed first.",
-      "rule": {
-        "type": "require-before",
-        "step": "closed",
         "before": "pull",
         "exact": true
       },
