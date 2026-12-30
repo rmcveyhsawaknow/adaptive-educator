@@ -10,30 +10,33 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["ela.informational.evaluate-claims"],
   "difficulty": 1.1,
-  "goal": "The claim is: “The bike path has made the center of Brookfield livelier.” Six cards hold evidence. Put the two cards that support the claim on the chart “Supports it”. Put the two cards that speak against it on “Speaks against it”. Put the two cards that cannot help on “Does not help”. Then choose the judgment that fits all the evidence, and put it on the chart “My judgment”.",
+  "goal": "The claim is: “The bike path has made the center of Brookfield livelier.” Six cards hold evidence. Bring the two cards that support the claim to the balance that tips to the right, “Supports it”. Bring the two cards that speak against it to the balance that tips to the left, “Speaks against it”. Bring the two cards that cannot help to the paper basket, “Does not help”. Then choose the judgment that fits all the evidence, and bring it to the writer, “My judgment”.",
   "materials": [
     {
       "id": "chart-for",
-      "name": "Chart “Supports it”",
-      "equipment": "chart",
+      "name": "Balance “Supports it”",
+      "equipment": "scene-weight",
       "only": true
     },
     {
       "id": "chart-against",
-      "name": "Chart “Speaks against it”",
-      "equipment": "chart",
-      "only": true
+      "name": "Balance “Speaks against it”",
+      "equipment": "scene-weight",
+      "only": true,
+      "values": {
+        "side": -1
+      }
     },
     {
       "id": "chart-no",
-      "name": "Chart “Does not help”",
-      "equipment": "chart",
+      "name": "Paper basket “Does not help”",
+      "equipment": "scene-basket",
       "only": true
     },
     {
       "id": "chart-judge",
-      "name": "Chart “My judgment”",
-      "equipment": "chart",
+      "name": "Writer “My judgment”",
+      "equipment": "scene-writer",
       "only": true
     },
     {
@@ -90,7 +93,7 @@
       "steps": [
         {
           "id": "put-count",
-          "instruction": "Which card counts the people in the center, before and after? Put it on the chart that it belongs to.",
+          "instruction": "Which card counts the people in the center, before and after? Bring it to the place where it belongs.",
           "action": "place",
           "target": "count",
           "to": "chart-for",
@@ -100,7 +103,7 @@
             "value": 1
           },
           "hint": "Did more people come, or fewer?",
-          "feedback": "Ask of each card: does it show that the center is livelier, that it is not, or neither of the two? Take the card off, and try another chart.",
+          "feedback": "Ask of each card: does it show that the center is livelier, that it is not, or neither of the two? Take the card off, and try another place.",
           "find": true
         },
         {
@@ -115,7 +118,7 @@
             "value": 1
           },
           "hint": "Do most of them sell more, or less?",
-          "feedback": "Ask of each card: does it show that the center is livelier, that it is not, or neither of the two? Take the card off, and try another chart.",
+          "feedback": "Ask of each card: does it show that the center is livelier, that it is not, or neither of the two? Take the card off, and try another place.",
           "find": true
         },
         {
@@ -130,7 +133,7 @@
             "value": 1
           },
           "hint": "Compare the two numbers. Which one is from before the path?",
-          "feedback": "Ask of each card: does it show that the center is livelier, that it is not, or neither of the two? Take the card off, and try another chart.",
+          "feedback": "Ask of each card: does it show that the center is livelier, that it is not, or neither of the two? Take the card off, and try another place.",
           "find": true
         },
         {
@@ -145,7 +148,7 @@
             "value": 1
           },
           "hint": "Is a center livelier when this happens?",
-          "feedback": "Ask of each card: does it show that the center is livelier, that it is not, or neither of the two? Take the card off, and try another chart.",
+          "feedback": "Ask of each card: does it show that the center is livelier, that it is not, or neither of the two? Take the card off, and try another place.",
           "find": true
         },
         {
@@ -160,7 +163,7 @@
             "value": 1
           },
           "hint": "Does the length of a path tell you how many people are in the center?",
-          "feedback": "Ask of each card: does it show that the center is livelier, that it is not, or neither of the two? Take the card off, and try another chart.",
+          "feedback": "Ask of each card: does it show that the center is livelier, that it is not, or neither of the two? Take the card off, and try another place.",
           "find": true
         },
         {
@@ -175,7 +178,7 @@
             "value": 1
           },
           "hint": "Who says it, and how do they know?",
-          "feedback": "Ask of each card: does it show that the center is livelier, that it is not, or neither of the two? Take the card off, and try another chart.",
+          "feedback": "Ask of each card: does it show that the center is livelier, that it is not, or neither of the two? Take the card off, and try another place.",
           "find": true
         }
       ]
@@ -187,7 +190,7 @@
       "steps": [
         {
           "id": "put-judgment",
-          "instruction": "Look at your charts. Three cards begin with “Judgment”. Put the one that fits all the evidence on the chart “My judgment”.",
+          "instruction": "Look at both balances and the basket again. Three cards begin with “Judgment”. Bring the one that fits all the evidence to the writer, “My judgment”.",
           "action": "place",
           "target": "fits",
           "to": "chart-judge",
@@ -197,7 +200,7 @@
             "value": 1
           },
           "hint": "Think of the four questions. Could there be another cause?",
-          "feedback": "Go back to your charts. A good judgment fits the evidence on both sides, and says what is still unknown. Take this card off, and try another.",
+          "feedback": "Go back to both balances. A good judgment fits the evidence on both sides, and says what is still unknown. Take this card off, and try another.",
           "find": true
         }
       ]

@@ -3,7 +3,7 @@ import type { World } from '../interaction/world'
 import { COLOR, Kit, type Vec3 } from '../look'
 import type { BoardModel } from './board-models'
 import { BACK, base, figure, FLOOR, moving, scene } from './scene-kit'
-import { drawn, slide, withParts } from './scene-parts'
+import { drawn, glow, slide, withParts } from './scene-parts'
 import type { StoryPlace } from './scenes'
 
 // How the scenes for stories, plays and films look.
@@ -60,13 +60,6 @@ function goose(kit: Kit, x: number, z: number, facing = 1): Kit {
     })
     .box([0.004, 0.012, 0.004], COLOR.terracotta, { at: [x, FLOOR + 0.006, z] })
 }
-
-/** A light that grows from nothing. */
-const glow = (at: Vec3, size: number, color: number = COLOR.lamplight): Object3D =>
-  moving(new Kit().ball(size, color, { finish: 'glow' }, 2), (part, t) => {
-    part.position.set(...at)
-    part.scale.setScalar(max(0.001, t))
-  })
 
 const DRAW: Record<StoryPlace, (values: Record<string, number>) => Kit | Object3D> = {
   'scene-stage'({ dagger = 0, actor = 0 }) {

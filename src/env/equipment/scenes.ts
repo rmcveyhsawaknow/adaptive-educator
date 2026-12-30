@@ -140,13 +140,18 @@ const FOR_SCENES = ['card', 'letter', 'word-card', ...Object.keys({ ...PLANTS, .
 /** On these, things stand. At the others, or with the person who is there. */
 const FLAT = ['world-quarter', 'scene-stair', 'scene-stage']
 const PEOPLE = [
+  'scene-bubble',
+  'scene-council',
   'scene-crab-help',
+  'scene-crowd',
   'scene-geese',
+  'scene-handshake',
   'scene-helper',
   'scene-nurse',
   'scene-social-worker',
   'scene-therapist',
   'scene-tortoise',
+  'scene-witness',
   'scene-writer',
 ]
 const whereIn = (id: string) =>
@@ -225,3 +230,61 @@ export type StoryPlace = keyof typeof STORY_PLACES
 
 /** For stories, plays and films, drawn in `story-models.ts`. */
 export const STORY_SCENES: Catalog = places(STORY_PLACES)
+
+const CASE_PLACES = {
+  'scene-weight': [
+    'balance',
+    ({ side = 1 } = {}) =>
+      `A balance with two pans. The heavier weight is on the ${side > 0 ? 'right' : 'left'}.`,
+  ],
+  'scene-basket': ['paper basket', 'A basket for waste paper.'],
+  'scene-bookshelf': ['bookshelf', 'A shelf full of books in many colors.'],
+  'scene-abacus': ['abacus', 'A frame with beads to count with.'],
+  'scene-gears': ['gears', 'Two gears. When one turns, it turns the other.'],
+  'scene-bubble': ['speech bubble', 'A person with a speech bubble.'],
+  'scene-milk-stand': ['milk stand', 'A stand with two cans of milk and a glass.'],
+  'scene-target': ['target', 'A round target, and an arrow for it.'],
+  'scene-footprints': ['footprints', 'Footprints in the sand.'],
+  'scene-megaphone': [
+    'megaphone',
+    ({ person = 0 } = {}) =>
+      person
+        ? 'Somebody with a megaphone shouts at another person.'
+        : 'Somebody speaks through a megaphone.',
+  ],
+  'scene-fence': ['fence with a gate', 'A white fence with a red gate.'],
+  'scene-council': ['council', 'Three people behind a long table.'],
+  'scene-shield': ['shield', 'A blue shield with golden bands.'],
+  'scene-torch': ['torch', 'A torch with a flame.'],
+  'scene-puzzle': ['puzzle', 'A puzzle with six pieces.'],
+  'scene-question': ['question mark', 'A large golden question mark.'],
+  'scene-kelp': ['kelp forest', 'Long brown seaweed. It grows up from the ground of the sea.'],
+  'scene-old-ship': ['old ship', 'An old wooden ship with two sails.'],
+  'scene-otter': ['sea otter', 'A sea otter. It swims on its back between kelp plants.'],
+  'scene-toolbox': ['toolbox', 'A red toolbox, and a hammer beside it.'],
+  'scene-crowd': ['crowd', 'Eighteen people who stand close together.'],
+  'scene-other-side': [
+    'other side of the river',
+    'One person on this side of a small river, and two people on the other side.',
+  ],
+  'scene-handshake': ['two people', 'Two people who hold out their hands to each other.'],
+  'scene-finish': ['finish line', 'A finish line with a black and white flag.'],
+  'scene-jar': ['jar', 'A large glass jar with very few marbles.'],
+  'scene-crossroad': ['fork in the road', 'A road that divides, with a signpost.'],
+  'scene-chain': ['strong chain', 'A chain. A heavy weight hangs from it.'],
+  'scene-rope': [
+    'rope',
+    ({ mend = 0 } = {}) => (mend ? 'A rope that was torn in two pieces.' : 'A rope between two posts.'),
+  ],
+  'scene-balloon': ['balloon', 'A red balloon with a basket, close to the ground beside a school.'],
+  'scene-witness': ['girl in a field', 'A girl who stands in a green field.'],
+  'scene-newspaper': ['newspaper', 'A newspaper with a picture and many lines.'],
+  'scene-hailstone': ['piece of hail', 'A piece of hail that is cut in half. It has layers like an onion.'],
+  'scene-school': ['school', 'A school with a red front and a small tower.'],
+  'scene-rain-cloud': ['rain cloud', 'A cloud above the roof of a house.'],
+  'scene-tap': ['tap', 'A water tap above a sink.'],
+} as const
+export type CasePlace = keyof typeof CASE_PLACES
+
+/** For evidence, arguments and reports, drawn in `case-models.ts`. */
+export const CASE_SCENES: Catalog = places(CASE_PLACES)

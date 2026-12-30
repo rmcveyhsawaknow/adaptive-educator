@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { ARRANGING, letterOf, numberOn, wordOf } from '../../src/env/equipment/arranging'
 import { buildBoard, isBoard, loadBoards } from '../../src/env/equipment/board-models'
 import { CARD_SCALE, layCards, ON_CHART } from '../../src/env/equipment/paper-models'
-import { MAP_SCENES, MORE_SCENES, SCENES, STORY_SCENES } from '../../src/env/equipment/scenes'
+import { CASE_SCENES, MAP_SCENES, MORE_SCENES, SCENES, STORY_SCENES } from '../../src/env/equipment/scenes'
 import { wordsOn } from '../../src/env/equipment/sign'
 import { CELL } from '../../src/env/equipment/town-models'
 import { stateOf } from '../../src/env/interaction/describe'
@@ -152,7 +152,13 @@ describe('their models', () => {
 
 describe('the scenes on the table', () => {
   it('have a model for every kind', async () => {
-    for (const equipment of Object.keys({ ...SCENES, ...MORE_SCENES, ...MAP_SCENES, ...STORY_SCENES })) {
+    for (const equipment of Object.keys({
+      ...SCENES,
+      ...MORE_SCENES,
+      ...MAP_SCENES,
+      ...STORY_SCENES,
+      ...CASE_SCENES,
+    })) {
       const world = createWorld({ materials: [one('it', equipment)] })
       await loadBoards(world)
       expect(buildBoard(world, 'it', equipment).object.name).toBe(equipment)
@@ -252,7 +258,7 @@ describe('the scenes on the table', () => {
   })
 
   it('are outlined at the base, and never around a part that grows', async () => {
-    const all = Object.keys({ ...SCENES, ...MORE_SCENES, ...MAP_SCENES, ...STORY_SCENES })
+    const all = Object.keys({ ...SCENES, ...MORE_SCENES, ...MAP_SCENES, ...STORY_SCENES, ...CASE_SCENES })
     await Promise.all(all.map((id) => loadBoards(createWorld({ materials: [one('scene', id)] }))))
     for (const id of all) {
       const world = createWorld({ materials: [one('scene', id)] })

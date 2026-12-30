@@ -1,5 +1,5 @@
 import { Group, type Object3D } from 'three'
-import { COLOR, Kit } from '../look'
+import { COLOR, Kit, type Vec3 } from '../look'
 import { FLOOR, moving } from './scene-kit'
 
 // Parts of scenes that several files with models need. `scene-models.ts` does without them, as it is near its budget.
@@ -20,3 +20,13 @@ export const hop = (kit: Kit, height = 0.02) =>
   moving(kit, (part, t) => part.position.setY(Math.abs(Math.sin(t * PI * 3)) * height))
 
 export const drawn = (scene: Kit | Object3D) => (scene instanceof Kit ? scene.build() : scene)
+
+/** Something that is not there at first. */
+export const grown = (kit: Kit, at: Vec3): Object3D =>
+  moving(kit, (part, t) => {
+    part.position.set(...at)
+    part.scale.setScalar(Math.max(0.001, t))
+  })
+/** A light that grows from nothing. */
+export const glow = (at: Vec3, size: number, color: number = COLOR.lamplight): Object3D =>
+  grown(new Kit().ball(size, color, { finish: 'glow' }, 2), at)

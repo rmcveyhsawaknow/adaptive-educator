@@ -934,7 +934,7 @@ describe('the lab of Read for meaning', () => {
       act('claim-two', 'place', line)
       expect(session.feedback).toMatchObject({
         kind: 'miss',
-        text: expect.stringMatching(/^Does the sentence on this chart back up its claim/),
+        text: expect.stringMatching(/^Does the sentence that you put here back up the claim/),
       })
       act(line, 'pick-up')
     }

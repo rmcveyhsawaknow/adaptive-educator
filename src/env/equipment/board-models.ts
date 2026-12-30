@@ -9,7 +9,7 @@ import { isMuseumPiece } from './museum-table'
 import { isTown } from './town'
 import { hex, plate } from './plate'
 import { isQuantum } from './quantum'
-import { MAP_SCENES, MORE_SCENES, SCENES, STORY_SCENES } from './scenes'
+import { CASE_SCENES, MAP_SCENES, MORE_SCENES, SCENES, STORY_SCENES } from './scenes'
 import { boardOf, layout, MOST_BLOCKS, PROGRAM, run, squaresOf, blocksOn, type BlockKind } from './program'
 
 // How the program board, its blocks and the network board look.
@@ -425,6 +425,7 @@ function buildNetwork(world: World, id: string): BoardModel {
 
 const inScenes = (equipment = '') => Object.hasOwn(SCENES, equipment)
 const inPlaces = (equipment = '') => Object.hasOwn(MORE_SCENES, equipment)
+const inCases = (equipment = '') => Object.hasOwn(CASE_SCENES, equipment)
 const inStories = (equipment = '') => Object.hasOwn(STORY_SCENES, equipment)
 const isMap = (equipment = '') => Object.hasOwn(MAP_SCENES, equipment)
 export const isBoard = (equipment = ''): boolean =>
@@ -437,6 +438,7 @@ export const isBoard = (equipment = ''): boolean =>
   inPlaces(equipment) ||
   isMap(equipment) ||
   inStories(equipment) ||
+  inCases(equipment) ||
   isTown(equipment)
 
 type Build = (world: World, id: string, equipment: string) => BoardModel
@@ -445,6 +447,7 @@ const MORE: { has: (equipment?: string) => boolean; load: () => Promise<Build>; 
   { has: isQuantum, load: async () => (await import('./quantum-models')).buildQuantum },
   { has: inScenes, load: async () => (await import('./scene-models')).buildScene },
   { has: isMap, load: async () => (await import('./map-models')).buildMap },
+  { has: inCases, load: async () => (await import('./case-models')).buildCase },
   { has: inStories, load: async () => (await import('./story-models')).buildStory },
   { has: inPlaces, load: async () => (await import('./place-models')).buildPlace },
   { has: isTown, load: async () => (await import('./town-models')).buildTown },
