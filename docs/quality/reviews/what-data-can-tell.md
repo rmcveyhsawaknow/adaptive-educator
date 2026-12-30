@@ -1,8 +1,8 @@
 # Review of What data can tell
 
 - Verdict: passed
-- Fingerprint: aebe42484e5766fb
-- Reviewed: 2026-12-29
+- Fingerprint: 47bfef3030a8a795
+- Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -43,3 +43,4 @@ The state evaluation found these after the first review.
 - 2026-12-29, [#1005](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1005), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). The change was read in full, with the points from [#986](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/986). The check has a floor for each skill, and there are new open questions with a sample answer. Every lab was played in code at all levels of help, with the steps in another order, with wrong cards and with earlier settings undone. The labs that changed, the lessons and the check were played in 3D and flat. One point can wait. In the lab, a card from a finished part can be moved to the wrong chart later, and the lab still ends.
 - 2026-12-29, [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1041](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1041) and [#1042](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1042). What changed: in the lab, the second test of the penguin of 208 mm has two charts of its own, “Now it is right” and “Still wrong”. The lab was played in code with wrong cards and in 3D and flat.
 - 2026-12-29, [#962](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/962), rechecked by the Quality team, not the author: in the lab that teaches a machine, cards that are placed have to stay in place. The lab was played in 3D and flat. Nothing else changed.
+- 2026-12-30, [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371), rechecked by the Quality team, not the author. In the lab `teach-a-machine`, the feedback now names the cards and charts of the test. The lab was played again in 3D and in flat view.
