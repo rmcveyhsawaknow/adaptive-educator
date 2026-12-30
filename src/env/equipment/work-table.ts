@@ -99,7 +99,7 @@ export function addWorkTable(
       TABLE.depth - 0.1,
     )
   let places = arrange()
-  while (places.includes(null) && scale > 0.3) {
+  while (places.includes(null) && scale > 0.2) {
     if (extra > 1.05) extra -= 0.1
     else [scale, extra] = [scale - 0.05, CARD_SCALE]
     places = arrange()

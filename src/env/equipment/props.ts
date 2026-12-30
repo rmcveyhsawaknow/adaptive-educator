@@ -2,7 +2,7 @@ import type { Catalog, Equipment } from './outfit'
 
 // Small models with a plate in front that the words of a lab stand on, and the places they are brought to. They do
 // what a card and a chart do, with something to see. No three.js here. `prop-models.ts` puts them together, and one
-// file for each group draws them: `props-work.ts`, `props-nature.ts` and `props-town.ts`.
+// file for each group draws them, such as `props-work.ts`.
 
 interface Group {
   things: readonly string[]
@@ -92,6 +92,107 @@ export const PROPS = {
     things: ['swing', 'pond', 'garden'],
     places: ['playground', 'meadow', 'fence', 'field', 'open-gate', 'shut-gate', 'notice'],
   },
+  build: {
+    things: [
+      'stud-wall',
+      'open-wall',
+      'wire',
+      'heating',
+      'paint',
+      'carpet',
+      'cabinet',
+      'drywall',
+      'sofa',
+      'food-trays',
+      'beam-bridge',
+      'rope-bridge',
+      'arch-bridge',
+      'truss-bridge',
+    ],
+    places: [
+      'inspector',
+      'permit',
+      'saw',
+      'computer',
+      'sensors',
+      'canal-gate',
+      'food-truck',
+      'gas-tank',
+      'stream',
+      'clock',
+      'road',
+      'coins',
+    ],
+  },
+  civic: {
+    things: [
+      'councillor',
+      'old-woman',
+      'baker',
+      'water-glass',
+      'old-pipe',
+      'river',
+      'opening-hours',
+      'crossing-guard',
+      'raised-crossing',
+      'high-bridge',
+    ],
+    places: ['mirror', 'ballot-box', 'bus-bench', 'lots', 'two-cups', 'form', 'factory', 'bank'],
+  },
+  study: {
+    things: [
+      'slug',
+      'lettuce',
+      'straw-bed',
+      'grow-lamp',
+      'measured-plants',
+      'seed-tray',
+      'seedling',
+      'snacks',
+      'records',
+      'walker',
+      'coin',
+      'adelie',
+      'gentoo',
+      'cold-fridge',
+      'lasers',
+      'circuit-board',
+      'lab-computer',
+      'blackboard',
+      'chip',
+      'cooling-worker',
+      'phone-repairer',
+      'web-writer',
+    ],
+    places: ['dial', 'ruler', 'cliff', 'robot', 'folder', 'flasks', 'vacuum', 'waves'],
+  },
+  trade: {
+    things: [
+      'old-phones',
+      'coats',
+      'foreign-money',
+      'bananas',
+      'potatoes',
+      'plumber',
+      'truck',
+      'cargo-ship',
+      'customs',
+      'crane',
+      'storm-ship',
+      'boxes',
+      'lamps',
+      'floor-scale',
+      'origin-box',
+      'invoice',
+      'nurse',
+      'electrician',
+      'solar-installer',
+      'small-town',
+      'trainees',
+      'hot-roof',
+    ],
+    places: ['price', 'tower', 'heart', 'six-seats'],
+  },
 } as const satisfies Record<string, Group>
 
 export type PropGroup = keyof typeof PROPS
@@ -115,20 +216,24 @@ export const isProp = (equipment = ''): boolean => ALL.includes(equipment)
 export const ON_PLACE = 6
 
 /** Things lie on these. At the others. */
-const FLAT = 'shelf go cart basket crate burnt dock meadow field notice'.split(' ')
+const FLAT = 'shelf go cart basket crate burnt dock meadow field notice form folder'.split(' ')
 const whereIn = (id: string) => (FLAT.includes(id.slice('place-'.length)) ? undefined : 'at')
-const BROUGHT = ['card', 'word-card', 'letter', ...ALL.filter(isPropThing)]
+export const PROP_THINGS: readonly string[] = ALL.filter(isPropThing)
+const BROUGHT = ['card', 'word-card', 'letter', ...PROP_THINGS]
 
 /**
  * What a person would see. `props-words.ts` fills this in. It is a download of its own, which `openWorld` starts when a
  * lab uses one of these: each room has the catalog, and all of the words in it would be too much.
  */
-export const PROP_ABOUT: Record<string, string> = {}
+export const PROP_ABOUT: Record<string, Equipment['about']> = {}
 
 export const PROP_TABLE: Catalog = Object.fromEntries(
   ALL.map((id): [string, Equipment] => {
     const name = id.slice(id.indexOf('-') + 1).replaceAll('-', ' ')
-    const about = () => PROP_ABOUT[id] ?? `${name}.`
+    const about: Equipment['about'] = (values) => {
+      const words = PROP_ABOUT[id] ?? `${name}.`
+      return typeof words === 'function' ? words(values) : words
+    }
     return [
       id,
       isPropThing(id)

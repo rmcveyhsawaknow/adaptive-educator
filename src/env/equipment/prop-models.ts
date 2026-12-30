@@ -101,7 +101,7 @@ const BASE = { width: 0.43, depth: 0.31, height: 0.014 }
 const SCENE = 0.77
 /** The middle of the scene, and of what is brought to it. */
 const BACK = -0.093
-const FRONT = 0.072
+const FRONT = 0.048
 
 /** Box “Pumps, 60 pounds each” says what stands in the quotation marks, because the box can be seen. */
 function wordsFor(world: World, id: string): string {
@@ -170,7 +170,7 @@ function place(world: World, id: string, { ground, draw, height, moves }: Place)
         seen = now
         goal = on.some(({ right }) => right) ? 1 : 0
         // Cards and things can be 1.3 times larger than the place they lie on: see CARD_SCALE.
-        const scale = on.length > 1 ? 1.65 / on.length : 1
+        const scale = Math.min(0.86, 1.65 / on.length)
         for (const [i, { slot, right }] of on.entries()) {
           // What a lab does not want here lies askew, a little higher, so that it does not cut into its neighbor.
           const isWrong = right === false
