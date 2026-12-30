@@ -45,11 +45,12 @@ const GLOW = { finish: 'glow' as const }
 
 export default build<'nature'>({
   things: {
-    'thing-thermometer': (p) =>
+    // The scale goes from -20 to 40 degrees.
+    'thing-thermometer': (p, { degrees = 20 }) =>
       p
         .post(0.35, 8, C.walnut)
         .box(2.4, 6.4, 0.5, C.paper, 0, 2, 0.5)
-        .post(0.35, 4.6, C.coral, 0, 3, 0.8)
+        .post(0.35, 1 + Math.min(1, Math.max(0, (degrees + 20) / 60)) * 4.4, C.coral, 0, 3, 0.8)
         .ball(0.7, C.coral, 0, 2.9, 0.9),
     'thing-drain': (p) =>
       p

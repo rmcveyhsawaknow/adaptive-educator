@@ -76,6 +76,26 @@ const round = (seconds: number) => Math.round(seconds * 10) / 10
 /** Properties that describe the result of one attempt, and not of work that grows. */
 const JUDGED = /^bead-|-score$|^(gems|number|goal-blocks)$/
 
+/** What stands on a thing, or else its whole name. */
+const labelOf = (name: string) => /[“"]([^”"]+)/.exec(name)?.[1] ?? name
+/** What kind of thing a place is: "corner" for the "Quiet corner “Wants to be safe”", "house" for the "Way to the house". */
+const kindOf = (name: string) => name.split(/[“":]/)[0]!.trim().split(' ').at(-1)!.toLowerCase()
+/** "Bring it to the lane or to the barrier", "Put it on the right chart". */
+const CHOICE = /\bor (to|on|in|into|leave)\b|\b(to|on|in) (the|its) right \p{L}/iu
+/** Whether the words send the learner to this place: "Put it in the safe", and not "Is it safe?" */
+const leadsTo = (instruction: string, place: string) => {
+  // A name can hold a period or a colon: "Mr. Ito, 2 hours".
+  const text = instruction.replaceAll(place, plain(place))
+  return [...text.matchAll(/\b(?:to|on|onto|in|into|at) ([^.?!:]+)/giu)].some(([, there = '']) =>
+    ` ${plain(there)} `.includes(` ${plain(place)} `),
+  )
+}
+const plain = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}-]+/gu, ' ')
+    .trim()
+
 export class ProcedureSession {
   readonly procedure: Procedure
   readonly #options: ProcedureOptions
@@ -263,7 +283,7 @@ export class ProcedureSession {
     const [world, step] = [this.#world, this.#stepInHand()]
     const next = this.#nextThing(step)
     if (next) world!.pointAt(next)
-    if (next || !world || !step?.find) return
+    if (next || !world || !step) return
     if (world.held !== null && this.#isSorting(step)) {
       const [place] = this.#checks!.units(step.to!)
       if (place) world.pointAt(world.thing(place).station)
@@ -272,6 +292,7 @@ export class ProcedureSession {
       this.#changed()
       return
     }
+    if (!step.find) return
     // It leads to the place, and the rest is the task. It says the same whatever the learner holds.
     const [unit] = this.#checks!.units(step.target)
     if (unit && this.#isToolSought(step)) {
@@ -300,19 +321,39 @@ export class ProcedureSession {
     return this.#openSteps().find((one) => material !== undefined && one.target === material) ?? this.step
   }
 
-  /** Things go to different places in this stage and the step does not say where, so the place is the answer. */
-  #isSorting({ find, to, instruction }: Step): boolean {
-    const { stage } = this
-    if (!find || !to || !stage || stage.ordered) return false
-    const others = stage.steps.flatMap((one) => (one.to && one.to !== to ? [one.to] : []))
-    const isNamed = (place: string) => this.#names(instruction, place)
-    return others.length > 0 && !(isNamed(to) && !others.some(isNamed))
+  /**
+   * Things go to different places in this stage and the step does not say where, so the place is the answer. The room
+   * sees this by itself, whether the step has `find` or not.
+   */
+  #isSorting(step: Step): boolean {
+    const { find, to, target } = step
+    const stage = this.procedure.stages.find(({ steps }) => steps.includes(step))
+    if (!to || !stage || stage.ordered) return false
+    const places = [...new Set(stage.steps.flatMap((one) => one.to ?? []))]
+    if (places.length < 2) return false
+    // What stands on the thing itself says nothing about the place.
+    const instruction = step.instruction.replaceAll(labelOf(this.#materialName(target)), '')
+    if (CHOICE.test(instruction)) return true
+    const kinds = places.map((place) => kindOf(this.#materialName(place)))
+    const isNamed = (place: string) => {
+      const name = this.#materialName(place)
+      const isOnly = kinds.filter((kind) => kind === kindOf(name)).length === 1
+      return (
+        // "What comes second?" asks for the thing that belongs at “Second”, and `find` says that it does.
+        ((find || labelOf(name) === name) && this.#names(instruction, place)) ||
+        leadsTo(instruction, labelOf(name)) ||
+        (isOnly && leadsTo(instruction, kindOf(name)))
+      )
+    }
+    return !isNamed(to) || places.some((place) => place !== to && isNamed(place))
   }
 
   #names(instruction: string, material: string): boolean {
-    const { name = material } = this.procedure.materials.find(({ id }) => id === material) ?? {}
-    const words = /[“"]([^”"]+)/.exec(name)?.[1] ?? name
-    return instruction.toLowerCase().includes(words.toLowerCase())
+    return instruction.toLowerCase().includes(labelOf(this.#materialName(material)).toLowerCase())
+  }
+
+  #materialName(material: string): string {
+    return this.procedure.materials.find(({ id }) => id === material)?.name ?? material
   }
 
   /**
@@ -337,19 +378,21 @@ export class ProcedureSession {
     if (!step || !this.#world) return
     const held = this.#world.held
     const has = (id: string) => held !== null && this.#checks!.material(held) === id
+    const isPlaceSought = this.#isSorting(step)
     // First the tool, then the place for it, as the learner would do it.
     const order = step.find
       ? [
           this.#isToolSought(step) ? undefined : step.with,
-          held && !(step.with && has(step.with)) && !this.#isSorting(step) ? step.to : undefined,
+          held && !(step.with && has(step.with)) && !isPlaceSought ? step.to : undefined,
         ]
       : [
           step.with,
           ['place', 'connect'].includes(step.action) ? step.target : undefined,
-          step.to,
-          step.target,
+          isPlaceSought ? undefined : step.to,
+          isPlaceSought ? undefined : step.target,
         ]
-    const next = order.find((id) => id && !has(id)) ?? (step.find ? undefined : step.target)
+    const next =
+      order.find((id) => id && !has(id)) ?? (step.find || isPlaceSought ? undefined : step.target)
     if (!next) return undefined
     const units = this.#checks!.units(next)
     return units.find((id) => this.#world!.placeOf(id).at === 'home') ?? units[0] ?? next
