@@ -1240,14 +1240,25 @@ describe('steps', () => {
     }
 
     it('points for the card in the hand, and not for the first one that is left', () => {
-      const { world, session } = sorting(false)
+      const { world, session } = sorting(
+        false,
+        false,
+        (target, to) => `Put the ${target} on the chart ${to}.`,
+      )
       world.perform('pick-up:dentist')
       session.showMe()
       expect(world.focus).toBe('fine')
     })
 
-    it('does not give the place away when that is what has to be found', () => {
-      const { world, session } = sorting(true)
+    it('shows what to pick up when the step names it', () => {
+      const { world, session } = sorting(false)
+      session.showMe()
+      expect(world.focus).toBe('trick')
+      expect(session.feedback).toBeUndefined()
+    })
+
+    it.each([true, false])('does not give the place away when that is the task (find: %s)', (find) => {
+      const { world, session } = sorting(find)
       world.perform('pick-up:dentist')
       session.showMe()
       expect(['fine', 'tricks']).not.toContain(world.focus)

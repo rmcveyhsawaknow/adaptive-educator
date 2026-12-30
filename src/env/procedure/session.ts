@@ -263,7 +263,7 @@ export class ProcedureSession {
     const [world, step] = [this.#world, this.#stepInHand()]
     const next = this.#nextThing(step)
     if (next) world!.pointAt(next)
-    if (next || !world || !step?.find) return
+    if (next || !world || !step) return
     if (world.held !== null && this.#isSorting(step)) {
       const [place] = this.#checks!.units(step.to!)
       if (place) world.pointAt(world.thing(place).station)
@@ -272,6 +272,7 @@ export class ProcedureSession {
       this.#changed()
       return
     }
+    if (!step.find) return
     // It leads to the place, and the rest is the task. It says the same whatever the learner holds.
     const [unit] = this.#checks!.units(step.target)
     if (unit && this.#isToolSought(step)) {
@@ -300,10 +301,13 @@ export class ProcedureSession {
     return this.#openSteps().find((one) => material !== undefined && one.target === material) ?? this.step
   }
 
-  /** Things go to different places in this stage and the step does not say where, so the place is the answer. */
-  #isSorting({ find, to, instruction }: Step): boolean {
+  /**
+   * Things go to different places in this stage and the step does not say where, so the place is the answer. The room
+   * sees this by itself, whether the step has `find` or not.
+   */
+  #isSorting({ to, instruction }: Step): boolean {
     const { stage } = this
-    if (!find || !to || !stage || stage.ordered) return false
+    if (!to || !stage || stage.ordered) return false
     const others = stage.steps.flatMap((one) => (one.to && one.to !== to ? [one.to] : []))
     const isNamed = (place: string) => this.#names(instruction, place)
     return others.length > 0 && !(isNamed(to) && !others.some(isNamed))
@@ -311,7 +315,9 @@ export class ProcedureSession {
 
   #names(instruction: string, material: string): boolean {
     const { name = material } = this.procedure.materials.find(({ id }) => id === material) ?? {}
-    const words = /[“"]([^”"]+)/.exec(name)?.[1] ?? name
+    const quoted = /[“"]([^”"]+)/.exec(name)?.[1]
+    // "Bring it to the house" names the "Way to the house".
+    const words = quoted ?? (/ to the (\S+)$/.exec(name)?.[1] || name)
     return instruction.toLowerCase().includes(words.toLowerCase())
   }
 
@@ -337,19 +343,21 @@ export class ProcedureSession {
     if (!step || !this.#world) return
     const held = this.#world.held
     const has = (id: string) => held !== null && this.#checks!.material(held) === id
+    const isPlaceSought = this.#isSorting(step)
     // First the tool, then the place for it, as the learner would do it.
     const order = step.find
       ? [
           this.#isToolSought(step) ? undefined : step.with,
-          held && !(step.with && has(step.with)) && !this.#isSorting(step) ? step.to : undefined,
+          held && !(step.with && has(step.with)) && !isPlaceSought ? step.to : undefined,
         ]
       : [
           step.with,
           ['place', 'connect'].includes(step.action) ? step.target : undefined,
-          step.to,
-          step.target,
+          isPlaceSought ? undefined : step.to,
+          isPlaceSought ? undefined : step.target,
         ]
-    const next = order.find((id) => id && !has(id)) ?? (step.find ? undefined : step.target)
+    const next =
+      order.find((id) => id && !has(id)) ?? (step.find || isPlaceSought ? undefined : step.target)
     if (!next) return undefined
     const units = this.#checks!.units(next)
     return units.find((id) => this.#world!.placeOf(id).at === 'home') ?? units[0] ?? next
