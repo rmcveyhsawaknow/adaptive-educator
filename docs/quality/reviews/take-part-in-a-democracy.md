@@ -1,8 +1,8 @@
 # Review of Take part in a democracy
 
 - Verdict: passed
-- Fingerprint: d1a8bb23b7b5318c
-- Reviewed: 2026-12-29
+- Fingerprint: f391e8902790414d
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -29,3 +29,7 @@ Nothing had to be corrected in the first review. The point that can wait is in t
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No teacher of civics has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2026-12-30, the corrections of [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371). The story of the two canals was told in the wrong order. It now says that the Canadian canal was dug as an answer to the American plan. Its two new sources were opened, and they support it. A question on ways to vote has a better right answer. The two changed lessons were played again in 3D and in flat view.
