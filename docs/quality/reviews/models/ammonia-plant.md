@@ -1,8 +1,8 @@
 # Review of the study model Ammonia plant
 
 - Verdict: passed
-- Fingerprint: cdd5124bcf02b7a8
-- Reviewed: 2026-12-29
+- Fingerprint: 222fe9a4dd04c3a4
+- Reviewed: 2026-12-30
 - Reviewer: a separate agent in the session https://claude.ai/code/session_012bX6k5ba99t3r6ZWYpyay8. Not the maker
 
 ## Points
@@ -41,3 +41,5 @@
 - The percents are close to published values as the reviewer remembers them. No cited source gives a table.
 
 ## Later changes
+
+- 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. The readings are now shares by weight, 54 to 30% and 30 to 54%, and there are 5 to 9 batches a day. They are rounded to a straight line, and `simplifies` says that they are by weight and that tables usually count molecules. 27 of 100 molecules are 42.5% of the weight, as it says. No shape, part or step has changed. The model was used again in the lesson, the lab and the task, in 3D and in flat view.
