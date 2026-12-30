@@ -1,10 +1,10 @@
 # Review of Shape metal
 
 - Verdict: passed
-- Fingerprint: d9194a23cab65216
-- Reviewed: 2026-12-29
+- Fingerprint: 5ebfee1705fced05
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1111#issuecomment-8193799877
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1111#issuecomment-8217660820
 
 ## Points
 
@@ -22,7 +22,9 @@
 
 ## Found and fixed
 
-Nothing had to be corrected. The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1111#issuecomment-8194897068).
+Nothing had to be corrected in the first review. The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1111#issuecomment-8194897068).
+
+The state evaluation ([#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340)) found more, and the author corrected it in [#1347](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1347). The lab passed a burned plate, and nothing said that ear protection belongs at the grinder. The lab, the test and its tasks were played again. Ryan McVey signed off the two new sentences. The verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1111#issuecomment-8217679309).
 
 ## Not checked
 

@@ -1,10 +1,10 @@
 # Review of Under the car: steer, roll and read the codes
 
 - Verdict: passed
-- Fingerprint: 2a9974296cf282e0
+- Fingerprint: b4724491e5db58d9
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1112#issuecomment-8193802024
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1112#issuecomment-8217661112
 
 ## Points
 
@@ -24,7 +24,9 @@
 
 Nothing had to be corrected in the first review. The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1112#issuecomment-8195581184).
 
-The checks took the wrong steps of the large model, one too low. The first review missed it ([#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340)). The author corrected it in [#1347](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1347). The lab, the test and the tasks [were played again](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1112#issuecomment-8214733076). No safety sentence changed, so the sign-off still covers the course.
+The checks took the wrong steps of the large model, one too low. The first review missed it ([#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340)). The author corrected it in [#1347](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1347). The lab, the test and the tasks [were played again](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1112#issuecomment-8214733076). No safety sentence changed there.
+
+The state evaluation ([#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371)) found more, and the author corrected it in [#1383](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1383). In the test, a disc below its limit could go on the hub after the last look. The tasks were played again. Ryan McVey signed off the two changed sentences. The verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1112#issuecomment-8217679611).
 
 ## Not checked
 
