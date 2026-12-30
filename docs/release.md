@@ -8,6 +8,7 @@ The app is a static site served by GitHub Pages at https://rmcveyhsawaknow.githu
 2. On a feature branch, set each course that `npm run check:reviews` lists as `reviewed` to `published`. Then run `npm run content:lint` and, after a build, `npm run check:hosts`. Both look only at published courses, so they can find something new here. A course that the lint stops goes back to `draft`. Merge the branch into `develop`.
 3. Open a pull request from `develop` to `main`. CI runs again, and once more after each merge into `develop`. The owner merges it when every check is green.
 4. Merging into `main` starts **Test and release GitHub Pages**. It tests and builds, replaces the generated `gh-pages` branch with the build, asks GitHub for a Pages build and then checks that the public `revision.txt` matches the released commit.
+5. **Update the community board** then closes the issues of the courses that are now public, so the board shows them as Done.
 
 Pull requests and `develop` never publish.
 
