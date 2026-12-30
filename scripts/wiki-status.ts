@@ -38,8 +38,8 @@ export interface Status {
   openRequests: number
 }
 
-/** Issues whose title is not the title of the course. */
-const ISSUE_OF: Record<string, number> = {
+/** Issues whose title is not the title of the course. The status page of the wiki lists a course that is missing here. */
+export const ISSUE_OF: Record<string, number> = {
   fractions: 48,
   'read-for-meaning': 49,
   'find-your-way': 52,
@@ -48,6 +48,52 @@ const ISSUE_OF: Record<string, number> = {
   'wire-a-light': 55,
   'facts-from-texts': 217,
   'follow-and-explain': 220,
+  'acids-and-equilibrium': 591,
+  'american-voices': 1090,
+  'ask-check-argue': 1256,
+  'balance-and-control-in-the-body': 602,
+  'beginnings-to-reconstruction': 1099,
+  'below-the-surface': 1007,
+  'boxes-jobs-and-prices': 1057,
+  'build-and-ask-a-database': 1182,
+  'build-it-together': 1060,
+  'earths-energy-balance': 605,
+  'evidence-in-numbers': 637,
+  'genes-and-biotechnology': 601,
+  'how-long-what-time': 230,
+  'industry-to-today': 1100,
+  'inside-the-cell-factory': 600,
+  'linked-qubits': 682,
+  'look-closer-at-facts': 944,
+  'look-closer-at-stories': 943,
+  'look-listen-and-choose': 1062,
+  'maintenance-step-by-step': 714,
+  'measure-and-report': 633,
+  'move-people-safely': 725,
+  'my-first-pages': 903,
+  'noise-and-repair': 686,
+  'paths-into-care': 728,
+  'pumped-storage-station': 672,
+  'quantum-algorithms': 684,
+  'read-and-share-records': 727,
+  'read-it-together': 902,
+  'read-like-an-investigator': 1008,
+  'read-short-words': 225,
+  'read-the-rocks': 604,
+  'run-a-job': 716,
+  'shape-metal': 1111,
+  'shapes-sorting-lengths': 1207,
+  'software-engineering': 667,
+  starlight: 606,
+  statics: 647,
+  'stop-the-infection': 724,
+  'systems-engineering': 669,
+  'take-part': 1056,
+  'the-analytical-lab': 594,
+  'three-industry-cases': 688,
+  'what-makes-a-place': 1058,
+  'work-with-large-numbers': 942,
+  'write-it-so-it-works': 1009,
 }
 /** It shows authors and tests what a course looks like. It is not one of the courses. */
 const SAMPLE = 'sample-fractions'
