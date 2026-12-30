@@ -144,7 +144,7 @@ function layRow(world: World, row: string, check: ProcedureStep['check']) {
   if (!('property' in check) || !('value' in check)) return
   const { property, value } = check
   const fits = world.things.filter(({ equipment = '' }) =>
-    /^(letter-tile|tone-bar|word-card|beat-block|event-card|picture-.+|museum-.+|art-.+)$/.test(equipment),
+    /^(letter-tile|tone-bar|word-card|beat-block|event-card|picture-.+|toy-.+|museum-.+|art-.+)$/.test(equipment),
   )
   const wanted =
     property === 'pieces'

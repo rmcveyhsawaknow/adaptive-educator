@@ -1,8 +1,8 @@
 # Review of Read like an investigator
 
 - Verdict: passed
-- Fingerprint: 8f70a8d3f88c832d
-- Reviewed: 2026-12-29
+- Fingerprint: de9f2d2823d72b9b
+- Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -36,4 +36,4 @@ Nothing had to be fixed before release. Three points can wait:
 
 ## Later changes
 
-None.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `the-alder-falls-file`, cards go to scenes such as an old town, a milk stand and a target. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest'
 import { ARRANGING, letterOf, numberOn, wordOf } from '../../src/env/equipment/arranging'
 import { buildBoard, isBoard, loadBoards } from '../../src/env/equipment/board-models'
 import { CARD_SCALE, layCards, ON_CHART } from '../../src/env/equipment/paper-models'
-import { MAP_SCENES, MORE_SCENES, SCENES, STORY_SCENES } from '../../src/env/equipment/scenes'
+import { CASE_SCENES, MAP_SCENES, MORE_SCENES, SCENES, STORY_SCENES } from '../../src/env/equipment/scenes'
+import { printedWords } from '../../src/env/equipment/row-models'
 import { wordsOn } from '../../src/env/equipment/sign'
 import { CELL } from '../../src/env/equipment/town-models'
 import { stateOf } from '../../src/env/interaction/describe'
@@ -86,6 +87,36 @@ describe('a row', () => {
     const cards = createWorld({ materials: [one('row', 'row'), one('i', 'word-card', undefined, 2, 'I')] })
     expect(put(cards, 'row', 'i', 'i-2').at(-1)!.message).toContain('It reads: I I.')
     expect(wordOf({ name: 'word “Sam” 2' })).toBe('Sam')
+    // An end mark is read as it is printed, without a space before it.
+    const asks = createWorld({
+      materials: [
+        one('row', 'row'),
+        ...['Where are you', '?'].map((word, i) => one(`q${i}`, 'word-card', undefined, 1, word)),
+      ],
+    })
+    expect(put(asks, 'row', 'q0', 'q1').at(-1)!.message).toContain('It reads: Where are you?')
+  })
+
+  it('is right from the check of the learner until something in it changes', () => {
+    const world = createWorld({ materials: [one('row', 'row', { train: 1 }), ...letters('cat')] })
+    put(world, 'row', 'c', 'a', 't')
+    expect(world.isRight('row')).toBe(false)
+    world.markRight('row')
+    expect(world.isRight('row')).toBe(true)
+    world.set('t', 'position', 1)
+    expect(world.isRight('row')).toBe(false)
+    world.set('t', 'position', 3)
+    expect(world.isRight('row')).toBe(true)
+  })
+
+  it('is printed with its marks close to the words, and with what a block has no room for', () => {
+    expect(printedWords(['Words “Come in”', 'Comma “,”', 'Word “Omar”', 'Exclamation point “!”'])).toBe(
+      'Come in, Omar!',
+    )
+    expect(printedWords(['Block “The”', 'Block “dog”', 'Block “.”'])).toBe('The dog.')
+    expect(
+      printedWords(['Report “How …?”: How does hail grow?', 'Report “Then …”: more drops hit the ice.']),
+    ).toBe('How does hail grow? Then more drops hit the ice.')
   })
 
   it('takes letters and numbers from the values of a lab', () => {
@@ -152,7 +183,13 @@ describe('their models', () => {
 
 describe('the scenes on the table', () => {
   it('have a model for every kind', async () => {
-    for (const equipment of Object.keys({ ...SCENES, ...MORE_SCENES, ...MAP_SCENES, ...STORY_SCENES })) {
+    for (const equipment of Object.keys({
+      ...SCENES,
+      ...MORE_SCENES,
+      ...MAP_SCENES,
+      ...STORY_SCENES,
+      ...CASE_SCENES,
+    })) {
       const world = createWorld({ materials: [one('it', equipment)] })
       await loadBoards(world)
       expect(buildBoard(world, 'it', equipment).object.name).toBe(equipment)
@@ -252,7 +289,7 @@ describe('the scenes on the table', () => {
   })
 
   it('are outlined at the base, and never around a part that grows', async () => {
-    const all = Object.keys({ ...SCENES, ...MORE_SCENES, ...MAP_SCENES, ...STORY_SCENES })
+    const all = Object.keys({ ...SCENES, ...MORE_SCENES, ...MAP_SCENES, ...STORY_SCENES, ...CASE_SCENES })
     await Promise.all(all.map((id) => loadBoards(createWorld({ materials: [one('scene', id)] }))))
     for (const id of all) {
       const world = createWorld({ materials: [one('scene', id)] })

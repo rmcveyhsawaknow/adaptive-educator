@@ -2,7 +2,7 @@
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "evidence-chart",
   "minutes": 16,
-  "title": "Build an evidence chart",
+  "title": "Find what backs up a claim",
   "summary": "Find the main idea of a text, then sort its sentences under the claims that they back up.",
   "place": {
     "bay": "desk"
@@ -14,24 +14,24 @@
     "ela.informational.text-structure"
   ],
   "difficulty": 0.5,
-  "goal": "Here is the text about otters again. The cards come from it. Put the main idea on its chart. Each of the two claims has two sentences that back it up. Put them on the chart of their claim. Two idea cards and two sentences are left over.\n\n**The text**\n\nAlong the coast of California, giant seaweed called kelp grows like a forest under water. Small spiny animals called sea urchins eat kelp. Sea otters eat sea urchins.\n\nFor many years, people hunted sea otters for their fur. By 1911 only 13 small groups were left in the whole North Pacific.\n\nWhere otters are missing, hungry urchins can eat a kelp forest until almost nothing is left. Where otters live, the urchins stay hidden and wait for food to drift by. As a result, the kelp can grow.\n\nCalifornia has protected sea otters since 1913. Today about 3,000 live along its coast. Before the hunting there were probably about 17,000.",
+  "goal": "Here is the text about otters again. The cards come from it. Bring the main idea to the sea otter. The old ship and the kelp forest stand for two claims, which you can read on their signs. Each claim has two sentences that back it up. Bring them to the ship or to the kelp. Two idea cards and two sentences are left over.\n\n**The text**\n\nAlong the coast of California, giant seaweed called kelp grows like a forest under water. Small spiny animals called sea urchins eat kelp. Sea otters eat sea urchins.\n\nFor many years, people hunted sea otters for their fur. By 1911 only 13 small groups were left in the whole North Pacific.\n\nWhere otters are missing, hungry urchins can eat a kelp forest until almost nothing is left. Where otters live, the urchins stay hidden and wait for food to drift by. As a result, the kelp can grow.\n\nCalifornia has protected sea otters since 1913. Today about 3,000 live along its coast. Before the hunting there were probably about 17,000.",
   "materials": [
     {
       "id": "main-idea-chart",
-      "name": "Main idea of the text about otters",
-      "equipment": "chart",
+      "name": "Sea otter “Main idea of the text about otters”",
+      "equipment": "scene-otter",
       "only": true
     },
     {
       "id": "claim-one",
-      "name": "Claim 1: By 1911, people had brought sea otters close to dying out.",
-      "equipment": "chart",
+      "name": "Old ship “Claim 1: By 1911, people had brought sea otters close to dying out.”",
+      "equipment": "scene-old-ship",
       "only": true
     },
     {
       "id": "claim-two",
-      "name": "Claim 2: Kelp forests do better where otters live.",
-      "equipment": "chart",
+      "name": "Kelp forest “Claim 2: Kelp forests do better where otters live.”",
+      "equipment": "scene-kelp",
       "only": true
     },
     {
@@ -88,7 +88,7 @@
       "steps": [
         {
           "id": "place-idea",
-          "instruction": "Read the three idea cards. Put the one with the main idea on the main idea chart.",
+          "instruction": "Read the three idea cards. Bring the one with the main idea to the sea otter.",
           "action": "place",
           "target": "idea-chain",
           "to": "main-idea-chart",
@@ -111,7 +111,7 @@
       "steps": [
         {
           "id": "place-hunted",
-          "instruction": "Find a sentence that tells what people did. Put it on claim 1.",
+          "instruction": "Find a sentence that tells what people did. Bring it to the old ship, claim 1.",
           "action": "place",
           "target": "line-hunted",
           "to": "claim-one",
@@ -122,12 +122,12 @@
             "max": 1
           },
           "hint": "Look for something that people did to the otters.",
-          "feedback": "Does the sentence on this chart back up its claim? If it does not, take it off, and read the claim again. Claim 1 is about what people did in the past.",
+          "feedback": "Does the sentence that you put here back up the claim? If it does not, take it off, and read the claim again. Claim 1 is about what people did in the past.",
           "find": true
         },
         {
           "id": "place-few",
-          "instruction": "Find a sentence that tells how bad it was. Put it on claim 1.",
+          "instruction": "Find a sentence that tells how bad it was. Bring it to the old ship, claim 1.",
           "action": "place",
           "target": "line-few",
           "to": "claim-one",
@@ -138,12 +138,12 @@
             "max": 1
           },
           "hint": "Look for a number from the time of the hunting.",
-          "feedback": "Does the sentence on this chart back up its claim? If it does not, take it off, and read the claim again. Claim 1 is about how few otters were left.",
+          "feedback": "Does the sentence that you put here back up the claim? If it does not, take it off, and read the claim again. Claim 1 is about how few otters were left.",
           "find": true
         },
         {
           "id": "place-missing",
-          "instruction": "Find a sentence about places without otters. Put it on claim 2.",
+          "instruction": "Find a sentence about places without otters. Bring it to the kelp forest, claim 2.",
           "action": "place",
           "target": "line-missing",
           "to": "claim-two",
@@ -154,12 +154,12 @@
             "max": 1
           },
           "hint": "What happens to the kelp there?",
-          "feedback": "Does the sentence on this chart back up its claim? If it does not, take it off, and read the claim again. Claim 2 is about the kelp, with otters and without them.",
+          "feedback": "Does the sentence that you put here back up the claim? If it does not, take it off, and read the claim again. Claim 2 is about the kelp, with otters and without them.",
           "find": true
         },
         {
           "id": "place-hidden",
-          "instruction": "Find a sentence about places with otters. Put it on claim 2.",
+          "instruction": "Find a sentence about places with otters. Bring it to the kelp forest, claim 2.",
           "action": "place",
           "target": "line-hidden",
           "to": "claim-two",
@@ -170,7 +170,7 @@
             "max": 1
           },
           "hint": "What do the urchins do there?",
-          "feedback": "Does the sentence on this chart back up its claim? If it does not, take it off, and read the claim again. Claim 2 is about the kelp, with otters and without them.",
+          "feedback": "Does the sentence that you put here back up the claim? If it does not, take it off, and read the claim again. Claim 2 is about the kelp, with otters and without them.",
           "find": true
         }
       ]
