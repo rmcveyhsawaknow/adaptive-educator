@@ -1,3 +1,4 @@
+import { TOYS } from './toys'
 import type { Catalog, Equipment } from './outfit'
 
 // Small scenes on the work table that things are brought to, and the things for them. They do what a chart and its
@@ -136,7 +137,12 @@ const things = (words: Words): Catalog =>
     Object.entries(words).map(([id, [name, about]]) => [id, { name, about, movable: true }]),
   )
 /** What a scene takes. */
-const FOR_SCENES = ['card', 'letter', 'word-card', ...Object.keys({ ...PLANTS, ...ON_MAPS, ...OBJECTS })]
+const FOR_SCENES = [
+  'card',
+  'letter',
+  'word-card',
+  ...Object.keys({ ...PLANTS, ...ON_MAPS, ...OBJECTS, ...TOYS }),
+]
 /** On these, things stand. At the others, or with the person who is there. */
 const FLAT = ['world-quarter', 'scene-stair', 'scene-stage']
 const PEOPLE = [
@@ -283,6 +289,10 @@ const CASE_PLACES = {
   'scene-school': ['school', 'A school with a red front and a small tower.'],
   'scene-rain-cloud': ['rain cloud', 'A cloud above the roof of a house.'],
   'scene-tap': ['tap', 'A water tap above a sink.'],
+  'scene-telescope': ['telescope', 'A telescope that points at the night sky.'],
+  'scene-ribbon': ['ribbon', ({ long = 0 } = {}) => (long ? 'A long red ribbon.' : 'A short blue ribbon.')],
+  'scene-sun': ['sun', 'A bright sun over a meadow.'],
+  'scene-ball': ['ball', 'A large ball with a blue and a yellow stripe.'],
 } as const
 export type CasePlace = keyof typeof CASE_PLACES
 

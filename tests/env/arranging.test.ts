@@ -4,6 +4,7 @@ import { ARRANGING, letterOf, numberOn, wordOf } from '../../src/env/equipment/a
 import { buildBoard, isBoard, loadBoards } from '../../src/env/equipment/board-models'
 import { CARD_SCALE, layCards, ON_CHART } from '../../src/env/equipment/paper-models'
 import { CASE_SCENES, MAP_SCENES, MORE_SCENES, SCENES, STORY_SCENES } from '../../src/env/equipment/scenes'
+import { printedWords } from '../../src/env/equipment/row-models'
 import { wordsOn } from '../../src/env/equipment/sign'
 import { CELL } from '../../src/env/equipment/town-models'
 import { stateOf } from '../../src/env/interaction/describe'
@@ -86,6 +87,28 @@ describe('a row', () => {
     const cards = createWorld({ materials: [one('row', 'row'), one('i', 'word-card', undefined, 2, 'I')] })
     expect(put(cards, 'row', 'i', 'i-2').at(-1)!.message).toContain('It reads: I I.')
     expect(wordOf({ name: 'word “Sam” 2' })).toBe('Sam')
+  })
+
+  it('is right from the check of the learner until something in it changes', () => {
+    const world = createWorld({ materials: [one('row', 'row', { train: 1 }), ...letters('cat')] })
+    put(world, 'row', 'c', 'a', 't')
+    expect(world.isRight('row')).toBe(false)
+    world.markRight('row')
+    expect(world.isRight('row')).toBe(true)
+    world.set('t', 'position', 1)
+    expect(world.isRight('row')).toBe(false)
+    world.set('t', 'position', 3)
+    expect(world.isRight('row')).toBe(true)
+  })
+
+  it('is printed with its marks close to the words, and with what a block has no room for', () => {
+    expect(printedWords(['Words “Come in”', 'Comma “,”', 'Word “Omar”', 'Exclamation point “!”'])).toBe(
+      'Come in, Omar!',
+    )
+    expect(printedWords(['Block “The”', 'Block “dog”', 'Block “.”'])).toBe('The dog.')
+    expect(
+      printedWords(['Report “How …?”: How does hail grow?', 'Report “Then …”: more drops hit the ice.']),
+    ).toBe('How does hail grow? Then more drops hit the ice.')
   })
 
   it('takes letters and numbers from the values of a lab', () => {

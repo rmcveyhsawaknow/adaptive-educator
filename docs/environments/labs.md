@@ -164,10 +164,12 @@ A lab with only cards and charts gives the learner little to do and to see, so g
 | `scene-rope`, `scene-torch`, `scene-fence`, `scene-finish`                                                                                                              | A break, courage, a limit, and an ending. `"values": { "mend": 1 }` is a torn rope that can be mended                                                                                                  |
 | `scene-bookshelf`, `scene-newspaper`, `scene-toolbox`                                                                                                                   | Sources, news and tools                                                                                                                                                                                |
 | `scene-kelp`, `scene-otter`, `scene-old-ship`, `scene-milk-stand`, `scene-balloon`, `scene-witness`, `scene-hailstone`, `scene-school`, `scene-rain-cloud`, `scene-tap` | Places and things that texts for reading are about                                                                                                                                                     |
+| `scene-telescope`, `scene-ribbon`, `scene-sun`, `scene-ball`                                                                                                            | The night sky, long and short, and two things whose names begin with a sound. `"values": { "long": 1 }` for the long ribbon                                                                            |
 | `scene-microphone`, `thing-photo`, `thing-recorder`, `thing-poster`                                                                                                     | A radio studio, and what could be used there                                                                                                                                                           |
 
 ![Letters at three buildings, and the steps of a law on four stairs](reference/work-table/scenes.webp)
 
+- `tests/content/hands-on.test.ts` refuses a lab that has only cards, charts, trays and racks.
 - Keep numbers and sentences on cards. Turn what can be picked up in real life into a thing.
 - A sign should not give the answer away. The land for a biome shows its ground, and the learner brings what lives there.
 - The description of a thing is what a learner in flat view has instead of the picture. Facts that the task needs belong in the instruction too.
@@ -175,6 +177,14 @@ A lab with only cards and charts gives the learner little to do and to see, so g
 - A scene reacts to what a `place` step wants there: a train comes in, dominoes fall, or a small lamp lights up. A plant in the wrong place falls over, other things lean, and a card lies askew. This needs nothing in the lab file. Words about right and wrong still belong in `feedback`, for learners in flat view.
 - Things are packed on the table in the order of `materials`, row after row. The four quarters of the world lie as on a map when three markers come after each pair.
 - Say in the goal what a building or a scene stands for, when it stands for more than itself.
+
+### Words, letters and toys in a row
+
+A `row` with `"values": { "train": 1 }` is a toy train. Each thing on it gets a wagon, and the engine puffs when the learner checks a row that is right. With `"values": { "press": 1 }` it is a printing press, which prints the words of a right row on its sheet. Both do what the plain rack does, and checks read `order`, `spells` and `pieces` in the same way.
+
+- Use a train for parts that couple, such as letters, parts of words and the steps of a story. Use a press for sentences and texts.
+- `"values": { "block": 1 }` makes a `word-card` a wooden block. The press prints more than the block shows when the name goes on after a colon, as in: Report “First …”: strong wind carries raindrops up.
+- `toy-bed`, `toy-bee`, `toy-bell`, `toy-bird`, `toy-box`, `toy-bus`, `toy-cloud`, `toy-cup`, `toy-duck`, `toy-key`, `toy-leaf`, `toy-pig`, `toy-rain`, `toy-seed`, `toy-snake`, `toy-snow`, `toy-sock`, `toy-sprout`, `toy-sun`, `toy-tree` and `toy-umbrella` are small toys for learners who cannot read yet. They go on trains, scenes and trays, as picture cards do.
 
 ### For counting, measuring and algebra
 

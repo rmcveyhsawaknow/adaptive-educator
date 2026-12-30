@@ -2,13 +2,14 @@ import { Group, Object3D, type Vector3 } from 'three'
 import type { World } from '../interaction/world'
 import { line, text } from '../lab/drawing'
 import { COLOR, Kit } from '../look'
-import { ARRANGING, letterOf, numberOn, wordOf } from './arranging'
+import { ARRANGING, isLarge, letterOf, numberOn, wordOf } from './arranging'
 import type { BoardModel } from './board-models'
 import { artOf, formOf } from './museum-table'
 import { IN_ROW } from './order'
 import { drawPicture } from './picture-models'
 import { pictureOf } from './pictures'
 import { plate } from './plate'
+import { LONG, press, train } from './row-models'
 import { nameFor, sign } from './sign'
 import { writing } from './writing'
 
@@ -135,14 +136,37 @@ function piece(world: World, id: string, equipment: string): Group {
   if (equipment === 'beat-block') return beatBlock(wordOf(thing), values)
   const word = wordOf(thing)
   const width = wordWidth(word)
-  return card([width, WORD.height, 0.006], COLOR.oak, 256, (context, scale) =>
-    writing(context, word, [width - 0.018, WORD.height - 0.012], scale, 0.03),
+  return card(
+    [width, WORD.height, values?.block ? 0.026 : 0.006],
+    values?.block ? COLOR.sandstone : COLOR.oak,
+    256,
+    (context, scale) => writing(context, word, [width - 0.018, WORD.height - 0.012], scale, 0.03),
   )
 }
 
 /** Things stand side by side, as wide as they are, in the order the learner gave them. */
 function row(world: World, id: string): BoardModel {
   const slots = Array.from({ length: IN_ROW }, () => new Object3D())
+  const { values } = world.thing(id)
+  if (values?.train || values?.press) {
+    const model = (values.train ? train : press)(world, id, slots, (y, z) =>
+      flow(world, id, slots, LONG - 0.04, [y, z]),
+    )
+    let larger = 1
+    return {
+      ...model,
+      settle: amongOthers(world, id, slots),
+      fit: (now) => (larger = now),
+      update(frame) {
+        model.update(frame)
+        for (const { id: one } of world.things) {
+          const at = world.placeOf(one)
+          if (at.at === 'on' && at.id === id)
+            slots[at.slot]!.scale.setScalar(isLarge(world.thing(one)) ? 1 / larger : 1)
+        }
+      },
+    }
+  }
   const kit = new Kit()
     .box([ROW.width, 0.01, ROW.depth], COLOR.walnut, { at: [0, 0.005, 0] })
     .box([ROW.width, 0.018, 0.012], COLOR.oak, { at: [0, 0.009, ROW.depth / 2] })
@@ -173,19 +197,21 @@ export function flow(
   slots: Object3D[],
   room: number,
   [y, z]: [number, number],
-): () => { id: string; slot: number }[] {
+): () => { id: string; slot: number; width: number }[] {
   let seen = ''
   return () => {
     const on = world.things
       .flatMap((thing) => {
         const at = world.placeOf(thing.id)
-        return at.at === 'on' && at.id === id ? [{ id: thing.id, slot: at.slot }] : []
+        return at.at === 'on' && at.id === id
+          ? [{ id: thing.id, slot: at.slot, width: widthOf(world, thing.id) }]
+          : []
       })
       .sort((a, b) => Number(world.value(a.id, 'position')) - Number(world.value(b.id, 'position')))
     const now = on.map((one) => `${one.id}:${one.slot}`).join()
     if (now === seen) return on
     seen = now
-    const widths = on.map((one) => widthOf(world, one.id) + GAP)
+    const widths = on.map(({ width }) => width + GAP)
     // Many wide things overlap a little.
     const total = widths.reduce((sum, width) => sum + width, 0)
     const last = widths.at(-1) ?? 0

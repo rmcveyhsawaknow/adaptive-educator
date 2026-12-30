@@ -725,6 +725,86 @@ const DRAW: Record<CasePlace, (values: Record<string, number>) => Kit | Object3D
       }),
     )
   },
+  'scene-telescope'() {
+    const kit = base(0x26304a)
+    for (const [i, [x, z]] of [
+      [-0.2, -0.13],
+      [-0.09, -0.15],
+      [0.03, -0.12],
+      [0.2, -0.15],
+      [0.12, -0.05],
+    ].entries())
+      kit.ball(0.004 + (i % 2) * 0.002, COLOR.lamplight, { at: [x!, FLOOR + 0.004, z!], finish: 'glow' })
+    for (const angle of [0, 2.1, 4.2])
+      kit.cylinder(
+        0.004,
+        0.08,
+        COLOR.oak,
+        {
+          at: [cos(angle) * 0.022, FLOOR + 0.036, BACK + sin(angle) * 0.022],
+          turn: [-sin(angle) * 0.5, 0, cos(angle) * 0.5],
+        },
+        6,
+      )
+    return withParts(
+      kit,
+      moving(
+        new Kit()
+          .cylinder(0.015, 0.09, COLOR.paper, { at: [0.02, 0, 0], turn: SIDE }, 14)
+          .cylinder(0.02, 0.05, COLOR.brass, { at: [0.08, 0, 0], turn: SIDE }, 14)
+          .cylinder(0.01, 0.03, COLOR.iron, { at: [-0.038, 0, 0], turn: SIDE }, 10),
+        (part, t) => {
+          part.position.set(0, FLOOR + 0.082, BACK)
+          part.rotation.z = 0.15 + t * 0.4
+        },
+      ),
+    )
+  },
+  'scene-ribbon'({ long = 0 }) {
+    const color = long ? COLOR.coral : COLOR.denim
+    const wide = long ? 0.46 : 0.09
+    const from = long ? -0.23 : -0.045
+    return withParts(
+      base(COLOR.cream),
+      moving(new Kit().box([1, 0.003, 0.036], color, { at: [0.5, 0, 0] }), (part, t) => {
+        part.position.set(from, FLOOR + 0.002, BACK)
+        part.scale.x = wide * (0.9 + t * 0.1)
+      }),
+      moving(new Kit().cylinder(0.016, 0.037, color, { turn: UP }, 14), (part, t) => {
+        part.position.set(from + wide * (0.9 + t * 0.1), FLOOR + 0.016, BACK)
+        part.rotation.z = -t * PI * 2
+      }),
+    )
+  },
+  'scene-sun'() {
+    const rays = new Kit().cylinder(0.034, 0.008, COLOR.brass, { turn: UP, finish: 'glow' }, 20)
+    for (let i = 0; i < 10; i++) {
+      const angle = (i / 10) * PI * 2
+      rays.box([0.024, 0.007, 0.006], COLOR.brass, {
+        at: [cos(angle) * 0.053, sin(angle) * 0.053, 0],
+        turn: [0, 0, angle],
+        finish: 'glow',
+      })
+    }
+    return withParts(
+      base(GRASS),
+      moving(rays, (part, t) => {
+        part.position.set(0, FLOOR + 0.07, BACK)
+        part.rotation.set(-0.5, 0, t * 1.9)
+      }),
+    )
+  },
+  'scene-ball': () =>
+    withParts(
+      base(COLOR.sandstone),
+      moving(
+        new Kit()
+          .ball(0.05, COLOR.paper, {}, 3)
+          .ring(0.0475, 0.0055, COLOR.denim, { turn: [0.5, 1, 0] })
+          .ring(0.0475, 0.0055, COLOR.brass, { turn: [0.5, -0.7, 0] }),
+        (part, t) => part.position.set(0, FLOOR + 0.05 + Math.abs(sin(t * PI * 3)) * (1 - t) * 0.08, BACK),
+      ),
+    ),
   'scene-tap'() {
     const kit = base(COLOR.sky)
       .box([0.16, 0.13, 0.008], COLOR.paper, { at: [0, FLOOR + 0.065, BACK - 0.05] })

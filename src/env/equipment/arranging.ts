@@ -4,6 +4,7 @@ import { tidyList } from './numbers'
 import { arrange, IN_ROW, PLACES } from './order'
 import type { Catalog, Equipment } from './outfit'
 import { PICTURE_CARDS, PICTURES } from './pictures'
+import { TOYS } from './toys'
 
 // Pictures, letters and words that a learner sorts or puts in a row. No three.js here. `arranging-models.ts` draws them.
 
@@ -18,6 +19,10 @@ export const letterOf = (values: Equipment | Record<string, number> = {}): strin
 /** What a word card says: what its name has in quotation marks, or else the whole name, as the lab wrote it. */
 export const wordOf = ({ name, label = name }: Pick<Thing, 'name' | 'label'>): string =>
   /["“]([^"”]+)["”]/.exec(label)?.[1] ?? label
+
+/** What a learner reads or looks at before it is put somewhere. It is larger on the table, as far as there is room. */
+export const isLarge = ({ equipment = '', values }: Pick<Thing, 'equipment' | 'values'>): boolean =>
+  values?.block === 1 || /^(card$|letter$|thing-|toy-|map-)/.test(equipment)
 
 /** What stands for a letter, and what stands for a word. */
 const LETTERS = ['letter-tile', 'tone-bar']
@@ -40,7 +45,12 @@ export const ARRANGING: Catalog = {
     about: (values) =>
       `A small wooden tile with the ${values?.capital ? 'capital ' : ''}letter ${letterOf(values)}.`,
   }),
-  'word-card': movable({ name: 'word card', about: 'A white card with a word on it.' }),
+  ...Object.fromEntries(Object.entries(TOYS).map(([id, toy]) => [id, movable(toy)])),
+  'word-card': movable({
+    name: 'word card',
+    about: (values) =>
+      values?.block ? 'A wooden block with a word on it.' : 'A white card with a word on it.',
+  }),
   'beat-block': movable({
     name: 'beat block',
     about: ({ beats = 1, sounds = 1 } = {}) =>
@@ -53,8 +63,13 @@ export const ARRANGING: Catalog = {
   }),
   row: {
     name: 'row',
-    about: `A long wooden rack. What is put on it stands in a row, from left to right. It has room for ${IN_ROW}.`,
-    holds: { action: 'place', only: [...PIECES, ...LETTERS, ...WORDS], capacity: IN_ROW },
+    about: (values) =>
+      `${values?.train ? 'A toy train on its track. What is put on it gets a wagon of its own' : values?.press ? 'A printing press with a roller and a sheet of paper. What is put in it lies side by side' : 'A long wooden rack. What is put on it stands in a row'}, from left to right. It has room for ${IN_ROW}.`,
+    holds: {
+      action: 'place',
+      only: [...PIECES, ...Object.keys(TOYS), ...LETTERS, ...WORDS],
+      capacity: IN_ROW,
+    },
   },
   'number-card': {
     name: 'number card',
