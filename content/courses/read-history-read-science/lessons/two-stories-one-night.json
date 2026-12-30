@@ -5,7 +5,7 @@
   "summary": "Weigh accounts that clash, and say what the evidence allows.",
   "skills": ["ela.informational.accounts-that-clash"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 14,
   "steps": [
     {
       "id": "recall",
@@ -95,11 +95,11 @@
       "title": "As much as you can say",
       "problem": "Write one sentence on the question “Did Preston give the order to fire?” that says as much as the evidence allows, and no more.",
       "work": [
-        "For an order: some witnesses, and the town’s report, which passes on what others said.",
-        "Against it: Preston himself, who had a reason to say so. And Prince, who was not on trial.",
-        "A court found him not guilty."
+        "For an order: some witnesses swore that they had heard it. The town’s report only passes on what others said.",
+        "Against it: Preston himself, who had a reason to say so, and Prince, who heard none. He was not on trial, but neither were those who heard an order. So that does not decide it.",
+        "What fits only one side? Preston and Prince both say that people in the street shouted “fire.” So a witness could hear the word without an order."
       ],
-      "answer": "“Most likely, Preston gave no order, since a witness who was not on trial heard none. But some people swore that they had heard one, and the shout ‘fire’ from the crowd may explain this.” The sentence says how sure I am, and what I do with the evidence on the other side.",
+      "answer": "“Probably, Preston gave no order, because the shouts of ‘fire’ from the crowd can explain what some witnesses heard. But some of them swore that it was he, so it is not certain.” The sentence says how sure I am, gives a reason that does not fit both sides, and keeps the evidence on the other side.",
       "sources": ["nps-trial", "fo-defense", "fo-crown", "dh-preston", "rug-narrative"]
     },
     {
@@ -302,6 +302,48 @@
           "difficulty": 2.45
         }
       ]
+    },
+    {
+      "id": "starting-point",
+      "type": "text",
+      "title": "Test the starting point",
+      "body": "Sometimes no second witness helps, because the weak spot is in the *reasoning*. An argument has a starting point, a sentence that all the rest stands on. Often it is a claim about *all* cases. To **weaken** the argument, look for evidence against that sentence, such as one case that does not fit. Evidence that only repeats what everybody already accepts changes nothing."
+    },
+    {
+      "id": "try-premise",
+      "type": "check",
+      "title": "What would weaken it?",
+      "item": {
+        "id": "premise-weaken",
+        "type": "choice",
+        "skills": ["ela.informational.accounts-that-clash"],
+        "prompt": "“Ships only sink in storms. The *Marie* sank. So there was a storm.” (A made-up report, 1850.) What would *weaken* this argument most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a painting that shows the *Marie* before she sank",
+            "feedback": "Does it say why ships sink?"
+          },
+          {
+            "id": "b",
+            "text": "a second report that the *Marie* sank",
+            "feedback": "Everybody accepts that already."
+          },
+          {
+            "id": "c",
+            "text": "a list of ships that sank in calm water"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which sentence is about *all* ships?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The argument stands on “only in storms.” Ships that sank in calm water show that this is not true, so the *Marie* may have sunk without a storm.",
+        "difficulty": 2.0
+      }
     },
     {
       "id": "own-words",
