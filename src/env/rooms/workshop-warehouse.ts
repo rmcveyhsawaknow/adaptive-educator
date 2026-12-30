@@ -129,9 +129,13 @@ function warehouseCorner(): Bay {
     .box([0.43, 0.37, 0.02], COLOR.daylight, { at: [width / 2 + 0.31, 1.15, edge + 0.014] })
     .box([0.43, 0.06, 0.02], COLOR.concrete, { at: [width / 2 + 0.31, 0.995, edge + 0.016] })
   const lines = new Kit()
-  for (const z of [-0.31, 0.31]) lines.box([5, 0.008, 0.05], SAFETY.caution, { at: [0, 0.004, z] })
-  lines.box([5, 0.004, 0.57], 0x8f8f88, { at: [0, 0.002, 0] })
-  const [fence, board] = [placed(barrier(new Kit()), [0.37, 0, -2.02]), new Kit()]
+  for (const z of [-0.31, 0.31]) lines.box([3.1, 0.008, 0.05], SAFETY.caution, { at: [-0.95, 0.004, z] })
+  lines.box([3.1, 0.004, 0.57], 0x8f8f88, { at: [-0.95, 0.002, 0] })
+  // The packing area at its end
+  lines
+    .box([1.44, 0.005, 0.72], COLOR.denim, { at: [1.385, 0.0025, 0] })
+    .box([1.36, 0.006, 0.64], 0x9fb0bf, { at: [1.385, 0.003, 0] })
+  const [fence, board] = [placed(barrier(new Kit()), [0.39, 0, -2.02]), new Kit()]
   fence.rotation.y = PI / 2
   const leaning = placed(dockPlate(board), [right + 0.38, 0.17, edge + 0.1])
   leaning.rotation.x = PI / 2 - 0.2
@@ -155,8 +159,8 @@ function warehouseCorner(): Bay {
       'rack-bottom': rackLevel(DECKS['rack-bottom']),
       'rack-middle': rackLevel(DECKS['rack-middle']),
       'rack-top': rackLevel(DECKS['rack-top']),
-      pallet: placed(pallet(new Kit()), [-0.5, 0, -1.45]),
-      'pallet-jack': placed(jack(new Kit()), [0.12, 0, -1.3]),
+      pallet: placed(pallet(new Kit()), [-0.6, 0, -1.45]),
+      'pallet-jack': placed(jack(new Kit()), [0, 0, -1.3]),
       walkway: placed(lines, [0.1, 0, -0.6]),
       barrier: fence,
       'loading-dock': placed(dock, [dockX, 0, 0]),
@@ -175,7 +179,7 @@ function warehouseCorner(): Bay {
         [0.14, -0.12],
       ].map(([x, z]) => ({ at: [x!, 0.077, z!] as Vec3 })),
       'pallet-jack': [{ at: [0, 0, -0.27] }],
-      walkway: [1.2, 0.5, -0.2].map((x) => ({ at: [x, 0.008, 0] as Vec3 })),
+      walkway: [1.05, 1.72].map((x) => ({ at: [x, 0.008, 0] as Vec3 })),
       'loading-dock': Array.from({ length: 4 }, () => ({ at: [0, 0, trailer - 0.3] as Vec3 })),
     },
     bench: { at: [-0.3, SIZE.benchHeight, -2.25], width: 0.86, depth: 0.5 },
@@ -253,6 +257,7 @@ export const WAREHOUSE_VIEWS: Partial<Record<EquipmentId, View>> = {
           .box([1, 0.045, 0.012], COLOR.daylight, { at: [0, y, s * 0.5] })
           .box([0.012, 0.045, 1], COLOR.daylight, { at: [s * 0.5, y, 0] })
     const film = loose(wrap.build())
+    film.scale.set(0.5, 1, 0.45)
     object.add(film)
     return () => {
       const places = parts().flatMap(({ slot }) => slots[slot]?.position ?? [])

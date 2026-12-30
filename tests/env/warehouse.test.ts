@@ -68,13 +68,65 @@ describe('the pallet', () => {
     put(world, 'heavy', 'pallet')
     expect(world.value('pallet', 'weight')).toBe(100)
     lift(world)
-    expect(world.perform('receive:rack-bottom').message).toContain('loose')
+    expect(world.value('pallet-jack', 'forks')).toBe('down')
     world.perform('put-back:pallet-jack')
     choose(world, 'pallet', 'wrapped.yes')
     expect(world.perform('pick-up:heavy').done).toBe(false)
     expect(put(world, 'light', 'pallet').done).toBe(false)
-    expect(put(world, 'pallet-jack', 'rack-bottom').done).toBe(true)
+    lift(world)
+    expect(world.perform('receive:rack-bottom').done).toBe(true)
     expect(world.value('rack-bottom', 'load')).toBe(100)
+    // A raised pallet does not set off with loose cartons either.
+    choose(world, 'pallet', 'wrapped.no')
+    expect(world.perform('pick-up:pallet-jack').message).toContain('loose')
+  })
+
+  it('never goes back to a place that it has left', () => {
+    const world = warehouse()
+    choose(world, 'loading-dock', 'blocks.set')
+    put(world, 'dock-plate', 'loading-dock')
+    lift(world)
+    world.perform('receive:loading-dock')
+    expect(world.noteOf('loading-dock')).toContain(
+      'in the trailer stands the pallet, still on raised forks',
+    )
+    expect(world.perform('pick-up:pallet-jack').done).toBe(true)
+    expect(world.perform('put-back:pallet-jack').message).toContain('The pallet came along')
+    choose(world, 'pallet-jack', 'forks.down')
+    world.perform('pick-up:pallet-jack')
+    world.perform('put-back:pallet-jack')
+    expect(world.placeOf('pallet').at).toBe('home')
+    expect(world.value('loading-dock', 'arrived')).toBe('nothing')
+  })
+
+  it('in the rack counts as the rack, for what is put on it', () => {
+    const world = warehouse()
+    lift(world)
+    world.perform('receive:rack-bottom')
+    choose(world, 'pallet-jack', 'forks.down')
+    world.perform('pick-up:pallet-jack')
+    world.perform('use:pallet')
+    expect(world.value('rack-bottom', 'load')).toBe(40)
+    world.perform('put-back:pallet-jack')
+    expect(put(world, 'heavy', 'pallet')).toMatchObject({ done: false, unsafe: true })
+    put(world, 'barrier', 'pallet-rack')
+    expect(put(world, 'light', 'pallet').message).toContain('closed off by the barrier')
+  })
+
+  it('has one jack at a time, and a jack has one pallet', () => {
+    const world = warehouse(
+      material('pallet'),
+      material('other', 'pallet'),
+      material('pallet-jack'),
+      material('second', 'pallet-jack'),
+    )
+    world.perform('pick-up:second')
+    world.perform('use:pallet')
+    expect(world.perform('use:other').done).toBe(false)
+    choose(world, 'second', 'forks.up')
+    world.perform('put-back:second')
+    world.perform('pick-up:pallet-jack')
+    expect(world.perform('use:pallet').done).toBe(false)
   })
 })
 
@@ -124,6 +176,9 @@ describe('the loading dock', () => {
     expect(put(world, 'pallet-jack', 'loading-dock').done).toBe(true)
     expect(world.perform('pick-up:dock-plate').message).toContain('still in the trailer')
     choose(world, 'pallet-jack', 'forks.down')
+    put(world, 'barrier', 'loading-dock')
+    expect(world.perform('pick-up:pallet-jack').message).toContain('closed off')
+    world.perform('pick-up:barrier')
     world.perform('pick-up:pallet-jack')
     world.perform('put-back:pallet-jack')
     expect(dock('arrived')).toBe('safe')

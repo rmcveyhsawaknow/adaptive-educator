@@ -1214,6 +1214,43 @@ describe('steps', () => {
       world.set('strings', 'length', 30)
       expect(check()).toBe('Look at the length of strings.')
     })
+
+    it('offers Check for a setting that was changed before the step in the heading is done', () => {
+      const materials: Procedure['materials'] = [
+        { id: 'strings', name: 'String box', equipment: 'string-box', quantity: 1 },
+      ]
+      const world = science({ materials })
+      const steps: Step[] = [
+        {
+          id: 'look',
+          instruction: 'Look at it.',
+          action: 'inspect',
+          target: 'strings',
+          check: { type: 'done' },
+        },
+        {
+          id: 'pull',
+          instruction: 'Set the pull.',
+          action: 'set',
+          target: 'strings',
+          check: { type: 'equals', property: 'pull', value: 9 },
+          feedback: 'Look at the pull.',
+        },
+      ]
+      const stages = [{ id: 'a', title: 'A', ordered: false, steps }]
+      const { session } = start({ ...WELD, materials, hazards: [], stages }, world)
+      expect(session.needsCheck).toBe(false)
+      world.set('strings', 'pull', 5)
+      expect(session.needsCheck).toBe(true)
+      session.check()
+      expect(session.feedback?.text).toBe('Look at the pull.')
+      world.set('strings', 'pull', 9)
+      session.check()
+      expect(session.isDone('pull')).toBe(true)
+      expect(session.needsCheck).toBe(false)
+      world.perform('inspect:strings')
+      expect(session.result).toBeDefined()
+    })
   })
 
   describe('asked where something goes, in a stage without an order', () => {

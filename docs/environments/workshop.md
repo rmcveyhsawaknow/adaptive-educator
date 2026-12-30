@@ -544,13 +544,14 @@ A lab that runs here has `"bay": "warehouse-corner"`. Everything is drawn at abo
 | `carton` | `place` it on the pallet, on a level of the rack or on the walkway. `values`: `weight` in pounds, 25 unless set. Its label tells the weight | `weight` |
 | `rack-bottom`, `rack-middle`, `rack-top` | Hold cartons: two, three and three. A pallet fits only into `rack-bottom`. `values`: `limit` in pounds for the load sign, 400 unless set | `load`, `over-limit`, and `arrived` |
 | `pallet-rack` | `place` the `barrier` at it. `values` of `"bent-post": 1` bend a front post | `most-weight`, which is `bottom`, `middle`, `top`, `even` or `nowhere`, `over-limit` for any level, `closed-off` |
-| `walkway` | `cleared` **`no`** or `yes`. What is placed on it goes to its end | `arrived` |
+| `walkway` | `cleared` **`no`** or `yes`. What is placed on it goes to the packing area at its end, with room for two | `arrived` |
 | `loading-dock` | `blocks` **`away`** or `set`, `door` **`open`** or `closed`. Holds the `dock-plate`, the `barrier` and one pallet. `values` of `"no-trailer": 1` leave the place behind the door empty | `ready` for loading, `closed-off` by the door or the barrier, `can-leave`, `arrived` |
 | `barrier`, `dock-plate` | `place` them | |
 
-- `arrived` is `nothing`, `still-raised` while the forks are up, or `safe`.
+- `arrived` tells about a pallet: `nothing`, `still-raised` while the forks are up, or `safe`. On the walkway, a carton counts too.
 - A pallet moves only like this: push the forks below it, raise them, bring the jack to its place, let the forks down, and pick up the jack again. The pallet stays there. A jack that is put back with its forks down leaves the pallet where it was.
-- The room refuses what cannot go well, and says why: a jack that moves with loose cartons, a carton over 50 lb that is carried to the rack, a way that is blocked, a trailer without blocks or without the plate, and every load at a bent post or behind the barrier. It allows too much weight on a level and heavy things at the top, because judging that is the task. The note then says so.
+- The room refuses what cannot go well, and says why: raising a pallet with loose cartons, a carton over 50 lb that is carried to the rack, the trailer or the packing area, a way that is blocked, a trailer without blocks or without the plate, and every load at a bent post or behind the barrier. It allows too much weight on a level and heavy things at the top, because judging that is the task. The note then says so.
+- A lab has room for one pallet and one jack. Give it more cartons instead.
 - The bent post is told by the picture and by `inspect`, and by the refusal when a learner loads the rack anyway.
 - Taking the dock apart goes in one order: the plate, the door, the blocks. Give each of them a step.
 - Check `blocks` and `door` in steps of their own, and `ready` or `can-leave` with `given` or `inspect`.
