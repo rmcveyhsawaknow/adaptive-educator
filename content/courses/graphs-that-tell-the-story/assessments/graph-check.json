@@ -318,7 +318,7 @@
       "id": "check-plan",
       "type": "choice",
       "skills": ["math.data.graph-stories"],
-      "prompt": "“How many more visitors came on Sunday than on Monday and Tuesday together?” What do you do **first**?",
+      "prompt": "“How many more visitors came on Sunday than on Monday and Tuesday together?” Which plan leads to the right number?",
       "image": {
         "src": "media/visitors.svg",
         "alt": "Bar graph of visitors. Lines from 0 to 100 in twenties. Monday at 20, Tuesday between 40 and 60, Friday between 60 and 80, Sunday at 100."
@@ -326,32 +326,32 @@
       "options": [
         {
           "id": "a",
-          "text": "Take Monday away from Sunday",
-          "feedback": "What does the word “together” belong to?"
+          "text": "Take Monday away from Sunday. Then stop.",
+          "feedback": "That compares Sunday with Monday only. Where is Tuesday?"
         },
         {
           "id": "b",
-          "text": "Add all four days",
-          "feedback": "Does the question ask about Friday?"
+          "text": "Add Sunday, Monday, and Tuesday.",
+          "feedback": "That counts everyone. Does it compare?"
         },
         {
           "id": "c",
-          "text": "Add Monday and Tuesday"
+          "text": "Add Monday and Tuesday. Then take the sum away from Sunday."
         },
         {
           "id": "d",
-          "text": "Find the longest bar",
-          "feedback": "Does that alone tell you how many more?"
+          "text": "Take Monday away from Tuesday. Then take the rest away from Sunday.",
+          "feedback": "The question puts Monday and Tuesday together. Does this plan do that?"
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "What do you have to know before you can compare?",
+          "text": "What does the word “together” belong to?",
           "cost": 0.25
         }
       ],
-      "explanation": "You need Monday and Tuesday together before you can compare them with Sunday.",
+      "explanation": "Monday and Tuesday count together, so add them, and compare the sum with Sunday. Another plan works, too: take Monday away from Sunday, and then take Tuesday away as well.",
       "difficulty": -1.3
     },
     {
