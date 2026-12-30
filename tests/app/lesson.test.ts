@@ -61,7 +61,8 @@ describe('a lesson', () => {
     session.takeHint()
     wait(6)
     session.respond(pick('c'))
-    expect(session.tryAnswer({ readAloud: true })).toEqual({ score: 0, settled: true })
+    session.markReadAloud()
+    expect(session.tryAnswer()).toEqual({ score: 0, settled: true })
     session.respond(pick('a'))
     expect(session.tryAnswer()).toBeUndefined()
     expect(events.slice(1)).toMatchObject([

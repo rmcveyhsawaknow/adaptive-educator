@@ -98,6 +98,11 @@ export class Coach<I extends CoachItem = CoachItem> {
     return this.#behavior.modality
   }
 
+  /** Whether to offer to read a question about these skills aloud. */
+  offersReading(skills: readonly string[]): boolean {
+    return this.#mastery.offersReading(skills)
+  }
+
   /**
    * The difficulty that gives the wanted chance of success now, for an item that can be guessed with chance
    * `guess`. At least one of the skills must be in the graph.
