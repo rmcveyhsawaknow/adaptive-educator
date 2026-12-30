@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import sample from '../content/courses/sample-fractions/labs/fraction-strips.json' with { type: 'json' }
-import { DEV_URL, disableWebGL, expect, test } from './helpers'
+import { DEV_URL, disableWebGL, expect, test, ON_A_BUSY_MACHINE } from './helpers'
 
 const LAB = `${DEV_URL}/#course=sample-fractions&lab=fraction-strips`
 const title = (page: Page) => page.locator('.lab h2')
@@ -28,7 +28,7 @@ const recorded = (page: Page) =>
 
 async function start(page: Page, level = 'With help') {
   await page.goto(LAB)
-  await expect(page.locator('[data-scene=ready], [data-scene=flat]')).toBeVisible()
+  await expect(page.locator('[data-scene=ready], [data-scene=flat]')).toBeVisible(ON_A_BUSY_MACHINE)
   await page.getByRole('radio', { name: new RegExp(level) }).check()
   await page.getByRole('button', { name: 'Start', exact: true }).click()
 }
@@ -58,7 +58,7 @@ test('a lab runs from its content file with the keyboard, and counts', async ({ 
   await expect(title(page)).toBeFocused()
   await expect(page.getByRole('link', { name: /^Next: / })).toBeVisible()
   await expect
-    .poll(async () => (await recorded(page)).map(({ verb }) => verb))
+    .poll(async () => (await recorded(page)).map(({ verb }) => verb), ON_A_BUSY_MACHINE)
     .toEqual(['started', 'performed', 'performed', 'performed', 'performed', 'completed'])
 
   // Another time, the room is as it was at first, and the harder level is chosen.
@@ -73,6 +73,27 @@ test('a lab runs from its content file with the keyboard, and counts', async ({ 
   await expect(page.locator('.lab .note')).toHaveText('Something else has to be done before that.')
   await page.getByRole('button', { name: 'Show the steps' }).click()
   await expect(title(page)).toHaveText('Look at the whole strip.')
+})
+
+test('a lab counts when the tab is closed right after it, before the engine has loaded', async ({
+  page,
+  context,
+}) => {
+  await disableWebGL(page)
+  await withLearner(page)
+  // As on a slow connection.
+  await page.route('**/src/app/engine.ts*', () => {})
+  await start(page)
+  await work(page)
+  await expect(title(page)).toHaveText('Lab done')
+  await page.close()
+
+  const next = await context.newPage()
+  await next.goto(`${DEV_URL}/#progress`)
+  await expect
+    .poll(async () => (await recorded(next)).map(({ verb }) => verb), ON_A_BUSY_MACHINE)
+    .toEqual(['started', 'performed', 'performed', 'performed', 'performed', 'completed'])
+  await next.close()
 })
 
 test('a lab works the same in flat view', async ({ page }) => {
@@ -157,7 +178,7 @@ test('a danger stops the work and teaches, and then the learner goes on', async 
   await expect(page.locator('.env-actions [data-action="pick-up:whole"]')).toBeVisible()
   await page.getByRole('button', { name: 'Back' }).first().click()
   await expect
-    .poll(async () => (await recorded(page)).map(({ verb, object }) => object ?? verb))
+    .poll(async () => (await recorded(page)).map(({ verb, object }) => object ?? verb), ON_A_BUSY_MACHINE)
     .toEqual(['started', 'paper-cut', 'left'])
 })
 

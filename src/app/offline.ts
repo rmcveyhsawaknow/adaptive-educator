@@ -15,9 +15,15 @@ const scope = () => new URL('./', document.baseURI).href.replace(/[?#].*$/, '')
 /** The portable edition is on the device already. */
 export const isPortable = import.meta.env.MODE === 'portable'
 
+/**
+ * The next release, for testing before it is published (docs/release.md). It shares its address with the live site,
+ * so it keeps its own progress. Nothing of it stays on the device, so a tester always sees the newest one.
+ */
+export const isPreview = import.meta.env.MODE === 'preview'
+
 /** Browsers allow it on https and localhost only. The development server has no list of files. */
 export const canWorkOffline = () =>
-  import.meta.env.PROD && !isPortable && 'serviceWorker' in navigator && 'caches' in window
+  import.meta.env.PROD && !isPortable && !isPreview && 'serviceWorker' in navigator && 'caches' in window
 
 /** The portable edition as one file, which only the published site has. Undefined elsewhere and offline. */
 export async function portableDownload(): Promise<{ href: string; bytes: number } | undefined> {

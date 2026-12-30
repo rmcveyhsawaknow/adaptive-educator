@@ -41,4 +41,4 @@ view.pause() // while a screen without a scene is open, then view.resume()
 
 `browser/flat-view.spec.ts` completes a task in flat view with the keyboard, switches in the middle of one, and tests each reason above. It also runs the automatic WCAG 2.2 AA checks.
 
-Those checks do not replace a person using a screen reader. The pass with NVDA or VoiceOver on one lesson, one lab and one assessment is still to do in issue #42, once those exist.
+Those checks do not replace a person using a screen reader. The pass with NVDA or VoiceOver on one lesson, one lab and one assessment is still to do in issue #1466.

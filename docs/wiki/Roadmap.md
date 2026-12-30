@@ -1,27 +1,31 @@
 This page gives the direction and the order. The [status page](Status) shows progress, and the [issues](https://github.com/rmcveyhsawaknow/adaptive-educator/issues) are the source of truth for the work. There are no promised dates. The [community board](Community-board) sorts the same work for learners, parents, educators, employers and funders.
 
-_Order last checked on December 28, 2026._
+_Order last checked on December 30, 2026._
+
+The planned courses are written: about 300 are [live](https://rmcveyhsawaknow.github.io/adaptive-educator/), each reviewed, and the courses for kindergarten to grade 12 and the trades are compared with state standards.
 
 ## Now
 
-- **Finish the planned courses** for kindergarten to grade 12 and the trades. The courses for grades K-2 are not written yet ([#500](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/500)). New courses about a physical thing come with a 3D study model that can be cut open.
-- **Improve the first release**, which is [live as a preview](https://rmcveyhsawaknow.github.io/adaptive-educator/) with the courses that passed their review: accessibility, performance, content review and playtests ([#79](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/79)).
+- **Finish the open work** on the app, the 3D rooms and the models, such as steadier tests, clearer course pages and a warehouse corner for logistics ([#1279](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1279)).
+- **Correct the courses.** One list holds every open point that the state evaluation found ([#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465)).
+- **Publish the last finished courses** once their safety sentences are approved ([#233](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/233), [#235](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/235), [#619](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/619)).
 
 ## Next
 
-1. **Bring the earlier courses up to the same level.** Each one is read again and gets a study model where it has a physical subject ([#498](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/498)). Then it is played from start to end ([#499](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/499)).
-2. **Evaluate every course against the standards and tests of each US state**, then publish a report and an insights page in the app ([#344](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/344)).
+These are proposals in order of what the evaluation found. Each starts with a small trial.
 
-3. **Go beyond grade 12.** Courses for college and career in the sciences, in energy, pharma, ecology and economics, in engineering and in quantum computing, planned from public data on where people are needed ([research](https://github.com/rmcveyhsawaknow/adaptive-educator/blob/develop/docs/research/fields-and-workforce.md)). A new page shows fields of study and industries with the learner's progress and the present and future need ([#562](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/562)).
-
-The **first public release, v0.1**, publishes the app to GitHub Pages ([#72](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/72)). It waits for the release checks and the owner's approval, not for the state evaluation.
+1. **Labs where a choice has consequences**, so that doing the lab teaches something that reading cannot.
+2. **Questions like the real tests**: typed answers, several right answers and explaining.
+3. **Deeper cover of the standards**, first by extending courses that cover a standard only in part ([#344](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/344)).
+4. **The same evaluation for the courses after high school.**
+5. **Tests with real people and real devices** ([#1466](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1466)).
 
 ## Later
 
 - Courses and fields that people [request](Request-a-course-or-study-field)
 - More languages and curricula outside the US ([#64](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/64))
 - Checks by real teachers, academics and tradespeople ([#359](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/359))
-- A realistic human body as a study model, if research shows it can be done well ([#493](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/493))
+- A review of the human body models by someone who works with anatomy, so that courses can use them ([#1141](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1141))
 
 ## Milestones
 
