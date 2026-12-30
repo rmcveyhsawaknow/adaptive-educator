@@ -122,3 +122,63 @@ it('Maps that show why reads the length of the thread without a detour', async (
   does('read')
   expect(session.result?.passed).toBe(true)
 })
+
+// What the second evaluation found (#1371).
+it.each([
+  ['via', 'pin-a', 'none'],
+  ['from', 'pin-b', 'orleans'],
+  ['to', 'pin-b', 'lowell'],
+] as const)(
+  'Maps that show why does not end with a wrong thread after an early look: %s',
+  async (property, wrong, right) => {
+    for (const guidance of ['guided', 'independent'] as const) {
+      const { session, steps, does, choose } = await start(
+        'maps-that-show-why',
+        'a-town-and-the-world',
+        guidance,
+      )
+      const first = steps.map(({ id }) => id).filter((id) => !['from', 'to', 'read'].includes(id))
+      does(...first)
+      choose('thread', 'from', 'orleans')
+      choose('thread', 'to', 'lowell')
+      does('read')
+      choose('thread', property, wrong)
+      for (let i = 0; i < 3; i++) session.check()
+      expect(session.result?.passed).toBeFalsy()
+      choose('thread', property, right)
+      for (let i = 0; i < 3; i++) session.check()
+      does('read')
+      expect(session.result?.passed).toBe(true)
+    }
+  },
+)
+
+it('Maps that show why takes the card after one look at a right map', async () => {
+  const { session, world, steps, does, put } = await start(
+    'maps-that-show-why',
+    'a-town-and-the-world',
+    'independent',
+  )
+  does(
+    ...steps
+      .slice(
+        0,
+        steps.findIndex(({ id }) => id === 'put-card-a'),
+      )
+      .map(({ id }) => id),
+  )
+  world.pointAt('many')
+  put('card-a', 'many')
+  expect(session.isDone('put-card-a')).toBe(true)
+})
+
+it.each([
+  ['graphs-that-tell-the-story', 'graphs-on-the-table', /look closely at the chart “Strips.”/],
+  [
+    'maps-that-show-why',
+    'a-town-and-the-world',
+    /look closely at the town map.*look closely at the thread/s,
+  ],
+])('%s names each close look in the goal of its lab', (course, lab, looks) => {
+  expect(library.courses.get(course)!.labs.get(lab)!.goal).toMatch(looks)
+})

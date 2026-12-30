@@ -1,7 +1,7 @@
 # Review of Work, banks and the wider world
 
 - Verdict: passed
-- Fingerprint: af1e972583b73ce2
+- Fingerprint: 1abaf28b675da1b0
 - Reviewed: 2026-12-29
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
@@ -14,7 +14,7 @@
 - [x] Reading level, text length and new words fit the age band. Grade 0.9 to 2.1 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
-- [x] Assessment items cover every skill at three difficulties, and none gives away another. 3 questions for each skill
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. 3 to 4 questions for each skill
 - [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
 - [x] The whole course was finished in 3D
 - [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
@@ -38,3 +38,4 @@
 ## Later changes
 
 - 2026-12-29, [#1338](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1338), rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for the points of the state evaluation in [#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340). The test has a new question on deflation, which the lesson teaches, and its answer is right. “Interest” is explained. The test was played in 3D and in flat view.
+- 2026-12-30, [#1376](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1376), rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for the points of the second state evaluation in [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371). The part on prices and jobs has four questions, so its floor is now 0.15, as `docs/adaptive/parts.md` says. One right answer reaches it, also with a hint, and none does not. Nothing else changed. The test was played in 3D and in flat view.
