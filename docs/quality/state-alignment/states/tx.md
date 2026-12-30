@@ -6,7 +6,7 @@ Department of education: [Texas Education Agency](https://tea.texas.gov/), check
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 201 published courses. "With all courses" counts the 201 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -18,7 +18,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 3-5    | 16 + 90 of 279  | 16 + 90 of 279   |
 | English        | 6-8    | 12 + 85 of 325  | 12 + 85 of 325   |
 | English        | 9-12   | 17 + 89 of 811  | 17 + 89 of 811   |
-| Science        | K-2    | 0 + 24 of 166   | 0 + 24 of 166    |
+| Science        | K-2    | 0 + 30 of 166   | 0 + 30 of 166    |
 | Science        | 3-5    | 2 + 36 of 169   | 2 + 36 of 169    |
 | Science        | 6-8    | 3 + 46 of 193   | 3 + 46 of 193    |
 | Science        | 9-12   | 6 + 70 of 568   | 6 + 70 of 568    |

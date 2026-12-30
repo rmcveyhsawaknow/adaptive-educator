@@ -6,7 +6,7 @@ Department of education: [Alabama State Department of Education](https://www.ala
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 201 published courses. "With all courses" counts the 201 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -18,7 +18,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 3-5    | 27 + 120 of 279 | 27 + 120 of 279  |
 | English        | 6-8    | 1 + 66 of 148   | 1 + 66 of 148    |
 | English        | 9-12   | 8 + 56 of 161   | 8 + 56 of 161    |
-| Science        | K-2    | 6 + 19 of 31    | 6 + 19 of 31     |
+| Science        | K-2    | 6 + 22 of 31    | 6 + 22 of 31     |
 | Science        | 3-5    | 12 + 29 of 47   | 12 + 29 of 47    |
 | Science        | 6-8    | 12 + 37 of 78   | 12 + 37 of 78    |
 | Science        | 9-12   | 10 + 57 of 242  | 10 + 57 of 242   |
