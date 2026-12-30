@@ -12,7 +12,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["science.pharma.lead-optimization", "science.pharma.drug-targets"],
   "difficulty": 2.9,
-  "goal": "All samples and numbers are made up. The spectrophotometer takes one cuvette at a time. The model stands on its own stand, and the cards, the chart and the line are on the work table.\n\nIn this run the enzyme turns a colorless substance into a yellow one, so more color means more work done. A candidate that blocks the enzyme leaves less color behind. Five candidates came out of the search. D was dropped last week: almost none of it got into cells. E was dropped as well: it blocked the look-alike protein as strongly as the target. A, B and C are in the three cuvettes in front of you, each tested at the same amount.\n\nDo parts 1 to 5 in order.\n\n1. *Get ready.* Put the safety goggles on. They stay on while you work at the bench.\n2. *Look into the pocket.* Cut the model open, look closely at the side of the pocket that attracts water, and set the step in which the drug has taken its place.\n3. *Zero.* The yellow product takes in most light at 427 nm. Set that wavelength, put the blank in, set the zero, and take the blank out.\n4. *Measure.* Read the run without any candidate first, then A, then B, then C. Put each cuvette in, measure it with the data logger, and take it out again.\n5. *Decide.* B dissolves at 95 micromoles in a liter and leaves the look-alike alone. C is the strongest of the three, but it dissolves at only 4 micromoles in a liter, which is too little to reach the target. Put the card of the candidate that goes forward on the chart, and set the line to the percentage of the work that this candidate blocked, to the nearest 5.",
+  "goal": "All samples and numbers are made up. The spectrophotometer takes one cuvette at a time. The model stands on its own stand, and the cards, the chart and the line are on the work table.\n\nIn this run the enzyme turns a colorless substance into a yellow one, so more color means more work done. A candidate that blocks the enzyme leaves less color behind. Five candidates came out of the search. D was dropped last week: almost none of it got into cells. E was dropped as well: it blocked the look-alike protein as strongly as the target. A, B and C are in the three cuvettes in front of you, each tested at the same amount.\n\nDo parts 1 to 5 in order.\n\n1. *Get ready.* Put the safety goggles on. They stay on while you work at the bench.\n2. *Look into the pocket.* Cut the model open, look closely at the side of the pocket that attracts water, and set the step in which the drug has taken its place.\n3. *Zero.* The yellow product takes in most light near 427 nm, and the dial moves in steps of five, so set 425 nm. Put the blank in, set the zero, and take the blank out.\n4. *Measure.* Read the run without any candidate first, then A, then B, then C. Put each cuvette in, measure it with the data logger, and take it out again.\n5. *Decide.* B dissolves at 95 micromoles in a liter and leaves the look-alike alone. C is the strongest of the three, but it dissolves at only 4 micromoles in a liter, which is too little to reach the target. Put the card of the candidate that goes forward on the chart, and set the line to the percentage of the work that this candidate blocked, to the nearest 5.",
   "materials": [
     {
       "id": "model",
@@ -110,12 +110,78 @@
       }
     }
   ],
-  "hazards": [],
+  "hazards": [
+    {
+      "id": "cuvette-without-goggles-blank",
+      "name": "Handling a cuvette of the assay without goggles",
+      "severity": "caution",
+      "teaching": "Keep the goggles on while you handle the cuvettes. Appropriate eye protection is required wherever liquid chemicals can reach the eyes.",
+      "sources": ["osha-eye"],
+      "rule": {
+        "type": "require-before",
+        "step": "wear-goggles",
+        "before": "in-blank",
+        "apart": true
+      }
+    },
+    {
+      "id": "cuvette-without-goggles-control",
+      "name": "Handling a cuvette of the assay without goggles",
+      "severity": "caution",
+      "teaching": "Keep the goggles on while you handle the cuvettes. Appropriate eye protection is required wherever liquid chemicals can reach the eyes.",
+      "sources": ["osha-eye"],
+      "rule": {
+        "type": "require-before",
+        "step": "wear-goggles",
+        "before": "in-control",
+        "apart": true
+      }
+    },
+    {
+      "id": "cuvette-without-goggles-a",
+      "name": "Handling a cuvette of the assay without goggles",
+      "severity": "caution",
+      "teaching": "Keep the goggles on while you handle the cuvettes. Appropriate eye protection is required wherever liquid chemicals can reach the eyes.",
+      "sources": ["osha-eye"],
+      "rule": {
+        "type": "require-before",
+        "step": "wear-goggles",
+        "before": "in-a",
+        "apart": true
+      }
+    },
+    {
+      "id": "cuvette-without-goggles-b",
+      "name": "Handling a cuvette of the assay without goggles",
+      "severity": "caution",
+      "teaching": "Keep the goggles on while you handle the cuvettes. Appropriate eye protection is required wherever liquid chemicals can reach the eyes.",
+      "sources": ["osha-eye"],
+      "rule": {
+        "type": "require-before",
+        "step": "wear-goggles",
+        "before": "in-b",
+        "apart": true
+      }
+    },
+    {
+      "id": "cuvette-without-goggles-c",
+      "name": "Handling a cuvette of the assay without goggles",
+      "severity": "caution",
+      "teaching": "Keep the goggles on while you handle the cuvettes. Appropriate eye protection is required wherever liquid chemicals can reach the eyes.",
+      "sources": ["osha-eye"],
+      "rule": {
+        "type": "require-before",
+        "step": "wear-goggles",
+        "before": "in-c",
+        "apart": true
+      }
+    }
+  ],
   "rubric": {
     "weights": {
-      "accuracy": 0.7,
+      "accuracy": 0.6,
       "order": 0.1,
-      "safety": 0.2,
+      "safety": 0.3,
       "time": 0
     },
     "targetMinutes": 32,

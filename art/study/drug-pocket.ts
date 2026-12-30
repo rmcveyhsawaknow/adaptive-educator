@@ -226,7 +226,7 @@ export function build(tier: Tier): StudySource {
   lining('greasy-wall', PI / 2, PI, COLORS.greasy)
   lining('polar-wall', 0, PI / 2, COLORS.polar)
 
-  // --- The folded chain, in front of the face of the back half ---
+  // --- The folded chain, behind the face of the cut, in the half that stays ---
   // Coils and straight pieces take turns, as in real proteins
   const chain = body('chain', 'chain', { unshaded: true })
   const corners: readonly (readonly [number, number])[] = [
@@ -248,7 +248,7 @@ export function build(tier: Tier): StudySource {
       thread.push([
         a[0] + ux * long * share - uy * side,
         a[1] + uy * long * share + ux * side,
-        4.4 + wide * sin(turn),
+        -4.4 - wide * sin(turn),
       ])
     }
   })
@@ -262,8 +262,8 @@ export function build(tier: Tier): StudySource {
   const holders = body('holders', 'holders', { unshaded: true })
   for (const turn of [-PI / 2 - 1.05, -PI / 2, -PI / 2 + 1.05]) {
     // A ring with five corners, one of them at the zinc
-    const [cx, cy] = [ZINC[0] + 9.4 * cos(turn), ZINC[1] + 9.4 * sin(turn)]
-    const corner = (k: number): Place => [cx + 3.1 * cos(turn + PI + (k * 2 * PI) / 5), cy + 3.1 * sin(turn + PI + (k * 2 * PI) / 5), 2] // prettier-ignore
+    const [cx, cy] = [ZINC[0] + 8 * cos(turn), ZINC[1] + 8 * sin(turn)]
+    const corner = (k: number): Place => [cx + 3.1 * cos(turn + PI + (k * 2 * PI) / 5), cy + 3.1 * sin(turn + PI + (k * 2 * PI) / 5), -1] // prettier-ignore
     for (let k = 0; k < 5; k++) {
       holders(limb([m(corner(k)), m(corner(k + 1))], 0.75 * MM, by(5, 8, 14)), 'ceramic', COLORS.holder, {
         smooth: true,
@@ -272,7 +272,7 @@ export function build(tier: Tier): StudySource {
     }
     const to = corner(2.5)
     holders(
-      limb([m(to), m([to[0] + 4 * cos(turn), to[1] + 4 * sin(turn), 1.6])], 0.75 * MM, by(5, 8, 14)),
+      limb([m(to), m([to[0] + 4 * cos(turn), to[1] + 4 * sin(turn), -1.6])], 0.75 * MM, by(5, 8, 14)),
       'ceramic',
       COLORS.holder,
       { smooth: true },

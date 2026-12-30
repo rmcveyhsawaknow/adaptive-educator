@@ -128,18 +128,28 @@
       "id": "check-depth",
       "type": "numeric",
       "skills": ["science.pharma.drug-targets"],
-      "prompt": "This pocket is about 15 ångströms deep. How wide is it at its mouth, in ångströms?",
-      "answer": 15,
-      "unit": "ångströms",
+      "prompt": "A pocket is about 12 ångströms deep. How deep is that in nanometers?",
+      "answer": 1.2,
+      "unit": "nanometers",
       "hints": [
         {
-          "text": "The model calls it a cone with both measurements alike.",
+          "text": "Ten ångströms make one nanometer.",
           "cost": 0.25
         }
       ],
-      "explanation": "The cone is about as wide at its mouth as it is deep, about 15 ångströms.",
+      "explanation": "An ångström is 0.1 nanometers, so 12 ångströms is 1.2 nanometers.",
       "difficulty": 2.9,
-      "sources": ["krish"]
+      "sources": ["krish"],
+      "mistakes": [
+        {
+          "answer": 120,
+          "feedback": "That is the other way round: an ångström is smaller than a nanometer."
+        },
+        {
+          "answer": 12,
+          "feedback": "The number has to change with the unit."
+        }
+      ]
     },
     {
       "id": "check-lookalike",
@@ -218,7 +228,17 @@
         }
       ],
       "explanation": "800 ÷ 50 = 16, so sixteen times less of the second one does the same job.",
-      "difficulty": 2.9
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 750,
+          "feedback": "That is the difference between the two numbers, not how many times."
+        },
+        {
+          "answer": 0.06,
+          "feedback": "That is the smaller number divided by the larger one."
+        }
+      ]
     },
     {
       "id": "check-pick",
@@ -296,40 +316,50 @@
         }
       ],
       "explanation": "1.00 − 0.25 = 0.75, and 0.75 ÷ 1.00 is 75 percent.",
-      "difficulty": 3.4
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 25,
+          "feedback": "That is the share still working, not the share blocked."
+        },
+        {
+          "answer": 0.75,
+          "feedback": "The answer is asked for in percent."
+        }
+      ]
     },
     {
       "id": "check-order",
       "type": "order",
       "skills": ["science.pharma.preclinical-tests"],
-      "prompt": "Put the work in the order in which it is done.",
+      "prompt": "One candidate goes through these four. Put them in the order in which they happen.",
       "entries": [
         {
-          "id": "cells",
-          "text": "a test in a dish of cells"
+          "id": "battery",
+          "text": "the core battery looks at the heart, the lungs and the nervous system"
         },
         {
-          "id": "animals",
-          "text": "studies in two kinds of animal"
+          "id": "species",
+          "text": "repeated doses are given in two mammal species"
         },
         {
-          "id": "file",
-          "text": "the file to the agency"
+          "id": "arrives",
+          "text": "the file arrives at the agency"
         },
         {
-          "id": "people",
-          "text": "the first doses in people"
+          "id": "thirty",
+          "text": "thirty days pass and the first dose is given"
         }
       ],
       "hints": [
         {
-          "text": "Which of them needs neither an animal nor a person?",
+          "text": "Which of them happens without the agency knowing of it?",
           "cost": 0.25
         }
       ],
-      "explanation": "The cheapest and quickest test comes first, and people come last, after the agency has seen the file.",
+      "explanation": "The safety work comes first, then the repeated-dose studies, then the file, and the first dose only after the thirty days.",
       "difficulty": 2.9,
-      "sources": ["fda-steps"]
+      "sources": ["ich-m3", "cfr-312-40"]
     },
     {
       "id": "check-glp",
@@ -387,75 +417,75 @@
       "answer": "c",
       "hints": [
         {
-          "text": "What does the committee ask before it approves a study?",
+          "text": "What do the principles say about other methods?",
           "cost": 0.25
         }
       ],
-      "explanation": "A study has to show that the animals are needed, and that fewer would not do.",
+      "explanation": "The principles that govern this work ask for the minimum number of animals needed for a valid result, and say that methods such as in vitro systems should be considered.",
       "difficulty": 3.4,
-      "sources": ["phs-policy"]
+      "sources": ["gov-principles", "phs-policy"]
     },
     {
       "id": "check-dose",
       "type": "choice",
       "skills": ["science.pharma.preclinical-tests"],
-      "prompt": "Where does the dose that the first person receives come from?",
+      "prompt": "The highest animal dose at which nothing harmful was seen is turned into a human dose, and then divided. What is it divided by?",
       "options": [
         {
           "id": "a",
-          "text": "far below the highest dose that harmed nothing in animals"
+          "text": "a safety factor, normally ten"
         },
         {
           "id": "b",
-          "text": "the amount that blocked the protein in the dish",
-          "feedback": "A dish gives a strength, not a dose for a body."
+          "text": "the number of animals in the study",
+          "feedback": "How many animals were used does not change the dose."
         },
         {
           "id": "c",
-          "text": "the dose used for a similar medicine years ago",
-          "feedback": "Another drug’s dose is not evidence about this one."
+          "text": "the weight of the tablet",
+          "feedback": "The weight of a tablet is decided much later."
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "Which test looked for harm?",
+          "text": "The agency asks for a margin, not for the animal dose itself.",
           "cost": 0.25
         }
       ],
-      "explanation": "The animal safety work sets the ceiling, and the first human dose sits far below it.",
+      "explanation": "The first dose is worked back from the highest animal dose that did no harm, turned into a human dose and divided by a safety factor, normally ten.",
       "difficulty": 2.4,
-      "sources": ["fda-steps"]
+      "sources": ["mrsd"]
     },
     {
       "id": "check-odds",
       "type": "choice",
       "skills": ["science.pharma.preclinical-tests"],
-      "prompt": "Of the drugs that reach their first trial in people, most never reach approval. What is the most common reason?",
+      "prompt": "About how many of the drugs that reach their first trial in people go on to be approved?",
       "options": [
         {
           "id": "a",
-          "text": "the agency rejects the file before the first dose",
-          "feedback": "Most files are not rejected. The failures come later, in the trials."
+          "text": "about one in a hundred",
+          "feedback": "The odds at this stage are poor, and not that poor."
         },
         {
           "id": "b",
-          "text": "they do not work well enough in people"
+          "text": "about one in seven"
         },
         {
           "id": "c",
-          "text": "the company runs out of patent years",
-          "feedback": "Patents do run out, and that is not why most candidates stop."
+          "text": "about four in five",
+          "feedback": "If that were so, few companies would need more than one candidate."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "Which question do the animal tests not answer?",
+          "text": "Most stop, but not almost all of them.",
           "cost": 0.25
         }
       ],
-      "explanation": "Most candidates that fail do so because the benefit is too small, not because they were unsafe.",
+      "explanation": "Of the drugs that start a first trial in people, about one in seven is approved in the end.",
       "difficulty": 3.4,
       "sources": ["success-rates"]
     },
