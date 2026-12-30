@@ -136,6 +136,8 @@ const HELD_SIZE = 0.28
 const CARRY_REACH = 6
 /** Narrow screens widen the vertical field of view until the picture is this wide, in degrees. */
 const MIN_HORIZONTAL_FOV = 48
+/** With more buttons than this the bubble gives no hint. */
+const MOST_WITH_HINT = 3
 /** The same at a table, where what lies at its sides is needed too. */
 const TABLE_FOV = 57
 const MAX_VERTICAL_FOV = 78
@@ -903,7 +905,8 @@ export class InteractionView {
         }),
       )
     }
-    const hint = this.#hintFor(focus)
+    // A long list needs its room, so that it does not cover the thing.
+    const hint = buttons.length > MOST_WITH_HINT ? '' : this.#hintFor(focus)
     const text = document.createElement('p')
     text.textContent = hint
     this.#bubble.replaceChildren(title, ...(hint ? [text] : []), ...buttons)
