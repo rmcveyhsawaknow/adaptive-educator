@@ -6,7 +6,7 @@ Department of education: [Missouri Department of Elementary and Secondary Educat
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 176 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -21,11 +21,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | K-2    | 3 + 19 of 38    | 3 + 19 of 38     |
 | Science        | 3-5    | 14 + 31 of 51   | 14 + 31 of 51    |
 | Science        | 6-8    | 18 + 35 of 54   | 18 + 35 of 54    |
-| Science        | 9-12   | 13 + 44 of 71   | 13 + 44 of 71    |
+| Science        | 9-12   | 7 + 43 of 71    | 7 + 43 of 71     |
 | Social studies | K-2    | 9 + 28 of 98    | 9 + 28 of 98     |
 | Social studies | 3-5    | 4 + 45 of 158   | 4 + 46 of 158    |
 | Social studies | 6-8    | 6 + 46 of 176   | 7 + 48 of 176    |
-| Social studies | 9-12   | 5 + 38 of 213   | 5 + 41 of 213    |
+| Social studies | 9-12   | 2 + 40 of 213   | 2 + 43 of 213    |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Missouri. What they found stands in the result of each course.
 

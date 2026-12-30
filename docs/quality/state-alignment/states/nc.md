@@ -6,7 +6,7 @@ Department of education: [North Carolina Department of Public Instruction](https
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 176 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -21,11 +21,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | K-2    | 0 + 17 of 49    | 0 + 17 of 49     |
 | Science        | 3-5    | 1 + 22 of 77    | 1 + 22 of 77     |
 | Science        | 6-8    | 12 + 32 of 94   | 12 + 32 of 94    |
-| Science        | 9-12   | 4 + 52 of 166   | 4 + 52 of 166    |
-| Social studies | K-2    | 10 + 27 of 75   | 11 + 26 of 75    |
+| Science        | 9-12   | 3 + 49 of 166   | 3 + 49 of 166    |
+| Social studies | K-2    | 10 + 26 of 75   | 11 + 25 of 75    |
 | Social studies | 3-5    | 0 + 29 of 76    | 0 + 29 of 76     |
 | Social studies | 6-8    | 0 + 33 of 80    | 0 + 35 of 80     |
-| Social studies | 9-12   | 2 + 29 of 170   | 2 + 35 of 170    |
+| Social studies | 9-12   | 0 + 30 of 170   | 0 + 37 of 170    |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 48 of our courses with tests or program standards of North Carolina. What they found stands in the result of each course.
 

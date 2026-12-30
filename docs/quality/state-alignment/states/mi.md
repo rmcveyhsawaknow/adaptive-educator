@@ -6,7 +6,7 @@ Department of education: [Michigan Department of Education](https://www.michigan
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 176 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -21,11 +21,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | K-2    | 5 + 21 of 35    | 5 + 21 of 35     |
 | Science        | 3-5    | 22 + 24 of 49   | 22 + 24 of 49    |
 | Science        | 6-8    | 28 + 31 of 60   | 28 + 31 of 60    |
-| Science        | 9-12   | 23 + 37 of 71   | 23 + 37 of 71    |
-| Social studies | K-2    | 13 + 40 of 105  | 14 + 39 of 105   |
+| Science        | 9-12   | 15 + 38 of 71   | 15 + 38 of 71    |
+| Social studies | K-2    | 12 + 41 of 105  | 13 + 40 of 105   |
 | Social studies | 3-5    | 3 + 42 of 139   | 3 + 42 of 139    |
 | Social studies | 6-8    | 0 + 43 of 154   | 0 + 44 of 154    |
-| Social studies | 9-12   | 3 + 28 of 138   | 3 + 30 of 138    |
+| Social studies | 9-12   | 3 + 27 of 138   | 3 + 29 of 138    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Michigan itself.
 
