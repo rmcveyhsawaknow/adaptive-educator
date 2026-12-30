@@ -33,6 +33,11 @@ const house = (p: Pen, x: number, z: number, color: number, w = 6, h = 5) =>
     .box(w * 0.72, 0.7, 5.6, C.brick, x + w * 0.27, h + 1.2, z, { turn: [0, 0, -0.7] })
     .box(1.2, 2.2, 0.2, C.walnut, x, 0, z + 2.5)
 
+/** A round of sparks, `y` high in the middle. */
+const burst = (p: Pen, x: number, y: number, z = 0) => {
+  for (let i = 0; i < 10; i++)
+    p.ball(0.7, i % 2 ? C.lamplight : C.coral, x + cos(i * 0.628) * 4, y + sin(i * 0.628) * 4, z, GLOW)
+}
 const banks = (p: Pen) => p.box(13, 6, 9, C.leaf, -20, 0, -3).box(13, 6, 9, C.leaf, 20, 0, -3)
 
 export default build<'street'>({
@@ -75,8 +80,8 @@ export default build<'street'>({
     },
     'thing-mill': (p) => {
       p.box(6, 6.4, 4, C.brick, -1.6).post(0.7, 9, C.brick, -3.6, 0, -1)
-      p.ring(2.3, 0.35, C.walnut, 3.4, 2.4, 0.8)
-      for (let i = 0; i < 6; i++) p.box(4.6, 0.3, 1.4, C.oak, 3.4, 2.3, 0.8, { turn: [0, 0, i * 0.52] })
+      p.ring(2.3, 0.35, C.walnut, 4.1, 2.4, 0.8)
+      for (let i = 0; i < 6; i++) p.box(4.6, 0.3, 1.4, C.oak, 4.1, 2.3, 0.8, { turn: [0, 0, i * 0.52] })
       p.box(14, 0.2, 2.2, WATER, 0, 0, 2.4)
     },
     'thing-truck': (p) =>
@@ -139,20 +144,17 @@ export default build<'street'>({
         p.box(55, 0.15, 7, C.slate, 0, 0, -1)
         for (let i = 0; i < 8; i++) p.box(3.4, 0.2, 0.5, C.paper, i * 7 - 24.5, 0, -1)
         for (const x of [-22, -13, 3, 12, 23]) p.tree(2.2, 4.4, TREE, x, 0, -7)
+        // A deer
+        p.box(4, 2, 1.6, C.oak, -4, 2.4, 4)
+          .ball(0.9, C.oak, -1.4, 5, 4)
+          .post(0.25, 2.6, C.oak, -5.4, 0, 4)
+          .post(0.25, 2.6, C.oak, -2.6, 0, 4)
+          .post(0.4, 1.8, C.oak, -2, 3.4, 4)
       },
       moves: (add) =>
         add(
-          (p) =>
-            p
-              .box(4, 2, 1.6, C.oak, 0, 2.4)
-              .ball(0.9, C.oak, 2.6, 5)
-              .post(0.25, 2.6, C.oak, -1.4)
-              .post(0.25, 2.6, C.oak, 1.4)
-              .post(0.4, 1.8, C.oak, 2, 3.4),
-          (part, t) => {
-            part.position.set(-0.05, 0.001, -0.075 + t * 0.105)
-            part.rotation.y = -PI / 2
-          },
+          (p) => car(p, C.coral),
+          (part, t) => part.position.set(-0.2 + t * 0.4, 0.001, -0.01),
         ),
     },
     'place-taxi': {
@@ -176,17 +178,19 @@ export default build<'street'>({
     'place-hall': {
       ground: C.plum,
       draw(p) {
-        p.box(34, 2, 5, C.oak, 0, 0, -7)
+        p.box(34, 2, 5, C.oak, 0, 0, -5.5)
         for (let row = 0; row < 3; row++)
           for (let i = 0; i < 6 + row * 2; i++)
             p.box(2.4, 2.2, 1.8, C.coral, (i - (5 + row * 2) / 2) * 3.2, 0, row * 3 - 2)
       },
-      moves: grow((p) => p.person(C.teal, SKIN[1], 0, 0, 0, 9), [0, 2, -7]),
+      moves: grow((p) => p.person(C.teal, SKIN[1], 0, 0, 0, 9), [0, 2, -5.5]),
     },
     'place-chimney': {
       ground: C.leaf,
       draw(p) {
-        p.box(12, 8, 6, C.brick, -17, 0, -4).post([1.2, 1.7], 16, C.brick, -20, 0, -5)
+        p.box(12, 8, 6, C.brick, -17, 0, -4)
+          .post([1.2, 1.7], 16, C.brick, -20, 0, -5)
+          .ball(1.8, C.concrete, -20, 17.4, -5)
         for (const [i, x] of [3, 12, 21].entries()) house(p, x, -4, [C.paper, C.sky, C.cream][i]!)
       },
       moves: (add) => {
@@ -237,15 +241,9 @@ export default build<'street'>({
             6 + (i % 3),
           )
         for (const x of [-10, 10]) p.post(0.6, 3, C.coral, x, 0, -7)
+        burst(p, 0, 12, -7)
       },
-      moves: grow(
-        (p) => {
-          for (let i = 0; i < 10; i++)
-            p.ball(0.7, i % 2 ? C.lamplight : C.coral, cos(i * 0.628) * 4, sin(i * 0.628) * 4, 0, GLOW)
-        },
-        [-10, 15, -7],
-        [10, 14, -7],
-      ),
+      moves: grow((p) => burst(p, 0, 0), [-10, 15, -7], [10, 14, -7]),
     },
     'place-big-shop': {
       ground: C.concrete,
@@ -270,7 +268,7 @@ export default build<'street'>({
       moves: (add) =>
         add(
           (p) => car(p, C.brass),
-          (part, t) => part.position.set(-0.2 + t * 0.4, 0.068, -0.03),
+          (part, t) => part.position.set(-0.1 + t * 0.2, 0.068, -0.03),
         ),
     },
     'place-broken-bridge': {
@@ -278,8 +276,8 @@ export default build<'street'>({
       draw: (p) => banks(p).box(10, 0.8, 5, C.sandstone, -9, 6, -3).box(10, 0.8, 5, C.sandstone, 9, 4, -3),
       moves: grow(
         (p) => p.box(1, 4, 5, C.brick).box(1.1, 1, 5.1, C.paper, 0, 1.4),
-        [-15, 6.8, -3],
-        [15, 6.8, -3],
+        [-15, 6, -3],
+        [15, 6, -3],
       ),
     },
   },

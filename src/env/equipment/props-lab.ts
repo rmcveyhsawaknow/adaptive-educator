@@ -60,7 +60,7 @@ export default build<'lab'>({
       p.rope(0.4, C.steel, [6, 0, 0], [6, 8.6, 0], [2, 8.6, 0], [2, 7.6, 0])
     },
     'thing-bowl': (p) => {
-      p.post([3.4, 1.6], 3, C.coral, 0, 0.4).post(3, 0.2, C.brass, 0, 3.3)
+      p.post([3.4, 1.6], 3, C.coral).post(3, 0.2, C.brass, 0, 2.9)
       for (const x of [-1.2, 0.2, 1.6])
         p.rope(0.15, C.steel, [x, 4, 0], [x + 0.5, 5.2, 0], [x - 0.2, 6.4, 0], [x + 0.3, 7.6, 0])
     },
@@ -139,17 +139,23 @@ export default build<'lab'>({
     'place-stair': {
       ground: C.concrete,
       height: ({ step = 1 }) => Math.min(6, Math.max(1, step)) * 2.2,
-      draw: (p, { step = 1 }) => p.box(52, Math.min(6, Math.max(1, step)) * 2.2, 30, C.sandstone, 0, 0, 12),
-      moves: grow((p) => p.ball(1.2, C.lamplight, 0, 0, 0, GLOW), [-23, 14, -4]),
+      draw: (p, { step = 1 }) => {
+        const high = Math.min(6, Math.max(1, step)) * 2.2
+        p.box(52, high, 30, C.sandstone, 0, 0, 12).post(0.3, high + 5, C.iron, -23, 0, -5)
+      },
+      moves: (add, { step = 1 }) =>
+        grow(
+          (p) => p.ball(1.5, C.lamplight, 0, 0, 0, GLOW),
+          [-23, Math.min(6, Math.max(1, step)) * 2.2 + 6, -5],
+        )(add),
     },
     'place-chain': {
       ground: C.mint,
-      draw(p) {
-        for (let i = 0; i < 4; i++)
-          p.ball(2.6, [C.coral, C.plum, C.brass, C.denim][i]!, i * 6 - 20, 4 + sin(i * 1.6) * 1.6, -3)
-        p.rope(0.5, C.steel, [-20, 4, -3], [-14, 5.6, -3], [-8, 3.9, -3], [-2, 2.4, -3], [4, 4, -3])
-      },
-      moves: grow((p) => p.ball(2.6, C.teal), [4, 4.2, -3]),
+      draw: (p) =>
+        p
+          .ball(2.6, C.coral, -14, 4, -3)
+          .rope(0.5, C.steel, [-20, 2, -3], [-14, 4, -3], [-6, 4, -3], [4, 2.4, -3], [16, 1, -3]),
+      moves: grow((p) => p.ball(2.6, C.teal), [-7, 4, -3]),
     },
     'place-helix': {
       ground: C.mint,
@@ -198,7 +204,14 @@ export default build<'lab'>({
             .post([2, 1.4], 1.6, C.cream, x, 0, -3)
             .ball(1.2, C.cream, x, 3.5, -3)
       },
-      moves: grow((p) => p.ball(1.3, C.lamplight, 0, 0, 0, GLOW), [0, 6.4, -3]),
+      moves: grow(
+        (p) =>
+          p
+            .ball(1.3, C.brass)
+            .ball(0.9, C.brass, 0, 1.7, 0.2)
+            .post([0.05, 0.35], 0.8, C.coral, 0, 1.3, 1.2, FACING),
+        [0, 5.6, -3],
+      ),
     },
     'place-slope': {
       ground: C.leaf,
@@ -279,11 +292,13 @@ export default build<'lab'>({
       ground: 0x8a9a86,
       draw(p) {
         for (const [x, r, h] of [
-          [-15, 9, 10],
-          [0, 11, 14],
-          [15, 8, 9],
+          [-19, 5, 8],
+          [-10, 5.4, 11],
+          [0, 5, 9],
+          [10, 5.6, 12],
+          [19, 5, 9],
         ] as const)
-          p.post([1, r], h, C.leaf, x, 0, -5)
+          p.post([1, r], h, C.leaf, x, 0, -2.6)
         for (let i = 0; i < 9; i++) p.ball(2.6, ICE, i * 5.4 - 22, 3 + (i % 3) * 1.6, 0 - (i % 2) * 2)
       },
       moves: (add) => {
