@@ -9,14 +9,17 @@ Learners use phones and low-cost school laptops, often on slow networks. These l
 | Budget      | Limit | Now      | What it covers                                                                                    |
 | ----------- | ----- | -------- | ------------------------------------------------------------------------------------------------- |
 | `firstLoad` | 100   | 6.4      | The page, scripts and styles needed before anything can be used. three.js may never be part of it |
-| `part`      | 60    | 5.8      | What opening one route or room adds, without three.js                                             |
+| `part`      | 60    | 5.8      | What one download on demand adds, such as a route or most rooms, without three.js                 |
+| `workshop`  | 120   | 107.7    | The workshop with all its bays, without three.js                                                  |
 | `three`     | 160   | 127.1    | three.js, downloaded once, when the first 3D scene opens                                          |
 | `math`      | 90    | 75.1     | KaTeX, downloaded once, when the first formula appears. Until then the formula shows as text      |
 | `font`      | 80    | 75.5     | One font file. English uses two of about 20 KB. The larger ones load only for other alphabets     |
 | `image`     | 200   | None yet | One picture                                                                                       |
 | `audio`     | 500   | None yet | One recording                                                                                     |
 
-The workshop is larger than one part. Its later bays are four downloads of their own, and so are the rules of their equipment. All start together with the room. Opening it adds about 105 KB in all.
+A part that is loaded with `import()` is measured without the files that are there already: those that every part asking for it has. The models of the work table, for example, are counted without the table. So a chain of parts can add more than 60 KB in all, and each part has to stay small.
+
+The workshop is larger than one part. Its later bays are four downloads of their own, and so are the rules of their equipment. All start together with the room. Opening it adds about 108 KB in all, so the whole workshop has a limit of its own. A room that asks for further parts as soon as it opens needs such a limit, too.
 
 Models have their own limits in `scripts/asset-budgets.json`, checked by `npm run check:assets`. See [Limits](../design/art-direction.md#limits).
 
