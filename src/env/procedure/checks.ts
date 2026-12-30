@@ -87,7 +87,7 @@ export class StepChecks {
         // The next board gets the same treatment, and what held the last one is out of the way.
         const isNext =
           wasDone(then.id) && this.#steps.some((step) => !wasDone(step.id) && this.matches(step, deed))
-        if (isNext && ['place', 'connect'].includes(first.action)) return false
+        if (isNext && !(rule.apart && isApart) && ['place', 'connect'].includes(first.action)) return false
         // Trying to start a locked machine leaves it off. What the try showed is what counts.
         if (isSetting(first) || this.#showsMore(first)) return !this.passes(first)
         // Gear that was taken off again protects nobody.

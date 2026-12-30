@@ -279,6 +279,9 @@ describe('a proof that another one ends', () => {
     world.perform('inspect:board')
     expect(session.result).toBeUndefined()
     expect(session.step?.id).toBe('meter-works')
+    expect(session.feedback?.text).toBe(
+      'You did an earlier test again after you looked at the meter. Look at it closely again.',
+    )
     world.perform('inspect:meter')
     expect(session.result?.passed).toBe(true)
   })
@@ -355,6 +358,19 @@ describe('a hazard that also looks at taking apart', () => {
     unlock(other)
     expect(other.perform('disconnect:cable').done).toBe(true)
     expect(old.alarm).toBeUndefined()
+  })
+
+  it('stops it also when a later step takes the wire off', () => {
+    const more = [...steps, step('off-again', 'disconnect', 'cable')]
+    const { world, session } = lab(more, unlocked(true))
+    const { world: room, session: test } = task(more, unlocked(true))
+    for (const each of [world, room]) {
+      wire(each)
+      unlock(each)
+      expect(each.perform('disconnect:cable').done).toBe(false)
+    }
+    expect(session.alarm?.id).toBe('unlocked')
+    expect(test.unsafe).toEqual(['feed'])
   })
 
   it('leaves the lock to be asked for at the end', () => {

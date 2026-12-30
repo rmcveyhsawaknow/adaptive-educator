@@ -496,7 +496,7 @@ describe('rules across files', () => {
             rule: { type: 'require-before', step: 'cover-whole', before: 'measure-one', apart: true },
           }),
       },
-      'hazards[0].rule.apart: The step "measure-one" has to put something in place',
+      'hazards[0].rule.apart: The step "measure-one" has to put something on another thing',
     ],
     [
       'a hazard about taking apart that a step of the lab sets off',
@@ -508,6 +508,69 @@ describe('rules across files', () => {
             { ...one, id: 'off', action: 'switch-off', target: 'fourths' },
             { ...one, id: 'filter', action: 'connect', to: 'fourths' },
             { ...one, id: 'on', action: 'switch-on', target: 'fourths' },
+            { ...one, id: 'filter-out', action: 'disconnect' },
+          ]
+          l.hazards = [
+            {
+              id: 'running',
+              name: 'Running',
+              severity: 'danger',
+              teaching: 'Switch it off first.',
+              rule: { type: 'require-before', step: 'off', before: 'filter', apart: true },
+            },
+          ]
+        },
+      },
+      'The step "filter-out" takes it apart while "off" does not hold',
+    ],
+    [
+      'a hazard about taking apart that a lock taken away too early sets off',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          l.materials.push({ ...l.materials[0], id: 'halves' })
+          const one = { ...step, target: 'whole', to: undefined, check: { type: 'done' } }
+          l.stages[0].steps = [
+            { ...one, id: 'off', action: 'wear', target: 'halves' },
+            { ...one, id: 'filter', action: 'connect', to: 'fourths' },
+            { ...one, id: 'on', action: 'pick-up', target: 'halves' },
+            { ...one, id: 'filter-out', action: 'disconnect' },
+          ]
+          l.hazards = [
+            {
+              id: 'running',
+              name: 'Running',
+              severity: 'danger',
+              teaching: 'Switch it off first.',
+              rule: { type: 'require-before', step: 'off', before: 'filter', apart: true },
+            },
+          ]
+        },
+      },
+      'The step "filter-out" takes it apart while "off" does not hold',
+    ],
+    [
+      'a hazard about taking apart that a setting which only overlaps sets off',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          const one = { ...step, target: 'whole', to: undefined, check: { type: 'done' } }
+          l.stages[0].steps = [
+            {
+              ...one,
+              id: 'off',
+              action: 'set',
+              target: 'fourths',
+              check: { type: 'range', property: 'speed', min: 0, max: 10 },
+            },
+            { ...one, id: 'filter', action: 'connect', to: 'fourths' },
+            {
+              ...one,
+              id: 'on',
+              action: 'set',
+              target: 'fourths',
+              check: { type: 'range', property: 'speed', min: 5, max: 50 },
+            },
             { ...one, id: 'filter-out', action: 'disconnect' },
           ]
           l.hazards = [

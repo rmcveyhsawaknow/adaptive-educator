@@ -1191,6 +1191,28 @@ const isSameWork = (one: ProcedureStep, other: ProcedureStep): boolean =>
   one.with === other.with &&
   JSON.stringify(one.check) === JSON.stringify(other.check)
 
+/**
+ * Doing the step can show again what the other one showed. One measurement gives several readings, so zero volts at
+ * the feed and zero volts at a wire of the same board count as the same.
+ */
+const canShowAgain = (one: ProcedureStep, proof: ProcedureStep): boolean => {
+  const [a, b] = [one, proof].map(({ check }) =>
+    check.type === 'done' ? check : { ...check, property: 'reading' },
+  ) as [ProcedureStep['check'], ProcedureStep['check']]
+  return (
+    isSameWork({ ...one, check: proof.check }, proof) &&
+    (proof.action !== 'measure' || a.type === 'done' || b.type === 'done' || canBothMeet(a, b))
+  )
+}
+
+/** Every value that is right for the one is right for the other. */
+function isWithin(one: ProcedureStep['check'], other: ProcedureStep['check']): boolean {
+  if (!canBothMeet(one, other) || one.type === 'done' || other.type === 'done') return false
+  if (other.type !== 'range') return one.type !== 'range' || one.min === one.max
+  const [min, max] = one.type === 'range' ? [one.min, one.max] : [Number(one.value), Number(one.value)]
+  return min >= other.min && max <= other.max
+}
+
 /** Whether one value can be right for both. */
 function canBothMeet(one: ProcedureStep['check'], other: ProcedureStep['check']): boolean {
   if (one.type === 'done' || other.type === 'done' || one.property !== other.property) return false
@@ -1221,7 +1243,7 @@ function checkProcedure(
   /** The step changes one of these things, or shows one of these earlier proofs anew. */
   const ends = (one: ProcedureStep, i: number, until: readonly string[]) =>
     endsProof(one, originAt(i), until) ||
-    everyStep.some((proof) => proof.until && until.includes(proof.id) && isSameWork(one, proof))
+    everyStep.some((proof) => proof.until && until.includes(proof.id) && canShowAgain(one, proof))
   const isSingle = (id: string) => (procedure.materials.find((one) => one.id === id)?.quantity ?? 1) === 1
   /** Of several pieces, the one that is fetched is probably a spare. */
   const originAt = (i: number) =>
@@ -1364,28 +1386,37 @@ function checkProcedure(
           [...path, ...at],
           `The step "${tooEarly.id}" sets the same as "${rule.before}", and comes before "${rule.step}"`,
         )
-      if (rule.apart && !PUTTING.includes(then.action))
+      if (rule.apart && !(PUTTING.includes(then.action) && then.to))
         report(
           file,
           [...path, ...at, 'apart'],
-          `The step "${rule.before}" has to put something in place, so that it can be taken apart`,
+          `The step "${rule.before}" has to put something on another thing, so that it can be taken apart`,
         )
       else if (rule.apart) {
         const isOff = (one: ProcedureStep, i: number) =>
           ['pick-up', 'disconnect'].includes(one.action) &&
           one.target === then.target &&
-          (then.to === undefined || originAt(i) === then.to)
-        const isLost = (one: ProcedureStep) =>
-          one.target === first.target &&
-          (first.action === 'set'
-            ? one.action === 'set' &&
+          originAt(i) === then.to
+        const isLost = (one: ProcedureStep) => {
+          if (one.target !== first.target) return false
+          if (first.action === 'set')
+            return (
+              one.action === 'set' &&
               one.check.type !== 'done' &&
               first.check.type !== 'done' &&
               one.check.property === first.check.property &&
-              !canBothMeet(one.check, first.check)
-            : SWITCHING.includes(first.action) &&
-              SWITCHING.includes(one.action) &&
-              one.action !== first.action)
+              !isWithin(one.check, first.check)
+            )
+          if (SWITCHING.includes(first.action))
+            return SWITCHING.includes(one.action) && one.action !== first.action
+          // Gear that is taken off, or a lock that is taken away. Of several, another one can still be there.
+          return (
+            ['wear', ...PUTTING].includes(first.action) &&
+            isSingle(first.target) &&
+            (['pick-up', 'disconnect'].includes(one.action) ||
+              (PUTTING.includes(one.action) && one.to !== first.to))
+          )
+        }
         const start = all.indexOf(first)
         const stopped = all.find((one, i) => {
           if (!isOff(one, i)) return false
