@@ -75,11 +75,12 @@ jobs:
         if: failure()
         run: find test-results -name error-context.md -exec sed -n '/^# Page snapshot/,/^# Test source/p' {} +
 
-  # One check for all parts, for branch rules and for people.
+  # One check for all parts, for branch rules and for people. It also reports parts that failed. When a newer commit
+  # stops the whole run, it stops too, so it does not look like a failed test.
   browser:
     name: Browser tests
     needs: browser-part
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
