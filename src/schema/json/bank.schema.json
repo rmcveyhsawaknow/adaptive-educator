@@ -222,7 +222,7 @@
             "materials": { "$ref": "#/definitions/__schema51" },
             "stages": { "$ref": "#/definitions/__schema56" },
             "hazards": { "$ref": "#/definitions/__schema76" },
-            "type": { "$ref": "#/definitions/__schema85" }
+            "type": { "$ref": "#/definitions/__schema87" }
           },
           "required": [
             "id",
@@ -550,7 +550,7 @@
           "allOf": [{ "$ref": "#/definitions/__schema73" }]
         },
         "until": {
-          "description": "What the step showed counts only until one of these things is changed, such as a zero test until the breaker is switched. For measure, inspect and use. It works together with stays, or with a require-before hazard that asks for the step",
+          "description": "What the step showed counts only until one of these things is changed, such as a zero test until the breaker is switched. An earlier step that has until itself can stand here, too: when it is shown anew, this one has to be shown again. For measure, inspect and use. It works together with stays, or with a require-before hazard that asks for the step",
           "allOf": [{ "$ref": "#/definitions/__schema74" }]
         },
         "critical": {
@@ -654,7 +654,8 @@
                 "type": { "$ref": "#/definitions/__schema79" },
                 "step": { "$ref": "#/definitions/__schema2" },
                 "before": { "$ref": "#/definitions/__schema2" },
-                "exact": { "$ref": "#/definitions/__schema80" }
+                "exact": { "$ref": "#/definitions/__schema80" },
+                "apart": { "$ref": "#/definitions/__schema82" }
               },
               "required": ["type", "step", "before"],
               "additionalProperties": false,
@@ -663,7 +664,7 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema82" },
+                "type": { "$ref": "#/definitions/__schema84" },
                 "action": { "$ref": "#/definitions/__schema59" },
                 "target": { "$ref": "#/definitions/__schema2" }
               },
@@ -674,10 +675,10 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema83" },
+                "type": { "$ref": "#/definitions/__schema85" },
                 "target": { "$ref": "#/definitions/__schema2" },
                 "property": { "$ref": "#/definitions/__schema2" },
-                "max": { "$ref": "#/definitions/__schema84" }
+                "max": { "$ref": "#/definitions/__schema86" }
               },
               "required": ["type", "target", "property", "max"],
               "additionalProperties": false,
@@ -696,9 +697,14 @@
       "allOf": [{ "$ref": "#/definitions/__schema81" }]
     },
     "__schema81": { "type": "boolean" },
-    "__schema82": { "type": "string", "const": "forbid" },
-    "__schema83": { "type": "string", "const": "limit" },
-    "__schema84": { "type": "number" },
-    "__schema85": { "type": "string", "const": "task" }
+    "__schema82": {
+      "description": "Taking apart what the step in before puts in place is stopped as well, such as taking a wire off a board with no lock on the breaker. For a place or connect step. A step with until does this by itself",
+      "allOf": [{ "$ref": "#/definitions/__schema83" }]
+    },
+    "__schema83": { "type": "boolean" },
+    "__schema84": { "type": "string", "const": "forbid" },
+    "__schema85": { "type": "string", "const": "limit" },
+    "__schema86": { "type": "number" },
+    "__schema87": { "type": "string", "const": "task" }
   }
 }

@@ -1184,6 +1184,13 @@ const endsProof = (step: ProcedureStep, from: string | undefined, things: readon
   return touched.some((id) => id !== undefined && things.includes(id))
 }
 
+/** The step asks for the same deed with the same result. */
+const isSameWork = (one: ProcedureStep, other: ProcedureStep): boolean =>
+  one.action === other.action &&
+  one.target === other.target &&
+  one.with === other.with &&
+  JSON.stringify(one.check) === JSON.stringify(other.check)
+
 /** Whether one value can be right for both. */
 function canBothMeet(one: ProcedureStep['check'], other: ProcedureStep['check']): boolean {
   if (one.type === 'done' || other.type === 'done' || one.property !== other.property) return false
@@ -1211,6 +1218,10 @@ function checkProcedure(
     report(file, [...path, ...at], `"${id}" is not listed in materials`)
   }
   const everyStep = procedure.stages.flatMap((stage) => stage.steps)
+  /** The step changes one of these things, or shows one of these earlier proofs anew. */
+  const ends = (one: ProcedureStep, i: number, until: readonly string[]) =>
+    endsProof(one, originAt(i), until) ||
+    everyStep.some((proof) => proof.until && until.includes(proof.id) && isSameWork(one, proof))
   const isSingle = (id: string) => (procedure.materials.find((one) => one.id === id)?.quantity ?? 1) === 1
   /** Of several pieces, the one that is fetched is probably a spare. */
   const originAt = (i: number) =>
@@ -1251,7 +1262,13 @@ function checkProcedure(
         )
       if (entry.until) {
         const here = [...path, 'stages', s, 'steps', i, 'until']
-        entry.until.forEach((id, u) => material(id, ['stages', s, 'steps', i, 'until', u]))
+        const earlier = everyStep.slice(0, everyStep.indexOf(entry))
+        entry.until.forEach((id, u) => {
+          const at = ['stages', s, 'steps', i, 'until', u]
+          if (!earlier.some((one) => one.id === id && one.until)) material(id, at)
+          else if (materials.has(id))
+            report(file, [...path, ...at], `"${id}" is a step and a material. Give one of them another id`)
+        })
         if (!['measure', 'inspect', 'use'].includes(entry.action))
           report(file, here, 'Only measure, inspect and use steps show something that can end')
         else if (
@@ -1280,7 +1297,7 @@ function checkProcedure(
       const isSame = (one: string, other: string) =>
         one === other || [one, other].every((name) => ['matches', 'pieces'].includes(name))
       const next = later.find((one) => {
-        if (entry.until) return endsProof(one, originAt(everyStep.indexOf(one)), entry.until)
+        if (entry.until) return ends(one, everyStep.indexOf(one), entry.until)
         if (action === 'wear') return one.target === target && ['place', 'pick-up'].includes(one.action)
         if (SWITCHING.includes(action))
           return (
@@ -1347,15 +1364,47 @@ function checkProcedure(
           [...path, ...at],
           `The step "${tooEarly.id}" sets the same as "${rule.before}", and comes before "${rule.step}"`,
         )
+      if (rule.apart && !PUTTING.includes(then.action))
+        report(
+          file,
+          [...path, ...at, 'apart'],
+          `The step "${rule.before}" has to put something in place, so that it can be taken apart`,
+        )
+      else if (rule.apart) {
+        const isOff = (one: ProcedureStep, i: number) =>
+          ['pick-up', 'disconnect'].includes(one.action) &&
+          one.target === then.target &&
+          (then.to === undefined || originAt(i) === then.to)
+        const isLost = (one: ProcedureStep) =>
+          one.target === first.target &&
+          (first.action === 'set'
+            ? one.action === 'set' &&
+              one.check.type !== 'done' &&
+              first.check.type !== 'done' &&
+              one.check.property === first.check.property &&
+              !canBothMeet(one.check, first.check)
+            : SWITCHING.includes(first.action) &&
+              SWITCHING.includes(one.action) &&
+              one.action !== first.action)
+        const start = all.indexOf(first)
+        const stopped = all.find((one, i) => {
+          if (!isOff(one, i)) return false
+          if (i < start) return true
+          const last = all.slice(start, i).findLast((other) => isLost(other) || isSameWork(other, first))
+          return last !== undefined && isLost(last)
+        })
+        if (stopped)
+          report(
+            file,
+            [...path, ...at, 'apart'],
+            `The step "${stopped.id}" takes it apart while "${rule.step}" does not hold`,
+          )
+      }
       if (first === then) report(file, [...path, ...at, 'before'], 'A step cannot come before itself')
       else if (reversed)
         report(file, [...path, ...at], `The steps put "${rule.before}" before "${rule.step}"`)
       else if (first.until) {
-        const isAgain = (one: ProcedureStep) =>
-          one.action === first.action &&
-          one.target === first.target &&
-          one.with === first.with &&
-          JSON.stringify(one.check) === JSON.stringify(first.check)
+        const isAgain = (one: ProcedureStep) => isSameWork(one, first)
         // The rule also stops the one who does the work again, or takes it apart.
         const isWork = (one: ProcedureStep, i: number) =>
           one.target === then.target &&
@@ -1364,18 +1413,18 @@ function checkProcedure(
             (PUTTING.includes(then.action) &&
               ['pick-up', 'disconnect'].includes(one.action) &&
               originAt(i) !== undefined))
-        const [ends] = all.flatMap((one, i) => {
+        const [ending] = all.flatMap((one, i) => {
           if (i <= all.indexOf(first) || !isWork(one, i)) return []
           const last = all
             .slice(0, i)
-            .findLast((other, o) => isAgain(other) || endsProof(other, originAt(o), first.until!))
+            .findLast((other, o) => isAgain(other) || ends(other, o, first.until!))
           return last && !isAgain(last) ? [last] : []
         })
-        if (ends)
+        if (ending)
           report(
             file,
             [...path, ...at],
-            `The step "${ends.id}" ends what "${first.id}" showed. Before the work, add a step with the same check that shows it again`,
+            `The step "${ending.id}" ends what "${first.id}" showed. Before the work, add a step with the same check that shows it again`,
           )
       }
       return

@@ -107,7 +107,7 @@ Each **step** has an `instruction`, an `action`, a `target` material, and a `che
 
 | Hazard rule | Detects |
 | --- | --- |
-| `{ "type": "require-before", "step": "helmet-down", "before": "strike-arc" }` | `before` was done without `step` being done first. With `"exact": true`, only [a value that meets the check](../environments/labs.md#hazards) of `before` counts |
+| `{ "type": "require-before", "step": "helmet-down", "before": "strike-arc" }` | `before` was done without `step` being done first. With `"exact": true`, only [a value that meets the check](../environments/labs.md#hazards) of `before` counts With `"apart": true`, taking apart what `before` puts in place is stopped as well |
 | `{ "type": "forbid", "action": "pick-up", "target": "hot-metal" }` | An action that is never safe |
 | `{ "type": "limit", "target": "welder", "property": "amperage", "max": 140 }` | A setting above its limit |
 

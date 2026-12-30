@@ -455,6 +455,75 @@ describe('rules across files', () => {
       'There is no step "gloves"',
     ],
     [
+      'a proof that has to stay, and that a later zero ends',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          const one = { ...step, to: undefined, action: 'inspect', check: { type: 'done' } }
+          l.stages.length = 1
+          l.stages[0].steps = [
+            { ...one, id: 'dead', target: 'whole', until: ['fourths'], stays: true },
+            { ...one, id: 'meter', target: 'fourths', until: ['dead'], stays: true },
+            { ...one, id: 'dead-again', target: 'whole' },
+          ]
+        },
+      },
+      'The step "dead-again" changes it again',
+    ],
+    [
+      'a proof that names a step without until',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          const one = { ...step, to: undefined, action: 'inspect', check: { type: 'done' } }
+          l.stages[0].steps = [
+            { ...one, id: 'dead', target: 'whole' },
+            { ...one, id: 'meter', target: 'fourths', until: ['dead'], stays: true },
+          ]
+        },
+      },
+      '"dead" is not listed in materials',
+    ],
+    [
+      'a hazard about taking apart what no step puts in place',
+      {
+        [labFile]: (l) =>
+          l.hazards.push({
+            id: 'cut',
+            name: 'Paper cut',
+            severity: 'caution',
+            teaching: 'Hold the flat side.',
+            rule: { type: 'require-before', step: 'cover-whole', before: 'measure-one', apart: true },
+          }),
+      },
+      'hazards[0].rule.apart: The step "measure-one" has to put something in place',
+    ],
+    [
+      'a hazard about taking apart that a step of the lab sets off',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          const one = { ...step, target: 'whole', to: undefined, check: { type: 'done' } }
+          l.stages[0].steps = [
+            { ...one, id: 'off', action: 'switch-off', target: 'fourths' },
+            { ...one, id: 'filter', action: 'connect', to: 'fourths' },
+            { ...one, id: 'on', action: 'switch-on', target: 'fourths' },
+            { ...one, id: 'filter-out', action: 'disconnect' },
+          ]
+          l.hazards = [
+            {
+              id: 'running',
+              name: 'Running',
+              severity: 'danger',
+              teaching: 'Switch it off first.',
+              rule: { type: 'require-before', step: 'off', before: 'filter', apart: true },
+            },
+          ]
+        },
+      },
+      'The step "filter-out" takes it apart while "off" does not hold',
+    ],
+    [
       'an exact hazard that an earlier step sets off',
       {
         [labFile]: (l) => {

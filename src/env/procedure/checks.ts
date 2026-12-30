@@ -71,7 +71,8 @@ export class StepChecks {
         )
         if (!first || !then) return false
         // Taking a wire off a board is work on it as much as putting it on.
-        if (!this.matches(then, deed) && !(first.until && this.#takesApart(then, deed))) return false
+        const isApart = (first.until || rule.apart) && this.#takesApart(then, deed)
+        if (!this.matches(then, deed) && !isApart) return false
         const sets = ({ check }: Step) =>
           check.type !== 'done' && check.property === deed.property && meets(check, deed.value)
         // Closing a switch is not opening it.
