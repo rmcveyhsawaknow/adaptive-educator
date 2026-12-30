@@ -5,7 +5,7 @@
   "summary": "Know what an employer owes you, what you may ask for, and how people get into the trades.",
   "skills": ["practical.safety.worker-rights"],
   "modalities": ["read", "interact"],
-  "minutes": 13,
+  "minutes": 14,
   "steps": [
     {
       "id": "hook",
@@ -123,35 +123,138 @@
           "sources": ["rights-book"]
         },
         {
-          "id": "days-left",
+          "id": "plain-boots",
           "type": "choice",
           "skills": ["practical.safety.worker-rights"],
-          "prompt": "Ana told OSHA about a broken scaffold. Forty days ago, her boss cut her hours because of it. Why should she not have waited so long?",
+          "prompt": "A site asks for plain boots with steel toes. The workers may also wear them at home. The employer does not pay for them. Is this allowed?",
           "options": [
             {
               "id": "a",
-              "text": "OSHA only looks at new scaffolds.",
-              "feedback": "It is not about the age of the scaffold."
+              "text": "No, an employer has to pay for everything.",
+              "feedback": "There are a few exceptions."
             },
             {
               "id": "b",
-              "text": "She had only 30 days for this."
+              "text": "Yes, this is one of the exceptions."
             },
             {
               "id": "c",
-              "text": "She had to quit the job first.",
-              "feedback": "Nobody has to quit in order to complain."
+              "text": "Only if the boots are old.",
+              "feedback": "The age of the boots does not matter."
             }
           ],
           "answer": "b",
           "hints": [
             {
-              "text": "How long do you have after a punishment?",
+              "text": "Could the workers use these boots outside of the job?",
               "cost": 0.25
             }
           ],
-          "explanation": "It is against the law to punish her. But a complaint about it has to reach OSHA within 30 days.",
-          "difficulty": 2.2,
+          "explanation": "For plain safety boots that may be worn away from the site, the rule does not ask the employer to pay. For a hard hat, it does.",
+          "difficulty": 2.3,
+          "sources": ["pay-gear"]
+        }
+      ]
+    },
+    {
+      "id": "try-late",
+      "type": "check",
+      "title": "How long do you have?",
+      "item": {
+        "id": "days-left",
+        "type": "choice",
+        "skills": ["practical.safety.worker-rights"],
+        "prompt": "Ana told OSHA about a broken scaffold. Forty days ago, her boss cut her hours because of it. Why should she not have waited so long?",
+        "options": [
+          {
+            "id": "a",
+            "text": "OSHA only looks at new scaffolds.",
+            "feedback": "It is not about the age of the scaffold."
+          },
+          {
+            "id": "b",
+            "text": "She had only 30 days for this."
+          },
+          {
+            "id": "c",
+            "text": "She had to quit the job first.",
+            "feedback": "Nobody has to quit in order to complain."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How long do you have after a punishment?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is against the law to punish her. But a complaint about it has to reach OSHA within 30 days.",
+        "difficulty": 1.8,
+        "sources": ["refuse", "workers"]
+      },
+      "others": [
+        {
+          "id": "may-punish",
+          "type": "choice",
+          "skills": ["practical.safety.worker-rights"],
+          "prompt": "Tom calls OSHA about an open hole. May his boss punish him for it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "No, this is against the law."
+            },
+            {
+              "id": "b",
+              "text": "Yes, because he did not ask first.",
+              "feedback": "He may call OSHA without asking."
+            },
+            {
+              "id": "c",
+              "text": "Yes, but only with fewer hours.",
+              "feedback": "Fewer hours are a punishment, too."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Whom does the law protect?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Nobody may be punished for telling OSHA about a danger.",
+          "difficulty": 1.2,
+          "sources": ["refuse", "workers"]
+        },
+        {
+          "id": "last-day",
+          "type": "choice",
+          "skills": ["practical.safety.worker-rights"],
+          "prompt": "On June 1, Kim is fired because she called OSHA. When does her complaint have to be there?",
+          "options": [
+            {
+              "id": "a",
+              "text": "by the end of the year",
+              "feedback": "That is far too late."
+            },
+            {
+              "id": "b",
+              "text": "by August 1",
+              "feedback": "That is two months."
+            },
+            {
+              "id": "c",
+              "text": "by July 1"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "June has 30 days.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "She has 30 days. June has 30 days, so 30 days after June 1 is July 1.",
+          "difficulty": 2.4,
           "sources": ["refuse", "workers"]
         }
       ]

@@ -54,7 +54,12 @@ describe('the practical tasks of the trades courses', () => {
 
   it.each(tests)('cannot be passed without the main task: $id', ({ test }) => {
     const sum = (items: readonly Item[]) => items.reduce((all, { points = 1 }) => all + points, 0)
-    const main = Math.max(...test.items.map(({ type, points = 1 }) => (type === 'task' ? points : 0)))
-    expect((sum(test.items) - main) / sum(test.items)).toBeLessThan(test.passScore)
+    const [main] = test.items
+      .filter((item) => item.type === 'task')
+      .sort((a, b) => (b.points ?? 1) - (a.points ?? 1))
+    // A critical step that is missing fails the whole test, whatever the score.
+    const steps = main!.stages.flatMap(({ steps }) => steps)
+    if (!steps.some(({ critical }) => critical))
+      expect((sum(test.items) - (main!.points ?? 1)) / sum(test.items)).toBeLessThan(test.passScore)
   })
 })

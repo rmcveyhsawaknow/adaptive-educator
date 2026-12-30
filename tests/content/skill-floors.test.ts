@@ -53,3 +53,32 @@ describe('the pass marks of the field courses', () => {
     }
   })
 })
+
+/** The trades courses. In these, a task with the model or the only task of a skill could fill its part alone. */
+const TRADES = [
+  'concrete-windows-and-doors',
+  'conduit-and-the-code',
+  'electrical-work-after-the-first-circuit',
+  'floors-roofs-and-stairs',
+  'heat-the-house',
+  'maintenance-step-by-step',
+  'motors-and-controls',
+  'pipes-and-water-systems',
+  'run-a-job',
+  'safe-on-the-site',
+  'shape-metal',
+  'sinks-toilets-water-heaters',
+  'under-the-car',
+] as const
+
+describe('the pass marks of the trades courses', () => {
+  it.each(TRADES)('%s asks for a right answer beside the task', (id) => {
+    for (const { items, parts } of library.courses.get(id)!.assessments.values())
+      for (const part of parts ?? []) {
+        const mine = items.filter(({ skills }) => partOf(parts!, skills) === part)
+        const points = (list: typeof mine) => list.reduce((sum, item) => sum + (item.points ?? 1), 0)
+        const alone = points(mine.filter(({ type }) => type === 'task')) / points(mine)
+        expect(alone, part.title).toBeLessThan(part.floor)
+      }
+  })
+})

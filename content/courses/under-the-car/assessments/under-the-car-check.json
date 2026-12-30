@@ -13,7 +13,7 @@
       "id": "springs",
       "title": "Springs and shock absorbers",
       "domains": ["practical.auto.suspension"],
-      "floor": 0.25
+      "floor": 0.42
     },
     {
       "id": "steering",
@@ -31,7 +31,7 @@
       "id": "discs",
       "title": "Brake discs",
       "domains": ["practical.auto.brake-disc"],
-      "floor": 0.25
+      "floor": 0.15
     },
     {
       "id": "codes",
@@ -368,6 +368,38 @@
           "feedback": "It has more than 0.9 millimeters left."
         }
       ]
+    },
+    {
+      "id": "check-exact",
+      "type": "choice",
+      "skills": ["practical.auto.brake-disc"],
+      "prompt": "A disc has the limit 20.0 millimeters. The note of the last worker says: “20, with a tape measure.” What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the disc, because 20 is not below 20.0.",
+          "feedback": "It could be 19.6, and the tape would still say 20."
+        },
+        {
+          "id": "b",
+          "text": "Measure again, with a tool that shows hundredths."
+        },
+        {
+          "id": "c",
+          "text": "Take 20.0 as the thickness.",
+          "feedback": "The zero says something that nobody measured."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How far off can a tape measure be?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "To the nearest millimeter, 20 can stand for 19.5 to 20.5. This says nothing about a limit of 20.0.",
+      "difficulty": 2.0,
+      "sources": ["measure-disc"]
     },
     {
       "id": "check-dust",
@@ -902,7 +934,7 @@
       "prompt": "Show how the wheel is carried, with no hints.",
       "explanation": "The road lifts the wheel, and the spring gets shorter. Then the oil slows the spring down.",
       "difficulty": 1.7,
-      "points": 3,
+      "points": 2,
       "sources": ["haynes-suspension", "edmunds"],
       "goal": "Set the step in which the road lifts the wheel. Then look closely at the part whose oil stops the bouncing. Last, set the step in which this part slows the spring down.",
       "materials": [

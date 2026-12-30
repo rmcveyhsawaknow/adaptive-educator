@@ -102,13 +102,19 @@
       "skills": ["practical.safety.lockout"],
       "prompt": "Your lock is on the breaker, and your meter shows 0 volts in the box. Which two checks let you believe this zero? Pick every right answer.",
       "options": [
-        { "id": "a", "text": "Before it, the meter showed about 120 volts at a live outlet." },
+        {
+          "id": "a",
+          "text": "Before it, the meter showed about 120 volts at a live outlet."
+        },
         {
           "id": "b",
           "text": "The lamp on this circuit is dark.",
           "feedback": "The bulb can be out, or the switch can be off."
         },
-        { "id": "c", "text": "After it, the meter showed about 120 volts at the live outlet again." },
+        {
+          "id": "c",
+          "text": "After it, the meter showed about 120 volts at the live outlet again."
+        },
         {
           "id": "d",
           "text": "The meter is new.",
@@ -117,7 +123,10 @@
       ],
       "answers": ["a", "c"],
       "hints": [
-        { "text": "A broken meter also shows 0. When do you have to know that it works?", "cost": 0.25 }
+        {
+          "text": "A broken meter also shows 0. When do you have to know that it works?",
+          "cost": 0.25
+        }
       ],
       "explanation": "The meter has to work before the zero and after it. Then it also worked in between.",
       "difficulty": 1.7,
@@ -593,7 +602,18 @@
                 "max": 130,
                 "unit": "V"
               },
-              "feedback": "The meter should show about 120 volts here."
+              "feedback": "The meter should show about 120 volts here.",
+              "given": [
+                {
+                  "target": "switch",
+                  "check": {
+                    "type": "equals",
+                    "property": "wire",
+                    "value": "none"
+                  },
+                  "feedback": "This test belongs right after the first zero, before you wire anything."
+                }
+              ]
             }
           ]
         },
@@ -791,7 +811,11 @@
               "given": [
                 {
                   "target": "board",
-                  "check": { "type": "equals", "property": "tight", "value": true },
+                  "check": {
+                    "type": "equals",
+                    "property": "tight",
+                    "value": true
+                  },
                   "feedback": "Something on the board is loose. With the breaker off, your lock on it and the board proved dead, put every part back and tighten every screw. Then test again."
                 }
               ]

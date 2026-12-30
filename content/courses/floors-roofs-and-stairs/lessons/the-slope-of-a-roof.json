@@ -5,7 +5,7 @@
   "summary": "Read the slope of a roof, and work out how long a rafter has to be.",
   "skills": ["practical.framing.roofs"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 16,
+  "minutes": 17,
   "steps": [
     {
       "id": "recall",
@@ -128,29 +128,29 @@
       "type": "check",
       "title": "How long is the rafter?",
       "item": {
-        "id": "raf-6",
+        "id": "raf-pyth",
         "type": "numeric",
         "skills": ["practical.framing.roofs"],
-        "prompt": "A shed is 16 feet wide. Its slope is “5 in 12”. For each foot of run, the rafter needs 13 inches. How many inches long is the rafter from the ridge to the wall?",
-        "answer": 104,
-        "unit": "in",
+        "prompt": "A roof has a run of 8 feet and a rise of 6 feet. How many feet long is the rafter?",
+        "answer": 10,
+        "unit": "ft",
         "hints": [
           {
-            "text": "First find the run.",
+            "text": "Square both, add them, and take the square root.",
             "cost": 0.25
           }
         ],
-        "explanation": "The run is 16 ÷ 2 = 8 feet. 8 × 13 = 104 inches.",
+        "explanation": "8² + 6² = 64 + 36 = 100. The square root of 100 is 10.",
         "difficulty": 2.0,
         "sources": ["roof-math"],
         "mistakes": [
           {
-            "answer": 208,
-            "feedback": "You took the whole width. The run is half of it."
+            "answer": 14,
+            "feedback": "You added the sides. This would be the way around the corner."
           },
           {
-            "answer": 96,
-            "feedback": "This is the run in inches. The rafter slopes, so it is longer."
+            "answer": 100,
+            "feedback": "Take the square root of 100."
           }
         ]
       },
@@ -183,31 +183,133 @@
           ]
         },
         {
-          "id": "raf-pyth",
+          "id": "raf-6",
           "type": "numeric",
           "skills": ["practical.framing.roofs"],
-          "prompt": "A roof has a run of 8 feet and a rise of 6 feet. How many feet long is the rafter?",
-          "answer": 10,
-          "unit": "ft",
+          "prompt": "A shed is 16 feet wide. Its slope is “5 in 12”. For each foot of run, the rafter needs 13 inches. How many inches long is the rafter from the ridge to the wall?",
+          "answer": 104,
+          "unit": "in",
           "hints": [
             {
-              "text": "Square both, add them, and take the square root.",
+              "text": "First find the run.",
               "cost": 0.25
             }
           ],
-          "explanation": "8² + 6² = 64 + 36 = 100. The square root of 100 is 10.",
-          "difficulty": 2.5,
+          "explanation": "The run is 16 ÷ 2 = 8 feet. 8 × 13 = 104 inches.",
+          "difficulty": 2.4,
           "sources": ["roof-math"],
           "mistakes": [
             {
-              "answer": 14,
-              "feedback": "You added the sides. This would be the way around the corner."
+              "answer": 208,
+              "feedback": "You took the whole width. The run is half of it."
             },
             {
-              "answer": 100,
-              "feedback": "Take the square root of 100."
+              "answer": 96,
+              "feedback": "This is the run in inches. The rafter slopes, so it is longer."
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "try-ridge",
+      "type": "check",
+      "title": "The cut at the top",
+      "item": {
+        "id": "ridge-thin",
+        "type": "choice",
+        "skills": ["practical.framing.roofs"],
+        "prompt": "A ridge board is 3/4 inch thick. How much do you take off each rafter at the top, measured level?",
+        "options": [
+          {
+            "id": "a",
+            "text": "3/4 inch",
+            "feedback": "The rafter on the other side takes its share."
+          },
+          {
+            "id": "b",
+            "text": "3/8 inch"
+          },
+          {
+            "id": "c",
+            "text": "nothing",
+            "feedback": "Then both rafters are too long to fit."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How much of the ridge board is on each side of the middle?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The middle of the ridge board is the middle of the roof. Half of 3/4 inch is 3/8 inch.",
+        "difficulty": 1.8,
+        "sources": ["rafters"]
+      },
+      "others": [
+        {
+          "id": "ridge-why",
+          "type": "choice",
+          "skills": ["practical.framing.roofs"],
+          "prompt": "You work out a rafter up to the middle of the roof. Why does the real one have to be a little shorter?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The ridge board fills the middle."
+            },
+            {
+              "id": "b",
+              "text": "Wood gets longer in the sun.",
+              "feedback": "The reason stands at the top of the roof."
+            },
+            {
+              "id": "c",
+              "text": "The wall is lower than the plan says.",
+              "feedback": "Look at the other end of the rafter."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What stands between the two rafters?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The two rafters do not touch each other. They lie against the ridge board.",
+          "difficulty": 1.4,
+          "sources": ["rafters"]
+        },
+        {
+          "id": "ridge-run",
+          "type": "numeric",
+          "skills": ["practical.framing.roofs"],
+          "prompt": "A shed is 10 feet wide, and its ridge board is 1 1/2 inches thick. How far does one rafter reach, measured level, from the outside of the wall to the ridge board? Answer in inches, as a decimal.",
+          "answer": 59.25,
+          "unit": "in",
+          "hints": [
+            {
+              "text": "First find the run in inches. Then take off your share of the ridge.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The run is half of 120 inches, so 60 inches. Half of the ridge board is 0.75 inch. 60 − 0.75 = 59.25.",
+          "difficulty": 2.5,
+          "mistakes": [
+            {
+              "answer": 58.5,
+              "feedback": "You took off the whole ridge board. Each side takes half."
+            },
+            {
+              "answer": 60,
+              "feedback": "This is the run up to the middle of the ridge."
+            },
+            {
+              "answer": 60.75,
+              "feedback": "You added it. The ridge takes room away."
+            }
+          ],
+          "sources": ["rafters"]
         }
       ]
     },
