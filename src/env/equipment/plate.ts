@@ -1,13 +1,13 @@
 import {
   CanvasTexture,
   CircleGeometry,
-  type Group,
+  Group,
   Mesh,
   MeshBasicMaterial,
   PlaneGeometry,
   SRGBColorSpace,
 } from 'three'
-import { COLOR } from '../look'
+import { COLOR, Kit } from '../look'
 
 /** A model that can follow the settings of its thing. It is built as wide as it can get. */
 export interface MathModel {
@@ -54,4 +54,19 @@ export function plate(
   }
   const shape = round ? new CircleGeometry(width / 2, 48) : new PlaneGeometry(width, depth)
   return Object.assign(new Mesh(shape.rotateX(-PI / 2), material), { write: draw })
+}
+
+/** A card or a tile, with something on its upper side. */
+export function card(
+  [width, depth, height]: [number, number, number],
+  color: number,
+  pixels: number,
+  draw: (context: CanvasRenderingContext2D, scale: number) => void,
+): Group {
+  const face = plate(width - 0.006, depth - 0.006, pixels, draw)
+  face.position.y = height + 0.0005
+  return new Group().add(
+    new Kit().box([width, height, depth], color, { at: [0, height / 2, 0] }).build(),
+    face,
+  )
 }

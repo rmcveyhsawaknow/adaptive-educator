@@ -12,7 +12,7 @@
   ],
   "difficulty": 3.2,
   "sources": ["ncsu", "gatech", "usda-fifo", "gao", "mit-eoq"],
-  "goal": "The bicycle shop Spoke is made up, as all numbers are. Work on the table, and do parts 1 to 4 in order.\n\n1. *When to order.* Spoke sells 8 tubes a day, with a lead time of 5 days. Set “Order tubes at” with no reserve. It sells 10 rush tires a day, with a standard deviation of 6 and a lead time of 4 days. Set “Order rush tires at” with the reserve for z = 1.65, rounded up.\n2. *A place for each part.* Near: 40 trips a day or more. Middle: 10 to 39. Far: fewer than 10. Put each of the five cards on its chart. Then put the box of glue that has to go out first on “Pick this first”.\n3. *Can you trust the screen?* 60 kinds were counted. 9 had too few and 6 too many. Set the line to how accurate the records are. Put the card with the right next step on “Do this next”.\n4. *How much at once?* Spoke sells 900 chains a year. An order costs \\$16, and storing a chain costs \\$2 a year. Set “Chains in one order” to the cheapest amount, and “Orders in a year” to match it, rounded to a whole number.",
+  "goal": "The bicycle shop Spoke is made up, as all numbers are. Work on the table, and do parts 1 to 4 in order.\n\n1. *When to order.* Spoke sells 8 tubes a day, with a lead time of 5 days. Set “Order tubes at” with no reserve. It sells 10 rush tires a day, with a standard deviation of 6 and a lead time of 4 days. Set “Order rush tires at” with the reserve for z = 1.65, rounded up.\n2. *A place for each part.* Near: 40 trips a day or more. Middle: 10 to 39. Far: fewer than 10. Put each of the five parts in its place. Then put the box of glue that has to go out first on “Pick this first”.\n3. *Can you trust the screen?* 60 kinds were counted. 9 had too few and 6 too many. Set the line to how accurate the records are. Put the card with the right next step on “Do this next”.\n4. *How much at once?* Spoke sells 900 chains a year. An order costs \\$16, and storing a chain costs \\$2 a year. Set “Chains in one order” to the cheapest amount, and “Orders in a year” to match it, rounded to a whole number.",
   "materials": [
     {
       "id": "p-tubes",
@@ -76,73 +76,76 @@
     },
     {
       "id": "near",
-      "name": "Chart “Near the door”",
-      "equipment": "chart",
+      "name": "Place “Near the door”",
+      "equipment": "place-door",
       "only": true
     },
     {
       "id": "middle",
-      "name": "Chart “Middle”",
-      "equipment": "chart",
-      "only": true
+      "name": "Shelf “Middle”",
+      "equipment": "place-shelf",
+      "only": true,
+      "values": {
+        "level": 2
+      }
     },
     {
       "id": "far",
-      "name": "Chart “Far away”",
-      "equipment": "chart",
+      "name": "Corner “Far away”",
+      "equipment": "place-corner",
       "only": true
     },
     {
       "id": "first",
-      "name": "Chart “Pick this first”",
-      "equipment": "chart",
+      "name": "Cart “Pick this first”",
+      "equipment": "place-cart",
       "only": true
     },
     {
       "id": "next",
-      "name": "Chart “Do this next”",
-      "equipment": "chart",
+      "name": "Lane “Do this next”",
+      "equipment": "place-go",
       "only": true
     },
     {
       "id": "k-bell",
-      "name": "Card “Bells: 55 pieces in 52 trips”",
-      "equipment": "card"
+      "name": "Part “Bells: 55 pieces in 52 trips”",
+      "equipment": "thing-bells"
     },
     {
       "id": "k-spoke",
-      "name": "Card “Spokes: 2,400 pieces in 8 trips”",
-      "equipment": "card"
+      "name": "Part “Spokes: 2,400 pieces in 8 trips”",
+      "equipment": "thing-spokes"
     },
     {
       "id": "k-pad",
-      "name": "Card “Brake pads: 60 pieces in 30 trips”",
-      "equipment": "card"
+      "name": "Part “Brake pads: 60 pieces in 30 trips”",
+      "equipment": "thing-brake-pads"
     },
     {
       "id": "k-lock",
-      "name": "Card “Locks: 41 pieces in 40 trips”",
-      "equipment": "card"
+      "name": "Part “Locks: 41 pieces in 40 trips”",
+      "equipment": "thing-locks"
     },
     {
       "id": "k-frame",
-      "name": "Card “Frames: 2 pieces in 2 trips”",
-      "equipment": "card"
+      "name": "Part “Frames: 2 pieces in 2 trips”",
+      "equipment": "thing-bike-frame"
     },
     {
       "id": "g-old",
-      "name": "Card “Glue: came April 2, good until December 1”",
-      "equipment": "card"
+      "name": "Box “Glue: came April 2, good until December 1”",
+      "equipment": "thing-glue"
     },
     {
       "id": "g-soon",
-      "name": "Card “Glue: came April 20, good until August 15”",
-      "equipment": "card"
+      "name": "Box “Glue: came April 20, good until August 15”",
+      "equipment": "thing-glue"
     },
     {
       "id": "g-new",
-      "name": "Card “Glue: came May 6, good until November 3”",
-      "equipment": "card"
+      "name": "Box “Glue: came May 6, good until November 3”",
+      "equipment": "thing-glue"
     },
     {
       "id": "n-cause",
@@ -203,7 +206,7 @@
       "steps": [
         {
           "id": "l-bell",
-          "instruction": "Near: 40 trips a day or more. Middle: 10 to 39. Far: fewer than 10. Bells: 55 pieces in 52 trips. Put the card on its chart.",
+          "instruction": "Near: 40 trips a day or more. Middle: 10 to 39. Far: fewer than 10. Bells: 55 pieces in 52 trips. Put it in its place.",
           "action": "place",
           "target": "k-bell",
           "to": "near",
@@ -217,7 +220,7 @@
         },
         {
           "id": "l-spoke",
-          "instruction": "Spokes: 2,400 pieces in 8 trips. Put the card on its chart.",
+          "instruction": "Spokes: 2,400 pieces in 8 trips. Put it in its place.",
           "action": "place",
           "target": "k-spoke",
           "to": "far",
@@ -231,7 +234,7 @@
         },
         {
           "id": "l-pad",
-          "instruction": "Brake pads: 60 pieces in 30 trips. Put the card on its chart.",
+          "instruction": "Brake pads: 60 pieces in 30 trips. Put it in its place.",
           "action": "place",
           "target": "k-pad",
           "to": "middle",
@@ -245,7 +248,7 @@
         },
         {
           "id": "l-lock",
-          "instruction": "Locks: 41 pieces in 40 trips. Put the card on its chart.",
+          "instruction": "Locks: 41 pieces in 40 trips. Put it in its place.",
           "action": "place",
           "target": "k-lock",
           "to": "near",
@@ -259,7 +262,7 @@
         },
         {
           "id": "l-frame",
-          "instruction": "Frames: 2 pieces in 2 trips. Put the card on its chart.",
+          "instruction": "Frames: 2 pieces in 2 trips. Put it in its place.",
           "action": "place",
           "target": "k-frame",
           "to": "far",
@@ -273,7 +276,7 @@
         },
         {
           "id": "l-glue",
-          "instruction": "There are three boxes of glue. Which one goes out first? Put its card on “Pick this first”.",
+          "instruction": "There are three boxes of glue. Which one goes out first? Put it on the cart “Pick this first”.",
           "action": "place",
           "target": "g-soon",
           "to": "first",

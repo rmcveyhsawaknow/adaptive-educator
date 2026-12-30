@@ -79,6 +79,8 @@ export const ARRANGING: Catalog = {
   },
 }
 
+export const isArranged = (equipment = ''): boolean => Object.hasOwn(ARRANGING, equipment)
+
 /** From 0 to 20, because that many counters fit. */
 export const numberOn = ({ number: value = 1 }: Record<string, number> = {}) =>
   Math.min(20, Math.max(0, Math.round(value)))
