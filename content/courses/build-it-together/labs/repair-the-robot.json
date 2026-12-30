@@ -17,7 +17,7 @@
     "computing.algorithms.fair-algorithms"
   ],
   "difficulty": 1,
-  "goal": "The food bank and all numbers are made up. If you can, work with a partner: one lays the pieces, the other one reads along, and you switch after each part. Do parts 1 to 6.\n\n1. *Which way fits?* Put the three cards that begin with “Job” on the charts **“Fixed steps”**, **“Rules”** and **“Data”**, one card on each chart.\n2. *Test the code.* The request was: “Boxes *up to and including* 10 kg go by robot. Heavier ones wait for two people.” The machine wrote: `if kg < 10: robot, else: two people`. Try 4, 10 and 11 kg. Put each card on **“The code is right”** or **“The code is wrong”**.\n3. *Repair the program.* The robot starts on A1 and looks up. The counter is on D3. Another team left this program: *repeat 3, forward, end, turn right, repeat 3, forward, end*. On which square does it end? Put the card on **“My guess”**. Then build exactly this program and switch the robot on. Now change it so that the robot gets to D3.\n4. *Amal’s wish.* A box waits on A3. The robot should pick it up *if* it is there, and still end on D3. The board shows the box as a gem, and its manual says: “*If gem*: does the blocks up to *end* only when there is a gem on this square. *Pick up*: takes the gem on this square.” Add *if gem*, *pick up* and *end*. Switch the robot on, then look closely at the robot board.\n5. *Users.* Put the four cards with feedback on **“Change the program”**, **“Change the screen”** or **“Ask more first”**. Then read this: Boxes are given out from 9 a.m., first come, first served. By 11, all are gone. People who work until 3 never get one. Put the rule that repairs this on **“New rule”**.\n6. *Forecast.* The graph shows six days. Across: families who signed up. Up: boxes needed. First set the slope of the line: from 1 family to 7 families, how many more boxes is that for each family? Then set the start, so that three dots are above the line and three are below. Six families have signed up for tomorrow. Put the number of boxes on **“Forecast”**. Last, three cards begin with “Report.” Put the one that belongs in an honest summary on **“Limits”**.",
+  "goal": "The food bank and all numbers are made up. If you can, work with a partner: one lays the pieces, the other one reads along, and you switch after each part. Do parts 1 to 6.\n\n1. *Which way fits?* Put the three cards that begin with “Job” on the charts **“Fixed steps”**, **“Rules”** and **“Data”**, one card on each chart.\n2. *Test the code.* The request was: “Boxes *up to and including* 10 kg go by robot. Heavier ones wait for two people.” The machine wrote: `if kg < 10: robot, else: two people`. Try 4, 10 and 11 kg. Put each card on **“The code is right”** or **“The code is wrong”**.\n3. *Repair the program.* The robot starts on A1 and looks up. The counter is on D3. Another team left this program: *repeat 3, forward, end, turn right, repeat 3, forward, end*. On which square does it end? Put the card on **“My guess”**. Then build exactly this program and switch the robot on. Now change it so that the robot gets to D3.\n4. *Amal’s wish.* A box waits on A3. The robot should pick it up *if* it is there, and still end on D3. The board shows the box as a gem, and its manual says: “*If gem*: does the blocks up to *end* only when there is a gem on this square. *Pick up*: takes the gem on this square.” Leave the seven blocks as they are. Put *if gem*, *pick up* and *end* in the right order between the first *end* and *turn right*. Only the picking up may depend on the box, so that the robot also gets to D3 on a day without one. Switch the robot on, then look closely at the robot board.\n5. *Users.* Put the four cards with feedback on **“Change the program”**, **“Change the screen”** or **“Ask more first”**. Then read this: Boxes are given out from 9 a.m., first come, first served. By 11, all are gone. People who work until 3 never get one. Put the rule that repairs this on **“New rule”**.\n6. *Forecast.* The graph shows six days. Across: families who signed up. Up: boxes needed. First set the slope of the line: from 1 family to 7 families, how many more boxes is that for each family? Then set the start, so that three dots are above the line and three are below. Six families have signed up for tomorrow. Put the number of boxes on **“Forecast”**. Last, three cards begin with “Report.” Put the one that belongs in an honest summary on **“Limits”**.",
   "materials": [
     {
       "id": "steps",
@@ -126,13 +126,12 @@
       "id": "forward",
       "name": "Forward block",
       "equipment": "block-forward",
-      "quantity": 3
+      "quantity": 2
     },
     {
       "id": "turn-right",
       "name": "Turn right block",
-      "equipment": "block-right",
-      "quantity": 2
+      "equipment": "block-right"
     },
     {
       "id": "if-gem",
@@ -437,16 +436,17 @@
         },
         {
           "id": "get-box",
-          "instruction": "A box waits on A3. Add if gem, pick up and end, so that the robot picks it up if it is there. Switch the robot on.",
+          "instruction": "A box waits on A3. Put if gem, pick up and end in the right order between the first end and turn right. The robot should pick the box up if it is there, and get to D3 in any case. Switch the robot on.",
           "action": "switch-on",
           "target": "robot-board",
           "check": {
             "type": "equals",
-            "property": "gems",
-            "value": 1
+            "property": "program",
+            "value": "repeat-2-forward-end-if-gem-pick-up-end-right-repeat-3-forward-end"
           },
-          "hint": "On which square must the robot be when it looks for the box?",
-          "feedback": "The robot has to look for the box while it stands on A3. That is before it turns right."
+          "hint": "What comes first: the question or the picking up? And where must the part that depends on the box end?",
+          "feedback": "Leave the seven blocks as they are. The three new ones belong between the first *end* and *turn right*. Ask first, then pick up, then close that part with its *end*. What stands before that *end* is done only when there is a box.",
+          "stays": true
         },
         {
           "id": "see-box",
@@ -461,16 +461,6 @@
           "hint": "It should have one box, and it should stand on D3.",
           "feedback": "Switch the robot on again. It should pick up the box.",
           "given": [
-            {
-              "target": "robot-board",
-              "check": {
-                "type": "range",
-                "property": "blocks",
-                "min": 10,
-                "max": 16
-              },
-              "feedback": "Add *if gem* and its *end*, too. Then the program also fits a day without a box. Switch the robot on, and look again."
-            },
             {
               "target": "robot-board",
               "check": {
