@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { DEV_URL, disableWebGL, expect, openFixture, test } from './helpers'
+import { DEV_URL, disableWebGL, expect, openFixture, test, ON_A_BUSY_MACHINE } from './helpers'
 
 const heading = (page: Page) => page.getByRole('heading', { level: 2 })
 const press = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click()
@@ -8,7 +8,7 @@ const act = (page: Page, id: string) => page.locator(`.env-actions [data-action=
 /** Opens the sample assessment and goes to its last question, which is a practical task. */
 async function toTheTask(page: Page) {
   await page.goto(`${DEV_URL}/#course=sample-fractions&assessment=unit-check`)
-  await expect(page.locator('[data-scene=ready], [data-scene=flat]')).toBeVisible()
+  await expect(page.locator('[data-scene=ready], [data-scene=flat]')).toBeVisible(ON_A_BUSY_MACHINE)
   await press(page, 'Start')
   for (let i = 1; i < 7; i++) {
     await expect(heading(page)).toHaveText(`Question ${i} of 7`)

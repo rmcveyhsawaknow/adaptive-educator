@@ -111,7 +111,7 @@ describe('learning', () => {
       new LearnerStore(await openIndexedDatabase('tabs')),
     ]
     const { id } = await tabs[0].createProfile({ nickname: 'Comet', avatar: 'fox', ageBand: '3-5' })
-    const logs = tabs.map((store) => new EventLog(store, learn))
+    const logs = tabs.map((store) => new EventLog(store, async () => learn))
     await Promise.all(Array.from({ length: 20 }, (_, i) => logs[i % 2].record(id, answered())))
     expect(await tabs[0].mastery(id)).toMatchObject([{ attempts: 20 }])
     tabs.forEach((store) => store.close())
@@ -119,7 +119,7 @@ describe('learning', () => {
 
   it('has saved the estimates before subscribers are told', async () => {
     const { store, id } = await open()
-    const log = new EventLog(store, learn)
+    const log = new EventLog(store, async () => learn)
     let seen: Promise<unknown> | undefined
     log.subscribe(() => (seen = store.mastery(id)))
     await log.record(id, answered())
@@ -135,10 +135,57 @@ describe('learning', () => {
       },
       () => ({ mastery: [{ ...estimate, skill: 'a.b', attempts: NaN }] }),
     ]
-    for (const learn of broken) await new EventLog(store, learn).record(id, answered())
+    for (const learn of broken) await new EventLog(store, async () => learn).record(id, answered())
     expect(await store.events(id)).toHaveLength(2)
     expect(await store.mastery(id)).toEqual([])
     expect(error).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe('before the engine has loaded', () => {
+  const never = () => new Promise<Learn>(() => {})
+  const counted: Learn = () => ({})
+
+  it('has saved the events, and counts them once in the next tab', async () => {
+    const { store, id } = await open()
+    void new EventLog(store, never).record(id, answered(), answered())
+    await vi.waitFor(async () => expect(await store.waitingFor()).toEqual([id]))
+    expect(await store.events(id)).toEqual([])
+    expect((await store.exportProgress()).learners[0].events).toHaveLength(2)
+
+    const learn = vi.fn(counted)
+    const next = new EventLog(store, async () => learn)
+    await Promise.all([next.recover(), next.recover()])
+    await next.recover()
+    expect(await store.events(id)).toHaveLength(2)
+    expect(await store.waitingFor()).toEqual([])
+    expect(learn).toHaveBeenCalledOnce()
+    expect(learn.mock.calls[0][1]).toHaveLength(2)
+  })
+
+  it('leaves nothing of a learner who was erased', async () => {
+    const { store, id } = await open()
+    void new EventLog(store, never).record(id, answered())
+    await vi.waitFor(async () => expect(await store.waitingFor()).toEqual([id]))
+    await store.deleteProfile(id)
+    expect(await store.waitingFor()).toEqual([])
+
+    await store.holdEvents(id, [{ ...answered(), time: 1 } as LearningEvent])
+    await new EventLog(store).recover()
+    expect(await store.waitingFor()).toEqual([])
+  })
+
+  it('counts the answer without the engine when it cannot load, and tries again with the next', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const { store, id } = await open()
+    const load = vi.fn(async () => counted).mockRejectedValueOnce(new Error('offline'))
+    const log = new EventLog(store, load)
+    await log.record(id, answered())
+    await log.record(id, answered())
+    await log.record(id, answered())
+    expect(await store.events(id)).toHaveLength(3)
+    expect(load).toHaveBeenCalledTimes(2)
+    expect(error).toHaveBeenCalledOnce()
   })
 })
 

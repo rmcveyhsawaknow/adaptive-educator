@@ -249,19 +249,8 @@ export async function startApp(root: HTMLElement): Promise<void> {
     onBlocked: () => notice('Close the other tabs that show this app, so it can finish its update.'),
   })
   const content = new Content()
-  let log: Promise<EventLog> | undefined
   /** The engine is downloaded with the first event, and not before. */
-  const openLog = async () => {
-    try {
-      const { loadEngine } = await import('./engine.ts')
-      return new EventLog(store, await loadEngine(content))
-    } catch (error) {
-      // What the learner did matters more than what the engine makes of it. The next event tries again.
-      console.error('The engine did not load, so this is saved without it.', error)
-      log = undefined
-      return new EventLog(store)
-    }
-  }
+  const log = new EventLog(store, async () => (await import('./engine.ts')).loadEngine(content))
   if (!store.persistent)
     notice(
       'This browser is not letting us save. You can still learn, but progress ends when you close the page. ',
@@ -284,12 +273,10 @@ export async function startApp(root: HTMLElement): Promise<void> {
     record: (...events) => {
       const { learner } = context
       if (!learner) return
-      const save = (log ??= openLog())
-        .then((open) => open.record(learner.profile.id, ...events))
-        .catch((error: unknown) => {
-          console.error(error)
-          toast('Your last step could not be saved.')
-        })
+      const save = log.record(learner.profile.id, ...events).catch((error: unknown) => {
+        console.error(error)
+        toast('Your last step could not be saved.')
+      })
       saving = Promise.all([saving, save])
     },
     saved: () => saving,
@@ -325,6 +312,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
   }
   if (!learnerId) rememberLearner((await store.activeProfile())?.id)
   await context.reloadLearner()
+  saving = Promise.all([saving, log.recover().catch(console.error)])
   // Leaving the page is leaving the screen, so a lesson can record where the learner stopped.
   addEventListener('pagehide', leave)
   addEventListener('pageshow', ({ persisted }) => persisted && void open())
