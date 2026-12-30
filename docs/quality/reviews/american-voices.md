@@ -1,8 +1,8 @@
 # Review of American voices
 
 - Verdict: passed
-- Fingerprint: 66811b6a221430ff
-- Reviewed: 2026-12-29
+- Fingerprint: de71068bf81ec896
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -31,3 +31,7 @@ The lab goal gave away the order of a story, a step pointed to lines of a poem t
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No teacher of English has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `two-works-one-theme`, cards go to a chapel, a window, pairs of books and scales. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at. A yellow shape that covered the scene was fixed, and the lab was played again.

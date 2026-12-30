@@ -1,58 +1,19 @@
-import { Group, Object3D } from 'three'
+import type { Group } from 'three'
 import type { World } from '../interaction/world'
 import { COLOR, Kit, SKIN } from '../look'
 import { blob, line } from '../lab/drawing'
 import { card } from './arranging-models'
 import type { BoardModel } from './board-models'
-import { isPlant, isScene, ON_SCENE, type Plant, type Scene } from './scenes'
-import { nameFor, sign, SIGN_DEPTH } from './sign'
+// Types only: the words of all scenes would count as a part of this download.
+import type { Plant, Scene } from './scenes'
+import { BACK, base, columns, dome, flag, FLOOR, scene, spots, STAIR, stairHeight } from './scene-kit'
+import { nameFor } from './sign'
 import { writing } from './writing'
 
-// How the small scenes on the work table and the things for them look.
+// How the first scenes on the work table and the things for them look. The parts they share are in `scene-kit.ts`.
 
 const { PI, cos, sin } = Math
-/** The scene stands at the back, and what is brought to it lies in front. */
-const BASE = { width: 0.56, depth: 0.36, height: 0.014 }
-const FLOOR = BASE.height
-/** The middle of the part with the scene, and of the part in front of it. */
-const BACK = -0.085
-const FRONT = 0.07
 const LETTER = { width: 0.185, depth: 0.12, height: 0.01 }
-
-function base(ground: number): Kit {
-  return new Kit()
-    .box([BASE.width, BASE.height - 0.002, BASE.depth], COLOR.walnut, {
-      at: [0, BASE.height / 2 - 0.001, 0],
-    })
-    .box([BASE.width - 0.016, 0.004, BASE.depth - 0.016], ground, { at: [0, FLOOR - 0.002, 0] })
-}
-
-const columns = (kit: Kit, count: number, wide: number, height: number, z: number, y = FLOOR) => {
-  for (let i = 0; i < count; i++)
-    kit.cylinder(0.006, height, COLOR.paper, { at: [(i / (count - 1) - 0.5) * wide, y + height / 2, z] }, 8)
-  return kit
-}
-function dome(kit: Kit, radius: number, color: number, y: number) {
-  const outline = Array.from({ length: 7 }, (_, i) => {
-    const angle = (i / 6) * (PI / 2)
-    return [Math.max(0.0005, cos(angle) * radius), sin(angle) * radius * 1.1] as const
-  })
-  return kit.spin(outline, color, { at: [0, y, BACK] }, 14)
-}
-function flag(kit: Kit, x: number, y: number, height: number, color: number) {
-  return kit
-    .cylinder(0.0025, height, COLOR.steel, { at: [x, y + height / 2, BACK] }, 6)
-    .box([0.04, 0.024, 0.003], color, { at: [x + 0.021, y + height - 0.013, BACK] })
-}
-const STAIR = { width: 0.25, depth: 0.2 }
-const stairHeight = (step = 1) => 0.03 * Math.min(4, Math.max(1, Math.round(step)))
-/** The same scatter every time. */
-const spots = (count: number, seed: number) =>
-  Array.from({ length: count }, (_, i) => {
-    const a = Math.abs(sin((i + 1) * 12.9898 + seed) * 43758.5453) % 1
-    const b = Math.abs(sin((i + 1) * 78.233 + seed) * 12543.123) % 1
-    return [(a - 0.5) * 0.48, BACK + (b - 0.5) * 0.13] as const
-  })
 
 const DRAW: Record<Scene, (values: Record<string, number>) => Kit> = {
   'scene-nursery'() {
@@ -323,46 +284,9 @@ function letter(words: string): Group {
   })
 }
 
-function scene(world: World, id: string, kind: Scene): BoardModel {
-  const slots = Array.from({ length: ON_SCENE }, () => new Object3D())
-  const { values = {} } = world.thing(id)
-  const isStair = kind === 'scene-stair'
-  const { width, depth } = isStair ? STAIR : BASE
-  const [floor, front] = isStair ? [stairHeight(values.step), -0.012] : [FLOOR, FRONT]
-  const board = sign(nameFor(world, id), width, 0)
-  // The scene is high, so its sign is at the front.
-  board.position.z = depth / 2 + SIGN_DEPTH / 2 + 0.012
-  const object = new Group().add(DRAW[kind](values).build(), board, ...slots)
-  let seen: string | undefined
-  return {
-    object,
-    slots,
-    update() {
-      const on = world.things.flatMap((thing) => {
-        const at = world.placeOf(thing.id)
-        return at.at === 'on' && at.id === id ? [{ slot: at.slot, grows: isPlant(thing.equipment) }] : []
-      })
-      const now = JSON.stringify(on)
-      if (now === seen) return
-      seen = now
-      const [plants, papers] = [on.filter(({ grows }) => grows), on.filter(({ grows }) => !grows)]
-      for (const [i, { slot }] of plants.entries())
-        slots[slot]!.position.set(
-          ((i + 0.5) / plants.length - 0.5) * (width - 0.1),
-          floor,
-          isStair ? 0 : BACK,
-        )
-      const scale = Math.min(1, (isStair ? 1 : 2.2) / Math.max(1, papers.length))
-      for (const [i, { slot }] of papers.entries()) {
-        slots[slot]!.position.set(((i + 0.5) / papers.length - 0.5) * (width - 0.02), floor + 0.001, front)
-        slots[slot]!.scale.setScalar(scale)
-      }
-    },
-  }
-}
-
 export function buildScene(world: World, id: string, equipment: string): BoardModel {
-  if (isScene(equipment)) return scene(world, id, equipment)
-  if (isPlant(equipment)) return { object: GROW[equipment]().build(), update() {} }
+  if (Object.hasOwn(DRAW, equipment))
+    return scene(world, id, (values) => DRAW[equipment as Scene](values).build())
+  if (Object.hasOwn(GROW, equipment)) return { object: GROW[equipment as Plant]().build(), update() {} }
   return { object: letter(nameFor(world, id)), update() {} }
 }

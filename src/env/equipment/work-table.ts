@@ -84,9 +84,9 @@ export function addWorkTable(
     })
   // When there is too much for the table, everything becomes a little smaller.
   let scale = 1
-  /** Cards are larger than the rest, as far as there is room. */
+  /** Cards and the things for scenes are larger than the rest, as far as there is room. */
   let extra = CARD_SCALE
-  const isRead = (equipment?: string) => equipment === 'card' || equipment === 'letter'
+  const isRead = (equipment = '') => /^(card$|letter$|thing-|map-)/.test(equipment)
   const sizeOf = (equipment?: string) => (isRead(equipment) ? Math.min(1, scale * extra) : scale)
   const arrange = () =>
     pack(

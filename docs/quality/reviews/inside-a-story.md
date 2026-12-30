@@ -1,8 +1,8 @@
 # Review of Inside a story
 
 - Verdict: passed
-- Fingerprint: 330f6b9d34b1c904
-- Reviewed: 2026-12-29
+- Fingerprint: c200cbad595e927c
+- Reviewed: 2026-12-30
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -34,3 +34,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 - 2026-12-29: The test now needs at least one right answer in each skill. New: a question with two right answers, and model answers. The lesson “Who tells it” now says rightly that a narrator outside could know more. Every new number and answer was worked out again. Every lesson, the lab and the test were played to the end in 3D, and in flat view with the keyboard. Rechecked by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/247#issuecomment-8173203093).
 - 2026-12-29: Rechecked after the fixes for [#971](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/971) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person: one option in the question `check-two-clues`. A dog that barks takes the place of the blue plates, which were a fair clue. The two right answers, the feedback and the explanation fit the new text. Only this was checked. It was read, and not played again.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `who-is-bo`, cards go to scenes such as a checklist and a mask. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at. It was played with reduced motion, too. A yellow shape that covered the scene was fixed, and the lab was played again.

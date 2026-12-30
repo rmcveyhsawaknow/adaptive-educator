@@ -196,6 +196,11 @@ export class ProcedureSession {
     this.#detach()
     this.#world = world
     this.#checks = new StepChecks(world, this.#steps, this.procedure.materials, this.#proofs.lapsed)
+    const homes = new Map<string, Set<string>>()
+    for (const { action, target, also = [], to } of this.#steps)
+      if (action === 'place' && to)
+        for (const one of [target, ...also]) homes.set(one, (homes.get(one) ?? new Set()).add(to))
+    world.expect(homes)
     const removeGuard = world.addGuard(this.#guard)
     const unsubscribe = world.subscribe((outcome) => outcome && this.#follow(outcome))
     this.#detach = () => {
@@ -591,7 +596,7 @@ export class ProcedureSession {
 
   #doesNotBelong(id: string, surface: string): string {
     const { name } = this.#world!.thing(id)
-    return `The ${name} ${isPlural(name) ? 'do' : 'does'} not belong on the ${this.#nameOf(surface)}.`
+    return `The ${name} ${isPlural(name) ? 'do' : 'does'} not belong ${this.#where(surface)} the ${this.#nameOf(surface)}.`
   }
 
   /** The learner looks for what the open step is about, and this could be it. */
@@ -664,7 +669,7 @@ export class ProcedureSession {
       this.#changedLast = undefined
       text = this.#whatIsWrong(this.#steps.find((step) => undone.includes(step))!)
     } else if (stray) {
-      const words = `Something on the ${this.#nameOf(stray)} does not belong there. Look again, and take it off.`
+      const words = `Something ${this.#where(stray)} the ${this.#nameOf(stray)} does not belong there. Look again, and take it off.`
       // The words are the open step then, unless the learner works without the steps.
       text = this.#guidance === 'independent' ? words : 'Not finished yet.'
       this.#tidying = {
@@ -706,12 +711,18 @@ export class ProcedureSession {
       const isAfterProof = step.until.every((id) => this.#steps.some((one) => one.id === id))
       return `${isAfterProof ? 'You did an earlier test again' : 'Something was changed'} after you ${did} the ${surface}. ${again}`
     }
+    const where = this.#where(step.to ?? step.target)
     const isCounted = step.check.type !== 'done' && step.check.property === 'placed'
     if (this.#checks!.stays(step) && !isCounted && (!step.to || this.#checks!.placed(step) > 0))
       return `The ${surface} ${isOrAre(surface)} not right any more. Look at ${them} again.`
     return this.#checks!.hasTooMany(step)
-      ? `There is too much on the ${surface}. Count again.`
-      : `Something that belongs on the ${surface} is gone.`
+      ? `There is too much ${where} the ${surface}. Count again.`
+      : `Something that belongs ${where} the ${surface} is gone.`
+  }
+
+  /** What a sentence says between a thing and the place that holds it. */
+  #where(id: string): string {
+    return this.#world!.thing(this.#checks!.units(id)[0] ?? id).holds?.where ?? 'on'
   }
 
   #nameOf(id: string): string {
