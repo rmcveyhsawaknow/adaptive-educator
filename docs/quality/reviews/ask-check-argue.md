@@ -1,8 +1,8 @@
 # Review of Ask, check, argue: the case of the first flag
 
 - Verdict: passed
-- Fingerprint: b17e91a0fba6a9fa
-- Reviewed: 2026-12-29
+- Fingerprint: 63e4cc053627e2fd
+- Reviewed: 2026-12-30
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
 
@@ -36,3 +36,4 @@ Nothing had to be fixed before release.
 - 2026-12-29, [#1338](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1338), rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for the points of the state evaluation in [#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340). The course now teaches, practices and tests small questions with words of two meanings (D1.3.3-5). The sample argument no longer takes “after” for “because.” The picture of the years was looked at. The changed lessons and the test were played in flat view, and the first lesson in 3D, too.
 - 2026-12-30, [#1376](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1376), rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for the points of the second state evaluation in [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371). The first lesson teaches again that a big question can have a word with two meanings (D1.2.3-5), and a new test question asks for it. Its answer is right, and it does not repeat a lesson question. The part on questions now has four questions, so its floor is 0.15, as `docs/adaptive/parts.md` says. The goal of the lab gives the order of the tasks. The changed lesson, the lab and the test were played in 3D and in flat view.
 - 2026-12-30, [#1395](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1395), rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for the points of the state evaluation in [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392). The goal of the lab now asks to look closely at the argument card, which the lab waits for. In code, each setting was changed after every step, and no wrong end passed. The lab was played to 100% in 3D and in flat view.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `the-case-of-the-flag`, cards go to scenes such as a chest and a wall. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
