@@ -6,28 +6,28 @@ Department of education: [Tennessee Department of Education](https://www.tn.gov/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 201 published courses. "With all courses" counts the 201 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 16 + 51 of 76   | 16 + 51 of 76    |
+| Math           | K-2    | 18 + 53 of 76   | 18 + 53 of 76    |
 | Math           | 3-5    | 49 + 62 of 117  | 49 + 62 of 117   |
 | Math           | 6-8    | 62 + 60 of 129  | 62 + 60 of 129   |
 | Math           | 9-12   | 40 + 212 of 344 | 40 + 212 of 344  |
-| English        | K-2    | 23 + 73 of 286  | 23 + 73 of 286   |
+| English        | K-2    | 27 + 108 of 286 | 27 + 108 of 286  |
 | English        | 3-5    | 36 + 157 of 260 | 36 + 157 of 260  |
 | English        | 6-8    | 42 + 100 of 233 | 42 + 100 of 233  |
 | English        | 9-12   | 12 + 63 of 135  | 12 + 63 of 135   |
 | Science        | K-2    | 3 + 17 of 55    | 3 + 17 of 55     |
 | Science        | 3-5    | 4 + 34 of 59    | 4 + 34 of 59     |
-| Science        | 6-8    | 8 + 39 of 62    | 8 + 39 of 62     |
-| Science        | 9-12   | 12 + 49 of 437  | 12 + 49 of 437   |
+| Science        | 6-8    | 9 + 38 of 62    | 9 + 38 of 62     |
+| Science        | 9-12   | 19 + 69 of 437  | 19 + 69 of 437   |
 | Social studies | K-2    | 6 + 24 of 84    | 6 + 24 of 84     |
 | Social studies | 3-5    | 0 + 22 of 126   | 0 + 22 of 126    |
 | Social studies | 6-8    | 0 + 25 of 202   | 0 + 25 of 202    |
-| Social studies | 9-12   | 1 + 47 of 618   | 1 + 61 of 618    |
+| Social studies | 9-12   | 1 + 65 of 618   | 1 + 65 of 618    |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 41 of our courses with tests or program standards of Tennessee. What they found stands in the result of each course.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 42 of our courses with tests or program standards of Tennessee. What they found stands in the result of each course.
 
 ## Standards
 

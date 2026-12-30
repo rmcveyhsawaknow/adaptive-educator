@@ -1,6 +1,6 @@
 {
   "course": "industry-to-today",
-  "fingerprint": "358fc8461fe5ab86",
+  "fingerprint": "e651a669eb95851a",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -27,11 +27,11 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 2,
+      "rating": 3,
       "evidence": [
         {
           "place": "lessons/poems-on-a-wall#hook",
-          "note": "Calls the law of 1882 the first law of the United States that shut people out by race. The Page Act of 1875 had already been aimed at people from Asia."
+          "note": "The law of 1882 is no longer called the first law to shut people out by race. The course now gives this as the view of the National Park Service, about one group of immigrants. The page itself could not be opened."
         },
         {
           "place": "lessons/who-was-left-out#numbers-both",
@@ -39,7 +39,7 @@
         },
         {
           "place": "labs/the-ninth-floor-door",
-          "note": "Played in code with every card on every wrong chart, in another order, and with the machine changed again at the end. It never ended with a wrong result and refused no right move."
+          "note": "Played in code, guided and independent, with every card on every wrong chart and in another order. It never ended with a wrong result. “Speaks for” fits Rubin better than “Says”, because he only never saw the door locked."
         },
         {
           "place": "assessments/case-check",
@@ -48,9 +48,13 @@
         {
           "place": "course",
           "note": "The sources could not be opened in this session, because the network settings refused the sites. Quotes, dates and counts were checked against general knowledge only."
+        },
+        {
+          "place": "lessons/why-they-went-north#try-mend",
+          "note": "The best version of the claim now speaks of one letter of 1916 that points to violence, which is exactly what the letter from Troy carries."
         }
       ],
-      "improve": "Say that the law of 1882 was the first to shut out nearly all workers of one people."
+      "improve": "Nothing important."
     },
     {
       "question": "S2",
@@ -201,6 +205,10 @@
         {
           "place": "labs/the-ninth-floor-door",
           "note": "Played in code at guided and independent level: the right way passes with full score, and all 94 wrong placements of a card were noticed and could be repaired."
+        },
+        {
+          "place": "labs/the-ninth-floor-door#put-w-rubin",
+          "note": "The charts now say “Speaks for,” which fits Rubin, who had only never seen the door locked. Played in code: his card on the wrong chart, a wrong card on “What speaks against it” and a changed step of the machine are all noticed before the end."
         }
       ],
       "improve": "Link the machine with the case, which now stand side by side without touching, and let the learner choose which witness to hear next instead of having all cards from the start."
@@ -325,7 +333,7 @@
       "evidence": [
         {
           "place": "assessments/case-check",
-          "note": "Five questions for each of five skills, and a floor of 0.15 for each. I ran the scoring: with every question on one skill blank or wrong, the check is not passed."
+          "note": "Five questions for each of five skills, with a floor of 0.15, and of 0.18 for questions that grow. With every question on one skill blank or wrong, the check is not passed."
         },
         {
           "place": "assessments/case-check#check-interviews",
@@ -333,7 +341,7 @@
         },
         {
           "place": "assessments/case-check#check-machine-task",
-          "note": "Three of the four steps only ask to work the sewing machine. They earn 0.75 points, exactly the floor for questions that grow, without choosing any question."
+          "note": "Three of the four steps only ask to work the sewing machine. They earn 0.75 points, which no longer reaches the floor for questions that grow (0.9). Run in the scoring code: with nothing else right on this skill, there is no pass. A partly right order in check-inquiry-order is enough to get over it."
         }
       ],
       "improve": "Raise the floors to 0.4, so that two right answers of five are needed. Let the task on the machine count for this skill only through its card."
@@ -629,34 +637,20 @@
   ],
   "mistakes": [
     {
-      "role": "subject",
-      "place": "lessons/poems-on-a-wall#hook",
-      "what": "\"The first law of the United States that shut people out by race\" goes too far.",
-      "evidence": "The Page Act of 1875 already barred contract workers from China, Japan and other parts of Asia, and in practice most Chinese women. The law of 1882 was the first broad ban on workers of one people. From general knowledge; the page of the source could not be opened here.",
-      "serious": "can wait"
-    },
-    {
       "role": "teacher",
-      "place": "lessons/why-they-went-north#try-mend",
-      "what": "In the bonus item mend-exact, the claim that is called the most exact one goes beyond the letters that the learner has read.",
-      "evidence": "The right answer says that some letters “of 1916 and 1917” name violence, and the explanation says that it does not go beyond the letters. The lesson shows only one letter about violence, from Troy in October 1916. It is still the best of the three options, but it breaks the rule that the lesson teaches.",
-      "serious": "can wait"
-    },
-    {
-      "role": "teacher",
-      "place": "labs/the-ninth-floor-door#put-w-rubin",
-      "what": "The card of Samuel Rubin has to go on “Says: it could be opened,” but he did not say this.",
-      "evidence": "The card says only that he had never seen the door locked. The course teaches not to make more of a source than it says. With two charts to choose from the place can still be found.",
+      "place": "assessments/case-check#check-machine-task",
+      "what": "The goal of the task says “Press Check,” but a task in an assessment has no Check button.",
+      "evidence": "src/app/assessment/task-view.ts draws the goal, the list of things and a status line, and no such button. It exists only in src/app/lab/view.ts. A setting counts there once the learner goes on, so the work can still be finished, but the learner looks for the button in the middle of the test.",
       "serious": "can wait"
     },
     {
       "role": "tests",
       "place": "assessments/case-check#check-machine-task",
-      "what": "The floor for the skill on growing questions can be reached without answering any question on it.",
-      "evidence": "Cut open, step and part are three of four equal steps, so they give 0.75 of 5 points, and the floor is 0.15. Run in the scoring code with the card step missing, the other four questions on this skill blank and the rest right: 20.75 of 25, passed.",
+      "what": "The goal of the task tells the learner to press Check, but a task inside a check has no such button.",
+      "evidence": "It says “Press Check” after the step “The stitch gets tight” is set. Only the view of a lab (src/app/lab/view.ts) draws a Check button. The view of an assessment has Back, Hint, Next and “not learned yet”, and src/env/procedure/task.ts counts a setting when the learner goes on. So the learner looks for a button that is not there. The task can still be solved. Taking the words out fixes it, as was done in the globe task of read-a-region.",
       "serious": "can wait"
     }
   ],
   "disagreements": [],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371"]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392"]
 }

@@ -6,26 +6,26 @@ Department of education: [Illinois State Board of Education](https://www.isbe.ne
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 201 published courses. "With all courses" counts the 201 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 23 + 49 of 77   | 23 + 49 of 77    |
+| Math           | K-2    | 25 + 51 of 77   | 25 + 51 of 77    |
 | Math           | 3-5    | 61 + 53 of 114  | 61 + 53 of 114   |
 | Math           | 6-8    | 76 + 50 of 126  | 76 + 50 of 126   |
-| Math           | 9-12   | 52 + 106 of 192 | 52 + 106 of 192  |
-| English        | K-2    | 32 + 68 of 224  | 32 + 68 of 224   |
+| Math           | 9-12   | 52 + 107 of 192 | 52 + 107 of 192  |
+| English        | K-2    | 43 + 90 of 224  | 43 + 90 of 224   |
 | English        | 3-5    | 60 + 164 of 262 | 60 + 164 of 262  |
 | English        | 6-8    | 81 + 93 of 273  | 81 + 93 of 273   |
 | English        | 9-12   | 52 + 66 of 228  | 52 + 66 of 228   |
 | Science        | K-2    | 7 + 19 of 118   | 7 + 19 of 118    |
 | Science        | 3-5    | 24 + 21 of 161  | 24 + 21 of 161   |
-| Science        | 6-8    | 28 + 31 of 226  | 28 + 31 of 226   |
-| Science        | 9-12   | 15 + 38 of 249  | 15 + 38 of 249   |
+| Science        | 6-8    | 30 + 29 of 226  | 30 + 29 of 226   |
+| Science        | 9-12   | 32 + 36 of 249  | 32 + 36 of 249   |
 | Social studies | K-2    | 9 + 21 of 37    | 9 + 21 of 37     |
-| Social studies | 3-5    | 8 + 29 of 51    | 8 + 29 of 51     |
-| Social studies | 6-8    | 6 + 45 of 71    | 13 + 46 of 71    |
-| Social studies | 9-12   | 3 + 30 of 106   | 3 + 34 of 106    |
+| Social studies | 3-5    | 9 + 33 of 51    | 9 + 33 of 51     |
+| Social studies | 6-8    | 13 + 46 of 71   | 13 + 46 of 71    |
+| Social studies | 9-12   | 9 + 35 of 106   | 9 + 35 of 106    |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Illinois. What they found stands in the result of each course.
 
