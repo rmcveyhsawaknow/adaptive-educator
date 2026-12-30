@@ -6,22 +6,22 @@ Department of education: [Arizona Department of Education](https://www.azed.gov/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 143 published courses. "With all courses" counts the 150 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 18 + 46 of 79   | 18 + 46 of 79    |
-| Math           | 3-5    | 53 + 61 of 122  | 53 + 61 of 122   |
-| Math           | 6-8    | 60 + 63 of 129  | 62 + 61 of 129   |
+| Math           | 3-5    | 53 + 61 of 122  | 53 + 62 of 122   |
+| Math           | 6-8    | 46 + 42 of 129  | 49 + 45 of 129   |
 | Math           | 9-12   | 25 + 83 of 282  | 42 + 124 of 282  |
 | English        | K-2    | 27 + 56 of 292  | 27 + 56 of 292   |
 | English        | 3-5    | 49 + 113 of 286 | 49 + 113 of 286  |
-| English        | 6-8    | 61 + 88 of 232  | 61 + 88 of 232   |
-| English        | 9-12   | 13 + 50 of 149  | 13 + 50 of 149   |
+| English        | 6-8    | 60 + 88 of 232  | 60 + 88 of 232   |
+| English        | 9-12   | 26 + 63 of 149  | 26 + 63 of 149   |
 | Social studies | K-2    | 6 + 26 of 87    | 6 + 26 of 87     |
 | Social studies | 3-5    | 14 + 31 of 87   | 14 + 31 of 87    |
-| Social studies | 6-8    | 5 + 53 of 159   | 5 + 53 of 159    |
-| Social studies | 9-12   | 5 + 18 of 94    | 5 + 18 of 94     |
+| Social studies | 6-8    | 19 + 56 of 159  | 19 + 56 of 159   |
+| Social studies | 9-12   | 5 + 19 of 94    | 5 + 19 of 94     |
 
 Not compared: Science, Arts, Computing and Career and technical education. No course was compared with a test of Arizona itself.
 
