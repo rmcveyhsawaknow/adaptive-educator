@@ -6,7 +6,7 @@ Department of education: [Missouri Department of Elementary and Secondary Educat
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 201 published courses. "With all courses" counts the 201 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -18,7 +18,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 3-5    | 23 + 154 of 430 | 23 + 154 of 430  |
 | English        | 6-8    | 19 + 68 of 123  | 19 + 68 of 123   |
 | English        | 9-12   | 4 + 46 of 76    | 4 + 46 of 76     |
-| Science        | K-2    | 3 + 19 of 38    | 3 + 19 of 38     |
+| Science        | K-2    | 3 + 28 of 38    | 3 + 28 of 38     |
 | Science        | 3-5    | 14 + 31 of 51   | 14 + 31 of 51    |
 | Science        | 6-8    | 19 + 34 of 54   | 19 + 34 of 54    |
 | Science        | 9-12   | 19 + 46 of 71   | 19 + 46 of 71    |
