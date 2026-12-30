@@ -1,8 +1,8 @@
 # Review of First calculus
 
 - Verdict: passed
-- Fingerprint: 95669cb6bba9ba57
-- Reviewed: 2026-12-29
+- Fingerprint: f54c8cc5fb408c31
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -34,3 +34,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 - 2026-12-29: corrections after the state evaluation. Every change was read again, every new source was opened, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/292#issuecomment-8183679320).
 - 2026-12-29: the points of #1148. Every change was read again, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/292#issuecomment-8186372951).
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `read-speed-from-a-curve`, small models and cards go to a bridge, a broken bridge and three paths. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
