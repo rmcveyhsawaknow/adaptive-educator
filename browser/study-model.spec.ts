@@ -316,16 +316,25 @@ test('the lamp in front of a model goes back to its room, and new lamps are take
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await open(page, 'room=study-nook')
   const stage = page.locator('#stage')
-  const go = async (to: string) => {
-    await page.evaluate((to) => window.study.world.perform(`travel:${to}`), to)
-    await page.evaluate(() => new Promise((done) => setTimeout(done, 1000)))
-    return stage.screenshot()
-  }
+  const go = (to: string) => page.evaluate((to) => window.study.world.perform(`travel:${to}`), to)
+  const picture = () => stage.screenshot()
   await page.addStyleTag({ content: '.study-labels { visibility: hidden }' })
   const stand = await page.evaluate(() => window.study.world.station)
-  const [chair, model] = [await go('chair'), await go(stand)]
-  expect((await go('chair')).equals(chair)).toBe(true)
-  expect((await go(stand)).equals(model)).toBe(true)
+  const opening = await settled(picture)
+  let last = opening
+  const seen: Buffer[] = []
+  for (const place of ['chair', stand]) {
+    await go(place)
+    // A slow machine still shows the place before for a while, and that picture is still, too.
+    await pictures.poll(async () => (await picture()).equals(last)).toBe(false)
+    last = await settled(picture)
+    seen.push(last)
+  }
+  expect(last.equals(opening)).toBe(true)
+  for (const [i, place] of ['chair', stand].entries()) {
+    await go(place)
+    await pictures.poll(async () => (await picture()).equals(seen[i]!)).toBe(true)
+  }
 })
 
 test('the 2D mode has a picture for the view and the step', async ({ page }) => {
