@@ -9,6 +9,7 @@ import { inches } from '../../src/env/equipment/inches'
 import { TABLETOP } from '../../src/env/equipment/tabletop'
 import { isBoard } from '../../src/env/equipment/board-models'
 import { buildMath, isMath } from '../../src/env/equipment/math-models'
+import { isPaper } from '../../src/env/equipment/paper-models'
 import { isSized, TABLETOP_MODELS } from '../../src/env/equipment/tabletop-models'
 import { openWorld, placeFor, roomFor, ROOMS } from '../../src/env/registry'
 import { createWorld as nook } from '../../src/env/rooms/study-nook.world'
@@ -259,7 +260,7 @@ describe('the work table', () => {
       expect(guide).toContain(`\`${id}\``)
       if (isMath(id)) expect(buildMath(id).object.name).toBe(id)
       // Boards are drawn from their world, in boards.test.ts.
-      else if (!isSized(id) && !isBoard(id)) expect(TABLETOP_MODELS.build(id).name).toBe(id)
+      else if (!isSized(id) && !isBoard(id) && !isPaper(id)) expect(TABLETOP_MODELS.build(id).name).toBe(id)
     }
   })
 

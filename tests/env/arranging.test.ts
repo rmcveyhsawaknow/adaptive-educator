@@ -1,6 +1,10 @@
+import { Object3D, Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
 import { ARRANGING, letterOf, numberOn, wordOf } from '../../src/env/equipment/arranging'
 import { buildBoard, isBoard } from '../../src/env/equipment/board-models'
+import { CARD_SCALE, layCards, ON_CHART } from '../../src/env/equipment/paper-models'
+import { wordsOn } from '../../src/env/equipment/sign'
+import { CELL } from '../../src/env/equipment/town-models'
 import { stateOf } from '../../src/env/interaction/describe'
 import type { World } from '../../src/env/interaction/world'
 import { createWorld } from '../../src/env/rooms/study-nook.world'
@@ -119,5 +123,68 @@ describe('their models', () => {
     const order = [...ids].sort((a, b) => x(a) - x(b))
     expect(order.slice(0, 3)).toEqual(['long-10', 'long', 'long-2'])
     expect(Math.max(...ids.map(x))).toBeLessThan(0.48)
+  })
+})
+
+describe('words on cards and signs', () => {
+  it('say what the lab wrote, without "chart" or "card" before it', () => {
+    expect(wordsOn('Chart “For a sleepy baby”')).toBe('For a sleepy baby')
+    expect(wordsOn('Card: Africa')).toBe('Africa')
+    // Nothing is lost when more than the quote matters.
+    expect(wordsOn('Scene: “Go!” says Mia.')).toBe('Scene: “Go!” says Mia.')
+    expect(wordsOn('Card “a” and “b”')).toBe('Card “a” and “b”')
+    expect(wordsOn('Card 5: Our school saves water.')).toBe('Card 5: Our school saves water.')
+  })
+
+  it('leave no card on top of another, up to a full chart', () => {
+    for (const count of [1, 4, 5, 9, 12]) {
+      const slots = Array.from({ length: ON_CHART }, () => new Object3D())
+      const taken = Array.from({ length: count }, (_, i) => i)
+      layCards(slots, taken)
+      for (const a of taken)
+        for (const b of taken.slice(a + 1)) {
+          const [one, other] = [slots[a]!, slots[b]!]
+          const apart = one.position.clone().sub(other.position)
+          const [width, depth] = [0.185, 0.12].map((side) => side * CARD_SCALE * one.scale.x)
+          expect(Math.abs(apart.x) >= width! || Math.abs(apart.z) >= depth!, `${count} cards`).toBe(true)
+        }
+    }
+  })
+})
+
+describe('a piece that is dragged', () => {
+  const x = (at: number, z = 0) => new Vector3(at, 0, z)
+
+  it('goes into a row where it was let go', () => {
+    const world = createWorld({ materials: [one('row', 'row'), ...letters('cat')] })
+    put(world, 'row', 'c', 't')
+    const row = buildBoard(world, 'row', 'row')
+    row.update({ delta: 0, reducedMotion: true })
+    put(world, 'row', 'a')
+    expect(row.settle!('a', x(-0.56))).toEqual([['position', 1]])
+    expect(row.settle!('a', x(row.slots![0]!.position.x + 0.01))).toEqual([['position', 2]])
+    expect(row.settle!('a', x(0.5))).toEqual([['position', 3]])
+  })
+
+  it('goes to its square of the town map, and moves no other piece', () => {
+    const world = createWorld({
+      materials: [
+        one('map', 'town-map', { river: 3 }),
+        ...['town-house', 'town-shop', 'town-park'].map((id) => one(id, id)),
+      ],
+    })
+    const map = buildBoard(world, 'map', 'town-map')
+    const drop = (id: string, column: number, row: number) => {
+      put(world, 'map', id)
+      const at = x((column - 3.5) * CELL, (row - 2.5) * CELL)
+      for (const [property, value] of map.settle!(id, at)) world.set(id, property, value)
+      return [world.value(id, 'across'), world.value(id, 'down')]
+    }
+    expect(drop('town-house', 4, 1)).toEqual([4, 1])
+    expect(drop('town-shop', 4, 3)).toEqual([4, 3])
+    // Taken, and the river: it stays on the free square that it got.
+    expect(drop('town-park', 4, 3)).toEqual([1, 1])
+    expect(drop('town-park', 3, 2)).toEqual([1, 1])
+    expect([world.value('town-house', 'across'), world.value('town-house', 'down')]).toEqual([4, 1])
   })
 })

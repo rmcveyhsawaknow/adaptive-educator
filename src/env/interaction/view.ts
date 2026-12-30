@@ -18,7 +18,14 @@ import {
 import type { LabAction } from '../../schema/content'
 import type { FrameInfo } from '../core/stage'
 import { GamepadReader, listen, type Command } from './input'
-import { shown as shownValue, type Action, type Control, type Outcome, type World } from './world'
+import {
+  shown as shownValue,
+  type Action,
+  type Control,
+  type Outcome,
+  type Place,
+  type World,
+} from './world'
 
 /** Deeds that are done up close, and deeds that leave the learner where they are. */
 const WORK = new Set<LabAction>(['inspect', 'use', 'measure', 'mark'])
@@ -64,14 +71,21 @@ export interface InteractionSetup {
   objects: Record<string, Object3D>
   /** One view for each station. */
   views: Record<string, StationView>
-  /** Empty objects that mark where placed things go, one per slot. Without them, things go on top. */
+  /**
+   * Empty objects that mark where placed things go, one per slot. Without them, things go on top. The scale of one
+   * makes what lies there smaller.
+   */
   slots?: Record<string, Object3D[]>
+  /** For holders where it matters where a thing lies: the settings that bring it to a point, in order. */
+  settle?: Record<string, (piece: string, at: Vector3) => [property: string, value: number][]>
   /** Steps up to what the learner looks at closely or works on. For rooms where the work is small and far away. */
   closeUps?: boolean | readonly string[]
   /** Things that wrap around what they are placed on. With a tool in hand, a click on one means what is inside. */
   covers?: readonly string[]
   /** Whether this point of an object can be seen. Without it, everything that is drawn can. */
   shows?(object: Object3D, point: Vector3): boolean
+  /** Stations with a table where all the work is in view. */
+  steady?: readonly string[]
   /** Something in the room that the learner can turn and come closer to, in place of turning the head. */
   orbit?: Orbit
 }
@@ -115,9 +129,17 @@ const TRAVEL_SECONDS = 0.9
 const GESTURE_SECONDS = 0.7
 const LOOK_YAW = 1.1
 const LOOK_PITCH = 0.6
+/** The part of these that is left at a table. */
+const STEADY = 0.3
 const HELD_SIZE = 0.28
+/** How far from the eye a dragged thing can go, in meters. */
+const CARRY_REACH = 6
 /** Narrow screens widen the vertical field of view until the picture is this wide, in degrees. */
 const MIN_HORIZONTAL_FOV = 48
+/** With more buttons than this the bubble gives no hint. */
+const MOST_WITH_HINT = 3
+/** The same at a table, where what lies at its sides is needed too. */
+const TABLE_FOV = 57
 const MAX_VERTICAL_FOV = 78
 /** A thing lower than this counts as flat. */
 const FLAT_METERS = 0.01
@@ -173,6 +195,21 @@ export class InteractionView {
   readonly #subjects = new Map<Object3D, string>()
   readonly #outlineMaterial = new MeshBasicMaterial({ color: 0xffd23f, side: BackSide })
   #outlines: Mesh[] = []
+  /** Around every place that can take what is in the hand. It says nothing about which one is right. */
+  readonly #spotMaterial = new MeshBasicMaterial({ color: 0x3fd9b8, side: BackSide })
+  #spots: Mesh[] = []
+  #spotted = ''
+  /** What the learner drags, where it was before, and what is below the pointer. */
+  #carried: {
+    id: string
+    from: Place
+    at: Vector2
+    over: string | null
+    distance: number
+    back: () => void
+  } | null = null
+  /** The hint on dragging goes once somebody has done it. */
+  #hasDragged = false
   /** Which of the highlighted thing's actions `act` does. */
   #choice = 0
   /** The id of the choice as it was last shown, because its place in the list can change. */
@@ -253,6 +290,10 @@ export class InteractionView {
         command: (command) => this.command(command),
         hover: (x, y) => (this.#hoverAt = new Vector2(x, y)),
         tap: (x, y, precise) => this.#tap(x, y, precise),
+        grab: (x, y, precise) => this.#grab(x, y, precise),
+        carry: (x, y) => void this.#carried?.at.set(x, y),
+        drop: (x, y, precise) => this.#drop(x, y, precise),
+        release: () => this.#release(),
         zooms: (by) => this.#orbit?.canZoom(by) ?? false,
       },
       signal,
@@ -274,12 +315,7 @@ export class InteractionView {
         return
       case 'look':
         if (this.#orbit) return this.#orbit.turn(command.yaw, command.pitch)
-        this.#lookGoal.yaw = MathUtils.clamp(this.#lookGoal.yaw + command.yaw, -LOOK_YAW, LOOK_YAW)
-        this.#lookGoal.pitch = MathUtils.clamp(
-          this.#lookGoal.pitch + command.pitch,
-          -LOOK_PITCH,
-          LOOK_PITCH,
-        )
+        this.#lookBy(command.yaw, command.pitch)
         return
       case 'next':
       case 'previous': {
@@ -332,13 +368,22 @@ export class InteractionView {
       this.#hoverAt = null
       // Leaving a thing keeps its highlight, so the mouse can reach the buttons beside it.
       if (subject) this.#world.setFocus(subject)
-      this.#canvas.style.cursor = subject ? 'pointer' : ''
+      this.#canvas.style.cursor = subject
+        ? this.#canDrag(subject) && !this.#world.held
+          ? 'grab'
+          : 'pointer'
+        : ''
     }
+    this.#follow()
     this.#moveThings(delta, reducedMotion)
     // An environment may build a thing again, for example in another color, which drops its outline.
     if (this.#outlines.some((outline) => !isInside(outline, this.#scene))) {
       this.#clearOutline()
       this.#outline(this.#world.focus)
+    }
+    if (this.#spots.some((spot) => !isInside(spot, this.#scene))) {
+      this.#clearSpots()
+      this.#markSpots()
     }
     this.#placeBubble()
   }
@@ -348,6 +393,8 @@ export class InteractionView {
     this.#unsubscribe()
     this.#clearOutline()
     this.#outlineMaterial.dispose()
+    this.#clearSpots()
+    this.#spotMaterial.dispose()
     this.#bubble.remove()
     this.#announcer.remove()
     this.#canvas.style.cursor = ''
@@ -365,6 +412,152 @@ export class InteractionView {
       if (!subject) this.#stepBack()
       this.#world.setFocus(subject)
     }
+  }
+
+  /** At a table the head turns less, so that a drag beside a card does not lose the table. */
+  #lookBy(yaw: number, pitch: number) {
+    const part = this.#isSteady ? STEADY : 1
+    const turn = (now: number, by: number, most: number) =>
+      MathUtils.clamp(now + by * part, -most * part, most * part)
+    this.#lookGoal.yaw = turn(this.#lookGoal.yaw, yaw, LOOK_YAW)
+    this.#lookGoal.pitch = turn(this.#lookGoal.pitch, pitch, LOOK_PITCH)
+  }
+
+  #canDrag(subject: string): boolean {
+    return !!this.#world.things.find(({ id }) => id === subject)?.movable
+  }
+
+  /**
+   * A drag on something that can be picked up picks it up. Any other drag looks around. Away from a table, looking
+   * around is what most drags are for and picking up can be a danger, such as hot steel. So the thing has to be
+   * highlighted there first.
+   */
+  #grab(x: number, y: number, precise: boolean): boolean {
+    const world = this.#world
+    const id = this.#pick(x, y, this.#isSteady && !precise)
+    if (id === null || !this.#canDrag(id) || this.#orbit?.owns(id)) return false
+    if (!this.#isSteady && world.focus !== id) return false
+    // Picking this up would put away what is in the hand.
+    if (world.held && world.held !== id) return false
+    const from = world.placeOf(id)
+    const back = this.#wayBack(id)
+    if (from.at !== 'hand') {
+      const pickUp = world
+        .actionsFor(id)
+        .find(({ deed }) => deed.action === 'pick-up' || deed.action === 'disconnect')
+      if (!pickUp) return false
+      const home = boundsOf(this.#setup.objects[id]!).getCenter(new Vector3())
+      const distance = home.distanceTo(this.#camera.position)
+      world.setFocus(id)
+      // Refused, for example without safety glasses. The view stays still, so that the learner can read why.
+      if (!world.perform(pickUp.id).done) return true
+      this.#carried = { id, from, at: new Vector2(x, y), over: null, distance, back }
+    } else this.#carried = { id, from, at: new Vector2(x, y), over: null, distance: 1, back }
+    this.#hasDragged = true
+    this.#canvas.style.cursor = 'grabbing'
+    this.#fillBubble()
+    return true
+  }
+
+  get #isSteady(): boolean {
+    return this.#setup.steady?.includes(this.#world.station) ?? false
+  }
+
+  /** Brings a thing back to its place in a row, on a wall or on a map, once it is on its holder again. */
+  #wayBack(id: string): () => void {
+    const from = this.#world.placeOf(id)
+    const slot = from.at === 'on' ? this.#setup.slots?.[from.id]?.[from.slot] : undefined
+    if (from.at !== 'on' || !slot) return () => {}
+    const position = this.#world.value(id, 'position')
+    const point = slot.getWorldPosition(new Vector3())
+    return () => {
+      // The others in a row have moved together, so there the number counts and not the point.
+      const isRow = this.#world.actionsFor(id).some(({ adjusts }) => adjusts === 'position')
+      this.#settle(
+        id,
+        isRow ? [['position', Number(position)]] : this.#setup.settle?.[from.id]?.(id, point),
+      )
+    }
+  }
+
+  #settle(id: string, settings: [property: string, value: number][] = []) {
+    for (const [property, value] of settings) {
+      const isOffered = this.#world.actionsFor(id).some(({ adjusts }) => adjusts === property)
+      if (isOffered && this.#world.value(id, property) !== value) this.#world.set(id, property, value)
+    }
+  }
+
+  /** What letting go at this point would do: the thing there, or the one that it lies on, takes what is held. */
+  #targetAt(x: number, y: number, forgiving = false): { action: Action; point: Vector3 } | null {
+    const { held } = this.#world
+    const tries = [[x, y]]
+    if (forgiving)
+      for (const distance of NEAR_MISSES)
+        for (let i = 0; i < 8; i++) {
+          const angle = (i * Math.PI) / 4
+          tries.push([x + Math.cos(angle) * distance, y + Math.sin(angle) * distance])
+        }
+    for (const [atX, atY] of tries) {
+      const hit = this.#hitAt(atX!, atY!, true)
+      for (let id = hit?.id; hit && id;) {
+        const action = this.#world
+          .actionsFor(id)
+          .find(({ deed }) => (deed.to === id && deed.target === held) || (held && deed.with === held))
+        if (action) return { action, point: hit.point }
+        const place = this.#world.placeOf(id)
+        id = place.at === 'on' ? place.id : undefined
+      }
+    }
+    return null
+  }
+
+  /** Each frame of a drag: what is below the pointer lights up. */
+  #follow() {
+    const carried = this.#carried
+    if (!carried) return
+    // It was put back another way, for example with Escape or in the list.
+    if (this.#world.held !== carried.id) return this.#letGo()
+    const hit = this.#hitAt(carried.at.x, carried.at.y, true)
+    if (hit) carried.distance = hit.distance
+    const over = this.#targetAt(carried.at.x, carried.at.y)?.action.subject ?? null
+    if (over === carried.over) return
+    carried.over = over
+    this.#world.setFocus(over ?? carried.id)
+    this.#fillBubble()
+  }
+
+  #letGo() {
+    this.#carried = null
+    this.#canvas.style.cursor = ''
+    this.#fillBubble()
+  }
+
+  #drop(x: number, y: number, precise: boolean) {
+    const carried = this.#carried
+    if (!carried || this.#world.held !== carried.id) return this.#letGo()
+    const target = this.#targetAt(x, y, !precise)
+    if (!target) return this.#release()
+    this.#carried = null
+    this.#world.setFocus(target.action.subject)
+    const { done, deed } = this.#world.perform(target.action.id)
+    if (done && deed.to) this.#settle(carried.id, this.#setup.settle?.[deed.to]?.(carried.id, target.point))
+    this.#letGo()
+  }
+
+  /** Let go over nothing: it goes back to where it was, and that can be the hand. */
+  #release() {
+    const carried = this.#carried
+    this.#carried = null
+    if (carried && carried.from.at !== 'hand' && this.#world.held === carried.id) {
+      const back =
+        carried.from.at === 'on'
+          ? this.#world
+              .actionsFor(carried.from.id)
+              .find(({ deed }) => deed.target === carried.id && deed.to)
+          : undefined
+      if (this.#world.perform(back?.id ?? `put-back:${carried.id}`).done && back) carried.back()
+    }
+    this.#letGo()
   }
 
   #act(subject: string) {
@@ -420,23 +613,41 @@ export class InteractionView {
     return works ? place.id : id
   }
 
-  #pickExact(x: number, y: number): string | null {
+  /** Whether this is the thing in the hand, or lies on it. */
+  #isHeld(id: string): boolean {
+    const place = this.#world.placeOf(id)
+    return place.at === 'hand' || (place.at === 'on' && this.#isHeld(place.id))
+  }
+
+  #subjectOf(object: Object3D): string | undefined {
+    for (let node: Object3D | null = object; node; node = node.parent) {
+      const id = this.#subjects.get(node)
+      if (id !== undefined) return id
+    }
+    return undefined
+  }
+
+  /** What is first in line at a point of the canvas. While something is dragged, it is not in its own way. */
+  #hitAt(x: number, y: number, pastHeld = false) {
     const { clientWidth, clientHeight } = this.#canvas
     this.#raycaster.setFromCamera(
       new Vector2((x / clientWidth) * 2 - 1, 1 - (y / clientHeight) * 2),
       this.#camera,
     )
-    const hit = this.#raycaster
-      .intersectObject(this.#scene)
-      .find(({ object, point }) => shown(object) && (this.#setup.shows?.(object, point) ?? true))
-    for (let node = hit?.object ?? null; node; node = node.parent) {
-      const hitId = this.#subjects.get(node)
-      if (hitId === undefined) continue
-      const id = this.#inside(hitId)
-      if (this.#world.actionsFor(id).length) return id
-      return this.#world.stationOf(id)
-    }
-    return null
+    const hit = this.#raycaster.intersectObject(this.#scene).find(({ object, point }) => {
+      if (!shown(object) || !(this.#setup.shows?.(object, point) ?? true)) return false
+      const id = pastHeld ? this.#subjectOf(object) : undefined
+      return id === undefined || !this.#isHeld(id)
+    })
+    if (!hit) return null
+    const id = this.#subjectOf(hit.object)
+    return { id: id === undefined ? undefined : this.#inside(id), point: hit.point, distance: hit.distance }
+  }
+
+  #pickExact(x: number, y: number): string | null {
+    const id = this.#hitAt(x, y)?.id
+    if (id === undefined) return null
+    return this.#world.actionsFor(id).length ? id : this.#world.stationOf(id)
   }
 
   // --- Reactions to the world ---
@@ -490,6 +701,7 @@ export class InteractionView {
     }
     this.#fillBubble()
     this.#outline(this.#world.focus)
+    this.#markSpots()
     if (this.#world.pointed !== this.#pointed) {
       this.#pointed = this.#world.pointed
       if (this.#world.focus) this.lookToward(this.#world.focus)
@@ -500,6 +712,37 @@ export class InteractionView {
     if (subject === this.#outlined) return
     this.#clearOutline()
     this.#outlined = subject
+    this.#outlines = this.#rims(subject, this.#outlineMaterial)
+  }
+
+  /** Marks every place that can take what is in the hand. The highlighted one has its own frame. */
+  #markSpots() {
+    const { held, focus } = this.#world
+    const spots = held ? this.#spotsFor(held).filter((id) => id !== focus) : []
+    const key = spots.join()
+    if (key === this.#spotted) return
+    this.#clearSpots()
+    this.#spotted = key
+    this.#spots = spots.flatMap((id) => this.#rims(id, this.#spotMaterial))
+  }
+
+  #spotsFor(held: string): string[] {
+    return this.#world.reachable.flatMap(({ id, holds }) =>
+      holds && this.#world.actionsFor(id).some(({ deed }) => deed.target === held && deed.to === id)
+        ? [id]
+        : [],
+    )
+  }
+
+  #clearSpots() {
+    this.#removeRims(this.#spots)
+    this.#spots = []
+    this.#spotted = ''
+  }
+
+  /** The same shapes, a little larger and seen from inside, so that only a rim around the thing shows. */
+  #rims(subject: string | null, material: MeshBasicMaterial): Mesh[] {
+    const rims: Mesh[] = []
     const object = subject ? this.#setup.objects[subject] : undefined
     const meshes: Mesh[] = []
     // What lies on the thing keeps its own look, so that it can be seen and counted.
@@ -530,7 +773,7 @@ export class InteractionView {
       const size = geometry.boundingBox!.getSize(new Vector3())
       const center = geometry.boundingBox!.getCenter(new Vector3())
       // The same shape, a little larger and seen from inside, shows only as a rim around the thing.
-      const outline = new Mesh(geometry, this.#outlineMaterial)
+      const outline = new Mesh(geometry, material)
       const world = mesh.getWorldScale(new Vector3())
       const height = size.y * Math.abs(world.y)
       const isFlat = height > 0 && height < FLAT_METERS
@@ -554,21 +797,56 @@ export class InteractionView {
       outline.raycast = () => {}
       outline.userData.outline = true
       mesh.add(outline)
-      this.#outlines.push(outline)
+      rims.push(outline)
     }
+    return rims
   }
 
-  #clearOutline() {
-    for (const outline of this.#outlines) {
+  #removeRims(rims: Mesh[]) {
+    for (const outline of rims) {
       // A plain shape that only the outline uses is not in the scene, where the stage would find and free it.
       if (outline.geometry !== (outline.parent as Mesh | null)?.geometry) outline.geometry.dispose()
       outline.removeFromParent()
     }
+  }
+
+  #clearOutline() {
+    this.#removeRims(this.#outlines)
     this.#outlines = []
     this.#outlined = null
   }
 
+  /** While something is dragged: what it is, and what letting go would do. */
+  #fillCarrying({ id, over }: { id: string; over: string | null }) {
+    const title = document.createElement('strong')
+    title.textContent = this.#nameOf(id)
+    const text = document.createElement('p')
+    const action = over
+      ? this.#world.actionsFor(over).find(({ deed }) => deed.target === id || deed.with === id)
+      : undefined
+    const { name } = over ? this.#world.thing(over) : { name: '' }
+    text.textContent = !action
+      ? 'Drag it to a marked place and let go.'
+      : action.deed.action === 'place'
+        ? `Let go to put it on the ${name}.`
+        : `Let go: ${action.label}.`
+    this.#bubble.classList.remove('is-short')
+    this.#bubble.replaceChildren(title, text)
+  }
+
+  /** How to go on, for someone who has a thing before them and does not know what to do with it. */
+  #hintFor(focus: string): string {
+    const { held } = this.#world
+    if (held === focus) return this.#spotsFor(held).length ? 'Choose a marked place for it.' : ''
+    if (held || this.#hasDragged || !this.#canDrag(focus)) return ''
+    const hasPlace = this.#world.reachable.some(
+      ({ id, holds }) => id !== focus && holds && (!holds.only || holds.only.includes(focus)),
+    )
+    return hasPlace ? 'Drag it to its place, or pick it up first.' : ''
+  }
+
   #fillBubble() {
+    if (this.#carried) return this.#fillCarrying(this.#carried)
     const { focus } = this.#world
     const actions = focus ? this.#world.actionsFor(focus) : []
     // The model has its buttons in the picture. With the keyboard the bubble is what shows which action comes next.
@@ -627,7 +905,11 @@ export class InteractionView {
         }),
       )
     }
-    this.#bubble.replaceChildren(title, ...buttons)
+    // A long list needs its room, so that it does not cover the thing.
+    const hint = buttons.length > MOST_WITH_HINT ? '' : this.#hintFor(focus)
+    const text = document.createElement('p')
+    text.textContent = hint
+    this.#bubble.replaceChildren(title, ...(hint ? [text] : []), ...buttons)
   }
 
   /** The value of a setting in words, such as "20 °C" or "in both beakers". */
@@ -695,8 +977,10 @@ export class InteractionView {
     const toPitch = Math.atan2(direction.y, Math.hypot(direction.x, direction.z))
     // Half way is enough to see it, and keeps the picture calm.
     const turn = MathUtils.euclideanModulo(toYaw - yaw + Math.PI, Math.PI * 2) - Math.PI
-    this.#lookGoal.yaw = MathUtils.clamp(turn / 2, -LOOK_YAW, LOOK_YAW)
-    this.#lookGoal.pitch = MathUtils.clamp((toPitch - pitch) / 2, -LOOK_PITCH, LOOK_PITCH)
+    const part = this.#isSteady ? STEADY : 1
+    const within = (angle: number, most: number) => MathUtils.clamp(angle, -most * part, most * part)
+    this.#lookGoal.yaw = within(turn / 2, LOOK_YAW)
+    this.#lookGoal.pitch = within((toPitch - pitch) / 2, LOOK_PITCH)
   }
 
   #moveCamera(delta: number, reducedMotion: boolean) {
@@ -716,7 +1000,8 @@ export class InteractionView {
       0,
       'YXZ',
     )
-    const wide = Math.tan(MathUtils.degToRad(MIN_HORIZONTAL_FOV / 2)) / camera.aspect
+    const least = this.#isSteady ? TABLE_FOV : MIN_HORIZONTAL_FOV
+    const wide = Math.tan(MathUtils.degToRad(least / 2)) / camera.aspect
     const fov = MathUtils.clamp(MathUtils.radToDeg(Math.atan(wide)) * 2, this.#baseFov, MAX_VERTICAL_FOV)
     if (Math.abs(fov - camera.fov) > 0.01) {
       camera.fov = fov
@@ -746,7 +1031,8 @@ export class InteractionView {
       const home = place.at === 'home' && this.#gesture?.tool !== id
       if (home && movable.resting) return
       const goal = this.#goalFor(id, movable)
-      const k = reducedMotion ? 1 : damp(delta, 10)
+      // What is dragged stays with the pointer.
+      const k = reducedMotion ? 1 : damp(delta, this.#carried?.id === id ? 30 : 10)
       movable.now.position.lerp(goal.position, k)
       movable.now.quaternion.slerp(goal.quaternion, k)
       movable.now.scale += (goal.scale - movable.now.scale) * k
@@ -762,6 +1048,16 @@ export class InteractionView {
 
   #goalFor(id: string, { home, size, middle, underside }: Movable): Pose {
     const place = this.#world.placeOf(id)
+    if (this.#carried?.id === id) {
+      const { at, distance } = this.#carried
+      const { clientWidth, clientHeight } = this.#canvas
+      const point = new Vector3((at.x / clientWidth) * 2 - 1, 1 - (at.y / clientHeight) * 2, 0.5)
+      const ray = point.unproject(this.#camera).sub(this.#camera.position).normalize()
+      // A little in front of what is below it. In front of a far wall it stays within reach.
+      const away = MathUtils.clamp(distance - 0.08 - size / 4, 0.4, CARRY_REACH)
+      const position = ray.multiplyScalar(away).add(this.#camera.position).sub(middle)
+      return { position, quaternion: home.quaternion, scale: 1 }
+    }
     if (place.at === 'hand') {
       const camera = this.#camera
       const depth = 0.75
@@ -778,7 +1074,7 @@ export class InteractionView {
       if (slot) {
         slot.updateWorldMatrix(true, false)
         const position = slot.getWorldPosition(new Vector3())
-        return { position, quaternion: slot.getWorldQuaternion(new Quaternion()), scale: 1 }
+        return { position, quaternion: slot.getWorldQuaternion(new Quaternion()), scale: slot.scale.x }
       }
       const holder = this.#setup.objects[place.id]
       if (holder) {

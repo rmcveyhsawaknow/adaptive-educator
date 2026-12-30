@@ -15,6 +15,7 @@ export async function setTableIn(
   at: Parameters<Add>[3],
 ): Promise<ReturnType<Add>> {
   if (!world.stations.some(({ id }) => id === WORK_TABLE)) return () => {}
-  const { addWorkTable } = await import('./work-table')
+  const { addWorkTable, loadBoards } = await import('./work-table')
+  await loadBoards(world)
   return addWorkTable(scene, world, setup, at)
 }

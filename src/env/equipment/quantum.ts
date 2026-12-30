@@ -190,6 +190,7 @@ export const QUANTUM = {
   ),
 } satisfies Catalog
 
+export const isQuantum = (equipment = ''): boolean => Object.hasOwn(QUANTUM, equipment)
 export type GateKind = Exclude<keyof typeof QUANTUM, 'quantum-board'>
 export interface Gate {
   kind: GateKind
