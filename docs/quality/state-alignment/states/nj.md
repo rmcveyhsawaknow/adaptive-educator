@@ -6,28 +6,28 @@ Department of education: [New Jersey Department of Education](https://www.nj.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 201 published courses. "With all courses" counts the 201 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 23 + 49 of 82   | 23 + 49 of 82    |
+| Math           | K-2    | 25 + 51 of 82   | 25 + 51 of 82    |
 | Math           | 3-5    | 58 + 56 of 124  | 58 + 56 of 124   |
 | Math           | 6-8    | 76 + 51 of 129  | 76 + 51 of 129   |
-| Math           | 9-12   | 52 + 105 of 193 | 52 + 105 of 193  |
-| English        | K-2    | 15 + 66 of 287  | 15 + 66 of 287   |
+| Math           | 9-12   | 52 + 106 of 193 | 52 + 106 of 193  |
+| English        | K-2    | 18 + 97 of 287  | 18 + 97 of 287   |
 | English        | 3-5    | 28 + 160 of 253 | 28 + 160 of 253  |
 | English        | 6-8    | 33 + 118 of 211 | 33 + 118 of 211  |
 | English        | 9-12   | 20 + 66 of 135  | 20 + 66 of 135   |
 | Science        | K-2    | 7 + 19 of 33    | 7 + 19 of 33     |
 | Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
-| Science        | 6-8    | 28 + 31 of 59   | 28 + 31 of 59    |
-| Science        | 9-12   | 15 + 38 of 71   | 15 + 38 of 71    |
+| Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
+| Science        | 9-12   | 32 + 36 of 71   | 32 + 36 of 71    |
 | Social studies | K-2    | 7 + 30 of 54    | 7 + 30 of 54     |
-| Social studies | 3-5    | 5 + 41 of 100   | 5 + 41 of 100    |
-| Social studies | 6-8    | 0 + 41 of 109   | 0 + 43 of 109    |
-| Social studies | 9-12   | 1 + 46 of 266   | 1 + 50 of 266    |
+| Social studies | 3-5    | 6 + 43 of 100   | 6 + 43 of 100    |
+| Social studies | 6-8    | 0 + 44 of 109   | 0 + 44 of 109    |
+| Social studies | 9-12   | 1 + 65 of 266   | 1 + 65 of 266    |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 25 of our courses with tests or program standards of New Jersey. What they found stands in the result of each course.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 26 of our courses with tests or program standards of New Jersey. What they found stands in the result of each course.
 
 ## Standards
 

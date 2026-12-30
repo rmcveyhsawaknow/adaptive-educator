@@ -1,6 +1,6 @@
 {
   "course": "under-the-car",
-  "fingerprint": "2a9974296cf282e0",
+  "fingerprint": "b4724491e5db58d9",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -27,8 +27,16 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 2,
+      "rating": 1,
       "evidence": [
+        {
+          "place": "assessments/under-the-car-check#t-hub-look",
+          "note": "The task is wrong here. Deciding about a disc after the look takes this critical look away, although no disc was moved."
+        },
+        {
+          "place": "assessments/under-the-car-check#t-hang",
+          "note": "Played: a disc below its limit put on after the look, or an empty hub, now fails the check, as it should."
+        },
         {
           "place": "labs/a-clunk-a-disc-and-a-code#see-steer",
           "note": "The wheel turns to the side in step 4, Steer. The lab takes 4 and refuses 3."
@@ -48,13 +56,9 @@
         {
           "place": "lessons/what-a-code-tells#codes",
           "note": "The letters and the generic and maker digits are the ones in real use."
-        },
-        {
-          "place": "assessments/under-the-car-check#t-hub-look",
-          "note": "Played: after the look, the disc below its limit was put on the hub. The step for the right disc is lost and named, but this critical look still counts, so the check can be passed."
         }
       ],
-      "improve": "Let the critical look at the hub count only until something on the axle changes (stays and until)."
+      "improve": "Let the look at the hub end only when something on the hub changes, and not when a verdict is set."
     },
     {
       "question": "S2",
@@ -181,6 +185,10 @@
         {
           "place": "assessments/under-the-car-check#check-model-task",
           "note": "Played: steps 2 and 3 pass, and the wrong neighbors do not."
+        },
+        {
+          "place": "assessments/under-the-car-check#t-hub-look",
+          "note": "Played: a disc that is swapped after the look now costs the critical step. But correcting only the written decision about a disc costs it as well, though no disc was moved."
         }
       ],
       "improve": "Let the learner choose where on the disc to measure, and pick the lowest reading."
@@ -318,6 +326,10 @@
         {
           "place": "lessons/springs-and-shocks#worn",
           "note": "The signs of a worn shock are taught and practiced. The check asks for what a worn one does when braking, and never for the signs."
+        },
+        {
+          "place": "assessments/under-the-car-check#check-car-task",
+          "note": "Played in code: a disc put on before it was measured, or no look at the hub after the last change of a disc, fails the check. This fits what the goal says."
         }
       ],
       "improve": "Raise the floor of the part on springs above the model task, make the squeezed spring a point that has to be right, and ask for the signs of a worn shock."
@@ -411,7 +423,7 @@
         "lessons/springs-and-shocks#heat",
         "assessments/under-the-car-check#check-model-task"
       ],
-      "note": "Explains that the shock absorber turns the energy of the movement into heat. The learner builds no argument, and only some get a question on the energy. The text of this code was not among the shared texts and its site could not be opened, so it is judged from general knowledge."
+      "note": "Explains that the shock absorber turns the energy of the movement into heat. The learner builds no argument, and only some get a question on the energy."
     }
   ],
   "tests": [
@@ -453,16 +465,30 @@
     {
       "role": "subject",
       "place": "assessments/under-the-car-check#t-hub-look",
-      "what": "Someone can pass the check with a brake disc below its limit on the hub at the end.",
-      "evidence": "Played: right disc on, a look, then the 19.94 mm disc (limit 20) in its place. 16 of 17 steps count. Only t-hang is lost, which is not critical, and t-hub-look, which is, stays right. A new look at the hub would take it away. The goal only promises to fail this at the moment of the look.",
+      "what": "A learner with the right disc on the hub and every step right can fail the whole check.",
+      "evidence": "Played: left disc on, a look at the hub, then the verdict for the right disc corrected to “keep”. The hub is not touched, but the look is lost, and it is critical: 16 of 17 steps, not passed. The feedback speaks of a disc that was changed, and the goal of “the last change of a disc”. A verdict is a setting of the disc, so it ends the proof. Nothing tells the learner. This came with the last correction.",
       "serious": "fix first"
     },
     {
       "role": "teacher",
       "place": "assessments/under-the-car-check#t-hub-look",
-      "what": "Someone can pass with a disc below its limit on the hub at the end.",
-      "evidence": "Played: put on the right disc, look, then swap it for the disc from the shelf, 19.94 mm with a limit of 20. Only t-hang is lost. The critical look still counts, because it has no `stays` and `until`. The goal says that only the disc at the look decides. The safety steps of a finished job should hold until the end.",
+      "what": "Correcting a written decision after the look at the hub makes right work fail the whole check.",
+      "evidence": "Played: all steps right, look at the hub, then change the decision about one old disc to the right one. The critical `t-hub-look` is lost, 16 of 17 steps count, and the check is failed. The feedback says that a disc was changed since the look, but no disc was moved. The goal asks for the look only after the last change of a disc.",
       "serious": "fix first"
+    },
+    {
+      "role": "standards",
+      "place": "course",
+      "what": "The course names HSN.Q.A.3, but nobody practices it and no item tests it.",
+      "evidence": "Only lessons/how-thin-is-too-thin#rim touches it: a ruler is too rough, and a micrometer shows hundredths. In the lessons, the lab and all 18 items of the check, the tool is named and the readings are printed. Nobody chooses how exact a number has to be.",
+      "serious": "can wait"
+    },
+    {
+      "role": "tests",
+      "place": "assessments/under-the-car-check#check-model-task",
+      "what": "The check can be passed with every question on springs and shock absorbers wrong.",
+      "evidence": "The 3 questions on this skill give 3 points, and the task with the study model gives 3 more to the same part. The task alone is 3 of 6 points, above the floor of 0.25, and the whole is then 26 of 29. One of these questions is about a squeezed spring that can kill, and the main task does not test this skill.",
+      "serious": "can wait"
     }
   ],
   "disagreements": [
@@ -477,5 +503,5 @@
       "ended": "The subject expert played it. The step is lost, but the check can still be passed, so it has to be fixed first. S1 changed from 3 to 2."
     }
   ],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371"]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392"]
 }
