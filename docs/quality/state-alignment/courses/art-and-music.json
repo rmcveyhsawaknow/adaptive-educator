@@ -1,6 +1,6 @@
 {
   "course": "art-and-music",
-  "fingerprint": "b4440fbeafca731a",
+  "fingerprint": "bbaa4264c5b771f5",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -31,7 +31,7 @@
       "evidence": [
         {
           "place": "labs/music-desk#own-tune",
-          "note": "The lab is wrong, not the text: the step asks for a last C, but played in code at all three levels C, D, E, F, G still counts as done and ends the lab. The text admits that only the bars are counted. The wrong tune passes, so the rule for labs sets 1."
+          "note": "The lab is wrong, not the text: the step asks for a last C, but played in code again C, D, E, F, G counts as done and ends the lab. The text admits that only the bars are counted. The wrong tune passes, so the rule for labs sets 1."
         },
         {
           "place": "labs/music-desk#mood",
@@ -47,7 +47,7 @@
         },
         {
           "place": "lessons/make-your-own-tune#next",
-          "note": "The text now names blocks and bars, but it says that the bars sound. In the code a tone bar only knocks like any other thing, without a pitch. It still says that the lab is next, although another lesson comes first."
+          "note": "The order is right now, and bars that sound are no longer promised. It says that you lay your own rhythm in the lab, but both rhythms there are given, and only the tune is your own."
         },
         {
           "place": "assessments/art-music-check",
@@ -62,7 +62,7 @@
           "note": "The sound files were measured: the soft and the loud version have the same eleven notes, one slow and quiet, one fast and loud. In the third file the notes do get louder."
         }
       ],
-      "improve": "Give the last letter a check of its own. In the lesson on making a tune, do not promise bars that sound, or give them their notes, and do not call the lab next."
+      "improve": "Give the last letter a check of its own. In the lesson on making a tune, say that you lay rhythms and your own tune."
     },
     {
       "question": "S2",
@@ -252,7 +252,7 @@
         },
         {
           "place": "labs/music-desk",
-          "note": "The bars look like a glockenspiel, but each one gives the same knock when it is laid down. A child who cannot sing from letters never hears if the tune feels finished, although the lesson make-your-own-tune now says that the bars sound."
+          "note": "The bars look like a glockenspiel, but each one gives the same knock when it is laid down. A child who cannot sing from letters never hears if the tune feels finished. The lesson before no longer promises that the bars sound."
         },
         {
           "place": "labs/music-desk#rhythm",
@@ -629,9 +629,9 @@
     {
       "role": "subject",
       "place": "lessons/make-your-own-tune#next",
-      "what": "The step promises metal bars that sound, but they play no notes, and it comes one lesson too early.",
-      "evidence": "src/env/sound/recipes.ts gives every thing that is put down the same dull knock, and a tone bar has no pitch anywhere in the code. So nobody can hear the tune in the lab. In course.json the lesson one-tune-two-ways comes next, and the lab only after it. The old words about cards and letters are gone. It is a false statement to the learner, and more than style, in a course on hearing high and low.",
-      "serious": "fix first"
+      "what": "The step promises a rhythm of your own in the lab, which the lab does not have.",
+      "evidence": "It says “There you lay your own rhythm and your own tune.” In labs/music-desk the steps first-rhythm and second-rhythm each accept one given rhythm only. The step next of lessons/one-tune-two-ways says it rightly: you lay rhythms and tunes.",
+      "serious": "can wait"
     },
     {
       "role": "teacher",
@@ -664,16 +664,9 @@
     {
       "role": "teacher",
       "place": "lessons/make-your-own-tune#next",
-      "what": "The step promises metal bars that sound. The bars of the lab make no tone.",
-      "evidence": "New sentence: “tunes from metal bars that sound.” In src/env/sound/recipes.ts, laying any thing on a row plays the same wooden knock (effectOf, place: knock), and only a string box has a pitch (stringOf). C and G sound alike, so a child waits for a tune that never comes.",
-      "serious": "fix first"
-    },
-    {
-      "role": "teacher",
-      "place": "lessons/make-your-own-tune#next",
-      "what": "The step says that the lab comes next, and it does not.",
-      "evidence": "In course.json the lesson “One tune, two ways” follows, and the lab only after it. The same words at the end of that later lesson are right.",
-      "serious": "fix first"
+      "what": "The step promises an own rhythm in the lab, and the lab has none.",
+      "evidence": "New sentence: “There you lay your own rhythm and your own tune.” In music-desk both rhythms are given: too, ti-ti, ta, and then shh, ti-ti, too. Any other order is refused. Only the tune of the last task is the learner’s own.",
+      "serious": "can wait"
     },
     {
       "role": "standards",
@@ -685,9 +678,16 @@
     {
       "role": "standards",
       "place": "lessons/make-your-own-tune#next",
-      "what": "The last step announces the wrong activity, and promises bars that sound.",
-      "evidence": "It says that the lab comes next, but in course.json one-tune-two-ways follows, and the lab comes after it. The new text also says that the metal bars sound. In src/env no code plays the note of a tone bar, so a learner lays the tune without hearing it.",
-      "serious": "fix first"
+      "what": "The last step promises that the learner lays their own rhythm in the lab, but the lab gives both rhythms.",
+      "evidence": "In labs/music-desk, first-rhythm names all three sounds in order, and second-rhythm accepts only silence, ti-ti, too. Only the tune in own-tune is the learner’s own. The order of the activities in this step is right now, and it no longer promises bars that sound.",
+      "serious": "can wait"
+    },
+    {
+      "role": "tests",
+      "place": "lessons/make-your-own-tune#next",
+      "what": "The step promises a rhythm of the learner’s own in the lab. The lab has none.",
+      "evidence": "It says “There you lay your own rhythm and your own tune.” In labs/music-desk both rhythms are given: tasks 2 and 3 describe every block. Only the tune in task 5 is free.",
+      "serious": "can wait"
     }
   ],
   "disagreements": [
@@ -700,5 +700,5 @@
       "ended": "The subject expert looked again and changed S1 from 2 to 1, because the wrong tune still passes."
     }
   ],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448"]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1453"]
 }
