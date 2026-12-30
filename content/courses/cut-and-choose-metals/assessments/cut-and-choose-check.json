@@ -25,7 +25,7 @@
       "id": "gas",
       "title": "Cut with gas",
       "domains": ["practical.welding.gas-cut"],
-      "floor": 0.25
+      "floor": 0.3
     },
     {
       "id": "plasma",
@@ -548,7 +548,7 @@
       "type": "task",
       "skills": ["practical.welding.gas-ready", "practical.welding.gas-cut", "practical.welding.plasma"],
       "prompt": "Cut two other strips, with no hints.",
-      "explanation": "First the bottles get a chain. With gas in the hoses, soap shows that a joint leaks. Both bottles are closed before the repair. The screws are loosened again before the bottles open, and the soap comes once more. The steel is cut with a neutral flame, 30 psi of oxygen and 3 psi of acetylene. Then the flame goes out, and both bottles are closed. The aluminum is cut with 45 amps, 80 to 100 psi of air, and 60 to 70 inches a minute.",
+      "explanation": "First the bottles get a chain. With gas in the hoses, soap shows that a joint leaks. Both bottles are closed before the repair. The screws are loosened again before the bottles open, and the soap comes once more. The steel is cut with a neutral flame, 30 psi of oxygen and 3 psi of acetylene. Then the flame goes out, both bottles are closed, and both screws are loosened. A last look shows that the bottles are closed. The aluminum is cut with 45 amps, 80 to 100 psi of air, and 60 to 70 inches a minute.",
       "difficulty": 2.0,
       "points": 10,
       "sources": [
@@ -821,6 +821,15 @@
                     "value": 0
                   },
                   "feedback": "The screw of the acetylene regulator is not loose."
+                },
+                {
+                  "target": "torch",
+                  "check": {
+                    "type": "equals",
+                    "property": "cut-quality",
+                    "value": "untried"
+                  },
+                  "feedback": "This look comes after the cut. Look before you open the bottles again."
                 }
               ],
               "feedback": "Nobody looked, or the screw of the oxygen regulator is not loose."
@@ -962,7 +971,7 @@
                 "property": "cutting-lever",
                 "value": "pressed"
               },
-              "feedback": "No oxygen shoots out yet."
+              "feedback": "The jet of oxygen did not cut, or nobody looked at the cut after it."
             },
             {
               "id": "t-look",
@@ -974,7 +983,18 @@
                 "property": "cut-quality",
                 "value": "clean"
               },
-              "feedback": "The cut is not clean. Look at the flame and at both pressures."
+              "feedback": "The cut is not clean. Look at the flame and at both pressures.",
+              "given": [
+                {
+                  "target": "torch",
+                  "check": {
+                    "type": "equals",
+                    "property": "fuel-valve",
+                    "value": "open"
+                  },
+                  "feedback": "The acetylene is closed already. Look at the cut before you shut the gas down."
+                }
+              ]
             },
             {
               "id": "t-out",
@@ -1316,7 +1336,7 @@
       "prompt": "Show how the torch works, with no hints.",
       "explanation": "Without extra oxygen, the flame is yellow and smoky. The six small holes feed the flame. The jet comes through the middle, when the lever pushes the pin down.",
       "difficulty": 2.0,
-      "points": 3,
+      "points": 1,
       "sources": ["twi", "set-up"],
       "goal": "Set the step in which only acetylene burns. Then look closely at the part that the hand presses to start the cut. Last, set the step in which the gas is closed.",
       "materials": [
