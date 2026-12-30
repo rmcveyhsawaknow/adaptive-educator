@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { readContentFolder } from '../../scripts/content-files'
-import { gapsOf, linkProblems, statesWithoutFacts } from '../../scripts/states'
+import {
+  addressesIn,
+  checkLink,
+  checkLinks,
+  gapsOf,
+  linkProblems,
+  oldFacts,
+  statesWithoutFacts,
+} from '../../scripts/states'
 import { STATE_SUBJECTS, STATES } from '../../src/schema/states'
 import { validateContent } from '../../src/schema/validate'
 
@@ -351,5 +359,56 @@ describe('coverage of a state', () => {
     expect(problemsOf({}, 'published', false)).toEqual([
       expect.stringContaining('no standards/states/tx.json'),
     ])
+  })
+})
+
+describe('the yearly check', () => {
+  it('lists facts older than a year, the oldest first', () => {
+    const facts = complete()
+    facts.agency.checked = '2026-11-02'
+    expect(oldFacts(facts as never, new Date('2027-12-01T12:00'))).toEqual([
+      { path: 'agency', checked: '2026-11-02', source: PAGE },
+    ])
+    const later = oldFacts(facts as never, new Date('2028-02-01T12:00'))
+    expect(later.length).toBeGreaterThan(5)
+    expect(later[0].path).toBe('agency')
+    expect(later.map(({ path }) => path)).toContain('standards.math.documents[0]')
+  })
+
+  it('asks for each address once and knows who uses it', () => {
+    const states = new Map([
+      ['tx', complete()],
+      ['ut', complete()],
+    ])
+    expect(addressesIn(states as never).get(PAGE)).toEqual(['tx', 'ut'])
+  })
+
+  it('tells a page that is gone from one that a script cannot see', async () => {
+    const answer = (status: number, url = PAGE) =>
+      checkLink(PAGE, async () =>
+        Object.defineProperty(new Response('', { status }), 'url', { value: url }),
+      )
+    expect(await answer(200)).toEqual({ url: PAGE, result: 'open' })
+    expect((await answer(404)).result).toBe('gone')
+    expect((await answer(200, 'https://education.example.gov/')).result).toBe('gone')
+    expect((await answer(403)).result).toBe('unclear')
+    const broken = (code: string) =>
+      checkLink(PAGE, () => Promise.reject(new TypeError('fetch failed', { cause: { code } })))
+    expect((await broken('ENOTFOUND')).result).toBe('gone')
+    expect((await broken('ECONNRESET')).result).toBe('unclear')
+  })
+
+  it('asks a site one question at a time', async () => {
+    let open = 0
+    let most = 0
+    const urls = ['a', 'b', 'c'].map((page) => `https://one.example.gov/${page}`)
+    const results = await checkLinks(urls, async (url) => {
+      most = Math.max(most, ++open)
+      await Promise.resolve()
+      open--
+      return { url, result: 'open' }
+    })
+    expect(results).toHaveLength(3)
+    expect(most).toBe(1)
   })
 })

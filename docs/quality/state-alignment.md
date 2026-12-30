@@ -183,6 +183,19 @@ node scripts/build-state-report.ts
 
 `npm test` fails when the pages do not say what the data says.
 
+## The yearly check
+
+States change standards, tests and rules for graduation every year, most of them before the school year starts. Do this every December, or when somebody reports a change.
+
+1. Run `npm run content:old -- --links`. It lists the facts that were read more than a year ago, and opens every link once. That takes a few minutes. Without `-- --links` it only looks at the dates.
+2. Links it calls **gone** need a new address. Links it **could not check** answered with an error or refused a script. Open them by hand.
+3. Read the official page of each old fact again, by the rules in [Facts about each state](../content/states.md). Correct what changed, and set `checked` to the day you read it, also when nothing changed. Never change a date without reading the page.
+4. When a state has new standards, list both versions, with `until` on the old one. The courses are still compared with the old one until step 5 is done, and the page says so.
+5. For new standards of a state, get the new version of the open data and run `node scripts/build-crosswalk.ts <folder>` ([where the links come from](#where-the-links-come-from)). Then run `node scripts/build-coverage.ts` and `node scripts/build-state-report.ts`.
+6. Run `npm run content:check` and `npm test`, and open State standards for one state that changed.
+
+State standards shows a notice for each state with facts older than a year. It goes away when they have been read again.
+
 ## Results by group
 
 | Group                   | Results                                     | Courses           |

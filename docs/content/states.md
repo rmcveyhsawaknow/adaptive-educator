@@ -2,7 +2,7 @@
 
 What each US state asks for: its standards, its tests and its rules for graduation. There is one file for each of the 50 states and Washington, D.C., in `content/standards/states/`, named after the postal code, such as `tx.json`. The app shows them under Settings, How our courses fit your state. The report and the insights page on state alignment ([#344](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/344)) read these files.
 
-`npm run content:check` checks the format. `npm run content:states` lists what is still missing.
+`npm run content:check` checks the format. `npm run content:states` lists what is still missing. `npm run content:old` lists facts that were read more than a year ago ([yearly check](../quality/state-alignment.md#the-yearly-check)).
 
 ## Rules
 

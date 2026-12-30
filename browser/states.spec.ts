@@ -130,7 +130,7 @@ test('a parent finds what a state asks for, before anyone is set up', async ({ p
   await expect(state(page)).toBeFocused()
   await expect(page.getByRole('status').filter({ hasText: 'Texas: the facts are below.' })).toBeAttached()
   await expect(page.getByText('We have not compared our courses with this state yet.')).toBeVisible()
-  await expect(page.getByText('more than a year ago').last()).toBeVisible()
+  await expect(page.getByText('more than a year ago, the oldest on January 31, 2020')).toBeVisible()
 
   const math = page.getByRole('button', { name: 'Math', exact: true })
   await expect(page.getByText('Written by the state itself.')).toBeHidden()

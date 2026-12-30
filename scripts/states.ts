@@ -1,5 +1,6 @@
 // Questions about the facts for each state (docs/content/states.md), for the scripts and tests.
 import type { ContentProblem } from '../src/schema/validate.ts'
+import { datedFacts, isOld } from '../src/app/screens/states/words.ts'
 import { STATES, STATE_SUBJECTS, type StateCode, type StateFacts } from '../src/schema/states.ts'
 
 type States = ReadonlyMap<string, StateFacts>
@@ -57,4 +58,82 @@ export function gapsOf({ standards, tests, graduation }: StateFacts): string[] {
       ? graduation.diplomas.flatMap(({ name, missing }) => fields(name, missing))
       : []),
   ]
+}
+
+export interface OldFact {
+  path: string
+  checked: string
+  source?: string
+}
+
+/** Facts that were read more than a year ago, the oldest first. */
+export const oldFacts = (facts: StateFacts, now = new Date()): OldFact[] =>
+  [...datedFacts(facts)]
+    .filter(({ checked }) => isOld(checked, now))
+    .sort((a, b) => a.checked.localeCompare(b.checked))
+
+/** Every address in the facts once, with the files that use it. */
+export function addressesIn(states: States): Map<string, string[]> {
+  const found = new Map<string, string[]>()
+  for (const [code, facts] of states)
+    for (const url of new Set([...linksIn(facts)].map(({ url }) => url)))
+      found.set(url, [...(found.get(url) ?? []), code])
+  return found
+}
+
+/** `gone`: the page is not there any more. `unclear`: it may be, but a script could not see it. */
+export interface LinkResult {
+  url: string
+  result: 'open' | 'gone' | 'unclear'
+  why?: string
+}
+
+export async function checkLink(
+  url: string,
+  open: typeof fetch = fetch,
+  wait = 30_000,
+): Promise<LinkResult> {
+  try {
+    const {
+      ok,
+      status,
+      url: end,
+      body,
+    } = await open(url, {
+      headers: { 'user-agent': 'Mozilla/5.0 (compatible; link check)' },
+      signal: AbortSignal.timeout(wait),
+    })
+    await body?.cancel() // only the answer matters, not the file
+    if (status === 404 || status === 410) return { url, result: 'gone', why: `answer ${status}` }
+    if (!ok) return { url, result: 'unclear', why: `answer ${status}` }
+    // Many sites send a page that was removed to their front page.
+    if (end && new URL(url).pathname !== '/' && new URL(end).pathname === '/')
+      return { url, result: 'gone', why: `leads to ${end}` }
+    return { url, result: 'open' }
+  } catch (error) {
+    const { cause, message } = error as Error & { cause?: { code?: string } }
+    if (cause?.code === 'ENOTFOUND') return { url, result: 'gone', why: 'the site is not there' }
+    return { url, result: 'unclear', why: cause?.code ?? message }
+  }
+}
+
+/** Checks each address. A site gets one question at a time, and at most `sites` are asked together. */
+export async function checkLinks(
+  urls: Iterable<string>,
+  check: (url: string) => Promise<LinkResult> = checkLink,
+  sites = 12,
+): Promise<LinkResult[]> {
+  const bySite = new Map<string, string[]>()
+  for (const url of urls) {
+    const { hostname } = new URL(url)
+    bySite.set(hostname, [...(bySite.get(hostname) ?? []), url])
+  }
+  const waiting = [...bySite.values()]
+  const results: LinkResult[] = []
+  const work = async () => {
+    for (let site = waiting.shift(); site; site = waiting.shift())
+      for (const url of site) results.push(await check(url))
+  }
+  await Promise.all(Array.from({ length: sites }, work))
+  return results.sort((a, b) => a.url.localeCompare(b.url))
 }
