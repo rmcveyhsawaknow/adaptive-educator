@@ -5,7 +5,7 @@
   "summary": "Find the weight that seems to be missing.",
   "skills": ["science.matter.conserve-weight"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 9,
+  "minutes": 10,
   "steps": [
     {
       "id": "hook",
@@ -118,41 +118,72 @@
           "difficulty": -0.5
         },
         {
-          "id": "read-two-jars",
-          "type": "choice",
+          "id": "soda-added",
+          "type": "numeric",
           "skills": ["science.matter.conserve-weight"],
-          "prompt": "Two jars were weighed before and after a change. Look at the graph. What can you say about jar B?",
-          "image": {
-            "src": "media/two-jars.svg",
-            "alt": "A bar graph in grams. Jar A: 80 before and 80 after. Jar B: 80 before and 60 after."
-          },
-          "options": [
-            {
-              "id": "a",
-              "text": "Matter vanished in jar B.",
-              "feedback": "Matter does not vanish. Where could it have gone?"
-            },
-            {
-              "id": "b",
-              "text": "Something got into jar B.",
-              "feedback": "Then the bar for “after” would be taller."
-            },
-            {
-              "id": "c",
-              "text": "Something got out of jar B."
-            }
-          ],
-          "answer": "c",
+          "prompt": "A cup with vinegar weighs 150 g. You add baking soda, and it foams. 2 g of gas get out. Now the cup weighs 153 g. How many grams of baking soda did you add?",
+          "answer": 5,
+          "unit": "g",
           "hints": [
             {
-              "text": "Is the bar for “after” taller or shorter?",
+              "text": "What would the scale show if no gas had got out?",
               "cost": 0.25
             }
           ],
-          "explanation": "Jar B weighs 20 g less than before. Matter does not vanish, so 20 g got out, perhaps as a gas.",
-          "difficulty": 0.5
+          "explanation": "With the gas, it would be 153 + 2 = 155 g. 155 − 150 = 5.",
+          "difficulty": 0.4,
+          "mistakes": [
+            {
+              "answer": 3,
+              "feedback": "That leaves out the gas that got away."
+            },
+            {
+              "answer": 1,
+              "feedback": "The gas had weight, too. Add it back to 153 g."
+            }
+          ]
         }
       ]
+    },
+    {
+      "id": "try-graph",
+      "type": "check",
+      "title": "Read a graph",
+      "item": {
+        "id": "read-two-jars",
+        "type": "choice",
+        "skills": ["science.matter.conserve-weight"],
+        "prompt": "Two jars were weighed before and after a change. Look at the graph. What can you say about jar B?",
+        "image": {
+          "src": "media/two-jars.svg",
+          "alt": "A bar graph in grams. Jar A: 80 before and 80 after. Jar B: 80 before and 60 after."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Matter vanished in jar B.",
+            "feedback": "Matter does not vanish. Where could it have gone?"
+          },
+          {
+            "id": "b",
+            "text": "Something got into jar B.",
+            "feedback": "Then the bar for “after” would be taller."
+          },
+          {
+            "id": "c",
+            "text": "Something got out of jar B."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Is the bar for “after” taller or shorter?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Jar B weighs 20 g less than before. Matter does not vanish, so 20 g got out, perhaps as a gas.",
+        "difficulty": 0.5
+      }
     },
     {
       "id": "look-back",

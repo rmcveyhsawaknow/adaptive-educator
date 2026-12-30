@@ -10,7 +10,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["science.forces.balanced-forces", "science.forces.magnets", "science.energy.moving-energy"],
   "difficulty": -1,
-  "goal": "First, use the box on ice. Push it from the right with 6 newtons. Look closely at the box to see which way it goes. Leave that push as it is. Choose a push from the left, so that the box stays still. Look again. Then change the push from the left again, so that the box moves to the right. Look again. Next, use the sample tester. A magnet hangs beside it. Put in the aluminum plate, and see if the magnet pulls it. Take it out. Put in a plate that the magnet does pull. Then go to the two magnets. Make them push each other apart. Bring them closer, to 2 cm. Last, use the two carts. Leave their masses at 1 kg. Let the red cart go at 0.5 m/s. Look closely at the carts to see how fast the blue one is after the hit. Then change only its speed, so that the blue cart rolls away at 2 m/s. Look again. At the end, use clay instead of springs.",
+  "goal": "First, use the box on ice. Push it from the right with 6 newtons. Look closely at the box to see which way it goes. Leave that push as it is. Choose a push from the left, so that the box stays still. Look again. Then change the push from the left again, so that the box moves to the right. Look again. Next, use the sample tester. A magnet hangs beside it. Put in the aluminum plate, and see if the magnet pulls it. Take it out. Put in a plate that the magnet does pull. Then go to the two magnets. Make them push each other apart. Bring them closer, to 2 cm. Look closely at them to see how strong the push is. Last, use the two carts. Leave their masses at 1 kg. Let the red cart go at 0.5 m/s. Look closely at the carts to see how fast the blue one is after the hit. Then change only its speed, so that the blue cart rolls away at 2 m/s. Look again. At the end, use clay instead of springs.",
   "materials": [
     {
       "id": "box",
@@ -293,7 +293,7 @@
         },
         {
           "id": "closer",
-          "instruction": "Bring the magnets closer, to 2 cm. Does the force get stronger or weaker?",
+          "instruction": "Bring the magnets closer, to 2 cm.",
           "action": "set",
           "target": "magnets",
           "check": {
@@ -304,6 +304,40 @@
           },
           "hint": "Set the gap to 2 cm.",
           "feedback": "The gap should be 2 cm."
+        },
+        {
+          "id": "see-push",
+          "instruction": "Look closely at the magnets. Did the force get stronger or weaker?",
+          "action": "inspect",
+          "target": "magnets",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look closely at the two magnets.",
+          "feedback": "Look closely at the magnets.",
+          "given": [
+            {
+              "target": "magnets",
+              "check": {
+                "type": "equals",
+                "property": "facing",
+                "value": "north"
+              },
+              "feedback": "They pull each other again. Make them push each other apart, and look again."
+            },
+            {
+              "target": "magnets",
+              "check": {
+                "type": "range",
+                "property": "gap",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "The gap should be 2 cm. Set it back, and look again."
+            }
+          ],
+          "until": ["magnets"],
+          "stays": true
         }
       ]
     },

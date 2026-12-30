@@ -5,7 +5,7 @@
   "summary": "Add and take away mixed numbers whose parts do not match, and guess first.",
   "skills": ["math.fractions.add-unlike"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 14,
   "steps": [
     {
       "id": "hook",
@@ -237,31 +237,59 @@
       "id": "try-story",
       "type": "check",
       "item": {
-        "id": "walk-to-library",
+        "id": "juice-left",
         "type": "numeric",
         "skills": ["math.fractions.add-unlike"],
-        "prompt": "Amina walks $\\frac{1}{2}$ of a kilometer to school. After school she walks $1\\frac{4}{5}$ kilometers to the library. How many kilometers does she walk in all?",
-        "answer": "23/10",
-        "unit": "kilometers",
+        "prompt": "A jug holds $2\\frac{1}{4}$ liters of juice. A class drinks $1\\frac{2}{3}$ liters. How many liters are left?",
+        "answer": "7/12",
+        "unit": "liters",
         "hints": [
           {
-            "text": "Guess first. Then find parts that fit both halves and fifths.",
+            "text": "Guess first. Then find parts that fit both fourths and thirds. You may have to trade a whole.",
             "cost": 0.25
           }
         ],
-        "explanation": "In tenths, $\\frac{5}{10}$ + $1\\frac{8}{10}$ = $1\\frac{13}{10}$. Trade 10 tenths for a whole: $2\\frac{3}{10}$ kilometers.",
-        "difficulty": 0.2,
+        "explanation": "In twelfths, $2\\frac{3}{12}$ − $1\\frac{8}{12}$. Trade a whole for 12 twelfths: $1\\frac{15}{12}$ − $1\\frac{8}{12}$ = $\\frac{7}{12}$ of a liter.",
+        "difficulty": 0.3,
         "mistakes": [
           {
-            "answer": "12/7",
-            "feedback": "You worked with the tops and the bottoms apart. Parts with different bottom numbers are not the same size. First cut both into parts of the same size."
+            "answer": "47/12",
+            "feedback": "You added. Some of the juice is gone. How much is *left*?"
           },
           {
-            "answer": "13/10",
-            "feedback": "13 tenths are the parts alone. Add the 1 whole kilometer as well."
+            "answer": "17/12",
+            "feedback": "You took 3 twelfths from 8 twelfths. But the jug has only the 3. Trade a whole first."
           }
         ]
-      }
+      },
+      "others": [
+        {
+          "id": "walk-to-library",
+          "type": "numeric",
+          "skills": ["math.fractions.add-unlike"],
+          "prompt": "Amina walks $\\frac{1}{2}$ of a kilometer to school. After school she walks $1\\frac{4}{5}$ kilometers to the library. How many kilometers does she walk in all?",
+          "answer": "23/10",
+          "unit": "kilometers",
+          "hints": [
+            {
+              "text": "Guess first. Then find parts that fit both halves and fifths.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In tenths, $\\frac{5}{10}$ + $1\\frac{8}{10}$ = $1\\frac{13}{10}$. Trade 10 tenths for a whole: $2\\frac{3}{10}$ kilometers.",
+          "difficulty": 0.2,
+          "mistakes": [
+            {
+              "answer": "12/7",
+              "feedback": "You worked with the tops and the bottoms apart. Parts with different bottom numbers are not the same size. First cut both into parts of the same size."
+            },
+            {
+              "answer": "13/10",
+              "feedback": "13 tenths are the parts alone. Add the 1 whole kilometer as well."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "look-back",

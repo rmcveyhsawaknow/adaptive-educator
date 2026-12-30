@@ -825,7 +825,7 @@ describe('the lab of A closer look at stories', () => {
     expect(session.isDone('prove-proud')).toBe(false)
     expect(session.feedback).toMatchObject({
       kind: 'miss',
-      text: expect.stringMatching(/^Look only at the cards that begin with “Line”/),
+      text: expect.stringMatching(/^Look only at the cards that begin with “Line.”/),
     })
     attempt('prove-proud')
     attempt('prove-like')
@@ -1767,6 +1767,12 @@ describe('the lab of Forces and magnets', () => {
     settle('apart')
     expect(world.value('magnets', 'pulls')).toBe(false)
     settle('closer')
+    // Magnets that pull each other are not the push that the goal asks for.
+    const turn = (way: string) => world.perform(`choose.facing.${way}:magnets`)
+    turn('south')
+    refuses('see-push', /pull each other again/)
+    turn('north')
+    settle('see-push')
     world.set('carts', 'mass-1', 2)
     settle('slow-cart')
     refuses('see-slow', /red cart should have a mass of 1 kg/)
@@ -2130,8 +2136,8 @@ describe('the lab of Places and people', () => {
 })
 
 describe('the music desk of Make art and music', () => {
-  it('takes the rhythm that was asked for, and wants five letters for an own tune', async () => {
-    const { session, world, upTo, attempt } = await startLab('art-and-music', 'music-desk')
+  it('takes the rhythm that was asked for, and wants an own tune that ends on C', async () => {
+    const { session, world, upTo, attempt, act } = await startLab('art-and-music', 'music-desk')
     const lay = (row: string, ...ids: string[]) =>
       ids.forEach((id) => {
         world.perform(`pick-up:${id}`)
@@ -2148,6 +2154,13 @@ describe('the music desk of Make art and music', () => {
     session.check()
     expect(session.isDone('own-tune')).toBe(false)
     attempt('own-tune')
+    session.check()
+    // A tune that ends on another note does not come home.
+    act('home', 'place', 'd')
+    expect(session.isDone('own-end')).toBe(false)
+    act('d', 'pick-up')
+    world.perform('put-back:d')
+    attempt('own-end')
     expect(session.result).toBeTruthy()
   })
 })
