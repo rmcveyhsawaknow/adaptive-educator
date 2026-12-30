@@ -1,7 +1,7 @@
 # Review of Light that carries and light that harms
 
 - Verdict: passed
-- Fingerprint: d196d758dbdc934e
+- Fingerprint: 0f2d26add88038f5
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -29,3 +29,7 @@ Nothing had to be corrected. The points that could wait were named in the first 
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No physics teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. In the lab `test-light-and-claims`, the step in which the electrons stop no longer has to stay set, because it is only a means to find the target. The lab was played again in 3D and in flat view.
