@@ -4,7 +4,7 @@ Written on 2026-12-30 for the 50 states and Washington, D.C. ([#356](https://git
 
 ## In short
 
-- **Evaluated:** 203 courses, each by four separate reviewers: a subject expert, a teacher, a reviewer of standards and a test specialist. 201 of them are published.
+- **Evaluated:** 203 courses, each by four separate reviewers: a subject expert, a teacher, a reviewer of standards and a test specialist. 199 of them are published.
 - **Mistakes:** 2 courses have a mistake that stops a release, and must not be published before it is fixed. In 9 at least one statement, answer or lab is still wrong. Most of these are labs that do not notice a late change.
 - **Checks:** In 199 courses nobody can pass the final check with every question on one skill wrong. In 4 it is still possible.
 - **Standards:** Of 1653 standards and parts that the courses name, 685 are taught, practiced and tested in full. Most others lack one of the three, mostly the practice or the test of making something, such as a text, a drawing or a graph.
@@ -27,17 +27,17 @@ Washington, D.C. counts as a state here.
 | [Grades 3 to 5](3-5.md)           | 44      | 44        | 0                       | 2                  | 1                | 174 of 472    |
 | [Grades 6 to 8](6-8.md)           | 52      | 52        | 0                       | 0                  | 0                | 238 of 494    |
 | [Grades 9 to 12](9-12.md)         | 50      | 50        | 0                       | 1                  | 0                | 177 of 403    |
-| [Trades](trades.md)               | 31      | 31        | 2                       | 4                  | 0                | 10 of 43      |
+| [Trades](trades.md)               | 31      | 29        | 2                       | 4                  | 0                | 10 of 43      |
 
 The pages of the groups say what was found and which issues hold the work. For the trades, most states have no academic test, so 41 career programs of four states were compared instead.
 
-These courses were changed after their result, so they are not counted for any state: `read-history-read-science`, `sky-and-weather`, `what-is-it-made-of`, `words-that-shaped-a-nation`.
+These courses were changed after their result, so they are not counted for any state: `cut-and-choose-metals`, `read-history-read-science`, `shape-metal`, `sky-and-weather`, `what-is-it-made-of`, `words-that-shaped-a-nation`.
 
 ## Every state
 
 The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. All grades together. **Do not rank states by these numbers.** States cut their standards into pieces of different size, and some list every elective.
 
-### With all 199 evaluated courses
+### With all 197 evaluated courses
 
 | State                                | Math              | English           | Science          | Social studies   |
 | ------------------------------------ | ----------------- | ----------------- | ---------------- | ---------------- |
@@ -93,7 +93,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | [Wisconsin](states/wi.md)            | 137 + 223 of 384  | 68 + 301 of 668   | 0 + 109 of 493   | 16 + 159 of 254  |
 | [Wyoming](states/wy.md)              | 82 + 194 of 358   | 214 + 406 of 987  | 29 + 54 of 87    | 2 + 78 of 125    |
 
-### Today, with the 199 published courses
+### Today, with the 197 published courses
 
 | State                                | Math              | English           | Science          | Social studies   |
 | ------------------------------------ | ----------------- | ----------------- | ---------------- | ---------------- |
