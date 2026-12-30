@@ -26,7 +26,7 @@
     "practical.plumbing.water-heater"
   ],
   "difficulty": 1.6,
-  "goal": "A small bathroom has to be finished. The large model on its own stand is there to be looked at.\n\n1. *Look.* Cut the large model open. Set the step in which the valve opens. Then look closely at the part that makes the valve open when the water is too hot, even if the pressure is normal.\n2. *The pipe.* Join a new piece of plastic pipe. You get only one try with each piece. If a joint goes wrong, take a new one.\n3. *The sink.* Open the sheet with the heights. Set the trap, and test the sink with much water.\n4. *The toilet.* It was lifted for the new floor. Now it has to stand firm and dry.\n5. *The water heater.* It stands in the next room, and it is not safe. A family with small children lives here, and there is no mixing valve. Find *both* things that are wrong, put them right, and leave the heater on.\n\nThis workshop leaves some things out. In a real one:\n\n- You wear gloves for primer and cement, and work in fresh air.\n- A joint has to cure before water may run. The label says how long.\n- One control stands for the valves and the faucet of the sink. You may leave it on after the test.\n- Before a toilet is lifted, its valve is closed, and the tank and bowl are emptied. Two people lift it.\n- The breaker of an electric heater is switched off and locked, and somebody proves that it is dead.\n- Very hot water can shoot out when a cap comes off. So a trained person does this work. Before it, the power is off, the cold water to the heater is closed, and an open hot faucet lets the pressure out of the tank.\n- That person also finds out why the valve dripped, and gives the pipe an end without a thread.\n- The code of your state says which heights, traps and vents are right. In many places, an inspector looks at the work.\n- Germs can grow in water that is only warm. A plumber can fit a valve that mixes, so that the tank may be hotter.",
+  "goal": "A small bathroom has to be finished. The large model on its own stand is there to be looked at.\n\n1. *Look.* Cut the large model open. Set the step in which the valve opens. Then look closely at the part that makes the valve open when the water is too hot, even if the pressure is normal.\n2. *The pipe.* Join a new piece of plastic pipe. You get only one try with each piece. If a joint goes wrong, take a new one.\n3. *The sink.* Open the sheet with the heights. Set the trap, and test the sink with much water. Leave its water on at the end.\n4. *The toilet.* It was lifted for the new floor. Now it has to stand firm and dry.\n5. *The water heater.* It stands in the next room, and it is not safe. A family with small children lives here, and there is no mixing valve. Find *both* things that are wrong, put them right, and leave the heater on.\n\nThis workshop leaves some things out. In a real one:\n\n- You wear gloves for primer and cement, and work in fresh air.\n- A joint has to cure before water may run. The label says how long.\n- One control stands for the valves and the faucet of the sink. In a real bathroom, the valves are open at the end, and the faucet is closed.\n- Before a toilet is lifted, its valve is closed, and the tank and bowl are emptied. Two people lift it.\n- The breaker of an electric heater is switched off and locked, and somebody proves that it is dead.\n- Very hot water can shoot out when a cap comes off. So a trained person does this work. Before it, the power is off, the cold water to the heater is closed, and an open hot faucet lets the pressure out of the tank.\n- That person also finds out why the valve dripped, and gives the pipe an end without a thread.\n- The code of your state says which heights, traps and vents are right. In many places, an inspector looks at the work.\n- Germs can grow in water that is only warm. A plumber can fit a valve that mixes, so that the tank may be hotter.",
   "materials": [
     {
       "id": "model",
@@ -273,8 +273,35 @@
           "stays": true
         },
         {
-          "id": "fill-sink",
-          "instruction": "Close the stopper, and fill the sink.",
+          "id": "test-sink",
+          "instruction": "Test the sink with much water: close the stopper, fill the sink, and let all the water out at once.",
+          "action": "set",
+          "target": "sink",
+          "check": {
+            "type": "equals",
+            "property": "leak",
+            "value": "none"
+          },
+          "feedback": "The sink leaks, or it was not tested with much water since the last change of its trap.",
+          "stays": true,
+          "hint": "The stopper and the supply valves are settings of the sink."
+        },
+        {
+          "id": "look-sink",
+          "instruction": "Look closely at the trap and the floor.",
+          "action": "inspect",
+          "target": "sink",
+          "check": {
+            "type": "equals",
+            "property": "drains",
+            "value": "well"
+          },
+          "feedback": "Nobody looked after a test with much water, or the trap keeps no water.",
+          "hint": "Look closely at the sink."
+        },
+        {
+          "id": "water-on",
+          "instruction": "Leave the water of the sink on.",
           "action": "set",
           "target": "sink",
           "check": {
@@ -282,32 +309,9 @@
             "property": "supply",
             "value": "on"
           },
-          "hint": "The stopper and the supply valves are settings of the sink.",
-          "feedback": "The supply valves are closed. The test needs a full sink."
-        },
-        {
-          "id": "empty-sink",
-          "instruction": "Let all the water out at once. Then look closely at the trap and the floor.",
-          "action": "inspect",
-          "target": "sink",
-          "check": {
-            "type": "equals",
-            "property": "leak",
-            "value": "none"
-          },
-          "hint": "Open the stopper. Then look closely at the sink.",
-          "feedback": "The sink was not tested with much water, it leaks, or its trap keeps no water.",
-          "given": [
-            {
-              "target": "sink",
-              "check": {
-                "type": "equals",
-                "property": "drains",
-                "value": "well"
-              },
-              "feedback": "The trap does not keep its water."
-            }
-          ]
+          "feedback": "The supply valves are closed.",
+          "stays": true,
+          "hint": "The supply valves have to be open."
         }
       ]
     },
@@ -460,7 +464,7 @@
       "rule": {
         "type": "require-before",
         "step": "nuts",
-        "before": "fill-sink",
+        "before": "water-on",
         "exact": true
       },
       "sources": ["p-trap"]
