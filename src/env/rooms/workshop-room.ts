@@ -290,21 +290,37 @@ export const FIRST_EQUIPMENT = {
     name: 'pine board',
     about: 'A straight softwood board. The lines along it are the grain.',
     movable: true,
-    controls: [
-      {
-        type: 'number',
-        property: 'mark-at',
-        name: 'place for the pencil line',
-        min: 0.0625,
-        max: 48,
-        step: 0.0625,
-        value: 12,
-        unit: 'in',
-        show: inches,
-      },
-      // It goes back to the first by itself, so a learner can start again after a wrong cut.
-      pick('piece', 'wood', { 'this-one': 'the same board', 'new-one': 'a new board' }),
-    ],
+    controls: (values = {}) =>
+      values['read-it']
+        ? [
+            {
+              type: 'number',
+              property: 'reading',
+              name: 'length that you read',
+              min: 0,
+              // The end of the slider tells nothing about the board.
+              max: 12 * Math.ceil((values.length ?? 24) / 12 + 0.01),
+              step: 0.0625,
+              value: 0,
+              unit: 'in',
+              show: inches,
+            },
+          ]
+        : [
+            {
+              type: 'number',
+              property: 'mark-at',
+              name: 'place for the pencil line',
+              min: 0.0625,
+              max: 48,
+              step: 0.0625,
+              value: 12,
+              unit: 'in',
+              show: inches,
+            },
+            // It goes back to the first by itself, so a learner can start again after a wrong cut.
+            pick('piece', 'wood', { 'this-one': 'the same board', 'new-one': 'a new board' }),
+          ],
     accepts: [
       { with: 'tape-measure', action: 'measure' },
       { with: 'combination-square', action: 'measure', label: 'Check the {thing} for square' },

@@ -315,6 +315,45 @@ describe('in a lab', () => {
   })
 })
 
+describe('a board that the learner reads', () => {
+  const board = (length: number) =>
+    createWorld({
+      bay: 'woodworking-bench',
+      materials: [
+        { id: 'board', name: 'Board', equipment: 'pine-board', values: { length, 'read-it': 1 } },
+        { id: 'tape', name: 'Tape measure', equipment: 'tape-measure' },
+        { id: 'saw', name: 'Saw', equipment: 'hand-saw' },
+      ],
+    })
+
+  it.each([
+    [4.9375, 'past the long line with the 4, at small line 15 of the 16'],
+    [9, 'exactly at the long line with the 9.'],
+    [0.25, 'past the start of the tape, at small line 4'],
+  ])('shows where a board of %d inches ends, and never its length', (length, words) => {
+    const world = board(length)
+    const { message, readings } = pickUse(world, 'tape', 'measure:board')
+    expect(message).toContain(words)
+    expect(readings).toBeUndefined()
+    expect(world.noteOf('board')).not.toContain('in long')
+  })
+
+  it('takes a reading only when the tape is on, and says it again', () => {
+    const world = board(4.9375)
+    expect(world.set('board', 'reading', 5)).toMatchObject({ done: false })
+    pickUse(world, 'tape', 'measure:board')
+    expect(world.set('board', 'reading', 4.75)).toMatchObject({ done: true })
+    expect(world.noteOf('board')).toContain('you read 4 3/4 in')
+
+    const reading = (length: number) =>
+      board(length)
+        .thing('board')
+        .controls!.find(({ property }) => property === 'reading')
+    expect(reading(4.9375)).toMatchObject({ max: 12, step: 0.0625 })
+    expect(reading(12)).toMatchObject({ max: 24 })
+  })
+})
+
 it('says what the work has changed, for learners who cannot see it', () => {
   const world = createWorld({ bay: 'woodworking-bench' })
   expect(world.perform('inspect:pine-board').message).not.toMatch(/Now/)
@@ -332,6 +371,7 @@ it('has every property a lab can check in the guide', () => {
   const guide = readFileSync('docs/environments/workshop.md', 'utf8')
   for (const property of [
     'length',
+    'reading',
     'mark-at',
     'marked',
     'nailed',

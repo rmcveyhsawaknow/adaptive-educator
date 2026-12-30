@@ -120,7 +120,9 @@ export function layCircuit(world: World, board: string, circuit: string) {
     world.perform(`pick-up:${id}`)
     const used = wires.split(',').filter(Boolean).map(Number)
     const names = ['control', 'second-control'].slice(0, used.length - 1)
-    for (const [i, wire] of used.entries()) world.set(id, names[i] ?? 'qubit', wire)
+    // A tile for a board with one qubit has no setting for the qubit.
+    for (const [i, wire] of used.entries())
+      if (world.value(id, names[i] ?? 'qubit') !== wire) world.set(id, names[i] ?? 'qubit', wire)
     if (setting) world.set(id, kind === 'mark' ? 'result' : 'angle', Number(setting))
     world.perform(`receive:${board}`)
   }
@@ -144,7 +146,9 @@ function layRow(world: World, row: string, check: ProcedureStep['check']) {
   if (!('property' in check) || !('value' in check)) return
   const { property, value } = check
   const fits = world.things.filter(({ equipment = '' }) =>
-    /^(letter-tile|tone-bar|word-card|beat-block|event-card|picture-.+|toy-.+|museum-.+|art-.+)$/.test(equipment),
+    /^(letter-tile|tone-bar|word-card|beat-block|event-card|picture-.+|toy-.+|museum-.+|art-.+)$/.test(
+      equipment,
+    ),
   )
   const wanted =
     property === 'pieces'

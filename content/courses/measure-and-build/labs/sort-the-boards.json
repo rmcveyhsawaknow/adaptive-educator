@@ -7,14 +7,14 @@
   },
   "guidance": ["guided", "hinted", "independent"],
   "title": "Sort the boards",
-  "summary": "Measure five boards, compare them with the plan and find the one that does not fit.",
+  "summary": "Read the tape on five boards, compare them with the plan and find the one that does not fit.",
   "skills": [
     "practical.measuring.tape-sixteenth",
     "practical.measuring.add-measurements",
     "practical.safety.protective-gear"
   ],
   "difficulty": 0,
-  "goal": "Find the length of each board to the nearest sixteenth. Set aside the one that does not match the plan. The plan needs two sides of 9 inches and two ends of $4\\frac{3}{4}$ inches.",
+  "goal": "Lay the tape on each board and read it to the nearest sixteenth. Set the length that you read, and press Check. Then set aside the board that does not match the plan. The plan needs two sides of 9 inches and two ends of $4\\frac{3}{4}$ inches.",
   "materials": [
     {
       "id": "tape",
@@ -26,7 +26,8 @@
       "name": "Board A",
       "equipment": "pine-board",
       "values": {
-        "length": 9
+        "length": 9,
+        "read-it": 1
       }
     },
     {
@@ -34,7 +35,8 @@
       "name": "Board B",
       "equipment": "pine-board",
       "values": {
-        "length": 4.75
+        "length": 4.75,
+        "read-it": 1
       }
     },
     {
@@ -42,7 +44,8 @@
       "name": "Board C",
       "equipment": "pine-board",
       "values": {
-        "length": 9
+        "length": 9,
+        "read-it": 1
       }
     },
     {
@@ -50,7 +53,8 @@
       "name": "Board D",
       "equipment": "pine-board",
       "values": {
-        "length": 4.9375
+        "length": 4.9375,
+        "read-it": 1
       }
     },
     {
@@ -58,7 +62,8 @@
       "name": "Board E",
       "equipment": "pine-board",
       "values": {
-        "length": 4.75
+        "length": 4.75,
+        "read-it": 1
       }
     },
     {
@@ -102,88 +107,138 @@
     },
     {
       "id": "measure-boards",
-      "title": "Measure the boards",
+      "title": "Read the boards",
       "ordered": false,
       "steps": [
         {
           "id": "measure-a",
-          "instruction": "Measure board A.",
+          "instruction": "Lay the tape on board A.",
           "action": "measure",
           "target": "board-a",
           "with": "tape",
           "check": {
+            "type": "done"
+          },
+          "hint": "Hook the tape on one end and pull it straight. The large picture shows the other end."
+        },
+        {
+          "id": "read-a",
+          "instruction": "How long is board A? Set the length that you read.",
+          "action": "set",
+          "target": "board-a",
+          "check": {
             "type": "range",
-            "property": "length",
-            "min": 8.94,
-            "max": 9.06,
+            "property": "reading",
+            "min": 8.99,
+            "max": 9.01,
             "unit": "in"
           },
-          "hint": "Hook the tape on one end. Read the last whole inch, then count the sixteenths.",
-          "feedback": "Check that the hook sits tight on the end and the tape lies straight. Then count the small spaces again."
+          "hint": "Its end is exactly at a long line. Then there are no sixteenths to add.",
+          "feedback": "Not yet. Find the long line with a number at the end of the board. No small lines are left over, so set whole inches."
         },
         {
           "id": "measure-b",
-          "instruction": "Measure board B.",
+          "instruction": "Lay the tape on board B.",
           "action": "measure",
           "target": "board-b",
           "with": "tape",
           "check": {
+            "type": "done"
+          },
+          "hint": "Hook the tape on one end and pull it straight. The large picture shows the other end."
+        },
+        {
+          "id": "read-b",
+          "instruction": "How long is board B? Set the length that you read.",
+          "action": "set",
+          "target": "board-b",
+          "check": {
             "type": "range",
-            "property": "length",
-            "min": 4.69,
-            "max": 4.81,
+            "property": "reading",
+            "min": 4.74,
+            "max": 4.76,
             "unit": "in"
           },
-          "hint": "Hook the tape on one end. Read the last whole inch, then count the sixteenths.",
-          "feedback": "Check that the hook sits tight on the end and the tape lies straight. Then count the small spaces again."
+          "hint": "Read the last whole inch first. Then count the small lines from there to the end. 8 small lines are half an inch.",
+          "feedback": "Not yet. The last whole inch is 4. Count the small lines after it. Then make the fraction simpler, if you can."
         },
         {
           "id": "measure-c",
-          "instruction": "Measure board C.",
+          "instruction": "Lay the tape on board C.",
           "action": "measure",
           "target": "board-c",
           "with": "tape",
           "check": {
+            "type": "done"
+          },
+          "hint": "Hook the tape on one end and pull it straight. The large picture shows the other end."
+        },
+        {
+          "id": "read-c",
+          "instruction": "How long is board C? Set the length that you read.",
+          "action": "set",
+          "target": "board-c",
+          "check": {
             "type": "range",
-            "property": "length",
-            "min": 8.94,
-            "max": 9.06,
+            "property": "reading",
+            "min": 8.99,
+            "max": 9.01,
             "unit": "in"
           },
-          "hint": "Hook the tape on one end. Read the last whole inch, then count the sixteenths.",
-          "feedback": "Check that the hook sits tight on the end and the tape lies straight. Then count the small spaces again."
+          "hint": "Its end is exactly at a long line. Then there are no sixteenths to add.",
+          "feedback": "Not yet. Find the long line with a number at the end of the board. No small lines are left over, so set whole inches."
         },
         {
           "id": "measure-d",
-          "instruction": "Measure board D.",
+          "instruction": "Lay the tape on board D.",
           "action": "measure",
           "target": "board-d",
           "with": "tape",
           "check": {
+            "type": "done"
+          },
+          "hint": "Hook the tape on one end and pull it straight. The large picture shows the other end."
+        },
+        {
+          "id": "read-d",
+          "instruction": "How long is board D? Set the length that you read.",
+          "action": "set",
+          "target": "board-d",
+          "check": {
             "type": "range",
-            "property": "length",
-            "min": 4.8775,
-            "max": 4.9975,
+            "property": "reading",
+            "min": 4.9275,
+            "max": 4.9475,
             "unit": "in"
           },
-          "hint": "Hook the tape on one end. Read the last whole inch, then count the sixteenths.",
-          "feedback": "Check that the hook sits tight on the end and the tape lies straight. Then count the small spaces again."
+          "hint": "Read the last whole inch first. Then count every small line from there to the end.",
+          "feedback": "Not yet. The last whole inch is 4. Count the small lines after it one by one. The end is close to the 5, but not at it."
         },
         {
           "id": "measure-e",
-          "instruction": "Measure board E.",
+          "instruction": "Lay the tape on board E.",
           "action": "measure",
           "target": "board-e",
           "with": "tape",
           "check": {
+            "type": "done"
+          },
+          "hint": "Hook the tape on one end and pull it straight. The large picture shows the other end."
+        },
+        {
+          "id": "read-e",
+          "instruction": "How long is board E? Set the length that you read.",
+          "action": "set",
+          "target": "board-e",
+          "check": {
             "type": "range",
-            "property": "length",
-            "min": 4.69,
-            "max": 4.81,
+            "property": "reading",
+            "min": 4.74,
+            "max": 4.76,
             "unit": "in"
           },
-          "hint": "Hook the tape on one end. Read the last whole inch, then count the sixteenths.",
-          "feedback": "Check that the hook sits tight on the end and the tape lies straight. Then count the small spaces again."
+          "hint": "Read the last whole inch first. Then count the small lines from there to the end. 8 small lines are half an inch.",
+          "feedback": "Not yet. The last whole inch is 4. Count the small lines after it. Then make the fraction simpler, if you can."
         }
       ]
     },

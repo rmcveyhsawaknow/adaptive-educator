@@ -1,5 +1,6 @@
 import { Mesh, MeshBasicMaterial, Object3D, SphereGeometry } from 'three'
-import { boardLength, sidesOf } from '../equipment/shop-work'
+import { hex, plate } from '../equipment/plate'
+import { boardLength, isReadByLearner, sidesOf } from '../equipment/shop-work'
 import type { World } from '../interaction/world'
 import { COLOR, Kit } from '../look'
 
@@ -34,6 +35,50 @@ function rustModel(): Object3D {
     for (const z of [-0.012, 0.014])
       kit.box([width, 0.001, 0.014], COLOR.terracotta, { at: [x + z, 0.0125, z] })
   return kit.build()
+}
+
+/** The end of a board under the tape, as through a magnifying glass. It stands behind the board. */
+function tapeLens(length: number): Object3D {
+  const [width, height, span] = [0.44, 0.13, 1.3]
+  // At least one long line with its number stands before the end of the board.
+  const start = Math.floor(length - 0.02) - 0.14
+  const face = plate(width, height, 1024, (context, scale) => {
+    const x = (at: number) => ((at - start) / span - 0.5) * width * scale
+    const [left, top, right, bottom] = [-width / 2, -height / 2, width / 2, height / 2].map(
+      (at) => at * scale,
+    )
+    const middle = top! + height * scale * 0.62
+    context.fillStyle = '#f3c94b'
+    context.fillRect(left!, top!, right! - left!, middle - top!)
+    context.fillStyle = hex(COLOR.pine)
+    context.fillRect(left!, middle, x(length) - left!, bottom! - middle)
+    context.fillStyle = context.strokeStyle = hex(COLOR.iron)
+    context.lineWidth = scale * 0.0011
+    context.font = `700 ${Math.round(scale * 0.034)}px system-ui, sans-serif`
+    for (let line = Math.ceil(start * 16); line / 16 <= start + span; line++) {
+      if (line < 0) continue
+      const part = [16, 8, 4, 2].findIndex((step) => line % step === 0)
+      const long = [0.078, 0.052, 0.038, 0.027, 0.017][part < 0 ? 4 : part]! * scale
+      context.beginPath()
+      context.moveTo(x(line / 16), middle)
+      context.lineTo(x(line / 16), middle - long)
+      context.stroke()
+      if (part === 0) context.fillText(String(line / 16), x(line / 16) + scale * 0.017, top! + scale * 0.02)
+    }
+    context.beginPath()
+    context.moveTo(x(length), middle)
+    context.lineTo(x(length), bottom!)
+    context.stroke()
+  })
+  face.rotation.x = 1.15
+  face.position.set(0, 0.075, -0.125)
+  const frame = new Kit()
+    .box([width + 0.016, 0.006, height + 0.016], COLOR.iron, { at: [0, -0.0045, 0] })
+    .build()
+  face.add(frame)
+  const lens = new Object3D().add(face)
+  lens.traverse((mesh) => (mesh.userData.resizes = true))
+  return lens
 }
 
 /** The bulb of the practice board. It has a color of its own, because it is dark or lit. */
@@ -80,7 +125,7 @@ export interface WorkView {
 }
 
 export function viewWork(world: World): WorkView {
-  const boards: { id: string; wood: Object3D; line: Object3D }[] = []
+  const boards: { id: string; wood: Object3D; line: Object3D; lens?: Object3D }[] = []
   const plates: { id: string; rust: Object3D; bead: Object3D }[] = []
   const jaws: Object3D[] = []
   const bulbs: { id: string; bulb: ReturnType<typeof bulbModel> }[] = []
@@ -103,7 +148,10 @@ export function viewWork(world: World): WorkView {
         // The interaction sets the scale of the object itself, so what changes is one level further in.
         const wood = new Object3D().add(...object.children, line)
         object.add(wood)
-        boards.push({ id, wood, line })
+        const lens = isReadByLearner(world, id) ? tapeLens(boardLength(world, id)) : undefined
+        if (lens) object.add(lens)
+        boards.push({ id, wood, line, ...(lens && { lens }) })
+        if (lens) lens.visible = false
         measure(id, wood, line)
       } else if (equipment === 'steel-plate') {
         const [rust, bead] = [rustModel(), beadModel()]
@@ -151,7 +199,11 @@ export function viewWork(world: World): WorkView {
       return found
     },
     update(welding) {
-      for (const { id, wood, line } of boards) measure(id, wood, line)
+      for (const { id, wood, line, lens } of boards) {
+        measure(id, wood, line)
+        // In the vise the board stands on its edge.
+        if (lens) lens.visible = world.value(id, 'taped') === true && world.placeOf(id).at === 'home'
+      }
       for (const { id } of boards) {
         const place = world.placeOf(id)
         // The jaws hold the left end, which stays there when the rest is sawn off.
