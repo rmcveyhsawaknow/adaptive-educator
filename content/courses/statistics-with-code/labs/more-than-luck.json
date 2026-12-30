@@ -12,7 +12,7 @@
   ],
   "difficulty": 3.2,
   "sources": ["perm", "asa", "ten"],
-  "goal": "A made-up bakery tests a new way to knead. Lots decide which loaves are kneaded in which way. Do parts 1 to 4 in order.\n\n1. *Read.* `rise = [7, 9, 6, 10]`, then `total = 0`, then `for r in rise: total = total + r`, then `print(total / len(rise))`. Set one line to the total after the *second* round, and one to what the program shows.\n2. *Build.* Put the five lines of the shuffle test on “Line 1” to “Line 5”. Lines 2 to 4 are repeated in each run. One card is wrong and stays over.\n3. *Decide.* The new way gave loaves that were 2 cm higher. In 45 of 1,000 shuffles, the difference was 2 cm or more. Set the line to how many percent this is, rounded *up* to a whole number. Put the sentence that is right on “We may say”.\n4. *Pack.* Put each of the four things on “Into the folder” or “Of no use to a checker”.",
+  "goal": "A made-up bakery tests a new way to knead. Lots decide which loaves are kneaded in which way. Do parts 1 to 4 in order.\n\n1. *Read.* `rise = [7, 9, 6, 10]`, then `total = 0`, then `for r in rise: total = total + r`, then `print(total / len(rise))`. Set one line to the total after the *second* round, and one to what the program shows.\n2. *Build.* Five robots stand for the lines of the shuffle test. Bring each robot its line, from “Line 1” to “Line 5”. Lines 2 to 4 are repeated in each run. One card is wrong and stays over.\n3. *Decide.* The new way gave loaves that were 2 cm higher. In 45 of 1,000 shuffles, the difference was 2 cm or more. Set the line to how many percent this is, rounded *up* to a whole number. Bring the sentence that is right to the megaphone, “We may say”.\n4. *Pack.* Bring each of the four things to the folder, “Into the folder”, or to the paper basket, “Of no use to a checker”.",
   "materials": [
     {
       "id": "l-second",
@@ -52,50 +52,50 @@
     },
     {
       "id": "one",
-      "name": "Chart “Line 1”",
-      "equipment": "chart",
+      "name": "Robot “Line 1”",
+      "equipment": "place-robot",
       "only": true
     },
     {
       "id": "two",
-      "name": "Chart “Line 2”",
-      "equipment": "chart",
+      "name": "Robot “Line 2”",
+      "equipment": "place-robot",
       "only": true
     },
     {
       "id": "three",
-      "name": "Chart “Line 3”",
-      "equipment": "chart",
+      "name": "Robot “Line 3”",
+      "equipment": "place-robot",
       "only": true
     },
     {
       "id": "four",
-      "name": "Chart “Line 4”",
-      "equipment": "chart",
+      "name": "Robot “Line 4”",
+      "equipment": "place-robot",
       "only": true
     },
     {
       "id": "five",
-      "name": "Chart “Line 5”",
-      "equipment": "chart",
+      "name": "Robot “Line 5”",
+      "equipment": "place-robot",
       "only": true
     },
     {
       "id": "say",
-      "name": "Chart “We may say”",
-      "equipment": "chart",
+      "name": "Megaphone “We may say”",
+      "equipment": "scene-megaphone",
       "only": true
     },
     {
       "id": "in",
-      "name": "Chart “Into the folder”",
-      "equipment": "chart",
+      "name": "Folder “Into the folder”",
+      "equipment": "place-folder",
       "only": true
     },
     {
       "id": "out",
-      "name": "Chart “Of no use to a checker”",
-      "equipment": "chart",
+      "name": "Paper basket “Of no use to a checker”",
+      "equipment": "scene-basket",
       "only": true
     },
     {
@@ -207,7 +207,7 @@
       "steps": [
         {
           "id": "b1",
-          "instruction": "The shuffle test asks what chance alone can do. What comes first? Put the card on “Line 1”.",
+          "instruction": "The shuffle test asks what chance alone can do. What comes first? Bring the card to the robot “Line 1”.",
           "action": "place",
           "target": "p-both",
           "to": "one",
@@ -221,7 +221,7 @@
         },
         {
           "id": "b2",
-          "instruction": "Now a run begins. What is done to the list first? Put the card on “Line 2”.",
+          "instruction": "Now a run begins. What is done to the list first? Bring the card to the robot “Line 2”.",
           "action": "place",
           "target": "p-shuffle",
           "to": "two",
@@ -235,7 +235,7 @@
         },
         {
           "id": "b3",
-          "instruction": "What does the run work out next? Put the card on “Line 3”.",
+          "instruction": "What does the run work out next? Bring the card to the robot “Line 3”.",
           "action": "place",
           "target": "p-diff",
           "to": "three",
@@ -249,7 +249,7 @@
         },
         {
           "id": "b4",
-          "instruction": "What does the run note at its end? Put the card on “Line 4”.",
+          "instruction": "What does the run note at its end? Bring the card to the robot “Line 4”.",
           "action": "place",
           "target": "p-count",
           "to": "four",
@@ -263,7 +263,7 @@
         },
         {
           "id": "b5",
-          "instruction": "All runs are over. What comes last? Put the card on “Line 5”.",
+          "instruction": "All runs are over. What comes last? Bring the card to the robot “Line 5”.",
           "action": "place",
           "target": "p-print",
           "to": "five",
@@ -298,7 +298,7 @@
         },
         {
           "id": "d-say",
-          "instruction": "Which sentence is right? Put its card on “We may say”.",
+          "instruction": "Which sentence is right? Bring its card to the megaphone, “We may say”.",
           "action": "place",
           "target": "s-rare",
           "to": "say",
@@ -319,7 +319,7 @@
       "steps": [
         {
           "id": "k-raw",
-          "instruction": "Somebody else should get the same number. Is this of use: the raw data, unchanged? Put the card on the right chart.",
+          "instruction": "Somebody else should get the same number. Is this of use: the raw data, unchanged? Bring the card to the folder or to the paper basket.",
           "action": "place",
           "target": "f-raw",
           "to": "in",
@@ -333,7 +333,7 @@
         },
         {
           "id": "k-program",
-          "instruction": "And the program with its seed? Put the card on the right chart.",
+          "instruction": "And the program with its seed? Bring the card to the folder or to the paper basket.",
           "action": "place",
           "target": "f-program",
           "to": "in",
@@ -347,7 +347,7 @@
         },
         {
           "id": "k-photo",
-          "instruction": "And a photo of the result? Put the card on the right chart.",
+          "instruction": "And a photo of the result? Bring the card to the folder or to the paper basket.",
           "action": "place",
           "target": "f-photo",
           "to": "out",
@@ -361,7 +361,7 @@
         },
         {
           "id": "k-version",
-          "instruction": "And the version of Python? Put the card on the right chart.",
+          "instruction": "And the version of Python? Bring the card to the folder or to the paper basket.",
           "action": "place",
           "target": "f-version",
           "to": "in",

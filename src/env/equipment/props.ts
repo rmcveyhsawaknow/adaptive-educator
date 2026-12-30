@@ -3,7 +3,7 @@ import type { Catalog, Equipment } from './outfit'
 // Small models with a plate in front that the words of a lab stand on, and the places they are brought to. They do
 // what a card and a chart do, with something to see. No three.js here. `prop-models.ts` puts them together, and one
 // file for each group draws them: `props-work.ts`, `props-nature.ts`, `props-town.ts`,
-// `props-build.ts` and `props-civic.ts`.
+// `props-build.ts`, `props-civic.ts`, `props-study.ts` and `props-trade.ts`.
 
 type Words = Record<string, readonly [name: string, about: string]>
 interface Group {
@@ -199,6 +199,80 @@ export const PROPS = {
       'place-form': ['form', 'A form with a line for a name, and a pen.'],
       'place-factory': ['factory', 'A factory with two chimneys.'],
       'place-bank': ['bank', 'A bank with columns and a round steel door.'],
+    },
+  },
+  study: {
+    things: {
+      'thing-slug': ['slug', 'Two brown slugs on a leaf.'],
+      'thing-lettuce': ['lettuce', 'A head of lettuce and a fork.'],
+      'thing-straw-bed': ['two beds', 'Two garden beds. Straw covers the soil of one of them.'],
+      'thing-grow-lamp': ['lamp', 'A lamp on a stand above a table, with a round timer.'],
+      'thing-measured-plants': ['plants with a ruler', 'A row of young plants, with a ruler beside them.'],
+      'thing-seed-tray': ['tray', 'A tray with twelve young plants.'],
+      'thing-seedling': ['seedling', 'One young plant in a small pot.'],
+      'thing-snacks': ['snacks', 'An apple, a cookie and a carton of milk.'],
+      'thing-records': ['school records', 'A thick book of records. A wet umbrella lies beside it.'],
+      'thing-walker': ['walkers', 'Two students who walk past a tree.'],
+      'thing-coin': ['coin', 'A large coin that stands on its edge.'],
+      'thing-adelie': ['penguin', 'A small penguin with a black head. A white ring goes around its eye.'],
+      'thing-gentoo': ['penguin', 'A tall penguin with an orange bill and a white band over its head.'],
+      'thing-cold-fridge': [
+        'refrigerator',
+        'A white cylinder that hangs from a frame. Golden plates are inside.',
+      ],
+      'thing-lasers': [
+        'lasers',
+        'A metal table with a laser and two mirrors. A red beam goes between them.',
+      ],
+      'thing-circuit-board': ['circuit board', 'A green board with chips and golden lines.'],
+      'thing-lab-computer': ['lab computer', 'A computer. A cable goes from it to a measuring device.'],
+      'thing-blackboard': ['blackboard', 'A blackboard full of lines of chalk.'],
+      'thing-chip': ['chip', 'A square chip with golden legs, below a microscope.'],
+      'thing-cooling-worker': ['worker', 'A person beside a large fan and two pipes.'],
+      'thing-phone-repairer': ['repairer', 'A person at a table with an open phone and a soldering iron.'],
+      'thing-web-writer': ['writer', 'A person at a desk with a wide screen.'],
+    },
+    places: {
+      'place-dial': ['dial', 'A box with a large knob that can be turned.'],
+      'place-ruler': ['ruler', 'A long ruler that stands upright.'],
+      'place-cliff': ['cliff', 'A path that ends at a cliff.'],
+      'place-robot': ['robot', 'A robot arm beside a belt.'],
+      'place-folder': ['folder', 'A large open folder.'],
+      'place-flasks': ['flasks', 'Two glass flasks on a lab table.'],
+      'place-vacuum': ['vacuum chamber', 'A round steel chamber with a window, and a pump beside it.'],
+      'place-waves': ['wave on a screen', 'A measuring device with a wave on its screen.'],
+    },
+  },
+  trade: {
+    things: {
+      'thing-old-phones': ['phones', 'A box with three phones, and a price tag.'],
+      'thing-coats': ['coats', 'Three thick coats on a rail.'],
+      'thing-foreign-money': ['money', 'Piles of coins and bills in front of a palm tree.'],
+      'thing-bananas': ['bananas', 'A crate full of bananas.'],
+      'thing-potatoes': ['potatoes', 'A sack and a pile of potatoes.'],
+      'thing-plumber': ['plumber', 'A person with a wrench beside a pipe.'],
+      'thing-truck': ['truck', 'A truck with a box on its back.'],
+      'thing-cargo-ship': ['ship', 'A ship with containers on its deck.'],
+      'thing-customs': ['customs', 'A booth with a barrier and an officer.'],
+      'thing-crane': ['crane', 'A crane at a dock. A container hangs from it.'],
+      'thing-storm-ship': ['ship in a storm', 'A ship that leans in high waves, below a dark cloud.'],
+      'thing-boxes': ['boxes', 'A pile of cardboard boxes.'],
+      'thing-lamps': ['lamps', 'Three lamps with steel shades.'],
+      'thing-floor-scale': ['scale', 'A box on a scale.'],
+      'thing-origin-box': ['box with a label', 'A box with a round label and a small globe.'],
+      'thing-invoice': ['invoice', 'A long sheet of paper with a sum at the end, and a calculator.'],
+      'thing-nurse': ['nurse', 'A nurse beside a bed.'],
+      'thing-electrician': ['electrician', 'A person on a ladder at a lamp.'],
+      'thing-solar-installer': ['solar installer', 'A person beside a solar panel.'],
+      'thing-small-town': ['town', 'Four houses at a street.'],
+      'thing-trainees': ['class', 'Five people with yellow helmets.'],
+      'thing-hot-roof': ['roof in the sun', 'A person on a roof, below a large sun.'],
+    },
+    places: {
+      'place-price': ['price tag', 'A large price tag and an arrow.'],
+      'place-tower': ['office tower', 'A high office tower of glass.'],
+      'place-heart': ['heart', 'Two open hands that hold a heart.'],
+      'place-round-table': ['round table', 'A round table. Six people sit around it.'],
     },
   },
 } as const satisfies Record<string, Group>

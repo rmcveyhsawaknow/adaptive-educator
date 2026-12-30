@@ -198,7 +198,8 @@ export function scene(world: World, id: string, draw: Draw, spotFor?: Spot): Boa
           floor,
           isStair ? 0 : BACK,
         )
-      const scale = Math.min(1, (isStair ? 1 : 2.2) / Math.max(1, papers.length))
+      // Cards and things are up to 1.3 times as large as the scene, and the sign must not hide their last line.
+      const scale = Math.min(isStair ? 1 : 0.88, (isStair ? 1 : 2.2) / Math.max(1, papers.length))
       for (const [i, { slot }] of papers.entries()) {
         slots[slot]!.position.set(((i + 0.5) / papers.length - 0.5) * (width - 0.02), floor + 0.001, front)
         slots[slot]!.scale.setScalar(scale)

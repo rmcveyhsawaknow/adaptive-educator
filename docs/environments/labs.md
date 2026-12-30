@@ -195,59 +195,71 @@ When a card is about a thing that can be seen, use a small model in its place. I
 - A place reacts to what a `place` step wants there: leaves grow on the bare trees, a ball flies into the goal, or a small lamp lights up. What the lab does not want there lies askew. This needs nothing in the lab file.
 - `place-shelf` has `values`: `level` 1 to 3, from low to high. `place-valley` has `far` 1 to 3, for how far the ice has gone back. `place-dock` has `people` 1 to 4.
 
-| `equipment`        | What the learner sees                                                               |
-| ------------------ | ----------------------------------------------------------------------------------- |
-| `place-shelf`      | One level of a steel rack with a wide board                                         |
-| `place-stop`       | A barrier with red and white stripes across the way                                 |
-| `place-go`         | An open lane with a white arrow on the floor                                        |
-| `place-cart`       | A flat cart with four wheels and a handle                                           |
-| `place-door`       | A room with an open door right behind it                                            |
-| `place-corner`     | The far corner of a room. A lamp hangs above it                                     |
-| `place-cable`      | A switch cabinet on the left, a motor on the right, and a long cable between them   |
-| `place-shaft`      | A motor on the left, a pump on the right, and one steel shaft between them          |
-| `place-pipe`       | A pump on the left, and a wide pipe that goes from it to the right                  |
-| `place-basket`     | A flat basket on a counter. It keeps what belongs to one order together             |
-| `place-counter`    | The counter of a shop. A customer stands on the other side                          |
-| `place-pharmacist` | A desk with a lamp. A pharmacist in a white coat sits behind it                     |
-| `place-ice-cave`   | A dark cave in a wall of blue ice                                                   |
-| `place-ice-hut`    | A red hut on the ice, with snow on its roof                                         |
-| `place-hurt-woods` | River woods with bare trees along the bank                                          |
-| `place-new-woods`  | A bank of a river, with dark soil and a row of small stakes                         |
-| `place-crate`      | A large wooden crate on the grass                                                   |
-| `place-den`        | A den between rocks, with some old bones in front of it                             |
-| `place-tug`        | A rope between two posts. Two figures pull it in different directions               |
-| `place-arch`       | Two stones that lean on each other. Each one keeps the other from falling           |
-| `place-burnt`      | Black ground with three burnt stumps. Thin smoke rises from one                     |
-| `place-valley`     | A valley that a glacier has left. The ice stands far or near behind it              |
-| `place-dock`       | A wooden dock at a lake. Someone waits on it                                        |
-| `place-buoy`       | A red and white buoy, far out on the lake                                           |
-| `place-playground` | A playground with a climbing frame and a sandbox. Children play there               |
-| `place-meadow`     | A green meadow in a park, with a path and a tree                                    |
-| `place-fence`      | A bench behind a low white fence                                                    |
-| `place-field`      | A wide field with a high goal and a ball                                            |
-| `place-open-gate`  | A park gate that stands wide open. Four people go in                                |
-| `place-shut-gate`  | A high park gate that is shut. Two people stand outside                             |
-| `place-notice`     | A wooden board with a small roof at the entrance of a park                          |
-| `place-inspector`  | An inspector beside a board with two boxes. `ticks` 0 to 2 says how many are ticked |
-| `place-permit`     | A desk with a stack of forms and a large rubber stamp                               |
-| `place-saw`        | A table with a round saw. A board lies on it                                        |
-| `place-computer`   | A computer with a program on its screen                                             |
-| `place-sensors`    | Three posts with sensors in the water. One of them is bent                          |
-| `place-canal-gate` | A steel gate in a canal, between two walls                                          |
-| `place-food-truck` | A food truck with an open window and a striped roof                                 |
-| `place-gas-tank`   | A gas tank with a hose to a stove                                                   |
-| `place-stream`     | A stream with a bridge. With `broken` 1, the bridge is broken                       |
-| `place-clock`      | A large clock on a post                                                             |
-| `place-road`       | A road with two cars. Children wait at its side                                     |
-| `place-coins`      | Three high piles of coins                                                           |
-| `place-mirror`     | A person who looks at a mirror                                                      |
-| `place-ballot-box` | A box with a slot for votes                                                         |
-| `place-bus-stop`   | A bus stop with a sign and a bench. It has no roof                                  |
-| `place-lots`       | A round drum full of balls in two colors, with a handle                             |
-| `place-two-cups`   | Two cups that look the same. They stand upside down                                 |
-| `place-form`       | A form with a line for a name, and a pen                                            |
-| `place-factory`    | A factory with two chimneys                                                         |
-| `place-bank`       | A bank with columns and a round steel door                                          |
+| `equipment`         | What the learner sees                                                               |
+| ------------------- | ----------------------------------------------------------------------------------- |
+| `place-shelf`       | One level of a steel rack with a wide board                                         |
+| `place-stop`        | A barrier with red and white stripes across the way                                 |
+| `place-go`          | An open lane with a white arrow on the floor                                        |
+| `place-cart`        | A flat cart with four wheels and a handle                                           |
+| `place-door`        | A room with an open door right behind it                                            |
+| `place-corner`      | The far corner of a room. A lamp hangs above it                                     |
+| `place-cable`       | A switch cabinet on the left, a motor on the right, and a long cable between them   |
+| `place-shaft`       | A motor on the left, a pump on the right, and one steel shaft between them          |
+| `place-pipe`        | A pump on the left, and a wide pipe that goes from it to the right                  |
+| `place-basket`      | A flat basket on a counter. It keeps what belongs to one order together             |
+| `place-counter`     | The counter of a shop. A customer stands on the other side                          |
+| `place-pharmacist`  | A desk with a lamp. A pharmacist in a white coat sits behind it                     |
+| `place-ice-cave`    | A dark cave in a wall of blue ice                                                   |
+| `place-ice-hut`     | A red hut on the ice, with snow on its roof                                         |
+| `place-hurt-woods`  | River woods with bare trees along the bank                                          |
+| `place-new-woods`   | A bank of a river, with dark soil and a row of small stakes                         |
+| `place-crate`       | A large wooden crate on the grass                                                   |
+| `place-den`         | A den between rocks, with some old bones in front of it                             |
+| `place-tug`         | A rope between two posts. Two figures pull it in different directions               |
+| `place-arch`        | Two stones that lean on each other. Each one keeps the other from falling           |
+| `place-burnt`       | Black ground with three burnt stumps. Thin smoke rises from one                     |
+| `place-valley`      | A valley that a glacier has left. The ice stands far or near behind it              |
+| `place-dock`        | A wooden dock at a lake. Someone waits on it                                        |
+| `place-buoy`        | A red and white buoy, far out on the lake                                           |
+| `place-playground`  | A playground with a climbing frame and a sandbox. Children play there               |
+| `place-meadow`      | A green meadow in a park, with a path and a tree                                    |
+| `place-fence`       | A bench behind a low white fence                                                    |
+| `place-field`       | A wide field with a high goal and a ball                                            |
+| `place-open-gate`   | A park gate that stands wide open. Four people go in                                |
+| `place-shut-gate`   | A high park gate that is shut. Two people stand outside                             |
+| `place-notice`      | A wooden board with a small roof at the entrance of a park                          |
+| `place-inspector`   | An inspector beside a board with two boxes. `ticks` 0 to 2 says how many are ticked |
+| `place-permit`      | A desk with a stack of forms and a large rubber stamp                               |
+| `place-saw`         | A table with a round saw. A board lies on it                                        |
+| `place-computer`    | A computer with a program on its screen                                             |
+| `place-sensors`     | Three posts with sensors in the water. One of them is bent                          |
+| `place-canal-gate`  | A steel gate in a canal, between two walls                                          |
+| `place-food-truck`  | A food truck with an open window and a striped roof                                 |
+| `place-gas-tank`    | A gas tank with a hose to a stove                                                   |
+| `place-stream`      | A stream with a bridge. With `broken` 1, the bridge is broken                       |
+| `place-clock`       | A large clock on a post                                                             |
+| `place-road`        | A road with two cars. Children wait at its side                                     |
+| `place-coins`       | Three high piles of coins                                                           |
+| `place-mirror`      | A person who looks at a mirror                                                      |
+| `place-ballot-box`  | A box with a slot for votes                                                         |
+| `place-bus-stop`    | A bus stop with a sign and a bench. It has no roof                                  |
+| `place-lots`        | A round drum full of balls in two colors, with a handle                             |
+| `place-two-cups`    | Two cups that look the same. They stand upside down                                 |
+| `place-form`        | A form with a line for a name, and a pen                                            |
+| `place-factory`     | A factory with two chimneys                                                         |
+| `place-bank`        | A bank with columns and a round steel door                                          |
+| `place-dial`        | A box with a large knob that can be turned                                          |
+| `place-ruler`       | A long ruler that stands upright                                                    |
+| `place-cliff`       | A path that ends at a cliff                                                         |
+| `place-robot`       | A robot arm beside a belt                                                           |
+| `place-folder`      | A large open folder                                                                 |
+| `place-flasks`      | Two glass flasks on a lab table                                                     |
+| `place-vacuum`      | A round steel chamber with a window, and a pump beside it                           |
+| `place-waves`       | A measuring device with a wave on its screen                                        |
+| `place-price`       | A large price tag and an arrow. With `down` 1, the arrow points down                |
+| `place-tower`       | A high office tower of glass                                                        |
+| `place-heart`       | Two open hands that hold a heart                                                    |
+| `place-round-table` | A round table. Six people sit around it                                             |
 
 | `equipment`             | What the learner sees                                                           |
 | ----------------------- | ------------------------------------------------------------------------------- |
@@ -320,6 +332,50 @@ When a card is about a thing that can be seen, use a small model in its place. I
 | `thing-crossing-guard`  | A person in a yellow vest holds up a red sign on a road                         |
 | `thing-raised-crossing` | A crossing with white stripes. It is higher than the road                       |
 | `thing-high-bridge`     | A bridge high over a road, with an elevator on one side                         |
+| `thing-slug`            | Two brown slugs on a leaf                                                       |
+| `thing-lettuce`         | A head of lettuce and a fork                                                    |
+| `thing-straw-bed`       | Two garden beds. Straw covers the soil of one of them                           |
+| `thing-grow-lamp`       | A lamp on a stand above a table, with a round timer                             |
+| `thing-measured-plants` | A row of young plants, with a ruler beside them                                 |
+| `thing-seed-tray`       | A tray with twelve young plants                                                 |
+| `thing-seedling`        | One young plant in a small pot                                                  |
+| `thing-snacks`          | An apple, a cookie and a carton of milk                                         |
+| `thing-records`         | A thick book of records. A wet umbrella lies beside it                          |
+| `thing-walker`          | Two students who walk past a tree                                               |
+| `thing-coin`            | A large coin that stands on its edge                                            |
+| `thing-adelie`          | A small penguin with a black head. A white ring goes around its eye             |
+| `thing-gentoo`          | A tall penguin with an orange bill and a white band over its head               |
+| `thing-cold-fridge`     | A white cylinder that hangs from a frame. Golden plates are inside              |
+| `thing-lasers`          | A metal table with a laser and two mirrors. A red beam goes between them        |
+| `thing-circuit-board`   | A green board with chips and golden lines                                       |
+| `thing-lab-computer`    | A computer. A cable goes from it to a measuring device                          |
+| `thing-blackboard`      | A blackboard full of lines of chalk                                             |
+| `thing-chip`            | A square chip with golden legs, below a microscope                              |
+| `thing-cooling-worker`  | A person beside a large fan and two pipes                                       |
+| `thing-phone-repairer`  | A person at a table with an open phone and a soldering iron                     |
+| `thing-web-writer`      | A person at a desk with a wide screen                                           |
+| `thing-old-phones`      | A box with three phones, and a price tag                                        |
+| `thing-coats`           | Three thick coats on a rail                                                     |
+| `thing-foreign-money`   | Piles of coins and bills in front of a palm tree                                |
+| `thing-bananas`         | A crate full of bananas                                                         |
+| `thing-potatoes`        | A sack and a pile of potatoes                                                   |
+| `thing-plumber`         | A person with a wrench beside a pipe                                            |
+| `thing-truck`           | A truck with a box on its back                                                  |
+| `thing-cargo-ship`      | A ship with containers on its deck                                              |
+| `thing-customs`         | A booth with a barrier and an officer                                           |
+| `thing-crane`           | A crane at a dock. A container hangs from it                                    |
+| `thing-storm-ship`      | A ship that leans in high waves, below a dark cloud                             |
+| `thing-boxes`           | A pile of cardboard boxes                                                       |
+| `thing-lamps`           | Three lamps with steel shades                                                   |
+| `thing-floor-scale`     | A box on a scale                                                                |
+| `thing-origin-box`      | A box with a round label and a small globe                                      |
+| `thing-invoice`         | A long sheet of paper with a sum at the end, and a calculator                   |
+| `thing-nurse`           | A nurse beside a bed                                                            |
+| `thing-electrician`     | A person on a ladder at a lamp                                                  |
+| `thing-solar-installer` | A person beside a solar panel                                                   |
+| `thing-small-town`      | Four houses at a street                                                         |
+| `thing-trainees`        | Five people with yellow helmets                                                 |
+| `thing-hot-roof`        | A person on a roof, below a large sun                                           |
 
 ### For counting, measuring and algebra
 
