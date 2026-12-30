@@ -62,7 +62,15 @@ export const ARRANGING: Catalog = {
       `A large card with the number ${numberOn(values)} and an empty field to put counters on.`,
     holds: { action: 'place', only: ['counter'], capacity: 20 },
   },
+  'number-pond': {
+    name: 'pond',
+    about: (values) => `A round pond with the number ${numberOn(values)} on a board at its side.`,
+    holds: { action: 'place', only: ['duck'], capacity: 20 },
+  },
+  duck: { name: 'duck', about: 'A yellow toy duck.', movable: true },
 }
+
+export const isArranged = (equipment = ''): boolean => Object.hasOwn(ARRANGING, equipment)
 
 /** From 0 to 20, because that many counters fit. */
 export const numberOn = ({ number: value = 1 }: Record<string, number> = {}) =>
@@ -90,7 +98,8 @@ export function spells(world: World, order: readonly string[]): string {
 }
 
 export function simulateArranging(world: World): void {
-  runModels(world, { 'number-card': ARRANGING['number-card']! }, ({ id, show, say }) => {
+  const numbered = { 'number-card': ARRANGING['number-card']!, 'number-pond': ARRANGING['number-pond']! }
+  runModels(world, numbered, ({ id, show, say }) => {
     const many = world.things.filter((thing) => {
       const at = world.placeOf(thing.id)
       return at.at === 'on' && at.id === id
@@ -98,7 +107,8 @@ export function simulateArranging(world: World): void {
     const wanted = numberOn(world.thing(id).values)
     show({ pieces: many, matches: many === wanted })
     // Whether that is right is for the learner to see.
-    say(`it says ${wanted}, with ${many === 1 ? '1 counter' : `${many || 'no'} counters`} on it`)
+    const piece = world.thing(id).equipment === 'number-pond' ? 'duck' : 'counter'
+    say(`it says ${wanted}, with ${many === 1 ? `1 ${piece}` : `${many || 'no'} ${piece}s`} on it`)
   })
 
   const rows = world.things

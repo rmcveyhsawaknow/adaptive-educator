@@ -183,7 +183,7 @@ function layCounters(world: World, card: string, check: ProcedureStep['check']) 
   }
   for (const { id, equipment } of world.things) {
     if (pieces() >= wanted) break
-    if (equipment !== 'counter' || world.placeOf(id).at === 'on') continue
+    if ((equipment !== 'counter' && equipment !== 'duck') || world.placeOf(id).at === 'on') continue
     world.perform(`pick-up:${id}`)
     world.perform(`receive:${card}`)
   }
@@ -286,7 +286,7 @@ export function doStep(world: World, session: ProcedureSession, step: ProcedureS
     layProgram(world, target, PROGRAMS[step.id]!)
   if (CIRCUITS[step.id] && world.thing(target).equipment === 'quantum-board')
     layCircuit(world, target, CIRCUITS[step.id]!)
-  if (action === 'set' && world.thing(target).equipment === 'number-card') {
+  if (action === 'set' && /^number-(card|pond)$/.test(world.thing(target).equipment ?? '')) {
     layCounters(world, target, check)
     if (session.step?.id === step.id) session.check()
     return

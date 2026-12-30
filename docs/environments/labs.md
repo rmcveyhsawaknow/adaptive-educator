@@ -172,41 +172,69 @@ When a card is about a thing that can be seen, use a small model in its place. I
 - A model shows the subject, never a reading or an answer. A gauge and a thermometer have their value on the plate.
 - A place can stand for an idea, such as the arch for partners. Say in the goal which place stands for what.
 - A place reacts to what a `place` step wants there: leaves grow on the bare trees, a ball flies into the goal, or a small lamp lights up. What the lab does not want there lies askew. This needs nothing in the lab file.
-- `place-shelf` has `values`: `level` 1 to 3, from low to high. `place-valley` has `far` 1 to 3, for how far the ice has gone back. `place-dock` has `people` 1 to 4.
+- `place-shelf` has `values`: `level` 1 to 3, from low to high. `place-valley` has `far` 1 to 3, for how far the ice has gone back. `place-dock` has `people` 1 to 4. `place-pail` has `size` 1 or 2.
 
-| `equipment`        | What the learner sees                                                             |
-| ------------------ | --------------------------------------------------------------------------------- |
-| `place-shelf`      | One level of a steel rack with a wide board                                       |
-| `place-stop`       | A barrier with red and white stripes across the way                               |
-| `place-go`         | An open way with a white arrow on the floor                                       |
-| `place-cart`       | A flat cart with four wheels and a handle                                         |
-| `place-door`       | A room with an open door right behind it                                          |
-| `place-corner`     | The far corner of a room. A lamp hangs above it                                   |
-| `place-cable`      | A switch cabinet on the left, a motor on the right, and a long cable between them |
-| `place-shaft`      | A motor on the left, a pump on the right, and one steel shaft between them        |
-| `place-pipe`       | A pump on the left, and a wide pipe that goes from it to the right                |
-| `place-basket`     | A flat basket on a counter. It keeps what belongs to one order together           |
-| `place-counter`    | The counter of a shop. A customer stands on the other side                        |
-| `place-pharmacist` | A desk with a lamp. A pharmacist in a white coat sits behind it                   |
-| `place-ice-cave`   | A dark cave in a wall of blue ice                                                 |
-| `place-ice-hut`    | A red hut on the ice, with snow on its roof                                       |
-| `place-hurt-woods` | River woods with bare trees along the bank                                        |
-| `place-new-woods`  | A bank of a river, with dark soil and a row of small stakes                       |
-| `place-crate`      | A large wooden crate on the grass                                                 |
-| `place-den`        | A den between rocks, with some old bones in front of it                           |
-| `place-tug`        | A rope between two posts. Two figures pull it in different directions             |
-| `place-arch`       | Two stones that lean on each other. Each one keeps the other from falling         |
-| `place-burnt`      | Black ground with three burnt stumps. Thin smoke rises from one                   |
-| `place-valley`     | A valley that a glacier has left. The ice stands far or near behind it            |
-| `place-dock`       | A wooden dock at a lake. Someone waits on it                                      |
-| `place-buoy`       | A red and white buoy, far out on the lake                                         |
-| `place-playground` | A playground with a climbing frame and a sandbox. Children play there             |
-| `place-meadow`     | A green meadow in a park, with a path and a tree                                  |
-| `place-fence`      | A bench behind a low white fence                                                  |
-| `place-field`      | A wide field with a high goal and a ball                                          |
-| `place-open-gate`  | A park gate that stands wide open. Four people go in                              |
-| `place-shut-gate`  | A high park gate that is shut. Two people stand outside                           |
-| `place-notice`     | A wooden board with a small roof at the entrance of a park                        |
+| `equipment`         | What the learner sees                                                                                |
+| ------------------- | ---------------------------------------------------------------------------------------------------- |
+| `place-shelf`       | One level of a steel rack with a wide board                                                          |
+| `place-stop`        | A barrier with red and white stripes across the way                                                  |
+| `place-go`          | An open way with a white arrow on the floor                                                          |
+| `place-cart`        | A flat cart with four wheels and a handle                                                            |
+| `place-door`        | A room with an open door right behind it                                                             |
+| `place-corner`      | The far corner of a room. A lamp hangs above it                                                      |
+| `place-cable`       | A switch cabinet on the left, a motor on the right, and a long cable between them                    |
+| `place-shaft`       | A motor on the left, a pump on the right, and one steel shaft between them                           |
+| `place-pipe`        | A pump on the left, and a wide pipe that goes from it to the right                                   |
+| `place-basket`      | A flat basket on a counter. It keeps what belongs to one order together                              |
+| `place-counter`     | The counter of a shop. A customer stands on the other side                                           |
+| `place-pharmacist`  | A desk with a lamp. A pharmacist in a white coat sits behind it                                      |
+| `place-ice-cave`    | A dark cave in a wall of blue ice                                                                    |
+| `place-ice-hut`     | A red hut on the ice, with snow on its roof                                                          |
+| `place-hurt-woods`  | River woods with bare trees along the bank                                                           |
+| `place-new-woods`   | A bank of a river, with dark soil and a row of small stakes                                          |
+| `place-crate`       | A large wooden crate on the grass                                                                    |
+| `place-den`         | A den between rocks, with some old bones in front of it                                              |
+| `place-tug`         | A rope between two posts. Two figures pull it in different directions                                |
+| `place-arch`        | Two stones that lean on each other. Each one keeps the other from falling                            |
+| `place-burnt`       | Black ground with three burnt stumps. Thin smoke rises from one                                      |
+| `place-valley`      | A valley that a glacier has left. The ice stands far or near behind it                               |
+| `place-dock`        | A wooden dock at a lake. Someone waits on it                                                         |
+| `place-buoy`        | A red and white buoy, far out on the lake                                                            |
+| `place-playground`  | A playground with a climbing frame and a sandbox. Children play there                                |
+| `place-meadow`      | A green meadow in a park, with a path and a tree                                                     |
+| `place-fence`       | A bench behind a low white fence                                                                     |
+| `place-field`       | A wide field with a high goal and a ball                                                             |
+| `place-open-gate`   | A park gate that stands wide open. Four people go in                                                 |
+| `place-shut-gate`   | A high park gate that is shut. Two people stand outside                                              |
+| `place-notice`      | A wooden board with a small roof at the entrance of a park                                           |
+| `place-lighthouse`  | A red and white lighthouse on rocks by the sea                                                       |
+| `place-reef`        | Sharp gray rocks that stick out of the sea, with white foam around them                              |
+| `place-pail`        | A steel pail with water in it                                                                        |
+| `place-measure`     | A tape measure on the floor, and a camera on three legs                                              |
+| `place-armchair`    | A person sits in a large soft armchair                                                               |
+| `place-round-table` | People stand around a table and talk                                                                 |
+| `place-easel`       | A wooden easel with a sheet of paper                                                                 |
+| `place-wall`        | A light wall with framed pictures                                                                    |
+| `place-telephone`   | A red telephone with a cord                                                                          |
+| `place-tool-wall`   | A board on a wall, with screwdrivers, a hammer and rings                                             |
+| `place-plaza`       | A round fountain on a paved plaza, with houses and trees                                             |
+| `place-beds`        | Three flower beds with wooden edges. A cord is stretched between two stakes                          |
+| `place-bus-stop`    | A bus stop with a roof, a bench and a round sign                                                     |
+| `place-press`       | A machine with rollers that prints on a long strip of paper. A pile of printed sheets lies beside it |
+| `place-desk`        | A desk with a sheet of paper, a pencil and an eraser                                                 |
+| `place-trash`       | A round steel wastebasket                                                                            |
+| `place-cabinet`     | A wide filing cabinet with six drawers                                                               |
+| `place-magnifier`   | A large magnifying glass on a sheet with writing                                                     |
+| `place-logbook`     | A thick open book with lines of writing                                                              |
+| `place-safe`        | A gray steel safe with one shelf inside                                                              |
+| `place-shredder`    | A machine with a slot that cuts paper into strips                                                    |
+| `place-sieve`       | A round sieve on four legs                                                                           |
+| `place-mail-tray`   | A tray for letters, with two levels                                                                  |
+| `place-review-desk` | A person sits at a desk with a lamp and a pile of papers                                             |
+| `place-start`       | A start line with a green flag. A small red car stands at it                                         |
+| `place-loop`        | A round track with a small red car on it                                                             |
+| `place-finish`      | A finish line with a black and white flag. A small red car comes toward it                           |
+| `place-podium`      | A stage with a wooden stand and a microphone                                                         |
 
 | `equipment`           | What the learner sees                                                           |
 | --------------------- | ------------------------------------------------------------------------------- |
@@ -255,6 +283,27 @@ When a card is about a thing that can be seen, use a small model in its place. I
 | `thing-swing`         | A swing with two seats on chains                                                |
 | `thing-pond`          | A round pond with stones around it and two ducks                                |
 | `thing-garden`        | A small garden with three rows of flowers                                       |
+| `thing-fish`          | A greenish fish on two short pins                                               |
+| `thing-bus`           | A yellow bus                                                                    |
+| `thing-street-sign`   | A green street sign on a post                                                   |
+| `thing-building`      | A brick building with two rows of windows                                       |
+| `thing-rider`         | A person with a brown bag                                                       |
+| `thing-hands`         | Two framed photos, each of one open hand                                        |
+| `thing-paper-birds`   | Folded paper birds that hang from a wooden bar on thin threads                  |
+| `thing-speaker`       | A wooden box with two round loudspeakers                                        |
+| `thing-picture`       | A picture of a red bird in a wooden frame                                       |
+| `thing-phone`         | A cell phone in a stand. Its screen is on                                       |
+| `thing-price-tag`     | A price tag on a red string. No number stands on it                             |
+| `thing-calendar`      | A desk calendar with one square for each day                                    |
+| `thing-key`           | A brass key                                                                     |
+| `thing-hammer`        | A hammer with a wooden handle                                                   |
+| `thing-server`        | A black computer cabinet with small green lights                                |
+| `thing-disk`          | An open hard disk with a round shiny plate                                      |
+| `thing-clipboard`     | A sheet of paper with writing, on a clipboard                                   |
+| `thing-id-card`       | A card with a small picture of a person and some lines beside it                |
+| `thing-coins`         | Three piles of coins                                                            |
+| `thing-portrait`      | A picture of a person in a frame, without a face                                |
+| `thing-clip`          | Thin bars, some high and some low, that stand for a sound                       |
 
 ### For counting, measuring and algebra
 
@@ -331,19 +380,20 @@ For learners who cannot read yet. The screen of a lab reads its goal, steps, hin
 | `tone-bar`    | A metal bar with a letter, longer for a lower note. `values` as for a `letter-tile`, and it checks as one                                                                             |
 | `row`         | A long rack for up to 10 of these. A new one goes to the right end, and the learner moves it with its setting `position`                                                              |
 | `number-card` | A card with a `number` from 0 to 20, and a field for up to 20 pieces of `counter`                                                                                                     |
+| `number-pond` | The same as a pond, for up to 20 pieces of `duck`                                                                                                                                     |
 | `tray`        | For sorting. Give each tray a name such as "Begins with b"                                                                                                                            |
 
 Pictures: `picture-apple`, `picture-ball`, `picture-banana`, `picture-bed`, `picture-bee`, `picture-bell`, `picture-bird`, `picture-boat`, `picture-book`, `picture-box`, `picture-bread`, `picture-bus`, `picture-car`, `picture-carrot`, `picture-cat`, `picture-cloud`, `picture-cup`, `picture-dog`, `picture-drum`, `picture-duck`, `picture-egg`, `picture-fish`, `picture-flower`, `picture-frog`, `picture-hat`, `picture-house`, `picture-key`, `picture-kite`, `picture-leaf`, `picture-moon`, `picture-nest`, `picture-pig`, `picture-rain`, `picture-rainbow`, `picture-rock`, `picture-seed`, `picture-snake`, `picture-snow`, `picture-sock`, `picture-sprout`, `picture-star`, `picture-sun`, `picture-tree`, `picture-umbrella`.
 
 A check can read these:
 
-| Property                               |                                                                                               |
-| -------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `order` of a `row`                     | The ids of the materials from left to right, such as `"seed-sprout-tree"`, or `"none"`        |
-| `spells` of a `row`                    | What its letters and words say, in small letters: `"cat"`, or `"the-dog-runs"` for word cards |
-| `pieces` of a `row` or a `number-card` | How many lie on it                                                                            |
-| `matches` of a `number-card`           | True when there are as many counters as its number says                                       |
-| `placed`                               | How many pieces of one material lie on a tray                                                 |
+| Property                                                |                                                                                               |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `order` of a `row`                                      | The ids of the materials from left to right, such as `"seed-sprout-tree"`, or `"none"`        |
+| `spells` of a `row`                                     | What its letters and words say, in small letters: `"cat"`, or `"the-dog-runs"` for word cards |
+| `pieces` of a `row`, a `number-card` or a `number-pond` | How many lie on it                                                                            |
+| `matches` of a `number-card` or a `number-pond`         | True when there are as many counters as its number says                                       |
+| `placed`                                                | How many pieces of one material lie on a tray                                                 |
 
 - Name a picture by what it shows, such as "cat". The learner hears "Pick up the cat". When naming it is the task, call it "mystery picture" and set `"values": { "unnamed": 1 }`, because names and descriptions are read aloud. Then a learner who can't see the picture needs another way to do the task.
 - **Use a `set` step for anything that takes several cards or counters**: `"action": "set"`, `"target"` the row or the number card, and a check on `order`, `spells`, `pieces` or `matches`. The learner lays and moves things freely, and it counts when they press Check. A `place` step with such a check counts the cards before the last as wrong tries, or ends by itself when the last counter lands.

@@ -2,7 +2,7 @@ import type { Catalog, Equipment } from './outfit'
 
 // Small models with a plate in front that the words of a lab stand on, and the places they are brought to. They do
 // what a card and a chart do, with something to see. No three.js here. `prop-models.ts` puts them together, and one
-// file for each group draws them: `props-work.ts`, `props-nature.ts` and `props-town.ts`.
+// file for each group draws them, such as `props-work.ts`.
 
 type Words = Record<string, readonly [name: string, about: string]>
 interface Group {
@@ -100,6 +100,7 @@ export const PROPS = {
       'thing-spruce': ['spruce', 'A dark spruce with thick branches down to the ground.'],
       'thing-hemlock': ['hemlock', 'A small hemlock with a bent tip between two tall trunks.'],
       'thing-sailboat': ['sailboat', 'A small sailboat with one white sail.'],
+      'thing-fish': ['fish', 'A greenish fish on two short pins.'],
     },
     places: {
       'place-ice-cave': ['ice cave', 'A dark cave in a wall of blue ice.'],
@@ -114,6 +115,9 @@ export const PROPS = {
       'place-valley': ['valley', 'A valley that a glacier has left. The ice stands far or near behind it.'],
       'place-dock': ['dock', 'A wooden dock at a lake. Someone waits on it.'],
       'place-buoy': ['buoy', 'A red and white buoy, far out on the lake.'],
+      'place-lighthouse': ['lighthouse', 'A red and white lighthouse on rocks by the sea.'],
+      'place-reef': ['reef', 'Sharp gray rocks that stick out of the sea, with white foam around them.'],
+      'place-pail': ['pail', 'A steel pail with water in it.'],
     },
   },
   town: {
@@ -121,6 +125,17 @@ export const PROPS = {
       'thing-swing': ['swing', 'A swing with two seats on chains.'],
       'thing-pond': ['pond', 'A round pond with stones around it and two ducks.'],
       'thing-garden': ['garden', 'A small garden with three rows of flowers.'],
+      'thing-bus': ['bus', 'A yellow bus.'],
+      'thing-street-sign': ['street sign', 'A green street sign on a post.'],
+      'thing-building': ['building', 'A brick building with two rows of windows.'],
+      'thing-rider': ['rider', 'A person with a brown bag.'],
+      'thing-hands': ['photos', 'Two framed photos, each of one open hand.'],
+      'thing-paper-birds': [
+        'paper birds',
+        'Folded paper birds that hang from a wooden bar on thin threads.',
+      ],
+      'thing-speaker': ['speaker', 'A wooden box with two round loudspeakers.'],
+      'thing-picture': ['picture', 'A picture of a red bird in a wooden frame.'],
     },
     places: {
       'place-playground': [
@@ -133,6 +148,58 @@ export const PROPS = {
       'place-open-gate': ['open gate', 'A park gate that stands wide open. Four people go in.'],
       'place-shut-gate': ['shut gate', 'A high park gate that is shut. Two people stand outside.'],
       'place-notice': ['notice board', 'A wooden board with a small roof at the entrance of a park.'],
+      'place-measure': ['measuring place', 'A tape measure on the floor, and a camera on three legs.'],
+      'place-armchair': ['armchair', 'A person sits in a large soft armchair.'],
+      'place-round-table': ['round table', 'People stand around a table and talk.'],
+      'place-easel': ['easel', 'A wooden easel with a sheet of paper.'],
+      'place-wall': ['gallery wall', 'A light wall with framed pictures.'],
+      'place-telephone': ['telephone', 'A red telephone with a cord.'],
+      'place-tool-wall': ['tool wall', 'A board on a wall, with screwdrivers, a hammer and rings.'],
+      'place-plaza': ['plaza', 'A round fountain on a paved plaza, with houses and trees.'],
+      'place-beds': [
+        'garden',
+        'Three flower beds with wooden edges. A cord is stretched between two stakes.',
+      ],
+      'place-bus-stop': ['bus stop', 'A bus stop with a roof, a bench and a round sign.'],
+      'place-press': [
+        'printing press',
+        'A machine with rollers that prints on a long strip of paper. A pile of printed sheets lies beside it.',
+      ],
+    },
+  },
+  desk: {
+    things: {
+      'thing-phone': ['phone', 'A cell phone in a stand. Its screen is on.'],
+      'thing-price-tag': ['price tag', 'A price tag on a red string. No number stands on it.'],
+      'thing-calendar': ['calendar', 'A desk calendar with one square for each day.'],
+      'thing-key': ['key', 'A brass key.'],
+      'thing-hammer': ['hammer', 'A hammer with a wooden handle.'],
+      'thing-server': ['server', 'A black computer cabinet with small green lights.'],
+      'thing-disk': ['disk', 'An open hard disk with a round shiny plate.'],
+      'thing-clipboard': ['clipboard', 'A sheet of paper with writing, on a clipboard.'],
+      'thing-id-card': ['ID card', 'A card with a small picture of a person and some lines beside it.'],
+      'thing-coins': ['coins', 'Three piles of coins.'],
+      'thing-portrait': ['portrait', 'A picture of a person in a frame, without a face.'],
+      'thing-clip': ['sound clip', 'Thin bars, some high and some low, that stand for a sound.'],
+    },
+    places: {
+      'place-desk': ['desk', 'A desk with a sheet of paper, a pencil and an eraser.'],
+      'place-trash': ['wastebasket', 'A round steel wastebasket.'],
+      'place-cabinet': ['filing cabinet', 'A wide filing cabinet with six drawers.'],
+      'place-magnifier': ['magnifying glass', 'A large magnifying glass on a sheet with writing.'],
+      'place-logbook': ['logbook', 'A thick open book with lines of writing.'],
+      'place-safe': ['safe', 'A gray steel safe with one shelf inside.'],
+      'place-shredder': ['shredder', 'A machine with a slot that cuts paper into strips.'],
+      'place-sieve': ['sieve', 'A round sieve on four legs.'],
+      'place-mail-tray': ['mail tray', 'A tray for letters, with two levels.'],
+      'place-review-desk': ['desk', 'A person sits at a desk with a lamp and a pile of papers.'],
+      'place-start': ['start', 'A start line with a green flag. A small red car stands at it.'],
+      'place-loop': ['round track', 'A round track with a small red car on it.'],
+      'place-finish': [
+        'finish',
+        'A finish line with a black and white flag. A small red car comes toward it.',
+      ],
+      'place-podium': ['podium', 'A stage with a wooden stand and a microphone.'],
     },
   },
 } as const satisfies Record<string, Group>

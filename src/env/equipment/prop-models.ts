@@ -70,7 +70,7 @@ interface Place {
   /** How high above the ground the things lie. */
   height?: (values: Record<string, number>) => number
   /** What happens when something right is put there. Without it, a small lamp lights up. */
-  moves?: (add: Move) => unknown
+  moves?: (add: Move, values: Record<string, number>) => unknown
 }
 /** Adds a part that moves. `act` gets 0 for before and 1 for after. */
 type Move = (draw: (pen: Pen) => unknown, act: (part: Object3D, t: number) => void) => unknown
@@ -137,7 +137,7 @@ function place(world: World, id: string, { ground, draw, height, moves }: Place)
     scene.add(object)
     acts.push((t) => act(object, t))
     act(object, 0)
-  })
+  }, values)
   scene.position.set(0, BASE.height, BACK)
   scene.scale.setScalar(SCENE)
   const base = new Kit()

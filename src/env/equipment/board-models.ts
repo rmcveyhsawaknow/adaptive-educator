@@ -1,7 +1,7 @@
 import { Group, Object3D, type Vector3 } from 'three'
 import type { World } from '../interaction/world'
 import { arrow, blob, line, text } from '../lab/drawing'
-import { buildArranged, isArranged } from './arranging-models'
+import { isArranged } from './arranging'
 import { COLOR, Kit } from '../look'
 import { DEVICES, LINKS, NETWORK, type DeviceId } from './network'
 import { isMath } from './math-table'
@@ -449,7 +449,9 @@ const MORE: { has: (equipment?: string) => boolean; load: () => Promise<Build>; 
   { has: isTown, load: async () => (await import('./town-models')).buildTown },
   { has: isPropOf('work'), load: async () => (await import('./props-work')).default },
   { has: isPropOf('nature'), load: async () => (await import('./props-nature')).default },
+  { has: isPropOf('desk'), load: async () => (await import('./props-desk')).default },
   { has: isPropOf('town'), load: async () => (await import('./props-town')).default },
+  { has: isArranged, load: async () => (await import('./arranging-models')).buildArranged },
   { has: isMuseumPiece, load: async () => (await import('./museum-table-models')).buildMuseumPiece },
 ]
 let math: typeof import('./math-models').buildMath | undefined
@@ -476,9 +478,7 @@ export function buildBoard(world: World, id: string, equipment: string): BoardMo
       ? buildProgram(world, id)
       : more
         ? more.build!(world, id, equipment)
-        : isArranged(equipment)
-          ? buildArranged(world, id, equipment)
-          : buildNetwork(world, id)
+        : buildNetwork(world, id)
   model.object.name = equipment
   return model
 }
