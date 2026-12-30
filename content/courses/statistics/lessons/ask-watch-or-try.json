@@ -5,7 +5,7 @@
   "summary": "Tell surveys, observational studies and experiments apart, and see what chance does in each.",
   "skills": ["math.data.study-design"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 19,
   "steps": [
     {
       "id": "recall",
@@ -65,6 +65,111 @@
       "title": "Two jobs for chance",
       "body": "Chance helps in two different ways.\n\n- **Random sampling** decides *who is in the study*. Then the sample stands for the population. A good survey needs it. A good observational study uses it when it can.\n- **Random assignment** decides *who gets which treatment*. A coin or a computer puts people into groups. Then the groups are alike on average, in age, habits and everything else. An experiment needs it.",
       "sources": ["fda-trials", "im-a2-n"]
+    },
+    {
+      "id": "estimate",
+      "type": "text",
+      "title": "From a few to all",
+      "body": "A random sample lets you say something about people you never asked. A school has 1,200 students. You ask 100 of them, chosen at random, and 35 walk to school. So your best estimate for the whole school is 35%, or about 420 students.\n\nA number about the sample, such as these 35%, is a **statistic**. The true number for all is a **parameter**. You don’t know it. Another random sample may give 31% or 38%. So say “about”. Larger random samples vary less.",
+      "sources": ["im-proportions"]
+    },
+    {
+      "id": "try-estimate",
+      "type": "check",
+      "title": "Speak about all",
+      "item": {
+        "id": "gardens",
+        "type": "numeric",
+        "skills": ["math.data.study-design"],
+        "prompt": "A town has 8,000 homes. In a random sample of 150 homes, 45 have a garden. Estimate how many homes in the *town* have a garden.",
+        "answer": 2400,
+        "hints": [
+          {
+            "text": "What percent of the sample is it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "45 ÷ 150 = 30%, and 30% of 8,000 is 2,400.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 45,
+            "feedback": "This is the sample. What about the whole town?"
+          },
+          {
+            "answer": 30,
+            "feedback": "This is the percent. How many homes is it?"
+          },
+          {
+            "answer": 360000,
+            "feedback": "You multiplied 45 by 8,000. Find the percent first."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "stands-for",
+          "type": "choice",
+          "skills": ["math.data.study-design"],
+          "prompt": "You ask 60 students, chosen at random from *grade 9* of your school. For whom may you speak?",
+          "options": [
+            {
+              "id": "a",
+              "text": "all students of the school",
+              "feedback": "Older students had no chance to be chosen."
+            },
+            {
+              "id": "b",
+              "text": "all ninth graders in the country",
+              "feedback": "Only your school was in it."
+            },
+            {
+              "id": "c",
+              "text": "all ninth graders of your school"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who could have been chosen?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A random sample stands for the group from which it was drawn.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "two-samples",
+          "type": "choice",
+          "skills": ["math.data.study-design"],
+          "prompt": "On the same day, two teams ask the same question in the same city. Each one takes a good random sample of 200 people. One finds 42% “yes”, and the other finds 46%. What is the most likely reason?",
+          "options": [
+            {
+              "id": "a",
+              "text": "One of the teams made a mistake.",
+              "feedback": "Two careful samples seldom give exactly the same number."
+            },
+            {
+              "id": "b",
+              "text": "Each sample holds other people, by chance."
+            },
+            {
+              "id": "c",
+              "text": "People changed their minds.",
+              "feedback": "It was the same day."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Were the same people asked?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Statistics vary from sample to sample. The parameter for the city stays the same.",
+          "difficulty": 2.8
+        }
+      ]
     },
     {
       "id": "cause",
