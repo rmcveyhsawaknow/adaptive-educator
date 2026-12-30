@@ -79,16 +79,22 @@ export default build<'build'>({
         .box(3, 2.4, 3, C.pine, 5.2)
         .post([0.7, 1.4], 1.6, C.lamplight, 5.2, 5)
         .post(0.2, 2.8, C.iron, 5.2, 2.4),
-    'thing-food-trays': (p) => {
-      for (const s of [-1, 1]) p.box(6.8, 0.5, 5.2, C.steel, s * 3.7)
+    'thing-food-trays': (p, { tacos = 1, noodles = 1 }) => {
+      // One tray above the other, so that they can be counted
+      const stack = (x: number, count: number, food: number) => {
+        for (let i = 0; i < count; i++)
+          p.box(6.8, 0.35, 5.2, C.steel, x, i * 0.85).box(6.2, 0.4, 4.6, food, x, i * 0.85 + 0.35)
+        return count * 0.85
+      }
+      const [left, right] = [stack(-3.7, tacos, C.brass), stack(3.7, noodles, C.coral)]
       for (const x of [-5.7, -3.7, -1.7])
         for (const z of [-1.2, 1.2])
-          p.post(1, 0.8, C.brass, x, 0.7, z, FACING)
-            .ball(0.5, C.leaf, x, 2, z)
-            .ball(0.3, C.coral, x + 0.5, 2, z)
+          p.post(1, 0.8, C.brass, x, left, z, FACING)
+            .ball(0.5, C.leaf, x, left + 1.3, z)
+            .ball(0.3, C.coral, x + 0.5, left + 1.3, z)
       for (const x of [2.2, 5.2])
         for (const z of [-1.3, 1.3])
-          p.post([1.2, 0.7], 1.2, C.coral, x, 0.5, z).post(1, 0.2, C.cream, x, 1.7, z)
+          p.post([1.2, 0.7], 1.2, C.coral, x, right, z).post(1, 0.2, C.cream, x, right + 1.2, z)
     },
     'thing-beam-bridge': (p) => {
       banks(p)

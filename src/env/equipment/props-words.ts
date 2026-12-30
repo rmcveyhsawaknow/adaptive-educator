@@ -145,7 +145,8 @@ const ABOUT: Record<ThingOf<PropGroup> | PlaceOf<PropGroup>, Equipment['about']>
   'thing-cabinet': 'A cabinet with two doors.',
   'thing-drywall': 'A stack of large flat sheets.',
   'thing-sofa': 'A sofa with a box and a lamp beside it.',
-  'thing-food-trays': 'A tray with tacos and a tray with bowls of noodles.',
+  'thing-food-trays': ({ tacos = 1, noodles = 1 } = {}) =>
+    `Two stacks of trays. Trays of tacos on the left: ${tacos}. Trays with bowls of noodles on the right: ${noodles}.`,
   'thing-beam-bridge': 'A flat bridge on two posts.',
   'thing-rope-bridge': 'A bridge that hangs on ropes between two towers.',
   'thing-arch-bridge': 'A bridge with an arch below it.',

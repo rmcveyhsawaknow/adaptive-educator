@@ -3,6 +3,7 @@ import { AssessmentSession } from '../../src/app/assessment/session'
 import { parseNumber, scoreItem, type Response } from '../../src/app/assessment/score'
 import { LessonSession } from '../../src/app/lesson/session'
 import type { Site } from '../../src/env/equipment/site'
+import { printedWords } from '../../src/env/equipment/row-models'
 import { TABLETOP } from '../../src/env/equipment/tabletop'
 import { PIN, ROUTE } from '../../src/env/places/layers'
 import { ProcedureSession } from '../../src/env/procedure/session'
@@ -2947,5 +2948,31 @@ describe('the labs that were left after the state evaluation (#1148)', () => {
     world.set('rocket', 'vertex-x', 3)
     act('rocket', 'inspect')
     expect(session.result).toBeTruthy()
+  })
+})
+
+describe('labs after the state evaluation (#1448)', () => {
+  it('Sounds and letters does not pass with a toy at the wrong sound', async () => {
+    const { session, act, attempt } = await startLab('sounds-and-letters', 'sort-and-build')
+    for (const toy of ['sock', 'bed', 'seed', 'box', 'bird', 'snake']) attempt(`sort-${toy}`)
+    act('the-sock', 'pick-up')
+    act('ball-tray', 'place', 'the-sock')
+    expect(session.feedback?.kind).toBe('miss')
+    attempt('build-cat')
+    attempt('build-hat')
+    expect(session.result).toBeUndefined()
+    act('the-sock', 'pick-up')
+    act('sun-tray', 'place', 'the-sock')
+    expect(session.result).toBeDefined()
+  })
+
+  it('the press prints the commas that Find out and write teaches', () => {
+    const { materials = [] } = library.courses.get('find-out-and-write')!.labs.get('a-report-about-hail')!
+    const named = (id: string) => materials.find((one) => one.id === id)!.name
+    expect(printedWords(['start', 'first', 'then', 'end'].map(named))).toBe(
+      'How does a piece of hail grow in a storm? First, strong wind carries raindrops up, and they freeze. ' +
+        'Then more drops hit the ice and freeze on it, so it gets thicker. ' +
+        'In the end, it is too heavy for the wind, and it falls.',
+    )
   })
 })

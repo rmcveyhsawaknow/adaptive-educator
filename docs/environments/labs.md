@@ -408,7 +408,7 @@ When a card is about a thing that can be seen, use a small model in its place. I
 | `thing-cabinet`         | A cabinet with two doors                                                        |
 | `thing-drywall`         | A stack of large flat sheets                                                    |
 | `thing-sofa`            | A sofa with a box and a lamp beside it                                          |
-| `thing-food-trays`      | A tray with tacos and a tray with bowls of noodles                              |
+| `thing-food-trays`      | Two stacks of trays. `tacos` and `noodles` say how many of each                 |
 | `thing-beam-bridge`     | A flat bridge on two posts                                                      |
 | `thing-rope-bridge`     | A bridge that hangs on ropes between two towers                                 |
 | `thing-arch-bridge`     | A bridge with an arch below it                                                  |
