@@ -1,8 +1,8 @@
 # Review of Write for a reader, then revise
 
 - Verdict: passed
-- Fingerprint: 578e38084b09d3aa
-- Reviewed: 2026-12-29
+- Fingerprint: f28a213619fbdf8c
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -31,3 +31,7 @@ In the lab, a clock that was changed at the end still passed, and one question w
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No teacher of English has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2026-12-30, the corrections of [#1360](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1360). The guide now gives figures for all dates. The changed lesson were played again in 3D and in flat view.

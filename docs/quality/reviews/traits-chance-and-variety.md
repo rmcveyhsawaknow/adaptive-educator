@@ -1,8 +1,8 @@
 # Review of Traits, chance and variety
 
 - Verdict: passed
-- Fingerprint: b147b5b6a5d02ff4
-- Reviewed: 2026-12-29
+- Fingerprint: e00a62209bb7047d
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -31,3 +31,7 @@ Nothing had to be corrected in the first review. The points that can wait are in
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No teacher of biology has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2026-12-30, the corrections of [#1360](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1360). Eight number questions now explain likely wrong answers, and each was worked out again. The three lessons and the test were played again in 3D and in flat view.
