@@ -634,12 +634,13 @@ export class ProcedureSession {
       this.#openSteps().find((one) => one.action === 'mark' && this.#checks!.isAttempt(one, deed))
     if (!step) return false
     this.#miss(own ?? step)
-    if (!own && deed.to) this.#countStrange(step, deed.target, deed.to)
     // Several things belong here, and the words of a step are about one of them. That is so when one is left, too.
     const belong = loose.filter(({ to, find }) => to && !find && to === step.to)
     const differ = new Set(here.map(({ feedback }) => feedback)).size > 1
-    if (!own && deed.to && (differ || belong.length > 1))
+    if (!own && deed.to && (differ || belong.length > 1)) {
+      this.#countStrange(step, deed.target, deed.to)
       this.#feedback = { kind: 'miss', text: this.#doesNotBelong(deed.target, deed.to) }
+    }
     return true
   }
 

@@ -202,7 +202,10 @@ export function viewWork(world: World): WorkView {
       for (const { id, wood, line, lens } of boards) {
         measure(id, wood, line)
         // In the vise the board stands on its edge.
-        if (lens) lens.visible = world.value(id, 'taped') === true && world.placeOf(id).at === 'home'
+        if (!lens) continue
+        lens.visible = world.value(id, 'taped') === true && world.placeOf(id).at === 'home'
+        // The menu of the board must not cover it.
+        wood.parent!.userData.isRead = lens.visible
       }
       for (const { id } of boards) {
         const place = world.placeOf(id)
