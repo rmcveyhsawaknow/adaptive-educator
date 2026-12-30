@@ -4,7 +4,7 @@
 - Fingerprint: 5289757faa119309
 - Reviewed: 2026-12-29
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
-- Owner sign-off: not needed. This is not a trades course
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/619#issuecomment-8235257624
 
 ## Points
 
