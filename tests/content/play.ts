@@ -240,6 +240,23 @@ const SETTINGS: Record<string, Record<string, number>> = {
   'a-margin': { 'dial-a': 0.2 },
 }
 
+/** What a step asks for before the deed that ends it, as settings of the same thing in this order. */
+const DRILL: [string, string][] = [
+  ['lever', 'down'],
+  ['lever', 'up'],
+]
+const FIRST: Record<string, [string, string | number][]> = {
+  'thread-other': [['mark-x', 3.25]],
+  'drill-right': DRILL,
+  'drill-left': DRILL,
+  't-drill-a': DRILL,
+  't-drill-b': DRILL,
+  'fill-sink': [['stopper', 'closed']],
+  't-fill-sink': [['stopper', 'closed']],
+  'empty-sink': [['stopper', 'open']],
+  't-empty-sink': [['stopper', 'open']],
+}
+
 /** Moves the points of a graph board, one after the other. */
 export function drawCorners(world: World, board: string, corners: [number, number][]) {
   corners.forEach(([x, y], index) => {
@@ -252,6 +269,13 @@ export function drawCorners(world: World, board: string, corners: [number, numbe
 export function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pieces: string[]) {
   const { action, target, with: tool, to, check } = step
   world.pointAt(to ?? target)
+  for (const [property, value] of FIRST[step.id] ?? []) {
+    if (typeof value === 'number') world.set(target, property, value)
+    const next = world
+      .actionsFor(target)
+      .find(({ deed }) => deed.action === 'set' && deed.property === property && deed.value === value)
+    if (next) world.perform(next.id)
+  }
   const inRange = (value: unknown) =>
     check.type === 'range' && Number(value) >= check.min && Number(value) <= check.max
   if (PROGRAMS[step.id] && world.thing(target).equipment === 'program-board')
