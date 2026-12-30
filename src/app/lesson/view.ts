@@ -8,6 +8,7 @@ import { SPEEDS, type Narration, type Narrator } from '../narrator.ts'
 import { boardMath, boardText } from '../text/board-text.ts'
 import { aloudOf, givesPrompt, itemWords } from '../text/item-words.ts'
 import { pictureElement } from '../picture.ts'
+import { offerElement, type ReadingOffer } from '../reading-offer.ts'
 import { inlineMarkdown, markdown } from '../text/markdown.ts'
 import { mathElement } from '../text/math.ts'
 import { speakable, speakableLine } from '../text/speakable.ts'
@@ -22,6 +23,8 @@ export interface LessonViewOptions {
   narrator: Narrator
   /** Read each step aloud when it opens. */
   narrate?: boolean
+  /** Asks whether to read a check aloud, when its text may be in the way. */
+  readingOffer?: ReadingOffer
   /** Finds a lesson that teaches one of the skills, the first if possible, for a learner who goes back a step. */
   findReview?: (
     skills: readonly string[],
@@ -84,7 +87,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
     session,
     media,
     narrator,
-    narrate = false,
+    readingOffer,
     findReview,
     nextUp,
     onCue,
@@ -104,6 +107,10 @@ export function createLessonView(options: LessonViewOptions): LessonView {
   let entered = false
   /** Lines of the open worked example that are on the page. */
   let revealed = 0
+  /** The learner answered the offer to read aloud, for this lesson. */
+  let isOffered = false
+  let narrate = options.narrate ?? false
+  let offered: HTMLElement | undefined
 
   const clear = () => {
     narrator.stop()
@@ -114,6 +121,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
   }
 
   const heard = () => {
+    offered?.remove()
     if (session.step.type === 'check') readAloud = givesPrompt(aloudOf(session.item))
   }
 
@@ -177,6 +185,30 @@ export function createLessonView(options: LessonViewOptions): LessonView {
         return card(body)
     }
   }
+  const hear = () => narrator.play(narrationOf(session.step), heard)
+  /** Beside a check that nobody has read aloud yet. */
+  const offer = (): HTMLElement | undefined => {
+    offered = undefined
+    const { step } = session
+    if (narrate || isOffered || !readingOffer || step.type !== 'check' || session.check.settled)
+      return undefined
+    const { item } = session
+    if (!givesPrompt(aloudOf(item)) || !narrator.can(narrationOf(step)) || !readingOffer.fits(item.skills))
+      return undefined
+    const then = (go: () => void) => () => {
+      title.focus()
+      go()
+    }
+    return (offered = offerElement({
+      once: then(hear),
+      always: then(() => {
+        narrate = true
+        readingOffer.always()
+        hear()
+      }),
+      never: then(() => (isOffered = true)),
+    }))
+  }
   const autoRead = () => {
     if (narrate) narrator.playByItself(narrationOf(session.step), heard)
   }
@@ -218,6 +250,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
         text: `Step ${position + 1} of ${steps.length}`,
       }),
       el('div', { class: 'lesson-title' }, listen?.element, title),
+      ...[offer()].filter((one) => one !== undefined),
       el('div', { class: 'lesson-step' }, ...drawStep(step)),
       actions(position > 0 && button('Back', { onPress: () => openStep(position - 1) }), next),
     )
@@ -381,6 +414,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
     }
 
     const tryIt = () => {
+      offered?.remove()
       const result = session.tryAnswer({ readAloud })
       if (!result) return
       narrator.stop()

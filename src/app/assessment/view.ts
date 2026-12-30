@@ -2,6 +2,7 @@
 import type { Item } from '../../schema/content.ts'
 import { button, el, loading, note, progress, type Child } from '../../ui'
 import type { Narrator } from '../narrator.ts'
+import { offerElement, type ReadingOffer } from '../reading-offer.ts'
 import { aloudOf, givesPrompt, itemWords, type Aloud } from '../text/item-words.ts'
 import { inlineMarkdown, markdown } from '../text/markdown.ts'
 import { speakable } from '../text/speakable.ts'
@@ -30,6 +31,8 @@ export interface AssessmentViewOptions extends Pick<ItemViewOptions, 'media' | '
   narrator?: Narrator
   /** Reads each question by itself. Asked before every question. */
   narrate?: () => boolean
+  /** Asks whether to read a question aloud, when its text may be in the way. */
+  readingOffer?: ReadingOffer
   /** Whether someone beside the learner reads what may be heard. Asked before every question. */
   hasReader?: () => boolean
   /** How much of an item may be heard. */
@@ -112,7 +115,7 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
   const { assessment } = session
   const {
     aloud = aloudOf,
-    narrate = () => false,
+    readingOffer,
     hasReader = () => false,
     offerBreak,
     review: canReview = true,
@@ -124,6 +127,10 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
   let listen: ReturnType<Narrator['button']> | undefined
   /** On a break, or at a question that could not be shown. The clock stands still. */
   let resting = false
+  /** The learner answered the offer to read aloud, for this assessment. */
+  let isOffered = false
+  let isAlways = false
+  const narrate = () => isAlways || !!options.narrate?.()
   let closed = false
   /** Questions in a row that could not be shown. */
   let failures = 0
@@ -223,7 +230,10 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
     })
     allowNext()
     const sound = item.narration && media(item.narration.src)
+    let offer: HTMLElement | undefined
+    let hear = () => {}
     const heard = () => {
+      offer?.remove()
       if (!givesPrompt(level)) return
       session.markReadAloud()
       onProgress?.()
@@ -239,9 +249,31 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
         }
       }
       listen = narrator.button(narration, heard)
+      hear = () => narrator.play(narration(), heard)
       if (narrate()) narrator.playByItself(narration(), heard)
     }
     if (hasReader() && givesPrompt(level)) session.markReadAloud()
+    if (
+      readingOffer &&
+      !(isOffered || narrate() || hasReader() || session.answer.readAloud) &&
+      givesPrompt(level) &&
+      narrator?.can({ sound }) &&
+      readingOffer.fits(item.skills)
+    ) {
+      const then = (go: () => void) => () => {
+        element.querySelector('h2')?.focus()
+        go()
+      }
+      offer = offerElement({
+        once: then(hear),
+        always: then(() => {
+          isAlways = true
+          readingOffer.always()
+          hear()
+        }),
+        never: then(() => (isOffered = true)),
+      })
+    }
     const { delivery } = assessment
     const title = `Question ${position + 1}${total === undefined ? '' : ` of ${total}`}`
     onQuestion?.({ item, title })
@@ -253,6 +285,7 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
         }),
       narrate() && !givesPrompt(level) && narrator?.can() && el('p', {}, 'Read this one by yourself.'),
       listen?.element,
+      offer,
       view.element,
       hints,
       actions(

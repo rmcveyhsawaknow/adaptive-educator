@@ -35,7 +35,7 @@ Setup has five steps: grade, nickname, goals, interests and space. Learners up t
 3. **Nothing is locked.** The app advises and the learner decides.
 4. **Say why.** Every plan item, strength and pathway carries a reason.
 5. **Text first, scene second.** Every screen can be used before 3D loads and when it never does.
-6. **Anything can be read aloud** in every band. K-2 starts with narration on.
+6. **Anything can be read aloud** in every band. K-2 starts with narration on. When the text of a question may be too hard to read, the app asks "Would you like to hear this question?" with Yes, Always and No. It never says why. No counts until the end of the activity.
 7. **No pressure.** No timers, streaks, points, leaderboards or red crosses.
 8. **Plain words for errors.** Say what happened, whether progress is safe, and what to press.
 

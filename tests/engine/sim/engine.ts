@@ -163,6 +163,10 @@ export class SimulatedEngine {
     } as const
   }
 
+  offersReading(item: VisibleItem): boolean {
+    return this.mastery.offersReading([this.ids[item.skill]!])
+  }
+
   lastDay(skill: number): number {
     return Math.floor(this.estimate(skill).lastSeen / 86_400_000)
   }

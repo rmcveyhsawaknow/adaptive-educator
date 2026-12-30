@@ -7,6 +7,7 @@ import { settingOf, studyOf } from '../place.ts'
 import { Narrator } from '../narrator.ts'
 import type { ActivityRoute } from '../router.ts'
 import type { ScreenScene, ShowScreen } from '../screen.ts'
+import { readingOffer } from '../reading-offer.ts'
 import { findSpeaker } from '../speech.ts'
 import { boardText } from '../text/board-text.ts'
 
@@ -17,11 +18,19 @@ let sittings = 0
 export const assessment: ShowScreen<ActivityRoute> = async (context, { course: courseId, id }) => {
   const { content, learner, record, go } = context
   const place = { course: courseId, type: 'assessment', activity: id } as const
-  const [course, assessment, state, speaker] = await Promise.all([
+  const [course, assessment, state, speaker, coach] = await Promise.all([
     content.course(courseId),
     content.assessment(courseId, id),
     readBookmark(context, place, 'assessment'),
     findSpeaker(),
+    // It only knows here whether to offer to read aloud. Without a learner there is nothing to know.
+    learner &&
+      import('../engine.ts')
+        .then(({ loadCoach }) => loadCoach(context, { course: courseId, activity: id }))
+        .catch((error: unknown) => {
+          console.warn('The engine did not load, so nothing is offered.', error)
+          return undefined
+        }),
   ])
   const save = bookmarkSaver(context, place)
   const session = new AssessmentSession({ assessment, course: courseId, state, tasks: true, record })
@@ -76,6 +85,7 @@ export const assessment: ShowScreen<ActivityRoute> = async (context, { course: c
           : null,
       ),
     narrator: new Narrator(speaker),
+    readingOffer: readingOffer(context, coach && ((skills) => coach.offersReading(skills))),
     narrate: () => learner?.preferences.narration ?? band === 'k-2',
     onProgress() {
       const now = session.snapshot()
