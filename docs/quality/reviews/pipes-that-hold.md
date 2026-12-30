@@ -1,7 +1,7 @@
 # Review of Pipes that hold
 
 - Verdict: passed
-- Fingerprint: 061dc97c72134b7b
+- Fingerprint: 45b86cbbb573cb77
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/321#issuecomment-8187801566
@@ -42,3 +42,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29: one text step on how people get into this work was added to the last lesson, for [#1117](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1117). The registration as an apprentice, the 8,000 hours, the 48 hours of lessons and the test in Texas are in the source. Checked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only this step was read, and compared with the rest of the course. Its sources were read on this day through a tool that sums up pages, some from a copy that is a few days old. It was not looked at in a browser. It is no safety sentence, and nothing else has changed, so the sign-off of the owner still holds.
 - 2026-12-29, [#962](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/962), rechecked by the Quality team, not the author: only sources changed. Wikipedia was replaced, and one source was taken off a safety step. The new pages were opened, and they support the sentences. The two lessons and the check were played in 3D and flat. The safety text is unchanged, so the owner sign-off stands.
 - 2026-12-29: the edits for [#1117](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1117) and [#962](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/962) came together in one merge. The merged files were compared with both sides: they hold exactly both sets of edits, which touch different places. No safety sentence has changed, so the sign-off of the owner still holds. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author, in code and not in a browser.
+- 2026-12-30: in the lab `a-line-that-holds`, the step `set-cut` now names the 16 3/8 inches that can be seen, for [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371). The number is the one in the goal and in the feedback, and with 1 inch at each end it gives the 18 3/8 inches that the step checks. The learner still has to add the hidden ends. It is no safety sentence, so the sign-off of the owner still holds. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only this sentence was read, and nothing was played.
