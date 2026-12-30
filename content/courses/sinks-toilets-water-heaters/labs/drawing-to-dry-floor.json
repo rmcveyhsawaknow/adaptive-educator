@@ -273,21 +273,8 @@
           "stays": true
         },
         {
-          "id": "close",
-          "instruction": "Get the sink ready for a hard test.",
-          "action": "set",
-          "target": "sink",
-          "check": {
-            "type": "equals",
-            "property": "stopper",
-            "value": "closed"
-          },
-          "hint": "The sink has to be full.",
-          "feedback": "With an open stopper, the sink does not fill."
-        },
-        {
-          "id": "fill",
-          "instruction": "Fill it.",
+          "id": "fill-sink",
+          "instruction": "Close the stopper, and fill the sink.",
           "action": "set",
           "target": "sink",
           "check": {
@@ -295,25 +282,12 @@
             "property": "supply",
             "value": "on"
           },
-          "hint": "Open the supply valves.",
-          "feedback": "The sink was not filled."
+          "hint": "The stopper and the supply valves are settings of the sink.",
+          "feedback": "The supply valves are closed. The test needs a full sink."
         },
         {
-          "id": "let-out",
-          "instruction": "Let all the water out at once.",
-          "action": "set",
-          "target": "sink",
-          "check": {
-            "type": "equals",
-            "property": "stopper",
-            "value": "open"
-          },
-          "hint": "Open the stopper.",
-          "feedback": "The water is still in the sink."
-        },
-        {
-          "id": "dry",
-          "instruction": "Look closely at the trap and the floor.",
+          "id": "empty-sink",
+          "instruction": "Let all the water out at once. Then look closely at the trap and the floor.",
           "action": "inspect",
           "target": "sink",
           "check": {
@@ -321,7 +295,7 @@
             "property": "leak",
             "value": "none"
           },
-          "hint": "Look closely at the sink.",
+          "hint": "Open the stopper. Then look closely at the sink.",
           "feedback": "The sink was not tested with much water, it leaks, or its trap keeps no water.",
           "given": [
             {
@@ -486,7 +460,7 @@
       "rule": {
         "type": "require-before",
         "step": "nuts",
-        "before": "fill",
+        "before": "fill-sink",
         "exact": true
       },
       "sources": ["p-trap"]

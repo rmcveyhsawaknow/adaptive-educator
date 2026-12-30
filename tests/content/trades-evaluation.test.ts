@@ -5,7 +5,7 @@ import { TaskSession } from '../../src/env/procedure/task'
 import { openWorld, placeFor, roomFor } from '../../src/env/registry'
 import { doStep, library, piecesOf, studyIn } from './play'
 
-// What the state evaluation found in the trades courses (#1340, #1360, #1371). Each fault is played here, and has to be noticed.
+// What the state evaluation found in the trades courses (#1340, #1360, #1371, #1392). Each fault is played here, and has to be noticed.
 
 async function start(courseId: string, id: string) {
   const { course, labs, assessments } = library.courses.get(courseId)!
@@ -67,7 +67,7 @@ async function start(courseId: string, id: string) {
     world.perform(found.id)
   }
   const alarm = () => (task ?? session).alarm?.name
-  return { world, session, attempt, to, finish, act, alarm }
+  return { world, session, task, steps, attempt, to, finish, act, alarm }
 }
 
 describe('a step of a study model that a course asks for', () => {
@@ -191,8 +191,8 @@ describe('a steel plate', () => {
     }
   })
   it.each([
-    ['a-plate-with-two-threads', 'right-hole', 'see-right'],
-    ['check-plate-task', 't-b-hole', 't-b-look'],
+    ['a-plate-with-two-threads', 'drill-right', 'see-right'],
+    ['check-plate-task', 't-drill-b', 't-b-look'],
   ])('is not right with a rough hole in %s', async (id, drill, look) => {
     const { world, session, to, attempt } = await start('shape-metal', id)
     to(drill)
@@ -318,26 +318,34 @@ describe('an alarm for carbon monoxide', () => {
 })
 
 describe('a last look in a test', () => {
-  it('does not count for a disc that was changed after it', async () => {
-    const { world, session, attempt, to } = await start('under-the-car', 'check-car-task')
+  const swap = (world: World, off: string, on: string) => {
+    if (world.held) world.perform(`put-back:${world.held}`)
+    world.pointAt(off)
+    world.perform(`pick-up:${off}`)
+    world.perform(`put-back:${off}`)
+    world.pointAt(on)
+    world.perform(`pick-up:${on}`)
+    world.pointAt('axle')
+    world.perform('receive:axle')
+  }
+  it('needs the right disc on the hub at the end, and nothing else', async () => {
+    const { world, task, finish, steps } = await start('under-the-car', 'check-car-task')
+    const all = steps.map(({ id }) => id)
+    finish()
+    expect(task!.passed).toEqual(all)
+    swap(world, 'left-disc', 'new-disc')
+    expect(steps.find(({ id }) => id === 't-hang')!.critical).toBe(true)
+    expect(task!.passed).not.toContain('t-hang')
+    swap(world, 'new-disc', 'left-disc')
+    expect(task!.passed).toEqual(all)
+  })
+  it('still counts when a written decision is corrected after it', async () => {
+    const { task, to, act, finish, steps } = await start('under-the-car', 'check-car-task')
     to('t-read')
-    expect(session.isDone('t-hub-look')).toBe(true)
-    const swap = (off: string, on: string) => {
-      if (world.held) world.perform(`put-back:${world.held}`)
-      world.pointAt(off)
-      world.perform(`pick-up:${off}`)
-      world.perform(`put-back:${off}`)
-      world.pointAt(on)
-      world.perform(`pick-up:${on}`)
-      world.pointAt('axle')
-      world.perform('receive:axle')
-    }
-    swap('left-disc', 'new-disc')
-    for (const step of ['t-read', 't-cause', 't-fix', 't-clear', 't-again']) attempt(step)
-    expect(session.isDone('t-hub-look')).toBe(false)
-    swap('new-disc', 'left-disc')
-    attempt('t-hub-look')
-    expect(session.isDone('t-hub-look')).toBe(true)
+    act('right-disc', 'set', 'verdict', 'replace')
+    act('right-disc', 'set', 'verdict', 'keep')
+    finish()
+    expect(task!.passed).toEqual(steps.map(({ id }) => id))
   })
   it('does not count for a window that was moved after it', async () => {
     const { world, session, attempt, to } = await start('concrete-windows-and-doors', 'check-build-task')
@@ -401,5 +409,98 @@ describe('a course that is played as it asks', () => {
     const { session, finish } = await start(course, id)
     finish()
     expect(session.result?.passed).toBe(true)
+  })
+})
+
+describe('a turning drill bit', () => {
+  const PLACES = [
+    ['a-plate-with-two-threads', '', 'drill-right', 'see-right'],
+    ['check-plate-task', 't-', 't-drill-b', 't-b-look'],
+  ] as const
+  it.each(PLACES)('is not looked at closely in %s', async (id, _, drill, look) => {
+    for (const lever of ['down', 'up']) {
+      const { to, act, attempt, alarm } = await start('shape-metal', id)
+      to(drill)
+      act('press', 'set', 'lever', 'down')
+      if (lever === 'up') act('press', 'set', 'lever', 'up')
+      attempt(look)
+      expect(alarm(), lever).toBe('A close look while the drill bit turns')
+    }
+  })
+  it.each(PLACES)('is no cutter of a mill that runs in %s', async (id, p, _, look) => {
+    const { to, attempt, alarm } = await start('shape-metal', id)
+    to(`${p}pass`)
+    attempt(look)
+    expect(alarm()).toBe('A close look while the mill runs')
+  })
+  it('costs nothing when it stands still, in the test', async () => {
+    const { task, finish, steps, alarm } = await start('shape-metal', 'check-plate-task')
+    finish()
+    expect(alarm()).toBeUndefined()
+    expect(task!.passed).toEqual(steps.map(({ id }) => id))
+  })
+})
+
+describe('right work in another order', () => {
+  it('is accepted for two threads', async () => {
+    const { world, session, to, attempt, finish } = await start('shape-metal', 'a-plate-with-two-threads')
+    to('thread-one')
+    world.set('plate', 'mark-x', 3.25)
+    attempt('thread-one')
+    world.set('plate', 'mark-x', 0.75)
+    world.pointAt('plate')
+    world.perform('use:plate')
+    expect(session.isDone('thread-other')).toBe(true)
+    finish()
+    expect(session.result?.passed).toBe(true)
+  })
+  it('is accepted for a lock before the glasses', async () => {
+    const { session, to, attempt, alarm } = await start('conduit-and-the-code', 'bend-prove-and-pull')
+    to('lock-on')
+    expect(session.isDone('glasses-on')).toBe(false)
+    attempt('lock-on')
+    expect(session.isDone('lock-on')).toBe(true)
+    expect(alarm()).toBeUndefined()
+  })
+  it('is accepted for glasses before the lock', async () => {
+    const { session, to, attempt, finish } = await start('conduit-and-the-code', 'bend-prove-and-pull')
+    to('lock-on')
+    attempt('glasses-on')
+    attempt('lock-on')
+    finish()
+    expect(session.result?.passed).toBe(true)
+    expect(session.result?.missed).toEqual([])
+  })
+  it.each([
+    ['drawing-to-dry-floor', ''],
+    ['check-bath-task', 't-'],
+  ])('is accepted for water before the stopper in %s', async (id, p) => {
+    const { session, task, steps, to, act, finish } = await start('sinks-toilets-water-heaters', id)
+    to(`${p}fill-sink`)
+    act('sink', 'set', 'supply', 'on')
+    act('sink', 'set', 'stopper', 'closed')
+    act('sink', 'set', 'stopper', 'open')
+    act('sink', 'inspect')
+    expect(session.isDone(`${p}empty-sink`)).toBe(true)
+    finish()
+    expect(session.result?.passed).toBe(true)
+    if (task) expect(task.passed).toEqual(steps.map(({ id }) => id))
+  })
+})
+
+describe('a learner who went outside and came back at once', () => {
+  it('does not lose a critical step in the test', async () => {
+    const { task, act, finish, steps } = await start('heat-the-house', 'check-house-task')
+    act('t-door', 'set', 'place', 'outside')
+    act('t-door', 'set', 'place', 'inside')
+    finish()
+    const lost = steps.filter(({ id }) => !task!.passed.includes(id))
+    expect(lost.filter(({ critical }) => critical)).toEqual([])
+  })
+  it('cannot pass without going outside at all', async () => {
+    const { task, steps, attempt } = await start('heat-the-house', 'check-house-task')
+    for (const { id } of steps.filter(({ target }) => target !== 't-door')) attempt(id)
+    const lost = steps.filter(({ id }) => !task!.passed.includes(id))
+    expect(lost.some(({ critical }) => critical)).toBe(true)
   })
 })

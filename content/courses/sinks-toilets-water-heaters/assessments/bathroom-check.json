@@ -613,20 +613,8 @@
               "stays": true
             },
             {
-              "id": "t-close",
-              "instruction": "Get the sink ready for a hard test.",
-              "action": "set",
-              "target": "sink",
-              "check": {
-                "type": "equals",
-                "property": "stopper",
-                "value": "closed"
-              },
-              "feedback": "With an open stopper, the sink does not fill."
-            },
-            {
-              "id": "t-fill",
-              "instruction": "Fill it.",
+              "id": "t-fill-sink",
+              "instruction": "Close the stopper, and fill the sink.",
               "action": "set",
               "target": "sink",
               "check": {
@@ -634,23 +622,11 @@
                 "property": "supply",
                 "value": "on"
               },
-              "feedback": "The sink was not filled."
+              "feedback": "The supply valves are closed. The test needs a full sink."
             },
             {
-              "id": "t-let-out",
-              "instruction": "Let all the water out at once.",
-              "action": "set",
-              "target": "sink",
-              "check": {
-                "type": "equals",
-                "property": "stopper",
-                "value": "open"
-              },
-              "feedback": "The water is still in the sink."
-            },
-            {
-              "id": "t-dry",
-              "instruction": "Look closely at the trap and the floor.",
+              "id": "t-empty-sink",
+              "instruction": "Let all the water out at once. Then look closely at the trap and the floor.",
               "action": "inspect",
               "target": "sink",
               "check": {
@@ -803,7 +779,7 @@
           "rule": {
             "type": "require-before",
             "step": "t-nuts",
-            "before": "t-fill",
+            "before": "t-fill-sink",
             "exact": true
           },
           "sources": ["p-trap"]
