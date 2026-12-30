@@ -103,7 +103,7 @@ const lantern = (): Object3D =>
 /**
  * The highlight goes around the base and the sign. Around the parts it would hide a leaning sheet of paper.
  */
-function outlineBase(drawn: Object3D) {
+export function outlineBase(drawn: Object3D, { width, height, depth } = BASE) {
   const meshes: Mesh[] = []
   drawn.traverse((node) => {
     if (node instanceof Mesh) meshes.push(node)
@@ -112,7 +112,7 @@ function outlineBase(drawn: Object3D) {
   const [first] = meshes
   if (!first) return
   first.userData.resizes = false
-  first.userData.rim = new BoxGeometry(BASE.width, BASE.height, BASE.depth).translate(0, BASE.height / 2, 0)
+  first.userData.rim = new BoxGeometry(width, height, depth).translate(0, height / 2, 0)
 }
 
 /** Where a thing stands on a scene that keeps a place for it, such as a town on a map. */

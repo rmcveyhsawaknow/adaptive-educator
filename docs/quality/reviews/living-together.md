@@ -1,8 +1,8 @@
 # Review of Living together
 
 - Verdict: passed
-- Fingerprint: 3eabad9a4b4bb24b
-- Reviewed: 2026-12-29
+- Fingerprint: bb0b08424b4d89f9
+- Reviewed: 2026-12-30
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -35,3 +35,4 @@ Nothing had to be fixed before release.
 
 - 2026-12-29: changed in [#899](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/899) after the state evaluation ([#886](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/886)): the lab `earn-and-save`, a step on the nickel and the dime, and a question on saving. The changed lessons, the test and the lab were played again. A quarter or a penny on the mat now gets an answer, by keyboard in flat view and in 3D. Facts, answers and pictures of the changed parts were checked again. Can wait: Step `coins` says "In the lab, you use real coins". They are only pictures of real coins on a screen.
 - 2026-12-29: changed in [#934](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/934). The test now has a floor for each skill, so nobody passes with every question on one skill wrong. Every question counts for exactly one skill, and one right answer reaches each floor. The test was played with none, one and all questions of one skill right, in flat view on a phone screen. The result and the titles fit each time. The step `coins` no longer says "real coins". Its lesson was played again, in flat view and in 3D.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `a-park-for-all`, cards and things go to a park, a gate and a meadow. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at. After the corrections, the changes were read and the lab was played again.

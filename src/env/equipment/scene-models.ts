@@ -2,7 +2,7 @@ import type { Group } from 'three'
 import type { World } from '../interaction/world'
 import { COLOR, Kit, SKIN } from '../look'
 import { blob, line } from '../lab/drawing'
-import { card } from './arranging-models'
+import { card } from './plate'
 import type { BoardModel } from './board-models'
 // Types only: the words of all scenes would count as a part of this download.
 import type { Plant, Scene } from './scenes'

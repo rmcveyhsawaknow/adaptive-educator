@@ -1,8 +1,8 @@
 # Review of Below zero
 
 - Verdict: passed
-- Fingerprint: 39364247fc6f0d44
-- Reviewed: 2026-12-29
+- Fingerprint: 1ce7d3f999479061
+- Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -36,3 +36,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29: verdict withdrawn. The state evaluation found faults that this review missed. They are in [#990](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/990). They have to be fixed and checked before the course can pass again.
 - 2026-12-29, [#1005](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1005), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). The change was read in full. The check has a floor for each skill, and there are new open questions with a sample answer. Every lab was played in code at all levels of help, with the steps in another order, with wrong cards and with earlier settings undone. The labs that changed, the lessons and the check were played in 3D and flat. One point can wait. In the lesson "Up and down the line", the sample answer speaks of multiplying two negative numbers, which a later lesson teaches.
 - 2026-12-29, [#962](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/962), rechecked by the Quality team, not the author: the answer of the step that asks why was reworded. It was read, and the lesson was played in 3D and flat. Nothing else changed.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `ice-station`, thermometers go to an ice cave and a hut. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at. After the corrections, the changes were read and the lab was played again.

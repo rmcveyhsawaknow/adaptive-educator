@@ -1,8 +1,8 @@
 # Review of Pharmacy technician basics
 
 - Verdict: passed
-- Fingerprint: 66a95e960c3333fb
-- Reviewed: 2026-12-29
+- Fingerprint: f29891fc4ee69706
+- Reviewed: 2026-12-30
 - Reviewer: [Reviewer for field and industry courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/627#issuecomment-8193470493
 
@@ -32,4 +32,4 @@ Nothing had to be fixed before release.
 
 ## Later changes
 
-None.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `three-orders-on-the-counter`, bottles go into baskets, labels to a lane or a barrier, and questions to a counter or the pharmacist. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at. After the corrections, the changes were read and the lab was played again. No safety sentence changed, so the sign-off of the owner stays.
