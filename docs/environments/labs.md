@@ -74,7 +74,7 @@ In the room with the [globe](places.md), a material with `"equipment": "globe"` 
 
 ## Study models
 
-A [study model](study-models.md) is the thing the course teaches, such as an engine or a heart. It stands on a stand of its own in the open floor, in every room. A lab with nothing else to work with starts there. A lab with a model opens there, so the model is the first thing to see. After Start, a lab whose first step needs something else takes the learner to where that is, and the stand is one step away. A task in an assessment starts at the other materials. In any room, a lab with nothing at the place where it would open starts where most of its materials are.
+A [study model](study-models.md) is the thing the course teaches, such as an engine or a heart. It stands on a stand of its own in the open floor, in every room. A lab with nothing else to work with starts there. A lab with a model opens there, so the model is the first thing to see. After Start, a lab whose first step needs something else takes the learner to where that is, and the stand is one step away. A task in an assessment starts at the other materials. In any room, a lab or a task with nothing at the place where it would open starts where most of its materials are.
 
 ```json
 "materials": [{ "id": "engine", "name": "Petrol engine", "equipment": "study-model", "model": "petrol-engine" }]

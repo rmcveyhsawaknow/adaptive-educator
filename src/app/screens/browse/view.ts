@@ -219,12 +219,14 @@ export function createBrowser({
         : `Nothing found ${where}. Try another word${shown.grades === 'all' ? '' : ', or all grades'}.`
       const all = found.map(({ row }) => row)
       // A single letter finds nearly everything, and hundreds of cards at each key would be slow.
-      const isLong = cards && all.length > MOST
+      const key = `search.${shown.grades}.${shown.words.trim()}`
+      const isLong = cards && all.length > MOST && !shown.open.has(key)
       box.replaceChildren(listOf(isLong ? all.slice(0, MOST) : all))
       if (isLong)
         box.append(
           button(`Show all ${counted(all.length)}`, {
             onPress() {
+              shown.open.add(key)
               box.replaceChildren(listOf(all))
               box.querySelectorAll('a')[MOST]?.focus()
             },

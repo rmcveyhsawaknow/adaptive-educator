@@ -27,8 +27,8 @@ export function goToWork(
   if (isAtModel) return
   // Finding it is the task, or the learner works alone. Then it is enough to see where the materials are.
   const sought = step.find || guidance === 'independent'
-  const others = materials.filter(({ id }) => id !== model.id).flatMap(({ id }) => stationsOf(id))
-  const to = (sought ? [...others, ...first] : [...first, ...others]).find(
+  const others = world.stationWithMost(materials.filter(({ id }) => id !== model.id))
+  const to = (sought ? [others, ...first] : [...first, others]).find(
     (station) => station !== null && station !== STUDY_STAND,
   )
   if (to) world.pointAt(to)

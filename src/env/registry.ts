@@ -248,14 +248,12 @@ export function roomFor(
 
 /** Nobody opens a lab at an empty bench. With nothing to work with there, it opens where most of the materials are. */
 function startAtMaterials(world: World, { materials = [] }: RoomRequest): void {
-  const ids = new Set(materials.map(({ id }) => id))
-  const counts = new Map<string, number>()
-  for (const { id, material } of world.things) {
-    const station = ids.has(material ?? id) ? world.stationOf(id) : null
-    if (station) counts.set(station, (counts.get(station) ?? 0) + 1)
-  }
-  if (!counts.size || counts.has(world.station)) return
-  world.startAt([...counts].reduce((most, next) => (next[1] > most[1] ? next : most))[0])
+  const isHere = world.things.some(
+    ({ id, material }) =>
+      materials.some((entry) => entry.id === (material ?? id)) && world.stationOf(id) === world.station,
+  )
+  const most = isHere ? null : world.stationWithMost(materials)
+  if (most) world.startAt(most)
 }
 
 /**

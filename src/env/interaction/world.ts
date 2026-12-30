@@ -221,6 +221,17 @@ export class World {
     if (first) this.#start = this.#station = station.id
   }
 
+  /** The station with the most things of these materials, or null when none of them stands anywhere. */
+  stationWithMost(materials: readonly { id: string }[]): string | null {
+    const ids = new Set(materials.map(({ id }) => id))
+    const counts = new Map<string, number>()
+    for (const { id, material } of this.#things) {
+      const station = ids.has(material ?? id) ? this.stationOf(id) : null
+      if (station) counts.set(station, (counts.get(station) ?? 0) + 1)
+    }
+    return [...counts].reduce((most, next) => (next[1] > most[1] ? next : most), ['', 0])[0] || null
+  }
+
   /** The learner starts at another station of a room that nobody has used yet. */
   startAt(station: string): void {
     if (!this.#stations.some(({ id }) => id === station)) throw new Error(`No station "${station}"`)
