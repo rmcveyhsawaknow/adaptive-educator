@@ -2989,3 +2989,27 @@ describe('labs after the state evaluation (#1448)', () => {
     )
   })
 })
+
+describe('the labs for grades 6 to 8 after the state evaluation', () => {
+  it('tells at once when a cup too many stands on the mixing mat', async () => {
+    const { session, upTo, act } = await startLab('ratios-and-percent', 'drink-stand')
+    upTo('a-across')
+    act('mix', 'place', 'syrup-7')
+    expect(session.feedback?.text).toMatch(/too much|more than/i)
+  })
+
+  it('sorts the two penguins of the second test to different computers', async () => {
+    const { session, upTo, act } = await startLab('what-data-can-tell', 'teach-a-machine')
+    upTo('test-late')
+    act('now-right', 'place', 't-late')
+    expect(session.isDone('test-late')).toBe(false)
+    act('now-wrong', 'place', 't-late')
+    expect(session.isDone('test-late')).toBe(true)
+  })
+
+  it('takes the parts of the last page in any order', async () => {
+    const { session, act } = await startLab('write-it-so-it-works', 'the-last-page')
+    act('fixed', 'place', 'fix-bridge')
+    expect(session.isDone('put-fix')).toBe(true)
+  })
+})
