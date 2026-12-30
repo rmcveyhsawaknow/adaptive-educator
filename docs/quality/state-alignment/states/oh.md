@@ -6,18 +6,18 @@ Department of education: [Ohio Department of Education and Workforce](https://ed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 201 published courses. "With all courses" counts the 201 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 197 published courses. "With all courses" counts the 197 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 21 + 54 of 79   | 21 + 54 of 79    |
 | Math           | 3-5    | 56 + 57 of 121  | 56 + 57 of 121   |
-| Math           | 6-8    | 71 + 56 of 143  | 71 + 56 of 143   |
+| Math           | 6-8    | 72 + 55 of 143  | 72 + 55 of 143   |
 | Math           | 9-12   | 49 + 118 of 234 | 49 + 118 of 234  |
 | English        | K-2    | 39 + 91 of 232  | 39 + 91 of 232   |
 | English        | 3-5    | 52 + 168 of 272 | 52 + 168 of 272  |
-| English        | 6-8    | 78 + 120 of 299 | 78 + 120 of 299  |
-| English        | 9-12   | 20 + 66 of 126  | 20 + 66 of 126   |
+| English        | 6-8    | 78 + 118 of 299 | 78 + 118 of 299  |
+| English        | 9-12   | 10 + 62 of 126  | 10 + 62 of 126   |
 | Science        | K-2    | 0 + 7 of 18     | 0 + 7 of 18      |
 | Science        | 3-5    | 3 + 10 of 23    | 3 + 10 of 23     |
 | Science        | 6-8    | 1 + 23 of 33    | 1 + 23 of 33     |

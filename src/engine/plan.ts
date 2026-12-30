@@ -45,7 +45,8 @@ export function sharesFor(secured: number): Record<Track, number> {
 
 const keyOf = (course: string, activity: string) => `${course}.${activity}`
 
-interface Offered {
+/** An activity of a course, as the engine finds it by what it teaches. */
+export interface Offered {
   course: CatalogCourse
   activity: CatalogActivity
   key: string
@@ -85,6 +86,16 @@ export class Planner {
           else this.#bySkill.set(skill, [offered])
         }
       }
+  }
+
+  /** Undefined for an activity that is not in the catalog, or teaches nothing in the graph. */
+  find(course: string, activity: string): Offered | undefined {
+    return this.#byKey.get(keyOf(course, activity))
+  }
+
+  /** Everything that teaches a skill, in the order of the catalog. */
+  teaching(skill: string): readonly Offered[] {
+    return this.#bySkill.get(skill) ?? []
   }
 
   /** The baseline skills of the learner's grade and below. Without a grade, all of them. */
@@ -964,7 +975,7 @@ const entry = (course: CatalogCourse, { id, type, minutes }: CatalogActivity, da
 })
 
 /** A fixed shuffle that changes from day to day, so equal choices take turns. */
-function mix(day: number, text: string): number {
+export function mix(day: number, text: string): number {
   let hash = 2166136261 ^ day
   for (const char of text) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619)
   return (hash ^ (hash >>> 15)) >>> 0

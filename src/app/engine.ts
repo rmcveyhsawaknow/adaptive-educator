@@ -42,11 +42,12 @@ export const catalogOf = ({ subjects, placements, courses, pathways }: ContentIn
         placement: { id: placementId(id), minutes: PLACEMENT_MINUTES },
       }),
     })),
-  courses: courses.map(({ id, subject, environment, activities, interests }) => ({
+  courses: courses.map(({ id, subject, environment, activities, interests, fields }) => ({
     id,
     subject,
     trade: environment.kind === 'trade',
     ...(interests && { interests }),
+    ...(fields && { fields }),
     activities,
   })),
   pathways: pathways.map(({ id, title, interests, skills }) => ({ id, title, interests, skills })),

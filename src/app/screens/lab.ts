@@ -4,8 +4,9 @@ import type { Setting } from '../../env/registry.ts'
 import { createLabView } from '../lab/view.ts'
 import { Narrator } from '../narrator.ts'
 import { settingOf, studyOf } from '../place.ts'
-import { hrefTo, type ActivityRoute } from '../router.ts'
+import { hrefTo, type ActivityRoute, type Route } from '../router.ts'
 import type { ShowScreen } from '../screen.ts'
+import { afterLab } from './labs/after.ts'
 import { findSpeaker } from '../speech.ts'
 
 /** Counts the times a lab is opened, because each needs its room as it was at first. */
@@ -14,7 +15,7 @@ let sittings = 0
 const chosen = new Map<string, Guidance>()
 
 /** Runs a lab in its room. It starts again when the learner comes back, because the room does too. */
-export const lab: ShowScreen<ActivityRoute> = async (context, { course: courseId, id }) => {
+export const lab: ShowScreen<ActivityRoute> = async (context, { course: courseId, id, from }) => {
   const { content, learner, record, go } = context
   const [course, lab, { courses }, speaker] = await Promise.all([
     content.course(courseId),
@@ -25,9 +26,9 @@ export const lab: ShowScreen<ActivityRoute> = async (context, { course: courseId
   const activities = courses.find((card) => card.id === courseId)?.activities ?? []
   const following =
     activities[activities.findIndex((activity) => activity.type === 'lab' && activity.id === id) + 1]
-  const back = { name: 'course', course: courseId } as const
+  const back: Route = from ? { name: from } : { name: 'course', course: courseId }
   const band = learner?.preferences.look ?? learner?.profile.ageBand
-  const key = `${courseId}/${id}`
+  const key = `${courseId}.${id}`
   let world: World | undefined
   let session: ProcedureSession | undefined
   const view = createLabView({
@@ -50,13 +51,16 @@ export const lab: ShowScreen<ActivityRoute> = async (context, { course: courseId
       if (world) session.attach(world)
       return session
     },
-    nextUp: following && {
-      title: following.title,
-      href: hrefTo({ name: following.type, course: courseId, id: following.id }),
-    },
+    ...(from && { exit: 'Back to the labs' }),
+    after: (passed) => afterLab(context, key, passed),
+    nextUp: !from &&
+      following && {
+        title: following.title,
+        href: hrefTo({ name: following.type, course: courseId, id: following.id }),
+      },
     onAgain(guidance) {
       chosen.set(key, guidance)
-      go({ name: 'lab', course: courseId, id })
+      go({ name: 'lab', course: courseId, id, ...(from && { from }) })
     },
     onExit: () => go(back),
   })

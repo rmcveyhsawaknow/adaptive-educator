@@ -19,7 +19,11 @@ export interface LabViewOptions {
   narrator: Narrator
   /** Read each step aloud when it opens. */
   narrate?: boolean
-  nextUp?: { title: string; href: string }
+  nextUp?: { title: string; href: string } | false
+  /** What to suggest once the lab is over. The page does not wait for it. */
+  after?: (passed: boolean) => Promise<Child[]>
+  /** The words on the button that calls `onExit`. */
+  exit?: string
   onAgain: (guidance: Guidance) => void
   onExit: () => void
 }
@@ -49,7 +53,8 @@ function duration(seconds: number): string {
 }
 
 export function createLabView(options: LabViewOptions): LabView {
-  const { lab, sources, start, narrator, narrate = false, nextUp, onAgain, onExit } = options
+  const { lab, sources, start, narrator, narrate = false, nextUp, after, onAgain, onExit } = options
+  const { exit = 'Back to the course' } = options
   const element = el('section', { class: 'lesson lab', 'aria-label': lab.title })
   let title = el('h2', { tabindex: -1 }, lab.title)
   let session: ProcedureSession | undefined
@@ -198,6 +203,16 @@ export function createLabView(options: LabViewOptions): LabView {
     const { score, passed, accuracy, order, safety, seconds, missed, hazards } = session!.result!
     const { weights } = lab.rubric
     const next = lab.guidance[lab.guidance.indexOf(guidance) + 1]
+    const more = el('div', { class: 'lab-more' })
+    // The result stands on its own when this fails.
+    void after?.(passed).then(
+      (parts) => {
+        more.append(...nodes(...parts))
+        const name = more.querySelector('h3')?.textContent
+        if (name && more.isConnected) news.textContent = `${name}: see below the buttons.`
+      },
+      (error: unknown) => console.warn('There is nothing to suggest after this lab.', error),
+    )
     const head = passed ? 'Lab done' : 'Not there yet'
     const lead = passed
       ? `You reached the goal, with a score of ${percent(score)}.`
@@ -239,9 +254,11 @@ export function createLabView(options: LabViewOptions): LabView {
         actions(
           button('Do it again', { onPress: () => onAgain(guidance) }),
           passed && next && button('Try it with less help', { onPress: () => onAgain(next) }),
-          button('Back to the course', { kind: nextUp && passed ? 'plain' : 'main', onPress: onExit }),
+          button(exit, { kind: nextUp && passed ? 'plain' : 'main', onPress: onExit }),
           nextUp && passed && el('a', { class: 'button main', href: nextUp.href }, `Next: ${nextUp.title}`),
         ),
+        // It arrives late, so it stands below the buttons and does not move them.
+        more,
       ),
     )
   }
@@ -258,7 +275,7 @@ export function createLabView(options: LabViewOptions): LabView {
       ),
       actions(
         button('Try again', { kind: 'main', onPress: () => location.reload() }),
-        button('Back to the course', { onPress: onExit }),
+        button(exit, { onPress: onExit }),
       ),
     )
   }

@@ -20,6 +20,7 @@ const PATIENCE_MS = 200
 const TABS: Record<TabId, NavItem> = {
   today: { label: 'Today', href: '#plan', icon: 'sun' },
   courses: { label: 'Courses', href: '#course', icon: 'book' },
+  labs: { label: 'Labs', href: '#labs', icon: 'flask' },
   strengths: { label: 'Strengths', href: '#strengths', icon: 'star' },
   paths: { label: 'Paths', href: '#pathway', icon: 'path' },
 }
@@ -29,13 +30,14 @@ function tabsFor(band: Preferences['look']): Partial<Record<TabId, NavItem>> {
   if (band === 'k-2')
     return {
       today: TABS.today,
+      labs: TABS.labs,
       paths: { ...TABS.paths, label: 'Try' },
       strengths: { ...TABS.strengths, label: 'Me' },
     }
   return band === '3-5' ? { ...TABS, paths: { ...TABS.paths, label: 'Try-outs' } } : TABS
 }
 
-const WITH_FOOTER: Route['name'][] = ['home', 'plan', 'course', 'strengths', 'pathway', 'settings']
+const WITH_FOOTER: Route['name'][] = ['home', 'plan', 'course', 'labs', 'strengths', 'pathway', 'settings']
 const footer = () =>
   el(
     'footer',

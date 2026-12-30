@@ -36,10 +36,12 @@ export class Proofs {
     const changed = changedBy(deed, from).map((id) => checks.material(id))
     for (const step of steps) {
       if (!step.until) continue
-      if (step.until.some((id) => changed.includes(id))) this.#lapsed.add(step.id)
+      const shows = (one: Step) => checks.matches(one, deed) && checks.passes(one, readings, deed.target)
+      // An earlier proof that is shown anew ends this one, such as a zero before the last test of the meter.
+      const isShownAnew = (id: string) => steps.some((one) => one !== step && one.id === id && shows(one))
+      if (step.until.some((id) => changed.includes(id) || isShownAnew(id))) this.#lapsed.add(step.id)
       // Showing it once more makes it count again.
-      if (checks.matches(step, deed) && checks.passes(step, readings, deed.target))
-        this.#lapsed.delete(step.id)
+      if (shows(step)) this.#lapsed.delete(step.id)
     }
   }
 }

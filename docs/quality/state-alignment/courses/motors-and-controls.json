@@ -1,33 +1,33 @@
 {
   "course": "motors-and-controls",
-  "fingerprint": "3a97888f2d2cc52d",
+  "fingerprint": "c6dcf8fbf1e525bd",
   "guide": "2026-12-28",
   "reviewers": [
     {
       "role": "subject",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "role": "teacher",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "role": "standards",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "role": "tests",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     }
   ],
   "ratings": [
     {
       "question": "S1",
-      "rating": 1,
+      "rating": 3,
       "evidence": [
         {
           "place": "labs/it-does-not-hold#dial",
@@ -47,10 +47,14 @@
         },
         {
           "place": "labs/it-does-not-hold#not-tried-1",
-          "note": "Played again at independent: lock, press start (nothing moves), test, open. The work is stopped with “without trying the start button”, which is untrue. Pressing start again does not help; only a close look at the conveyor does."
+          "note": "Corrected and played in code: after lock, a press on start and the meter tests, wires and dial can be set in either order without a stop. Without the press, both are stopped with a true reason. The goal now names every step of the lockout."
+        },
+        {
+          "place": "assessments/motor-check#not-tried-1",
+          "note": "Corrected: the press on start is what counts. The right way gives 20 of 20 without a danger, and leaving the press out is still a critical danger."
         }
       ],
-      "improve": "Let the stop “not tried” ask for the press of the start button, not for the close look after it, in the lab and in the test."
+      "improve": "Nothing important."
     },
     {
       "question": "S2",
@@ -133,7 +137,7 @@
     },
     {
       "question": "T3",
-      "rating": 2,
+      "rating": 3,
       "evidence": [
         {
           "place": "lessons/where-does-it-stop#case-stop",
@@ -145,18 +149,22 @@
         },
         {
           "place": "labs/it-does-not-hold#not-tried-1",
-          "note": "In the lab without hints, the alarm says that the start button was not tried, although it was. This confuses the careful learner."
+          "note": "Now true. Played: the alarm comes only when the start button was really not tried. At the wires and at the dial, the careful learner goes on."
+        },
+        {
+          "place": "labs/it-does-not-hold#wires",
+          "note": "Played with the contact across Stop: the learner reads what would go wrong, and which question to ask. Every wrong option and typed answer of the lessons has a reply of its own, too."
         }
       ],
-      "improve": "Let the alarm depend on the press of the start button, not on the look after it."
+      "improve": "When the wires are left loose after their step, name them, and not only “It does not run yet”."
     },
     {
       "question": "T4",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "labs/it-does-not-hold#not-tried-1",
-          "note": "Without hints, a learner who locks, presses start, tests and opens the panel is still stopped at the wire, with a reason that is not true."
+          "note": "Now right. Played at independent: lock, start button, three meter tests, last look and open panel lead to the wires without a false alarm. The job card names them all."
         },
         {
           "place": "labs/it-does-not-hold#dial",
@@ -164,10 +172,14 @@
         },
         {
           "place": "labs/it-does-not-hold#wires",
-          "note": "Lock, test and repair are strong: work without a lock, without a test or after a new switch-on is refused."
+          "note": "Lock, test and repair are strong: work without a lock, without a try, without a test or after a new switch-on is refused."
+        },
+        {
+          "place": "labs/it-does-not-hold",
+          "note": "What keeps this from a 3: the job card says where the contact belongs and gives the number for the dial, so the learner does not work out either."
         }
       ],
-      "improve": "Let the press of the start button count, or ask for the look in the job card."
+      "improve": "Take “across the start button” out of the job card, and let the learner find it on the ladder."
     },
     {
       "question": "T5",
@@ -277,7 +289,7 @@
         },
         {
           "place": "assessments/motor-check#check-contact-task",
-          "note": "Played in code: without glasses, lock, try or meter test, the bad part cannot be changed, and the final is not passed. A lock taken off before the work, power switched on again, or a test before the lock end the same way."
+          "note": "Played in code: without glasses, lock, a press on the start button or the meter test, the bad part cannot be changed, and the final is not passed. The press itself is the proof now, and no extra look is asked for."
         }
       ],
       "improve": "Raise the floor for starters and sensors to 0.4, so that the small task alone is not enough."
@@ -398,7 +410,7 @@
       "code": "RST.11-12.3",
       "coverage": "part",
       "where": ["labs/it-does-not-hold", "assessments/motor-check#check-contact-task"],
-      "note": "A long technical procedure with tests is followed in order. How to read such a text is not taught."
+      "note": "Lockout, repair and proof are followed in a fixed order with measurements. The goal of the lab and of the task now names the order of the lockout, so a learner can follow it from the text. How to read such a text is not taught."
     }
   ],
   "tests": [
@@ -443,27 +455,6 @@
   ],
   "mistakes": [
     {
-      "role": "subject",
-      "place": "labs/it-does-not-hold#not-tried-1",
-      "what": "A right order of work is stopped with an untrue message. The close look that is wanted is not named in the goal or the message.",
-      "evidence": "Played at independent: lock, press start, meter tests, open, then the wires, the dial or the contactor: stopped as not tried. After start is pressed again, the same stop. After a close look the stop is gone.",
-      "serious": "fix first"
-    },
-    {
-      "role": "subject",
-      "place": "assessments/motor-check#not-tried-1",
-      "what": "The same stop is a critical danger in the test, so a learner who did try the start button does not pass.",
-      "evidence": "Played: start pressed and all meter tests done, no close look before the part is changed: critical danger not-tried-1. With a close look anywhere before that, no danger. The goal does say “Look if it is safe to work”.",
-      "serious": "fix first"
-    },
-    {
-      "role": "teacher",
-      "place": "labs/it-does-not-hold#not-tried-1",
-      "what": "Without hints, the lab stops a learner who did press the start button, and says that it was not tried. It means a close look at the conveyor, which the job card does not ask for.",
-      "evidence": "Played in code, independent: glasses, start, model, power off, lock, start button (“Nothing moves”), meter on prover, conveyor and prover, panel open, holding contact across start. The alarm not-tried-1 came. Pressing start again did not help, only a close look did. The dial gives the same alarm (not-tried-2).",
-      "serious": "fix first"
-    },
-    {
       "role": "tests",
       "place": "assessments/motor-check#check-starter-task",
       "what": "The floor for starters and sensors is reached with the small task alone, so a learner can pass with all 6 questions on it wrong.",
@@ -478,5 +469,5 @@
       "ended": "The subject expert played it, saw the same, and changed S1 from 3 to 1."
     }
   ],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1294"]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1405"]
 }

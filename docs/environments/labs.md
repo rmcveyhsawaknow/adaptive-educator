@@ -457,6 +457,23 @@ It is for `measure`, `inspect` and `use` steps, and it needs at least one of the
 
 What ends a proof is a deed on one of the things: it is set, switched, used on, marked, put on something or taken off it. Connecting something to it counts, and so does taking that off. Looking at it, measuring it, or laying a lock on it does not. Switching off, on and off again ends it, although all looks the same.
 
+`until` can also name an earlier step that has `until` itself. When the learner shows that one anew, this one ends. So the last test of a meter counts only for the zero before it. After a new zero, the learner has to test the meter again:
+
+```json
+{
+  "id": "meter-still-works",
+  "instruction": "Measure the proving unit once more, to show that the meter still works.",
+  "action": "measure",
+  "target": "prover",
+  "with": "meter",
+  "check": { "type": "equals", "property": "voltage", "value": 240 },
+  "until": ["prove-dead"],
+  "stays": true
+}
+```
+
+A second zero ends it even when nothing was changed in between. Switching the breaker on does not end it. So let the hazard before the work name the zero, and not only the test of the meter.
+
 A step of the lab may end the proof, such as switching on to test the lamp. Nothing opens then, as long as the proof has no `stays`. When work that needs the proof comes after such a step, let the learner show it again before that work, with a step that has the same check. `npm run content:check` tells you.
 
 ## What must be true first
@@ -493,6 +510,7 @@ A dangerous action is stopped before it happens. The learner reads the `teaching
 - A `step` that turns a switch counts while the switch is as the step left it. When its `check` names something that is no switch or setting of the target, only that counts. So a hazard can ask for a press on the start button of a locked machine: `switch-on` with `tried` as `true`. Taking the lock off ends it.
 - `require-before` never stops a deed that does the `step` itself. When `step` and `before` have the same `action`, `target` and `with`, such as two measurements of one board, it therefore stops nothing. Give them different targets. It also stops an earlier step that looks the same as `before`.
 - `require-before` looks at the control, and not at its value. So a hazard before "open the ground switch" also stops the learner who closes that switch earlier. Add `"exact": true` to stop only a value that meets the `check` of the step in `before`: `{ "type": "require-before", "step": "people", "before": "unground", "exact": true }`. It is for a `set` step with a check. Leave it out where no change of that control is safe, because with it any other value passes without a word. A number moves one notch at a time. A learner who passes the value on the way to another one is stopped too, and one who stays short of it hears nothing. So use it for switches and choices, and for a number only when no earlier step moves that number past the value.
+- `require-before` stops the work of the step in `before`, and not taking it apart again, unless the `step` has `until`. Add `"apart": true` when that is as dangerous: `{ "type": "require-before", "step": "locked", "before": "feed", "apart": true }` also stops the learner who takes the wire off with no lock on the breaker, or the filter out while the fan runs. It is for a `before` that puts something on another thing. In the steps of the lab, too, the lock has to stay until the wire is off. A lock keeps its `"stays": true` for the end.
 - `limit` also notices a value that rises later, such as a temperature. A machine that starts above the limit sets off nothing until it is turned up.
 - The workshop and the science lab have safety rules of their own, such as gloves for hot glass. A hazard in the lab file is told first. Add one when the lab teaches that point.
 

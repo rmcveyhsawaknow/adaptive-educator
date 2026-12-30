@@ -4,11 +4,11 @@ Written on 2026-12-30 for the 50 states and Washington, D.C. ([#356](https://git
 
 ## In short
 
-- **Evaluated:** 198 courses, each by four separate reviewers: a subject expert, a teacher, a reviewer of standards and a test specialist. 196 of them are published.
-- **Mistakes:** 4 courses have a mistake that stops a release, and must not be published before it is fixed. In 22 at least one statement, answer or lab is still wrong. Most of these are labs that do not notice a late change.
-- **Checks:** In 194 courses nobody can pass the final check with every question on one skill wrong. In 4 it is still possible.
-- **Standards:** Of 1628 standards and parts that the courses name, 672 are taught, practiced and tested in full. Most others lack one of the three, mostly the practice or the test of making something, such as a text, a drawing or a graph.
-- **States:** In the middle state the published courses cover 30 percent of the codes for Math in full and 51 percent in part, 17 percent of the codes for English in full and 42 percent in part, 32 percent of the codes for Science in full and 50 percent in part, 3 percent of the codes for Social studies in full and 33 percent in part. A code that is covered in part still needs other teaching.
+- **Evaluated:** 203 courses, each by four separate reviewers: a subject expert, a teacher, a reviewer of standards and a test specialist. 199 of them are published.
+- **Mistakes:** 2 courses have a mistake that stops a release, and must not be published before it is fixed. In 9 at least one statement, answer or lab is still wrong. Most of these are labs that do not notice a late change.
+- **Checks:** In 199 courses nobody can pass the final check with every question on one skill wrong. In 4 it is still possible.
+- **Standards:** Of 1653 standards and parts that the courses name, 685 are taught, practiced and tested in full. Most others lack one of the three, mostly the practice or the test of making something, such as a text, a drawing or a graph.
+- **States:** In the middle state the published courses cover 31 percent of the codes for Math in full and 51 percent in part, 16 percent of the codes for English in full and 41 percent in part, 33 percent of the codes for Science in full and 50 percent in part, 3 percent of the codes for Social studies in full and 33 percent in part. A code that is covered in part still needs other teaching.
 - **No course teaches everything.** A school or a family should use the app next to a full curriculum and not in place of it.
 
 ## What states ask for
@@ -24,130 +24,130 @@ Washington, D.C. counts as a state here.
 | Group                             | Courses | Published | A mistake stops release | Something is wrong | Check with a gap | Codes in full |
 | --------------------------------- | ------- | --------- | ----------------------- | ------------------ | ---------------- | ------------- |
 | [Kindergarten to grade 2](k-2.md) | 26      | 24        | 0                       | 2                  | 3                | 86 of 241     |
-| [Grades 3 to 5](3-5.md)           | 44      | 44        | 1                       | 4                  | 1                | 174 of 472    |
-| [Grades 6 to 8](6-8.md)           | 52      | 52        | 0                       | 1                  | 0                | 237 of 494    |
-| [Grades 9 to 12](9-12.md)         | 45      | 45        | 0                       | 1                  | 0                | 165 of 378    |
-| [Trades](trades.md)               | 31      | 31        | 3                       | 14                 | 0                | 10 of 43      |
+| [Grades 3 to 5](3-5.md)           | 44      | 44        | 0                       | 2                  | 1                | 174 of 472    |
+| [Grades 6 to 8](6-8.md)           | 52      | 52        | 0                       | 0                  | 0                | 238 of 494    |
+| [Grades 9 to 12](9-12.md)         | 50      | 50        | 0                       | 1                  | 0                | 177 of 403    |
+| [Trades](trades.md)               | 31      | 29        | 2                       | 4                  | 0                | 10 of 43      |
 
 The pages of the groups say what was found and which issues hold the work. For the trades, most states have no academic test, so 41 career programs of four states were compared instead.
 
-These courses were changed after their result, so they are not counted for any state: `sky-and-weather`, `what-is-it-made-of`.
+These courses were changed after their result, so they are not counted for any state: `cut-and-choose-metals`, `read-history-read-science`, `shape-metal`, `sky-and-weather`, `what-is-it-made-of`, `words-that-shaped-a-nation`.
 
 ## Every state
 
 The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. All grades together. **Do not rank states by these numbers.** States cut their standards into pieces of different size, and some list every elective.
 
-### With all 201 evaluated courses
+### With all 197 evaluated courses
 
 | State                                | Math              | English           | Science          | Social studies   |
 | ------------------------------------ | ----------------- | ----------------- | ---------------- | ---------------- |
-| [Alabama](states/al.md)              | 106 + 438 of 928  | 45 + 305 of 944   | 40 + 142 of 398  | 9 + 150 of 1009  |
-| [Alaska](states/ak.md)               | 180 + 296 of 545  | 191 + 436 of 987  | 81 + 116 of 208  | 83 + 173 of 991  |
-| [Arizona](states/az.md)              | 186 + 298 of 612  | 186 + 404 of 959  | Not compared     | 65 + 173 of 427  |
-| [Arkansas](states/ar.md)             | 84 + 286 of 554   | 125 + 349 of 1037 | 144 + 180 of 406 | 35 + 175 of 655  |
-| [California](states/ca.md)           | 214 + 261 of 558  | 225 + 427 of 1024 | 93 + 105 of 208  | 6 + 91 of 489    |
-| [Colorado](states/co.md)             | 212 + 264 of 510  | 192 + 419 of 1187 | 98 + 112 of 380  | 5 + 72 of 90     |
-| [Connecticut](states/ct.md)          | 214 + 261 of 509  | 236 + 413 of 987  | 93 + 105 of 208  | 85 + 245 of 511  |
-| [Delaware](states/de.md)             | 214 + 261 of 509  | 236 + 413 of 987  | 93 + 105 of 208  | 3 + 53 of 66     |
-| [District of Columbia](states/dc.md) | 214 + 261 of 589  | 236 + 413 of 987  | 93 + 105 of 208  | 14 + 202 of 798  |
-| [Florida](states/fl.md)              | 29 + 314 of 635   | 24 + 178 of 325   | 14 + 127 of 498  | 20 + 181 of 1432 |
-| [Georgia](states/ga.md)              | 77 + 361 of 1367  | 40 + 361 of 2120  | 18 + 127 of 598  | 8 + 104 of 1041  |
-| [Hawaii](states/hi.md)               | 214 + 261 of 509  | 235 + 450 of 1178 | 93 + 105 of 208  | 22 + 131 of 289  |
-| [Idaho](states/id.md)                | 194 + 297 of 654  | 78 + 285 of 648   | 64 + 117 of 198  | 11 + 89 of 275   |
-| [Illinois](states/il.md)             | 214 + 261 of 509  | 236 + 413 of 987  | 93 + 105 of 754  | 40 + 135 of 265  |
-| [Indiana](states/in.md)              | 47 + 251 of 522   | 26 + 202 of 320   | 91 + 103 of 337  | 24 + 193 of 1065 |
-| [Iowa](states/ia.md)                 | 213 + 282 of 612  | 204 + 422 of 1030 | 90 + 124 of 228  | 14 + 168 of 489  |
-| [Kansas](states/ks.md)               | 183 + 280 of 527  | 201 + 478 of 1062 | 93 + 105 of 208  | 2 + 40 of 320    |
-| [Kentucky](states/ky.md)             | 179 + 342 of 722  | 102 + 405 of 847  | 90 + 108 of 208  | 27 + 198 of 454  |
-| [Louisiana](states/la.md)            | 207 + 259 of 501  | 221 + 424 of 987  | 76 + 112 of 208  | 18 + 126 of 268  |
-| [Maine](states/me.md)                | 211 + 266 of 515  | 100 + 268 of 500  | 93 + 105 of 208  | 0 + 4 of 4       |
-| [Maryland](states/md.md)             | 127 + 314 of 661  | 237 + 449 of 3912 | 93 + 105 of 755  | 15 + 176 of 737  |
-| [Massachusetts](states/ma.md)        | 324 + 516 of 1001 | 183 + 441 of 1044 | 47 + 118 of 238  | 13 + 215 of 962  |
-| [Michigan](states/mi.md)             | 214 + 261 of 509  | 236 + 413 of 987  | 87 + 112 of 215  | 20 + 168 of 536  |
-| [Minnesota](states/mn.md)            | 40 + 212 of 373   | 27 + 256 of 812   | 38 + 130 of 213  | 7 + 166 of 398   |
-| [Mississippi](states/ms.md)          | 190 + 286 of 682  | 230 + 442 of 1316 | 30 + 154 of 896  | 14 + 145 of 1169 |
-| [Missouri](states/mo.md)             | 64 + 393 of 567   | 61 + 342 of 1033  | 55 + 130 of 214  | 25 + 179 of 645  |
-| [Montana](states/mt.md)              | 93 + 270 of 445   | 206 + 443 of 988  | 56 + 121 of 185  | 20 + 94 of 174   |
-| [Nebraska](states/ne.md)             | 78 + 220 of 500   | 74 + 338 of 851   | 86 + 141 of 402  | 27 + 187 of 542  |
-| [Nevada](states/nv.md)               | 214 + 261 of 509  | 236 + 413 of 987  | 93 + 105 of 208  | 21 + 201 of 425  |
-| [New Hampshire](states/nh.md)        | 214 + 261 of 509  | 236 + 413 of 987  | 93 + 105 of 208  | 5 + 95 of 265    |
-| [New Jersey](states/nj.md)           | 211 + 264 of 528  | 99 + 441 of 886   | 93 + 105 of 208  | 14 + 182 of 529  |
-| [New Mexico](states/nm.md)           | 214 + 261 of 509  | 236 + 413 of 1063 | 93 + 105 of 213  | 42 + 231 of 789  |
-| [New York](states/ny.md)             | 187 + 299 of 556  | 82 + 329 of 677   | 93 + 104 of 221  | 20 + 135 of 571  |
-| [North Carolina](states/nc.md)       | 111 + 434 of 956  | 150 + 366 of 728  | 20 + 131 of 386  | 13 + 133 of 401  |
-| [North Dakota](states/nd.md)         | 78 + 268 of 447   | 34 + 269 of 637   | 70 + 122 of 202  | Not compared     |
-| [Ohio](states/oh.md)                 | 197 + 285 of 577  | 189 + 445 of 929  | 5 + 85 of 189    | 13 + 83 of 164   |
-| [Oklahoma](states/ok.md)             | 15 + 174 of 357   | 31 + 287 of 729   | 77 + 155 of 501  | 9 + 128 of 516   |
-| [Oregon](states/or.md)               | 73 + 199 of 284   | 193 + 470 of 1022 | 85 + 116 of 220  | 8 + 135 of 331   |
-| [Pennsylvania](states/pa.md)         | 6 + 142 of 151    | 62 + 309 of 602   | 81 + 117 of 427  | 26 + 193 of 1125 |
-| [Rhode Island](states/ri.md)         | 211 + 265 of 529  | 185 + 432 of 1059 | 93 + 105 of 208  | 0 + 104 of 327   |
-| [South Carolina](states/sc.md)       | 33 + 250 of 604   | 59 + 410 of 1382  | 70 + 137 of 808  | 3 + 153 of 367   |
-| [South Dakota](states/sd.md)         | 208 + 275 of 580  | 141 + 477 of 1263 | 64 + 130 of 204  | 5 + 170 of 1369  |
-| [Tennessee](states/tn.md)            | 169 + 387 of 666  | 117 + 428 of 914  | 35 + 158 of 613  | 7 + 136 of 1030  |
-| [Texas](states/tx.md)                | 46 + 350 of 1081  | 51 + 302 of 1689  | 11 + 176 of 1096 | 35 + 201 of 1373 |
-| [Utah](states/ut.md)                 | 207 + 301 of 679  | 16 + 244 of 456   | 48 + 134 of 378  | 8 + 83 of 151    |
-| [Vermont](states/vt.md)              | 214 + 261 of 509  | 236 + 413 of 987  | 93 + 105 of 208  | 127 + 134 of 300 |
-| [Virginia](states/va.md)             | 40 + 379 of 1654  | 52 + 338 of 1082  | 22 + 130 of 716  | 11 + 208 of 867  |
-| [Washington](states/wa.md)           | 214 + 261 of 509  | 236 + 413 of 987  | 93 + 105 of 208  | 70 + 172 of 539  |
-| [West Virginia](states/wv.md)        | 164 + 283 of 724  | 185 + 573 of 1281 | 64 + 146 of 365  | 5 + 166 of 482   |
-| [Wisconsin](states/wi.md)            | 136 + 224 of 384  | 70 + 300 of 668   | 0 + 105 of 493   | 16 + 159 of 254  |
-| [Wyoming](states/wy.md)              | 82 + 194 of 358   | 236 + 413 of 987  | 29 + 54 of 87    | 2 + 78 of 125    |
+| [Alabama](states/al.md)              | 106 + 438 of 928  | 45 + 302 of 944   | 40 + 142 of 398  | 9 + 150 of 1009  |
+| [Alaska](states/ak.md)               | 180 + 296 of 545  | 174 + 426 of 987  | 82 + 115 of 208  | 83 + 173 of 991  |
+| [Arizona](states/az.md)              | 186 + 298 of 612  | 183 + 399 of 959  | Not compared     | 65 + 173 of 427  |
+| [Arkansas](states/ar.md)             | 84 + 286 of 554   | 117 + 345 of 1037 | 146 + 178 of 406 | 35 + 175 of 655  |
+| [California](states/ca.md)           | 215 + 260 of 558  | 203 + 420 of 1024 | 94 + 104 of 208  | 6 + 91 of 489    |
+| [Colorado](states/co.md)             | 213 + 263 of 510  | 187 + 416 of 1187 | 99 + 111 of 380  | 5 + 72 of 90     |
+| [Connecticut](states/ct.md)          | 215 + 260 of 509  | 214 + 406 of 987  | 94 + 104 of 208  | 85 + 245 of 511  |
+| [Delaware](states/de.md)             | 215 + 260 of 509  | 214 + 406 of 987  | 94 + 104 of 208  | 3 + 53 of 66     |
+| [District of Columbia](states/dc.md) | 215 + 260 of 589  | 214 + 406 of 987  | 94 + 104 of 208  | 14 + 202 of 798  |
+| [Florida](states/fl.md)              | 29 + 314 of 635   | 21 + 177 of 325   | 14 + 127 of 498  | 20 + 181 of 1432 |
+| [Georgia](states/ga.md)              | 78 + 360 of 1367  | 38 + 349 of 2120  | 18 + 127 of 598  | 8 + 104 of 1041  |
+| [Hawaii](states/hi.md)               | 215 + 260 of 509  | 232 + 444 of 1178 | 94 + 104 of 208  | 22 + 131 of 289  |
+| [Idaho](states/id.md)                | 195 + 296 of 654  | 76 + 280 of 648   | 65 + 116 of 198  | 11 + 89 of 275   |
+| [Illinois](states/il.md)             | 215 + 260 of 509  | 214 + 406 of 987  | 94 + 104 of 754  | 40 + 135 of 265  |
+| [Indiana](states/in.md)              | 48 + 250 of 522   | 26 + 198 of 320   | 92 + 102 of 337  | 24 + 193 of 1065 |
+| [Iowa](states/ia.md)                 | 214 + 281 of 612  | 184 + 414 of 1030 | 91 + 123 of 228  | 14 + 168 of 489  |
+| [Kansas](states/ks.md)               | 184 + 279 of 527  | 196 + 473 of 1062 | 94 + 104 of 208  | 2 + 40 of 320    |
+| [Kentucky](states/ky.md)             | 180 + 341 of 722  | 100 + 397 of 847  | 91 + 107 of 208  | 27 + 198 of 454  |
+| [Louisiana](states/la.md)            | 208 + 258 of 501  | 201 + 416 of 987  | 77 + 111 of 208  | 18 + 126 of 268  |
+| [Maine](states/me.md)                | 212 + 265 of 515  | 99 + 267 of 500   | 94 + 104 of 208  | 0 + 4 of 4       |
+| [Maryland](states/md.md)             | 128 + 313 of 661  | 232 + 442 of 3912 | 94 + 104 of 755  | 15 + 176 of 737  |
+| [Massachusetts](states/ma.md)        | 325 + 515 of 1001 | 164 + 435 of 1044 | 47 + 118 of 238  | 13 + 215 of 962  |
+| [Michigan](states/mi.md)             | 215 + 260 of 509  | 214 + 406 of 987  | 88 + 111 of 215  | 20 + 168 of 536  |
+| [Minnesota](states/mn.md)            | 40 + 212 of 373   | 26 + 249 of 812   | 39 + 129 of 213  | 7 + 166 of 398   |
+| [Mississippi](states/ms.md)          | 191 + 285 of 682  | 207 + 427 of 1316 | 30 + 154 of 896  | 14 + 145 of 1169 |
+| [Missouri](states/mo.md)             | 64 + 393 of 567   | 61 + 336 of 1033  | 55 + 130 of 214  | 25 + 179 of 645  |
+| [Montana](states/mt.md)              | 94 + 269 of 445   | 191 + 432 of 988  | 57 + 120 of 185  | 20 + 94 of 174   |
+| [Nebraska](states/ne.md)             | 79 + 219 of 500   | 70 + 335 of 851   | 88 + 139 of 402  | 27 + 187 of 542  |
+| [Nevada](states/nv.md)               | 215 + 260 of 509  | 214 + 406 of 987  | 94 + 104 of 208  | 21 + 201 of 425  |
+| [New Hampshire](states/nh.md)        | 215 + 260 of 509  | 214 + 406 of 987  | 94 + 104 of 208  | 5 + 95 of 265    |
+| [New Jersey](states/nj.md)           | 212 + 263 of 528  | 96 + 437 of 886   | 94 + 104 of 208  | 14 + 182 of 529  |
+| [New Mexico](states/nm.md)           | 215 + 260 of 509  | 214 + 406 of 1063 | 94 + 104 of 213  | 42 + 231 of 789  |
+| [New York](states/ny.md)             | 188 + 298 of 556  | 74 + 336 of 677   | 94 + 103 of 221  | 20 + 135 of 571  |
+| [North Carolina](states/nc.md)       | 112 + 433 of 956  | 144 + 361 of 728  | 20 + 131 of 386  | 13 + 133 of 401  |
+| [North Dakota](states/nd.md)         | 78 + 268 of 447   | 33 + 268 of 637   | 71 + 121 of 202  | Not compared     |
+| [Ohio](states/oh.md)                 | 198 + 284 of 577  | 179 + 439 of 929  | 5 + 85 of 189    | 13 + 83 of 164   |
+| [Oklahoma](states/ok.md)             | 15 + 174 of 357   | 29 + 282 of 729   | 78 + 154 of 501  | 9 + 128 of 516   |
+| [Oregon](states/or.md)               | 74 + 198 of 284   | 180 + 458 of 1022 | 85 + 116 of 220  | 8 + 135 of 331   |
+| [Pennsylvania](states/pa.md)         | 6 + 142 of 151    | 58 + 305 of 602   | 82 + 116 of 427  | 26 + 193 of 1125 |
+| [Rhode Island](states/ri.md)         | 212 + 264 of 529  | 164 + 426 of 1059 | 94 + 104 of 208  | 0 + 104 of 327   |
+| [South Carolina](states/sc.md)       | 33 + 250 of 604   | 50 + 408 of 1382  | 71 + 136 of 808  | 3 + 153 of 367   |
+| [South Dakota](states/sd.md)         | 209 + 274 of 580  | 124 + 467 of 1263 | 64 + 130 of 204  | 5 + 170 of 1369  |
+| [Tennessee](states/tn.md)            | 170 + 386 of 666  | 113 + 423 of 914  | 35 + 158 of 613  | 7 + 136 of 1030  |
+| [Texas](states/tx.md)                | 46 + 350 of 1081  | 45 + 295 of 1689  | 11 + 176 of 1096 | 35 + 201 of 1373 |
+| [Utah](states/ut.md)                 | 208 + 300 of 679  | 16 + 243 of 456   | 48 + 134 of 378  | 8 + 83 of 151    |
+| [Vermont](states/vt.md)              | 215 + 260 of 509  | 214 + 406 of 987  | 94 + 104 of 208  | 127 + 134 of 300 |
+| [Virginia](states/va.md)             | 40 + 379 of 1654  | 50 + 326 of 1082  | 22 + 130 of 716  | 11 + 208 of 867  |
+| [Washington](states/wa.md)           | 215 + 260 of 509  | 214 + 406 of 987  | 94 + 104 of 208  | 70 + 172 of 539  |
+| [West Virginia](states/wv.md)        | 165 + 282 of 724  | 181 + 554 of 1281 | 65 + 145 of 365  | 5 + 166 of 482   |
+| [Wisconsin](states/wi.md)            | 137 + 223 of 384  | 68 + 301 of 668   | 0 + 109 of 493   | 16 + 159 of 254  |
+| [Wyoming](states/wy.md)              | 82 + 194 of 358   | 214 + 406 of 987  | 29 + 54 of 87    | 2 + 78 of 125    |
 
-### Today, with the 201 published courses
+### Today, with the 197 published courses
 
 | State                                | Math              | English           | Science          | Social studies   |
 | ------------------------------------ | ----------------- | ----------------- | ---------------- | ---------------- |
-| [Alabama](states/al.md)              | 106 + 438 of 928  | 45 + 305 of 944   | 40 + 142 of 398  | 9 + 150 of 1009  |
-| [Alaska](states/ak.md)               | 180 + 296 of 545  | 191 + 436 of 987  | 81 + 116 of 208  | 83 + 173 of 991  |
-| [Arizona](states/az.md)              | 186 + 298 of 612  | 186 + 404 of 959  | Not compared     | 65 + 173 of 427  |
-| [Arkansas](states/ar.md)             | 84 + 286 of 554   | 125 + 349 of 1037 | 144 + 180 of 406 | 35 + 175 of 655  |
-| [California](states/ca.md)           | 214 + 261 of 558  | 225 + 427 of 1024 | 93 + 105 of 208  | 6 + 91 of 489    |
-| [Colorado](states/co.md)             | 212 + 264 of 510  | 192 + 419 of 1187 | 98 + 112 of 380  | 5 + 72 of 90     |
-| [Connecticut](states/ct.md)          | 214 + 261 of 509  | 236 + 413 of 987  | 93 + 105 of 208  | 85 + 245 of 511  |
-| [Delaware](states/de.md)             | 214 + 261 of 509  | 236 + 413 of 987  | 93 + 105 of 208  | 3 + 53 of 66     |
-| [District of Columbia](states/dc.md) | 214 + 261 of 589  | 236 + 413 of 987  | 93 + 105 of 208  | 14 + 202 of 798  |
-| [Florida](states/fl.md)              | 29 + 314 of 635   | 24 + 178 of 325   | 14 + 127 of 498  | 20 + 181 of 1432 |
-| [Georgia](states/ga.md)              | 77 + 361 of 1367  | 40 + 361 of 2120  | 18 + 127 of 598  | 8 + 104 of 1041  |
-| [Hawaii](states/hi.md)               | 214 + 261 of 509  | 235 + 450 of 1178 | 93 + 105 of 208  | 22 + 131 of 289  |
-| [Idaho](states/id.md)                | 194 + 297 of 654  | 78 + 285 of 648   | 64 + 117 of 198  | 11 + 89 of 275   |
-| [Illinois](states/il.md)             | 214 + 261 of 509  | 236 + 413 of 987  | 93 + 105 of 754  | 40 + 135 of 265  |
-| [Indiana](states/in.md)              | 47 + 251 of 522   | 26 + 202 of 320   | 91 + 103 of 337  | 24 + 193 of 1065 |
-| [Iowa](states/ia.md)                 | 213 + 282 of 612  | 204 + 422 of 1030 | 90 + 124 of 228  | 14 + 168 of 489  |
-| [Kansas](states/ks.md)               | 183 + 280 of 527  | 201 + 478 of 1062 | 93 + 105 of 208  | 2 + 40 of 320    |
-| [Kentucky](states/ky.md)             | 179 + 342 of 722  | 102 + 405 of 847  | 90 + 108 of 208  | 27 + 198 of 454  |
-| [Louisiana](states/la.md)            | 207 + 259 of 501  | 221 + 424 of 987  | 76 + 112 of 208  | 18 + 126 of 268  |
-| [Maine](states/me.md)                | 211 + 266 of 515  | 100 + 268 of 500  | 93 + 105 of 208  | 0 + 4 of 4       |
-| [Maryland](states/md.md)             | 127 + 314 of 661  | 237 + 449 of 3912 | 93 + 105 of 755  | 15 + 176 of 737  |
-| [Massachusetts](states/ma.md)        | 324 + 516 of 1001 | 183 + 441 of 1044 | 47 + 118 of 238  | 13 + 215 of 962  |
-| [Michigan](states/mi.md)             | 214 + 261 of 509  | 236 + 413 of 987  | 87 + 112 of 215  | 20 + 168 of 536  |
-| [Minnesota](states/mn.md)            | 40 + 212 of 373   | 27 + 256 of 812   | 38 + 130 of 213  | 7 + 166 of 398   |
-| [Mississippi](states/ms.md)          | 190 + 286 of 682  | 230 + 442 of 1316 | 30 + 154 of 896  | 14 + 145 of 1169 |
-| [Missouri](states/mo.md)             | 64 + 393 of 567   | 61 + 342 of 1033  | 55 + 130 of 214  | 25 + 179 of 645  |
-| [Montana](states/mt.md)              | 93 + 270 of 445   | 206 + 443 of 988  | 56 + 121 of 185  | 20 + 94 of 174   |
-| [Nebraska](states/ne.md)             | 78 + 220 of 500   | 74 + 338 of 851   | 86 + 141 of 402  | 27 + 187 of 542  |
-| [Nevada](states/nv.md)               | 214 + 261 of 509  | 236 + 413 of 987  | 93 + 105 of 208  | 21 + 201 of 425  |
-| [New Hampshire](states/nh.md)        | 214 + 261 of 509  | 236 + 413 of 987  | 93 + 105 of 208  | 5 + 95 of 265    |
-| [New Jersey](states/nj.md)           | 211 + 264 of 528  | 99 + 441 of 886   | 93 + 105 of 208  | 14 + 182 of 529  |
-| [New Mexico](states/nm.md)           | 214 + 261 of 509  | 236 + 413 of 1063 | 93 + 105 of 213  | 42 + 231 of 789  |
-| [New York](states/ny.md)             | 187 + 299 of 556  | 82 + 329 of 677   | 93 + 104 of 221  | 20 + 135 of 571  |
-| [North Carolina](states/nc.md)       | 111 + 434 of 956  | 150 + 366 of 728  | 20 + 131 of 386  | 13 + 133 of 401  |
-| [North Dakota](states/nd.md)         | 78 + 268 of 447   | 34 + 269 of 637   | 70 + 122 of 202  | Not compared     |
-| [Ohio](states/oh.md)                 | 197 + 285 of 577  | 189 + 445 of 929  | 5 + 85 of 189    | 13 + 83 of 164   |
-| [Oklahoma](states/ok.md)             | 15 + 174 of 357   | 31 + 287 of 729   | 77 + 155 of 501  | 9 + 128 of 516   |
-| [Oregon](states/or.md)               | 73 + 199 of 284   | 193 + 470 of 1022 | 85 + 116 of 220  | 8 + 135 of 331   |
-| [Pennsylvania](states/pa.md)         | 6 + 142 of 151    | 62 + 309 of 602   | 81 + 117 of 427  | 26 + 193 of 1125 |
-| [Rhode Island](states/ri.md)         | 211 + 265 of 529  | 185 + 432 of 1059 | 93 + 105 of 208  | 0 + 104 of 327   |
-| [South Carolina](states/sc.md)       | 33 + 250 of 604   | 59 + 410 of 1382  | 70 + 137 of 808  | 3 + 153 of 367   |
-| [South Dakota](states/sd.md)         | 208 + 275 of 580  | 141 + 477 of 1263 | 64 + 130 of 204  | 5 + 170 of 1369  |
-| [Tennessee](states/tn.md)            | 169 + 387 of 666  | 117 + 428 of 914  | 35 + 158 of 613  | 7 + 136 of 1030  |
-| [Texas](states/tx.md)                | 46 + 350 of 1081  | 51 + 302 of 1689  | 11 + 176 of 1096 | 35 + 201 of 1373 |
-| [Utah](states/ut.md)                 | 207 + 301 of 679  | 16 + 244 of 456   | 48 + 134 of 378  | 8 + 83 of 151    |
-| [Vermont](states/vt.md)              | 214 + 261 of 509  | 236 + 413 of 987  | 93 + 105 of 208  | 127 + 134 of 300 |
-| [Virginia](states/va.md)             | 40 + 379 of 1654  | 52 + 338 of 1082  | 22 + 130 of 716  | 11 + 208 of 867  |
-| [Washington](states/wa.md)           | 214 + 261 of 509  | 236 + 413 of 987  | 93 + 105 of 208  | 70 + 172 of 539  |
-| [West Virginia](states/wv.md)        | 164 + 283 of 724  | 185 + 573 of 1281 | 64 + 146 of 365  | 5 + 166 of 482   |
-| [Wisconsin](states/wi.md)            | 136 + 224 of 384  | 70 + 300 of 668   | 0 + 105 of 493   | 16 + 159 of 254  |
-| [Wyoming](states/wy.md)              | 82 + 194 of 358   | 236 + 413 of 987  | 29 + 54 of 87    | 2 + 78 of 125    |
+| [Alabama](states/al.md)              | 106 + 438 of 928  | 45 + 302 of 944   | 40 + 142 of 398  | 9 + 150 of 1009  |
+| [Alaska](states/ak.md)               | 180 + 296 of 545  | 174 + 426 of 987  | 82 + 115 of 208  | 83 + 173 of 991  |
+| [Arizona](states/az.md)              | 186 + 298 of 612  | 183 + 399 of 959  | Not compared     | 65 + 173 of 427  |
+| [Arkansas](states/ar.md)             | 84 + 286 of 554   | 117 + 345 of 1037 | 146 + 178 of 406 | 35 + 175 of 655  |
+| [California](states/ca.md)           | 215 + 260 of 558  | 203 + 420 of 1024 | 94 + 104 of 208  | 6 + 91 of 489    |
+| [Colorado](states/co.md)             | 213 + 263 of 510  | 187 + 416 of 1187 | 99 + 111 of 380  | 5 + 72 of 90     |
+| [Connecticut](states/ct.md)          | 215 + 260 of 509  | 214 + 406 of 987  | 94 + 104 of 208  | 85 + 245 of 511  |
+| [Delaware](states/de.md)             | 215 + 260 of 509  | 214 + 406 of 987  | 94 + 104 of 208  | 3 + 53 of 66     |
+| [District of Columbia](states/dc.md) | 215 + 260 of 589  | 214 + 406 of 987  | 94 + 104 of 208  | 14 + 202 of 798  |
+| [Florida](states/fl.md)              | 29 + 314 of 635   | 21 + 177 of 325   | 14 + 127 of 498  | 20 + 181 of 1432 |
+| [Georgia](states/ga.md)              | 78 + 360 of 1367  | 38 + 349 of 2120  | 18 + 127 of 598  | 8 + 104 of 1041  |
+| [Hawaii](states/hi.md)               | 215 + 260 of 509  | 232 + 444 of 1178 | 94 + 104 of 208  | 22 + 131 of 289  |
+| [Idaho](states/id.md)                | 195 + 296 of 654  | 76 + 280 of 648   | 65 + 116 of 198  | 11 + 89 of 275   |
+| [Illinois](states/il.md)             | 215 + 260 of 509  | 214 + 406 of 987  | 94 + 104 of 754  | 40 + 135 of 265  |
+| [Indiana](states/in.md)              | 48 + 250 of 522   | 26 + 198 of 320   | 92 + 102 of 337  | 24 + 193 of 1065 |
+| [Iowa](states/ia.md)                 | 214 + 281 of 612  | 184 + 414 of 1030 | 91 + 123 of 228  | 14 + 168 of 489  |
+| [Kansas](states/ks.md)               | 184 + 279 of 527  | 196 + 473 of 1062 | 94 + 104 of 208  | 2 + 40 of 320    |
+| [Kentucky](states/ky.md)             | 180 + 341 of 722  | 100 + 397 of 847  | 91 + 107 of 208  | 27 + 198 of 454  |
+| [Louisiana](states/la.md)            | 208 + 258 of 501  | 201 + 416 of 987  | 77 + 111 of 208  | 18 + 126 of 268  |
+| [Maine](states/me.md)                | 212 + 265 of 515  | 99 + 267 of 500   | 94 + 104 of 208  | 0 + 4 of 4       |
+| [Maryland](states/md.md)             | 128 + 313 of 661  | 232 + 442 of 3912 | 94 + 104 of 755  | 15 + 176 of 737  |
+| [Massachusetts](states/ma.md)        | 325 + 515 of 1001 | 164 + 435 of 1044 | 47 + 118 of 238  | 13 + 215 of 962  |
+| [Michigan](states/mi.md)             | 215 + 260 of 509  | 214 + 406 of 987  | 88 + 111 of 215  | 20 + 168 of 536  |
+| [Minnesota](states/mn.md)            | 40 + 212 of 373   | 26 + 249 of 812   | 39 + 129 of 213  | 7 + 166 of 398   |
+| [Mississippi](states/ms.md)          | 191 + 285 of 682  | 207 + 427 of 1316 | 30 + 154 of 896  | 14 + 145 of 1169 |
+| [Missouri](states/mo.md)             | 64 + 393 of 567   | 61 + 336 of 1033  | 55 + 130 of 214  | 25 + 179 of 645  |
+| [Montana](states/mt.md)              | 94 + 269 of 445   | 191 + 432 of 988  | 57 + 120 of 185  | 20 + 94 of 174   |
+| [Nebraska](states/ne.md)             | 79 + 219 of 500   | 70 + 335 of 851   | 88 + 139 of 402  | 27 + 187 of 542  |
+| [Nevada](states/nv.md)               | 215 + 260 of 509  | 214 + 406 of 987  | 94 + 104 of 208  | 21 + 201 of 425  |
+| [New Hampshire](states/nh.md)        | 215 + 260 of 509  | 214 + 406 of 987  | 94 + 104 of 208  | 5 + 95 of 265    |
+| [New Jersey](states/nj.md)           | 212 + 263 of 528  | 96 + 437 of 886   | 94 + 104 of 208  | 14 + 182 of 529  |
+| [New Mexico](states/nm.md)           | 215 + 260 of 509  | 214 + 406 of 1063 | 94 + 104 of 213  | 42 + 231 of 789  |
+| [New York](states/ny.md)             | 188 + 298 of 556  | 74 + 336 of 677   | 94 + 103 of 221  | 20 + 135 of 571  |
+| [North Carolina](states/nc.md)       | 112 + 433 of 956  | 144 + 361 of 728  | 20 + 131 of 386  | 13 + 133 of 401  |
+| [North Dakota](states/nd.md)         | 78 + 268 of 447   | 33 + 268 of 637   | 71 + 121 of 202  | Not compared     |
+| [Ohio](states/oh.md)                 | 198 + 284 of 577  | 179 + 439 of 929  | 5 + 85 of 189    | 13 + 83 of 164   |
+| [Oklahoma](states/ok.md)             | 15 + 174 of 357   | 29 + 282 of 729   | 78 + 154 of 501  | 9 + 128 of 516   |
+| [Oregon](states/or.md)               | 74 + 198 of 284   | 180 + 458 of 1022 | 85 + 116 of 220  | 8 + 135 of 331   |
+| [Pennsylvania](states/pa.md)         | 6 + 142 of 151    | 58 + 305 of 602   | 82 + 116 of 427  | 26 + 193 of 1125 |
+| [Rhode Island](states/ri.md)         | 212 + 264 of 529  | 164 + 426 of 1059 | 94 + 104 of 208  | 0 + 104 of 327   |
+| [South Carolina](states/sc.md)       | 33 + 250 of 604   | 50 + 408 of 1382  | 71 + 136 of 808  | 3 + 153 of 367   |
+| [South Dakota](states/sd.md)         | 209 + 274 of 580  | 124 + 467 of 1263 | 64 + 130 of 204  | 5 + 170 of 1369  |
+| [Tennessee](states/tn.md)            | 170 + 386 of 666  | 113 + 423 of 914  | 35 + 158 of 613  | 7 + 136 of 1030  |
+| [Texas](states/tx.md)                | 46 + 350 of 1081  | 45 + 295 of 1689  | 11 + 176 of 1096 | 35 + 201 of 1373 |
+| [Utah](states/ut.md)                 | 208 + 300 of 679  | 16 + 243 of 456   | 48 + 134 of 378  | 8 + 83 of 151    |
+| [Vermont](states/vt.md)              | 215 + 260 of 509  | 214 + 406 of 987  | 94 + 104 of 208  | 127 + 134 of 300 |
+| [Virginia](states/va.md)             | 40 + 379 of 1654  | 50 + 326 of 1082  | 22 + 130 of 716  | 11 + 208 of 867  |
+| [Washington](states/wa.md)           | 215 + 260 of 509  | 214 + 406 of 987  | 94 + 104 of 208  | 70 + 172 of 539  |
+| [West Virginia](states/wv.md)        | 165 + 282 of 724  | 181 + 554 of 1281 | 65 + 145 of 365  | 5 + 166 of 482   |
+| [Wisconsin](states/wi.md)            | 137 + 223 of 384  | 68 + 301 of 668   | 0 + 109 of 493   | 16 + 159 of 254  |
+| [Wyoming](states/wy.md)              | 82 + 194 of 358   | 214 + 406 of 987  | 29 + 54 of 87    | 2 + 78 of 125    |
 
 ## How it was done
 

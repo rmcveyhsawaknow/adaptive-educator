@@ -48,7 +48,7 @@ Setup has five steps: grade, nickname, goals, interests and space. Learners up t
 | Body text | 21 px | 18 px | 16 px | 16 px | 16 px |
 | Text per screen | One short sentence | Two or three short sentences | A short paragraph | A paragraph and a worked example | A paragraph, starting from a real task |
 | Typing | Never needed | Optional | Yes | Yes | Yes |
-| Main tabs | Today, Try, Me | Today, Courses, Strengths, Try-outs | Today, Courses, Strengths, Paths | Same as 6-8 | Same as 6-8 |
+| Main tabs | Today, Labs, Try, Me | Today, Courses, Labs, Strengths, Try-outs | Today, Courses, Labs, Strengths, Paths | Same as 6-8 | Same as 6-8 |
 | Strengths | Things done | Three areas, no numbers | Ranked with confidence | Ranked, with evidence | Ranked, next to baseline |
 | Pathways | Try-outs | Try-outs | Suggestions | Suggestions and next steps | Compare paths |
 
@@ -157,7 +157,15 @@ Route: `plan`. The home of a returning learner. It shows a small number of items
 
 ### 7. Course
 
-Route: `course`. Every course has the same three parts in the same order: lessons, lab, assessment. The page names the place where the course happens. Without a course id, this route lists every course.
+Route: `course`. Every course has the same three parts in the same order: lessons, lab, assessment. The page names the place where the course happens. Without a course id, this route lists every course (#1399):
+
+- Grades come first. The list starts at the learner's own grades, and at all grades for a guest or an adult.
+- Then it sorts by subject, by industry or by interest. Interests are the fields of study, in the same groups as on Fields and industries.
+- Groups are closed at first and say how many courses they hold, so a phone shows the choice and not hundreds of rows.
+- The search looks at titles, summaries, activities, subjects, fields and industries.
+- Coming back from a course finds the list as it was.
+
+On the page of one course:
 
 - Nothing is locked. Opening something early shows what is missing and lets the learner go on.
 - A learner who already knows the material can take the assessment first.
@@ -340,6 +348,17 @@ Route: `fields`, in the Paths tab. `#fields=<field>` and `#fields=industry.<indu
 
 The figures for civil engineers come from the [US Bureau of Labor Statistics](https://www.bls.gov/opub/ted/2026/force-mass-mechanisms-and-vectors-employment-projections-and-wages-in-engineering.htm), and the number of energy workers from the [International Energy Agency](https://www.iea.org/reports/world-energy-employment-2026/executive-summary), both read on 28 December 2026. Every other word, bar and count in the pictures is a sample.
 
+### 16. Labs
+
+Route: `labs`, a tab of its own in every band (#1400). It lets a learner go straight to hands-on work and find out what they like and do well.
+
+- **The order** is the way back to a lab that was hard, then "Labs for you", then all labs, sorted and searched like the courses.
+- **Labs for you** has three labs, each with its reason. A guest sees all labs and a link to set up.
+- **The way back** has up to three steps with reasons. It gets shorter as they are done, and then says that the learner is ready to try again. "Try the lab again" is there from the start, because nothing is locked.
+- **At the end of a lab** the result page shows labs to try next, or the way back. They stand below the buttons, because they arrive a moment later and must not move them. A status line tells screen readers. A lab opened from here leads back here.
+- **Kindergarten to grade 2** see their three labs and the groups of their own grades. "Show more" brings the switches and the search. The listen button reads the suggestions aloud.
+- **Words to keep:** "not there yet" and "a way to get there". Never "failed" or "weak".
+
 ### Wide screens
 
 From 900 px the panel moves beside the scene, in the same reading order. Main tabs move from the bottom to the top.
@@ -403,7 +422,7 @@ Each was made on the owner's standing instruction to proceed with the best choic
 
 ### 6. Main navigation
 
-1. **A bottom bar of four tabs, three for K-2.** It is always visible and easy to reach on a phone.
+1. **A bottom bar of four tabs, three for K-2.** It is always visible and easy to reach on a phone. Labs made it five and four, see [decision 22](#22-where-the-labs-live).
 2. A menu button. It leaves more room but hides the strengths and pathways that make this app different.
 3. A 3D hallway of doors. It is appealing, but slow, and hard to use by keyboard or in flat view. It could be added later as an extra.
 
@@ -500,6 +519,20 @@ This differs from the plan in #562, which lets the learner type a birth year. Qu
 1. **In the Paths tab, with a link at the top of Paths.** A path is the way to a job, and this page is the view over all of them. The bar keeps its four tabs.
 2. A fifth tab. It is easier to find, but five tabs are cramped on a small phone.
 3. In place of Paths. One page fewer, but it would lose the short list of suggestions that a learner sees first.
+
+### 22. Where the labs live
+
+The owner asked for a specific view of the labs (#1400).
+
+1. **A tab of their own.** Learners who would skip a course find hands-on work at once. Five short words fit on a phone of 360 px, which was tried in the app.
+2. A switch on Courses. The bar keeps four tabs, but kindergarten to grade 2 have no Courses tab, and others would have to know that it is there.
+3. A part of Today. It is seen first, but Today is a short plan and would turn into a long list.
+
+### 23. How long lists are sorted
+
+1. **Grade first, then subject, industry or interest, in closed groups, with a search.** Each choice is one tap, and the page stays short however many courses there are.
+2. One list with many filters at once. It is exact, but it is hard to use on a phone and easy to filter down to nothing.
+3. A page for each grade. It is simple, but industries and interests cross the grades.
 
 ## Notes for other teams
 

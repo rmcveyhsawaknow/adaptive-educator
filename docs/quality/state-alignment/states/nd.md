@@ -6,7 +6,7 @@ Department of education: [North Dakota Department of Public Instruction](https:/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 201 published courses. "With all courses" counts the 201 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 197 published courses. "With all courses" counts the 197 evaluated courses, drafts included, as if they were published.
 
 | Subject | Grades | Today           | With all courses |
 | ------- | ------ | --------------- | ---------------- |
@@ -17,11 +17,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | English | K-2    | 2 + 50 of 202   | 2 + 50 of 202    |
 | English | 3-5    | 9 + 108 of 211  | 9 + 108 of 211   |
 | English | 6-8    | 14 + 60 of 123  | 14 + 60 of 123   |
-| English | 9-12   | 9 + 51 of 101   | 9 + 51 of 101    |
+| English | 9-12   | 8 + 50 of 101   | 8 + 50 of 101    |
 | Science | K-2    | 5 + 21 of 33    | 5 + 21 of 33     |
 | Science | 3-5    | 15 + 27 of 42   | 15 + 27 of 42    |
 | Science | 6-8    | 24 + 34 of 58   | 24 + 34 of 58    |
-| Science | 9-12   | 26 + 40 of 69   | 26 + 40 of 69    |
+| Science | 9-12   | 27 + 39 of 69   | 27 + 39 of 69    |
 
 Not compared: Social studies, Arts, Computing and Career and technical education. No course was compared with a test of North Dakota itself.
 

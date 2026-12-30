@@ -9,6 +9,7 @@ export const screens: { [N in Route['name']]: () => Promise<ShowScreen<Extract<R
   settings: async () => (await import('./settings.ts')).settings,
   lesson: async () => (await import('./lesson.ts')).lesson,
   lab: async () => (await import('./lab.ts')).lab,
+  labs: async () => (await import('./labs.ts')).labs,
   example: async () => (await import('./example.ts')).example,
   onboarding: async () => (await import('./onboarding.ts')).onboarding,
   placement: async () => (await import('./placement.ts')).placement,

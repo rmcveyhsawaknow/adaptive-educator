@@ -6,22 +6,22 @@ Department of education: [Office of the State Superintendent of Education](https
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 201 published courses. "With all courses" counts the 201 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 197 published courses. "With all courses" counts the 197 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 25 + 51 of 101  | 25 + 51 of 101   |
 | Math           | 3-5    | 61 + 53 of 138  | 61 + 53 of 138   |
-| Math           | 6-8    | 76 + 50 of 150  | 76 + 50 of 150   |
+| Math           | 6-8    | 77 + 49 of 150  | 77 + 49 of 150   |
 | Math           | 9-12   | 52 + 107 of 200 | 52 + 107 of 200  |
 | English        | K-2    | 43 + 90 of 224  | 43 + 90 of 224   |
 | English        | 3-5    | 60 + 164 of 262 | 60 + 164 of 262  |
 | English        | 6-8    | 81 + 93 of 273  | 81 + 93 of 273   |
-| English        | 9-12   | 52 + 66 of 228  | 52 + 66 of 228   |
+| English        | 9-12   | 30 + 59 of 228  | 30 + 59 of 228   |
 | Science        | K-2    | 7 + 19 of 33    | 7 + 19 of 33     |
 | Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
 | Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
-| Science        | 9-12   | 32 + 36 of 71   | 32 + 36 of 71    |
+| Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
 | Social studies | K-2    | 10 + 34 of 94   | 10 + 34 of 94    |
 | Social studies | 3-5    | 0 + 40 of 151   | 0 + 40 of 151    |
 | Social studies | 6-8    | 4 + 65 of 215   | 4 + 65 of 215    |

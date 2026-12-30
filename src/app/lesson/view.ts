@@ -27,7 +27,9 @@ export interface LessonViewOptions {
     skills: readonly string[],
   ) => Promise<{ skill: string; title: string; href: string } | undefined>
   /** What to do after the lesson. Without it the only way on is `onExit`. */
-  nextUp?: { title: string; href: string }
+  nextUp?: { title: string; href: string } | false
+  /** The words on the button that calls `onExit`. */
+  exit?: string
   /** Points at things in the room beside the lesson. The words of each step stand on their own without it. */
   onCue?: (cues: readonly Cue[]) => void
   /** Shows the open step on the board of the room, or nothing after the last one. The page has the same words. */
@@ -89,6 +91,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
     onBoard,
     onProgress,
     onExit,
+    exit = 'Back to the course',
   } = options
   const { steps } = session.lesson
   const element = el('section', { class: 'lesson', 'aria-label': session.lesson.title })
@@ -459,7 +462,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
       title,
       ...markdown(session.lesson.summary),
       actions(
-        button('Back to the course', { kind: nextUp ? 'plain' : 'main', onPress: onExit }),
+        button(exit, { kind: nextUp ? 'plain' : 'main', onPress: onExit }),
         nextUp && el('a', { class: 'button main', href: nextUp.href }, `Next: ${nextUp.title}`),
       ),
     )

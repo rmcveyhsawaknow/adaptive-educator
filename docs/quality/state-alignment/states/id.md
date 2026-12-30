@@ -6,22 +6,22 @@ Department of education: [Idaho Department of Education](https://www.sde.idaho.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 201 published courses. "With all courses" counts the 201 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 197 published courses. "With all courses" counts the 197 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 23 + 56 of 112  | 23 + 56 of 112   |
 | Math           | 3-5    | 52 + 71 of 175  | 52 + 71 of 175   |
-| Math           | 6-8    | 69 + 56 of 153  | 69 + 56 of 153   |
+| Math           | 6-8    | 70 + 55 of 153  | 70 + 55 of 153   |
 | Math           | 9-12   | 50 + 114 of 214 | 50 + 114 of 214  |
 | English        | K-2    | 15 + 70 of 198  | 15 + 70 of 198   |
 | English        | 3-5    | 21 + 98 of 174  | 21 + 98 of 174   |
 | English        | 6-8    | 23 + 74 of 165  | 23 + 74 of 165   |
-| English        | 9-12   | 19 + 43 of 111  | 19 + 43 of 111   |
+| English        | 9-12   | 17 + 38 of 111  | 17 + 38 of 111   |
 | Science        | K-2    | 4 + 21 of 31    | 4 + 21 of 31     |
 | Science        | 3-5    | 17 + 22 of 42   | 17 + 22 of 42    |
 | Science        | 6-8    | 18 + 34 of 54   | 18 + 34 of 54    |
-| Science        | 9-12   | 25 + 40 of 71   | 25 + 40 of 71    |
+| Science        | 9-12   | 26 + 39 of 71   | 26 + 39 of 71    |
 | Social studies | K-2    | 11 + 18 of 70   | 11 + 18 of 70    |
 | Social studies | 3-5    | 0 + 41 of 122   | 0 + 41 of 122    |
 | Social studies | 9-12   | 0 + 30 of 83    | 0 + 30 of 83     |
