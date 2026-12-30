@@ -1,30 +1,30 @@
 # Idaho
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Idaho. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Idaho. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Idaho Department of Education](https://www.sde.idaho.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 133 published courses. "With all courses" counts the 133 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today          | With all courses |
 | -------------- | ------ | -------------- | ---------------- |
 | Math           | K-2    | 19 + 48 of 112 | 19 + 48 of 112   |
-| Math           | 3-5    | 52 + 70 of 175 | 52 + 71 of 175   |
-| Math           | 6-8    | 49 + 38 of 153 | 53 + 40 of 153   |
-| Math           | 9-12   | 23 + 78 of 214 | 43 + 117 of 214  |
+| Math           | 3-5    | 52 + 70 of 175 | 52 + 70 of 175   |
+| Math           | 6-8    | 51 + 36 of 153 | 51 + 36 of 153   |
+| Math           | 9-12   | 12 + 51 of 214 | 12 + 51 of 214   |
 | English        | K-2    | 13 + 52 of 198 | 13 + 52 of 198   |
 | English        | 3-5    | 17 + 75 of 174 | 17 + 75 of 174   |
-| English        | 6-8    | 23 + 70 of 165 | 23 + 70 of 165   |
-| English        | 9-12   | 19 + 43 of 111 | 19 + 43 of 111   |
+| English        | 6-8    | 22 + 71 of 165 | 22 + 71 of 165   |
+| English        | 9-12   | 19 + 33 of 111 | 19 + 33 of 111   |
 | Science        | K-2    | 0 + 11 of 31   | 0 + 11 of 31     |
 | Science        | 3-5    | 17 + 22 of 42  | 17 + 22 of 42    |
 | Science        | 6-8    | 15 + 31 of 54  | 15 + 31 of 54    |
-| Science        | 9-12   | 10 + 36 of 71  | 10 + 36 of 71    |
+| Science        | 9-12   | 8 + 36 of 71   | 8 + 36 of 71     |
 | Social studies | K-2    | 11 + 12 of 70  | 11 + 12 of 70    |
 | Social studies | 3-5    | 0 + 34 of 122  | 0 + 34 of 122    |
-| Social studies | 9-12   | 0 + 20 of 83   | 0 + 20 of 83     |
+| Social studies | 9-12   | 0 + 10 of 83   | 0 + 10 of 83     |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 22 of our courses with tests or program standards of Idaho. What they found stands in the result of each course.
 

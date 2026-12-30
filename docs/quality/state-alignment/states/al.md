@@ -1,31 +1,31 @@
 # Alabama
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Alabama. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Alabama. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Alabama State Department of Education](https://www.alabamaachieves.org/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 133 published courses. "With all courses" counts the 133 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 15 + 63 of 123  | 15 + 63 of 123   |
-| Math           | 3-5    | 30 + 87 of 139  | 30 + 89 of 139   |
-| Math           | 6-8    | 26 + 105 of 314 | 31 + 111 of 314  |
-| Math           | 9-12   | 13 + 90 of 352  | 18 + 134 of 352  |
+| Math           | 3-5    | 30 + 87 of 139  | 30 + 87 of 139   |
+| Math           | 6-8    | 28 + 103 of 314 | 28 + 103 of 314  |
+| Math           | 9-12   | 4 + 61 of 352   | 4 + 61 of 352    |
 | English        | K-2    | 7 + 36 of 356   | 7 + 36 of 356    |
 | English        | 3-5    | 19 + 92 of 279  | 19 + 92 of 279   |
 | English        | 6-8    | 1 + 65 of 148   | 1 + 65 of 148    |
-| English        | 9-12   | 8 + 55 of 161   | 8 + 55 of 161    |
+| English        | 9-12   | 4 + 50 of 161   | 4 + 50 of 161    |
 | Science        | K-2    | 0 + 9 of 31     | 0 + 9 of 31      |
 | Science        | 3-5    | 12 + 29 of 47   | 12 + 29 of 47    |
 | Science        | 6-8    | 10 + 34 of 78   | 10 + 34 of 78    |
-| Science        | 9-12   | 6 + 36 of 242   | 6 + 36 of 242    |
+| Science        | 9-12   | 5 + 36 of 242   | 5 + 36 of 242    |
 | Social studies | K-2    | 5 + 22 of 67    | 5 + 22 of 67     |
 | Social studies | 3-5    | 0 + 17 of 129   | 0 + 17 of 129    |
-| Social studies | 6-8    | 0 + 41 of 202   | 0 + 41 of 202    |
-| Social studies | 9-12   | 2 + 34 of 611   | 2 + 34 of 611    |
+| Social studies | 6-8    | 0 + 40 of 202   | 0 + 40 of 202    |
+| Social studies | 9-12   | 2 + 21 of 611   | 2 + 21 of 611    |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 16 of our courses with tests or program standards of Alabama. What they found stands in the result of each course.
 

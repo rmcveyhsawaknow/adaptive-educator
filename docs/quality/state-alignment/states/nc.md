@@ -1,31 +1,31 @@
 # North Carolina
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of North Carolina. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of North Carolina. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [North Carolina Department of Public Instruction](https://www.dpi.nc.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 133 published courses. "With all courses" counts the 133 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 11 + 77 of 169  | 11 + 77 of 169   |
-| Math           | 3-5    | 24 + 87 of 174  | 24 + 88 of 174   |
-| Math           | 6-8    | 33 + 87 of 234  | 35 + 95 of 234   |
-| Math           | 9-12   | 15 + 87 of 379  | 27 + 136 of 379  |
+| Math           | 3-5    | 24 + 87 of 174  | 24 + 87 of 174   |
+| Math           | 6-8    | 33 + 83 of 234  | 33 + 83 of 234   |
+| Math           | 9-12   | 3 + 73 of 379   | 3 + 73 of 379    |
 | English        | K-2    | 19 + 47 of 186  | 19 + 47 of 186   |
 | English        | 3-5    | 32 + 110 of 215 | 32 + 110 of 215  |
-| English        | 6-8    | 56 + 80 of 196  | 56 + 80 of 196   |
-| English        | 9-12   | 23 + 59 of 131  | 23 + 59 of 131   |
+| English        | 6-8    | 55 + 81 of 196  | 55 + 81 of 196   |
+| English        | 9-12   | 15 + 50 of 131  | 15 + 50 of 131   |
 | Science        | K-2    | 0 + 13 of 33    | 0 + 13 of 33     |
 | Science        | 3-5    | 1 + 22 of 77    | 1 + 22 of 77     |
 | Science        | 6-8    | 9 + 29 of 94    | 9 + 29 of 94     |
-| Science        | 9-12   | 3 + 41 of 166   | 3 + 41 of 166    |
-| Social studies | K-2    | 7 + 23 of 75    | 7 + 23 of 75     |
+| Science        | 9-12   | 1 + 42 of 166   | 1 + 42 of 166    |
+| Social studies | K-2    | 6 + 24 of 75    | 6 + 24 of 75     |
 | Social studies | 3-5    | 0 + 28 of 76    | 0 + 28 of 76     |
-| Social studies | 6-8    | 0 + 32 of 80    | 0 + 32 of 80     |
-| Social studies | 9-12   | 0 + 26 of 170   | 0 + 26 of 170    |
+| Social studies | 6-8    | 0 + 27 of 80    | 0 + 27 of 80     |
+| Social studies | 9-12   | 0 + 14 of 170   | 0 + 14 of 170    |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 48 of our courses with tests or program standards of North Carolina. What they found stands in the result of each course.
 

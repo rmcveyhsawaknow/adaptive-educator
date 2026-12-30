@@ -1,30 +1,30 @@
 # Oklahoma
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Oklahoma. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Oklahoma. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Oklahoma State Department of Education](https://oklahoma.gov/education.html), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 133 published courses. "With all courses" counts the 133 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today          | With all courses |
 | -------------- | ------ | -------------- | ---------------- |
 | Math           | K-2    | 3 + 46 of 123  | 3 + 46 of 123    |
-| Math           | 3-5    | 7 + 66 of 137  | 7 + 67 of 137    |
-| Math           | 6-8    | 4 + 45 of 97   | 4 + 48 of 97     |
+| Math           | 3-5    | 7 + 66 of 137  | 7 + 66 of 137    |
+| Math           | 6-8    | 4 + 45 of 97   | 4 + 45 of 97     |
 | English        | K-2    | 5 + 24 of 182  | 5 + 24 of 182    |
 | English        | 3-5    | 11 + 78 of 175 | 11 + 78 of 175   |
 | English        | 6-8    | 5 + 60 of 162  | 5 + 60 of 162    |
-| English        | 9-12   | 6 + 86 of 210  | 6 + 86 of 210    |
+| English        | 9-12   | 4 + 72 of 210  | 4 + 72 of 210    |
 | Science        | K-2    | 0 + 9 of 69    | 0 + 9 of 69      |
 | Science        | 3-5    | 18 + 27 of 99  | 18 + 27 of 99    |
 | Science        | 6-8    | 20 + 33 of 133 | 20 + 33 of 133   |
-| Science        | 9-12   | 15 + 59 of 200 | 15 + 59 of 200   |
+| Science        | 9-12   | 10 + 60 of 200 | 10 + 60 of 200   |
 | Social studies | K-2    | 4 + 21 of 55   | 4 + 21 of 55     |
 | Social studies | 3-5    | 1 + 27 of 69   | 1 + 27 of 69     |
-| Social studies | 6-8    | 1 + 34 of 127  | 1 + 34 of 127    |
-| Social studies | 9-12   | 0 + 30 of 265  | 0 + 30 of 265    |
+| Social studies | 6-8    | 1 + 28 of 127  | 1 + 28 of 127    |
+| Social studies | 9-12   | 0 + 19 of 265  | 0 + 19 of 265    |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 18 of our courses with tests or program standards of Oklahoma. What they found stands in the result of each course.
 
