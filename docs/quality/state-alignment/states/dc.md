@@ -1,31 +1,31 @@
 # District of Columbia
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of District of Columbia. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of District of Columbia. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Office of the State Superintendent of Education](https://osse.dc.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 133 published courses. "With all courses" counts the 133 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 21 + 43 of 101  | 21 + 43 of 101   |
-| Math           | 3-5    | 61 + 52 of 138  | 61 + 52 of 138   |
-| Math           | 6-8    | 57 + 31 of 150  | 57 + 31 of 150   |
-| Math           | 9-12   | 13 + 48 of 200  | 13 + 48 of 200   |
+| Math           | 3-5    | 61 + 52 of 138  | 61 + 53 of 138   |
+| Math           | 6-8    | 55 + 33 of 150  | 59 + 35 of 150   |
+| Math           | 9-12   | 23 + 75 of 200  | 45 + 110 of 200  |
 | English        | K-2    | 30 + 62 of 224  | 30 + 62 of 224   |
 | English        | 3-5    | 47 + 114 of 262 | 47 + 114 of 262  |
-| English        | 6-8    | 79 + 88 of 273  | 79 + 88 of 273   |
-| English        | 9-12   | 47 + 49 of 228  | 47 + 49 of 228   |
+| English        | 6-8    | 80 + 88 of 273  | 80 + 88 of 273   |
+| English        | 9-12   | 52 + 66 of 228  | 52 + 66 of 228   |
 | Science        | K-2    | 0 + 9 of 33     | 0 + 9 of 33      |
 | Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
 | Science        | 6-8    | 24 + 29 of 59   | 24 + 29 of 59    |
-| Science        | 9-12   | 10 + 36 of 71   | 10 + 36 of 71    |
+| Science        | 9-12   | 15 + 35 of 71   | 15 + 35 of 71    |
 | Social studies | K-2    | 6 + 27 of 94    | 6 + 27 of 94     |
 | Social studies | 3-5    | 0 + 38 of 151   | 0 + 38 of 151    |
-| Social studies | 6-8    | 4 + 47 of 215   | 4 + 47 of 215    |
-| Social studies | 9-12   | 0 + 23 of 338   | 0 + 23 of 338    |
+| Social studies | 6-8    | 4 + 52 of 215   | 4 + 52 of 215    |
+| Social studies | 9-12   | 0 + 39 of 338   | 0 + 39 of 338    |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 15 of our courses with tests or program standards of District of Columbia. What they found stands in the result of each course.
 

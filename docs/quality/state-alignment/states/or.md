@@ -1,31 +1,31 @@
 # Oregon
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Oregon. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Oregon. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Oregon Department of Education](https://www.oregon.gov/ode/Pages/default.aspx), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 133 published courses. "With all courses" counts the 133 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 14 + 42 of 71   | 14 + 42 of 71    |
-| Math           | 3-5    | 17 + 59 of 80   | 17 + 59 of 80    |
-| Math           | 6-8    | 23 + 33 of 78   | 23 + 33 of 78    |
-| Math           | 9-12   | 3 + 34 of 55    | 3 + 34 of 55     |
+| Math           | 3-5    | 17 + 59 of 80   | 17 + 60 of 80    |
+| Math           | 6-8    | 22 + 35 of 78   | 25 + 37 of 78    |
+| Math           | 9-12   | 4 + 33 of 55    | 7 + 43 of 55     |
 | English        | K-2    | 27 + 65 of 255  | 27 + 65 of 255   |
 | English        | 3-5    | 45 + 110 of 267 | 45 + 110 of 267  |
-| English        | 6-8    | 59 + 116 of 271 | 59 + 116 of 271  |
-| English        | 9-12   | 30 + 71 of 229  | 30 + 71 of 229   |
+| English        | 6-8    | 60 + 116 of 271 | 60 + 116 of 271  |
+| English        | 9-12   | 37 + 93 of 229  | 37 + 93 of 229   |
 | Science        | K-2    | 0 + 9 of 39     | 0 + 9 of 39      |
 | Science        | 3-5    | 24 + 26 of 50   | 24 + 26 of 50    |
 | Science        | 6-8    | 20 + 33 of 60   | 20 + 33 of 60    |
-| Science        | 9-12   | 10 + 22 of 71   | 10 + 22 of 71    |
+| Science        | 9-12   | 14 + 22 of 71   | 14 + 22 of 71    |
 | Social studies | K-2    | 4 + 20 of 70    | 4 + 20 of 70     |
 | Social studies | 3-5    | 2 + 36 of 94    | 2 + 36 of 94     |
-| Social studies | 6-8    | 0 + 27 of 84    | 0 + 27 of 84     |
-| Social studies | 9-12   | 0 + 14 of 83    | 0 + 14 of 83     |
+| Social studies | 6-8    | 0 + 31 of 84    | 0 + 31 of 84     |
+| Social studies | 9-12   | 1 + 21 of 83    | 1 + 21 of 83     |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Oregon. What they found stands in the result of each course.
 

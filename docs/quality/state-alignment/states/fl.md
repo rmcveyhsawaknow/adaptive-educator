@@ -1,31 +1,31 @@
 # Florida
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Florida. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Florida. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Florida Department of Education](https://www.fldoe.org/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 133 published courses. "With all courses" counts the 133 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today          | With all courses |
 | -------------- | ------ | -------------- | ---------------- |
 | Math           | K-2    | 3 + 48 of 75   | 3 + 48 of 75     |
 | Math           | 3-5    | 11 + 67 of 109 | 11 + 67 of 109   |
-| Math           | 6-8    | 3 + 65 of 114  | 3 + 65 of 114    |
-| Math           | 9-12   | 3 + 50 of 337  | 3 + 50 of 337    |
+| Math           | 6-8    | 3 + 65 of 114  | 4 + 70 of 114    |
+| Math           | 9-12   | 7 + 64 of 337  | 10 + 105 of 337  |
 | English        | K-2    | 1 + 14 of 79   | 1 + 14 of 79     |
 | English        | 3-5    | 8 + 49 of 78   | 8 + 49 of 78     |
 | English        | 6-8    | 6 + 44 of 72   | 6 + 44 of 72     |
-| English        | 9-12   | 8 + 43 of 96   | 8 + 43 of 96     |
+| English        | 9-12   | 8 + 51 of 96   | 8 + 51 of 96     |
 | Science        | K-2    | 0 + 9 of 68    | 0 + 9 of 68      |
 | Science        | 3-5    | 1 + 28 of 111  | 1 + 28 of 111    |
 | Science        | 6-8    | 2 + 33 of 109  | 2 + 33 of 109    |
-| Science        | 9-12   | 6 + 30 of 210  | 6 + 30 of 210    |
+| Science        | 9-12   | 7 + 30 of 210  | 7 + 30 of 210    |
 | Social studies | K-2    | 15 + 18 of 90  | 15 + 18 of 90    |
 | Social studies | 3-5    | 2 + 34 of 175  | 2 + 34 of 175    |
-| Social studies | 6-8    | 0 + 52 of 293  | 0 + 52 of 293    |
-| Social studies | 9-12   | 1 + 18 of 874  | 1 + 18 of 874    |
+| Social studies | 6-8    | 0 + 62 of 293  | 0 + 62 of 293    |
+| Social studies | 9-12   | 1 + 29 of 874  | 1 + 29 of 874    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Florida itself.
 

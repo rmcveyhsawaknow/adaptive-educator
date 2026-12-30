@@ -1,7 +1,7 @@
 # Review of Boxes, jobs and prices
 
 - Verdict: passed
-- Fingerprint: 7651c13f82924b68
+- Fingerprint: 884dfe6167eef1f6
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -36,3 +36,4 @@
 ## Later changes
 
 - 2026-12-29, [#1322](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1322), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd): a new worked example in “How is the country doing” shows growth, inflation and unemployment in percent, before the first question that needs it. Its numbers were worked out again and differ from those of the lab and the test. The page with the seven minutes is cited now. The lab, the lessons and the check were played in 3D and flat.
+- 2026-12-29, [#1364](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1364), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd): a new step in “How is the country doing” lets learners practice growth and inflation in percent before the lab. Its three answers and the replies to mistakes were worked out again. The numbers differ from those of the worked example, the lab and the test. The lab, the lessons and the check were played in 3D and flat.

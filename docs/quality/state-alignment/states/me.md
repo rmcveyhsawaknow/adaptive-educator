@@ -1,28 +1,28 @@
 # Maine
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Maine. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Maine. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Maine Department of Education](https://www.maine.gov/doe/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 133 published courses. "With all courses" counts the 133 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today          | With all courses |
 | -------------- | ------ | -------------- | ---------------- |
 | Math           | K-2    | 21 + 43 of 78  | 21 + 43 of 78    |
-| Math           | 3-5    | 61 + 52 of 114 | 61 + 52 of 114   |
-| Math           | 6-8    | 56 + 32 of 126 | 56 + 32 of 126   |
-| Math           | 9-12   | 12 + 50 of 197 | 12 + 50 of 197   |
+| Math           | 3-5    | 61 + 52 of 114 | 61 + 53 of 114   |
+| Math           | 6-8    | 54 + 34 of 126 | 58 + 36 of 126   |
+| Math           | 9-12   | 22 + 78 of 197 | 44 + 113 of 197  |
 | English        | K-2    | 26 + 53 of 186 | 26 + 53 of 186   |
 | English        | 3-5    | 26 + 89 of 191 | 26 + 89 of 191   |
 | English        | 6-8    | 13 + 37 of 68  | 13 + 37 of 68    |
-| English        | 9-12   | 11 + 23 of 55  | 11 + 23 of 55    |
+| English        | 9-12   | 12 + 26 of 55  | 12 + 26 of 55    |
 | Science        | K-2    | 0 + 9 of 33    | 0 + 9 of 33      |
 | Science        | 3-5    | 24 + 21 of 45  | 24 + 21 of 45    |
 | Science        | 6-8    | 24 + 29 of 59  | 24 + 29 of 59    |
-| Science        | 9-12   | 10 + 36 of 71  | 10 + 36 of 71    |
-| Social studies | 6-8    | 0 + 3 of 4     | 0 + 3 of 4       |
+| Science        | 9-12   | 15 + 35 of 71  | 15 + 35 of 71    |
+| Social studies | 6-8    | 0 + 4 of 4     | 0 + 4 of 4       |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Maine itself.
 
