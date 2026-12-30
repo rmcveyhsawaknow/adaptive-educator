@@ -1,31 +1,31 @@
 # Kentucky
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Kentucky. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Kentucky. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Kentucky Department of Education](https://www.education.ky.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 201 published courses. "With all courses" counts the 201 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 19 + 54 of 109  | 19 + 54 of 109   |
-| Math           | 3-5    | 52 + 70 of 160  | 52 + 71 of 160   |
-| Math           | 6-8    | 46 + 54 of 147  | 50 + 55 of 147   |
-| Math           | 9-12   | 19 + 86 of 306  | 34 + 140 of 306  |
-| English        | K-2    | 10 + 49 of 262  | 10 + 49 of 262   |
-| English        | 3-5    | 21 + 127 of 247 | 21 + 127 of 247  |
-| English        | 6-8    | 35 + 105 of 205 | 35 + 105 of 205  |
+| Math           | K-2    | 23 + 63 of 109  | 23 + 63 of 109   |
+| Math           | 3-5    | 52 + 71 of 160  | 52 + 71 of 160   |
+| Math           | 6-8    | 64 + 70 of 147  | 64 + 70 of 147   |
+| Math           | 9-12   | 40 + 138 of 306 | 40 + 138 of 306  |
+| English        | K-2    | 12 + 86 of 262  | 12 + 86 of 262   |
+| English        | 3-5    | 28 + 153 of 247 | 28 + 153 of 247  |
+| English        | 6-8    | 36 + 105 of 205 | 36 + 105 of 205  |
 | English        | 9-12   | 26 + 61 of 133  | 26 + 61 of 133   |
-| Science        | K-2    | 0 + 9 of 33     | 0 + 9 of 33      |
+| Science        | K-2    | 7 + 19 of 33    | 7 + 19 of 33     |
 | Science        | 3-5    | 23 + 22 of 45   | 23 + 22 of 45    |
-| Science        | 6-8    | 22 + 31 of 59   | 22 + 31 of 59    |
-| Science        | 9-12   | 15 + 35 of 71   | 15 + 35 of 71    |
-| Social studies | K-2    | 7 + 26 of 98    | 7 + 26 of 98     |
-| Social studies | 3-5    | 5 + 41 of 99    | 5 + 41 of 99     |
-| Social studies | 6-8    | 1 + 51 of 127   | 1 + 51 of 127    |
-| Social studies | 9-12   | 3 + 24 of 130   | 3 + 24 of 130    |
+| Science        | 6-8    | 28 + 31 of 59   | 28 + 31 of 59    |
+| Science        | 9-12   | 32 + 36 of 71   | 32 + 36 of 71    |
+| Social studies | K-2    | 15 + 40 of 98   | 15 + 40 of 98    |
+| Social studies | 3-5    | 6 + 46 of 99    | 6 + 46 of 99     |
+| Social studies | 6-8    | 1 + 64 of 127   | 1 + 64 of 127    |
+| Social studies | 9-12   | 5 + 48 of 130   | 5 + 48 of 130    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Kentucky itself.
 

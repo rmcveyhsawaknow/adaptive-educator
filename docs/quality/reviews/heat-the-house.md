@@ -1,10 +1,10 @@
 # Review of Heat the house: furnaces and ducts
 
 - Verdict: passed
-- Fingerprint: bbf7a219d1354d38
-- Reviewed: 2026-12-29
+- Fingerprint: 1a720d736745fb7a
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1116#issuecomment-8198893255
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1116#issuecomment-8214435426
 
 ## Points
 
@@ -23,6 +23,8 @@
 ## Found and fixed
 
 Two lessons held tables, which the app shows as raw text with bars. The author turned them into lists with the same numbers, the owner signed off the new wording, and the changed steps [were played again](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1116#issuecomment-8198925135). The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1116#issuecomment-8196242418).
+
+The state evaluation ([#1360](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1360)) found more, and the author corrected it in [#1363](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1363). A learner who went outside at once could not finish the lab. The lab, the test and the tasks were played again. Ryan McVey signed off the new wording. The verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1116#issuecomment-8215933626).
 
 ## Not checked
 

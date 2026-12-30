@@ -1,31 +1,31 @@
 # Virginia
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Virginia. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Virginia. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Virginia Department of Education](https://www.doe.virginia.gov/), checked 2026-12-27.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 201 published courses. "With all courses" counts the 201 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today          | With all courses |
-| -------------- | ------ | -------------- | ---------------- |
-| Math           | K-2    | 5 + 53 of 211  | 5 + 53 of 211    |
-| Math           | 3-5    | 12 + 79 of 310 | 12 + 81 of 310   |
-| Math           | 6-8    | 6 + 74 of 265  | 6 + 80 of 265    |
-| Math           | 9-12   | 8 + 92 of 868  | 10 + 148 of 868  |
-| English        | K-2    | 5 + 24 of 234  | 5 + 24 of 234    |
-| English        | 3-5    | 6 + 89 of 257  | 6 + 89 of 257    |
-| English        | 6-8    | 13 + 83 of 244 | 13 + 83 of 244   |
-| English        | 9-12   | 22 + 89 of 347 | 22 + 89 of 347   |
-| Science        | K-2    | 0 + 11 of 130  | 0 + 11 of 130    |
-| Science        | 3-5    | 3 + 31 of 150  | 3 + 31 of 150    |
-| Science        | 6-8    | 8 + 34 of 175  | 8 + 34 of 175    |
-| Science        | 9-12   | 6 + 27 of 261  | 6 + 27 of 261    |
-| Social studies | K-2    | 1 + 30 of 154  | 1 + 30 of 154    |
-| Social studies | 3-5    | 1 + 44 of 167  | 1 + 44 of 167    |
-| Social studies | 6-8    | 5 + 60 of 210  | 5 + 60 of 210    |
-| Social studies | 9-12   | 0 + 24 of 336  | 0 + 24 of 336    |
+| Subject        | Grades | Today           | With all courses |
+| -------------- | ------ | --------------- | ---------------- |
+| Math           | K-2    | 8 + 57 of 211   | 8 + 57 of 211    |
+| Math           | 3-5    | 12 + 81 of 310  | 12 + 81 of 310   |
+| Math           | 6-8    | 10 + 91 of 265  | 10 + 91 of 265   |
+| Math           | 9-12   | 10 + 150 of 868 | 10 + 150 of 868  |
+| English        | K-2    | 8 + 43 of 234   | 8 + 43 of 234    |
+| English        | 3-5    | 9 + 121 of 257  | 9 + 121 of 257   |
+| English        | 6-8    | 13 + 85 of 244  | 13 + 85 of 244   |
+| English        | 9-12   | 22 + 89 of 347  | 22 + 89 of 347   |
+| Science        | K-2    | 1 + 21 of 130   | 1 + 21 of 130    |
+| Science        | 3-5    | 3 + 31 of 150   | 3 + 31 of 150    |
+| Science        | 6-8    | 8 + 39 of 175   | 8 + 39 of 175    |
+| Science        | 9-12   | 10 + 39 of 261  | 10 + 39 of 261   |
+| Social studies | K-2    | 4 + 31 of 154   | 4 + 31 of 154    |
+| Social studies | 3-5    | 1 + 49 of 167   | 1 + 49 of 167    |
+| Social studies | 6-8    | 5 + 73 of 210   | 5 + 73 of 210    |
+| Social studies | 9-12   | 1 + 55 of 336   | 1 + 55 of 336    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Virginia itself.
 

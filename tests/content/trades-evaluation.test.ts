@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
+import type { World } from '../../src/env/interaction/world'
 import { ProcedureSession } from '../../src/env/procedure/session'
 import { TaskSession } from '../../src/env/procedure/task'
 import { openWorld, placeFor, roomFor } from '../../src/env/registry'
 import { doStep, library, piecesOf, studyIn } from './play'
 
-// What the state evaluation found in the trades courses (#1340). Each fault is played here, and has to be noticed.
+// What the state evaluation found in the trades courses (#1340, #1360, #1371, #1392). Each fault is played here, and has to be noticed.
 
 async function start(courseId: string, id: string) {
   const { course, labs, assessments } = library.courses.get(courseId)!
@@ -32,7 +33,7 @@ async function start(courseId: string, id: string) {
     now: () => 0,
   })
   session.attach(world)
-  if (!lab) new TaskSession(world, { procedure: work })
+  const task = lab ? undefined : new TaskSession(world, { procedure: work })
   session.begin()
   const steps = work.stages.flatMap(({ steps }) => steps)
   const attempt = (id: string) => {
@@ -50,7 +51,23 @@ async function start(courseId: string, id: string) {
   const finish = () => {
     for (const step of steps) if (!session.isDone(step.id)) attempt(step.id)
   }
-  return { world, session, attempt, to, finish }
+  /** Turns a control to this value by hand, with nothing in the hand. */
+  const act = (target: string, action: string, property?: string, value?: unknown) => {
+    if (world.held) world.perform(`put-back:${world.held}`)
+    world.pointAt(target)
+    const found = world
+      .actionsFor(target)
+      .find(
+        ({ deed }) =>
+          deed.action === action &&
+          (property === undefined || deed.property === property) &&
+          (value === undefined || deed.value === value),
+      )
+    if (!found) throw new Error(`${target} has no ${action} ${property} ${value}`)
+    world.perform(found.id)
+  }
+  const alarm = () => (task ?? session).alarm?.name
+  return { world, session, task, steps, attempt, to, finish, act, alarm }
 }
 
 describe('a step of a study model that a course asks for', () => {
@@ -174,8 +191,8 @@ describe('a steel plate', () => {
     }
   })
   it.each([
-    ['a-plate-with-two-threads', 'right-hole', 'see-right'],
-    ['check-plate-task', 't-b-hole', 't-b-look'],
+    ['a-plate-with-two-threads', 'drill-right', 'see-right'],
+    ['check-plate-task', 't-drill-b', 't-b-look'],
   ])('is not right with a rough hole in %s', async (id, drill, look) => {
     const { world, session, to, attempt } = await start('shape-metal', id)
     to(drill)
@@ -196,6 +213,187 @@ describe('a steel plate', () => {
   })
 })
 
+describe('a box that was proven dead', () => {
+  it.each([
+    ['bend-prove-and-pull', ''],
+    ['check-conduit-task', 't-'],
+  ])('is not dead any more when the breaker was touched in %s', async (id, p) => {
+    const { world, attempt, to, act, alarm } = await start('conduit-and-the-code', id)
+    to(`${p}wires`)
+    act('lock', 'pick-up')
+    act('panel', 'switch-on')
+    act('panel', 'switch-off')
+    attempt(`${p}lock-on`)
+    expect(world.value('panel', 'on')).toBe(false)
+    attempt(`${p}wires`)
+    expect(alarm()).toBe('Putting wires into a box that nobody has proved dead')
+  })
+  it.each([
+    ['bend-prove-and-pull', ''],
+    ['check-conduit-task', 't-'],
+  ])('is not safe without its lock in %s', async (id, p) => {
+    const { attempt, to, act, alarm } = await start('conduit-and-the-code', id)
+    to(`${p}wires`)
+    act('lock', 'pick-up')
+    attempt(`${p}wires`)
+    expect(alarm()).toBe('Wires in while the breaker has no lock')
+  })
+})
+
+describe('gas and an arc', () => {
+  const PLACES = [
+    ['one-cut-with-gas-one-with-air', ''],
+    ['check-cut-task', 't-'],
+  ] as const
+  /** Sets both pressures to 0, so that a bottle may be opened. */
+  const loosen = (world: World) => {
+    for (const gas of ['oxygen', 'fuel']) world.set('torch', `${gas}-pressure`, 0)
+  }
+  it.each(PLACES)('do not go together after the machine was switched on in %s', async (id, p) => {
+    for (const [valve, name] of [
+      ['fuel-valve', 'Arc beside open acetylene'],
+      ['oxygen-valve', 'Arc beside open oxygen'],
+    ] as const) {
+      const { world, attempt, to, act, alarm } = await start('cut-and-choose-metals', id)
+      to(`${p}pull`)
+      loosen(world)
+      act('torch', 'set', valve, 'open')
+      attempt(`${p}pull`)
+      expect(alarm()).toBe(name)
+    }
+  })
+  it.each(PLACES)('need a new look after a bottle was open during the cut in %s', async (id, p) => {
+    const { world, attempt, to, act, session } = await start('cut-and-choose-metals', id)
+    to(`${p}see`)
+    loosen(world)
+    act('torch', 'set', 'fuel-valve', 'open')
+    act('torch', 'set', 'fuel-valve', 'closed')
+    for (const step of ['see', 'let-go', 'plasma-off']) attempt(p + step)
+    expect(session.result?.passed ?? false).toBe(false)
+  })
+  it.each(PLACES)('start with loose regulators in %s', async (id, p) => {
+    const { attempt, to, alarm } = await start('cut-and-choose-metals', id)
+    to(`${p}oxygen-loose`)
+    attempt(`${p}oxygen`)
+    expect(alarm()).toBe('A bottle opened with a tight regulator')
+  })
+  it.each(PLACES)('start with loose regulators after a repair, too, in %s', async (id, p) => {
+    for (const gas of ['oxygen', 'fuel']) {
+      const { world, attempt, to, act, alarm } = await start('cut-and-choose-metals', id)
+      to(`${p}tighten`)
+      attempt(`${p}tighten`)
+      act('torch', 'set', `${gas}-valve`, 'open')
+      expect(alarm(), gas).toBe('A bottle opened with a tight regulator')
+      expect(world.value('torch', `${gas}-valve`), gas).toBe('closed')
+    }
+  })
+  it.each(PLACES)('pass when all is done in order, without an alarm, in %s', async (id) => {
+    const { session, finish, alarm } = await start('cut-and-choose-metals', id)
+    finish()
+    expect(alarm()).toBeUndefined()
+    expect(session.result?.missed).toEqual([])
+    expect(session.result?.passed).toBe(true)
+  })
+  it.each(PLACES)('let the screws be loosened before the joint is tightened in %s', async (id, p) => {
+    const { session, to, attempt, finish, alarm } = await start('cut-and-choose-metals', id)
+    to(`${p}tighten`)
+    for (const step of ['oxygen-loose-again', 'fuel-loose-again', 'tighten']) attempt(p + step)
+    finish()
+    expect(alarm()).toBeUndefined()
+    expect(session.result?.missed).toEqual([])
+  })
+})
+
+describe('an alarm for carbon monoxide', () => {
+  it.each([
+    ['alarm-furnace-duct', 'door'],
+    ['check-house-task', 't-door'],
+  ])('lets a learner go outside at once in %s', async (id, door) => {
+    const { session, act, finish } = await start('heat-the-house', id)
+    act(door, 'set', 'place', 'outside')
+    finish()
+    expect(session.result?.passed).toBe(true)
+    expect(session.result?.missed).toEqual([])
+  })
+})
+
+describe('a last look in a test', () => {
+  const swap = (world: World, off: string, on: string) => {
+    if (world.held) world.perform(`put-back:${world.held}`)
+    world.pointAt(off)
+    world.perform(`pick-up:${off}`)
+    world.perform(`put-back:${off}`)
+    world.pointAt(on)
+    world.perform(`pick-up:${on}`)
+    world.pointAt('axle')
+    world.perform('receive:axle')
+  }
+  it('needs the right disc on the hub at the end, and nothing else', async () => {
+    const { world, task, finish, steps } = await start('under-the-car', 'check-car-task')
+    const all = steps.map(({ id }) => id)
+    finish()
+    expect(task!.passed).toEqual(all)
+    swap(world, 'left-disc', 'new-disc')
+    expect(steps.find(({ id }) => id === 't-hang')!.critical).toBe(true)
+    expect(task!.passed).not.toContain('t-hang')
+    swap(world, 'new-disc', 'left-disc')
+    expect(task!.passed).toEqual(all)
+  })
+  it('still counts when a written decision is corrected after it', async () => {
+    const { task, to, act, finish, steps } = await start('under-the-car', 'check-car-task')
+    to('t-read')
+    act('right-disc', 'set', 'verdict', 'replace')
+    act('right-disc', 'set', 'verdict', 'keep')
+    finish()
+    expect(task!.passed).toEqual(steps.map(({ id }) => id))
+  })
+  it('does not count for a window that was moved after it', async () => {
+    const { world, session, attempt, to } = await start('concrete-windows-and-doors', 'check-build-task')
+    to('t-tapes')
+    attempt('t-last')
+    expect(session.isDone('t-last')).toBe(true)
+    world.pointAt('window')
+    world.perform('raise.shim-right:window')
+    session.check()
+    attempt('t-tapes')
+    expect(world.value('window', 'out-of-level')).not.toBe(0)
+    expect(session.isDone('t-last')).toBe(false)
+  })
+})
+
+describe('a pipe joint', () => {
+  const LAB = ['sinks-toilets-water-heaters', 'drawing-to-dry-floor'] as const
+  const use = (world: World, tool: string) => {
+    if (world.held) world.perform(`put-back:${world.held}`)
+    world.perform(`pick-up:${tool}`)
+    world.pointAt('pipe')
+    world.perform('use:pipe')
+  }
+  it('needs primer on each new pipe', async () => {
+    const { world, to, act, alarm, attempt } = await start(...LAB)
+    to('sheet')
+    act('pipe', 'set', 'piece', 'new-one')
+    attempt('smooth')
+    use(world, 'cement')
+    expect(alarm()).toBe('Putting on cement without primer')
+  })
+  it('has to be sound at the end', async () => {
+    const { world, session, attempt, to, act } = await start(...LAB)
+    to('sheet')
+    act('pipe', 'set', 'piece', 'new-one')
+    // No turn, so the cement does not spread
+    attempt('smooth')
+    use(world, 'primer')
+    use(world, 'cement')
+    attempt('hold')
+    expect(world.value('pipe', 'joint')).toBe('weak')
+    to('safe')
+    attempt('safe')
+    expect(session.isDone('safe')).toBe(true)
+    expect(session.result).toBeFalsy()
+  })
+})
+
 describe('a course that is played as it asks', () => {
   it.each([
     ['floors-roofs-and-stairs', 'porch-floor-and-roof'],
@@ -203,9 +401,106 @@ describe('a course that is played as it asks', () => {
     ['concrete-windows-and-doors', 'a-slab-and-a-window'],
     ['under-the-car', 'a-clunk-a-disc-and-a-code'],
     ['safe-on-the-site', 'noors-first-morning'],
+    ['conduit-and-the-code', 'bend-prove-and-pull'],
+    ['cut-and-choose-metals', 'one-cut-with-gas-one-with-air'],
+    ['sinks-toilets-water-heaters', 'drawing-to-dry-floor'],
+    ['heat-the-house', 'alarm-furnace-duct'],
   ])('ends as right: %s', async (course, id) => {
     const { session, finish } = await start(course, id)
     finish()
     expect(session.result?.passed).toBe(true)
+  })
+})
+
+describe('a turning drill bit', () => {
+  const PLACES = [
+    ['a-plate-with-two-threads', '', 'drill-right', 'see-right'],
+    ['check-plate-task', 't-', 't-drill-b', 't-b-look'],
+  ] as const
+  it.each(PLACES)('is not looked at closely in %s', async (id, _, drill, look) => {
+    for (const lever of ['down', 'up']) {
+      const { to, act, attempt, alarm } = await start('shape-metal', id)
+      to(drill)
+      act('press', 'set', 'lever', 'down')
+      if (lever === 'up') act('press', 'set', 'lever', 'up')
+      attempt(look)
+      expect(alarm(), lever).toBe('A close look while the drill bit turns')
+    }
+  })
+  it.each(PLACES)('is no cutter of a mill that runs in %s', async (id, p, _, look) => {
+    const { to, attempt, alarm } = await start('shape-metal', id)
+    to(`${p}pass`)
+    attempt(look)
+    expect(alarm()).toBe('A close look while the mill runs')
+  })
+  it('costs nothing when it stands still, in the test', async () => {
+    const { task, finish, steps, alarm } = await start('shape-metal', 'check-plate-task')
+    finish()
+    expect(alarm()).toBeUndefined()
+    expect(task!.passed).toEqual(steps.map(({ id }) => id))
+  })
+})
+
+describe('right work in another order', () => {
+  it('is accepted for two threads', async () => {
+    const { world, session, to, attempt, finish } = await start('shape-metal', 'a-plate-with-two-threads')
+    to('thread-one')
+    world.set('plate', 'mark-x', 3.25)
+    attempt('thread-one')
+    world.set('plate', 'mark-x', 0.75)
+    world.pointAt('plate')
+    world.perform('use:plate')
+    expect(session.isDone('thread-other')).toBe(true)
+    finish()
+    expect(session.result?.passed).toBe(true)
+  })
+  it('is accepted for a lock before the glasses', async () => {
+    const { session, to, attempt, alarm } = await start('conduit-and-the-code', 'bend-prove-and-pull')
+    to('lock-on')
+    expect(session.isDone('glasses-on')).toBe(false)
+    attempt('lock-on')
+    expect(session.isDone('lock-on')).toBe(true)
+    expect(alarm()).toBeUndefined()
+  })
+  it('is accepted for glasses before the lock', async () => {
+    const { session, to, attempt, finish } = await start('conduit-and-the-code', 'bend-prove-and-pull')
+    to('lock-on')
+    attempt('glasses-on')
+    attempt('lock-on')
+    finish()
+    expect(session.result?.passed).toBe(true)
+    expect(session.result?.missed).toEqual([])
+  })
+  it.each([
+    ['drawing-to-dry-floor', ''],
+    ['check-bath-task', 't-'],
+  ])('is accepted for water before the stopper in %s', async (id, p) => {
+    const { session, task, steps, to, act, finish } = await start('sinks-toilets-water-heaters', id)
+    to(`${p}fill-sink`)
+    act('sink', 'set', 'supply', 'on')
+    act('sink', 'set', 'stopper', 'closed')
+    act('sink', 'set', 'stopper', 'open')
+    act('sink', 'inspect')
+    expect(session.isDone(`${p}empty-sink`)).toBe(true)
+    finish()
+    expect(session.result?.passed).toBe(true)
+    if (task) expect(task.passed).toEqual(steps.map(({ id }) => id))
+  })
+})
+
+describe('a learner who went outside and came back at once', () => {
+  it('does not lose a critical step in the test', async () => {
+    const { task, act, finish, steps } = await start('heat-the-house', 'check-house-task')
+    act('t-door', 'set', 'place', 'outside')
+    act('t-door', 'set', 'place', 'inside')
+    finish()
+    const lost = steps.filter(({ id }) => !task!.passed.includes(id))
+    expect(lost.filter(({ critical }) => critical)).toEqual([])
+  })
+  it('cannot pass without going outside at all', async () => {
+    const { task, steps, attempt } = await start('heat-the-house', 'check-house-task')
+    for (const { id } of steps.filter(({ target }) => target !== 't-door')) attempt(id)
+    const lost = steps.filter(({ id }) => !task!.passed.includes(id))
+    expect(lost.some(({ critical }) => critical)).toBe(true)
   })
 })

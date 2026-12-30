@@ -1,7 +1,7 @@
 # Review of Maps that show why
 
 - Verdict: passed
-- Fingerprint: 46a4e2272fca39ef
+- Fingerprint: 793ecce8ad2e9414
 - Reviewed: 2026-12-29
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
@@ -37,3 +37,4 @@
 ## Later changes
 
 - 2026-12-29, [#1338](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1338), rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for the points of the state evaluation in [#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340). Three new drawings show places from above, and the text says that they are drawings. The goal of the lab names the order, and the thread may not make a detour. In code, each setting of the globe and the thread was changed after every step, and no wrong end passed. The lab, the lesson and the test were played in 3D and in flat view. There is still no real photo.
+- 2026-12-30, [#1376](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1376), rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for the points of the second state evaluation in [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371). The goal of the lab names both close looks, and one look at the town map checks the school and the factory. A thread that is changed after the look no longer passes, neither with help nor alone. In code, each setting was changed after every step, and no wrong end passed. The new drawing of a line of lights was looked at and fits its question and `alt`. The summaries no longer promise a photo. The lab, the changed lesson and the test were played in 3D and in flat view. There is still no real photo.

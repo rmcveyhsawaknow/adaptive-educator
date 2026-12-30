@@ -240,6 +240,23 @@ const SETTINGS: Record<string, Record<string, number>> = {
   'a-margin': { 'dial-a': 0.2 },
 }
 
+/** What a step asks for before the deed that ends it, as settings of the same thing in this order. */
+const DRILL: [string, string][] = [
+  ['lever', 'down'],
+  ['lever', 'up'],
+]
+const FIRST: Record<string, [string, string | number][]> = {
+  'thread-other': [['mark-x', 3.25]],
+  'drill-right': DRILL,
+  'drill-left': DRILL,
+  't-drill-a': DRILL,
+  't-drill-b': DRILL,
+  'fill-sink': [['stopper', 'closed']],
+  't-fill-sink': [['stopper', 'closed']],
+  'empty-sink': [['stopper', 'open']],
+  't-empty-sink': [['stopper', 'open']],
+}
+
 /** Moves the points of a graph board, one after the other. */
 export function drawCorners(world: World, board: string, corners: [number, number][]) {
   corners.forEach(([x, y], index) => {
@@ -252,6 +269,13 @@ export function drawCorners(world: World, board: string, corners: [number, numbe
 export function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pieces: string[]) {
   const { action, target, with: tool, to, check } = step
   world.pointAt(to ?? target)
+  for (const [property, value] of FIRST[step.id] ?? []) {
+    if (typeof value === 'number') world.set(target, property, value)
+    const next = world
+      .actionsFor(target)
+      .find(({ deed }) => deed.action === 'set' && deed.property === property && deed.value === value)
+    if (next) world.perform(next.id)
+  }
   const inRange = (value: unknown) =>
     check.type === 'range' && Number(value) >= check.min && Number(value) <= check.max
   if (PROGRAMS[step.id] && world.thing(target).equipment === 'program-board')
@@ -352,10 +376,18 @@ export function doStep(world: World, session: ProcedureSession, step: ProcedureS
   // Where the pencil draws is set on the board first.
   if (action === 'mark' && check.type === 'range')
     world.set(target, check.property, (check.min + check.max) / 2)
-  // A beaker that has to weigh more is filled before it goes on the balance.
+  // A beaker that has to weigh more is filled before it goes on the balance, and one is filled before a look at the amount.
   const water = world.things.find(({ equipment }) => equipment === 'water')?.id
-  if (action === 'place' && water && check.type === 'range' && check.property === 'mass')
-    while ((world.value(target, 'mass') as number) < check.min) {
+  const fill =
+    check.type !== 'range'
+      ? undefined
+      : action === 'place' && check.property === 'mass'
+        ? 'mass'
+        : action === 'inspect' && check.property === 'volume'
+          ? 'volume'
+          : undefined
+  if (fill && water && check.type === 'range')
+    while (Number(world.value(target, fill)) < check.min) {
       if (world.held !== water) {
         if (world.held) world.perform(`put-back:${world.held}`)
         world.perform(`pick-up:${water}`)
@@ -481,12 +513,26 @@ function slip(world: World, { target, check }: ProcedureStep): () => void {
     }
   }
   const property = 'property' in check ? check.property : ''
+  const before = world.value(target, property)
   const numbers = controls.filter((control) => control.type === 'number')
   const own = numbers.filter((control) => control.property === property)
-  const before = world.value(target, property)
   const set = (name: string, value: number) => {
     world.pointAt(target)
     world.set(target, name, value)
+  }
+  // Something else is chosen, such as a cable that is cut again.
+  const choice = controls.find((control) => control.type === 'choice' && control.property === property)
+  if (choice) {
+    const choose = (wanted: (value: unknown) => boolean) => {
+      world.pointAt(target)
+      const next = world
+        .actionsFor(target)
+        .find(({ deed }) => deed.action === 'set' && deed.property === property && wanted(deed.value))
+      if (!next) throw new Error(`nothing changes ${property} of ${target}`)
+      world.perform(next.id)
+    }
+    choose((value) => value !== before)
+    return () => choose((value) => value === before)
   }
   // An area, for example, follows from several settings, and not every one of them is free.
   for (const control of own.length ? own : numbers) {

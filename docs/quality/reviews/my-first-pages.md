@@ -1,8 +1,8 @@
 # Review of My first pages
 
 - Verdict: passed
-- Fingerprint: 9167d3cb8a72c946
-- Reviewed: 2026-12-29
+- Fingerprint: 2b2e581d7e1c71ec
+- Reviewed: 2026-12-30
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -34,3 +34,4 @@ Nothing had to be fixed before release. The verdict is in the [comment](https://
 ## Later changes
 
 - 2026-12-29: changed in [#1338](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1338) after the state evaluation ([#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340)): small changes of words in two lessons, and a new title of the test. Every change was read, and the changed lessons and the test were played again, by keyboard in flat view and in 3D.
+- 2026-12-30: changed in [#1376](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1376) after the second state evaluation ([#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371)): five texts no longer say that "So" brings the end, and the lab says the words of the dog, Moon and kite cards. Every change was read, and the lab, the two changed lessons and the test were played again, by keyboard in flat view and in 3D.

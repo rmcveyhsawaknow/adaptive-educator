@@ -1,7 +1,7 @@
 # Review of Think like a historian
 
 - Verdict: passed
-- Fingerprint: 838d81a82b18b155
+- Fingerprint: 7486bcd0300ec55b
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -37,3 +37,4 @@
 ## Later changes
 
 - 2026-12-29, [#1322](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1322), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd): the study model passed, the page of the New York Public Library was taken out, and the page of the University of Nebraska on photography is cited in its place. It names the photo, its place and year, the argument about it and the aim of the photos. The test step of `check-save-field` looks at the model again at the end. In code, the step was changed after the last action, and no longer counted. The lab, the lessons and the check were played in 3D and flat.
+- 2026-12-29, [#1364](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1364), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd): the lesson on views now tells of the demand for wheat in the First World War before a question asks for it. The page of the Kansas Historical Society backs it. The drought of the 1950s is called “another severe drought” with less harm, as on the page of the National Drought Mitigation Center. The lab, the lessons and the check were played in 3D and flat.

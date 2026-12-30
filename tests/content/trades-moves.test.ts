@@ -1448,6 +1448,7 @@ describe('a conduit, and a box that has to be dead', () => {
     ] as const) {
       const { session, task, to, attempt } = await start('conduit-and-the-code', id)
       to(p + at)
+      if (at === 'lock-on') attempt(`${p}glasses-on`)
       attempt(p + move)
       expect((task ?? session).alarm?.name, move).toMatch(name)
     }
@@ -1533,7 +1534,7 @@ describe('a bathroom and its water heater', () => {
   })
   it.each(PLACES)('stops each unsafe move in %s', async (id, p) => {
     for (const [at, move, name] of [
-      ['nuts', 'fill', /before the trap is tight/],
+      ['nuts', 'fill-sink', /before the trap is tight/],
       ['open', 'on', /with a cap on its relief pipe/],
     ] as const) {
       const { session, task, to, attempt } = await start(COURSE, id)
@@ -1580,9 +1581,9 @@ describe('a bathroom and its water heater', () => {
     const { session, world, to, act, attempt } = await start(COURSE, id)
     to(`${p}trap`)
     act('sink', 'set', 'trap', 'flat')
-    for (const step of ['nuts', 'close', 'fill', 'let-out', 'dry']) attempt(p + step)
+    for (const step of ['nuts', 'fill-sink', 'empty-sink']) attempt(p + step)
     expect(world.value('sink', 'drains')).not.toBe('well')
-    expect(session.isDone(`${p}dry`)).toBe(false)
+    expect(session.isDone(`${p}empty-sink`)).toBe(false)
   })
   it.each(PLACES)('stops a learner who closes the relief pipe again in %s', async (id, p) => {
     const { session, task, to, act, attempt } = await start(COURSE, id)

@@ -1,33 +1,33 @@
 # Louisiana
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Louisiana. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Louisiana. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Louisiana Department of Education](https://doe.louisiana.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 201 published courses. "With all courses" counts the 201 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 21 + 46 of 87   | 21 + 46 of 87    |
-| Math           | 3-5    | 57 + 60 of 129  | 57 + 61 of 129   |
-| Math           | 6-8    | 53 + 35 of 126  | 57 + 37 of 126   |
-| Math           | 9-12   | 18 + 67 of 159  | 45 + 95 of 159   |
-| English        | K-2    | 29 + 60 of 225  | 29 + 60 of 225   |
-| English        | 3-5    | 43 + 117 of 262 | 43 + 117 of 262  |
-| English        | 6-8    | 79 + 89 of 272  | 79 + 89 of 272   |
+| Math           | K-2    | 25 + 54 of 87   | 25 + 54 of 87    |
+| Math           | 3-5    | 57 + 61 of 129  | 57 + 61 of 129   |
+| Math           | 6-8    | 73 + 53 of 126  | 73 + 53 of 126   |
+| Math           | 9-12   | 52 + 91 of 159  | 52 + 91 of 159   |
+| English        | K-2    | 40 + 90 of 225  | 40 + 90 of 225   |
+| English        | 3-5    | 56 + 167 of 262 | 56 + 167 of 262  |
+| English        | 6-8    | 80 + 94 of 272  | 80 + 94 of 272   |
 | English        | 9-12   | 45 + 73 of 228  | 45 + 73 of 228   |
-| Science        | K-2    | 0 + 9 of 33     | 0 + 9 of 33      |
+| Science        | K-2    | 6 + 20 of 33    | 6 + 20 of 33     |
 | Science        | 3-5    | 19 + 24 of 44   | 19 + 24 of 44    |
-| Science        | 6-8    | 19 + 33 of 58   | 19 + 33 of 58    |
-| Science        | 9-12   | 12 + 33 of 73   | 12 + 33 of 73    |
-| Social studies | K-2    | 5 + 30 of 85    | 5 + 30 of 85     |
-| Social studies | 3-5    | 4 + 23 of 64    | 4 + 23 of 64     |
-| Social studies | 6-8    | 3 + 25 of 46    | 3 + 25 of 46     |
-| Social studies | 9-12   | 2 + 24 of 73    | 2 + 24 of 73     |
+| Science        | 6-8    | 25 + 33 of 58   | 25 + 33 of 58    |
+| Science        | 9-12   | 26 + 35 of 73   | 26 + 35 of 73    |
+| Social studies | K-2    | 8 + 37 of 85    | 8 + 37 of 85     |
+| Social studies | 3-5    | 4 + 24 of 64    | 4 + 24 of 64     |
+| Social studies | 6-8    | 3 + 28 of 46    | 3 + 28 of 46     |
+| Social studies | 9-12   | 3 + 37 of 73    | 3 + 37 of 73     |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 85 of our courses with tests or program standards of Louisiana. What they found stands in the result of each course.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 88 of our courses with tests or program standards of Louisiana. What they found stands in the result of each course.
 
 ## Standards
 

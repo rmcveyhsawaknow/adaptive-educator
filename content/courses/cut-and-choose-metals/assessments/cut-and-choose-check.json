@@ -548,7 +548,7 @@
       "type": "task",
       "skills": ["practical.welding.gas-ready", "practical.welding.gas-cut", "practical.welding.plasma"],
       "prompt": "Cut two other strips, with no hints.",
-      "explanation": "First the bottles get a chain. With gas in the hoses, soap shows that a joint leaks. Both bottles are closed before the repair, and the soap comes once more. The steel is cut with a neutral flame, 30 psi of oxygen and 3 psi of acetylene. Then the flame goes out, and both bottles are closed. The aluminum is cut with 45 amps, 80 to 100 psi of air, and 60 to 70 inches a minute.",
+      "explanation": "First the bottles get a chain. With gas in the hoses, soap shows that a joint leaks. Both bottles are closed before the repair. The screws are loosened again before the bottles open, and the soap comes once more. The steel is cut with a neutral flame, 30 psi of oxygen and 3 psi of acetylene. Then the flame goes out, and both bottles are closed. The aluminum is cut with 45 amps, 80 to 100 psi of air, and 60 to 70 inches a minute.",
       "difficulty": 2.0,
       "points": 10,
       "sources": [
@@ -561,7 +561,7 @@
         "hyper-book",
         "eye-rules"
       ],
-      "goal": "One strip is mild steel, and the other one aluminum. Both are 1/4 inch thick. One of the two machines can cut only one of them. Work in this order:\n\n1. *Bottles and joints.* Set both pressures from the chart below. Test the joints, and act on what you find.\n2. *Cut the steel with gas*, and look closely at the cut.\n3. *Shut the gas down* before you go on.\n4. *Cut the aluminum with plasma*, and look closely at the cut. Then leave the machine safe.\n\nThe chart of the torch:\n\n- 1/4 inch thick: oxygen 30 psi, acetylene 3 psi\n- 1 inch thick: oxygen 50 psi, acetylene 3 psi\n- 6 inches thick: oxygen 55 psi, acetylene 6 psi\n\nFor the plasma cutter: 45 amps, and 80 to 100 psi of air. For aluminum, its chart says about 70 inches a minute.\n\n*If a gas bottle is still open when you switch on the plasma cutter, you do not pass.*\n\nThis shop leaves some things out. In a real one:\n\n- You clear away what can burn, and clamp the metal.\n- You stand beside the gauges when you open a bottle.\n- You clear each hose before you light the torch, and empty each one at the end.\n- You heat the edge until it glows.\n- For plasma, you put the work clamp on clean metal, and wear ear protection.\n- A fan pulls the smoke away, and somebody watches for fire.\n- A trained person stands beside you.",
+      "goal": "One strip is mild steel, and the other one aluminum. Both are 1/4 inch thick. One of the two machines can cut only one of them. Work in this order:\n\n1. *Bottles and joints.* Each time before you open the bottles, loosen the screws of both regulators, and look closely. A screw is loose when its pressure is 0. Then open the bottles, and set both pressures from the chart below. Test the joints, and act on what you find.\n2. *Cut the steel with gas*, and look closely at the cut.\n3. *Shut the gas down* before you go on. Look closely that both bottles are closed, and leave them closed.\n4. *Cut the aluminum with plasma*, and look closely at the cut. Then leave the machine safe.\n\nThe chart of the torch:\n\n- 1/4 inch thick: oxygen 30 psi, acetylene 3 psi\n- 1 inch thick: oxygen 50 psi, acetylene 3 psi\n- 6 inches thick: oxygen 55 psi, acetylene 6 psi\n\nFor the plasma cutter: 45 amps, and 80 to 100 psi of air. For aluminum, its chart says about 70 inches a minute.\n\n*If a gas bottle is open when you switch on the plasma cutter, or when you start its arc, you do not pass.*\n\nThis shop leaves some things out. In a real one:\n\n- You clear away what can burn, and clamp the metal.\n- You stand beside the gauges when you open a bottle.\n- You clear each hose before you light the torch. When a bottle is closed, you empty its hose before you loosen the screw. You do this at the end, too.\n- You heat the edge until it glows.\n- For plasma, you put the work clamp on clean metal, and wear ear protection.\n- A fan pulls the smoke away, and somebody watches for fire.\n- A trained person stands beside you.",
       "materials": [
         {
           "id": "gloves",
@@ -630,6 +630,53 @@
               "stays": true
             },
             {
+              "id": "t-oxygen-loose",
+              "instruction": "Loosen the screw of the oxygen regulator: set its pressure to 0.",
+              "action": "set",
+              "target": "torch",
+              "check": {
+                "type": "equals",
+                "property": "oxygen-pressure",
+                "value": 0
+              },
+              "feedback": "The screw of the oxygen regulator was not loosened."
+            },
+            {
+              "id": "t-fuel-loose",
+              "instruction": "Loosen the screw of the acetylene regulator, too.",
+              "action": "set",
+              "target": "torch",
+              "check": {
+                "type": "equals",
+                "property": "fuel-pressure",
+                "value": 0
+              },
+              "feedback": "The screw of the acetylene regulator was not loosened."
+            },
+            {
+              "id": "t-loose",
+              "instruction": "Look closely at the cutting set, to see that both are loose.",
+              "action": "inspect",
+              "target": "torch",
+              "check": {
+                "type": "equals",
+                "property": "oxygen-pressure",
+                "value": 0
+              },
+              "given": [
+                {
+                  "target": "torch",
+                  "check": {
+                    "type": "equals",
+                    "property": "fuel-pressure",
+                    "value": 0
+                  },
+                  "feedback": "The screw of the acetylene regulator is not loose."
+                }
+              ],
+              "feedback": "Nobody looked, or the screw of the oxygen regulator is not loose."
+            },
+            {
               "id": "t-oxygen",
               "instruction": "Open the oxygen bottle.",
               "action": "set",
@@ -665,8 +712,7 @@
                 "max": 40,
                 "unit": "psi"
               },
-              "feedback": "The chart says 30 psi for this strip.",
-              "stays": true
+              "feedback": "The chart says 30 psi for this strip."
             },
             {
               "id": "t-fuel-push",
@@ -680,8 +726,7 @@
                 "max": 5,
                 "unit": "psi"
               },
-              "feedback": "The chart says 3 psi for this strip.",
-              "stays": true
+              "feedback": "The chart says 3 psi for this strip."
             },
             {
               "id": "t-bubbles",
@@ -734,6 +779,53 @@
               "stays": true
             },
             {
+              "id": "t-oxygen-loose-again",
+              "instruction": "Loosen the screw of the oxygen regulator again: set its pressure to 0.",
+              "action": "set",
+              "target": "torch",
+              "check": {
+                "type": "equals",
+                "property": "oxygen-pressure",
+                "value": 0
+              },
+              "feedback": "The screw of the oxygen regulator was not loosened."
+            },
+            {
+              "id": "t-fuel-loose-again",
+              "instruction": "Loosen the screw of the acetylene regulator again, too.",
+              "action": "set",
+              "target": "torch",
+              "check": {
+                "type": "equals",
+                "property": "fuel-pressure",
+                "value": 0
+              },
+              "feedback": "The screw of the acetylene regulator was not loosened."
+            },
+            {
+              "id": "t-loose-again",
+              "instruction": "Look closely at the cutting set, to see that both are loose again.",
+              "action": "inspect",
+              "target": "torch",
+              "check": {
+                "type": "equals",
+                "property": "oxygen-pressure",
+                "value": 0
+              },
+              "given": [
+                {
+                  "target": "torch",
+                  "check": {
+                    "type": "equals",
+                    "property": "fuel-pressure",
+                    "value": 0
+                  },
+                  "feedback": "The screw of the acetylene regulator is not loose."
+                }
+              ],
+              "feedback": "Nobody looked, or the screw of the oxygen regulator is not loose."
+            },
+            {
               "id": "t-oxygen-again",
               "instruction": "Open the oxygen again.",
               "action": "set",
@@ -756,6 +848,36 @@
                 "value": "open"
               },
               "feedback": "The acetylene is still closed."
+            },
+            {
+              "id": "t-oxygen-push-again",
+              "instruction": "Set the pressure of the oxygen again.",
+              "action": "set",
+              "target": "torch",
+              "check": {
+                "type": "range",
+                "property": "oxygen-pressure",
+                "min": 25,
+                "max": 40,
+                "unit": "psi"
+              },
+              "feedback": "The chart says 30 psi for this strip.",
+              "stays": true
+            },
+            {
+              "id": "t-fuel-push-again",
+              "instruction": "Set the pressure of the acetylene again.",
+              "action": "set",
+              "target": "torch",
+              "check": {
+                "type": "range",
+                "property": "fuel-pressure",
+                "min": 3,
+                "max": 5,
+                "unit": "psi"
+              },
+              "feedback": "The chart says 3 psi for this strip.",
+              "stays": true
             },
             {
               "id": "t-no-bubbles",
@@ -896,6 +1018,31 @@
               "feedback": "The oxygen was still open when you went on.",
               "stays": true,
               "critical": true
+            },
+            {
+              "id": "t-closed",
+              "instruction": "Look closely at the cutting set, to see that both bottles are closed.",
+              "action": "inspect",
+              "target": "torch",
+              "check": {
+                "type": "equals",
+                "property": "fuel-valve",
+                "value": "closed"
+              },
+              "given": [
+                {
+                  "target": "torch",
+                  "check": {
+                    "type": "equals",
+                    "property": "oxygen-valve",
+                    "value": "closed"
+                  },
+                  "feedback": "The oxygen is still open."
+                }
+              ],
+              "feedback": "Nobody has looked since somebody last changed the cutting set, or the acetylene is open.",
+              "stays": true,
+              "until": ["torch"]
             }
           ]
         },
@@ -941,7 +1088,7 @@
                 "max": 70,
                 "unit": "in/min"
               },
-              "feedback": "Look at the chart, and at the sparks.",
+              "feedback": "The chart says about 70 inches a minute for aluminum.",
               "stays": true
             },
             {
@@ -1033,6 +1180,56 @@
           "sources": ["gas-rules"]
         },
         {
+          "id": "t-tight-fuel",
+          "name": "A bottle opened with a tight regulator",
+          "severity": "caution",
+          "teaching": "The screws of both regulators have to be loose before a bottle opens. Set both pressures to 0, and look closely first.",
+          "sources": ["harris"],
+          "rule": {
+            "type": "require-before",
+            "step": "t-loose",
+            "before": "t-fuel"
+          }
+        },
+        {
+          "id": "t-tight-oxygen",
+          "name": "A bottle opened with a tight regulator",
+          "severity": "caution",
+          "teaching": "The screws of both regulators have to be loose before a bottle opens. Set both pressures to 0, and look closely first.",
+          "sources": ["harris"],
+          "rule": {
+            "type": "require-before",
+            "step": "t-loose",
+            "before": "t-oxygen"
+          }
+        },
+        {
+          "id": "t-tight-oxygen-again",
+          "name": "A bottle opened with a tight regulator",
+          "severity": "caution",
+          "teaching": "The screws of both regulators have to be loose before a bottle opens. Set both pressures to 0, and look closely first.",
+          "sources": ["harris"],
+          "rule": {
+            "type": "require-before",
+            "step": "t-oxygen-loose",
+            "before": "t-oxygen",
+            "exact": true
+          }
+        },
+        {
+          "id": "t-tight-fuel-again",
+          "name": "A bottle opened with a tight regulator",
+          "severity": "caution",
+          "teaching": "The screws of both regulators have to be loose before a bottle opens. Set both pressures to 0, and look closely first.",
+          "sources": ["harris"],
+          "rule": {
+            "type": "require-before",
+            "step": "t-fuel-loose",
+            "before": "t-fuel",
+            "exact": true
+          }
+        },
+        {
           "id": "t-fuel-left-open",
           "name": "Going on while the acetylene is still open",
           "severity": "danger",
@@ -1057,6 +1254,47 @@
           },
           "sources": ["gas-rules", "set-up"],
           "critical": true
+        },
+        {
+          "id": "t-fuel-at-arc",
+          "name": "Arc beside open acetylene",
+          "severity": "danger",
+          "teaching": "Gas can run out of the hose and fill the room. The arc would light it. Close the bottle first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-close-fuel",
+            "before": "t-pull",
+            "exact": true
+          },
+          "sources": ["gas-rules", "set-up"],
+          "critical": true
+        },
+        {
+          "id": "t-oxygen-at-arc",
+          "name": "Arc beside open oxygen",
+          "severity": "danger",
+          "teaching": "In air with too much oxygen, clothes and hair burn very fast. Close the bottle first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-close-oxygen",
+            "before": "t-pull",
+            "exact": true
+          },
+          "sources": ["gas-rules", "set-up"],
+          "critical": true
+        },
+        {
+          "id": "t-arc-unseen",
+          "name": "Arc without a last look at the bottles",
+          "severity": "danger",
+          "teaching": "Gas can run out of the hose and fill the room. The arc would light it. Look closely that both bottles are closed first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-closed",
+            "before": "t-pull",
+            "exact": true
+          },
+          "sources": ["gas-rules", "set-up"]
         }
       ]
     },

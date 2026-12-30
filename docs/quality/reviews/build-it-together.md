@@ -1,7 +1,7 @@
 # Review of Build it together
 
 - Verdict: passed
-- Fingerprint: 984b1c0364aabf5c
+- Fingerprint: b77be9d0aba94fcc
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -40,3 +40,4 @@ One point can wait:
 ## Later changes
 
 - 2026-12-29, [#1322](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1322), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd): a new step in “From dots to a guess” explains the start and the slope of a line, and how to see whether a line fits. Its numbers were worked out again and agree with its graph. The lab, the lessons and the check were played in 3D and flat.
+- 2026-12-29, [#1364](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1364), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd): step `get-box` of the lab asks for one exact program, with the picking up inside _if gem_, and the goal says so. In code, a program whose way to D3 depends on the box and a program that picks up without asking were refused, and a program that was changed after the last look opened the step again. The other steps can be done with the fewer blocks. The lab, the lessons and the check were played in 3D and flat.

@@ -281,17 +281,6 @@
       "ordered": true,
       "steps": [
         {
-          "id": "glasses-on",
-          "instruction": "Put on what protects your eyes.",
-          "action": "wear",
-          "target": "glasses",
-          "check": {
-            "type": "done"
-          },
-          "hint": "They lie with the tools.",
-          "feedback": "No safety glasses were worn."
-        },
-        {
           "id": "lock-on",
           "instruction": "Make sure that nobody can switch the breaker on.",
           "action": "place",
@@ -303,6 +292,17 @@
           "hint": "Put the lock on the breaker. The breaker has to be off.",
           "feedback": "The breaker has no lock.",
           "stays": true
+        },
+        {
+          "id": "glasses-on",
+          "instruction": "Put on what protects your eyes.",
+          "action": "wear",
+          "target": "glasses",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They lie with the tools.",
+          "feedback": "No safety glasses were worn."
         },
         {
           "id": "meter-first",
@@ -334,7 +334,8 @@
             "unit": "V"
           },
           "hint": "Measure the old box with the meter.",
-          "feedback": "The box was not tested, or it is live."
+          "feedback": "The box was not tested, or it is live.",
+          "until": ["panel"]
         },
         {
           "id": "meter-again",
@@ -350,7 +351,8 @@
             "unit": "V"
           },
           "hint": "A broken meter shows zero, too.",
-          "feedback": "After the test, the meter was not tried again."
+          "feedback": "After the test, the meter was not tried again.",
+          "until": ["panel"]
         }
       ]
     },
@@ -469,6 +471,30 @@
         "before": "wires"
       },
       "sources": ["cfr-333", "pull"]
+    },
+    {
+      "id": "live-pull-box",
+      "name": "Wires in a box that is not proven dead",
+      "severity": "danger",
+      "teaching": "The old wires in the box could be live. Lock the breaker, and prove the box dead first.",
+      "rule": {
+        "type": "require-before",
+        "step": "dead",
+        "before": "wires"
+      },
+      "sources": ["cfr-333", "pull"]
+    },
+    {
+      "id": "no-lock-wires",
+      "name": "Wires in while the breaker has no lock",
+      "severity": "danger",
+      "teaching": "Somebody could switch the breaker on while your hands are in the box. Put the lock on first.",
+      "rule": {
+        "type": "require-before",
+        "step": "lock-on",
+        "before": "wires"
+      },
+      "sources": ["cfr-333"]
     }
   ],
   "rubric": {
