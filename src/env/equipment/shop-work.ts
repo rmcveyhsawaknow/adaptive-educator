@@ -11,6 +11,22 @@ const BOX_SIDES = 4
 
 const numberOf = (world: World, id: string, property: string, usual: number) =>
   Number(world.value(id, property) ?? usual)
+/**
+ * With `read-it` in a board's `values`, the tape only lies on it, and the learner says how long it is. The whole inch
+ * before its end, and how far it is past the last long line or half line. Turning that into a length is the learner's part.
+ */
+export const isReadByLearner = (world: World, id: string) => Boolean(world.thing(id).values?.['read-it'])
+function whereItEnds(length: number): string {
+  const lines = Math.round(length * 16)
+  const [whole, small] = [Math.floor(lines / 16), lines % 16]
+  const mark = whole ? `the long line with the ${whole}` : 'the start of the tape'
+  if (!small) return `ends exactly at ${mark}`
+  const more = small % 8
+  const count = `${more} small ${more === 1 ? 'line' : 'lines'} past`
+  if (small < 8) return `ends ${count} ${mark}`
+  const half = `the half-inch line after ${whole ? `the ${whole}` : mark}`
+  return more ? `ends ${count} ${half}` : `ends exactly at ${half}`
+}
 export const boardLength = (world: World, id: string) => numberOf(world, id, 'length', BOARD_LENGTH)
 
 /** The boards on a box base, the longest first. */
@@ -146,6 +162,10 @@ export function simulateWork(world: World): void {
       if (world.value(target, 'nailed') === true)
         return `The ${world.thing(target).name} is nailed on already.`
     }
+    if (kind === 'pine-board' && property === 'reading' && world.value(target, 'taped') !== true)
+      return `Lay the tape on the ${world.thing(target).name} first. Then read where the board ends.`
+    if (action === 'mark' && isReadByLearner(world, target))
+      return `The ${world.thing(target).name} is only here to be measured.`
     if (kind === 'pine-board' && action === 'mark') {
       const [at, length] = [Number(world.value(target, 'mark-at')), boardLength(world, target)]
       if (at >= length)
@@ -192,6 +212,7 @@ export function simulateWork(world: World): void {
         return { message: `The line is ${inches(at)} from the left end.` }
       }
       if (property === 'piece' && value === 'new-one') {
+        world.setValue(target, 'taped', false)
         world.setValue(target, 'piece', 'this-one')
         world.setValue(target, 'length', world.thing(target).values?.length ?? BOARD_LENGTH)
         world.setValue(target, 'marked', false)
@@ -224,8 +245,15 @@ export function simulateWork(world: World): void {
         const cut = Number(world.value(target, 'marked-at'))
         world.setValue(target, 'length', cut)
         world.setValue(target, 'marked', false)
+        world.setValue(target, 'taped', false)
         world.setValue(target, 'measured', true)
         return { message: `It is now ${inches(cut)} long. The other piece goes on the scrap pile.` }
+      }
+      if (using === 'tape-measure' && isReadByLearner(world, target)) {
+        // There is one tape, so it leaves the board where it was.
+        for (const { id } of world.things)
+          if (isReadByLearner(world, id)) world.setValue(id, 'taped', id === target)
+        return { message: `The tape lies on the ${name}. The board ${whereItEnds(length)}.` }
       }
       if (using === 'tape-measure') {
         world.setValue(target, 'measured', true)
@@ -301,6 +329,7 @@ export function simulateWork(world: World): void {
       const parts: string[] = []
       if (equipment === 'pine-board') {
         if (is('measured')) parts.push(`${inches(boardLength(world, id))} long`)
+        if (is('taped')) parts.push(`under the tape, and the board ${whereItEnds(boardLength(world, id))}`)
         if (is('marked')) parts.push(`a pencil line at ${inches(Number(world.value(id, 'marked-at')))}`)
       } else if (equipment === 'steel-plate') {
         parts.push(is('clean') ? 'brushed clean' : 'rusty along the edges')

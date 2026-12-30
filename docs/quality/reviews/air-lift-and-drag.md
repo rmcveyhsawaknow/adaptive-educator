@@ -1,8 +1,8 @@
 # Review of Air, lift and drag
 
 - Verdict: passed
-- Fingerprint: 20795f97c4f9dd0f
-- Reviewed: 2026-12-29
+- Fingerprint: 9a7047a146e44998
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -33,4 +33,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Only the final check changed. Each skill has a pass mark now: Drag 0.25, Lift and stall 0.25, Tests with a small model 0.25. The points of each skill were counted again, the names fit the skills, and no question or text changed. So nothing had to be played.

@@ -1,7 +1,7 @@
 # Review of Software engineering
 
 - Verdict: passed
-- Fingerprint: b860710e37ae84b6
+- Fingerprint: 8e50c66aa8c4f11e
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -33,3 +33,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 ## Later changes
 
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `the-gate-that-stayed-shut`, gauges and cards go to gates, computers, a magnifying glass, a toolbox and sensors. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Only the final check changed. Each skill has a pass mark now: Design in parts 0.15, Tests and review 0.15, Reliability and security 0.25. The points of each skill were counted again, the names fit the skills, and no question or text changed. So nothing had to be played.

@@ -176,10 +176,10 @@
       "type": "task",
       "skills": ["science.waves.sound-vibration"],
       "prompt": "Now show it on the drum.",
-      "explanation": "The skin shakes the air. The rings over the drum show the sound on its way to your ears.",
+      "explanation": "You tap, and the skin shakes. The skin shakes the air. Then you hear the drum.",
       "difficulty": -2.6,
-      "points": 2,
-      "goal": "Cut the drum open, and stop when the air shakes. Then look closely at the sound that goes out to your ears.",
+      "points": 1,
+      "goal": "Stop when the skin shakes, but the air does not shake yet. Then look closely at the part that will shake the air.",
       "materials": [
         {
           "id": "test-drum",
@@ -195,38 +195,26 @@
           "ordered": true,
           "steps": [
             {
-              "id": "t-open",
-              "instruction": "Cut the drum open.",
-              "action": "set",
-              "target": "test-drum",
-              "check": {
-                "type": "equals",
-                "property": "view",
-                "value": "cutaway"
-              },
-              "feedback": "The view is a setting of the drum."
-            },
-            {
-              "id": "t-air",
-              "instruction": "Go through the steps. Stop when the air shakes, too.",
+              "id": "t-shake",
+              "instruction": "Go through the steps. Stop when the skin shakes, but the air does not shake yet.",
               "action": "set",
               "target": "test-drum",
               "check": {
                 "type": "equals",
                 "property": "step",
-                "value": 4
+                "value": 3
               },
-              "feedback": "Do you see rings in the drum and over it? Try another step."
+              "feedback": "Do you see rings? Then the air shakes, too. Go one step back."
             },
             {
-              "id": "t-sound",
-              "instruction": "Which rings show the sound going out to your ears? Look closely at them.",
+              "id": "t-first",
+              "instruction": "Which part will shake the air? Look closely at it.",
               "action": "inspect",
-              "target": "test-drum-sound",
+              "target": "test-drum-skin",
               "check": {
                 "type": "done"
               },
-              "feedback": "That is another part. Look over the drum.",
+              "feedback": "That is another part. What do you tap?",
               "find": true
             }
           ]

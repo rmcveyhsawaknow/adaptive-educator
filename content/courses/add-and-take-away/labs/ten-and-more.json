@@ -5,23 +5,23 @@
   "title": "Make a ten, then make it level",
   "summary": "Add and take away with counters. Then make a scale level.",
   "skills": ["math.operations.add-sub-10", "math.operations.add-sub-20", "math.operations.equal-sign"],
-  "goal": "First, show $8 + 6$ with a full ten. Then take away 5. Nine counters stay on the card with 10. At the end, the scale is level with 9 on each side.",
+  "goal": "First, show $8 + 6$. Fill the first card with a full ten. The rest go on the second card. Then take away 5. Nine counters stay on the first card. At the end, the scale is level with 9 on each side.",
   "difficulty": -3.1,
   "materials": [
     {
       "id": "card-ten",
-      "name": "Card with 10",
+      "name": "First card with 10",
       "equipment": "number-card",
       "values": {
         "number": 10
       }
     },
     {
-      "id": "card-four",
-      "name": "Card with 4",
+      "id": "card-rest",
+      "name": "Second card with 10",
       "equipment": "number-card",
       "values": {
-        "number": 4
+        "number": 10
       }
     },
     {
@@ -48,7 +48,7 @@
       "steps": [
         {
           "id": "put-eight",
-          "instruction": "Put 8 counters on the card with 10.",
+          "instruction": "Put 8 counters on the first card.",
           "action": "set",
           "target": "card-ten",
           "check": {
@@ -61,7 +61,7 @@
         },
         {
           "id": "fill-ten",
-          "instruction": "You have 6 more to add. Use some to fill the ten.",
+          "instruction": "You have 6 more to add. Use some to fill the first card.",
           "action": "set",
           "target": "card-ten",
           "check": {
@@ -74,13 +74,13 @@
         },
         {
           "id": "put-rest",
-          "instruction": "How many are left of the 6? Put them on the card with 4.",
+          "instruction": "How many are left of the 6? Put them on the second card.",
           "action": "set",
-          "target": "card-four",
+          "target": "card-rest",
           "check": {
             "type": "equals",
-            "property": "matches",
-            "value": true
+            "property": "pieces",
+            "value": 4
           },
           "hint": "You used two of the six.",
           "feedback": "You had 6 more. You used 2. Put on what is left."
@@ -94,16 +94,16 @@
       "steps": [
         {
           "id": "take-four",
-          "instruction": "You have 14 now. Take away 5. First, take all 4 from the card with 4.",
+          "instruction": "You have 14 now. Take away 5. First, take away all the counters on the second card.",
           "action": "set",
-          "target": "card-four",
+          "target": "card-rest",
           "check": {
             "type": "equals",
             "property": "pieces",
             "value": 0
           },
           "hint": "Pick up each one, and put it back on the table.",
-          "feedback": "Take off every counter from the card with 4."
+          "feedback": "Take off every counter from the second card."
         },
         {
           "id": "take-one",
@@ -115,7 +115,7 @@
             "property": "pieces",
             "value": 9
           },
-          "hint": "Take it from the card with 10.",
+          "hint": "Take it from the first card.",
           "feedback": "Take just one from the ten. How many stay?"
         }
       ]

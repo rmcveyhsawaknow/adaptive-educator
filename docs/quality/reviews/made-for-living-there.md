@@ -1,8 +1,8 @@
 # Review of Made for living there
 
 - Verdict: passed
-- Fingerprint: 19ccba70370a85a7
-- Reviewed: 2026-12-29
+- Fingerprint: 70bce1740faa7698
+- Reviewed: 2026-12-30
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -38,3 +38,4 @@ The [first review](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1
 ## Later changes
 
 - 2026-12-29: changed in [#1338](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1338) after the state evaluation ([#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340)): each sorting step of the lab names both choices, and one feedback is better. The floor of a skill with 4 or 5 points in the test is now 0.15. Every change was read, and the lab, also with late wrong moves, the changed lesson and the test were played again, by keyboard in flat view and in 3D.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The fair test in the lab `test-and-sort` has two plants side by side. The first version did not notice when plant 2 got other light. The author added a last look that counts only with the same light, no water and 14 days. The light, the water and the days of plant 2 were changed in code at six moments, and the lab never ended with an unfair test. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

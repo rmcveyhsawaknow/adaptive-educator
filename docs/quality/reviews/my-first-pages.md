@@ -1,7 +1,7 @@
 # Review of My first pages
 
 - Verdict: passed
-- Fingerprint: 7d9c23282d55221e
+- Fingerprint: ca3d03b5f5c734c9
 - Reviewed: 2026-12-30
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -37,3 +37,4 @@ Nothing had to be fixed before release. The verdict is in the [comment](https://
 - 2026-12-30: changed in [#1376](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1376) after the second state evaluation ([#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371)): five texts no longer say that "So" brings the end, and the lab says the words of the dog, Moon and kite cards. Every change was read, and the lab, the two changed lessons and the test were played again, by keyboard in flat view and in 3D.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `class-book`, blocks go into two printing presses and to a telescope. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-30, [#1448](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448), rechecked by the Quality team, not the author. The lesson `look-again` and the reason for having no study model speak of sentences instead of cards, as the lab has blocks now. The change was read. The lab did not change.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Only the summary changed. It now says how much time writing on paper takes. It was read, and nothing had to be played. Every change was read.

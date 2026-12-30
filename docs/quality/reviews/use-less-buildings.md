@@ -1,8 +1,8 @@
 # Review of Use less: buildings and efficiency
 
 - Verdict: passed
-- Fingerprint: 5222712ac8a0a314
-- Reviewed: 2026-12-29
+- Fingerprint: 814d5c5492aef1d5
+- Reviewed: 2026-12-30
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: Ryan McVey, 2026-12-29, "approved", for the [safety sentences](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/620#issuecomment-8172414728) with the fingerprint 5222712ac8a0a314. See the [sign-off comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/620#issuecomment-8187087708)
 
@@ -31,4 +31,4 @@ Nothing had to be fixed before release. The point that can wait is in the [comme
 
 ## Later changes
 
-None.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Only the final check changed. Each skill has a pass mark now: Heat loss 0.15, Heat pumps 0.3, Energy audits 0.12. The task with the model counts 2 points instead of 3, so it cannot reach the pass mark of its skill alone. The points of each skill were counted again, the names fit the skills, and no question or text changed. So nothing had to be played.

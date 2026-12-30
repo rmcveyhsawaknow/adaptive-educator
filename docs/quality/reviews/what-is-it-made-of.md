@@ -1,10 +1,10 @@
 # Review of What is it made of?
 
 - Verdict: passed
-- Fingerprint: 3498cbbe5560f039
-- Reviewed: 2026-12-29
+- Fingerprint: 316adecc709b915d
+- Reviewed: 2026-12-30
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
-- Owner sign-off: not a trades course. The home activities were [approved by Ryan](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/235#issuecomment-8168618562) with the [safety list for the home activities](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/232#issuecomment-8168594059)
+- Owner sign-off: not a trades course. The home activities were [approved by Ryan](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/235#issuecomment-8168618562) with the [safety list for the home activities](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/232#issuecomment-8168594059). On 2026-12-30 he [approved](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/235#issuecomment-8235253942) the [new words](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/233#issuecomment-8235099225) "and for no warning on the label"
 
 ## Points
 
@@ -33,4 +33,5 @@ Nothing had to be fixed before release.
 
 ## Later changes
 
-None.
+- 2026-12-29: changed in [#899](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/899) after the state evaluation ([#885](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/885)): three questions of the test, the worked example of `what-is-it-like` and the goal of `take-a-pencil-apart` are clearer. In [#934](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/934) the test got a floor for each skill ([#887](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/887)).
+- 2026-12-30: the words "and for no warning on the label" were added in lesson `art-materials` ([#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465)), word for word as Ryan approved them. The new source, a guide of the Consumer Product Safety Commission, says the same. All changes since the first review were read, and the whole course was played again, by keyboard in flat view and in 3D. On the same day, six sorting steps of the lab `test-and-sort` got the names of the trays, because the app does not read them aloud. That lab was played again.

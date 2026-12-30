@@ -203,6 +203,7 @@ export class World {
   #pointed = 0
   #tidied = 0
   #isTidying = false
+  #isTest = false
   #guards = new Set<Guard>()
   #effects = new Set<Effect>()
   #readings: readonly Reading[] = []
@@ -352,6 +353,16 @@ export class World {
     this.#isTidying = false
     this.#focus = null
     this.#tidied++
+    this.#notify(null)
+  }
+
+  /** In a test the room does not show how close the learner is to what is asked for. */
+  get isTest(): boolean {
+    return this.#isTest
+  }
+
+  startTest(): void {
+    this.#isTest = true
     this.#notify(null)
   }
 
