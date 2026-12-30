@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
-import { loadedWith, measureBuild, type Build } from '../scripts/check-size'
+import { askedForBy, loadedWith, measureBuild, type Build } from '../scripts/check-size'
 
 const LIMITS = { firstLoad: 10, part: 5, three: 20, math: 8, font: 4, image: 4, audio: 4 }
 /** Random text that is about this large after compression. */
@@ -24,6 +24,19 @@ describe('loadedWith', () => {
   })
 })
 
+describe('askedForBy', () => {
+  it('finds the parts that a script asks for later, in any kind of quotes', () => {
+    const files = build({
+      'assets/a.js':
+        'import"./b.js";t(()=>import(`./c.js`),d([0]));import("./d.js").then(e=>e.t);import(`./c.js`)',
+      'assets/b.js': '',
+      'assets/c.js': '',
+      'assets/d.js': '',
+    })
+    expect(askedForBy(files, 'assets/a.js')).toEqual(['assets/c.js', 'assets/d.js'])
+  })
+})
+
 describe('measureBuild', () => {
   it('passes a small build and counts a shared file once', () => {
     const { lines, problems } = measureBuild(
@@ -39,6 +52,49 @@ describe('measureBuild', () => {
     )
     expect(problems).toEqual([])
     expect(lines.find(({ what }) => what === 'assets/room.js')!.kilobytes).toBeLessThan(1)
+  })
+
+  it('leaves out what every part that asks for a part already has', () => {
+    const files = (hall: string) =>
+      build({
+        'index.html': page,
+        'assets/index-a.js': 'import("./table.js");import("./hall.js")',
+        'assets/table.js': 'import"./cards.js";import("./models.js");import("./more.js")',
+        'assets/hall.js': hall,
+        'assets/cards.js': filler(4),
+        'assets/models.js': `import"./cards.js";${filler(2)}`,
+        'assets/more.js': 'import"./cards.js";import("./last.js")',
+        'assets/last.js': 'import"./cards.js";import("./table.js")',
+      })
+    const size = (hall: string, part: string) =>
+      measureBuild(files(hall), LIMITS).lines.find(({ what }) => what === `assets/${part}.js`)!.kilobytes
+    expect(size('', 'models')).toBeLessThan(3)
+    expect(size('import"./cards.js";import("./models.js")', 'models')).toBeLessThan(3)
+    // The table itself brings the cards, although the last part asks for it, too.
+    expect(size('', 'table')).toBeGreaterThan(4)
+    // Two steps further, they are still there.
+    expect(size('', 'last')).toBeLessThan(1)
+    // The hall has no cards, so there the models bring them.
+    expect(size('import("./models.js")', 'models')).toBeGreaterThan(5)
+    expect(size('import("./more.js")', 'last')).toBeLessThan(1)
+    expect(size('import("./last.js")', 'last')).toBeGreaterThan(4)
+  })
+
+  it('counts everything for a part that nothing asks for, and for parts that ask only for each other', () => {
+    const { lines } = measureBuild(
+      build({
+        'index.html': page,
+        'assets/index-a.js': '',
+        'assets/worker.js': 'import"./helper.js"',
+        'assets/helper.js': filler(3),
+        'assets/one.js': 'import"./helper.js";import("./two.js")',
+        'assets/two.js': 'import("./one.js")',
+      }),
+      LIMITS,
+    )
+    const size = (part: string) => lines.find(({ what }) => what === `assets/${part}.js`)!.kilobytes
+    expect(size('worker')).toBeGreaterThan(3)
+    expect(size('one')).toBeGreaterThan(3)
   })
 
   it('names everything that is over its limit', () => {

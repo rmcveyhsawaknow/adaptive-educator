@@ -16,6 +16,8 @@ Learners use phones and low-cost school laptops, often on slow networks. These l
 | `image`     | 200   | None yet | One picture                                                                                       |
 | `audio`     | 500   | None yet | One recording                                                                                     |
 
+A part that is loaded with `import()` is measured without the files that are there already: those that every part asking for it has. The models of the work table, for example, are counted without the table. So a chain of parts can add more than 60 KB in all, and each part has to stay small.
+
 The workshop is larger than one part. Its later bays are four downloads of their own, and so are the rules of their equipment. All start together with the room. Opening it adds about 105 KB in all.
 
 Models have their own limits in `scripts/asset-budgets.json`, checked by `npm run check:assets`. See [Limits](../design/art-direction.md#limits).
