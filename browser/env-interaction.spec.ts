@@ -18,7 +18,12 @@ const deeds = (page: Page) => page.evaluate(() => window.interaction.outcomes.ma
 const actionButton = (page: Page, name: string) =>
   page.getByRole('region', { name: 'What you can do here' }).getByRole('button', { name })
 
-const locate = (page: Page, id: string) => page.evaluate((name) => window.interaction.whereIs(name), id)
+/** Draws a frame first, because on a slow machine a thing may not have moved to its new place yet. */
+const locate = (page: Page, id: string) =>
+  page.evaluate((name) => {
+    window.interaction.stage.step(16)
+    return window.interaction.whereIs(name)
+  }, id)
 
 /** Lets frames pass between moving and clicking, as a person does. The view must not move meanwhile. */
 async function hoverThenClick(page: Page, { x, y }: { x: number; y: number }) {
