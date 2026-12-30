@@ -1,8 +1,8 @@
 # Review of What the Earth gives, and what it can do
 
 - Verdict: passed
-- Fingerprint: 543cce0eea151c3e
-- Reviewed: 2026-12-29
+- Fingerprint: 2e8bc7410aefb506
+- Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -36,4 +36,4 @@ Nothing had to be fixed. Two points can wait:
 
 ## Later changes
 
-None.
+- 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. In the goal of the task of the check, “press Check” is gone, because a task has no such button. The goal still names everything that the task asks for. Nothing else has changed.

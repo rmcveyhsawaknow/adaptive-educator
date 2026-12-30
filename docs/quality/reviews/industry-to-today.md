@@ -1,7 +1,7 @@
 # Review of United States history: industry to today
 
 - Verdict: passed
-- Fingerprint: e651a669eb95851a
+- Fingerprint: f3a6d18b768541d4
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -37,3 +37,4 @@ The first verdict is in this [comment](https://github.com/rmcveyhsawaknow/adapti
 ## Later changes
 
 - 2026-12-30, the corrections of [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371). The law of 1882 is now described as the National Park Service does it, and the charts of the lab fit all four witnesses. The changed lessons, the lab and the test were played again in 3D and in flat view.
+- 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. In the goal of the task of the check, “press Check” is gone, because a task has no such button. The goal still names everything that the task asks for. Nothing else has changed.
