@@ -1,7 +1,7 @@
 # Review of Read a region: maps, people, places
 
 - Verdict: passed
-- Fingerprint: e4d283f75430c904
+- Fingerprint: aa47ae102e21304a
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -28,6 +28,8 @@
 | Lesson `lines-on-the-land`, step `grid` | The cited page did not explain the round fields | Can wait | [#1368](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1368) |
 
 The first verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1102#issuecomment-8202039429), the last one [here](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1102#issuecomment-8214523697).
+
+The state evaluation ([#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371)) found more, and the author corrected it in [#1384](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1384). Four charts of the lab `soil-lines-and-a-river` took a card that did not belong there. The conclusion in `lay-two-layers` said more than the map shows. Both labs, the two changed lessons and the tasks were played again. The verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1102#issuecomment-8216345765).
 
 ## Not checked
 

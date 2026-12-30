@@ -1,7 +1,7 @@
 # Review of Light that carries and light that harms
 
 - Verdict: passed
-- Fingerprint: c0f218158c8f94a2
+- Fingerprint: d196d758dbdc934e
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -22,7 +22,7 @@
 
 ## Found and fixed
 
-Nothing had to be corrected. The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1093#issuecomment-8215559610).
+Nothing had to be corrected. The points that could wait were named in the first [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1093#issuecomment-8215559610), and the author settled them with new sources. They were opened, and they support the text ([last verdict](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1093#issuecomment-8216426616)).
 
 ## Not checked
 
