@@ -294,6 +294,26 @@ describe('cutting', () => {
     expect(plasmaCut(45, 100, 90).message).toMatch(/blow back at you.*too fast/)
   })
 
+  it('opens no cylinder beside a burning plasma arc, and says why', () => {
+    const world = createWorld({ bay: 'cutting-bay' })
+    wear(world, 'welding-helmet', 'welding-gloves', 'welding-jacket')
+    toggle(world, 'plasma-cutter')
+    choose(world, 'plasma-cutter', 'trigger.pressed')
+    for (const [valve, why] of [
+      ['oxygen-valve', 'In air with too much oxygen'],
+      ['fuel-valve', 'The arc would light it'],
+    ] as const) {
+      const refused = choose(world, 'gas-cutting-set', `${valve}.open`)
+      expect(refused).toMatchObject(UNSAFE)
+      expect(refused.message).toContain(why)
+      expect(refused.message).toContain('Switch off the plasma cutter first.')
+      expect(world.value('gas-cutting-set', valve)).toBe('closed')
+    }
+    // What the message asks for is enough.
+    expect(toggle(world, 'plasma-cutter').done).toBe(true)
+    expect(choose(world, 'gas-cutting-set', 'fuel-valve.open').done).toBe(true)
+  })
+
   it('cuts with plasma behind a helmet, and changes nothing while the trigger is pressed', () => {
     const world = createWorld({ bay: 'cutting-bay' })
     expect(toggle(world, 'plasma-cutter')).toMatchObject(UNSAFE)
