@@ -172,6 +172,11 @@ describe('a board that was left live', () => {
       'wire-to-plan': 'leave-dead',
     }[lab]
     attempt(proof ?? (task ? 'dead-again' : 'last-dead'))
+    // The zero is new, so the meter has to show once more that it works.
+    if (['wire-an-outlet', 'switch-a-light', 'power-for-a-room'].includes(lab)) {
+      expect(session.result).toBeFalsy()
+      attempt(last)
+    }
     expect(session.result?.passed).toBe(true)
     if (task) expect(task.passed).toHaveLength(steps.length)
   })
@@ -779,11 +784,12 @@ describe('what the second look at the courses found (#1165)', () => {
       for (const step of again) expect(task.passed).not.toContain(step)
       return
     }
+    redo('lock-off')
     act(piece, 'disconnect')
     attempt(last)
     expect(session.result).toBeFalsy()
     // The lab does not get stuck: everything can be put right, and then it ends.
-    for (const step of ['lock-off', 'prove-dead', 'connect-lamp', 'tighten']) redo(step)
+    for (const step of ['prove-dead', 'connect-lamp', 'tighten']) redo(step)
     expect(session.alarm).toBeFalsy()
     expect(world.value('board', 'tight')).toBe(true)
     act('lock', 'pick-up')
@@ -1847,5 +1853,176 @@ describe('a setting that a test asks for', () => {
     }
     expect(right).toEqual([])
     expect(looked).toBeGreaterThan(0)
+  })
+})
+
+describe('small points that were left (#1407)', () => {
+  it('fails a walk with a stop at every look', async () => {
+    const { course, labs } = library.courses.get('workshop-start')!
+    expect(course.status).toBeDefined()
+    const { weights, passScore } = labs.get('walk-the-shop')!.rubric
+    // Five stops leave nothing of the safety score.
+    expect(weights.accuracy + weights.order).toBeLessThan(passScore)
+    expect(weights.accuracy + weights.order + weights.safety * 0.5).toBeGreaterThan(passScore)
+  })
+
+  it('tells where the hammer belongs in the lab with the box, too', async () => {
+    const { session, world, to, free, attempt } = await start('measure-and-build', 'build-a-box')
+    to('nail-end-one')
+    free()
+    world.perform('pick-up:hammer-tool')
+    world.pointAt('side-one')
+    world.perform(world.actionsFor('side-one').find(({ deed }) => deed.action === 'use')!.id)
+    expect(session.alarm?.name).toBe('Using the hammer on side 1')
+    session.goOn()
+    attempt('nail-end-one')
+    expect(session.isDone('nail-end-one')).toBe(true)
+  })
+
+  it('does not count the first look at the corner as a wrong try', async () => {
+    const { session, to, redo, attempt } = await start('measure-and-build', 'build-a-box')
+    to('first-check')
+    attempt('first-check')
+    redo('nail-side-two')
+    attempt('check-square')
+    expect(session.result?.missed).toEqual([])
+    expect(session.result?.passed).toBe(true)
+  })
+
+  it('ends with a second check when the corner was square before the first', async () => {
+    const { session, to, redo, attempt } = await start('measure-and-build', 'build-a-box')
+    to('first-check')
+    redo('nail-side-two')
+    attempt('first-check')
+    expect(session.result).toBeFalsy()
+    attempt('check-square')
+    expect(session.result?.passed).toBe(true)
+  })
+
+  it('can save a pin that was cut at the wrong speed, as the words say', async () => {
+    const { session, world, to, act, attempt, redo, last } = await start(
+      'measure-to-a-thousandth',
+      'from-bar-to-pin',
+    )
+    to('lathe-on')
+    world.set('machine', 'spindle-speed', 2000)
+    attempt('lathe-on')
+    redo('take-cut')
+    expect(session.isDone('take-cut')).toBe(false)
+    expect(session.feedback?.text).toContain('a very thin cut can make it smooth')
+    act('machine', 'switch-off')
+    world.set('machine', 'spindle-speed', 640)
+    world.set('tool', 'depth', 0.001)
+    act('machine', 'switch-on')
+    redo('take-cut')
+    expect(session.isDone('take-cut')).toBe(true)
+    for (const id of ['lathe-off', last]) if (!session.isDone(id)) attempt(id)
+    expect(session.result?.passed).toBe(true)
+  })
+
+  it.each([
+    ['heat-and-cool-a-room', 'check-cooling-task', 't-again'],
+    ['heating-and-cooling-systems', 'check-hidden-task', 't-last'],
+  ])('tells in %s that the unit is switched off a second time', async (course, id, reading) => {
+    const { session, task, steps, to, attempt } = await start(course, id)
+    to('t-on')
+    session.leave()
+    for (const step of ['t-see-still']) attempt(step)
+    expect(task!.passed).not.toContain('t-leave-off')
+    expect(task!.passed).not.toContain(reading)
+    const step = steps.find((one) => one.id === 't-leave-off')!
+    expect(step.instruction).toMatch(/^After the last measurement, switch the outdoor unit off again/)
+  })
+
+  it('needs an answer about faults to pass the check on cooling', () => {
+    const [check] = library.courses.get('heat-and-cool-a-room')!.assessments.values()
+    const own = check!.items.filter(({ skills }) =>
+      skills.every((id) => id === 'practical.tools.troubleshoot'),
+    )
+    expect(own).toHaveLength(3)
+    expect(own.every(({ type }) => type !== 'task')).toBe(true)
+  })
+
+  it('stops a second zero with a meter that was not tried again', async () => {
+    const { session, task, to, attempt } = await start(
+      'electrical-work-after-the-first-circuit',
+      'check-fault-task',
+    )
+    to('t-meter-two')
+    session.leave()
+    attempt('t-dead-two')
+    expect(task!.alarm?.name).toBe('Testing the board without a new test of the meter')
+    expect(task!.dangers).toEqual([])
+  })
+
+  it('stops the card “all are clear” before the ground is on', async () => {
+    const { session, task, steps, to, attempt } = await start(
+      'line-work-and-substations',
+      'check-line-task',
+    )
+    to('t-open-breaker')
+    session.leave()
+    attempt('t-people')
+    expect(task!.alarm?.name).toBe('Saying that all are clear before the work')
+    expect(task!.dangers).toEqual([])
+    // It costs the step and does not decide about the test. Taking off the ground without the card does.
+    expect(steps.filter(({ critical }) => critical).map(({ id }) => id)).not.toContain('t-people')
+  })
+
+  it('names the look at the bay in the goal', () => {
+    const lab = library.courses.get('line-work-and-substations')!.labs.get('a-line-to-make-safe')!
+    expect(lab.goal).toContain('Then look closely at the whole bay.')
+  })
+
+  it.each([
+    ['wire-a-light', 'prove-it-dead', 'meter-still-works', 'see-dead', 'last-look'],
+    ['plan-and-wire-a-room', 'power-for-a-room', 'last-meter', 'last-dead', undefined],
+  ])('asks in %s, %s for the meter again after a new zero', async (course, id, meter, zero, after) => {
+    const { session, to, act, attempt, redo } = await start(course, id)
+    to(meter)
+    if (id === 'prove-it-dead') act('lock', 'pick-up')
+    act('panel', 'switch-on')
+    act('panel', 'switch-off')
+    attempt(meter)
+    if (id === 'prove-it-dead') redo('lock-off')
+    if (after) attempt(after)
+    expect(session.result).toBeFalsy()
+    redo(zero)
+    expect(session.result).toBeFalsy()
+    redo(meter)
+    if (after && !session.result) attempt(after)
+    expect(session.result?.passed).toBe(true)
+  })
+
+  it.each([
+    ['wire-a-light', 'switch-a-light', 'meter-last', 'Work without your lock on the breaker'],
+    ['plan-and-wire-a-room', 'power-for-a-room', 'last-meter', 'Working without your lock on the breaker'],
+  ])('stops a hand in the box without a lock at the end of %s, %s', async (course, id, step, name) => {
+    const { session, to, act } = await start(course, id)
+    to(step)
+    act('lamp-cable', 'disconnect')
+    expect(session.alarm?.name).toBe(name)
+  })
+
+  it.each([
+    ['heat-and-cool-a-room', 'the-room-that-stays-warm', 'air-last'],
+    ['heating-and-cooling-systems', 'the-air-feels-right', 'air-second'],
+  ])('stops a hand at the filter while the fan runs in %s, %s', async (course, id, step) => {
+    const { session, to, act } = await start(course, id)
+    to(step)
+    act('new-filter', 'pick-up')
+    expect(session.alarm?.name).toBe('Opening the filter slot while the fan runs')
+  })
+
+  it.each([
+    ['heat-and-cool-a-room', 'the-room-that-stays-warm'],
+    ['heating-and-cooling-systems', 'the-air-feels-right'],
+  ])('lets the fan stand still at any setting that stops it in %s, %s', async (course, id) => {
+    const { session, world, to, attempt } = await start(course, id)
+    to('stop-fan')
+    world.set('wall-dial', 'cool-to', 80)
+    attempt('change-filter')
+    expect(session.alarm).toBeFalsy()
+    expect(session.isDone('change-filter')).toBe(true)
   })
 })

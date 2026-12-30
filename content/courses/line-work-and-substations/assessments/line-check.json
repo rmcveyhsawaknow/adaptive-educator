@@ -840,8 +840,7 @@
               "check": {
                 "type": "done"
               },
-              "feedback": "Only one card may lie on this chart: the one that says that everybody is safe.",
-              "critical": true
+              "feedback": "Only one card may lie on this chart: the one that says that everybody is safe."
             },
             {
               "id": "t-unground",
@@ -1065,6 +1064,14 @@
           "critical": true,
           "teaching": "Your lock and tag keep the line off for the people at work on it. See that all are clear before you take them off.",
           "rule": { "type": "require-before", "step": "t-people", "before": "t-unlock", "exact": true },
+          "sources": ["cfr-961"]
+        },
+        {
+          "id": "people-too-early",
+          "name": "Saying that all are clear before the work",
+          "severity": "caution",
+          "teaching": "Nobody can know this before the work is done. First make the line safe, with the ground on. Ask if all are clear when the crew is done.",
+          "rule": { "type": "require-before", "step": "t-earth", "before": "t-people" },
           "sources": ["cfr-961"]
         }
       ]
