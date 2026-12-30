@@ -1,8 +1,8 @@
 # Review of Dose arithmetic
 
 - Verdict: passed
-- Fingerprint: 49b2afd539dde8dd
-- Reviewed: 2026-12-29
+- Fingerprint: 314a242cec4e992f
+- Reviewed: 2026-12-30
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: Ryan McVey, 2026-12-28, "reviewed, approved", for the safety list with this fingerprint. See the [sign-off comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/726#issuecomment-8168700461)
 
@@ -32,4 +32,4 @@ Nothing had to be fixed before release. The point that can wait is in the [comme
 
 ## Later changes
 
-None.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `check-five-orders`, clipboards and cards go to a lane, a barrier, two magnifying glasses and a desk. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at. No hint, feedback or safety sentence changed, so the sign-off of the owner stays.

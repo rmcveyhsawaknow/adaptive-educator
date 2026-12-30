@@ -260,6 +260,68 @@ export const PROPS = {
     ],
     places: ['price', 'tower', 'heart', 'six-seats'],
   },
+  lab: {
+    things: [
+      'laptop',
+      'film',
+      'padlock',
+      'plug',
+      'bead',
+      'photos',
+      'tank',
+      'bowl',
+      'panes',
+      'snowman',
+      'high-swing',
+      'ladder',
+    ],
+    places: [
+      'login',
+      'chair',
+      'router',
+      'xray',
+      'stair',
+      'chain',
+      'helix',
+      'penguin',
+      'eggs',
+      'slope',
+      'even-steps',
+      'growing-steps',
+      'belt',
+      'ladder',
+      'candles',
+      'fog',
+    ],
+  },
+  street: {
+    things: [
+      'fence',
+      'door',
+      'warning-sign',
+      'tunnel',
+      'green-bridge',
+      'newspaper',
+      'mill',
+      'night-truck',
+      'bread',
+      'dike',
+      'beacon',
+      'ferry',
+      'pipes',
+    ],
+    places: [
+      'forest-road',
+      'taxi',
+      'hall',
+      'chimney',
+      'band',
+      'fireworks',
+      'big-shop',
+      'bridge',
+      'broken-bridge',
+    ],
+  },
 } as const satisfies Record<string, Group>
 
 export type PropGroup = keyof typeof PROPS
@@ -284,7 +346,7 @@ export const ON_PLACE = 6
 
 /** Things lie on these. At the others. */
 const FLAT =
-  'shelf go cart basket crate burnt dock meadow field notice easel wall tool-wall plaza desk round-table logbook podium mail-tray form folder'.split(
+  'shelf go cart basket crate burnt dock meadow field notice easel wall tool-wall plaza desk round-table logbook podium mail-tray stair slope belt even-steps growing-steps forest-road form folder'.split(
     ' ',
   )
 const whereIn = (id: string) => (FLAT.includes(id.slice('place-'.length)) ? undefined : 'at')

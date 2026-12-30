@@ -1,6 +1,6 @@
 /** "Pine board" reads as "pine board" in the middle of a sentence, and "MIG welder" stays as it is. */
 export function midSentence(name: string): string {
-  return /^\p{Lu}(?!\p{Lu})/u.test(name) ? name[0].toLowerCase() + name.slice(1) : name
+  return /^\p{Lu}(?!\p{Lu}|-)/u.test(name) ? name[0].toLowerCase() + name.slice(1) : name
 }
 
 /** Kinds of cards that a lab writes on. What is on them can be anything, such as a day, a job or a sentence. */
