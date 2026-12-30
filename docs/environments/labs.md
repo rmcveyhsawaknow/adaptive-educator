@@ -111,6 +111,12 @@ A lesson shows a model with a `scene` step that names it, with a `view` and a `s
 
 ## Things for the work table
 
+**Words.** A `card` and an `event-card` show their words, and a `chart`, a `tray` and a `row` have a sign with their name, without "Chart" or "Card" before it. So write names that a learner can read at a glance. More than about 60 letters become small, and are then read in the label beside the card or in the list.
+
+**Dragging.** In 3D, a thing that can be picked up can also be dragged onto its place. Everything that can take it gets a green frame while it is in the hand, right and wrong places alike, so the frame never gives an answer away. On a row, a wall or a map it stays where it was let go. Let go over nothing, it goes back to where it was. ![A card on its way to one of two charts, both with a frame](reference/work-table/after.webp)
+
+Two taps, the keyboard, a gamepad and the list do the same, so an instruction should say what goes where and not how to move it.
+
 They work in every room but the workshop. The science lab has no strips and no `paper-card`, because they are measured in inches and its ruler is in centimeters. Of its own things, a tray there takes a `pebble`, a `slide` and a `material-sample`.
 
 | `equipment`             | What it is, and what checks can use                                                                                                                                                                                                                                                                                  |
@@ -120,7 +126,7 @@ They work in every room but the workshop. The science lab has no strips and no `
 | `paper-card`            | `values`: `length` of its edge in inches, 5 unless set. Paper strips go along the edge, also past the end. Measured with the ruler it gives `length`, and `covered` for the strips on it, both in inches                                                                                                             |
 | `ruler`                 | Marked in eighths of an inch                                                                                                                                                                                                                                                                                         |
 | `counter`, `tray`       | Counters to sort into trays                                                                                                                                                                                                                                                                                          |
-| `card`, `chart`         | Up to 12 cards go on a chart                                                                                                                                                                                                                                                                                         |
+| `card`, `chart`         | Up to 12 cards go on a chart. Up to four stay as large as they are on the table                                                                                                                                                                                                                                      |
 | `pencil`, `highlighter` | Mark a card. `marked` is then true. Marking it again takes the mark off                                                                                                                                                                                                                                              |
 
 ### For counting, measuring and algebra

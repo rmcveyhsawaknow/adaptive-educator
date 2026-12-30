@@ -10,7 +10,6 @@ import {
   isCovered,
   MOST_GATES,
   nameOf,
-  QUANTUM,
   readBoard,
   tilesOn,
   worksOnAll,
@@ -35,7 +34,6 @@ const LOOKS: Record<GateKind, { color: number; words: string }> = {
   'gate-spread': { color: COLOR.iron, words: 'spread' },
   'gate-wait': { color: COLOR.slate, words: 'wait' },
 }
-export const isQuantum = (equipment = ''): boolean => Object.hasOwn(QUANTUM, equipment)
 
 function buildTile(world: World, id: string, kind: GateKind): BoardModel {
   const { color, words } = LOOKS[kind]

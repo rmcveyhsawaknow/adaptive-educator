@@ -169,7 +169,8 @@ export interface Refusal {
 /** Returns the reason to refuse, or null to allow. */
 export type Guard = (deed: Deed) => string | Refusal | null
 
-type Place = { at: 'home' } | { at: 'hand' } | { at: 'worn' } | { at: 'on'; id: string; slot: number }
+export type Place =
+  { at: 'home' } | { at: 'hand' } | { at: 'worn' } | { at: 'on'; id: string; slot: number }
 
 const HOME: Place = { at: 'home' }
 
