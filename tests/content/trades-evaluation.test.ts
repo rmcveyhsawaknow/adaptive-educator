@@ -5,7 +5,7 @@ import { TaskSession } from '../../src/env/procedure/task'
 import { openWorld, placeFor, roomFor } from '../../src/env/registry'
 import { doStep, library, piecesOf, studyIn } from './play'
 
-// What the state evaluation found in the trades courses (#1340, #1360). Each fault is played here, and has to be noticed.
+// What the state evaluation found in the trades courses (#1340, #1360, #1371). Each fault is played here, and has to be noticed.
 
 async function start(courseId: string, id: string) {
   const { course, labs, assessments } = library.courses.get(courseId)!
@@ -283,6 +283,42 @@ describe('an alarm for carbon monoxide', () => {
     finish()
     expect(session.result?.passed).toBe(true)
     expect(session.result?.missed).toEqual([])
+  })
+})
+
+describe('a last look in a test', () => {
+  it('does not count for a disc that was changed after it', async () => {
+    const { world, session, attempt, to } = await start('under-the-car', 'check-car-task')
+    to('t-read')
+    expect(session.isDone('t-hub-look')).toBe(true)
+    const swap = (off: string, on: string) => {
+      if (world.held) world.perform(`put-back:${world.held}`)
+      world.pointAt(off)
+      world.perform(`pick-up:${off}`)
+      world.perform(`put-back:${off}`)
+      world.pointAt(on)
+      world.perform(`pick-up:${on}`)
+      world.pointAt('axle')
+      world.perform('receive:axle')
+    }
+    swap('left-disc', 'new-disc')
+    for (const step of ['t-read', 't-cause', 't-fix', 't-clear', 't-again']) attempt(step)
+    expect(session.isDone('t-hub-look')).toBe(false)
+    swap('new-disc', 'left-disc')
+    attempt('t-hub-look')
+    expect(session.isDone('t-hub-look')).toBe(true)
+  })
+  it('does not count for a window that was moved after it', async () => {
+    const { world, session, attempt, to } = await start('concrete-windows-and-doors', 'check-build-task')
+    to('t-tapes')
+    attempt('t-last')
+    expect(session.isDone('t-last')).toBe(true)
+    world.pointAt('window')
+    world.perform('raise.shim-right:window')
+    session.check()
+    attempt('t-tapes')
+    expect(world.value('window', 'out-of-level')).not.toBe(0)
+    expect(session.isDone('t-last')).toBe(false)
   })
 })
 
