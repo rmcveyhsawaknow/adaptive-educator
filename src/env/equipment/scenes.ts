@@ -175,7 +175,7 @@ export const SCENES: Catalog = {
   ...places(PLACES),
   letter: {
     name: 'letter',
-    about: 'An envelope with a stamp. What the writer wants stands on it.',
+    about: 'An envelope with a stamp. The words of the writer stand on it.',
     movable: true,
   },
 }

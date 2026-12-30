@@ -2,13 +2,13 @@ import { Group, Object3D, type Vector3 } from 'three'
 import type { World } from '../interaction/world'
 import { line, text } from '../lab/drawing'
 import { COLOR, Kit } from '../look'
-import { ARRANGING, isLarge, letterOf, numberOn, wordOf } from './arranging'
+import { isLarge, letterOf, numberOn, wordOf } from './arranging'
 import type { BoardModel } from './board-models'
 import { artOf, formOf } from './museum-table'
 import { IN_ROW } from './order'
 import { drawPicture } from './picture-models'
 import { pictureOf } from './pictures'
-import { plate } from './plate'
+import { card, plate } from './plate'
 import { LONG, press, train } from './row-models'
 import { nameFor, sign } from './sign'
 import { writing } from './writing'
@@ -42,21 +42,6 @@ function widthOf(world: World, id: string): number {
   if (equipment === 'event-card') return EVENT.width
   if (formOf(equipment)) return 0.12
   return equipment === 'word-card' ? wordWidth(wordOf(thing)) : PICTURE
-}
-
-/** A card or a tile, with something on its upper side. */
-export function card(
-  [width, depth, height]: [number, number, number],
-  color: number,
-  pixels: number,
-  draw: (context: CanvasRenderingContext2D, scale: number) => void,
-): Group {
-  const face = plate(width - 0.006, depth - 0.006, pixels, draw)
-  face.position.y = height + 0.0005
-  return new Group().add(
-    new Kit().box([width, height, depth], color, { at: [0, height / 2, 0] }).build(),
-    face,
-  )
 }
 
 /** Longer for a lower note, from C to B. */
@@ -255,8 +240,6 @@ function numberCard(world: World, id: string): BoardModel {
   object.add(...slots)
   return { object, slots, update() {} }
 }
-
-export const isArranged = (equipment = ''): boolean => Object.hasOwn(ARRANGING, equipment)
 
 export function buildArranged(world: World, id: string, equipment: string): BoardModel {
   if (equipment === 'row') return row(world, id)
