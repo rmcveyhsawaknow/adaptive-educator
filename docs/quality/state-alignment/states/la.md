@@ -6,7 +6,7 @@ Department of education: [Louisiana Department of Education](https://doe.louisia
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 175 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 174 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -24,8 +24,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 9-12   | 19 + 36 of 73   | 19 + 36 of 73    |
 | Social studies | K-2    | 8 + 37 of 85    | 8 + 37 of 85     |
 | Social studies | 3-5    | 4 + 24 of 64    | 4 + 24 of 64     |
-| Social studies | 6-8    | 3 + 28 of 46    | 3 + 28 of 46     |
-| Social studies | 9-12   | 2 + 36 of 73    | 2 + 36 of 73     |
+| Social studies | 6-8    | 3 + 26 of 46    | 3 + 26 of 46     |
+| Social studies | 9-12   | 2 + 35 of 73    | 2 + 35 of 73     |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 87 of our courses with tests or program standards of Louisiana. What they found stands in the result of each course.
 

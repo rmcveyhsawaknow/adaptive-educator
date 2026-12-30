@@ -6,7 +6,7 @@ Department of education: [Alaska Department of Education & Early Development](ht
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 175 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 174 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -23,9 +23,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 6-8    | 24 + 35 of 60   | 24 + 35 of 60    |
 | Science        | 9-12   | 22 + 37 of 71   | 22 + 37 of 71    |
 | Social studies | K-2    | 31 + 27 of 227  | 31 + 27 of 227   |
-| Social studies | 3-5    | 39 + 52 of 258  | 39 + 52 of 258   |
+| Social studies | 3-5    | 39 + 46 of 258  | 39 + 46 of 258   |
 | Social studies | 6-8    | 5 + 44 of 205   | 5 + 44 of 205    |
-| Social studies | 9-12   | 6 + 45 of 301   | 6 + 45 of 301    |
+| Social studies | 9-12   | 6 + 40 of 301   | 6 + 40 of 301    |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 4 of our courses with tests or program standards of Alaska. What they found stands in the result of each course.
 

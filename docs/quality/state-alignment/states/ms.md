@@ -6,7 +6,7 @@ Department of education: [Mississippi Department of Education](https://mdek12.or
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 175 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 174 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -25,7 +25,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2    | 7 + 27 of 133   | 7 + 27 of 133    |
 | Social studies | 3-5    | 2 + 32 of 122   | 2 + 32 of 122    |
 | Social studies | 6-8    | 2 + 33 of 245   | 2 + 33 of 245    |
-| Social studies | 9-12   | 3 + 49 of 669   | 3 + 49 of 669    |
+| Social studies | 9-12   | 3 + 33 of 669   | 3 + 33 of 669    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Mississippi itself.
 

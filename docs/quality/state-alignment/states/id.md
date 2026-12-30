@@ -6,7 +6,7 @@ Department of education: [Idaho Department of Education](https://www.sde.idaho.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 175 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 174 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today          | With all courses |
 | -------------- | ------ | -------------- | ---------------- |
@@ -24,7 +24,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 9-12   | 17 + 40 of 71  | 17 + 40 of 71    |
 | Social studies | K-2    | 11 + 18 of 70  | 11 + 18 of 70    |
 | Social studies | 3-5    | 0 + 41 of 122  | 0 + 41 of 122    |
-| Social studies | 9-12   | 0 + 29 of 83   | 0 + 29 of 83     |
+| Social studies | 9-12   | 0 + 27 of 83   | 0 + 27 of 83     |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 22 of our courses with tests or program standards of Idaho. What they found stands in the result of each course.
 

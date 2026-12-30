@@ -6,7 +6,7 @@ Department of education: [Virginia Department of Education](https://www.doe.virg
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 175 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 174 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today          | With all courses |
 | -------------- | ------ | -------------- | ---------------- |
@@ -24,7 +24,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 9-12   | 7 + 34 of 261  | 7 + 34 of 261    |
 | Social studies | K-2    | 4 + 31 of 154  | 4 + 31 of 154    |
 | Social studies | 3-5    | 1 + 49 of 167  | 1 + 49 of 167    |
-| Social studies | 6-8    | 5 + 72 of 210  | 5 + 72 of 210    |
+| Social studies | 6-8    | 4 + 68 of 210  | 4 + 68 of 210    |
 | Social studies | 9-12   | 1 + 54 of 336  | 1 + 54 of 336    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Virginia itself.

@@ -6,7 +6,7 @@ Department of education: [Wyoming Department of Education](https://edu.wyoming.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 175 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 174 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -23,8 +23,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 6-8    | 10 + 18 of 28   | 10 + 18 of 28    |
 | Science        | 9-12   | 8 + 17 of 29    | 8 + 17 of 29     |
 | Social studies | K-2    | 0 + 11 of 20    | 0 + 11 of 20     |
-| Social studies | 3-5    | 0 + 20 of 29    | 0 + 20 of 29     |
-| Social studies | 6-8    | 1 + 26 of 35    | 1 + 26 of 35     |
+| Social studies | 3-5    | 0 + 19 of 29    | 0 + 19 of 29     |
+| Social studies | 6-8    | 0 + 26 of 35    | 0 + 26 of 35     |
 | Social studies | 9-12   | 0 + 22 of 41    | 0 + 22 of 41     |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Wyoming. What they found stands in the result of each course.

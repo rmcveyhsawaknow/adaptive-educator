@@ -6,7 +6,7 @@ Department of education: [Utah State Board of Education](https://schools.utah.go
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 175 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 174 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today          | With all courses |
 | -------------- | ------ | -------------- | ---------------- |
@@ -24,7 +24,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 9-12   | 12 + 36 of 217 | 12 + 36 of 217   |
 | Social studies | K-2    | 7 + 28 of 53   | 7 + 28 of 53     |
 | Social studies | 3-5    | 1 + 46 of 77   | 1 + 46 of 77     |
-| Social studies | 6-8    | 0 + 9 of 21    | 0 + 9 of 21      |
+| Social studies | 6-8    | 0 + 7 of 21    | 0 + 7 of 21      |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 12 of our courses with tests or program standards of Utah. What they found stands in the result of each course.
 

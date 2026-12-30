@@ -6,7 +6,7 @@ Department of education: [New Hampshire Department of Education](https://www.edu
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 175 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 174 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -24,8 +24,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 9-12   | 23 + 37 of 71   | 23 + 37 of 71    |
 | Social studies | K-2    | 1 + 15 of 39    | 1 + 15 of 39     |
 | Social studies | 3-5    | 2 + 25 of 66    | 2 + 25 of 66     |
-| Social studies | 6-8    | 1 + 21 of 54    | 1 + 21 of 54     |
-| Social studies | 9-12   | 1 + 30 of 106   | 1 + 30 of 106    |
+| Social studies | 6-8    | 0 + 22 of 54    | 0 + 22 of 54     |
+| Social studies | 9-12   | 1 + 29 of 106   | 1 + 29 of 106    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of New Hampshire itself.
 

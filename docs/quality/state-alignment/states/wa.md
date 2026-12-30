@@ -6,7 +6,7 @@ Department of education: [Office of Superintendent of Public Instruction](https:
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 175 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 174 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -24,8 +24,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 9-12   | 23 + 37 of 71   | 23 + 37 of 71    |
 | Social studies | K-2    | 16 + 35 of 141  | 16 + 35 of 141   |
 | Social studies | 3-5    | 31 + 53 of 194  | 31 + 53 of 194   |
-| Social studies | 6-8    | 2 + 36 of 72    | 2 + 36 of 72     |
-| Social studies | 9-12   | 21 + 45 of 132  | 21 + 45 of 132   |
+| Social studies | 6-8    | 0 + 35 of 72    | 0 + 35 of 72     |
+| Social studies | 9-12   | 21 + 43 of 132  | 21 + 43 of 132   |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 19 of our courses with tests or program standards of Washington. What they found stands in the result of each course.
 

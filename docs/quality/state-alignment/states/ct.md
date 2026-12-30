@@ -6,7 +6,7 @@ Department of education: [Connecticut State Department of Education](https://por
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 175 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 174 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -24,8 +24,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 9-12   | 23 + 37 of 71   | 23 + 37 of 71    |
 | Social studies | K-2    | 26 + 35 of 93   | 26 + 35 of 93    |
 | Social studies | 3-5    | 17 + 74 of 123  | 17 + 74 of 123   |
-| Social studies | 6-8    | 28 + 57 of 126  | 28 + 57 of 126   |
-| Social studies | 9-12   | 9 + 78 of 169   | 9 + 78 of 169    |
+| Social studies | 6-8    | 19 + 54 of 126  | 19 + 54 of 126   |
+| Social studies | 9-12   | 9 + 76 of 169   | 9 + 76 of 169    |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 2 of our courses with tests or program standards of Connecticut. What they found stands in the result of each course.
 

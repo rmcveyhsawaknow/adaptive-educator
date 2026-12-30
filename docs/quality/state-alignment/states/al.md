@@ -6,7 +6,7 @@ Department of education: [Alabama State Department of Education](https://www.ala
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 175 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 174 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -25,7 +25,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2    | 5 + 27 of 67    | 5 + 27 of 67     |
 | Social studies | 3-5    | 0 + 18 of 129   | 0 + 18 of 129    |
 | Social studies | 6-8    | 0 + 42 of 202   | 0 + 42 of 202    |
-| Social studies | 9-12   | 4 + 56 of 611   | 4 + 56 of 611    |
+| Social studies | 9-12   | 4 + 53 of 611   | 4 + 53 of 611    |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 16 of our courses with tests or program standards of Alabama. What they found stands in the result of each course.
 
