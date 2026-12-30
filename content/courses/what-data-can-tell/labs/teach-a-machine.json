@@ -8,7 +8,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["computing.data.clean-data", "computing.data.machine-learning", "computing.data.chart-data"],
   "difficulty": 1.5,
-  "goal": "You are the computer. (All penguins here are made up.) Do parts 1 to 5 in order.\n\n1. Sort the five rows of the notebook. Bring each one to the folder, “Use it”, to the toolbox, “Fix it”, or to the person with a speech bubble, “Ask the team”. All lengths should be in mm. A row belongs to “Fix it” if you are sure how to repair it.\n2. Train the model. It has one rule: a penguin with a flipper longer than the cut is a Gentoo. In the training data, the Adélie flippers are 183, 187, 192 and 197 mm long. The Gentoo flippers are 213, 216, 221 and 229 mm long. Set the marker of the number line exactly halfway between the longest Adélie and the shortest Gentoo. Press Check.\n3. Test the model with the five penguins “New penguin”. Each plate shows the length and the true species. Would the model be right? Bring each penguin to the open lane, “The model is right”, or to the barrier, “The model is wrong”.\n4. Improve the model. The team sends one more example for the training: an Adélie with a flipper of 207 mm. Set the marker halfway between the longest Adélie and the shortest Gentoo again. Press Check. Then test the new model with the Adélie of 208 mm again: bring the penguin “Second test: 208 mm, Adélie” to the computer “Now it is right” or to the computer “Still wrong”.\n5. The team tests both models with many more penguins. The old one makes 9 mistakes, and the new one makes 4. Draw this on both bar charts. Bar 1 is the old model, and bar 2 is the new one. Chart A goes up to 10, and chart B goes up to 100. Then bring each headline to the notice board of the chart that makes it look true. Both charts are correct. Which one would you show, and what would you write below it?",
+  "goal": "You are the computer. (All penguins here are made up.) Do parts 1 to 5 in order.\n\n1. Sort the five rows of the notebook. Bring each one to the folder, “Use it”, to the toolbox, “Fix it”, or to the person with a speech bubble, “Ask the team”. All lengths should be in mm. A row belongs to “Fix it” if you are sure how to repair it.\n2. Train the model. It has one rule: a penguin with a flipper longer than the cut is a Gentoo. In the training data, the Adélie flippers are 183, 187, 192 and 197 mm long. The Gentoo flippers are 213, 216, 221 and 229 mm long. Set the marker of the number line exactly halfway between the longest Adélie and the shortest Gentoo. Press Check.\n3. Test the model with the five penguins “New penguin”. Each plate shows the length and the true species. Would the model be right? Bring each penguin to the open lane, “The model is right”, or to the barrier, “The model is wrong”.\n4. Improve the model. The team sends one more example for the training: an Adélie with a flipper of 207 mm. Set the marker halfway between the longest Adélie and the shortest Gentoo again. Press Check. Then test the new model with two Adélies that the old one got wrong. Bring each penguin “Second test” to the computer “Now it is right” or to the computer “Still wrong”.\n5. The team tests both models with many more penguins. The old one makes 9 mistakes, and the new one makes 4. Draw this on both bar charts. Bar 1 is the old model, and bar 2 is the new one. Chart A goes up to 10, and chart B goes up to 100. Then bring each headline to the notice board of the chart that makes it look true. Both charts are correct. Which one would you show, and what would you write below it?",
   "materials": [
     {
       "id": "use",
@@ -111,6 +111,11 @@
     {
       "id": "t-five",
       "name": "Penguin “New penguin: 208 mm, Adélie”",
+      "equipment": "thing-adelie"
+    },
+    {
+      "id": "t-late",
+      "name": "Penguin “Second test: 212 mm, Adélie”",
       "equipment": "thing-adelie"
     },
     {
@@ -373,7 +378,14 @@
           },
           "hint": "The longest Adélie flipper is now 207 mm. The shortest Gentoo flipper is still 213 mm.",
           "feedback": "Which Adélie is the longest one now?"
-        },
+        }
+      ]
+    },
+    {
+      "id": "again-stage",
+      "title": "Test again",
+      "ordered": false,
+      "steps": [
         {
           "id": "test-again",
           "instruction": "Test the penguin of 208 mm, an Adélie, a second time. Would the model with the *new* cut at 210 mm be right? Bring the penguin “Second test: 208 mm, Adélie” to the computer “Now it is right” or to the computer “Still wrong”.",
@@ -386,10 +398,33 @@
             "value": 1
           },
           "hint": "Is 208 mm longer or shorter than the new cut? What does the model say?",
-          "feedback": "The computers “Now it is right” and “Still wrong” are only for the penguin “Second test: 208 mm, Adélie”. For this penguin, the new model says “Gentoo” if the flipper is longer than 210 mm. Then compare this with the true species.",
+          "feedback": "The computers “Now it is right” and “Still wrong” are only for the two penguins “Second test.” The new model says “Gentoo” if the flipper is longer than 210 mm. Then compare this with the true species.",
           "find": true,
           "stays": true
         },
+        {
+          "id": "test-late",
+          "instruction": "Now the penguin of 212 mm, an Adélie. Would the model with the *new* cut at 210 mm be right? Bring the penguin “Second test: 212 mm, Adélie” to the computer “Now it is right” or to the computer “Still wrong”.",
+          "action": "place",
+          "target": "t-late",
+          "to": "now-wrong",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is 208 mm longer or shorter than the new cut? What does the model say?",
+          "feedback": "The computers “Now it is right” and “Still wrong” are only for the two penguins “Second test.” The new model says “Gentoo” if the flipper is longer than 210 mm. Then compare this with the true species.",
+          "find": true,
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "draw-stage",
+      "title": "Draw the mistakes",
+      "ordered": true,
+      "steps": [
         {
           "id": "a-old",
           "instruction": "On chart A, set bar 1 to the 9 mistakes of the old model.",

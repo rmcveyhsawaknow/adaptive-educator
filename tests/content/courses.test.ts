@@ -1044,7 +1044,7 @@ describe('the labs that the second evaluation of grades 3 to 8 played', () => {
     world.setValue('net', 'lock', 'open')
     act('net', 'inspect')
     expect(session.isDone('look-arrived')).toBe(false)
-    expect(session.feedback?.text).toMatch(/Lock it/)
+    expect(session.feedback?.text).toMatch(/lock the message, and send it again/)
     world.setValue('net', 'lock', 'locked')
     attempt('look-arrived')
     expect(session.isDone('look-arrived')).toBe(true)

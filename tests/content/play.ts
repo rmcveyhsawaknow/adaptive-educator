@@ -251,6 +251,7 @@ const INSIDE = new Set([
   'test-light-batteries',
   'test-eye-pupil',
   'test-plant-root-hairs',
+  'test-garden-roots',
 ])
 
 /** What a step asks for before the deed that ends it, as settings of the same thing in this order. */
