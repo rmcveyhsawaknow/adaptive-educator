@@ -199,6 +199,86 @@ export const PROPS = {
       'place-podium': ['podium', 'A stage with a wooden stand and a microphone.'],
     },
   },
+  lab: {
+    things: {
+      'thing-laptop': ['laptop', 'An open laptop.'],
+      'thing-film': ['X-ray picture', 'A dark sheet with light bones on it.'],
+      'thing-padlock': ['padlock', 'A brass padlock.'],
+      'thing-plug': ['plug', 'A white plug at the end of a cable. It is pulled out.'],
+      'thing-bead': ['bead', 'A round bead on a thin rod.'],
+      'thing-photos': ['photos', 'A pile of photos of a round metal part.'],
+      'thing-tank': ['tank', 'A glass tank with water, and a pipe above it.'],
+      'thing-bowl': ['bowl', 'A bowl of soup with steam above it.'],
+      'thing-panes': [
+        'panes of glass',
+        'Four panes of glass in a row, with a beam of light in front of the first one.',
+      ],
+      'thing-snowman': ['snowman', 'A snowman with an orange nose.'],
+      'thing-ladder': ['ladder', 'A wooden ladder.'],
+    },
+    places: {
+      'place-login': [
+        'computers',
+        'A laptop on the left and a server on the right, with a cable between them.',
+      ],
+      'place-chair': ['desk', 'A desk with a laptop. The chair beside it is turned away.'],
+      'place-router': ['waiting room', 'A waiting room with two chairs and a box with two antennas.'],
+      'place-xray': ['X-ray machine', 'A white table with the arm of an X-ray machine above it.'],
+      'place-stair': ['stair', 'A stair of stone. The higher the number, the higher it is.'],
+      'place-chain': ['chain', 'Round beads of different colors on a chain.'],
+      'place-helix': [
+        'double helix',
+        'Two long strands that wind around each other, with short bars between them.',
+      ],
+      'place-penguin': ['penguin', 'A grown penguin on a wooden stand.'],
+      'place-eggs': ['nest', 'A nest of stones with three eggs.'],
+      'place-slope': ['hill', 'A path from left to right. It goes up, stays level or goes down.'],
+      'place-even-steps': [
+        'steps',
+        'Bars in a row. Each one is higher than the one before by the same amount.',
+      ],
+      'place-growing-steps': [
+        'steps',
+        'Bars in a row. Each one is higher than the one before by a larger amount.',
+      ],
+      'place-belt': ['conveyor belt', 'A belt that carries round metal parts under a camera.'],
+      'place-ladder': ['ladder', 'A ladder at a brick wall, with a person on it.'],
+      'place-candles': [
+        'candles',
+        'A candle with a thin wick, a candle with a thick wick, and a ruler between them.',
+      ],
+      'place-fog': ['fog', 'Hills behind thick fog.'],
+    },
+  },
+  street: {
+    things: {
+      'thing-fence': ['fence', 'A fence with wire between wooden posts.'],
+      'thing-door': ['door', 'A wooden door in a wall. It is shut.'],
+      'thing-warning-sign': ['warning sign', 'A yellow sign on a post, with an exclamation mark.'],
+      'thing-tunnel': ['tunnels', 'A road on a bank of earth, with three round tunnels under it.'],
+      'thing-green-bridge': ['green bridge', 'A wide bridge with grass and trees on it, over a road.'],
+      'thing-newspaper': ['newspaper', 'A folded newspaper.'],
+      'thing-mill': ['mill', 'A brick mill with a water wheel at a river.'],
+      'thing-truck': ['truck', 'A truck with a long blue box.'],
+      'thing-bread': ['bread', 'Three loaves of bread on a board.'],
+      'thing-dike': ['dike', 'A high green bank between the sea and a small house.'],
+      'thing-beacon': ['beacon', 'A white tower with a light, on rocks in the sea.'],
+      'thing-ferry': ['ferry', 'A white ferry with a row of windows.'],
+      'thing-pipes': ['pipes', 'A pile of steel pipes.'],
+    },
+    places: {
+      'place-road': ['road', 'A road through the woods.'],
+      'place-taxi': ['street', 'A street with houses, and a yellow taxi.'],
+      'place-hall': [
+        'hall',
+        'A hall with a stage and rows of red seats. Each row has more seats than the one before.',
+      ],
+      'place-chimney': ['chimney', 'A factory with a high chimney, next to a village.'],
+      'place-band': ['band', 'Three people play music on a stage. Others stand nearby and listen.'],
+      'place-fireworks': ['fireworks', 'Many people on a dark field look up at the sky.'],
+      'place-big-shop': ['large shop', 'One very large shop. There is no other shop on the street.'],
+    },
+  },
 } as const satisfies Record<string, Group>
 
 export type PropGroup = keyof typeof PROPS
