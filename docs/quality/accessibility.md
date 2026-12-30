@@ -29,7 +29,7 @@ State on 2026-12-27, for issue #66. The aim is WCAG 2.2 level AA. The app has a 
 
 ## What still needs a person
 
-Track these on #42. Until they are done, this audit is not finished.
+Track these on #1466. Until they are done, this audit is not finished.
 
 1. NVDA with Firefox or Chrome on Windows, and VoiceOver on an iPhone: one lesson, one lab and one assessment.
 2. Someone who works by switch or voice control, on the same three.
