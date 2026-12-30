@@ -1,4 +1,5 @@
 import { offeredBeside, type LabStep } from '../../engine/labs.ts'
+import type { LabCards } from '../../schema/content-index.ts'
 import { el, note, type Child } from '../../ui'
 import { hrefTo } from '../router.ts'
 import type { AppContext, Learner, ShowScreen } from '../screen.ts'
@@ -6,6 +7,7 @@ import { createBrowser, createMemory, loadPlaces, type Row } from './browse/view
 import { bandOf, greeting, loadDashboard } from './dashboard/load.ts'
 import { labTries, resultsOf } from './dashboard/work.ts'
 import { GRADE_BANDS } from './grade-bands.ts'
+import { aboutOf, labCard } from './labs/card.ts'
 import { guideOf, labRoute, stepList } from './labs/steps.ts'
 
 const memory = createMemory()
@@ -15,7 +17,14 @@ const picked = new Set<string>()
 /** All labs: what to try, the way back to one that was hard, and the whole list (docs/design/flows.md, 16). */
 export const labs: ShowScreen = async (context) => {
   const { content, learner, record } = context
-  const [index, list] = await Promise.all([content.index(), loadPlaces(content)])
+  const [index, list, cards] = await Promise.all([
+    content.index(),
+    loadPlaces(content),
+    content.labs().catch((error: unknown): LabCards => {
+      console.warn('The words and pictures of the labs did not load, so there are titles only.', error)
+      return {}
+    }),
+  ])
   let mine: Awaited<ReturnType<typeof forLearner>> | undefined
   let failed = false
   if (learner)
@@ -70,13 +79,24 @@ export const labs: ShowScreen = async (context) => {
       ...(mine?.steps.length
         ? [
             el('h2', {}, young ? 'For you' : 'Labs for you'),
-            stepList(mine.steps, mine.activities, {
-              onOpen: ({ course }) =>
-                chose(
-                  course,
-                  mine.steps.map((step) => ({ id: step.course, subject: step.subject })),
-                ),
-            }),
+            el(
+              'ul',
+              { class: 'lab-cards' },
+              ...mine.steps.map((step) =>
+                labCard({
+                  route: labRoute(step.course, step.activity),
+                  title: mine.titleOf(step),
+                  detail: `${step.minutes} min`,
+                  reason: step.reason,
+                  ...aboutOf(cards, content, step.course, step.activity),
+                  onOpen: () =>
+                    chose(
+                      step.course,
+                      mine.steps.map((step) => ({ id: step.course, subject: step.subject })),
+                    ),
+                }),
+              ),
+            ),
           ]
         : []),
       el('h2', {}, 'All labs'),
@@ -94,11 +114,13 @@ export const labs: ShowScreen = async (context) => {
                 icon: 'tool',
                 title: lab.title,
                 detail: `${lab.minutes} min. ${GRADE_BANDS[gradeBand]}. ${title}`,
+                ...aboutOf(cards, content, course, lab.id),
                 mark: tried && (tried.passed ? 'Done' : 'Try again'),
                 onOpen: () => chose(course, beside()),
               }
             }),
         shown,
+        cards: true,
         simple: young,
       }),
     ],
