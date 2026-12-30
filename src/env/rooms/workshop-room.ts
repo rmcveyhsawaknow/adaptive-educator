@@ -457,6 +457,7 @@ export const workshopWith =
         { id: 'conduit-bench', name: 'conduit bench' },
         { id: 'bath-corner', name: 'bathroom corner' },
         { id: 'utility-room', name: 'utility room' },
+        { id: 'warehouse-corner', name: 'warehouse' },
       ],
       fixed: {
         'gear-wall': [
@@ -487,6 +488,18 @@ export const workshopWith =
         'axle-bay': ['front-axle'],
         'bath-corner': ['wash-basin', 'toilet'],
         'utility-room': ['front-door', 'water-heater', 'furnace', 'furnace-filter', 'duct', 'co-alarm'],
+        'warehouse-corner': [
+          'pallet-rack',
+          'rack-bottom',
+          'rack-middle',
+          'rack-top',
+          'pallet',
+          'pallet-jack',
+          'walkway',
+          'barrier',
+          'loading-dock',
+          'dock-plate',
+        ],
       },
       tools: {
         'welding-booth': ['steel-plate', 'wire-brush', 'welding-gun'],
@@ -563,6 +576,7 @@ export const workshopWith =
         'axle-bay': ['brake-disc'],
         'bath-corner': ['plumbing-drawing', 'plastic-pipe', 'pipe-primer', 'pipe-cement'],
         'utility-room': ['service-card'],
+        'warehouse-corner': ['carton', 'carton', 'carton'],
         'conduit-bench': ['conduit', 'conduit-bender', 'code-pages'],
       },
       // Another ladder leans on the same house, and another trench lies beside the first, wherever the lab starts.

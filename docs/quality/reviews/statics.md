@@ -1,8 +1,8 @@
 # Review of Forces in balance
 
 - Verdict: passed
-- Fingerprint: 39bdc0607250e6a5
-- Reviewed: 2026-12-29
+- Fingerprint: dc33d575bb19d7d7
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -32,4 +32,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Only the final check changed. Each skill has a pass mark now: Free-body diagrams 0.25, Moments and supports 0.25, Trusses 0.42. The task with the model counts 2 points instead of 3, so it cannot reach the pass mark of its skill alone. The points of each skill were counted again, the names fit the skills, and no question or text changed. So nothing had to be played.
