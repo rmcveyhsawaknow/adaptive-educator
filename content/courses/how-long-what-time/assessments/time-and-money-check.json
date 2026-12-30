@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "time-and-money-check",
-  "minutes": 9,
+  "minutes": 10,
   "title": "Show what you know about time and money",
-  "summary": "Ten questions, and one of them is with a clock.",
+  "summary": "Eleven questions, and one of them is with a clock.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -25,7 +25,7 @@
       "id": "picture-bar-graphs",
       "title": "Graphs",
       "domains": ["math.data.picture-bar-graphs"],
-      "floor": 0.25
+      "floor": 0.15
     }
   ],
   "items": [
@@ -141,7 +141,7 @@
       "prompt": "Now show it on the wind-up clock.",
       "explanation": "At 4:30, it is half past four. The long hand went half way around. The minute hand goes around one time in each hour.",
       "difficulty": -2.1,
-      "points": 2,
+      "points": 1,
       "goal": "Stop the clock at 4:30. Then look closely at the hand that goes all the way around in one hour.",
       "materials": [
         {
@@ -316,6 +316,41 @@
       ],
       "explanation": "The bar for apple goes up to 3.",
       "difficulty": -2.6
+    },
+    {
+      "id": "a-stickers-all",
+      "type": "choice",
+      "skills": ["math.data.picture-bar-graphs"],
+      "prompt": "The graph shows the stickers in a book. Each picture stands for one sticker. How many stickers are there in all?",
+      "image": {
+        "src": "media/a-sticker-pictures.svg",
+        "alt": "Three rows of pictures. Fish: 1, 1, 1, 1. Apples: 1, 1. Shells: 1, 1, 1, 1, 1."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "5",
+          "feedback": "That is just the longest row."
+        },
+        {
+          "id": "b",
+          "text": "9",
+          "feedback": "You left out one row. Count all three."
+        },
+        {
+          "id": "c",
+          "text": "11"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Count each row. Then add.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$4 + 2 + 5 = 11$.",
+      "difficulty": -2.1
     },
     {
       "id": "a-books-more",

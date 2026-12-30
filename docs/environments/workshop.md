@@ -116,6 +116,7 @@ The bench has room for about six boards of 24 inches. With several longer ones, 
 | Work | How | What a step can check |
 | --- | --- | --- |
 | Measure | `measure` a `pine-board` with the `tape-measure` | `length` in inches. Give each board its own with `values`, up to 48. It is 24 unless set |
+| Read the tape | Give the board `"read-it": 1` in `values`. Then `measure` only lays the tape on it, and a large picture shows its end between the lines. The text says how many small lines it ends past a long line or a half line. The learner sets `reading`, in sixteenths, which is refused before the tape is on. Such a board is only for measuring and takes no pencil line | `reading` in inches, with `set`. The step for laying the tape on takes `done` |
 | Mark | The learner sets the place of the pencil line, in sixteenths of an inch from the left end. Then `mark` with the `pencil` | `mark-at` in inches, and `marked`. It starts at 12, so ask for another place |
 | Cut | `use` the `hand-saw`. The board must be in the `vise` and have a line | `length` of the board, which is now where the line was |
 | Assemble | `place` four boards on the `box-base`. The two longest become the front and the back | `placed` |

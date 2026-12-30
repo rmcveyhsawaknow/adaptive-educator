@@ -181,9 +181,12 @@ export class Finishes {
     return this.#detail
   }
 
-  /** Whether the surface takes shadows. Gas and flames do not. */
+  /**
+   * Whether the surface takes shadows. Gas and flames do not. Neither do clear ones, such as glass, because the shadow of
+   * a thing inside would look like a second thing.
+   */
   solid(surface: Surface): boolean {
-    return !RECIPES[surface].glow
+    return !RECIPES[surface].glow && RECIPES[surface].opacity === undefined
   }
 
   /** A new material each time, because the view fades each part by itself. Its colors are in the model. */

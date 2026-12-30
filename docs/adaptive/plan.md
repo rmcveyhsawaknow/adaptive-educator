@@ -8,7 +8,7 @@ The engine knows what the app offers through a `Catalog` (`src/engine/catalog.ts
 
 ```ts
 const catalog = { subjects, courses }
-const log = new EventLog(store, createLearn(graph, catalog))
+const log = new EventLog(store, async () => createLearn(graph, catalog))
 const planner = new Planner(graph, catalog)
 ```
 

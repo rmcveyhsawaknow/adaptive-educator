@@ -47,6 +47,8 @@ export interface ProcedureResult {
   seconds: number
   /** Steps that took more than one try. */
   missed: StepResult[]
+  /** Things that belong nowhere and were put somewhere, as sentences. */
+  misplaced: string[]
   /** Hazards the learner ran into, each once. */
   hazards: Hazard[]
 }
@@ -112,6 +114,9 @@ export class ProcedureSession {
   readonly #counted = new Set<string>()
   readonly #misses = new Map<string, number>()
   readonly #hints = new Map<string, number>()
+  /** Tries that count against a step, although they were with a thing that no step is about. The words of that step would not help. */
+  readonly #strange = new Map<string, number>()
+  readonly #misplaced = new Set<string>()
   /** Steps that were read aloud. Without step by step words, the goal is all there is to read. */
   readonly #heard = new Set<string>()
   #heardGoal = false
@@ -632,8 +637,10 @@ export class ProcedureSession {
     // Several things belong here, and the words of a step are about one of them. That is so when one is left, too.
     const belong = loose.filter(({ to, find }) => to && !find && to === step.to)
     const differ = new Set(here.map(({ feedback }) => feedback)).size > 1
-    if (!own && deed.to && (differ || belong.length > 1))
+    if (!own && deed.to && (differ || belong.length > 1)) {
+      this.#countStrange(step, deed.target, deed.to)
       this.#feedback = { kind: 'miss', text: this.#doesNotBelong(deed.target, deed.to) }
+    }
     return true
   }
 
@@ -775,8 +782,17 @@ export class ProcedureSession {
   /** A wrong card on a chart whose steps are done, for example. It counts against the last of them. */
   #missPlace(id: string, surface: string) {
     const step = this.#checks!.stepsOn(surface).findLast((one) => this.#done.has(one.id))
-    if (step) this.#miss(step)
+    if (step) {
+      this.#miss(step)
+      this.#countStrange(step, id, surface)
+    }
     this.#feedback = { kind: 'miss', text: this.#doesNotBelong(id, surface) }
+  }
+
+  #countStrange(step: Step, id: string, surface: string) {
+    if (this.#steps.some(({ target }) => target === this.#checks!.material(id))) return
+    this.#strange.set(step.id, (this.#strange.get(step.id) ?? 0) + 1)
+    this.#misplaced.add(this.#doesNotBelong(id, surface))
   }
 
   #complete(step: Step, byLearner = true) {
@@ -900,8 +916,11 @@ export class ProcedureSession {
       seconds: round(this.#total),
       missed: this.#steps.flatMap((step) => {
         const misses = this.#misses.get(step.id)
-        return misses ? [{ step, misses, hints: this.#hints.get(step.id) ?? 0 }] : []
+        return misses && misses > (this.#strange.get(step.id) ?? 0)
+          ? [{ step, misses, hints: this.#hints.get(step.id) ?? 0 }]
+          : []
       }),
+      misplaced: [...this.#misplaced],
       hazards: [...new Set(this.#ranInto)],
     }
     this.#since = undefined

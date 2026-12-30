@@ -3,14 +3,14 @@
   "id": "test-and-sort",
   "minutes": 12,
   "title": "Test and sort",
-  "summary": "Run a fair test with a plant. Then sort parts, seeds and animals.",
+  "summary": "Run a fair test with two plants. Then sort parts, seeds and animals.",
   "skills": [
     "science.life.parts-at-work",
     "science.life.test-a-plant",
     "science.life.pollen-and-seeds",
     "science.life.compare-places"
   ],
-  "goal": "The bean plant is cut open. The test plant got light but no water for 14 days. Each part, seed and animal lies on the right tray.",
+  "goal": "The bean plant is cut open. Two plants got the same light. Just one got water. 14 days went by. You looked closely at plant 2. Each part, seed and animal lies on the right tray.",
   "difficulty": -2.1,
   "materials": [
     {
@@ -20,9 +20,17 @@
       "model": "bean-plant"
     },
     {
-      "id": "test-plant",
-      "name": "Test plant",
+      "id": "plant-one",
+      "name": "Plant 1",
       "equipment": "plant"
+    },
+    {
+      "id": "plant-two",
+      "name": "Plant 2",
+      "equipment": "plant",
+      "values": {
+        "light": 12
+      }
     },
     {
       "id": "swim-tray",
@@ -159,9 +167,9 @@
       "steps": [
         {
           "id": "light",
-          "instruction": "Does a plant need water? Test it! Set the light to 12 hours a day.",
+          "instruction": "Does a plant need water? Test it with two plants! Plant 2 gets 12 hours of light a day. Give plant 1 the same.",
           "action": "set",
-          "target": "test-plant",
+          "target": "plant-one",
           "check": {
             "type": "range",
             "property": "light",
@@ -169,14 +177,14 @@
             "max": 12
           },
           "hint": "The light is a setting of the plant.",
-          "feedback": "Set the light to 12 hours a day.",
+          "feedback": "Set the light of plant 1 to 12 hours a day.",
           "stays": true
         },
         {
           "id": "water",
           "instruction": "Plant 1 gets water. Set the water to 60 milliliters a day.",
           "action": "set",
-          "target": "test-plant",
+          "target": "plant-one",
           "check": {
             "type": "range",
             "property": "water",
@@ -184,13 +192,29 @@
             "max": 60
           },
           "hint": "The water is a setting of the plant.",
-          "feedback": "Set the water to 60 milliliters a day."
+          "feedback": "Set the water of plant 1 to 60 milliliters a day.",
+          "stays": true
+        },
+        {
+          "id": "no-water",
+          "instruction": "Plant 2 gets no water. That is the one thing you change. Set its water to 0.",
+          "action": "set",
+          "target": "plant-two",
+          "check": {
+            "type": "range",
+            "property": "water",
+            "min": 0,
+            "max": 0
+          },
+          "hint": "Leave the light as it is.",
+          "feedback": "Set the water of plant 2 to 0 milliliters. Leave the light the same.",
+          "stays": true
         },
         {
           "id": "days",
-          "instruction": "Let 14 days go by. Look at the leaves. How does plant 1 look?",
+          "instruction": "Let 14 days go by for plant 1. How does it look?",
           "action": "set",
-          "target": "test-plant",
+          "target": "plant-one",
           "check": {
             "type": "range",
             "property": "days",
@@ -198,22 +222,66 @@
             "max": 14
           },
           "hint": "14 days are two weeks.",
-          "feedback": "Set the days to 14.",
+          "feedback": "Set the days of plant 1 to 14.",
           "stays": true
         },
         {
-          "id": "no-water",
-          "instruction": "Now see plant 2. Change just one thing: set the water to 0 milliliters. What is different?",
+          "id": "days-two",
+          "instruction": "Now let 14 days go by for plant 2, too.",
           "action": "set",
-          "target": "test-plant",
+          "target": "plant-two",
           "check": {
             "type": "range",
-            "property": "water",
-            "min": 0,
-            "max": 0
+            "property": "days",
+            "min": 14,
+            "max": 14
           },
-          "hint": "Leave the light and the days as they are.",
-          "feedback": "Set the water to 0 milliliters. Leave all the others the same.",
+          "hint": "Both plants must get the same days.",
+          "feedback": "Set the days of plant 2 to 14."
+        },
+        {
+          "id": "look-two",
+          "instruction": "Look closely at plant 2. Then look at plant 1. What is different?",
+          "action": "inspect",
+          "target": "plant-two",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look at the leaves. How tall is each plant?",
+          "feedback": "Look closely at plant 2.",
+          "given": [
+            {
+              "target": "plant-two",
+              "check": {
+                "type": "range",
+                "property": "light",
+                "min": 12,
+                "max": 12
+              },
+              "feedback": "Is the test fair? Plant 2 must get 12 hours of light, like plant 1. Set it back, and look again."
+            },
+            {
+              "target": "plant-two",
+              "check": {
+                "type": "range",
+                "property": "water",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "Plant 2 gets no water. Set it to 0, and look again."
+            },
+            {
+              "target": "plant-two",
+              "check": {
+                "type": "range",
+                "property": "days",
+                "min": 14,
+                "max": 14
+              },
+              "feedback": "Plant 2 needs 14 days, too. Set them, and look again."
+            }
+          ],
+          "until": ["plant-two"],
           "stays": true
         }
       ]

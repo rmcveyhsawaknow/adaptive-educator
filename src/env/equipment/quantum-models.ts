@@ -11,6 +11,7 @@ import {
   MOST_GATES,
   nameOf,
   readBoard,
+  shownMatch,
   tilesOn,
   worksOnAll,
   type GateKind,
@@ -19,6 +20,8 @@ import {
 // How the quantum board and its gate tiles look.
 
 const TILE = 0.046
+/** How far the spheres are turned to one side */
+const SIDE = -0.45
 const LOOKS: Record<GateKind, { color: number; words: string }> = {
   'gate-x': { color: COLOR.denim, words: 'X' },
   'gate-z': { color: COLOR.denim, words: 'Z' },
@@ -37,6 +40,7 @@ const LOOKS: Record<GateKind, { color: number; words: string }> = {
 
 function buildTile(world: World, id: string, kind: GateKind): BoardModel {
   const { color, words } = LOOKS[kind]
+  const isTarget = kind === 'gate-cnot' || kind === 'gate-toffoli'
   const face = plate(TILE, TILE, 112, (context, scale) => {
     const size = TILE * scale
     context.fillStyle = hex(color)
@@ -45,6 +49,21 @@ function buildTile(world: World, id: string, kind: GateKind): BoardModel {
     context.lineWidth = size * 0.05
     context.strokeRect(-size * 0.46, -size * 0.46, size * 0.92, size * 0.92)
     const angle = hasAngle(kind)
+    if (isTarget) {
+      // As in the drawings of the lessons: a circle with a plus
+      const [y, r] = [size * -0.12, size * 0.22]
+      context.strokeStyle = '#ffffff'
+      context.lineWidth = size * 0.05
+      context.beginPath()
+      context.arc(0, y, r, 0, 2 * Math.PI)
+      context.moveTo(-r, y)
+      context.lineTo(r, y)
+      context.moveTo(0, y - r)
+      context.lineTo(0, y + r)
+      context.stroke()
+      text(context, words, 0, size * 0.3, size * 0.24, '#ffffff')
+      return
+    }
     const wide = words.length > 4 ? 0.25 : words.length > 2 ? 0.34 : 0.52
     text(context, words, 0, size * (angle ? -0.14 : 0.03), size * wide, '#ffffff')
     if (angle) text(context, `${world.value(id, 'angle')}°`, 0, size * 0.27, size * 0.27, '#ffffff')
@@ -215,6 +234,9 @@ function buildQuantumBoard(world: World, id: string): BoardModel {
       write(String(i + 1), x - radius * 1.1, z + radius * 0.8, 0.018)
     }
     write('0 is up, 1 is down', 0.37, 0.236, 0.013)
+    const match = shownMatch(world, id)
+    if (match)
+      write(`match with the target: ${match}`, (BARS.left + BARS.right) / 2, barsTop - 0.055, 0.017)
   })
   face.position.y = 0.0125
 
@@ -231,8 +253,14 @@ function buildQuantumBoard(world: World, id: string): BoardModel {
   const arrows = at.map(({ x, z }) => {
     stand
       .cylinder(0.0012, radius * 2, COLOR.slate, { at: [x, middle, z] }, 5)
-      .cylinder(0.0012, radius * 2, COLOR.slate, { at: [x, middle, z], turn: [0, 0, Math.PI / 2] }, 5)
-      .cylinder(0.0012, radius * 2, COLOR.slate, { at: [x, middle, z], turn: [Math.PI / 2, 0, 0] }, 5)
+      .cylinder(0.0012, radius * 2, COLOR.slate, { at: [x, middle, z], turn: [0, SIDE, Math.PI / 2] }, 5)
+      .cylinder(
+        0.0012,
+        radius * 2,
+        COLOR.slate,
+        { at: [x, middle, z], turn: [0, SIDE + Math.PI / 2, Math.PI / 2] },
+        5,
+      )
     const bubble = new Mesh(ball, glass)
     bubble.position.set(x, middle, z)
     // Without the outline of the highlight, which would show through the glass
@@ -271,6 +299,7 @@ function buildQuantumBoard(world: World, id: string): BoardModel {
         tiles.map((tile) => [tile, gateOf(world, tile)]),
         controls.map(({ property }) => world.value(id, property)),
         world.value(id, 'taken'),
+        world.isTest,
       ])
       if (state !== seen) {
         const first = seen === undefined
@@ -284,9 +313,9 @@ function buildQuantumBoard(world: World, id: string): BoardModel {
         }
         const covered = isCovered(world, id)
         for (const [i, arrow] of arrows.entries()) {
-          // X points to the learner and Y to the right.
+          // X points to the learner, a little to one side, so that an arrow along it does not look short. Y is to its right.
           const [x, y, z] = now.arrows[i]!
-          arrow.to.set(y, z, x)
+          arrow.to.set(y, z, x).applyAxisAngle(up, SIDE)
           arrow.arrow.visible = !covered
           if (first || reducedMotion) arrow.is.copy(arrow.to)
           point(arrow)
