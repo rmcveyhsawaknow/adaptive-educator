@@ -242,7 +242,7 @@ When a card is about a thing that can be seen, use a small model in its place. I
 | `place-coins`       | Three high piles of coins                                                           |
 | `place-mirror`      | A person who looks at a mirror                                                      |
 | `place-ballot-box`  | A box with a slot for votes                                                         |
-| `place-bus-stop`    | A bus stop with a sign and a bench. It has no roof                                  |
+| `place-bus-bench`    | A bus stop with a sign and a bench. It has no roof                                  |
 | `place-lots`        | A round drum full of balls in two colors, with a handle                             |
 | `place-two-cups`    | Two cups that look the same. They stand upside down                                 |
 | `place-form`        | A form with a line for a name, and a pen                                            |
@@ -259,7 +259,7 @@ When a card is about a thing that can be seen, use a small model in its place. I
 | `place-price`       | A large price tag and an arrow. With `down` 1, the arrow points down                |
 | `place-tower`       | A high office tower of glass                                                        |
 | `place-heart`       | Two open hands that hold a heart                                                    |
-| `place-round-table` | A round table. Six people sit around it                                             |
+| `place-six-seats` | A round table. Six people sit around it                                             |
 
 | `equipment`             | What the learner sees                                                           |
 | ----------------------- | ------------------------------------------------------------------------------- |

@@ -1,8 +1,8 @@
 # Review of Rights, rules and choices
 
 - Verdict: passed
-- Fingerprint: 489c5d372bd0b4d4
-- Reviewed: 2026-12-29
+- Fingerprint: 85e7448b1b267495
+- Reviewed: 2026-12-30
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -32,3 +32,4 @@ Nothing had to be fixed before release. One point that can wait is in the [comme
 ## Later changes
 
 - 2026-12-29: Rechecked after the fixes for [#1226](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226) by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not a person and not the author: one card in the lab “The park meeting” changed. The rule with the hours now has a time for small children, so the feedback “Each group has its own time” is true. The lab was finished in 3D, and in flat view with the keyboard. In flat view, the card was put on the wrong chart, and the lab sent it back. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226#issuecomment-8190080565).
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `the-park-meeting`, cards go to a corner, a field, two gates and a notice board. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at. After the corrections, the changes were read and the lab was played again.

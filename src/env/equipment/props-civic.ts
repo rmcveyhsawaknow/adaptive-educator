@@ -114,7 +114,7 @@ export default build<'civic'>({
           (part, t) => part.position.set(0, 0.14 - t * 0.07, -0.03),
         ),
     },
-    'place-bus-stop': {
+    'place-bus-bench': {
       ground: C.concrete,
       draw(p) {
         p.box(54, 0.3, 5, C.slate, 0, 0, 3.4)

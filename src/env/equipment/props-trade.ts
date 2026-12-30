@@ -289,7 +289,7 @@ export default build<'trade'>({
           },
         ),
     },
-    'place-round-table': {
+    'place-six-seats': {
       ground: C.spruce,
       draw(p) {
         p.post(8, 1, C.oak, 0, 5, -2).post(1.4, 5, C.walnut, 0, 0, -2)
