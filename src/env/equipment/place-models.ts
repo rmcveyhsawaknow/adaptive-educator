@@ -1,8 +1,8 @@
-import { Group } from 'three'
+import { Group, type Object3D } from 'three'
 import type { World } from '../interaction/world'
 import { COLOR, Kit } from '../look'
 import type { BoardModel } from './board-models'
-import { BACK, base, BASE, figure, FLOOR, hull, scene, spots } from './scene-kit'
+import { BACK, base, BASE, figure, FLOOR, hull, moving, scene, spots } from './scene-kit'
 import { isPlace, isThing, type Place, type Thing } from './scenes'
 
 // How the places of the labs on geography, history, health and media look, and the things for them.
@@ -95,21 +95,42 @@ const desk = (kit: Kit, x: number, z: number, wide = 0.18) => {
   return kit
 }
 
-function door(kit: Kit, isOpen: boolean): Kit {
-  kit.box([0.3, 0.16, 0.012], COLOR.plaster, { at: [0, FLOOR + 0.08, BACK - 0.05] })
+function door(kit: Kit, isOpen: boolean): Object3D {
   const at = BACK - 0.043
-  kit.box([0.1, 0.14, 0.006], isOpen ? COLOR.lamplight : COLOR.walnut, { at: [0, FLOOR + 0.07, at] })
-  if (isOpen)
-    return kit
-      .box([0.008, 0.136, 0.09], COLOR.walnut, { at: [-0.054, FLOOR + 0.068, at + 0.046] })
-      .ball(0.006, COLOR.brass, { at: [-0.046, FLOOR + 0.066, at + 0.078] })
-  return kit
+  kit
+    .box([0.3, 0.16, 0.012], COLOR.plaster, { at: [0, FLOOR + 0.08, BACK - 0.05] })
+    .box([0.1, 0.14, 0.006], isOpen ? COLOR.lamplight : COLOR.walnut, { at: [0, FLOOR + 0.07, at] })
+  if (isOpen) {
+    const leaf = new Kit()
+      .box([0.1, 0.136, 0.008], COLOR.walnut, { at: [0.05, 0.068, 0] })
+      .ball(0.006, COLOR.brass, { at: [0.09, 0.066, 0.008] })
+    return withParts(
+      kit,
+      moving(leaf, (part, t) => {
+        part.position.set(-0.05, FLOOR, at + 0.006)
+        part.rotation.y = -1 - t * 1.2
+      }),
+    )
+  }
+  kit
     .ball(0.006, COLOR.brass, { at: [0.036, FLOOR + 0.066, at + 0.008] })
     .box([0.03, 0.026, 0.012], COLOR.brass, { at: [0.03, FLOOR + 0.09, at + 0.009] })
-    .ring(0.01, 0.003, COLOR.steel, { at: [0.03, FLOOR + 0.106, at + 0.009] })
+  // The lock snaps shut.
+  return withParts(
+    kit,
+    moving(new Kit().ring(0.01, 0.003, COLOR.steel), (part, t) =>
+      part.position.set(0.03, FLOOR + 0.116 - t * 0.011, at + 0.009),
+    ),
+  )
 }
 
-const DRAW: Record<Place, () => Kit> = {
+const withParts = (still: Kit, ...parts: Object3D[]) => new Group().add(still.build(), ...parts)
+const slide = (kit: Kit, by: number) => moving(kit, (part, t) => part.position.setX(t * by))
+/** Goes up and down a few times. */
+const hop = (kit: Kit, height = 0.02) =>
+  moving(kit, (part, t) => part.position.setY(Math.abs(Math.sin(t * PI * 3)) * height))
+
+const DRAW: Record<Place, () => Kit | Object3D> = {
   'land-snow'() {
     const kit = base(0xeef4f7).cylinder(0.06, 0.003, COLOR.sky, { at: [0.12, FLOOR + 0.001, BACK] }, 9)
     for (const x of [-0.235, -0.2, 0.235])
@@ -139,7 +160,19 @@ const DRAW: Record<Place, () => Kit> = {
       .cylinder(0.004, 0.12, COLOR.iron, { at: [0.12, FLOOR + 0.06, BACK] }, 8)
       .cylinder(0.026, 0.01, COLOR.iron, { at: [0.12, FLOOR + 0.13, BACK], turn: UP }, 16)
       .cylinder(0.022, 0.012, COLOR.paper, { at: [0.12, FLOOR + 0.13, BACK], turn: UP }, 16)
-    return kit
+    const still = kit
+    return withParts(
+      still,
+      moving(
+        new Kit()
+          .box([0.13, 0.04, 0.034], COLOR.coral, { at: [0, FLOOR + 0.028, -0.137] })
+          .box([0.12, 0.014, 0.036], GLASS, { at: [0, FLOOR + 0.036, -0.137] }),
+        (part, t) => {
+          part.visible = t > 0
+          part.position.setX(-0.19 + t * 0.2)
+        },
+      ),
+    )
   },
   'scene-market'() {
     const kit = desk(base(COLOR.sandstone), 0, BACK, 0.3)
@@ -171,33 +204,41 @@ const DRAW: Record<Place, () => Kit> = {
         at: [0.056 + (i % 3) * 0.044, FLOOR + 0.028 + Math.floor(i / 3) * 0.04, BACK - 0.006],
         turn: [-0.3, 0, 0],
       })
-    return kit
+    const still = kit
+    return withParts(
+      still,
+      moving(new Kit().box([0.008, 0.06, 0.022], COLOR.coral, { at: [0, 0.03, 0] }), (part, t) => {
+        part.position.set(-0.058, FLOOR + 0.08, BACK)
+        part.rotation.x = (1 - t) * 1.5
+      }),
+    )
   },
   'scene-old-town'() {
     const kit = base(COLOR.sandstone)
     for (const [x, z] of spots(16, 9))
       kit.cylinder(0.014, 0.002, COLOR.concrete, { at: [x, FLOOR + 0.001, z] }, 6)
     well(kit, -0.13, BACK)
-    kit
+    const cart = new Kit()
       .box([0.1, 0.03, 0.05], COLOR.oak, { at: [0.09, FLOOR + 0.045, BACK] })
       .box([0.08, 0.005, 0.005], COLOR.oak, { at: [0.17, FLOOR + 0.03, BACK + 0.02], turn: [0, 0, -0.3] })
       .box([0.08, 0.005, 0.005], COLOR.oak, { at: [0.17, FLOOR + 0.03, BACK - 0.02], turn: [0, 0, -0.3] })
     for (const s of [-1, 1])
-      kit
+      cart
         .ring(0.03, 0.004, COLOR.walnut, { at: [0.09, FLOOR + 0.034, BACK + s * 0.034] })
         .box([0.055, 0.004, 0.004], COLOR.walnut, { at: [0.09, FLOOR + 0.034, BACK + s * 0.034] })
         .box([0.004, 0.055, 0.004], COLOR.walnut, { at: [0.09, FLOOR + 0.034, BACK + s * 0.034] })
-    return kit
+    return withParts(kit, slide(cart, -0.07))
   },
   'scene-new-town'() {
     const kit = road(base(COLOR.concrete), BACK + 0.045)
     tower(kit, -0.16, BACK - 0.045, 0.13)
     tower(kit, -0.07, BACK - 0.045, 0.09)
     tower(kit, 0.17, BACK - 0.045, 0.11)
-    car(kit, 0.05, BACK + 0.045, COLOR.coral)
-    return kit
+    const drive = slide(car(new Kit(), -0.1, BACK + 0.045, COLOR.coral), 0.24)
+    kit
       .cylinder(0.003, 0.1, COLOR.iron, { at: [0.06, FLOOR + 0.05, BACK - 0.03] }, 6)
       .box([0.03, 0.005, 0.01], COLOR.lamplight, { at: [0.072, FLOOR + 0.1, BACK - 0.03], finish: 'glow' })
+    return withParts(kit, drive)
   },
   'scene-old-and-new'() {
     const kit = base(GRASS).box([0.14, 0.003, 0.17], WATER, { at: [0, FLOOR + 0.001, BACK] })
@@ -211,7 +252,13 @@ const DRAW: Record<Place, () => Kit> = {
         .box([0.027, 0.005, 0.004], COLOR.walnut, { at: [x, FLOOR + y + 0.024, BACK + 0.027] })
         .box([0.004, 0.024, 0.004], COLOR.walnut, { at: [x, FLOOR + y + 0.012, BACK + 0.027] })
     }
-    return kit
+    return withParts(
+      kit,
+      moving(figure(new Kit(), [0, 0, 0], COLOR.brass, 2, 0.8), (part, t) => {
+        const x = (t - 0.5) * 0.27
+        part.position.set(x, FLOOR + Math.max(0, 0.04 - (x * x) / 0.42), BACK)
+      }),
+    )
   },
   'scene-crab-coast'() {
     const kit = base(COLOR.sandstone).box([0.13, 0.003, 0.33], WATER, { at: [0.205, FLOOR + 0.001, 0] })
@@ -221,30 +268,41 @@ const DRAW: Record<Place, () => Kit> = {
         .ball(0.02, i % 2 ? 0x3c7038 : 0x47703a, {
           at: [-0.225 + (i % 3) * 0.02 + x * 0.05, FLOOR + 0.05, z],
         })
-    for (const [x, z] of spots(14, 17)) crab(kit, x * 0.5 - 0.01, z)
-    return kit
+    const crabs = new Kit()
+    for (const [x, z] of spots(14, 17)) crab(crabs, x * 0.5 - 0.01, z)
+    return withParts(kit, slide(crabs, 0.09))
   },
   'scene-crab-danger'() {
     const kit = base(COLOR.sandstone)
     for (const [x, z] of spots(7, 17)) crab(kit, 0.08 + x * 0.6, z)
-    return kit
-      .cylinder(0.004, 0.1, COLOR.steel, { at: [-0.13, FLOOR + 0.05, BACK] }, 8)
-      .cylinder(0.048, 0.006, COLOR.iron, { at: [-0.13, FLOOR + 0.12, BACK], turn: [PI / 2, PI, 0] }, 3)
-      .cylinder(0.038, 0.008, COLOR.brass, { at: [-0.13, FLOOR + 0.12, BACK], turn: [PI / 2, PI, 0] }, 3)
-      .box([0.007, 0.026, 0.004], COLOR.iron, { at: [-0.13, FLOOR + 0.125, BACK + 0.006] })
-      .box([0.007, 0.007, 0.004], COLOR.iron, { at: [-0.13, FLOOR + 0.104, BACK + 0.006] })
+    const sign = new Kit()
+      .cylinder(0.004, 0.1, COLOR.steel, { at: [0, FLOOR + 0.05, 0] }, 8)
+      .cylinder(0.048, 0.006, COLOR.iron, { at: [0, FLOOR + 0.12, 0], turn: [PI / 2, PI, 0] }, 3)
+      .cylinder(0.038, 0.008, COLOR.brass, { at: [0, FLOOR + 0.12, 0], turn: [PI / 2, PI, 0] }, 3)
+      .box([0.007, 0.026, 0.004], COLOR.iron, { at: [0, FLOOR + 0.125, 0.006] })
+      .box([0.007, 0.007, 0.004], COLOR.iron, { at: [0, FLOOR + 0.104, 0.006] })
+    return withParts(
+      kit,
+      moving(sign, (part, t) => {
+        part.position.set(-0.13, 0, BACK)
+        part.rotation.y = Math.sin(t * PI * 4) * 0.5
+      }),
+    )
   },
   'scene-crab-help'() {
     const kit = base(GRASS)
     figure(kit, [-0.15, FLOOR, BACK - 0.02], COLOR.brass, 1, 1.4)
     figure(kit, [-0.09, FLOOR, BACK - 0.03], COLOR.teal, 3, 1.3)
-    for (const [x, z] of spots(8, 17)) crab(kit, 0.08 + x * 0.6, z)
-    return kit
+    const crabs = new Kit()
+    for (const [x, z] of spots(8, 17)) crab(crabs, 0.08 + x * 0.6, z)
+    return withParts(kit, slide(crabs, 0.03))
   },
   'scene-writer'() {
     const kit = desk(base(COLOR.plum), 0, BACK + 0.01)
     figure(kit, [0, FLOOR, BACK - 0.055], COLOR.teal, 2, 1.25)
-    return kit
+    const lines = new Kit()
+    for (let i = 0; i < 5; i++) lines.box([0.032, 0.001, 0.003], COLOR.denim, { at: [0.016, 0, i * 0.009] })
+    kit
       .box([0.045, 0.002, 0.055], COLOR.paper, { at: [0, FLOOR + 0.05, BACK + 0.016], turn: [0, 0.2, 0] })
       .cylinder(
         0.002,
@@ -254,18 +312,27 @@ const DRAW: Record<Place, () => Kit> = {
         6,
       )
       .box([0.03, 0.02, 0.04], COLOR.coral, { at: [-0.065, FLOOR + 0.059, BACK] })
+    return withParts(
+      kit,
+      moving(lines, (part, t) => {
+        part.position.set(-0.016, FLOOR + 0.0518, BACK - 0.002)
+        part.scale.x = Math.max(0.001, t)
+      }),
+    )
   },
   'scene-dominoes'() {
-    const kit = base(COLOR.slate)
-    for (let i = 0; i < 8; i++) {
-      // The first ones have fallen against each other, the others still stand.
-      const lean = i < 5 ? 1.15 - i * 0.24 : 0
-      kit.box([0.01, 0.07, 0.036], i ? COLOR.cream : COLOR.coral, {
-        at: [(i - 3.5) * 0.048 + Math.sin(lean) * 0.035, FLOOR + 0.004 + Math.cos(lean) * 0.035, BACK],
-        turn: [0, 0, -lean],
-      })
-    }
-    return kit
+    const row = Array.from({ length: 8 }, (_, i) =>
+      moving(
+        new Kit().box([0.01, 0.07, 0.036], i ? COLOR.cream : COLOR.coral, { at: [0.005, 0.035, 0] }),
+        (part, t) => {
+          // The first ones lean against each other, and the push goes on through the row.
+          const pushed = i < 3 ? 1.1 - i * 0.35 : 0
+          part.position.set((i - 3.5) * 0.048, FLOOR, BACK)
+          part.rotation.z = -(pushed + (1.15 - pushed) * Math.min(1, Math.max(0, t * 9 - i)))
+        },
+      ),
+    )
+    return withParts(base(COLOR.slate), ...row)
   },
   'scene-magnifier'() {
     const kit = base(COLOR.spruce).box([0.24, 0.003, 0.15], COLOR.paper, {
@@ -277,7 +344,7 @@ const DRAW: Record<Place, () => Kit> = {
         at: [-0.01, FLOOR + 0.0035, BACK - 0.05 + i * 0.02],
         turn: [0, 0.08, 0],
       })
-    return kit
+    const glass = new Kit()
       .ring(0.045, 0.006, COLOR.brass, { at: [0.03, FLOOR + 0.02, BACK - 0.01], turn: UP })
       .cylinder(
         0.042,
@@ -293,13 +360,13 @@ const DRAW: Record<Place, () => Kit> = {
         { at: [0.095, FLOOR + 0.014, BACK + 0.043], turn: [PI / 2, 0, -0.9] },
         8,
       )
+    return withParts(kit, slide(glass, -0.07))
   },
   'scene-old-chest'() {
     const kit = base(COLOR.aubergine)
       .box([0.2, 0.006, 0.1], COLOR.walnut, { at: [0, FLOOR + 0.004, BACK] })
       .box([0.2, 0.06, 0.008], COLOR.walnut, { at: [0, FLOOR + 0.03, BACK + 0.046] })
       .box([0.2, 0.06, 0.008], COLOR.walnut, { at: [0, FLOOR + 0.03, BACK - 0.046] })
-      .box([0.2, 0.09, 0.012], COLOR.walnut, { at: [0, FLOOR + 0.095, BACK - 0.066], turn: [-0.35, 0, 0] })
     for (const s of [-1, 1])
       kit
         .box([0.008, 0.06, 0.1], COLOR.walnut, { at: [s * 0.098, FLOOR + 0.03, BACK] })
@@ -315,55 +382,78 @@ const DRAW: Record<Place, () => Kit> = {
         },
         9,
       )
-    return kit
+    const lid = new Kit().box([0.2, 0.09, 0.012], COLOR.walnut, { at: [0, 0.045, 0] })
+    return withParts(
+      kit,
+      moving(lid, (part, t) => {
+        part.position.set(0, FLOOR + 0.058, BACK - 0.048)
+        part.rotation.x = 0.35 - t * 1.1
+      }),
+    )
   },
   'scene-weak-wall'() {
     const kit = base(COLOR.leaf)
     for (let row = 0; row < 5; row++)
-      for (let i = 0; i < 6 - (row % 2); i++) {
-        const isLoose = row === 3 && i === 3
-        kit.box([0.055, 0.02, 0.032], isLoose ? COLOR.pine : COLOR.brick, {
-          at: [
-            (i - 2.5 + (row % 2) / 2) * 0.058,
-            FLOOR + 0.011 + row * 0.022,
-            BACK - 0.03 + (isLoose ? 0.028 : 0),
-          ],
-          turn: [0, isLoose ? 0.35 : 0, isLoose ? -0.12 : 0],
-        })
-      }
-    return kit
+      for (let i = 0; i < 6 - (row % 2); i++)
+        if (row !== 3 || i !== 3)
+          kit.box([0.055, 0.02, 0.032], COLOR.brick, {
+            at: [(i - 2.5 + (row % 2) / 2) * 0.058, FLOOR + 0.011 + row * 0.022, BACK - 0.03],
+          })
+    const loose = moving(new Kit().box([0.055, 0.02, 0.032], COLOR.pine), (part, t) => {
+      part.position.set(0.058, FLOOR + 0.077 - t * t * 0.066, BACK + t * 0.05)
+      part.rotation.set(0, 0.35 + t * 0.4, -0.12 * (1 - t))
+    })
+    return withParts(kit, loose)
   },
   'scene-nurse'() {
     const kit = bed(base(COLOR.mint), 0.1, BACK)
-    figure(kit, [-0.06, FLOOR, BACK], COLOR.denim, 1, 1.5)
-    return kit
+    const person = figure(new Kit(), [-0.06, FLOOR, BACK], COLOR.denim, 1, 1.5)
+    person
       .ring(0.012, 0.002, COLOR.iron, { at: [-0.06, FLOOR + 0.078, BACK + 0.016] })
       .ball(0.005, COLOR.steel, { at: [-0.06, FLOOR + 0.064, BACK + 0.021] })
+    return withParts(kit, hop(person))
   },
   'scene-social-worker'() {
     const kit = desk(base(COLOR.sandstone), 0, BACK + 0.015, 0.24)
-    figure(kit, [0, FLOOR, BACK - 0.055], COLOR.plum, 3, 1.4)
-    return kit
+    const person = figure(new Kit(), [0, FLOOR, BACK - 0.055], COLOR.plum, 3, 1.4)
+    kit
       .box([0.035, 0.012, 0.028], COLOR.iron, { at: [-0.075, FLOOR + 0.055, BACK + 0.015] })
       .box([0.045, 0.007, 0.009], COLOR.iron, { at: [-0.075, FLOOR + 0.066, BACK + 0.01] })
       .box([0.04, 0.012, 0.05], COLOR.paper, { at: [0.07, FLOOR + 0.055, BACK + 0.015] })
+    return withParts(kit, hop(person))
   },
   'scene-therapist'() {
     const kit = base(COLOR.sky)
     figure(kit, [-0.1, FLOOR, BACK], COLOR.leaf, 0, 1.5)
-    return kit
+    kit
       .box([0.17, 0.004, 0.08], COLOR.teal, { at: [0.08, FLOOR + 0.002, BACK + 0.01] })
-      .ball(0.034, COLOR.coral, { at: [0.12, FLOOR + 0.037, BACK] }, 3)
       .ball(0.012, COLOR.brass, { at: [0.05, FLOOR + 0.015, BACK + 0.02] }, 2)
+    return withParts(
+      kit,
+      hop(new Kit().ball(0.034, COLOR.coral, { at: [0.12, FLOOR + 0.037, BACK] }, 3), 0.06),
+    )
   },
   'scene-open-door': () => door(base(COLOR.leaf), true),
   'scene-closed-door': () => door(base(COLOR.slate), false),
   'scene-bedside'() {
-    const kit = bed(base(COLOR.mint), 0, BACK)
-    return kit
-      .ball(0.016, 0xd9a273, { at: [-0.055, FLOOR + 0.082, BACK] }, 2)
+    const kit = base(COLOR.mint)
+      .box([0.15, 0.012, 0.07], COLOR.steel, { at: [0, FLOOR + 0.03, BACK] })
+      .box([0.09, 0.014, 0.064], COLOR.paper, { at: [0.028, FLOOR + 0.042, BACK] })
+      .box([0.085, 0.008, 0.066], COLOR.teal, { at: [0.032, FLOOR + 0.052, BACK] })
       .box([0.04, 0.045, 0.04], COLOR.oak, { at: [-0.12, FLOOR + 0.022, BACK] })
       .cylinder(0.009, 0.02, COLOR.daylight, { at: [-0.12, FLOOR + 0.055, BACK], finish: 'glass' }, 10)
+    for (const x of [-0.07, 0.07])
+      kit.box([0.006, 0.03, 0.06], COLOR.steel, { at: [x, FLOOR + 0.015, BACK] })
+    const head = new Kit()
+      .box([0.062, 0.014, 0.064], COLOR.paper, { at: [-0.031, 0, 0] })
+      .ball(0.016, 0xd9a273, { at: [-0.042, 0.02, 0] }, 2)
+    return withParts(
+      kit,
+      moving(head, (part, t) => {
+        part.position.set(-0.017, FLOOR + 0.042, BACK)
+        part.rotation.z = -0.1 - t * 0.7
+      }),
+    )
   },
   'scene-microphone'() {
     const kit = desk(base(COLOR.aubergine), 0, BACK, 0.3)
@@ -389,7 +479,16 @@ const DRAW: Record<Place, () => Kit> = {
         COLOR.iron,
       )
     for (const x of [0.055, 0.12]) kit.ball(0.013, COLOR.coral, { at: [x, FLOOR + 0.058, BACK + 0.012] })
-    return kit
+    kit.box([0.075, 0.03, 0.01], COLOR.iron, { at: [-0.1, FLOOR + 0.125, BACK - 0.05] })
+    kit.cylinder(0.003, 0.11, COLOR.iron, { at: [-0.1, FLOOR + 0.055, BACK - 0.052] }, 6)
+    const light = new Kit().box([0.065, 0.02, 0.004], COLOR.coral, { finish: 'glow' })
+    return withParts(
+      kit,
+      moving(light, (part, t) => {
+        part.position.set(-0.1, FLOOR + 0.125, BACK - 0.044)
+        part.scale.x = Math.max(0.001, t)
+      }),
+    )
   },
 }
 
@@ -592,8 +691,10 @@ const THINGS: Record<Thing, () => Kit> = {
 /** Papers and devices that lie on the table are large enough as they are. */
 const isFlat = (thing: Thing) => ['thing-photo', 'thing-poster', 'thing-recorder'].includes(thing)
 
+const drawn = (scene: Kit | Object3D) => (scene instanceof Kit ? scene.build() : scene)
+
 export function buildPlace(world: World, id: string, equipment: string): BoardModel {
-  if (isPlace(equipment)) return scene(world, id, () => DRAW[equipment]().build())
+  if (isPlace(equipment)) return scene(world, id, () => drawn(DRAW[equipment]()))
   if (!isThing(equipment)) throw new Error(`No model for ${equipment}`)
   const thing = THINGS[equipment]().build()
   thing.scale.setScalar(isFlat(equipment) ? 1 : 1.5)

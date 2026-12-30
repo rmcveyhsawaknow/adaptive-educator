@@ -205,6 +205,57 @@ describe('the scenes on the table', () => {
     expect(right.x).toBeCloseTo(0)
   })
 
+  it('react to what a lab wants there, and only to that', async () => {
+    const world = createWorld({
+      materials: [
+        one('desert', 'land-desert'),
+        one('door', 'scene-open-door'),
+        one('cactus', 'plant-cactus'),
+        one('moss', 'plant-moss'),
+        one('card', 'card'),
+        one('other', 'card'),
+      ],
+    })
+    world.expect(
+      new Map([
+        ['cactus', new Set(['desert'])],
+        ['card', new Set(['door'])],
+      ]),
+    )
+    await loadBoards(world)
+    const [desert, door] = [
+      buildBoard(world, 'desert', 'land-desert'),
+      buildBoard(world, 'door', 'scene-open-door'),
+    ]
+    const draw = () => [desert, door].forEach((model) => model.update({ delta: 0, reducedMotion: true }))
+    const pose = () => {
+      draw()
+      draw() // the first call sees what is there, the second one moves
+      const turns: number[] = []
+      door.object.traverse(({ userData, rotation }) => userData.act && turns.push(rotation.y))
+      return turns
+    }
+    const slotOf = (model: typeof desert, id: string) => {
+      const at = world.placeOf(id)
+      return model.slots![at.at === 'on' ? at.slot : -1]!
+    }
+    const before = pose()
+    put(world, 'door', 'other')
+    expect(pose()).toEqual(before)
+    expect(slotOf(door, 'other').rotation.y).toBeGreaterThan(0)
+    put(world, 'door', 'card')
+    expect(pose()).not.toEqual(before)
+    put(world, 'desert', 'cactus', 'moss')
+    draw()
+    expect(slotOf(desert, 'cactus').rotation.z).toBe(0)
+    expect(slotOf(desert, 'moss').rotation.z).toBeGreaterThan(1)
+  })
+
+  it('stay as they are when no lab goes on', () => {
+    const world = createWorld({ materials: [one('desert', 'land-desert'), one('moss', 'plant-moss')] })
+    expect(world.belongs('moss', 'desert')).toBeUndefined()
+  })
+
   it('refuse what does not belong on them, and make each stair higher than the last', async () => {
     const stairs = [1, 2, 3, 4].map((step) => one(`s${step}`, 'scene-stair', { step }))
     const world = createWorld({ materials: [...stairs, one('card', 'card'), one('cat', 'picture-cat')] })

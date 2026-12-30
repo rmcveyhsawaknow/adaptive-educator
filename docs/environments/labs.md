@@ -161,6 +161,7 @@ A lab with only cards and charts gives the learner little to do and to see, so g
 - A sign should not give the answer away. The land for a biome shows its ground, and the learner brings what lives there.
 - The description of a thing is what a learner in flat view has instead of the picture. Facts that the task needs belong in the instruction too.
 - The description must stay true after something is placed on the thing. It also holds the facts that only a step names, because the steps are hidden at the level "On my own".
+- A scene reacts to what a `place` step wants there: a train comes in, dominoes fall, or a small lamp lights up. A plant in the wrong place falls over, other things lean, and a card lies askew. This needs nothing in the lab file. Words about right and wrong still belong in `feedback`, for learners in flat view.
 - Things are packed on the table in the order of `materials`, row after row. The four quarters of the world lie as on a map when three markers come after each pair.
 - Say in the goal what a building or a scene stands for, when it stands for more than itself.
 

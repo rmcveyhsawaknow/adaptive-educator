@@ -119,10 +119,13 @@ const MORE_PLACES = {
   'scene-nurse': ['nurse', 'A nurse with a stethoscope beside a bed.'],
   'scene-social-worker': ['social worker', 'A social worker at a desk with a telephone and forms.'],
   'scene-therapist': ['therapist', 'A therapist beside a mat and two balls for exercises.'],
-  'scene-open-door': ['open door', 'A door that is wide open.'],
+  'scene-open-door': ['open door', 'A door that stands open.'],
   'scene-closed-door': ['closed door', 'A door that is closed, with a lock on it.'],
   'scene-bedside': ['bedside', 'A patient in a bed. The upper part of the bed can be raised.'],
-  'scene-microphone': ['radio studio', 'A desk with a large microphone and headphones.'],
+  'scene-microphone': [
+    'radio studio',
+    'A desk with a large microphone and headphones. A sign above it lights up when a show is on the air.',
+  ],
 } as const
 export type Place = keyof typeof MORE_PLACES
 export const isThing = (equipment = ''): equipment is Thing => Object.hasOwn(OBJECTS, equipment)

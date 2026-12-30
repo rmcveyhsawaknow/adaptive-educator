@@ -2,7 +2,7 @@ import { Group, Object3D } from 'three'
 import type { Thing, World } from '../interaction/world'
 import { COLOR, HAIR, Kit, SKIN, type Vec3 } from '../look'
 import type { BoardModel } from './board-models'
-import { ON_SCENE } from './scenes'
+import { isPlant, ON_SCENE } from './scenes'
 import { nameFor, sign, SIGN_DEPTH } from './sign'
 
 // What all small scenes on the work table are made with.
@@ -50,7 +50,7 @@ export const spots = (count: number, seed: number) =>
     return [(a - 0.5) * 0.48, BACK + (b - 0.5) * 0.13] as const
   })
 
-const PAPER = ['card', 'letter', 'word-card']
+const PAPER = ['card', 'letter', 'word-card', 'thing-photo', 'thing-poster', 'thing-recorder']
 const isPaper = (equipment = '') => PAPER.includes(equipment)
 
 /** A small person, never a likeness of a real one. `at` is where the feet are. */
@@ -79,6 +79,26 @@ export function hull(kit: Kit, long: number, wide: number, color: number, y = 0)
     .cone(wide * 0.62, 0.035, color, { at: [long / 2 + 0.01, y + 0.012, 0], turn: [PI / 4, 0, -PI / 2] }, 4)
 }
 
+/** A part of a scene that moves when something right is put there. `act` gets 0 for before and 1 for after. */
+export function moving(kit: Kit, act: (part: Object3D, t: number) => void): Object3D {
+  const part = kit.build()
+  part.userData.act = (t: number) => act(part, t)
+  act(part, 0)
+  return part
+}
+/** For scenes in which nothing moves: a small lamp that lights up. */
+const lantern = (): Object3D =>
+  new Group().add(
+    new Kit()
+      .cylinder(0.003, 0.05, COLOR.iron, { at: [-0.255, FLOOR + 0.025, BACK - 0.07] }, 6)
+      .box([0.014, 0.018, 0.014], COLOR.iron, { at: [-0.255, FLOOR + 0.058, BACK - 0.07] })
+      .build(),
+    moving(new Kit().ball(0.014, COLOR.lamplight, { finish: 'glow' }, 2), (part, t) => {
+      part.position.set(-0.255, FLOOR + 0.06, BACK - 0.066)
+      part.scale.setScalar(Math.max(0.001, t))
+    }),
+  )
+
 /** Where a thing stands on a scene that keeps a place for it, such as a town on a map. */
 export type Spot = (thing: Thing) => readonly [x: number, z: number] | undefined
 export type Draw = (values: Record<string, number>) => Object3D
@@ -92,26 +112,65 @@ export function scene(world: World, id: string, draw: Draw, spotFor?: Spot): Boa
   const board = sign(nameFor(world, id), width, 0)
   // The scene is high, so its sign is at the front.
   board.position.z = depth / 2 + SIGN_DEPTH / 2 + 0.012
-  const object = new Group().add(draw(values), board, ...slots)
+  const drawn = draw(values)
+  const object = new Group().add(drawn, board, ...slots)
   // Bare land leaves room at the back for what stands on it.
   const isLand = equipment.startsWith('land-')
+  const acts: ((t: number) => void)[] = []
+  const collect = () => object.traverse(({ userData }) => userData.act && acts.push(userData.act))
+  collect()
+  if (!acts.length && !isStair && !isLand && !spotFor) {
+    object.add(lantern())
+    collect()
+  }
+  let [goal, now] = [0, 0]
   let seen: string | undefined
   return {
     object,
     slots,
-    update() {
+    update({ delta, reducedMotion }) {
       const on = world.things.flatMap((thing) => {
         const at = world.placeOf(thing.id)
         return at.at === 'on' && at.id === id
-          ? [{ slot: at.slot, spot: spotFor?.(thing), grows: isLand && !isPaper(thing.equipment) }]
+          ? [
+              {
+                slot: at.slot,
+                spot: spotFor?.(thing),
+                paper: isPaper(thing.equipment),
+                plant: isPlant(thing.equipment),
+                right: world.belongs(thing.id, id),
+              },
+            ]
           : []
       })
-      const now = JSON.stringify(on)
-      if (now === seen) return
-      seen = now
+      if (now !== goal) {
+        now = reducedMotion
+          ? goal
+          : goal > now
+            ? Math.min(1, now + delta / 1.2)
+            : Math.max(0, now - delta / 0.4)
+        // Slow at the start and at the end
+        for (const act of acts) act(now * now * (3 - 2 * now))
+      }
+      const state = JSON.stringify(on)
+      if (state === seen) return
+      seen = state
+      goal = on.some(({ right }) => right) ? 1 : 0
+      // A plant in the wrong place falls over, other things lean, and a card lies askew. On a map the place itself tells it.
+      for (const { slot, spot, paper, plant, right } of on) {
+        const isWrong = right === false && !spot
+        slots[slot]!.rotation.set(
+          0,
+          isWrong && paper ? 0.3 : 0,
+          isWrong && !paper ? (plant ? 1.2 : 0.45) : 0,
+        )
+      }
       for (const { slot, spot } of on) if (spot) slots[slot]!.position.set(spot[0], floor, spot[1])
       const free = on.filter(({ spot }) => !spot)
-      const [plants, papers] = [free.filter(({ grows }) => grows), free.filter(({ grows }) => !grows)]
+      const [plants, papers] = [
+        free.filter(({ paper }) => isLand && !paper),
+        free.filter(({ paper }) => !isLand || paper),
+      ]
       for (const [i, { slot }] of plants.entries())
         slots[slot]!.position.set(
           ((i + 0.5) / plants.length - 0.5) * (width - 0.1),
