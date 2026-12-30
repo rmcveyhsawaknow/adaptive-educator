@@ -1,10 +1,10 @@
 # Review of Cut and choose metals
 
 - Verdict: passed
-- Fingerprint: b93688b2a92c6a43
+- Fingerprint: 04686aacd8f5019b
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1113#issuecomment-8214435145
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1113#issuecomment-8219031080
 
 ## Points
 
@@ -25,6 +25,8 @@
 The goal of the practical task held a table, which the app shows as raw text with bars. The author turned them into lists with the same numbers, the owner signed off the new wording, and the changed steps [were played again](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1113#issuecomment-8198922064). The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1113#issuecomment-8197466622).
 
 The state evaluation ([#1360](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1360)) found more, and the author corrected it in [#1363](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1363). A bottle could be opened with a tight regulator, and beside the arc, without a warning. The lab, the test and the tasks were played again. Ryan McVey signed off the new sentences. The verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1113#issuecomment-8215930553).
+
+The state evaluation ([#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392)) found more, and the author corrected it in [#1393](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1393). After the leak repair, both bottles were opened again with tight regulators. The lab, the lesson, the test and its tasks were played again. Ryan McVey signed off the new wording. The verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1113#issuecomment-8219418621).
 
 ## Not checked
 

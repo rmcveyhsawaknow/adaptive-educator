@@ -1,7 +1,7 @@
 # Review of Conduit and the electrical code
 
 - Verdict: passed
-- Fingerprint: b49b6129dc39fcdb
+- Fingerprint: fc92bafa4b986624
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1114#issuecomment-8198892620
@@ -25,6 +25,8 @@
 Two lessons held tables, which the app shows as raw text with bars. The author turned them into lists with the same numbers, the owner signed off the new wording, and the changed steps [were played again](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1114#issuecomment-8198923075). The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1114#issuecomment-8196865888).
 
 The state evaluation ([#1360](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1360)) found more, and the author corrected it in [#1363](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1363). The proof of a dead box stayed good after somebody had touched the breaker. The lab, the test and the tasks were played again. The new warnings use sentences that were signed off before, so the sign-off still covers the course. The verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1114#issuecomment-8215931609).
+
+The state evaluation ([#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392)) found more, and the author corrected it in [#1393](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1393). The lab refused a lock that was put on before the glasses. The lab was played again. No safety sentence changed, so the sign-off still covers the course. The verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1114#issuecomment-8219419335).
 
 ## Not checked
 
