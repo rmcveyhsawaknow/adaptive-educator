@@ -1,0 +1,92 @@
+/* Pictures need more room beside each other than words do. */
+.without-scene .screen:has(> .lab-cards, > .browse-groups .lab-cards) {
+  width: min(100%, 72rem);
+}
+.lab-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lab-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.lab-card:hover {
+  border-color: var(--edge);
+  background: var(--sunken);
+}
+.lab-picture {
+  position: relative;
+  display: grid;
+  aspect-ratio: 8 / 5;
+  place-items: center;
+  background: var(--sunken);
+}
+.lab-picture > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lab-words,
+.lab-about {
+  display: grid;
+  gap: var(--gap-small);
+}
+.lab-words {
+  padding: var(--gap);
+  overflow-wrap: anywhere;
+}
+.lab-about > p {
+  margin: 0;
+}
+.lab-reason {
+  font-weight: 600;
+}
+.lab-card a {
+  color: inherit;
+  font-size: var(--text-large);
+  text-decoration: none;
+}
+.lab-card a:hover {
+  text-decoration: underline;
+}
+.lab-card a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--radius) - 2px);
+  content: '';
+}
+.lab-card a:focus-visible {
+  outline: none;
+}
+.lab-card a:focus-visible::after {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+.lab-card .row-mark {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  font-size: var(--text-small);
+}
+.lab-group {
+  display: grid;
+  gap: var(--gap);
+  margin-block-end: var(--gap);
+}
+.lab-group > h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-small);
+  margin: 0;
+}

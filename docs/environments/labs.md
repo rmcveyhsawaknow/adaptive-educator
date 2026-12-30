@@ -4,11 +4,11 @@ A lab runs from its content file in the room of its course. The [content schema]
 
 ## Where the materials are
 
-| Room                                                                        | Materials                                                                                                                                                                                                |
-| --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Workshop](workshop.md)                                                     | On the bench of the `bay` the lab names. A material that is a machine or safety gear of the room stands for that one, with the lab's name                                                                |
-| [Science lab](science-lab.md)                                               | The equipment of the lab as in the workshop. Everything under [Things for the work table](#things-for-the-work-table) is on a work table in the same bay, one step away. The learner starts at the bench |
-| Study nook, classroom, [museum](museum.md) and [historic places](places.md) | On a work table that only a lab has. The learner starts there and can still walk around. A lab can also use the [globe](#turning-the-globe)                                                              |
+| Room                                                                        | Materials                                                                                                                                                                                                                                               |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Workshop](workshop.md)                                                     | On the bench of the `bay` the lab names. A material that is a machine or safety gear of the room stands for that one, with the lab's name                                                                                                               |
+| [Science lab](science-lab.md)                                               | The equipment of the lab as in the workshop. Everything under [Things for the work table](#things-for-the-work-table) is on a work table in the same bay, one step away. The learner starts at the bench, or at the work table when everything is there |
+| Study nook, classroom, [museum](museum.md) and [historic places](places.md) | On a work table that only a lab has. The learner starts there and can still walk around. A lab can also use the [globe](#turning-the-globe)                                                                                                             |
 
 With a `quantity`, each piece is a thing of its own, called for example "one-fourth strips 2", or "rod of 10, piece 2" when the name has a number in it. What stands on a `card`, a `word-card` or an `event-card` is read in quotation marks, as in: The card “Monday: rain” is on the tray. Names that say what the thing is, such as "Picture of a barn", stay as they are. Steps name the material and accept any piece. `values` say how large each piece is, and the check compares with them. A value with the name of a setting that is a number is where that setting starts, such as `"slope": 8` for a stream table. It must be a number that the learner can set, too.
 
@@ -74,7 +74,7 @@ In the room with the [globe](places.md), a material with `"equipment": "globe"` 
 
 ## Study models
 
-A [study model](study-models.md) is the thing the course teaches, such as an engine or a heart. It stands on a stand of its own in the open floor, in every room. A lab with nothing else to work with starts there. With other materials, the learner starts at those and the stand is one step away.
+A [study model](study-models.md) is the thing the course teaches, such as an engine or a heart. It stands on a stand of its own in the open floor, in every room. A lab with nothing else to work with starts there. A lab with a model opens there, so the model is the first thing to see. After Start, a lab whose first step needs something else takes the learner to where that is, and the stand is one step away. A task in an assessment starts at the other materials. In any room, a lab or a task with nothing at the place where it would open starts where most of its materials are.
 
 ```json
 "materials": [{ "id": "engine", "name": "Petrol engine", "equipment": "study-model", "model": "petrol-engine" }]

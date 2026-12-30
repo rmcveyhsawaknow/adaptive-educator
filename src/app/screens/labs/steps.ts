@@ -26,7 +26,7 @@ const KINDS = { lesson: 'Lesson', lab: 'Lab', assessment: 'Assessment', placemen
 export function stepList(
   steps: readonly LabStep[],
   activities: ReadonlyMap<string, Activity>,
-  { ordered = false, onOpen }: { ordered?: boolean; onOpen?: (step: LabStep) => void } = {},
+  { ordered = false }: { ordered?: boolean } = {},
 ): Child {
   if (!steps.length) return undefined
   return el(
@@ -53,7 +53,6 @@ export function stepList(
           el('span', {}, reason),
         ),
       )
-      if (onOpen) link.addEventListener('click', () => onOpen(step))
       return el('li', {}, link)
     }),
   )

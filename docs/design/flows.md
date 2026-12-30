@@ -353,6 +353,7 @@ The figures for civil engineers come from the [US Bureau of Labor Statistics](ht
 Route: `labs`, a tab of its own in every band (#1400). It lets a learner go straight to hands-on work and find out what they like and do well.
 
 - **The order** is the way back to a lab that was hard, then "Labs for you", then all labs, sorted and searched like the courses.
+- **Each lab is a card** with a picture of its room, its title, minutes, grades and what it is about (#1429). The groups are open. Each shows six labs, from every grade in turn, and a button shows the rest. The whole card can be pressed, and a screen reader hears the title as the link. `npm run labs:pictures` takes the pictures from the running app, so what is seen is what opens.
 - **Labs for you** has three labs, each with its reason. A guest sees all labs and a link to set up.
 - **The way back** has up to three steps with reasons. It gets shorter as they are done, and then says that the learner is ready to try again. "Try the lab again" is there from the start, because nothing is locked.
 - **At the end of a lab** the result page shows labs to try next, or the way back. They stand below the buttons, because they arrive a moment later and must not move them. A status line tells screen readers. A lab opened from here leads back here.

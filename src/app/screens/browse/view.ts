@@ -6,9 +6,12 @@ import type { Content } from '../../content.ts'
 import { hrefTo, type Route } from '../../router.ts'
 import type { Learner } from '../../screen.ts'
 import { GRADE_BANDS } from '../grade-bands.ts'
+import { labCard } from '../labs/card.ts'
 import {
   bandsOf,
   createSearch,
+  FIRST,
+  firstOf,
   industriesFor,
   sectionsOf,
   startGrades,
@@ -17,6 +20,9 @@ import {
   type Sort,
 } from './groups.ts'
 import './browse.css'
+
+/** How many found cards are shown before somebody asks for the rest. */
+const MOST = 24
 
 const SORTS: Record<Sort, string> = { subject: 'Subject', industry: 'Industry', interest: 'Interest' }
 
@@ -30,6 +36,9 @@ export interface Row {
   mark?: string | undefined
   /** Other words to find it by. */
   more?: string
+  /** For a card with a picture: what it is about, in Markdown, and the address of the picture. */
+  about?: string
+  picture?: string | undefined
   onOpen?: () => void
 }
 
@@ -42,6 +51,8 @@ export interface BrowseOptions {
   /** What a course puts in the list. */
   rowsOf: (course: CourseCard) => Row[]
   shown: Shown
+  /** Cards with pictures. Then the groups are open, and each shows its first few until somebody asks for the rest. */
+  cards?: boolean
   /** Only the groups of their own grades, until somebody asks for more. */
   simple?: boolean
 }
@@ -101,6 +112,7 @@ export function createBrowser({
   noun,
   rowsOf,
   shown,
+  cards = false,
   simple = false,
 }: BrowseOptions): Child[] {
   const counted = (n: number) => `${n} ${noun[n === 1 ? 0 : 1]}`
@@ -122,6 +134,7 @@ export function createBrowser({
         course.title,
         course.summary,
         row.more,
+        row.about,
         ...nameOf(index.subjects, [course.subject]),
         ...nameOf(list.fields, course.fields ?? []),
         ...nameOf(list.industries, industriesFor(course, list)),
@@ -132,8 +145,36 @@ export function createBrowser({
   const box = el('div', { class: 'browse-groups' })
   const status = el('p', { role: 'status', class: 'browse-count' })
 
-  const linksOf = (own: readonly CourseCard[]) =>
-    el('ul', { class: 'link-list' }, ...own.flatMap((course) => rows.get(course)!).map(linkRow))
+  const listOf = (own: readonly Row[]) =>
+    cards
+      ? el('ul', { class: 'lab-cards' }, ...own.map((row) => labCard({ about: '', ...row })))
+      : el('ul', { class: 'link-list' }, ...own.map(linkRow))
+  const linksOf = (own: readonly CourseCard[]) => listOf(own.flatMap((course) => rows.get(course)!))
+  /** A group of cards. */
+  const cardGroup = ({ id, title, icon: name, courses: own }: Group) => {
+    const key = `${shown.sort}.${id}`
+    const all = own.flatMap((course) => rows.get(course)!)
+    const isWhole = shown.open.has(key) || all.length <= FIRST
+    const list = listOf(isWhole ? all : firstOf(own.map((course) => [course.gradeBand, rows.get(course)!])))
+    const group = el(
+      'section',
+      { class: 'lab-group' },
+      el('h3', {}, icon(name), el('span', {}, title, ' ', el('small', {}, counted(all.length)))),
+      list,
+    )
+    if (isWhole) return group
+    const rest = button(`Show all ${counted(all.length)} in ${title}`, {
+      onPress() {
+        shown.open.add(key)
+        const whole = cardGroup({ id, title, icon: name, courses: own })
+        group.replaceWith(whole)
+        // The button is gone, so the focus goes to the top of the list, which starts anew.
+        whole.querySelector('a')?.focus()
+      },
+    })
+    group.append(rest)
+    return group
+  }
   const groupElement = ({ id, title, icon: name, courses: own }: Group) => {
     const key = `${shown.sort}.${id}`
     const body = el('div', { class: 'browse-body' })
@@ -176,7 +217,21 @@ export function createBrowser({
       status.textContent = found.length
         ? `${counted(found.length)} found ${where}.`
         : `Nothing found ${where}. Try another word${shown.grades === 'all' ? '' : ', or all grades'}.`
-      box.replaceChildren(el('ul', { class: 'link-list' }, ...found.map(({ row }) => linkRow(row))))
+      const all = found.map(({ row }) => row)
+      // A single letter finds nearly everything, and hundreds of cards at each key would be slow.
+      const key = `search.${shown.grades}.${shown.words.trim()}`
+      const isLong = cards && all.length > MOST && !shown.open.has(key)
+      box.replaceChildren(listOf(isLong ? all.slice(0, MOST) : all))
+      if (isLong)
+        box.append(
+          button(`Show all ${counted(all.length)}`, {
+            onPress() {
+              shown.open.add(key)
+              box.replaceChildren(listOf(all))
+              box.querySelectorAll('a')[MOST]?.focus()
+            },
+          }),
+        )
       return
     }
     const own = courses.filter(inGrades)
@@ -184,7 +239,7 @@ export function createBrowser({
     box.replaceChildren(
       ...sectionsOf(own, shown.sort, index, list).flatMap(({ title, groups }) => [
         el('h2', { class: shown.sort === 'subject' && 'only-read' }, title),
-        ...groups.map(groupElement),
+        ...groups.map(cards ? cardGroup : groupElement),
       ]),
     )
   }

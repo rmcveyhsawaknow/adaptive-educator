@@ -32,6 +32,8 @@ export interface RoomRequest {
   journey?: Journey
   /** The study model that stands in the room. */
   study?: StudyRequest
+  /** Opens at the study model, also when there are other things to work with. */
+  modelFirst?: boolean
   /** Turns the `src` of a picture in the wing or the journey into an address. */
   media?: (src: string) => string
   /** Makes a button that reads words aloud, when the device has a voice. The room never waits for it. */
@@ -205,6 +207,8 @@ export interface Setting {
   journey?: Journey
   media?: (src: string) => string
   study?: StudyRequest
+  /** Opens at the study model, as a lab does. Otherwise the learner starts at the other materials. */
+  modelFirst?: boolean
   visit?: VisitPlan
   /** Nothing moves by itself, for example during an assessment. */
   calm?: boolean
@@ -212,7 +216,7 @@ export interface Setting {
 
 /** Works out where an activity happens, from course data and the learner's choice of space. */
 export function placeFor(
-  { course, place, materials, wing, journey, media, study }: Setting,
+  { course, place, materials, wing, journey, media, study, modelFirst }: Setting,
   preference: LearnerSpacePreference,
 ): Place {
   const { kind, room: usual } = course.environment
@@ -229,6 +233,7 @@ export function placeFor(
     journey,
     media,
     study,
+    modelFirst,
   }
 }
 
@@ -241,20 +246,35 @@ export function roomFor(
   return room ? { id: environment, room } : { id: 'study-nook', room: rooms['study-nook'] }
 }
 
+/** Nobody opens a lab at an empty bench. With nothing to work with there, it opens where most of the materials are. */
+function startAtMaterials(world: World, { materials = [] }: RoomRequest): void {
+  const isHere = world.things.some(
+    ({ id, material }) =>
+      materials.some((entry) => entry.id === (material ?? id)) && world.stationOf(id) === world.station,
+  )
+  const most = isHere ? null : world.stationWithMost(materials)
+  if (most) world.startAt(most)
+}
+
 /**
  * What is in a room and what can be done there. With a study model, that has a stand of its own. Everything that opens
  * a room comes through here, so no room needs code for study models.
  */
 export async function openWorld(room: Room, request: RoomRequest): Promise<World> {
-  if (!request.study) return (await room.world()).createWorld(request)
+  if (!request.study) {
+    const world = (await room.world()).createWorld(request)
+    startAtMaterials(world, request)
+    return world
+  }
   const [{ createWorld }, { standIn, withoutModel }] = await Promise.all([
     room.world(),
     import('./study/world'),
   ])
   const others = withoutModel(request)
   const world = createWorld(others)
-  // With other things to work with, the learner starts where those are.
-  standIn(world, request.study, !others.materials?.length)
+  startAtMaterials(world, others)
+  // With other things to work with, a task starts where those are.
+  standIn(world, request.study, !!request.modelFirst || !others.materials?.length)
   return world
 }
 
