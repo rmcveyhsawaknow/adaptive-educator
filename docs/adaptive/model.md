@@ -466,6 +466,28 @@ own work = Σ trust × (estimate - own average) / (Σ trust + 1 / 0.8²), over t
 
 A floor of 0.6 with a pass score of 0.7 is a good start (*assumed*). In the simulation there are five disciplines with 8 tasks each, and 5 tasks that need two. A learner who is strong in one (2 logits above the tasks) and weak in the others (0.5 below) is told to strengthen each of the four at least 9 times in 10 when tasks have five steps, and at least 8 times in 10 when a task is only right or wrong. A learner who is strong in all passes at least 9 times in 10.
 
+## 16. Labs: what next, and the way back (#1400)
+
+| | |
+| --- | --- |
+| Inputs | Mastery, strengths, interests, the skill graph, the labs of the published courses, when each activity was last finished, and the best score of each lab |
+| Cold start | Labs at the learner's grade, from three subjects, one of them a trade when there is one |
+| Update | Each time the Labs page or the result of a lab is shown. Nothing new is stored |
+| Outputs | Up to three labs to start with, up to three after a lab that was passed, or up to three steps before the next try. Each has a reason |
+
+- **In reach.** The main skill of a suggested lab is less than 0.5 above the learner and at most 1.5 below. Its other skills are less than 1.0 above. A lab that goes further after a passed one may be 1.25 above, because two grades that follow each other are never further apart. All of these are *assumed*.
+- **Safety first** holds as in section 7. A lab whose safety skills are not shown is never suggested. The lab that teaches the safety is offered in its place.
+- **To start with:** first the best lab that follows from the last one passed, then the lab that suits the learner best, then one from a trade. Different subjects come before a second lab of the same one. How well a lab suits is `Σ` over clear strengths, the strongest one only, of `weight × score`, plus the interest match of the course when interests are known. Between equals, the lab nearest to the learner's level comes first, and then the day decides.
+- **After a passed lab:** one that goes further (it teaches a skill that builds on this lab, or a harder one of the same domain), one that uses the same skill in another place, and one of the same field in another subject. What is missing is filled with labs that suit the learner.
+- **After a lab that was not passed,** the way back has up to three steps:
+  1. The first missing safety skill.
+  2. One basic beneath the lab that the learner would more likely miss than not (its difficulty is above the estimate), the nearest one whose own basics are fine.
+  3. The lesson of the same course about the skill of the lab they are least sure of.
+  4. A smaller lab on the same way, when there is room.
+- **The way ends.** Any activity about the skills of the lab, or about what they build on, counts as a step when it is finished after the last try. After three the page says to try again. The lab is open all the time.
+- **Choices.** Picking a lab on the Labs page is a free choice (section 6). It stands against one course of every other subject that was on offer, so a long list of one subject does not weigh more.
+- **Limits.** All steps of a lab count for all its skills, so the way back does not know which step went wrong. The result page lists those steps in words. No real learner has tried these rules.
+
 ## Sources
 
 1. Scammacca, Fall and Roberts, 2015, [Benchmarks for Expected Annual Academic Growth](https://pmc.ncbi.nlm.nih.gov/articles/PMC4696502).

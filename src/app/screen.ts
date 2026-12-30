@@ -42,7 +42,7 @@ export interface ScreenScene {
   present(card: QuestionCard | null): void
 }
 
-export type TabId = 'today' | 'courses' | 'strengths' | 'paths'
+export type TabId = 'today' | 'courses' | 'labs' | 'strengths' | 'paths'
 
 export interface Screen {
   /** The heading, and the name of the browser tab. */

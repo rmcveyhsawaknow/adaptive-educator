@@ -1,4 +1,5 @@
 // What a learner has made and passed, for the pages about paths and the portfolio.
+import type { LabTries, LabTry } from '../../../engine/labs.ts'
 import type { CourseCard, PathwayCard } from '../../../schema/content-index.ts'
 import type { ActivityRoute } from '../../router.ts'
 import type { AppContext } from '../../screen.ts'
@@ -28,6 +29,21 @@ export async function resultsOf(store: AppContext['store'], learner: string): Pr
     if (verb === 'completed' && course && score !== undefined)
       add(`${course}.${object.slice(object.indexOf('.') + 1)}`, score)
   return best
+}
+
+/** How each lab went so far. Nothing new is stored for it. */
+export function labTries(
+  activities: ReadonlyMap<string, Activity>,
+  finished: Readonly<Record<string, number>> = {},
+  results: Results,
+): LabTries {
+  return new Map(
+    Object.entries(finished).flatMap(([key, time]): [string, LabTry][] => {
+      const activity = activities.get(key)
+      if (activity?.type !== 'lab') return []
+      return [[key, { time, passed: hasPassed(activity.passScore, results.get(key)) }]]
+    }),
+  )
 }
 
 /** Rounding may not cost anyone a pass, as in the lab itself. */

@@ -1,7 +1,13 @@
 // Turns the part of the address after # into a screen and back. Pure, so it runs in tests.
 // A route is one name, or a name with an id, such as #plan, #settings=look or #course=fractions&lesson=parts.
 
-export type ActivityRoute = { name: 'lesson' | 'lab' | 'assessment'; course: string; id: string }
+export type ActivityRoute = {
+  name: 'lesson' | 'lab' | 'assessment'
+  course: string
+  id: string
+  /** Opened from the page about labs, so the way back leads there and not to the course. */
+  from?: 'labs'
+}
 /** A question from an industry. It is not an activity, because it never counts toward progress. */
 export type ExampleRoute = { name: 'example'; course: string; id: string }
 export type Route =
@@ -10,7 +16,16 @@ export type Route =
   | ActivityRoute
   | ExampleRoute
   | {
-      name: 'home' | 'onboarding' | 'placement' | 'plan' | 'strengths' | 'pathway' | 'fields' | 'settings'
+      name:
+        | 'home'
+        | 'onboarding'
+        | 'placement'
+        | 'plan'
+        | 'labs'
+        | 'strengths'
+        | 'pathway'
+        | 'fields'
+        | 'settings'
       /** A step of setup, a subject to check, a pathway, a field or industry, or a page of the settings. */
       id?: string
     }
@@ -20,6 +35,7 @@ const NAMES = [
   'onboarding',
   'placement',
   'plan',
+  'labs',
   'strengths',
   'pathway',
   'fields',
@@ -45,7 +61,9 @@ export function parseRoute(hash: string): Route | undefined {
     const activity = IN_COURSE.find((type) => parts.has(type))
     if (!activity) return { name, course: id }
     const activityId = parts.get(activity)
-    return activityId ? { name: activity, course: id, id: activityId } : undefined
+    if (!activityId) return undefined
+    const from = activity !== 'example' && parts.get('from') === 'labs' && ({ from: 'labs' } as const)
+    return { name: activity, course: id, id: activityId, ...from }
   }
   return isOneOf(NAMES, name) ? { name, ...(id && { id }) } : undefined
 }
@@ -53,7 +71,7 @@ export function parseRoute(hash: string): Route | undefined {
 /** The address of a screen, ready for a link. */
 export function hrefTo(route: Route): string {
   if (route.name !== 'course' && 'course' in route)
-    return `#course=${route.course}&${route.name}=${route.id}`
+    return `#course=${route.course}&${route.name}=${route.id}${'from' in route && route.from ? `&from=${route.from}` : ''}`
   const id = route.name === 'course' ? route.course : route.id
   return id ? `#${route.name}=${id}` : `#${route.name}`
 }
