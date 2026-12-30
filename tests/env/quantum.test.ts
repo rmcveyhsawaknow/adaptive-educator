@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildBoard } from '../../src/env/equipment/board-models'
+import { buildBoard, loadBoards } from '../../src/env/equipment/board-models'
 import {
   areEntangled,
   arrowOf,
@@ -281,9 +281,10 @@ describe('the quantum board', () => {
     expect(read(quiet, 'chance-1', 'gates')).toEqual([0.05, 0])
   })
 
-  it('is drawn without a browser, with each tile on the line of its qubit', () => {
+  it('is drawn without a browser, with each tile on the line of its qubit', async () => {
     const still = { delta: 0.1, reducedMotion: true }
     const world = lab({ qubits: 5 })
+    await loadBoards(world)
     const model = buildBoard(world, 'quantum-board', 'quantum-board')
     place(world, 'gate-h', 'gate-x')
     world.set('gate-x', 'qubit', 4)

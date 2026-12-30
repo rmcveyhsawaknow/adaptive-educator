@@ -1,5 +1,6 @@
 // Turns touch, mouse, keyboard and gamepad input into the same few commands. Nothing here depends on speed:
-// there are no double taps, holds or timed presses, and dragging is only ever an extra way to look around.
+// there are no double taps, holds or timed presses, and dragging is only ever an extra way to look around or to carry
+// a thing to its place.
 
 export type Command =
   /** Move the highlight to the next or previous thing. */
@@ -25,6 +26,14 @@ export interface PointerHandlers {
   hover(x: number, y: number): void
   /** A tap or click. `precise` is false for a finger. */
   tap(x: number, y: number, precise: boolean): void
+  /**
+   * A drag starts at this point. When it answers true, the drag carries what is there until `drop`. When not, the drag
+   * looks around. `release` ends it without a place, when the browser takes the pointer away.
+   */
+  grab?(x: number, y: number): boolean
+  carry?(x: number, y: number): void
+  drop?(x: number, y: number, precise: boolean): void
+  release?(): void
   /** Whether coming closer means anything now. If not, the wheel scrolls the page. */
   zooms?(by: number): boolean
 }
@@ -65,7 +74,7 @@ export function keyCommand({ key, shiftKey }: { key: string; shiftKey: boolean }
 
 /** Listens on the canvas until `signal` aborts. */
 export function listen(canvas: HTMLCanvasElement, handlers: PointerHandlers, signal: AbortSignal): void {
-  let press: { id: number; x: number; y: number; dragging: boolean } | null = null
+  let press: { id: number; x: number; y: number; dragging: boolean; carries?: boolean } | null = null
   let tapped: string | null = null
   /** The second finger of a pinch. */
   let pinch: { id: number; x: number; y: number } | null = null
@@ -87,7 +96,7 @@ export function listen(canvas: HTMLCanvasElement, handlers: PointerHandlers, sig
   canvas.addEventListener(
     'pointerdown',
     (event) => {
-      if (press && !pinch && event.pointerType === 'touch' && handlers.zooms?.(1)) {
+      if (press && !press.carries && !pinch && event.pointerType === 'touch' && handlers.zooms?.(1)) {
         pinch = { id: event.pointerId, x: event.offsetX, y: event.offsetY }
         press.dragging = true // it is no tap any more
         canvas.setPointerCapture(event.pointerId)
@@ -117,7 +126,9 @@ export function listen(canvas: HTMLCanvasElement, handlers: PointerHandlers, sig
       if (pointerId !== press.id) return
       const [dx, dy] = [x - press.x, y - press.y]
       if (!press.dragging && Math.hypot(dx, dy) < DRAG_START_PX) return
-      press = { id: pointerId, x, y, dragging: true }
+      const carries = press.dragging ? press.carries : handlers.grab?.(press.x, press.y)
+      press = { id: pointerId, x, y, dragging: true, carries }
+      if (carries) return handlers.carry?.(x, y)
       // The scene follows the finger, so dragging left turns the head right.
       handlers.command({ type: 'look', yaw: dx * RADIANS_PER_PX, pitch: dy * RADIANS_PER_PX })
     },
@@ -125,7 +136,7 @@ export function listen(canvas: HTMLCanvasElement, handlers: PointerHandlers, sig
   )
   canvas.addEventListener(
     'pointerup',
-    ({ pointerId, pointerType }) => {
+    ({ pointerId, pointerType, offsetX, offsetY }) => {
       if (pinch && press && (pointerId === pinch.id || pointerId === press.id)) {
         // The finger that stays goes on turning.
         if (pointerId === press.id) press = { ...pinch, dragging: true }
@@ -134,7 +145,9 @@ export function listen(canvas: HTMLCanvasElement, handlers: PointerHandlers, sig
       }
       if (pointerId !== press?.id) return
       tapped = press.dragging ? null : pointerType
+      const { carries } = press
       press = null
+      if (carries) handlers.drop?.(offsetX, offsetY, pointerType !== 'touch')
     },
     { signal },
   )
@@ -148,7 +161,15 @@ export function listen(canvas: HTMLCanvasElement, handlers: PointerHandlers, sig
     },
     { signal },
   )
-  canvas.addEventListener('pointercancel', () => (press = pinch = null), { signal })
+  canvas.addEventListener(
+    'pointercancel',
+    () => {
+      const carries = press?.carries
+      press = pinch = null
+      if (carries) handlers.release?.()
+    },
+    { signal },
+  )
   canvas.addEventListener(
     'wheel',
     (event) => {

@@ -1,4 +1,4 @@
-import { Group, Object3D } from 'three'
+import { Group, Object3D, type Vector3 } from 'three'
 import type { World } from '../interaction/world'
 import { line, text } from '../lab/drawing'
 import { COLOR, Kit } from '../look'
@@ -9,6 +9,8 @@ import { IN_ROW } from './order'
 import { drawPicture } from './picture-models'
 import { pictureOf } from './pictures'
 import { plate } from './plate'
+import { nameFor, sign } from './sign'
+import { writing } from './writing'
 
 // How picture cards, letters, words and the row for them look.
 
@@ -77,11 +79,9 @@ function piece(world: World, id: string, equipment: string): Group {
     })
   const word = wordOf(thing)
   const width = wordWidth(word)
-  return card([width, WORD.height, 0.004], COLOR.oak, 256, (context, scale) => {
-    context.font = `600 ${0.028 * scale}px sans-serif`
-    const fits = Math.min(1, ((width - 0.02) * scale) / Math.max(1, context.measureText(word).width))
-    text(context, word, 0, 0, 0.028 * scale * fits, COLOR.iron)
-  })
+  return card([width, WORD.height, 0.006], COLOR.oak, 256, (context, scale) =>
+    writing(context, word, [width - 0.018, WORD.height - 0.012], scale, 0.03),
+  )
 }
 
 /** Things stand side by side, as wide as they are, in the order the learner gave them. */
@@ -93,8 +93,22 @@ function row(world: World, id: string): BoardModel {
   // Where it begins
   kit.box([0.012, 0.018, ROW.depth], COLOR.teal, { at: [-ROW.width / 2, 0.009, 0] })
   const layOut = flow(world, id, slots, ROW.width - 0.03, [0.0105, 0])
-  return { object: new Group().add(kit.build(), ...slots), slots, update: () => void layOut() }
+  const words = nameFor(world, id)
+  const object = new Group().add(kit.build(), ...slots)
+  if (!/^rows?$/i.test(words)) object.add(sign(words, 0.36, ROW.depth))
+  return { object, slots, update: () => void layOut(), settle: amongOthers(world, id, slots) }
 }
+
+/** Where a piece that was let go over a row belongs: after everything that is further to the left. */
+export const amongOthers =
+  (world: World, id: string, slots: Object3D[]) =>
+  (piece: string, { x }: Vector3): [string, number][] => {
+    const before = world.things.filter((thing) => {
+      const at = world.placeOf(thing.id)
+      return thing.id !== piece && at.at === 'on' && at.id === id && slots[at.slot]!.position.x < x
+    })
+    return [['position', before.length + 1]]
+  }
 
 /** Lays things side by side, as wide as they are, in the order of the learner. Gives them in that order. */
 export function flow(

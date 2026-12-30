@@ -1,4 +1,4 @@
-import { Group, Object3D } from 'three'
+import { Group, Object3D, type Vector3 } from 'three'
 import type { World } from '../interaction/world'
 import { arrow, blob, line, text } from '../lab/drawing'
 import { buildArranged, isArranged } from './arranging-models'
@@ -7,7 +7,7 @@ import { DEVICES, LINKS, NETWORK, type DeviceId } from './network'
 import { buildMuseumPiece, isMuseumPiece } from './museum-table-models'
 import { buildTown, isTown } from './town-models'
 import { hex, plate } from './plate'
-import { buildQuantum, isQuantum } from './quantum-models'
+import { isQuantum } from './quantum'
 import { boardOf, layout, MOST_BLOCKS, PROGRAM, run, squaresOf, blocksOn, type BlockKind } from './program'
 
 // How the program board, its blocks and the network board look.
@@ -19,6 +19,8 @@ export interface Frame {
 export interface BoardModel {
   object: Group
   slots?: Object3D[]
+  /** The settings that bring a piece to where it was let go, in order. The point is measured from the board. */
+  settle?(piece: string, at: Vector3): [property: string, value: number][]
   /** Call it for each frame. */
   update(frame: Frame): void
 }
@@ -427,13 +429,21 @@ export const isBoard = (equipment = ''): boolean =>
   isQuantum(equipment) ||
   isTown(equipment)
 
+let quantum: typeof import('./quantum-models') | undefined
+
+/** Downloads what only a few labs need. Call it before `buildBoard`. */
+export async function loadBoards(world: World): Promise<void> {
+  if (world.things.some(({ equipment }) => isQuantum(equipment)))
+    quantum ??= await import('./quantum-models')
+}
+
 export function buildBoard(world: World, id: string, equipment: string): BoardModel {
   const model = isBlock(equipment)
     ? buildBlock(world, id, equipment)
     : equipment === 'program-board'
       ? buildProgram(world, id)
       : isQuantum(equipment)
-        ? buildQuantum(world, id, equipment)
+        ? quantum!.buildQuantum(world, id, equipment)
         : isArranged(equipment)
           ? buildArranged(world, id, equipment)
           : isTown(equipment)

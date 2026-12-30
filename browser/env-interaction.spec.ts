@@ -89,8 +89,61 @@ test('a tap shows the choices first, and a second tap acts', async ({ page }, in
   expect(await deeds(page)).toEqual(TIGHTENED.slice(0, 1))
 })
 
-test('dragging looks around and never acts', async ({ page }) => {
-  const { x, y } = await locate(page, 'screwdriver')
+/** Presses at one point and moves to another, with frames between, as a person does. */
+async function drag(page: Page, from: { x: number; y: number }, to: { x: number; y: number }) {
+  const frames = () =>
+    page.evaluate(() => {
+      for (let i = 0; i < 3; i++) window.interaction.stage.step(16)
+    })
+  await page.mouse.move(from.x, from.y)
+  await page.mouse.down()
+  await page.mouse.move((from.x + to.x) / 2, (from.y + to.y) / 2, { steps: 4 })
+  await frames()
+  await page.mouse.move(to.x, to.y, { steps: 4 })
+  await frames()
+}
+
+test('a thing can be dragged to its place, and dragged away again', async ({ page }) => {
+  const [tool, tray] = [await locate(page, 'screwdriver'), await locate(page, 'tray')]
+  await drag(page, tool, tray)
+  await expect(page.locator('.env-bubble')).toContainText('Let go to put it on the parts tray.')
+  await page.mouse.up()
+  const placed = [
+    { action: 'pick-up', target: 'screwdriver' },
+    { action: 'place', target: 'screwdriver', to: 'tray' },
+  ]
+  expect(await deeds(page)).toEqual(placed)
+  // Let go over nothing, it goes back to where it came from.
+  const area = (await page.locator('#stage').boundingBox())!
+  await drag(page, await locate(page, 'screwdriver'), { x: area.x + 8, y: area.y + 8 })
+  await expect(page.locator('.env-bubble')).toContainText('Drag it to a marked place')
+  await page.mouse.up()
+  expect(await deeds(page)).toEqual([...placed, ...placed])
+  expect(await page.evaluate(() => window.interaction.world.held)).toBeNull()
+})
+
+test('a drag that is refused or cancelled leaves nothing half done', async ({ page }) => {
+  const [tool, tray] = [await locate(page, 'screwdriver'), await locate(page, 'tray')]
+  await drag(page, tool, tray)
+  await page.evaluate(() => {
+    window.interaction.world.perform('put-back:screwdriver')
+    window.interaction.stage.step(16)
+  })
+  await page.mouse.up()
+  expect(await page.evaluate(() => window.interaction.world.placeOf('screwdriver'))).toEqual({ at: 'home' })
+  await page.evaluate(() => {
+    window.interaction.world.addGuard(({ to }) => (to ? 'The tray is wet.' : null))
+  })
+  await drag(page, tool, tray)
+  await page.mouse.up()
+  // It stays in the hand, so that the reason can still be read.
+  await expect(page.getByRole('status')).toHaveText('The tray is wet.')
+  expect(await page.evaluate(() => window.interaction.world.held)).toBe('screwdriver')
+})
+
+test('dragging the room looks around and never acts', async ({ page }) => {
+  const area = (await page.locator('#stage').boundingBox())!
+  const [x, y] = [area.x + 10, area.y + 10]
   const heading = () => {
     window.interaction.stage.step(16)
     return window.interaction.heading()
