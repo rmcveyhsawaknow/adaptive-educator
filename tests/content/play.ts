@@ -120,7 +120,11 @@ export function layCircuit(world: World, board: string, circuit: string) {
     world.perform(`pick-up:${id}`)
     const used = wires.split(',').filter(Boolean).map(Number)
     const names = ['control', 'second-control'].slice(0, used.length - 1)
-    for (const [i, wire] of used.entries()) world.set(id, names[i] ?? 'qubit', wire)
+    for (const [i, wire] of used.entries()) {
+      const property = names[i] ?? 'qubit'
+      // A board with one line has nothing to set.
+      if (world.value(id, property) !== wire) world.set(id, property, wire)
+    }
     if (setting) world.set(id, kind === 'mark' ? 'result' : 'angle', Number(setting))
     world.perform(`receive:${board}`)
   }

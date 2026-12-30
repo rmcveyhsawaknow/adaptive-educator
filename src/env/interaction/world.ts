@@ -30,6 +30,8 @@ export interface NumberControl {
   on?: readonly string[]
   /** It counts the things on that holder, so it goes only as far as there are any. */
   among?: boolean
+  /** It goes only as far as the equipment it is made for, such as a tile for one of the lines of a board. */
+  fits?: { equipment: string; most: (values?: Readonly<Record<string, number>>) => number }
   /** What going up and down is called, when it is a move, such as "Move it to the right". */
   moves?: readonly [up: string, down: string]
   /** The model of the thing says where it went, because it can go on past the value. */
@@ -502,7 +504,8 @@ export class World {
       ['lower', 'Lower', -control.step],
     ] as const) {
       const next = this.#clamp(thing.id, control, (value as number) + change)
-      if (next === value) continue
+      // Past the end, the way back up would lead down.
+      if ((next - (value as number)) * change <= 0) continue
       const move = control.moves?.[change > 0 ? 0 : 1]
       const label = control.toldByModel
         ? move!
@@ -532,6 +535,13 @@ export class World {
   /** How far a control goes now. */
   maxOf(id: string, control: NumberControl): number {
     const place = this.placeOf(id)
+    if (control.fits) {
+      const { equipment, most } = control.fits
+      const holder = place.at === 'on' ? this.thing(place.id) : undefined
+      const all = holder?.equipment === equipment ? [holder] : this.things
+      const ends = all.filter((other) => other.equipment === equipment).map(({ values }) => most(values))
+      return ends.length > 0 ? Math.min(control.max, Math.max(...ends)) : control.max
+    }
     if (!control.among || place.at !== 'on') return control.max
     const beside = this.things.filter((other) => {
       const at = this.placeOf(other.id)

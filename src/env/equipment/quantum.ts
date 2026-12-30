@@ -24,6 +24,7 @@ const wire = (property: string, name: string, value: number) =>
   number(property, name, {
     min: 1,
     max: MOST_QUBITS,
+    fits: { equipment: 'quantum-board', most: qubitsOf },
     value,
     moves: ['Move it to the next qubit', 'Move it to the qubit before'],
   })

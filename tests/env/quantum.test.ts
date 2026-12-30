@@ -218,11 +218,13 @@ describe('the quantum board', () => {
     const world = lab({ qubits: 2 })
     expect(place(world, 'gate-toffoli')[0]).toMatchObject({ done: false })
     world.perform('put-back:gate-toffoli')
+    // A tile goes no further than the board has lines.
     world.set('gate-x', 'qubit', 4)
-    expect(place(world, 'gate-x')[0]!.message).toContain('only 2')
-    world.set('gate-x', 'qubit', 2)
-    expect(world.perform('receive:quantum-board').done).toBe(true)
-    expect(world.set('gate-x', 'qubit', 3).done).toBe(false)
+    expect(read(world, 'on')).toEqual([false])
+    expect(world.value('gate-x', 'qubit')).toBe(2)
+    expect(place(world, 'gate-x')[0]!.done).toBe(true)
+    world.set('gate-x', 'qubit', 3)
+    expect(world.value('gate-x', 'qubit')).toBe(2)
     place(world, 'gate-cnot')
     // On the way from "1 to 2" to "2 to 1", both are the same for a moment.
     world.set('gate-cnot', 'control', 2)
@@ -233,6 +235,28 @@ describe('the quantum board', () => {
     world.set('gate-cnot', 'qubit', 1)
     expect(world.perform('switch.on:quantum-board')).toMatchObject({ done: true })
     expect(read(world, 'chance-11')).toEqual([1])
+  })
+
+  it('lets a tile reach every line of the larger of two boards, and refuses it on the smaller', () => {
+    const world = createWorld({
+      materials: [
+        material('quantum-board', { qubits: 1 }),
+        { ...material('quantum-board', { qubits: 3 }), id: 'large' },
+        material('gate-x'),
+      ],
+    })
+    world.set('gate-x', 'qubit', 5)
+    expect(world.value('gate-x', 'qubit')).toBe(3)
+    expect(place(world, 'gate-x')[0]!.message).toContain('only one')
+    expect(world.perform('receive:large').done).toBe(true)
+  })
+
+  it('offers no qubit setting where the board has one line', () => {
+    const world = lab({ qubits: 1 })
+    expect(world.actionsFor('gate-x').some(({ adjusts }) => adjusts === 'qubit')).toBe(false)
+    expect(world.actionsFor('gate-cnot').map(({ label }) => label)).not.toContain(
+      'Move it to the next qubit, to place 1',
+    )
   })
 
   it('does not call equal chances less', () => {
