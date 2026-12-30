@@ -84,7 +84,7 @@ export const standards: ShowScreen = async ({ content, learner }) => {
       el('h2', {}, 'In short'),
       list(
         `We compared ${compared} courses with state standards. ${published} of them are among the ${all} courses in the app. Most of the other courses there are for work and study after high school, which state school standards do not cover.`,
-        `These courses name ${codes} standards or parts of one. ${full} of them are taught, practiced and tested in full. Most others lack one of the three.`,
+        `These courses name ${codes} standards or parts of one. ${full} of them are taught, practiced and tested in full. Most others are covered in part: a course teaches, practices and tests some of what the standard asks, but not all of it.`,
         `The trades courses were also compared with ${programs} career programs of four states.`,
         'Use the app next to a full curriculum, not in place of it.',
       ),
@@ -128,6 +128,7 @@ export const standards: ShowScreen = async ({ content, learner }) => {
         'Whether a course works in a real classroom. That takes teachers and students.',
         'Whether a child is ready for a state test.',
         'Which state is better. States cut their standards into pieces of different size, so do not rank them by these numbers.',
+        'How exact the lists of every state are. They come from a public data set. We compared samples with the official documents, but could not read those of Arizona, Kentucky, Maine, Michigan, New York, Virginia and Nevada.',
         'How computing fits. We could not read all of its new standards. Arts and career programs were not compared for every state.',
       ),
 
