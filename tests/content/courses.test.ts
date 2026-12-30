@@ -1298,7 +1298,7 @@ describe('the mail room of How we govern ourselves', () => {
       expect(session.isDone(id), id).toBe(true)
     }
     act('chart-first', 'place', 'hearing')
-    expect(session.feedback?.text).toMatch(/think of the ladybug/)
+    expect(session.feedback?.text).toMatch(/has to send it in/)
     act('hearing', 'pick-up')
     for (const id of ['put-vote', 'put-petition', 'put-signs', 'put-hearing']) attempt(id)
     expect(session.result).toBeDefined()

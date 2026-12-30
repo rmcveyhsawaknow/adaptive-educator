@@ -1,8 +1,8 @@
 # Review of Work in quantum
 
 - Verdict: passed
-- Fingerprint: 0a0201480df55237
-- Reviewed: 2026-12-28
+- Fingerprint: b799e1bb286bdd72
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -34,3 +34,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 ## Later changes
 
 - 2026-12-29: the test has a floor for each of its three skills, so nobody passes with nothing right on one of them. Nothing else has changed. Checked by an agent that did not write the edit, with the scoring code: one right answer on a skill reaches its floor, also with a hint, none does not, and everything right passes. In a simulation of learners who get 8 of 10 right, a floor held back fewer than 1 in 100 of those who had the pass score. The result page of this test was looked at in flat view with one floor missed.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `six-jobs-and-three-people`, small models and cards go to three stairs, a vacuum chamber, a wave on a screen, a computer, an abacus and a question mark. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

@@ -8,31 +8,43 @@
   "skills": ["science.pharma.trial-phases", "science.pharma.trial-bias", "science.pharma.trial-ethics"],
   "difficulty": 2.9,
   "sources": ["fda-phases", "itt", "belmont"],
-  "goal": "The medicines and the trials are made up. The percentages for the phases are rounded from the FDA.\n\n1. *Phases.* Put each question on the chart of the phase that answers it.\n2. *What is left.* 1,000 medicines enter phase 1. 70% get past it. Of these, 33% get past phase 2. Of those, 26% get past phase 3. Set bar 1 to the number left after phase 1, bar 2 after phase 2, and bar 3 after phase 3. Round to the nearest ten, and check after each one.\n3. *My plan.* You plan a trial. Put each card on the chart “In my plan” or “Not in my plan”.\n4. *The result.* 200 people were drawn into the medicine group. 20 stopped, and all 20 fell ill. Of the 180 others, 10 fell ill. Set the line “Percent” to the percentage that fell ill among all who were drawn, and check. In the placebo group, 50 of 200 fell ill. Set the line “People” to how many people must take the medicine, so that one is spared.\n5. *Flaws.* Each card tells what went wrong in a trial. Put it on its chart: the draw, the blinding or the consent.",
+  "goal": "The medicines and the trials are made up. The percentages for the phases are rounded from the FDA.\n\n1. *Phases.* The four stairs are the four phases. Bring each question to the phase that answers it.\n2. *What is left.* 1,000 medicines enter phase 1. 70% get past it. Of these, 33% get past phase 2. Of those, 26% get past phase 3. Set bar 1 to the number left after phase 1, bar 2 after phase 2, and bar 3 after phase 3. Round to the nearest ten, and check after each one.\n3. *My plan.* You plan a trial. Bring each card to the checklist, “In my plan”, or to the paper basket, “Not in my plan”.\n4. *The result.* 200 people were drawn into the medicine group. 20 stopped, and all 20 fell ill. Of the 180 others, 10 fell ill. Set the line “Percent” to the percentage that fell ill among all who were drawn, and check. In the placebo group, 50 of 200 fell ill. Set the line “People” to how many people must take the medicine, so that one is spared.\n5. *Flaws.* Each card tells what went wrong in a trial. Bring it to the drum with lots, “The draw”, to the two cups that look the same, “The blinding”, or to the form, “The consent”.",
   "materials": [
     {
       "id": "p1",
-      "name": "Chart “Phase 1”",
-      "equipment": "chart",
-      "only": true
+      "name": "Stair “Phase 1”",
+      "equipment": "scene-stair",
+      "only": true,
+      "values": {
+        "step": 1
+      }
     },
     {
       "id": "p2",
-      "name": "Chart “Phase 2”",
-      "equipment": "chart",
-      "only": true
+      "name": "Stair “Phase 2”",
+      "equipment": "scene-stair",
+      "only": true,
+      "values": {
+        "step": 2
+      }
     },
     {
       "id": "p3",
-      "name": "Chart “Phase 3”",
-      "equipment": "chart",
-      "only": true
+      "name": "Stair “Phase 3”",
+      "equipment": "scene-stair",
+      "only": true,
+      "values": {
+        "step": 3
+      }
     },
     {
       "id": "p4",
-      "name": "Chart “Phase 4”",
-      "equipment": "chart",
-      "only": true
+      "name": "Stair “Phase 4”",
+      "equipment": "scene-stair",
+      "only": true,
+      "values": {
+        "step": 4
+      }
     },
     {
       "id": "bars",
@@ -46,14 +58,14 @@
     },
     {
       "id": "yes",
-      "name": "Chart “In my plan”",
-      "equipment": "chart",
+      "name": "Checklist “In my plan”",
+      "equipment": "scene-checklist",
       "only": true
     },
     {
       "id": "no",
-      "name": "Chart “Not in my plan”",
-      "equipment": "chart",
+      "name": "Paper basket “Not in my plan”",
+      "equipment": "scene-basket",
       "only": true
     },
     {
@@ -82,20 +94,20 @@
     },
     {
       "id": "draw",
-      "name": "Chart “The draw”",
-      "equipment": "chart",
+      "name": "Drum with lots “The draw”",
+      "equipment": "place-lots",
       "only": true
     },
     {
       "id": "blind",
-      "name": "Chart “The blinding”",
-      "equipment": "chart",
+      "name": "Two cups “The blinding”",
+      "equipment": "place-two-cups",
       "only": true
     },
     {
       "id": "cons",
-      "name": "Chart “The consent”",
-      "equipment": "chart",
+      "name": "Form “The consent”",
+      "equipment": "place-form",
       "only": true
     },
     {
@@ -197,7 +209,7 @@
       "steps": [
         {
           "id": "put-p-dose",
-          "instruction": "Which phase answers this? “Which dose do 30 people tolerate?” Put the card on its chart.",
+          "instruction": "Which phase answers this? “Which dose do 30 people tolerate?” Bring the card to its stair.",
           "action": "place",
           "target": "p-dose",
           "to": "p1",
@@ -211,7 +223,7 @@
         },
         {
           "id": "put-p-harm",
-          "instruction": "Which phase answers this? “Does the first dose in a human do harm?” Put the card on its chart.",
+          "instruction": "Which phase answers this? “Does the first dose in a human do harm?” Bring the card to its stair.",
           "action": "place",
           "target": "p-harm",
           "to": "p1",
@@ -225,7 +237,7 @@
         },
         {
           "id": "put-p-sign",
-          "instruction": "Which phase answers this? “Do 150 patients show a first effect?” Put the card on its chart.",
+          "instruction": "Which phase answers this? “Do 150 patients show a first effect?” Bring the card to its stair.",
           "action": "place",
           "target": "p-sign",
           "to": "p2",
@@ -239,7 +251,7 @@
         },
         {
           "id": "put-p-best",
-          "instruction": "Which phase answers this? “Is it better than today’s best, in 2,000 patients?” Put the card on its chart.",
+          "instruction": "Which phase answers this? “Is it better than today’s best, in 2,000 patients?” Bring the card to its stair.",
           "action": "place",
           "target": "p-best",
           "to": "p3",
@@ -253,7 +265,7 @@
         },
         {
           "id": "put-p-rare",
-          "instruction": "Which phase answers this? “Which rare harm appears in everyday use?” Put the card on its chart.",
+          "instruction": "Which phase answers this? “Which rare harm appears in everyday use?” Bring the card to its stair.",
           "action": "place",
           "target": "p-rare",
           "to": "p4",
@@ -267,7 +279,7 @@
         },
         {
           "id": "put-p-years",
-          "instruction": "Which phase answers this? “What happens after ten years on the market?” Put the card on its chart.",
+          "instruction": "Which phase answers this? “What happens after ten years on the market?” Bring the card to its stair.",
           "action": "place",
           "target": "p-years",
           "to": "p4",
@@ -334,7 +346,7 @@
       "steps": [
         {
           "id": "put-d-draw",
-          "instruction": "You plan a trial. Does this belong in it? “A computer draws the group by chance” Put the card on its chart.",
+          "instruction": "You plan a trial. Does this belong in it? “A computer draws the group by chance” Bring the card to the checklist, “In my plan”, or to the paper basket, “Not in my plan”.",
           "action": "place",
           "target": "d-draw",
           "to": "yes",
@@ -348,7 +360,7 @@
         },
         {
           "id": "put-d-pick",
-          "instruction": "You plan a trial. Does this belong in it? “The doctor picks who gets the medicine” Put the card on its chart.",
+          "instruction": "You plan a trial. Does this belong in it? “The doctor picks who gets the medicine” Bring the card to the checklist, “In my plan”, or to the paper basket, “Not in my plan”.",
           "action": "place",
           "target": "d-pick",
           "to": "no",
@@ -362,7 +374,7 @@
         },
         {
           "id": "put-d-alike",
-          "instruction": "You plan a trial. Does this belong in it? “Both pills look and taste the same” Put the card on its chart.",
+          "instruction": "You plan a trial. Does this belong in it? “Both pills look and taste the same” Bring the card to the checklist, “In my plan”, or to the paper basket, “Not in my plan”.",
           "action": "place",
           "target": "d-alike",
           "to": "yes",
@@ -376,7 +388,7 @@
         },
         {
           "id": "put-d-visit",
-          "instruction": "You plan a trial. Does this belong in it? “Only the medicine group gets extra visits” Put the card on its chart.",
+          "instruction": "You plan a trial. Does this belong in it? “Only the medicine group gets extra visits” Bring the card to the checklist, “In my plan”, or to the paper basket, “Not in my plan”.",
           "action": "place",
           "target": "d-visit",
           "to": "no",
@@ -390,7 +402,7 @@
         },
         {
           "id": "put-d-count",
-          "instruction": "You plan a trial. Does this belong in it? “Everyone is counted in the group that was drawn” Put the card on its chart.",
+          "instruction": "You plan a trial. Does this belong in it? “Everyone is counted in the group that was drawn” Bring the card to the checklist, “In my plan”, or to the paper basket, “Not in my plan”.",
           "action": "place",
           "target": "d-count",
           "to": "yes",
@@ -404,7 +416,7 @@
         },
         {
           "id": "put-d-later",
-          "instruction": "You plan a trial. Does this belong in it? “The main question is chosen when the results are in” Put the card on its chart.",
+          "instruction": "You plan a trial. Does this belong in it? “The main question is chosen when the results are in” Bring the card to the checklist, “In my plan”, or to the paper basket, “Not in my plan”.",
           "action": "place",
           "target": "d-later",
           "to": "no",
@@ -460,7 +472,7 @@
       "steps": [
         {
           "id": "put-f-monday",
-          "instruction": "What went wrong here? “Whoever comes first gets the new pill, and the rest get the old one” Put the card on its chart.",
+          "instruction": "What went wrong here? “Whoever comes first gets the new pill, and the rest get the old one” Bring the card to the drum with lots, “The draw”, the two cups, “The blinding”, or the form, “The consent”.",
           "action": "place",
           "target": "f-monday",
           "to": "draw",
@@ -474,7 +486,7 @@
         },
         {
           "id": "put-f-list",
-          "instruction": "What went wrong here? “The nurse can read the next group on an open list” Put the card on its chart.",
+          "instruction": "What went wrong here? “The nurse can read the next group on an open list” Bring the card to the drum with lots, “The draw”, the two cups, “The blinding”, or the form, “The consent”.",
           "action": "place",
           "target": "f-list",
           "to": "draw",
@@ -488,7 +500,7 @@
         },
         {
           "id": "put-f-color",
-          "instruction": "What went wrong here? “The new pill is red, and the placebo is white” Put the card on its chart.",
+          "instruction": "What went wrong here? “The new pill is red, and the placebo is white” Bring the card to the drum with lots, “The draw”, the two cups, “The blinding”, or the form, “The consent”.",
           "action": "place",
           "target": "f-color",
           "to": "blind",
@@ -502,7 +514,7 @@
         },
         {
           "id": "put-f-judge",
-          "instruction": "What went wrong here? “The doctor who gave the medicine also judges how patients look” Put the card on its chart.",
+          "instruction": "What went wrong here? “The doctor who gave the medicine also judges how patients look” Bring the card to the drum with lots, “The draw”, the two cups, “The blinding”, or the form, “The consent”.",
           "action": "place",
           "target": "f-judge",
           "to": "blind",
@@ -516,7 +528,7 @@
         },
         {
           "id": "put-f-form",
-          "instruction": "What went wrong here? “The form does not mention a known risk” Put the card on its chart.",
+          "instruction": "What went wrong here? “The form does not mention a known risk” Bring the card to the drum with lots, “The draw”, the two cups, “The blinding”, or the form, “The consent”.",
           "action": "place",
           "target": "f-form",
           "to": "cons",
@@ -530,7 +542,7 @@
         },
         {
           "id": "put-f-exit",
-          "instruction": "What went wrong here? “Patients who want to leave are told that they can’t” Put the card on its chart.",
+          "instruction": "What went wrong here? “Patients who want to leave are told that they can’t” Bring the card to the drum with lots, “The draw”, the two cups, “The blinding”, or the form, “The consent”.",
           "action": "place",
           "target": "f-exit",
           "to": "cons",

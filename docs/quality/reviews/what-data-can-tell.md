@@ -1,7 +1,7 @@
 # Review of What data can tell
 
 - Verdict: passed
-- Fingerprint: 87f0d5294ada5c5c
+- Fingerprint: 91353cdb74e30c73
 - Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -45,3 +45,4 @@ The state evaluation found these after the first review.
 - 2026-12-29, [#962](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/962), rechecked by the Quality team, not the author: in the lab that teaches a machine, cards that are placed have to stay in place. The lab was played in 3D and flat. Nothing else changed.
 - 2026-12-30, [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371), rechecked by the Quality team, not the author. In the lab `teach-a-machine`, the feedback now names the cards and charts of the test. The lab was played again in 3D and in flat view.
 - 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. In the lab `teach-a-machine`, the reply to a wrong card in the second test now says which card the two charts are for. The lab was played again in 3D and in flat view.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `teach-a-machine`, cards and penguins go to a folder, a toolbox, a person with a speech bubble, an open lane, a barrier, computers and notice boards. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

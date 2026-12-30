@@ -1,8 +1,8 @@
 # Review of Think like an engineer
 
 - Verdict: passed
-- Fingerprint: f95ea04b3a4cfb13
-- Reviewed: 2026-12-28
+- Fingerprint: 7ddc84b148b8e85d
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -32,4 +32,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `a-bridge-to-school`, cards and small bridges go to a checklist, a question mark, a toolbox, two streams and a school. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

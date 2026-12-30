@@ -1,3 +1,4 @@
+import { PROP_THINGS } from './props'
 import { TOYS } from './toys'
 import type { Catalog, Equipment } from './outfit'
 
@@ -87,7 +88,7 @@ export type Place = keyof typeof MORE_PLACES
 const ON_SCENE = 6
 
 /**
- * What a person would see. `scenes-words.ts` fills this in: each room has
+ * What a person would see. `scenes-words.ts` fills this in, as `props-words.ts` does for the small models: each room has
  * the catalog, and all of the words in it would be too much.
  */
 export const SCENE_ABOUT: Record<string, Equipment['about']> = {}
@@ -108,6 +109,7 @@ const FOR_SCENES = [
   'letter',
   'word-card',
   ...Object.keys({ ...PLANTS, ...ON_MAPS, ...OBJECTS, ...TOYS }),
+  ...PROP_THINGS,
 ]
 /** On these, things stand. At the others, or with the person who is there. */
 const FLAT = ['world-quarter', 'scene-stair', 'scene-stage']
