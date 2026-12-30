@@ -6,18 +6,18 @@ Department of education: [Arkansas Department of Education, Division of Elementa
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 174 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 14 + 50 of 77   | 14 + 50 of 77    |
 | Math           | 3-5    | 24 + 64 of 97   | 24 + 64 of 97    |
-| Math           | 6-8    | 27 + 72 of 116  | 27 + 72 of 116   |
-| Math           | 9-12   | 0 + 42 of 264   | 0 + 51 of 264    |
+| Math           | 6-8    | 27 + 72 of 116  | 28 + 71 of 116   |
+| Math           | 9-12   | 15 + 77 of 264  | 18 + 99 of 264   |
 | English        | K-2    | 5 + 57 of 221   | 5 + 57 of 221    |
 | English        | 3-5    | 29 + 101 of 206 | 29 + 101 of 206  |
 | English        | 6-8    | 49 + 98 of 279  | 49 + 98 of 279   |
-| English        | 9-12   | 42 + 88 of 331  | 42 + 88 of 331   |
+| English        | 9-12   | 42 + 93 of 331  | 42 + 93 of 331   |
 | Science        | K-2    | 6 + 20 of 36    | 6 + 20 of 36     |
 | Science        | 3-5    | 23 + 22 of 45   | 23 + 22 of 45    |
 | Science        | 6-8    | 32 + 35 of 67   | 32 + 35 of 67    |
@@ -25,7 +25,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2    | 19 + 36 of 109  | 19 + 36 of 109   |
 | Social studies | 3-5    | 10 + 45 of 104  | 10 + 45 of 104   |
 | Social studies | 6-8    | 0 + 42 of 144   | 0 + 42 of 144    |
-| Social studies | 9-12   | 3 + 43 of 298   | 3 + 43 of 298    |
+| Social studies | 9-12   | 5 + 41 of 298   | 5 + 41 of 298    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Arkansas itself.
 

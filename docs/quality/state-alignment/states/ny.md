@@ -6,18 +6,18 @@ Department of education: [New York State Education Department](https://www.nysed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 174 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 23 + 54 of 90   | 23 + 54 of 90    |
 | Math           | 3-5    | 59 + 62 of 128  | 59 + 62 of 128   |
-| Math           | 6-8    | 63 + 63 of 127  | 65 + 61 of 127   |
-| Math           | 9-12   | 2 + 48 of 211   | 10 + 65 of 211   |
+| Math           | 6-8    | 63 + 63 of 127  | 66 + 60 of 127   |
+| Math           | 9-12   | 18 + 84 of 211  | 39 + 123 of 211  |
 | English        | K-2    | 15 + 63 of 156  | 15 + 63 of 156   |
 | English        | 3-5    | 25 + 115 of 184 | 25 + 115 of 184  |
-| English        | 6-8    | 32 + 105 of 225 | 32 + 105 of 225  |
-| English        | 9-12   | 10 + 42 of 112  | 10 + 42 of 112   |
+| English        | 6-8    | 32 + 106 of 225 | 32 + 106 of 225  |
+| English        | 9-12   | 10 + 45 of 112  | 10 + 45 of 112   |
 | Science        | K-2    | 7 + 19 of 34    | 7 + 19 of 34     |
 | Science        | 3-5    | 24 + 21 of 46   | 24 + 21 of 46    |
 | Science        | 6-8    | 28 + 31 of 62   | 28 + 31 of 62    |
@@ -25,7 +25,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2    | 10 + 28 of 105  | 10 + 28 of 105   |
 | Social studies | 3-5    | 0 + 29 of 95    | 0 + 29 of 95     |
 | Social studies | 6-8    | 0 + 37 of 130   | 0 + 37 of 130    |
-| Social studies | 9-12   | 7 + 39 of 241   | 7 + 39 of 241    |
+| Social studies | 9-12   | 9 + 37 of 241   | 9 + 37 of 241    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of New York itself.
 

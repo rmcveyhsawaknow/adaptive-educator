@@ -6,18 +6,18 @@ Department of education: [New Hampshire Department of Education](https://www.edu
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 174 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 25 + 51 of 77   | 25 + 51 of 77    |
 | Math           | 3-5    | 61 + 53 of 114  | 61 + 53 of 114   |
-| Math           | 6-8    | 73 + 53 of 126  | 75 + 51 of 126   |
-| Math           | 9-12   | 3 + 38 of 192   | 13 + 50 of 192   |
+| Math           | 6-8    | 73 + 53 of 126  | 76 + 50 of 126   |
+| Math           | 9-12   | 29 + 73 of 192  | 52 + 106 of 192  |
 | English        | K-2    | 43 + 90 of 224  | 43 + 90 of 224   |
 | English        | 3-5    | 60 + 164 of 262 | 60 + 164 of 262  |
-| English        | 6-8    | 80 + 94 of 273  | 80 + 94 of 273   |
-| English        | 9-12   | 52 + 59 of 228  | 52 + 59 of 228   |
+| English        | 6-8    | 81 + 93 of 273  | 81 + 93 of 273   |
+| English        | 9-12   | 52 + 66 of 228  | 52 + 66 of 228   |
 | Science        | K-2    | 7 + 19 of 33    | 7 + 19 of 33     |
 | Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
 | Science        | 6-8    | 28 + 31 of 59   | 28 + 31 of 59    |
@@ -25,7 +25,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2    | 1 + 15 of 39    | 1 + 15 of 39     |
 | Social studies | 3-5    | 2 + 25 of 66    | 2 + 25 of 66     |
 | Social studies | 6-8    | 0 + 22 of 54    | 0 + 22 of 54     |
-| Social studies | 9-12   | 1 + 29 of 106   | 1 + 29 of 106    |
+| Social studies | 9-12   | 1 + 30 of 106   | 1 + 30 of 106    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of New Hampshire itself.
 

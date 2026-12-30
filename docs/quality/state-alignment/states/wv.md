@@ -6,18 +6,18 @@ Department of education: [West Virginia Department of Education](https://wvde.us
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 174 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 19 + 49 of 75   | 19 + 49 of 75    |
 | Math           | 3-5    | 33 + 46 of 81   | 33 + 46 of 81    |
-| Math           | 6-8    | 47 + 35 of 86   | 47 + 35 of 86    |
-| Math           | 9-12   | 4 + 81 of 482   | 12 + 98 of 482   |
+| Math           | 6-8    | 47 + 35 of 86   | 48 + 34 of 86    |
+| Math           | 9-12   | 36 + 124 of 482 | 64 + 153 of 482  |
 | English        | K-2    | 28 + 105 of 236 | 28 + 105 of 236  |
 | English        | 3-5    | 42 + 177 of 262 | 42 + 177 of 262  |
-| English        | 6-8    | 56 + 99 of 246  | 56 + 99 of 246   |
-| English        | 9-12   | 58 + 182 of 537 | 58 + 182 of 537  |
+| English        | 6-8    | 57 + 98 of 246  | 57 + 98 of 246   |
+| English        | 9-12   | 58 + 193 of 537 | 58 + 193 of 537  |
 | Science        | K-2    | 6 + 20 of 37    | 6 + 20 of 37     |
 | Science        | 3-5    | 15 + 21 of 38   | 15 + 21 of 38    |
 | Science        | 6-8    | 18 + 39 of 59   | 18 + 39 of 59    |
@@ -25,7 +25,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2    | 4 + 27 of 66    | 4 + 27 of 66     |
 | Social studies | 3-5    | 1 + 37 of 71    | 1 + 37 of 71     |
 | Social studies | 6-8    | 0 + 38 of 70    | 0 + 38 of 70     |
-| Social studies | 9-12   | 0 + 54 of 275   | 0 + 54 of 275    |
+| Social studies | 9-12   | 0 + 55 of 275   | 0 + 55 of 275    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of West Virginia itself.
 

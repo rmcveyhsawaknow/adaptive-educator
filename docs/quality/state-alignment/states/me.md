@@ -6,14 +6,14 @@ Department of education: [Maine Department of Education](https://www.maine.gov/d
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 174 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 25 + 51 of 78   | 25 + 51 of 78    |
 | Math           | 3-5    | 61 + 53 of 114  | 61 + 53 of 114   |
-| Math           | 6-8    | 72 + 54 of 126  | 74 + 52 of 126   |
-| Math           | 9-12   | 2 + 40 of 197   | 12 + 52 of 197   |
+| Math           | 6-8    | 72 + 54 of 126  | 75 + 51 of 126   |
+| Math           | 9-12   | 27 + 77 of 197  | 50 + 110 of 197  |
 | English        | K-2    | 36 + 71 of 186  | 36 + 71 of 186   |
 | English        | 3-5    | 39 + 133 of 191 | 39 + 133 of 191  |
 | English        | 6-8    | 13 + 38 of 68   | 13 + 38 of 68    |

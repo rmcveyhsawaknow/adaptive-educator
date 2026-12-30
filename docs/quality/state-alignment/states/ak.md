@@ -6,18 +6,18 @@ Department of education: [Alaska Department of Education & Early Development](ht
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 174 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 21 + 55 of 94   | 21 + 55 of 94    |
 | Math           | 3-5    | 51 + 64 of 125  | 51 + 64 of 125   |
-| Math           | 6-8    | 57 + 69 of 134  | 58 + 68 of 134   |
-| Math           | 9-12   | 3 + 39 of 192   | 12 + 52 of 192   |
+| Math           | 6-8    | 57 + 69 of 134  | 59 + 67 of 134   |
+| Math           | 9-12   | 28 + 75 of 192  | 49 + 109 of 192  |
 | English        | K-2    | 36 + 94 of 224  | 36 + 94 of 224   |
 | English        | 3-5    | 47 + 165 of 262 | 47 + 165 of 262  |
-| English        | 6-8    | 67 + 103 of 273 | 67 + 103 of 273  |
-| English        | 9-12   | 40 + 68 of 228  | 40 + 68 of 228   |
+| English        | 6-8    | 68 + 102 of 273 | 68 + 102 of 273  |
+| English        | 9-12   | 40 + 75 of 228  | 40 + 75 of 228   |
 | Science        | K-2    | 6 + 20 of 33    | 6 + 20 of 33     |
 | Science        | 3-5    | 21 + 23 of 44   | 21 + 23 of 44    |
 | Science        | 6-8    | 24 + 35 of 60   | 24 + 35 of 60    |
@@ -25,7 +25,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2    | 31 + 27 of 227  | 31 + 27 of 227   |
 | Social studies | 3-5    | 39 + 46 of 258  | 39 + 46 of 258   |
 | Social studies | 6-8    | 5 + 44 of 205   | 5 + 44 of 205    |
-| Social studies | 9-12   | 6 + 40 of 301   | 6 + 40 of 301    |
+| Social studies | 9-12   | 8 + 38 of 301   | 8 + 38 of 301    |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 4 of our courses with tests or program standards of Alaska. What they found stands in the result of each course.
 
