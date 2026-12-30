@@ -1766,6 +1766,44 @@ describe('what was still untrue or unnoticed (#1294)', () => {
     expect(task!.dangers).toEqual([])
     expect(task!.passed).toContain('drive-nails')
   })
+
+  // Once the nails went in, and a late look at the hammer made up for it (#1371)
+  it.each([
+    [['mark-line', 'hold-work'], 'check-hammer'],
+    [['mark-line'], 'check-hammer'],
+    [['check-hammer', 'mark-line', 'hold-work'], undefined],
+  ])('stops a blow on the side board after %j', async (before, costs) => {
+    const { session, task, attempt, free, world } = await start('measure-and-build', 'nail-a-joint')
+    session.leave()
+    for (const id of ['glasses-on', ...before]) attempt(id)
+    free()
+    world.perform('pick-up:hammer-tool')
+    world.pointAt('test-side')
+    world.perform(world.actionsFor('test-side').find(({ deed }) => deed.action === 'use')!.id)
+    expect(task!.alarm?.name).toBe('Using the hammer on the side board')
+    task!.goOn()
+    const steps = ['glasses-on', 'check-hammer', 'mark-line', 'hold-work', 'drive-nails']
+    for (const id of steps) if (id !== 'glasses-on' && !before.includes(id)) attempt(id)
+    expect(task!.passed).toEqual(steps.filter((id) => id !== costs))
+  })
+
+  it.each([false, true])(
+    'fails the test for a hammer that nobody checked, side board first: %s',
+    async (side) => {
+      const { session, task, attempt, free, world } = await start('measure-and-build', 'nail-a-joint')
+      session.leave()
+      for (const id of ['glasses-on', 'mark-line', 'hold-work']) attempt(id)
+      if (side) {
+        free()
+        world.perform('pick-up:hammer-tool')
+        world.pointAt('test-side')
+        world.perform(world.actionsFor('test-side').find(({ deed }) => deed.action === 'use')!.id)
+        task!.goOn()
+      }
+      attempt('drive-nails')
+      expect(task!.dangers).toEqual(['bad-hammer'])
+    },
+  )
 })
 
 describe('a setting that a test asks for', () => {
