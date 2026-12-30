@@ -10,7 +10,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["math.geometry.similarity", "math.geometry.right-triangle-trig", "math.geometry.proofs"],
   "difficulty": 2.05,
-  "goal": "A town wants to know how tall its old water tower is. Your friends have measured, and you work it out at the desk. Do parts 1 to 4 in order.\n\n1. Shadow. A stick of 2 meters has a shadow of 3 meters. At the same time, the shadow of the tower is 36 meters long. Show the height of the tower on the number line.\n2. Angle. Later, clouds come. Someone stands 20 meters from the tower. The eye is 2 meters above the ground. The angle up to the top is 47.7°, and its tangent is about 1.1. On the graph “Side view”, set A as the eye and B as the top. The slope of the line from A to B is the tangent.\n3. Cable. A cable goes in a straight line from the top to a point on the ground, 10 meters from the foot of the tower. Show its length on the number line. Then look from the angle at the ground, and put the cards “Sine”, “Cosine” and “Tangent” on the charts with their ratios.\n4. Sure or not? Each card tells what you know about two triangles. Put it on “Surely congruent”, “Surely similar, size can differ” or “Not enough”.",
+  "goal": "A town wants to know how tall its old water tower is. Your friends have measured, and you work it out at the desk. Do parts 1 to 4 in order.\n\n1. Shadow. A stick of 2 meters has a shadow of 3 meters. At the same time, the shadow of the tower is 36 meters long. Show the height of the tower on the number line.\n2. Angle. Later, clouds come. Someone stands 20 meters from the tower. The eye is 2 meters above the ground. The angle up to the top is 47.7°, and its tangent is about 1.1. On the graph “Side view”, set A as the eye and B as the top. The slope of the line from A to B is the tangent.\n3. Cable. A cable goes in a straight line from the top to a point on the ground, 10 meters from the foot of the tower. Show its length on the number line. Then look from the angle at the ground, and bring the cards “Sine”, “Cosine” and “Tangent” to the small towers with their ratios. There, the first side of each ratio is red, and the second is yellow.\n4. Sure or not? Each wooden triangle tells what you know about two triangles. Bring it to the twin triangles “Surely congruent”, to the two sizes “Surely similar, size can differ” or to the foggy hills “Not enough”.",
   "materials": [
     {
       "id": "view",
@@ -43,38 +43,50 @@
     },
     {
       "id": "c-sin",
-      "name": "Chart “tower over cable”",
-      "equipment": "chart",
-      "only": true
+      "name": "Model “tower over cable”",
+      "equipment": "place-cable-tower",
+      "only": true,
+      "values": {
+        "over": 1,
+        "under": 3
+      }
     },
     {
       "id": "c-cos",
-      "name": "Chart “ground over cable”",
-      "equipment": "chart",
-      "only": true
+      "name": "Model “ground over cable”",
+      "equipment": "place-cable-tower",
+      "only": true,
+      "values": {
+        "over": 2,
+        "under": 3
+      }
     },
     {
       "id": "c-tan",
-      "name": "Chart “tower over ground”",
-      "equipment": "chart",
-      "only": true
+      "name": "Model “tower over ground”",
+      "equipment": "place-cable-tower",
+      "only": true,
+      "values": {
+        "over": 1,
+        "under": 2
+      }
     },
     {
       "id": "same",
-      "name": "Chart “Surely congruent”",
-      "equipment": "chart",
+      "name": "Triangles “Surely congruent”",
+      "equipment": "place-twin-tiles",
       "only": true
     },
     {
       "id": "shape",
-      "name": "Chart “Surely similar, size can differ”",
-      "equipment": "chart",
+      "name": "Triangles “Surely similar, size can differ”",
+      "equipment": "place-two-sizes",
       "only": true
     },
     {
       "id": "unsure",
-      "name": "Chart “Not enough”",
-      "equipment": "chart",
+      "name": "Foggy hills “Not enough”",
+      "equipment": "place-fog",
       "only": true
     },
     {
@@ -94,23 +106,23 @@
     },
     {
       "id": "three-sides",
-      "name": "Card “Three pairs of equal sides”",
-      "equipment": "card"
+      "name": "Facts “Three pairs of equal sides”",
+      "equipment": "thing-triangle"
     },
     {
       "id": "two-angles",
-      "name": "Card “Two pairs of equal angles”",
-      "equipment": "card"
+      "name": "Facts “Two pairs of equal angles”",
+      "equipment": "thing-triangle"
     },
     {
       "id": "one-angle",
-      "name": "Card “Only one pair of equal angles”",
-      "equipment": "card"
+      "name": "Facts “Only one pair of equal angles”",
+      "equipment": "thing-triangle"
     },
     {
       "id": "sas",
-      "name": "Card “Two pairs of equal sides, and equal angles between them”",
-      "equipment": "card"
+      "name": "Facts “Two pairs of equal sides, and equal angles between them”",
+      "equipment": "thing-triangle"
     }
   ],
   "stages": [
@@ -221,7 +233,7 @@
       "steps": [
         {
           "id": "ratio-sine",
-          "instruction": "Look from the angle at the ground. Put the card “Sine” on the chart with its ratio.",
+          "instruction": "Look from the angle at the ground. Bring the card “Sine” to the tower with its ratio.",
           "action": "place",
           "target": "sine",
           "to": "c-sin",
@@ -236,7 +248,7 @@
         },
         {
           "id": "ratio-cosine",
-          "instruction": "Look from the angle at the ground. Put the card “Cosine” on the chart with its ratio.",
+          "instruction": "Look from the angle at the ground. Bring the card “Cosine” to the tower with its ratio.",
           "action": "place",
           "target": "cosine",
           "to": "c-cos",
@@ -251,7 +263,7 @@
         },
         {
           "id": "ratio-tangent",
-          "instruction": "Look from the angle at the ground. Put the card “Tangent” on the chart with its ratio.",
+          "instruction": "Look from the angle at the ground. Bring the card “Tangent” to the tower with its ratio.",
           "action": "place",
           "target": "tangent",
           "to": "c-tan",
@@ -273,7 +285,7 @@
       "steps": [
         {
           "id": "put-three-sides",
-          "instruction": "You compare two triangles. Put the card “Three pairs of equal sides” on the chart that fits.",
+          "instruction": "You compare two triangles. Bring the facts “Three pairs of equal sides” to the triangles that fit, or to the foggy hills.",
           "action": "place",
           "target": "three-sides",
           "to": "same",
@@ -282,13 +294,13 @@
             "property": "placed",
             "value": 1
           },
-          "hint": "Try to draw two different triangles that fit the card.",
+          "hint": "Try to draw two different triangles that fit the facts.",
           "feedback": "Ask first: must they have the same shape? Then: must they have the same size, too?",
           "find": true
         },
         {
           "id": "put-two-angles",
-          "instruction": "You compare two triangles. Put the card “Two pairs of equal angles” on the chart that fits.",
+          "instruction": "You compare two triangles. Bring the facts “Two pairs of equal angles” to the triangles that fit, or to the foggy hills.",
           "action": "place",
           "target": "two-angles",
           "to": "shape",
@@ -297,13 +309,13 @@
             "property": "placed",
             "value": 1
           },
-          "hint": "Try to draw two different triangles that fit the card.",
+          "hint": "Try to draw two different triangles that fit the facts.",
           "feedback": "Ask first: must they have the same shape? Then: must they have the same size, too?",
           "find": true
         },
         {
           "id": "put-one-angle",
-          "instruction": "You compare two triangles. Put the card “Only one pair of equal angles” on the chart that fits.",
+          "instruction": "You compare two triangles. Bring the facts “Only one pair of equal angles” to the triangles that fit, or to the foggy hills.",
           "action": "place",
           "target": "one-angle",
           "to": "unsure",
@@ -312,13 +324,13 @@
             "property": "placed",
             "value": 1
           },
-          "hint": "Try to draw two different triangles that fit the card.",
+          "hint": "Try to draw two different triangles that fit the facts.",
           "feedback": "Ask first: must they have the same shape? Then: must they have the same size, too?",
           "find": true
         },
         {
           "id": "put-sas",
-          "instruction": "You compare two triangles. Put the card “Two pairs of equal sides, and equal angles between them” on the chart that fits.",
+          "instruction": "You compare two triangles. Bring the facts “Two pairs of equal sides, and equal angles between them” to the triangles that fit, or to the foggy hills.",
           "action": "place",
           "target": "sas",
           "to": "same",
@@ -327,7 +339,7 @@
             "property": "placed",
             "value": 1
           },
-          "hint": "Try to draw two different triangles that fit the card.",
+          "hint": "Try to draw two different triangles that fit the facts.",
           "feedback": "Ask first: must they have the same shape? Then: must they have the same size, too?",
           "find": true
         }

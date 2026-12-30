@@ -9,6 +9,7 @@ describe('names in sentences', () => {
     'ear defenders',
     'feet',
     'plates for the angle bead',
+    'facts “three pairs of equal sides”',
   ])('says that the %s are somewhere', (name) => expect(isOrAre(name)).toBe('are'))
 
   it.each([

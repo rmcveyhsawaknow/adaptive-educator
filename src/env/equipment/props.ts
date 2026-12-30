@@ -221,6 +221,50 @@ export const PROPS = {
       'broken-bridge',
     ],
   },
+  city: {
+    things: [
+      'sheet',
+      'metronome',
+      'microphone',
+      'triangle',
+      'rope',
+      'bed',
+      'car',
+      'cup',
+      'parcel',
+      'map',
+      'pole',
+      'suitcase',
+      'protest-sign',
+      'gavel',
+      'law-book',
+      'half-bridge',
+      'cloud',
+      'two-chairs',
+      'tractor',
+      'window',
+      'bucket',
+    ],
+    places: [
+      'music-stand',
+      'twin-tiles',
+      'unlike-triangles',
+      'two-sizes',
+      'cable-tower',
+      'carer',
+      'dawn',
+      'van',
+      'flags',
+      'congress',
+      'white-house',
+      'court',
+      'courtroom',
+      'locked-house',
+      'vitals',
+      'speech',
+      'cooler',
+    ],
+  },
 } as const satisfies Record<string, Group>
 
 export type PropGroup = keyof typeof PROPS
@@ -245,7 +289,7 @@ export const ON_PLACE = 6
 
 /** Things lie on these. At the others. */
 const FLAT =
-  'shelf go cart basket crate burnt dock meadow field notice easel wall tool-wall plaza desk round-table logbook podium mail-tray stair slope belt even-steps growing-steps road'.split(
+  'shelf go cart basket crate burnt dock meadow field notice easel wall tool-wall plaza desk round-table logbook podium mail-tray stair slope belt even-steps growing-steps forest-road'.split(
     ' ',
   )
 const whereIn = (id: string) => (FLAT.includes(id.slice('place-'.length)) ? undefined : 'at')

@@ -16,7 +16,7 @@
     "math.numbers.scientific-notation"
   ],
   "difficulty": 1.4,
-  "goal": "You help to plan a new boat trip across a lake. Work from 1 to 7. A number line from 0 to 200 lies on the desk for your answers.\n\n1. On the graph “Lake map”, one dot is the landing at (−6, −6). The other is the lighthouse at (6, 3). The path on land goes straight east from the landing to a corner. Then it goes straight north to the lighthouse. Put the point on that corner. Each step on the map is 5 meters. How many meters long is the path? How many meters long is the straight boat trip? How many meters does the boat save?\n2. The three points make a triangle. At the landing, the angle measures about 37°. About how many degrees does the angle at the lighthouse measure?\n3. The graph “Sign” shows three dots. They are the corners of an arrow on a sign: (1, 1), (3, 1) and (3, 2). For the way back, flip the arrow over the y-axis: put A, B and C on the images of the corners, in this order.\n4. The large sign is a dilation of the flipped arrow. Its center is (0, 0), and its scale factor is 3. On the graph “Large sign”, put the point on the image of corner C.\n5. The boat needs a rope longer than 7 meters and shorter than 8 meters. Put all cards with a fitting length on the chart “Between 7 and 8”.\n6. On foggy days, a horn sounds at the sea. Its sound travels about 3 × 10² meters each second. A ship is 4.5 × 10³ meters away. After how many seconds does it hear the horn?\n7. The horn stands on a frame in the shape of a triangle. On the graph “Frame”, one side goes from A (0, 0) to B (6, 0). The two other sides are both 5 units long. Leave A and B where they are. Put C where the two sides meet, and look closely at the frame.",
+  "goal": "You help to plan a new boat trip across a lake. Work from 1 to 7. A number line from 0 to 200 lies on the desk for your answers.\n\n1. On the graph “Lake map”, one dot is the landing at (−6, −6). The other is the lighthouse at (6, 3). The path on land goes straight east from the landing to a corner. Then it goes straight north to the lighthouse. Put the point on that corner. Each step on the map is 5 meters. How many meters long is the path? How many meters long is the straight boat trip? How many meters does the boat save?\n2. The three points make a triangle. At the landing, the angle measures about 37°. About how many degrees does the angle at the lighthouse measure?\n3. The graph “Sign” shows three dots. They are the corners of an arrow on a sign: (1, 1), (3, 1) and (3, 2). For the way back, flip the arrow over the y-axis: put A, B and C on the images of the corners, in this order.\n4. The large sign is a dilation of the flipped arrow. Its center is (0, 0), and its scale factor is 3. On the graph “Large sign”, put the point on the image of corner C.\n5. The boat needs a rope longer than 7 meters and shorter than 8 meters. Put all ropes with a fitting length on the dock “Between 7 and 8”.\n6. On foggy days, a horn sounds at the sea. Its sound travels about 3 × 10² meters each second. A ship is 4.5 × 10³ meters away. After how many seconds does it hear the horn?\n7. The horn stands on a frame in the shape of a triangle. On the graph “Frame”, one side goes from A (0, 0) to B (6, 0). The two other sides are both 5 units long. Leave A and B where they are. Put C where the two sides meet, and look closely at the frame.",
   "materials": [
     {
       "id": "graph",
@@ -86,29 +86,29 @@
     },
     {
       "id": "between",
-      "name": "Chart “Between 7 and 8”",
-      "equipment": "chart",
+      "name": "Dock “Between 7 and 8”",
+      "equipment": "place-dock",
       "only": true
     },
     {
       "id": "r45",
-      "name": "√45",
-      "equipment": "card"
+      "name": "Rope “√45”",
+      "equipment": "thing-rope"
     },
     {
       "id": "r52",
-      "name": "√52",
-      "equipment": "card"
+      "name": "Rope “√52”",
+      "equipment": "thing-rope"
     },
     {
       "id": "r63",
-      "name": "√63",
-      "equipment": "card"
+      "name": "Rope “√63”",
+      "equipment": "thing-rope"
     },
     {
       "id": "r70",
-      "name": "√70",
-      "equipment": "card"
+      "name": "Rope “√70”",
+      "equipment": "thing-rope"
     }
   ],
   "stages": [
@@ -329,7 +329,7 @@
       "steps": [
         {
           "id": "rope-one",
-          "instruction": "The boat needs a rope longer than 7 meters and shorter than 8 meters. The cards show the lengths of four ropes in meters. Two of them fit. Put one of them on the chart “Between 7 and 8”.",
+          "instruction": "The boat needs a rope longer than 7 meters and shorter than 8 meters. Four ropes show their lengths in meters. Two of them fit. Put one of them on the dock “Between 7 and 8”.",
           "action": "place",
           "target": "r52",
           "to": "between",
@@ -344,7 +344,7 @@
         },
         {
           "id": "rope-two",
-          "instruction": "Put the second fitting card on the chart, too.",
+          "instruction": "Put the second fitting rope on the dock, too.",
           "action": "place",
           "target": "r63",
           "to": "between",
@@ -419,22 +419,38 @@
             },
             {
               "target": "frame",
-              "check": { "type": "equals", "property": "x1", "value": 0 },
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": 0
+              },
               "feedback": "Put A back on (0, 0), and look again."
             },
             {
               "target": "frame",
-              "check": { "type": "equals", "property": "y1", "value": 0 },
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 0
+              },
               "feedback": "Put A back on (0, 0), and look again."
             },
             {
               "target": "frame",
-              "check": { "type": "equals", "property": "x2", "value": 6 },
+              "check": {
+                "type": "equals",
+                "property": "x2",
+                "value": 6
+              },
               "feedback": "Put B back on (6, 0), and look again."
             },
             {
               "target": "frame",
-              "check": { "type": "equals", "property": "y2", "value": 0 },
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": 0
+              },
               "feedback": "Put B back on (6, 0), and look again."
             }
           ],
