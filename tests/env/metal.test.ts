@@ -288,6 +288,10 @@ describe('cutting', () => {
         [45, 50, 110],
       ].map(([amperage, speed, air]) => plasmaCut(amperage!, speed!, air!).quality),
     ).toEqual(['clean', 'not-through', 'not-through', 'slag', 'wide', 'ragged', 'ragged'])
+    // Where the sparks go tells the speed: they slant back at the right one, and fall straight down when it is too slow.
+    expect(plasmaCut(45, 50, 90).message).toMatch(/slant back a little/)
+    expect(plasmaCut(45, 20, 90).message).toMatch(/straight down.*too slowly/)
+    expect(plasmaCut(45, 100, 90).message).toMatch(/blow back at you.*too fast/)
   })
 
   it('cuts with plasma behind a helmet, and changes nothing while the trigger is pressed', () => {
