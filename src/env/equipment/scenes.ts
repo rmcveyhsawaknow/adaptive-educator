@@ -146,14 +146,13 @@ const FOR_SCENES = [
 /** On these, things stand. At the others, or with the person who is there. */
 const FLAT = ['world-quarter', 'scene-stair', 'scene-stage']
 const PEOPLE = [
-  'scene-bubble',
   'scene-council',
   'scene-crab-help',
   'scene-crowd',
   'scene-geese',
-  'scene-handshake',
   'scene-helper',
   'scene-nurse',
+  'scene-other-side',
   'scene-social-worker',
   'scene-therapist',
   'scene-tortoise',
