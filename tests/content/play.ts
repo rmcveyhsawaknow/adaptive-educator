@@ -245,16 +245,19 @@ const DRILL: [string, string][] = [
   ['lever', 'down'],
   ['lever', 'up'],
 ]
+const SINK: [string, string][] = [
+  ['stopper', 'closed'],
+  ['supply', 'on'],
+  ['stopper', 'open'],
+]
 const FIRST: Record<string, [string, string | number][]> = {
   'thread-other': [['mark-x', 3.25]],
   'drill-right': DRILL,
   'drill-left': DRILL,
   't-drill-a': DRILL,
   't-drill-b': DRILL,
-  'fill-sink': [['stopper', 'closed']],
-  't-fill-sink': [['stopper', 'closed']],
-  'empty-sink': [['stopper', 'open']],
-  't-empty-sink': [['stopper', 'open']],
+  'test-sink': SINK,
+  't-test-sink': SINK,
 }
 
 /** Moves the points of a graph board, one after the other. */
