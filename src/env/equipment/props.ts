@@ -2,7 +2,8 @@ import type { Catalog, Equipment } from './outfit'
 
 // Small models with a plate in front that the words of a lab stand on, and the places they are brought to. They do
 // what a card and a chart do, with something to see. No three.js here. `prop-models.ts` puts them together, and one
-// file for each group draws them: `props-work.ts`, `props-nature.ts` and `props-town.ts`.
+// file for each group draws them: `props-work.ts`, `props-nature.ts`, `props-town.ts`,
+// `props-build.ts` and `props-civic.ts`.
 
 type Words = Record<string, readonly [name: string, about: string]>
 interface Group {
@@ -135,6 +136,71 @@ export const PROPS = {
       'place-notice': ['notice board', 'A wooden board with a small roof at the entrance of a park.'],
     },
   },
+  build: {
+    things: {
+      'thing-stud-wall': ['wall frame', 'A wooden frame for a wall, before the sheets go on.'],
+      'thing-open-wall': ['open wall', 'A wooden frame with a wire and a pipe in it.'],
+      'thing-wire': ['roll of wire', 'A roll of yellow cable beside an outlet.'],
+      'thing-heating': ['heating pipe', 'A radiator with a copper pipe.'],
+      'thing-paint': ['can of paint', 'An open can of paint and a roller.'],
+      'thing-carpet': ['carpet', 'A carpet. Half of it is rolled up.'],
+      'thing-cabinet': ['cabinet', 'A cabinet with two doors.'],
+      'thing-drywall': ['drywall', 'A stack of large flat sheets.'],
+      'thing-sofa': ['sofa', 'A sofa with a box and a lamp beside it.'],
+      'thing-food-trays': ['two trays', 'A tray with tacos and a tray with bowls of noodles.'],
+      'thing-beam-bridge': ['model of a bridge', 'A flat bridge on two posts.'],
+      'thing-rope-bridge': ['model of a bridge', 'A bridge that hangs on ropes between two towers.'],
+      'thing-arch-bridge': ['model of a bridge', 'A bridge with an arch below it.'],
+      'thing-truss-bridge': ['model of a bridge', 'A bridge with a frame of triangles on its sides.'],
+    },
+    places: {
+      'place-inspector': [
+        'inspector',
+        'An inspector with a yellow helmet, beside a board with two boxes to tick.',
+      ],
+      'place-permit': ['permit desk', 'A desk with a stack of forms and a large rubber stamp.'],
+      'place-saw': ['saw', 'A table with a round saw. A board lies on it.'],
+      'place-computer': ['computer', 'A computer with a program on its screen.'],
+      'place-sensors': ['sensors', 'Three posts with sensors in the water. One of them is bent.'],
+      'place-canal-gate': ['gate', 'A steel gate in a canal, between two walls.'],
+      'place-food-truck': ['food truck', 'A food truck with an open window and a striped roof.'],
+      'place-gas-tank': ['gas tank', 'A gas tank with a hose to a stove.'],
+      'place-stream': ['stream', 'A stream between two banks, with a bridge.'],
+      'place-clock': ['clock', 'A large clock on a post.'],
+      'place-road': ['road', 'A road with two cars. Children wait at its side.'],
+      'place-coins': ['coins', 'Three high piles of coins.'],
+    },
+  },
+  civic: {
+    things: {
+      'thing-councillor': ['person with a folder', 'A person with a red folder in front of a high door.'],
+      'thing-old-woman': ['old woman', 'An old woman with gray hair and a cane, on a bench.'],
+      'thing-baker': ['baker', 'A baker with a white hat, behind loaves of bread.'],
+      'thing-water-glass': ['glass of water', 'A glass of water under a tap.'],
+      'thing-old-pipe': ['old pipe', 'An old gray pipe in an open trench.'],
+      'thing-river': ['river', 'A river that flows past a border post.'],
+      'thing-opening-hours': ['clock', 'A clock above an open door.'],
+      'thing-crossing-guard': [
+        'crossing guard',
+        'A person in a yellow vest holds up a red sign on a road.',
+      ],
+      'thing-raised-crossing': [
+        'raised crossing',
+        'A crossing with white stripes. It is higher than the road.',
+      ],
+      'thing-high-bridge': ['high bridge', 'A bridge high over a road, with an elevator on one side.'],
+    },
+    places: {
+      'place-mirror': ['mirror', 'A person who looks at a mirror.'],
+      'place-ballot-box': ['ballot box', 'A box with a slot for votes.'],
+      'place-bus-stop': ['bus stop', 'A bus stop with a sign and a bench. It has no roof.'],
+      'place-lots': ['drum with lots', 'A round drum full of balls in two colors, with a handle.'],
+      'place-two-cups': ['two cups', 'Two cups that look the same. They stand upside down.'],
+      'place-form': ['form', 'A form with a line for a name, and a pen.'],
+      'place-factory': ['factory', 'A factory with two chimneys.'],
+      'place-bank': ['bank', 'A bank with columns and a round steel door.'],
+    },
+  },
 } as const satisfies Record<string, Group>
 
 export type PropGroup = keyof typeof PROPS
@@ -157,7 +223,19 @@ export const ON_PLACE = 6
 const THINGS = GROUPS.flatMap(({ things }) => Object.entries(things))
 const PLACES = GROUPS.flatMap(({ places }) => Object.entries(places))
 /** Things lie on these. At the others. */
-const FLAT = ['shelf', 'go', 'cart', 'basket', 'crate', 'burnt', 'dock', 'meadow', 'field', 'notice']
+const FLAT = [
+  'shelf',
+  'go',
+  'cart',
+  'basket',
+  'crate',
+  'burnt',
+  'dock',
+  'meadow',
+  'field',
+  'notice',
+  'form',
+]
 const whereIn = (id: string) => (FLAT.includes(id.slice('place-'.length)) ? undefined : 'at')
 const BROUGHT = ['card', 'word-card', 'letter', ...THINGS.map(([id]) => id)]
 
