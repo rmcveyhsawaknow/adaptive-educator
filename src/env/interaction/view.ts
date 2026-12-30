@@ -1074,7 +1074,9 @@ export class InteractionView {
       if (slot) {
         slot.updateWorldMatrix(true, false)
         const position = slot.getWorldPosition(new Vector3())
-        return { position, quaternion: slot.getWorldQuaternion(new Quaternion()), scale: slot.scale.x }
+        // What is in the hand is drawn smaller, and so is what it carries.
+        const scale = slot.scale.x * (this.#movables.get(place.id)?.now.scale ?? 1)
+        return { position, quaternion: slot.getWorldQuaternion(new Quaternion()), scale }
       }
       const holder = this.#setup.objects[place.id]
       if (holder) {

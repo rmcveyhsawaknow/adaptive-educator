@@ -27,6 +27,7 @@ const ROOMS = {
     'conduit-bench',
     'bath-corner',
     'utility-room',
+    'warehouse-corner',
   ],
   'science-lab': [
     'safety-station',

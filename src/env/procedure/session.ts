@@ -212,7 +212,22 @@ export class ProcedureSession {
 
   /** The learner says when a setting is right, because moving through the right value is not knowing it. */
   get needsCheck(): boolean {
-    return this.step !== undefined && isSetting(this.step)
+    return this.#toCheck !== undefined
+  }
+
+  /** The setting that a press of Check is about. In a stage without an order, that can be one of a later step. */
+  get #toCheck(): Step | undefined {
+    const { step } = this
+    if (!step || isSetting(step)) return step
+    const { target, property } = this.#changedLast ?? {}
+    if (property === undefined) return undefined
+    return this.#openSteps().find(
+      (one) =>
+        isSetting(one) &&
+        one.target === target &&
+        'property' in one.check &&
+        one.check.property === property,
+    )
   }
 
   /** Follows what happens in this room from now on. It must be a new one, with the materials set out. */
@@ -411,8 +426,8 @@ export class ProcedureSession {
 
   /** Checks a setting. */
   check(): void {
-    const { step } = this
-    if (!this.open || this.#alarm || !step || !isSetting(step)) return
+    const step = this.#toCheck
+    if (!this.open || this.#alarm || !step) return
     // In a stage without an order, another setting can be right first.
     const open = this.#openSteps().filter(isSetting)
     const isAgain = this.#counted.has(step.id)
