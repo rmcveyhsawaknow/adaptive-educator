@@ -63,7 +63,7 @@ export class Pen {
 }
 
 /** What stands on the plate has its middle at 0 and is up to 16 cm wide, 6 deep and 9 high. */
-type Thing = (pen: Pen) => unknown
+type Thing = (pen: Pen, values: Record<string, number>) => unknown
 /** Up to 54 cm wide. The floor is at 0, and the scene goes from z = -8 to z = 6. `values` come from the lab. */
 interface Place {
   ground: number
@@ -112,7 +112,7 @@ function wordsFor(world: World, id: string): string {
 function thing(world: World, id: string, draw: Thing): BoardModel {
   const { width, depth, height } = THING
   const pen = new Pen()
-  draw(pen)
+  draw(pen, world.thing(id).values ?? {})
   const model = pen.kit.build()
   model.position.set(0, height, -depth / 2 + 0.034)
   const board = new Kit().box([width, height, depth], COLOR.oak, { at: [0, height / 2, 0] }).build()
