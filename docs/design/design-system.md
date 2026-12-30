@@ -78,7 +78,7 @@ The kit is tested on every pull request (`browser/ui-kit.spec.ts`), on a desktop
 - keyboard use of tabs, dialogs, fields, choices and the scene action list
 - movement stops when the device or the learner asks for less
 
-Automated rules catch only part of WCAG. A screen reader pass by a person is part of #66, and has not been done yet.
+Automated rules catch only part of WCAG. A screen reader pass by a person is part of #1466, and has not been done yet.
 
 ## Decisions
 

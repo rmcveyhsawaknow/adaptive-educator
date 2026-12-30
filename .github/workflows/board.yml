@@ -1,11 +1,15 @@
 name: Update the community board
 
 # Makes the GitHub project with the views for learners, parents, educators, employers and funders, and sorts every issue
-# into it: after every merge into develop, and once a day. GitHub starts scheduled and manual runs only when this file
-# is on the default branch, main, so those begin with the first release. Setup: docs/community-board.md.
+# into it: after every merge into develop, after every release, and once a day. First it closes the issues of courses
+# that are in the public app. GitHub uses the copy of this file on the default branch, main, for all runs but those
+# after a merge into develop. Setup: docs/community-board.md.
 on:
   push:
     branches: [develop]
+  workflow_run:
+    workflows: [Test and release GitHub Pages]
+    types: [completed]
   schedule:
     - cron: '47 10 * * *'
   workflow_dispatch:
@@ -17,7 +21,7 @@ concurrency:
 
 permissions:
   contents: read
-  issues: read
+  issues: write
 
 jobs:
   sort:
@@ -31,7 +35,14 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-      - run: node scripts/project-board.ts
+      - name: Close the issues of released courses
+        run: node scripts/close-released.ts
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Sort the board
+        # A problem with one step should not stop the other.
+        if: ${{ !cancelled() }}
+        run: node scripts/project-board.ts
         env:
           # Reads the issues.
           GH_TOKEN: ${{ github.token }}
