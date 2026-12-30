@@ -6,10 +6,24 @@ The app is a static site served by GitHub Pages at https://rmcveyhsawaknow.githu
 
 1. Feature pull requests merge into `develop`. CI runs the type check, tests and build on each one.
 2. On a feature branch, set each course that `npm run check:reviews` lists as `reviewed` to `published`. Then run `npm run content:lint` and, after a build, `npm run check:hosts`. Both look only at published courses, so they can find something new here. A course that the lint stops goes back to `draft`. Merge the branch into `develop`.
-3. Open a pull request from `develop` to `main`. CI runs again, and once more after each merge into `develop`. The owner merges it when every check is green.
+3. Open a pull request from `develop` to `main`. CI runs again, and once more after each merge into `develop`. The same runs build the [preview](#test-a-release-before-it-goes-live). The owner tests it and merges the pull request when every check is green.
 4. Merging into `main` starts **Test and release GitHub Pages**. It tests and builds, replaces the generated `gh-pages` branch with the build, asks GitHub for a Pages build and then checks that the public `revision.txt` matches the released commit.
 
-Pull requests and `develop` never publish.
+Only `main` changes the live site.
+
+## Test a release before it goes live
+
+While a release pull request is open, the next release is at https://rmcveyhsawaknow.github.io/adaptive-educator/preview/. It works on a computer and on a phone, and nothing has to be installed.
+
+1. Open the release pull request on GitHub and look at the check **Release preview** near the bottom. Green means that the preview shows the newest commit. While it is running, the preview is still the one before.
+2. Open the preview. The bar at the top says that it is a preview and names the commit, the same as the newest one in the pull request. If it names an older one, wait ten minutes and reload, because browsers keep a page that long.
+3. Try what the pull request lists as new. Your progress on the live site is not touched. To test with it, save a progress file on the live site under Settings, My data, and open the file in the preview.
+4. If something is wrong, do not merge. Use **Report a problem** in the preview, which says that it was found there. The repair goes into `develop`, and the preview follows by itself.
+5. If all is well, merge the pull request. The live site follows in about ten minutes, and the preview goes away until the next release pull request.
+
+The preview is public like the live site, but search engines are asked to leave it out. It differs from the release in three ways: the bar at the top, progress of its own, and no offline use. For offline use, run `npm run build && npm run preview` on a computer.
+
+`.github/workflows/preview.yml` builds it with `npm run build:preview`, and `scripts/publish-preview.ts` puts it in the folder `preview/` of `gh-pages` without changing any file of the live site. It stops when both together come near the 1 GB that GitHub Pages allows.
 
 ## One-time setup by the owner
 
