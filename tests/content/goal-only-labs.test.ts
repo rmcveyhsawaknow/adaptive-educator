@@ -97,9 +97,12 @@ describe('the lab Take a speech apart', () => {
     expect(session.result?.passed).toBe(true)
   })
 
-  it('shows the places of the speech that decide “suggests,” also without the steps', () => {
+  it('shows the places of the speech that decide “suggests,” in the goal and in the step', () => {
     const lab = library.courses.get('words-that-shaped-a-nation')!.labs.get('a-date-in-infamy')!
-    expect(lab.goal).toContain('was still in conversation')
-    expect(lab.goal).toContain('deliberately planned many days or even weeks ago')
+    const step = lab.stages.flatMap(({ steps }) => steps).find(({ id }) => id === 'put-plan')!
+    for (const text of [lab.goal, step.instruction]) {
+      expect(text).toContain('was still in conversation')
+      expect(text).toContain('deliberately planned many days or even weeks ago')
+    }
   })
 })

@@ -1,7 +1,7 @@
 # Review of Words that shaped a nation
 
 - Verdict: passed
-- Fingerprint: c71a093f89a7e76a
+- Fingerprint: 21f685229b805934
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -33,3 +33,4 @@ One sentence on the Fourteenth Amendment in `a-chain-of-sentences` was corrected
 ## Later changes
 
 - 2026-12-30, [#1294](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1294), rechecked by the Quality team, not the author. The goal of the lab `a-date-in-infamy` now quotes the two places of the speech that decide the card about the talks. Both quotes are on the cited page of the National Archives. Three replies follow. The lesson `a-chain-of-sentences` has a new question about the step of an argument that is easiest to doubt. The lab and the lesson were played again in 3D and in flat view, and the longer goal was looked at on the panel at the level without steps.
+- 2026-12-30, [#1416](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1416), rechecked by the Quality team, not the author. In the lab `a-date-in-infamy`, the step `put-plan` now holds both places of the speech, with the same quotes as the goal. The goal is not on the screen at every level, so this was missing. The lab was played again in 3D and in flat view. The longer step was looked at on the panel at the level with hints and “Show me where”, and the lab was also played at the size of a phone.
