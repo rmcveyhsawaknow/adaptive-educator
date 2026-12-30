@@ -186,14 +186,16 @@
         },
         {
           "id": "look-back",
-          "instruction": "Look closely once more. Are the numbers the same as at the start?",
+          "instruction": "Look closely once more. Are the numbers the same as at the start? The model jumps to its new numbers at once. A real heart needs some minutes to slow down.",
           "action": "inspect",
           "target": "body",
           "check": {
-            "type": "done"
+            "type": "equals",
+            "property": "effort",
+            "value": 0
           },
           "hint": "Compare with what you saw first.",
-          "feedback": "Look closely at the body model."
+          "feedback": "The body is not at rest. Set the effort to 0, and look closely again."
         }
       ]
     },

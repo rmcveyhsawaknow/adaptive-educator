@@ -671,10 +671,10 @@
       "type": "task",
       "skills": ["science.electricity.generate-electricity"],
       "prompt": "Show what you know about the generator, with no hints.",
-      "explanation": "The small gear has 12 teeth, and the large one has 36. So it turns three times as fast. In step 4, the north end points to the left, and the field does not change for a moment. Two turns a second give 6 cycles a second.",
+      "explanation": "In step 4, the north end points to the left. The field through the coils is strong, but it does not change for a moment. So there is no voltage.",
       "difficulty": 2.3,
       "points": 1,
-      "goal": "Make the case transparent. Look closely at the *gear* that turns three times for each turn of the crank. Set the step in which the red north end points to the *left*, and the lamp is dark. Last, set the turns of the crank so that the current goes through 6 cycles each second.",
+      "goal": "Make the case transparent. Set the step in which the red north end points to the *left*, and the lamp is dark.",
       "materials": [
         {
           "id": "test-generator",
@@ -702,16 +702,6 @@
               "feedback": "The view is one of its settings."
             },
             {
-              "id": "t-gear",
-              "instruction": "Look closely at the gear that turns three times for each turn of the crank.",
-              "action": "inspect",
-              "target": "test-generator-small-gear",
-              "check": {
-                "type": "done"
-              },
-              "feedback": "The gear with fewer teeth turns faster."
-            },
-            {
               "id": "t-step",
               "instruction": "Set the step in which the north end points to the left, and the lamp is dark.",
               "action": "set",
@@ -722,18 +712,6 @@
                 "value": 4
               },
               "feedback": "Red is the north end."
-            },
-            {
-              "id": "t-speed",
-              "instruction": "Set the turns of the crank so that the current goes through 6 cycles each second.",
-              "action": "set",
-              "target": "test-generator",
-              "check": {
-                "type": "equals",
-                "property": "crank-speed",
-                "value": 2
-              },
-              "feedback": "The magnet turns three times as fast as the crank."
             }
           ]
         }
