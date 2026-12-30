@@ -1,7 +1,7 @@
 # Review of Make a series of works
 
 - Verdict: passed
-- Fingerprint: 399df8930d40c2f8
+- Fingerprint: cb13e4c022239e1a
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -22,7 +22,9 @@
 
 ## Found and fixed
 
-Nothing had to be corrected. The point that can wait is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1104#issuecomment-8201911046).
+Nothing had to be corrected in the first review. The point that can wait is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1104#issuecomment-8201911046).
+
+The state evaluation ([#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371)) found more, and the author corrected it in [#1384](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1384). Two charts of the lab `propose-it-for-a-place` took a card that did not belong there. The hanging task in `plan-and-hang-a-series` did not name the order that is checked. Both labs were played again. The verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1104#issuecomment-8216346483).
 
 ## Not checked
 

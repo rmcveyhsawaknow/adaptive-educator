@@ -1,7 +1,7 @@
 # Review of Data, systems and society
 
 - Verdict: passed
-- Fingerprint: b97d1e5896ed61a8
+- Fingerprint: 60a966961c03f13b
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -22,7 +22,7 @@
 
 ## Found and fixed
 
-Nothing had to be corrected. The point that can wait is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1103#issuecomment-8215691592).
+Nothing had to be corrected. The point that could wait was named in the first [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1103#issuecomment-8215691592), and the author settled it with new sources. They were opened, and they support the text ([last verdict](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1103#issuecomment-8216426904)).
 
 ## Not checked
 
