@@ -56,22 +56,15 @@ export default build<'town'>({
     'place-playground': {
       ground: C.leaf,
       draw(p) {
-        p.box(4, 7, 4, C.brass, -12, 0, -3)
-          .box(3, 0.6, 12, C.coral, -5.6, 3, -3, { turn: [0, PI / 2, -0.55] })
-          .post([0.1, 3.4], 3, C.teal, -12, 7, -3)
-          .post(5, 1, C.sandstone, 12, 0, -2)
+        for (const x of [-18, -13, -8]) for (const z of [-6, -1]) p.post(0.4, 10, C.brass, x, 0, z)
+        for (const y of [3, 6.4, 9.8]) {
+          for (const z of [-6, -1]) p.box(10.6, 0.6, 0.6, C.coral, -13, y, z)
+          for (const x of [-18, -13, -8]) p.box(0.6, 0.6, 5, C.teal, x, y, -3.5)
+        }
+        p.post(5, 1, C.sandstone, 12, 0, -2)
           .person(C.denim, SKIN[2], 11, 1, -3, 6)
           .person(C.plum, SKIN[0], 14, 1, -1, 5.4)
           .person(C.teal, SKIN[4], 2.6, 0, -1, 6.4)
-      },
-    },
-    'place-bin': {
-      ground: C.concrete,
-      draw(p) {
-        p.post([4.4, 3.6], 9, C.leaf, 0, 0, -2)
-          .post(4.1, 0.2, C.rubber, 0, 8.95, -2)
-          .post(4.6, 0.6, TREE, 0, 11, -6.4, { turn: [1.3, 0, 0] })
-        for (const y of [2.6, 6]) p.ring(4.2, 0.25, TREE, 0, y, -2, { turn: [PI / 2, 0, 0] })
       },
     },
     'place-meadow': {
@@ -94,9 +87,7 @@ export default build<'town'>({
     'place-field': {
       ground: 0x6da04a,
       draw(p) {
-        p.box(12, 0.6, 7, C.concrete, -14, 2.4, -3, { turn: [0, 0, 0.5] })
-          .box(5, 5.4, 7, C.concrete, -6.4, 0, -3)
-          .ball(1.8, C.coral, 13, 1.8, 0)
+        p.ball(1.8, C.coral, -8, 1.8, 0)
           .post(0.4, 8, C.paper, 8, 0, -6)
           .post(0.4, 8, C.paper, 22, 0, -6)
           .box(14.6, 0.6, 0.6, C.paper, 15, 7.8, -6)

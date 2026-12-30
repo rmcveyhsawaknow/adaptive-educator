@@ -241,14 +241,12 @@ export default build<'nature'>({
           .box(18, 0.8, 6, SNOW, 0, 8.6, -4.2, { turn: [-0.6, 0, 0] })
           .box(18, 0.8, 6, SNOW, 0, 8.6, 0.2, { turn: [0.6, 0, 0] })
           .box(3, 5, 0.4, C.walnut, -3, 0.6, 2.1)
-          .box(3.4, 2.4, 0.4, C.lamplight, 4, 3, 2.1)
-          .post(0.8, 4, C.iron, 5, 9, -4)
-          .rope(0.5, C.concrete, [5, 13, -4], [6, 14.4, -4], [5.2, 16, -4]),
+          .box(3.4, 2.4, 0.4, C.lamplight, 4, 3, 2.1),
     },
     'place-hurt-woods': {
       ground: 0x8a7a5a,
       draw(p) {
-        water(p, 0x7c6a48)
+        water(p, C.sky)
         for (const [x, z, h] of [
           [-22, -6.6, 11],
           [-12, -7, 8],
@@ -314,19 +312,19 @@ export default build<'nature'>({
           .box(4.4, 14, 5, C.sandstone, -3.6, 0, -2, { turn: [0, 0, -0.45] })
           .box(4.4, 14, 5, C.concrete, 3.6, 0, -2, { turn: [0, 0, 0.45] }),
     },
-    'place-storm': {
-      ground: 0x6a7a5a,
+    'place-burnt': {
+      ground: 0x2e2a28,
       draw(p) {
-        for (const [x, r] of [
-          [-7, 2.6],
-          [-2.6, 3.4],
-          [2.4, 3.2],
-          [6.6, 2.4],
+        for (const [x, z, h] of [
+          [-15, -4, 7],
+          [-2, -6, 11],
+          [13, -3, 5],
         ] as const)
-          p.ball(r, C.slate, x, 13.4, -4)
-        p.rope(0.4, C.lamplight, [1, 11, -3], [-0.8, 8, -3], [0.8, 7.4, -3], [-0.6, 4, -3])
-          .post([0.8, 1.1], 4, C.walnut, -0.4, 0, -3)
-          .post([0.5, 0.8], 9, C.walnut, 6, -3, -1, { turn: [0, 0.3, PI / 2] })
+          p.post([0.9, 1.7], h, 0x1b1817, x, 0, z).post([0.2, 0.5], 4, 0x1b1817, x, h * 0.6, z, {
+            turn: [0, 0, -0.9],
+          })
+        p.rope(0.4, C.concrete, [13, 5, -3], [14, 8, -3], [12.6, 11, -3], [13.8, 14, -3])
+        for (let i = 0; i < 9; i++) p.ball(0.7, 0x4a4340, i * 5 - 20, 0.2, 2 + (i % 3), { turn: [i, 0, i] })
       },
     },
     'place-valley': {

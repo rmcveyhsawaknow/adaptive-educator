@@ -173,22 +173,21 @@ When a card is about a thing that can be seen, use a small model in its place. I
 | `place-counter`    | The counter of a shop. A customer stands on the other side                        |
 | `place-pharmacist` | A desk with a lamp. A pharmacist in a white coat sits behind it                   |
 | `place-ice-cave`   | A dark cave in a wall of blue ice                                                 |
-| `place-ice-hut`    | A red hut on the ice, with a thin line of smoke above it                          |
-| `place-hurt-woods` | River woods with bare trees and brown water                                       |
-| `place-new-woods`  | A bank of a clear river, with dark soil and small stakes for new plants           |
+| `place-ice-hut`    | A red hut on the ice, with snow on its roof                                       |
+| `place-hurt-woods` | River woods with bare trees along the bank                                        |
+| `place-new-woods`  | A bank of a river, with dark soil and a row of small stakes                       |
 | `place-crate`      | A large wooden crate on the grass                                                 |
 | `place-den`        | A den between rocks, with some old bones in front of it                           |
 | `place-tug`        | A rope between two posts. Two figures pull it in different directions             |
 | `place-arch`       | Two stones that lean on each other. Each one keeps the other from falling         |
-| `place-storm`      | A dark cloud with lightning above a broken tree                                   |
+| `place-burnt`      | Black ground with three burnt stumps. Thin smoke rises from one                   |
 | `place-valley`     | A valley that a glacier has left. The ice stands far or near behind it            |
 | `place-dock`       | A wooden dock at a lake. Someone waits on it                                      |
 | `place-buoy`       | A red and white buoy, far out on the lake                                         |
-| `place-playground` | A playground with a slide and a sandbox. Children play there                      |
-| `place-bin`        | A large green bin with an open lid                                                |
+| `place-playground` | A playground with a climbing frame and a sandbox. Children play there             |
 | `place-meadow`     | A green meadow in a park, with a path and a tree                                  |
 | `place-fence`      | A bench behind a low white fence                                                  |
-| `place-field`      | A wide field with a ramp for skates and a ball                                    |
+| `place-field`      | A wide field with a high goal and a ball                                          |
 | `place-open-gate`  | A park gate that stands wide open. Four people go in                              |
 | `place-shut-gate`  | A high park gate that is shut. Two people stand outside                           |
 | `place-notice`     | A wooden board with a small roof at the entrance of a park                        |
@@ -211,7 +210,7 @@ When a card is about a thing that can be seen, use a small model in its place. I
 | `thing-bike-frame`    | A bicycle frame without wheels                                                  |
 | `thing-glue`          | A small box with three tubes of glue                                            |
 | `thing-gauge`         | A round gauge with a needle, on a stand. Its needle shows no real value         |
-| `thing-hand-wheel`    | A red wheel that is turned by hand to open or close a pipe                      |
+| `thing-hand-wheel`    | A red wheel that is turned by hand to open or close a valve                     |
 | `thing-pill-bottle`   | A plastic bottle with a white cap, for tablets or capsules                      |
 | `thing-liquid-bottle` | A tall bottle for a liquid medicine                                             |
 | `thing-drop-bottle`   | A small bottle with a long tip that lets out single drops                       |

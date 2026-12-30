@@ -136,7 +136,7 @@ function place(world: World, id: string, { ground, draw, height }: Place): Board
       const now = on.join()
       if (now === seen) return
       seen = now
-      const scale = Math.min(1, 2.2 / Math.max(1, on.length))
+      const scale = Math.min(1, 2 / Math.max(1, on.length))
       for (const [i, slot] of on.entries()) {
         slots[slot]!.position.set(
           ((i + 0.5) / on.length - 0.5) * (BASE.width - 0.02),
