@@ -156,6 +156,27 @@ export function isOld(day: string, now = new Date()): boolean {
   return now > limit
 }
 
+/** Every fact with the day it was read, and the place where it stands in the file. */
+export function* datedFacts(
+  value: unknown,
+  path = '',
+): Generator<{ path: string; checked: string; source?: string }> {
+  if (Array.isArray(value)) {
+    for (const [i, entry] of value.entries()) yield* datedFacts(entry, `${path}[${i}]`)
+  } else if (value && typeof value === 'object') {
+    const { checked, source } = value as { checked?: unknown; source?: string }
+    if (typeof checked === 'string') yield { path, checked, source }
+    for (const [key, entry] of Object.entries(value))
+      yield* datedFacts(entry, path ? `${path}.${key}` : key)
+  }
+}
+
+/** The day of the oldest fact, when it is older than a year. */
+export function oldestDay(facts: StateFacts, now = new Date()): string | undefined {
+  const [oldest] = [...datedFacts(facts)].map(({ checked }) => checked).sort()
+  return oldest && isOld(oldest, now) ? oldest : undefined
+}
+
 /** Tests that share a page, a note and their dates, so that these are said once. */
 export function groupTests(tests: readonly StateTest[]): StateTest[][] {
   const groups = new Map<string, StateTest[]>()

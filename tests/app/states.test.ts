@@ -11,6 +11,7 @@ import {
   gradesInWords,
   groupTests,
   isOld,
+  oldestDay,
   notFoundInWords,
   notSetInWords,
   testRule,
@@ -129,6 +130,13 @@ it('filters by grades, and keeps what has none', () => {
 it('calls a fact old after a year', () => {
   expect(isOld('2026-12-27', new Date('2027-12-27T09:00'))).toBe(false)
   expect(isOld('2026-12-27', new Date('2027-12-28T09:00'))).toBe(true)
+})
+
+it('names the oldest fact only when it is older than a year', () => {
+  const facts = { agency: { checked: '2026-12-27' }, tests: { tests: [{ checked: '2026-11-02' }] } }
+  const on = (day: string) => oldestDay(facts as never, new Date(`${day}T12:30`))
+  expect(on('2027-11-01')).toBeUndefined()
+  expect(on('2027-11-03')).toBe('2026-11-02')
 })
 
 it('puts tests together only when everything said about them is the same', () => {
