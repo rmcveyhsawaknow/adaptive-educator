@@ -55,6 +55,12 @@ const packageLicenses: Plugin = {
   },
 }
 
+/** Keeps the preview of a release out of search engines. See docs/release.md. */
+const hidePreview: Plugin = {
+  name: 'hide-preview',
+  transformIndexHtml: () => [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex' } }],
+}
+
 /** One plain script, because a page opened from a disk may not load modules. See scripts/build-portable.ts. */
 const portableBuild = {
   chunkSizeWarningLimit: 2000,
@@ -73,7 +79,9 @@ export default defineConfig(({ mode }) => ({
   plugins:
     mode === 'portable'
       ? [addContentPolicy, packageLicenses]
-      : [addContentPolicy, packageLicenses, contentFiles(), offline()],
+      : mode === 'preview'
+        ? [addContentPolicy, packageLicenses, contentFiles(), hidePreview]
+        : [addContentPolicy, packageLicenses, contentFiles(), offline()],
   // Without this the development server finds the packages of test pages only when one opens, and then reloads
   // every open page. That breaks whichever browser test is running.
   optimizeDeps: { entries: ['*.html', 'browser/fixtures/*.html', 'docs/design/reference/*.html'] },
