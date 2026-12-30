@@ -1,7 +1,7 @@
 # Review of Read history, read science
 
 - Verdict: passed
-- Fingerprint: 77fe4c6cbf7ff9c8
+- Fingerprint: 72b0f39c93c86966
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -33,3 +33,4 @@ Three places were corrected during the review: what the National Park Service sa
 ## Later changes
 
 - 2026-12-30, [#1294](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1294), rechecked by the Quality team, not the author. In the lesson `two-stories-one-night`, the model answer on Preston now rests on the shouts of “fire” from the crowd, which both Preston and Prince report in the lesson, and no longer on who was on trial. A new text and a new question practice how to weaken the starting point of an argument. The lesson was played again in 3D and in flat view.
+- 2026-12-30, [#1416](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1416), rechecked by the Quality team, not the author. In the final check, one wrong option of `check-premise` could be defended: a list of old mills. It is now a newspaper that prints the speech again, which adds nothing. The text `starting-point` in the lesson `two-stories-one-night` also names something that the argument leaves out, such as another cause. That is what the right answer shows. The lesson and the check were played again in 3D and in flat view.
