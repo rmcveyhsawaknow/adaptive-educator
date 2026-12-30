@@ -1,7 +1,7 @@
 # Review of Equations with roots, fractions and powers
 
 - Verdict: passed
-- Fingerprint: a340066affbbfc97
+- Fingerprint: a20be2364b92dd77
 - Reviewed: 2026-12-29
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
@@ -36,4 +36,4 @@
 
 ## Later changes
 
-None.
+- 2026-12-29, [#1337](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1337), rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for the points of the state evaluation in [#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340). In code, each point and line of the lab was moved after every step, also the given ones, and the lab no longer ends with a wrong graph. My first review had not moved the given points. The lab looks at the graphs “Zeros” and “Circle” again. Three small changes of wording are right. The lab was played to 100% in 3D and in flat view.

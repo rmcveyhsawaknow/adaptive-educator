@@ -5,7 +5,7 @@
   "summary": "Use the quadratic formula, and choose the best method.",
   "skills": ["math.algebra.quadratics"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 15,
+  "minutes": 18,
   "steps": [
     {
       "id": "recall",
@@ -52,6 +52,111 @@
       "type": "text",
       "title": "Where it comes from",
       "body": "Follow the steps. You know each of them.\n\n1. Divide by a, and move the constant: $x^2 + \\frac{b}{a}x = -\\frac{c}{a}$\n2. Half of $\\frac{b}{a}$ is $\\frac{b}{2a}$. Add its square on both sides: $\\left(x + \\frac{b}{2a}\\right)^2 = \\frac{b^2}{4a^2} - \\frac{c}{a}$\n3. Write the right side as one fraction: $\\left(x + \\frac{b}{2a}\\right)^2 = \\frac{b^2 - 4ac}{4a^2}$\n4. Take the root, and subtract $\\frac{b}{2a}$."
+    },
+    {
+      "id": "try-derive",
+      "type": "check",
+      "title": "Build it yourself",
+      "item": {
+        "id": "undo-the-square",
+        "type": "choice",
+        "skills": ["math.algebra.quadratics"],
+        "prompt": "You have $\\left(x + \\frac{b}{2a}\\right)^2 = \\frac{b^2 - 4ac}{4a^2}$. You take the root on both sides. What stands on the right side then?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\pm\\frac{b - 2\\sqrt{ac}}{2a}$",
+            "feedback": "You can’t take the root of each part of a difference. Try $\\sqrt{25 - 9}$."
+          },
+          {
+            "id": "b",
+            "text": "$\\pm\\frac{\\sqrt{b^2 - 4ac}}{2a}$"
+          },
+          {
+            "id": "c",
+            "text": "$\\frac{\\sqrt{b^2 - 4ac}}{2a}$ and nothing else",
+            "feedback": "Which other number has the same square?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Take the root of the top and of the bottom. How many roots are there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The top stays under the root as a whole. The bottom $4a^2$ becomes 2a, and ± takes care of both signs.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "divide-first",
+          "type": "choice",
+          "skills": ["math.algebra.quadratics"],
+          "prompt": "You want to complete the square for $3x^2 + 12x - 9 = 0$. What is a good first step?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Divide everything by 3."
+            },
+            {
+              "id": "b",
+              "text": "Subtract 12x on both sides.",
+              "feedback": "Then x is on both sides, and the square gets harder to see."
+            },
+            {
+              "id": "c",
+              "text": "Take the square root of each part.",
+              "feedback": "A root of a sum is not the sum of the roots."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "In the lesson, step 1 divides by a. What is a here?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Then x² stands alone: $x^2 + 4x - 3 = 0$. In the formula, this is the step “divide by a”.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "derive-order",
+          "type": "order",
+          "skills": ["math.algebra.quadratics"],
+          "prompt": "You derive the quadratic formula from $ax^2 + bx + c = 0$. Put the steps in order.",
+          "entries": [
+            {
+              "id": "s1",
+              "text": "Divide by a, and move the constant to the right side."
+            },
+            {
+              "id": "s2",
+              "text": "Add $\\frac{b^2}{4a^2}$ on both sides."
+            },
+            {
+              "id": "s3",
+              "text": "Write the left side as $\\left(x + \\frac{b}{2a}\\right)^2$."
+            },
+            {
+              "id": "s4",
+              "text": "Take the square root on both sides, with ±."
+            },
+            {
+              "id": "s5",
+              "text": "Subtract $\\frac{b}{2a}$. Now x stands alone."
+            }
+          ],
+          "hints": [
+            {
+              "text": "First make the left side ready for a square.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "First x² has to stand alone. Then you complete the square, and at last you undo it.",
+          "difficulty": 2.2
+        }
+      ]
     },
     {
       "id": "formula",

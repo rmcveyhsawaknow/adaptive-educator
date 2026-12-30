@@ -5,7 +5,7 @@
   "summary": "Use units to set up a calculation and to check it.",
   "skills": ["math.numbers.quantities"],
   "modalities": ["read", "interact"],
-  "minutes": 14,
+  "minutes": 18,
   "steps": [
     {
       "id": "hook",
@@ -216,6 +216,112 @@
               "feedback": "This is in square meters."
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "right-number",
+      "type": "text",
+      "title": "Which number answers the question?",
+      "body": "Sometimes nobody gives you a quantity, and you have to choose it. Where is cycling safer, in town A or in town B? A had 90 crashes last year, and B had 30. (The numbers are made up.) But in A, people rode 6 million miles, and in B only 1 million.\n\nSo compare *crashes per million miles*: 15 in A, and 30 in B. Now the numbers fit the question, and A is safer."
+    },
+    {
+      "id": "try-quantity",
+      "type": "check",
+      "title": "Choose the quantity",
+      "item": {
+        "id": "goods-by-truck",
+        "type": "choice",
+        "skills": ["math.numbers.quantities"],
+        "prompt": "A large truck and a small van bring goods from place to place. Which uses less fuel *for the job*? Which quantity shows it best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "gallons per mile",
+            "feedback": "The truck uses more for each mile, but how much does it carry?"
+          },
+          {
+            "id": "b",
+            "text": "gallons in a year",
+            "feedback": "One of the two may have driven much more."
+          },
+          {
+            "id": "c",
+            "text": "gallons per mile for each ton of goods"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is the job? Which two things make it larger?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The job is weight times distance. So divide the fuel by both.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "crowded-parks",
+          "type": "choice",
+          "skills": ["math.numbers.quantities"],
+          "prompt": "You want to compare how crowded two parks are on Sunday at noon. Which quantity fits best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "people per acre"
+            },
+            {
+              "id": "b",
+              "text": "number of people",
+              "feedback": "A large park can hold more people. What else do you need?"
+            },
+            {
+              "id": "c",
+              "text": "acres per park",
+              "feedback": "This is about the size only."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "When does a place feel crowded?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The same number of people is a crowd in a small park, and nearly nobody in a large one.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "waiting-room",
+          "type": "choice",
+          "skills": ["math.numbers.quantities"],
+          "prompt": "A clinic wants to know if its patients wait too long. Which quantity should it write down?",
+          "options": [
+            {
+              "id": "a",
+              "text": "patients per hour",
+              "feedback": "A clinic can see many patients an hour while each one waits for long."
+            },
+            {
+              "id": "b",
+              "text": "minutes from arrival to being called in, for each patient"
+            },
+            {
+              "id": "c",
+              "text": "minutes that each patient spends in the clinic",
+              "feedback": "This also counts the time with the doctor."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "When does the waiting start, and when does it end?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It measures the wait and nothing else. With one number for each patient, you also see the longest waits.",
+          "difficulty": 2.2
         }
       ]
     },

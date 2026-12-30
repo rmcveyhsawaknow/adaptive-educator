@@ -188,10 +188,10 @@ node scripts/build-state-report.ts
 | Group                   | Results                                     | Courses           |
 | ----------------------- | ------------------------------------------- | ----------------- |
 | Kindergarten to grade 2 | [What was found](state-alignment/k-2.md)    | 26, December 2026 |
-| Grades 3 to 5           | [What was found](state-alignment/3-5.md)    | 43, December 2026 |
-| Grades 6 to 8           | [What was found](state-alignment/6-8.md)    | 49, December 2026 |
+| Grades 3 to 5           | [What was found](state-alignment/3-5.md)    | 44, December 2026 |
+| Grades 6 to 8           | [What was found](state-alignment/6-8.md)    | 52, December 2026 |
 | Grades 9 to 12          | [What was found](state-alignment/9-12.md)   | 38, December 2026 |
-| Trades                  | [What was found](state-alignment/trades.md) | 27, December 2026 |
+| Trades                  | [What was found](state-alignment/trades.md) | 31, December 2026 |
 
 ## What the trial changed
 

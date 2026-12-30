@@ -289,8 +289,12 @@ export function plasmaCut(
       'not-through',
       'Sparks blow back at you, and the cut does not go through. The torch moves too fast.',
     )
-  if (speed < 40) return of('slag', 'Drops of metal hang under a wide cut. The torch moves too slowly.')
-  return of('clean', 'The sparks fall straight down, and the cut is narrow and clean.')
+  if (speed < 40)
+    return of(
+      'slag',
+      'The sparks fall straight down, and drops of metal hang under a wide cut. The torch moves too slowly.',
+    )
+  return of('clean', 'The sparks leave below and slant back a little. The cut is narrow and clean.')
 }
 
 interface Spot {

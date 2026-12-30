@@ -12,7 +12,7 @@
     "math.geometry.coordinate-proof"
   ],
   "difficulty": 2,
-  "goal": "You plan a round plaza on a town map. One step on the map is 10 meters. Do parts 1 to 5 in order. Press Check each time you have set something.\n\n1. **Center.** Three shops stand at (1, 2), (9, 2) and (9, 8). They are dots on the graph “Plaza”. All three should lie on the edge of the plaza. Set the point to the center. Then show the radius on the number line, in steps of the map.\n2. **Equation.** Put the card with the equation of this circle on the chart “Circle”.\n3. **Street.** A straight street should touch the plaza at the shop (9, 8). On the graph “Street”, point A is this shop. The street goes on to point B, which is at 12 across. Set how far up B is.\n4. **Bus stop.** A road runs from (2, 1) to (12, 6). A bus stop splits it as 2 to 3, counted from (2, 1). Set the point on the graph “Road”. Then look at the flower bed: a sector with the radius 5 and an angle of 144°. Its arc is n · π long. Show n on the number line. Its area is m · π. Show m on the number line.\n5. **Garden.** A garden has the corners (1, 10), (5, 12), (4, 14) and (0, 12). Put the card that is true and proves that it is a rectangle on the chart “Proof”.",
+  "goal": "You plan a round plaza on a town map. One step on the map is 10 meters. Do parts 1 to 5 in order. Press Check each time you have set something.\n\n1. **Center.** Three shops stand at (1, 2), (9, 2) and (9, 8). They are dots on the graph “Plaza”. All three should lie on the edge of the plaza. Set the point to the center. Then show the radius on the number line, in steps of the map.\n2. **Equation.** Put the card with the equation of this circle on the chart “Circle”.\n3. **Street.** A straight street should touch the plaza at the shop (9, 8). On the graph “Street”, point A is this shop. The street goes on to point B, which is at 12 across. Leave both there, and set how far up B is. Then look closely at the graph.\n4. **Bus stop.** A road runs from (2, 1) to (12, 6). A bus stop splits it as 2 to 3, counted from (2, 1). Set the point on the graph “Road”. Then look at the flower bed: a sector with the radius 5 and an angle of 144°. Its arc is n · π long. Show n on the number line. Its area is m · π. Show m on the number line.\n5. **Garden.** A garden has the corners (1, 10), (5, 12), (4, 14) and (0, 12). Put the card that is true and proves that it is a rectangle on the chart “Proof”.",
   "materials": [
     {
       "id": "plaza",
@@ -128,7 +128,7 @@
     {
       "id": "center",
       "title": "The center of the plaza",
-      "ordered": true,
+      "ordered": false,
       "steps": [
         {
           "id": "center-across",
@@ -210,6 +210,41 @@
           },
           "hint": "The radius to (9, 8) has the slope 3 to 4. The street makes a right angle with it.",
           "feedback": "The street needs the slope −4 to 3. From A to B it is 3 across."
+        },
+        {
+          "id": "street-look",
+          "instruction": "Look closely at the graph “Street”. A must still be at the shop (9, 8), and B at 12 across.",
+          "action": "inspect",
+          "target": "street",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 9
+          },
+          "hint": "Only how far up B is was yours to set.",
+          "feedback": "A point has moved. A belongs at (9, 8), and B at 12 across. Set them back, and look again.",
+          "given": [
+            {
+              "target": "street",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 8
+              },
+              "feedback": "A point has moved. A belongs at (9, 8), and B at 12 across. Set them back, and look again."
+            },
+            {
+              "target": "street",
+              "check": {
+                "type": "equals",
+                "property": "x2",
+                "value": 12
+              },
+              "feedback": "A point has moved. A belongs at (9, 8), and B at 12 across. Set them back, and look again."
+            }
+          ],
+          "stays": true,
+          "until": ["street"]
         }
       ]
     },

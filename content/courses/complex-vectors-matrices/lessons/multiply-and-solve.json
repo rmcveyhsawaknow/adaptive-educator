@@ -5,7 +5,7 @@
   "summary": "Multiply complex numbers, and solve every quadratic equation.",
   "skills": ["math.numbers.complex-numbers"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 19,
   "steps": [
     {
       "id": "recall",
@@ -259,6 +259,198 @@
             }
           ],
           "explanation": "36 − 40 = −4. So x = (6 ± 2i) ÷ 4.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "conjugate",
+      "type": "text",
+      "title": "What a conjugate can do",
+      "body": "Multiply a number by its conjugate: $(3 + 4i)(3 - 4i) = 9 + 16 = 25$. The i is gone. It works each time: $(a + bi)(a - bi) = a^2 + b^2$.\n\nTwo things follow from this.\n\n- The distance of a + bi from 0 on the plane is $\\sqrt{a^2 + b^2}$. This is its **modulus**, written $|a + bi|$. So $|3 + 4i| = 5$.\n- You can *divide*. Multiply top and bottom by the conjugate of the bottom:\n\n$\\frac{7 + 4i}{2 - i} = \\frac{(7 + 4i)(2 + i)}{(2 - i)(2 + i)} = \\frac{10 + 15i}{5} = 2 + 3i$"
+    },
+    {
+      "id": "try-modulus",
+      "type": "check",
+      "title": "How far from 0?",
+      "item": {
+        "id": "modulus-ten",
+        "type": "numeric",
+        "skills": ["math.numbers.complex-numbers"],
+        "prompt": "What is $|6 - 8i|$?",
+        "answer": 10,
+        "hints": [
+          {
+            "text": "How far is it from 0 on the plane?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "36 + 64 = 100, and the root of 100 is 10.",
+        "difficulty": 1.85,
+        "mistakes": [
+          {
+            "answer": 100,
+            "feedback": "Take the square root."
+          },
+          {
+            "answer": 14,
+            "feedback": "You added 6 and 8. Square them first."
+          },
+          {
+            "answer": -2,
+            "feedback": "A distance is never negative. Square both parts and add them."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "modulus-easy",
+          "type": "numeric",
+          "skills": ["math.numbers.complex-numbers"],
+          "prompt": "What is $|4i|$?",
+          "answer": 4,
+          "hints": [
+            {
+              "text": "How far is 4i from 0 on the plane?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4i lies 4 above 0.",
+          "difficulty": 1.6,
+          "mistakes": [
+            {
+              "answer": -4,
+              "feedback": "A distance is never negative."
+            },
+            {
+              "answer": 16,
+              "feedback": "Take the square root."
+            }
+          ]
+        },
+        {
+          "id": "from-product",
+          "type": "numeric",
+          "skills": ["math.numbers.complex-numbers"],
+          "prompt": "z = 5 + bi, and b is positive. z times its conjugate is 29. What is b?",
+          "answer": 2,
+          "hints": [
+            {
+              "text": "What is (5 + bi)(5 − bi)?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "25 + b² = 29, so b² = 4.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "This is b². Take the root."
+            },
+            {
+              "answer": 24,
+              "feedback": "The 5 is squared, too."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-divide",
+      "type": "check",
+      "title": "Divide",
+      "item": {
+        "id": "quotient",
+        "type": "choice",
+        "skills": ["math.numbers.complex-numbers"],
+        "prompt": "What is $\\frac{1 + 8i}{2 + 3i}$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "26 + 13i",
+            "feedback": "This is the top after you multiply by 2 − 3i. What is the bottom?"
+          },
+          {
+            "id": "b",
+            "text": "0.5 + 2.67i",
+            "feedback": "You can’t divide the parts one by one. Make the bottom real first."
+          },
+          {
+            "id": "c",
+            "text": "2 + i"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Multiply top and bottom by 2 − 3i.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The top becomes 26 + 13i, and the bottom 4 + 9 = 13. To check, multiply: (2 + i)(2 + 3i) = 1 + 8i.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "conjugate-of",
+          "type": "choice",
+          "skills": ["math.numbers.complex-numbers"],
+          "prompt": "You want to work out $\\frac{4}{5 - 3i}$. What do you multiply the top and the bottom by?",
+          "options": [
+            {
+              "id": "a",
+              "text": "5 − 3i",
+              "feedback": "Then the i stays at the bottom. Try it."
+            },
+            {
+              "id": "b",
+              "text": "5 + 3i"
+            },
+            {
+              "id": "c",
+              "text": "−5 − 3i",
+              "feedback": "Only the sign of the i part changes."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is the conjugate of the bottom?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "(5 − 3i)(5 + 3i) = 25 + 9 = 34, and the i is gone.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "quotient-by-i",
+          "type": "choice",
+          "skills": ["math.numbers.complex-numbers"],
+          "prompt": "What is $\\frac{6 - 4i}{2i}$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "3 − 2i",
+              "feedback": "You divided by 2 only. Where is the i?"
+            },
+            {
+              "id": "b",
+              "text": "−2 − 3i"
+            },
+            {
+              "id": "c",
+              "text": "2 + 3i",
+              "feedback": "Check the signs: what is i²?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "The conjugate of 2i is −2i.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Top: (6 − 4i)(−2i) = −12i + 8i² = −8 − 12i. Bottom: 4. So the result is −2 − 3i.",
           "difficulty": 2.8
         }
       ]
