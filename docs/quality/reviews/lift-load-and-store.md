@@ -1,8 +1,8 @@
 # Review of Lift, load and store safely
 
 - Verdict: passed
-- Fingerprint: 3c6d53efe2859f5b
-- Reviewed: 2026-12-29
+- Fingerprint: 30a74179fcf984ab
+- Reviewed: 2026-12-30
 - Reviewer: [Reviewer for field and industry courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1277#issuecomment-8196761532
 
@@ -37,4 +37,4 @@ The changed places were checked again. See the [comment](https://github.com/rmcv
 
 ## Later changes
 
-None.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `a-round-through-the-warehouse`, boxes go on three shelves, and small scenes go to a barrier or a lane. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at. After the corrections, the changes were read and the lab was played again. No hint, feedback or safety sentence changed, so the sign-off of the owner stays.
