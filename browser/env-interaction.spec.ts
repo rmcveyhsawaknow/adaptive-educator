@@ -114,6 +114,8 @@ test('a thing can be dragged to its place, and dragged away again', async ({ pag
     { action: 'place', target: 'screwdriver', to: 'tray' },
   ]
   expect(await deeds(page)).toEqual(placed)
+  // On a busy machine no frame may have passed yet, and it is only drawn in its place with the next one.
+  await page.evaluate(() => window.interaction.stage.step(16))
   // Let go over nothing, it goes back to where it came from.
   const area = (await page.locator('#stage').boundingBox())!
   await drag(page, await locate(page, 'screwdriver'), { x: area.x + 8, y: area.y + 8 })
