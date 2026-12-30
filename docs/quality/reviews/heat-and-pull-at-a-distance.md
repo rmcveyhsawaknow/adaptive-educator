@@ -1,7 +1,7 @@
 # Review of Heat, fields and pull at a distance
 
 - Verdict: passed
-- Fingerprint: 5fe959f96a99b5d0
+- Fingerprint: 319cb0958944ef08
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -33,3 +33,4 @@ Nothing had to be corrected. The point that can wait is in the [comment](https:/
 ## Later changes
 
 - 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. Joule’s paddles are dated “in the 1840s”. In the lesson `weigh-a-push`, the example about gravity and electric force comes before the question. In the lab `warmth-and-a-push`, the second step of the balance no longer has to stay set, because it is only a means to read two values. Both lessons and the lab were played again in 3D and in flat view.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The task with the model counts 1 point, so it cannot fill the part of its skill alone. The floor is 0.2. No question or text changed, so nothing had to be played.
