@@ -1,8 +1,8 @@
 # Review of Shapes, sorting and lengths
 
 - Verdict: passed
-- Fingerprint: 7c3d10b8a8d573b2
-- Reviewed: 2026-12-29
+- Fingerprint: e55e39e3754832f3
+- Reviewed: 2026-12-30
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -40,3 +40,4 @@ The [first review](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1
 ## Later changes
 
 - 2026-12-29: changed in [#1338](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1338) after the state evaluation ([#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340)): a square is now told by its sides and its corners, and one question is clearer. The floor of a skill with 4 or 5 points in the test is now 0.15. Every change was read, and the changed lesson and the test were played again, by keyboard in flat view and in 3D.
+- 2026-12-30: changed in [#1376](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1376) after the second state evaluation ([#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371)): the goal and the four sorting steps of the lab say what each tray is for. Every change was read, and the lab was played again, by keyboard in flat view and in 3D.
