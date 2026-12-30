@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { boardMath, boardText } from '../../src/app/text/board-text.ts'
+import { mathInWords } from '../../src/app/text/math-words.ts'
 
 describe('text for the board of a room', () => {
   it('writes fractions the way a teacher would', () => {
@@ -22,6 +23,17 @@ describe('text for the board of a room', () => {
     expect(boardMath('\\begin{bmatrix} 12 & 8 \\\\ 7 & 10 \\end{bmatrix}')).toBe(
       'matrix with row 1: 12, 8; row 2: 7, 10',
     )
+  })
+
+  it('keeps the closing sign of a ket, and says it', () => {
+    expect(boardMath('H|1\\rangle')).toBe('H|1⟩')
+    expect(boardText('It starts as $|0\\rangle$.')).toBe('It starts as |0⟩.')
+    expect(boardMath('Z\\,X\\,|\\psi\\rangle')).toBe('Z X |ψ⟩')
+    expect(boardMath('\\langle 3, 4 \\rangle')).toBe('⟨3, 4⟩')
+    expect(mathInWords('H|1\\rangle')).toBe('H ket 1')
+    expect(mathInWords('X\\,|\\psi\\rangle')).toBe('X ket psi')
+    expect(mathInWords('a\\,|0\\rangle+b\\,|1\\rangle')).toBe('a ket 0 plus b ket 1')
+    expect(mathInWords('\\langle 3, 4 \\rangle')).toBe('the vector 3, 4')
   })
 
   it('points beside the room for a formula without good words', () => {
