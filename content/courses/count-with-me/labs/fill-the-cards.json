@@ -10,15 +10,15 @@
     "math.counting.count-to-100",
     "math.counting.compare-groups"
   ],
-  "goal": "Put as many ducks on each pond as its number says. Put one more duck on the pond with the fewest. Last, put the marker on 60.",
+  "goal": "Put 3 ducks on the pond with 4. One duck is late. Fill the ponds with 6 and 11. Then put the late duck on the pond with the fewest ducks. Last, put the marker on 60.",
   "difficulty": -4.3,
   "materials": [
     {
       "id": "card-a",
-      "name": "Pond with 3",
+      "name": "Pond with 4",
       "equipment": "number-pond",
       "values": {
-        "number": 3
+        "number": 4
       }
     },
     {
@@ -62,16 +62,17 @@
       "steps": [
         {
           "id": "fill-three",
-          "instruction": "Put 3 ducks on the pond with 3.",
+          "instruction": "Four ducks live on the pond with 4. One is late. Put just 3 ducks on it now.",
           "action": "set",
           "target": "card-a",
           "check": {
             "type": "equals",
-            "property": "matches",
-            "value": true
+            "property": "pieces",
+            "value": 3
           },
           "hint": "Say one number for each duck.",
-          "feedback": "Count the ducks on this pond again. There should be 3."
+          "feedback": "Count the ducks on the pond with 4 again. There should be 3 for now.",
+          "stays": true
         },
         {
           "id": "fill-six",
@@ -110,16 +111,16 @@
       "steps": [
         {
           "id": "one-more",
-          "instruction": "Which pond has the fewest ducks? Put one more on it.",
+          "instruction": "Here comes the late duck! It goes to the pond with the fewest ducks. Put it there.",
           "action": "set",
           "target": "card-a",
           "check": {
             "type": "equals",
-            "property": "pieces",
-            "value": 4
+            "property": "matches",
+            "value": true
           },
-          "hint": "Which number do you say first when you count: 3, 6 or 11?",
-          "feedback": "Look for the pond with 3. Put just one more on it. After 3 comes 4.",
+          "hint": "Which pond has just 3 ducks?",
+          "feedback": "Look for the pond with the fewest ducks. Put just one more on it. 3 and one more is 4.",
           "stays": true
         }
       ]
@@ -146,7 +147,10 @@
     }
   ],
   "hazards": [],
-  "guidance": ["guided", "hinted"],
+  "guidance": [
+    "guided",
+    "hinted"
+  ],
   "rubric": {
     "weights": {
       "accuracy": 0.8,
@@ -157,5 +161,7 @@
     "targetMinutes": 8,
     "passScore": 0.6
   },
-  "sources": ["ccss-kcc"]
+  "sources": [
+    "ccss-kcc"
+  ]
 }
