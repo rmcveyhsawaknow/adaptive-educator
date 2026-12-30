@@ -202,7 +202,14 @@ for (const [name, [address, act]] of Object.entries(SCREENS))
     await act?.(page)
     await expect(page.locator('.loading, [data-scene=loading]')).toHaveCount(0)
     // The areas to press on a picture have no size until it is there.
-    await page.waitForFunction(() => [...document.images].every(({ complete }) => complete))
+    // Pictures further down load only when somebody scrolls to them.
+    await page.waitForFunction(() =>
+      [...document.images].every(
+        (image) =>
+          image.complete ||
+          (image.loading === 'lazy' && image.getBoundingClientRect().top > window.innerHeight),
+      ),
+    )
 
     for (const theme of ['light', 'dark'])
       for (const contrast of ['normal', 'more']) {
