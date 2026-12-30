@@ -2,7 +2,7 @@ import type { Catalog, Equipment } from './outfit'
 
 // Small models with a plate in front that the words of a lab stand on, and the places they are brought to. They do
 // what a card and a chart do, with something to see. No three.js here. `prop-models.ts` puts them together, and one
-// file for each group draws them: `props-work.ts`, `props-nature.ts` and `props-town.ts`.
+// file for each group draws them, such as `props-work.ts`.
 
 interface Group {
   things: readonly string[]
@@ -72,6 +72,7 @@ export const PROPS = {
       'spruce',
       'hemlock',
       'sailboat',
+      'fish',
     ],
     places: [
       'ice-cave',
@@ -86,11 +87,77 @@ export const PROPS = {
       'valley',
       'dock',
       'buoy',
+      'lighthouse',
+      'reef',
+      'pail',
     ],
   },
   town: {
-    things: ['swing', 'pond', 'garden'],
-    places: ['playground', 'meadow', 'fence', 'field', 'open-gate', 'shut-gate', 'notice'],
+    things: [
+      'swing',
+      'pond',
+      'garden',
+      'bus',
+      'street-sign',
+      'building',
+      'rider',
+      'hands',
+      'paper-birds',
+      'speaker',
+      'picture',
+    ],
+    places: [
+      'playground',
+      'meadow',
+      'fence',
+      'field',
+      'open-gate',
+      'shut-gate',
+      'notice',
+      'measure',
+      'armchair',
+      'round-table',
+      'easel',
+      'wall',
+      'telephone',
+      'tool-wall',
+      'plaza',
+      'beds',
+      'bus-stop',
+      'press',
+    ],
+  },
+  desk: {
+    things: [
+      'phone',
+      'price-tag',
+      'calendar',
+      'key',
+      'hammer',
+      'server',
+      'disk',
+      'clipboard',
+      'id-card',
+      'coins',
+      'portrait',
+      'clip',
+    ],
+    places: [
+      'desk',
+      'trash',
+      'cabinet',
+      'magnifier',
+      'logbook',
+      'safe',
+      'shredder',
+      'sieve',
+      'mail-tray',
+      'review-desk',
+      'start',
+      'loop',
+      'finish',
+      'podium',
+    ],
   },
 } as const satisfies Record<string, Group>
 
@@ -115,7 +182,10 @@ export const isProp = (equipment = ''): boolean => ALL.includes(equipment)
 export const ON_PLACE = 6
 
 /** Things lie on these. At the others. */
-const FLAT = 'shelf go cart basket crate burnt dock meadow field notice'.split(' ')
+const FLAT =
+  'shelf go cart basket crate burnt dock meadow field notice easel wall tool-wall plaza desk round-table logbook podium mail-tray'.split(
+    ' ',
+  )
 const whereIn = (id: string) => (FLAT.includes(id.slice('place-'.length)) ? undefined : 'at')
 const BROUGHT = ['card', 'word-card', 'letter', ...ALL.filter(isPropThing)]
 

@@ -1,8 +1,8 @@
 # Review of Count with me
 
 - Verdict: passed
-- Fingerprint: d749f3a968a0adff
-- Reviewed: 2026-12-29
+- Fingerprint: 3bb4e8162344b0ad
+- Reviewed: 2026-12-30
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -35,3 +35,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29: changed in [#899](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/899) after the state evaluation ([#883](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/883)): the feedback that tells 6 from 5, and a start dot on the 5. The lesson and the test were played again, by keyboard in flat view and in 3D. Facts, answers and pictures of the changed parts were checked again.
 - 2026-12-29: changed in [#934](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/934). The test now has a floor for each skill, so nobody passes with every question on one skill wrong. Every question counts for exactly one skill, and one right answer reaches each floor. The test was played with none, one and all questions of one skill right, in flat view on a phone screen. The result and the titles fit each time.
 - 2026-12-29: changed in [#1004](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1004) for [#972](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/972). In the lab `fill-the-cards`, a counter that is taken from a card later is now noticed, on each of the three cards. The lab ends only when all of them are right again. The wrong moves were played in flat view, and the right way in 3D.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `fill-the-cards`, ducks go on ponds, where counters went on number cards. The sentence in the lesson `more-or-fewer` that names the lab changed with it. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and at the size of a phone, and the pictures were looked at.

@@ -210,8 +210,36 @@ export function flow(
   }
 }
 
+/** Water with a rim of stones, where a number card has its field. */
+function pond(): Object3D {
+  const kit = new Kit().box([0.285, 0.002, 0.232], 0x6fa6b5, { at: [0.07, 0.0068, 0] })
+  const [wide, deep] = [0.142, 0.115]
+  for (let i = 0; i < 26; i++) {
+    const at = (i / 26) * 4
+    const side = Math.floor(at)
+    const along = (at - side) * 2 - 1
+    const [x, z] = [
+      [along, -1],
+      [1, along],
+      [-along, 1],
+      [-1, -along],
+    ][side]!
+    kit.ball(0.013, i % 3 ? COLOR.concrete : COLOR.steel, { at: [0.07 + x! * wide, 0.009, z! * deep] }, 1)
+  }
+  return kit.build()
+}
+const duck = () =>
+  new Kit()
+    .ball(0.017, COLOR.brass, { at: [-0.003, 0.012, 0] }, 2)
+    .ball(0.0105, COLOR.brass, { at: [0.008, 0.032, 0] }, 2)
+    .cone(0.0045, 0.011, COLOR.coral, { at: [0.02, 0.031, 0], turn: [0, 0, -Math.PI / 2] }, 6)
+    .cone(0.008, 0.016, COLOR.brass, { at: [-0.02, 0.018, 0], turn: [0, 0, 0.9] }, 6)
+    .build()
+
 function numberCard(world: World, id: string): BoardModel {
-  const number = numberOn(world.thing(id).values)
+  const { values, equipment } = world.thing(id)
+  const number = numberOn(values)
+  const isPond = equipment === 'number-pond'
   const object = card([NUMBER.width, NUMBER.depth, 0.006], COLOR.teal, 512, (context, scale) => {
     text(
       context,
@@ -221,6 +249,7 @@ function numberCard(world: World, id: string): BoardModel {
       (number > 9 ? 0.095 : 0.13) * scale,
       COLOR.iron,
     )
+    if (isPond) return
     line(
       context,
       [
@@ -231,6 +260,7 @@ function numberCard(world: World, id: string): BoardModel {
       0.002 * scale,
     )
   })
+  if (isPond) object.add(pond())
   // Rows of five, so the learner can see how many there are without counting each.
   const slots = Array.from({ length: 20 }, (_, i) => {
     const slot = new Object3D()
@@ -243,6 +273,7 @@ function numberCard(world: World, id: string): BoardModel {
 
 export function buildArranged(world: World, id: string, equipment: string): BoardModel {
   if (equipment === 'row') return row(world, id)
-  if (equipment === 'number-card') return numberCard(world, id)
+  if (equipment === 'number-card' || equipment === 'number-pond') return numberCard(world, id)
+  if (equipment === 'duck') return { object: duck(), update() {} }
   return { object: piece(world, id, equipment), update() {} }
 }

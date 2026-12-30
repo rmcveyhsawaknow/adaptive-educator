@@ -41,6 +41,8 @@ const owl = (p: Pen, x: number, y: number, color: number) => {
 }
 const water = (p: Pen, color: number) => p.box(54, 0.12, 6, color, 0, 0, -2)
 
+const GLOW = { finish: 'glow' as const }
+
 export default build<'nature'>({
   things: {
     'thing-thermometer': (p) =>
@@ -219,6 +221,21 @@ export default build<'nature'>({
         .box(7, 0.3, 2.2, C.oak, 0, 1.5)
         .post(0.2, 7.6, C.walnut, 0.6, 1.4)
       for (let i = 0; i < 6; i++) p.box(4 - i * 0.62, 1.05, 0.2, C.paper, -1.5 + i * 0.31, 2.4 + i * 1.05)
+    },
+    'thing-fish': (p) => {
+      p.ball(1, 0x7f9a6a, 0, 2.6)
+      for (let i = 0; i < 9; i++)
+        p.ball(
+          [0.9, 1.3, 1.6, 1.7, 1.7, 1.5, 1.2, 0.8, 0.5][i]!,
+          i % 2 ? 0x7f9a6a : 0x8faa78,
+          i * 1.05 - 5,
+          2.6,
+        )
+      p.box(2.4, 3.4, 0.4, 0x5f7a50, 4.6, 0.9, 0, { turn: [0, 0, 0.78] })
+        .box(3, 1.4, 0.3, 0x5f7a50, -0.6, 3.9, 0, { turn: [0, 0, 0.2] })
+        .ball(0.35, C.iron, -4.8, 3, 1)
+        .post(0.3, 1.6, C.steel, -2, -0.2, 0)
+        .post(0.3, 1.6, C.steel, 1.6, -0.2, 0)
     },
   },
   places: {
@@ -416,6 +433,84 @@ export default build<'nature'>({
           (part, t) => {
             part.position.set(0, 0.112, -0.03)
             part.scale.setScalar(Math.max(0.001, t))
+          },
+        ),
+    },
+    'place-lighthouse': {
+      ground: 0x6fa6b5,
+      draw(p) {
+        p.post([4, 8], 3.4, C.concrete, 8, 0, -1).post([2, 4], 2.4, C.concrete, 16, 0, 0)
+        for (let i = 0; i < 4; i++)
+          p.post([2.9 - i * 0.4, 3.3 - i * 0.4], 3.2, i % 2 ? C.paper : C.coral, 8, 3 + i * 3.2, -3)
+        p.post(1.3, 2, C.daylight, 8, 15.8, -3).post([0.1, 1.9], 1.4, C.coral, 8, 17.8, -3)
+      },
+      moves: (add) =>
+        add(
+          (p) => p.post([0.6, 3.4], 26, C.lamplight, 0, -26, 0, GLOW),
+          (part, t) => {
+            part.position.set(0.08, 0.168, -0.03)
+            part.rotation.z = -1.45 - (1 - t) * 0.5
+            part.scale.set(1, Math.max(0.001, t), 1)
+          },
+        ),
+    },
+    'place-reef': {
+      ground: 0x5c93a3,
+      draw(p) {
+        for (const [x, r] of [
+          [-14, 3],
+          [-7, 4.6],
+          [1, 3.4],
+          [9, 5],
+          [16, 2.8],
+        ] as const)
+          p.post([0.3, r], r * 1.9, C.slate, x, -0.4, -3, { turn: [0.1, x, x * 0.01] }).box(
+            r * 2.2,
+            0.15,
+            0.7,
+            C.paper,
+            x,
+            0,
+            0.6,
+          )
+      },
+      moves: (add) =>
+        add(
+          (p) => p.box(7, 2, 3, C.coral).post(0.25, 7, C.walnut, 0, 2).box(3.4, 4, 0.2, C.paper, 1.9, 4),
+          (part, t) => {
+            part.position.set(-0.02 + (1 - t) * 0.2, 0.004, 0.01)
+            part.rotation.z = t * 0.5
+          },
+        ),
+    },
+    'place-pail': {
+      ground: C.leaf,
+      draw(p, { size = 1 }) {
+        const s = size > 1 ? 1.5 : 1
+        p.post([4.4 * s, 3.4 * s], 6 * s, C.steel, 0, 0, -2)
+          .post(4 * s, 0.2, 0x6fa6b5, 0, 6 * s - 0.1, -2)
+          .rope(
+            0.25,
+            C.iron,
+            [-4.3 * s, 5.6 * s, -2],
+            [-3 * s, 9 * s, -2],
+            [0, 10 * s, -2],
+            [3 * s, 9 * s, -2],
+            [4.3 * s, 5.6 * s, -2],
+          )
+      },
+      moves: (add, { size = 1 }) =>
+        add(
+          (p) =>
+            p
+              .ball(1, 0x7f9a6a, -1.6)
+              .ball(1.3, 0x7f9a6a)
+              .ball(0.8, 0x8faa78, 1.6)
+              .box(1.6, 2.2, 0.3, 0x5f7a50, 2.6, -1.1),
+          (part, t) => {
+            const s = size > 1 ? 1.5 : 1
+            part.position.set(0.13 - t * 0.13, 0.02 + sin(t * PI * 0.9) * 0.13 * s, -0.02)
+            part.rotation.z = t * 2.4
           },
         ),
     },
