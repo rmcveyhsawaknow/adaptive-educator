@@ -569,27 +569,37 @@ describe('the hand bath of Energy moves', () => {
   })
 
   it.each([
-    ['100 mL for 3 minutes', 2, 3],
-    ['200 mL', 4, 2],
-    ['250 mL for 3 minutes', 5, 3],
-  ])('does not accept %s as a design', async (_, pours, minutes) => {
-    const { session, upTo, act, attempt } = await startLab('energy-moves', 'hand-bath')
+    ['50 mL', 1],
+    ['the 100 mL of try 1', 2],
+    ['the 200 mL of try 2', 4],
+    ['250 mL', 5],
+  ])('tells a learner who chooses %s that the amount does not fit', async (_, pours) => {
+    const { session, upTo, act } = await startLab('energy-moves', 'hand-bath')
     upTo('pour-three')
     for (let i = 0; i < pours; i++) act('beaker', 'use', 'water')
-    for (const id of ['pour-three', 'beaker-on-three', 'start-three']) attempt(id)
-    for (let i = 0; i < minutes; i++) act('beaker', 'use', 'timer')
-    act('beaker', 'measure', 'thermometer')
-    expect(session.isDone('read-three')).toBe(false)
-    expect(session.feedback?.text).toMatch(/empty the beaker into the sink/i)
+    expect(session.isDone('pour-three')).toBe(false)
+    act('beaker', 'inspect')
+    expect(session.isDone('pour-three')).toBe(false)
+    expect(session.feedback?.text).toContain('you need an amount between them')
   })
 
-  it('does not take the amount of try 1 again for try 3', async () => {
-    const { session, upTo, act, attempt } = await startLab('energy-moves', 'hand-bath')
+  it('says nothing about the amount before the learner checks it', async () => {
+    const { session, upTo, act } = await startLab('energy-moves', 'hand-bath')
     upTo('pour-three')
-    for (let i = 0; i < 2; i++) act('beaker', 'use', 'water')
+    for (let i = 0; i < 3; i++) act('beaker', 'use', 'water')
     expect(session.isDone('pour-three')).toBe(false)
-    expect(session.feedback).toBeUndefined()
-    attempt('pour-three')
+    act('beaker', 'inspect')
+    expect(session.isDone('pour-three')).toBe(true)
+  })
+
+  it('takes a new amount after a wrong one was emptied into the sink', async () => {
+    const { session, upTo, act } = await startLab('energy-moves', 'hand-bath')
+    upTo('pour-three')
+    for (let i = 0; i < 4; i++) act('beaker', 'use', 'water')
+    act('beaker', 'inspect')
+    act('sink', 'use', 'beaker')
+    for (let i = 0; i < 3; i++) act('beaker', 'use', 'water')
+    act('beaker', 'inspect')
     expect(session.isDone('pour-three')).toBe(true)
   })
 
