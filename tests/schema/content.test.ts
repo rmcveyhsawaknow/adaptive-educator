@@ -455,6 +455,164 @@ describe('rules across files', () => {
       'There is no step "gloves"',
     ],
     [
+      'a proof that has to stay, and that a later zero ends',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          const one = { ...step, to: undefined, action: 'inspect', check: { type: 'done' } }
+          l.stages.length = 1
+          l.stages[0].steps = [
+            { ...one, id: 'dead', target: 'whole', until: ['fourths'], stays: true },
+            { ...one, id: 'meter', target: 'fourths', until: ['dead'], stays: true },
+            { ...one, id: 'dead-again', target: 'whole' },
+          ]
+        },
+      },
+      'The step "dead-again" changes it again',
+    ],
+    [
+      'a proof that names a step without until',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          const one = { ...step, to: undefined, action: 'inspect', check: { type: 'done' } }
+          l.stages[0].steps = [
+            { ...one, id: 'dead', target: 'whole' },
+            { ...one, id: 'meter', target: 'fourths', until: ['dead'], stays: true },
+          ]
+        },
+      },
+      '"dead" is not listed in materials',
+    ],
+    [
+      'a hazard about taking apart what no step puts in place',
+      {
+        [labFile]: (l) =>
+          l.hazards.push({
+            id: 'cut',
+            name: 'Paper cut',
+            severity: 'caution',
+            teaching: 'Hold the flat side.',
+            rule: { type: 'require-before', step: 'cover-whole', before: 'measure-one', apart: true },
+          }),
+      },
+      'hazards[0].rule.apart: The step "measure-one" has to put something on another thing',
+    ],
+    [
+      'a hazard about taking apart that a step of the lab sets off',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          const one = { ...step, target: 'whole', to: undefined, check: { type: 'done' } }
+          l.stages[0].steps = [
+            { ...one, id: 'off', action: 'switch-off', target: 'fourths' },
+            { ...one, id: 'filter', action: 'connect', to: 'fourths' },
+            { ...one, id: 'on', action: 'switch-on', target: 'fourths' },
+            { ...one, id: 'filter-out', action: 'disconnect' },
+          ]
+          l.hazards = [
+            {
+              id: 'running',
+              name: 'Running',
+              severity: 'danger',
+              teaching: 'Switch it off first.',
+              rule: { type: 'require-before', step: 'off', before: 'filter', apart: true },
+            },
+          ]
+        },
+      },
+      'The step "filter-out" takes it apart while "off" does not hold',
+    ],
+    [
+      'a hazard about taking apart that a lock taken away too early sets off',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          l.materials.push({ ...l.materials[0], id: 'halves' })
+          const one = { ...step, target: 'whole', to: undefined, check: { type: 'done' } }
+          l.stages[0].steps = [
+            { ...one, id: 'off', action: 'wear', target: 'halves' },
+            { ...one, id: 'filter', action: 'connect', to: 'fourths' },
+            { ...one, id: 'on', action: 'pick-up', target: 'halves' },
+            { ...one, id: 'filter-out', action: 'disconnect' },
+          ]
+          l.hazards = [
+            {
+              id: 'running',
+              name: 'Running',
+              severity: 'danger',
+              teaching: 'Switch it off first.',
+              rule: { type: 'require-before', step: 'off', before: 'filter', apart: true },
+            },
+          ]
+        },
+      },
+      'The step "filter-out" takes it apart while "off" does not hold',
+    ],
+    [
+      'a hazard about taking apart that glasses put away too early set off',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          l.materials.push({ ...l.materials[0], id: 'halves' })
+          const one = { ...step, target: 'whole', to: undefined, check: { type: 'done' } }
+          l.stages[0].steps = [
+            { ...one, id: 'off', action: 'wear', target: 'halves' },
+            { ...one, id: 'filter', action: 'connect', to: 'fourths' },
+            { ...one, id: 'on', action: 'place', target: 'halves' },
+            { ...one, id: 'filter-out', action: 'disconnect' },
+          ]
+          l.hazards = [
+            {
+              id: 'running',
+              name: 'Running',
+              severity: 'danger',
+              teaching: 'Switch it off first.',
+              rule: { type: 'require-before', step: 'off', before: 'filter', apart: true },
+            },
+          ]
+        },
+      },
+      'The step "filter-out" takes it apart while "off" does not hold',
+    ],
+    [
+      'a hazard about taking apart that a setting which only overlaps sets off',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          const one = { ...step, target: 'whole', to: undefined, check: { type: 'done' } }
+          l.stages[0].steps = [
+            {
+              ...one,
+              id: 'off',
+              action: 'set',
+              target: 'fourths',
+              check: { type: 'range', property: 'speed', min: 0, max: 10 },
+            },
+            { ...one, id: 'filter', action: 'connect', to: 'fourths' },
+            {
+              ...one,
+              id: 'on',
+              action: 'set',
+              target: 'fourths',
+              check: { type: 'range', property: 'speed', min: 5, max: 50 },
+            },
+            { ...one, id: 'filter-out', action: 'disconnect' },
+          ]
+          l.hazards = [
+            {
+              id: 'running',
+              name: 'Running',
+              severity: 'danger',
+              teaching: 'Switch it off first.',
+              rule: { type: 'require-before', step: 'off', before: 'filter', apart: true },
+            },
+          ]
+        },
+      },
+      'The step "filter-out" takes it apart while "off" does not hold',
+    ],
+    [
       'an exact hazard that an earlier step sets off',
       {
         [labFile]: (l) => {
@@ -608,6 +766,47 @@ describe('rules across files', () => {
     expect(problems(files)).toEqual([
       'banks/math-3-5.json items[5].image.src: There is no banks/media/four-parts.svg',
     ])
+  })
+
+  it('lets a proof stand when a later zero asks for the breaker to be on', () => {
+    const found = (isOn: boolean) =>
+      problemsAfter({
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          const zero = { type: 'range', property: 'voltage', min: 0, max: 1 }
+          const one = { ...step, to: undefined, action: 'measure', with: 'whole', check: zero }
+          l.materials.push({ ...l.materials[0], id: 'halves' })
+          l.stages.length = 1
+          l.stages[0].steps = [
+            { ...one, id: 'dead', target: 'whole', until: ['fourths'] },
+            { ...one, id: 'meter', target: 'halves', until: ['dead'], stays: true },
+            {
+              ...one,
+              id: 'on',
+              with: undefined,
+              action: 'switch-on',
+              target: 'fourths',
+              check: { type: 'done' },
+            },
+            {
+              ...one,
+              id: 'holder',
+              target: 'whole',
+              check: { ...zero, property: 'voltage-to-ground' },
+              given: [
+                {
+                  target: 'fourths',
+                  check: { type: 'equals', property: 'on', value: isOn },
+                  feedback: 'No.',
+                },
+              ],
+            },
+          ]
+        },
+      })
+    const told = expect.stringContaining('The step "holder" changes it again')
+    expect(found(true)).not.toContainEqual(told)
+    expect(found(false)).toContainEqual(told)
   })
 })
 

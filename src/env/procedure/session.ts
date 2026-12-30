@@ -703,7 +703,8 @@ export class ProcedureSession {
         measure: ['measured', `Measure ${them} again.`],
         inspect: ['looked at', `Look at ${them} closely again.`],
       }[step.action as string] ?? ['worked on', 'Do that work again.']
-      return `Something was changed after you ${did} the ${surface}. ${again}`
+      const isAfterProof = step.until.every((id) => this.#steps.some((one) => one.id === id))
+      return `${isAfterProof ? 'You did an earlier test again' : 'Something was changed'} after you ${did} the ${surface}. ${again}`
     }
     const isCounted = step.check.type !== 'done' && step.check.property === 'placed'
     if (this.#checks!.stays(step) && !isCounted && (!step.to || this.#checks!.placed(step) > 0))
