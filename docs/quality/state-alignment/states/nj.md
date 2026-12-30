@@ -1,33 +1,33 @@
 # New Jersey
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of New Jersey. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of New Jersey. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [New Jersey Department of Education](https://www.nj.gov/education/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 21 + 43 of 82   | 21 + 43 of 82    |
-| Math           | 3-5    | 58 + 55 of 124  | 58 + 55 of 124   |
-| Math           | 6-8    | 73 + 53 of 129  | 73 + 53 of 129   |
-| Math           | 9-12   | 23 + 75 of 193  | 23 + 75 of 193   |
-| English        | K-2    | 13 + 58 of 287  | 13 + 58 of 287   |
-| English        | 3-5    | 20 + 117 of 253 | 20 + 117 of 253  |
-| English        | 6-8    | 33 + 113 of 211 | 33 + 113 of 211  |
-| English        | 9-12   | 7 + 41 of 135   | 10 + 53 of 135   |
-| Science        | K-2    | 0 + 9 of 33     | 0 + 9 of 33      |
+| Math           | K-2    | 25 + 51 of 82   | 25 + 51 of 82    |
+| Math           | 3-5    | 58 + 56 of 124  | 58 + 56 of 124   |
+| Math           | 6-8    | 77 + 50 of 129  | 77 + 50 of 129   |
+| Math           | 9-12   | 52 + 106 of 193 | 52 + 106 of 193  |
+| English        | K-2    | 18 + 97 of 287  | 18 + 97 of 287   |
+| English        | 3-5    | 28 + 160 of 253 | 28 + 160 of 253  |
+| English        | 6-8    | 33 + 118 of 211 | 33 + 118 of 211  |
+| English        | 9-12   | 20 + 66 of 135  | 20 + 66 of 135   |
+| Science        | K-2    | 7 + 19 of 33    | 7 + 19 of 33     |
 | Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
-| Science        | 6-8    | 21 + 34 of 59   | 28 + 31 of 59    |
-| Science        | 9-12   | 10 + 38 of 71   | 10 + 39 of 71    |
-| Social studies | K-2    | 4 + 18 of 54    | 4 + 18 of 54     |
-| Social studies | 3-5    | 4 + 29 of 100   | 4 + 29 of 100    |
-| Social studies | 6-8    | 0 + 33 of 109   | 0 + 33 of 109    |
-| Social studies | 9-12   | 1 + 31 of 266   | 1 + 31 of 266    |
+| Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
+| Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
+| Social studies | K-2    | 7 + 30 of 54    | 7 + 30 of 54     |
+| Social studies | 3-5    | 6 + 43 of 100   | 6 + 43 of 100    |
+| Social studies | 6-8    | 0 + 44 of 109   | 0 + 44 of 109    |
+| Social studies | 9-12   | 1 + 65 of 266   | 1 + 65 of 266    |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 16 of our courses with tests or program standards of New Jersey. What they found stands in the result of each course.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 26 of our courses with tests or program standards of New Jersey. What they found stands in the result of each course.
 
 ## Standards
 

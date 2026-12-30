@@ -1,7 +1,7 @@
 # Review of What computers changed
 
 - Verdict: passed
-- Fingerprint: fd013170fac93d8b
+- Fingerprint: 39d9f0b953e009d2
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -38,4 +38,5 @@ These points can wait:
 
 ## Later changes
 
-None yet.
+- 2026-12-29, [#1349](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1349), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd): The [state evaluation](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340) found points that the first review had missed. Unplanned effects are now those that the makers were not aiming for, because some come from what other people choose to do. The goal of `check-dials-task` no longer says that nobody made a mark on paper, and a wrong plan gets a reply that is true for each plan. The course was played again in 3D and flat.
+- 2026-12-30, [#1375](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1375), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd): the reply of step `put-plan` in the lab no longer says that a plan breaks a limit when only its chart is wrong. This review had missed that ([#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371)). The new reply is true for the right plan on a wrong chart and for a wrong plan on “My plan”. The lab was played again in 3D and flat.

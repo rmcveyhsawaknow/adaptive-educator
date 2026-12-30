@@ -817,16 +817,37 @@
       "type": "task",
       "skills": ["arts.visual.revise-artwork"],
       "prompt": "Plan a late change for a painter, with no hints.",
-      "explanation": "The criterion is not met, because the tree draws the eye first. The painting is in step 4: the colors are on, and the varnish is not. So the painter covers the tree with new top paint, and asks again.",
+      "explanation": "The criterion is not met, because the tree draws the eye first. So the painter changes the picture, not the criterion, and asks again. There is no varnish yet, so the painting is in step 4, and new top paint can still cover the tree.",
       "difficulty": 1.4,
-      "points": 3,
-      "goal": "A painter has set a criterion: “People should notice the house first.” Five friends look at the picture. All five notice the *tree* first. All colors are already on the cloth, but there is no varnish yet. Set the view to *transparent*. Set the step that the painting is in. Then look closely at the layer in which the painter should cover the tree.",
+      "points": 1,
+      "goal": "A painter has set a criterion: “People should notice the house first.” Five friends look at the picture. All five notice the *tree* first. All colors are already on the cloth, but there is no varnish yet.\n\n1. What should the painter do next? Put *one* card on the chart “Do this next.”\n2. Show it on the model of the painting. Set the view to *transparent*. Set the step that the painting is in. Then look closely at the layer that the painter should change.",
       "materials": [
         {
           "id": "test-painting",
           "name": "Oil painting",
           "equipment": "study-model",
           "model": "framed-painting"
+        },
+        {
+          "id": "do-next",
+          "name": "Chart “Do this next”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "n-cover",
+          "name": "Card “Make the tree paler, and ask five people again”",
+          "equipment": "card"
+        },
+        {
+          "id": "n-rule",
+          "name": "Card “Change the criterion, so that the tree may come first”",
+          "equipment": "card"
+        },
+        {
+          "id": "n-varnish",
+          "name": "Card “Put the varnish on, and then ask the same five friends”",
+          "equipment": "card"
         }
       ],
       "stages": [
@@ -835,6 +856,20 @@
           "title": "A late change",
           "ordered": true,
           "steps": [
+            {
+              "id": "t-next",
+              "instruction": "What should the painter do next? Put one card on the chart “Do this next.”",
+              "action": "place",
+              "target": "n-cover",
+              "to": "do-next",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which card changes the picture so that it meets the criterion, while the paint can still be changed?",
+              "stays": true
+            },
             {
               "id": "t-see",
               "instruction": "Make the outer parts transparent.",
@@ -861,7 +896,7 @@
             },
             {
               "id": "t-cover",
-              "instruction": "Look closely at the layer in which the painter should cover the tree.",
+              "instruction": "Look closely at the layer that the painter should change.",
               "action": "inspect",
               "target": "test-painting-paint",
               "check": {
@@ -899,7 +934,7 @@
       "id": "revise-artwork",
       "title": "Second tries",
       "domains": ["arts.visual.revise-artwork"],
-      "floor": 0.15
+      "floor": 0.18
     },
     {
       "id": "art-culture",

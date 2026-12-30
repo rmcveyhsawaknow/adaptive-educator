@@ -23,7 +23,7 @@
     "practical.machining.mill"
   ],
   "difficulty": 1.8,
-  "goal": "You make a steel plate that is screwed to a machine. It is 4 inches wide and 3 inches high, and a little too thick. The large model on its own stand is there to be looked at.\n\n1. *Mill.* Take 0.050 inch off, in one cut. The cutter is 1/2 inch wide and has 4 edges. Each edge should bite off about 0.002 inch.\n2. *Lay out.* Both holes are 1 1/2 inches from the lower edge. The left one is 3/4 inch from the left edge, the right one 3 1/4 inches.\n3. *Drill and tap.* Both holes get a thread for a 1/4-20 screw.\n4. *Smooth.* No sharp edge and no burr is left. Set up the grinder before you switch it on.\n\nIf a hole goes wrong, you can take a new plate: it is one of the settings of the plate.\n\nThis shop leaves some things out. Here, one move of the table does the whole face. A real cutter this narrow goes over it many times, side by side. In a real shop, you also use cutting oil and brush off the chips. You hold the plate in a vise while you tap and file. And a trained person stands beside you.",
+  "goal": "You make a steel plate that is screwed to a machine. It is 4 inches wide and 3 inches high, and a little too thick. The large model on its own stand is there to be looked at. Begin there: set its view to cutaway, look closely at the screw that lifts the table, and set the spindle to 800 turns a minute. Read how fast the table may go.\n\n1. *Mill.* Take 0.050 inch off, in one cut. The cutter is 1/2 inch wide and has 4 edges. Each edge should bite off about 0.002 inch.\n2. *Lay out.* Both holes are 1 1/2 inches from the lower edge. The left one is 3/4 inch from the left edge, the right one 3 1/4 inches. First scratch the lines and make the dent for the left hole. Then do the same for the right one.\n3. *Drill and tap.* Drill the right hole first, because the plate is set to it. After each hole, bring the bit up, switch off, and wait until the bit stands still. Only then look closely at the plate. Both holes get a thread for a 1/4-20 screw.\n4. *Smooth.* No sharp edge and no burr is left. Set up the grinder before you switch it on.\n\nIf a hole goes wrong, you can take a new plate: it is one of the settings of the plate. Mark the left hole first there, too.\n\nThis shop leaves some things out. Here, one move of the table does the whole face. A real cutter this narrow goes over it many times, side by side. In a real shop, you also use cutting oil and brush off the chips. You hold the plate in a vise while you tap and file. At the grinder, you wear ear protection, too. And a trained person stands beside you.",
   "materials": [
     {
       "id": "model",
@@ -268,7 +268,18 @@
             "unit": "in"
           },
           "hint": "Use the caliper on the plate.",
-          "feedback": "It should be 0.200 inch. If too much is gone, take a new plate."
+          "feedback": "It should be 0.200 inch. If too much is gone, take a new plate.",
+          "given": [
+            {
+              "target": "plate",
+              "check": {
+                "type": "equals",
+                "property": "face",
+                "value": "smooth"
+              },
+              "feedback": "The face is not smooth. Look at the speed and the feed. Then take a new plate, and mill it again."
+            }
+          ]
         }
       ]
     },
@@ -448,7 +459,8 @@
             "unit": "turns/min"
           },
           "hint": "4 × 100 ÷ the width of the bit.",
-          "feedback": "4 × 100 ÷ 0.2 is 2,000."
+          "feedback": "4 × 100 ÷ 0.2 is 2,000.",
+          "stays": true
         },
         {
           "id": "press-on",
@@ -461,40 +473,46 @@
           "hint": "The switch is on the machine."
         },
         {
-          "id": "right-hole",
-          "instruction": "Drill the right hole.",
-          "action": "set",
-          "target": "press",
-          "check": {
-            "type": "equals",
-            "property": "lever",
-            "value": "down"
-          },
-          "hint": "Bring the lever down.",
-          "feedback": "The bit is still up."
-        },
-        {
-          "id": "bit-up",
-          "instruction": "Bring the bit up again.",
-          "action": "set",
-          "target": "press",
-          "check": {
-            "type": "equals",
-            "property": "lever",
-            "value": "up"
-          },
-          "hint": "Use the same lever.",
-          "feedback": "The bit is still in the hole."
-        },
-        {
-          "id": "press-off",
-          "instruction": "Switch off the drill press.",
+          "id": "drill-right",
+          "instruction": "Drill the right hole. Then bring the bit up, and switch off the drill press.",
           "action": "switch-off",
           "target": "press",
           "check": {
             "type": "done"
           },
-          "hint": "You are going to move the plate."
+          "hint": "The lever brings the bit down and up. The switch is on the machine.",
+          "feedback": "The drill press still runs."
+        },
+        {
+          "id": "see-right",
+          "instruction": "Look closely at this hole.",
+          "action": "inspect",
+          "target": "plate",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is its wall smooth?",
+          "given": [
+            {
+              "target": "plate",
+              "check": {
+                "type": "range",
+                "property": "holes",
+                "min": 1,
+                "max": 2
+              },
+              "feedback": "There is no hole yet. Switch on, drill it, bring the bit up, and switch off. Then look again."
+            },
+            {
+              "target": "plate",
+              "check": {
+                "type": "equals",
+                "property": "finish",
+                "value": "smooth"
+              },
+              "feedback": "The wall of this hole is not smooth. Look at the speed. Then take a new plate, and begin again."
+            }
+          ]
         },
         {
           "id": "back-left",
@@ -509,7 +527,7 @@
             "unit": "in"
           },
           "hint": "Look at the goal again.",
-          "feedback": "It is 3/4 inch from the left edge."
+          "feedback": "For this step, the plate has to stand at the left hole, 3/4 inch from the left edge."
         },
         {
           "id": "press-again",
@@ -522,41 +540,16 @@
           "hint": "The plate is still in the vise."
         },
         {
-          "id": "left-hole",
-          "instruction": "Drill the left hole.",
-          "action": "set",
-          "target": "press",
-          "check": {
-            "type": "equals",
-            "property": "lever",
-            "value": "down"
-          },
-          "hint": "Bring the lever down.",
-          "feedback": "The bit is still up."
-        },
-        {
-          "id": "bit-up-again",
-          "instruction": "Bring the bit up.",
-          "action": "set",
-          "target": "press",
-          "check": {
-            "type": "equals",
-            "property": "lever",
-            "value": "up"
-          },
-          "hint": "Use the same lever.",
-          "feedback": "The bit is still in the hole."
-        },
-        {
-          "id": "press-end",
-          "instruction": "Switch off the drill press.",
+          "id": "drill-left",
+          "instruction": "Drill the left hole. Then bring the bit up, and switch off the drill press.",
           "action": "switch-off",
           "target": "press",
           "check": {
             "type": "done"
           },
-          "hint": "You are done with it.",
-          "stays": true
+          "hint": "It works as for the first hole.",
+          "stays": true,
+          "feedback": "The drill press still runs."
         },
         {
           "id": "see-holes",
@@ -586,7 +579,17 @@
                 "min": 0.75,
                 "max": 0.75
               },
-              "feedback": "The left hole is not in its place. Take a new plate, and make a dent first."
+              "feedback": "The hole that you marked first is not 3/4 inch from the left edge. Take a new plate, mark the left hole first, and make a dent."
+            },
+            {
+              "target": "plate",
+              "check": {
+                "type": "range",
+                "property": "hole-1-y",
+                "min": 1.5,
+                "max": 1.5
+              },
+              "feedback": "The hole that you marked first is not 1 1/2 inches from the lower edge. Take a new plate."
             },
             {
               "target": "plate",
@@ -596,7 +599,17 @@
                 "min": 3.25,
                 "max": 3.25
               },
-              "feedback": "The right hole is not in its place. Take a new plate, and make a dent first."
+              "feedback": "The hole that you marked second is not 3 1/4 inches from the left edge. Take a new plate, mark the left hole first, and make a dent for each."
+            },
+            {
+              "target": "plate",
+              "check": {
+                "type": "range",
+                "property": "hole-2-y",
+                "min": 1.5,
+                "max": 1.5
+              },
+              "feedback": "The hole that you marked second is not 1 1/2 inches from the lower edge. Take a new plate."
             },
             {
               "target": "plate",
@@ -632,7 +645,7 @@
         },
         {
           "id": "thread-one",
-          "instruction": "Cut the thread into the left hole.",
+          "instruction": "Cut a thread into one of the holes.",
           "action": "use",
           "target": "plate",
           "with": "tap",
@@ -646,23 +659,8 @@
           "feedback": "There is no thread yet."
         },
         {
-          "id": "go-right",
-          "instruction": "Set the plate to the right hole.",
-          "action": "set",
-          "target": "plate",
-          "check": {
-            "type": "range",
-            "property": "mark-x",
-            "min": 3.25,
-            "max": 3.25,
-            "unit": "in"
-          },
-          "hint": "It is one of the settings of the plate.",
-          "feedback": "It is 3 1/4 inches from the left edge."
-        },
-        {
-          "id": "thread-two",
-          "instruction": "Cut the thread into the right hole.",
+          "id": "thread-other",
+          "instruction": "Set the plate to the other hole, and cut the thread there, too.",
           "action": "use",
           "target": "plate",
           "with": "tap",
@@ -672,7 +670,7 @@
             "min": 2,
             "max": 2
           },
-          "hint": "Use the tap once more.",
+          "hint": "The place is one of the settings of the plate. Then use the tap once more.",
           "feedback": "There is only one thread yet."
         }
       ]
@@ -795,6 +793,65 @@
                 "value": false
               },
               "feedback": "There are still burrs."
+            },
+            {
+              "target": "plate",
+              "check": {
+                "type": "range",
+                "property": "hole-1-x",
+                "min": 0.75,
+                "max": 0.75
+              },
+              "feedback": "The hole that you marked first is not 3/4 inch from the left edge. Take a new plate, mark the left hole first, and make a dent."
+            },
+            {
+              "target": "plate",
+              "check": {
+                "type": "range",
+                "property": "hole-1-y",
+                "min": 1.5,
+                "max": 1.5
+              },
+              "feedback": "The hole that you marked first is not 1 1/2 inches from the lower edge. Take a new plate."
+            },
+            {
+              "target": "plate",
+              "check": {
+                "type": "range",
+                "property": "hole-2-x",
+                "min": 3.25,
+                "max": 3.25
+              },
+              "feedback": "The hole that you marked second is not 3 1/4 inches from the left edge. Take a new plate, mark the left hole first, and make a dent for each."
+            },
+            {
+              "target": "plate",
+              "check": {
+                "type": "range",
+                "property": "hole-2-y",
+                "min": 1.5,
+                "max": 1.5
+              },
+              "feedback": "The hole that you marked second is not 1 1/2 inches from the lower edge. Take a new plate."
+            },
+            {
+              "target": "plate",
+              "check": {
+                "type": "range",
+                "property": "thickness",
+                "min": 0.2,
+                "max": 0.2
+              },
+              "feedback": "The plate is not 0.200 inch thick."
+            },
+            {
+              "target": "plate",
+              "check": {
+                "type": "equals",
+                "property": "face",
+                "value": "smooth"
+              },
+              "feedback": "The face is not smooth. Look at the speed and the feed. Then take a new plate, and mill it again."
             }
           ]
         }
@@ -825,6 +882,30 @@
         "before": "thread-one"
       },
       "sources": ["tapping"]
+    },
+    {
+      "id": "look-at-bit",
+      "name": "A close look while the drill bit turns",
+      "severity": "danger",
+      "teaching": "The bit can catch hair and sleeves, and it throws sharp chips. Bring it up, switch off, and wait until it stands still. Then look closely.",
+      "sources": ["cmu-press", "osha-press", "shop-rules"],
+      "rule": {
+        "type": "require-before",
+        "step": "drill-right",
+        "before": "see-right"
+      }
+    },
+    {
+      "id": "look-at-cutter",
+      "name": "A close look while the mill runs",
+      "severity": "danger",
+      "teaching": "The cutter can catch hair and sleeves, and it throws sharp chips. Switch off the mill, and wait until it stands still. Then look closely.",
+      "sources": ["osha-mill", "shop-rules"],
+      "rule": {
+        "type": "require-before",
+        "step": "mill-off",
+        "before": "see-right"
+      }
     }
   ],
   "rubric": {

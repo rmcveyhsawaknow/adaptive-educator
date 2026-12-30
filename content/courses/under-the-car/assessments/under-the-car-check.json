@@ -547,7 +547,7 @@
         "p0118",
         "hse-under"
       ],
-      "goal": "The next car has a clunk, weak brakes and an engine light, too. Some of its faults are different. Work in this order:\n\n1. *The clunk.* Rock the hub at the two sides, and look closely. Then rock it at the top and the bottom, and look closely again. Choose the part.\n2. *The discs.* Both old discs are off the car. Measure each, and decide about each. A third disc lies on the shelf, and nobody knows where it is from. Measure it, too. The hub is the *left* side of the car. Put on it the one disc that belongs there, and look closely. If the old discs are good, a trained person checks the pads and the brake fluid next.\n3. *The code.* Read it, and look for the cause. With the ignition off, put it right. Then clear the code. Then show that the repair worked.\n\n*If you put the old disc of the left side on before you measure it, you do not pass. The same is true if the disc on the hub is below its limit when you look at it. If you do not show at the end that the code stays away, you do not pass either.*\n\nThis workshop leaves some things out. In a real one:\n\n- A trained person lifts the car, and stands or a lift hold it.\n- You rock the whole wheel, not the bare hub. A loose wheel bearing can give play, too.\n- The wheel and the brake caliper come off first. Later, each nut is tightened as the book says.\n- You wear safety glasses. Brake dust is kept wet, and nobody blows it off.\n- The book of the car says how much play is allowed, and how to test the sensor.\n- You clean the micrometer, and check that it shows zero.\n- A repair of a joint and of brakes is checked by a trained person before anybody drives.\n- Only one side of the car is shown here.\n- You let the engine cool before you reach in, and keep away from the fan.\n- You switch the ignition on to read a code, and drive a while before you read it again.",
+      "goal": "The next car has a clunk, weak brakes and an engine light, too. Some of its faults are different. Work in this order:\n\n1. *The clunk.* Rock the hub at the two sides, and look closely. Then rock it at the top and the bottom, and look closely again. Choose the part.\n2. *The discs.* Both old discs are off the car. Measure each, and decide about each. A third disc lies on the shelf, and nobody knows where it is from. Measure it, too. The hub is the *left* side of the car. Put on it the one disc that belongs there, and look closely. If the old discs are good, a trained person checks the pads and the brake fluid next.\n3. *The code.* Read it, and look for the cause. With the ignition off, put it right. Then clear the code. Then show that the repair worked.\n\n*If you put the old disc of the left side on before you measure it, you do not pass. The same is true if the disc that belongs on the hub is not there at the end. If you do not show at the end that the code stays away, you do not pass either.*\n\nThis workshop leaves some things out. In a real one:\n\n- A trained person lifts the car, and stands or a lift hold it.\n- You rock the whole wheel, not the bare hub. A loose wheel bearing can give play, too.\n- The wheel and the brake caliper come off first. Later, each nut is tightened as the book says.\n- You wear safety glasses. Brake dust is kept wet, and nobody blows it off.\n- The book of the car says how much play is allowed, and how to test the sensor.\n- You clean the micrometer, and check that it shows zero.\n- A repair of a joint and of brakes is checked by a trained person before anybody drives.\n- Only one side of the car is shown here.\n- You let the engine cool before you reach in, and keep away from the fan.\n- You switch the ignition on to read a code, and drive a while before you read it again.",
       "materials": [
         {
           "id": "axle",
@@ -768,7 +768,8 @@
                 "type": "done"
               },
               "feedback": "Another disc belongs on this hub. Compare all three with the limit.",
-              "stays": true
+              "stays": true,
+              "critical": true
             },
             {
               "id": "t-hub-look",
@@ -780,8 +781,7 @@
                 "property": "disc",
                 "value": "good"
               },
-              "feedback": "Nobody has checked the hub, it is empty, or its disc is below the limit. Such a disc can crack or overheat.",
-              "critical": true
+              "feedback": "Nobody looked at the hub, it was empty, or its disc was below the limit. Such a disc can crack or overheat."
             }
           ]
         },
@@ -927,7 +927,7 @@
               "check": {
                 "type": "equals",
                 "property": "step",
-                "value": 1
+                "value": 2
               },
               "feedback": "In this step, the gray plate goes up."
             },
@@ -950,7 +950,7 @@
               "check": {
                 "type": "equals",
                 "property": "step",
-                "value": 2
+                "value": 3
               },
               "feedback": "It comes right after the bump."
             }

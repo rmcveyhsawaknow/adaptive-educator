@@ -1,8 +1,8 @@
 # Review of Reading for meaning
 
 - Verdict: passed
-- Fingerprint: 8c5fbb5056cfeb54
-- Reviewed: 2026-12-29
+- Fingerprint: 7e0e994fb56097c1
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -39,3 +39,5 @@
 
 - 2026-12-28: two industry examples, and the reason why the course has no study model. Every number was worked out again, and both were tried with the keyboard on a phone screen.
 - 2026-12-29, [#993](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/993), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd): the lab reports every wrong card ([#984](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/984)), and options were rewritten so that their length gives nothing away. The lab was played with wrong cards at all three levels of help, and the lab, the lessons and the check in 3D and flat.
+- 2026-12-29, [#962](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/962), rechecked by the Quality team, not the author: the text stands in the goal of the lab on evidence, and one hint points to it. The lab was played in 3D and flat, and its pictures were looked at. Nothing else changed.
+- 2026-12-30, [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371), rechecked by the Quality team, not the author. Three test questions, one hint of the lab and one headline question have clearer words. The changed lesson, the lab and the test were played again in 3D and in flat view.

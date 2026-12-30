@@ -1,7 +1,7 @@
 # Review of Move, match and construct
 
 - Verdict: passed
-- Fingerprint: 729e6b632afd8756
+- Fingerprint: 7a92eaf763164150
 - Reviewed: 2026-12-29
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
@@ -35,4 +35,4 @@
 
 ## Later changes
 
-None.
+- 2026-12-29, [#1337](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1337), rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for the points of the state evaluation in [#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340). In code, each point and line of the lab was moved after every step, also the given ones, and the lab no longer ends with a wrong graph. My first review had not moved the given points. Copying an angle has a picture of its own and practice, and both are right. The part on parallelograms needs at least 20% now. The lab was played to 100% in 3D and in flat view. The three changed lessons and the test were played again, too.

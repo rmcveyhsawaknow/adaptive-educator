@@ -1,10 +1,10 @@
 # Review of Safe on the site
 
 - Verdict: passed
-- Fingerprint: 7c90356f94fff6dc
-- Reviewed: 2026-12-29
+- Fingerprint: 1d3ec2908c095c09
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1108#issuecomment-8193796631
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1108#issuecomment-8219030221
 
 ## Points
 
@@ -22,7 +22,11 @@
 
 ## Found and fixed
 
-Nothing had to be corrected. The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1108#issuecomment-8195445019).
+Nothing had to be corrected in the first review. The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1108#issuecomment-8195445019).
+
+The state evaluation ([#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340)) found more, and the author corrected it in [#1347](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1347). The course did not say what to do first when something burns. The new sources were opened. The labs, the changed lesson, the test and its tasks were played again. Ryan McVey signed off the new wording. The verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1108#issuecomment-8217678958).
+
+The state evaluation ([#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392)) found more, and the author corrected it in [#1393](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1393). One feedback still said that section 5 of a data sheet is for a fire that burns already. The lesson was played again. Ryan McVey signed off the new wording. The verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1108#issuecomment-8219416555).
 
 ## Not checked
 

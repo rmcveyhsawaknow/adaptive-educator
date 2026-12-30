@@ -1,7 +1,7 @@
 # Review of Lines through data, and chance
 
 - Verdict: passed
-- Fingerprint: 20a29c63741969d7
+- Fingerprint: 54960b8402584202
 - Reviewed: 2026-12-29
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
@@ -35,4 +35,5 @@
 
 ## Later changes
 
-None.
+- 2026-12-29, [#1337](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1337), rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for the points of the state evaluation in [#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340). In code, each point and line of the lab was moved after every step, also the given ones, and the lab no longer ends with a wrong graph. My first review had not moved the given points. The look at the line counts only as long as the line fits, and the residuals have to stay at their hours. Four questions on the bell curve now say which shares to use. The lab was played to 100% in 3D and in flat view. The lesson “The bell curve” and the test were played again, too.
+- 2026-12-30, rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for a point of the second state evaluation in [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371). The feedback on “Quadratic” in the lesson “A line or a curve?” and in the test now gives a true reason, the steps between the values, and in the lesson “How strong is the link?” the factor. Both rows of steps were worked out again: 9, 12, 9, 11 and 40, 19, 11, 5. Only these three sentences changed, so nothing was played again.

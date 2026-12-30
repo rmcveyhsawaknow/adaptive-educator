@@ -1,8 +1,8 @@
 # Review of Government in action
 
 - Verdict: passed
-- Fingerprint: 9b9778d1f9f21dad
-- Reviewed: 2026-12-29
+- Fingerprint: 1d6034549d801bbd
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -35,3 +35,5 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 - 2026-12-28: three industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.
 - 2026-12-29: corrections after the state evaluation (#1064, #1065). Every change was read again, every new source was opened, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/306#issuecomment-8183027606).
+- 2026-12-29, [#1337](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1337), the points of [#1105](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1105). Every change was read, every new number was worked out again, and every new source was opened. The changed lessons and the test were played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1105#issuecomment-8201747725).
+- 2026-12-30, [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371), rechecked by the Quality team, not the author. All three bars of the lab `from-tailpipe-to-town` show cars a day now, one question asks what is known and leaves the cause open, and points from the amendments cite the Bill of Rights. The numbers were worked out again. The four changed lessons and the lab were played again in 3D and in flat view.

@@ -1,32 +1,33 @@
 # Wisconsin
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Wisconsin. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Wisconsin. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Wisconsin Department of Public Instruction](https://dpi.wi.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today          | With all courses |
-| -------------- | ------ | -------------- | ---------------- |
-| Math           | K-2    | 17 + 40 of 72  | 17 + 40 of 72    |
-| Math           | 3-5    | 29 + 48 of 79  | 29 + 48 of 79    |
-| Math           | 6-8    | 44 + 37 of 81  | 44 + 37 of 81    |
-| Math           | 9-12   | 19 + 64 of 152 | 19 + 64 of 152   |
-| English        | K-2    | 9 + 43 of 208  | 9 + 43 of 208    |
-| English        | 3-5    | 15 + 81 of 196 | 15 + 81 of 196   |
-| English        | 6-8    | 19 + 67 of 154 | 19 + 67 of 154   |
-| English        | 9-12   | 3 + 26 of 110  | 6 + 33 of 110    |
-| Science        | 3-5    | 0 + 26 of 184  | 0 + 26 of 184    |
-| Science        | 6-8    | 0 + 31 of 62   | 0 + 32 of 62     |
-| Science        | 9-12   | 0 + 21 of 62   | 0 + 21 of 62     |
-| Social studies | K-2    | 0 + 17 of 63   | 0 + 17 of 63     |
-| Social studies | 3-5    | 4 + 23 of 63   | 4 + 23 of 63     |
-| Social studies | 6-8    | 2 + 34 of 64   | 2 + 34 of 64     |
-| Social studies | 9-12   | 4 + 22 of 64   | 4 + 22 of 64     |
+| Subject        | Grades | Today           | With all courses |
+| -------------- | ------ | --------------- | ---------------- |
+| Math           | K-2    | 21 + 49 of 72   | 21 + 49 of 72    |
+| Math           | 3-5    | 29 + 49 of 79   | 29 + 49 of 79    |
+| Math           | 6-8    | 46 + 35 of 81   | 46 + 35 of 81    |
+| Math           | 9-12   | 41 + 90 of 152  | 41 + 90 of 152   |
+| English        | K-2    | 17 + 66 of 208  | 17 + 66 of 208   |
+| English        | 3-5    | 23 + 118 of 196 | 23 + 118 of 196  |
+| English        | 6-8    | 19 + 72 of 154  | 19 + 72 of 154   |
+| English        | 9-12   | 11 + 44 of 110  | 11 + 44 of 110   |
+| Science        | K-2    | 0 + 14 of 185   | 0 + 14 of 185    |
+| Science        | 3-5    | 0 + 26 of 184   | 0 + 26 of 184    |
+| Science        | 6-8    | 0 + 34 of 62    | 0 + 34 of 62     |
+| Science        | 9-12   | 0 + 35 of 62    | 0 + 35 of 62     |
+| Social studies | K-2    | 2 + 38 of 63    | 2 + 38 of 63     |
+| Social studies | 3-5    | 6 + 37 of 63    | 6 + 37 of 63     |
+| Social studies | 6-8    | 2 + 50 of 64    | 2 + 50 of 64     |
+| Social studies | 9-12   | 6 + 34 of 64    | 6 + 34 of 64     |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 14 of our courses with tests or program standards of Wisconsin. What they found stands in the result of each course.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 25 of our courses with tests or program standards of Wisconsin. What they found stands in the result of each course.
 
 ## Standards
 

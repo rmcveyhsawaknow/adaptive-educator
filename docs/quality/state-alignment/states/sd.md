@@ -1,31 +1,31 @@
 # South Dakota
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of South Dakota. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of South Dakota. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [South Dakota Department of Education](https://doe.sd.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 19 + 48 of 92   | 19 + 48 of 92    |
-| Math           | 3-5    | 60 + 54 of 132  | 60 + 54 of 132   |
-| Math           | 6-8    | 73 + 55 of 129  | 73 + 55 of 129   |
-| Math           | 9-12   | 21 + 75 of 227  | 21 + 75 of 227   |
-| English        | K-2    | 6 + 47 of 305   | 6 + 47 of 305    |
-| English        | 3-5    | 24 + 124 of 309 | 24 + 124 of 309  |
-| English        | 6-8    | 66 + 108 of 369 | 66 + 108 of 369  |
-| English        | 9-12   | 3 + 61 of 280   | 20 + 72 of 280   |
-| Science        | K-2    | 0 + 9 of 33     | 0 + 9 of 33      |
+| Math           | K-2    | 23 + 58 of 92   | 23 + 58 of 92    |
+| Math           | 3-5    | 60 + 55 of 132  | 60 + 55 of 132   |
+| Math           | 6-8    | 77 + 51 of 129  | 77 + 51 of 129   |
+| Math           | 9-12   | 49 + 110 of 227 | 49 + 110 of 227  |
+| English        | K-2    | 10 + 94 of 305  | 10 + 94 of 305   |
+| English        | 3-5    | 35 + 177 of 309 | 35 + 177 of 309  |
+| English        | 6-8    | 66 + 113 of 369 | 66 + 113 of 369  |
+| English        | 9-12   | 30 + 93 of 280  | 30 + 93 of 280   |
+| Science        | K-2    | 3 + 23 of 33    | 3 + 23 of 33     |
 | Science        | 3-5    | 15 + 30 of 45   | 15 + 30 of 45    |
-| Science        | 6-8    | 15 + 38 of 57   | 19 + 38 of 57    |
-| Science        | 9-12   | 7 + 38 of 69    | 7 + 39 of 69     |
-| Social studies | K-2    | 1 + 15 of 183   | 1 + 15 of 183    |
-| Social studies | 3-5    | 0 + 31 of 229   | 0 + 31 of 229    |
-| Social studies | 6-8    | 0 + 38 of 304   | 0 + 38 of 304    |
-| Social studies | 9-12   | 2 + 21 of 653   | 2 + 21 of 653    |
+| Science        | 6-8    | 21 + 36 of 57   | 21 + 36 of 57    |
+| Science        | 9-12   | 25 + 41 of 69   | 25 + 41 of 69    |
+| Social studies | K-2    | 1 + 26 of 183   | 1 + 26 of 183    |
+| Social studies | 3-5    | 0 + 39 of 229   | 0 + 39 of 229    |
+| Social studies | 6-8    | 2 + 42 of 304   | 2 + 42 of 304    |
+| Social studies | 9-12   | 2 + 63 of 653   | 2 + 63 of 653    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of South Dakota itself.
 

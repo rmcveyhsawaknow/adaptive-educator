@@ -1,7 +1,7 @@
 # Review of Microbes and the clean lab
 
 - Verdict: passed
-- Fingerprint: cd22c03b10e5c833
+- Fingerprint: 7f14af615758aa58
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/603#issuecomment-8183533614
@@ -32,4 +32,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29, [#962](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/962), rechecked by the Quality team, not the author: the title of one source was corrected. No text that a learner reads in a lesson, lab or check changed, so nothing was played again, and the owner sign-off stands.

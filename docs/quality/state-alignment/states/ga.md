@@ -1,33 +1,33 @@
 # Georgia
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Georgia. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Georgia. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Georgia Department of Education](https://gadoe.org/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today          | With all courses |
-| -------------- | ------ | -------------- | ---------------- |
-| Math           | K-2    | 9 + 44 of 114  | 9 + 44 of 114    |
-| Math           | 3-5    | 18 + 66 of 135 | 18 + 66 of 135   |
-| Math           | 6-8    | 35 + 70 of 164 | 35 + 70 of 164   |
-| Math           | 9-12   | 7 + 114 of 954 | 7 + 114 of 954   |
-| English        | K-2    | 2 + 29 of 584  | 2 + 29 of 584    |
-| English        | 3-5    | 7 + 83 of 501  | 7 + 83 of 501    |
-| English        | 6-8    | 6 + 94 of 431  | 6 + 94 of 431    |
-| English        | 9-12   | 4 + 49 of 604  | 6 + 69 of 604    |
-| Science        | K-2    | 0 + 5 of 47    | 0 + 5 of 47      |
-| Science        | 3-5    | 1 + 24 of 58   | 1 + 24 of 58     |
-| Science        | 6-8    | 9 + 30 of 66   | 10 + 30 of 66    |
-| Science        | 9-12   | 2 + 32 of 427  | 2 + 34 of 427    |
-| Social studies | K-2    | 2 + 5 of 57    | 2 + 5 of 57      |
-| Social studies | 3-5    | 0 + 24 of 107  | 0 + 24 of 107    |
-| Social studies | 6-8    | 0 + 19 of 254  | 0 + 19 of 254    |
-| Social studies | 9-12   | 2 + 18 of 623  | 2 + 18 of 623    |
+| Subject        | Grades | Today           | With all courses |
+| -------------- | ------ | --------------- | ---------------- |
+| Math           | K-2    | 11 + 53 of 114  | 11 + 53 of 114   |
+| Math           | 3-5    | 18 + 67 of 135  | 18 + 67 of 135   |
+| Math           | 6-8    | 37 + 70 of 164  | 37 + 70 of 164   |
+| Math           | 9-12   | 12 + 170 of 954 | 12 + 170 of 954  |
+| English        | K-2    | 7 + 54 of 584   | 7 + 54 of 584    |
+| English        | 3-5    | 16 + 117 of 501 | 16 + 117 of 501  |
+| English        | 6-8    | 6 + 94 of 431   | 6 + 94 of 431    |
+| English        | 9-12   | 11 + 96 of 604  | 11 + 96 of 604   |
+| Science        | K-2    | 1 + 12 of 47    | 1 + 12 of 47     |
+| Science        | 3-5    | 1 + 25 of 58    | 1 + 25 of 58     |
+| Science        | 6-8    | 10 + 30 of 66   | 10 + 30 of 66    |
+| Science        | 9-12   | 6 + 60 of 427   | 6 + 60 of 427    |
+| Social studies | K-2    | 2 + 5 of 57     | 2 + 5 of 57      |
+| Social studies | 3-5    | 0 + 29 of 107   | 0 + 29 of 107    |
+| Social studies | 6-8    | 4 + 27 of 254   | 4 + 27 of 254    |
+| Social studies | 9-12   | 2 + 43 of 623   | 2 + 43 of 623    |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 4 of our courses with tests or program standards of Georgia. What they found stands in the result of each course.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Georgia. What they found stands in the result of each course.
 
 ## Standards
 

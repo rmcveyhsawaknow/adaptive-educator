@@ -1,7 +1,7 @@
 # Review of the study model Bending arm
 
 - Verdict: passed
-- Fingerprint: 79308cc8765a4de6
+- Fingerprint: 3af9ade17c039503
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the maker
 
@@ -42,3 +42,4 @@ Nothing had to be corrected. The last open point was the look at a picture of th
 ## Later changes
 
 - 2026-12-29: the owner answered "Matches" in the photo check of this fingerprint. The model did not change.
+- 2026-12-29, [#1140](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1140): the line `"person": true` gives the model a button for the color of the skin. No shape, text, step or source changed, so the owner’s photo check stands. The button was pressed with the keyboard in the lesson “A body on the stairs”, in 3D. All five colors were looked at in the views complete, transparent and cut open. Only the skin changes, muscles and bones keep their colors, and the new color is said to a screen reader.

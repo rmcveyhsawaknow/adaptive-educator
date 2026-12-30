@@ -1,8 +1,8 @@
 # Review of Read it together
 
 - Verdict: passed
-- Fingerprint: 6c9f2dd01cd3a382
-- Reviewed: 2026-12-29
+- Fingerprint: 012f91b59b58ce50
+- Reviewed: 2026-12-30
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -32,3 +32,7 @@ Nothing had to be fixed before release. The point that can wait is in the [comme
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 
 ## Later changes
+
+- 2026-12-29: changed in [#1338](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1338) after the state evaluation ([#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340)): small changes of words in two lessons and in one question of the test. The floor of a skill with 4 or 5 points in the test is now 0.15. Every change was read, and the changed lessons and the test were played again, by keyboard in flat view and in 3D.
+- 2026-12-30: changed in [#1376](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1376) after the second state evaluation ([#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371)): one explanation says that the voice often goes up when the answer is yes or no. Every change was read, and the changed lesson was played again, by keyboard in flat view and in 3D.
+- 2026-12-30: changed in [#1395](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1395) ([#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392)): the explanation of one question in the test says that the voice often goes up when the answer is yes or no. The change was read, and the test was played again, by keyboard in flat view and in 3D.

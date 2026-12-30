@@ -3,12 +3,12 @@ import { LessonSession } from '../lesson/session.ts'
 import { createLessonView } from '../lesson/view.ts'
 import { modelOf, settingOf, studyOf } from '../place.ts'
 import { Narrator } from '../narrator.ts'
-import { hrefTo, type ActivityRoute } from '../router.ts'
+import { hrefTo, type ActivityRoute, type Route } from '../router.ts'
 import type { AppContext, ScreenScene, ShowScreen } from '../screen.ts'
 import { findSpeaker } from '../speech.ts'
 
 /** Plays a lesson. It carries on at the step where the learner stopped. */
-export const lesson: ShowScreen<ActivityRoute> = async (context, { course: courseId, id }) => {
+export const lesson: ShowScreen<ActivityRoute> = async (context, { course: courseId, id, from }) => {
   const { content, learner, record, go } = context
   const place = { course: courseId, type: 'lesson', activity: id } as const
   const [course, lesson, { courses }, state, speaker] = await Promise.all([
@@ -29,7 +29,7 @@ export const lesson: ShowScreen<ActivityRoute> = async (context, { course: cours
       return undefined
     })
   const session = new LessonSession({ lesson, course: courseId, state, coach, record })
-  const back = { name: 'course', course: courseId } as const
+  const back: Route = from ? { name: from } : { name: 'course', course: courseId }
   const band = learner?.preferences.look ?? learner?.profile.ageBand
   let scene: ScreenScene | undefined
   const view = createLessonView({
@@ -38,10 +38,12 @@ export const lesson: ShowScreen<ActivityRoute> = async (context, { course: cours
     narrator: new Narrator(speaker),
     narrate: learner?.preferences.narration ?? band === 'k-2',
     findReview: (skills) => findLesson(context, skills, place),
-    nextUp: following && {
-      title: following.title,
-      href: hrefTo({ name: following.type, course: courseId, id: following.id }),
-    },
+    ...(from && { exit: 'Back to the labs' }),
+    nextUp: !from &&
+      following && {
+        title: following.title,
+        href: hrefTo({ name: following.type, course: courseId, id: following.id }),
+      },
     onCue: context.cue,
     onBoard: (card) => scene?.present(card && { ...card, boardOnly: true }),
     onProgress: () => save(session.snapshot()),

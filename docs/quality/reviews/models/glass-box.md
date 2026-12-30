@@ -1,8 +1,8 @@
 # Review of the study model Block in a glass box
 
 - Verdict: passed
-- Fingerprint: b21c32d11249dce7
-- Reviewed: 2026-12-28
+- Fingerprint: 933f2bb22377df17
+- Reviewed: 2026-12-29
 - Reviewer: an agent that did not make the model, in [this session](https://claude.ai/code/session_012bX6k8iB71kLZe7xCD4uBD)
 
 ## Points
@@ -62,4 +62,4 @@ The first review was of fingerprint 34b3302036bd51a1. A fingerprint in the last 
 
 ## Later changes
 
-None yet.
+- 2026-12-29, [#962](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/962), rechecked by the Quality team, not the author: only the tilt changed, so that the top glass can be seen better. The model was looked at in its lesson, in 3D, in the steps from the front, from above and from the right.

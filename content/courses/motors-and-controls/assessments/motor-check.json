@@ -730,18 +730,6 @@
               "feedback": "The switch has to be off and locked first."
             },
             {
-              "id": "t-still",
-              "instruction": "Look closely if anything moved.",
-              "action": "inspect",
-              "target": "conveyor",
-              "check": {
-                "type": "equals",
-                "property": "tried",
-                "value": true
-              },
-              "feedback": "Press the start button first."
-            },
-            {
               "id": "t-meter-works",
               "instruction": "Try your meter on the proving unit.",
               "action": "measure",
@@ -957,7 +945,7 @@
           "teaching": "Perhaps you switched off the wrong machine. Press start before you reach in. If nothing moves, you know that it is the right one.",
           "rule": {
             "type": "require-before",
-            "step": "t-still",
+            "step": "t-try",
             "before": "t-change"
           },
           "sources": ["cfr-147a"]
@@ -968,7 +956,11 @@
           "severity": "danger",
           "critical": true,
           "teaching": "Perhaps you switched off the wrong machine. Press start before you reach in. If nothing moves, you know that it is the right one.",
-          "rule": { "type": "require-before", "step": "t-still", "before": "t-dial" },
+          "rule": {
+            "type": "require-before",
+            "step": "t-try",
+            "before": "t-dial"
+          },
           "sources": ["cfr-147a"]
         },
         {

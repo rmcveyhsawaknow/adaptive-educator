@@ -1,8 +1,8 @@
 # Review of Write for a reader, then revise
 
 - Verdict: passed
-- Fingerprint: 14d3cfaa903079e1
-- Reviewed: 2026-12-29
+- Fingerprint: f28a213619fbdf8c
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -22,10 +22,16 @@
 
 ## Found and fixed
 
-Nothing had to be corrected. The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1089#issuecomment-8193501741).
+Nothing had to be corrected in the first review. The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1089#issuecomment-8193501741).
+
+In the lab, a clock that was changed at the end still passed, and one question went beyond its guide ([#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340)). The author corrected both, and the changed lessons, the lab and the test [were played again](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1089#issuecomment-8200964158).
 
 ## Not checked
 
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No teacher of English has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2026-12-30, the corrections of [#1360](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1360). The guide now gives figures for all dates. The changed lesson were played again in 3D and in flat view.

@@ -12,7 +12,7 @@
     "geography.movement.work-and-links"
   ],
   "difficulty": 0,
-  "goal": "From a small town to the whole Earth.\n\n1. *Make a map.* North is at the top. The house goes to B3. The school goes straight **north** of the house, in the same column. The factory goes to column E, straight **east** of the house, on the other side of the river.\n2. *The town grows.* The model shows a street with a park. Set the covered ground to 80 percent, and read what happens to the rain.\n3. *Many or few?* Set the globe to show large cities. Look closely at pin A and pin B. Put the **card** of the pin with more large cities near it on the tray “Many cities.” Then put the best reason for it on the same tray.\n4. *A link.* The mills in Lowell needed cotton from the South. Lay the thread from New Orleans to Lowell, and read how long it is.",
+  "goal": "From a small town to the whole Earth.\n\n1. *Make a map.* North is at the top. Work in this order. First, the house goes to B3. Then the factory goes to column E, straight **east** of the house, on the other side of the river. Last, the school goes straight **north** of the house, in the same column. When all three are in place, look closely at the town map.\n2. *The town grows.* The model shows a street with a park. Set the covered ground to 80 percent, and read what happens to the rain.\n3. *Many or few?* Set the globe to show large cities. Look closely at pin A and pin B. Put the **card** of the pin with more large cities near it on the tray “Many cities.” Then put the best reason for it on the same tray.\n4. *A link.* The mills in Lowell needed cotton from the South. Lay the thread from New Orleans to Lowell. Then look closely at the thread, and read how long it is.",
   "materials": [
     {
       "id": "town",
@@ -241,21 +241,8 @@
           "stays": true
         },
         {
-          "id": "look-school",
-          "instruction": "Look closely at the map. Is the school straight **north** of the house?",
-          "action": "inspect",
-          "target": "town",
-          "check": {
-            "type": "equals",
-            "property": "school-from-house",
-            "value": "north"
-          },
-          "hint": "North is up. Give the school and the house the same letter. The school needs the smaller number.",
-          "feedback": "The school is not straight up from the house. It needs the same letter and a smaller number."
-        },
-        {
           "id": "look-mill",
-          "instruction": "Look at the map once more. Is the factory straight **east** of the house, and is the school still north of it?",
+          "instruction": "Look closely at the town map. Is the school straight **north** of the house, and the factory straight **east** of it?",
           "action": "inspect",
           "target": "town",
           "check": {
@@ -263,7 +250,7 @@
             "property": "factory-from-house",
             "value": "east"
           },
-          "hint": "East is to the right. Give the factory and the house the same number.",
+          "hint": "North is up, and east is to the right. The school needs the letter of the house and a smaller number. The factory needs the number of the house.",
           "feedback": "The factory is not straight to the right of the house. The number has to be the same.",
           "given": [
             {
@@ -273,7 +260,7 @@
                 "property": "school-from-house",
                 "value": "north"
               },
-              "feedback": "The school has to stay straight north of the house."
+              "feedback": "The school is not straight up from the house. It needs the same letter and a smaller number."
             },
             {
               "target": "town",
@@ -380,7 +367,8 @@
             "value": "orleans"
           },
           "hint": "Choose the thread, and set its start.",
-          "feedback": "The thread starts in New Orleans, in the South."
+          "feedback": "The thread starts in New Orleans, in the South.",
+          "stays": true
         },
         {
           "id": "to",
@@ -393,7 +381,8 @@
             "value": "lowell"
           },
           "hint": "Set the end of the thread.",
-          "feedback": "The thread ends in Lowell, in the Northeast."
+          "feedback": "The thread ends in Lowell, in the Northeast.",
+          "stays": true
         },
         {
           "id": "read",
@@ -416,8 +405,19 @@
                 "value": "orleans"
               },
               "feedback": "The thread has to start in New Orleans."
+            },
+            {
+              "target": "thread",
+              "check": {
+                "type": "equals",
+                "property": "via",
+                "value": "none"
+              },
+              "feedback": "The thread makes a detour. Set the stop on the way to “no place.”"
             }
-          ]
+          ],
+          "until": ["thread"],
+          "stays": true
         }
       ]
     }

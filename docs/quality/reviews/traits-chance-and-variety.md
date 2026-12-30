@@ -1,8 +1,8 @@
 # Review of Traits, chance and variety
 
 - Verdict: passed
-- Fingerprint: aaf8271768f90807
-- Reviewed: 2026-12-29
+- Fingerprint: 71973d261aafda0a
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -22,10 +22,17 @@
 
 ## Found and fixed
 
-Nothing had to be corrected. The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1095#issuecomment-8194101787).
+Nothing had to be corrected in the first review. The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1095#issuecomment-8194101787).
+
+"Strand" stood for two things, and one sentence said "the same genes" where it meant versions of genes ([#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340)). The author corrected both, and the changed lessons and the test [were played again](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1095#issuecomment-8200965625).
 
 ## Not checked
 
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No teacher of biology has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2026-12-30, the corrections of [#1360](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1360). Eight number questions now explain likely wrong answers, and each was worked out again. The three lessons and the test were played again in 3D and in flat view.
+- 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. In the goal of the task of the check, “press Check” is gone, because a task has no such button. The goal still names everything that the task asks for. Nothing else has changed.

@@ -2,10 +2,10 @@
   "$schema": "../../../../src/schema/json/lesson.schema.json",
   "id": "build-exact-shapes",
   "title": "Build exact shapes",
-  "summary": "Construct a hexagon, a triangle and a square in a circle, and a parallel line.",
+  "summary": "Construct a hexagon, a triangle and a square in a circle, copy an angle, and draw a parallel line.",
   "skills": ["math.geometry.constructions"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 13,
   "place": {
     "bay": "desk"
   },
@@ -88,10 +88,90 @@
       "answer": "The diagonals PQ and RS are equal, halve each other, and cross at a right angle. So it is a square."
     },
     {
+      "id": "copy",
+      "type": "image",
+      "title": "Copy an angle",
+      "image": {
+        "src": "media/copy-angle.svg",
+        "alt": "An arc around the corner O cuts both sides at A and B. The same arc around P cuts a line at C. A small arc around C crosses it at D, and P is joined to D."
+      },
+      "body": "1. Draw an arc around the corner O. It cuts the sides at A and B.\n\n2. Draw the same arc around the new corner P. It cuts the line at C.\n\n3. Set the compass to the distance AB, and draw an arc around C. The two arcs cross at D.\n\n4. Join P to D. The angles are equal by SSS."
+    },
+    {
       "id": "parallel",
       "type": "text",
       "title": "A parallel line",
-      "body": "**A parallel line through a point P.** Draw a line through P that crosses the first line. Now copy the angle at the crossing to P. Equal angles at the same places mean that the two lines are parallel.\n\n**Copy an angle.** Draw an arc around its corner. It cuts the sides at A and B. Draw the same arc around the new corner. It cuts the line there at C. Set the compass to the distance AB, and draw an arc around C. The two arcs cross at D. Join the new corner to D. The angles are equal by SSS."
+      "body": "Now you can draw a parallel line through a point P. Draw a line through P that crosses the first line. Copy the angle at this crossing to P. Equal angles at the same places mean that the two lines are parallel."
+    },
+    {
+      "id": "try-copy",
+      "type": "check",
+      "title": "Try it",
+      "item": {
+        "id": "copy-order",
+        "type": "order",
+        "skills": ["math.geometry.constructions"],
+        "prompt": "You copy the angle at O to a line that starts at P. Put the steps in order.",
+        "entries": [
+          {
+            "id": "one",
+            "text": "Draw the same arc around O and around P"
+          },
+          {
+            "id": "two",
+            "text": "Set the compass to the distance AB"
+          },
+          {
+            "id": "three",
+            "text": "Draw an arc around C, and mark where it crosses the arc around P"
+          },
+          {
+            "id": "four",
+            "text": "Join P to this crossing"
+          }
+        ],
+        "hints": [
+          {
+            "text": "The points A, B and C must be there before you can use them.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The arcs give A, B and C. The distance AB then tells how wide the angle is open.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "parallel-angle",
+          "type": "choice",
+          "skills": ["math.geometry.constructions"],
+          "prompt": "You need a parallel to a line, through a point P. A second line runs through P and crosses the first one. Which angle do you copy to P?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Any angle of 60°",
+              "feedback": "The new line would be parallel only if the crossing also had 60°."
+            },
+            {
+              "id": "b",
+              "text": "The angle at the crossing of the two lines"
+            },
+            {
+              "id": "c",
+              "text": "A right angle",
+              "feedback": "The new line would be parallel only if the lines crossed at a right angle."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "The angles at the same places must be equal.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "When the angles at the same places are equal, the lines are parallel.",
+          "difficulty": 2.0
+        }
+      ]
     },
     {
       "id": "try-shapes",

@@ -1,8 +1,8 @@
 # Review of Functions that model the world
 
 - Verdict: passed
-- Fingerprint: 4dbbe25b2de16ce6
-- Reviewed: 2026-12-29
+- Fingerprint: 4fa4ee7350a0aec9
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -33,3 +33,5 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 ## Later changes
 
 - 2026-12-29: corrections after the state evaluation. Every change was read again, every new source was opened, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/288#issuecomment-8183678187).
+- 2026-12-29, [#1337](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1337), the points of [#1105](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1105). Every change was read, every new number was worked out again, and every new source was opened. The changed lessons and the test were played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1105#issuecomment-8201747725).
+- 2026-12-30, [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371), rechecked by the Quality team, not the author. Two questions no longer use f(x) before the lesson explains it, and the goal of the lab `a-cup-of-coffee` says when to press Check. The numbers were worked out again. The lesson `add-or-multiply` and the lab were played again in 3D and in flat view.

@@ -8,7 +8,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["science.energy.energy-types"],
   "difficulty": 0.8,
-  "goal": "You have a model of a small gasoline engine (a petrol engine). Work from 1 to 3.\n\n1. Cut the engine open. Find the part that the hot gas pushes.\n2. Go through the steps of the engine. Stop at the step in which the fuel gives its energy away. Then find the part that turns the push into a spin.\n3. Let the engine run. Set the throttle so that it turns about 4,000 times a minute.",
+  "goal": "You have a model of a small gasoline engine (a petrol engine). Work from 1 to 3.\n\n1. Cut the engine open. Find the part that the hot gas pushes, and look closely at it.\n2. Go through the steps of the engine. Stop at the step in which the fuel gives its energy away. Then find the part that turns the push into a spin, and look closely at it.\n3. Let the engine run. Set the throttle so that it turns about 4,000 times a minute.",
   "materials": [
     {
       "id": "engine",
@@ -23,16 +23,6 @@
       "title": "Open the engine",
       "ordered": true,
       "steps": [
-        {
-          "id": "look-engine",
-          "instruction": "Look closely at the engine from the outside.",
-          "action": "inspect",
-          "target": "engine",
-          "check": {
-            "type": "done"
-          },
-          "hint": "Choose the engine, and look closely at it."
-        },
         {
           "id": "cut-engine",
           "instruction": "Set the view to cut open.",
@@ -102,9 +92,14 @@
           "instruction": "Let the engine run.",
           "action": "switch-on",
           "target": "engine",
-          "check": { "type": "equals", "property": "running", "value": true },
+          "check": {
+            "type": "equals",
+            "property": "running",
+            "value": true
+          },
           "hint": "Switch on the motion of the engine. In 3D, you can also press “Run” below it.",
-          "feedback": "The engine stands still. Let it run."
+          "feedback": "The engine stands still. Let it run.",
+          "stays": true
         },
         {
           "id": "set-speed",

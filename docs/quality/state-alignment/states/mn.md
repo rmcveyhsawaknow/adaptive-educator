@@ -1,31 +1,31 @@
 # Minnesota
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Minnesota. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Minnesota. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Minnesota Department of Education](https://education.mn.gov/MDE/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today          | With all courses |
 | -------------- | ------ | -------------- | ---------------- |
-| Math           | K-2    | 6 + 33 of 79   | 6 + 33 of 79     |
-| Math           | 3-5    | 11 + 53 of 109 | 11 + 53 of 109   |
-| Math           | 6-8    | 12 + 63 of 107 | 12 + 63 of 107   |
-| Math           | 9-12   | 7 + 29 of 78   | 7 + 29 of 78     |
-| English        | K-2    | 2 + 24 of 224  | 2 + 24 of 224    |
-| English        | 3-5    | 5 + 65 of 208  | 5 + 65 of 208    |
+| Math           | K-2    | 7 + 46 of 79   | 7 + 46 of 79     |
+| Math           | 3-5    | 11 + 55 of 109 | 11 + 55 of 109   |
+| Math           | 6-8    | 12 + 66 of 107 | 12 + 66 of 107   |
+| Math           | 9-12   | 10 + 45 of 78  | 10 + 45 of 78    |
+| English        | K-2    | 4 + 46 of 224  | 4 + 46 of 224    |
+| English        | 3-5    | 7 + 86 of 208  | 7 + 86 of 208    |
 | English        | 6-8    | 10 + 70 of 189 | 10 + 70 of 189   |
-| English        | 9-12   | 1 + 35 of 191  | 2 + 46 of 191    |
-| Science        | K-2    | 0 + 14 of 45   | 1 + 13 of 45     |
-| Science        | 3-5    | 2 + 29 of 40   | 2 + 29 of 40     |
-| Science        | 6-8    | 12 + 37 of 57  | 14 + 37 of 57    |
-| Science        | 9-12   | 5 + 33 of 71   | 5 + 33 of 71     |
-| Social studies | K-2    | 2 + 16 of 59   | 2 + 16 of 59     |
-| Social studies | 3-5    | 1 + 23 of 68   | 1 + 23 of 68     |
-| Social studies | 6-8    | 0 + 26 of 104  | 0 + 26 of 104    |
-| Social studies | 9-12   | 0 + 21 of 167  | 0 + 21 of 167    |
+| English        | 9-12   | 6 + 54 of 191  | 6 + 54 of 191    |
+| Science        | K-2    | 2 + 25 of 45   | 2 + 25 of 45     |
+| Science        | 3-5    | 2 + 30 of 40   | 2 + 30 of 40     |
+| Science        | 6-8    | 16 + 35 of 57  | 16 + 35 of 57    |
+| Science        | 9-12   | 19 + 39 of 71  | 19 + 39 of 71    |
+| Social studies | K-2    | 4 + 32 of 59   | 4 + 32 of 59     |
+| Social studies | 3-5    | 1 + 39 of 68   | 1 + 39 of 68     |
+| Social studies | 6-8    | 2 + 47 of 104  | 2 + 47 of 104    |
+| Social studies | 9-12   | 0 + 48 of 167  | 0 + 48 of 167    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Minnesota itself.
 

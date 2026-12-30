@@ -1,31 +1,31 @@
 # Arkansas
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Arkansas. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Arkansas. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Arkansas Department of Education, Division of Elementary and Secondary Education](https://dese.ade.arkansas.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today          | With all courses |
-| -------------- | ------ | -------------- | ---------------- |
-| Math           | K-2    | 12 + 42 of 77  | 12 + 42 of 77    |
-| Math           | 3-5    | 24 + 62 of 97  | 24 + 62 of 97    |
-| Math           | 6-8    | 27 + 72 of 116 | 27 + 72 of 116   |
-| Math           | 9-12   | 12 + 75 of 264 | 12 + 75 of 264   |
-| English        | K-2    | 4 + 31 of 221  | 4 + 31 of 221    |
-| English        | 3-5    | 17 + 73 of 206 | 17 + 73 of 206   |
-| English        | 6-8    | 49 + 93 of 279 | 49 + 93 of 279   |
-| English        | 9-12   | 10 + 61 of 331 | 26 + 72 of 331   |
-| Science        | K-2    | 0 + 9 of 36    | 0 + 9 of 36      |
-| Science        | 3-5    | 23 + 22 of 45  | 23 + 22 of 45    |
-| Science        | 6-8    | 23 + 40 of 67  | 32 + 35 of 67    |
-| Science        | 9-12   | 37 + 96 of 258 | 37 + 100 of 258  |
-| Social studies | K-2    | 12 + 20 of 109 | 12 + 20 of 109   |
-| Social studies | 3-5    | 6 + 29 of 104  | 6 + 29 of 104    |
-| Social studies | 6-8    | 0 + 32 of 144  | 0 + 32 of 144    |
-| Social studies | 9-12   | 5 + 22 of 298  | 5 + 22 of 298    |
+| Subject        | Grades | Today           | With all courses |
+| -------------- | ------ | --------------- | ---------------- |
+| Math           | K-2    | 14 + 50 of 77   | 14 + 50 of 77    |
+| Math           | 3-5    | 24 + 64 of 97   | 24 + 64 of 97    |
+| Math           | 6-8    | 28 + 71 of 116  | 28 + 71 of 116   |
+| Math           | 9-12   | 18 + 101 of 264 | 18 + 101 of 264  |
+| English        | K-2    | 5 + 57 of 221   | 5 + 57 of 221    |
+| English        | 3-5    | 29 + 101 of 206 | 29 + 101 of 206  |
+| English        | 6-8    | 49 + 98 of 279  | 49 + 98 of 279   |
+| English        | 9-12   | 42 + 93 of 331  | 42 + 93 of 331   |
+| Science        | K-2    | 6 + 20 of 36    | 6 + 20 of 36     |
+| Science        | 3-5    | 23 + 22 of 45   | 23 + 22 of 45    |
+| Science        | 6-8    | 34 + 33 of 67   | 34 + 33 of 67    |
+| Science        | 9-12   | 83 + 103 of 258 | 83 + 103 of 258  |
+| Social studies | K-2    | 19 + 36 of 109  | 19 + 36 of 109   |
+| Social studies | 3-5    | 10 + 46 of 104  | 10 + 46 of 104   |
+| Social studies | 6-8    | 0 + 44 of 144   | 0 + 44 of 144    |
+| Social studies | 9-12   | 6 + 49 of 298   | 6 + 49 of 298    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Arkansas itself.
 

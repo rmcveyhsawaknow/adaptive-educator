@@ -1,7 +1,7 @@
 # Review of Look, listen and choose
 
 - Verdict: passed
-- Fingerprint: 673721c0fcd744f5
+- Fingerprint: 283c9f0c90c061d5
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -24,10 +24,6 @@
 
 Nothing had to be fixed.
 
-One point can wait:
-
-- Task `check-canvas-task`: A test task counts its model step once it was set to the right step, even if the learner moves on afterward. So clicking through all steps passes it. `"stays": true` on that step would close this.
-
 ## Not checked
 
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
@@ -38,4 +34,4 @@ One point can wait:
 
 ## Later changes
 
-None yet.
+- 2026-12-29, [#1349](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1349), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd): The [state evaluation](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340) found points that the first review had missed. The text on damp and dry air was too simple. It now says that cloth, glue and paint do not move in the same way, as the page of the Canadian Conservation Institute does. The four pictures may hang in one row or two, and the text says how they are read. In code, one row, the other row and both rows were accepted, and a wrong order was refused. The reply for each work fits works that belong in the show, too. The test step of `check-canvas-task` looks at the model again at the end. The course was played again in 3D and flat.

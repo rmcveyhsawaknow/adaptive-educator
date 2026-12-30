@@ -1,33 +1,33 @@
 # Texas
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Texas. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Texas. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Texas Education Agency](https://tea.texas.gov/), checked 2026-12-27.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 2 + 42 of 134   | 2 + 42 of 134    |
-| Math           | 3-5    | 15 + 71 of 150  | 15 + 71 of 150   |
-| Math           | 6-8    | 12 + 113 of 353 | 12 + 113 of 353  |
-| Math           | 9-12   | 12 + 58 of 444  | 12 + 58 of 444   |
-| English        | K-2    | 3 + 23 of 274   | 3 + 23 of 274    |
-| English        | 3-5    | 6 + 69 of 279   | 6 + 69 of 279    |
-| English        | 6-8    | 12 + 81 of 325  | 12 + 81 of 325   |
-| English        | 9-12   | 2 + 55 of 811   | 12 + 73 of 811   |
-| Science        | K-2    | 0 + 11 of 166   | 0 + 11 of 166    |
-| Science        | 3-5    | 2 + 35 of 169   | 2 + 35 of 169    |
-| Science        | 6-8    | 3 + 45 of 193   | 3 + 45 of 193    |
-| Science        | 9-12   | 5 + 34 of 568   | 5 + 36 of 568    |
-| Social studies | K-2    | 5 + 21 of 130   | 5 + 21 of 130    |
-| Social studies | 3-5    | 8 + 33 of 195   | 8 + 33 of 195    |
-| Social studies | 6-8    | 8 + 34 of 240   | 8 + 34 of 240    |
-| Social studies | 9-12   | 2 + 29 of 808   | 2 + 29 of 808    |
+| Math           | K-2    | 3 + 55 of 134   | 3 + 55 of 134    |
+| Math           | 3-5    | 15 + 73 of 150  | 15 + 73 of 150   |
+| Math           | 6-8    | 12 + 119 of 353 | 12 + 119 of 353  |
+| Math           | 9-12   | 16 + 103 of 444 | 16 + 103 of 444  |
+| English        | K-2    | 6 + 38 of 274   | 6 + 38 of 274    |
+| English        | 3-5    | 16 + 90 of 279  | 16 + 90 of 279   |
+| English        | 6-8    | 12 + 85 of 325  | 12 + 85 of 325   |
+| English        | 9-12   | 17 + 89 of 811  | 17 + 89 of 811   |
+| Science        | K-2    | 0 + 24 of 166   | 0 + 24 of 166    |
+| Science        | 3-5    | 2 + 36 of 169   | 2 + 36 of 169    |
+| Science        | 6-8    | 3 + 46 of 193   | 3 + 46 of 193    |
+| Science        | 9-12   | 6 + 70 of 568   | 6 + 70 of 568    |
+| Social studies | K-2    | 10 + 35 of 130  | 10 + 35 of 130   |
+| Social studies | 3-5    | 13 + 47 of 195  | 13 + 47 of 195   |
+| Social studies | 6-8    | 10 + 49 of 240  | 10 + 49 of 240   |
+| Social studies | 9-12   | 2 + 70 of 808   | 2 + 70 of 808    |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 85 of our courses with tests or program standards of Texas. What they found stands in the result of each course.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 114 of our courses with tests or program standards of Texas. What they found stands in the result of each course.
 
 ## Standards
 

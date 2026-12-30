@@ -1,0 +1,359 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "soil-lines-and-a-river",
+  "minutes": 22,
+  "title": "Soil, lines and a river",
+  "summary": "Look into the soil, follow the arrows between people and nature, read decisions in the shape of the land, and sort steps in a quarrel about a river.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "geography.environment.two-way-change",
+    "geography.movement.decisions-shape-land",
+    "geography.regions.links-and-shocks"
+  ],
+  "difficulty": 2.1,
+  "goal": "Do the four parts in order. The soil profile is on its own stand.\n\n1. **The soil.** Set the view to cut open. Look closely at the layer in which most roots grow. Then set the step in which rain falls faster than the soil can take it in.\n2. **The arrows.** Put each of the four cards on “People change nature” or “Nature changes people”. Ask: who acts first on this card?\n3. **The lines.** Three places are seen from above. Put each decision on the chart of the pattern that it leaves.\n4. **The river.** Two made-up countries share a river. Put each of the four steps on “Leads to conflict” or “Leads to cooperation”.",
+  "materials": [
+    {
+      "id": "soil",
+      "name": "Soil profile",
+      "equipment": "study-model",
+      "model": "soil-profile"
+    },
+    {
+      "id": "on-nature",
+      "name": "Chart “People change nature”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "on-people",
+      "name": "Chart “Nature changes people”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "a-plow",
+      "name": "Card: Farmers plow up the grass",
+      "equipment": "card"
+    },
+    {
+      "id": "a-dry",
+      "name": "Card: After dry years, families move away",
+      "equipment": "card"
+    },
+    {
+      "id": "a-pump",
+      "name": "Card: Pumps lower the groundwater",
+      "equipment": "card"
+    },
+    {
+      "id": "a-dust",
+      "name": "Card: Because of dust storms, a town closes its market",
+      "equipment": "card"
+    },
+    {
+      "id": "q-squares",
+      "name": "Chart “Equal squares of fields”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "q-stripes",
+      "name": "Chart “Pale stripes beside a line in a forest”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "q-edge",
+      "name": "Chart “A sharp edge between town and farms”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "d-measure",
+      "name": "Card: Land is measured and sold in square miles",
+      "equipment": "card"
+    },
+    {
+      "id": "d-road",
+      "name": "Card: A road is built, and trees beside it may be cut",
+      "equipment": "card"
+    },
+    {
+      "id": "d-limit",
+      "name": "Card: A law forbids new homes beyond the town limit",
+      "equipment": "card"
+    },
+    {
+      "id": "conflict",
+      "name": "Chart “Leads to conflict”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "coop",
+      "name": "Chart “Leads to cooperation”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "r-secret",
+      "name": "Card: Upland fills its dam and tells nobody",
+      "equipment": "card"
+    },
+    {
+      "id": "r-data",
+      "name": "Card: Both can see how full the dam is",
+      "equipment": "card"
+    },
+    {
+      "id": "r-dry",
+      "name": "Card: A plan for dry years, signed by both",
+      "equipment": "card"
+    },
+    {
+      "id": "r-mine",
+      "name": "Card: Lowland says: all the water is ours",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "soil-stage",
+      "title": "The soil",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "s-cut",
+          "instruction": "Set the view of the soil profile to cut open.",
+          "action": "set",
+          "target": "soil",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the soil profile.",
+          "feedback": "This is not the cut view yet.",
+          "stays": true
+        },
+        {
+          "id": "s-top",
+          "instruction": "Look closely at the layer in which most roots grow.",
+          "action": "inspect",
+          "target": "soil-topsoil",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is dark and lies near the top, under the dead leaves.",
+          "feedback": "Follow the pale threads. In which layer are most of them?",
+          "find": true
+        },
+        {
+          "id": "s-off",
+          "instruction": "Set the step in which rain falls faster than the soil can take it in.",
+          "action": "set",
+          "target": "soil",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "What does the water do when it can’t go down?",
+          "feedback": "Look for water that runs over the ground.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "arrow-stage",
+      "title": "The arrows",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-a-plow",
+          "instruction": "“Farmers plow up the grass.” Put the card on the right chart.",
+          "action": "place",
+          "target": "a-plow",
+          "to": "on-nature",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who acts here?",
+          "feedback": "The farmers act, and the land is changed."
+        },
+        {
+          "id": "put-a-dry",
+          "instruction": "“After dry years, families move away.” Put the card on the right chart.",
+          "action": "place",
+          "target": "a-dry",
+          "to": "on-people",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What came first?",
+          "feedback": "The dry years came first."
+        },
+        {
+          "id": "put-a-pump",
+          "instruction": "“Pumps lower the groundwater.” Put the card on the right chart.",
+          "action": "place",
+          "target": "a-pump",
+          "to": "on-nature",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who built the pumps?",
+          "feedback": "People pump, and the water sinks."
+        },
+        {
+          "id": "put-a-dust",
+          "instruction": "“Because of dust storms, a town closes its market.” Put the card on the right chart.",
+          "action": "place",
+          "target": "a-dust",
+          "to": "on-people",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What came first?",
+          "feedback": "The storm acts, and the town reacts."
+        }
+      ]
+    },
+    {
+      "id": "line-stage",
+      "title": "The lines",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-d-measure",
+          "instruction": "Which pattern comes from this decision: “Land is measured and sold in square miles”?",
+          "action": "place",
+          "target": "d-measure",
+          "to": "q-squares",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of Nebraska.",
+          "feedback": "What shape is a square mile?",
+          "find": true
+        },
+        {
+          "id": "put-d-road",
+          "instruction": "Which pattern comes from this decision: “A road is built, and trees beside it may be cut”?",
+          "action": "place",
+          "target": "d-road",
+          "to": "q-stripes",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of the fishbone.",
+          "feedback": "Where are the trees cut first?",
+          "find": true
+        },
+        {
+          "id": "put-d-limit",
+          "instruction": "Which pattern comes from this decision: “A law forbids new homes beyond the town limit”?",
+          "action": "place",
+          "target": "d-limit",
+          "to": "q-edge",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Where do the houses have to stop?",
+          "feedback": "Imagine the town after twenty years.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "river-stage",
+      "title": "The river",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-r-secret",
+          "instruction": "“Upland fills its dam and tells nobody.” Put the card on the right chart.",
+          "action": "place",
+          "target": "r-secret",
+          "to": "conflict",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What will Lowland think when the river gets low?",
+          "feedback": "Does this build trust?"
+        },
+        {
+          "id": "put-r-data",
+          "instruction": "“Both can see how full the dam is.” Put the card on the right chart.",
+          "action": "place",
+          "target": "r-data",
+          "to": "coop",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can one side still make up numbers?",
+          "feedback": "Does this build trust?"
+        },
+        {
+          "id": "put-r-dry",
+          "instruction": "“A plan for dry years, signed by both.” Put the card on the right chart.",
+          "action": "place",
+          "target": "r-dry",
+          "to": "coop",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What happens when the next dry year comes?",
+          "feedback": "Does this help before a quarrel begins?"
+        },
+        {
+          "id": "put-r-mine",
+          "instruction": "“Lowland says: all the water is ours.” Put the card on the right chart.",
+          "action": "place",
+          "target": "r-mine",
+          "to": "conflict",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What is left for Upland?",
+          "feedback": "Is there anything left to talk about?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 22,
+    "passScore": 0.7
+  },
+  "sources": ["dust-bowl", "plains-grid", "bolivia-border"]
+}

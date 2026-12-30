@@ -1,8 +1,8 @@
 # Review of the study model Bean plant
 
 - Verdict: passed
-- Fingerprint: 5993ea3dfc6e473c
-- Reviewed: 2026-12-28
+- Fingerprint: 825cb1e3bfac7abe
+- Reviewed: 2026-12-29
 - Reviewer: a second agent that did not make the model, for the pull request 537
 
 ## Points
@@ -54,4 +54,4 @@ All four are written descriptions.
 
 ## Later changes
 
-None yet.
+- 2026-12-29, [#962](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/962), rechecked by the Quality team, not the author: The shapes did not change. Sources that may not be cited were replaced. Each new page was opened, and the quotes are on it. Fact 1 now says that about 90 of every 100 drops leave through the leaves, as its source does.

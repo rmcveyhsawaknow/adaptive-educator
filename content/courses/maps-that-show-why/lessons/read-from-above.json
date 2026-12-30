@@ -2,7 +2,7 @@
   "$schema": "../../../../src/schema/json/lesson.schema.json",
   "id": "read-from-above",
   "title": "Read from above",
-  "summary": "Use photos from space to find out what a place is like.",
+  "summary": "Learn what colors, shapes, and lights from above tell about a place.",
   "skills": ["geography.maps.read-from-above"],
   "modalities": ["read", "watch", "interact"],
   "minutes": 10,
@@ -51,17 +51,25 @@
     },
     {
       "id": "vegas",
-      "type": "text",
+      "type": "image",
       "title": "Colors and shapes",
-      "body": "Look at Las Vegas, a city in a desert. In photos from space, the dry land is tan. Streets and roofs are gray or light brown. Parks and golf courses are green-brown. Many straight lines often mean that people have built something.",
-      "sources": ["nasa-vegas"]
+      "body": "We drew this picture. It shows what you find in photos of Las Vegas, a city in a desert. The dry land is tan. Streets and roofs are gray or light brown. Parks and golf courses are green-brown. Many straight lines often mean that people have built something.",
+      "sources": ["nasa-vegas"],
+      "image": {
+        "src": "media/city-from-above.svg",
+        "alt": "A drawing of a desert city from above: tan land, gray streets that cross in straight lines, and three green parks."
+      }
     },
     {
       "id": "night",
-      "type": "text",
+      "type": "image",
       "title": "Lights in the dark",
-      "body": "At night, you see the lights. A photo of Egypt at night looks like a flower with a long stem. The stem is the Nile, a river. The flower is the land where it meets the sea. Around it, it is dark.",
-      "sources": ["nasa-nile"]
+      "body": "At night, you see the lights. We drew this one after a photo of Egypt. It looks like a flower with a long stem. The stem is the Nile, a river. The flower is the land where it meets the sea. Around it, it is dark.",
+      "sources": ["nasa-nile"],
+      "image": {
+        "src": "media/lights-at-night.svg",
+        "alt": "A drawing of Egypt at night: a winding line of lights that opens into a wide fan of lights at the top. All around it is dark."
+      }
     },
     {
       "id": "dry",
@@ -71,7 +79,7 @@
         "src": "media/dry-land.svg",
         "alt": "Seen from above: tan desert with a green strip and a blue river in it."
       },
-      "body": "Now put it together. The land is dry. Along the river, it is green. People can grow food there. So the lights follow the river. The photo shows *where*. You find out *why*.",
+      "body": "Now put it together. The land is dry. Along the river, it is green. People can grow food there. So the lights follow the river. The picture shows *where*. You find out *why*.",
       "sources": ["nasa-nile", "c3"]
     },
     {
@@ -92,12 +100,12 @@
         "id": "photo-night",
         "type": "choice",
         "skills": ["geography.maps.read-from-above"],
-        "prompt": "A photo at night shows a bright line of lights, and dark land on both sides. What does it tell you?",
+        "prompt": "The drawing shows a place from above, at night. A bright line of lights runs through it, and the land on both sides is dark. What does it tell you?",
         "options": [
           {
             "id": "a",
             "text": "The sun shines on the line.",
-            "feedback": "The photo was taken at night."
+            "feedback": "The drawing shows the place at night."
           },
           {
             "id": "b",
@@ -122,14 +130,18 @@
           }
         ],
         "explanation": "Lights show where people live and work. Here they follow a river, a road, or a coast.",
-        "difficulty": -0.6
+        "difficulty": -0.6,
+        "image": {
+          "src": "media/line-of-lights.svg",
+          "alt": "Dark land at night, from above. A long line of yellow lights bends through it, with three brighter spots. On both sides there are almost no lights."
+        }
       },
       "others": [
         {
           "id": "photo-straight",
           "type": "choice",
           "skills": ["geography.maps.read-from-above"],
-          "prompt": "A photo from above shows gray lines that cross at even distances. What are they most likely?",
+          "prompt": "Look at the drawing of a place from above. Gray lines cross at even distances. What are they most likely?",
           "options": [
             {
               "id": "a",
@@ -154,7 +166,11 @@
             }
           ],
           "explanation": "People build straight lines. Rivers and clouds bend.",
-          "difficulty": -1.1
+          "difficulty": -1.1,
+          "image": {
+            "src": "media/city-from-above.svg",
+            "alt": "Tan land. In the middle, many straight gray lines cross at even distances. Between them are three green patches."
+          }
         },
         {
           "id": "photo-why",

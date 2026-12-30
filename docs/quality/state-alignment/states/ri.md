@@ -1,31 +1,31 @@
 # Rhode Island
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Rhode Island. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Rhode Island. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Rhode Island Department of Elementary and Secondary Education](https://ride.ri.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 21 + 43 of 79   | 21 + 43 of 79    |
-| Math           | 3-5    | 61 + 52 of 115  | 61 + 52 of 115   |
-| Math           | 6-8    | 71 + 55 of 135  | 71 + 55 of 135   |
-| Math           | 9-12   | 23 + 76 of 200  | 23 + 76 of 200   |
-| English        | K-2    | 26 + 56 of 241  | 26 + 56 of 241   |
-| English        | 3-5    | 39 + 116 of 279 | 39 + 116 of 279  |
-| English        | 6-8    | 52 + 106 of 285 | 52 + 106 of 285  |
-| English        | 9-12   | 8 + 52 of 254   | 29 + 62 of 254   |
-| Science        | K-2    | 0 + 9 of 33     | 0 + 9 of 33      |
+| Math           | K-2    | 25 + 51 of 79   | 25 + 51 of 79    |
+| Math           | 3-5    | 61 + 53 of 115  | 61 + 53 of 115   |
+| Math           | 6-8    | 75 + 51 of 135  | 75 + 51 of 135   |
+| Math           | 9-12   | 51 + 109 of 200 | 51 + 109 of 200  |
+| English        | K-2    | 37 + 84 of 241  | 37 + 84 of 241   |
+| English        | 3-5    | 48 + 165 of 279 | 48 + 165 of 279  |
+| English        | 6-8    | 52 + 112 of 285 | 52 + 112 of 285  |
+| English        | 9-12   | 48 + 71 of 254  | 48 + 71 of 254   |
+| Science        | K-2    | 7 + 19 of 33    | 7 + 19 of 33     |
 | Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
-| Science        | 6-8    | 21 + 34 of 59   | 28 + 31 of 59    |
-| Science        | 9-12   | 10 + 38 of 71   | 10 + 39 of 71    |
-| Social studies | K-2    | 0 + 16 of 46    | 0 + 16 of 46     |
-| Social studies | 3-5    | 0 + 16 of 62    | 0 + 16 of 62     |
-| Social studies | 6-8    | 0 + 23 of 52    | 0 + 23 of 52     |
-| Social studies | 9-12   | 0 + 14 of 167   | 0 + 14 of 167    |
+| Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
+| Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
+| Social studies | K-2    | 0 + 28 of 46    | 0 + 28 of 46     |
+| Social studies | 3-5    | 0 + 22 of 62    | 0 + 22 of 62     |
+| Social studies | 6-8    | 0 + 29 of 52    | 0 + 29 of 52     |
+| Social studies | 9-12   | 0 + 25 of 167   | 0 + 25 of 167    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Rhode Island itself.
 

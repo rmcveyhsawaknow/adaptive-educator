@@ -1,0 +1,366 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "lay-two-layers",
+  "minutes": 20,
+  "title": "Lay two layers over each other",
+  "summary": "Compare climate and large cities at four places in Africa, find the one that does not fit, and plan the map that explains it.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["geography.maps.explain-region"],
+  "difficulty": 2.0,
+  "goal": "Your question: do large cities stay away from dry land? Do the three parts in order. The globe stands away from the work table, so go back and forth.\n\n1. **Two layers.** Set the globe to show climates, and press Check. Look closely at each of the four pins, and write down its climate. Then set the globe to show large cities, press Check, and look at the four pins again. Each time, the globe says how many large cities are within 1,000 kilometers.\n2. **Read the pattern.** Each of the four cards names a climate and a number of cities. Put it on the chart of its place. Then choose the card with the best conclusion, and put it on the chart “We conclude”.\n3. **The next map.** One place does not fit the idea that dry land has few cities. Plan a map that shows why. Which layer shows how so many people can get water and food there? Put its card on the chart “Add this layer”. Hardly any rain falls there. Far to the south, in Central Africa, up to 2,000 millimeters fall in a year. Which groups for a layer of rain show the difference? Put the card on the chart “Groups for rain”. Last, put the card with the best title on the chart “Title of the map”.",
+  "materials": [
+    {
+      "id": "globe",
+      "name": "Globe",
+      "equipment": "globe",
+      "values": {
+        "layers": 1
+      }
+    },
+    {
+      "id": "p-sahara",
+      "name": "Middle of the Sahara",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": 23,
+        "longitude": 12
+      }
+    },
+    {
+      "id": "p-ibadan",
+      "name": "Ibadan",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": 7,
+        "longitude": 4
+      }
+    },
+    {
+      "id": "p-cairo",
+      "name": "Cairo",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": 30,
+        "longitude": 31
+      }
+    },
+    {
+      "id": "p-congo",
+      "name": "Middle of the Congo forest",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": 0,
+        "longitude": 22
+      }
+    },
+    {
+      "id": "m-sahara",
+      "name": "Chart “Middle of the Sahara”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "m-ibadan",
+      "name": "Chart “Ibadan”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "m-cairo",
+      "name": "Chart “Cairo”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "m-congo",
+      "name": "Chart “Middle of the Congo forest”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "c-none",
+      "name": "Card: dry, no large city",
+      "equipment": "card"
+    },
+    {
+      "id": "c-dry-many",
+      "name": "Card: dry, more than 10 large cities",
+      "equipment": "card"
+    },
+    {
+      "id": "c-trop-many",
+      "name": "Card: tropical, more than 10 large cities",
+      "equipment": "card"
+    },
+    {
+      "id": "c-trop-few",
+      "name": "Card: tropical, 1 to 5 large cities",
+      "equipment": "card"
+    },
+    {
+      "id": "conclude",
+      "name": "Chart “We conclude”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "k-climate",
+      "name": "Card: Climate alone decides where cities are",
+      "equipment": "card"
+    },
+    {
+      "id": "k-more",
+      "name": "Card: Climate alone does not decide where cities are",
+      "equipment": "card"
+    },
+    {
+      "id": "add",
+      "name": "Chart “Add this layer”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "l-river",
+      "name": "Card: Rivers",
+      "equipment": "card"
+    },
+    {
+      "id": "l-height",
+      "name": "Card: Height of the land",
+      "equipment": "card"
+    },
+    {
+      "id": "l-lang",
+      "name": "Card: Languages",
+      "equipment": "card"
+    },
+    {
+      "id": "groups",
+      "name": "Chart “Groups for rain”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "g-fine",
+      "name": "Card: 0–200, 200–600, over 600 millimeters",
+      "equipment": "card"
+    },
+    {
+      "id": "g-one",
+      "name": "Card: 0–3,000, over 3,000 millimeters",
+      "equipment": "card"
+    },
+    {
+      "id": "title",
+      "name": "Chart “Title of the map”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "t-good",
+      "name": "Card: Why are there large cities in dry Egypt?",
+      "equipment": "card"
+    },
+    {
+      "id": "t-wide",
+      "name": "Card: Africa",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "climate-stage",
+      "title": "Show the climates",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "climate-layer",
+          "instruction": "Set the globe to show climates. Then look closely at the four pins, and write down each climate.",
+          "action": "set",
+          "target": "globe",
+          "check": {
+            "type": "equals",
+            "property": "layer",
+            "value": "climate"
+          },
+          "hint": "The globe has a setting for what it shows.",
+          "feedback": "First, the globe should show climates. Set it, and press Check."
+        }
+      ]
+    },
+    {
+      "id": "city-stage",
+      "title": "Show the large cities",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "city-layer",
+          "instruction": "Set the globe to show large cities. Look closely at the four pins again, and write down the numbers.",
+          "action": "set",
+          "target": "globe",
+          "check": {
+            "type": "equals",
+            "property": "layer",
+            "value": "population"
+          },
+          "hint": "The globe has a setting for what it shows.",
+          "feedback": "Now the globe should show large cities. Set it, and press Check.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "match-stage",
+      "title": "Read the pattern",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-c-none",
+          "instruction": "“Dry, no large city.” Put the card on the chart of its place.",
+          "action": "place",
+          "target": "c-none",
+          "to": "m-sahara",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Two of the pins are dry. Which one has no large city near it?",
+          "feedback": "Check both things on the card.",
+          "find": true
+        },
+        {
+          "id": "put-c-dry-many",
+          "instruction": "“Dry, more than 10 large cities.” Put the card on the chart of its place.",
+          "action": "place",
+          "target": "c-dry-many",
+          "to": "m-cairo",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Two of the pins are dry. Which one has many cities around it?",
+          "feedback": "Check both things on the card.",
+          "find": true
+        },
+        {
+          "id": "put-c-trop-many",
+          "instruction": "“Tropical, more than 10 large cities.” Put the card on the chart of its place.",
+          "action": "place",
+          "target": "c-trop-many",
+          "to": "m-ibadan",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Two of the pins are tropical. Compare their numbers.",
+          "feedback": "Check both things on the card.",
+          "find": true
+        },
+        {
+          "id": "put-c-trop-few",
+          "instruction": "“Tropical, 1 to 5 large cities.” Put the card on the chart of its place.",
+          "action": "place",
+          "target": "c-trop-few",
+          "to": "m-congo",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Two of the pins are tropical. Compare their numbers.",
+          "feedback": "Check both things on the card.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "conclude-stage",
+      "title": "Conclude",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-k-more",
+          "instruction": "Which conclusion fits all four places? Put its card on the chart “We conclude”.",
+          "action": "place",
+          "target": "k-more",
+          "to": "conclude",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The same climate came with many cities and with few.",
+          "feedback": "Do places with the same climate have the same number of cities?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "next-stage",
+      "title": "The next map",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-l-river",
+          "instruction": "One dry place has many large cities. Which layer shows how people get water and food there? Put its card on the chart “Add this layer”.",
+          "action": "place",
+          "target": "l-river",
+          "to": "add",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What do people and fields need in dry land?",
+          "feedback": "Would this layer show something that is special about this place?",
+          "find": true
+        },
+        {
+          "id": "put-g-fine",
+          "instruction": "Which groups show that this place is much drier than places to the south? Put the card on the chart “Groups for rain”.",
+          "action": "place",
+          "target": "g-fine",
+          "to": "groups",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "With good groups, the two areas get different colors.",
+          "feedback": "Would 200 and 2,000 millimeters get different colors?",
+          "find": true
+        },
+        {
+          "id": "put-t-good",
+          "instruction": "Which title tells the reader what this map answers? Put its card on the chart “Title of the map”.",
+          "action": "place",
+          "target": "t-good",
+          "to": "title",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "A good map answers one question.",
+          "feedback": "Does this title fit only this map?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 20,
+    "passScore": 0.7
+  },
+  "sources": ["nile-dam", "fire-water"]
+}

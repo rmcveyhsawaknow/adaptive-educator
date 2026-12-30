@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "proof-and-triangles-check",
-  "minutes": 37,
+  "minutes": 42,
   "title": "Show what you can do",
-  "summary": "Twenty questions about proofs, similar triangles, trigonometry and geometric models.",
+  "summary": "Twenty-three questions about proofs, similar triangles, trigonometry and geometric models.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -280,6 +280,97 @@
           "feedback": "You turned the factor around. PR is longer than PT."
         }
       ]
+    },
+    {
+      "id": "check-converse",
+      "type": "choice",
+      "skills": ["math.geometry.similarity"],
+      "prompt": "In the triangle PQR, S lies on PQ and T lies on PR. PS = 4, SQ = 6, PT = 6 and TR = 9. What do you know about ST and QR?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They are parallel, because 6 ÷ 4 = 9 ÷ 6."
+        },
+        {
+          "id": "b",
+          "text": "They are equally long, because 4 + 6 = 10.",
+          "feedback": "S and T lie inside the sides. ST is shorter."
+        },
+        {
+          "id": "c",
+          "text": "They meet somewhere, because 6 − 4 is not 9 − 6.",
+          "feedback": "Compare the ratios of the pieces."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Work out SQ ÷ PS and TR ÷ PT.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both ratios are 1.5. A line that cuts two sides in the same ratio is parallel to the third side.",
+      "difficulty": 2.05
+    },
+    {
+      "id": "check-piece-q",
+      "type": "numeric",
+      "skills": ["math.geometry.similarity"],
+      "prompt": "A triangle has a right angle at C. The altitude from C cuts the longest side c into two pieces. One piece is q = 9, next to the side b, and c = 16. How long is b?",
+      "answer": 12,
+      "hints": [
+        {
+          "text": "The small triangle at b is similar to the whole triangle.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "b² = c × q = 16 × 9 = 144, so b = 12.",
+      "difficulty": 2.05,
+      "mistakes": [
+        {
+          "answer": 144,
+          "feedback": "This is b². Take the root."
+        },
+        {
+          "answer": 7,
+          "feedback": "This is the other piece."
+        },
+        {
+          "answer": 25,
+          "feedback": "You added the two numbers. Use the ratio of the sides."
+        }
+      ]
+    },
+    {
+      "id": "check-pythagoras-why",
+      "type": "choice",
+      "skills": ["math.geometry.similarity"],
+      "prompt": "In the proof of the Pythagorean theorem with an altitude, what gives you $a^2 = cp$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The two pieces p and q are equally long.",
+          "feedback": "They are equal only if a = b."
+        },
+        {
+          "id": "b",
+          "text": "The area of the whole triangle",
+          "feedback": "The area is half of a × b. There is no a × a in it."
+        },
+        {
+          "id": "c",
+          "text": "Equal ratios in two similar triangles"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do you know about a small triangle and the whole one?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$\\frac{a}{p} = \\frac{c}{a}$, because the triangles are similar. Multiply by a and by p.",
+      "difficulty": 2
     },
     {
       "id": "check-which-similar",

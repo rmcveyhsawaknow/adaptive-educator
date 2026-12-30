@@ -1,33 +1,33 @@
 # Indiana
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Indiana. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Indiana. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Indiana Department of Education](https://www.in.gov/doe/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today         | With all courses |
-| -------------- | ------ | ------------- | ---------------- |
-| Math           | K-2    | 6 + 23 of 50  | 6 + 23 of 50     |
-| Math           | 3-5    | 8 + 53 of 72  | 8 + 53 of 72     |
-| Math           | 6-8    | 16 + 45 of 69 | 16 + 45 of 69    |
-| Math           | 9-12   | 8 + 77 of 331 | 8 + 77 of 331    |
-| English        | K-2    | 2 + 25 of 89  | 2 + 25 of 89     |
-| English        | 3-5    | 5 + 56 of 94  | 5 + 56 of 94     |
-| English        | 6-8    | 9 + 47 of 82  | 9 + 47 of 82     |
-| English        | 9-12   | 0 + 17 of 55  | 2 + 24 of 55     |
-| Science        | K-2    | 0 + 9 of 33   | 0 + 9 of 33      |
-| Science        | 3-5    | 24 + 21 of 45 | 24 + 21 of 45    |
-| Science        | 6-8    | 21 + 34 of 59 | 28 + 31 of 59    |
-| Science        | 9-12   | 9 + 37 of 200 | 9 + 38 of 200    |
-| Social studies | K-2    | 10 + 12 of 73 | 10 + 12 of 73    |
-| Social studies | 3-5    | 4 + 30 of 141 | 4 + 30 of 141    |
-| Social studies | 6-8    | 2 + 40 of 175 | 2 + 40 of 175    |
-| Social studies | 9-12   | 3 + 22 of 676 | 3 + 22 of 676    |
+| Subject        | Grades | Today           | With all courses |
+| -------------- | ------ | --------------- | ---------------- |
+| Math           | K-2    | 7 + 30 of 50    | 7 + 30 of 50     |
+| Math           | 3-5    | 8 + 54 of 72    | 8 + 54 of 72     |
+| Math           | 6-8    | 17 + 44 of 69   | 17 + 44 of 69    |
+| Math           | 9-12   | 16 + 122 of 331 | 16 + 122 of 331  |
+| English        | K-2    | 4 + 47 of 89    | 4 + 47 of 89     |
+| English        | 3-5    | 5 + 75 of 94    | 5 + 75 of 94     |
+| English        | 6-8    | 9 + 51 of 82    | 9 + 51 of 82     |
+| English        | 9-12   | 8 + 29 of 55    | 8 + 29 of 55     |
+| Science        | K-2    | 7 + 19 of 33    | 7 + 19 of 33     |
+| Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
+| Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
+| Science        | 9-12   | 31 + 33 of 200  | 31 + 33 of 200   |
+| Social studies | K-2    | 10 + 25 of 73   | 10 + 25 of 73    |
+| Social studies | 3-5    | 5 + 41 of 141   | 5 + 41 of 141    |
+| Social studies | 6-8    | 4 + 52 of 175   | 4 + 52 of 175    |
+| Social studies | 9-12   | 5 + 75 of 676   | 5 + 75 of 676    |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 8 of our courses with tests or program standards of Indiana. What they found stands in the result of each course.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 15 of our courses with tests or program standards of Indiana. What they found stands in the result of each course.
 
 ## Standards
 

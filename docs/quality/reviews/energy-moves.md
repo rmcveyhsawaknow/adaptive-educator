@@ -1,8 +1,8 @@
 # Review of Energy moves
 
 - Verdict: passed
-- Fingerprint: beb506a8f71ef429
-- Reviewed: 2026-12-29
+- Fingerprint: 0e1a8c7d2248ce2b
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -43,3 +43,6 @@
 - 2026-12-28: two industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.
 - 2026-12-29, [#993](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/993), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd): the hand bath answers a wrong amount and a wrong time ([#985](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/985)). The check has floors, and there are new open questions. It was played with four amounts and three times, and both labs, the lessons and the check in 3D and flat. No safety text changed. The OpenStax pages were replaced, and each new page was opened. Two right facts go beyond the pages that they name. That a larger difference lets heat flow faster was checked in [Newton's law of cooling](https://en.wikipedia.org/wiki/Newtons_law_of_cooling). That plants store the energy of sunlight was checked at the [Smithsonian](https://ssec.si.edu/stemvisions-blog/what-photosynthesis). Naming these pages can wait.
 - 2026-12-29, [#990](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/990), rechecked by a second agent of the Platform team, not the author: in the lab Inside an engine, “Let the engine run” is now a step of its own, before the throttle is set. Before, the lab could be finished with the engine standing still. The lab was played in code at all three levels: in order, with the throttle set first, and with the engine running early. The hint and the speed range were checked. Only this change was checked again, not the rest of the course. The reviewer did not run it in a browser. The author reports that the browser tests, which finish this lab with the keyboard in 3D and flat view, passed.
+- 2026-12-29, [#962](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/962), rechecked by the Quality team, not the author: the curve in the picture of the three carts now runs through its points. The picture was looked at, and the check was played in 3D and flat. Nothing else changed.
+- 2026-12-30, [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371), rechecked by the Quality team, not the author. In the lab `hand-bath`, the amount for the third try is checked by a close look, so a wrong amount gets an answer that fits. The lab was played again in 3D and in flat view.
+- 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. The goal of the lab `inside-an-engine` now names everything that the lab waits for: both close looks, the step, the running engine and its speed. The step that asked for a look from outside is gone, because the goal never named it. The engine has to be running at the end. A new test plays the lab with nothing but the goal. The lab was played again in 3D and in flat view.

@@ -1,33 +1,33 @@
 # Tennessee
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Tennessee. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Tennessee. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Tennessee Department of Education](https://www.tn.gov/education.html), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 13 + 47 of 76   | 13 + 47 of 76    |
-| Math           | 3-5    | 49 + 61 of 117  | 49 + 61 of 117   |
-| Math           | 6-8    | 61 + 61 of 129  | 61 + 61 of 129   |
-| Math           | 9-12   | 14 + 154 of 344 | 14 + 154 of 344  |
-| English        | K-2    | 23 + 70 of 286  | 23 + 70 of 286   |
-| English        | 3-5    | 27 + 120 of 260 | 27 + 120 of 260  |
-| English        | 6-8    | 41 + 97 of 233  | 41 + 97 of 233   |
-| English        | 9-12   | 3 + 37 of 135   | 7 + 43 of 135    |
-| Science        | K-2    | 0 + 7 of 55     | 0 + 7 of 55      |
+| Math           | K-2    | 18 + 53 of 76   | 18 + 53 of 76    |
+| Math           | 3-5    | 49 + 62 of 117  | 49 + 62 of 117   |
+| Math           | 6-8    | 63 + 59 of 129  | 63 + 59 of 129   |
+| Math           | 9-12   | 40 + 212 of 344 | 40 + 212 of 344  |
+| English        | K-2    | 27 + 108 of 286 | 27 + 108 of 286  |
+| English        | 3-5    | 36 + 157 of 260 | 36 + 157 of 260  |
+| English        | 6-8    | 42 + 100 of 233 | 42 + 100 of 233  |
+| English        | 9-12   | 12 + 63 of 135  | 12 + 63 of 135   |
+| Science        | K-2    | 3 + 17 of 55    | 3 + 17 of 55     |
 | Science        | 3-5    | 4 + 34 of 59    | 4 + 34 of 59     |
-| Science        | 6-8    | 7 + 38 of 62    | 8 + 39 of 62     |
-| Science        | 9-12   | 9 + 30 of 437   | 9 + 33 of 437    |
-| Social studies | K-2    | 5 + 15 of 84    | 5 + 15 of 84     |
-| Social studies | 3-5    | 0 + 20 of 126   | 0 + 20 of 126    |
-| Social studies | 6-8    | 0 + 24 of 202   | 0 + 24 of 202    |
-| Social studies | 9-12   | 1 + 24 of 618   | 1 + 24 of 618    |
+| Science        | 6-8    | 9 + 38 of 62    | 9 + 38 of 62     |
+| Science        | 9-12   | 19 + 69 of 437  | 19 + 69 of 437   |
+| Social studies | K-2    | 6 + 24 of 84    | 6 + 24 of 84     |
+| Social studies | 3-5    | 0 + 22 of 126   | 0 + 22 of 126    |
+| Social studies | 6-8    | 0 + 25 of 202   | 0 + 25 of 202    |
+| Social studies | 9-12   | 1 + 65 of 618   | 1 + 65 of 618    |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 27 of our courses with tests or program standards of Tennessee. What they found stands in the result of each course.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 42 of our courses with tests or program standards of Tennessee. What they found stands in the result of each course.
 
 ## Standards
 

@@ -60,6 +60,15 @@ const SCREENS: Record<string, [string, ((page: Page) => Promise<void>)?]> = {
   placement: ['#placement'],
   today: ['#plan'],
   courses: ['#course'],
+  'courses by industry': [
+    '#course',
+    async (page) => {
+      await page.getByRole('radio', { name: 'Industry' }).check()
+      await page.locator('.browse-group summary').first().click()
+    },
+  ],
+  labs: ['#labs', (page) => page.locator('.browse-group summary').first().click()],
+  'labs after a search': ['#labs', (page) => page.getByLabel('Search labs').fill('fraction')],
   course: [COURSE],
   'industry example': [`${COURSE}&example=${EXAMPLE.id}`],
   strengths: ['#strengths'],

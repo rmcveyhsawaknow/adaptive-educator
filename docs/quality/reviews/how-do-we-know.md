@@ -1,7 +1,7 @@
 # Review of How do we know?
 
 - Verdict: passed
-- Fingerprint: 0ec3ef2ef28fa0d7
+- Fingerprint: d94728e49f4f7b3b
 - Reviewed: 2026-12-29
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not a trades course. The safety sentences were [approved by Ryan](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1210#issuecomment-8189294003) with their [list](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1210#issuecomment-8189241722)
@@ -38,3 +38,5 @@ The [first review](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 
 ## Later changes
+
+- 2026-12-29: changed in [#1338](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1338) after the state evaluation ([#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340)): each sorting step of the lab names both choices, and the cards of the timeline and the old letter are read aloud. Every change was read, and the lab, also with late wrong moves, and the changed lesson were played again, by keyboard in flat view and in 3D. The safety sentences are unchanged.

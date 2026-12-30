@@ -6,7 +6,7 @@ it('reads the words on every card of every course in quotation marks when they a
   for (const { labs } of library.courses.values())
     for (const { materials } of labs.values())
       for (const { name, equipment } of materials) {
-        if (!['card', 'word-card'].includes(equipment)) continue
+        if (!['card', 'word-card', 'event-card'].includes(equipment)) continue
         const called = pieceName(name, equipment)
         expect(called).not.toMatch(/[.!?]$/)
         // One pair of marks, and only a few words before it

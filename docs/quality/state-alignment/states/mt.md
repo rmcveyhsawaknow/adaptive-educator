@@ -1,31 +1,31 @@
 # Montana
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Montana. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Montana. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Montana Office of Public Instruction](https://opi.mt.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 12 + 32 of 81   | 12 + 32 of 81    |
-| Math           | 3-5    | 31 + 82 of 118  | 31 + 82 of 118   |
-| Math           | 6-8    | 34 + 67 of 101  | 34 + 67 of 101   |
-| Math           | 9-12   | 5 + 40 of 145   | 5 + 40 of 145    |
-| English        | K-2    | 29 + 63 of 224  | 29 + 63 of 224   |
-| English        | 3-5    | 44 + 117 of 262 | 44 + 117 of 262  |
-| English        | 6-8    | 70 + 101 of 274 | 70 + 101 of 274  |
-| English        | 9-12   | 8 + 47 of 228   | 24 + 62 of 228   |
-| Science        | K-2    | 0 + 8 of 30     | 0 + 8 of 30      |
+| Math           | K-2    | 15 + 50 of 81   | 15 + 50 of 81    |
+| Math           | 3-5    | 31 + 83 of 118  | 31 + 83 of 118   |
+| Math           | 6-8    | 35 + 66 of 101  | 35 + 66 of 101   |
+| Math           | 9-12   | 13 + 70 of 145  | 13 + 70 of 145   |
+| English        | K-2    | 40 + 93 of 224  | 40 + 93 of 224   |
+| English        | 3-5    | 57 + 167 of 262 | 57 + 167 of 262  |
+| English        | 6-8    | 70 + 105 of 274 | 70 + 105 of 274  |
+| English        | 9-12   | 39 + 78 of 228  | 39 + 78 of 228   |
+| Science        | K-2    | 3 + 22 of 30    | 3 + 22 of 30     |
 | Science        | 3-5    | 11 + 31 of 42   | 11 + 31 of 42    |
-| Science        | 6-8    | 15 + 34 of 52   | 21 + 31 of 52    |
-| Science        | 9-12   | 7 + 33 of 61    | 7 + 34 of 61     |
-| Social studies | K-2    | 1 + 10 of 35    | 1 + 10 of 35     |
-| Social studies | 3-5    | 4 + 22 of 59    | 4 + 22 of 59     |
-| Social studies | 6-8    | 2 + 18 of 33    | 2 + 18 of 33     |
-| Social studies | 9-12   | 1 + 21 of 47    | 1 + 21 of 47     |
+| Science        | 6-8    | 21 + 31 of 52   | 21 + 31 of 52    |
+| Science        | 9-12   | 22 + 36 of 61   | 22 + 36 of 61    |
+| Social studies | K-2    | 7 + 13 of 35    | 7 + 13 of 35     |
+| Social studies | 3-5    | 4 + 27 of 59    | 4 + 27 of 59     |
+| Social studies | 6-8    | 4 + 24 of 33    | 4 + 24 of 33     |
+| Social studies | 9-12   | 5 + 30 of 47    | 5 + 30 of 47     |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Montana itself.
 

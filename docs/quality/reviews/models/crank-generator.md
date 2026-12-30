@@ -1,8 +1,8 @@
 # Review of the study model Hand-crank generator
 
 - Verdict: passed
-- Fingerprint: 52b29a5002ca7750
-- Reviewed: 2026-12-28
+- Fingerprint: 171b9580647f6740
+- Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the maker
 
 ## Points
@@ -42,4 +42,4 @@ Nothing had to be fixed first. These points can wait:
 
 ## Later changes
 
-None.
+- 2026-12-29, [#962](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/962), rechecked by the Quality team, not the author: The shapes did not change. Sources that may not be cited were replaced. Each new page was opened, and the quotes are on it. No other text changed. The lamp cites a page that speaks only of alternating current. A page that names the lamp too can wait.

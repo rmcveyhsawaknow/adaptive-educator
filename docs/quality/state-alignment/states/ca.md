@@ -1,33 +1,33 @@
 # California
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of California. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of California. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [California Department of Education](https://www.cde.ca.gov/), checked 2026-12-27.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 21 + 43 of 78   | 21 + 43 of 78    |
-| Math           | 3-5    | 61 + 52 of 115  | 61 + 52 of 115   |
-| Math           | 6-8    | 73 + 53 of 126  | 73 + 53 of 126   |
-| Math           | 9-12   | 23 + 75 of 239  | 23 + 75 of 239   |
-| English        | K-2    | 29 + 62 of 241  | 29 + 62 of 241   |
-| English        | 3-5    | 42 + 119 of 269 | 42 + 119 of 269  |
-| English        | 6-8    | 79 + 92 of 279  | 79 + 92 of 279   |
-| English        | 9-12   | 11 + 45 of 235  | 33 + 57 of 235   |
-| Science        | K-2    | 0 + 9 of 33     | 0 + 9 of 33      |
+| Math           | K-2    | 25 + 51 of 78   | 25 + 51 of 78    |
+| Math           | 3-5    | 61 + 53 of 115  | 61 + 53 of 115   |
+| Math           | 6-8    | 77 + 49 of 126  | 77 + 49 of 126   |
+| Math           | 9-12   | 52 + 107 of 239 | 52 + 107 of 239  |
+| English        | K-2    | 42 + 90 of 241  | 42 + 90 of 241   |
+| English        | 3-5    | 54 + 170 of 269 | 54 + 170 of 269  |
+| English        | 6-8    | 79 + 98 of 279  | 79 + 98 of 279   |
+| English        | 9-12   | 50 + 69 of 235  | 50 + 69 of 235   |
+| Science        | K-2    | 7 + 19 of 33    | 7 + 19 of 33     |
 | Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
-| Science        | 6-8    | 21 + 34 of 59   | 28 + 31 of 59    |
-| Science        | 9-12   | 10 + 38 of 71   | 10 + 39 of 71    |
-| Social studies | K-2    | 4 + 9 of 40     | 4 + 9 of 40      |
-| Social studies | 3-5    | 2 + 17 of 94    | 2 + 17 of 94     |
-| Social studies | 6-8    | 0 + 23 of 179   | 0 + 23 of 179    |
-| Social studies | 9-12   | 0 + 13 of 176   | 0 + 13 of 176    |
+| Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
+| Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
+| Social studies | K-2    | 4 + 11 of 40    | 4 + 11 of 40     |
+| Social studies | 3-5    | 2 + 25 of 94    | 2 + 25 of 94     |
+| Social studies | 6-8    | 0 + 28 of 179   | 0 + 28 of 179    |
+| Social studies | 9-12   | 0 + 27 of 176   | 0 + 27 of 176    |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 29 of our courses with tests or program standards of California. What they found stands in the result of each course.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 42 of our courses with tests or program standards of California. What they found stands in the result of each course.
 
 ## Standards
 

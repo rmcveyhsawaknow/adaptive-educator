@@ -1,33 +1,33 @@
 # Missouri
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Missouri. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Missouri. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Missouri Department of Elementary and Secondary Education](https://dese.mo.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 9 + 54 of 96    | 9 + 54 of 96     |
-| Math           | 3-5    | 17 + 90 of 136  | 17 + 90 of 136   |
-| Math           | 6-8    | 22 + 126 of 193 | 22 + 126 of 193  |
-| Math           | 9-12   | 8 + 74 of 142   | 8 + 74 of 142    |
-| English        | K-2    | 6 + 31 of 404   | 6 + 31 of 404    |
-| English        | 3-5    | 16 + 122 of 430 | 16 + 122 of 430  |
-| English        | 6-8    | 19 + 66 of 123  | 19 + 66 of 123   |
-| English        | 9-12   | 0 + 28 of 76    | 0 + 36 of 76     |
-| Science        | K-2    | 0 + 8 of 38     | 0 + 8 of 38      |
-| Science        | 3-5    | 14 + 30 of 51   | 14 + 30 of 51    |
-| Science        | 6-8    | 14 + 35 of 54   | 18 + 35 of 54    |
-| Science        | 9-12   | 4 + 39 of 71    | 4 + 40 of 71     |
-| Social studies | K-2    | 6 + 14 of 98    | 6 + 14 of 98     |
-| Social studies | 3-5    | 4 + 26 of 158   | 4 + 26 of 158    |
-| Social studies | 6-8    | 5 + 33 of 176   | 5 + 33 of 176    |
-| Social studies | 9-12   | 2 + 25 of 213   | 2 + 25 of 213    |
+| Math           | K-2    | 11 + 65 of 96   | 11 + 65 of 96    |
+| Math           | 3-5    | 17 + 91 of 136  | 17 + 91 of 136   |
+| Math           | 6-8    | 23 + 125 of 193 | 23 + 125 of 193  |
+| Math           | 9-12   | 13 + 112 of 142 | 13 + 112 of 142  |
+| English        | K-2    | 15 + 74 of 404  | 15 + 74 of 404   |
+| English        | 3-5    | 23 + 154 of 430 | 23 + 154 of 430  |
+| English        | 6-8    | 19 + 68 of 123  | 19 + 68 of 123   |
+| English        | 9-12   | 4 + 46 of 76    | 4 + 46 of 76     |
+| Science        | K-2    | 3 + 19 of 38    | 3 + 19 of 38     |
+| Science        | 3-5    | 14 + 31 of 51   | 14 + 31 of 51    |
+| Science        | 6-8    | 19 + 34 of 54   | 19 + 34 of 54    |
+| Science        | 9-12   | 19 + 46 of 71   | 19 + 46 of 71    |
+| Social studies | K-2    | 9 + 28 of 98    | 9 + 28 of 98     |
+| Social studies | 3-5    | 4 + 55 of 158   | 4 + 55 of 158    |
+| Social studies | 6-8    | 7 + 48 of 176   | 7 + 48 of 176    |
+| Social studies | 9-12   | 5 + 48 of 213   | 5 + 48 of 213    |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 3 of our courses with tests or program standards of Missouri. What they found stands in the result of each course.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Missouri. What they found stands in the result of each course.
 
 ## Standards
 

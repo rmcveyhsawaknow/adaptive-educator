@@ -1,32 +1,32 @@
 # Utah
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Utah. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Utah. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Utah State Board of Education](https://schools.utah.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today          | With all courses |
-| -------------- | ------ | -------------- | ---------------- |
-| Math           | K-2    | 20 + 47 of 108 | 20 + 47 of 108   |
-| Math           | 3-5    | 58 + 63 of 155 | 58 + 63 of 155   |
-| Math           | 6-8    | 70 + 58 of 157 | 70 + 58 of 157   |
-| Math           | 9-12   | 28 + 88 of 259 | 28 + 88 of 259   |
-| English        | K-2    | 2 + 30 of 139  | 2 + 30 of 139    |
-| English        | 3-5    | 4 + 70 of 137  | 4 + 70 of 137    |
-| English        | 6-8    | 4 + 57 of 88   | 4 + 57 of 88     |
-| English        | 9-12   | 0 + 37 of 92   | 0 + 44 of 92     |
-| Science        | K-2    | 0 + 6 of 32    | 0 + 6 of 32      |
-| Science        | 3-5    | 10 + 29 of 40  | 10 + 29 of 40    |
-| Science        | 6-8    | 12 + 38 of 89  | 17 + 36 of 89    |
-| Science        | 9-12   | 8 + 22 of 217  | 8 + 22 of 217    |
-| Social studies | K-2    | 5 + 14 of 53   | 5 + 14 of 53     |
-| Social studies | 3-5    | 1 + 35 of 77   | 1 + 35 of 77     |
-| Social studies | 6-8    | 0 + 7 of 21    | 0 + 7 of 21      |
+| Subject        | Grades | Today           | With all courses |
+| -------------- | ------ | --------------- | ---------------- |
+| Math           | K-2    | 24 + 55 of 108  | 24 + 55 of 108   |
+| Math           | 3-5    | 58 + 64 of 155  | 58 + 64 of 155   |
+| Math           | 6-8    | 73 + 55 of 157  | 73 + 55 of 157   |
+| Math           | 9-12   | 53 + 126 of 259 | 53 + 126 of 259  |
+| English        | K-2    | 4 + 45 of 139   | 4 + 45 of 139    |
+| English        | 3-5    | 7 + 88 of 137   | 7 + 88 of 137    |
+| English        | 6-8    | 4 + 59 of 88    | 4 + 59 of 88     |
+| English        | 9-12   | 1 + 52 of 92    | 1 + 52 of 92     |
+| Science        | K-2    | 4 + 22 of 32    | 4 + 22 of 32     |
+| Science        | 3-5    | 10 + 29 of 40   | 10 + 29 of 40    |
+| Science        | 6-8    | 19 + 34 of 89   | 19 + 34 of 89    |
+| Science        | 9-12   | 15 + 49 of 217  | 15 + 49 of 217   |
+| Social studies | K-2    | 7 + 28 of 53    | 7 + 28 of 53     |
+| Social studies | 3-5    | 1 + 46 of 77    | 1 + 46 of 77     |
+| Social studies | 6-8    | 0 + 9 of 21     | 0 + 9 of 21      |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 8 of our courses with tests or program standards of Utah. What they found stands in the result of each course.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 12 of our courses with tests or program standards of Utah. What they found stands in the result of each course.
 
 ## Standards
 

@@ -1,11 +1,12 @@
-import type { CourseCard } from '../../schema/content-index.ts'
+import type { ContentIndex, CourseCard } from '../../schema/content-index.ts'
 import { el, icon, note, type IconName } from '../../ui'
 import { NotFoundError } from '../content.ts'
 import { hrefTo, type Route } from '../router.ts'
-import type { Screen, ShowScreen } from '../screen.ts'
+import type { AppContext, Screen, ShowScreen } from '../screen.ts'
 import { industriesOf } from '../example/industries.ts'
 import { Narrator } from '../narrator.ts'
 import { findSpeaker } from '../speech.ts'
+import { createBrowser, createMemory, loadPlaces } from './browse/view.ts'
 import { routeOf } from './fields/load.ts'
 import { markdown } from '../text/markdown.ts'
 import { GRADE_BANDS } from './grade-bands.ts'
@@ -49,9 +50,11 @@ const row = (route: Route, name: IconName, title: string, detail: string) =>
   )
 
 /** One course, or the list of them. Nothing is locked (docs/design/flows.md, 7). */
-export const course: ShowScreen<{ name: 'course'; course?: string }> = async ({ content }, route) => {
-  const { courses, subjects } = await content.index()
-  if (!route.course) return list(courses, new Map(subjects.map(({ id, title }) => [id, title])))
+export const course: ShowScreen<{ name: 'course'; course?: string }> = async (context, route) => {
+  const { content } = context
+  const index = await content.index()
+  if (!route.course) return list(context, index)
+  const { courses } = index
   const card = courses.find(({ id }) => id === route.course)
   if (!card) throw new NotFoundError(route.course)
   const { people = [], examples = [] } = card
@@ -124,31 +127,28 @@ export const course: ShowScreen<{ name: 'course'; course?: string }> = async ({ 
   }
 }
 
-function list(courses: readonly CourseCard[], subjects: ReadonlyMap<string, string>): Screen {
-  const groups = [...new Set(courses.map(({ subject }) => subject))].map((subject) => ({
-    title: subjects.get(subject) ?? subject,
-    group: courses.filter((card) => card.subject === subject),
-  }))
+const memory = createMemory()
+
+async function list({ content, learner }: AppContext, index: ContentIndex): Promise<Screen> {
   return {
     title: 'Courses',
-    content:
-      courses.length === 0
-        ? [el('p', {}, 'The first courses are being written. Come back soon.')]
-        : groups.flatMap(({ title, group }) => [
-            el('h2', {}, title),
-            el(
-              'ul',
-              { class: 'link-list' },
-              ...group.map(({ id, title, gradeBand, status }) =>
-                row(
-                  { name: 'course', course: id },
-                  'book',
-                  title,
-                  `${GRADE_BANDS[gradeBand]}${status === 'draft' ? '. Draft' : ''}`,
-                ),
-              ),
-            ),
-          ]),
+    content: index.courses.length
+      ? createBrowser({
+          index,
+          list: await loadPlaces(content),
+          noun: ['course', 'courses'],
+          rowsOf: ({ id, title, gradeBand, status, activities }) => [
+            {
+              route: { name: 'course', course: id },
+              icon: 'book',
+              title,
+              detail: `${GRADE_BANDS[gradeBand]}${status === 'draft' ? '. Draft' : ''}`,
+              more: activities.map((activity) => activity.title).join(' '),
+            },
+          ],
+          shown: memory(learner),
+        })
+      : [el('p', {}, 'The first courses are being written. Come back soon.')],
     tab: 'courses',
   }
 }
