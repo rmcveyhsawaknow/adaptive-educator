@@ -159,7 +159,8 @@ export default build<'build'>({
       draw(p) {
         p.box(26, 1, 10, C.steel, 0, 8, -3)
           .box(20, 7.6, 8, C.denim, 0, 0.4, -3)
-          .box(26, 1.6, 0.8, C.iron, 0, 9, -6.6).box(14, 0.8, 3, C.pine, -4, 9, 0)
+          .box(26, 1.6, 0.8, C.iron, 0, 9, -6.6)
+          .box(14, 0.8, 3, C.pine, -4, 9, 0)
       },
       moves: (add) =>
         add(
@@ -331,7 +332,10 @@ export default build<'build'>({
       moves: (add) =>
         add(
           (p) => p.post(3.4, 0.9, C.brass),
-          (part, t) => part.position.set(0, 0.3 - t * 0.16, -0.03),
+          (part, t) => {
+            part.position.set(0, 0.3 - t * 0.16, -0.03)
+            part.scale.setScalar(Math.max(0.001, Math.min(1, t * 4)))
+          },
         ),
     },
   },

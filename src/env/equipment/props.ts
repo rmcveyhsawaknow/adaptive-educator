@@ -156,7 +156,7 @@ export const PROPS = {
     places: {
       'place-inspector': [
         'inspector',
-        'An inspector with a yellow helmet, beside a board with two boxes to tick.',
+        'An inspector with a yellow helmet, beside a board with two boxes. A box is ticked after each inspection.',
       ],
       'place-permit': ['permit desk', 'A desk with a stack of forms and a large rubber stamp.'],
       'place-saw': ['saw', 'A table with a round saw. A board lies on it.'],
@@ -237,7 +237,8 @@ const FLAT = [
   'form',
 ]
 const whereIn = (id: string) => (FLAT.includes(id.slice('place-'.length)) ? undefined : 'at')
-const BROUGHT = ['card', 'word-card', 'letter', ...THINGS.map(([id]) => id)]
+export const PROP_THINGS: readonly string[] = THINGS.map(([id]) => id)
+const BROUGHT = ['card', 'word-card', 'letter', ...PROP_THINGS]
 
 export const PROP_TABLE: Catalog = {
   ...Object.fromEntries(

@@ -8,24 +8,24 @@
   "skills": ["engineering.core.requirements", "engineering.core.estimates"],
   "difficulty": 2.9,
   "sources": ["nasa-req"],
-  "goal": "A village asks for “a good, safe bridge” over a stream, so that children can walk to school. The village and its numbers are made up. Do parts 1 to 4 in order.\n\n1. *Sort.* Put each sentence on the chart “Ready to test”, “Too vague” or “Tells how, not what”.\n2. *Load and strength.* At most 40 people stand on the bridge, 80 kg each. Take 10 N for each kilogram. Set the total load on the load line, in kN. The village asks for a safety factor of 4. Set the strength that the bridge needs on the strength line.\n3. *Musts.* The bridge must have the strength that you found. It must stay open when the water is 1.5 m above normal. Each design card gives the load that breaks it and the flood height that it can stand. Put the card on “Meets every must” or “Fails a must”.\n4. *Wishes.* Compare only the designs that meet every must. A low price has the weight 3, and quick building the weight 1. Points for price and speed: A 2 and 5, B 5 and 5, C 4 and 4, D 4 and 2. Set the total of each design that is left on the score line, one after the other in the order of the alphabet, and check your work each time. Finally, put the “Build” card of the design with the highest total among them on “Our choice”.",
+  "goal": "A village asks for “a good, safe bridge” over a stream, so that children can walk to school. The village and its numbers are made up. Do parts 1 to 4 in order.\n\n1. *Sort.* Bring each sentence to the checklist, “Ready to test”, to the question mark, “Too vague”, or to the toolbox, “Tells how, not what”.\n2. *Load and strength.* At most 40 people stand on the bridge, 80 kg each. Take 10 N for each kilogram. Set the total load on the load line, in kN. The village asks for a safety factor of 4. Set the strength that the bridge needs on the strength line.\n3. *Musts.* The bridge must have the strength that you found. It must stay open when the water is 1.5 m above normal. Four small models show the designs. Each plate gives the load that breaks the bridge and the flood height that it can stand. Bring each model to the stream with the whole bridge, “Meets every must”, or to the stream with the broken one, “Fails a must”.\n4. *Wishes.* Compare only the designs that meet every must. A low price has the weight 3, and quick building the weight 1. Points for price and speed: A 2 and 5, B 5 and 5, C 4 and 4, D 4 and 2. Set the total of each design that is left on the score line, one after the other in the order of the alphabet, and check your work each time. Finally, bring the “Build” model of the design with the highest total among them to the school, “Our choice”.",
   "materials": [
     {
       "id": "ready",
-      "name": "Chart “Ready to test”",
-      "equipment": "chart",
+      "name": "Checklist “Ready to test”",
+      "equipment": "scene-checklist",
       "only": true
     },
     {
       "id": "vague",
-      "name": "Chart “Too vague”",
-      "equipment": "chart",
+      "name": "Question mark “Too vague”",
+      "equipment": "scene-question",
       "only": true
     },
     {
       "id": "how",
-      "name": "Chart “Tells how, not what”",
-      "equipment": "chart",
+      "name": "Toolbox “Tells how, not what”",
+      "equipment": "scene-toolbox",
       "only": true
     },
     {
@@ -84,35 +84,38 @@
     },
     {
       "id": "pass",
-      "name": "Chart “Meets every must”",
-      "equipment": "chart",
+      "name": "Stream “Meets every must”",
+      "equipment": "place-stream",
       "only": true
     },
     {
       "id": "fail",
-      "name": "Chart “Fails a must”",
-      "equipment": "chart",
-      "only": true
+      "name": "Stream “Fails a must”",
+      "equipment": "place-stream",
+      "only": true,
+      "values": {
+        "broken": 1
+      }
     },
     {
       "id": "d-a",
-      "name": "Card “Design A: 150 kN, flood 2.0 m”",
-      "equipment": "card"
+      "name": "Model “Design A: 150 kN, flood 2.0 m”",
+      "equipment": "thing-beam-bridge"
     },
     {
       "id": "d-b",
-      "name": "Card “Design B: 110 kN, flood 2.2 m”",
-      "equipment": "card"
+      "name": "Model “Design B: 110 kN, flood 2.2 m”",
+      "equipment": "thing-rope-bridge"
     },
     {
       "id": "d-c",
-      "name": "Card “Design C: 200 kN, flood 1.2 m”",
-      "equipment": "card"
+      "name": "Model “Design C: 200 kN, flood 1.2 m”",
+      "equipment": "thing-arch-bridge"
     },
     {
       "id": "d-d",
-      "name": "Card “Design D: 160 kN, flood 1.8 m”",
-      "equipment": "card"
+      "name": "Model “Design D: 160 kN, flood 1.8 m”",
+      "equipment": "thing-truss-bridge"
     },
     {
       "id": "score-line",
@@ -128,29 +131,29 @@
     },
     {
       "id": "choice",
-      "name": "Chart “Our choice”",
-      "equipment": "chart",
+      "name": "School “Our choice”",
+      "equipment": "scene-school",
       "only": true
     },
     {
       "id": "build-a",
-      "name": "Card “Build A”",
-      "equipment": "card"
+      "name": "Model “Build A”",
+      "equipment": "thing-beam-bridge"
     },
     {
       "id": "build-b",
-      "name": "Card “Build B”",
-      "equipment": "card"
+      "name": "Model “Build B”",
+      "equipment": "thing-rope-bridge"
     },
     {
       "id": "build-c",
-      "name": "Card “Build C”",
-      "equipment": "card"
+      "name": "Model “Build C”",
+      "equipment": "thing-arch-bridge"
     },
     {
       "id": "build-d",
-      "name": "Card “Build D”",
-      "equipment": "card"
+      "name": "Model “Build D”",
+      "equipment": "thing-truss-bridge"
     }
   ],
   "stages": [
@@ -161,7 +164,7 @@
       "steps": [
         {
           "id": "sort-people",
-          "instruction": "Put the card “It shall carry 40 people of 80 kg each” on the chart where it belongs.",
+          "instruction": "Bring the card “It shall carry 40 people of 80 kg each” to the checklist, the question mark or the toolbox.",
           "action": "place",
           "target": "r-people",
           "to": "ready",
@@ -175,7 +178,7 @@
         },
         {
           "id": "sort-easy",
-          "instruction": "Put the card “It shall be easy to use” on the chart where it belongs.",
+          "instruction": "Bring the card “It shall be easy to use” to the checklist, the question mark or the toolbox.",
           "action": "place",
           "target": "r-easy",
           "to": "vague",
@@ -189,7 +192,7 @@
         },
         {
           "id": "sort-bamboo",
-          "instruction": "Put the card “It shall be made of bamboo” on the chart where it belongs.",
+          "instruction": "Bring the card “It shall be made of bamboo” to the checklist, the question mark or the toolbox.",
           "action": "place",
           "target": "r-bamboo",
           "to": "how",
@@ -203,7 +206,7 @@
         },
         {
           "id": "sort-flood",
-          "instruction": "Put the card “It shall stay open with water 1.5 m above normal” on the chart where it belongs.",
+          "instruction": "Bring the card “It shall stay open with water 1.5 m above normal” to the checklist, the question mark or the toolbox.",
           "action": "place",
           "target": "r-flood",
           "to": "ready",
@@ -217,7 +220,7 @@
         },
         {
           "id": "sort-cable",
-          "instruction": "Put the card “It shall hang on steel cables” on the chart where it belongs.",
+          "instruction": "Bring the card “It shall hang on steel cables” to the checklist, the question mark or the toolbox.",
           "action": "place",
           "target": "r-cable",
           "to": "how",
@@ -231,7 +234,7 @@
         },
         {
           "id": "sort-safe",
-          "instruction": "Put the card “It shall be safe enough” on the chart where it belongs.",
+          "instruction": "Bring the card “It shall be safe enough” to the checklist, the question mark or the toolbox.",
           "action": "place",
           "target": "r-safe",
           "to": "vague",
@@ -285,7 +288,7 @@
       "steps": [
         {
           "id": "must-a",
-          "instruction": "Put the card of design A on “Meets every must” or “Fails a must”.",
+          "instruction": "Bring the model of design A to “Meets every must” or “Fails a must”.",
           "action": "place",
           "target": "d-a",
           "to": "pass",
@@ -299,7 +302,7 @@
         },
         {
           "id": "must-b",
-          "instruction": "Put the card of design B on “Meets every must” or “Fails a must”.",
+          "instruction": "Bring the model of design B to “Meets every must” or “Fails a must”.",
           "action": "place",
           "target": "d-b",
           "to": "fail",
@@ -313,7 +316,7 @@
         },
         {
           "id": "must-c",
-          "instruction": "Put the card of design C on “Meets every must” or “Fails a must”.",
+          "instruction": "Bring the model of design C to “Meets every must” or “Fails a must”.",
           "action": "place",
           "target": "d-c",
           "to": "fail",
@@ -327,7 +330,7 @@
         },
         {
           "id": "must-d",
-          "instruction": "Put the card of design D on “Meets every must” or “Fails a must”.",
+          "instruction": "Bring the model of design D to “Meets every must” or “Fails a must”.",
           "action": "place",
           "target": "d-d",
           "to": "pass",
@@ -374,7 +377,7 @@
         },
         {
           "id": "choose",
-          "instruction": "Put the card of the design with the highest total on “Our choice”. Only designs that meet every must count.",
+          "instruction": "Bring the “Build” model of the design with the highest total to the school, “Our choice”. Only designs that meet every must count.",
           "action": "place",
           "target": "build-d",
           "to": "choice",

@@ -101,7 +101,7 @@ const BASE = { width: 0.43, depth: 0.31, height: 0.014 }
 const SCENE = 0.77
 /** The middle of the scene, and of what is brought to it. */
 const BACK = -0.093
-const FRONT = 0.072
+const FRONT = 0.055
 
 /** Box “Pumps, 60 pounds each” says what stands in the quotation marks, because the box can be seen. */
 function wordsFor(world: World, id: string): string {

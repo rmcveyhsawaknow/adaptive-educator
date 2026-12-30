@@ -1,3 +1,4 @@
+import { PROP_THINGS } from './props'
 import { TOYS } from './toys'
 import type { Catalog, Equipment } from './outfit'
 
@@ -142,6 +143,7 @@ const FOR_SCENES = [
   'letter',
   'word-card',
   ...Object.keys({ ...PLANTS, ...ON_MAPS, ...OBJECTS, ...TOYS }),
+  ...PROP_THINGS,
 ]
 /** On these, things stand. At the others, or with the person who is there. */
 const FLAT = ['world-quarter', 'scene-stair', 'scene-stage']
