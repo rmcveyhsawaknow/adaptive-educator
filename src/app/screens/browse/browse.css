@@ -1,0 +1,87 @@
+.browse-controls,
+.browse-groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+.browse-controls[hidden] {
+  display: none;
+}
+.browse-groups {
+  gap: var(--gap-small);
+}
+.browse-groups > h2:not(:first-child) {
+  margin-block-start: var(--gap);
+}
+/* Short words in a row, so that the list starts high on a phone. */
+.browse-controls .tile {
+  min-height: var(--target);
+  padding-block: 0.3em;
+}
+.browse-group {
+  border: 2px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.browse-group > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  min-height: var(--target);
+  padding: var(--gap-small) var(--gap);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.browse-group > summary::after {
+  flex: none;
+  width: 0.55em;
+  height: 0.55em;
+  margin-inline: auto 0.2em;
+  border: solid currentcolor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  content: '';
+}
+.browse-group[open] > summary::after {
+  rotate: 225deg;
+}
+.browse-group > summary::-webkit-details-marker {
+  display: none;
+}
+.browse-group > summary:hover {
+  background: var(--sunken);
+}
+.browse-group > summary > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.browse-body {
+  display: grid;
+  gap: var(--gap-small);
+  padding: var(--gap-small) var(--gap) var(--gap);
+}
+.browse-body .link-list {
+  margin: 0;
+}
+.link-list .row-mark {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.3em;
+  margin-inline-start: auto;
+  font-size: var(--text-small);
+}
+.lab-steps {
+  display: grid;
+  gap: var(--gap-small);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lab-more {
+  display: grid;
+  gap: var(--gap);
+}
+.lab-more:empty {
+  display: none;
+}

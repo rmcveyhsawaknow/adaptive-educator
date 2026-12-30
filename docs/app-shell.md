@@ -15,6 +15,7 @@ The shell (`src/app/shell.ts`) opens the store, follows the address, and draws t
 | `#course=<id>`                                          | One course                               |
 | `#course=<id>&lesson=<id>`, also `lab` and `assessment` | One activity                             |
 | `#course=<id>&example=<id>` | An industry example of the course |
+| `#labs` | All labs, with suggestions. `&from=labs` on a lab or lesson makes the way back lead here |
 | `#strengths`                                            | Strengths                                |
 | `#pathway`, `#pathway=<id>`                             | Pathways                                 |
 | `#fields`, `#fields=<field>`, `#fields=industry.<industry>` | Fields and industries, or one of them. The view is never in the address |
@@ -65,6 +66,12 @@ Return `studies`, the place that events get, to show the words about the [study 
 Learners up to grade 5 see names and things to try. Their grown-ups open the same page with progress from "For grown-ups" (`#fields=grown.ups`, and `grown.` before the id of a field or industry). Nothing links to the page while no course or path belongs to a field.
 
 The view "Need" reads [the need model](adaptive/need.md) and has two more switches: US or World, and Now, 10 years or Later. `need-words.ts` puts every number in words, and a tile without a number says "No figure". `need.ts` draws "Is it needed?" on the page of a field or industry. Build every number there with `figure()`, which adds its years, its kind and its sources, so that none can stand alone. `age.ts` works out "My working years" by [the rules for age](privacy.md#age-and-working-years). `fit.ts` shows "Fits you" from [the engine](adaptive/fit.md): a star on the tiles, one line over the map with the reasons one tap away, and a card on the page of the field. Below grade 6 only grown-ups see it, and nothing ever says that a field does not fit. `choose.ts` is "Learn toward this": it shows what [`chooseField`](adaptive/fit.md#what-the-learner-decides) would change, and saves it only after a yes. Only the learner chooses, so the page for grown-ups has no button. Nothing about need is shown to learners up to grade 5. "Print or save as PDF" opens all sources and writes their addresses out.
+
+## Courses and labs
+
+`src/app/screens/browse/` sorts the courses, and the labs in them, for `#course` and `#labs`. `groups.ts` has the rules without a page. By interest, a course stands in the fields of study that list it. By industry, it stands where its `people` and `examples` are, or else in the first two industries of its fields. `view.ts` draws the switches, the search and the groups, and makes the links of a group only when it opens. What was chosen lasts as long as the visit, for each learner. What is typed in the search is never saved, recorded or put in an address.
+
+The end of every lab and the Labs page show steps from [the engine](adaptive/labs.md) through `src/app/screens/labs/`. The result never waits for them.
 
 ## Content
 

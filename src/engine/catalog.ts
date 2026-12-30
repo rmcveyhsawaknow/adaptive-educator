@@ -17,6 +17,8 @@ export interface CatalogCourse {
   trade: boolean
   /** Left out when it is the same as for the subject. */
   interests?: InterestProfile
+  /** Ids of the fields of study that list it. */
+  fields?: readonly string[]
   /** In the order of the course. */
   activities: readonly CatalogActivity[]
 }

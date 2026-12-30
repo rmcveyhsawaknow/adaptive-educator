@@ -10,6 +10,7 @@ const ADDRESSES = {
   '#placement': 'Find your start',
   '#plan': 'Today',
   '#course': 'Courses',
+  '#labs': 'Labs',
   '#strengths': 'Strengths',
   '#pathway': 'Paths',
   '#settings': 'Settings',
