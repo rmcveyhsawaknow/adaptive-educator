@@ -291,12 +291,16 @@ describe('coverage of a state', () => {
     missing: ['c'],
     courses: ['fractions'],
   })
+  // Only one course is needed. With all of them, each check takes seconds and more with every course.
+  const content = new Map(
+    [...readContentFolder('content')].filter(
+      ([path]) => !path.startsWith('courses/') || path.startsWith('courses/fractions/'),
+    ),
+  )
   const courseText = (status: string) =>
-    readContentFolder('content')
-      .get('courses/fractions/course.json')!
-      .replace(/"status": "\w+"/, `"status": "${status}"`)
+    content.get('courses/fractions/course.json')!.replace(/"status": "\w+"/, `"status": "${status}"`)
   const problemsOf = (over: object, status = 'published', state = true) => {
-    const files = readContentFolder('content')
+    const files = new Map(content)
     files.set('courses/fractions/course.json', courseText(status))
     if (!state) files.delete('standards/states/tx.json')
     const file = { id: 'tx', compared: '2026-12-28', subjects: { math: [{ ...entry(), ...over }] } }
@@ -306,7 +310,6 @@ describe('coverage of a state', () => {
       .map(({ path, message }) => `${path}: ${message}`)
   }
 
-  // Each of these reads all of content/, so they are two tests: a slow machine needs seconds for one.
   it('passes with counts that fit', () => {
     expect(problemsOf({})).toEqual([])
   })
@@ -329,11 +332,13 @@ describe('coverage of a state', () => {
   })
 
   it('refuses a code that counts in two entries, and a file with nothing in it', () => {
-    const files = readContentFolder('content')
+    const files = new Map(content)
     files.set('courses/fractions/course.json', courseText('published'))
     const messages = (subjects: object) => {
       files.set(COVERAGE, JSON.stringify({ id: 'tx', compared: '2026-12-28', subjects }))
-      return validateContent(files).problems.map(({ message }) => message)
+      return validateContent(files)
+        .problems.filter((problem) => problem.file === COVERAGE)
+        .map(({ message }) => message)
     }
     expect(messages({ math: [entry(), { ...entry(), grades: [4, 5], covered: ['x'], part: [] }] })).toEqual(
       ['"c" already counts for other grades'],
