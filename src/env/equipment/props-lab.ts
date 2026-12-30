@@ -76,6 +76,17 @@ export default build<'lab'>({
         .post([0.05, 0.25], 1.1, C.terracotta, 0, 6.9, 1.4, FACING)
         .ball(0.2, C.iron, -0.4, 7.7, 1)
         .ball(0.2, C.iron, 0.4, 7.7, 1),
+    'thing-high-swing': (p) => {
+      for (const z of [-2, 2]) p.rope(0.3, C.denim, [-3.4, 0, z], [-1, 8.6, 0], [1.4, 0, z])
+      // The seat is far out to the right.
+      for (const z of [-0.7, 0.7]) p.rope(0.12, C.steel, [-1, 8.4, z], [4.8, 6.6, z])
+      p.box(1.4, 0.4, 1.8, C.coral, 5, 6.2, 0, { turn: [0, 0, 1.2] }).rope(
+        0.35,
+        C.denim,
+        [-1, 8.6, -1.2],
+        [-1, 8.6, 1.2],
+      )
+    },
     'thing-ladder': (p) => {
       for (const x of [-1.6, 1.6]) p.rope(0.3, C.oak, [x, 0, 1.6], [x, 9, -1.4])
       for (let i = 0; i < 6; i++) p.box(3.2, 0.3, 0.4, C.oak, 0, 1.2 + i * 1.35, 1.2 - i * 0.45)

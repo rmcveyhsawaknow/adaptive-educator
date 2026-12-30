@@ -256,7 +256,7 @@ When a card is about a thing that can be seen, use a small model in its place. I
 | `place-ladder`        | A ladder at a brick wall, with a person on it                                                        |
 | `place-candles`       | A candle with a thin wick, a candle with a thick wick, and a ruler between them                      |
 | `place-fog`           | Hills behind thick fog                                                                               |
-| `place-road`          | A road through the woods. A deer stands beside it                                                    |
+| `place-forest-road`   | A road through the woods. A deer stands beside it                                                    |
 | `place-taxi`          | A street with houses, and a yellow taxi                                                              |
 | `place-hall`          | A hall with a stage and rows of red seats. Each row has more seats than the one before               |
 | `place-chimney`       | A factory with smoke above its high chimney, next to a village                                       |
@@ -344,6 +344,7 @@ When a card is about a thing that can be seen, use a small model in its place. I
 | `thing-bowl`          | A bowl of soup with steam above it                                              |
 | `thing-panes`         | Four panes of glass in a row, with a beam of light in front of the first one    |
 | `thing-snowman`       | A snowman with an orange nose                                                   |
+| `thing-high-swing`    | A swing. Its seat is far out to the side, high above the ground                 |
 | `thing-ladder`        | A wooden ladder                                                                 |
 | `thing-fence`         | A fence with wire between wooden posts                                          |
 | `thing-door`          | A wooden door in a wall. It is shut                                             |
@@ -352,7 +353,7 @@ When a card is about a thing that can be seen, use a small model in its place. I
 | `thing-green-bridge`  | A wide bridge with grass and trees on it, over a road                           |
 | `thing-newspaper`     | A folded newspaper                                                              |
 | `thing-mill`          | A brick mill with a water wheel at a river                                      |
-| `thing-truck`         | A truck with a long blue box                                                    |
+| `thing-night-truck`   | A truck with a long blue box                                                    |
 | `thing-bread`         | Three loaves of bread on a board                                                |
 | `thing-dike`          | A high green bank between the sea and a small house                             |
 | `thing-beacon`        | A white tower with a light, on rocks in the sea                                 |

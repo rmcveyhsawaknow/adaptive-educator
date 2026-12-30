@@ -84,7 +84,7 @@ export default build<'street'>({
       for (let i = 0; i < 6; i++) p.box(4.6, 0.3, 1.4, C.oak, 4.1, 2.3, 0.8, { turn: [0, 0, i * 0.52] })
       p.box(14, 0.2, 2.2, WATER, 0, 0, 2.4)
     },
-    'thing-truck': (p) =>
+    'thing-night-truck': (p) =>
       wheels(
         p
           .box(9, 5, 3.4, C.denim, 1.6, 1)
@@ -138,7 +138,7 @@ export default build<'street'>({
     },
   },
   places: {
-    'place-road': {
+    'place-forest-road': {
       ground: C.leaf,
       draw(p) {
         p.box(55, 0.15, 7, C.slate, 0, 0, -1)
