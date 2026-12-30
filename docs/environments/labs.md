@@ -147,6 +147,8 @@ A lab with only cards and charts gives the learner little to do and to see, so g
 - Keep numbers and sentences on cards. Turn what can be picked up in real life into a thing.
 - A sign should not give the answer away. The land for a biome shows its ground, and the learner brings what lives there.
 - The description of a thing is what a learner in flat view has instead of the picture. Facts that the task needs belong in the instruction too.
+- The description must stay true after something is placed on the thing. It also holds the facts that only a step names, because the steps are hidden at the level "On my own".
+- Say in the goal what a building or a scene stands for, when it stands for more than itself.
 
 ### For counting, measuring and algebra
 
