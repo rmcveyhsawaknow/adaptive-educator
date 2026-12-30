@@ -323,7 +323,7 @@ export class ProcedureSession {
    * sees this by itself, whether the step has `find` or not.
    */
   #isSorting(step: Step): boolean {
-    const { to, target } = step
+    const { find, to, target } = step
     const stage = this.procedure.stages.find(({ steps }) => steps.includes(step))
     if (!to || !stage || stage.ordered) return false
     const places = [...new Set(stage.steps.flatMap((one) => one.to ?? []))]
@@ -336,7 +336,8 @@ export class ProcedureSession {
       const name = this.#materialName(place)
       const isOnly = kinds.filter((kind) => kind === kindOf(name)).length === 1
       return (
-        (labelOf(name) === name && this.#names(instruction, place)) ||
+        // "What comes second?" asks for the thing that belongs at “Second”, and `find` says that it does.
+        ((find || labelOf(name) === name) && this.#names(instruction, place)) ||
         leadsTo(instruction, labelOf(name)) ||
         (isOnly && leadsTo(instruction, kindOf(name)))
       )
