@@ -1,14 +1,15 @@
 import { Box3, BoxGeometry, Mesh } from 'three'
 import { describe, expect, it } from 'vitest'
 import { buildBoard, loadBoards } from '../../src/env/equipment/board-models'
-import { isProp, ON_PLACE, PROPS, PROP_TABLE } from '../../src/env/equipment/props'
+import { isProp, ON_PLACE, PROP_ABOUT, PROP_TABLE, PROPS } from '../../src/env/equipment/props'
 import { stateOf } from '../../src/env/interaction/describe'
+import { openWorld, ROOMS } from '../../src/env/registry'
 import { createWorld } from '../../src/env/rooms/study-nook.world'
 
 const still = { delta: 0, reducedMotion: true }
 const groups = Object.values(PROPS)
-const things = groups.flatMap((group) => Object.keys(group.things))
-const places = groups.flatMap((group) => Object.keys(group.places))
+const things = groups.flatMap((group) => group.things.map((id) => `thing-${id}`))
+const places = groups.flatMap((group) => group.places.map((id) => `place-${id}`))
 
 describe('the small models of the work table', () => {
   it('are drawn, stand on the table and leave the plate with the words free', async () => {
@@ -100,10 +101,15 @@ describe('the small models of the work table', () => {
     }
   })
 
-  it('have a description that says nothing about being empty', () => {
-    for (const [id, { about }] of Object.entries(PROP_TABLE)) {
+  it('have a description that comes with a lab that uses one, and says nothing about being empty', async () => {
+    const world = await openWorld(ROOMS['study-nook'], {
+      materials: [{ id: 'cave', name: 'Cave “Coldest”', equipment: 'place-ice-cave' }],
+    })
+    expect(world.thing('cave').about).toBe('A dark cave in a wall of blue ice.')
+    expect(Object.keys(PROP_ABOUT).sort()).toEqual([...things, ...places].sort())
+    for (const id of Object.keys(PROP_TABLE)) {
       expect(isProp(id)).toBe(true)
-      expect(about, id).not.toMatch(/empty|nothing/i)
+      expect(PROP_ABOUT[id], id).not.toMatch(/empty|nothing/i)
     }
   })
 })
