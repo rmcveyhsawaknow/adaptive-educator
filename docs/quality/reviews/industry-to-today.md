@@ -1,8 +1,8 @@
 # Review of United States history: industry to today
 
 - Verdict: passed
-- Fingerprint: 358fc8461fe5ab86
-- Reviewed: 2026-12-29
+- Fingerprint: e651a669eb95851a
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -33,3 +33,7 @@ The first verdict is in this [comment](https://github.com/rmcveyhsawaknow/adapti
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No historian has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2026-12-30, the corrections of [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371). The law of 1882 is now described as the National Park Service does it, and the charts of the lab fit all four witnesses. The changed lessons, the lab and the test were played again in 3D and in flat view.
