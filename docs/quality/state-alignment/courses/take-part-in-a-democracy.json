@@ -1,6 +1,6 @@
 {
   "course": "take-part-in-a-democracy",
-  "fingerprint": "f391e8902790414d",
+  "fingerprint": "63b940a1be876c69",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -52,6 +52,10 @@
         {
           "place": "course",
           "note": "The sources could not be opened in this session, because the network settings refused the sites. Quotes, dates and counts were checked against general knowledge only."
+        },
+        {
+          "place": "assessments/democracy-check#check-rule-task",
+          "note": "Two thirds of 24 are 16. Played by the new goal, without pressing Check: both steps count."
         }
       ],
       "improve": "Nothing important."
@@ -713,22 +717,7 @@
       "note": "The site refused the page (403). The grade 11 social studies test was not compared."
     }
   ],
-  "mistakes": [
-    {
-      "role": "teacher",
-      "place": "assessments/democracy-check#check-rule-task",
-      "what": "The goal of the task says “Press Check,” but a task in an assessment has no Check button.",
-      "evidence": "src/app/assessment/task-view.ts draws the goal, the list of things and a status line, and no such button. It exists only in src/app/lab/view.ts. A setting counts there once the learner goes on, so the work can still be finished, but the learner looks for the button in the middle of the test.",
-      "serious": "can wait"
-    },
-    {
-      "role": "tests",
-      "place": "assessments/democracy-check#check-rule-task",
-      "what": "The goal of the task tells the learner to press Check, but a task inside a check has no such button.",
-      "evidence": "It says “Then set the number line to the smallest number of votes that is enough, and press Check.” Only the view of a lab (src/app/lab/view.ts) draws a Check button. The view of an assessment has Back, Hint, Next and “not learned yet”, and src/env/procedure/task.ts counts a setting when the learner goes on. So the learner looks for a button that is not there. The task can still be solved. Taking the words out fixes it, as was done in the globe task of read-a-region.",
-      "serious": "can wait"
-    }
-  ],
+  "mistakes": [],
   "disagreements": [],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392"]
+  "issues": []
 }
