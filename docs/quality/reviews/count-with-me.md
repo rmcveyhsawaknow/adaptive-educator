@@ -1,7 +1,7 @@
 # Review of Count with me
 
 - Verdict: passed
-- Fingerprint: 3bb4e8162344b0ad
+- Fingerprint: 0ec1860b331bcb73
 - Reviewed: 2026-12-30
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -36,3 +36,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29: changed in [#934](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/934). The test now has a floor for each skill, so nobody passes with every question on one skill wrong. Every question counts for exactly one skill, and one right answer reaches each floor. The test was played with none, one and all questions of one skill right, in flat view on a phone screen. The result and the titles fit each time.
 - 2026-12-29: changed in [#1004](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1004) for [#972](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/972). In the lab `fill-the-cards`, a counter that is taken from a card later is now noticed, on each of the three cards. The lab ends only when all of them are right again. The wrong moves were played in flat view, and the right way in 3D.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `fill-the-cards`, ducks go on ponds, where counters went on number cards. The sentence in the lesson `more-or-fewer` that names the lab changed with it. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and at the size of a phone, and the pictures were looked at.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. In the lab `fill-the-cards`, one duck is late, so the pond ends with the number on its board. New required questions ask to count flowers that are not in a row, and for the sign for none. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
