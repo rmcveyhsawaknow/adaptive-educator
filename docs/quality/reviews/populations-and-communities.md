@@ -1,8 +1,8 @@
 # Review of Populations and communities
 
 - Verdict: passed
-- Fingerprint: aad8af56e8159128
-- Reviewed: 2026-12-29
+- Fingerprint: c3decf9306901ca0
+- Reviewed: 2026-12-30
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -33,4 +33,4 @@
 
 ## Later changes
 
-None.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `model-meets-island`, small scenes go to a den, a rope, an arch, burnt ground and three valleys. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at. After the corrections, the changes were read and the lab was played again.
