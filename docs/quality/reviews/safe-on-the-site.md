@@ -1,10 +1,10 @@
 # Review of Safe on the site
 
 - Verdict: passed
-- Fingerprint: 1d3ec2908c095c09
+- Fingerprint: 0569ac625e99b7b0
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1108#issuecomment-8219030221
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465#issuecomment-8237050266
 
 ## Points
 
@@ -33,3 +33,7 @@ The state evaluation ([#1392](https://github.com/rmcveyhsawaknow/adaptive-educat
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No builder has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. New practice questions on the 30 days for a complaint, on the one exception for bottles without a label and on plain safety boots, and a new test question on the word "Danger". They were compared with the rules of OSHA. The lab says to put on the hard hat first. Points and floors were counted again: the task with the model cannot fill the part of its skill alone. The owner approved the changed safety sentences on 2026-12-30 at 22:45 UTC (https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465#issuecomment-8237050266). The rest of the list stands as signed before (https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1108#issuecomment-8219030221). Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

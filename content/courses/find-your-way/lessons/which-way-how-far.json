@@ -5,7 +5,7 @@
   "summary": "Use a north arrow and a scale to plan a walk.",
   "skills": ["geography.maps.directions-scale"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 16,
   "steps": [
     {
       "id": "hook",
@@ -112,6 +112,95 @@
           ],
           "explanation": "$6 \\times 50{,}000 = 300{,}000$ cm. That is 3,000 m, or 3 km.",
           "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "try-ratio",
+      "type": "check",
+      "title": "Use a ratio",
+      "item": {
+        "id": "ratio-lake",
+        "type": "numeric",
+        "skills": ["geography.maps.directions-scale"],
+        "prompt": "A map has the scale 1:25,000. A lake is 6 cm long on the map. How many kilometers long is it on the ground?",
+        "answer": 1.5,
+        "unit": "km",
+        "hints": [
+          {
+            "text": "Find the centimeters on the ground first. 100,000 cm make one kilometer.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$6 \\times 25{,}000 = 150{,}000$ cm. That is 1,500 m, or 1.5 km.",
+        "difficulty": 0.3,
+        "mistakes": [
+          {
+            "answer": 150000,
+            "feedback": "That is in centimeters. 100,000 cm make one kilometer."
+          },
+          {
+            "answer": 1500,
+            "feedback": "That is in meters. 1,000 m make one kilometer."
+          },
+          {
+            "answer": 15,
+            "feedback": "Check the last step: 100,000 cm make one kilometer."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "ratio-one",
+          "type": "numeric",
+          "skills": ["geography.maps.directions-scale"],
+          "prompt": "A map has the scale 1:100,000. How many kilometers on the ground is 1 cm on the map?",
+          "answer": 1,
+          "unit": "km",
+          "hints": [
+            {
+              "text": "100,000 cm make one kilometer.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1 cm stands for 100,000 cm. That is 1,000 m, or 1 km.",
+          "difficulty": -0.4,
+          "mistakes": [
+            {
+              "answer": 100000,
+              "feedback": "That is in centimeters. How many kilometers is it?"
+            },
+            {
+              "answer": 100,
+              "feedback": "100 cm are a meter. How many centimeters are a kilometer?"
+            }
+          ]
+        },
+        {
+          "id": "ratio-back",
+          "type": "numeric",
+          "skills": ["geography.maps.directions-scale"],
+          "prompt": "Two bridges are 3 km apart. How many centimeters apart are they on a map with the scale 1:20,000?",
+          "answer": 15,
+          "unit": "cm",
+          "hints": [
+            {
+              "text": "How many kilometers does 1 cm on this map stand for?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1 cm stands for 20,000 cm, or 0.2 km. $3 \\div 0.2 = 15$.",
+          "difficulty": 1,
+          "mistakes": [
+            {
+              "answer": 0.6,
+              "feedback": "You multiplied 3 by 0.2. How many times does 0.2 km fit into 3 km?"
+            },
+            {
+              "answer": 150,
+              "feedback": "Check how many centimeters make a kilometer: 100,000."
+            }
+          ]
         }
       ]
     },

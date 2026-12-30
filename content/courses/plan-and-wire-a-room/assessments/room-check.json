@@ -321,13 +321,19 @@
       "skills": ["practical.electrical.cables"],
       "prompt": "An inspector looks at a cable before the wall is closed. The wire is 14 AWG. The rules are those of the county in the lesson. What is right? Pick every right answer.",
       "options": [
-        { "id": "a", "text": "The breaker has 15 amps." },
+        {
+          "id": "a",
+          "text": "The breaker has 15 amps."
+        },
         {
           "id": "b",
           "text": "The outer cover of the cable is torn where it goes through a stud.",
           "feedback": "The cover protects the wires. A torn cable has to be replaced."
         },
-        { "id": "c", "text": "A clamp holds the cable 8 inches from the box." },
+        {
+          "id": "c",
+          "text": "A clamp holds the cable 8 inches from the box."
+        },
         {
           "id": "d",
           "text": "In the box, 2 inches of free wire are left.",
@@ -778,7 +784,18 @@
                 "max": 130,
                 "unit": "V"
               },
-              "feedback": "The meter should show about 120 volts."
+              "feedback": "The meter should show about 120 volts.",
+              "given": [
+                {
+                  "target": "left-outlet",
+                  "check": {
+                    "type": "equals",
+                    "property": "hot-to",
+                    "value": "none"
+                  },
+                  "feedback": "This test belongs right after the first zero, before you wire anything."
+                }
+              ]
             }
           ]
         },

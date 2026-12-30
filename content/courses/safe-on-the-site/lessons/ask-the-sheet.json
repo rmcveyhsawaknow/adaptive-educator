@@ -5,7 +5,7 @@
   "summary": "Read a label, and find first aid, storage and safety gear in a data sheet within a minute.",
   "skills": ["practical.safety.data-sheets"],
   "modalities": ["read", "interact"],
-  "minutes": 15,
+  "minutes": 16,
   "steps": [
     {
       "id": "recall",
@@ -319,6 +319,109 @@
           "explanation": "“Danger” stands for the worse dangers. If both do the job, the second one may be the better choice. Compare their sheets.",
           "difficulty": 2.2,
           "sources": ["hazcom", "label-words"]
+        }
+      ]
+    },
+    {
+      "id": "try-own",
+      "type": "check",
+      "title": "The one exception",
+      "item": {
+        "id": "one-shift",
+        "type": "choice",
+        "skills": ["practical.safety.data-sheets"],
+        "prompt": "Bo pours cleaner into a small bottle and uses half of it. The rest is for tomorrow, so he puts the bottle on a shelf. Does it need a label?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No, because Bo knows what is in it.",
+            "feedback": "Others can reach the shelf, and they do not know."
+          },
+          {
+            "id": "b",
+            "text": "Yes, because it leaves his hands."
+          },
+          {
+            "id": "c",
+            "text": "No, because it is only half full.",
+            "feedback": "A little can hurt somebody, too."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who could take the bottle before tomorrow?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The exception is only for what you use up yourself, in the same shift, without letting it out of your hands. This bottle stays on a shelf overnight.",
+        "difficulty": 1.8,
+        "sources": ["hazcom"]
+      },
+      "others": [
+        {
+          "id": "needs-none",
+          "type": "choice",
+          "skills": ["practical.safety.data-sheets"],
+          "prompt": "Which bottle may go without a label?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one that you fill, hold and use up yourself in this shift"
+            },
+            {
+              "id": "b",
+              "text": "one that you fill for a friend",
+              "feedback": "Your friend has to know what is in it."
+            },
+            {
+              "id": "c",
+              "text": "one that stands in the truck",
+              "feedback": "Anybody could take it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "When can nobody mistake it for something else?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only then does nobody else get it.",
+          "difficulty": 1.3,
+          "sources": ["hazcom"]
+        },
+        {
+          "id": "hand-over",
+          "type": "choice",
+          "skills": ["practical.safety.data-sheets"],
+          "prompt": "Rosa uses thinner from a jar without a label. It never left her hands. Now a man from the next shift offers to finish the job with her jar. What is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "She gives it to him and says what it is.",
+              "feedback": "Words are soon forgotten, and the next person does not hear them."
+            },
+            {
+              "id": "b",
+              "text": "She gives it to him. The exception goes with the jar.",
+              "feedback": "The exception is only for the person who filled it."
+            },
+            {
+              "id": "c",
+              "text": "First the jar gets a label."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "For whom is the exception?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "As soon as somebody else uses it, the name and the dangers have to be on it.",
+          "difficulty": 2.3,
+          "sources": ["hazcom"]
         }
       ]
     },

@@ -1,8 +1,8 @@
 # Review of Follow and explain
 
 - Verdict: passed
-- Fingerprint: 2126505227f16af3
-- Reviewed: 2026-12-29
+- Fingerprint: 1f620b9c83cf2a53
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -40,3 +40,4 @@
 - 2026-12-28: two industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.
 - 2026-12-29: the lab "A manual and a model", a lesson step and a test task with the model of a sand filter. Everything that changed was read again, the new sources were opened, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/220#issuecomment-8173173841).
 - 2026-12-29: Rechecked after [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person. Changed: the lab “Two cards, one test”, a number word in a lesson, and the test. The test now has four parts, each with its own floor, and the task counts one point. It has 13 questions, as the lesson now says. In the lab, the pH at the end has to be the one of two spoons. Tried in the flat view: with a third spoon, the lab says what is wrong, and it ends after the beaker is emptied and the card is followed again. The lessons and the test were played in both views, too. Each changed lab was played to the end in 3D, and in flat view with the keyboard. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/220#issuecomment-8180504988).
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. A question on a word that complains, a new required question on an unkind word, and a reply after a restart of the clear card. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

@@ -5,7 +5,7 @@
   "summary": "Weigh what you get and what you risk when you share data.",
   "skills": ["computing.data.personal-data"],
   "modalities": ["read", "interact"],
-  "minutes": 11,
+  "minutes": 13,
   "steps": [
     {
       "id": "recall",
@@ -82,6 +82,107 @@
       "title": "Who owns it?",
       "body": "Who owns data about you? A company may store it. But it is about you, so you should have a say in it. Laws differ on how much. Data can also be about a *group*. For a long time, outsiders collected data about Indigenous peoples, often without asking them. First Nations in Canada therefore made their own rules in 1998: the people decide who may collect data about them, and who may use it. This right is called **data sovereignty**. *Sovereignty* means the power to rule oneself.",
       "sources": ["plos-ids"]
+    },
+    {
+      "id": "try-group",
+      "type": "check",
+      "title": "Who has the say?",
+      "item": {
+        "id": "who-decides",
+        "type": "choice",
+        "skills": ["computing.data.personal-data"],
+        "prompt": "Researchers want to study the health of a Native community. Which way respects *data sovereignty*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They take the data from a public website and tell no one.",
+            "feedback": "Who should decide about it?"
+          },
+          {
+            "id": "b",
+            "text": "They ask one member and then use everyone’s data.",
+            "feedback": "Can one person speak for the whole community?"
+          },
+          {
+            "id": "c",
+            "text": "The community decides what is collected and who may use it."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who should have the say about data on a group?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The community has the say before, during and after the study.",
+        "difficulty": 1,
+        "sources": ["plos-ids"]
+      },
+      "others": [
+        {
+          "id": "own-rules",
+          "type": "choice",
+          "skills": ["computing.data.personal-data"],
+          "prompt": "What did First Nations in Canada decide in 1998?",
+          "options": [
+            {
+              "id": "a",
+              "text": "that nobody may ever collect data about them",
+              "feedback": "They did not forbid it. Who decides about it?"
+            },
+            {
+              "id": "b",
+              "text": "that they themselves decide about data on them"
+            },
+            {
+              "id": "c",
+              "text": "that all data about them must be public",
+              "feedback": "Would they then still have a say?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look at the word *sovereignty*.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They made their own rules: the people decide who collects the data and who may use it.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "group-later",
+          "type": "choice",
+          "skills": ["computing.data.personal-data"],
+          "prompt": "A village of a Native nation agreed to a study of its water. Two years later, the researchers want to use the same data for a study of sickness. What respects *data sovereignty*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "use it, because the village has agreed once",
+              "feedback": "To what did it agree?"
+            },
+            {
+              "id": "b",
+              "text": "use it, but leave out the name of the village",
+              "feedback": "The data is still about its people. Who has the say?"
+            },
+            {
+              "id": "c",
+              "text": "ask the village again"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Was the first yes also a yes to the new study?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A yes counts for one use. For a new use, the village decides again.",
+          "difficulty": 1.5
+        }
+      ]
     },
     {
       "id": "worked",
@@ -163,36 +264,35 @@
           "difficulty": 0.0
         },
         {
-          "id": "who-decides",
+          "id": "place-when",
           "type": "choice",
           "skills": ["computing.data.personal-data"],
-          "prompt": "Researchers want to study the health of a Native community. Which way respects *data sovereignty*?",
+          "prompt": "A weather app asks for your place. You can choose “always,” “only while I use the app” or “never,” and you can type in a town. You want the weather for your town. Which choice gives away the **least**?",
           "options": [
             {
               "id": "a",
-              "text": "They take the data from a public website and tell no one.",
-              "feedback": "Who should decide about it?"
+              "text": "always, so that it is never wrong",
+              "feedback": "Then it knows your place all day. What does it need for the weather in your town?"
             },
             {
               "id": "b",
-              "text": "They ask one member and then use everyone’s data.",
-              "feedback": "Can one person speak for the whole community?"
+              "text": "only while I use the app",
+              "feedback": "Then it still gets your exact place. Is there a way without it?"
             },
             {
               "id": "c",
-              "text": "The community decides what is collected and who may use it."
+              "text": "never, and type in the town"
             }
           ],
           "answer": "c",
           "hints": [
             {
-              "text": "Who should have the say about data on a group?",
+              "text": "What does the app have to know about you, at the least?",
               "cost": 0.25
             }
           ],
-          "explanation": "The community has the say before, during and after the study.",
-          "difficulty": 1,
-          "sources": ["plos-ids"]
+          "explanation": "The name of a town is enough for its weather. The app does not learn your exact place.",
+          "difficulty": 1
         }
       ]
     },

@@ -1,7 +1,7 @@
 # Review of Under the car: steer, roll and read the codes
 
 - Verdict: passed
-- Fingerprint: 5709c9041e92e981
+- Fingerprint: daeac4cba259946d
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1112#issuecomment-8219030786
@@ -35,3 +35,7 @@ The state evaluation ([#1392](https://github.com/rmcveyhsawaknow/adaptive-educat
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No mechanic has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. New questions on how exact a measurement has to be, in the lesson and the test. The limits of rounding were worked out again. Points and floors were counted again: the task with the model cannot fill the part of its skill alone. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.

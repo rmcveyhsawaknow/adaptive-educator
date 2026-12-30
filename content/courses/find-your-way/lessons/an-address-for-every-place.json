@@ -5,7 +5,7 @@
   "summary": "Two numbers that find any point on Earth.",
   "skills": ["geography.maps.lat-long"],
   "modalities": ["read", "listen", "watch", "interact"],
-  "minutes": 17,
+  "minutes": 19,
   "steps": [
     {
       "id": "recall",
@@ -174,6 +174,91 @@
           ],
           "explanation": "From 10° N to the equator is 10 degrees, and 5 more to 5° S. $15 \\times 111 = 1{,}665$ km.",
           "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "try-degrees",
+      "type": "check",
+      "title": "From degrees to kilometers",
+      "item": {
+        "id": "degrees-north",
+        "type": "numeric",
+        "skills": ["geography.maps.lat-long"],
+        "prompt": "A plane flies straight south from 20° N to 5° N. About how many kilometers is that? Use 111 km for each degree.",
+        "answer": 1665,
+        "unit": "km",
+        "hints": [
+          {
+            "text": "How many degrees are between 20 and 5?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both places are north of the equator, so subtract: 20 − 5 = 15 degrees. $15 \\times 111 = 1{,}665$ km.",
+        "difficulty": 0.3,
+        "mistakes": [
+          {
+            "answer": 2775,
+            "feedback": "You added the degrees. Both places are on the same side of the equator."
+          },
+          {
+            "answer": 15,
+            "feedback": "That is in degrees. Each one is 111 km."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "degrees-one",
+          "type": "numeric",
+          "skills": ["geography.maps.lat-long"],
+          "prompt": "Two towns lie on the same line of longitude. One is at 41° N and the other at 43° N. About how many kilometers apart are they? Use 111 km for each degree.",
+          "answer": 222,
+          "unit": "km",
+          "hints": [
+            {
+              "text": "How many degrees apart are they?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "43 − 41 = 2 degrees. $2 \\times 111 = 222$ km.",
+          "difficulty": -0.4,
+          "mistakes": [
+            {
+              "answer": 9324,
+              "feedback": "You added the degrees. Both towns are north of the equator."
+            },
+            {
+              "answer": 2,
+              "feedback": "That is in degrees. Each one is 111 km."
+            }
+          ]
+        },
+        {
+          "id": "degrees-pole",
+          "type": "numeric",
+          "skills": ["geography.maps.lat-long"],
+          "prompt": "A station lies at 70° S. About how many kilometers is it from the South Pole? Use 111 km for each degree.",
+          "answer": 2220,
+          "unit": "km",
+          "hints": [
+            {
+              "text": "At how many degrees is the South Pole?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The pole is at 90° S. 90 − 70 = 20 degrees, and $20 \\times 111 = 2{,}220$ km.",
+          "difficulty": 1,
+          "mistakes": [
+            {
+              "answer": 7770,
+              "feedback": "That is the way to the equator. Where is the pole?"
+            },
+            {
+              "answer": 20,
+              "feedback": "That is in degrees. Each one is 111 km."
+            }
+          ]
         }
       ]
     },

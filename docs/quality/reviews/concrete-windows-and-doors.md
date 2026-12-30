@@ -1,10 +1,10 @@
 # Review of Concrete, windows and doors
 
 - Verdict: passed
-- Fingerprint: dfa67e6e12a55b9a
+- Fingerprint: f6f01b6b80f4cc0a
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1110#issuecomment-8193798647
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465#issuecomment-8237050266
 
 ## Points
 
@@ -33,3 +33,7 @@ The state evaluation ([#1371](https://github.com/rmcveyhsawaknow/adaptive-educat
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No builder has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Three new practice questions on the dust of concrete, compared with 29 CFR 1926.1153, and a longer reply on the trench that stays open. Points and floors were counted again: the task with the model cannot fill the part of its skill alone. The owner approved the changed safety sentences on 2026-12-30 at 22:45 UTC (https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465#issuecomment-8237050266). The rest of the list stands as signed before (https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1110#issuecomment-8193798647). Every change was read. The changed lesson was played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at. In the test, only a reply, points or floors changed.

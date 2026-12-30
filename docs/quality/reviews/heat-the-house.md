@@ -1,7 +1,7 @@
 # Review of Heat the house: furnaces and ducts
 
 - Verdict: passed
-- Fingerprint: b8744bbb9e270d45
+- Fingerprint: a98d7dadd691a1e5
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1116#issuecomment-8219031352
@@ -35,3 +35,7 @@ The state evaluation ([#1416](https://github.com/rmcveyhsawaknow/adaptive-educat
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No heating technician has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. One floor and one number of points changed. Points and floors were counted again: the task with the model cannot fill the part of its skill alone. Every change was read. Only points and floors changed, so nothing had to be played.

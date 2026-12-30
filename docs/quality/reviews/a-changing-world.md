@@ -1,8 +1,8 @@
 # Review of A changing world
 
 - Verdict: passed
-- Fingerprint: b46651c424f3fb01
-- Reviewed: 2026-12-29
+- Fingerprint: a51de4c6fa71ded0
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -22,8 +22,8 @@
 
 ## Found and fixed
 
-| Place | What was wrong | Level | Fixed in |
-| --- | --- | --- | --- |
+| Place                               | What was wrong                                              | Level     | Fixed in                                                              |
+| ----------------------------------- | ----------------------------------------------------------- | --------- | --------------------------------------------------------------------- |
 | Lab, bar chart of elected officials | its name made the room's messages speak of people as things | Fix first | [#821](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/821) |
 
 ## Not checked
@@ -35,3 +35,4 @@
 ## Later changes
 
 - 2026-12-29: corrections after the state evaluation. Every change was read again and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/305#issuecomment-8183681740).
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The model case says what the low average age at death shows and what it does not. That is right: most of it comes from babies and small children. The floor for turning points is 0.2. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.

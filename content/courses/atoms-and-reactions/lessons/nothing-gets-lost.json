@@ -5,7 +5,7 @@
   "summary": "Count the atoms before and after.",
   "skills": ["science.matter.balance-reactions"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 13,
+  "minutes": 15,
   "steps": [
     {
       "id": "recall",
@@ -184,6 +184,90 @@
             {
               "answer": 62,
               "feedback": "Water left the bag. Did it get heavier or lighter?"
+            }
+          ]
+        },
+        {
+          "id": "boxes-water",
+          "type": "choice",
+          "skills": ["science.matter.balance-reactions"],
+          "prompt": "A box holds 4 molecules of $H_2$ and 1 molecule of $O_2$. They react to water, $H_2O$, until one of them is used up. What is in the box then?",
+          "options": [
+            {
+              "id": "a",
+              "text": "4 molecules of $H_2O$",
+              "feedback": "That needs 4 O atoms. How many are there?"
+            },
+            {
+              "id": "b",
+              "text": "2 molecules of $H_2O$ and 2 of $H_2$"
+            },
+            {
+              "id": "c",
+              "text": "2 molecules of $H_2O$, and nothing else",
+              "feedback": "Count the H atoms. There were 8 before."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "There are 2 O atoms. How many molecules of water can they make?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 O atoms make 2 molecules of water. These take 4 of the 8 H atoms. The other 4 are still there as 2 molecules of $H_2$.",
+          "difficulty": 1.85
+        }
+      ]
+    },
+    {
+      "id": "try-number",
+      "type": "check",
+      "title": "Put in the number",
+      "item": {
+        "id": "balance-water",
+        "type": "numeric",
+        "skills": ["science.matter.balance-reactions"],
+        "prompt": "Hydrogen burns: $2\\,H_2 + O_2 \\rightarrow {?}\\,H_2O$. Which number belongs in place of the question mark?",
+        "answer": 2,
+        "hints": [
+          {
+            "text": "How many H atoms are on the left? How many are in one $H_2O$?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Left: 4 H and 2 O. Two molecules of $H_2O$ have 4 H and 2 O, too.",
+        "difficulty": 1.35,
+        "mistakes": [
+          {
+            "answer": 1,
+            "feedback": "Then the right side has only 2 H and 1 O. Count the left side."
+          },
+          {
+            "answer": 4,
+            "feedback": "That is the number of H atoms. Each $H_2O$ holds two of them."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "balance-magnesium",
+          "type": "numeric",
+          "skills": ["science.matter.balance-reactions"],
+          "prompt": "Magnesium burns with a bright light: ${?}\\,Mg + O_2 \\rightarrow 2\\,MgO$. Which number belongs in place of the question mark?",
+          "answer": 2,
+          "hints": [
+            {
+              "text": "How many Mg atoms are on the right?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Right: 2 Mg and 2 O. So the left side needs 2 Mg, too.",
+          "difficulty": 0.85,
+          "mistakes": [
+            {
+              "answer": 1,
+              "feedback": "Then there is 1 Mg on the left and 2 on the right."
             }
           ]
         },

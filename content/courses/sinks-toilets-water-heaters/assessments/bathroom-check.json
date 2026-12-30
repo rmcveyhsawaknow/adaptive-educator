@@ -31,7 +31,7 @@
       "id": "heater",
       "title": "Water heaters",
       "domains": ["practical.plumbing.water-heater"],
-      "floor": 0.25
+      "floor": 0.35
     }
   ],
   "items": [
@@ -538,9 +538,10 @@
         "wax",
         "valve",
         "relief-pipe",
-        "scalds"
+        "scalds",
+        "full-tank"
       ],
-      "goal": "Another home, another bathroom. Work in this order:\n\n1. *The sink.* First open the sheet that shows where the vent goes. Then set the trap, and test the sink so that a bad joint would show. Look closely after the test, and leave the water of the sink on.\n2. *The toilet.* It was lifted and has to go back. Look closely at the end.\n3. *The water heater.* Small children live here, and there is no mixing valve. Put right what is wrong. Leave the heater on, and look closely at it before you go.\n\n*You do not pass if you switch the heater on while its relief pipe is closed. You also do not pass if you leave without a look at the heater, if it is not safe, or if you change it after your last look.*\n\nThis workshop leaves some things out. In a real one:\n\n- One control stands for the valves and the faucet of the sink. In a real bathroom, the valves are open at the end, and the faucet is closed.\n- Before a toilet is lifted, its valve is closed, and the tank and bowl are emptied. Two people lift it.\n- The breaker of an electric heater is switched off and locked, and somebody proves that it is dead.\n- Very hot water can shoot out when a cap comes off. So a trained person does this work. Before it, the power is off, the cold water to the heater is closed, and an open hot faucet lets the pressure out of the tank.\n- That person also finds out why the valve dripped, and gives the pipe an end without a thread.\n- The code of your state says which heights, traps and vents are right. In many places, an inspector looks at the work.\n- Germs can grow in water that is only warm. A plumber can fit a valve that mixes, so that the tank may be hotter.",
+      "goal": "Another home, another bathroom. Work in this order:\n\n1. *The sink.* First open the sheet that shows where the vent goes. Then set the trap, and test the sink so that a bad joint would show. Look closely after the test, and leave the water of the sink on and its stopper open.\n2. *The toilet.* It was lifted and has to go back. Look closely at the end.\n3. *The water heater.* Small children live here, and there is no mixing valve. Put right what is wrong. Leave the heater on, and look closely at it before you go.\n\n*You do not pass if you switch the heater on while its relief pipe is closed. You also do not pass if you leave without a look at the heater, if it is not safe, or if you change it after your last look.*\n\nThis workshop leaves some things out. In a real one:\n\n- One control stands for the valves and the faucet of the sink. In a real bathroom, the valves are open at the end, and the faucet is closed.\n- Before a toilet is lifted, its valve is closed, and the tank and bowl are emptied. Two people lift it.\n- The breaker of an electric heater is switched off and locked, and somebody proves that it is dead.\n- Very hot water can shoot out when a cap comes off. So a trained person does this work. Before it, the power is off, the cold water to the heater is closed, and an open hot faucet lets the pressure out of the tank.\n- After it, the tank has to be full of water again before the power comes on.\n- That person also finds out why the valve dripped, and gives the pipe an end without a thread.\n- The code of your state says which heights, traps and vents are right. In many places, an inspector looks at the work.\n- Germs can grow in water that is only warm. A plumber can fit a valve that mixes, so that the tank may be hotter.",
       "materials": [
         {
           "id": "drawing",
@@ -648,7 +649,18 @@
                 "property": "drains",
                 "value": "well"
               },
-              "feedback": "Nobody looked after a test with much water, or the trap keeps no water."
+              "feedback": "Nobody looked after a test with much water, or the trap keeps no water.",
+              "given": [
+                {
+                  "target": "sink",
+                  "check": {
+                    "type": "equals",
+                    "property": "stopper",
+                    "value": "open"
+                  },
+                  "feedback": "The stopper is closed. With the water on, the sink fills up to the overflow."
+                }
+              ]
             }
           ]
         },
@@ -810,7 +822,7 @@
       "prompt": "Show how hot water leaves the tank when you use it, with no hints.",
       "explanation": "Hot water leaves at the top, and cold water comes in through the dip tube. A thermostat switches the elements.",
       "difficulty": 1.7,
-      "points": 3,
+      "points": 2,
       "sources": ["heater", "valve"],
       "goal": "Cut the model open. Set the step in which somebody uses hot water. Then look closely at the part that keeps the new water from mixing with the hot water above. Last, set the step in which the elements do not stop.",
       "materials": [

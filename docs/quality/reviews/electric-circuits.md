@@ -1,8 +1,8 @@
 # Review of Electric circuits
 
 - Verdict: passed
-- Fingerprint: 9c6e59c8cbd1668f
-- Reviewed: 2026-12-29
+- Fingerprint: 4ce1c5dda07f92b0
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -41,3 +41,4 @@
 - 2026-12-29: an electric bell as a study model, with a new lab, a new task in the test and a step in the lesson on magnets. Pages from open sources replaced the OpenStax pages. The new parts were read, all numbers were worked out again, all sources were opened, and the whole course was played again in 3D and in the flat view. The bell has passed its own review. Ten sources are Wikipedia pages, which can wait. The findings are in a [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/50#issuecomment-8177210861).
 - 2026-12-29, [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1041](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1041) and [#1042](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1042). What changed: the check has a floor for each skill, and the task on the bell counts 1 point instead of 2, so setting the view alone does not reach a floor. The goals of two labs and of one task now name each voltage and each measurement. The labs, the task, the lessons and the check were played in 3D and flat.
 - 2026-12-29, [#1161](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1161), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1148](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1148). What changed: in the lab “One path or two”, the two resistors now go on the board in any order. The lab was played in code with the 200 ohm resistor first, and it ends with the full score. All three labs were played in 3D and flat.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. All 17 typed questions explain likely wrong answers. Each number was worked out again and fits its reply. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.
