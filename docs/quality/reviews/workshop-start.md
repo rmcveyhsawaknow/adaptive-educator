@@ -1,10 +1,10 @@
 # Review of Welcome to the workshop
 
 - Verdict: passed
-- Fingerprint: 246c6a46d68a954e
+- Fingerprint: 165e84ef354c5049
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/212#issuecomment-8193461471
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/212#issuecomment-8221673789
 
 ## Points
 
@@ -43,3 +43,4 @@
 - 2026-12-29: the safety rule `stays` of [#1119](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1119) was added. In `cut-in-order` and `walk-the-shop`, the safety glasses have to be on until the end. In both labs, each worn item was taken off before each later step and put on again, and the labs could always be finished. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. No safety sentence has changed, so the sign-off of the owner still holds.
 - 2026-12-29: points of [#1165](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1165) were fixed. The new question of the check and the example in `first-next-last` were read. The story of `sign-true` is now another one than that of `fix-plan`, so it gives nothing away. The summary of the check gives the right number of questions. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. No safety sentence has changed, so the sign-off of the owner still holds.
 - 2026-12-29: the rooms of the workshop changed for [#1178](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1178). In both labs, the warning at the breaker now says that the switch feeds the practice board, as the room does. The goal and the step `find-power` of `walk-the-shop` say the same. In `cut-in-order`, a board that was cut too short can be changed for a new one, which was played. Switching the breaker is still stopped. Both labs and the task were played in order, and `walk-the-shop` in another order. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. Safety content changed, so the owner has to sign it.
+- 2026-12-30: small points of [#1407](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1407) were fixed. The lab `walk-the-shop` now asks for 75 percent, not 70. Played with one to five looks with bare eyes: up to three stops still pass, and four or five do not. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, not in a browser. What stops a learner has changed, so the owner has to sign it.

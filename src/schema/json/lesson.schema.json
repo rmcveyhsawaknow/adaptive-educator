@@ -218,7 +218,7 @@
             "sources": { "$ref": "#/definitions/__schema11" },
             "type": { "$ref": "#/definitions/__schema24" },
             "item": { "$ref": "#/definitions/__schema25" },
-            "others": { "$ref": "#/definitions/__schema98" }
+            "others": { "$ref": "#/definitions/__schema100" }
           },
           "required": ["id", "type", "item"],
           "additionalProperties": false,
@@ -611,7 +611,7 @@
         "materials": { "$ref": "#/definitions/__schema63" },
         "stages": { "$ref": "#/definitions/__schema68" },
         "hazards": { "$ref": "#/definitions/__schema88" },
-        "type": { "$ref": "#/definitions/__schema97" }
+        "type": { "$ref": "#/definitions/__schema99" }
       },
       "required": [
         "id",
@@ -730,7 +730,7 @@
           "allOf": [{ "$ref": "#/definitions/__schema85" }]
         },
         "until": {
-          "description": "What the step showed counts only until one of these things is changed, such as a zero test until the breaker is switched. For measure, inspect and use. It works together with stays, or with a require-before hazard that asks for the step",
+          "description": "What the step showed counts only until one of these things is changed, such as a zero test until the breaker is switched. An earlier step that has until itself can stand here, too: when it is shown anew, this one has to be shown again. For measure, inspect and use. It works together with stays, or with a require-before hazard that asks for the step",
           "allOf": [{ "$ref": "#/definitions/__schema86" }]
         },
         "critical": {
@@ -834,7 +834,8 @@
                 "type": { "$ref": "#/definitions/__schema91" },
                 "step": { "$ref": "#/definitions/__schema1" },
                 "before": { "$ref": "#/definitions/__schema1" },
-                "exact": { "$ref": "#/definitions/__schema92" }
+                "exact": { "$ref": "#/definitions/__schema92" },
+                "apart": { "$ref": "#/definitions/__schema94" }
               },
               "required": ["type", "step", "before"],
               "additionalProperties": false,
@@ -843,7 +844,7 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema94" },
+                "type": { "$ref": "#/definitions/__schema96" },
                 "action": { "$ref": "#/definitions/__schema71" },
                 "target": { "$ref": "#/definitions/__schema1" }
               },
@@ -854,10 +855,10 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema95" },
+                "type": { "$ref": "#/definitions/__schema97" },
                 "target": { "$ref": "#/definitions/__schema1" },
                 "property": { "$ref": "#/definitions/__schema1" },
-                "max": { "$ref": "#/definitions/__schema96" }
+                "max": { "$ref": "#/definitions/__schema98" }
               },
               "required": ["type", "target", "property", "max"],
               "additionalProperties": false,
@@ -876,20 +877,25 @@
       "allOf": [{ "$ref": "#/definitions/__schema93" }]
     },
     "__schema93": { "type": "boolean" },
-    "__schema94": { "type": "string", "const": "forbid" },
-    "__schema95": { "type": "string", "const": "limit" },
-    "__schema96": { "type": "number" },
-    "__schema97": { "type": "string", "const": "task" },
-    "__schema98": {
-      "description": "Items the app may use in place of `item`: on the same skills but easier or harder, or on a prerequisite. See docs/adaptive/lessons.md",
-      "allOf": [{ "$ref": "#/definitions/__schema99" }]
+    "__schema94": {
+      "description": "Taking apart what the step in before puts in place is stopped as well, such as taking a wire off a board with no lock on the breaker. For a place or connect step. A step with until does this by itself",
+      "allOf": [{ "$ref": "#/definitions/__schema95" }]
     },
-    "__schema99": {
+    "__schema95": { "type": "boolean" },
+    "__schema96": { "type": "string", "const": "forbid" },
+    "__schema97": { "type": "string", "const": "limit" },
+    "__schema98": { "type": "number" },
+    "__schema99": { "type": "string", "const": "task" },
+    "__schema100": {
+      "description": "Items the app may use in place of `item`: on the same skills but easier or harder, or on a prerequisite. See docs/adaptive/lessons.md",
+      "allOf": [{ "$ref": "#/definitions/__schema101" }]
+    },
+    "__schema101": {
       "minItems": 1,
       "maxItems": 20,
       "type": "array",
-      "items": { "$ref": "#/definitions/__schema100" }
+      "items": { "$ref": "#/definitions/__schema102" }
     },
-    "__schema100": { "allOf": [{ "$ref": "#/definitions/__schema25" }] }
+    "__schema102": { "allOf": [{ "$ref": "#/definitions/__schema25" }] }
   }
 }

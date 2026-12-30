@@ -4,12 +4,14 @@ import { arrow, blob, line, text } from '../lab/drawing'
 import { COLOR, Kit } from '../look'
 import { yearName } from '../museum/wing'
 import { buildForm } from '../museum/forms'
-import { ART_SIZE, card, EVENT, flow } from './arranging-models'
+import { amongOthers, ART_SIZE, card, EVENT, flow } from './arranging-models'
 import { wordOf } from './arranging'
 import type { BoardModel } from './board-models'
-import { artOf, formOf, MUSEUM_TABLE, ON_LINE, type Art } from './museum-table'
+import { artOf, formOf, ON_LINE, type Art } from './museum-table'
 import { ON_WALL, WALL } from './order'
+import { inCells } from './cells'
 import { hex, plate } from './plate'
+import { writing } from './writing'
 
 // How the timeline, the gallery wall and what goes on them look.
 
@@ -185,28 +187,11 @@ function artwork(art: Art, warm: boolean): Group {
   })
 }
 
-/** The words on up to three lines, as large as they fit. */
 function eventCard(words: string): Group {
   const { width, depth } = EVENT
-  return card([width, depth, 0.004], COLOR.plum, 320, (context, scale) => {
-    for (let size = 0.026; size > 0.01; size -= 0.002) {
-      context.font = `600 ${size * scale}px sans-serif`
-      const lines: string[] = []
-      for (const word of words.split(/\s+/)) {
-        const longer = lines.length ? `${lines.at(-1)} ${word}` : word
-        if (lines.length && context.measureText(longer).width <= (width - 0.02) * scale)
-          lines[lines.length - 1] = longer
-        else lines.push(word)
-      }
-      const fits =
-        lines.length * size * 1.2 < depth - 0.014 &&
-        lines.every((one) => context.measureText(one).width <= (width - 0.02) * scale)
-      if (!fits && size > 0.013) continue
-      for (const [i, one] of lines.entries())
-        text(context, one, 0, (i - (lines.length - 1) / 2) * size * 1.2 * scale, size * scale, COLOR.iron)
-      return
-    }
-  })
+  return card([width, depth, 0.008], COLOR.plum, 512, (context, scale) =>
+    writing(context, words, [width - 0.016, depth - 0.014], scale, 0.024),
+  )
 }
 
 function timeline(world: World, id: string): BoardModel {
@@ -235,6 +220,7 @@ function timeline(world: World, id: string): BoardModel {
       ...slots,
     ),
     slots,
+    settle: amongOthers(world, id, slots),
     update() {
       const on = layOut()
       const shown = world.value(id, 'dates') === 'shown'
@@ -266,6 +252,10 @@ function wall(world: World, id: string): BoardModel {
   return {
     object: new Group().add(kit.build(), ...slots),
     slots,
+    settle: inCells(world, id, ['column', 'level'], WALL, (point) => [
+      point.x / 0.235 + (WALL.columns + 1) / 2,
+      point.z / 0.19 + (WALL.rows + 1) / 2,
+    ]),
     update() {
       for (const thing of world.things) {
         const place = world.placeOf(thing.id)
@@ -279,8 +269,6 @@ function wall(world: World, id: string): BoardModel {
     },
   }
 }
-
-export const isMuseumPiece = (equipment = ''): boolean => Object.hasOwn(MUSEUM_TABLE, equipment)
 
 export function buildMuseumPiece(world: World, id: string, equipment: string): BoardModel {
   if (equipment === 'timeline') return timeline(world, id)

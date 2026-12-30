@@ -71,7 +71,7 @@
     "guidance": {
       "minItems": 1,
       "type": "array",
-      "items": { "$ref": "#/definitions/__schema40" },
+      "items": { "$ref": "#/definitions/__schema42" },
       "description": "Levels the learner can work through, easiest first"
     },
     "rubric": {
@@ -80,10 +80,10 @@
         "weights": {
           "type": "object",
           "properties": {
-            "accuracy": { "$ref": "#/definitions/__schema41" },
-            "order": { "$ref": "#/definitions/__schema41" },
-            "safety": { "$ref": "#/definitions/__schema41" },
-            "time": { "$ref": "#/definitions/__schema41" }
+            "accuracy": { "$ref": "#/definitions/__schema43" },
+            "order": { "$ref": "#/definitions/__schema43" },
+            "safety": { "$ref": "#/definitions/__schema43" },
+            "time": { "$ref": "#/definitions/__schema43" }
           },
           "required": ["accuracy", "order", "safety", "time"],
           "additionalProperties": false
@@ -92,7 +92,7 @@
           "description": "Time a careful learner needs. Slower work only loses the time share",
           "allOf": [{ "$ref": "#/definitions/__schema7" }]
         },
-        "passScore": { "$ref": "#/definitions/__schema41" }
+        "passScore": { "$ref": "#/definitions/__schema43" }
       },
       "required": ["weights", "targetMinutes", "passScore"],
       "additionalProperties": false
@@ -243,7 +243,7 @@
           "allOf": [{ "$ref": "#/definitions/__schema29" }]
         },
         "until": {
-          "description": "What the step showed counts only until one of these things is changed, such as a zero test until the breaker is switched. For measure, inspect and use. It works together with stays, or with a require-before hazard that asks for the step",
+          "description": "What the step showed counts only until one of these things is changed, such as a zero test until the breaker is switched. An earlier step that has until itself can stand here, too: when it is shown anew, this one has to be shown again. For measure, inspect and use. It works together with stays, or with a require-before hazard that asks for the step",
           "allOf": [{ "$ref": "#/definitions/__schema30" }]
         },
         "critical": {
@@ -346,7 +346,8 @@
                 "type": { "$ref": "#/definitions/__schema34" },
                 "step": { "$ref": "#/definitions/__schema1" },
                 "before": { "$ref": "#/definitions/__schema1" },
-                "exact": { "$ref": "#/definitions/__schema35" }
+                "exact": { "$ref": "#/definitions/__schema35" },
+                "apart": { "$ref": "#/definitions/__schema37" }
               },
               "required": ["type", "step", "before"],
               "additionalProperties": false,
@@ -355,7 +356,7 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema37" },
+                "type": { "$ref": "#/definitions/__schema39" },
                 "action": { "$ref": "#/definitions/__schema15" },
                 "target": { "$ref": "#/definitions/__schema1" }
               },
@@ -366,10 +367,10 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema38" },
+                "type": { "$ref": "#/definitions/__schema40" },
                 "target": { "$ref": "#/definitions/__schema1" },
                 "property": { "$ref": "#/definitions/__schema1" },
-                "max": { "$ref": "#/definitions/__schema39" }
+                "max": { "$ref": "#/definitions/__schema41" }
               },
               "required": ["type", "target", "property", "max"],
               "additionalProperties": false,
@@ -388,10 +389,15 @@
       "allOf": [{ "$ref": "#/definitions/__schema36" }]
     },
     "__schema36": { "type": "boolean" },
-    "__schema37": { "type": "string", "const": "forbid" },
-    "__schema38": { "type": "string", "const": "limit" },
-    "__schema39": { "type": "number" },
-    "__schema40": { "type": "string", "enum": ["guided", "hinted", "independent"] },
-    "__schema41": { "type": "number", "minimum": 0, "maximum": 1 }
+    "__schema37": {
+      "description": "Taking apart what the step in before puts in place is stopped as well, such as taking a wire off a board with no lock on the breaker. For a place or connect step. A step with until does this by itself",
+      "allOf": [{ "$ref": "#/definitions/__schema38" }]
+    },
+    "__schema38": { "type": "boolean" },
+    "__schema39": { "type": "string", "const": "forbid" },
+    "__schema40": { "type": "string", "const": "limit" },
+    "__schema41": { "type": "number" },
+    "__schema42": { "type": "string", "enum": ["guided", "hinted", "independent"] },
+    "__schema43": { "type": "number", "minimum": 0, "maximum": 1 }
   }
 }

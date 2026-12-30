@@ -1,13 +1,15 @@
-import { Group, Object3D } from 'three'
+import { Group, Object3D, type Vector3 } from 'three'
 import type { World } from '../interaction/world'
 import { arrow, blob, line, text } from '../lab/drawing'
 import { buildArranged, isArranged } from './arranging-models'
 import { COLOR, Kit } from '../look'
 import { DEVICES, LINKS, NETWORK, type DeviceId } from './network'
-import { buildMuseumPiece, isMuseumPiece } from './museum-table-models'
-import { buildTown, isTown } from './town-models'
+import { isMath } from './math-table'
+import { isMuseumPiece } from './museum-table'
+import { isTown } from './town'
 import { hex, plate } from './plate'
-import { buildQuantum, isQuantum } from './quantum-models'
+import { isQuantum } from './quantum'
+import { SCENES } from './scenes'
 import { boardOf, layout, MOST_BLOCKS, PROGRAM, run, squaresOf, blocksOn, type BlockKind } from './program'
 
 // How the program board, its blocks and the network board look.
@@ -19,6 +21,8 @@ export interface Frame {
 export interface BoardModel {
   object: Group
   slots?: Object3D[]
+  /** The settings that bring a piece to where it was let go, in order. The point is measured from the board. */
+  settle?(piece: string, at: Vector3): [property: string, value: number][]
   /** Call it for each frame. */
   update(frame: Frame): void
 }
@@ -419,28 +423,51 @@ function buildNetwork(world: World, id: string): BoardModel {
   }
 }
 
+const inScenes = (equipment = '') => Object.hasOwn(SCENES, equipment)
 export const isBoard = (equipment = ''): boolean =>
   Object.hasOwn(PROGRAM, equipment) ||
   Object.hasOwn(NETWORK, equipment) ||
   isArranged(equipment) ||
   isMuseumPiece(equipment) ||
   isQuantum(equipment) ||
+  inScenes(equipment) ||
   isTown(equipment)
 
+type Build = (world: World, id: string, equipment: string) => BoardModel
+/** What only some labs need. Each is a download of its own, so that the table opens fast. */
+const MORE: { has: (equipment?: string) => boolean; load: () => Promise<Build>; build?: Build }[] = [
+  { has: isQuantum, load: async () => (await import('./quantum-models')).buildQuantum },
+  { has: inScenes, load: async () => (await import('./scene-models')).buildScene },
+  { has: isTown, load: async () => (await import('./town-models')).buildTown },
+  { has: isMuseumPiece, load: async () => (await import('./museum-table-models')).buildMuseumPiece },
+]
+let math: typeof import('./math-models').buildMath | undefined
+/** For what `isMath` says. */
+export const buildMath: NonNullable<typeof math> = (equipment, values) => math!(equipment, values)
+
+/** Downloads what only a few labs need. Call it before `buildBoard` and `buildMath`. */
+export async function loadBoards(world: World): Promise<void> {
+  const needs = (has: (equipment?: string) => boolean) =>
+    world.things.some(({ equipment }) => has(equipment))
+  await Promise.all([
+    ...MORE.filter(({ has, build }) => !build && needs(has)).map(async (more) => {
+      more.build = await more.load()
+    }),
+    needs(isMath) && !math && import('./math-models').then((models) => (math = models.buildMath)),
+  ])
+}
+
 export function buildBoard(world: World, id: string, equipment: string): BoardModel {
+  const more = MORE.find(({ has }) => has(equipment))
   const model = isBlock(equipment)
     ? buildBlock(world, id, equipment)
     : equipment === 'program-board'
       ? buildProgram(world, id)
-      : isQuantum(equipment)
-        ? buildQuantum(world, id, equipment)
+      : more
+        ? more.build!(world, id, equipment)
         : isArranged(equipment)
           ? buildArranged(world, id, equipment)
-          : isTown(equipment)
-            ? buildTown(world, id, equipment)
-            : isMuseumPiece(equipment)
-              ? buildMuseumPiece(world, id, equipment)
-              : buildNetwork(world, id)
+          : buildNetwork(world, id)
   model.object.name = equipment
   return model
 }

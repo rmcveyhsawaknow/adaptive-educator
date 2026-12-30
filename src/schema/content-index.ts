@@ -91,3 +91,6 @@ export interface FieldList {
   drivers: NeedDriver[]
   sources: Record<string, Source>
 }
+
+/** What a list of labs shows beside the title, by "course.lab". */
+export type LabCards = Record<string, { summary: string; picture?: true }>

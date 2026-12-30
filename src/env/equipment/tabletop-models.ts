@@ -62,25 +62,6 @@ export const TABLETOP_MODELS = new ModelSet({
       return kit
     },
   },
-  card: {
-    pose: 'standing',
-    draw(kit) {
-      kit.box([0.15, 0.005, 0.1], COLOR.paper, { at: [0, 0.0025, 0] })
-      for (let i = 0; i < 3; i++)
-        kit.box([i === 2 ? 0.07 : 0.12, 0.002, 0.006], COLOR.slate, {
-          at: [i === 2 ? -0.025 : 0, 0.006, -0.025 + i * 0.024],
-        })
-      return kit
-    },
-  },
-  chart: {
-    pose: 'standing',
-    draw(kit) {
-      kit.box([0.68, 0.005, 0.36], COLOR.cream, { at: [0, 0.0025, 0] })
-      for (const x of [-0.113, 0.113]) kit.box([0.004, 0.002, 0.33], COLOR.slate, { at: [x, 0.006, 0] })
-      return kit
-    },
-  },
   pencil: { pose: 'standing', draw: pen(0.007, COLOR.brass, COLOR.pine) },
   highlighter: { pose: 'standing', draw: pen(0.012, COLOR.lamplight, COLOR.iron) },
 })

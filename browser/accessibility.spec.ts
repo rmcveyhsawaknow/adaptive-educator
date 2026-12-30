@@ -67,7 +67,14 @@ const SCREENS: Record<string, [string, ((page: Page) => Promise<void>)?]> = {
       await page.locator('.browse-group summary').first().click()
     },
   ],
-  labs: ['#labs', (page) => page.locator('.browse-group summary').first().click()],
+  labs: [
+    '#labs',
+    (page) =>
+      page
+        .getByRole('button', { name: /^Show all/ })
+        .first()
+        .click(),
+  ],
   'labs after a search': ['#labs', (page) => page.getByLabel('Search labs').fill('fraction')],
   course: [COURSE],
   'industry example': [`${COURSE}&example=${EXAMPLE.id}`],
@@ -195,7 +202,16 @@ for (const [name, [address, act]] of Object.entries(SCREENS))
     await act?.(page)
     await expect(page.locator('.loading, [data-scene=loading]')).toHaveCount(0)
     // The areas to press on a picture have no size until it is there.
-    await page.waitForFunction(() => [...document.images].every(({ complete }) => complete))
+    // Pictures outside the screen load only when somebody scrolls to them.
+    await page.waitForFunction(() =>
+      [...document.images].every(
+        (image) =>
+          image.complete ||
+          (image.loading === 'lazy' &&
+            (image.getBoundingClientRect().top > window.innerHeight ||
+              image.getBoundingClientRect().bottom < 0)),
+      ),
+    )
 
     for (const theme of ['light', 'dark'])
       for (const contrast of ['normal', 'more']) {

@@ -1,6 +1,11 @@
+import { Object3D, Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
 import { ARRANGING, letterOf, numberOn, wordOf } from '../../src/env/equipment/arranging'
-import { buildBoard, isBoard } from '../../src/env/equipment/board-models'
+import { buildBoard, isBoard, loadBoards } from '../../src/env/equipment/board-models'
+import { CARD_SCALE, layCards, ON_CHART } from '../../src/env/equipment/paper-models'
+import { SCENES } from '../../src/env/equipment/scenes'
+import { wordsOn } from '../../src/env/equipment/sign'
+import { CELL } from '../../src/env/equipment/town-models'
 import { stateOf } from '../../src/env/interaction/describe'
 import type { World } from '../../src/env/interaction/world'
 import { createWorld } from '../../src/env/rooms/study-nook.world'
@@ -46,6 +51,27 @@ describe('a row', () => {
     expect(world.perform('inspect:g').done).toBe(true)
     expect(world.actionsFor('g').some(({ label }) => label.includes('to the right'))).toBe(false)
     expect(stateOf(world, world.thing('e'))).toEqual([])
+  })
+
+  it('reads tone bars as letters and beat blocks as words', () => {
+    const world = createWorld({
+      materials: [
+        one('row', 'row'),
+        one('e', 'tone-bar', { letter: 5, capital: 1 }),
+        one('d', 'tone-bar', { letter: 4, capital: 1 }),
+        one('titi', 'beat-block', { beats: 1, sounds: 2 }, 1, 'Beat block “ti-ti”'),
+        one('shh', 'beat-block', { beats: 1, sounds: 0 }, 1, 'Beat block “shh”'),
+      ],
+    })
+    expect(put(world, 'row', 'e', 'd').at(-1)!.message).toContain('It reads: E, D.')
+    expect(world.value('row', 'spells')).toBe('ed')
+    for (const id of ['e', 'd']) {
+      world.perform(`pick-up:${id}`)
+      world.perform(`put-back:${id}`)
+    }
+    put(world, 'row', 'shh', 'titi')
+    expect(world.value('row', 'spells')).toBe('shh-ti-ti')
+    expect(world.value('row', 'order')).toBe('shh-titi')
   })
 
   it('reads the words of a sentence, and joins a word made of letters', () => {
@@ -96,17 +122,19 @@ describe('a picture', () => {
 })
 
 describe('their models', () => {
-  it('are there for every kind, without a browser', () => {
+  it('are there for every kind, without a browser', async () => {
     for (const equipment of Object.keys(ARRANGING)) {
       expect(isBoard(equipment)).toBe(true)
       const world = createWorld({ materials: [one('it', equipment)] })
+      await loadBoards(world)
       expect(buildBoard(world, 'it', equipment).object.name).toBe(equipment)
     }
   })
 
-  it('stand side by side in the order of the learner, and never past the end', () => {
+  it('stand side by side in the order of the learner, and never past the end', async () => {
     const word = one('long', 'word-card', undefined, 10, 'Extraordinarily')
     const world = createWorld({ materials: [one('row', 'row'), word] })
+    await loadBoards(world)
     const model = buildBoard(world, 'row', 'row')
     const ids = world.things.filter(({ equipment }) => equipment === 'word-card').map(({ id }) => id)
     put(world, 'row', ...ids)
@@ -119,5 +147,119 @@ describe('their models', () => {
     const order = [...ids].sort((a, b) => x(a) - x(b))
     expect(order.slice(0, 3)).toEqual(['long-10', 'long', 'long-2'])
     expect(Math.max(...ids.map(x))).toBeLessThan(0.48)
+  })
+})
+
+describe('the scenes on the table', () => {
+  it('have a model for every kind', async () => {
+    for (const equipment of Object.keys(SCENES)) {
+      const world = createWorld({ materials: [one('it', equipment)] })
+      await loadBoards(world)
+      expect(buildBoard(world, 'it', equipment).object.name).toBe(equipment)
+    }
+  })
+
+  it('have plants at the back and papers in front of them, side by side', async () => {
+    const world = createWorld({
+      materials: [
+        one('land', 'land-desert'),
+        one('cactus', 'plant-cactus'),
+        one('card', 'card'),
+        one('letter', 'letter'),
+      ],
+    })
+    await loadBoards(world)
+    const model = buildBoard(world, 'land', 'land-desert')
+    put(world, 'land', 'card', 'cactus', 'letter')
+    model.update({ delta: 0, reducedMotion: true })
+    const [card, cactus, letter] = ['card', 'cactus', 'letter'].map((id) => {
+      const at = world.placeOf(id)
+      return model.slots![at.at === 'on' ? at.slot : -1]!.position
+    })
+    expect(cactus!.z).toBeLessThan(card!.z)
+    expect(letter!.z).toBe(card!.z)
+    expect(letter!.x - card!.x).toBeGreaterThan(0.2)
+  })
+
+  it('refuse what does not belong on them, and make each stair higher than the last', async () => {
+    const stairs = [1, 2, 3, 4].map((step) => one(`s${step}`, 'scene-stair', { step }))
+    const world = createWorld({ materials: [...stairs, one('card', 'card'), one('cat', 'picture-cat')] })
+    await loadBoards(world)
+    world.perform('pick-up:cat')
+    expect(world.actionsFor('s1').some(({ deed }) => deed.action === 'place')).toBe(false)
+    world.perform('put-back:cat')
+    const heights = stairs.map(({ id }) => {
+      const model = buildBoard(world, id, 'scene-stair')
+      put(world, id, 'card')
+      model.update({ delta: 0, reducedMotion: true })
+      return model.slots![0]!.position.y
+    })
+    expect(heights).toEqual([...heights].sort((a, b) => a - b))
+    expect(new Set(heights).size).toBe(4)
+  })
+})
+
+describe('words on cards and signs', () => {
+  it('say what the lab wrote, without "chart" or "card" before it', () => {
+    expect(wordsOn('Chart “For a sleepy baby”')).toBe('For a sleepy baby')
+    expect(wordsOn('Card: Africa')).toBe('Africa')
+    // Nothing is lost when more than the quote matters.
+    expect(wordsOn('Scene: “Go!” says Mia.')).toBe('Scene: “Go!” says Mia.')
+    expect(wordsOn('Card “a” and “b”')).toBe('Card “a” and “b”')
+    expect(wordsOn('Card 5: Our school saves water.')).toBe('Card 5: Our school saves water.')
+  })
+
+  it('leave no card on top of another, up to a full chart', () => {
+    for (const count of [1, 4, 5, 9, 12]) {
+      const slots = Array.from({ length: ON_CHART }, () => new Object3D())
+      const taken = Array.from({ length: count }, (_, i) => i)
+      layCards(slots, taken)
+      for (const a of taken)
+        for (const b of taken.slice(a + 1)) {
+          const [one, other] = [slots[a]!, slots[b]!]
+          const apart = one.position.clone().sub(other.position)
+          const [width, depth] = [0.185, 0.12].map((side) => side * CARD_SCALE * one.scale.x)
+          expect(Math.abs(apart.x) >= width! || Math.abs(apart.z) >= depth!, `${count} cards`).toBe(true)
+        }
+    }
+  })
+})
+
+describe('a piece that is dragged', () => {
+  const x = (at: number, z = 0) => new Vector3(at, 0, z)
+
+  it('goes into a row where it was let go', async () => {
+    const world = createWorld({ materials: [one('row', 'row'), ...letters('cat')] })
+    put(world, 'row', 'c', 't')
+    await loadBoards(world)
+    const row = buildBoard(world, 'row', 'row')
+    row.update({ delta: 0, reducedMotion: true })
+    put(world, 'row', 'a')
+    expect(row.settle!('a', x(-0.56))).toEqual([['position', 1]])
+    expect(row.settle!('a', x(row.slots![0]!.position.x + 0.01))).toEqual([['position', 2]])
+    expect(row.settle!('a', x(0.5))).toEqual([['position', 3]])
+  })
+
+  it('goes to its square of the town map, and moves no other piece', async () => {
+    const world = createWorld({
+      materials: [
+        one('map', 'town-map', { river: 3 }),
+        ...['town-house', 'town-shop', 'town-park'].map((id) => one(id, id)),
+      ],
+    })
+    await loadBoards(world)
+    const map = buildBoard(world, 'map', 'town-map')
+    const drop = (id: string, column: number, row: number) => {
+      put(world, 'map', id)
+      const at = x((column - 3.5) * CELL, (row - 2.5) * CELL)
+      for (const [property, value] of map.settle!(id, at)) world.set(id, property, value)
+      return [world.value(id, 'across'), world.value(id, 'down')]
+    }
+    expect(drop('town-house', 4, 1)).toEqual([4, 1])
+    expect(drop('town-shop', 4, 3)).toEqual([4, 3])
+    // Taken, and the river: it stays on the free square that it got.
+    expect(drop('town-park', 4, 3)).toEqual([1, 1])
+    expect(drop('town-park', 3, 2)).toEqual([1, 1])
+    expect([world.value('town-house', 'across'), world.value('town-house', 'down')]).toEqual([4, 1])
   })
 })

@@ -16,7 +16,7 @@ import { COLOR, Kit } from '../look'
 import { plate, type MathModel } from './plate'
 import { buildGraph } from './graph-models'
 import { GRAPHS } from './graph'
-import { bagOf, cubesOf, layersOf, MATH_TABLE, SOLIDS, sidesOf, widthOfShape } from './math-table'
+import { bagOf, cubesOf, layersOf, MAT, SOLIDS, sidesOf, widthOfShape } from './math-table'
 import { labelsOf, lineOf, MOST_MARKS, written } from './numbers'
 import type { Values } from './outfit'
 
@@ -427,8 +427,6 @@ const SOLID_MODELS: Record<string, () => MathModel> = {
   sphere: () => ({ object: new Kit().ball(0.05, COLOR.plum, { at: [0, 0.05, 0] }, 3).build() }),
 }
 
-export const isMath = (equipment = ''): boolean => Object.hasOwn(MATH_TABLE, equipment)
-
 export function buildMath(equipment: string, values?: Values): MathModel {
   const build = (): MathModel => {
     if (Object.hasOwn(GRAPHS, equipment)) return buildGraph(equipment, values)
@@ -478,4 +476,3 @@ export function buildMath(equipment: string, values?: Values): MathModel {
 }
 
 /** The mat, in meters. */
-export const MAT = { width: 0.62, depth: 0.42 }

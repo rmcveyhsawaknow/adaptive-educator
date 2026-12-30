@@ -20,6 +20,7 @@ const build = (over: Record<string, string> = {}) =>
       'content/courses/body/labs/beat.json': '{"materials":[{"model":"heart"}]}',
       'content/courses/parts/course.json': '{}',
       'content/courses/parts/media/a.webp': 'a',
+      'lab-pictures/body/beat.webp': 'picture',
       'licenses/font.txt': 'license',
       'sw.js': 'old worker',
       'content/states.json': '{}',
@@ -68,8 +69,9 @@ it('keeps the light copy of a study model with the courses that show it, and lea
     'content/models/heart.json',
     'content/models/media/heart/complete-0.webp',
     'content/models/media/heart/low.glbz',
+    'lab-pictures/body/beat.webp',
   ])
   expect(manifest.courses.parts.join()).not.toContain('heart')
   expect(manifest.files).toHaveProperty(['content/models/media/heart/high.glbz'])
-  expect([...manifest.core, ...manifest.places].join()).not.toContain('heart')
+  expect([...manifest.core, ...manifest.places].join()).not.toMatch(/heart|lab-pictures/)
 })

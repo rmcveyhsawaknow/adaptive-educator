@@ -1054,7 +1054,9 @@
                   },
                   "feedback": "The breaker is on, so the board is live again. Switch it off, and prove the board dead once more."
                 }
-              ]
+              ],
+              "until": ["dead-again"],
+              "stays": true
             }
           ]
         }
@@ -1146,7 +1148,8 @@
           "rule": {
             "type": "require-before",
             "step": "lock-on",
-            "before": "connect-left"
+            "before": "connect-left",
+            "apart": true
           },
           "sources": ["cfr-333", "osha-group"]
         },
@@ -1198,7 +1201,8 @@
           "rule": {
             "type": "require-before",
             "step": "lock-on",
-            "before": "connect-right"
+            "before": "connect-right",
+            "apart": true
           },
           "sources": ["cfr-333", "osha-group"]
         },

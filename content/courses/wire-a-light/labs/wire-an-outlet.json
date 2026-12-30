@@ -320,7 +320,9 @@
               },
               "feedback": "The breaker is on, so the board is live again. Switch it off, and prove the board dead once more."
             }
-          ]
+          ],
+          "until": ["leave-dead"],
+          "stays": true
         }
       ]
     }
@@ -407,7 +409,8 @@
       "rule": {
         "type": "require-before",
         "step": "lock-off",
-        "before": "connect-outlet"
+        "before": "connect-outlet",
+        "apart": true
       }
     },
     {

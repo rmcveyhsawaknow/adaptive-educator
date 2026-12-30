@@ -3,14 +3,15 @@ import type { World } from '../interaction/world'
 import { arrow, blob, text } from '../lab/drawing'
 import { COLOR, Kit } from '../look'
 import type { BoardModel } from './board-models'
-import { TOWN, TOWN_MAP } from './order'
+import { TOWN } from './order'
+import { inCells } from './cells'
 import { hex, plate } from './plate'
 import { isTownPiece, riverOf, type TownPiece } from './town'
 
 // How the town map and its buildings look.
 
 /** One square with its half of the streets, in meters. */
-const CELL = 0.125
+export const CELL = 0.125
 const [WIDE, DEEP] = [TOWN.columns * CELL + 0.09, TOWN.rows * CELL + 0.09]
 const GRASS = 0xb9cd93
 const STREET = 0x8f979b
@@ -232,6 +233,10 @@ function townMap(world: World, id: string): BoardModel {
       ...slots,
     ),
     slots,
+    settle: inCells(world, id, ['across', 'down'], { ...TOWN, without: river }, (point) => [
+      point.x / CELL + (TOWN.columns + 1) / 2,
+      point.z / CELL + (TOWN.rows + 1) / 2,
+    ]),
     update() {
       for (const thing of world.things) {
         const place = world.placeOf(thing.id)
@@ -245,8 +250,6 @@ function townMap(world: World, id: string): BoardModel {
     },
   }
 }
-
-export const isTown = (equipment = ''): boolean => equipment === TOWN_MAP || isTownPiece(equipment)
 
 export const buildTown = (world: World, id: string, equipment: string): BoardModel =>
   isTownPiece(equipment) ? { object: DRAW[equipment]().build(), update() {} } : townMap(world, id)

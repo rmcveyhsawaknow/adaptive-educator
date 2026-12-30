@@ -1,6 +1,6 @@
 // Puts the content folder into the app. A build gets published courses only. The development server also
 // shows drafts, so authors can see their work.
-import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, resolve, sep } from 'node:path'
 import type { Plugin } from 'vite'
 import { gradeBandSchema, type Pathway } from '../src/schema/content.ts'
@@ -8,6 +8,7 @@ import type {
   ContentIndex,
   CourseCard,
   FieldList,
+  LabCards,
   StateCoverage,
   StateList,
 } from '../src/schema/content-index.ts'
@@ -107,6 +108,22 @@ const countCoverage = ({ courses }: ContentLibrary, { compared, subjects }: Cove
     ]),
   ),
 })
+
+/** Pictures of labs, made by scripts/lab-pictures.ts. They lie outside content/, because no person writes them. */
+export const LAB_PICTURES = join(import.meta.dirname, '../public/lab-pictures')
+
+/** What the Labs page says about each lab. It is a file of its own, so that other pages do not wait for it. */
+export const buildLabs = (library: ContentLibrary, drafts: boolean, pictures = LAB_PICTURES): LabCards =>
+  Object.fromEntries(
+    [...library.courses.values()]
+      .filter(({ course }) => drafts || course.status === 'published')
+      .flatMap(({ course, labs }) =>
+        [...labs.values()].map(({ id, summary }) => [
+          `${course.id}.${id}`,
+          { summary, ...(existsSync(join(pictures, course.id, `${id}.webp`)) && { picture: true }) },
+        ]),
+      ),
+  )
 
 export function buildIndex(library: ContentLibrary, drafts: boolean): ContentIndex {
   const courses = [...library.courses.values()]
@@ -270,6 +287,7 @@ const MADE: Record<string, (library: ContentLibrary, files: Map<string, string>)
   '/content/index.json': (library) => buildIndex(library, true),
   '/content/states.json': (library, files) => buildStates(library, files.get(SOURCES)),
   '/content/fields.json': buildFields,
+  '/content/labs.json': (library) => buildLabs(library, true),
 }
 
 /** `drafts` puts unpublished courses into a build too, for a private look at them or a test. */
@@ -295,6 +313,8 @@ export function contentFiles(root = 'content', drafts = !!process.env.DRAFTS): P
       this.emitFile({ type: 'asset', fileName: 'content/states.json', source: states })
       const fields = JSON.stringify(buildFields(library))
       this.emitFile({ type: 'asset', fileName: 'content/fields.json', source: fields })
+      const labs = JSON.stringify(buildLabs(library, drafts))
+      this.emitFile({ type: 'asset', fileName: 'content/labs.json', source: labs })
       for (const [file, text] of files) {
         if (!isShipped(file, index, library)) continue
         const pathway = library.pathways.get(/^pathways\/(.+)\.json$/.exec(file)?.[1] ?? '')

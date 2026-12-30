@@ -122,3 +122,20 @@ export function createSearch<T>(
       .map(({ item }) => item)
   }
 }
+
+/** How many cards a group shows at first. */
+export const FIRST = 6
+
+/** The first few, with every grade band in turn, so that a mixed list does not start with one age only. */
+export function firstOf<T>(
+  own: readonly (readonly [band: string, rows: readonly T[]])[],
+  count = FIRST,
+): T[] {
+  const byBand = new Map<string, T[]>()
+  for (const [band, rows] of own) byBand.set(band, [...(byBand.get(band) ?? []), ...rows])
+  const turns = [...byBand.values()]
+  const longest = Math.max(0, ...turns.map(({ length }) => length))
+  return Array.from({ length: longest }, (_, i) => turns.flatMap((rows) => rows.slice(i, i + 1)))
+    .flat()
+    .slice(0, count)
+}

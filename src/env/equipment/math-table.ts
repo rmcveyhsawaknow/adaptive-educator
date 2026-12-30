@@ -297,3 +297,7 @@ export function tiltOf(world: World, { id, values }: Thing): number {
     Number(world.value(id, `${side}-bags`)) * bagOf(values) + Number(world.value(id, `${side}-ones`))
   return tidy(weight('right') - weight('left'))
 }
+
+export const isMath = (equipment = ''): boolean => Object.hasOwn(MATH_TABLE, equipment)
+/** The size of a `mat`. */
+export const MAT = { width: 0.62, depth: 0.42 }

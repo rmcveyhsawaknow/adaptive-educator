@@ -2,20 +2,25 @@ import { Box3, Group, Object3D, Scene, Vector3 } from 'three'
 import type { World } from '../interaction/world'
 import { COLOR, contactShadows, Kit, type Vec3 } from '../look'
 import { table } from '../rooms/furniture'
-import { isMuseumPiece } from './museum-table-models'
-import { isTown } from './town-models'
+import { isMuseumPiece } from './museum-table'
+import { isTown } from './town'
 import { isArranged } from './arranging-models'
-import { buildBoard, isBoard, type Frame } from './board-models'
-import { buildMath, isMath, MAT } from './math-models'
+import { buildBoard, buildMath, isBoard, type Frame } from './board-models'
+import { isMath, MAT } from './math-table'
+import { buildPaper, CARD_SCALE, isPaper, layCards, ON_CHART } from './paper-models'
 import { pack } from './shop'
 import { WORK_TABLE } from './order'
 import { lengthOf, stripsOn } from './tabletop'
 import { drawSized, isSized, TABLE, TABLETOP_MODELS, widthOf } from './tabletop-models'
 
+export { loadBoards } from './board-models'
+
 interface Setup {
   objects: Record<string, Object3D>
   views: Record<string, { eye: Vector3; target: Vector3 }>
   slots?: Record<string, Object3D[]>
+  steady?: readonly string[]
+  settle?: Record<string, (piece: string, at: Vector3) => [property: string, value: number][]>
 }
 
 /**
@@ -39,10 +44,12 @@ export function addWorkTable(
   furniture.position.set(x, y, z)
   scene.add(furniture)
   setup.views[WORK_TABLE] = {
-    eye: new Vector3(x, top + 1.15, z + 1.1),
-    target: new Vector3(x, top, z - 0.06),
+    eye: new Vector3(x, top + 1.25, z + 0.7),
+    target: new Vector3(x, top, z - 0.01),
   }
   setup.slots ??= {}
+  setup.settle ??= {}
+  setup.steady = [...(setup.steady ?? []), WORK_TABLE]
 
   const colors = [
     ...new Set(world.things.filter(({ equipment }) => isSized(equipment)).map((t) => t.material)),
@@ -58,13 +65,15 @@ export function addWorkTable(
           : {
               object: isSized(equipment)
                 ? drawSized(new Kit(), equipment, lengthOf(world, id), colors.indexOf(material)).build()
-                : TABLETOP_MODELS.build(equipment),
+                : isPaper(equipment)
+                  ? buildPaper(world, id, equipment!)
+                  : TABLETOP_MODELS.build(equipment),
             }
       const box = new Box3().setFromObject(object)
       // Shown once the learner marks the card
       const mark =
         equipment === 'card'
-          ? new Kit().box([0.15, 0.002, 0.014], COLOR.brass, { at: [0, 0.0055, -0.001] }).build()
+          ? new Kit().box([0.185, 0.002, 0.012], COLOR.brass, { at: [0, 0.0092, 0.053] }).build()
           : undefined
       if (mark) object.add(mark)
       follow?.((property) => (property === 'fold' ? 100 : 0))
@@ -75,21 +84,30 @@ export function addWorkTable(
     })
   // When there is too much for the table, everything becomes a little smaller.
   let scale = 1
+  /** Cards are larger than the rest, as far as there is room. */
+  let extra = CARD_SCALE
+  const isRead = (equipment?: string) => equipment === 'card' || equipment === 'letter'
+  const sizeOf = (equipment?: string) => (isRead(equipment) ? Math.min(1, scale * extra) : scale)
   const arrange = () =>
     pack(
-      items.map(({ box: { min, max } }) => ({ w: (max.x - min.x) * scale, h: (max.z - min.z) * scale })),
+      items.map(({ equipment, box: { min, max } }) => ({
+        w: (max.x - min.x) * sizeOf(equipment),
+        h: (max.z - min.z) * sizeOf(equipment),
+      })),
       TABLE.width - 0.2,
       TABLE.depth - 0.1,
     )
   let places = arrange()
-  while (places.includes(null) && scale > 0.4) {
-    scale -= 0.1
+  while (places.includes(null) && scale > 0.3) {
+    if (extra > 1.05) extra -= 0.1
+    else [scale, extra] = [scale - 0.05, CARD_SCALE]
     places = arrange()
   }
-  const holders = items.map(({ id, equipment, object, box, math, board }, i) => {
+  const holders = items.map(({ id, equipment, object, box, board }, i) => {
     const place = places[i] ?? { x: 0, y: 0 }
-    object.scale.setScalar(scale)
-    const middle = math ? box.getCenter(new Vector3()).multiplyScalar(scale) : new Vector3()
+    object.scale.setScalar(sizeOf(equipment))
+    // A sign stands behind its chart, so the middle is not where the model begins.
+    const middle = box.getCenter(new Vector3()).multiplyScalar(object.scale.x)
     object.position.set(x + place.x - middle.x, top + 0.001, z + place.y - middle.z)
     object.traverse((part) => (part.castShadow = false))
     const holder = new Group().add(object)
@@ -101,6 +119,8 @@ export function addWorkTable(
       setup.slots![id] = slots
     }
     if (board?.slots) setup.slots![id] = board.slots
+    if (board?.settle)
+      setup.settle![id] = (piece, at) => board.settle!(piece, object.worldToLocal(at.clone()))
     return { id, holder }
   })
   const holding = items.flatMap(({ id, equipment }) =>
@@ -147,6 +167,19 @@ export function addWorkTable(
     }
   }
 
+  const charts = items.filter(({ equipment }) => equipment === 'chart').map(({ id }) => ({ id, seen: '' }))
+  const layChart = (chart: (typeof charts)[number]) => {
+    const taken = items
+      .flatMap(({ id }) => {
+        const place = world.placeOf(id)
+        return place.at === 'on' && place.id === chart.id ? [place.slot] : []
+      })
+      .sort((a, b) => a - b)
+    if (taken.join() === chart.seen) return
+    chart.seen = taken.join()
+    layCards(setup.slots![chart.id]!, taken)
+  }
+
   return (frame) => {
     for (const item of items) {
       item.board?.update(frame)
@@ -159,6 +192,7 @@ export function addWorkTable(
       item.follow((property) => Number(world.value(item.id, property) ?? 0))
     }
     mats.forEach(layMat)
+    charts.forEach(layChart)
     const here = world.station === WORK_TABLE
     furniture.visible = here
     for (const { id, holder } of holders) holder.visible = here || world.stationOf(id) === null // in the hand, or on what is in the hand
@@ -198,7 +232,7 @@ function slotsFor(equipment = ''): Object3D[] {
     case 'tray':
       return grid(6, 4, 0.33, 0.21, 0.011)
     case 'chart':
-      return grid(3, 4, 0.66, 0.34, 0.007)
+      return Array.from({ length: ON_CHART }, () => new Object3D())
     default:
       return []
   }

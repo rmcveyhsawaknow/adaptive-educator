@@ -6,6 +6,7 @@ import { Narrator } from '../narrator.ts'
 import { settingOf, studyOf } from '../place.ts'
 import { hrefTo, type ActivityRoute, type Route } from '../router.ts'
 import type { ShowScreen } from '../screen.ts'
+import { goToWork } from '../lab/start.ts'
 import { afterLab } from './labs/after.ts'
 import { findSpeaker } from '../speech.ts'
 
@@ -31,6 +32,10 @@ export const lab: ShowScreen<ActivityRoute> = async (context, { course: courseId
   const key = `${courseId}.${id}`
   let world: World | undefined
   let session: ProcedureSession | undefined
+  const begin = (room: World, sitting: ProcedureSession) => {
+    goToWork(room, lab, sitting.guidance)
+    sitting.attach(room)
+  }
   const view = createLabView({
     lab,
     sources: course.sources,
@@ -48,7 +53,7 @@ export const lab: ShowScreen<ActivityRoute> = async (context, { course: courseId
         record,
         onChange,
       })
-      if (world) session.attach(world)
+      if (world) begin(world, session)
       return session
     },
     ...(from && { exit: 'Back to the labs' }),
@@ -68,7 +73,7 @@ export const lab: ShowScreen<ActivityRoute> = async (context, { course: courseId
     id: `${key}/${++sittings}`,
     arrived(room) {
       world = room
-      session?.attach(room)
+      if (session) begin(room, session)
     },
     failed: view.failed,
   }
@@ -78,7 +83,7 @@ export const lab: ShowScreen<ActivityRoute> = async (context, { course: courseId
     content: [view.element],
     back,
     scene: Promise.all([settingOf(content, course, lab.place), studyOf(content, lab.materials)]).then(
-      ([place, study]) => ({ ...place, materials: lab.materials, study, visit }),
+      ([place, study]) => ({ ...place, materials: lab.materials, study, modelFirst: true, visit }),
       (error: unknown) => {
         view.failed()
         throw error

@@ -262,13 +262,25 @@ describe('gas and an arc', () => {
       expect(alarm()).toBe(name)
     }
   })
-  it.each(PLACES)('need a new look after a bottle was open during the cut in %s', async (id, p) => {
+  it.each(PLACES)(
+    'do not go together while the arc burns: the room keeps the bottles closed in %s',
+    async (id, p) => {
+      for (const gas of ['oxygen', 'fuel']) {
+        const { world, to, act } = await start('cut-and-choose-metals', id)
+        to(`${p}see`)
+        loosen(world)
+        act('torch', 'set', `${gas}-valve`, 'open')
+        expect(world.value('torch', `${gas}-valve`), gas).toBe('closed')
+      }
+    },
+  )
+  it.each(PLACES)('need a new look after a bottle was open at the end in %s', async (id, p) => {
     const { world, attempt, to, act, session } = await start('cut-and-choose-metals', id)
-    to(`${p}see`)
+    to(`${p}plasma-off`)
     loosen(world)
     act('torch', 'set', 'fuel-valve', 'open')
     act('torch', 'set', 'fuel-valve', 'closed')
-    for (const step of ['see', 'let-go', 'plasma-off']) attempt(p + step)
+    attempt(`${p}plasma-off`)
     expect(session.result?.passed ?? false).toBe(false)
   })
   it.each(PLACES)('start with loose regulators in %s', async (id, p) => {
@@ -474,17 +486,68 @@ describe('right work in another order', () => {
   it.each([
     ['drawing-to-dry-floor', ''],
     ['check-bath-task', 't-'],
-  ])('is accepted for water before the stopper in %s', async (id, p) => {
-    const { session, task, steps, to, act, finish } = await start('sinks-toilets-water-heaters', id)
-    to(`${p}fill-sink`)
+  ])('is accepted for each way to test a sink in %s', async (id, p) => {
+    for (const way of [
+      ['supply on', 'stopper closed', 'stopper open'],
+      ['stopper closed', 'supply on', 'stopper open'],
+      ['stopper closed', 'supply on', 'supply off', 'stopper open', 'look', 'supply on'],
+      ['stopper closed', 'supply on', 'stopper open', 'supply off', 'look', 'supply on'],
+    ]) {
+      const { session, task, steps, to, attempt, act, finish } = await start(
+        'sinks-toilets-water-heaters',
+        id,
+      )
+      to(`${p}nuts`)
+      attempt(`${p}nuts`)
+      for (const deed of way)
+        if (deed === 'look') act('sink', 'inspect')
+        else act('sink', 'set', ...(deed.split(' ') as [string, string]))
+      if (!way.includes('look')) act('sink', 'inspect')
+      finish()
+      if (!task) {
+        expect(session.result?.passed, way.join()).toBe(true)
+        expect(session.result?.missed, way.join()).toEqual([])
+      }
+      if (task) expect(task.passed, way.join()).toEqual(steps.map(({ id }) => id))
+    }
+  })
+})
+
+describe('the test of a sink', () => {
+  const PLACES = [
+    ['drawing-to-dry-floor', ''],
+    ['check-bath-task', 't-'],
+  ] as const
+  it.each(PLACES)('does not blame a right trap in %s', async (id, p) => {
+    const { session, to, attempt, act, steps } = await start('sinks-toilets-water-heaters', id)
+    to(`${p}nuts`)
+    attempt(`${p}nuts`)
     act('sink', 'set', 'supply', 'on')
-    act('sink', 'set', 'stopper', 'closed')
-    act('sink', 'set', 'stopper', 'open')
     act('sink', 'inspect')
-    expect(session.isDone(`${p}empty-sink`)).toBe(true)
-    finish()
-    expect(session.result?.passed).toBe(true)
-    if (task) expect(task.passed).toEqual(steps.map(({ id }) => id))
+    // In the test, the valves are a step of their own
+    if (p) session.check()
+    session.check()
+    expect(session.isDone(`${p}test-sink`)).toBe(false)
+    const { feedback } = steps.find((step) => step.id === `${p}test-sink`)!
+    expect(session.feedback?.text).toBe(feedback)
+  })
+  it.each(PLACES)('has to be done again after the trap was off in %s', async (id, p) => {
+    const { world, session, task, to, act, finish } = await start('sinks-toilets-water-heaters', id)
+    to(`${p}ring`)
+    act('sink', 'set', 'supply', 'off')
+    act('sink', 'set', 'trap', 'none')
+    act('sink', 'set', 'trap', 'right')
+    act('sink', 'set', 'slip-nuts', 'hand-tight')
+    act('sink', 'set', 'supply', 'on')
+    expect(world.value('sink', 'leak')).toBe('untested')
+    if (task) {
+      finish()
+      expect(task.passed).not.toContain('t-test-sink')
+    } else {
+      for (const step of ['ring', 'bolts', 'firm']) to(step)
+      finish()
+      expect(world.value('sink', 'leak') === 'none' || session.result === undefined).toBe(true)
+    }
   })
 })
 
@@ -510,10 +573,16 @@ describe('the end of the work', () => {
     ['one-cut-with-gas-one-with-air', ''],
     ['check-cut-task', 't-'],
   ])('may have loose regulators in %s', async (id, p) => {
-    const { world, session, task, steps, to, finish, alarm } = await start('cut-and-choose-metals', id)
-    to(`${p}closed`)
+    const { world, session, task, steps, to, attempt, finish, alarm } = await start(
+      'cut-and-choose-metals',
+      id,
+    )
+    to(`${p}oxygen-loose-end`)
+    // A look before the screws are loose is no danger. It has to be done again.
+    attempt(`${p}closed`)
     for (const gas of ['oxygen', 'fuel']) world.set('torch', `${gas}-pressure`, 0)
     finish()
+    attempt(`${p}closed`)
     expect(world.value('torch', 'oxygen-pressure')).toBe(0)
     expect(world.value('torch', 'fuel-pressure')).toBe(0)
     expect(alarm()).toBeUndefined()
@@ -535,5 +604,51 @@ describe('the end of the work', () => {
     act(machine, 'switch-on')
     expect(world.value(machine, 'on')).toBe(true)
     expect(task!.passed).not.toContain(step)
+  })
+  it.each([
+    ['one-cut-with-gas-one-with-air', ''],
+    ['check-cut-task', 't-'],
+  ])('is no danger when the screws are loosened after the look in %s', async (id, p) => {
+    const { world, session, to, attempt, finish, alarm } = await start('cut-and-choose-metals', id)
+    to(`${p}oxygen-loose-end`)
+    attempt(`${p}closed`)
+    for (const gas of ['oxygen', 'fuel']) world.set('torch', `${gas}-pressure`, 0)
+    finish()
+    expect(alarm()).toBeUndefined()
+    expect(session.result?.missed ?? []).toEqual([])
+  })
+  it.each([
+    ['one-cut-with-gas-one-with-air', ''],
+    ['check-cut-task', 't-'],
+  ])('needs loose screws in %s', async (id, p) => {
+    const { session, task, steps, attempt } = await start('cut-and-choose-metals', id)
+    if (task) session.leave()
+    for (const step of steps) if (!step.id.endsWith('-loose-end')) attempt(step.id)
+    expect(session.result?.passed ?? false).toBe(false)
+    if (task) {
+      expect(task.passed).not.toContain(`${p}oxygen-loose-end`)
+      expect(task.passed).not.toContain(`${p}fuel-loose-end`)
+    }
+  })
+  it('names the look at hole A when only that is missing', async () => {
+    const { session, task, steps, attempt } = await start('shape-metal', 'check-plate-task')
+    // The rules of a lab do not hold in a test
+    session.leave()
+    const all = steps.map(({ id }) => id)
+    for (const id of all) if (id !== 't-a-look') attempt(id)
+    expect(task!.passed).toEqual(all.filter((id) => id !== 't-a-look'))
+  })
+  it('needs a new look when the plate is changed after the last one', async () => {
+    const { task, finish, act, steps } = await start('shape-metal', 'check-plate-task')
+    finish()
+    expect(task!.passed).toEqual(steps.map(({ id }) => id))
+    act('plate', 'set', 'mark-x')
+    expect(task!.passed).not.toContain('t-last')
+    act('plate', 'inspect')
+    expect(task!.passed).toContain('t-last')
+    act('plate', 'set', 'piece', 'new-one')
+    expect(task!.passed).not.toContain('t-last')
+    act('plate', 'inspect')
+    expect(task!.passed).not.toContain('t-last')
   })
 })

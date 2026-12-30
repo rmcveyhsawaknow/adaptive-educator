@@ -4,11 +4,11 @@ A lab runs from its content file in the room of its course. The [content schema]
 
 ## Where the materials are
 
-| Room                                                                        | Materials                                                                                                                                                                                                |
-| --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Workshop](workshop.md)                                                     | On the bench of the `bay` the lab names. A material that is a machine or safety gear of the room stands for that one, with the lab's name                                                                |
-| [Science lab](science-lab.md)                                               | The equipment of the lab as in the workshop. Everything under [Things for the work table](#things-for-the-work-table) is on a work table in the same bay, one step away. The learner starts at the bench |
-| Study nook, classroom, [museum](museum.md) and [historic places](places.md) | On a work table that only a lab has. The learner starts there and can still walk around. A lab can also use the [globe](#turning-the-globe)                                                              |
+| Room                                                                        | Materials                                                                                                                                                                                                                                               |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Workshop](workshop.md)                                                     | On the bench of the `bay` the lab names. A material that is a machine or safety gear of the room stands for that one, with the lab's name                                                                                                               |
+| [Science lab](science-lab.md)                                               | The equipment of the lab as in the workshop. Everything under [Things for the work table](#things-for-the-work-table) is on a work table in the same bay, one step away. The learner starts at the bench, or at the work table when everything is there |
+| Study nook, classroom, [museum](museum.md) and [historic places](places.md) | On a work table that only a lab has. The learner starts there and can still walk around. A lab can also use the [globe](#turning-the-globe)                                                                                                             |
 
 With a `quantity`, each piece is a thing of its own, called for example "one-fourth strips 2", or "rod of 10, piece 2" when the name has a number in it. What stands on a `card`, a `word-card` or an `event-card` is read in quotation marks, as in: The card “Monday: rain” is on the tray. Names that say what the thing is, such as "Picture of a barn", stay as they are. Steps name the material and accept any piece. `values` say how large each piece is, and the check compares with them. A value with the name of a setting that is a number is where that setting starts, such as `"slope": 8` for a stream table. It must be a number that the learner can set, too.
 
@@ -74,7 +74,7 @@ In the room with the [globe](places.md), a material with `"equipment": "globe"` 
 
 ## Study models
 
-A [study model](study-models.md) is the thing the course teaches, such as an engine or a heart. It stands on a stand of its own in the open floor, in every room. A lab with nothing else to work with starts there. With other materials, the learner starts at those and the stand is one step away.
+A [study model](study-models.md) is the thing the course teaches, such as an engine or a heart. It stands on a stand of its own in the open floor, in every room. A lab with nothing else to work with starts there. A lab with a model opens there, so the model is the first thing to see. After Start, a lab whose first step needs something else takes the learner to where that is, and the stand is one step away. A task in an assessment starts at the other materials. In any room, a lab or a task with nothing at the place where it would open starts where most of its materials are.
 
 ```json
 "materials": [{ "id": "engine", "name": "Petrol engine", "equipment": "study-model", "model": "petrol-engine" }]
@@ -111,6 +111,12 @@ A lesson shows a model with a `scene` step that names it, with a `view` and a `s
 
 ## Things for the work table
 
+**Words.** A `card` and an `event-card` show their words, and a `chart`, a `tray` and a `row` have a sign with their name, without "Chart" or "Card" before it. So write names that a learner can read at a glance. More than about 60 letters become small, and are then read in the label beside the card or in the list.
+
+**Dragging.** In 3D, a thing that can be picked up can also be dragged onto its place. Everything that can take it gets a green frame while it is in the hand, right and wrong places alike, so the frame never gives an answer away. On a row, a wall or a map it stays where it was let go. Let go over nothing, it goes back to where it was. ![A card on its way to one of two charts, both with a frame](reference/work-table/after.webp)
+
+Two taps, the keyboard, a gamepad and the list do the same, so an instruction should say what goes where and not how to move it.
+
 They work in every room but the workshop. The science lab has no strips and no `paper-card`, because they are measured in inches and its ruler is in centimeters. Of its own things, a tray there takes a `pebble`, a `slide` and a `material-sample`.
 
 | `equipment`             | What it is, and what checks can use                                                                                                                                                                                                                                                                                  |
@@ -120,8 +126,29 @@ They work in every room but the workshop. The science lab has no strips and no `
 | `paper-card`            | `values`: `length` of its edge in inches, 5 unless set. Paper strips go along the edge, also past the end. Measured with the ruler it gives `length`, and `covered` for the strips on it, both in inches                                                                                                             |
 | `ruler`                 | Marked in eighths of an inch                                                                                                                                                                                                                                                                                         |
 | `counter`, `tray`       | Counters to sort into trays                                                                                                                                                                                                                                                                                          |
-| `card`, `chart`         | Up to 12 cards go on a chart                                                                                                                                                                                                                                                                                         |
+| `card`, `chart`         | Up to 12 cards go on a chart. Up to four stay as large as they are on the table                                                                                                                                                                                                                                      |
 | `pencil`, `highlighter` | Mark a card. `marked` is then true. Marking it again takes the mark off                                                                                                                                                                                                                                              |
+
+### Scenes to bring things to
+
+A lab with only cards and charts gives the learner little to do and to see, so give the things a place that belongs to the subject. A scene takes up to 6 cards, letters and plants, as a `chart` takes cards, and `place` steps check them the same way. Its sign shows its name.
+
+| `equipment`                                                         |                                                                                                     |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `scene-nursery`, `scene-parade`                                     | A bedroom with a cradle, and a street with a drum and flags                                         |
+| `scene-town-hall`, `scene-state-house`, `scene-capitol`             | The buildings of a town, a state and the country                                                    |
+| `scene-stair`                                                       | One stair for each step of an order. `"values": { "step": 1 }` to 4 is its height, from low to high |
+| `land-rainforest`, `land-desert`, `land-grassland`, `land-tundra`   | Bare land without plants                                                                            |
+| `plant-moss`, `plant-cactus`, `plant-tall-grass`, `plant-tall-tree` | Plants. They stand up on the land                                                                   |
+| `letter`                                                            | An envelope. What stands on it is read as on a `card`                                               |
+
+![Letters at three buildings, and the steps of a law on four stairs](reference/work-table/scenes.webp)
+
+- Keep numbers and sentences on cards. Turn what can be picked up in real life into a thing.
+- A sign should not give the answer away. The land for a biome shows its ground, and the learner brings what lives there.
+- The description of a thing is what a learner in flat view has instead of the picture. Facts that the task needs belong in the instruction too.
+- The description must stay true after something is placed on the thing. It also holds the facts that only a step names, because the steps are hidden at the level "On my own".
+- Say in the goal what a building or a scene stands for, when it stands for more than itself.
 
 ### For counting, measuring and algebra
 
@@ -189,14 +216,16 @@ A `bar-chart` has `bars` in its `values`, from 1 to 8 and 4 unless set, `most` f
 
 For learners who cannot read yet. The screen of a lab reads its goal, steps, hints and feedback aloud for them by itself (grades K to 2, or when it is switched on in the settings). The button Read aloud repeats the step with the feedback and the hints on the page.
 
-| `equipment`   |                                                                                                                          |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `picture-…`   | A card with a drawing, from the list below                                                                               |
-| `letter-tile` | A wooden tile. `"values": { "letter": 2 }` is a b, up to 26 for z. `"capital": 1` makes it a capital                     |
-| `word-card`   | A card that shows the part of its name in quotation marks, or else its whole name: `"name": "Word “dog”"` shows dog      |
-| `row`         | A long rack for up to 10 of these. A new one goes to the right end, and the learner moves it with its setting `position` |
-| `number-card` | A card with a `number` from 0 to 20, and a field for up to 20 pieces of `counter`                                        |
-| `tray`        | For sorting. Give each tray a name such as "Begins with b"                                                               |
+| `equipment`   |                                                                                                                                                                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `picture-…`   | A card with a drawing, from the list below                                                                                                                                            |
+| `letter-tile` | A wooden tile. `"values": { "letter": 2 }` is a b, up to 26 for z. `"capital": 1` makes it a capital                                                                                  |
+| `word-card`   | A card that shows the part of its name in quotation marks, or else its whole name: `"name": "Word “dog”"` shows dog                                                                   |
+| `beat-block`  | A block with a word for a sound, as long as the sound: `"values": { "beats": 1, "sounds": 2 }`. With 0 sounds it is an empty frame, for silence. It reads and checks as a `word-card` |
+| `tone-bar`    | A metal bar with a letter, longer for a lower note. `values` as for a `letter-tile`, and it checks as one                                                                             |
+| `row`         | A long rack for up to 10 of these. A new one goes to the right end, and the learner moves it with its setting `position`                                                              |
+| `number-card` | A card with a `number` from 0 to 20, and a field for up to 20 pieces of `counter`                                                                                                     |
+| `tray`        | For sorting. Give each tray a name such as "Begins with b"                                                                                                                            |
 
 Pictures: `picture-apple`, `picture-ball`, `picture-banana`, `picture-bed`, `picture-bee`, `picture-bell`, `picture-bird`, `picture-boat`, `picture-book`, `picture-box`, `picture-bread`, `picture-bus`, `picture-car`, `picture-carrot`, `picture-cat`, `picture-cloud`, `picture-cup`, `picture-dog`, `picture-drum`, `picture-duck`, `picture-egg`, `picture-fish`, `picture-flower`, `picture-frog`, `picture-hat`, `picture-house`, `picture-key`, `picture-kite`, `picture-leaf`, `picture-moon`, `picture-nest`, `picture-pig`, `picture-rain`, `picture-rainbow`, `picture-rock`, `picture-seed`, `picture-snake`, `picture-snow`, `picture-sock`, `picture-sprout`, `picture-star`, `picture-sun`, `picture-tree`, `picture-umbrella`.
 
@@ -457,6 +486,23 @@ It is for `measure`, `inspect` and `use` steps, and it needs at least one of the
 
 What ends a proof is a deed on one of the things: it is set, switched, used on, marked, put on something or taken off it. Connecting something to it counts, and so does taking that off. Looking at it, measuring it, or laying a lock on it does not. Switching off, on and off again ends it, although all looks the same.
 
+`until` can also name an earlier step that has `until` itself. When the learner shows that one anew, this one ends. So the last test of a meter counts only for the zero before it. After a new zero, the learner has to test the meter again:
+
+```json
+{
+  "id": "meter-still-works",
+  "instruction": "Measure the proving unit once more, to show that the meter still works.",
+  "action": "measure",
+  "target": "prover",
+  "with": "meter",
+  "check": { "type": "equals", "property": "voltage", "value": 240 },
+  "until": ["prove-dead"],
+  "stays": true
+}
+```
+
+A second zero ends it even when nothing was changed in between. Switching the breaker on does not end it. So let the hazard before the work name the zero, and not only the test of the meter.
+
 A step of the lab may end the proof, such as switching on to test the lamp. Nothing opens then, as long as the proof has no `stays`. When work that needs the proof comes after such a step, let the learner show it again before that work, with a step that has the same check. `npm run content:check` tells you.
 
 ## What must be true first
@@ -493,6 +539,7 @@ A dangerous action is stopped before it happens. The learner reads the `teaching
 - A `step` that turns a switch counts while the switch is as the step left it. When its `check` names something that is no switch or setting of the target, only that counts. So a hazard can ask for a press on the start button of a locked machine: `switch-on` with `tried` as `true`. Taking the lock off ends it.
 - `require-before` never stops a deed that does the `step` itself. When `step` and `before` have the same `action`, `target` and `with`, such as two measurements of one board, it therefore stops nothing. Give them different targets. It also stops an earlier step that looks the same as `before`.
 - `require-before` looks at the control, and not at its value. So a hazard before "open the ground switch" also stops the learner who closes that switch earlier. Add `"exact": true` to stop only a value that meets the `check` of the step in `before`: `{ "type": "require-before", "step": "people", "before": "unground", "exact": true }`. It is for a `set` step with a check. Leave it out where no change of that control is safe, because with it any other value passes without a word. A number moves one notch at a time. A learner who passes the value on the way to another one is stopped too, and one who stays short of it hears nothing. So use it for switches and choices, and for a number only when no earlier step moves that number past the value.
+- `require-before` stops the work of the step in `before`, and not taking it apart again, unless the `step` has `until`. Add `"apart": true` when that is as dangerous: `{ "type": "require-before", "step": "locked", "before": "feed", "apart": true }` also stops the learner who takes the wire off with no lock on the breaker, or the filter out while the fan runs. It is for a `before` that puts something on another thing. In the steps of the lab, too, the lock has to stay until the wire is off. A lock keeps its `"stays": true` for the end.
 - `limit` also notices a value that rises later, such as a temperature. A machine that starts above the limit sets off nothing until it is turned up.
 - The workshop and the science lab have safety rules of their own, such as gloves for hot glass. A hazard in the lab file is told first. Add one when the lab teaches that point.
 

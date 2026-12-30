@@ -43,7 +43,7 @@
       "id": "fault",
       "title": "Finding the fault",
       "domains": ["practical.tools.troubleshoot"],
-      "floor": 0.2
+      "floor": 0.25
     }
   ],
   "items": [
@@ -689,7 +689,7 @@
     {
       "id": "check-cooling-task",
       "type": "task",
-      "skills": ["practical.tools.troubleshoot"],
+      "skills": ["practical.tools.troubleshoot", "practical.safety.lockout"],
       "prompt": "Find out what you can fix on this unit, and leave the rest to the right person. There are no hints.",
       "explanation": "The high side is up, so the fins come first: power off, look, clean, power on. Then both sides are low, at 85 and 260 psi. This fits low refrigerant. It is work for a certified technician. The unit stays off until then.",
       "difficulty": 1.7,
@@ -905,13 +905,14 @@
           "steps": [
             {
               "id": "t-leave-off",
-              "instruction": "Leave the outdoor unit without power for the technician.",
+              "instruction": "After the last measurement, switch the outdoor unit off again, and leave it off for the technician.",
               "action": "switch-off",
               "target": "power-box",
               "check": {
                 "type": "done"
               },
-              "stays": true
+              "stays": true,
+              "feedback": "The unit runs for the last measurement. After that, you switch it off once more, and leave it off."
             },
             {
               "id": "t-see-still",

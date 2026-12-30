@@ -264,6 +264,125 @@ describe('a proof that counts until something is changed', () => {
   })
 })
 
+describe('a proof that another one ends', () => {
+  const steps = [
+    dead('dead'),
+    step('meter-works', 'inspect', 'meter', { until: ['dead'], stays: true }),
+    step('look', 'inspect', 'board'),
+  ]
+
+  it('has to be shown again after a new zero, in a lab', () => {
+    const { world, session } = lab(steps)
+    measure(world)
+    world.perform('inspect:meter')
+    measure(world)
+    world.perform('inspect:board')
+    expect(session.result).toBeUndefined()
+    expect(session.step?.id).toBe('meter-works')
+    expect(session.feedback?.text).toBe(
+      'You did an earlier test again after you looked at the meter. Look at it closely again.',
+    )
+    world.perform('inspect:meter')
+    expect(session.result?.passed).toBe(true)
+  })
+
+  it('earns nothing in a task until it is shown again', () => {
+    const { world, session } = task(steps)
+    measure(world)
+    world.perform('inspect:meter')
+    world.perform('inspect:board')
+    expect(session.passed).toEqual(['dead', 'meter-works', 'look'])
+    measure(world)
+    expect(session.passed).toEqual(['dead', 'look'])
+    world.perform('inspect:meter')
+    expect(session.passed).toEqual(['dead', 'meter-works', 'look'])
+  })
+
+  it('goes on counting when the measurement shows something else', () => {
+    const { world, session } = task(steps)
+    connect(world)
+    measure(world)
+    world.perform('inspect:meter')
+    flip(world, 'on')
+    measure(world)
+    // The board is live, so this is no new zero.
+    expect(session.passed).toEqual(['dead', 'meter-works'])
+  })
+})
+
+describe('a hazard that also looks at taking apart', () => {
+  const steps = [
+    step('locked', 'place', 'lock', { to: 'breaker', stays: true }),
+    step('feed', 'connect', 'cable', { to: 'board' }),
+    step('look', 'inspect', 'board'),
+    step('last', 'inspect', 'meter'),
+  ]
+  const unlocked = (apart?: boolean): Procedure['hazards'] => [
+    {
+      ...hazard,
+      id: 'unlocked',
+      rule: { type: 'require-before', step: 'locked', before: 'feed', ...(apart && { apart }) },
+    },
+  ]
+  const wire = (world: World) => {
+    world.perform('pick-up:lock')
+    world.perform('receive:breaker')
+    connect(world)
+    world.perform('inspect:board')
+  }
+  const unlock = (world: World) => {
+    world.perform('pick-up:lock')
+    world.perform('put-back:lock')
+  }
+
+  it('stops a wire from being taken off with no lock on, in a lab and in a task', () => {
+    const { world, session } = lab(steps, unlocked(true))
+    const { world: room, session: test } = task(steps, unlocked(true))
+    for (const each of [world, room]) {
+      wire(each)
+      unlock(each)
+      expect(each.perform('disconnect:cable').done).toBe(false)
+    }
+    expect(session.alarm?.id).toBe('unlocked')
+    expect(test.unsafe).toEqual(['feed'])
+  })
+
+  it('lets it go while the lock is on, or without the word', () => {
+    const { world, session } = task(steps, unlocked(true))
+    wire(world)
+    expect(world.perform('disconnect:cable').done).toBe(true)
+    expect(session.alarm).toBeUndefined()
+
+    const { world: other, session: old } = task(steps, unlocked())
+    wire(other)
+    unlock(other)
+    expect(other.perform('disconnect:cable').done).toBe(true)
+    expect(old.alarm).toBeUndefined()
+  })
+
+  it('stops it also when a later step takes the wire off', () => {
+    const more = [...steps, step('off-again', 'disconnect', 'cable')]
+    const { world, session } = lab(more, unlocked(true))
+    const { world: room, session: test } = task(more, unlocked(true))
+    for (const each of [world, room]) {
+      wire(each)
+      unlock(each)
+      expect(each.perform('disconnect:cable').done).toBe(false)
+    }
+    expect(session.alarm?.id).toBe('unlocked')
+    expect(test.unsafe).toEqual(['feed'])
+  })
+
+  it('leaves the lock to be asked for at the end', () => {
+    const { world, session } = lab(steps, unlocked(true))
+    wire(world)
+    unlock(world)
+    world.perform('inspect:meter')
+    expect(session.result).toBeUndefined()
+    expect(session.step?.id).toBe('locked')
+  })
+})
+
 it('a danger that belongs to no step does not cost a critical one', () => {
   const limit: Procedure['hazards'][number] = {
     ...hazard,

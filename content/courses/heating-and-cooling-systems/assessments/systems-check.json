@@ -854,7 +854,7 @@
               "check": {
                 "type": "range",
                 "property": "cool-to",
-                "min": 85,
+                "min": 80,
                 "max": 85,
                 "unit": "°F"
               },
@@ -909,13 +909,14 @@
           "steps": [
             {
               "id": "t-leave-off",
-              "instruction": "Leave the outdoor unit without power for the technician.",
+              "instruction": "After the last measurement, switch the outdoor unit off again, and leave it off for the technician.",
               "action": "switch-off",
               "target": "power-box",
               "check": {
                 "type": "done"
               },
-              "stays": true
+              "stays": true,
+              "feedback": "The unit runs for the last measurement. After that, you switch it off once more, and leave it off."
             },
             {
               "id": "t-see-still",
@@ -1031,7 +1032,8 @@
           "rule": {
             "type": "require-before",
             "step": "t-stop",
-            "before": "t-filter"
+            "before": "t-filter",
+            "apart": true
           },
           "sources": ["handyman"]
         }

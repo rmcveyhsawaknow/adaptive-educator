@@ -1,10 +1,10 @@
 # Review of Cut and choose metals
 
 - Verdict: passed
-- Fingerprint: 04686aacd8f5019b
+- Fingerprint: ec76a8bc3f338764
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1113#issuecomment-8219031080
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1113#issuecomment-8223868862
 
 ## Points
 
@@ -27,6 +27,10 @@ The goal of the practical task held a table, which the app shows as raw text wit
 The state evaluation ([#1360](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1360)) found more, and the author corrected it in [#1363](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1363). A bottle could be opened with a tight regulator, and beside the arc, without a warning. The lab, the test and the tasks were played again. Ryan McVey signed off the new sentences. The verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1113#issuecomment-8215930553).
 
 The state evaluation ([#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392)) found more, and the author corrected it in [#1393](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1393). After the leak repair, both bottles were opened again with tight regulators. The lab, the lesson, the test and its tasks were played again. Ryan McVey signed off the new wording. The verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1113#issuecomment-8219418621).
+
+The next evaluation ([#1408](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1408)) found that the lab and the test wanted tight regulators at the end, too. The author corrected it in [#1410](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1410). Both were played again to the end with loose regulators. No safety sentence changed, so the sign-off still covers the course. The verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1113#issuecomment-8220323335).
+
+The state evaluation ([#1416](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1416)) found more, and the author corrected it in [#1419](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1419). Somebody who loosened the regulator screws after the look at the closed bottles was stopped by a warning, although all was safe. The screws are now steps of the lab and the test, and the goal says when to look again. The lab and the tasks of the test were played again, also with the look before the screws. Ryan McVey signed off the new wording. The verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1113#issuecomment-8223877507).
 
 ## Not checked
 

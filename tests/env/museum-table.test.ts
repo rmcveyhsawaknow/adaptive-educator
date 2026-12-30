@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildBoard, isBoard } from '../../src/env/equipment/board-models'
+import { buildBoard, isBoard, loadBoards } from '../../src/env/equipment/board-models'
 import { artOf, formOf, MUSEUM_TABLE } from '../../src/env/equipment/museum-table'
 import { spotName } from '../../src/env/equipment/order'
 import { stateOf } from '../../src/env/interaction/describe'
@@ -146,10 +146,11 @@ describe('a gallery wall', () => {
 })
 
 describe('their models', () => {
-  it('are there for every kind, without a browser', () => {
+  it('are there for every kind, without a browser', async () => {
     for (const equipment of Object.keys(MUSEUM_TABLE)) {
       expect(isBoard(equipment)).toBe(true)
       const world = createWorld({ materials: [one('it', equipment)] })
+      await loadBoards(world)
       expect(buildBoard(world, 'it', equipment).object.name).toBe(equipment)
       const form = formOf(equipment)
       if (form) expect(FORM_IDS).toContain(form)
@@ -161,10 +162,11 @@ describe('their models', () => {
     ])
   })
 
-  it('hang where the learner puts them', () => {
+  it('hang where the learner puts them', async () => {
     const world = createWorld({
       materials: [one('wall', 'gallery-wall'), one('a', 'art-city'), one('b', 'art-waves')],
     })
+    await loadBoards(world)
     const model = buildBoard(world, 'wall', 'gallery-wall')
     put(world, 'wall', 'a', 'b')
     world.set('a', 'level', 2)

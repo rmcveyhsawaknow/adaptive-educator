@@ -1,4 +1,4 @@
-import { Group, Object3D } from 'three'
+import { Group, Object3D, type Vector3 } from 'three'
 import type { World } from '../interaction/world'
 import { line, text } from '../lab/drawing'
 import { COLOR, Kit } from '../look'
@@ -9,12 +9,18 @@ import { IN_ROW } from './order'
 import { drawPicture } from './picture-models'
 import { pictureOf } from './pictures'
 import { plate } from './plate'
+import { nameFor, sign } from './sign'
+import { writing } from './writing'
 
 // How picture cards, letters, words and the row for them look.
 
 const PICTURE = 0.105
 const LETTER = 0.075
 const WORD = { height: 0.07, letter: 0.014, least: 0.09, most: 0.2 }
+const BAR = { width: 0.062, height: 0.012 }
+/** A block is as long as its sound, so that a measure fills the same room however it is made. */
+const BEAT = 0.13
+const beatsOf = ({ beats = 1 }: Record<string, number> = {}) => beats
 const ROW = { width: 1.16, depth: 0.14 }
 const NUMBER = { width: 0.42, depth: 0.23 }
 const GAP = 0.008
@@ -29,6 +35,8 @@ function widthOf(world: World, id: string): number {
   const thing = world.thing(id)
   const { equipment = '' } = thing
   if (equipment === 'letter-tile') return LETTER
+  if (equipment === 'tone-bar') return BAR.width
+  if (equipment === 'beat-block') return beatsOf(thing.values) * BEAT
   if (artOf(equipment)) return ART_SIZE.width
   if (equipment === 'event-card') return EVENT.width
   if (formOf(equipment)) return 0.12
@@ -48,6 +56,54 @@ export function card(
     new Kit().box([width, height, depth], color, { at: [0, height / 2, 0] }).build(),
     face,
   )
+}
+
+/** Longer for a lower note, from C to B. */
+function toneBar(letter: string): Group {
+  const step = 'cdefgab'.indexOf(letter.toLowerCase())
+  const depth = 0.128 - Math.max(0, step) * 0.008
+  const tones = [
+    COLOR.coral,
+    COLOR.terracotta,
+    COLOR.brass,
+    COLOR.leaf,
+    COLOR.teal,
+    COLOR.denim,
+    COLOR.plum,
+  ]
+  const face = plate(0.05, 0.05, 128, (context, scale) =>
+    text(context, letter, 0, 0.002 * scale, 0.042 * scale, COLOR.iron),
+  )
+  face.position.y = BAR.height + 0.0006
+  const kit = new Kit().box([BAR.width, BAR.height, depth], tones[Math.max(0, step)]!, {
+    at: [0, BAR.height / 2, 0],
+    finish: 'metal',
+  })
+  for (const s of [-1, 1])
+    kit.cylinder(0.005, 0.004, COLOR.steel, { at: [0, BAR.height + 0.001, s * (depth / 2 - 0.012)] }, 8)
+  return new Group().add(kit.build(), face)
+}
+
+/** One piece for one sound, two pieces for two, and a frame with nothing in it for silence. */
+function beatBlock(word: string, { beats = 1, sounds = 1 }: Record<string, number> = {}): Group {
+  const [width, depth, height] = [beats * BEAT - 0.004, 0.09, 0.03]
+  const kit = new Kit()
+  const color = [COLOR.steel, beats > 1 ? COLOR.denim : COLOR.teal, COLOR.coral][Math.min(2, sounds)]!
+  if (sounds < 1) {
+    for (const s of [-1, 1])
+      kit
+        .box([width, height, 0.012], color, { at: [0, height / 2, s * (depth / 2 - 0.006)] })
+        .box([0.012, height, depth], color, { at: [s * (width / 2 - 0.006), height / 2, 0] })
+  } else
+    for (let i = 0; i < sounds; i++)
+      kit.box([width / sounds - 0.003, height, depth], color, {
+        at: [((i + 0.5) / sounds - 0.5) * width, height / 2, 0],
+      })
+  const face = plate(Math.min(0.1, width - 0.03), 0.045, 192, (context, scale) =>
+    writing(context, word, [Math.min(0.09, width - 0.036), 0.04], scale, 0.034),
+  )
+  face.position.y = sounds < 1 ? 0.004 : height + 0.0006
+  return new Group().add(kit.build(), face)
 }
 
 function piece(world: World, id: string, equipment: string): Group {
@@ -75,13 +131,13 @@ function piece(world: World, id: string, equipment: string): Group {
           0.003 * scale,
         )
     })
+  if (equipment === 'tone-bar') return toneBar(letterOf(values))
+  if (equipment === 'beat-block') return beatBlock(wordOf(thing), values)
   const word = wordOf(thing)
   const width = wordWidth(word)
-  return card([width, WORD.height, 0.004], COLOR.oak, 256, (context, scale) => {
-    context.font = `600 ${0.028 * scale}px sans-serif`
-    const fits = Math.min(1, ((width - 0.02) * scale) / Math.max(1, context.measureText(word).width))
-    text(context, word, 0, 0, 0.028 * scale * fits, COLOR.iron)
-  })
+  return card([width, WORD.height, 0.006], COLOR.oak, 256, (context, scale) =>
+    writing(context, word, [width - 0.018, WORD.height - 0.012], scale, 0.03),
+  )
 }
 
 /** Things stand side by side, as wide as they are, in the order the learner gave them. */
@@ -93,8 +149,22 @@ function row(world: World, id: string): BoardModel {
   // Where it begins
   kit.box([0.012, 0.018, ROW.depth], COLOR.teal, { at: [-ROW.width / 2, 0.009, 0] })
   const layOut = flow(world, id, slots, ROW.width - 0.03, [0.0105, 0])
-  return { object: new Group().add(kit.build(), ...slots), slots, update: () => void layOut() }
+  const words = nameFor(world, id)
+  const object = new Group().add(kit.build(), ...slots)
+  if (!/^rows?$/i.test(words)) object.add(sign(words, 0.36, ROW.depth))
+  return { object, slots, update: () => void layOut(), settle: amongOthers(world, id, slots) }
 }
+
+/** Where a piece that was let go over a row belongs: after everything that is further to the left. */
+export const amongOthers =
+  (world: World, id: string, slots: Object3D[]) =>
+  (piece: string, { x }: Vector3): [string, number][] => {
+    const before = world.things.filter((thing) => {
+      const at = world.placeOf(thing.id)
+      return thing.id !== piece && at.at === 'on' && at.id === id && slots[at.slot]!.position.x < x
+    })
+    return [['position', before.length + 1]]
+  }
 
 /** Lays things side by side, as wide as they are, in the order of the learner. Gives them in that order. */
 export function flow(
