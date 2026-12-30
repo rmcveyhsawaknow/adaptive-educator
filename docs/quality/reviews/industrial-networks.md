@@ -1,8 +1,8 @@
 # Review of Networks and industrial control
 
 - Verdict: passed
-- Fingerprint: e6909ae025f864f0
-- Reviewed: 2026-12-29
+- Fingerprint: 74cac7a66b20da53
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -32,4 +32,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Only the final check changed. Each skill has a pass mark now: Messages between machines 0.25, Layers of a control system 0.42, Security of a plant 0.25. The task with the model counts 2 points instead of 3, so it cannot reach the pass mark of its skill alone. The points of each skill were counted again, the names fit the skills, and no question or text changed. So nothing had to be played.

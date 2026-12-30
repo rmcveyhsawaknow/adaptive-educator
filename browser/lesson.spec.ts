@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { DEV_URL, disableWebGL, expect, test } from './helpers'
+import { DEV_URL, disableWebGL, expect, test, ON_A_BUSY_MACHINE } from './helpers'
 
 const LESSON = `${DEV_URL}/#course=sample-fractions&lesson=one-part`
 const title = (page: Page) => page.locator('.lesson h2')
@@ -126,7 +126,7 @@ test('the sample lesson plays from start to finish by keyboard alone', async ({ 
   await expect(title(page)).toHaveText('Lesson done')
   await expect(page.getByRole('link', { name: 'Next: Build a whole from strips' })).toBeVisible()
   await expect
-    .poll(async () => (await recorded(page)).map(({ verb }) => verb))
+    .poll(async () => (await recorded(page)).map(({ verb }) => verb), ON_A_BUSY_MACHINE)
     .toEqual(['started', 'answered', 'completed'])
 })
 
@@ -152,7 +152,7 @@ test('a quick check gives feedback, then explains and offers another way', async
   await expect(title(page)).toHaveText('Worked example')
   await expect(page.getByRole('progressbar')).toBeInViewport()
   await expect
-    .poll(async () => (await recorded(page)).flatMap(({ attempt }) => attempt ?? []))
+    .poll(async () => (await recorded(page)).flatMap(({ attempt }) => attempt ?? []), ON_A_BUSY_MACHINE)
     .toEqual([1, 2])
 })
 
@@ -182,7 +182,7 @@ test('the board of the room shows the open step', async ({ page }) => {
   })
   await withLearner(page)
   await page.goto(LESSON)
-  await expect(page.locator('[data-scene=ready]')).toBeVisible()
+  await expect(page.locator('[data-scene=ready]')).toBeVisible(ON_A_BUSY_MACHINE)
   const scene = page.locator('.scene-box canvas')
   // Nothing moves by itself, so two pictures only differ by what is on the board. One picture can take more than
   // a second on a busy machine.
@@ -477,7 +477,7 @@ for (const [ageBand, how] of [
     await withVoices(page)
     await withLearner(page, ageBand)
     await page.goto(`${DEV_URL}/#course=sample-fractions&lab=fraction-strips`)
-    await expect(page.locator('[data-scene=ready]')).toBeVisible()
+    await expect(page.locator('[data-scene=ready]')).toBeVisible(ON_A_BUSY_MACHINE)
     await page.getByRole('button', { name: 'Start', exact: true }).click()
     const look = (id: string) => page.locator(`.env-actions [data-action="inspect:${id}"]`).press('Enter')
     const lab = page.locator('.lab')

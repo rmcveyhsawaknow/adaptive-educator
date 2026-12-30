@@ -230,7 +230,9 @@ export function build(tier: Tier): StudySource {
   const HALF = (PITCH - DISC) / 2
   const top = half([0, TRUNK.to, 0], [0, 1, 0])
   const bottom = half([0, TRUNK.from, 0], [0, -1, 0])
-  const boneOf = (i: number): Solid => {
+  /** On the light copy the spike is a shape of its own. The uppermost bone is cut off, so it has none. */
+  const hasPlate = (i: number) => tier === 'low' && i < BONES - 1
+  const boneOf = (i: number, spiked = true): Solid => {
     // The bones get larger toward the hips, because they carry more
     const size = 1 - 0.02 * i
     const more = by(0.0005, 0, 0)
@@ -269,10 +271,25 @@ export function build(tier: Tier): StudySource {
       cone(spot(i, -0.0238, 0.0008, 0), 0.0022 + more, spot(i, end, 0.0008 - slope, 0), 0.0023 + more),
       cone(spot(i, -0.0238, -0.0025, 0), 0.0022 + more, spot(i, end, -0.0035 - slope, 0), 0.0023 + more),
     )
-    const whole = melt(0.0016, front, ...sides, spine)
+    const whole = melt(0.0016, front, ...sides, ...(spiked ? [spine] : []))
     return i === BONES - 1 ? both(whole, top) : whole
   }
   const bones = Array.from({ length: BONES }, (_, i) => boneOf(i))
+  /** The spike of a bone on the light copy. With so few triangles, a melted plate this thin would get holes. */
+  const spikeOf = (i: number): BufferGeometry => {
+    const [from, to] = [0.021, 0.0365 * (1 - 0.02 * i)]
+    const slope = 0.001 + 0.0006 * i
+    const plate = new CylinderGeometry(1, 1, 1, 6, 1).rotateZ(PI / 2)
+    const place = plate.getAttribute('position')
+    for (let n = 0; n < place.count; n++) {
+      const part = 0.5 - place.getX(n)
+      const up = -0.0011 - (slope + 0.0004) * part + place.getY(n) * 0.0042
+      const [x, y, z] = spot(i, -(from + (to - from) * part), up, place.getZ(n) * 0.0027)
+      place.setXYZ(n, x, y, z)
+    }
+    plate.computeVertexNormals()
+    return plate
+  }
   /** Which bone a point belongs to. */
   const ownerOf = (p: Vector3) => {
     let [best, near] = [0, Infinity]
@@ -292,12 +309,21 @@ export function build(tier: Tier): StudySource {
     return p.set(x + sin(turn) * up, y + cos(turn) * up, p.z)
   }
   const spineBox = new Box3(new Vector3(-0.06, -0.012, -0.032), new Vector3(0.026, 0.186, 0.026))
-  body('vertebrae', 'vertebrae', { morphs: JOINTED.slice(1).map(stiff) })(
-    surfaceOf(any(...bones), spineBox, by(0.0013, 0.00105, 0.0008), by(2150, 11500, 48000)),
+  const vertebrae = body('vertebrae', 'vertebrae', { morphs: JOINTED.slice(1).map(stiff) })
+  vertebrae(
+    surfaceOf(
+      any(...bones.map((bone, i) => (hasPlate(i) ? boneOf(i, false) : bone))),
+      spineBox,
+      by(0.0013, 0.00105, 0.0008),
+      by(1720, 11500, 48000),
+    ),
     'bone',
     COLORS.bone,
     { smooth: true },
   )
+  bones.forEach((_, i) => {
+    if (hasPlate(i)) vertebrae(spikeOf(i), 'bone', COLORS.bone, { smooth: true })
+  })
 
   // --- The bone below the spine, and the hip bones on both sides ---
   const sacrum = both(
@@ -422,7 +448,11 @@ export function build(tier: Tier): StudySource {
     const [, front] = besides(x, y)
     return hypot(front, (z - MIDDLE) * 0.76) - 0.0102
   }
-  const room = grown(any(...bones, hips, canal, both(column, half([0, -0.012, 0], [0, -1, 0]))), 0.0004)
+  // The large triangles of the light copy would cut through the bones, so there the muscles stay farther away.
+  const room = grown(
+    any(...bones, hips, canal, both(column, half([0, -0.012, 0], [0, -1, 0]))),
+    by(0.0027, 0.0004, 0.0004),
+  )
   /** Behind the spine, and up to a hand's width to both sides. */
   const behind: Solid = (x, y, z) => {
     const [, front] = besides(x, y)

@@ -6,7 +6,7 @@ Department of education: [Oregon Department of Education](https://www.oregon.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 201 published courses. "With all courses" counts the 201 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -18,7 +18,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 3-5    | 57 + 161 of 267 | 57 + 161 of 267  |
 | English        | 6-8    | 61 + 121 of 271 | 61 + 121 of 271  |
 | English        | 9-12   | 38 + 92 of 229  | 38 + 92 of 229   |
-| Science        | K-2    | 7 + 21 of 39    | 7 + 21 of 39     |
+| Science        | K-2    | 8 + 27 of 39    | 8 + 27 of 39     |
 | Science        | 3-5    | 24 + 26 of 50   | 24 + 26 of 50    |
 | Science        | 6-8    | 25 + 34 of 60   | 25 + 34 of 60    |
 | Science        | 9-12   | 29 + 35 of 71   | 29 + 35 of 71    |

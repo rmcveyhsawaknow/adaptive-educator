@@ -5,6 +5,9 @@ export const BUILD_URL = 'http://localhost:4173'
 /** The development server, which also serves the test pages in browser/fixtures/. */
 export const DEV_URL = 'http://localhost:5183'
 
+/** For what waits on a drawn room or on the engine: opening one, or counting an answer, can take many seconds. */
+export const ON_A_BUSY_MACHINE = { timeout: 20_000 }
+
 /** Fails a test when the page throws or asks another host for anything (docs/privacy.md, P5). */
 export const test = base.extend<{ pageGuard: void }>({
   pageGuard: [

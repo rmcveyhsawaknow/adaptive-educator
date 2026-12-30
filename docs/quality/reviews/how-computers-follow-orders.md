@@ -1,8 +1,8 @@
 # Review of How computers follow orders
 
 - Verdict: passed
-- Fingerprint: 27f5fe76b8723587
-- Reviewed: 2026-12-29
+- Fingerprint: 8ba9cd7f9bd6bdfe
+- Reviewed: 2026-12-30
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -33,3 +33,4 @@ Nothing had to be fixed before release.
 ## Later changes
 
 - 2026-12-29: The test now needs at least one right answer in each skill. New: a question with two right programs, which were both followed on the grid. “Think about it” now shows a model answer in several lessons. Every lesson and the test were played to the end in 3D, and in flat view with the keyboard. The labs did not change. Every new number and answer was worked out again. Rechecked by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/258#issuecomment-8174183970).
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The lab asks to try the long way without one block first, and no longer forbids what the board does not check. The times are longer. The task `check-laptop` no longer gives a point for cutting the model open. The goal still asks for it. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

@@ -6,7 +6,7 @@ Department of education: [Oklahoma State Department of Education](https://oklaho
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 201 published courses. "With all courses" counts the 201 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today          | With all courses |
 | -------------- | ------ | -------------- | ---------------- |
@@ -17,7 +17,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 3-5    | 14 + 97 of 175 | 14 + 97 of 175   |
 | English        | 6-8    | 5 + 60 of 162  | 5 + 60 of 162    |
 | English        | 9-12   | 6 + 86 of 210  | 6 + 86 of 210    |
-| Science        | K-2    | 6 + 20 of 69   | 6 + 20 of 69     |
+| Science        | K-2    | 7 + 25 of 69   | 7 + 25 of 69     |
 | Science        | 3-5    | 18 + 27 of 99  | 18 + 27 of 99    |
 | Science        | 6-8    | 23 + 36 of 133 | 23 + 36 of 133   |
 | Science        | 9-12   | 31 + 71 of 200 | 31 + 71 of 200   |

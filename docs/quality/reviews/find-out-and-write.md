@@ -1,7 +1,7 @@
 # Review of Find out and write about it
 
 - Verdict: passed
-- Fingerprint: 1744b8abee57474f
+- Fingerprint: 692a43724b5c406d
 - Reviewed: 2026-12-30
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -36,3 +36,4 @@ Nothing had to be fixed before release. The point that can wait is in the [comme
 - 2026-12-29: Rechecked after [#1161](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1161) by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not a person and not the author. Only the names of two standards changed. W.4.9.b and W.5.9.b are on the list of standards, and they fit, because the course works with texts about real things and not with stories. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/945#issuecomment-8187644489).
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `a-report-about-hail`, cards and blocks go to a piece of hail, a bookshelf and two printing presses. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-30, [#1448](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448), rechecked by the Quality team, not the author. In the lab `a-report-about-hail`, the printed report has the two commas that the course teaches. The change was read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Four required questions on commas, two new extra ones, and a step with a question on how a story opens. The rule for doubling a consonant has its limits. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.
