@@ -1,7 +1,7 @@
 # Review of Move, turn, measure
 
 - Verdict: passed
-- Fingerprint: 02ab85ddd93a3886
+- Fingerprint: adcbd61465d3c225
 - Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -45,3 +45,4 @@ The state evaluation found these after the first review.
 - 2026-12-29, [#962](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/962), rechecked by the Quality team, not the author: in the lab on the lake, the check of the frame also looks at the points A and B. The lab was played in 3D and flat. Nothing else changed.
 - 2026-12-30, [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371), rechecked by the Quality team, not the author. One question asks for a new repeating decimal, and three questions on quarter turns are new. Every answer was worked out again. Both changed lessons were played again in 3D and in flat view.
 - 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. The question about irrational numbers now has a step of its own, so every learner meets it, and so does the edge of a cube. New questions: √40, the side of a tile of 1.44 square feet, and ∛27. Every answer and every reply to a wrong answer was worked out. Both lessons were played again in 3D and in flat view.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `survey-the-lake`, a rope goes to a dock. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
