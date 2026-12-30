@@ -1,7 +1,7 @@
 # Review of Data, systems and society
 
 - Verdict: passed
-- Fingerprint: 864f2cdc40a83ec9
+- Fingerprint: a906fc207dc4e4ac
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -33,3 +33,4 @@ Nothing had to be corrected. The point that could wait was named in the first [c
 ## Later changes
 
 - 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. In the lab `guard-the-laptop`, the step in which the laptop is off no longer has to stay set, because it is only a means to look inside. The question `check-team` now also asks about working with people from other fields, and has a fifth answer, which is right. The lab and the check were played again in 3D and in flat view.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `train-a-fair-sorter`, clips and cards go to logbooks, a cabinet, a magnifying glass, a track and a podium. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
