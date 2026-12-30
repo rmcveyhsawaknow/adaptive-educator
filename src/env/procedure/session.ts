@@ -76,6 +76,23 @@ const round = (seconds: number) => Math.round(seconds * 10) / 10
 /** Properties that describe the result of one attempt, and not of work that grows. */
 const JUDGED = /^bead-|-score$|^(gems|number|goal-blocks)$/
 
+/** What stands on a thing, or else its whole name. */
+const labelOf = (name: string) => /[“"]([^”"]+)/.exec(name)?.[1] ?? name
+/** What kind of thing a place is: "corner" for the "Quiet corner “Wants to be safe”", "house" for the "Way to the house". */
+const kindOf = (name: string) => name.split(/[“":]/)[0]!.trim().split(' ').at(-1)!.toLowerCase()
+/** "Bring it to the lane or to the barrier", "Put it on the right chart". */
+const CHOICE = /\bor (to|on|in|into|leave)\b|\b(to|on|in) (the|its) right \p{L}/iu
+/** Whether the words send the learner to this place: "Put it in the safe", and not "Is it safe?" */
+const leadsTo = (instruction: string, place: string) =>
+  [...instruction.matchAll(/\b(?:to|on|onto|in|into|at) ([^.?!:]+)/giu)].some(([, there = '']) =>
+    ` ${there.toLowerCase().replace(/[^\p{L}\p{N}-]+/gu, ' ')} `.includes(
+      ` ${place
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}-]+/gu, ' ')
+        .trim()} `,
+    ),
+  )
+
 export class ProcedureSession {
   readonly procedure: Procedure
   readonly #options: ProcedureOptions
@@ -305,20 +322,34 @@ export class ProcedureSession {
    * Things go to different places in this stage and the step does not say where, so the place is the answer. The room
    * sees this by itself, whether the step has `find` or not.
    */
-  #isSorting({ to, instruction }: Step): boolean {
-    const { stage } = this
+  #isSorting(step: Step): boolean {
+    const { to, target } = step
+    const stage = this.procedure.stages.find(({ steps }) => steps.includes(step))
     if (!to || !stage || stage.ordered) return false
-    const others = stage.steps.flatMap((one) => (one.to && one.to !== to ? [one.to] : []))
-    const isNamed = (place: string) => this.#names(instruction, place)
-    return others.length > 0 && !(isNamed(to) && !others.some(isNamed))
+    const places = [...new Set(stage.steps.flatMap((one) => one.to ?? []))]
+    if (places.length < 2) return false
+    // What stands on the thing itself says nothing about the place.
+    const instruction = step.instruction.replaceAll(labelOf(this.#materialName(target)), '')
+    if (CHOICE.test(instruction)) return true
+    const kinds = places.map((place) => kindOf(this.#materialName(place)))
+    const isNamed = (place: string) => {
+      const name = this.#materialName(place)
+      const isOnly = kinds.filter((kind) => kind === kindOf(name)).length === 1
+      return (
+        (labelOf(name) === name && this.#names(instruction, place)) ||
+        leadsTo(instruction, labelOf(name)) ||
+        (isOnly && leadsTo(instruction, kindOf(name)))
+      )
+    }
+    return !isNamed(to) || places.some((place) => place !== to && isNamed(place))
   }
 
   #names(instruction: string, material: string): boolean {
-    const { name = material } = this.procedure.materials.find(({ id }) => id === material) ?? {}
-    const quoted = /[“"]([^”"]+)/.exec(name)?.[1]
-    // "Bring it to the house" names the "Way to the house".
-    const words = quoted ?? (/ to the (\S+)$/.exec(name)?.[1] || name)
-    return instruction.toLowerCase().includes(words.toLowerCase())
+    return instruction.toLowerCase().includes(labelOf(this.#materialName(material)).toLowerCase())
+  }
+
+  #materialName(material: string): string {
+    return this.procedure.materials.find(({ id }) => id === material)?.name ?? material
   }
 
   /**

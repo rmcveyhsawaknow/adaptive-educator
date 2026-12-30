@@ -1270,6 +1270,18 @@ describe('steps', () => {
       expect(session.isDone('dentist')).toBe(true)
     })
 
+    it.each([
+      ['Is this fine? Put the card where it belongs.', false],
+      ['Bring it to the right chart, fine or not.', false],
+      ['Put it on the chart tricks, or leave it out, which is fine.', false],
+      ['What can you do now? Put the card on the chart fine.', true],
+    ])('sees in the words whether they lead to the place: %s', (words, isLed) => {
+      const { world, session } = sorting(false, false, () => words)
+      world.perform('pick-up:dentist')
+      session.showMe()
+      expect(world.focus === 'fine').toBe(isLed)
+    })
+
     it('says the same for a card that belongs nowhere', () => {
       const { world, session } = sorting(true)
       world.perform('pick-up:spare')
