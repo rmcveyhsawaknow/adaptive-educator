@@ -110,4 +110,4 @@ Most states have no academic test for a trade. They publish standards for career
 - Four states were read for careers, because their documents opened. Other states may ask for other things.
 - One reviewer chose the topics of each program. Another reader would cut them differently.
 - The nine new courses were read in full. The corrected courses were judged by new reviewers. Each saw the first result of the same role and every change since then, and read in full what had changed.
-- A change to a course makes its result out of date. The points left in [#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340) and [#1294](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1294) will do that once more.
+- A change to a course makes its result out of date. The small points that are still open will do that once more.
