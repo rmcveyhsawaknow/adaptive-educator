@@ -1,33 +1,33 @@
 # Kansas
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Kansas. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Kansas. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Kansas State Department of Education](https://www.ksde.gov/home), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 172 published courses. "With all courses" counts the 177 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 21 + 46 of 84   | 21 + 46 of 84    |
-| Math           | 3-5    | 57 + 51 of 109  | 57 + 52 of 109   |
-| Math           | 6-8    | 46 + 36 of 133  | 48 + 37 of 133   |
-| Math           | 9-12   | 23 + 77 of 201  | 37 + 114 of 201  |
-| English        | K-2    | 24 + 80 of 293  | 24 + 80 of 293   |
-| English        | 3-5    | 43 + 126 of 321 | 43 + 126 of 321  |
-| English        | 6-8    | 69 + 99 of 276  | 69 + 99 of 276   |
+| Math           | K-2    | 23 + 52 of 84   | 23 + 52 of 84    |
+| Math           | 3-5    | 57 + 52 of 109  | 57 + 52 of 109   |
+| Math           | 6-8    | 59 + 56 of 133  | 59 + 56 of 133   |
+| Math           | 9-12   | 42 + 117 of 201 | 42 + 117 of 201  |
+| English        | K-2    | 26 + 89 of 293  | 26 + 89 of 293   |
+| English        | 3-5    | 59 + 188 of 321 | 59 + 188 of 321  |
+| English        | 6-8    | 70 + 105 of 276 | 70 + 105 of 276  |
 | English        | 9-12   | 37 + 72 of 172  | 37 + 72 of 172   |
-| Science        | K-2    | 0 + 9 of 33     | 0 + 9 of 33      |
+| Science        | K-2    | 7 + 19 of 33    | 7 + 19 of 33     |
 | Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
-| Science        | 6-8    | 24 + 29 of 59   | 24 + 29 of 59    |
-| Science        | 9-12   | 15 + 35 of 71   | 15 + 35 of 71    |
-| Social studies | K-2    | 0 + 2 of 10     | 0 + 2 of 10      |
+| Science        | 6-8    | 28 + 31 of 59   | 28 + 31 of 59    |
+| Science        | 9-12   | 15 + 38 of 71   | 15 + 38 of 71    |
+| Social studies | K-2    | 0 + 3 of 15     | 0 + 3 of 15      |
 | Social studies | 3-5    | 0 + 3 of 30     | 0 + 3 of 30      |
 | Social studies | 6-8    | 0 + 17 of 100   | 0 + 17 of 100    |
-| Social studies | 9-12   | 2 + 5 of 175    | 2 + 5 of 175     |
+| Social studies | 9-12   | 2 + 9 of 175    | 2 + 9 of 175     |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Kansas. What they found stands in the result of each course.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 6 of our courses with tests or program standards of Kansas. What they found stands in the result of each course.
 
 ## Standards
 
