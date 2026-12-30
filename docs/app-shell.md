@@ -19,6 +19,7 @@ The shell (`src/app/shell.ts`) opens the store, follows the address, and draws t
 | `#strengths`                                            | Strengths                                |
 | `#pathway`, `#pathway=<id>`                             | Pathways                                 |
 | `#fields`, `#fields=<field>`, `#fields=industry.<industry>` | Fields and industries, or one of them. The view is never in the address |
+| `#standards` | Standards and alignment: how the courses fit the standards of all states, for educators. This address can be shared |
 | `#settings` | Settings |
 | `#settings=offline` | Use it offline: save courses on the device |
 | `#settings=states` | How our courses fit your state: standards, coverage and tests. The chosen state is never in the address |
@@ -75,7 +76,7 @@ The end of every lab and the Labs page show steps from [the engine](adaptive/lab
 
 ## Content
 
-Three files are made by the build: `index.json` with all courses, `fields.json` with [fields, industries and the need for people](content/fields.md), and `states.json` with [the facts about each state](content/states.md).
+Four files are made by the build: `alignment.json` with the report on state standards in short, `index.json` with all courses, `fields.json` with [fields, industries and the need for people](content/fields.md), and `states.json` with [the facts about each state](content/states.md).
 
 `context.content` reads course data (`src/app/content.ts`). `scripts/content-files.ts` puts the files of `content/` into the build and writes an index of the courses. A build has published courses only. `npm run dev` also shows drafts.
 

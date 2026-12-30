@@ -94,6 +94,7 @@ const SCREENS: Record<string, [string, ((page: Page) => Promise<void>)?]> = {
     },
   ],
   'one industry': ['#fields=industry.energy'],
+  'standards and alignment': ['#standards'],
   settings: ['#settings'],
   'my data': ['#settings=data'],
   offline: ['#settings=offline'],

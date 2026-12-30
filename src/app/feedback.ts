@@ -6,6 +6,8 @@ import type { Route } from './router.ts'
 
 /** Must name a file in .github/ISSUE_TEMPLATE/ with a text field called `location`. */
 const FORM = 'https://github.com/rmcveyhsawaknow/adaptive-educator/issues/new?template=feedback.yml'
+/** Must name a file in .github/ISSUE_TEMPLATE/. */
+const OFFER = 'https://github.com/rmcveyhsawaknow/adaptive-educator/issues/new?template=contribute.yml'
 const DISCUSSIONS = 'https://github.com/rmcveyhsawaknow/adaptive-educator/discussions'
 
 /** Where the learner is, by the ids used in content/. Never add anything about the learner here. */
@@ -53,6 +55,22 @@ export function openFeedback(place: string): void {
     ],
     'Open the form on GitHub',
     feedbackUrl(place),
+  )
+}
+
+/** For teachers and people who work in a trade or field. The link carries nothing. */
+export function openReviewOffer(): void {
+  openWarning(
+    'Offer to review a course',
+    [
+      ['Tell us which subject, grade or trade you know. One course and its labs is a good start.'],
+      [
+        'The form opens on GitHub, another website. Anyone can read what you send. Leave out names, schools, contact details and anything about students.',
+      ],
+      ['Sending it needs a GitHub account.'],
+    ],
+    'Open the form on GitHub',
+    OFFER,
   )
 }
 

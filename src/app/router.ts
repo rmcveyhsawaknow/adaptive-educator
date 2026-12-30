@@ -25,6 +25,7 @@ export type Route =
         | 'strengths'
         | 'pathway'
         | 'fields'
+        | 'standards'
         | 'settings'
       /** A step of setup, a subject to check, a pathway, a field or industry, or a page of the settings. */
       id?: string
@@ -39,6 +40,7 @@ const NAMES = [
   'strengths',
   'pathway',
   'fields',
+  'standards',
   'settings',
 ] as const
 const IN_COURSE = ['lesson', 'lab', 'assessment', 'example'] as const

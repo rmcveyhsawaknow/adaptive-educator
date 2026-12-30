@@ -42,7 +42,8 @@ describe('the wiki', () => {
       else if (
         !link!.startsWith(REPOSITORY) &&
         link !== BOARD &&
-        link !== SITE &&
+        // A screen of the app is its address and one of these names.
+        !/^(#(course|labs|pathway|standards))?$/.test(link!.replace(SITE, '')) &&
         !link!.startsWith(PICTURES)
       )
         expect(pages.has(`${link}.md`), link).toBe(true)

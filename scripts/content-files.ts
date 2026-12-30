@@ -15,6 +15,7 @@ import type {
 import type { Coverage } from '../src/schema/coverage.ts'
 import { needRecords } from '../src/schema/fields.ts'
 import type { StateFacts } from '../src/schema/states.ts'
+import { buildAlignment } from './alignment.ts'
 import { validateContent, type ContentLibrary } from '../src/schema/validate.ts'
 
 /** Every file under the folder by its path with forward slashes. Only JSON files carry their text. */
@@ -282,10 +283,15 @@ export function shippedPathway(pathway: Pathway, index: ContentIndex): Pathway {
   }
 }
 
+/** The counts behind the report on state standards, which scripts/build-state-report.ts keeps beside its pages. */
+const REPORT = join(import.meta.dirname, '../docs/quality/state-alignment/report.json')
+const readAlignment = () => buildAlignment(JSON.parse(readFileSync(REPORT, 'utf8')))
+
 /** Files that are not in the folder but made from it, by address. */
 const MADE: Record<string, (library: ContentLibrary, files: Map<string, string>) => object> = {
   '/content/index.json': (library) => buildIndex(library, true),
   '/content/states.json': (library, files) => buildStates(library, files.get(SOURCES)),
+  '/content/alignment.json': readAlignment,
   '/content/fields.json': buildFields,
   '/content/labs.json': (library) => buildLabs(library, true),
 }
@@ -311,6 +317,8 @@ export function contentFiles(root = 'content', drafts = !!process.env.DRAFTS): P
       this.emitFile({ type: 'asset', fileName: 'content/index.json', source: JSON.stringify(index) })
       const states = JSON.stringify(buildStates(library, files.get(SOURCES)))
       this.emitFile({ type: 'asset', fileName: 'content/states.json', source: states })
+      const alignment = JSON.stringify(readAlignment())
+      this.emitFile({ type: 'asset', fileName: 'content/alignment.json', source: alignment })
       const fields = JSON.stringify(buildFields(library))
       this.emitFile({ type: 'asset', fileName: 'content/fields.json', source: fields })
       const labs = JSON.stringify(buildLabs(library, drafts))

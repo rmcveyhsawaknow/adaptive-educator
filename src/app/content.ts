@@ -14,7 +14,13 @@ import type {
 } from '../schema/content.ts'
 import { CHANGED_STATUS } from '../offline/files.ts'
 import { portableAddress as findPortable } from './portable.ts'
-import type { ContentIndex, FieldList, LabCards, StateList } from '../schema/content-index.ts'
+import type {
+  AlignmentReport,
+  ContentIndex,
+  FieldList,
+  LabCards,
+  StateList,
+} from '../schema/content-index.ts'
 import type { Example } from '../schema/fields.ts'
 
 /** In the portable edition, pictures are inside a script (src/app/portable.ts). */
@@ -43,6 +49,8 @@ export class Content {
   example = (course: string, id: string) => this.#read<Example>(`courses/${course}/examples/${id}.json`)
   /** What each state asks for, all states at once. A state that was not read yet is not in it. */
   states = () => this.#read<StateList>('states.json')
+  /** How the courses fit the standards of all states, in short. */
+  alignment = () => this.#read<AlignmentReport>('alignment.json')
   subject = (id: string) => this.#read<Subject>(`subjects/${id}.json`)
   skills = (subject: string) => this.#read<SkillFile>(`skills/${subject}.json`)
   bank = (id: string) => this.#read<ItemBank>(`banks/${id}.json`)

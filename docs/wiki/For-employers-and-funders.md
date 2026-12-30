@@ -29,7 +29,7 @@ Fundamentals such as math and reading are not listed, because every industry nee
 
 - No ads, trackers or data about learners. The project has none to give.
 - No say over what the app recommends to a learner. It follows the learner's strengths, interests and choices.
-- No promise of hires, certificates or dates. The project is in development and has had no public release yet.
+- No promise of hires, certificates or dates. The project is in development and [live as a preview](https://rmcveyhsawaknow.github.io/adaptive-educator/).
 
 Code is under the MIT License and learning content under CC BY 4.0, so you may use both in your own training.
 

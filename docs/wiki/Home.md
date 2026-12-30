@@ -21,7 +21,7 @@ This project brings that exposure back next to the fundamentals. A trade is a fi
 
 ## Where it stands
 
-The app is being built and **has not had its first public release yet**. The learning engine, the 3D places and most of the planned courses are written. The [status page](Status) counts what is done every day, and the [roadmap](Roadmap) says what comes next.
+The app is **[live as a preview](https://rmcveyhsawaknow.github.io/adaptive-educator/)** and still growing. You can [browse the courses](https://rmcveyhsawaknow.github.io/adaptive-educator/#course), [the labs](https://rmcveyhsawaknow.github.io/adaptive-educator/#labs) and [the paths](https://rmcveyhsawaknow.github.io/adaptive-educator/#pathway) without setting anything up. The [status page](Status) counts what is done every day, and the [roadmap](Roadmap) says what comes next.
 
 ## Find your way
 
