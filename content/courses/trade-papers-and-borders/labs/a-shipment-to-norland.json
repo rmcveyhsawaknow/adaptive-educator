@@ -12,81 +12,81 @@
   ],
   "difficulty": 3.2,
   "sources": ["dhl", "trade-docs"],
-  "goal": "The company Lumen buys 400 lamps for the made-up country Norland. All prices and rates are made up. Do parts 1 to 4 in order.\n\n1. *Who pays?* The contract says FOB. Put each of the five cards on “Seller” or “Buyer”.\n2. *What does not match?* Invoice: 20 boxes, 400 lamps at \\$18, sum \\$7,020, made in India. Packing list: 20 boxes with 20 lamps each, gross 640 kg, made in India. Bill of lading: 19 boxes, 640 kg, from Mumbai to Port Nor. The label on the boxes says: made in Nepal. Put the cards of the *three* lines that do not match on “Ask about this”. Then put the right next step on “Do this first”.\n3. *Which code?* Norland: 94.1 lamps of glass 12%. 94.2 lamps of metal 6%. 94.9 other lamps 9%. The lamp is a steel frame and a steel shade, with a small glass button. Set the line to the rate.\n4. *What does it cost?* The right sum is 400 × \\$18. Ship and insurance cost \\$900, the broker \\$168, and the truck \\$300. Norland counts only the goods for the duty. Set the lines to the duty in dollars, and to what one lamp costs at the door.",
+  "goal": "The company Lumen buys 400 lamps for the made-up country Norland. All prices and rates are made up. Do parts 1 to 4 in order.\n\n1. *Who pays?* The contract says FOB. Five small models show what has to be paid. Bring each one to the factory, “Seller”, or to the market stand, “Buyer”.\n2. *What does not match?* Invoice: 20 boxes, 400 lamps at \\$18, sum \\$7,020, made in India. Packing list: 20 boxes with 20 lamps each, gross 640 kg, made in India. Bill of lading: 19 boxes, 640 kg, from Mumbai to Port Nor. The label on the boxes says: made in Nepal. Five models stand for the lines of the papers. Bring the *three* that do not match to the magnifying glass, “Ask about this”. Then bring the right next step to the writer, “Do this first”.\n3. *Which code?* Norland: 94.1 lamps of glass 12%. 94.2 lamps of metal 6%. 94.9 other lamps 9%. The lamp is a steel frame and a steel shade, with a small glass button. Set the line to the rate.\n4. *What does it cost?* The right sum is 400 × \\$18. Ship and insurance cost \\$900, the broker \\$168, and the truck \\$300. Norland counts only the goods for the duty. Set the lines to the duty in dollars, and to what one lamp costs at the door.",
   "materials": [
     {
       "id": "seller",
-      "name": "Chart “Seller”",
-      "equipment": "chart",
+      "name": "Factory “Seller”",
+      "equipment": "place-factory",
       "only": true
     },
     {
       "id": "buyer",
-      "name": "Chart “Buyer”",
-      "equipment": "chart",
+      "name": "Market stand “Buyer”",
+      "equipment": "scene-market",
       "only": true
     },
     {
       "id": "ask",
-      "name": "Chart “Ask about this”",
-      "equipment": "chart",
+      "name": "Magnifying glass “Ask about this”",
+      "equipment": "scene-magnifier",
       "only": true
     },
     {
       "id": "next",
-      "name": "Chart “Do this first”",
-      "equipment": "chart",
+      "name": "Writer “Do this first”",
+      "equipment": "scene-writer",
       "only": true
     },
     {
       "id": "p-truck",
-      "name": "Card “Truck to the first port”",
-      "equipment": "card"
+      "name": "Truck “Truck to the first port”",
+      "equipment": "thing-truck"
     },
     {
       "id": "p-ship",
-      "name": "Card “Ship to Port Nor”",
-      "equipment": "card"
+      "name": "Ship “Ship to Port Nor”",
+      "equipment": "thing-cargo-ship"
     },
     {
       "id": "p-duty",
-      "name": "Card “Duty in Norland”",
-      "equipment": "card"
+      "name": "Customs booth “Duty in Norland”",
+      "equipment": "thing-customs"
     },
     {
       "id": "p-load",
-      "name": "Card “Loading onto the ship”",
-      "equipment": "card"
+      "name": "Crane “Loading onto the ship”",
+      "equipment": "thing-crane"
     },
     {
       "id": "p-storm",
-      "name": "Card “Damage in a storm at sea”",
-      "equipment": "card"
+      "name": "Ship in a storm “Damage in a storm at sea”",
+      "equipment": "thing-storm-ship"
     },
     {
       "id": "m-sum",
-      "name": "Card “Sum of the invoice”",
-      "equipment": "card"
+      "name": "Invoice “Sum of the invoice”",
+      "equipment": "thing-invoice"
     },
     {
       "id": "m-boxes",
-      "name": "Card “Number of boxes”",
-      "equipment": "card"
+      "name": "Boxes “Number of boxes”",
+      "equipment": "thing-boxes"
     },
     {
       "id": "m-origin",
-      "name": "Card “Country of origin”",
-      "equipment": "card"
+      "name": "Box with a label “Country of origin”",
+      "equipment": "thing-origin-box"
     },
     {
       "id": "m-weight",
-      "name": "Card “Gross weight”",
-      "equipment": "card"
+      "name": "Scale “Gross weight”",
+      "equipment": "thing-floor-scale"
     },
     {
       "id": "m-lamps",
-      "name": "Card “Number of lamps”",
-      "equipment": "card"
+      "name": "Lamps “Number of lamps”",
+      "equipment": "thing-lamps"
     },
     {
       "id": "n-write",
@@ -143,7 +143,7 @@
       "steps": [
         {
           "id": "w-truck",
-          "instruction": "The contract says FOB. Who pays the truck to the first port? Put the card on the right chart.",
+          "instruction": "The contract says FOB. Who pays the truck to the first port? Bring the truck to the factory, “Seller”, or to the market stand, “Buyer”.",
           "action": "place",
           "target": "p-truck",
           "to": "seller",
@@ -157,7 +157,7 @@
         },
         {
           "id": "w-load",
-          "instruction": "Who pays the loading onto the ship? Put the card on the right chart.",
+          "instruction": "Who pays the loading onto the ship? Bring the crane to the factory, “Seller”, or to the market stand, “Buyer”.",
           "action": "place",
           "target": "p-load",
           "to": "seller",
@@ -171,7 +171,7 @@
         },
         {
           "id": "w-ship",
-          "instruction": "Who pays the ship? Put the card on the right chart.",
+          "instruction": "Who pays the ship? Bring the ship to the factory, “Seller”, or to the market stand, “Buyer”.",
           "action": "place",
           "target": "p-ship",
           "to": "buyer",
@@ -185,7 +185,7 @@
         },
         {
           "id": "w-storm",
-          "instruction": "Who bears the damage in a storm at sea? Put the card on the right chart.",
+          "instruction": "Who bears the damage in a storm at sea? Bring the ship in the storm to the factory, “Seller”, or to the market stand, “Buyer”.",
           "action": "place",
           "target": "p-storm",
           "to": "buyer",
@@ -199,7 +199,7 @@
         },
         {
           "id": "w-duty",
-          "instruction": "Who pays the duty in Norland? Put the card on the right chart.",
+          "instruction": "Who pays the duty in Norland? Bring the customs booth to the factory, “Seller”, or to the market stand, “Buyer”.",
           "action": "place",
           "target": "p-duty",
           "to": "buyer",
@@ -220,7 +220,7 @@
       "steps": [
         {
           "id": "m-1",
-          "instruction": "Invoice: 400 lamps at \\$18, sum \\$7,020. Packing list: 20 boxes with 20 lamps each, 640 kg, made in India. Bill of lading: 19 boxes, 640 kg. The label on the boxes says: made in Nepal. One mistake is in the invoice itself. Put its card on “Ask about this”.",
+          "instruction": "Invoice: 400 lamps at \\$18, sum \\$7,020. Packing list: 20 boxes with 20 lamps each, 640 kg, made in India. Bill of lading: 19 boxes, 640 kg. The label on the boxes says: made in Nepal. One mistake is in the invoice itself. Bring its model to the magnifying glass, “Ask about this”.",
           "action": "place",
           "target": "m-sum",
           "to": "ask",
@@ -234,7 +234,7 @@
         },
         {
           "id": "m-2",
-          "instruction": "One line differs between the packing list and the bill of lading. Put its card on “Ask about this”.",
+          "instruction": "One line differs between the packing list and the bill of lading. Bring its model to the magnifying glass, “Ask about this”.",
           "action": "place",
           "target": "m-boxes",
           "to": "ask",
@@ -248,7 +248,7 @@
         },
         {
           "id": "m-3",
-          "instruction": "One line of the papers does not match the label on the boxes. Put its card on “Ask about this”.",
+          "instruction": "One line of the papers does not match the label on the boxes. Bring its model to the magnifying glass, “Ask about this”.",
           "action": "place",
           "target": "m-origin",
           "to": "ask",
@@ -262,7 +262,7 @@
         },
         {
           "id": "m-next",
-          "instruction": "What do you do first? Put the card on “Do this first”.",
+          "instruction": "What do you do first? Bring the card to the writer, “Do this first”.",
           "action": "place",
           "target": "n-write",
           "to": "next",
