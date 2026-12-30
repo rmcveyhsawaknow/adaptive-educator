@@ -1,8 +1,8 @@
 # Review of How we know about the past
 
 - Verdict: passed
-- Fingerprint: 654a3d819c86ff23
-- Reviewed: 2026-12-29
+- Fingerprint: c9f97abb41f2d4d7
+- Reviewed: 2026-12-30
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -37,3 +37,4 @@ The changed places were checked again. See the [comment](https://github.com/rmcv
 ## Later changes
 
 - 2026-12-29: Rechecked after the fixes for [#1226](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226) by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not a person and not the author: the example in the lesson “Make a claim that holds” no longer speaks of a group from Parliament. It now says what the National Archives says, and the cited page supports it. The lamp task in the test now asks for the step in which the lamp starts to give light, so only step 4 fits. All lessons, the test and the task were finished in 3D, and in flat view with the keyboard. In flat view, step 5 was tried in the task. It did not count, and the feedback fits. The lab did not change, so it was not played again. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226#issuecomment-8190080565).
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The example on the Great Fire now tells of Robert Hubert. The new page of the British Library was opened, and it says so. This review asked for a clearer sentence on the captain of his ship, and it is in. The floor for order and causes is 0.2. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.
