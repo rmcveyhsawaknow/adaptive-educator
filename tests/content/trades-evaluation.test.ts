@@ -262,13 +262,25 @@ describe('gas and an arc', () => {
       expect(alarm()).toBe(name)
     }
   })
-  it.each(PLACES)('need a new look after a bottle was open during the cut in %s', async (id, p) => {
+  it.each(PLACES)(
+    'do not go together while the arc burns: the room keeps the bottles closed in %s',
+    async (id, p) => {
+      for (const gas of ['oxygen', 'fuel']) {
+        const { world, to, act } = await start('cut-and-choose-metals', id)
+        to(`${p}see`)
+        loosen(world)
+        act('torch', 'set', `${gas}-valve`, 'open')
+        expect(world.value('torch', `${gas}-valve`), gas).toBe('closed')
+      }
+    },
+  )
+  it.each(PLACES)('need a new look after a bottle was open at the end in %s', async (id, p) => {
     const { world, attempt, to, act, session } = await start('cut-and-choose-metals', id)
-    to(`${p}see`)
+    to(`${p}plasma-off`)
     loosen(world)
     act('torch', 'set', 'fuel-valve', 'open')
     act('torch', 'set', 'fuel-valve', 'closed')
-    for (const step of ['see', 'let-go', 'plasma-off']) attempt(p + step)
+    attempt(`${p}plasma-off`)
     expect(session.result?.passed ?? false).toBe(false)
   })
   it.each(PLACES)('start with loose regulators in %s', async (id, p) => {
