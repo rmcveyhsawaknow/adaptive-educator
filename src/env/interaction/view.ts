@@ -824,11 +824,11 @@ export class InteractionView {
     const action = over
       ? this.#world.actionsFor(over).find(({ deed }) => deed.target === id || deed.with === id)
       : undefined
-    const { name } = over ? this.#world.thing(over) : { name: '' }
+    const { name, holds } = over ? this.#world.thing(over) : { name: '' }
     text.textContent = !action
       ? 'Drag it to a marked place and let go.'
       : action.deed.action === 'place'
-        ? `Let go to put it on the ${name}.`
+        ? `Let go to put it ${holds?.where ?? 'on'} the ${name}.`
         : `Let go: ${action.label}.`
     this.#bubble.classList.remove('is-short')
     this.#bubble.replaceChildren(title, text)

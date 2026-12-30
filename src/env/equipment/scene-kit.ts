@@ -2,7 +2,6 @@ import { Group, Object3D } from 'three'
 import type { Thing, World } from '../interaction/world'
 import { COLOR, HAIR, Kit, SKIN, type Vec3 } from '../look'
 import type { BoardModel } from './board-models'
-import { isPlant, ON_SCENE } from './scenes'
 import { nameFor, sign, SIGN_DEPTH } from './sign'
 
 // What all small scenes on the work table are made with.
@@ -104,12 +103,14 @@ export type Spot = (thing: Thing) => readonly [x: number, z: number] | undefined
 export type Draw = (values: Record<string, number>) => Object3D
 
 export function scene(world: World, id: string, draw: Draw, spotFor?: Spot): BoardModel {
-  const slots = Array.from({ length: ON_SCENE }, () => new Object3D())
-  const { values = {}, equipment = '' } = world.thing(id)
+  const { values = {}, equipment = '', holds } = world.thing(id)
+  const slots = Array.from({ length: holds?.capacity ?? 0 }, () => new Object3D())
   const isStair = equipment === 'scene-stair'
   const { width, depth } = isStair ? STAIR : BASE
   const [floor, front] = isStair ? [stairHeight(values.step), -0.012] : [FLOOR, FRONT]
-  const board = sign(nameFor(world, id), width, 0)
+  // A place such as Old chest “From that time” shows only what it stands for.
+  const name = nameFor(world, id)
+  const board = sign(/“([^“”]+)”$/u.exec(name)?.[1] ?? name, width, 0)
   // The scene is high, so its sign is at the front.
   board.position.z = depth / 2 + SIGN_DEPTH / 2 + 0.012
   const drawn = draw(values)
@@ -137,7 +138,7 @@ export function scene(world: World, id: string, draw: Draw, spotFor?: Spot): Boa
                 slot: at.slot,
                 spot: spotFor?.(thing),
                 paper: isPaper(thing.equipment),
-                plant: isPlant(thing.equipment),
+                plant: thing.equipment?.startsWith('plant-') ?? false,
                 right: world.belongs(thing.id, id),
               },
             ]

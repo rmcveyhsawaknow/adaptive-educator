@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { ARRANGING, letterOf, numberOn, wordOf } from '../../src/env/equipment/arranging'
 import { buildBoard, isBoard, loadBoards } from '../../src/env/equipment/board-models'
 import { CARD_SCALE, layCards, ON_CHART } from '../../src/env/equipment/paper-models'
-import { MAP_SCENES, MORE_SCENES, SCENES } from '../../src/env/equipment/scenes'
+import { MAP_SCENES, MORE_SCENES, SCENES, STORY_SCENES } from '../../src/env/equipment/scenes'
 import { wordsOn } from '../../src/env/equipment/sign'
 import { CELL } from '../../src/env/equipment/town-models'
 import { stateOf } from '../../src/env/interaction/describe'
@@ -152,7 +152,7 @@ describe('their models', () => {
 
 describe('the scenes on the table', () => {
   it('have a model for every kind', async () => {
-    for (const equipment of Object.keys({ ...SCENES, ...MORE_SCENES, ...MAP_SCENES })) {
+    for (const equipment of Object.keys({ ...SCENES, ...MORE_SCENES, ...MAP_SCENES, ...STORY_SCENES })) {
       const world = createWorld({ materials: [one('it', equipment)] })
       await loadBoards(world)
       expect(buildBoard(world, 'it', equipment).object.name).toBe(equipment)
@@ -251,6 +251,26 @@ describe('the scenes on the table', () => {
     expect(slotOf(desert, 'moss').rotation.z).toBeGreaterThan(1)
   })
 
+  it('are read with the right small word', () => {
+    const world = createWorld({
+      materials: [
+        one('nurse', 'scene-nurse'),
+        one('market', 'scene-market'),
+        one('desert', 'land-desert'),
+        one('cactus', 'plant-cactus'),
+      ],
+    })
+    const said = ['nurse', 'market', 'desert'].map((place) => {
+      world.perform('pick-up:cactus')
+      return world.perform(`receive:${place}`)!.message
+    })
+    expect(said).toEqual([
+      'The cactus is with the nurse.',
+      'The cactus is at the market.',
+      'The cactus is on the desert.',
+    ])
+  })
+
   it('stay as they are when no lab goes on', () => {
     const world = createWorld({ materials: [one('desert', 'land-desert'), one('moss', 'plant-moss')] })
     expect(world.belongs('moss', 'desert')).toBeUndefined()
@@ -278,7 +298,7 @@ describe('words on cards and signs', () => {
   it('say what the lab wrote, without "chart" or "card" before it', () => {
     expect(wordsOn('Chart “For a sleepy baby”')).toBe('For a sleepy baby')
     expect(wordsOn('Card: Africa')).toBe('Africa')
-    expect(wordsOn('Open door “All right”')).toBe('All right')
+    expect(wordsOn('Marker “Lima: 12° S, 77° W”')).toBe('Lima: 12° S, 77° W')
     // Nothing is lost when more than the quote matters.
     expect(wordsOn('Scene: “Go!” says Mia.')).toBe('Scene: “Go!” says Mia.')
     expect(wordsOn('Card “a” and “b”')).toBe('Card “a” and “b”')
