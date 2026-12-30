@@ -4,7 +4,8 @@ import { COLOR, Kit, SKIN } from '../look'
 import { blob, line } from '../lab/drawing'
 import { card } from './plate'
 import type { BoardModel } from './board-models'
-import { isPlant, isScene, type Plant, type Scene } from './scenes'
+// Types only: the words of all scenes would count as a part of this download.
+import type { Plant, Scene } from './scenes'
 import { BACK, base, columns, dome, flag, FLOOR, scene, spots, STAIR, stairHeight } from './scene-kit'
 import { nameFor } from './sign'
 import { writing } from './writing'
@@ -284,7 +285,8 @@ function letter(words: string): Group {
 }
 
 export function buildScene(world: World, id: string, equipment: string): BoardModel {
-  if (isScene(equipment)) return scene(world, id, (values) => DRAW[equipment](values).build())
-  if (isPlant(equipment)) return { object: GROW[equipment]().build(), update() {} }
+  if (Object.hasOwn(DRAW, equipment))
+    return scene(world, id, (values) => DRAW[equipment as Scene](values).build())
+  if (Object.hasOwn(GROW, equipment)) return { object: GROW[equipment as Plant]().build(), update() {} }
   return { object: letter(nameFor(world, id)), update() {} }
 }

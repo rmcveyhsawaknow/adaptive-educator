@@ -1,4 +1,4 @@
-import { Box3 } from 'three'
+import { Box3, BoxGeometry, Mesh } from 'three'
 import { describe, expect, it } from 'vitest'
 import { buildBoard, loadBoards } from '../../src/env/equipment/board-models'
 import { isProp, ON_PLACE, PROPS, PROP_TABLE } from '../../src/env/equipment/props'
@@ -66,7 +66,7 @@ describe('the small models of the work table', () => {
     world.expect(new Map([['right', new Set(places.map((_, i) => `p-${i}`))]]))
     await loadBoards(world)
     const poses = (model: ReturnType<typeof buildBoard>) =>
-      model.object.children[1]!.children.map(({ matrix }, i, all) => {
+      model.object.children[0]!.children[1]!.children.map(({ matrix }, i, all) => {
         all[i]!.updateMatrix()
         return matrix.toArray().join()
       })
@@ -84,6 +84,12 @@ describe('the small models of the work table', () => {
         model.update(still)
         return { turn, pose }
       }
+      // A part that moves or lights up must not take the highlight with it.
+      const outlined: unknown[] = []
+      model.object.children[0]!.traverse((node) => {
+        if (node instanceof Mesh && !node.userData.resizes) outlined.push(node.userData.rim)
+      })
+      expect(outlined, equipment).toEqual([expect.any(BoxGeometry)])
       model.update(still)
       const before = poses(model)
       expect(after('wrong'), equipment).toEqual({ turn: 0.3, pose: before })

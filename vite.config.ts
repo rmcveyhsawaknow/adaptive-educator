@@ -88,7 +88,22 @@ export default defineConfig(({ mode }) => ({
           rolldownOptions: {
             input: ['index.html', 'privacy.html'],
             output: {
-              codeSplitting: { groups: [{ name: 'three', test: /node_modules\/three\/(?!examples)/ }] },
+              codeSplitting: {
+                groups: [
+                  { name: 'three', test: /node_modules\/three\/(?!examples)/ },
+                  // Several models of the work table need these. On their own, they do not bring the whole table along.
+                  {
+                    name: 'arranging',
+                    test: /src\/env\/equipment\/(arranging|museum-table)\.ts$/,
+                    includeDependenciesRecursively: false,
+                  },
+                  {
+                    name: 'arranging-models',
+                    test: /src\/env\/equipment\/arranging-models\.ts$/,
+                    includeDependenciesRecursively: false,
+                  },
+                ],
+              },
             },
           },
         },

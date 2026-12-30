@@ -10,7 +10,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["ela.literature.theme-across-works", "ela.literature.order-and-effect"],
   "difficulty": 2.0,
-  "goal": "Compare two American stories about what people hide. Everything is on your desk.\n\n**“The Minister’s Black Veil” (Hawthorne, 1836):** One Sunday, a minister covers his face with a black veil. He never says why. The town fears him. The woman whom he was to marry leaves him. He grows old alone. On his deathbed, he says that he sees a veil on every face.\n\n**“The Story of an Hour” (Chopin, 1894):** Here it is told from its end. The doctors say that Mrs. Mallard, who had a weak heart, died of joy. She fell when her husband walked in at the front door: he was never near the accident. She had just come down from her room. Alone at an open window there, she had felt something new: she is free. She had gone up weeping, because her sister had told her that he was dead.\n\n1. *Order.* Lay the four small “Hour” cards on the rack “Hour” in the order in which things happen.\n2. *The turn.* Four cards begin with “Quote.” The *turn* is the line that changes what the whole story is about. Put the one that shows the turn of each story on the charts “Turn: Veil” and “Turn: Hour.” Two stay on the desk.\n3. *Compare.* Three cards begin with “Point.” Put one each on the charts “Both stories,” “Only the Veil” and “Only the Hour.”\n4. *Conclude.* Three cards begin with “Theme.” Put the one that fits both stories, and that both support, on the chart “My conclusion.” Two stay on the desk.",
+  "goal": "Compare two American stories about what people hide. Everything is on your desk.\n\n**“The Minister’s Black Veil” (Hawthorne, 1836):** One Sunday, a minister covers his face with a black veil. He never says why. The town fears him. The woman whom he was to marry leaves him. He grows old alone. On his deathbed, he says that he sees a veil on every face.\n\n**“The Story of an Hour” (Chopin, 1894):** Here it is told from its end. The doctors say that Mrs. Mallard, who had a weak heart, died of joy. She fell when her husband walked in at the front door: he was never near the accident. She had just come down from her room. Alone at an open window there, she had felt something new: she is free. She had gone up weeping, because her sister had told her that he was dead.\n\n1. *Order.* Lay the four small “Hour” cards on the rack “Hour” in the order in which things happen.\n2. *The turn.* Four cards begin with “Quote.” The *turn* is the line that changes what the whole story is about. Bring the one that shows the turn of each story to the minister at the chapel, “Turn: Veil,” and to the room with the window, “Turn: Hour.” Two stay on the desk.\n3. *Compare.* Three cards begin with “Point.” Three pairs of books stand for the two stories. Two open books mean “Both stories.” One open book means “Only the Veil” or “Only the Hour.” Put one point at each pair.\n4. *Conclude.* Three cards begin with “Theme.” Put the one that fits both stories, and that both support, at the scales, “My conclusion.” Two stay on the desk.",
   "materials": [
     {
       "id": "hour",
@@ -39,38 +39,47 @@
     },
     {
       "id": "turn-veil",
-      "name": "Chart “Turn: Veil”",
-      "equipment": "chart",
+      "name": "Chapel “Turn: Veil”",
+      "equipment": "scene-chapel",
       "only": true
     },
     {
       "id": "turn-hour",
-      "name": "Chart “Turn: Hour”",
-      "equipment": "chart",
+      "name": "Window “Turn: Hour”",
+      "equipment": "scene-window",
       "only": true
     },
     {
       "id": "both",
-      "name": "Chart “Both stories”",
-      "equipment": "chart",
-      "only": true
+      "name": "Books “Both stories”",
+      "equipment": "scene-two-books",
+      "only": true,
+      "values": {
+        "open": 0
+      }
     },
     {
       "id": "only-veil",
-      "name": "Chart “Only the Veil”",
-      "equipment": "chart",
-      "only": true
+      "name": "Books “Only the Veil”",
+      "equipment": "scene-two-books",
+      "only": true,
+      "values": {
+        "open": 1
+      }
     },
     {
       "id": "only-hour",
-      "name": "Chart “Only the Hour”",
-      "equipment": "chart",
-      "only": true
+      "name": "Books “Only the Hour”",
+      "equipment": "scene-two-books",
+      "only": true,
+      "values": {
+        "open": 2
+      }
     },
     {
       "id": "conclusion",
-      "name": "Chart “My conclusion”",
-      "equipment": "chart",
+      "name": "Scales “My conclusion”",
+      "equipment": "scene-scales",
       "only": true
     },
     {
@@ -152,7 +161,7 @@
       "steps": [
         {
           "id": "put-visage",
-          "instruction": "Which “Quote” card shows the *turn* of the story with the veil, the line that changes what the whole story is about? Put it on the chart “Turn: Veil.”",
+          "instruction": "Which “Quote” card shows the *turn* of the story with the veil, the line that changes what the whole story is about? Bring it to the chapel, “Turn: Veil.”",
           "action": "place",
           "target": "q-visage",
           "to": "turn-veil",
@@ -163,12 +172,12 @@
             "max": 1
           },
           "hint": "When does the story stop being about one man?",
-          "feedback": "Read the quote on this chart once more. Does it show the turn of this story? If not, take the card off.",
+          "feedback": "Read the quote at this place once more. Does it show the turn of this story? If not, take the card off.",
           "find": true
         },
         {
           "id": "put-free",
-          "instruction": "Which “Quote” card shows the *turn* of the story of the hour, the word that changes what the news means for her? Put it on the chart “Turn: Hour.”",
+          "instruction": "Which “Quote” card shows the *turn* of the story of the hour, the word that changes what the news means for her? Bring it to the window, “Turn: Hour.”",
           "action": "place",
           "target": "q-free",
           "to": "turn-hour",
@@ -179,7 +188,7 @@
             "max": 1
           },
           "hint": "What does she whisper at the window?",
-          "feedback": "Read the quote on this chart once more. Does it show the turn of this story? If not, take the card off.",
+          "feedback": "Read the quote at this place once more. Does it show the turn of this story? If not, take the card off.",
           "find": true
         }
       ]
@@ -191,7 +200,7 @@
       "steps": [
         {
           "id": "put-both",
-          "instruction": "Which “Point” card is true of *both* stories? Think of the townspeople, and of the doctors. Put it on the chart “Both stories.”",
+          "instruction": "Which “Point” card is true of *both* stories? Think of the townspeople, and of the doctors. Bring it to the two open books, “Both stories.”",
           "action": "place",
           "target": "p-wrong",
           "to": "both",
@@ -207,7 +216,7 @@
         },
         {
           "id": "put-veil",
-          "instruction": "Which “Point” card is true *only* of the story with the veil? Put it on the chart “Only the Veil.”",
+          "instruction": "Which “Point” card is true *only* of the story with the veil? Bring it to the books “Only the Veil.”",
           "action": "place",
           "target": "p-shown",
           "to": "only-veil",
@@ -223,7 +232,7 @@
         },
         {
           "id": "put-hour",
-          "instruction": "Which “Point” card is true *only* of the story of the hour? Put it on the chart “Only the Hour.”",
+          "instruction": "Which “Point” card is true *only* of the story of the hour? Bring it to the books “Only the Hour.”",
           "action": "place",
           "target": "p-reader",
           "to": "only-hour",
@@ -246,7 +255,7 @@
       "steps": [
         {
           "id": "put-theme",
-          "instruction": "Which “Theme” card fits *both* stories, and is supported by both? Put it on the chart “My conclusion.”",
+          "instruction": "Which “Theme” card fits *both* stories, and is supported by both? Bring it to the scales, “My conclusion.”",
           "action": "place",
           "target": "t-know",
           "to": "conclusion",

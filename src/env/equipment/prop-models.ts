@@ -4,6 +4,7 @@ import { chamferBox, COLOR, Kit, type Finish, type Vec3 } from '../look'
 import type { BoardModel } from './board-models'
 import { plate } from './plate'
 import { isPropThing, ON_PLACE, type PlaceOf, type PropGroup, type ThingOf } from './props'
+import { outlineBase } from './scene-kit'
 import { nameFor, sign, SIGN_DEPTH } from './sign'
 import { writing } from './writing'
 
@@ -146,6 +147,8 @@ function place(world: World, id: string, { ground, draw, height, moves }: Place)
     })
     .box([BASE.width - 0.016, 0.004, BASE.depth - 0.016], ground, { at: [0, BASE.height - 0.002, 0] })
     .build()
+  const drawn = new Group().add(base, scene)
+  outlineBase(drawn, BASE)
   const board = sign(wordsFor(world, id), BASE.width, 0)
   // The scene is high, so its sign is at the front.
   board.position.z = BASE.depth / 2 + SIGN_DEPTH / 2 + 0.012
@@ -153,7 +156,7 @@ function place(world: World, id: string, { ground, draw, height, moves }: Place)
   let [goal, at] = [0, 0]
   let seen: string | undefined
   return {
-    object: new Group().add(base, scene, board, ...slots),
+    object: new Group().add(drawn, board, ...slots),
     slots,
     update({ delta, reducedMotion }) {
       const on = world.things.flatMap(({ id: one }) => {

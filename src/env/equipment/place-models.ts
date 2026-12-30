@@ -3,7 +3,8 @@ import type { World } from '../interaction/world'
 import { COLOR, Kit } from '../look'
 import type { BoardModel } from './board-models'
 import { BACK, base, BASE, figure, FLOOR, hull, moving, scene, spots } from './scene-kit'
-import { isPlace, isThing, type Place, type Thing } from './scenes'
+import { desk, drawn, hop, slide, withParts } from './scene-parts'
+import type { Place, Thing } from './scenes'
 
 // How the places of the labs on geography, history, health and media look, and the things for them.
 
@@ -88,13 +89,6 @@ function bed(kit: Kit, x: number, z: number): Kit {
   return kit
 }
 
-const desk = (kit: Kit, x: number, z: number, wide = 0.18) => {
-  kit.box([wide, 0.008, 0.08], COLOR.oak, { at: [x, FLOOR + 0.045, z] })
-  for (const side of [-1, 1])
-    kit.box([0.008, 0.042, 0.07], COLOR.walnut, { at: [x + side * (wide / 2 - 0.01), FLOOR + 0.021, z] })
-  return kit
-}
-
 function door(kit: Kit, isOpen: boolean): Object3D {
   const at = BACK - 0.043
   kit
@@ -123,12 +117,6 @@ function door(kit: Kit, isOpen: boolean): Object3D {
     ),
   )
 }
-
-const withParts = (still: Kit, ...parts: Object3D[]) => new Group().add(still.build(), ...parts)
-const slide = (kit: Kit, by: number) => moving(kit, (part, t) => part.position.setX(t * by))
-/** Goes up and down a few times. */
-const hop = (kit: Kit, height = 0.02) =>
-  moving(kit, (part, t) => part.position.setY(Math.abs(Math.sin(t * PI * 3)) * height))
 
 const DRAW: Record<Place, () => Kit | Object3D> = {
   'land-snow'() {
@@ -691,12 +679,10 @@ const THINGS: Record<Thing, () => Kit> = {
 /** Papers and devices that lie on the table are large enough as they are. */
 const isFlat = (thing: Thing) => ['thing-photo', 'thing-poster', 'thing-recorder'].includes(thing)
 
-const drawn = (scene: Kit | Object3D) => (scene instanceof Kit ? scene.build() : scene)
-
 export function buildPlace(world: World, id: string, equipment: string): BoardModel {
-  if (isPlace(equipment)) return scene(world, id, () => drawn(DRAW[equipment]()))
-  if (!isThing(equipment)) throw new Error(`No model for ${equipment}`)
-  const thing = THINGS[equipment]().build()
-  thing.scale.setScalar(isFlat(equipment) ? 1 : 1.5)
+  if (Object.hasOwn(DRAW, equipment)) return scene(world, id, () => drawn(DRAW[equipment as Place]()))
+  const kind = equipment as Thing
+  const thing = THINGS[kind]().build()
+  thing.scale.setScalar(isFlat(kind) ? 1 : 1.5)
   return { object: new Group().add(thing), update() {} }
 }

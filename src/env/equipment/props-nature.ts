@@ -243,9 +243,9 @@ export default build<'nature'>({
       ground: SNOW,
       draw: (p) =>
         p
-          .box(18, 12, 6, ICE, -16, 0, -4)
-          .box(18, 14, 6, 0xb5d8e6, 16, 0, -4)
-          .box(18, 5, 6, ICE, 0, 9, -4)
+          .box(18, 12, 6, 0x8cc6e3, -16, 0, -4)
+          .box(18, 14, 6, 0x79b8da, 16, 0, -4)
+          .box(18, 5, 6, 0x9ed0e8, 0, 9, -4)
           .box(15, 9, 1, C.slate, 0, 0, -6)
           .post([0.05, 0.8], 3.4, SNOW, -4, 6, -1.4, { turn: [PI, 0, 0] })
           .post([0.05, 0.7], 2.4, SNOW, 1, 7, -1.4, { turn: [PI, 0, 0] }),
