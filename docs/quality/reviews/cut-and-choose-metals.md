@@ -1,10 +1,10 @@
 # Review of Cut and choose metals
 
 - Verdict: passed
-- Fingerprint: 4790d96ed98ab8fa
-- Reviewed: 2026-12-29
+- Fingerprint: b93688b2a92c6a43
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1113#issuecomment-8198892350
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1113#issuecomment-8214435145
 
 ## Points
 
@@ -23,6 +23,8 @@
 ## Found and fixed
 
 The goal of the practical task held a table, which the app shows as raw text with bars. The author turned them into lists with the same numbers, the owner signed off the new wording, and the changed steps [were played again](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1113#issuecomment-8198922064). The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1113#issuecomment-8197466622).
+
+The state evaluation ([#1360](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1360)) found more, and the author corrected it in [#1363](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1363). A bottle could be opened with a tight regulator, and beside the arc, without a warning. The lab, the test and the tasks were played again. Ryan McVey signed off the new sentences. The verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1113#issuecomment-8215930553).
 
 ## Not checked
 

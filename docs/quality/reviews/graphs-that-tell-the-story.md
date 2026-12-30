@@ -1,7 +1,7 @@
 # Review of Graphs that tell the story
 
 - Verdict: passed
-- Fingerprint: b6c0ac397d98ad39
+- Fingerprint: 26c6406af1a0e0fe
 - Reviewed: 2026-12-29
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
@@ -34,3 +34,4 @@ Nothing had to be fixed before release.
 ## Later changes
 
 - 2026-12-29, [#1338](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1338), rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for the points of the state evaluation in [#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340). The lab looks at the chart of the strips until the end. In code, each bar was changed after every step, and no wrong chart passed. The new feedback on wrong answers fits the numbers. The lab and the changed lesson were played in 3D and in flat view.
+- 2026-12-30, [#1376](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1376), rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for the points of the second state evaluation in [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371). The goal of the lab now names the last close look at the chart “Strips,” so a learner who works alone knows what is missing. In code, each setting was changed after every step, and no wrong chart passed. The lab was played in 3D and in flat view.

@@ -786,7 +786,8 @@
                 "max": 1,
                 "unit": "V"
               },
-              "feedback": "The box was not tested, or it is live."
+              "feedback": "The box was not tested, or it is live.",
+              "until": ["panel"]
             },
             {
               "id": "t-meter-again",
@@ -801,7 +802,8 @@
                 "max": 130,
                 "unit": "V"
               },
-              "feedback": "After the test, the meter was not tried again."
+              "feedback": "After the test, the meter was not tried again.",
+              "until": ["panel"]
             }
           ]
         },
@@ -919,6 +921,32 @@
             "before": "t-wires"
           },
           "sources": ["cfr-333", "pull"],
+          "critical": true
+        },
+        {
+          "id": "t-live-pull-box",
+          "name": "Wires in a box that is not proven dead",
+          "severity": "danger",
+          "teaching": "The old wires in the box could be live. Lock the breaker, and prove the box dead first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-dead",
+            "before": "t-wires"
+          },
+          "sources": ["cfr-333", "pull"],
+          "critical": true
+        },
+        {
+          "id": "t-no-lock-wires",
+          "name": "Wires in while the breaker has no lock",
+          "severity": "danger",
+          "teaching": "Somebody could switch the breaker on while your hands are in the box. Put the lock on first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-lock-on",
+            "before": "t-wires"
+          },
+          "sources": ["cfr-333"],
           "critical": true
         }
       ]
