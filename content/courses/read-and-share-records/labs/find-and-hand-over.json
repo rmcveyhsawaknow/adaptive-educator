@@ -8,7 +8,7 @@
   "skills": ["health.records.read-chart", "health.records.see-trends", "health.records.hand-over"],
   "difficulty": 2.9,
   "sources": ["na-data", "trends-study", "ipass", "pocket", "rapid-response"],
-  "goal": "Mrs. Sato and her chart are made up. Do parts 1 to 4 in order.\n\nHer readings today:\n\n- *0800*: 15 breaths a minute, pulse 74, temperature 36.9 °C\n- *1200*: 17 breaths, pulse 82, 37.3 °C\n- *1600*: 21 breaths, pulse 95, 37.9 °C\n- *2000*: 25 breaths, pulse 108, 38.4 °C\n\nIn real life, the paperwork comes later. Her 21 breaths at 1600 were already a reason to tell the nurse. At 2000, you stay with her and call the nurse at once. If she struggled for air, you would use the emergency call. Here you have done so, and the nurse is on the way.\n\n1. *Draw the day.* Bars 1 to 4 stand for 0800, 1200, 1600 and 2000. Set them to her breaths a minute.\n2. *Work out the change.* Set line A to the hours from the first reading to the last. Set line B to the rise of her pulse from 0800 to 2000.\n3. *Sort the notes.* Put each note on the chart “Seen or measured”, “Said by her” or “Does not belong in a chart”.\n4. *Hand her over* to the nurse who has come. Put each sentence on the chart of its part in I-PASS.",
+  "goal": "Mrs. Sato and her chart are made up. Do parts 1 to 4 in order.\n\nHer readings today:\n\n- *0800*: 15 breaths a minute, pulse 74, temperature 36.9 °C\n- *1200*: 17 breaths, pulse 82, 37.3 °C\n- *1600*: 21 breaths, pulse 95, 37.9 °C\n- *2000*: 25 breaths, pulse 108, 38.4 °C\n\nIn real life, the paperwork comes later. Her 21 breaths at 1600 were already a reason to tell the nurse. At 2000, you stay with her and call the nurse at once. If she struggled for air, you would use the emergency call. Here you have done so, and the nurse is on the way.\n\n1. *Draw the day.* Bars 1 to 4 stand for 0800, 1200, 1600 and 2000. Set them to her breaths a minute.\n2. *Work out the change.* Set line A to the hours from the first reading to the last. Set line B to the rise of her pulse from 0800 to 2000.\n3. *Sort the notes.* Bring each note to the screen “Seen or measured”, to the bedside “Said by her” or to the wastebasket “Does not belong in a chart”.\n4. *Hand her over* to the nurse who has come. Put each sentence on the stair of its part in I-PASS.",
   "materials": [
     {
       "id": "day",
@@ -46,51 +46,66 @@
     },
     {
       "id": "seen",
-      "name": "Chart “Seen or measured”",
-      "equipment": "chart",
+      "name": "Screen “Seen or measured”",
+      "equipment": "place-vitals",
       "only": true
     },
     {
       "id": "said",
-      "name": "Chart “Said by her”",
-      "equipment": "chart",
+      "name": "Bedside “Said by her”",
+      "equipment": "place-speech",
       "only": true
     },
     {
       "id": "out",
-      "name": "Chart “Does not belong in a chart”",
-      "equipment": "chart",
+      "name": "Wastebasket “Does not belong in a chart”",
+      "equipment": "place-trash",
       "only": true
     },
     {
       "id": "c-i",
-      "name": "Chart “I: how ill”",
-      "equipment": "chart",
-      "only": true
+      "name": "Stair “I: how ill”",
+      "equipment": "place-stair",
+      "only": true,
+      "values": {
+        "step": 1
+      }
     },
     {
       "id": "c-p",
-      "name": "Chart “P: the person”",
-      "equipment": "chart",
-      "only": true
+      "name": "Stair “P: the person”",
+      "equipment": "place-stair",
+      "only": true,
+      "values": {
+        "step": 2
+      }
     },
     {
       "id": "c-a",
-      "name": "Chart “A: to do”",
-      "equipment": "chart",
-      "only": true
+      "name": "Stair “A: to do”",
+      "equipment": "place-stair",
+      "only": true,
+      "values": {
+        "step": 3
+      }
     },
     {
       "id": "c-s",
-      "name": "Chart “S: what if”",
-      "equipment": "chart",
-      "only": true
+      "name": "Stair “S: what if”",
+      "equipment": "place-stair",
+      "only": true,
+      "values": {
+        "step": 4
+      }
     },
     {
       "id": "c-y",
-      "name": "Chart “S: say it back”",
-      "equipment": "chart",
-      "only": true
+      "name": "Stair “S: say it back”",
+      "equipment": "place-stair",
+      "only": true,
+      "values": {
+        "step": 5
+      }
     },
     {
       "id": "f-ate",
@@ -243,7 +258,7 @@
       "steps": [
         {
           "id": "put-f-ate",
-          "instruction": "“Ate a quarter of her lunch.” Which kind of note is this? Put the card on a chart.",
+          "instruction": "“Ate a quarter of her lunch.” Which kind of note is this? Bring it to the screen, to the bedside or to the wastebasket.",
           "action": "place",
           "target": "f-ate",
           "to": "seen",
@@ -257,7 +272,7 @@
         },
         {
           "id": "put-f-said",
-          "instruction": "“She says: ‘I feel weak and cold.’” Which kind of note is this? Put the card on a chart.",
+          "instruction": "“She says: ‘I feel weak and cold.’” Which kind of note is this? Bring it to the screen, to the bedside or to the wastebasket.",
           "action": "place",
           "target": "f-said",
           "to": "said",
@@ -271,7 +286,7 @@
         },
         {
           "id": "put-f-lazy",
-          "instruction": "“Is being dramatic again.” Which kind of note is this? Put the card on a chart.",
+          "instruction": "“Is being dramatic again.” Which kind of note is this? Bring it to the screen, to the bedside or to the wastebasket.",
           "action": "place",
           "target": "f-lazy",
           "to": "out",
@@ -285,7 +300,7 @@
         },
         {
           "id": "put-f-sit",
-          "instruction": "“Shivers under two blankets.” Which kind of note is this? Put the card on a chart.",
+          "instruction": "“Shivers under two blankets.” Which kind of note is this? Bring it to the screen, to the bedside or to the wastebasket.",
           "action": "place",
           "target": "f-sit",
           "to": "seen",
@@ -299,7 +314,7 @@
         },
         {
           "id": "put-f-hot",
-          "instruction": "“She says: ‘My hip hurts.’” Which kind of note is this? Put the card on a chart.",
+          "instruction": "“She says: ‘My hip hurts.’” Which kind of note is this? Bring it to the screen, to the bedside or to the wastebasket.",
           "action": "place",
           "target": "f-hot",
           "to": "said",
@@ -320,7 +335,7 @@
       "steps": [
         {
           "id": "put-i-i",
-          "instruction": "“She is getting worse and needs you now.” Which part of I-PASS is this? Put the card on its chart.",
+          "instruction": "“She is getting worse and needs you now.” Which part of I-PASS is this? Put the card on its stair.",
           "action": "place",
           "target": "i-i",
           "to": "c-i",
@@ -334,7 +349,7 @@
         },
         {
           "id": "put-i-p",
-          "instruction": "“Mrs. Sato, 67, broke her hip and was operated on two days ago.” Which part of I-PASS is this? Put the card on its chart.",
+          "instruction": "“Mrs. Sato, 67, broke her hip and was operated on two days ago.” Which part of I-PASS is this? Put the card on its stair.",
           "action": "place",
           "target": "i-p",
           "to": "c-p",
@@ -348,7 +363,7 @@
         },
         {
           "id": "put-i-a",
-          "instruction": "“Stay with her, and measure everything again within 15 minutes.” Which part of I-PASS is this? Put the card on its chart.",
+          "instruction": "“Stay with her, and measure everything again within 15 minutes.” Which part of I-PASS is this? Put the card on its stair.",
           "action": "place",
           "target": "i-a",
           "to": "c-a",
@@ -362,7 +377,7 @@
         },
         {
           "id": "put-i-s",
-          "instruction": "“If she breathes faster than 28 times a minute, or if you are worried, call the emergency team.” Which part of I-PASS is this? Put the card on its chart.",
+          "instruction": "“If she breathes faster than 28 times a minute, or if you are worried, call the emergency team.” Which part of I-PASS is this? Put the card on its stair.",
           "action": "place",
           "target": "i-s",
           "to": "c-s",
@@ -376,7 +391,7 @@
         },
         {
           "id": "put-i-y",
-          "instruction": "“Please tell me what you will do now.” Which part of I-PASS is this? Put the card on its chart.",
+          "instruction": "“Please tell me what you will do now.” Which part of I-PASS is this? Put the card on its stair.",
           "action": "place",
           "target": "i-y",
           "to": "c-y",

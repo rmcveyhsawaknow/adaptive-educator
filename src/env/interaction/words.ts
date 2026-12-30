@@ -13,8 +13,8 @@ export function isPlural(name: string): boolean {
   return (
     !ONE.test(name) &&
     !NUMBERED.test(name) &&
-    /([a-z]s|\b(feet|teeth))$/i.test(head) &&
-    !ONE_WITH_S.test(head)
+    /([a-z]s|\b(feet|teeth))$/i.test(head.trim()) &&
+    !ONE_WITH_S.test(head.trim())
   )
 }
 
