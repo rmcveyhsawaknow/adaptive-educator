@@ -5,6 +5,7 @@ import { inches } from './inches'
 import { MATH_TABLE, simulateMath } from './math-table'
 import { WORK_TABLE } from './order'
 import { MUSEUM_TABLE, simulateMuseumTable } from './museum-table'
+import { PROP_TABLE } from './props'
 import { SCENES } from './scenes'
 import { simulateTown, TOWN_TABLE } from './town'
 import { NETWORK, simulateNetwork } from './network'
@@ -93,6 +94,7 @@ export const TABLETOP = {
   ...MUSEUM_TABLE,
   ...TOWN_TABLE,
   ...SCENES,
+  ...PROP_TABLE,
   pencil: { name: 'pencil', about: 'A sharp pencil.', movable: true },
   highlighter: {
     name: 'highlighter',

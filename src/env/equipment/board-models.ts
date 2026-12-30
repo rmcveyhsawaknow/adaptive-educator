@@ -9,6 +9,7 @@ import { isMuseumPiece } from './museum-table'
 import { isTown } from './town'
 import { hex, plate } from './plate'
 import { isQuantum } from './quantum'
+import { isProp, isPropOf } from './props'
 import { SCENES } from './scenes'
 import { boardOf, layout, MOST_BLOCKS, PROGRAM, run, squaresOf, blocksOn, type BlockKind } from './program'
 
@@ -431,6 +432,7 @@ export const isBoard = (equipment = ''): boolean =>
   isMuseumPiece(equipment) ||
   isQuantum(equipment) ||
   inScenes(equipment) ||
+  isProp(equipment) ||
   isTown(equipment)
 
 type Build = (world: World, id: string, equipment: string) => BoardModel
@@ -439,6 +441,9 @@ const MORE: { has: (equipment?: string) => boolean; load: () => Promise<Build>; 
   { has: isQuantum, load: async () => (await import('./quantum-models')).buildQuantum },
   { has: inScenes, load: async () => (await import('./scene-models')).buildScene },
   { has: isTown, load: async () => (await import('./town-models')).buildTown },
+  { has: isPropOf('work'), load: async () => (await import('./props-work')).default },
+  { has: isPropOf('nature'), load: async () => (await import('./props-nature')).default },
+  { has: isPropOf('town'), load: async () => (await import('./props-town')).default },
   { has: isMuseumPiece, load: async () => (await import('./museum-table-models')).buildMuseumPiece },
 ]
 let math: typeof import('./math-models').buildMath | undefined

@@ -12,55 +12,55 @@
   ],
   "difficulty": 3.8,
   "sources": ["start", "voltage", "faa", "interface"],
-  "goal": "A pumping station has a tested motor and a tested pump. Together, they do not start. Everything is on the table. Do parts 1 to 4 in order.\n\n1. *What crosses where?* Place each card on its interface: cable and motor, motor and pump, or pump and pipe.\n2. *The fault.* At full voltage, the motor starts with 125% of its rated torque. Only 80% of the voltage arrives. The torque falls with the square of the voltage. Set the torque that is left. The pump needs 105% with the valve fully open, 70% with the valve half open, and 50% with the valve closed. Set the largest opening with which it still starts, from 0, 50 and 100%.\n3. *Time and trust.* The station must deliver water within 60 s. The controller takes 5 s, the motor 20 s, and the pipe 15 s to fill. Keep 6 s as a margin. Set the time that is left for the valve. The station has two pumps, and one is enough. Each works with a chance of 0.90. Both need the same power line, which works with 0.98. Set the chance that water comes, in percent, to a whole number.\n4. *Money.* If no water comes, it costs 20,000 dollars. A second power line would lower the chance of this from 3% to 1% a year. Set the most that it may cost per year, in dollars.",
+  "goal": "A pumping station has a tested motor and a tested pump. Together, they do not start. Everything is on the table. Do parts 1 to 4 in order.\n\n1. *What crosses where?* Five gauges and a hand wheel stand for what crosses between the parts. Bring each one to its interface: cable and motor, motor and pump, or pump and pipe.\n2. *The fault.* At full voltage, the motor starts with 125% of its rated torque. Only 80% of the voltage arrives. The torque falls with the square of the voltage. Set the torque that is left. The pump needs 105% with the valve fully open, 70% with the valve half open, and 50% with the valve closed. Set the largest opening with which it still starts, from 0, 50 and 100%.\n3. *Time and trust.* The station must deliver water within 60 s. The controller takes 5 s, the motor 20 s, and the pipe 15 s to fill. Keep 6 s as a margin. Set the time that is left for the valve. The station has two pumps, and one is enough. Each works with a chance of 0.90. Both need the same power line, which works with 0.98. Set the chance that water comes, in percent, to a whole number.\n4. *Money.* If no water comes, it costs 20,000 dollars. A second power line would lower the chance of this from 3% to 1% a year. Set the most that it may cost per year, in dollars.",
   "materials": [
     {
       "id": "cable",
-      "name": "Chart “Cable and motor”",
-      "equipment": "chart",
+      "name": "Station “Cable and motor”",
+      "equipment": "place-cable",
       "only": true
     },
     {
       "id": "drive",
-      "name": "Chart “Motor and pump”",
-      "equipment": "chart",
+      "name": "Station “Motor and pump”",
+      "equipment": "place-shaft",
       "only": true
     },
     {
       "id": "pipe",
-      "name": "Chart “Pump and pipe”",
-      "equipment": "chart",
+      "name": "Station “Pump and pipe”",
+      "equipment": "place-pipe",
       "only": true
     },
     {
       "id": "card-voltage",
-      "name": "Card “the voltage that arrives when the motor starts”",
-      "equipment": "card"
+      "name": "Gauge “the voltage that arrives when the motor starts”",
+      "equipment": "thing-gauge"
     },
     {
       "id": "card-current",
-      "name": "Card “the large current that the motor draws at the start”",
-      "equipment": "card"
+      "name": "Gauge “the large current that the motor draws at the start”",
+      "equipment": "thing-gauge"
     },
     {
       "id": "card-torque",
-      "name": "Card “the torque at the shaft while both speed up”",
-      "equipment": "card"
+      "name": "Gauge “the torque at the shaft while both speed up”",
+      "equipment": "thing-gauge"
     },
     {
       "id": "card-speed",
-      "name": "Card “the speed at which both turn”",
-      "equipment": "card"
+      "name": "Gauge “the speed at which both turn”",
+      "equipment": "thing-gauge"
     },
     {
       "id": "card-back",
-      "name": "Card “the pressure that the pump must work against”",
-      "equipment": "card"
+      "name": "Gauge “the pressure that the pump must work against”",
+      "equipment": "thing-gauge"
     },
     {
       "id": "card-opening",
-      "name": "Card “how far the valve is open when the pump starts”",
-      "equipment": "card"
+      "name": "Wheel “how far the valve is open when the pump starts”",
+      "equipment": "thing-hand-wheel"
     },
     {
       "id": "torque-line",
@@ -131,7 +131,7 @@
       "steps": [
         {
           "id": "sort-voltage",
-          "instruction": "Place the card “the voltage that arrives when the motor starts” on the interface that it crosses.",
+          "instruction": "Bring the gauge “the voltage that arrives when the motor starts” to the interface that it crosses.",
           "action": "place",
           "target": "card-voltage",
           "to": "cable",
@@ -143,7 +143,7 @@
         },
         {
           "id": "sort-current",
-          "instruction": "Place the card “the large current that the motor draws at the start” on the interface that it crosses.",
+          "instruction": "Bring the gauge “the large current that the motor draws at the start” to the interface that it crosses.",
           "action": "place",
           "target": "card-current",
           "to": "cable",
@@ -155,7 +155,7 @@
         },
         {
           "id": "sort-torque",
-          "instruction": "Place the card “the torque at the shaft while both speed up” on the interface that it crosses.",
+          "instruction": "Bring the gauge “the torque at the shaft while both speed up” to the interface that it crosses.",
           "action": "place",
           "target": "card-torque",
           "to": "drive",
@@ -167,7 +167,7 @@
         },
         {
           "id": "sort-speed",
-          "instruction": "Place the card “the speed at which both turn” on the interface that it crosses.",
+          "instruction": "Bring the gauge “the speed at which both turn” to the interface that it crosses.",
           "action": "place",
           "target": "card-speed",
           "to": "drive",
@@ -179,7 +179,7 @@
         },
         {
           "id": "sort-back",
-          "instruction": "Place the card “the pressure that the pump must work against” on the interface that it crosses.",
+          "instruction": "Bring the gauge “the pressure that the pump must work against” to the interface that it crosses.",
           "action": "place",
           "target": "card-back",
           "to": "pipe",
@@ -191,7 +191,7 @@
         },
         {
           "id": "sort-opening",
-          "instruction": "Place the card “how far the valve is open when the pump starts” on the interface that it crosses.",
+          "instruction": "Bring the hand wheel “how far the valve is open when the pump starts” to the interface that it crosses.",
           "action": "place",
           "target": "card-opening",
           "to": "pipe",

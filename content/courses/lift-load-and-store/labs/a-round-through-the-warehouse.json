@@ -12,7 +12,7 @@
   "skills": ["practical.logistics.lift-and-carry", "practical.logistics.racks-and-docks"],
   "difficulty": 3.2,
   "sources": ["rnle", "warehouse", "racking", "trucks", "boards", "walkers"],
-  "goal": "You are in charge of safety in a warehouse, and write up your round at a table in a small hut. The warehouse is made up.\n\n1. *Stop or go on?* Put each of the six things that you see on “Stop and report” or “Go on”. One of them puts a person in danger right now: someone sweeps the floor under raised forks. Deal with this one *first*.\n2. *Two limits.* At one shelf, people hold boxes 12 inches out, at the best height. Set the line to the limit: 51 pounds times 10, divided by the distance. A dockboard may carry 12,000 pounds, and the forklift weighs 9,100. Set the other line to how many *hundred* pounds the pallet may weigh.\n3. *Three shelves.* Put each of the three goods where it belongs: heavy at the bottom, what is needed daily in the middle, light and seldom at the top.",
+  "goal": "You are in charge of safety in a warehouse, and write up your round at a table in a small hut. The warehouse is made up.\n\n1. *Stop or go on?* Six small models show what you see. Bring each one to the barrier “Stop and report” or to the way “Go on”. One of them puts a person in danger right now: someone sweeps the floor under raised forks. Deal with this one *first*.\n2. *Two limits.* At one shelf, people hold boxes 12 inches out, at the best height. Set the line to the limit: 51 pounds times 10, divided by the distance. A dockboard may carry 12,000 pounds, and the forklift weighs 9,100. Set the other line to how many *hundred* pounds the pallet may weigh.\n3. *Three shelves.* Put each of the three goods where it belongs: heavy at the bottom, what is needed daily in the middle, light and seldom at the top.",
   "materials": [
     {
       "id": "limit",
@@ -40,78 +40,87 @@
     },
     {
       "id": "low",
-      "name": "Chart “Bottom shelf”",
-      "equipment": "chart",
-      "only": true
+      "name": "Shelf “Bottom shelf”",
+      "equipment": "place-shelf",
+      "only": true,
+      "values": {
+        "level": 1
+      }
     },
     {
       "id": "mid",
-      "name": "Chart “Middle shelf”",
-      "equipment": "chart",
-      "only": true
+      "name": "Shelf “Middle shelf”",
+      "equipment": "place-shelf",
+      "only": true,
+      "values": {
+        "level": 2
+      }
     },
     {
       "id": "top",
-      "name": "Chart “Top shelf”",
-      "equipment": "chart",
-      "only": true
+      "name": "Shelf “Top shelf”",
+      "equipment": "place-shelf",
+      "only": true,
+      "values": {
+        "level": 3
+      }
     },
     {
       "id": "halt",
-      "name": "Chart “Stop and report”",
-      "equipment": "chart",
+      "name": "Barrier “Stop and report”",
+      "equipment": "place-stop",
       "only": true
     },
     {
       "id": "fine",
-      "name": "Chart “Go on”",
-      "equipment": "chart",
+      "name": "Way “Go on”",
+      "equipment": "place-go",
       "only": true
     },
     {
       "id": "s-pumps",
-      "name": "Card “Pumps, 60 pounds each”",
-      "equipment": "card"
+      "name": "Box “Pumps, 60 pounds each”",
+      "equipment": "thing-pumps"
     },
     {
       "id": "s-filters",
-      "name": "Card “Filters, 9 pounds, 30 a day”",
-      "equipment": "card"
+      "name": "Box “Filters, 9 pounds, 30 a day”",
+      "equipment": "thing-filters"
     },
     {
       "id": "s-foam",
-      "name": "Card “Foam, 4 pounds, twice a year”",
-      "equipment": "card"
+      "name": "Box “Foam, 4 pounds, twice a year”",
+      "equipment": "thing-foam"
     },
     {
       "id": "d-post",
-      "name": "Card “A post of the rack has a dent”",
-      "equipment": "card"
+      "name": "Model “A post of the rack has a dent”",
+      "equipment": "thing-bent-post"
     },
     {
       "id": "d-door",
-      "name": "Card “Dock door open, no trailer there”",
-      "equipment": "card"
+      "name": "Model “Dock door open, no trailer there”",
+      "equipment": "thing-dock-door"
     },
     {
       "id": "d-blocks",
-      "name": "Card “Trailer with blocks at its wheels”",
-      "equipment": "card"
+      "name": "Model “Trailer with blocks at its wheels”",
+      "equipment": "thing-trailer"
     },
     {
       "id": "d-under",
-      "name": "Card “Someone sweeps under raised forks”",
-      "equipment": "card"
+      "name": "Model “Someone sweeps under raised forks”",
+      "equipment": "thing-raised-forks"
     },
     {
       "id": "d-low",
-      "name": "Card “Forklift drives with its load low”",
-      "equipment": "card"
+      "name": "Model “Forklift drives with its load low”",
+      "equipment": "thing-forklift"
     },
     {
       "id": "d-full",
-      "name": "Card “Level for 4,000 pounds holds 4,300”",
-      "equipment": "card"
+      "name": "Model “Level for 4,000 pounds holds 4,300”",
+      "equipment": "thing-full-rack"
     }
   ],
   "stages": [
@@ -248,7 +257,7 @@
       "steps": [
         {
           "id": "p-pumps",
-          "instruction": "Pumps, 60 pounds each. Put the card on the right shelf.",
+          "instruction": "Pumps, 60 pounds each. Put the box on the right shelf.",
           "action": "place",
           "target": "s-pumps",
           "to": "low",
@@ -262,7 +271,7 @@
         },
         {
           "id": "p-filters",
-          "instruction": "Filters, 9 pounds, 30 a day. Put the card on the right shelf.",
+          "instruction": "Filters, 9 pounds, 30 a day. Put the box on the right shelf.",
           "action": "place",
           "target": "s-filters",
           "to": "mid",
@@ -276,7 +285,7 @@
         },
         {
           "id": "p-foam",
-          "instruction": "Foam, 4 pounds, twice a year. Put the card on the right shelf.",
+          "instruction": "Foam, 4 pounds, twice a year. Put the box on the right shelf.",
           "action": "place",
           "target": "s-foam",
           "to": "top",
