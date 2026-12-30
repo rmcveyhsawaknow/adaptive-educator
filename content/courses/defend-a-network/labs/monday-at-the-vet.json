@@ -8,7 +8,7 @@
   "skills": ["computing.security.weak-points", "computing.security.layers", "computing.security.respond"],
   "difficulty": 3.2,
   "sources": ["nist-risk", "csf-small", "nist-pass", "nist-ir", "cisa-list"],
-  "goal": "The animal clinic Willow is made up. Do parts 1 to 4 in order.\n\n1. *Rank.* Risk = likely × harm, each from 1 to 5. Remote login with only a password: likely 5, harm 4. A hole in the X-ray program, inside only: likely 2, harm 5. Set the two lines to the risk numbers. Put the one that comes first on “Fix first”.\n2. *Fix.* Put one fix on each of the four weak points: the remote login, the account of someone who left, the waiting room Wi-Fi that reaches the server, and the hole in the X-ray program. One card is of no use here.\n3. *Layers.* 800 bad messages come in. The filter stops 95%. Of the rest, 10% are clicked. Set one line to how many get through the filter, and one to how many are clicked.\n4. *Incident.* On Monday, files on one computer are locked. Put the five steps on “Step 1” to “Step 5”. A strange login was on Wednesday at 8 p.m., and backups are made each day at 2 a.m. Put the last clean backup on “Use this backup”.",
+  "goal": "The animal clinic Willow is made up. Do parts 1 to 4 in order.\n\n1. *Rank.* Risk = likely × harm, each from 1 to 5. Remote login with only a password: likely 5, harm 4. A hole in the X-ray program, inside only: likely 2, harm 5. Set the two lines to the risk numbers. Put the model of the one that comes first on the lane “Fix first”.\n2. *Fix.* Four small places in the clinic show the weak points: the remote login, the account of someone who left, the waiting room Wi-Fi that reaches the server, and the hole in the X-ray program. Bring one fix to each. One fix is of no use here.\n3. *Layers.* 800 bad messages come in. The filter stops 95%. Of the rest, 10% are clicked. Set one line to how many get through the filter, and one to how many are clicked.\n4. *Incident.* On Monday, files on one computer are locked. Put the five steps on the stairs “Step 1” to “Step 5”, from low to high. A strange login was on Wednesday at 8 p.m., and backups are made each day at 2 a.m. Put the last clean backup in the safe “Use this backup”.",
   "materials": [
     {
       "id": "l-login",
@@ -60,144 +60,159 @@
     },
     {
       "id": "first",
-      "name": "Chart “Fix first”",
-      "equipment": "chart",
+      "name": "Lane “Fix first”",
+      "equipment": "place-go",
       "only": true
     },
     {
       "id": "w-login",
-      "name": "Chart “Remote login with only a password”",
-      "equipment": "chart",
+      "name": "Computers “Remote login with only a password”",
+      "equipment": "place-login",
       "only": true
     },
     {
       "id": "w-left",
-      "name": "Chart “Account of someone who left”",
-      "equipment": "chart",
+      "name": "Desk “Account of someone who left”",
+      "equipment": "place-chair",
       "only": true
     },
     {
       "id": "w-wifi",
-      "name": "Chart “Waiting room Wi-Fi reaches the server”",
-      "equipment": "chart",
+      "name": "Waiting room “Wi-Fi reaches the server”",
+      "equipment": "place-router",
       "only": true
     },
     {
       "id": "w-hole",
-      "name": "Chart “Hole in the X-ray program”",
-      "equipment": "chart",
+      "name": "X-ray machine “Hole in the X-ray program”",
+      "equipment": "place-xray",
       "only": true
     },
     {
       "id": "one",
-      "name": "Chart “Step 1”",
-      "equipment": "chart",
-      "only": true
+      "name": "Stair “Step 1”",
+      "equipment": "place-stair",
+      "only": true,
+      "values": {
+        "step": 1
+      }
     },
     {
       "id": "two",
-      "name": "Chart “Step 2”",
-      "equipment": "chart",
-      "only": true
+      "name": "Stair “Step 2”",
+      "equipment": "place-stair",
+      "only": true,
+      "values": {
+        "step": 2
+      }
     },
     {
       "id": "three",
-      "name": "Chart “Step 3”",
-      "equipment": "chart",
-      "only": true
+      "name": "Stair “Step 3”",
+      "equipment": "place-stair",
+      "only": true,
+      "values": {
+        "step": 3
+      }
     },
     {
       "id": "four",
-      "name": "Chart “Step 4”",
-      "equipment": "chart",
-      "only": true
+      "name": "Stair “Step 4”",
+      "equipment": "place-stair",
+      "only": true,
+      "values": {
+        "step": 4
+      }
     },
     {
       "id": "five",
-      "name": "Chart “Step 5”",
-      "equipment": "chart",
-      "only": true
+      "name": "Stair “Step 5”",
+      "equipment": "place-stair",
+      "only": true,
+      "values": {
+        "step": 5
+      }
     },
     {
       "id": "backup",
-      "name": "Chart “Use this backup”",
-      "equipment": "chart",
+      "name": "Safe “Use this backup”",
+      "equipment": "place-safe",
       "only": true
     },
     {
       "id": "r-login",
-      "name": "Card “The remote login”",
-      "equipment": "card"
+      "name": "Model “The remote login”",
+      "equipment": "thing-laptop"
     },
     {
       "id": "r-xray",
-      "name": "Card “The X-ray program”",
-      "equipment": "card"
+      "name": "Model “The X-ray program”",
+      "equipment": "thing-film"
     },
     {
       "id": "f-factor",
-      "name": "Card “Add a security key”",
-      "equipment": "card"
+      "name": "Fix “Add a security key”",
+      "equipment": "thing-key"
     },
     {
       "id": "f-close",
-      "name": "Card “Close the account”",
-      "equipment": "card"
+      "name": "Fix “Close the account”",
+      "equipment": "thing-padlock"
     },
     {
       "id": "f-zone",
-      "name": "Card “A zone of its own for guests”",
-      "equipment": "card"
+      "name": "Fix “A zone of its own for guests”",
+      "equipment": "thing-fence"
     },
     {
       "id": "f-update",
-      "name": "Card “Test and install the update”",
-      "equipment": "card"
+      "name": "Fix “Test and install the update”",
+      "equipment": "thing-disk"
     },
     {
       "id": "f-change",
-      "name": "Card “A new password each month for all”",
-      "equipment": "card"
+      "name": "Fix “A new password each month for all”",
+      "equipment": "thing-calendar"
     },
     {
       "id": "i-isolate",
-      "name": "Card “Take the computer off the network”",
-      "equipment": "card"
+      "name": "Model “Take the computer off the network”",
+      "equipment": "thing-plug"
     },
     {
       "id": "i-call",
-      "name": "Card “Call the people in the plan by phone”",
-      "equipment": "card"
+      "name": "Model “Call the people in the plan by phone”",
+      "equipment": "thing-phone"
     },
     {
       "id": "i-door",
-      "name": "Card “Find the way in and close it”",
-      "equipment": "card"
+      "name": "Model “Find the way in and close it”",
+      "equipment": "thing-door"
     },
     {
       "id": "i-restore",
-      "name": "Card “Restore the files”",
-      "equipment": "card"
+      "name": "Model “Restore the files”",
+      "equipment": "thing-server"
     },
     {
       "id": "i-learn",
-      "name": "Card “Meet and write down what to change”",
-      "equipment": "card"
+      "name": "Model “Meet and write down what to change”",
+      "equipment": "thing-clipboard"
     },
     {
       "id": "b-wed",
-      "name": "Card “Backup of Wednesday, 2 a.m.”",
-      "equipment": "card"
+      "name": "Disk “Backup of Wednesday, 2 a.m.”",
+      "equipment": "thing-disk"
     },
     {
       "id": "b-thu",
-      "name": "Card “Backup of Thursday, 2 a.m.”",
-      "equipment": "card"
+      "name": "Disk “Backup of Thursday, 2 a.m.”",
+      "equipment": "thing-disk"
     },
     {
       "id": "b-mon",
-      "name": "Card “Backup of Monday, 2 a.m.”",
-      "equipment": "card"
+      "name": "Disk “Backup of Monday, 2 a.m.”",
+      "equipment": "thing-disk"
     }
   ],
   "stages": [
@@ -236,7 +251,7 @@
         },
         {
           "id": "k-first",
-          "instruction": "Which of the two comes first? Put its card on “Fix first”.",
+          "instruction": "Which of the two comes first? Put its model on the lane “Fix first”.",
           "action": "place",
           "target": "r-login",
           "to": "first",
@@ -257,7 +272,7 @@
       "steps": [
         {
           "id": "x-login",
-          "instruction": "The remote login asks only for a password. Which fix takes away this weak point? Put the card on its chart.",
+          "instruction": "The remote login asks only for a password. Which fix takes away this weak point? Bring it to the computers.",
           "action": "place",
           "target": "f-factor",
           "to": "w-login",
@@ -266,12 +281,12 @@
             "property": "placed",
             "value": 1
           },
-          "hint": "What exactly is the weak point? Which card takes away just this?",
+          "hint": "What exactly is the weak point? Which fix takes away just this?",
           "feedback": "A fix has to fit its weak point: a second factor for a stolen password, a closed account for someone who left, a zone for guests, an update for a hole."
         },
         {
           "id": "x-left",
-          "instruction": "Someone left in spring, and the account still works. Which fix fits? Put the card on its chart.",
+          "instruction": "Someone left in spring, and the account still works. Which fix fits? Bring it to the desk.",
           "action": "place",
           "target": "f-close",
           "to": "w-left",
@@ -280,12 +295,12 @@
             "property": "placed",
             "value": 1
           },
-          "hint": "What exactly is the weak point? Which card takes away just this?",
+          "hint": "What exactly is the weak point? Which fix takes away just this?",
           "feedback": "A fix has to fit its weak point: a second factor for a stolen password, a closed account for someone who left, a zone for guests, an update for a hole."
         },
         {
           "id": "x-wifi",
-          "instruction": "Phones in the waiting room can reach the server. Which fix fits? Put the card on its chart.",
+          "instruction": "Phones in the waiting room can reach the server. Which fix fits? Bring it to the waiting room.",
           "action": "place",
           "target": "f-zone",
           "to": "w-wifi",
@@ -294,12 +309,12 @@
             "property": "placed",
             "value": 1
           },
-          "hint": "What exactly is the weak point? Which card takes away just this?",
+          "hint": "What exactly is the weak point? Which fix takes away just this?",
           "feedback": "A fix has to fit its weak point: a second factor for a stolen password, a closed account for someone who left, a zone for guests, an update for a hole."
         },
         {
           "id": "x-hole",
-          "instruction": "The X-ray program has a known hole. Which fix fits? Put the card on its chart.",
+          "instruction": "The X-ray program has a known hole. Which fix fits? Bring it to the X-ray machine.",
           "action": "place",
           "target": "f-update",
           "to": "w-hole",
@@ -308,7 +323,7 @@
             "property": "placed",
             "value": 1
           },
-          "hint": "What exactly is the weak point? Which card takes away just this?",
+          "hint": "What exactly is the weak point? Which fix takes away just this?",
           "feedback": "A fix has to fit its weak point: a second factor for a stolen password, a closed account for someone who left, a zone for guests, an update for a hole."
         }
       ]
@@ -355,7 +370,7 @@
       "steps": [
         {
           "id": "i1",
-          "instruction": "On Monday, the files on one computer are locked. What comes first? Put the card on “Step 1”.",
+          "instruction": "On Monday, the files on one computer are locked. What comes first? Put its model on “Step 1”.",
           "action": "place",
           "target": "i-isolate",
           "to": "one",
@@ -369,7 +384,7 @@
         },
         {
           "id": "i2",
-          "instruction": "What comes next, so that others can help? Put the card on “Step 2”.",
+          "instruction": "What comes next, so that others can help? Put its model on “Step 2”.",
           "action": "place",
           "target": "i-call",
           "to": "two",
@@ -383,7 +398,7 @@
         },
         {
           "id": "i3",
-          "instruction": "Nothing spreads any more, and the team is there. What comes third? Put the card on “Step 3”.",
+          "instruction": "Nothing spreads any more, and the team is there. What comes third? Put its model on “Step 3”.",
           "action": "place",
           "target": "i-door",
           "to": "three",
@@ -397,7 +412,7 @@
         },
         {
           "id": "i4",
-          "instruction": "What comes fourth? Put the card on “Step 4”.",
+          "instruction": "What comes fourth? Put its model on “Step 4”.",
           "action": "place",
           "target": "i-restore",
           "to": "four",
@@ -411,7 +426,7 @@
         },
         {
           "id": "i5",
-          "instruction": "What comes last? Put the card on “Step 5”.",
+          "instruction": "What comes last? Put its model on “Step 5”.",
           "action": "place",
           "target": "i-learn",
           "to": "five",
@@ -425,7 +440,7 @@
         },
         {
           "id": "i6",
-          "instruction": "The strange login was on Wednesday at 8 p.m. Backups are made each day at 2 a.m. Which is the last clean one? Put the card on “Use this backup”.",
+          "instruction": "The strange login was on Wednesday at 8 p.m. Backups are made each day at 2 a.m. Which is the last clean one? Put its disk in the safe.",
           "action": "place",
           "target": "b-wed",
           "to": "backup",

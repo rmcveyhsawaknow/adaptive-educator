@@ -109,7 +109,8 @@ describe('the small models of the work table', () => {
     expect(Object.keys(PROP_ABOUT).sort()).toEqual([...things, ...places].sort())
     for (const id of Object.keys(PROP_TABLE)) {
       expect(isProp(id)).toBe(true)
-      expect(PROP_ABOUT[id], id).not.toMatch(/empty|nothing/i)
+      const about = PROP_ABOUT[id]!
+      expect(typeof about === 'string' ? about : about({ up: 1 }), id).not.toMatch(/empty|nothing/i)
     }
   })
 })
