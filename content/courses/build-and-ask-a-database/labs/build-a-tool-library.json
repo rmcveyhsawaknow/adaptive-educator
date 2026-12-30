@@ -12,7 +12,7 @@
   ],
   "difficulty": 3.2,
   "sources": ["normal", "pg-constraints", "pg-join", "pg-agg", "pg-tx", "cisa"],
-  "goal": "The tool library Hill Street is made up. Do parts 1 to 4 in order.\n\n1. *Tables.* Put each of the six column cards on the table where it belongs: members, tools or loans. Each fact should have one place. The loans hold the keys of the other two.\n2. *Rules.* There are members 1 to 5 and tools 10 to 14. Loans 1 to 9 exist. In a new loan, the member and the tool may not be empty. Put each of the four new rows on “Takes it” or “Refuses it”.\n3. *Questions.* The loans: 1 Eli, drill, back. 2 Fay, tent, back. 3 Eli, jack, out. 4 Gus, drill, out. 5 Fay, drill, back. 6 Eli, tent, back. 7 Eli, ladder, out. 8 Gus, drill, back. 9 Eli, saw, back. Hana and Ivo are members, too, but have no loan. Set each line to what the query gives:\n   - Open loans: the rows of `SELECT * FROM loans WHERE day_back IS NULL`\n   - Drill loans: the rows of loans JOIN tools, WHERE the name is drill\n   - Highest count: the largest number in `SELECT member_id, COUNT(*) FROM loans GROUP BY member_id`\n   - Busy members: the rows of the same query with `HAVING COUNT(*) >= 3`\n   - Left join: the rows of members LEFT JOIN loans\n4. *Change and backup.* Gus brings back a drill, and Ivo takes the same one. Put the four steps of the transaction on “Step 1” to “Step 4”. Then put the one card that is a real backup on “Backup”.",
+  "goal": "The tool library Hill Street is made up. Do parts 1 to 4 in order.\n\n1. *Tables.* Six small models stand for columns. Bring each one to the table where it belongs. The counter with a person behind it stands for the table members, the tool wall for the table tools, and the logbook for the table loans. Each fact should have one place. The loans hold the keys of the other two.\n2. *Rules.* There are members 1 to 5 and tools 10 to 14. Loans 1 to 9 exist. In a new loan, the member and the tool may not be empty. Bring each of the four new rows to the open gate “Takes it” or to the shut gate “Refuses it”.\n3. *Questions.* The loans: 1 Eli, drill, back. 2 Fay, tent, back. 3 Eli, jack, out. 4 Gus, drill, out. 5 Fay, drill, back. 6 Eli, tent, back. 7 Eli, ladder, out. 8 Gus, drill, back. 9 Eli, saw, back. Hana and Ivo are members, too, but have no loan. Set each line to what the query gives:\n   - Open loans: the rows of `SELECT * FROM loans WHERE day_back IS NULL`\n   - Drill loans: the rows of loans JOIN tools, WHERE the name is drill\n   - Highest count: the largest number in `SELECT member_id, COUNT(*) FROM loans GROUP BY member_id`\n   - Busy members: the rows of the same query with `HAVING COUNT(*) >= 3`\n   - Left join: the rows of members LEFT JOIN loans\n4. *Change and backup.* Gus brings back a drill, and Ivo takes the same one. Put the four steps of the transaction on the stairs “Step 1” to “Step 4”, from low to high. Then put the one copy that is a real backup in the safe “Backup”.",
   "materials": [
     {
       "id": "q-open",
@@ -76,93 +76,105 @@
     },
     {
       "id": "members",
-      "name": "Chart “Table members”",
-      "equipment": "chart",
+      "name": "Counter “Table members”",
+      "equipment": "place-counter",
       "only": true
     },
     {
       "id": "tools",
-      "name": "Chart “Table tools”",
-      "equipment": "chart",
+      "name": "Tool wall “Table tools”",
+      "equipment": "place-tool-wall",
       "only": true
     },
     {
       "id": "loans",
-      "name": "Chart “Table loans”",
-      "equipment": "chart",
+      "name": "Logbook “Table loans”",
+      "equipment": "place-logbook",
       "only": true
     },
     {
       "id": "takes",
-      "name": "Chart “Takes it”",
-      "equipment": "chart",
+      "name": "Open gate “Takes it”",
+      "equipment": "place-open-gate",
       "only": true
     },
     {
       "id": "refuses",
-      "name": "Chart “Refuses it”",
-      "equipment": "chart",
+      "name": "Shut gate “Refuses it”",
+      "equipment": "place-shut-gate",
       "only": true
     },
     {
       "id": "one",
-      "name": "Chart “Step 1”",
-      "equipment": "chart",
-      "only": true
+      "name": "Stair “Step 1”",
+      "equipment": "scene-stair",
+      "only": true,
+      "values": {
+        "step": 1
+      }
     },
     {
       "id": "two",
-      "name": "Chart “Step 2”",
-      "equipment": "chart",
-      "only": true
+      "name": "Stair “Step 2”",
+      "equipment": "scene-stair",
+      "only": true,
+      "values": {
+        "step": 2
+      }
     },
     {
       "id": "three",
-      "name": "Chart “Step 3”",
-      "equipment": "chart",
-      "only": true
+      "name": "Stair “Step 3”",
+      "equipment": "scene-stair",
+      "only": true,
+      "values": {
+        "step": 3
+      }
     },
     {
       "id": "four",
-      "name": "Chart “Step 4”",
-      "equipment": "chart",
-      "only": true
+      "name": "Stair “Step 4”",
+      "equipment": "scene-stair",
+      "only": true,
+      "values": {
+        "step": 4
+      }
     },
     {
       "id": "backup",
-      "name": "Chart “Backup”",
-      "equipment": "chart",
+      "name": "Safe “Backup”",
+      "equipment": "place-safe",
       "only": true
     },
     {
       "id": "c-phone",
-      "name": "Card “phone number”",
-      "equipment": "card"
+      "name": "Column “phone number”",
+      "equipment": "thing-phone"
     },
     {
       "id": "c-street",
-      "name": "Card “street”",
-      "equipment": "card"
+      "name": "Column “street”",
+      "equipment": "thing-street-sign"
     },
     {
       "id": "c-kind",
-      "name": "Card “kind of tool”",
-      "equipment": "card"
+      "name": "Column “kind of tool”",
+      "equipment": "thing-hammer"
     },
     {
       "id": "c-price",
-      "name": "Card “what the tool cost”",
-      "equipment": "card"
+      "name": "Column “what the tool cost”",
+      "equipment": "thing-price-tag"
     },
     {
       "id": "c-back",
-      "name": "Card “day it came back”",
-      "equipment": "card"
+      "name": "Column “day it came back”",
+      "equipment": "thing-calendar"
     },
     {
       "id": "c-who",
-      "name": "Card “key of the member who has it”",
-      "equipment": "card"
+      "name": "Column “key of the member who has it”",
+      "equipment": "thing-key"
     },
     {
       "id": "r-good",
@@ -206,18 +218,18 @@
     },
     {
       "id": "b-twin",
-      "name": "Card “A second server that copies each change at once”",
-      "equipment": "card"
+      "name": "Copy “A second server that copies each change at once”",
+      "equipment": "thing-server"
     },
     {
       "id": "b-same",
-      "name": "Card “A copy on the same disk”",
-      "equipment": "card"
+      "name": "Copy “A copy on the same disk”",
+      "equipment": "thing-disk"
     },
     {
       "id": "b-away",
-      "name": "Card “A nightly copy in another building, restored each month as a test”",
-      "equipment": "card"
+      "name": "Copy “A nightly copy in another building, restored each month as a test”",
+      "equipment": "thing-building"
     }
   ],
   "stages": [
@@ -319,7 +331,7 @@
       "steps": [
         {
           "id": "r1",
-          "instruction": "There are members 1 to 5 and tools 10 to 14. Loans 1 to 9 exist. Someone enters loan 10 for member 5 and tool 14. Put the card on “Takes it” or “Refuses it”.",
+          "instruction": "There are members 1 to 5 and tools 10 to 14. Loans 1 to 9 exist. Someone enters loan 10 for member 5 and tool 14. Bring the card to the open gate “Takes it” or to the shut gate “Refuses it”.",
           "action": "place",
           "target": "r-good",
           "to": "takes",
@@ -333,7 +345,7 @@
         },
         {
           "id": "r2",
-          "instruction": "There are only members 1 to 5. Someone enters loan 11 for member 9. Put the card on the right chart.",
+          "instruction": "There are only members 1 to 5. Someone enters loan 11 for member 9. Bring the card to the right gate.",
           "action": "place",
           "target": "r-nine",
           "to": "refuses",
@@ -347,7 +359,7 @@
         },
         {
           "id": "r3",
-          "instruction": "The tool may not be empty. Someone enters loan 12 without a tool. Put the card on the right chart.",
+          "instruction": "The tool may not be empty. Someone enters loan 12 without a tool. Bring the card to the right gate.",
           "action": "place",
           "target": "r-empty",
           "to": "refuses",
@@ -361,7 +373,7 @@
         },
         {
           "id": "r4",
-          "instruction": "Loans 1 to 9 exist. Someone enters one more loan 7. Put the card on the right chart.",
+          "instruction": "Loans 1 to 9 exist. Someone enters one more loan 7. Bring the card to the right gate.",
           "action": "place",
           "target": "r-twice",
           "to": "refuses",
@@ -515,7 +527,7 @@
         },
         {
           "id": "b1",
-          "instruction": "Which card is a real backup? Put it on “Backup”.",
+          "instruction": "Which copy is a real backup? Put it in the safe.",
           "action": "place",
           "target": "b-away",
           "to": "backup",

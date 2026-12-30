@@ -462,6 +462,7 @@ const MORE: { has: (equipment?: string) => boolean; load: () => Promise<Build>; 
   { has: isTown, load: async () => (await import('./town-models')).buildTown },
   { has: isPropOf('work'), load: async () => (await import('./props-work')).default },
   { has: isPropOf('nature'), load: async () => (await import('./props-nature')).default },
+  { has: isPropOf('desk'), load: async () => (await import('./props-desk')).default },
   { has: isPropOf('town'), load: async () => (await import('./props-town')).default },
   { has: isPropOf('build'), load: async () => (await import('./props-build')).default },
   { has: isPropOf('civic'), load: async () => (await import('./props-civic')).default },

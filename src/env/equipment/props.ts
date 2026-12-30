@@ -72,6 +72,7 @@ export const PROPS = {
       'spruce',
       'hemlock',
       'sailboat',
+      'fish',
     ],
     places: [
       'ice-cave',
@@ -86,11 +87,77 @@ export const PROPS = {
       'valley',
       'dock',
       'buoy',
+      'lighthouse',
+      'reef',
+      'pail',
     ],
   },
   town: {
-    things: ['swing', 'pond', 'garden'],
-    places: ['playground', 'meadow', 'fence', 'field', 'open-gate', 'shut-gate', 'notice'],
+    things: [
+      'swing',
+      'pond',
+      'garden',
+      'bus',
+      'street-sign',
+      'building',
+      'rider',
+      'hands',
+      'paper-birds',
+      'speaker',
+      'picture',
+    ],
+    places: [
+      'playground',
+      'meadow',
+      'fence',
+      'field',
+      'open-gate',
+      'shut-gate',
+      'notice',
+      'measure',
+      'armchair',
+      'round-table',
+      'easel',
+      'wall',
+      'telephone',
+      'tool-wall',
+      'plaza',
+      'beds',
+      'bus-stop',
+      'press',
+    ],
+  },
+  desk: {
+    things: [
+      'phone',
+      'price-tag',
+      'calendar',
+      'key',
+      'hammer',
+      'server',
+      'disk',
+      'clipboard',
+      'id-card',
+      'coins',
+      'portrait',
+      'clip',
+    ],
+    places: [
+      'desk',
+      'trash',
+      'cabinet',
+      'magnifier',
+      'logbook',
+      'safe',
+      'shredder',
+      'sieve',
+      'mail-tray',
+      'review-desk',
+      'start',
+      'loop',
+      'finish',
+      'podium',
+    ],
   },
   build: {
     things: [
@@ -216,7 +283,10 @@ export const isProp = (equipment = ''): boolean => ALL.includes(equipment)
 export const ON_PLACE = 6
 
 /** Things lie on these. At the others. */
-const FLAT = 'shelf go cart basket crate burnt dock meadow field notice form folder'.split(' ')
+const FLAT =
+  'shelf go cart basket crate burnt dock meadow field notice easel wall tool-wall plaza desk round-table logbook podium mail-tray form folder'.split(
+    ' ',
+  )
 const whereIn = (id: string) => (FLAT.includes(id.slice('place-'.length)) ? undefined : 'at')
 export const PROP_THINGS: readonly string[] = ALL.filter(isPropThing)
 const BROUGHT = ['card', 'word-card', 'letter', ...PROP_THINGS]

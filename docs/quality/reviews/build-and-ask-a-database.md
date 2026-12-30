@@ -1,8 +1,8 @@
 # Review of Databases: build one and ask it
 
 - Verdict: passed
-- Fingerprint: 0b6f4d47320b67d7
-- Reviewed: 2026-12-29
+- Fingerprint: 317654d966fa4afe
+- Reviewed: 2026-12-30
 - Reviewer: [Reviewer for field and industry courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -32,4 +32,4 @@ Nothing had to be fixed before release. One point that can wait is in the [comme
 
 ## Later changes
 
-None.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `build-a-tool-library`, small things that stand for columns go to a counter, a tool wall and a logbook, and cards go to gates, stairs and a safe. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
