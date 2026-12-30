@@ -1,6 +1,6 @@
 {
   "course": "below-zero",
-  "fingerprint": "1ce7d3f999479061",
+  "fingerprint": "1a9c232b8a024080",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -31,11 +31,15 @@
       "evidence": [
         {
           "place": "labs/ice-station",
-          "note": "The picture of the thermometers does not fit their numbers: the red column is equally high for −12 3/4 °C and for 3 °C. The plates and the words in flat view are right."
+          "note": "Fixed: the red column of each thermometer now follows its number, from lowest at −12 3/4 °C to highest at 3 °C, and the mixed numbers stay on one line of the plate."
         },
         {
           "place": "labs/ice-station#find-coldest",
-          "note": "The two new places and the five thermometers were played with all wrong pairs at two levels. None passed, and the feedback is true: −12 3/4 is coldest, and −2 1/2 is closest to 0."
+          "note": "The five thermometers were played again with all wrong pairs at two levels, also late. None passed, and the feedback is true: −12 3/4 is coldest, and −2 1/2 is closest to 0."
+        },
+        {
+          "place": "labs/ice-station#distance",
+          "note": "The goal now asks for Check after the noon temperature, but not after the distance, the drill and the cut, which use the same number line. Without it, a right 6 is lost, and the lab later explains the distance again."
         },
         {
           "place": "labs/ice-station#b-across",
@@ -54,7 +58,7 @@
           "note": "The changed answer is right: for adding and subtracting, two minuses give a plus only when a negative number is subtracted. It says that the sentence comes back in a later lesson, where it is explained for times and divided by."
         }
       ],
-      "improve": "Let the red column follow the number on the plate, or show a thermometer without a column."
+      "improve": "Say once above the tasks: press Check after each answer on the number line."
     },
     {
       "question": "S2",
@@ -216,10 +220,10 @@
         },
         {
           "place": "labs/ice-station#find-coldest",
-          "note": "Played again, guided and independent: the thermometer of Monday is refused at the ice cave, and one that is taken away later opens its step again at the end. The thermometers show their number only on the plate, so nothing gives the answer away, and it is still the comparison of five written numbers."
+          "note": "Played at guided and independent: Monday is refused at the cave, and Friday and Wednesday at the hut. The columns now stand as high as the plates say, but −12.5 and −12 3/4, or −2 1/2 and −2.9, look almost the same. So the learner still has to compare the written numbers, as on paper."
         }
       ],
-      "improve": "Start the marker at the morning temperature, and let the learner lay pieces along the ice."
+      "improve": "Start the marker at the morning temperature, and let the learner lay pieces along the ice. Say in the goal to press Check after each answer on the number line."
     },
     {
       "question": "T5",
@@ -791,23 +795,16 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "labs/ice-station",
-      "what": "All five thermometers show the same height of the red column, although they stand for −12.5, −12 3/4, 3, −2 1/2 and −2.9 °C.",
-      "evidence": "src/env/equipment/props-nature.ts draws thing-thermometer with one fixed column and no scale. In a task about comparing temperatures, the picture says that all days were equally warm. Owner: Environments.",
+      "place": "labs/ice-station#distance",
+      "what": "At the level independent, right answers for tasks 3 and 4 are lost when the learner follows the goal, because it asks for Check only in task 1.",
+      "evidence": "Played in code with Check only where the goal names it: 6, −12 and 7 set one after the other on the number line. The lab stands at 8 of 11 steps, and the next press gives “A and B are on different sides of the x-axis. A distance is never negative”, although 6 was right. With a check after each answer it passes.",
       "serious": "can wait"
     },
     {
-      "role": "subject",
-      "place": "labs/ice-station#find-coldest",
-      "what": "The plates break the mixed numbers in the middle.",
-      "evidence": "In the picture of the lab (public/lab-pictures/below-zero/ice-station.webp) Tuesday reads “−12” on one line and “3/4 °C” on the next, and Thursday “−2” and “1/2 °C”. These are the two right answers. A space that does not break, as on the markers of the world map, keeps the number together.",
-      "serious": "can wait"
-    },
-    {
-      "role": "standards",
-      "place": "labs/ice-station#find-coldest",
-      "what": "All five thermometers look the same, so their red columns do not fit the different temperatures on their labels.",
-      "evidence": "The model thing-thermometer in src/env/equipment/props-nature.ts always draws the same red column, for −12 3/4 °C as for 3 °C. The numbers on the plates are right and the task can be solved, but a learner who looks at the column sees a warm day and the coldest day at one height.",
+      "role": "teacher",
+      "place": "labs/ice-station#distance",
+      "what": "At the level independent, right answers on the shared number line are lost when the learner does not press Check after each one. The goal says to press it only for the temperature at noon.",
+      "evidence": "Played: 6, −12 and 7 were set one after the other for tasks 3, 4 and 5. The lab stayed at the distance. Check then said that a distance is never negative, although the marker stood at 7 and the 6 had been right, and counted a wrong try.",
       "serious": "can wait"
     }
   ],
@@ -821,5 +818,5 @@
       "ended": "The subject expert worked it out again, got −3 and −6, and changed S1 from 3 to 1. The mistake now stops a release."
     }
   ],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448"]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1453"]
 }
