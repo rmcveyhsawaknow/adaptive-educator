@@ -1,7 +1,7 @@
 # Review of Reading for meaning
 
 - Verdict: passed
-- Fingerprint: 7e0e994fb56097c1
+- Fingerprint: 95b087d12f845cfc
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -41,3 +41,4 @@
 - 2026-12-29, [#993](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/993), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd): the lab reports every wrong card ([#984](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/984)), and options were rewritten so that their length gives nothing away. The lab was played with wrong cards at all three levels of help, and the lab, the lessons and the check in 3D and flat.
 - 2026-12-29, [#962](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/962), rechecked by the Quality team, not the author: the text stands in the goal of the lab on evidence, and one hint points to it. The lab was played in 3D and flat, and its pictures were looked at. Nothing else changed.
 - 2026-12-30, [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371), rechecked by the Quality team, not the author. Three test questions, one hint of the lab and one headline question have clearer words. The changed lesson, the lab and the test were played again in 3D and in flat view.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `evidence-chart`, cards go to scenes such as an otter, a ship and a kelp forest. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

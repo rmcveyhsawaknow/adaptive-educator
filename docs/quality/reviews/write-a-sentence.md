@@ -1,8 +1,8 @@
 # Review of Write a sentence
 
 - Verdict: passed
-- Fingerprint: 0a1d944092d7cab4
-- Reviewed: 2026-12-29
+- Fingerprint: 496105536c3cd730
+- Reviewed: 2026-12-30
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -39,3 +39,4 @@ The [first review](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/2
 
 - 2026-12-29: changed in [#899](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/899) after the state evaluation ([#884](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/884)): end marks in two questions, "because", "is" and "are", and the caption of the frog. The changed lessons and the test were played again, by keyboard in flat view and in 3D. Facts, answers and pictures of the changed parts were checked again.
 - 2026-12-29: changed in [#934](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/934). The test now has a floor for each skill, so nobody passes with every question on one skill wrong. Every question counts for exactly one skill, and one right answer reaches each floor. The test was played with none, one and all questions of one skill right, in flat view on a phone screen. The result and the titles fit each time.
+- 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `build-a-sentence`, word blocks go into a printing press, which prints the sentence when it is right. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and at the size of a phone, and the pictures were looked at.
