@@ -346,7 +346,7 @@ export const ON_PLACE = 6
 
 /** Things lie on these. At the others. */
 const FLAT =
-  'shelf go cart basket crate burnt dock meadow field notice easel wall tool-wall plaza desk round-table logbook podium mail-tray stair slope belt even-steps growing-steps form folder'.split(
+  'shelf go cart basket crate burnt dock meadow field notice easel wall tool-wall plaza desk round-table logbook podium mail-tray stair slope belt even-steps growing-steps forest-road form folder'.split(
     ' ',
   )
 const whereIn = (id: string) => (FLAT.includes(id.slice('place-'.length)) ? undefined : 'at')
