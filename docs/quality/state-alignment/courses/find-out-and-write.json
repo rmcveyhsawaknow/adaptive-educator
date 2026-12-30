@@ -1,34 +1,38 @@
 {
   "course": "find-out-and-write",
-  "fingerprint": "33ab0c875722bddb",
+  "fingerprint": "44cd143f994a2ba3",
   "guide": "2026-12-28",
   "reviewers": [
     {
       "role": "subject",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "role": "teacher",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "role": "standards",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "role": "tests",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     }
   ],
   "ratings": [
     {
       "question": "S1",
-      "rating": 3,
+      "rating": 1,
       "evidence": [
+        {
+          "place": "labs/a-report-about-hail#lay-report",
+          "note": "The lab is wrong: the press prints the finished report as “First strong wind carries …” and “In the end it is too heavy …”, without the commas that the lesson on commas asks for. This wrong model sets 1."
+        },
         {
           "place": "lessons/take-notes#text-two",
           "note": "Both sea texts fit what is known: about 35 pounds of salt in 1,000 of seawater, and a layer of over 500 feet on land, near the height of 40 floors. The source pages could not be opened here (network settings), so the facts were compared with general knowledge only."
@@ -43,10 +47,10 @@
         },
         {
           "place": "labs/a-report-about-hail",
-          "note": "Played at all three levels. The right moves pass. A wrong card left on a chart never passed, and the two racks accept only the right order. A later step done too early is refused with the step that comes first."
+          "note": "Played with the new things at all three levels. The right moves pass, no wrong card or order does, and the steps, hints and names fit. The piece of hail with layers is right, too."
         }
       ],
-      "improve": "Nothing has to be corrected. Have a person open the source pages once more."
+      "improve": "Let the press print “First,” and “In the end,” with their commas, for example by putting the comma on the block. Have a person open the source pages once more."
     },
     {
       "question": "S2",
@@ -184,15 +188,19 @@
       "evidence": [
         {
           "place": "labs/a-report-about-hail#lay-report",
-          "note": "Played in code: building the report as a row and moving cards until question, first, then and end fit is real ordering work. A wrong row or a wrong card left on a chart keeps the lab open, and any order of work can finish."
+          "note": "Played again in the press: building the report as a row and moving blocks until question, first, then and end fit is real ordering work. A wrong row or a wrong note left at the piece of hail keeps the lab open. The words at the start of each block give the order away, as the goal says."
         },
         {
           "place": "labs/a-report-about-hail#lay-sentence",
-          "note": "Laying the comma as a card of its own makes the mark visible, which a choice question does not."
+          "note": "Laying the comma as a block of its own makes the mark visible, which a choice question does not. The press then prints the whole sentence. A comma after Omar and a missing end mark are refused."
         },
         {
           "place": "labs/a-report-about-hail#put-source",
-          "note": "Picking one of three source cards is a choice question on a table. The learner writes no note and no sentence."
+          "note": "Picking one of three source cards and bringing it to a bookshelf is a choice question on a table. The learner writes no note and no sentence."
+        },
+        {
+          "place": "labs/a-report-about-hail#lay-report",
+          "note": "The press prints the right report without the commas after “First” and “In the end”. The order that the learner made is right and accepted, so the rating stays, but the printed page is a poor model."
         }
       ],
       "improve": "Let the learner sort all notes under two headings, or choose the linking word cards for the report themselves."
@@ -311,6 +319,10 @@
         {
           "place": "assessments/find-out-check",
           "note": "No question asks for a reason in own words, while three of the states score written answers."
+        },
+        {
+          "place": "labs/a-report-about-hail#lay-sentence",
+          "note": "In the lab learners put a report and a sentence with its comma in order, block by block. That is close to dragging questions, but nothing is typed there either."
         }
       ],
       "improve": "Add typed answers for single words and marks, and a paragraph that learners check against a short list. Use several right answers in a lesson, too."
@@ -1001,6 +1013,13 @@
   ],
   "mistakes": [
     {
+      "role": "subject",
+      "place": "labs/a-report-about-hail#lay-report",
+      "what": "The new press prints the right report with two commas missing.",
+      "evidence": "The function printedWords in src/env/equipment/row-models.ts was run on the four blocks. It gives “First strong wind carries raindrops up, and they freeze.” and “In the end it is too heavy for the wind, and it falls.” The step “start” in lessons/where-commas-go says to put a comma after words that lead into a sentence, and lessons/spell-and-repair writes the same sentence as “First, strong wind …”. The learner sees this print as the reward for a right answer, in a lab that practices commas.",
+      "serious": "fix first"
+    },
+    {
       "role": "teacher",
       "place": "lessons/where-commas-go#try-comma",
       "what": "Most of the comma uses that the check tests are never practiced with an answer by every learner.",
@@ -1015,6 +1034,20 @@
       "serious": "can wait"
     },
     {
+      "role": "teacher",
+      "place": "labs/a-report-about-hail#lay-report",
+      "what": "In flat view the report blocks are called cards.",
+      "evidence": "The goal, the step and the feedback speak of “four blocks” that begin with “Report”. The list and the description say: card “Report ‘Then …’: more drops …”, because src/env/equipment/names.ts puts “card” before a name of this form. The notes and sources are the real cards. The word “Report” still leads to the right ones.",
+      "serious": "fix first"
+    },
+    {
+      "role": "teacher",
+      "place": "labs/a-report-about-hail#lay-report",
+      "what": "The press prints the finished report with two commas missing that the course teaches.",
+      "evidence": "printedWords gives “First strong wind carries raindrops up” and “In the end it is too heavy for the wind”. The lesson where-commas-go teaches a comma after a beginning, spell-and-repair writes “First, strong wind”, and the lab itself practices commas. The learner did nothing wrong, but sees this as the right result.",
+      "serious": "fix first"
+    },
+    {
       "role": "standards",
       "place": "lessons/fast-and-slow",
       "what": "The lesson names W.4.3 and W.5.3, but how a story introduces its situation and teller is missing.",
@@ -1022,6 +1055,12 @@
       "serious": "can wait"
     }
   ],
-  "disagreements": [],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226"]
+  "disagreements": [
+    {
+      "about": "labs/a-report-about-hail#lay-report, second evaluation of the rebuilt labs: how serious are two missing commas in the printed report?",
+      "views": ["subject: they have to be fixed first", "teacher: did not find them"],
+      "ended": "The teacher looked again and agreed: fix first. T4 stays 2, because the learner is not refused."
+    }
+  ],
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448"]
 }
