@@ -1,8 +1,8 @@
 # Review of Sinks, toilets and water heaters
 
 - Verdict: passed
-- Fingerprint: e2e6c029c88a258a
-- Reviewed: 2026-12-29
+- Fingerprint: 7f5ef0050b252393
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1115#issuecomment-8198892936
 
@@ -23,6 +23,8 @@
 ## Found and fixed
 
 One lesson held tables, which the app shows as raw text with bars. The author turned them into lists with the same numbers, the owner signed off the new wording, and the changed steps [were played again](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1115#issuecomment-8198924139). The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1115#issuecomment-8196352635).
+
+The state evaluation ([#1360](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1360)) found more, and the author corrected it in [#1363](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1363). A new pipe could go without primer, and the last joint without a look. The lab was played again. No safety sentence changed, so the sign-off still covers the course. The verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1115#issuecomment-8215932649).
 
 ## Not checked
 
