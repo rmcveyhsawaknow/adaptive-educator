@@ -1,7 +1,7 @@
 # Review of Pipes and water systems
 
 - Verdict: passed
-- Fingerprint: 3ac14bd3239ea55b
+- Fingerprint: f6692c26e6d121f6
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/713#issuecomment-8193455794
@@ -28,9 +28,9 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No plumber has read the course.
-- `content:lint` says that a learner can pass with no right answer about pressure in buildings or backflow. It can wait.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 
 ## Later changes
 
 - 2026-12-29: points of [#1221](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1221) were fixed. In the lab `a-line-for-the-preventer`, the line has to stay joined, and the test counts only with the valve open and the lengths of the job card. In the task `check-line-task`, both smooth edges, the pressure test, the closed valve and glasses for smoothing now decide whether the test is passed. The goal says so. The room keeps the cutter from bare eyes. Played as well: the other pipe first, both cuts before the smoothing, the joints before the depth, and the drain first. None costs anything. A pipe that was never cut is noticed, and the words about it are true. A rounded answer is right in `check-fall`. The check has a floor for each of its three skills. The task was played in order, without each of its steps, and with each pair of neighboring steps swapped. The right way costs nothing. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. Safety content changed, so the owner has to sign it.
+- 2026-12-29: points of [#1294](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1294) were fixed. In the lab `a-line-for-the-preventer`, the pressure test counts only until a pipe or the coupling is changed. Played after the test: the coupling off and on, the coupling left off, a pipe pushed in less and right again, and a pipe cut to 12 inches. Each asks for a new test, and the lab ends after it, but not with the short pipe. There, the lab first asks to measure again, and names the wrong length only then. This can wait. In the task `check-line-task`, the drain has to be right at the end. The part on keeping water clean now has a floor of 0.4, so the small task alone does not reach it. The task and one question do. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code at the level independent, not again in a browser. The cited pages were not opened again. No safety sentence, hazard or critical step has changed, so the sign-off of the owner still holds.

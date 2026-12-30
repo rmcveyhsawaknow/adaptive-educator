@@ -10,7 +10,7 @@
       "id": "poles",
       "title": "Poles, cables and transformers",
       "domains": ["practical.line-work.poles-and-cables"],
-      "floor": 0.3
+      "floor": 0.4
     },
     {
       "id": "switching",
@@ -1040,6 +1040,14 @@
             "before": "t-open-breaker"
           },
           "sources": ["cfr-960"]
+        },
+        {
+          "id": "detector-not-tried",
+          "name": "Trusting a detector that you did not try",
+          "severity": "caution",
+          "teaching": "A broken detector stays dark at a live line, too. Here, only the live line can show that it works. So try it before you open the breaker.",
+          "rule": { "type": "require-before", "step": "t-live", "before": "t-open-breaker", "exact": true },
+          "sources": ["cfr-333"]
         },
         {
           "id": "people-first",
