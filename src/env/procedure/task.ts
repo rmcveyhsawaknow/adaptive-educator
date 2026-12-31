@@ -313,6 +313,12 @@ export class TaskSession {
     const left = this.#steps.filter(({ id }) => !this.#passed.has(id))
     const press = this.#presses.follow(this.#world, this.#checks, left, outcome)
     if (press) this.#serve(deed.target, press)
+    // Someone who sets the work before a failed step anew is going to try that step again.
+    const placed = matching.map((step) => this.#steps.indexOf(step))
+    if (matching.some(isSetting))
+      for (const id of this.#failed.keys())
+        if (placed.every((at) => at < this.#steps.findIndex((step) => step.id === id)))
+          this.#failed.delete(id)
     const settings = matching.filter(isSetting)
     const others = matching.filter((step) => !isSetting(step))
     if (settings.length) this.#setting = { steps: settings, unit: deed.target, property: deed.property }

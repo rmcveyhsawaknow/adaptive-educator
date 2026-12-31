@@ -794,6 +794,22 @@ describe('the review of a task tells the true reason', () => {
     expect(reason).toMatch(expected)
   })
 
+  it('for a repaired switch that was tested with the breaker off', async () => {
+    const reason = await why(
+      'wire-a-light',
+      'wire-to-plan',
+      ({ steps, attempt, act }) => {
+        for (const { id } of steps) {
+          if (id === 'choose-wire') act('switch', 'set', 'wire', 'neutral')
+          else attempt(id)
+        }
+        for (const id of ['lock-off', 'prove-dead', 'choose-wire', 'tighten', 'leave-dead']) attempt(id)
+      },
+      'holder-dead',
+    )
+    expect(reason).toMatch(/^The breaker is off, so 0 volts says nothing/)
+  })
+
   it('with the danger that the learner read about', async () => {
     let name = ''
     const reason = await why(
