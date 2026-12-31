@@ -9,7 +9,7 @@
   },
   "skills": ["social-studies.inquiry.choose-sources", "social-studies.inquiry.big-and-small"],
   "modalities": ["read", "interact"],
-  "minutes": 15,
+  "minutes": 17,
   "steps": [
     {
       "id": "sides",
@@ -179,6 +179,42 @@
       }
     },
     {
+      "id": "try-ask-sources",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "ask-three-sources",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.choose-sources"],
+        "prompt": "Three sources tell of a fire in a made-up village on May 4, 1888. The diary of a teacher: “It began in the bakery.” A letter by the baker: “It began next door.” A newspaper from May 6: “It began in the bakery, a teacher tells us.” Which question asks **how these sources belong together**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Did the newspaper hear it from the same teacher?"
+          },
+          {
+            "id": "b",
+            "text": "What did the baker sell in the shop on that day?",
+            "feedback": "This asks about the baker only. It does not help you to compare the three."
+          },
+          {
+            "id": "c",
+            "text": "How many villages had a newspaper in 1888?",
+            "feedback": "This leaves the three sources and asks about other villages."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "A good question here names more than one of the sources.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If the newspaper got it from the teacher, the two count as one voice. You could also ask: why does the baker tell it in another way?",
+        "difficulty": 0.1
+      }
+    },
+    {
       "id": "try-two-evidence",
       "type": "check",
       "title": "Your turn",
@@ -266,6 +302,56 @@
         ],
         "explanation": "Good questions ask what the people did, what stood in their way, and what it cost them.",
         "difficulty": 0
+      }
+    },
+    {
+      "id": "keep-going",
+      "type": "text",
+      "title": "Some people keep things going",
+      "body": "Not all people who matter in history changed something. Some **kept** something going for a long time. Take a made-up island. For 150 years, its people have built the same kind of boat and sung the same songs.\n\nYou can ask about them, too. Who taught it to the children? What made it hard to go on? Who wanted to stop, and why? What stayed the same, and what did they change a little?"
+    },
+    {
+      "id": "try-keep-question",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "good-keep-questions",
+        "type": "multi",
+        "skills": ["social-studies.inquiry.big-and-small"],
+        "prompt": "In a made-up village, the Tamm family and their neighbors have held a market each spring since 1820, even in years of war. Which questions help you to understand **how these people kept it going**? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Who took over when the old ones could not do it any more?"
+          },
+          {
+            "id": "b",
+            "text": "What does a ticket to the city cost today?",
+            "feedback": "This has nothing to do with the market or its people."
+          },
+          {
+            "id": "c",
+            "text": "What did they do in the years of war to hold the market?"
+          },
+          {
+            "id": "d",
+            "text": "Why was the market so important to them?"
+          },
+          {
+            "id": "e",
+            "text": "Which is the largest market in the world?",
+            "feedback": "This asks about another market."
+          }
+        ],
+        "answers": ["a", "c", "d"],
+        "hints": [
+          {
+            "text": "Ask about the people of this village and what they did over the years.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Good questions ask who carried it on, what stood in the way, and why people cared.",
+        "difficulty": 0.1
       }
     },
     {
