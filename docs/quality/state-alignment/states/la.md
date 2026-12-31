@@ -6,12 +6,12 @@ Department of education: [Louisiana Department of Education](https://doe.louisia
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 192 published courses. "With all courses" counts the 192 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today           | With all courses |
 | -------------- | ------------------ | --------------- | ---------------- |
-| Math           | K-2                | 25 + 60 of 87   | 25 + 60 of 87    |
-| Math           | 3-5                | 6 + 33 of 129   | 6 + 33 of 129    |
+| Math           | K-2                | 21 + 55 of 87   | 21 + 55 of 87    |
+| Math           | 3-5                | 87 + 41 of 129  | 87 + 41 of 129   |
 | Math           | 6-8                | 76 + 50 of 126  | 76 + 50 of 126   |
 | Math           | 9-12               | 54 + 92 of 159  | 54 + 92 of 159   |
 | English        | K-2                | 46 + 90 of 225  | 46 + 90 of 225   |
@@ -23,7 +23,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 3-5                | 25 + 19 of 44   | 25 + 19 of 44    |
 | Science        | 6-8                | 26 + 32 of 58   | 26 + 32 of 58    |
 | Science        | 9-12               | 29 + 37 of 73   | 29 + 37 of 73    |
-| Social studies | K-2                | 11 + 53 of 85   | 11 + 53 of 85    |
+| Social studies | K-2                | 11 + 54 of 85   | 11 + 54 of 85    |
 | Social studies | 3-5                | 4 + 28 of 64    | 4 + 28 of 64     |
 | Social studies | 6-8                | 3 + 32 of 46    | 3 + 32 of 46     |
 | Social studies | 9-12               | 3 + 59 of 73    | 3 + 59 of 73     |
