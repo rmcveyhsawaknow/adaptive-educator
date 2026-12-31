@@ -159,6 +159,33 @@ export function evaluatedCourses(all = false, changed = false): Evaluated[] {
     }))
 }
 
+/**
+ * Published courses without a current evaluation, with the standards that they name. A course names a standard only
+ * when it teaches and tests all of it, so its evaluation may well count them. Courses for college and careers are left
+ * out, because nobody compares them with the standards of a state, except those that somebody has evaluated before.
+ */
+export function namedByCourses(): Evaluated[] {
+  const current = new Set(evaluatedCourses().map(({ course }) => course))
+  const folder = join(ROOT, 'content/courses')
+  return readdirSync(folder)
+    .filter((id) => !current.has(id) && existsSync(join(folder, id, 'course.json')))
+    .map((id) => json(join(folder, id, 'course.json')))
+    .filter(
+      ({ id, status, gradeBand }) =>
+        status === 'published' &&
+        (gradeBand !== 'college-career' || existsSync(join(FOLDER, 'courses', `${id}.json`))),
+    )
+    .map(({ id, standards }) => ({
+      course: id,
+      date: '',
+      coverage: (standards as { framework: string; code: string }[]).map(({ framework, code }) => ({
+        framework,
+        code,
+        coverage: 'full' as const,
+      })),
+    }))
+}
+
 export const readLinks = (): ReadLinks[] =>
   readdirSync(join(FOLDER, 'read'))
     .filter((file) => /^(k-2|3-5|6-8|9-12|trades)\.json$/.test(file))

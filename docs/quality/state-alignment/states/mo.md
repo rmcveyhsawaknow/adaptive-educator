@@ -6,13 +6,13 @@ Department of education: [Missouri Department of Elementary and Secondary Educat
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 22 + 66 of 96   | 22 + 66 of 96    |
-| Math           | 3-5    | 51 + 82 of 136  | 51 + 82 of 136   |
-| Math           | 6-8    | 97 + 91 of 193  | 97 + 91 of 193   |
+| Math           | 3-5    | 7 + 40 of 136   | 7 + 40 of 136    |
+| Math           | 6-8    | 96 + 91 of 193  | 96 + 91 of 193   |
 | Math           | 9-12   | 41 + 93 of 142  | 41 + 93 of 142   |
 | English        | K-2    | 50 + 199 of 404 | 50 + 199 of 404  |
 | English        | 3-5    | 52 + 288 of 430 | 52 + 288 of 430  |
@@ -22,8 +22,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 3-5    | 23 + 25 of 51   | 23 + 25 of 51    |
 | Science        | 6-8    | 26 + 28 of 54   | 26 + 28 of 54    |
 | Science        | 9-12   | 32 + 37 of 71   | 32 + 37 of 71    |
-| Social studies | K-2    | 12 + 45 of 98   | 12 + 45 of 98    |
-| Social studies | 3-5    | 4 + 81 of 158   | 4 + 81 of 158    |
+| Social studies | K-2    | 12 + 44 of 98   | 12 + 44 of 98    |
+| Social studies | 3-5    | 3 + 80 of 158   | 3 + 80 of 158    |
 | Social studies | 6-8    | 10 + 67 of 176  | 10 + 67 of 176   |
 | Social studies | 9-12   | 5 + 61 of 213   | 5 + 61 of 213    |
 

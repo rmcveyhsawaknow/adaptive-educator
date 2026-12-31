@@ -6,13 +6,13 @@ Department of education: [Florida Department of Education](https://www.fldoe.org
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today           | With all courses |
 | -------------- | ------------------ | --------------- | ---------------- |
-| Math           | K-2                | 13 + 60 of 75   | 13 + 60 of 75    |
-| Math           | 3-5                | 27 + 76 of 109  | 27 + 76 of 109   |
-| Math           | 6-8                | 49 + 59 of 114  | 49 + 59 of 114   |
+| Math           | K-2                | 12 + 58 of 75   | 12 + 58 of 75    |
+| Math           | 3-5                | 2 + 33 of 109   | 2 + 33 of 109    |
+| Math           | 6-8                | 48 + 60 of 114  | 48 + 60 of 114   |
 | Math           | 9-12               | 25 + 166 of 337 | 25 + 166 of 337  |
 | English        | K-2                | 4 + 41 of 79    | 4 + 41 of 79     |
 | English        | 3-5                | 12 + 55 of 78   | 12 + 55 of 78    |
@@ -24,7 +24,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 6-8                | 5 + 48 of 109   | 5 + 48 of 109    |
 | Science        | 9-12               | 12 + 84 of 210  | 12 + 84 of 210   |
 | Social studies | K-2                | 16 + 27 of 90   | 16 + 27 of 90    |
-| Social studies | 3-5                | 3 + 57 of 175   | 3 + 57 of 175    |
+| Social studies | 3-5                | 1 + 55 of 175   | 1 + 55 of 175    |
 | Social studies | 6-8                | 2 + 88 of 293   | 2 + 88 of 293    |
 | Social studies | 9-12               | 3 + 162 of 874  | 3 + 162 of 874   |
 

@@ -6,12 +6,12 @@ Department of education: [Oklahoma State Department of Education](https://oklaho
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today           | With all courses |
 | -------------- | ------------------ | --------------- | ---------------- |
-| Math           | K-2                | 13 + 90 of 123  | 13 + 90 of 123   |
-| Math           | 3-5                | 19 + 105 of 137 | 19 + 105 of 137  |
+| Math           | K-2                | 13 + 88 of 123  | 13 + 88 of 123   |
+| Math           | 3-5                | 6 + 54 of 137   | 6 + 54 of 137    |
 | Math           | 6-8                | 24 + 70 of 97   | 24 + 70 of 97    |
 | Math           | More than one band | 40 + 186 of 268 | 40 + 186 of 268  |
 | English        | K-2                | 15 + 100 of 182 | 15 + 100 of 182  |
@@ -23,7 +23,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 6-8                | 33 + 44 of 133  | 33 + 44 of 133   |
 | Science        | 9-12               | 50 + 96 of 200  | 50 + 96 of 200   |
 | Social studies | K-2                | 8 + 27 of 55    | 8 + 27 of 55     |
-| Social studies | 3-5                | 2 + 29 of 69    | 2 + 29 of 69     |
+| Social studies | 3-5                | 2 + 28 of 69    | 2 + 28 of 69     |
 | Social studies | 6-8                | 1 + 52 of 127   | 1 + 52 of 127    |
 | Social studies | 9-12               | 0 + 111 of 265  | 0 + 111 of 265   |
 

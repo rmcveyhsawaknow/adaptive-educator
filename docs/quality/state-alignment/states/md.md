@@ -6,12 +6,12 @@ Department of education: [Maryland State Department of Education](https://msde.m
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today             | With all courses  |
 | -------------- | ------ | ----------------- | ----------------- |
-| Math           | K-2    | 20 + 85 of 112    | 20 + 85 of 112    |
-| Math           | 3-5    | 65 + 122 of 198   | 65 + 122 of 198   |
+| Math           | K-2    | 20 + 83 of 112    | 20 + 83 of 112    |
+| Math           | 3-5    | 5 + 66 of 198     | 5 + 66 of 198     |
 | Math           | 6-8    | 95 + 91 of 192    | 95 + 91 of 192    |
 | Math           | 9-12   | 30 + 110 of 159   | 30 + 110 of 159   |
 | English        | K-2    | 126 + 469 of 1035 | 126 + 469 of 1035 |
@@ -22,8 +22,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 3-5    | 47 + 77 of 162    | 47 + 77 of 162    |
 | Science        | 6-8    | 67 + 104 of 225   | 67 + 104 of 225   |
 | Science        | 9-12   | 64 + 127 of 250   | 64 + 127 of 250   |
-| Social studies | K-2    | 19 + 82 of 161    | 19 + 82 of 161    |
-| Social studies | 3-5    | 2 + 60 of 114     | 2 + 60 of 114     |
+| Social studies | K-2    | 19 + 81 of 161    | 19 + 81 of 161    |
+| Social studies | 3-5    | 2 + 59 of 114     | 2 + 59 of 114     |
 | Social studies | 6-8    | 1 + 76 of 183     | 1 + 76 of 183     |
 | Social studies | 9-12   | 0 + 137 of 279    | 0 + 137 of 279    |
 
