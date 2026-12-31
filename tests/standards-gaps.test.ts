@@ -5,6 +5,7 @@ import {
   outOfCount,
   readHistory,
   countOf,
+  covered,
   dropsBetween,
   ledgerOf,
   listOf,
@@ -152,7 +153,7 @@ test.each(STATE_CODES)('the files of %s add up, and say the same as the page', (
     const part = deepen + (counts['state-adds'] ?? 0) + both + repeated
     // A standard that waits for a new evaluation may still be covered in part, or not at all.
     expect(sum('part'), where).toBeGreaterThanOrEqual(part)
-    expect(sum('part'), where).toBeLessThanOrEqual(part + (counts.waiting ?? 0))
+    expect(sum('part'), where).toBeLessThanOrEqual(part + (counts.waiting ?? 0) + (counts.written ?? 0))
   }
 })
 
@@ -225,6 +226,23 @@ test('a standard whose course was changed waits for its evaluation', () => {
     waiting: ['y'],
   })
   expect(rows.find(({ code }) => code === '1.a')!.status).toBe('full')
+})
+
+test('a standard that a course names is written until its evaluation, and does not count', () => {
+  const named = reachedBy([
+    ...evaluated,
+    { course: 'z', date: '', coverage: [{ framework: 'm', code: 'PART', coverage: 'full' }] },
+  ])
+  const rows = ledgerOf(crosswalk, reached, [], {}, {}, reached, named).math!.flatMap(({ rows }) => rows)
+  expect(rows.find(({ code }) => code === '1.b')).toEqual({
+    code: '1.b',
+    status: 'written',
+    shared: ['m PART'],
+    waiting: ['z'],
+  })
+  expect(covered(countOf(ledgerOf(crosswalk, reached, [], {}, {}, reached, named).math!))).toBe(
+    covered(countOf(ledgerOf(crosswalk, reached).math!)),
+  )
 })
 
 test('the list says what each course lacks, in the words of its evaluation', () => {

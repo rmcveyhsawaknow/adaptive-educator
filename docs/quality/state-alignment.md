@@ -241,6 +241,7 @@ The goal is that every state reaches 100 percent. The number means something onl
 | `state-only`  | Read, and only this state asks for it                                     | Content for this state                 |
 | `repeated`    | The state uses the code for several standards, and one of them is covered | A reader who says what all of them ask |
 | `waiting`     | Was covered, and the course was changed since                             | A new evaluation of the course         |
+| `written`     | A new or changed course names what it needs, and has no evaluation yet    | The evaluation of the course           |
 | `out`         | Left the count                                                            | The reason stands beside it            |
 
 - Of several links, the one with the least work left decides.
@@ -252,6 +253,7 @@ The goal is that every state reaches 100 percent. The number means something onl
 `docs/quality/state-alignment/history.json` keeps the counts of every state for each day on which one changed, and [the report](state-alignment/report.md#the-way-so-far) shows them. The scripts compare the new counts with the last line:
 
 - When a course was changed and lost its evaluation, its standards are `waiting`, and the script writes the name of the course as the reason.
+- A standard is `written` when no course covered it before, and the courses that name it now wait for their evaluation. It explains no drop, because the evaluation may still say no.
 - For any other drop, such as a link that claimed too much or a state with new standards, the script stops and asks. Give the reason in one sentence with the issue: `npm run standards:gaps -- --why "…"`, then run `node scripts/build-state-report.ts` again.
 - `npm test` fails when a drop has no reason, or when the last line is not the ledger.
 
