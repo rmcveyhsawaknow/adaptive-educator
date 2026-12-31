@@ -6,12 +6,12 @@ Department of education: [Office of the State Superintendent of Education](https
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 192 published courses. "With all courses" counts the 192 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today           | With all courses |
 | -------------- | ------------------ | --------------- | ---------------- |
-| Math           | K-2                | 24 + 52 of 101  | 24 + 52 of 101   |
-| Math           | 3-5                | 5 + 27 of 138   | 5 + 27 of 138    |
+| Math           | K-2                | 21 + 47 of 101  | 21 + 47 of 101   |
+| Math           | 3-5                | 82 + 38 of 138  | 82 + 38 of 138   |
 | Math           | 6-8                | 77 + 49 of 150  | 77 + 49 of 150   |
 | Math           | 9-12               | 52 + 107 of 200 | 52 + 107 of 200  |
 | English        | K-2                | 46 + 88 of 224  | 46 + 88 of 224   |
@@ -24,11 +24,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 6-8                | 30 + 29 of 59   | 30 + 29 of 59    |
 | Science        | 9-12               | 33 + 35 of 71   | 33 + 35 of 71    |
 | Social studies | K-2                | 12 + 49 of 94   | 12 + 49 of 94    |
-| Social studies | 3-5                | 0 + 59 of 151   | 0 + 59 of 151    |
+| Social studies | 3-5                | 0 + 60 of 151   | 0 + 60 of 151    |
 | Social studies | 6-8                | 4 + 83 of 215   | 4 + 83 of 215    |
 | Social studies | 9-12               | 0 + 77 of 338   | 0 + 77 of 338    |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 15 of our courses with tests or program standards of District of Columbia. What they found stands in the result of each course.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 19 of our courses with tests or program standards of District of Columbia. What they found stands in the result of each course.
 
 ## Standards
 

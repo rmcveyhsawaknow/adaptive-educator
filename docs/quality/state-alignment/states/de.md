@@ -6,12 +6,12 @@ Department of education: [Delaware Department of Education](https://education.de
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 192 published courses. "With all courses" counts the 192 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today           | With all courses |
 | -------------- | ------------------ | --------------- | ---------------- |
-| Math           | K-2                | 24 + 52 of 77   | 24 + 52 of 77    |
-| Math           | 3-5                | 5 + 27 of 114   | 5 + 27 of 114    |
+| Math           | K-2                | 21 + 47 of 77   | 21 + 47 of 77    |
+| Math           | 3-5                | 79 + 35 of 114  | 79 + 35 of 114   |
 | Math           | 6-8                | 77 + 49 of 126  | 77 + 49 of 126   |
 | Math           | 9-12               | 52 + 107 of 192 | 52 + 107 of 192  |
 | English        | K-2                | 46 + 88 of 224  | 46 + 88 of 224   |
@@ -26,7 +26,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 3-5                | 2 + 16 of 22    | 2 + 16 of 22     |
 | Social studies | 6-8                | 1 + 14 of 23    | 1 + 14 of 23     |
 | Social studies | 9-12               | 2 + 11 of 21    | 2 + 11 of 21     |
-| Social studies | More than one band | 2 + 15 of 19    | 2 + 15 of 19     |
+| Social studies | More than one band | 3 + 15 of 19    | 3 + 15 of 19     |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 2 of our courses with tests or program standards of Delaware. What they found stands in the result of each course.
 

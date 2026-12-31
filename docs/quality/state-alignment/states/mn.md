@@ -6,13 +6,13 @@ Department of education: [Minnesota Department of Education](https://education.m
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 192 published courses. "With all courses" counts the 192 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 12 + 53 of 79   | 12 + 53 of 79    |
-| Math           | 3-5    | 2 + 36 of 109   | 2 + 36 of 109    |
-| Math           | 6-8    | 25 + 68 of 107  | 25 + 68 of 107   |
+| Math           | K-2    | 10 + 50 of 79   | 10 + 50 of 79    |
+| Math           | 3-5    | 23 + 61 of 109  | 23 + 61 of 109   |
+| Math           | 6-8    | 26 + 67 of 107  | 26 + 67 of 107   |
 | Math           | 9-12   | 13 + 54 of 78   | 13 + 54 of 78    |
 | English        | K-2    | 7 + 79 of 224   | 7 + 79 of 224    |
 | English        | 3-5    | 15 + 141 of 208 | 15 + 141 of 208  |
@@ -23,7 +23,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 6-8    | 24 + 31 of 57   | 24 + 31 of 57    |
 | Science        | 9-12   | 27 + 33 of 71   | 27 + 33 of 71    |
 | Social studies | K-2    | 5 + 33 of 59    | 5 + 33 of 59     |
-| Social studies | 3-5    | 1 + 42 of 68    | 1 + 42 of 68     |
+| Social studies | 3-5    | 1 + 43 of 68    | 1 + 43 of 68     |
 | Social studies | 6-8    | 3 + 55 of 104   | 3 + 55 of 104    |
 | Social studies | 9-12   | 0 + 58 of 167   | 0 + 58 of 167    |
 

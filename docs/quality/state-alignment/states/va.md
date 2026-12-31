@@ -6,13 +6,13 @@ Department of education: [Virginia Department of Education](https://www.doe.virg
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 192 published courses. "With all courses" counts the 192 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 18 + 145 of 211 | 18 + 145 of 211  |
-| Math           | 3-5    | 7 + 104 of 310  | 7 + 104 of 310   |
-| Math           | 6-8    | 63 + 155 of 265 | 63 + 155 of 265  |
+| Math           | K-2    | 14 + 129 of 211 | 14 + 129 of 211  |
+| Math           | 3-5    | 56 + 186 of 310 | 56 + 186 of 310  |
+| Math           | 6-8    | 65 + 155 of 265 | 65 + 155 of 265  |
 | Math           | 9-12   | 43 + 381 of 868 | 43 + 381 of 868  |
 | English        | K-2    | 20 + 124 of 234 | 20 + 124 of 234  |
 | English        | 3-5    | 19 + 194 of 257 | 19 + 194 of 257  |
@@ -22,8 +22,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 3-5    | 9 + 60 of 150   | 9 + 60 of 150    |
 | Science        | 6-8    | 14 + 63 of 175  | 14 + 63 of 175   |
 | Science        | 9-12   | 18 + 81 of 261  | 18 + 81 of 261   |
-| Social studies | K-2    | 5 + 41 of 154   | 5 + 41 of 154    |
-| Social studies | 3-5    | 3 + 64 of 167   | 3 + 64 of 167    |
+| Social studies | K-2    | 5 + 42 of 154   | 5 + 42 of 154    |
+| Social studies | 3-5    | 4 + 64 of 167   | 4 + 64 of 167    |
 | Social studies | 6-8    | 6 + 98 of 210   | 6 + 98 of 210    |
 | Social studies | 9-12   | 4 + 110 of 336  | 4 + 110 of 336   |
 
