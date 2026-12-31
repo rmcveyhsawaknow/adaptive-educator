@@ -1396,18 +1396,31 @@ describe('the lab of Factors, patterns and order', () => {
 describe('the lab of Equal groups', () => {
   it('sees a button that was moved to another box afterward', async () => {
     const { session, world, upTo, attempt, act } = await startLab('equal-groups', 'pack-the-boxes')
-    upTo('jump-fives')
+    upTo('write-double')
     const button = world.things.find(({ id }) => {
       const place = world.placeOf(id)
       return place.at === 'on' && place.id === 'box-2'
     })!.id
     act(button, 'pick-up')
     act('box-3', 'place', button)
-    attempt('jump-fives')
+    attempt('write-double')
     expect(session.result).toBeFalsy()
     expect(session.isDone('pack-two')).toBe(false)
     act(button, 'pick-up')
     act('box-2', 'place', button)
+    expect(session.result).toBeTruthy()
+  })
+
+  it('sees a marker that was moved while the sums were written', async () => {
+    const { session, world, upTo, attempt } = await startLab('equal-groups', 'pack-the-boxes')
+    upTo('write-double')
+    world.pointAt('line')
+    world.set('line', 'at', 20)
+    attempt('write-double')
+    expect(session.result).toBeFalsy()
+    expect(session.isDone('jump-fives')).toBe(false)
+    attempt('jump-fives')
+    session.check()
     expect(session.result).toBeTruthy()
   })
 })

@@ -1,0 +1,234 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-lease",
+  "title": "The lease",
+  "summary": "Read a rental contract, and know the words for time, money and the end of it.",
+  "skills": ["social-studies.economics.rent-or-buy-a-home"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Nine pages for one room",
+      "body": "Rent is \\$950. “Just sign, it’s the usual,” says the landlord. Priya sits down and reads. On page 6 she finds something that would have cost her \\$950. What could it be? (The numbers are made up.)"
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Words in a lease",
+      "body": "A **lease** is a contract: you may use the home for a set time, and you pay rent.\n\n- **Lease term**: how long it runs, often 12 months\n- *Security deposit*: money that the landlord keeps in case of damage or unpaid rent. You get it back if all is fine. Most states limit it, and set a time for its return.\n- *Grace period*: some days after the due date in which you pay no late fee\n- **Eviction**: the way by law to make a renter leave. It goes through a court. It is hard and costly for both sides.\n- **Sublet**: you rent the home on to somebody else, if the lease allows it",
+      "sources": ["lease", "deposit", "grace", "eviction"]
+    },
+    {
+      "id": "start",
+      "type": "image",
+      "title": "What you need on day one",
+      "image": {
+        "src": "media/lease.svg",
+        "alt": "Table. First month’s rent 950 dollars, security deposit 950, application fee 40, opening the electricity 60. Together 2,000."
+      },
+      "body": "You need about twice the rent before you get the key. Some states allow a deposit of two months’ rent. (The numbers are made up.)"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "What was on page 6?",
+      "problem": "“If the tenant does not give notice 60 days before the end, the lease goes on for one month at full rent.”",
+      "work": [
+        "The lease ends on June 30.",
+        "60 days before is May 1.",
+        "Without a letter by then, she owes July: \\$950."
+      ],
+      "answer": "Priya puts May 1 into her calendar. A lease can have such a rule, so look for the words “renew” and “notice”."
+    },
+    {
+      "id": "try-words",
+      "type": "check",
+      "title": "What is it called?",
+      "item": {
+        "id": "lease-words",
+        "type": "match",
+        "skills": ["social-studies.economics.rent-or-buy-a-home"],
+        "prompt": "Match each case with the right word.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "The rent is due on the 1st. Until the 5th, there is no fee.",
+            "right": "grace period"
+          },
+          {
+            "id": "b",
+            "left": "The contract runs from June to May.",
+            "right": "lease term"
+          },
+          {
+            "id": "c",
+            "left": "The court says that the renter has to leave.",
+            "right": "eviction"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it about days, months or the end?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All of these stand in the lease or in the law of your state.",
+        "difficulty": 2.6,
+        "sources": ["grace", "lease", "eviction"]
+      },
+      "others": [
+        {
+          "id": "deposit-is",
+          "type": "choice",
+          "skills": ["social-studies.economics.rent-or-buy-a-home"],
+          "prompt": "What is a security deposit for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "he last month’s rent, always",
+              "feedback": "Only if the contract or the landlord allows this."
+            },
+            {
+              "id": "b",
+              "text": "amage or unpaid rent"
+            },
+            {
+              "id": "c",
+              "text": " fee to see the home",
+              "feedback": "A fee does not come back."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "When do you get it back?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You get it back if you pay all rent and leave the home in good shape. Take photos on the first day and the last.",
+          "difficulty": 2.1,
+          "sources": ["deposit"]
+        },
+        {
+          "id": "deposit-back",
+          "type": "numeric",
+          "skills": ["social-studies.economics.rent-or-buy-a-home"],
+          "prompt": "Priya paid a deposit of \\$950. She leaves with 10 days of rent unpaid, at \\$950 for 30 days. She also broke a window, and the repair costs \\$140. How many dollars does she get back? Round to a whole dollar.",
+          "answer": 493,
+          "mistakes": [
+            {
+              "answer": 810,
+              "feedback": "Take off the 10 days of rent, too."
+            },
+            {
+              "answer": 633,
+              "feedback": "Take off the window, too."
+            },
+            {
+              "answer": 317,
+              "feedback": "This is the rent for 10 days."
+            }
+          ],
+          "hints": [
+            {
+              "text": "950 − rent for 10 days − window.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "950 ÷ 30 × 10 = 316.67. 950 − 316.67 − 140 = 493.33.",
+          "difficulty": 3.1,
+          "unit": "dollars",
+          "tolerance": 0.5,
+          "sources": ["deposit"]
+        }
+      ]
+    },
+    {
+      "id": "rights",
+      "type": "text",
+      "title": "Duties on both sides",
+      "body": "*You* pay on time, keep the home clean, ask before you change it, and give notice before you leave.\n\n*The landlord* keeps it safe and fit to live in: heat, water, a roof that holds. This is true in most states even if the lease does not say so. A landlord can’t refuse you because of your race, color, religion, sex, national origin, a disability, or because you have children.\n\n*Roommates:* if all of you sign one lease, each of you can be asked for the full rent.",
+      "sources": ["fit-to-live", "fair-housing"]
+    },
+    {
+      "id": "try-heat",
+      "type": "check",
+      "title": "No heat",
+      "item": {
+        "id": "no-heat",
+        "type": "choice",
+        "skills": ["social-studies.economics.rent-or-buy-a-home"],
+        "prompt": "The heater fails in January. The lease says nothing about it. What is true in most states?",
+        "options": [
+          {
+            "id": "a",
+            "text": "he landlord has to repair it."
+          },
+          {
+            "id": "b",
+            "text": "riya has to buy a new one, because she uses it.",
+            "feedback": "The owner keeps the home fit to live in."
+          },
+          {
+            "id": "c",
+            "text": "obody has to, since the lease is silent.",
+            "feedback": "The law speaks where the lease is silent."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Is a home without heat fit to live in?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "She should tell the landlord in writing, and keep a copy. A state or city office can help.",
+        "difficulty": 2.6,
+        "sources": ["fit-to-live"]
+      }
+    },
+    {
+      "id": "try-break-lease",
+      "type": "check",
+      "title": "Leaving early",
+      "item": {
+        "id": "leave-early",
+        "type": "numeric",
+        "skills": ["social-studies.economics.rent-or-buy-a-home"],
+        "prompt": "Omar’s lease has 5 months left at \\$900. He can leave if he pays a fee of 2 months’ rent. Or he can sublet for \\$700 a month, and pay the rest himself. How many dollars does he save with the cheaper way?",
+        "answer": 800,
+        "mistakes": [
+          {
+            "answer": 1000,
+            "feedback": "This is what the sublet costs him."
+          },
+          {
+            "answer": 1800,
+            "feedback": "This is what the fee costs him."
+          },
+          {
+            "answer": 2700,
+            "feedback": "Compare the fee with the sublet."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Work out both ways.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Fee: 1,800. Sublet: 5 × 200 = 1,000. 1,800 − 1,000 = 800. The lease has to allow a sublet.",
+        "difficulty": 3.1,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Thirty years of payments”. The two nurses want to buy."
+    }
+  ]
+}

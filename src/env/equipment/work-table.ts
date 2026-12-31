@@ -1,4 +1,5 @@
 import { Box3, Group, Object3D, Scene, Vector3 } from 'three'
+import { keepWithoutRoom } from '../interaction/backdrop'
 import type { World } from '../interaction/world'
 import { COLOR, contactShadows, Kit, type Vec3 } from '../look'
 import { table } from '../rooms/furniture'
@@ -37,7 +38,7 @@ export function addWorkTable(
   const top = y + TABLE.height
   const kit = new Kit()
   table(kit, [0, 0, 0], [TABLE.width, TABLE.height, TABLE.depth], COLOR.oak, COLOR.walnut)
-  const furniture = new Group().add(
+  const furniture = keepWithoutRoom(new Group()).add(
     kit.build(),
     contactShadows([{ at: [0, 0.01, 0], size: [TABLE.width + 0.1, TABLE.depth + 0.1] }]),
   )

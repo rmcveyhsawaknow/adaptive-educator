@@ -1,0 +1,593 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "tax-check",
+  "minutes": 34,
+  "title": "Show what you know: taxes",
+  "summary": "Fifteen questions and one task about pay stubs, kinds of taxes, brackets, credits and filing.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "u-stub",
+      "type": "numeric",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "A stub shows: gross \\$900, Social Security \\$55.80, Medicare \\$13.05, federal tax \\$74, health plan \\$38. What is the net pay, in dollars?",
+      "answer": 719.15,
+      "mistakes": [
+        {
+          "answer": 757.15,
+          "feedback": "Take off the health plan as well."
+        },
+        {
+          "answer": 180.85,
+          "feedback": "These are the deductions."
+        },
+        {
+          "answer": 793.15,
+          "feedback": "Take off the federal tax as well."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Add the four lines. Take them from 900.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "55.80 + 13.05 + 74 + 38 = 180.85, and 900 − 180.85 = 719.15.",
+      "difficulty": 2.3,
+      "unit": "dollars"
+    },
+    {
+      "id": "u-words",
+      "type": "choice",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Which list goes from the largest number to the smallest for a normal worker?",
+      "options": [
+        {
+          "id": "a",
+          "text": "et pay, gross income, taxable income",
+          "feedback": "Gross income is the largest."
+        },
+        {
+          "id": "b",
+          "text": "ross income, then taxable income"
+        },
+        {
+          "id": "c",
+          "text": "axable income, then gross income",
+          "feedback": "A deduction makes it smaller."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens to the gross income before the tax is worked out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The deduction comes off the gross income, so the taxable income is smaller.",
+      "difficulty": 1.8,
+      "sources": ["standard"]
+    },
+    {
+      "id": "u-level",
+      "type": "match",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Match each tax with what it pays for.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "payroll tax",
+          "right": "Social Security and Medicare"
+        },
+        {
+          "id": "b",
+          "left": "property tax",
+          "right": "local schools and police"
+        },
+        {
+          "id": "c",
+          "left": "federal income tax",
+          "right": "defense and national programs"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who gets the tax?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Payroll tax has a fixed purpose. Property tax stays in the town. Federal income tax pays for national tasks.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "u-sales",
+      "type": "numeric",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "In a city with 8% sales tax, clothes are free of tax. Jo buys shoes for \\$75, a lamp for \\$50 and a radio for \\$25. How many dollars of sales tax does Jo pay?",
+      "answer": 6,
+      "mistakes": [
+        {
+          "answer": 12,
+          "feedback": "The shoes are clothing here, and free of tax."
+        },
+        {
+          "answer": 4,
+          "feedback": "The radio is taxed, too."
+        },
+        {
+          "answer": 150,
+          "feedback": "This is the price of all three."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which two things are taxed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "50 + 25 = 75, and 8% of 75 is 6.",
+      "difficulty": 2.3,
+      "unit": "dollars"
+    },
+    {
+      "id": "u-online",
+      "type": "choice",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Max buys a \\$300 camera from a website that adds no tax. His state has a sales tax of 6%. What is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "nline shopping is always free of tax.",
+          "feedback": "The state still wants its tax."
+        },
+        {
+          "id": "b",
+          "text": "he website has to pay his income tax.",
+          "feedback": "This has nothing to do with it."
+        },
+        {
+          "id": "c",
+          "text": "e owes his state \\$18 as use tax."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What happens when the shop does not collect the tax?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The use tax is as high as the sales tax: 6% of 300 is 18.",
+      "difficulty": 2.3,
+      "sources": ["pa-use"]
+    },
+    {
+      "id": "u-move",
+      "type": "choice",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Two houses cost the same. House 1 has a property tax of \\$2,400 a year, and house 2 of \\$6,000. The bank says you can pay \\$1,800 a month in all. What follows?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ouse 2 leaves \\$300 less for the loan."
+        },
+        {
+          "id": "b",
+          "text": "othing, because taxes do not count for a loan.",
+          "feedback": "They come out of the same \\$1,800."
+        },
+        {
+          "id": "c",
+          "text": "ouse 2 is cheaper, because its town is richer.",
+          "feedback": "It costs \\$3,600 a year more."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How much is the difference in a month?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6,000 − 2,400 = 3,600 a year, or 300 a month. So taxes belong in the plan before you buy.",
+      "difficulty": 2.75
+    },
+    {
+      "id": "u-tax",
+      "type": "numeric",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Use the steps for 2026: 10% up to \\$12,400, 12% on the part up to \\$50,400. Rita is single and earned \\$48,400. Take off \\$16,000. What is her federal income tax, in dollars?",
+      "answer": 3640,
+      "mistakes": [
+        {
+          "answer": 3888,
+          "feedback": "Only the part above 12,400 is taxed at 12%."
+        },
+        {
+          "answer": 5560,
+          "feedback": "Take off the 16,000 first."
+        },
+        {
+          "answer": 2400,
+          "feedback": "Add the first step."
+        }
+      ],
+      "hints": [
+        {
+          "text": "The taxable income is 32,400.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,240 + 12% of 20,000 = 1,240 + 2,400 = 3,640.",
+      "difficulty": 2.3,
+      "unit": "dollars"
+    },
+    {
+      "id": "u-raise",
+      "type": "choice",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Someone’s taxable income rises from \\$49,400 to \\$51,400. How is the raise of \\$2,000 taxed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ll of it at 22%.",
+          "feedback": "A part still stands on the 12% step."
+        },
+        {
+          "id": "b",
+          "text": "$1,000 at 12%, and \\$1,000 at 22%."
+        },
+        {
+          "id": "c",
+          "text": "he whole \\$51,400 at 22%.",
+          "feedback": "The lower steps keep their rates."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "The border is at 50,400.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,000 fill up the 12% step, and 1,000 stand on the next one.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "u-unearned",
+      "type": "choice",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Ann earns \\$50,000 in wages. Bea gets \\$50,000 as long-term gains from shares. Who pays more federal tax, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ea, because gains count twice.",
+          "feedback": "They have lower rates of their own."
+        },
+        {
+          "id": "b",
+          "text": "oth the same, because the sum is the same.",
+          "feedback": "The kind of income matters."
+        },
+        {
+          "id": "c",
+          "text": "nn, because wages are taxed more."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which taxes fall on wages but not on gains?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Wages carry payroll tax, and rates of up to 37%. Long-term gains are taxed at 0%, 15% or 20%.",
+      "difficulty": 2.75,
+      "sources": ["gains", "fica"]
+    },
+    {
+      "id": "u-income",
+      "type": "multi",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Which count as income for tax? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "ips in cash"
+        },
+        {
+          "id": "b",
+          "text": " birthday gift of \\$100 from a grandmother",
+          "feedback": "Gifts are not income for the person who gets them."
+        },
+        {
+          "id": "c",
+          "text": "ent for a room"
+        },
+        {
+          "id": "d",
+          "text": "oney for mowing lawns"
+        }
+      ],
+      "answers": ["a", "c", "d"],
+      "hints": [
+        {
+          "text": "Is it paid for something?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Tips, rent and pay for a task are income, with or without a paper.",
+      "difficulty": 2.3,
+      "sources": ["gross"]
+    },
+    {
+      "id": "u-credit",
+      "type": "numeric",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Yan’s tax is \\$900. She has a non-refundable credit of \\$500 and a refundable credit of \\$1,000. The non-refundable one is used first. How many dollars does she get back?",
+      "answer": 600,
+      "mistakes": [
+        {
+          "answer": 100,
+          "feedback": "Use both credits."
+        },
+        {
+          "answer": 500,
+          "feedback": "The first credit lowers the tax to 400."
+        },
+        {
+          "answer": 0,
+          "feedback": "The second credit is refundable."
+        }
+      ],
+      "hints": [
+        {
+          "text": "900 − 500. Then use the second credit.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "900 − 500 = 400. 1,000 − 400 = 600, and she gets it back, because this credit is refundable.",
+      "difficulty": 2.75,
+      "unit": "dollars"
+    },
+    {
+      "id": "u-deduct",
+      "type": "choice",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "A deduction of \\$1,000 or a credit of \\$1,000: which saves more?",
+      "options": [
+        {
+          "id": "a",
+          "text": "he deduction, because it comes first",
+          "feedback": "It saves only your percent of it."
+        },
+        {
+          "id": "b",
+          "text": "oth save the same",
+          "feedback": "Only one comes straight off the tax."
+        },
+        {
+          "id": "c",
+          "text": "he credit"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one comes straight off the tax?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The credit saves \\$1,000. The deduction saves 10%, 12% or 22% of it.",
+      "difficulty": 1.8,
+      "sources": ["credit"]
+    },
+    {
+      "id": "u-w4",
+      "type": "choice",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Hugo takes a second job, but he does not tell it on any W-4. What will most likely happen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "oo little tax comes off, and he owes money in April."
+        },
+        {
+          "id": "b",
+          "text": "oo much comes off, and he gets a large refund.",
+          "feedback": "Each job takes off tax as if it were the only one."
+        },
+        {
+          "id": "c",
+          "text": "othing, because each job is taxed alone.",
+          "feedback": "The tax counts all income together."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Each employer thinks that it is his only job.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both employers give him the full deduction and the low steps. Together, his income is higher than each of them knows.",
+      "difficulty": 2.3,
+      "sources": ["w4"]
+    },
+    {
+      "id": "u-file",
+      "type": "choice",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Pia is a student. She earned \\$900 as a freelance designer and nothing else. Does she have to file a federal return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "o, because she earned less than \\$16,000.",
+          "feedback": "This border is for wages. There is a second one for your own work."
+        },
+        {
+          "id": "b",
+          "text": "es, because she works for herself."
+        },
+        {
+          "id": "c",
+          "text": "o, because nobody sent her a 1099.",
+          "feedback": "The paper does not decide it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which border counts for people who work for themselves?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From \\$400 of profit on, payroll tax is due for the self-employed, so she has to file.",
+      "difficulty": 2.75,
+      "sources": ["must-file", "selftax"]
+    },
+    {
+      "id": "u-year",
+      "type": "order",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Put the tax year in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Pay stubs show the tax taken off each payday."
+        },
+        {
+          "id": "b",
+          "text": "The employer sends the W-2 by the end of January."
+        },
+        {
+          "id": "c",
+          "text": "The worker fills in Form 1040."
+        },
+        {
+          "id": "d",
+          "text": "The return is due on April 15."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which paper do you need before you can fill in the form?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First comes the year, then the W-2, then the return.",
+      "difficulty": 2.3,
+      "sources": ["w2", "april"]
+    },
+    {
+      "id": "u-task",
+      "type": "task",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Find Ida’s refund.",
+      "explanation": "26,000 − 16,000 = 10,000, and 10% of it is 1,000. \\$1,180 were taken off, so \\$180 come back.",
+      "difficulty": 2.3,
+      "points": 2,
+      "goal": "Ida is single. She earned \\$26,000 in 2026, and \\$1,180 of income tax were taken off. (The numbers are made up.)\n\n1. Set the line “Taxable income” to what is left after a deduction of \\$16,000.\n2. All of it stands on the first step. Set the line “Tax” to 10% of it.\n3. Bring the right sign to the target “What happens in April?”.",
+      "materials": [
+        {
+          "id": "taxable",
+          "name": "Line “Taxable income”",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 20000,
+            "step": 500,
+            "start": 0,
+            "label-every": 10
+          }
+        },
+        {
+          "id": "tax",
+          "name": "Line “Tax”",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 2000,
+            "step": 50,
+            "start": 0,
+            "label-every": 10
+          }
+        },
+        {
+          "id": "get",
+          "name": "Coins “She gets $180 back”",
+          "equipment": "thing-coins"
+        },
+        {
+          "id": "pay",
+          "name": "Invoice “She pays $180 more”",
+          "equipment": "thing-invoice"
+        },
+        {
+          "id": "none",
+          "name": "Calendar “Nothing happens”",
+          "equipment": "thing-calendar"
+        },
+        {
+          "id": "april",
+          "name": "Target “What happens in April?”",
+          "equipment": "scene-target",
+          "only": true
+        }
+      ],
+      "stages": [
+        {
+          "id": "task-stage",
+          "title": "The return",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "task-taxable",
+              "instruction": "Set the line “Taxable income” to what is left after a deduction of \\$16,000.",
+              "action": "set",
+              "target": "taxable",
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 10000
+              },
+              "feedback": "Take 16,000 off 26,000.",
+              "stays": true
+            },
+            {
+              "id": "task-tax",
+              "instruction": "Set the line “Tax” to 10% of it.",
+              "action": "set",
+              "target": "tax",
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 1000
+              },
+              "feedback": "A tenth of the taxable income.",
+              "stays": true
+            },
+            {
+              "id": "task-april",
+              "instruction": "Bring the right sign to the target “What happens in April?”.",
+              "action": "place",
+              "target": "get",
+              "to": "april",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Compare the tax with the \\$1,180 that were taken off.",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

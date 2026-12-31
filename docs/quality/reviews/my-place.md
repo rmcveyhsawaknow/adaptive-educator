@@ -1,8 +1,8 @@
 # Review of My place and how it changes
 
 - Verdict: passed
-- Fingerprint: d467786012f67c73
-- Reviewed: 2026-12-30
+- Fingerprint: 6dff331e49f1ea4f
+- Reviewed: 2026-12-31
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -10,7 +10,7 @@
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. One right sentence goes beyond its source, see the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/236#issuecomment-8168716119)
 - [x] Every answer, wrong option, number and lab range was worked out again
-- [x] Every standard named is taught and tested, and quoted only where its license allows. D2.Geo.1, D2.Geo.2, D2.Geo.3, D2.Geo.4 and D2.Geo.7 for kindergarten to grade 2
+- [x] Every standard named is taught and tested, and quoted only where its license allows. 5 codes of the C3 Framework, K-2: D2.Geo.1, D2.Geo.2, D2.Geo.3, D2.Geo.4 and D2.Geo.7. They were checked against the list in this repository only
 - [x] Reading level, text length and new words fit the age band. Grade -0.3 by Flesch-Kincaid, at most two new words in a lesson
 - [x] People, places, jobs and examples are fair and varied, taken together
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
@@ -40,3 +40,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29: changed for [#1226](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226). In the lab `map-a-town`, the looks at the map now also check that the house and the shop stand in A. With both in B or in D, the look says what to move, and the lab does not go on until they are right. This was the first point that could wait in the last recheck. The wrong moves were played in flat view, and the right way in 3D. Can wait: Check still says "Done." for a house in the last row of another column. The next look catches it. After any wrong last look, the list "Worth another look" says that one thing is not on the map.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `place-and-move`, things go to small lands and places. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and at the size of a phone, and the pictures were looked at.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The lesson on the key says that a symbol is a sign, and one question tells the key aloud. Another question asks what you draw from above. One step of the lab `place-and-move` was reworded, and each of its things was put on every wrong place in code. The task on the street counts 1 point. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31: deepened in [#1670](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1670) for [#1548](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1548), so that each state standard is taught, practiced and tested. New are lessons on photos and graphs, a home in the cold, two places, how ideas travel, and ways to go, the lab `graph-map-and-kite`, a second test in which the child makes a map, and a lesson for a helper. Every new and changed part was read, every answer was worked out again, and every new picture was looked at at phone size. The new and changed activities were played in 3D and in flat view with the keyboard on a desktop. Two points were mended first: three test questions that repeated a lesson, and cards in a wrong place that were not noticed at the end of the lab. The helper task was read on a phone screen. No helper has tried it with a child yet. No safety sentence is new or changed.

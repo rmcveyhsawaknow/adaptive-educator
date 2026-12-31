@@ -93,32 +93,112 @@ a.button {
   --scene-bar: calc(var(--target) + 2 * var(--gap-small));
   container: scene / inline-size;
 }
-.scene-switch {
+/* The picture, and on a small screen the words about the step below it. */
+.app .scene-box:not([hidden]) {
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+}
+.app .scene-view {
+  position: relative;
+  inset: auto;
+  min-width: 0;
+  overflow: hidden;
+}
+.scene-buttons {
   position: absolute;
   z-index: 1;
   inset-block-start: var(--gap-small);
   inset-inline-end: var(--gap-small);
+  display: flex;
+  gap: var(--gap-small);
 }
-.scene-sound {
-  position: absolute;
-  z-index: 1;
-  inset-block-start: var(--gap-small);
-  inset-inline-start: var(--gap-small);
+.scene-words {
+  overflow: hidden;
+  /* It keeps its height, or the picture would change its size with every step. */
+  block-size: 6.6em;
+  padding: 0.35em var(--gap);
+  border-block-start: 2px solid var(--hairline);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.9rem;
+  line-height: 1.35;
 }
-@container scene (max-width: 30rem) {
-  .scene-sound {
+.scene-words[hidden] {
+  display: none;
+}
+.scene-words > p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.scene-words > p:empty {
+  display: none;
+}
+.scene-words > p + p:not(:empty) {
+  margin-block-start: 0.15em;
+}
+.scene-step,
+.scene-news,
+.scene-said {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+/* What the lab says about the last try counts for more than what happened. */
+.scene-news:has(+ .scene-said:not(:empty)) {
+  -webkit-line-clamp: 1;
+}
+.scene-said {
+  padding-inline-start: 0.5em;
+  border-inline-start: 4px solid var(--edge);
+}
+.scene-said.is-good {
+  border-color: var(--good-edge);
+}
+.scene-said:is(.is-miss, .is-order, .is-stop) {
+  border-color: var(--stop-edge);
+}
+@container scene (min-width: 40rem) {
+  .scene-words {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: var(--gap-small);
+    inset-inline-start: var(--gap-small);
+    block-size: auto;
+    max-inline-size: min(22rem, 40%);
+    max-block-size: 50%;
+    border: 0;
+    border-radius: var(--radius-small);
+    box-shadow: var(--lift);
+    padding-block: 0.5em;
+    pointer-events: none;
+  }
+  .scene-step {
+    -webkit-line-clamp: 6;
+  }
+  .scene-news,
+  .scene-news:has(+ .scene-said:not(:empty)) {
+    -webkit-line-clamp: 4;
+  }
+  .scene-said {
+    -webkit-line-clamp: 5;
+  }
+}
+@container scene (max-width: 54rem) {
+  .scene-icon {
+    position: relative;
     padding: 0;
     width: var(--target);
     justify-content: center;
   }
-  .scene-sound > span {
+  .scene-icon > span {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
   }
-  .scene-sound.is-off::after {
+  .scene-icon.is-off::after {
     content: '';
     position: absolute;
     width: 1.8em;
@@ -139,15 +219,14 @@ a.button {
 .scene-caption:empty {
   display: none;
 }
-.scene-box > .scene-caption {
+.scene-view > .scene-caption {
   position: absolute;
   z-index: 1;
   inset: auto var(--gap) var(--gap-small);
   width: fit-content;
   box-shadow: var(--lift);
 }
-[inert] > .scene-sound,
-[inert] > .scene-switch {
+[inert] .scene-buttons {
   display: none;
 }
 .data-list {
@@ -224,6 +303,23 @@ a.button {
   min-width: 0;
   overflow-wrap: anywhere;
 }
+/* On a phone the words take their room from the page below, and not from the picture. */
+@media (max-width: 56.24rem) and (min-height: 30.01rem) {
+  .scene-layout:has(.scene-words:not([hidden])) {
+    grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+}
+/* A small phone, or one on its side */
+@media (max-height: 40rem) {
+  .scene-words {
+    block-size: 3.6em;
+  }
+  .scene-step,
+  .scene-news,
+  .scene-said {
+    -webkit-line-clamp: 1;
+  }
+}
 @media (min-width: 56.25rem) {
   .app {
     grid-template: 'header' auto 'nav' auto 'notices' auto 'main' minmax(0, 1fr) / minmax(0, 1fr);
@@ -241,7 +337,8 @@ a.button {
   .scene-box {
     position: sticky;
     inset-block-start: 0;
-    height: 100dvh;
+    /* The words at its lower edge are in sight below the header, too. */
+    height: calc(100dvh - 4.5rem);
   }
 }
 @media (max-height: 30rem) and (max-width: 30rem) {

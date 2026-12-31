@@ -1,11 +1,11 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "pack-the-boxes",
-  "minutes": 8,
+  "minutes": 10,
   "title": "Pack the boxes",
   "summary": "Make equal groups. Then make rows. Then jump by fives.",
   "skills": ["math.operations.equal-groups", "math.operations.skip-count"],
-  "goal": "Each box has 4 buttons. The tiles make 3 rows of 5. The marker shows how many tiles there are.",
+  "goal": "Each box has 4 buttons. The tiles make 3 rows of 5. The marker shows how many tiles there are. In the row, you write a sum for the tiles. At the end, you write 12 as two parts that are the same.",
   "difficulty": -2.1,
   "materials": [
     {
@@ -49,6 +49,50 @@
         "to": 50,
         "step": 5
       }
+    },
+    {
+      "id": "row",
+      "name": "Row for writing",
+      "equipment": "row"
+    },
+    {
+      "id": "five",
+      "name": "Card “5”",
+      "equipment": "word-card",
+      "quantity": 3
+    },
+    {
+      "id": "six",
+      "name": "Card “6”",
+      "equipment": "word-card",
+      "quantity": 2
+    },
+    {
+      "id": "four",
+      "name": "Card “4”",
+      "equipment": "word-card",
+      "quantity": 2
+    },
+    {
+      "id": "plus",
+      "name": "Card “+”",
+      "equipment": "word-card",
+      "quantity": 2
+    },
+    {
+      "id": "equals",
+      "name": "Card “=”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "fifteen",
+      "name": "Card “15”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "twelve",
+      "name": "Card “12”",
+      "equipment": "word-card"
     }
   ],
   "stages": [
@@ -153,7 +197,41 @@
             "value": 15
           },
           "hint": "There are 3 rows. So make 3 jumps.",
-          "feedback": "First look at the tiles. Are there 3 rows? Then start at 0. Jump one time for each row."
+          "feedback": "First look at the tiles. Are there 3 rows? Then start at 0. Jump one time for each row.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "write",
+      "title": "Write the sums",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "write-rows",
+          "instruction": "Write a sum for the tiles in the row for writing. For each row, lay a card with the number of tiles in it. Put a plus between the cards. Then lay the equal sign and how many there are.",
+          "action": "set",
+          "target": "row",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "five-plus-five-plus-five-equals-fifteen"
+          },
+          "hint": "There are 3 rows. How many tiles are in each one?",
+          "feedback": "3 rows with 5 in each: 5, plus, 5, plus, 5, equals, 15."
+        },
+        {
+          "id": "write-double",
+          "instruction": "12 is even. Clear the row. Write a sum with two parts that are the same. Then lay the equal sign and 12.",
+          "action": "set",
+          "target": "row",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "six-plus-six-equals-twelve"
+          },
+          "hint": "Which number do you need two times to get 12?",
+          "feedback": "6 and 6 make 12. So the row says 6, plus, 6, equals, 12."
         }
       ]
     }
@@ -167,7 +245,7 @@
       "safety": 0,
       "time": 0
     },
-    "targetMinutes": 8,
+    "targetMinutes": 10,
     "passScore": 0.6
   },
   "sources": ["ccss-2oa"]

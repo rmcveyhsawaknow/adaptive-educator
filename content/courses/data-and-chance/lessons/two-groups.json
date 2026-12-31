@@ -5,7 +5,7 @@
   "summary": "Compare two groups by their middle and their spread.",
   "skills": ["math.data.sampling"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 13,
+  "minutes": 15,
   "steps": [
     {
       "id": "recall",
@@ -213,6 +213,42 @@
           "difficulty": 1.35
         }
       ]
+    },
+    {
+      "id": "try-everybody",
+      "type": "check",
+      "title": "From two samples to everybody",
+      "item": {
+        "id": "all-customers",
+        "type": "choice",
+        "skills": ["math.data.sampling"],
+        "prompt": "You ask 40 random customers in each of two shops how much they spend. Shop A: mean \\$14, MAD \\$3. Shop B: mean \\$23, MAD \\$3. What can you say about *all* customers?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Every customer of Shop B spends more than every customer of Shop A.",
+            "feedback": "Some may spend little in Shop B. What does “mean” tell?"
+          },
+          {
+            "id": "b",
+            "text": "Customers of Shop B usually spend more, about \\$9 on average."
+          },
+          {
+            "id": "c",
+            "text": "Nothing, because most customers were not asked.",
+            "feedback": "The samples are random. What are they good for?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Compare the difference of the means with the MAD. Then think of the customers who were not asked.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The means are 9 dollars apart, and that is 3 times the MAD. The samples are random, so the same is probably true for all customers. But it is no rule for each single one.",
+        "difficulty": 1.3
+      }
     },
     {
       "id": "try-boxes",

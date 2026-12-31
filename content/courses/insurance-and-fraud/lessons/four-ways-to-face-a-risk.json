@@ -1,0 +1,219 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "four-ways-to-face-a-risk",
+  "title": "Four ways to face a risk",
+  "summary": "Choose for each risk whether to avoid it, lower it, keep it or insure it.",
+  "skills": ["social-studies.economics.insurance-choices"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "\\$1,100 for nothing?",
+      "body": "Marta paid \\$1,100 for car insurance last year. She had no crash. “I threw \\$1,100 away,” she says. Did she? (The numbers are made up.)"
+    },
+    {
+      "id": "ways",
+      "type": "image",
+      "title": "Often or seldom, small or large",
+      "image": {
+        "src": "media/four-ways.svg",
+        "alt": "Table. Happens often: lower it if the loss is small, avoid it if it is large. Happens seldom: keep it if the loss is small, insure it if it is large."
+      },
+      "body": "You can *avoid* a risk, *lower* it, *keep* it, or pass it on. To pass it on, you pay an insurance company a **premium**. Many people pay a little, and the few who have the loss are paid from the pot. That makes sense for losses that are rare, but too large to carry.",
+      "sources": ["glossary"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "What did Marta buy?",
+      "problem": "One in 100 drivers like Marta causes a loss of \\$80,000 in a year. What would the pot need?",
+      "work": [
+        "100 drivers, one loss: \\$80,000.",
+        "80,000 ÷ 100 = \\$800 for each driver.",
+        "The company adds its costs and profit, so the premium is \\$1,100."
+      ],
+      "answer": "Marta paid \\$1,100 so that she would *never* owe \\$80,000. She used the insurance on every day of the year, even though she was lucky."
+    },
+    {
+      "id": "try-pot",
+      "type": "check",
+      "title": "Fill the pot",
+      "item": {
+        "id": "pot",
+        "type": "numeric",
+        "skills": ["social-studies.economics.insurance-choices"],
+        "prompt": "1,000 families insure their homes against fire. On average, two homes burn down each year, and each loss is \\$250,000. How many dollars must each family pay just to cover the losses?",
+        "answer": 500,
+        "mistakes": [
+          {
+            "answer": 250,
+            "feedback": "Two homes burn down."
+          },
+          {
+            "answer": 500000,
+            "feedback": "This is the whole pot. Divide it by the families."
+          }
+        ],
+        "hints": [
+          {
+            "text": "First the whole loss. Then divide.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 × 250,000 = 500,000, and 500,000 ÷ 1,000 = 500.",
+        "difficulty": 2.0,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "premium-is",
+          "type": "choice",
+          "skills": ["social-studies.economics.insurance-choices"],
+          "prompt": "What is a premium?",
+          "options": [
+            {
+              "id": "a",
+              "text": "he price of a policy"
+            },
+            {
+              "id": "b",
+              "text": "he money that you get after a loss",
+              "feedback": "This is the payment for a claim."
+            },
+            {
+              "id": "c",
+              "text": " prize for drivers who never have a crash",
+              "feedback": "It is what you pay."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who pays it, and to whom?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You pay the premium to the company, and it takes over the risk.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "wasted",
+          "type": "choice",
+          "skills": ["social-studies.economics.insurance-choices"],
+          "prompt": "“I never had a claim, so all my premiums were wasted.” What is the best answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "rue. Next year you should stop paying.",
+              "feedback": "Then the first large loss is yours."
+            },
+            {
+              "id": "b",
+              "text": "rue, but the company will pay them back.",
+              "feedback": "It paid the losses of others with them."
+            },
+            {
+              "id": "c",
+              "text": "o. You paid for not having to fear the loss."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What did you have during the whole year?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You bought protection, and not a crash. The premium is lost only in the way that the price of a lock is lost when no thief comes.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "self",
+      "type": "text",
+      "title": "When to keep the risk",
+      "body": "To **self-insure** means: you pay a loss from your own savings, and buy no policy. This is wise if\n\n- the loss is small for *you*, such as a \\$150 phone\n- you have the money ready\n- the premium is high for what it covers\n\nIt is not wise if the loss could ruin you, or if the law asks for a policy. What is small for one person can be large for another."
+    },
+    {
+      "id": "try-self",
+      "type": "check",
+      "title": "Would you keep it?",
+      "item": {
+        "id": "self-insure",
+        "type": "match",
+        "skills": ["social-studies.economics.insurance-choices"],
+        "prompt": "Match each risk with the best way to handle it.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "losing a \\$25 umbrella",
+            "right": "keep it"
+          },
+          {
+            "id": "b",
+            "left": "a fire that burns down the house",
+            "right": "insure it"
+          },
+          {
+            "id": "c",
+            "left": "falling on icy steps in front of the door",
+            "right": "lower it: spread sand"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How large is the loss? Can you make it less likely?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A small loss can be carried. A huge one is passed on. If a little work makes it less likely, do that first.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "try-people",
+      "type": "check",
+      "title": "Two people",
+      "item": {
+        "id": "attitude",
+        "type": "choice",
+        "skills": ["social-studies.economics.insurance-choices"],
+        "prompt": "Ed and Fay earn the same and drive the same car. Ed buys more cover than Fay. What can explain this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "d worries more about a loss."
+          },
+          {
+            "id": "b",
+            "text": "ne of them must have made a mistake in the math.",
+            "feedback": "Both can be right for themselves."
+          },
+          {
+            "id": "c",
+            "text": "he law sets another amount of cover for each person.",
+            "feedback": "It sets a minimum for all."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Do all people feel the same about risk?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Some people pay more to sleep well, and others accept more risk. Savings, children and age matter, too.",
+        "difficulty": 2.45
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The price of a policy”. Two neighbors with the same car pay \\$900 and \\$1,700."
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "credits-and-the-w4",
+  "title": "Credits and the W-4",
+  "summary": "Tell a credit from a deduction, and fill in the form that sets your tax for each check.",
+  "skills": ["social-studies.economics.income-taxes"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Which would you take?",
+      "body": "The law could give Nina a *deduction* of \\$1,000 or a *credit* of \\$1,000. It is the same number. Is it the same help?"
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Same number, other help",
+      "image": {
+        "src": "media/credit.svg",
+        "alt": "Nina’s tax. No help: 2,632 dollars. With a deduction of 1,000: taxable 23,000, tax 2,512. With a credit of 1,000: tax 2,632 minus 1,000, to pay 1,632."
+      },
+      "body": "A **deduction** makes the taxable income smaller. A **credit** comes straight off the tax. Nina stands on the 12% step. So the deduction saves her 12% of \\$1,000, and the credit saves all of it.",
+      "sources": ["credit"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "How much does each one save?",
+      "problem": "What do the two save Nina?",
+      "work": ["Deduction: 12% of 1,000 = \\$120.", "Credit: \\$1,000."],
+      "answer": "The credit saves her \\$880 more. A deduction is worth more to people on a high step. A credit is worth the same for all who owe enough tax."
+    },
+    {
+      "id": "try-save",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "deduct-save",
+        "type": "numeric",
+        "skills": ["social-studies.economics.income-taxes"],
+        "prompt": "Omar is on the 22% step. He may take off \\$2,500 of interest on his student loan as a deduction. How many dollars of tax does this save him?",
+        "answer": 550,
+        "mistakes": [
+          {
+            "answer": 2500,
+            "feedback": "A deduction does not come straight off the tax."
+          },
+          {
+            "answer": 1950,
+            "feedback": "This is what he does *not* save."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Take his percent of the deduction.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "22% of 2,500 is 550.",
+        "difficulty": 2.3,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "credit-is",
+          "type": "choice",
+          "skills": ["social-studies.economics.income-taxes"],
+          "prompt": "What does a tax credit of \\$500 do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "t takes \\$500 off your income.",
+              "feedback": "This is a deduction."
+            },
+            {
+              "id": "b",
+              "text": "t lends you \\$500 for a year.",
+              "feedback": "It is no loan."
+            },
+            {
+              "id": "c",
+              "text": "t takes \\$500 off your tax."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one comes straight off the tax?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A credit makes the tax itself smaller, dollar for dollar.",
+          "difficulty": 1.8,
+          "sources": ["credit"]
+        },
+        {
+          "id": "refundable",
+          "type": "numeric",
+          "skills": ["social-studies.economics.income-taxes"],
+          "prompt": "Ivy’s tax for the year is \\$400. She has a *refundable* credit of \\$1,100. How many dollars does she get back?",
+          "answer": 700,
+          "mistakes": [
+            {
+              "answer": 0,
+              "feedback": "This would be so if the credit was not refundable."
+            },
+            {
+              "answer": 1100,
+              "feedback": "The credit pays her tax first."
+            },
+            {
+              "answer": 1500,
+              "feedback": "Take the tax off the credit."
+            }
+          ],
+          "hints": [
+            {
+              "text": "The credit pays the tax first. What is left over?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1,100 − 400 = 700. With a credit that is not refundable, she would pay nothing, but get nothing back.",
+          "difficulty": 2.75,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "refund",
+      "type": "text",
+      "title": "What if the credit is larger than the tax?",
+      "body": "A **refundable** credit pays out what is left. A **non-refundable** one stops at zero. This matters most to people with low incomes.\n\n- *Earned income credit*: for people who work and earn little, above all with children. It is refundable.\n- *Child tax credit*: up to \\$2,200 for each child under 17. A part of it is refundable.\n- *American Opportunity credit*: for the first four years of college. 40% of it is refundable.\n- *Lifetime Learning credit*: for other courses. It is not refundable.\n\n(Rules of December 2025.)",
+      "sources": ["eitc", "child", "student"]
+    },
+    {
+      "id": "try-who",
+      "type": "check",
+      "title": "Who gains most?",
+      "item": {
+        "id": "credit-who",
+        "type": "match",
+        "skills": ["social-studies.economics.income-taxes"],
+        "prompt": "Match each credit with the person it helps most.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "earned income credit",
+            "right": "a cook with two children and low pay"
+          },
+          {
+            "id": "b",
+            "left": "American Opportunity credit",
+            "right": "a student in the first year of college"
+          },
+          {
+            "id": "c",
+            "left": "Lifetime Learning credit",
+            "right": "a nurse of 45 who takes one course and owes tax"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who is the credit made for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first one rewards work at low pay. The second one is for the first college years. The third one is for later courses, and helps only those who owe tax.",
+        "difficulty": 2.75,
+        "sources": ["eitc", "student"]
+      }
+    },
+    {
+      "id": "w4",
+      "type": "text",
+      "title": "The form on your first day",
+      "body": "On your first day, the employer gives you a **Form W-4**. It tells how much income tax to take from each check.\n\n1. *Step 1*: name, address, and if you are single, married or head of a household\n2. *Step 2*: only if you have a second job, or your spouse works\n3. *Step 3*: children and other dependents. This lowers the tax\n4. *Step 4*: other income, larger deductions, or extra tax that you want taken off. You may leave it empty\n5. *Step 5*: sign it. Without a name, it does not count\n\nIf too little comes off, you owe money in April. If too much comes off, you get it back later, without interest. After a wedding, a baby or a new job, fill in a new one.",
+      "sources": ["w4"]
+    },
+    {
+      "id": "try-w4",
+      "type": "check",
+      "title": "Which step?",
+      "item": {
+        "id": "w4-steps",
+        "type": "match",
+        "skills": ["social-studies.economics.income-taxes"],
+        "prompt": "Where does each fact go on the W-4?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "“I am single.”",
+            "right": "step 1"
+          },
+          {
+            "id": "b",
+            "left": "“On Sundays I also work at a bakery.”",
+            "right": "step 2"
+          },
+          {
+            "id": "c",
+            "left": "“I have a daughter of four.”",
+            "right": "step 3"
+          },
+          {
+            "id": "d",
+            "left": "“Please take off \\$20 more each week.”",
+            "right": "step 4"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Read the list of steps again.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Status goes into step 1, a second job into step 2, children into step 3, and extra wishes into step 4.",
+        "difficulty": 2.3,
+        "sources": ["w4"]
+      }
+    },
+    {
+      "id": "try-refund",
+      "type": "check",
+      "title": "Is a large refund good?",
+      "item": {
+        "id": "big-refund",
+        "type": "choice",
+        "skills": ["social-studies.economics.income-taxes"],
+        "prompt": "Dev gets a refund of \\$2,400 each spring and is proud of it. What does it also mean?",
+        "options": [
+          {
+            "id": "a",
+            "text": "he government gave him a present at the end of the year.",
+            "feedback": "It was his own money."
+          },
+          {
+            "id": "b",
+            "text": "e had \\$200 less each month than he could have."
+          },
+          {
+            "id": "c",
+            "text": "e pays no tax at all.",
+            "feedback": "He paid tax, and a little too much."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where did the \\$2,400 come from?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2,400 ÷ 12 = 200. A new W-4 would put it in his checks. Some people like the refund as a way to save, but it earns no interest.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, the lab: “First day, first form”. Then you learn how to file."
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "file-it",
+  "title": "File it",
+  "summary": "Know who has to file, which papers to use, when each step is due, and where help is free.",
+  "skills": ["social-studies.economics.income-taxes"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two envelopes",
+      "body": "In January, Marco finds two envelopes. One holds a W-2 from the restaurant. The other holds a 1099 from a firm for which he took photos. Why are there two kinds?"
+    },
+    {
+      "id": "forms",
+      "type": "text",
+      "title": "Two kinds of papers",
+      "body": "- A **W-2** comes from an *employer*. It shows your pay for the year and the tax that was taken off. The employer has to send it by January 31.\n- A **1099** comes from someone who paid you, but is *not* your employer: a customer, a bank for interest, a rental site. Usually no tax was taken off. So you have to set money aside, and pay both halves of the payroll tax yourself.\n\nFrom 2026 on, a customer has to send one from \\$2,000 a year. But *all* income counts, with or without a paper.",
+      "sources": ["w2", "f1099", "selftax"]
+    },
+    {
+      "id": "try-forms",
+      "type": "check",
+      "title": "Which paper?",
+      "item": {
+        "id": "w2-1099",
+        "type": "choice",
+        "skills": ["social-studies.economics.income-taxes"],
+        "prompt": "Marco earned \\$9,000 at the restaurant and \\$3,000 with photos. Why may he owe tax in April?",
+        "options": [
+          {
+            "id": "a",
+            "text": "o tax was taken off the photo money."
+          },
+          {
+            "id": "b",
+            "text": "he restaurant did not pay him all that it owed.",
+            "feedback": "It did, and took off tax."
+          },
+          {
+            "id": "c",
+            "text": "eople with two papers pay twice.",
+            "feedback": "Each dollar is taxed once."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What did the customer *not* do when he paid?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "An employer takes off tax on each payday. A customer does not. Marco should have put a part of the \\$3,000 aside.",
+        "difficulty": 2.3,
+        "sources": ["f1099"]
+      },
+      "others": [
+        {
+          "id": "w2-from",
+          "type": "choice",
+          "skills": ["social-studies.economics.income-taxes"],
+          "prompt": "Who gives you a W-2?",
+          "options": [
+            {
+              "id": "a",
+              "text": "our bank or credit union",
+              "feedback": "They send a 1099 for interest."
+            },
+            {
+              "id": "b",
+              "text": "our employer"
+            },
+            {
+              "id": "c",
+              "text": "he state",
+              "feedback": "It gets a copy."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who took tax off your pay?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The employer reports your pay and the tax that was taken off.",
+          "difficulty": 1.8,
+          "sources": ["w2"]
+        },
+        {
+          "id": "no-form",
+          "type": "choice",
+          "skills": ["social-studies.economics.income-taxes"],
+          "prompt": "Lea earned \\$700 with haircuts at home, and nobody sent her a paper. What about the \\$700?",
+          "options": [
+            {
+              "id": "a",
+              "text": "t does not count, because there is no 1099 for it.",
+              "feedback": "The paper is a report. The rule is about the income."
+            },
+            {
+              "id": "b",
+              "text": "t counts only above \\$2,000.",
+              "feedback": "That border tells a customer when to send a 1099."
+            },
+            {
+              "id": "c",
+              "text": "t is income, and belongs on her return if she files."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the law tax: the paper or the income?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All income counts, from whatever source. She should write down each payment herself.",
+          "difficulty": 2.75,
+          "sources": ["gross", "f1099"]
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "type": "text",
+      "title": "Who has to file?",
+      "body": "A **tax return** is the yearly form that settles what you owe. The main one is **Form 1040**. Extra pages, called *schedules*, are added when you need them: Schedule C for your own business, for example, or Schedule B for a lot of interest.\n\nYou have to file if your income is above a border. For a single person, it is about the standard deduction: \\$16,000 in 2026. If you earn \\$400 or more from your own work, you have to file as well. A **dependent**, such as a student who lives with parents, has lower borders for income that is not from work.\n\nEven below the border, filing can pay off. It is the only way to get back tax that was taken off, or a refundable credit.",
+      "sources": ["must-file", "standard"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Should she file?",
+      "problem": "Ana is 17 and lives with her parents. She earned \\$5,200 in a summer job. Her W-2 says: federal income tax \\$310. Does she have to file? Should she?",
+      "work": [
+        "\\$5,200 is far below \\$16,000. She does not have to file.",
+        "But her tax for the year is \\$0, and \\$310 were taken off."
+      ],
+      "answer": "She does not have to, but she should. She gets \\$310 back. (Social Security and Medicare do not come back.)"
+    },
+    {
+      "id": "year",
+      "type": "image",
+      "title": "The tax year",
+      "image": {
+        "src": "media/year.svg",
+        "alt": "All year: keep papers. By January 31: W-2 and 1099 come. February and March: fill in Form 1040. By April 15: file and pay. Some weeks later: refund arrives."
+      },
+      "body": "You can ask for more time to *file*, but not for more time to *pay*. Who files late without asking pays a penalty that grows each month. Other taxes have other days: sales tax is due when you buy, payroll tax on each payday, and property tax once or twice a year.",
+      "sources": ["april", "late", "w2"]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "In order",
+      "item": {
+        "id": "file-order",
+        "type": "order",
+        "skills": ["social-studies.economics.income-taxes"],
+        "prompt": "Put the steps of a tax return in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Collect the W-2 and every 1099."
+          },
+          {
+            "id": "b",
+            "text": "Add up all income, and take off the deduction."
+          },
+          {
+            "id": "c",
+            "text": "Work out the tax, and take off the credits."
+          },
+          {
+            "id": "d",
+            "text": "Compare it with the tax already taken off."
+          },
+          {
+            "id": "e",
+            "text": "Sign and send the return by April 15."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do you need before you can work out the tax?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Papers, income, tax, compare, send. The comparison shows if you owe money or get some back.",
+        "difficulty": 2.3,
+        "sources": ["april"]
+      }
+    },
+    {
+      "id": "try-refund-sum",
+      "type": "check",
+      "title": "Pay or get back?",
+      "item": {
+        "id": "refund-sum",
+        "type": "numeric",
+        "skills": ["social-studies.economics.income-taxes"],
+        "prompt": "Sam’s tax for the year is \\$1,850. He has a credit of \\$400. His W-2 shows that \\$1,900 were taken off. How many dollars does he get back?",
+        "answer": 450,
+        "mistakes": [
+          {
+            "answer": 50,
+            "feedback": "Use the credit, too."
+          },
+          {
+            "answer": 400,
+            "feedback": "Compare the tax with what was taken off as well."
+          },
+          {
+            "answer": 1450,
+            "feedback": "This is his tax after the credit."
+          }
+        ],
+        "hints": [
+          {
+            "text": "First take the credit off the tax. Then compare with 1,900.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1,850 − 400 = 1,450, and 1,900 − 1,450 = 450.",
+        "difficulty": 2.75,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "help",
+      "type": "text",
+      "title": "Free help, and paid help",
+      "body": "Trained volunteers fill in returns for free at **VITA** sites, for people with lower incomes. They are open near the deadline in libraries and schools. Many people can also file online for free. A paid helper can be right when things are complicated.\n\nWalk away from a helper who will not sign the return, who wants a part of your refund, or who tells you to invent something. *You* sign, so you answer for every number.",
+      "sources": ["vita"]
+    },
+    {
+      "id": "try-helper",
+      "type": "check",
+      "title": "Whom would you trust?",
+      "item": {
+        "id": "tax-help",
+        "type": "choice",
+        "skills": ["social-studies.economics.income-taxes"],
+        "prompt": "Nora earns \\$24,000 and has a simple return. Which help is the best first choice?",
+        "options": [
+          {
+            "id": "a",
+            "text": "n office that takes 20% of the refund",
+            "feedback": "It earns more when the refund is larger, even if it is wrong."
+          },
+          {
+            "id": "b",
+            "text": " VITA site at the library"
+          },
+          {
+            "id": "c",
+            "text": " friend who knows how to “find” extra children",
+            "feedback": "This is fraud, and she would answer for it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one is free, trained and honest?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "VITA volunteers are trained and do not take money. The return is simple, so she does not need a paid office.",
+        "difficulty": 2.3,
+        "sources": ["vita"]
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, the last lab: “A year on the table”. Then the final check."
+    }
+  ]
+}

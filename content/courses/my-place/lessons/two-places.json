@@ -1,0 +1,285 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-places",
+  "title": "Two places",
+  "summary": "Compare two places: what nature made, and what people made.",
+  "skills": ["geography.environment.place-weather"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-because-logs",
+        "type": "choice",
+        "skills": ["geography.environment.place-weather"],
+        "prompt": "Why did families in the cold land build with logs?",
+        "options": [
+          {
+            "id": "a",
+            "text": "because logs are soft",
+            "feedback": "Would you sleep on a log?"
+          },
+          {
+            "id": "b",
+            "text": "because they had no hands",
+            "feedback": "Who put up the logs?"
+          },
+          {
+            "id": "c",
+            "text": "because many trees grew there"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What was near by?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They used what was near by.",
+        "difficulty": -2.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Two cards",
+      "transcript": "You get two cards in the mail. One is from Peak Town. One is from Bay Town. What is the same? What is not?"
+    },
+    {
+      "id": "cards",
+      "type": "image",
+      "title": "Look two times",
+      "image": {
+        "src": "media/two-towns.svg",
+        "alt": "Peak Town: high mountains, wood homes and a cable car. Bay Town: the sea, a beach, flat white homes and a sail boat."
+      },
+      "body": "First look at what **nature** made. Peak Town has mountains. Bay Town has the sea. Then look at what **people** made: homes, a cable car, a boat."
+    },
+    {
+      "id": "fit",
+      "type": "text",
+      "title": "It fits",
+      "body": "What people make fits the place. In Peak Town, it is steep. A car on a rope goes up. In Bay Town, there is water. So people have boats."
+    },
+    {
+      "id": "find",
+      "type": "text",
+      "title": "Find them on a map",
+      "body": "Where are such places? Look at a map or a globe. Blue is the sea. On many maps, brown is for mountains. So a map tells you what nature made there, even if you have not been there.",
+      "sources": ["nps-maps"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "On a map, you see a town next to a lot of blue. What may people there do and make?",
+      "work": ["Blue means water. So the town is by the sea.", "What do people do by the sea?"],
+      "answer": "They may fish, and they may build boats."
+    },
+    {
+      "id": "try-nature",
+      "type": "check",
+      "title": "Nature or people?",
+      "item": {
+        "id": "nature-or-people",
+        "type": "match",
+        "skills": ["geography.environment.place-weather"],
+        "prompt": "Who made it?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "the mountains and the sea",
+            "right": "nature"
+          },
+          {
+            "id": "p2",
+            "left": "the cable car and the boat",
+            "right": "people"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which ones did someone build?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "No one built the mountains and the sea. People built the cable car and the boat.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "which-has-sea",
+          "type": "choice",
+          "skills": ["geography.environment.place-weather"],
+          "prompt": "Look at the two cards. Which town is by the sea?",
+          "image": {
+            "src": "media/two-towns.svg",
+            "alt": "Peak Town: high mountains, wood homes and a cable car. Bay Town: the sea, a beach, flat white homes and a sail boat."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Peak Town",
+              "feedback": "It has mountains."
+            },
+            {
+              "id": "b",
+              "text": "Bay Town"
+            },
+            {
+              "id": "c",
+              "text": "both",
+              "feedback": "Look for blue water."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look for blue water.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Bay Town has the sea and a beach.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "swap-boat",
+          "type": "choice",
+          "skills": ["geography.environment.place-weather"],
+          "prompt": "Bay Town gives its boats to Peak Town. Will that help the people in Peak Town?",
+          "image": {
+            "src": "media/two-towns.svg",
+            "alt": "Peak Town: high mountains, wood homes and a cable car. Bay Town: the sea, a beach, flat white homes and a sail boat."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, because all people need a boat.",
+              "feedback": "Where will the boat go?"
+            },
+            {
+              "id": "b",
+              "text": "Yes, because boats go up a mountain.",
+              "feedback": "What does a boat need?"
+            },
+            {
+              "id": "c",
+              "text": "No, because there is no sea there."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does a boat need?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A boat needs water. What people make has to fit the place.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "try-compare",
+      "type": "check",
+      "title": "What is the same?",
+      "item": {
+        "id": "same-both-towns",
+        "type": "choice",
+        "skills": ["geography.environment.place-weather"],
+        "prompt": "What is the **same** in both towns?",
+        "image": {
+          "src": "media/two-towns.svg",
+          "alt": "Peak Town: high mountains, wood homes and a cable car. Bay Town: the sea, a beach, flat white homes and a sail boat."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "People live there in homes."
+          },
+          {
+            "id": "b",
+            "text": "There is a beach.",
+            "feedback": "Look at Peak Town."
+          },
+          {
+            "id": "c",
+            "text": "There are high mountains.",
+            "feedback": "Look at Bay Town."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Look for one thing on both cards.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The homes do not look alike. But both towns have homes.",
+        "difficulty": -1.9
+      }
+    },
+    {
+      "id": "try-map",
+      "type": "check",
+      "title": "Read the map",
+      "item": {
+        "id": "brown-on-map",
+        "type": "choice",
+        "skills": ["geography.environment.place-weather"],
+        "prompt": "On a map, there is a town in the middle of brown mountains. No blue is near. Which one do you think you will see there?",
+        "options": [
+          {
+            "id": "a",
+            "text": "big ships",
+            "feedback": "Ships need water."
+          },
+          {
+            "id": "b",
+            "text": "a road that winds up a steep hill"
+          },
+          {
+            "id": "c",
+            "text": "a long beach",
+            "feedback": "A beach is by the sea."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is it like in the mountains?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Brown shows mountains on this map. So the roads are steep.",
+        "difficulty": -1.9
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Are the people in Peak Town and Bay Town very different? Say your own answer first. Then read on.",
+      "work": [
+        "They have other homes, other work and other games.",
+        "But they all need food, water, a home and friends."
+      ],
+      "answer": "In some ways yes. In the big things, they are the same."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Think of two places where you have been. What did nature make there? What did people make?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you see why people and things move from place to place."
+    }
+  ]
+}

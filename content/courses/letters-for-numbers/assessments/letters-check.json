@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "letters-check",
-  "minutes": 47,
+  "minutes": 51,
   "title": "Show what you can do",
-  "summary": "Thirty-four questions about powers, expressions, equations and inequalities.",
+  "summary": "Thirty-seven questions about powers, expressions, equations and inequalities.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -166,6 +166,73 @@
       ],
       "explanation": "The coefficient is the number in front of the variable. $9k$ means 9 times k. A constant is a term without a letter.",
       "difficulty": 0
+    },
+    {
+      "id": "check-kinds",
+      "type": "match",
+      "skills": ["math.algebra.expressions"],
+      "prompt": "What is each expression? Match.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$\\frac{m}{6}$",
+          "right": "a quotient"
+        },
+        {
+          "id": "p2",
+          "left": "$m + 6$",
+          "right": "a sum"
+        },
+        {
+          "id": "p3",
+          "left": "$6m$",
+          "right": "a product of a number and a variable"
+        },
+        {
+          "id": "p4",
+          "left": "$6(m + 2)$",
+          "right": "a product with a sum as one factor"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What do you do last when you work it out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The last thing that you do gives the name: divide, add or multiply. In $6(m + 2)$, you add first and multiply last.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-factors",
+      "type": "choice",
+      "skills": ["math.algebra.expressions"],
+      "prompt": "What are the two factors of $8(x + 3)$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$8x$ and 3",
+          "feedback": "Then it would be $8x \\times 3$. What does the 8 multiply?"
+        },
+        {
+          "id": "b",
+          "text": "8 and the sum $x + 3$"
+        },
+        {
+          "id": "c",
+          "text": "x and 3, since they are in the parentheses",
+          "feedback": "x and 3 are added. They are the terms of the sum."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "A factor is a part that is multiplied.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "8 is multiplied by all that is in the parentheses. So the sum $x + 3$ counts as one factor.",
+      "difficulty": 0.7
     },
     {
       "id": "check-words",
@@ -1243,6 +1310,36 @@
           "feedback": "You subtracted 1.2 first. But the 1.2 is in the parentheses, so it is there 5 times."
         }
       ]
+    },
+    {
+      "id": "check-helmets",
+      "type": "numeric",
+      "skills": ["math.algebra.two-step-equations"],
+      "prompt": "Five friends rent bikes. Each one pays the same rent, and \\$2.50 more for a helmet. Together, they pay \\$56. How much is the rent for one bike, in dollars?",
+      "answer": 8.7,
+      "mistakes": [
+        {
+          "answer": 11.2,
+          "feedback": "That is one bike *and* one helmet."
+        },
+        {
+          "answer": 10.7,
+          "feedback": "You took off only one helmet. There are 5 helmets."
+        },
+        {
+          "answer": 43.5,
+          "feedback": "That is the rent for all 5 bikes."
+        }
+      ],
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "Let r be the rent. What does one friend pay? Then take that five times.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$5(r + 2.5) = 56$. Divide by 5: $r + 2.5 = 11.2$. So r = 8.7.",
+      "difficulty": 1.3
     },
     {
       "id": "check-sense",

@@ -1,7 +1,7 @@
 # Review of What is it made of?
 
 - Verdict: passed
-- Fingerprint: a713dd841398cfba
+- Fingerprint: 3f01436531587459
 - Reviewed: 2026-12-31
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not a trades course. The home activities were [approved by Ryan](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/235#issuecomment-8168618562) with the [safety list for the home activities](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/232#issuecomment-8168594059). On 2026-12-30 he [approved](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/235#issuecomment-8235253942) the [new words](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/233#issuecomment-8235099225) "and for no warning on the label"
@@ -11,7 +11,7 @@
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages
 - [x] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. 2-PS1-1, 2-PS1-2, 2-PS1-4, K-2-ETS1-1, K-2-ETS1-2, VA:Cr2.1.2a and VA:Cr2.2.2a
-- [x] Reading level, text length and new words fit the age band. Grade -0.3 by Flesch-Kincaid, at most two new words in a lesson
+- [x] Reading level, text length and new words fit the age band. Grade -0.2 by Flesch-Kincaid, at most two new words in a lesson
 - [x] People, places, jobs and examples are fair and varied, taken together
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The lab has no hazards. [Ryan approved](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/235#issuecomment-8168618562) the [safety list for the home activities](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/232#issuecomment-8168594059)
 - [x] Assessment items cover every skill at three difficulties, and none gives away another
@@ -38,3 +38,4 @@ Nothing had to be fixed before release.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. A question on a hat for the rain replaces one that only a reader could answer. Three texts of the lab say more clearly when to go on or back. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. A lesson question gives the results of a test, and the child picks the best material from them. The test has one more question on materials, on a window. The task with the pencil counts 1 of 4 points, so it no longer reaches the goal of its part alone (floor 0.27). The lesson and the test were played in 3D and in flat view with the keyboard on a desktop. The home activities have not changed.
 - 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. The summary of the test says “Thirteen questions”, and the test has 13. It was played in 3D and in flat view with the keyboard on a desktop. The home activities have not changed.
+- 2026-12-31: deepened in [#1670](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1670) for [#1544](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1544), so that each state standard is taught, practiced and tested. New are lessons on planning a test, on using what it shows, on drawing and making, and on art materials, the lab `sort-the-bars`, a test task, and two lessons for a helper. Every new and changed part was read, every answer was worked out again, and every new picture was looked at at phone size. The new and changed activities were played in 3D and in flat view with the keyboard on a desktop. Two points were mended first: a card in a wrong place was not noticed at the end of the new lab, and the summary of the test named a wrong number of questions. Washing the brush, closing the paint and wiping the table are care for things, not safety. The two helper tasks were read on a phone screen. No helper has tried them with a child yet. No safety sentence is new or changed.

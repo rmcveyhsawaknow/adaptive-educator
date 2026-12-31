@@ -6,17 +6,17 @@ Department of education: [Ohio Department of Education and Workforce](https://ed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math             | K-2                | 41 + 31 of 79, and 7 with a helper    | 41 + 31 of 79, and 7 with a helper    |
-| Math             | 3-5                | 83 + 38 of 121                        | 83 + 38 of 121                        |
-| Math             | 6-8                | 100 + 41 of 143                       | 100 + 41 of 143                       |
+| Math             | 3-5                | 98 + 23 of 121                        | 98 + 23 of 121                        |
+| Math             | 6-8                | 119 + 22 of 143                       | 119 + 22 of 143                       |
 | Math             | 9-12               | 119 + 78 of 234, and 3 with a helper  | 119 + 78 of 234, and 3 with a helper  |
-| English          | K-2                | 89 + 40 of 232, and 20 with a helper  | 89 + 40 of 232, and 20 with a helper  |
-| English          | 3-5                | 139 + 30 of 272, and 68 with a helper | 139 + 30 of 272, and 68 with a helper |
-| English          | 6-8                | 120 + 53 of 299, and 34 with a helper | 120 + 53 of 299, and 34 with a helper |
+| English          | K-2                | 85 + 39 of 232, and 18 with a helper  | 85 + 39 of 232, and 18 with a helper  |
+| English          | 3-5                | 66 + 24 of 272, and 29 with a helper  | 66 + 24 of 272, and 29 with a helper  |
+| English          | 6-8                | 120 + 46 of 299, and 38 with a helper | 120 + 46 of 299, and 38 with a helper |
 | English          | 9-12               | 28 + 42 of 126                        | 28 + 42 of 126                        |
 | English          | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
 | Science          | K-2                | 0 + 12 of 18                          | 0 + 12 of 18                          |

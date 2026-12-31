@@ -397,6 +397,11 @@ export class StepChecks {
     )
   }
 
+  /** Everything the check of a step looks at now, to see if it changes. */
+  reading(step: Step): string {
+    return JSON.stringify(this.#valuesFor(step))
+  }
+
   valueFor(step: Step, unit?: string) {
     return this.#valuesFor(step, unit)[0]
   }

@@ -39,6 +39,9 @@ function gradesOf(code: string, framework: string): [number, number] {
   if (AFTER_GRADE_12.test(framework)) return [13, 16]
   if (code.startsWith('HS')) return [9, 12]
   if (code.startsWith('MS')) return [6, 8]
+  // The money standards name the grade by whose end a learner should know them: 4, 8 or 12.
+  const money = framework === 'npfe-2021' && /^[A-Z]{2}\.(4|8|12)-/.exec(code)?.[1]
+  if (money) return money === '4' ? [0, 4] : [Number(money) - 3, Number(money)]
   const computing = /^E(\d)-/.exec(code)?.[1]
   if (computing) return [Number(computing), Number(computing)]
   // The computing standards of 2017 name bands: 1A is K to 2, 1B is 3 to 5, 2 is 6 to 8, 3A and 3B are high school.

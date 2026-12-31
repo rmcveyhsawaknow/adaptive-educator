@@ -1,0 +1,289 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "group-name-show",
+  "title": "Group it, name it, show it",
+  "summary": "Sort facts into groups, give each group a heading, and choose a table, a chart or a picture that helps.",
+  "skills": ["ela.writing.explain-with-a-plan"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-link",
+        "type": "choice",
+        "skills": ["ela.writing.explain-with-a-plan"],
+        "prompt": "“The rope broke. ___, the bell fell silent.” Which link shows the **effect**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "For example",
+            "feedback": "Is the silence one case of a broken rope?"
+          },
+          {
+            "id": "b",
+            "text": "As a result"
+          },
+          {
+            "id": "c",
+            "text": "In contrast",
+            "feedback": "Are the rope and the silence set against each other?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did the broken rope lead to?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The silence follows from the broken rope.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Eleven notes on a table",
+      "body": "You want to explain how bees live. You have eleven notes: what they eat, who builds the combs, who guards the door, how they stay warm in winter. Each note is right. But if you write them down as they lie there, the reader will drown in them.",
+      "sources": ["uga-bees", "maarec-bees"]
+    },
+    {
+      "id": "groups",
+      "type": "text",
+      "title": "From small to large",
+      "body": "**Sort** first. Put the notes that belong together on one pile. Then ask of each pile: What are all of these about? The answer is a broader **category**, such as “Food” or “Work in the hive.”\n\nPiles can also belong together. “Guards” and “builders” are both kinds of *work in the hive*. So your text goes from large to small: the topic, its categories, and the facts in each one.",
+      "sources": ["maarec-bees"]
+    },
+    {
+      "id": "try-groups",
+      "type": "check",
+      "title": "Sort the notes",
+      "item": {
+        "id": "sort-notes",
+        "type": "match",
+        "skills": ["ela.writing.explain-with-a-plan"],
+        "prompt": "A text explains how a lighthouse works. Which broader category does each pair of notes belong to? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "“A lens bends the light into beams.” “The lens turns.”",
+            "right": "How the light is made"
+          },
+          {
+            "id": "p2",
+            "left": "“Sailors look for the flashes.” “This tower flashes every five seconds.”",
+            "right": "How sailors use it"
+          },
+          {
+            "id": "p3",
+            "left": "“The keeper lit the lamp before sunset.” “The wicks had to be trimmed.”",
+            "right": "The work of the keeper"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What are both notes of a pair about?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each category is broader than its notes. Together, the three tell the reader how the whole text is built.",
+        "sources": ["nps-lighthouse"],
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "name",
+      "type": "example",
+      "title": "A name for each part",
+      "problem": "One part of the text on bees tells how they keep warm in winter. Which heading would you give it?",
+      "work": [
+        "“Part 3” tells nothing.",
+        "“Bees” is true of the whole text. It is too broad.",
+        "“They shiver” names only one of the facts. It is too narrow."
+      ],
+      "answer": "“How bees get through the winter.” It covers all that this part says, and nothing else.",
+      "sources": ["uga-bees"]
+    },
+    {
+      "id": "try-heading",
+      "type": "check",
+      "title": "Name the part",
+      "item": {
+        "id": "heading-fits",
+        "type": "choice",
+        "skills": ["ela.writing.explain-with-a-plan"],
+        "prompt": "A part of a text says: “Fennec foxes live in the desert. They hide in burrows by day. They hunt at night. Their large ears give off heat.” Which **heading** fits this part best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "All about the desert",
+            "feedback": "Is the part about the whole desert?"
+          },
+          {
+            "id": "b",
+            "text": "Large ears",
+            "feedback": "That is one of three facts. What do all three have in common?"
+          },
+          {
+            "id": "c",
+            "text": "How foxes stay cool"
+          },
+          {
+            "id": "d",
+            "text": "More facts",
+            "feedback": "Would a reader know what is coming?"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do all three facts help to explain?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All three facts tell how the fox deals with the heat. The heading covers them all, and nothing more.",
+        "sources": ["zoo-fennec"],
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "heading-easy",
+          "type": "choice",
+          "skills": ["ela.writing.explain-with-a-plan"],
+          "prompt": "One part of a text on kites tells which cloth and which sticks you need. Which heading fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "What you need"
+            },
+            {
+              "id": "b",
+              "text": "The history of kites",
+              "feedback": "Does the part tell about the past?"
+            },
+            {
+              "id": "c",
+              "text": "Flying on a windy day",
+              "feedback": "Is the kite in the air yet?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does this part list?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It names what the reader will find there.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "heading-split",
+          "type": "choice",
+          "skills": ["ela.writing.explain-with-a-plan"],
+          "prompt": "A part with the heading “The harbor” is two pages long. It tells how ships are unloaded, and then who works there at night. What helps the reader most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Print the heading in larger letters, and add a second line below it.",
+              "feedback": "The reader sees it better. But can the reader find the night work?"
+            },
+            {
+              "id": "b",
+              "text": "Split it: “Unloading a ship” and “The harbor at night.”"
+            },
+            {
+              "id": "c",
+              "text": "Call the part “The harbor and many other things.”",
+              "feedback": "Would you know what the other things are?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How many categories are in this part?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The part holds two categories. With a heading for each, the reader finds both.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "show",
+      "type": "image",
+      "title": "When words are not enough",
+      "image": {
+        "src": "media/three-forms.svg",
+        "alt": "Three small drawings. A table: many exact facts. A line chart: a change over time. A labeled drawing of a bell: parts and places."
+      },
+      "body": "Some things are hard to follow in words alone. A **table** lets the reader compare many exact facts. A **chart** shows at a glance how something changes or which one is larger. A **drawing with labels** shows parts and where they sit. Do not add a picture only because it is pretty. Ask: What will the reader understand faster with it?"
+    },
+    {
+      "id": "try-show",
+      "type": "check",
+      "title": "Which one helps?",
+      "item": {
+        "id": "form-job",
+        "type": "match",
+        "skills": ["ela.writing.explain-with-a-plan"],
+        "prompt": "You explain four things. What helps the reader most in each case? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "how the inside of a door lock is built",
+            "right": "a drawing with labels"
+          },
+          {
+            "id": "p2",
+            "left": "how the height of a river changed in one year",
+            "right": "a line chart"
+          },
+          {
+            "id": "p3",
+            "left": "the price, the weight and the size of six tents",
+            "right": "a table"
+          },
+          {
+            "id": "p4",
+            "left": "why your aunt became a baker",
+            "right": "words alone"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it about parts, a change, many exact facts, or a reason?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Parts need a drawing. A change shows best as a line. Exact facts are easy to compare in a table. And a reason is told in words.",
+        "difficulty": 1.1
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Write down six facts about a game that you know well. Sort them into two or three groups, and give each group a heading.\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Which facts belong together?",
+        "Does the heading cover each fact in its group?",
+        "Is there one thing that a drawing would show better?"
+      ],
+      "answer": "One example for soccer: “The field” (its size, the goals), “The rules” (hands, offside) and “The players” (eleven on a team, one goalkeeper). A drawing would show the field best."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, the third text of your page: a story."
+    }
+  ]
+}

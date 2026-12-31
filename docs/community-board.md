@@ -3,7 +3,7 @@
 One backlog, sorted for different readers. `scripts/board-rules.ts` decides where each issue belongs. Two things use it:
 
 - **The wiki**: [Community board](wiki/Community-board.md) and a page for each audience. `scripts/build-wiki.ts` fills in the numbers and lists.
-- **A GitHub project** ([the board](https://github.com/users/rmcveyhsawaknow/projects/13)) with a tab for each audience. `scripts/project-board.ts` makes it and keeps it current, run by `.github/workflows/board.yml` after each merge into `develop`, after each release and once a day.
+- **A GitHub project** ([the board](https://github.com/users/rmcveyhsawaknow/projects/13)) with a tab for each audience. `scripts/project-board.ts` makes it and keeps it current, run by `.github/workflows/board.yml` after each merge into `develop`, after each release and once a day. Feedback does not wait for that: `.github/workflows/feedback.yml` adds an issue as soon as it gets the `feedback` label, whoever wrote it.
 
 ## One-time setup by the owner
 
@@ -36,6 +36,6 @@ There are no dates on the board, because the project promises none.
 - **A new milestone:** add a line to `MILESTONES`. Until then its issues say Later, and the workflow warns.
 - **A new course:** name it `Course: Title (grades 6-8)`, or `(college and career)`. Give it an industry in `INDUSTRIES` if its milestone has none. If the finished course has another title than its issue, add it to `ISSUE_OF` in `scripts/wiki-status.ts`. The [status page](https://github.com/rmcveyhsawaknow/adaptive-educator/wiki/Status) of the wiki lists the courses without an issue.
 - **The order of work:** change `docs/wiki/Roadmap.md` and `MILESTONES` together.
-- **A view:** add it to `VIEWS`. The script makes missing views, and replaces one that has another grouping than `VIEWS` says. To renew a view after a change of its filter or fields, delete its tab. Tabs with other names are left alone.
+- **A view:** add it to `VIEWS`. The script makes missing views, and replaces one that has another grouping than `VIEWS` says. To renew a view after a change of its filter or fields, delete its tab. Tabs with other names are left alone, such as the owner's own Feedback tab.
 
 Fields changed by hand on the board are overwritten. The name, text and visibility of the board are not.
